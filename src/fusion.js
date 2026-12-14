@@ -32,37 +32,61 @@ for(const p of COMP.personas)if(p.u&&p.u.t==="floor"){const fi=floorIts.find(x=>
 /* ---------- playthrough: his copy of the compendium, progress and settings ---------- */
 const PTKEY="p3r-pt-v1";
 const START="Orpheus";/* the protagonist's first Persona: counts as carried until he says otherwise */
-const ptBlank=()=>({v:1,t:0,own:{},req:[],dlc:{},dateK:null,opts:{locked:false,ignore:false},plan:{t:"",s:"",sk:[]},calc:{a:"",b:"",m:""}});
+const ptBlank=()=>({v:1,t:0,own:{},req:[],dlc:{},dateK:null,opts:{locked:false,ignore:false},plan:{t:"",s:"",sk:[]},calc:{a:"",b:"",m:""},tr:{},cl:{}});
 /* reads saved data field by field, so a damaged save falls back to blanks instead of breaking the page */
 function ptLoad(raw){const v=JSON.parse(raw),b=ptBlank();
   const obj=x=>!!x&&typeof x==="object"&&!Array.isArray(x),num=x=>{x=Math.round(+x);return x>0&&x<1e7?x:null},name=x=>typeof x==="string"&&CP[x]?x:"";
   if(!obj(v))throw new Error("not a playthrough");
   b.t=Math.min(+v.t||0,Date.now()+864e5);
   if(obj(v.own))for(const n of Object.keys(v.own)){const o=v.own[n];if(!CP[n]||!obj(o))continue;
-    const c=Math.round(+o.cost);b.own[n]={reg:!!o.reg,held:!!o.held,lvl:num(o.lvl)&&num(o.lvl)<100?num(o.lvl):null,cost:o.cost!==null&&o.cost!==""&&c>=0&&c<1e7?c:null,sk:Array.isArray(o.sk)?o.sk.slice(0,8).map(s=>SK[s]?s:""):[]}}
+    const c=Math.round(+o.cost);b.own[n]={...("reg" in o?{reg:!!o.reg}:{}),...("held" in o?{held:!!o.held}:{}),lvl:num(o.lvl)&&num(o.lvl)<100?num(o.lvl):null,cost:o.cost!==null&&o.cost!==""&&c>=0&&c<1e7?c:null,sk:Array.isArray(o.sk)?o.sk.slice(0,8).map(s=>SK[s]?s:""):[]}}
   if(Array.isArray(v.req))b.req=v.req.map(Number).filter(n=>REQ_UNLOCKS.some(p=>p.u.n===n));
   if(obj(v.dlc))for(const k of Object.keys(v.dlc))if(PACK[k])b.dlc[k]=!!v.dlc[k];
   const dk=Math.round(+v.dateK);b.dateK=dk>=20090407&&dk<=20100305?dk:null;
   if(obj(v.opts)){b.opts.locked=!!v.opts.locked;b.opts.ignore=!!v.opts.ignore}
   if(obj(v.plan)){b.plan.t=name(v.plan.t);b.plan.s=name(v.plan.s);b.plan.sk=Array.isArray(v.plan.sk)?v.plan.sk.filter(s=>SK[s]).slice(0,8):[]}
+  /* carried marks set aside while the schedule gave the same, and ones a fusion line used up, so unchecking gives them back */
+  if(obj(v.tr))for(const n of Object.keys(v.tr))if(CP[n])b.tr[n]=!!v.tr[n];
+  if(obj(v.cl))for(const k of Object.keys(v.cl))if(Array.isArray(v.cl[k]))b.cl[k]=v.cl[k].filter(n=>typeof n==="string"&&CP[n]);
   if(obj(v.calc)){b.calc.a=name(v.calc.a);b.calc.b=name(v.calc.b);b.calc.m=name(v.calc.m)}
   return b}
 let PT=ptBlank();
 try{const raw=localStorage.getItem(PTKEY);if(raw)PT=ptLoad(raw)}catch(e){}
-let ptRef=null,ptTimer=null;
-function ptSave(){PT.t=Date.now();try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}clearTimeout(ptTimer);if(ptRef)ptTimer=setTimeout(ptPush,800)}
-async function ptPush(){if(!ptRef)return;try{await ptRef.set({json:JSON.stringify(PT),t:PT.t})}catch(e){syncEl.textContent="Saved on this device. Account sync failed."}}
+let ptRef=null,ptTimer=null;var OWN_DIRTY=false;
+/* writes this device only: no new time, so it never outranks a newer save from his account */
+function ptStore(){try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}}
+function ptSave(){PT.t=Date.now();ptStore();clearTimeout(ptTimer);if(ptRef)ptTimer=setTimeout(ptPush,800)}
+var PT_HEARD=false;
+var ptRetry=null;
+async function ptPush(){if(!ptRef||!PT_HEARD)return;try{const snap=JSON.parse(JSON.stringify(PT));await ptRef.set({json:JSON.stringify(snap),t:snap.t});if(typeof ptAgreed==="function")ptAgreed(snap)}catch(e){syncEl.textContent="Saved on this device. Account sync failed.";clearTimeout(ptRetry);ptRetry=setTimeout(ptPush,15000)}}
 function ptSync(d,id){ptRef=d.doc("data/users/"+id+"/p3rpt");
-  ptRef.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;const v=s.exists?s.data():null;
-    if(v&&v.t>PT.t){let n=null;try{n=ptLoad(v.json)}catch(e){}
+  ptRef.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;const v=s.exists?s.data():null;PT_HEARD=true;
+    if(!v){if(PT.t>0)ptPush();return}
+    const vt=+v.t||0,b0=typeof PT0==="object"&&PT0?PT0:null,bt=b0?(b0.t||0):0;
+    /* both sides changed since they last agreed: his account's copy, with what this device changed put back on top */
+    if(b0&&vt>bt&&PT.t>bt&&vt!==PT.t){let n=null;try{n=ptLoad(v.json)}catch(e){}
+      if(n){const J=JSON.stringify,P=ptLoad(J(PT));ptAgreed(JSON.parse(v.json));
+        for(const k in P){if(k==="t"||k==="own")continue;if(J(P[k])!==J(b0[k]))n[k]=P[k]}
+        const names=new Set([...Object.keys(P.own),...Object.keys(b0.own||{})]);
+        for(const m of names)if(J(P.own[m])!==J((b0.own||{})[m])){if(P.own[m])n.own[m]=P.own[m];else delete n.own[m]}
+        n.t=Date.now();PT=n;try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}ptPush();refreshLocks();paint();return}}
+    if(vt>PT.t){let n=null;try{n=ptLoad(v.json)}catch(e){}
       if(!n){if(PT.t>0)ptPush();return}
-      n.t=Math.min(+v.t||0,Date.now()+864e5);PT=n;try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}
+      n.t=Math.min(vt,Date.now()+864e5);PT=n;try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}if(typeof ptAgreed==="function")ptAgreed(JSON.parse(JSON.stringify(PT)));
       refreshLocks();paint()}
-    else if(PT.t>0&&(!v||v.t<PT.t))ptPush()},()=>{})}
-/* his entry for a Persona: registered or carried. Orpheus counts as carried until he changes it */
-function mine(p){const o=PT.own[p.n];if(o)return o.reg||o.held?o:null;return p.n===START?{held:true,def:true}:null}
-function setOwn(n,patch){const o=Object.assign({},mine(CP[n])||{},patch);delete o.def;
-  if(!o.reg&&!o.held&&n!==START)delete PT.own[n];else PT.own[n]=o;refreshLocks();ptSave()}
+    else if(PT.t>vt)ptPush()},()=>{})}
+/* his entry for a Persona: registered or carried. The schedule lines he has checked off give a starting point
+   (ROUTE_OWN), and Orpheus counts as carried; his own marks on the Persona page override both */
+function baseOwn(n){const r=typeof ROUTE_OWN==="function"?ROUTE_OWN(n):null;if(r)return r;return n===START?{held:true,def:true}:null}
+function mine(p){const b=baseOwn(p.n),o=PT.own[p.n];if(!o)return b;/* base is only ever reg or held */
+  const e=Object.assign({},b||{},o);if("reg" in o||"held" in o){delete e.def;delete e.route}return e.reg||e.held?e:null}
+/* keeps only what differs from the starting point, so checking or unchecking schedule lines still moves the rest */
+function setOwn(n,patch){const o=Object.assign({},PT.own[n]||{},patch),b=baseOwn(n);
+  for(const k in o)if(o[k]==null)delete o[k];
+  for(const k of ["reg","held"])if(k in o&&!!o[k]===!!(b&&b[k])&&!(k==="reg"&&o.reg))delete o[k];
+  const e=Object.assign({},b||{},o);
+  const typed=o.lvl!=null||o.cost!=null||(o.sk&&o.sk.some(Boolean));
+  if(!Object.keys(o).length||(!e.reg&&!e.held&&!b&&!typed))delete PT.own[n];else PT.own[n]=o;refreshLocks();ptSave()}
 
 /* ---------- progress: what he can get at this point of the game ---------- */
 const progK=()=>PT.dateK||atK();
@@ -75,7 +99,7 @@ function lockOf(p){if(typeof p==="string")p=CP[p];if(!p)return null;if(LOCK.has(
   else if(u&&u.t==="dlc")r=PT.dlc[u.pack]?null:{why:`${PACK[u.pack].name} (DLC, not marked as owned)`,k:9e9,dlc:u.pack};
   else if(g&&g.it&&!gateOpen(g))r={why:g.why,when:gateMd(g),k:gateK(g),day:g.it.day.k};
   else if(u&&u.t==="req"&&!PT.req.includes(u.n))r={why:`Elizabeth's request #${u.n} (${u.item})`,k:9e9,req:u.n};
-  else if(p.rec){for(const x of p.rec){const w=lockOf(x);if(w&&(!r||w.k>r.k))r={...w,why:`${x}, which needs ${w.why}`}}}
+  else if(p.rec){for(const x of p.rec){const w=lockOf(x);if(w&&(!r||w.k>r.k))r={...w,why:`its recipe needs ${x}, which needs ${w.why}`}}}
   LOCK.set(p.n,r);return r}
 function refreshLocks(){LOCK=new Map();LOCKV++}
 const available=n=>!lockOf(n);
@@ -86,11 +110,11 @@ function statusOf(p){const lk=lockOf(p);if(lk)return{s:"lock",lk};if(p.k!=="d"&&
 const lvOk=lv=>PT.opts.ignore||lv<=curLvl();
 const shown=p=>PT.opts.ignore||PT.opts.locked||statusOf(p).s==="ok"||!!mine(p);
 const usable=p=>!dlcOff(p)&&(PT.opts.ignore||!!mine(p)||statusOf(p).s==="ok");
-const whyText=p=>{const st=statusOf(p);return st.s==="lock"?`Locked: ${st.lk.why}${st.lk.when?`, from ${st.lk.when}`:""}${p.k!=="d"&&p.l>curLvl()?`; you also need to be Lv ${p.l}`:""}`:st.s==="lvl"?`Needs your level ${p.l}`:""};
+const whyText=p=>{const st=statusOf(p);return st.s==="lock"?`Locked: ${st.lk.why}${st.lk.when?`, from ${st.lk.when}`:""}${p.k!=="d"&&p.l>curLvl()?`; you also need to be Lv ${p.l}`:""}`:st.s==="lvl"?`Needs Lv ${p.l}`:""};
 /* lowercase a leading "Needs …" only; names (Personas, Arcana, people) keep their capital */
 const lowFirst=t=>/^Needs /.test(t)?"n"+t.slice(1):t;
-/* one sentence: "X is locked: ..." or "X needs your level N" */
-const whySentence=p=>{const st=statusOf(p);return st.s==="lock"?`${p.n} is locked: ${whyText(p).replace(/^Locked: /,"")}`:st.s==="lvl"?`${p.n} needs your level ${p.l}`:""};
+/* one sentence: "X is locked: ..." or "You need to be Lv N to fuse X" */
+const whySentence=p=>{const st=statusOf(p);return st.s==="lock"?`${p.n} is locked: ${whyText(p).replace(/^Locked: /,"")}`:st.s==="lvl"?`You need to be Lv ${p.l} to fuse ${p.n}`:""};
 const whyFor=ps=>ps.filter(p=>!usable(p)).map(p=>`${p.n}: ${lowFirst(whyText(p).replace(/^Locked: /,""))}`).join("; ");
 
 /* ---------- fusion ---------- */
@@ -135,7 +159,7 @@ function hasNow(X,s){const o=mine(X);if(o&&o.sk&&o.sk.some(Boolean))return o.sk.
 const dlcOwned=p=>p.k==="d"&&!!p.u&&p.u.t==="dlc"&&!!PT.dlc[p.u.pack];
 function getIng(p,S){const o=mine(p),start=S&&p===S?1:0;
   if(o&&o.held)return{k:"held",y:0,reg:!!o.reg,start};
-  if(o&&o.reg)return{k:"reg",y:o.cost||estCost(p),est:!o.cost,hi:!o.cost&&!!o.lvl&&o.lvl>p.l,start};
+  if(o&&o.reg)return{k:"reg",y:o.cost!=null?o.cost:estCost(p),est:o.cost==null,hi:o.cost==null&&!!o.lvl&&o.lvl>p.l,start};
   if(dlcOwned(p))return{k:"reg",y:estCost(p),est:1,dlc:1,start};
   if(start)return{k:"held",y:0,start};
   return{k:"none",y:0}}
@@ -183,7 +207,9 @@ function scoreSel(sel,W,S){const cov=new Map();
   for(const o of sel){if(o.mode==="held"||o.mode==="reg")add(o.X,o.g);else if(o.mode==="make")for(const [Y,g] of [...o.held,...o.summons])add(Y,g)}
   let clash=0,extra=0;
   /* a reg use already counts its summon in its option's cost; a held copy that's also registered costs a summon for each extra use */
-  for(const [p,{g,n}] of uses)if(n>1){if(g.k==="reg"){}else if(g.reg)extra+=(n-1)*(PT.own[p.n].cost||estCost(p));else clash+=n-1}
+  for(const [p,{g,n}] of uses)if(n>1){if(g.k==="reg"){}else if(g.reg){const c=mine(p).cost;extra+=(n-1)*(c!=null?c:estCost(p))}else clash+=n-1}
+  /* a carried copy that's also the next Social Link pick has to be summoned back after */
+  for(const [p,{g}] of uses)if(g.k==="held"&&soonHas(p.n)){if(g.reg){const c=mine(p).cost;extra+=c!=null?c:estCost(p)}else clash++}
   const miss=sel.flatMap(o=>o.miss),leaves=sel.flatMap(o=>o.mode==="make"?o.rc.ings:[o.X]);
   return{sel,cov,uses,got:W.filter(s=>cov.has(s)).length,clash,miss:miss.length,missW:miss.reduce((t,p)=>t+missWeight(p),0),
     start:S&&uses.has(S)?1:0,makes:sel.filter(o=>o.mode==="make").length,cost:sel.reduce((t,o)=>t+o.cost,0)+extra,lsum:lsum(leaves)}}
@@ -196,7 +222,9 @@ function combine(rc,T,W,S,memo){const I=rc.ings,os=I.map(X=>optsFor(X,W,S,[T,...
       for(const o of os[i]){const t=sel.slice();t[i]=o;const sc=scoreSel(t,W,S);if(cmpSel(sc,b)<0){b=sc;sel=t}}}best=scoreSel(sel,W,S)}
   return best}
 
-function buildPlans(T,want,S){const memo=new Map(),ign=PT.opts.ignore;
+var SOONC=null;
+function soonHas(n){if(!SOONC)SOONC=new Map();if(!SOONC.has(n))SOONC.set(n,typeof soonPick==="function"&&!!soonPick(n));return SOONC.get(n)}
+function buildPlans(T,want,S){const memo=new Map(),ign=PT.opts.ignore;SOONC=null;
   const nat=[],inh=[],blocked=[];
   for(const s of want){const lv=learnLv(T,s);if(lv!=null)nat.push([s,lv]);else{const c=canInherit(T,s);c.ok?inh.push(s):blocked.push([s,c.why])}}
   const plans=[];let skipped=0;const rf=recipesFor(T),rs=rf.rs,lockedT=rf.lockedT||dlcOff(T);
@@ -210,49 +238,59 @@ function buildPlans(T,want,S){const memo=new Map(),ign=PT.opts.ignore;
   return{nat,inh,blocked,plans,skipped,lockedT,tooHigh}}
 
 /* ---------- views ---------- */
-let listQ="",listA="",listMine=false,setupOpen=false;
-const affCells=r=>COMP.elems.map((e,i)=>{const c=RES[r[i]]||RES["-"];return`<span class="af ${c[1]}" title="${ELN[e]}${c[2]?": "+c[2]:""}"><b>${ELS[e]}</b>${c[0]||"·"}</span>`}).join("");
+let listQ="",listA="",listMine=false;
+const affCells=r=>COMP.elems.map((e,i)=>{const c=RES[r[i]]||RES["-"];return`<span class="af ${c[1]}" role="img" aria-label="${ELN[e]}: ${c[2]||"normal"}" title="${ELN[e]}${c[2]?": "+c[2]:""}"><b>${ELS[e]}</b>${c[0]||"·"}</span>`}).join("");
 const statusChip=p=>{const st=statusOf(p),o=mine(p);let h="";
   if(o)h+=`<span class="st mine">${o.held?"Carrying":"Registered"}${o.lvl?` · Lv ${o.lvl}`:""}</span>`;
   if(st.s==="lock")h+=`<span class="st lock">${esc(st.lk.when?`From ${st.lk.when}`:st.lk.dlc?"Not owned":st.lk.req?`Request #${st.lk.req}`:"Locked")}</span>`;
-  else if(st.s==="lvl")h+=`<span class="st lvl">Lv ${p.l} needed</span>`;
+  else if(st.s==="lvl")h+=`<span class="st lvl">Needs Lv ${p.l}</span>`;
   return h};
 const kindTag=p=>p.k==="s"?`<span class="kt">Special</span>`:p.k==="d"?`<span class="kt dlc">DLC</span>`:"";
 const ownCls=p=>usable(p)?(mine(p)?"own":""):"lk";
 const DIFFER=`<span class="flag" title="Guides give different rules for same-Arcana fusion. Check in game.">sources differ</span>`;
 const CAPPED=`<span class="flag" title="These two add up past the highest Persona of the result's Arcana. The fan data (aqiu384) gives the highest one; no guide confirms it.">unconfirmed</span>`;
 const DLCR=`<span class="flag" title="A DLC Persona as a normal fusion result: only the fan data (aqiu384) says so.">fan data only</span>`;
+const FLAGNOTE=`<p class="lead"><span class="flag">sources differ</span>, <span class="flag">unconfirmed</span> and <span class="flag">fan data only</span> mark a recipe the guides disagree on or don't confirm. Check it in game.</p>`;
+const flagNote=h=>/class="flag" title=/.test(h)?FLAGNOTE:"";
 const flags=rc=>(rc.differ?" "+DIFFER:"")+(rc.cap?" "+CAPPED:"")+(rc.dlcr?" "+DLCR:"");
 
-function settingsHtml(){const from=atK();
-  return `<div class="ptbar"><label class="sw"><input type="checkbox" data-opt="locked" ${PT.opts.locked?"checked":""}><span>Show what I can't get yet</span></label>
-<label class="sw"><input type="checkbox" data-opt="ignore" ${PT.opts.ignore?"checked":""}><span>Plan past my progress</span></label>
-<span class="ptnow">${PT.opts.ignore?"Planning past your progress: every Persona and level counts, except DLC you don't own.":`At ${PT.dateK?`${Math.floor(PT.dateK/100)%100}/${PT.dateK%100} (set)`:from<99999999?`${Math.floor(from/100)%100}/${from%100} (from what you've checked off)`:"the end"}, Lv ${curLvl()}`}</span></div>`}
-function setupHtml(){const dk=PT.dateK;const iso=k=>k?`${Math.floor(k/10000)}-${String(Math.floor(k/100)%100).padStart(2,"0")}-${String(k%100).padStart(2,"0")}`:"";
-  return `<details class="ptset"${setupOpen?" open":""}><summary>Playthrough setup</summary><div class="ptgrid">
-<div><h3>Game date</h3><p class="lead">Starts from what you've checked off. Set it to plan as if you were on another day.</p>
-<label class="fld"><span>Date</span><input type="date" data-pt="date" min="2009-04-07" max="2010-03-05" value="${iso(dk)}"></label>${dk?` <button type="button" data-pt="dateclear">Use what I've checked off</button>`:""}</div>
-<div><h3>DLC owned</h3><p class="lead">Owned packs add their Personas to the compendium. <span class="unsure">Going by the fan data, they also become normal fusion results; no guide confirms it.</span></p>${COMP.packs.map(k=>`<label class="ck"><input type="checkbox" data-pack="${k.id}" ${PT.dlc[k.id]?"checked":""}><span>${esc(k.name)} <small>${k.personas.length} Personas</small></span></label>`).join("")}</div>
-<div><h3>Elizabeth's requests done</h3><p class="lead">Only the ones whose reward unlocks a Persona.</p>${REQ_UNLOCKS.map(p=>`<label class="ck"><input type="checkbox" data-req="${p.u.n}" ${PT.req.includes(p.u.n)?"checked":""}><span>#${p.u.n} ${esc(p.u.item)} <small>unlocks ${esc(p.n)}</small></span></label>`).join("")}</div>
-</div></details>`}
+/* where the Persona views think he is, and any option that changes what they show */
+function ptNowText(){const from=atK();return PT.opts.ignore?"Planning past your progress: every Persona and level counts, except DLC you don't own":`At ${PT.dateK?`${Math.floor(PT.dateK/100)%100}/${PT.dateK%100} (date you set)`:from<99999999?`${Math.floor(from/100)%100}/${from%100}`:"the end"}, Lv ${curLvl()}`}
+function settingsHtml(){const on=[PT.opts.locked&&"showing what you can't get yet"].filter(Boolean);
+  return `<p class="ptline"><span>${esc(ptNowText())}${on.length?` · <span class="on">${on.join(", ")}</span>`:""}</span><button type="button" class="sm" data-openset>Change date</button></p>`}
+function panelCompHtml(){return `<h3 class="lab">Progress</h3><label class="ck"><input type="checkbox" data-opt="locked" ${PT.opts.locked?"checked":""}><span>Show what I can't get yet</span></label>
+<label class="ck"><input type="checkbox" data-opt="ignore" ${PT.opts.ignore?"checked":""}><span>Plan past my progress</span></label>
+${setupHtml()}`}
+/* the game's year runs April 2009 to March 2010, so a month and a day name one date */
+const MON=["","January","February","March","April","May","June","July","August","September","October","November","December"];
+const yrOf=m=>m>=4?2009:2010,dimOf=m=>new Date(yrOf(m),m,0).getDate();
+function dateFrom(m,d){if(!m)return null;const k=yrOf(m)*1e4+m*100+Math.min(Math.max(1,d||1),dimOf(m));return Math.max(20090407,Math.min(20100305,k))}
+function setupHtml(){const dk=PT.dateK,m=dk?Math.floor(dk/100)%100:0,d=dk?dk%100:0;
+  return `<div>
+<div><h3 class="lab">Game date</h3><p class="lead">Starts from what you've checked off. Pick a month to plan as if you were on another day. Your level is the Lv box at the top.</p>
+<div class="dsel"><label class="fld"><span>Month</span><select data-pt="month"><option value="">From what I've checked off</option>${[4,5,6,7,8,9,10,11,12,1,2,3].map(x=>`<option value="${x}"${x===m?" selected":""}>${MON[x]} ${yrOf(x)}</option>`).join("")}</select></label>
+<label class="fld"><span>Day</span><select data-pt="day"${m?"":" disabled"}>${Array.from({length:m?dimOf(m):31},(_,i)=>`<option value="${i+1}"${i+1===d?" selected":""}>${i+1}</option>`).join("")}</select></label></div></div>
+<div><h3 class="lab">DLC owned</h3><p class="lead">Owned packs add their Personas to the compendium. <span class="unsure">Going by the fan data, they also become normal fusion results; no guide confirms it.</span></p>${COMP.packs.map(k=>`<label class="ck"><input type="checkbox" data-pack="${k.id}" ${PT.dlc[k.id]?"checked":""}><span>${esc(k.name)} <small>${k.personas.length} Personas</small></span></label>`).join("")}</div>
+<div><h3 class="lab">Elizabeth's requests done</h3><p class="lead">Only the ones whose reward unlocks a Persona.</p>${REQ_UNLOCKS.map(p=>`<label class="ck"><input type="checkbox" data-req="${p.u.n}" ${PT.req.includes(p.u.n)?"checked":""}><span>#${p.u.n} ${esc(p.u.item)} <small>unlocks ${esc(p.n)}</small></span></label>`).join("")}</div>
+</div>`}
 
 function renderPersonas(){const el=document.getElementById("personas");
   if(!el.dataset.built){el.dataset.built=1;
-    el.innerHTML=`<h2>Personas</h2><div id="pset"></div><div id="psetup"></div>
-<div class="filt"><input type="search" id="pq" placeholder="Search Persona or skill" aria-label="Search Personas or skills"><select id="pa" aria-label="Arcana"><option value="">All Arcana</option>${ARC_ORDER.map(a=>`<option>${a}</option>`).join("")}</select>
+    el.innerHTML=`<h2>Personas</h2><div id="pset"></div>
+<div class="filt"><input type="search" id="pq" placeholder="Search Personas or skills" aria-label="Search Personas or skills"><select id="pa" aria-label="Arcana"><option value="">All Arcana</option>${ARC_ORDER.map(a=>`<option>${a}</option>`).join("")}</select>
 <label class="sw"><input type="checkbox" id="pm"><span>Mine only</span></label></div>
-<div class="tw"><table class="plist"><thead><tr><th>Persona</th><th class="n">Lv</th><th class="afh">Affinities</th><th>Status</th></tr></thead><tbody id="prows"></tbody></table></div><p class="lead" id="phid"></p>`;
+<div class="tw"><table class="plist"><thead><tr><th>Persona</th><th class="n">Lv</th><th class="afh">Affinities</th><th>Status</th><th class="rgh">Registered</th></tr></thead><tbody id="prows"></tbody></table></div><p class="lead" id="phid"></p>`;
     el.querySelector("#pq").addEventListener("input",e=>{listQ=e.target.value.trim().toLowerCase();renderRows()});
     el.querySelector("#pa").addEventListener("change",e=>{listA=e.target.value;renderRows()});
     el.querySelector("#pm").addEventListener("change",e=>{listMine=e.target.checked;renderRows()})}
-  document.getElementById("pset").innerHTML=settingsHtml();document.getElementById("psetup").innerHTML=setupHtml();renderRows()}
+  document.getElementById("pset").innerHTML=settingsHtml();renderRows()}
 function renderRows(){let hid=0;
   const rows=COMP.personas.filter(p=>{if(listA&&p.a!==listA)return false;if(listMine&&!mine(p))return false;
     if(listQ&&!p.n.toLowerCase().includes(listQ)&&!p.sk.some(([s])=>s.toLowerCase().includes(listQ)))return false;
     if(!shown(p)){hid++;return false}return true});
   document.getElementById("prows").innerHTML=rows.map(p=>{const dim=!usable(p);
-    return`<tr class="${dim?"dim":""}" style="--c:${ARC[p.a].c}"><td><span class="pill">${p.a}</span>${pn(p)}${kindTag(p)}</td><td class="n">${p.l}</td><td class="afc"><span class="afs">${affCells(p.r)}</span></td><td>${statusChip(p)}</td></tr>`}).join("")||`<tr><td colspan="4">Nothing matches.</td></tr>`;
-  document.getElementById("phid").textContent=hid?`${more(hid,"Persona","Personas")} you can't get yet ${hid===1?"is":"are"} hidden. Turn on "Show what I can't get yet" to see ${hid===1?"it":"them"}.`:""}
+    return`<tr class="${dim?"dim":""}" style="--c:${ARC[p.a].c}"><td><span class="pill">${p.a}</span>${pn(p)}${kindTag(p)}${listQ&&!p.n.toLowerCase().includes(listQ)?`<small class="skm">${p.sk.filter(([s])=>s.toLowerCase().includes(listQ)).slice(0,2).map(([s,l])=>`${esc(s)} ${l?`at Lv ${l}`:"from the start"}`).join(", ")}</small>`:""}</td><td class="n">${p.l}</td><td class="afc"><span class="afs">${affCells(p.r)}</span></td><td>${statusChip(p)}</td><td class="rgc">${statusOf(p).s==="lock"||dlcOff(p)?"":`<label class="lreg"><input type="checkbox" data-lreg="${esc(p.n)}" ${(mine(p)||{}).reg?"checked":""} aria-label="${esc(p.n)} registered"></label>`}</td></tr>`}).join("")||`<tr><td colspan="5">Nothing matches.</td></tr>`;
+  document.getElementById("phid").textContent=hid?`${more(hid,"Persona","Personas")} you can't get yet ${hid===1?"is":"are"} hidden. Turn on "Show what I can't get yet" in Settings to see ${hid===1?"it":"them"}.`:""}
 
 function recipeRows(T,rs,limit,lockedT,mark){const out=[];let hidden=0;
   for(const rc of rs){const ok=!lockedT&&rc.ings.every(usable);if(!ok&&!PT.opts.locked&&!rc.special){hidden++;continue}out.push({rc,ok})}
@@ -260,6 +298,8 @@ function recipeRows(T,rs,limit,lockedT,mark){const out=[];let hidden=0;
   return{html:cut.map(({rc,ok})=>{const w=whyFor(rc.ings);return`<li class="${ok?"":"dim"}">${rc.ings.map(p=>pn(p,ownCls(p))).join(" + ")}${mark?mark(rc):""}${flags(rc)}${w?` <small>${esc(w)}</small>`:""}</li>`}).join(""),n,hidden,more:n-cut.length}}
 const needLine=(n,listed)=>n?`<p class="lead">${listed?more(n,"more recipe needs","more recipes need"):more(n,"recipe needs","recipes need")} Personas you can't get yet.</p>`:"";
 
+/* the header button: what he has of it, or a way to add it */
+function mineBtn(p){const o=mine(p)||{};return o.reg||o.held?`<button type="button" class="mine-b" data-gomy>${o.held?"Carrying":"Registered"}${o.lvl?` · Lv ${o.lvl}`:""}</button>`:statusOf(p).s==="lock"||dlcOff(p)?"":`<button type="button" class="main" data-addreg="${esc(p.n)}">I have this Persona</button>`}
 function renderPersona(slug){const el=document.getElementById("persona");const p=BYSLUG[slug];
   if(!p){el.innerHTML=`<p class="lead">No Persona by that name. <a href="#personas">All Personas</a></p>`;return}
   const A=ARC[p.a],st=statusOf(p),o=mine(p)||{};
@@ -279,31 +319,31 @@ function renderPersona(slug){const el=document.getElementById("persona");const p
   const partOf=(PART_OF.get(p.n)||[]).filter(r=>r.rec.length>2).map(r=>`<li class="${usable(r)?"":"dim"}"><span class="res">${pn(r)} <small>${r.a} · Lv ${r.l} · special</small></span><span class="with">with ${r.rec.filter(x=>x!==p.n).map(x=>pn(x,ownCls(CP[x]))).join(" + ")}</span></li>`).join("");
   const skOpts=(o.sk&&o.sk.some(Boolean)?o.sk:p.sk.filter(([s,l])=>!l).map(([s])=>s));
   const nerd=p.n==="Arsene";
-  const dlc=p.u&&p.u.t==="dlc"?`<p class="lead">From the ${esc(PACK[p.u.pack].name)}. Summon it from the compendium once the pack is installed, for about ${yen(estCost(p))} est. <span class="unsure">One guide (Siliconera) says the first summon is free.</span>${p.rec?(nerd?" The fan data (aqiu384) also lists a special recipe for it, and The Nerd Stash confirms it.":` <span class="unsure">The fan data (aqiu384) also lists a special recipe for it; no guide confirms one.</span>`):` <span class="unsure">The fan data (aqiu384) also lets it come out of normal fusions once installed; no guide confirms it.</span>`}</p>`:"";
+  const dlc=p.u&&p.u.t==="dlc"?`<p class="lead">From the ${esc(PACK[p.u.pack].name)}. Summon it from the compendium once the pack is installed, for ${yen(estCost(p))} est. <span class="unsure">One guide (Siliconera) says the first summon is free.</span>${p.rec?(nerd?" The fan data (aqiu384) also lists a special recipe for it, and The Nerd Stash confirms it.":` <span class="unsure">The fan data (aqiu384) also lists a special recipe for it; no guide confirms one.</span>`):` <span class="unsure">The fan data (aqiu384) also lets it come out of normal fusions once installed; no guide confirms it.</span>`}</p>`:"";
   const lockedN=lockedT&&!PT.opts.locked?recipesOf(p,true).length:0;
-  const makeHead=p.rec?(p.k==="d"?`<p class="lead">${nerd?"Special recipe from the fan data and The Nerd Stash.":"Special recipe from the fan data only."}</p>`:`<p class="lead">Special fusion only.</p>`):lockedT&&PT.opts.locked?`<p class="lead">These open once ${esc(p.n)} is unlocked.</p>`:lockedN?`<p class="lead">${more(lockedN,"recipe opens","recipes open")} once ${esc(p.n)} is unlocked. Turn on "Show what I can't get yet" to see ${lockedN===1?"it":"them"}.</p>`:"";
+  const makeHead=p.rec?(p.k==="d"?`<p class="lead">${nerd?"Special recipe from the fan data and The Nerd Stash.":"Special recipe from the fan data only."}</p>`:`<p class="lead">Special fusion only.</p>`):lockedT&&PT.opts.locked?`<p class="lead">These open once ${esc(p.n)} is unlocked.</p>`:lockedN?`<p class="lead">${more(lockedN,"recipe opens","recipes open")} once ${esc(p.n)} is unlocked. Turn on "Show what I can't get yet" in Settings to see ${lockedN===1?"it":"them"}.</p>`:"";
   el.innerHTML=`<div class="ph" style="--c:${A.c}"><a href="#personas" class="back">All Personas</a>
-<div class="phh"><a class="pill" href="#arc-${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span class="lvb">Lv ${p.l}</span>${kindTag(p)}${st.s==="ok"?statusChip(p):statusChip(p).replace(/<span class="st (lvl|lock)">.*?<\/span>/,"")}</div>
-${st.s!=="ok"?`<p class="why">${esc(whyText(p))}${st.s==="lock"&&st.lk.day?` · <a href="#day-${st.lk.day}">see the day</a>`:""}</p>`:""}
+<div class="phh"><a class="pill" href="#arc-${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span class="lvb">Lv ${p.l}</span>${kindTag(p)}${st.s==="ok"?statusChip(p).replace(/<span class="st mine">.*?<\/span>/,""):statusChip(p).replace(/<span class="st (lvl|lock|mine)">.*?<\/span>/g,"")}${mineBtn(p)}</div>
+${st.s!=="ok"?`<p class="lockwhy">${esc(whyText(p))}${st.s==="lock"&&st.lk.day?` · <a href="#day-${st.lk.day}">see the day</a>`:""}${st.s==="lock"&&st.lk.req?` <button type="button" class="sm" data-reqdone="${st.lk.req}">I've done this request</button>`:""}</p>`:""}
 ${dlc}${(p.x||[]).map(x=>`<p class="unsure">${esc(x)}</p>`).join("")}${settingsHtml()}</div>
 <div class="pgrid" style="--c:${A.c}">
 <section class="card"><h3>Stats</h3><div class="stats">${p.st.map((v,i)=>`<span class="sn">${STATS[i]}</span><span class="sb"><i style="width:${Math.round(v/Math.max(...p.st)*100)}%"></i></span><span class="sv">${v}</span>`).join("")}</div>
-<h3>Affinities</h3><div class="afs big">${affCells(p.r)}</div></section>
-<section class="card wide"><h3>Skills</h3><div class="tw"><table class="sk"><thead><tr><th class="n">Lv</th><th>Skill</th><th>Type</th><th class="n">Cost</th><th>Effect</th></tr></thead><tbody>${skillRows}</tbody></table></div>
-<p class="lead">Inherits: ${no.length?`can't take ${no.join(", ")} skills.`:"any element."}${p.h?` Heart item: ${esc(p.h[0])}${p.h[1]?`, at Lv ${p.h[1]} <span class="unsure">(level from one data set)</span>`:""}.`:" No heart item."}</p></section>
-<section class="card"><h3>How to make it</h3>${makeHead}${R.html||!lockedN?`<ul class="rl">${R.html||`<li>${p.k==="d"&&!p.rec&&dlcOff(p)?"Mark its pack as owned to see recipes.":"No recipe you can use yet."}</li>`}</ul>`:""}
-${R.more?`<p class="lead">${R.more} more. <a href="#fuse" data-make="${esc(p.n)}">See them all</a></p>`:""}${needLine(R.hidden,!!R.html)}</section>
-<section class="card"><h3>In my playthrough</h3>
+<h4>Affinities</h4><div class="afs big">${affCells(p.r)}</div><p class="lead">Wk weak, Rs resists, Nu nulls, Rp repels, Dr drains. Sl Slash, Stk Strike, Pi Pierce, then Fire, Ice, Elec, Wind, Light, Dark, Almighty.</p></section>
+<section class="card mycopy" id="mycopy" tabindex="-1"><h3>My copy</h3>
 <div class="own" data-n="${esc(p.n)}"><label class="ck"><input type="checkbox" data-own="reg" ${o.reg?"checked":""}><span>Registered in my compendium</span></label>
 <label class="ck"><input type="checkbox" data-own="held" ${o.held?"checked":""}><span>Carrying it now</span></label>
-${o.def?`<p class="lead">Your first Persona, so it counts as carried. Uncheck it if you've fused it away.</p>`:""}
+${o.def?`<p class="lead">Your first Persona, so it counts as carried. Uncheck it if you've fused it away.</p>`:o.route?`<p class="lead">Set from the schedule: you checked off the line that ${o.held?"gets it":"uses it"} (${md(o.day)}). Change either box if your game differs.</p>`:""}
 ${o.reg||o.held?`<div class="ofl"><label class="fld"><span>Level</span><input type="number" inputmode="numeric" min="1" max="99" data-own="lvl" value="${o.lvl||""}" placeholder="${p.l}"></label>
 <label class="fld"><span>Summon cost</span><input type="number" inputmode="numeric" min="0" data-own="cost" value="${o.cost!=null?o.cost:""}" placeholder="${estCost(p)}"></label></div>
-<p class="why" data-ownmsg hidden></p><p class="lead">Leave cost empty to use the estimate, ${yen(estCost(p))} at base stats. <span class="unsure">Estimate from the fan data's formula; it matches the prices Samurai Gamers lists, such as Pixie ¥2,169 and Thor ¥46,521.</span></p>
-<h4>${esc(p.n)}'s skills now</h4><div class="osk">${Array.from({length:8},(_,i)=>`<input list="sknames" data-sk="${i}" value="${esc((o.sk||[])[i]||"")}" placeholder="${esc(i<skOpts.length?skOpts[i]:"empty")}" aria-label="Skill ${i+1}">`).join("")}</div>
-<p class="lead">Leave every slot empty to use its base skills, plus what it learns by the level above. Fill any slot and only the filled skills count. The builder plans from these.</p>`:`<p class="lead">Check one of these to enter its level, summon cost and skills.</p>`}</div>
-<p><a class="btn" href="#fuse" data-plan="${esc(p.n)}">Plan a build to ${esc(p.n)}</a></p></section>
-<section class="card"><h3>What it can become</h3><ul class="bl">${becomes||"<li>Nothing you can make yet.</li>"}${partOf}</ul>${/class="flag"/.test(becomes)?`<p class="lead"><sup class="flag">?</sup> marks a result the guides disagree on or don't confirm. Check it in game.</p>`:""}${fwHidden?`<p class="lead">${more(fwHidden,"more needs","more need")} a partner or result you can't get yet.</p>`:""}</section>
+<p class="why" data-ownmsg role="status" hidden></p><p class="lead">Leave cost empty to use the estimate, ${yen(estCost(p))} at base stats. <span class="unsure">Estimate from the fan data's formula; it matches the prices Samurai Gamers lists, such as Pixie ¥2,169 and Thor ¥46,521.</span></p>
+<h4>${esc(p.n)}'s skills now</h4><div class="osk">${Array.from({length:8},(_,i)=>`<input data-ac="s" autocomplete="off" autocapitalize="off" spellcheck="false" data-sk="${i}" value="${esc((o.sk||[])[i]||"")}" placeholder="${esc(i<skOpts.length?skOpts[i]:"empty")}" aria-label="Skill ${i+1}">`).join("")}</div>
+<p class="lead">Leave every slot empty to use its base skills, plus what it learns by the level above. Fill any slot and only the filled skills count. The Builder plans from these.</p>`:`<p class="lead">Not in your compendium yet. Check a box above once you have it, then enter its level, summon cost and skills.</p>`}</div>
+<p><a class="btn" href="#fuse" data-plan="${esc(p.n)}">Plan a build for ${esc(p.n)}</a></p></section>
+<section class="card"><h3>How to make it</h3>${makeHead}${R.html||!lockedN?`<ul class="rl">${R.html||`<li>${p.k==="d"&&!p.rec&&dlcOff(p)?"Mark its pack as owned in Settings to see recipes.":"No recipe you can use yet."+(p.k!=="d"&&!p.rec&&!p.u&&p.n!==START&&!(typeof GATES!=="undefined"&&GATES[p.n])?" Shuffle Time can also hand out Persona cards, depending on the floor.":"")}</li>`}</ul>`:""}
+${flagNote(R.html)}${R.more?`<p class="lead">${R.more} more. <a href="#fuse" data-make="${esc(p.n)}">See them all</a></p>`:""}${needLine(R.hidden,!!R.html)}</section>
+<section class="card wide"><h3>Skills</h3><div class="tw"><table class="sk"><thead><tr><th class="n">Lv</th><th>Skill</th><th>Type</th><th class="n">Cost</th><th>Effect</th></tr></thead><tbody>${skillRows}</tbody></table></div>
+<p class="lead">Inherits: ${no.length?`can't take ${no.join(", ")} skills.`:"any element."}${p.h?` Heart item: ${esc(p.h[0])}${p.h[1]?`, at Lv ${p.h[1]} <span class="unsure">(level from one data set)</span>`:""}.`:" No heart item."}</p></section>
+<section class="card"><h3>What it can become</h3><ul class="bl">${becomes||(partOf?"":"<li>Nothing you can make yet.</li>")}${partOf}</ul>${/class="flag"/.test(becomes)?`<p class="lead"><sup class="flag">?</sup> marks a result the guides disagree on or don't confirm. Check it in game.</p>`:""}${fwHidden?`<p class="lead">${more(fwHidden,"more needs","more need")} a partner or result you can't get yet.</p>`:""}</section>
 </div>`}
 
 /* one plan as steps in play order: summon, level the parents, fuse the parts, level, then the final fusion */
@@ -315,15 +355,22 @@ function planHtml(T,pl,i,S){const rc=pl.rc,steps=[],shop=[],missing=[],used=new 
     const r=sortRecipes(recipesOf(p).filter(x=>x.ings.every(y=>usable(y)&&!inPlan.has(y))))[0];
     if(r)return`fuse ${r.ings.map(x=>esc(x.n)).join(" + ")}`;
     return recipesOf(p).some(x=>x.ings.every(usable))?"its recipes use Personas this plan already uses":"no fusion makes it from what you can get now"};
-  const getFirst=ps=>{for(const Y of ps)if(!used.has(Y)){used.set(Y,0);steps.push(`Get ${pn(Y)} first: ${missHow(Y)}.`)}};
-  const MULTI=` <span class="unsure">Passing on more than one skill at once isn't confirmed for every level; check in game.</span>`;
+  const getFirst=ps=>{for(const Y of ps)if(!used.has(Y)){used.set(Y,0);{const h=missHow(Y);steps.push(/^(fuse|special fusion)/.test(h)?`Get ${pn(Y)} first: ${h}.`:`You need ${pn(Y)}. ${h.charAt(0).toUpperCase()+h.slice(1)}.`)}}};
+  const MULTI=` <sup class="flag">?</sup>`;
   /* the first use of a copy he carries is free; a registered one is summoned for each use; a second use of one he only carries clashes */
   const use=(p,g)=>{const n=used.get(p)||0;used.set(p,n+1);
-    if(n===0&&g.k==="held"){steps.push(g.start?`Start from ${pn(p)}.`:`Use the ${pn(p)} you're carrying.`);return}
-    if(g.k==="reg"||g.reg){const y=g.k==="reg"?g.y:(PT.own[p.n].cost||estCost(p)),est=g.k==="reg"?g.est:!PT.own[p.n].cost;
+    if(n===0&&g.k==="held"){steps.push(g.start?`Start from ${pn(p)}.`:`Use the ${pn(p)} you're carrying.`);
+      /* it may be what he brings to the next Social Link */
+      const sp=typeof soonPick==="function"?soonPick(p.n):null,o=mine(p)||{};
+      if(sp){if(o.reg){const c=o.cost!=null?o.cost:estCost(p);steps.push(`${pn(p)} is your ${esc(sp.a)} pick for ${md(sp.it.day)}: summon it again after.`);shop.push([p,{y:c,est:o.cost==null}])}
+        else steps.push(`<span class="lockwhy">${pn(p)} is your ${esc(sp.a)} pick for ${md(sp.it.day)}, and it isn't registered: fusing it leaves nothing to bring.</span>`)}
+      return}
+    if(g.k==="reg"||g.reg){const c=mine(p).cost,y=g.k==="reg"?g.y:(c!=null?c:estCost(p)),est=g.k==="reg"?g.est:c==null;
       steps.push(`Summon ${pn(p)}${n?" again":""} from the compendium.`);shop.push([p,{y,est,dlc:g.dlc,hi:g.hi}]);return}
     steps.push(`<span class="why">This plan needs a second ${pn(p)}, and you only carry one. Register it first, or pick another plan.</span>`)};
-  const lvLine=(X,n,ss)=>{const o=mine(X);return o&&!o.def&&!o.lvl?`Make sure ${pn(X)} is at least Lv ${n}, so it knows ${ss.map(esc).join(" and ")}.`:`Level ${pn(X)} to ${n} so it learns ${ss.map(esc).join(" and ")}.`};
+  let lvNeed=false;
+  const lvLine=(X,n,ss)=>{const o=mine(X),at=o&&o.lvl||X.l,k=ss.map(esc).join(" and ");if(at<n)lvNeed=true;
+    return o&&!o.def?(at>=n?`${pn(X)} is Lv ${at}, so it knows ${k}.`:`${pn(X)} is Lv ${at}${o.lvl?"":" unless you registered it higher"}: level it to ${n} so it learns ${k}.`):`Level ${pn(X)} to ${n} so it learns ${k}.`};
   const lvSteps=list=>{const m=new Map();for(const [X,n,s] of list){if(!m.has(X))m.set(X,{n:0,s:[]});const e=m.get(X);e.n=Math.max(e.n,n);e.s.push(s)}
     for(const [X,e] of m)steps.push(lvLine(X,e.n,e.s))};
   /* each part fused first, in order: its ingredients, their levels, the fusion */
@@ -339,24 +386,24 @@ function planHtml(T,pl,i,S){const rc=pl.rc,steps=[],shop=[],missing=[],used=new 
   const learners=s=>COMP.personas.filter(p=>learnLv(p,s)!=null&&usable(p)).sort((a,b)=>lvOk(learnLv(b,s))-lvOk(learnLv(a,s))||learnLv(a,s)-learnLv(b,s)).slice(0,3).map(p=>{const l=learnLv(p,s);return`${esc(p.n)} at ${l===p.l?"base":"Lv "+l}${lvOk(l)?"":", above yours"}`});
   const lost=(pl.lost||[]).map(s=>{const l=learners(s);return`${esc(s)}${l.length?` (learned by ${l.join(", ")})`:""}`});
   return`<li class="plan${pl.ok?"":" dim"}"><div class="plh"><b>${i+1}</b>${rc.ings.map(p=>pn(p,ownCls(p))).join(" + ")}${rc.special?` <span class="kt">Special</span>`:""}${flags(rc)}
-<span class="cov">${[pl.want?`${pl.got}/${pl.want} skills`:"",pl.complete?"ready":""].filter(Boolean).join(" · ")}</span></div>
-${pl.ok?"":`<p class="why">${esc(whyFor(rc.ings)||(pl.lockedT?whySentence(T):""))}</p>`}
+<span class="cov">${[pl.want?`${pl.got}/${pl.want} skills`:"",pl.complete?(lvNeed?"ready after levelling":"ready"):""].filter(Boolean).join(" · ")}</span></div>
+${pl.ok?"":`<p class="lockwhy">${esc(whyFor(rc.ings)||(pl.lockedT?whySentence(T):""))}</p>`}
 <ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>
 ${lost.length?`<p class="unsure">Nothing in this plan passes on ${lost.join("; ")}.</p>`:""}
 ${shop.length||uniq.length?`<table class="shop"><tbody>${shop.map(([p,g])=>`<tr><td>Summon ${esc(p.n)}${g.dlc?` <small>DLC, may be free the first time (one guide)</small>`:g.hi?` <small>costs more at its registered level</small>`:""}</td><td class="n">${g.hi?"from ":""}${yen(g.y)}${g.est?" est.":""}</td></tr>`).join("")}
-${uniq.map(p=>`<tr class="miss"><td>Not registered: ${pn(p)} <small>${missHow(p)}. Have one already? Mark it registered on its page.</small></td><td class="n">?</td></tr>`).join("")}
+${uniq.map(p=>`<tr class="miss"><td>Not registered: ${pn(p)} <small>${missHow(p)}</small></td><td class="n">?</td></tr>`).join("")}
 ${total?`<tr class="tot"><td>Total yen${uniq.length?" (plus what's missing)":""}</td><td class="n">${total&&shop.some(([,g])=>g.hi)?"from ":""}${yen(total)}</td></tr>`:""}</tbody></table>`:""}</li>`}
 
 function renderFuse(){const el=document.getElementById("fuse");
   if(!el.dataset.built){el.dataset.built=1;
     el.innerHTML=`<h2>Fuse</h2><div id="fset"></div>
 <section class="card"><h3>Builder</h3><p class="lead">Pick a target, the skills you want on it, and a Persona to start from if you have one. Plans prefer what you carry and have registered, and can fuse an ingredient first to pass a skill on.</p>
-<div class="bform"><label class="fld"><span>Target</span><input list="pnames" id="bt" placeholder="Any Persona" autocomplete="off"></label>
-<label class="fld"><span>Start from</span><input list="pnames" id="bs" placeholder="Optional" autocomplete="off"></label>
-<label class="fld"><span>Add a skill</span><input list="sknames" id="bk" placeholder="Skill name" autocomplete="off"></label></div>
-<p class="why" id="bmsg" hidden></p><div class="bsk" id="bsk"></div><div id="bout"></div></section>
-<section class="card"><h3>Calculator</h3><div class="bform"><label class="fld"><span>Persona A</span><input list="pnames" id="ca" autocomplete="off"></label><label class="fld"><span>Persona B</span><input list="pnames" id="cb" autocomplete="off"></label></div><p class="why" id="abmsg" hidden></p><div id="cout"></div>
-<div class="bform"><label class="fld"><span>Recipes for</span><input list="pnames" id="cm" placeholder="Persona name" autocomplete="off"></label></div><p class="why" id="cmsg" hidden></p><div id="mout"></div></section>`;
+<div class="bform"><label class="fld"><span>Target</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="bt" placeholder="Persona name" autocomplete="off"></label>
+<label class="fld"><span>Start from</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="bs" placeholder="Optional" autocomplete="off"></label>
+<label class="fld"><span>Add a skill</span><input data-ac="s" autocapitalize="off" spellcheck="false" id="bk" placeholder="Skill name" autocomplete="off"></label></div>
+<p class="why" id="bmsg" role="status" hidden></p><div class="bsk" id="bsk"></div><div id="bout" aria-live="polite"></div></section>
+<section class="card"><h3>Calculator</h3><div class="bform"><label class="fld"><span>Persona A</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="ca" placeholder="Persona name" autocomplete="off"></label><label class="fld"><span>Persona B</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="cb" placeholder="Persona name" autocomplete="off"></label></div><p class="why" id="abmsg" role="status" hidden></p><div id="cout" aria-live="polite"></div>
+<div class="bform"><label class="fld"><span>Recipes for</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="cm" placeholder="Persona name" autocomplete="off"></label></div><p class="why" id="cmsg" role="status" hidden></p><div id="mout" aria-live="polite"></div></section>`;
     const say=(id,t)=>{const m=el.querySelector(id);m.textContent=t;m.hidden=!t};
     /* names match without caring about case; an unknown name says so instead of vanishing */
     const look=id=>{const inp=el.querySelector(id),v=inp.value.trim(),p=v?findP(v):null;if(p)inp.value=p.n;return{n:p?p.n:"",m:v&&!p?`No Persona named "${v}".`:""}};
@@ -365,7 +412,7 @@ function renderFuse(){const el=document.getElementById("fuse");
     el.querySelector("#bs").addEventListener("change",()=>{PT.plan.s=pick("#bs","#bmsg");ptSave();renderBuild()});
     el.querySelector("#bk").addEventListener("change",e=>{const v=e.target.value.trim(),s=findS(v);
       if(s&&!PT.plan.sk.includes(s)&&PT.plan.sk.length<8){PT.plan.sk.push(s);ptSave()}
-      say("#bmsg",v&&!s?`No skill named "${v}".`:s&&PT.plan.sk.length>=8&&!PT.plan.sk.includes(s)?"One source says 8 skills is the most a Persona holds.":"");e.target.value="";renderBuild()});
+      say("#bmsg",v&&!s?`No skill named "${v}".`:s&&PT.plan.sk.length>=8&&!PT.plan.sk.includes(s)?"Not added: 8 skills is the most a Persona holds (one source). Remove one first.":"");e.target.value="";renderBuild()});
     el.querySelector("#bsk").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;PT.plan.sk=PT.plan.sk.filter(s=>s!==b.dataset.rm);ptSave();renderBuild()});
     for(const id of ["#ca","#cb"])el.querySelector(id).addEventListener("change",()=>{const a=look("#ca"),b=look("#cb");PT.calc.a=a.n;PT.calc.b=b.n;say("#abmsg",[a.m,b.m].filter(Boolean).join(" "));ptSave();renderCalc()});
     el.querySelector("#cm").addEventListener("change",()=>{PT.calc.m=pick("#cm","#cmsg");ptSave();renderCalc()});
@@ -377,15 +424,15 @@ function renderFuse(){const el=document.getElementById("fuse");
 
 function renderCalc(){const el=document.getElementById("fuse");const A=CP[PT.calc.a],B=CP[PT.calc.b];let h="";
   if(A&&B){const r=fuse(A,B,!!PT.opts.ignore);
-    h=r?`<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.p)} <small>${r.p.a} · Lv ${r.p.l}${r.special?" · special":""}</small>${flags(r)}</p>${[r.p,A,B].filter(p=>!usable(p)&&!dlcOff(p)||dlcOff(p)).map(p=>`<p class="why">${esc(whySentence(p))}.</p>`).join("")}`
-      :`<p class="lead">These two don't fuse into anything${PT.opts.ignore?"":" you can get yet"}.</p>`;
+    h=r?`<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.p)} <small>${r.p.a} · Lv ${r.p.l}${r.special?" · special":""}</small>${flags(r)}</p>${[r.p,A,B].filter(p=>!usable(p)&&!dlcOff(p)||dlcOff(p)).map(p=>`<p class="lockwhy">${esc(whySentence(p))}.</p>`).join("")}`
+      :A===B?`<p class="lead">Pick two different Personas.</p>`:`<p class="lead">These two don't fuse into anything${PT.opts.ignore?"":" you can get yet"}.</p>`;
     if(r&&r.differ)h+=`<p class="unsure">Same-Arcana fusion: guides give different rules, so check this one in game.</p>`;
     if(r&&r.cap)h+=`<p class="unsure">These two add up past the highest ${esc(r.p.a)} Persona. The fan data gives the highest one; no guide confirms it, so check in game.</p>`}
   el.querySelector("#cout").innerHTML=h;
   const M=CP[PT.calc.m];
   if(M){const {rs,lockedT}=recipesFor(M);const R=recipeRows(M,rs,0,lockedT);const n=lockedT&&!PT.opts.locked?recipesOf(M,true).length:0;
-    const why=!usable(M)?`<p class="why">${esc(whySentence(M))}.${n?` ${more(n,"recipe opens","recipes open")} once it's unlocked. Turn on "Show what I can't get yet" to see ${n===1?"it":"them"}.`:""}</p>`:"";
-    el.querySelector("#mout").innerHTML=`${why}${R.html||!n?`<ul class="rl">${R.html||"<li>No recipe you can use yet.</li>"}</ul>`:""}${needLine(R.hidden,!!R.html)}`}
+    const why=!usable(M)?`<p class="lockwhy">${esc(whySentence(M))}.${n?` ${more(n,"recipe opens","recipes open")} once it's unlocked. Turn on "Show what I can't get yet" in Settings to see ${n===1?"it":"them"}.`:""}</p>`:"";
+    el.querySelector("#mout").innerHTML=`${why}${R.html||!n?`<ul class="rl">${R.html||"<li>No recipe you can use yet.</li>"}</ul>`:""}${flagNote(R.html)}${needLine(R.hidden,!!R.html)}`}
   else el.querySelector("#mout").innerHTML=""}
 
 function renderBuild(){const el=document.getElementById("fuse");const T=CP[PT.plan.t],S=CP[PT.plan.s],want=PT.plan.sk;
@@ -399,60 +446,109 @@ function renderBuild(){const el=document.getElementById("fuse");const T=CP[PT.pl
       .sort((a,b)=>usable(b.p)-usable(a.p)||b.n-a.n||b.p.l-a.p.l).slice(0,12);
     out.innerHTML=`<h4>Who learns them</h4><ul class="bl">${learners}</ul><h4>Targets that can hold all of them</h4><ul class="rl">${fits.map(({p,n})=>`<li class="${usable(p)?"":"dim"}">${pn(p)} <small>${p.a} · Lv ${p.l}${n?` · learns ${n} itself`:""}</small> <button type="button" class="sm" data-settarget="${esc(p.n)}" aria-label="Plan ${esc(p.n)}">Plan</button></li>`).join("")||"<li>None you can get yet.</li>"}</ul>`;return}
   const B=buildPlans(T,want,S);let h="";
-  if(B.tooHigh&&statusOf(T).s!=="lock")h+=`<p class="why">You need level ${T.l} to fuse ${esc(T.n)}. Turn on "Plan past my progress" to plan anyway.</p>`;
-  if(!usable(T)&&statusOf(T).s==="lock")h+=`<p class="why">${esc(whySentence(T))}.${dlcOff(T)?" Mark the pack as owned in Playthrough setup.":` Turn on "Plan past my progress" to plan anyway.`}</p>`;
-  if(T.k==="d")h+=`<p class="lead">${esc(T.n)} can also be summoned from the compendium, with no level needed${dlcOwned(T)&&!mine(T)?`, for about ${yen(estCost(T))} est. <span class="unsure">One guide (Siliconera) says the first summon is free.</span>`:"."}</p>`;
+  if(B.tooHigh&&statusOf(T).s!=="lock")h+=`<p class="lockwhy">You need to be Lv ${T.l} to fuse ${esc(T.n)}. Turn on "Plan past my progress" in Settings to plan anyway.</p>`;
+  if(!usable(T)&&statusOf(T).s==="lock")h+=`<p class="lockwhy">${esc(whySentence(T))}.${dlcOff(T)?" Mark the pack as owned in Settings.":` Turn on "Plan past my progress" in Settings to plan anyway.`}</p>`;
+  if(T.k==="d")h+=`<p class="lead">${esc(T.n)} can also be summoned from the compendium, with no level needed${dlcOwned(T)&&!mine(T)?`, for ${yen(estCost(T))} est. <span class="unsure">One guide (Siliconera) says the first summon is free.</span>`:"."}</p>`;
   {const base=B.nat.filter(([,l])=>l===T.l),lat=B.nat.filter(([,l])=>l!==T.l);
-    if(base.length)h+=`<p>${esc(T.n)} has ${base.map(([s])=>esc(s)).join(", ")} from the start.</p>`;
-    if(lat.length)h+=`<p>${esc(T.n)} learns ${lat.map(([s,l])=>`${esc(s)} at Lv ${l}`).join(", ")} itself.</p>`}
+    if(base.length)h+=`<p class="lead">${esc(T.n)} has ${base.map(([s])=>esc(s)).join(", ")} from the start.</p>`;
+    if(lat.length)h+=`<p class="lead">${esc(T.n)} learns ${lat.map(([s,l])=>`${esc(s)} at Lv ${l}`).join(", ")} itself.</p>`}
+  {const o=mine(T)||{};if(o.reg&&!o.held)h+=`<p class="lead">${esc(T.n)} is in your compendium: summon it for ${yen(o.cost!=null?o.cost:estCost(T))}${o.cost==null?" est.":"."} Fuse a new one only for other skills.</p>`}
   if((mine(T)||{}).held)h+=`<p class="unsure">You carry ${esc(T.n)} now. In the series you can't hold two of the same Persona, so you'd fuse it away first; no P3R guide here confirms it.</p>`;
   if(B.blocked.length)h+=`<p class="why">${B.blocked.map(([s,w])=>`${esc(s)}: ${esc(w)}`).join(". ")}.</p>`;
   const innate=T.sk.filter(([s,l])=>!l).length;
-  if(B.inh.length){h+=`<p class="lead">To pass on: ${B.inh.map(esc).join(", ")}. ${esc(T.n)} starts with ${more(innate,"skill","skills")}. <span class="unsure">One source says 8 is the most. How many skills a fusion passes on: Samurai Gamers says it starts at one and grows with the ingredients' levels. The Steam guide says a normal fusion passes on up to 4, a special fusion about 5 (Orpheus Telos 8). Not confirmed.</span></p>`}
+  if(B.inh.length){h+=`<p class="lead">To pass on: ${B.inh.map(esc).join(", ")}. ${esc(T.n)} starts with ${more(innate,"skill","skills")}. <span class="unsure">One source says 8 is the most. How many skills one fusion passes on isn't confirmed; see Where sources differ on the <a href="#diffs">Guide tab</a>.</span></p>`}
   if(S&&!B.plans.some(p=>p.start))h+=`<p class="lead">No recipe for ${esc(T.n)} uses ${esc(S.n)}, directly or one fusion back. <a href="#p/${S.slug}">${esc(S.n)}'s page</a> shows what it can become.</p>`;
   const top=B.plans.slice(0,6);
   for(const pl of top){pl.want=B.inh.length;pl.lockedT=B.lockedT;pl.lost=B.inh.filter(s=>!pl.cov.has(s))}
-  h+=top.length?`<ol class="plans">${top.map((pl,i)=>planHtml(T,pl,i,S)).join("")}</ol>`:`<p class="why">No recipe you can use yet${B.skipped?`: ${more(B.skipped,"recipe needs","recipes need")} Personas you can't get. Turn on "Show what I can't get yet" to see ${B.skipped===1?"it":"them"}`:""}.</p>`;
+  const ph=top.map((pl,i)=>planHtml(T,pl,i,S)).join("");
+  h+=top.length?`<ol class="plans">${ph}</ol>${/<sup class="flag">/.test(ph)?`<p class="lead"><sup class="flag">?</sup> Passing on more than one skill at once isn't confirmed for every level; check in game.</p>`:""}${/class="miss"/.test(ph)?`<p class="lead">Have one marked "Not registered" already? Mark it registered on its page.</p>`:""}`:`<p class="lead">No recipe you can use yet${B.skipped?`: ${more(B.skipped,"recipe needs","recipes need")} Personas you can't get yet. Turn on "Show what I can't get yet" in Settings to see ${B.skipped===1?"it":"them"}`:""}.</p>`;
   const rest=B.plans.length-top.length;
   if(rest>0)h+=`<p class="lead">${more(rest,"more recipe ranks","more recipes rank")} lower. Every recipe is on <a href="#p/${T.slug}">${esc(T.n)}'s page</a>.</p>`;
   out.innerHTML=h}
 
-/* the views repaint after ticks, level or playthrough changes; paint() refreshes locks first */
+/* the views repaint after checkoffs, level or playthrough changes; paint() refreshes locks first */
 function paintComp(){const h=decodeURIComponent(location.hash.slice(1));
   /* a repaint replaces the controls; put focus back on the one he was using */
   const a=document.activeElement;let sel=null;
-  if(a&&a!==document.body){if(a.id)sel="#"+CSS.escape(a.id);else for(const k of ["data-opt","data-own","data-sk","data-pack","data-req","data-pt"])if(a.hasAttribute(k)){sel=`[${k}="${CSS.escape(a.getAttribute(k))}"]`;break}}
+  if(a&&a!==document.body){if(a.id)sel="#"+CSS.escape(a.id);else for(const k of ["data-opt","data-own","data-sk","data-pack","data-req","data-pt","data-lreg"])if(a.hasAttribute(k)){sel=`[${k}="${CSS.escape(a.getAttribute(k))}"]`;break}}
   if(!document.getElementById("personas").hidden)renderPersonas();
   if(!document.getElementById("persona").hidden&&h.startsWith("p/"))renderPersona(h.slice(2));
   if(!document.getElementById("fuse").hidden)renderFuse();
-  if(sel&&!document.contains(a)){const v=document.querySelector(`main section:not([hidden]) ${sel}`);if(v)v.focus({preventScroll:true})}}
-function compEvents(){
-  document.getElementById("pnames").innerHTML=COMP.personas.map(p=>`<option value="${esc(p.n)}">`).join("");
-  document.getElementById("sknames").innerHTML=Object.keys(SK).sort().map(s=>`<option value="${esc(s)}">`).join("");
-  const m=document.querySelector("main");
-  m.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("ptset"))setupOpen=e.target.open},true);
+  if(sel&&!document.contains(a)){const v=document.querySelector(`main section:not([hidden]) ${sel}`)||document.querySelector(`#setpanel ${sel}`);if(v)v.focus({preventScroll:true})}
+  if(acIn&&!acIn.isConnected)acClose()}
+function compEvents(){acInit();
+  for(const m of [document.querySelector("main"),document.getElementById("setpanel")]){
   m.addEventListener("change",e=>{const t=e.target;
     if(t.dataset.opt){PT.opts[t.dataset.opt]=t.checked;ptSave();paint();return}
     if(t.dataset.pack){PT.dlc[t.dataset.pack]=t.checked;ptSave();paint();return}
     if(t.dataset.req){const n=+t.dataset.req;PT.req=PT.req.filter(x=>x!==n);if(t.checked)PT.req.push(n);ptSave();paint();return}
-    if(t.dataset.pt==="date"){const v=t.value,k=v?+v.replace(/-/g,""):null;if(k&&!(k>=20090407&&k<=20100305)){paint();return}PT.dateK=k;ptSave();paint();return}
+    if(t.dataset.pt==="month"||t.dataset.pt==="day"){const box=t.closest(".dsel");PT.dateK=dateFrom(+box.querySelector('[data-pt="month"]').value,+box.querySelector('[data-pt="day"]').value);ptSave();paint();return}
+    /* the Registered column on the Personas list: a whole Arcana in one pass */
+    if(t.dataset.lreg){setOwn(t.dataset.lreg,{reg:t.checked});paint();return}
     const own=t.closest(".own");if(!own)return;const n=own.dataset.n;
     if(t.dataset.own==="reg"||t.dataset.own==="held"){setOwn(n,{[t.dataset.own]:t.checked});paint();return}
     /* level, cost and skill fields save without redrawing, so typing moves on to the next field */
-    const o=mine(CP[n])||{},msg=own.querySelector("[data-ownmsg]"),say=x=>{if(msg){msg.textContent=x;msg.hidden=!x}};
+    OWN_DIRTY=true;const P=CP[n],o=mine(P)||{},msg=own.querySelector("[data-ownmsg]"),say=x=>{if(msg){msg.textContent=x;msg.hidden=!x;msg.classList.toggle("ok",/Saved/.test(x))}};
+    const head=()=>{const hb=document.querySelector(".phh [data-gomy],.phh [data-addreg]");if(hb)hb.outerHTML=mineBtn(P)};
     /* a value it can't use is cleared and says why; only a usable one registers the Persona */
     if(t.dataset.own){const raw=t.value.trim(),v=Math.round(+raw),lv=t.dataset.own==="lvl",bad=!!(t.validity&&t.validity.badInput),k=t.dataset.own;
-      const good=!bad&&raw!==""&&(lv?v>=1&&v<=99:v>=0&&v<1e7);
-      if(good)setOwn(n,{[k]:v,reg:o.reg||!o.held,held:!!o.held});
+      const good=!bad&&raw!==""&&(lv?v>=P.l&&v<=99:v>=0&&v<1e7);
+      if(good)setOwn(n,{[k]:v,...(o.reg||o.held?{}:{reg:true})});
       else if(raw===""&&!bad){if(PT.own[n])setOwn(n,{[k]:null})}
       else t.value=o[k]!=null?o[k]:"";
-      say(bad||(raw!==""&&!good)?(lv?"Level runs from 1 to 99.":"Cost has to be a whole number of yen, under 10,000,000."):"")}
+      say(bad||(raw!==""&&!good)?(lv?(v>=1&&v<P.l?`That's below ${n}'s base level, ${P.l}.`:`Level runs from ${P.l}, its base level, to 99.`):"Cost has to be a whole number of yen, under 10,000,000."):good||raw===""?"Saved":"");head()}
     else if(t.dataset.sk){const sk=(o.sk||[]).slice();while(sk.length<8)sk.push("");const v=t.value.trim(),sn=findS(v);
       if(v&&!sn){t.value=(o.sk||[])[+t.dataset.sk]||"";say(`No skill named "${v}".`);return}
-      say("");sk[+t.dataset.sk]=sn||"";t.value=sn||"";
-      if(sn||PT.own[n])setOwn(n,{sk:sk.some(Boolean)?sk:[],reg:o.reg||!o.held,held:!!o.held})}
+      if(sn&&!P.sk.some(([s])=>s===sn)){const c=canInherit(P,sn);if(!c.ok){sk[+t.dataset.sk]=sn;t.value=sn;setOwn(n,{sk,...(o.reg||o.held?{}:{reg:true})});say(`${c.why.startsWith(n)?c.why:`${sn} can't be passed on by fusion`}. Saved as taught by a skill card.`);head();return}}
+      say("Saved");sk[+t.dataset.sk]=sn||"";t.value=sn||"";
+      if(sn||PT.own[n])setOwn(n,{sk:sk.some(Boolean)?sk:[],...(o.reg||o.held?{}:{reg:true})});head()}
     const chk=own.querySelector('[data-own="reg"]');if(chk)chk.checked=!!(mine(CP[n])||{}).reg});
-  m.addEventListener("click",e=>{const t=e.target.closest("[data-pt=dateclear],[data-plan],[data-make]");if(!t)return;
-    if(t.dataset.pt==="dateclear"){PT.dateK=null;ptSave();paint()}
-    else if(t.dataset.plan){PT.plan.t=t.dataset.plan;ptSave()}
+  m.addEventListener("click",e=>{const t=e.target.closest("[data-plan],[data-make]");if(!t)return;
+    if(t.dataset.plan){PT.plan.t=t.dataset.plan;ptSave()}
     else if(t.dataset.make){PT.calc.m=t.dataset.make;ptSave()}})}
+  /* an Elizabeth request he has handed in, marked from the Persona it unlocks */
+  document.querySelector("main").addEventListener("click",e=>{const t=e.target.closest("[data-reqdone]");if(!t)return;const n=+t.dataset.reqdone;
+    if(!PT.req.includes(n))PT.req.push(n);ptSave();refreshLocks();paint()});
+  document.querySelector("main").addEventListener("click",e=>{const t=e.target.closest("[data-addreg],[data-gomy]");if(!t)return;
+    if(t.dataset.addreg){setOwn(t.dataset.addreg,{reg:true,held:true});paint()}
+    const c=document.getElementById("mycopy");if(!c)return;c.scrollIntoView({block:"start"});
+    const f=c.querySelector('[data-own="lvl"]')||c.querySelector('[data-own="reg"]');if(f)f.focus({preventScroll:true})})}
+
+/* ---------- type-ahead for Persona and skill boxes (a datalist doesn't work well on iPhone and iPad) ---------- */
+const acNorm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+function pNames(){return COMP.personas.map(p=>p.n)}
+function acItems(kind,q){const n=acNorm(q);if(!n)return[];
+  const src=kind==="p"?COMP.personas.map(p=>({v:p.n,p})):Object.keys(SK).map(s=>({v:s}));
+  const sc=x=>{const v=acNorm(x.v);if(v===n)return -1;if(v.startsWith(n))return 0;if(x.v.toLowerCase().split(/[^a-z0-9]+/).some(w=>w.startsWith(n)))return 1;return v.includes(n)?2:9};
+  return src.map(x=>({...x,s:sc(x)})).filter(x=>x.s<9).sort((a,b)=>a.s-b.s||(a.p&&b.p?a.p.l-b.p.l:(parseInt((SK[a.v]||[])[1])||0)-(parseInt((SK[b.v]||[])[1])||0))||a.v.localeCompare(b.v)).slice(0,8)}
+let acl=null,acIn=null,acI=-1,acRows=[],acPress=false;
+function acOpen(){return !!acl&&!acl.hidden}
+function acClose(){if(!acl)return;acl.hidden=true;acRows=[];acI=-1;if(acIn){acIn.setAttribute("aria-expanded","false");acIn.removeAttribute("aria-activedescendant")}}
+/* against the visible part of the screen, so the iPhone and iPad keyboard never covers the list */
+function acPlace(){if(!acIn)return;const r=acIn.getBoundingClientRect(),vv=window.visualViewport,vt=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight;
+  const below=vt+vh-r.bottom-8,above=r.top-vt-8,up=below<220&&above>below,mh=Math.max(120,up?above:below);
+  acl.style.left=Math.max(8,Math.min(r.left,innerWidth-Math.max(r.width,260)-8))+"px";acl.style.width=Math.max(r.width,260)+"px";
+  acl.style.maxHeight=mh+"px";acl.style.bottom="";acl.style.top=(up?Math.max(vt+4,r.top-4-Math.min(acl.scrollHeight,mh)):r.bottom+4)+"px"}
+function acShow(inp){acIn=inp;acRows=acItems(inp.dataset.ac,inp.value);acI=-1;
+  if(!acRows.length){acClose();return}
+  const own=inp.dataset.sk!=null&&inp.closest(".own"),T=own?CP[own.dataset.n]:null;
+  acl.innerHTML=acRows.map((x,i)=>{if(x.p){const A=ARC[x.p.a];return`<li role="option" id="acl-${i}" style="--c:${A.c}"><b>${esc(x.v)}</b><small>${esc(x.p.a)} · Lv ${x.p.l}${usable(x.p)?"":" · can't get yet"}</small></li>`}
+    const d=SK[x.v]||[],no=T&&!T.sk.some(([s])=>s===x.v)&&!canInherit(T,x.v).ok;return`<li role="option" id="acl-${i}"><b>${esc(x.v)}</b><small>${esc([ELN[d[0]],d[1],no&&`${T.n} can't inherit it`].filter(Boolean).join(" · "))}</small></li>`}).join("");
+  acl.hidden=false;inp.setAttribute("aria-expanded","true");acMark(0);acPlace()}
+function acMark(i){acI=i;for(const [k,li] of [...acl.children].entries())li.setAttribute("aria-selected",k===i?"true":"false");
+  if(i>=0){acIn.setAttribute("aria-activedescendant","acl-"+i);acl.children[i].scrollIntoView({block:"nearest"})}else acIn.removeAttribute("aria-activedescendant")}
+function acPick(i){const x=acRows[i],inp=acIn;if(!x||!inp)return;inp.value=x.v;acClose();inp.dispatchEvent(new Event("change",{bubbles:true}))}
+function acInit(){acl=document.createElement("ul");acl.id="acl";acl.setAttribute("role","listbox");acl.hidden=true;document.body.appendChild(acl);
+document.addEventListener("focusin",e=>{const t=e.target;if(t.dataset&&t.dataset.ac&&!t.hasAttribute("role")){t.setAttribute("role","combobox");t.setAttribute("aria-autocomplete","list");t.setAttribute("aria-controls","acl");t.setAttribute("aria-expanded","false");t.setAttribute("autocomplete","off")}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.ac)acShow(t)});
+document.addEventListener("keydown",e=>{const t=e.target;if(!(t.dataset&&t.dataset.ac)||!acOpen()||t!==acIn)return;
+  if(e.key==="ArrowDown"){e.preventDefault();acMark(Math.min(acRows.length-1,acI+1))}
+  else if(e.key==="ArrowUp"){e.preventDefault();acMark(Math.max(-1,acI-1))}
+  else if(e.key==="Enter"){e.preventDefault();acPick(Math.max(0,acI))}
+  else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();acClose()}},true);
+document.addEventListener("focusout",e=>{if(e.target===acIn)setTimeout(()=>{if(!acPress&&document.activeElement!==acIn)acClose()},120)});
+acl.addEventListener("pointerdown",e=>{acPress=true;e.preventDefault()});
+acl.addEventListener("click",e=>{acPress=false;const li=e.target.closest("li");if(li)acPick(+li.id.slice(4));});
+document.addEventListener("pointerup",()=>setTimeout(()=>{acPress=false},0));
+window.addEventListener("scroll",()=>{if(acOpen())acPlace()},{passive:true});
+if(window.visualViewport)for(const ev of ["resize","scroll"])visualViewport.addEventListener(ev,()=>{if(acOpen())acPlace()});}
