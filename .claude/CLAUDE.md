@@ -24,4 +24,3 @@ a log of the work.
   sync devices live.
 - Cite a source for every piece of game data, and say where sources disagree
   instead of picking one silently.
-- Give each checklist item a stable id, not its position in a list.
