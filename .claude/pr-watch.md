@@ -1,10 +1,17 @@
-# Watching the artifact's comments
+# The watcher in this repo
 
-Besides the PRs, each check watches the comments on the published artifact,
+## How often
+
+The PR watch loop runs every 5 minutes. The artifact comment check runs every
+10 minutes.
+
+## The artifact's comments
+
+Besides the PRs, the watcher checks the comments on the published artifact,
 "P3 Reload companion" (https://claude.ai/artifact/B9akACnz46WBuvT8Cg853i). The
 comment tools take its slug, `522e21df-0cd2-496e-a0b5-ca597ba11155`.
 
-## Each check
+## Each comment check
 
 A subagent calls `read_comments` on that slug and compares the threads with
 the last-seen set: each thread's id and its comment count.
