@@ -20,7 +20,7 @@ off.
 | `vendor/`  | aqiu384's megaten-fusion-tool P3R data files (read only) |
 | `tools/`   | Builds the compendium blob from `data/` and `vendor/`    |
 | `build.py` | Puts it all together into `dist/index.html`              |
-| `tests/`   | Checks that drive the built page in jsdom                |
+| `tests/`   | Checks that drive the built page in jsdom and WebKit     |
 
 `src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
 The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
@@ -36,17 +36,23 @@ The page itself has a Sources section, too.
 ## Building and testing
 
 Tooling comes from [devbox](https://www.jetify.com/devbox) and direnv (Python
-for the build, Node for the checks).
+for the build, Node for the checks, Playwright's WebKit for the start-up
+test).
 
 ```bash
-make build    # writes dist/index.html
-make test     # builds, then runs the checks and the year replay
+make build           # writes dist/index.html
+make test            # builds, then runs the checks and the year replay
+make test-startup    # builds, then opens the page in WebKit and checks it starts
 ```
 
 The checks started life as probes written during review rounds. Most of them
 print what they found rather than asserting it, so `make test` fails on a
 crash, a timeout or a page error, and on any problem the year replay turns up.
 It's worth reading the output when you change something.
+
+`make test-startup` runs on this Mac, on demand, before a merge and before a
+publish. jsdom runs a page differently from a browser, so a page can pass the
+checks and still stop at "Loading…" on the iPad.
 
 To publish, put `dist/index.html` up as a new version of the artifact.
 

@@ -1,5 +1,5 @@
 
-.PHONY: build test npm lint clean
+.PHONY: build test test-startup npm lint clean
 
 build:
 	python3 build.py
@@ -7,6 +7,9 @@ build:
 # the checks drive the built page, so build first
 test: build npm
 	node tests/run.js
+
+test-startup: build npm
+	node --test tests/startup.test.js
 
 npm: .make-timestamp.npm
 .make-timestamp.npm: tests/package.json tests/package-lock.json
