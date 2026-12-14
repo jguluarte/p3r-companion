@@ -31,26 +31,26 @@ its page, a Persona page links to the day it unlocks, and so on.
 
 ## Layout
 
-| Path                        | What it is                                        |
-| --------------------------- | ------------------------------------------------- |
-| `src/page.html`             | The page template: markup, CSS, schedule code,    |
-|                             | saving code                                       |
-| `src/fusion.js`             | Compendium, Persona page, Fuse tab, Playthrough   |
-| `src/schedule.txt`          | One line per time slot: `date                     | slot | item;item;...` |
-| `data/comp/*.json`          | One file per Arcana: Personas, stats, skills      |
-| `data/chart.json`           | Arcana fusion chart                               |
-| `data/special.json`         | Special fusion recipes                            |
-| `data/skills.json`          | Skill list and effects                            |
-| `data/dlc.json`             | DLC packs and their Personas                      |
-| `data/rules.md`             | Every fusion rule with its sources; disagreements |
-|                             | are marked UNCONFIRMED                            |
-| `data/SCHEMA.md`            | Format of the compendium files                    |
-| `data/check/`               | Cross-check samples used during review            |
-| `vendor/aqiu384/`           | aqiu384's megaten-fusion-tool P3R data, read only |
-| `tools/build_compendium.py` | Builds `dist/compendium.json` from `data/` and    |
-|                             | `vendor/`                                         |
-| `build.py`                  | Puts it all into `dist/index.html`                |
-| `tests/`                    | jsdom checks that drive the built page            |
+| Path                        | What it is                                          |
+| --------------------------- | --------------------------------------------------- |
+| `src/page.html`             | The page template: markup, CSS, schedule code,      |
+|                             | saving code                                         |
+| `src/fusion.js`             | Compendium, Persona page, Fuse tab, Playthrough     |
+| `src/schedule.txt`          | One line per time slot: `date\|slot\|item;item;...` |
+| `data/comp/*.json`          | One file per Arcana: Personas, stats, skills        |
+| `data/chart.json`           | Arcana fusion chart                                 |
+| `data/special.json`         | Special fusion recipes                              |
+| `data/skills.json`          | Skill list and effects                              |
+| `data/dlc.json`             | DLC packs and their Personas                        |
+| `data/rules.md`             | Every fusion rule with its sources; disagreements   |
+|                             | are marked UNCONFIRMED                              |
+| `data/SCHEMA.md`            | Format of the compendium files                      |
+| `data/check/`               | Cross-check samples used during review              |
+| `vendor/aqiu384/`           | aqiu384's megaten-fusion-tool P3R data, read only   |
+| `tools/build_compendium.py` | Builds `dist/compendium.json` from `data/` and      |
+|                             | `vendor/`                                           |
+| `build.py`                  | Puts it all into `dist/index.html`                  |
+| `tests/`                    | jsdom checks that drive the built page              |
 
 ## Where the data came from
 
