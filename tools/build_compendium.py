@@ -39,8 +39,11 @@ EXTRA_NOTES = {
     'Chimera': 'One guide lists Bash as innate; the others do not. Not listed here.',
     'Loki': 'Spell Master at Lv 76 in two sources; one guide says Lv 75.',
     'Black Frost': 'Heart item: one guide spells it Black Frostbite.',
-    'Seiten Taisei': 'Arcana: Game8 says Tower; Prima, Arcana Fuse and the fan data (aqiu384) say Chariot. Fusions here use Chariot.',
-    'Messiah': 'Samurai Gamers says Messiah\'s Magic Skill Up can\'t be passed on; that looks like Magic Ability here, its last skill, which the fan data (aqiu384) lets pass on.',
+    'Seiten Taisei': ('Arcana: Game8 says Tower; Prima, Arcana Fuse and the fan data '
+                      '(aqiu384) say Chariot. Fusions here use Chariot.'),
+    'Messiah': ('Samurai Gamers says Messiah\'s Magic Skill Up can\'t be passed on; that '
+                'looks like Magic Ability here, its last skill, which the fan data '
+                '(aqiu384) lets pass on.'),
     'Daisoujou': 'The fan data (aqiu384) and the Steam fusion guide say Samsara can\'t be passed on.',
     'Mara': 'Only the fan data (aqiu384) says Maralagidyne can\'t be passed on.',
     'Shiva': 'Only the fan data (aqiu384) says Pralaya can\'t be passed on.',
@@ -123,7 +126,8 @@ for aname, v in AQ.items():
     if n in FLOORS:
         f, item, note = FLOORS[n]
         p['u'] = {'t': 'floor', 'f': f, 'item': item}
-        x.append('Tartarus guardian item and floor from Game Rant; the fan data and Arcana Fuse give the same floor.' + (' ' + note if note else ''))
+        x.append('Tartarus guardian item and floor from Game Rant; the fan data and '
+                 'Arcana Fuse give the same floor.' + (' ' + note if note else ''))
     if kind == 'd':
         pack = dlc_of.get(aname) or dlc_of.get(n)
         p['u'] = {'t': 'dlc', 'pack': pack}
