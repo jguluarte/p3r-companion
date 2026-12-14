@@ -50,6 +50,16 @@ It's worth reading the output when you change something.
 
 To publish, put `dist/index.html` up as a new version of the artifact.
 
+## The Playthrough
+
+The Playthrough is your persistent copy of the compendium for one
+playthrough. It holds your registration and what you carry (level, summon
+cost and skills per Persona), the Elizabeth requests you've done, the DLC you
+own, your settings (show locked, ignore game state) and the Fuse tab's last
+inputs. The page hides Personas you can't get yet, judged from your checkoffs
+and level, and the calculator and builder plan from your registration, with
+summon costs.
+
 ## Saving
 
 Progress saves to the browser at once and to the signed-in Claude account
