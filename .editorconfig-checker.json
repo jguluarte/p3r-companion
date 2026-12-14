@@ -1,3 +1,11 @@
 {
-  "Exclude": ["devbox\\.json$", "devbox\\.lock$", "^vendor/aqiu384/"]
+  "Exclude": [
+    "devbox\\.json$",
+    "devbox\\.lock$",
+    "^vendor/aqiu384/",
+    "^data/.*\\.json$",
+    "^data/check/rules_confirm\\.md$",
+    "^src/schedule\\.txt$",
+    "^src/page\\.html$"
+  ]
 }

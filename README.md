@@ -13,14 +13,14 @@ off.
 
 ## What's in here
 
-| Path            | What it is                                                |
-| --------------- | --------------------------------------------------------- |
-| `src/`          | The page template, the fusion script and the schedule     |
-| `data/`         | Compendium, chart, skills, special recipes and DLC data   |
-| `vendor/`       | aqiu384's megaten-fusion-tool P3R data files (read only)  |
-| `tools/`        | Builds the compendium blob from `data/` and `vendor/`     |
-| `build.py`      | Puts it all together into `dist/index.html`               |
-| `tests/`        | Checks that drive the built page in jsdom                 |
+| Path       | What it is                                               |
+| ---------- | -------------------------------------------------------- |
+| `src/`     | The page template, the fusion script and the schedule    |
+| `data/`    | Compendium, chart, skills, special recipes and DLC data  |
+| `vendor/`  | aqiu384's megaten-fusion-tool P3R data files (read only) |
+| `tools/`   | Builds the compendium blob from `data/` and `vendor/`    |
+| `build.py` | Puts it all together into `dist/index.html`              |
+| `tests/`   | Checks that drive the built page in jsdom                |
 
 `src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
 The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing

@@ -13,44 +13,44 @@ playthrough and make it possible for me to play in my min/max style".
 
 It combines:
 
-| Part        | What it does                                                |
-| ----------- | ----------------------------------------------------------- |
-| Schedule    | A 100% day by day schedule he checks off as he plays        |
-| Arcana      | Social Links, with the Persona to carry for each            |
-| Compendium  | Every Persona, with stats, skills, affinities, recipes and  |
-|             | what it can fuse into                                       |
-| Persona page| One Persona: what it learns, what it can become (with the   |
-|             | partner and fusion type), and his own copy of it            |
-| Fuse        | A calculator (A + B) and a builder (target, wanted skills,  |
-|             | starting Persona) that plans from his own registration      |
-| Guide       | Fusion rules, and where the sources disagree                |
-| Sources     | Where every piece of data came from                         |
+| Part         | What it does                                               |
+| ------------ | ---------------------------------------------------------- |
+| Schedule     | A 100% day by day schedule he checks off as he plays       |
+| Arcana       | Social Links, with the Persona to carry for each           |
+| Compendium   | Every Persona, with stats, skills, affinities, recipes and |
+|              | what it can fuse into                                      |
+| Persona page | One Persona: what it learns, what it can become (with the  |
+|              | partner and fusion type), and his own copy of it           |
+| Fuse         | A calculator (A + B) and a builder (target, wanted skills, |
+|              | starting Persona) that plans from his own registration     |
+| Guide        | Fusion rules, and where the sources disagree               |
+| Sources      | Where every piece of data came from                        |
 
 The parts link to each other: a schedule step that needs a Persona links to
 its page, a Persona page links to the day it unlocks, and so on.
 
 ## Layout
 
-| Path                     | What it is                                       |
-| ------------------------ | ------------------------------------------------ |
-| `src/page.html`          | The page template: markup, CSS, schedule code,   |
-|                          | saving code                                      |
-| `src/fusion.js`          | Compendium, Persona page, Fuse tab, Playthrough  |
-| `src/schedule.txt`       | One line per time slot: `date|slot|item;item;...`|
-| `data/comp/*.json`       | One file per Arcana: Personas, stats, skills     |
-| `data/chart.json`        | Arcana fusion chart                              |
-| `data/special.json`      | Special fusion recipes                           |
-| `data/skills.json`       | Skill list and effects                           |
-| `data/dlc.json`          | DLC packs and their Personas                     |
-| `data/rules.md`          | Every fusion rule with its sources; disagreements|
-|                          | are marked UNCONFIRMED                           |
-| `data/SCHEMA.md`         | Format of the compendium files                   |
-| `data/check/`            | Cross-check samples used during review           |
-| `vendor/aqiu384/`        | aqiu384's megaten-fusion-tool P3R data, read only|
-| `tools/build_compendium.py` | Builds `dist/compendium.json` from `data/` and|
-|                          | `vendor/`                                        |
-| `build.py`               | Puts it all into `dist/index.html`               |
-| `tests/`                 | jsdom checks that drive the built page           |
+| Path                        | What it is                                          |
+| --------------------------- | --------------------------------------------------- |
+| `src/page.html`             | The page template: markup, CSS, schedule code,      |
+|                             | saving code                                         |
+| `src/fusion.js`             | Compendium, Persona page, Fuse tab, Playthrough     |
+| `src/schedule.txt`          | One line per time slot: `date\|slot\|item;item;...` |
+| `data/comp/*.json`          | One file per Arcana: Personas, stats, skills        |
+| `data/chart.json`           | Arcana fusion chart                                 |
+| `data/special.json`         | Special fusion recipes                              |
+| `data/skills.json`          | Skill list and effects                              |
+| `data/dlc.json`             | DLC packs and their Personas                        |
+| `data/rules.md`             | Every fusion rule with its sources; disagreements   |
+|                             | are marked UNCONFIRMED                              |
+| `data/SCHEMA.md`            | Format of the compendium files                      |
+| `data/check/`               | Cross-check samples used during review              |
+| `vendor/aqiu384/`           | aqiu384's megaten-fusion-tool P3R data, read only   |
+| `tools/build_compendium.py` | Builds `dist/compendium.json` from `data/` and      |
+|                             | `vendor/`                                           |
+| `build.py`                  | Puts it all into `dist/index.html`                  |
+| `tests/`                    | jsdom checks that drive the built page              |
 
 ## Where the data came from
 
@@ -90,19 +90,19 @@ make test                                    # all checks + year replay
 Progress is saved twice: in the browser at once, and to his Claude account
 about a second later, through `claude.use("db")` and `claude.use("user")`.
 
-| Account doc                 | Holds                                       |
-| --------------------------- | ------------------------------------------- |
-| `data/users/<id>/p3r100`    | Schedule: `{done: "id,id,...", t, lvl?}`    |
-| `data/users/<id>/p3rpt`     | Playthrough: `{json: "<Playthrough>", t}`   |
+| Account doc              | Holds                                     |
+| ------------------------ | ----------------------------------------- |
+| `data/users/<id>/p3r100` | Schedule: `{done: "id,id,...", t, lvl?}`  |
+| `data/users/<id>/p3rpt`  | Playthrough: `{json: "<Playthrough>", t}` |
 
-| localStorage key | Holds                                                 |
-| ---------------- | ----------------------------------------------------- |
-| `p3r-100-v1`     | Schedule checkoffs and stamp                          |
-| `p3r-100-lvl`    | His level                                             |
-| `p3r-100-hide`   | Folded sections                                       |
-| `p3r-pt-v1`      | The Playthrough                                       |
-| `p3r-seen`       | Stamps last read from or written to the account, and  |
-|                  | this device's last write                              |
+| localStorage key | Holds                                                |
+| ---------------- | ---------------------------------------------------- |
+| `p3r-100-v1`     | Schedule checkoffs and stamp                         |
+| `p3r-100-lvl`    | His level                                            |
+| `p3r-100-hide`   | Folded sections                                      |
+| `p3r-pt-v1`      | The Playthrough                                      |
+| `p3r-seen`       | Stamps last read from or written to the account, and |
+|                  | this device's last write                             |
 
 Every save carries a stamp `t`. On open the page reads each doc. A stamp it
 hasn't seen means another device saved, so it takes that copy, unless this

@@ -58,17 +58,17 @@ price uses the registered copy's level/stats; no source says.
 
 Stats are Game8's base stats (see recipes_sample.json).
 
-| Persona | Stat sum | 2000+sum^2 | Published | Source |
-|---|---|---|---|---|
-| Pixie | 13 | 2169 | 2,169 Yen | Samurai Gamers |
-| Thor | 211 | 46521 | 46,521 Yen | Samurai Gamers |
-| Pixie | 13 | 2169 | ¥2,169 | fusion calc site |
-| Angel | 19 | 2361 | ¥2,361 | fusion calc site |
-| Omoikane | 28 | 2784 | ¥2,784 | fusion calc site |
-| Forneus | 28 | 2784 | ¥2,784 | fusion calc site |
-| Jack Frost | 32 | 3024 | ¥3,024 | fusion calc site |
-| Valkyrie | 37 | 3369 | ¥3,369 | fusion calc site |
-| Siegfried | 172 | 31584 | ¥31,584 | fusion calc site |
+| Persona    | Stat sum | 2000+sum^2 | Published  | Source           |
+| ---------- | -------- | ---------- | ---------- | ---------------- |
+| Pixie      | 13       | 2169       | 2,169 Yen  | Samurai Gamers   |
+| Thor       | 211      | 46521      | 46,521 Yen | Samurai Gamers   |
+| Pixie      | 13       | 2169       | ¥2,169     | fusion calc site |
+| Angel      | 19       | 2361       | ¥2,361     | fusion calc site |
+| Omoikane   | 28       | 2784       | ¥2,784     | fusion calc site |
+| Forneus    | 28       | 2784       | ¥2,784     | fusion calc site |
+| Jack Frost | 32       | 3024       | ¥3,024     | fusion calc site |
+| Valkyrie   | 37       | 3369       | ¥3,369     | fusion calc site |
+| Siegfried  | 172      | 31584      | ¥31,584    | fusion calc site |
 
 - Samurai Gamers Pixie:
   https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/
