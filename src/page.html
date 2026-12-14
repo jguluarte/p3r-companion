@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3 Reload companion</title>
+<meta name="claude:search" content="A Persona 3 Reload companion: a day-by-day 100% checklist with Social Link ranks, dialogue picks, class answers and Tartarus targets, joined to a Persona compendium, fusion calculator and skill builder that plan from your own registration, plus a Persona and fusion guide. Each Social Link day names a Persona to bring at your level, and each Arcana lists its Personas, levels, special fusion recipes and the date its strongest Persona unlocks. Ticks and level are saved. Dark navy, colour coded by Arcana and by activity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071330;--bg2:#0c1d45;--bg3:#11265a;--line:#1d3266;--ink:#eaf2ff;--dim:#93a6cc;--acc:#38d1ff;--warn:#ff6b8b;
+--c-sl:#93a6cc;--c-link:#ffa860;--c-vel:#7aa2ff;--c-req:#3fd6b5;--c-tart:#b49bff;--c-cls:#a9b8d8;--c-stat:#ff9ad5;--c-money:#ffd166;--c-dorm:#8fdc7a;--c-story:#b49bff;--c-misc:#4a5f8f;
+--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+a{color:var(--acc)}
+h1,h2,h3,.date{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+header.top{padding:20px 16px 8px;max-width:1400px;margin:auto}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px}
+.credit{color:var(--dim);font-size:14px;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1400px;margin:auto;padding:8px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.row1{display:flex;gap:10px;align-items:center}
+.prog{flex:1;display:grid;gap:4px}
+.prog span{font-size:13px;color:var(--dim)}
+.track{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);width:0}
+.lv{display:flex;align-items:center;gap:6px;font:700 12px var(--mono);color:var(--dim);text-transform:uppercase}
+.lv input{width:64px;min-height:44px;font:600 16px Inter,sans-serif;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.lv input.est{color:var(--dim)}
+.tabs{display:flex;gap:4px;margin-top:6px}
+.tabs a{flex:1;text-align:center;min-height:44px;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none;border-bottom:3px solid transparent}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--acc)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);color:#04122e;border-color:var(--acc)}
+button:focus-visible,input:focus-visible+span,summary:focus-visible,a:focus-visible,.lv input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1400px;margin:auto;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));container-type:inline-size}
+.panel[hidden]{display:none}
+details.notes{margin:10px 4px 12px;color:var(--dim);font-size:14px}
+details.notes summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:600}
+details.notes ul{margin:0 0 8px;padding-left:20px}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 12px}
+h2{font-size:26px;margin:26px 4px 8px;color:var(--acc)}
+h3{font-size:21px;margin:22px 4px 8px}
+p.lead{color:var(--dim);font-size:14px;margin:0 4px 12px}
+.day{background:var(--bg2);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:8px 12px 6px}
+.day.now{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.dh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:40px}
+.date{font-size:24px}
+.wd{color:var(--dim);font-size:14px;font-family:Inter,sans-serif;font-weight:600}
+.free{color:var(--dim);font-size:13px;margin-left:auto}
+.slot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:4px 0}
+.slot:first-of-type{border-top:0}
+.sl{font:700 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding-top:13px}
+.sl.dh2{color:var(--c-tart)}
+label.it{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 0 9px 10px;cursor:pointer;border-left:3px solid var(--c);margin:2px 0}
+label.it input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:22px;height:22px;border:2px solid var(--dim);border-radius:6px;margin-top:1px;display:grid;place-items:center}
+label.it input:checked+.box{background:var(--acc);border-color:var(--acc)}
+label.it input:checked+.box::after{content:"";width:6px;height:11px;border:solid #04122e;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label.it input:checked~.t{color:var(--dim)}
+label.it input:checked~.t .tx{text-decoration:line-through}
+.dsum{display:block;flex:1 1 220px;min-width:0;min-height:36px;margin:0;padding:0 10px;text-align:left;font:600 13px Inter,sans-serif;color:var(--dim);background:transparent;border:1px dashed var(--line);border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.dsum[hidden],.day:not(.done):not(.open) .slot.sdone{display:none}
+label.it{transition:font-size .3s,padding .3s,min-height .3s,opacity .3s}
+label.it.hold{opacity:.75}
+.day:not(.done):not(.open) label.it.x:not(.hold){display:none}
+label.it.x{min-height:30px;padding:4px 0 4px 10px;font-size:13px;gap:8px}
+label.it.x .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+label.it.x .chips{display:none}
+label.it.x .box{width:16px;height:16px;border-radius:4px}
+label.it.x input:checked+.box::after{width:4px;height:8px;border-width:0 2px 2px 0}
+.t{overflow-wrap:anywhere}
+.tag,.pill{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c);background:color-mix(in oklab,var(--c) 16%,transparent);border:1px solid color-mix(in oklab,var(--c) 45%,transparent);border-radius:999px;padding:4px 7px 3px;margin-right:7px;vertical-align:2px;white-space:nowrap}
+.miss{color:var(--warn);font-weight:600}
+.rank{color:var(--c);font-weight:700;white-space:nowrap}
+.opt{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);background:color-mix(in oklab,var(--c) 14%,var(--bg2));border:1px solid color-mix(in oklab,var(--c) 50%,transparent)}
+.chip b{font:700 11px var(--mono);color:var(--c);margin-right:6px;text-transform:uppercase;letter-spacing:.05em}
+.chip.dim{color:var(--dim)}
+body.hide .day.done,body.hide .month.done{display:none}
+.upnext{margin:12px 0 4px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px 12px 8px}
+.upnext h3{margin:6px 0 4px;font-size:19px}
+.ur{display:grid;grid-template-columns:52px 118px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;padding:6px 0}
+.ur:first-of-type{border-top:0}
+.ur .d{font:700 13px var(--mono);color:var(--dim)}
+.ur .w{display:grid;gap:2px}
+.ur .w small{color:var(--dim);font-size:12.5px}
+.sync{color:var(--dim);font-size:12px}
+footer{max-width:1400px;margin:24px auto;padding:0 16px;color:var(--dim);font-size:13px}
+/* arcana */
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 8px}
+.idx a{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--c);font-size:14px;font-weight:600}
+.idx a span{font:700 11px var(--mono);color:var(--c)}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.arc{container-type:inline-size;min-width:0}
+.arc{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 12px}
+.arc .ah{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.arc .ah h3{margin:0;font-size:24px;color:var(--c)}
+.arc .ah .who{color:var(--dim);font-size:14px}
+.arc .ah .rk{margin-left:auto;font:700 12px var(--mono);color:var(--c)}
+.meter{height:5px;border-radius:3px;background:var(--line);margin:6px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c)}
+.ps{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.p{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 9px;border-radius:9px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--dim);background:var(--bg)}
+.p b{font:700 11px var(--mono);letter-spacing:.04em}
+.p i{font-style:normal;font-size:11.5px;font-weight:400}
+.p.ok{color:var(--ink);border-color:color-mix(in oklab,var(--c) 55%,transparent)}
+.p.ok b{color:var(--c)}
+.p.best{color:#04122e;background:var(--c);border-color:var(--c)}
+.p.best b{color:#04122e}
+.p.lock{border-style:dashed}
+.arc dl{margin:0;font-size:14px;overflow-wrap:anywhere}
+.arc dt{margin-top:6px;font:700 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.arc dd{margin:0 0 3px}
+.arc dd a{white-space:nowrap}
+.arc dd small{color:var(--dim)}
+/* tables */
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}
+thead th{border-top:0;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+td.n{font:700 13px var(--mono);color:var(--dim);white-space:nowrap}
+tr.got td{color:var(--dim)}
+.src{color:var(--dim);font-size:12.5px}
+.unsure{color:var(--c-money);font-size:13px}
+.callout{border:1px solid var(--line);border-left:4px solid var(--c-money);border-radius:12px;background:var(--bg2);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.callout ul{margin:4px 0;padding-left:18px}
+/* personas, persona page, fuse */
+.ps a.p{text-decoration:none}
+.ptbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 4px 10px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.sw input,.ck input{width:20px;height:20px;accent-color:var(--acc)}
+.ptnow{color:var(--dim);font-size:13px}
+details.ptset{margin:0 0 12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+details.ptset summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.ptgrid{display:grid;gap:4px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));padding-bottom:10px}
+h4{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:10px 0 6px}
+.ck{display:flex;gap:10px;align-items:center;min-height:40px;font-size:14px;cursor:pointer}
+.ck small{color:var(--dim)}
+.fld{display:inline-grid;gap:3px;font-size:12px;color:var(--dim);font-weight:600}
+.fld input,.filt input,.filt select,.osk input{min-height:44px;font:15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.filt input[type=search]{flex:1 1 220px}
+.pn{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in oklab,var(--c) 60%,transparent)}
+.pn.own{color:var(--c)}
+.pn.lk{color:var(--dim);border-bottom-style:dashed}
+.kt{display:inline-block;margin-left:6px;font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--c-money);border:1px solid color-mix(in oklab,var(--c-money) 45%,transparent);border-radius:6px;padding:2px 5px;vertical-align:2px}
+.kt.dlc{color:var(--c-vel);border-color:color-mix(in oklab,var(--c-vel) 45%,transparent)}
+.st{display:inline-block;margin:1px 6px 1px 0;font:700 11px var(--mono);letter-spacing:.03em;color:var(--dim);white-space:nowrap}
+.st.mine{color:var(--c-req)}.st.lock{color:var(--warn)}.st.lvl{color:var(--c-money)}
+.plist td{vertical-align:middle}
+.plist tr.dim td{opacity:.55}
+.plist td .pill{min-width:0}
+.afs{display:inline-grid;grid-template-columns:repeat(10,minmax(26px,1fr));gap:2px}
+.af{display:grid;place-items:center;font:700 10.5px/1.1 var(--mono);color:var(--dim);background:var(--bg);border-radius:5px;padding:2px 0;min-height:28px}
+.af b{font-size:9px;color:var(--misc,#6d80ab);font-weight:700}
+.af.weak{color:#ff8fa6;background:color-mix(in oklab,var(--warn) 18%,var(--bg))}
+.af.res{color:#9fd3ff}.af.nul{color:#c8f0ff;background:color-mix(in oklab,var(--acc) 14%,var(--bg))}
+.af.rep{color:#d5c2ff;background:color-mix(in oklab,var(--c-tart) 20%,var(--bg))}.af.drn{color:#a8f0c4;background:color-mix(in oklab,var(--c-dorm) 18%,var(--bg))}
+.afs.big{width:100%}.afs.big .af{min-height:40px;font-size:12px}
+.ph{margin:6px 4px 10px}
+.back{font-size:14px}
+.phh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px}
+.phh h2{margin:0;color:var(--c);font-size:34px}
+.lvb{font:700 14px var(--mono);color:var(--c)}
+.why{color:var(--warn);font-size:14px;margin:6px 0}
+.ph .unsure{margin:4px 0}
+.pgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.card{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--c,var(--acc));border-radius:14px;padding:8px 12px 10px;min-width:0}
+.card h3{margin:6px 0 8px;font-size:20px}
+.card .tw{background:var(--bg)}
+.stats{display:grid;grid-template-columns:28px minmax(0,1fr) 30px;gap:6px 8px;align-items:center;font:700 12px var(--mono)}
+.sn{color:var(--dim)}.sv{text-align:right}
+.sb{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}.sb i{display:block;height:100%;background:var(--c)}
+table.sk td{font-size:13.5px}
+tr.th td{color:var(--c-money)}
+.flag{display:inline-block;font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--c-money);border:1px dashed color-mix(in oklab,var(--c-money) 55%,transparent);border-radius:5px;padding:1px 4px}
+sup.flag{padding:0 3px;margin-left:2px}
+.own .ofl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.own .ofl input{width:130px}
+.osk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--acc);color:#04122e;font-weight:600;text-decoration:none}
+ul.rl,ul.bl{list-style:none;margin:0;padding:0;font-size:14px}
+ul.rl li{padding:8px 0;border-top:1px solid var(--line)}
+ul.rl li:first-child,ul.bl li:first-child{border-top:0}
+ul.bl li{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:4px 12px;padding:7px 0;border-top:1px solid var(--line)}
+ul.bl small,ul.rl small{color:var(--dim)}
+li.dim{opacity:.6}
+.bform{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.bform .fld{flex:1 1 200px}
+.bsk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.skc{min-height:36px;font-size:14px;padding:0 10px}
+.skc small{color:var(--dim)}
+button.sm{min-height:32px;padding:0 10px;font-size:13px;margin-left:6px}
+ol.plans{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+li.plan{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.plh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:15px}
+.plh>b{font:700 13px var(--mono);color:var(--acc)}
+.plh .cov{margin-left:auto;font:700 12px var(--mono);color:var(--c-req)}
+li.plan ol{margin:6px 0;padding-left:20px;font-size:14px}
+li.plan ol li{margin:3px 0}
+table.shop{font-size:13.5px;margin-top:4px}
+table.shop td{padding:5px 8px}
+table.shop tr.miss td{color:var(--c-money)}
+table.shop tr.tot td{font-weight:700}
+p.calc{font-size:17px}
+@container (max-width:560px){.afh,.afc{display:none}ul.bl li{grid-template-columns:minmax(0,1fr)}}
+@container (min-width:1000px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pgrid .card.wide{grid-column:span 2}}
+@container (min-width:640px){.slot{grid-template-columns:112px minmax(0,1fr)}}
+@container (max-width:430px){.slot{grid-template-columns:minmax(0,1fr);gap:0}.sl{padding-top:8px}.ur{grid-template-columns:44px minmax(0,1fr)}.ur .pill{grid-column:2;justify-self:start}.ur .w{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body class="hide">
+<header class="top">
+<h1>Persona 3 Reload companion</h1>
+<p class="credit">Schedule condensed from <a href="https://www.powerpyx.com/persona-3-reload-100-walkthrough/">PowerPyx's Persona 3 Reload 100% walkthrough</a>, all credit to them. Persona and fusion facts are from the guides named on the Guide tab.</p>
+</header>
+<div class="bar"><div class="in">
+<div class="row1">
+<div class="prog"><span id="where">Loading…</span><div class="track"><i id="fill"></i></div></div>
+<label class="lv" title="Your level. Persona picks use it."><span>Lv</span><input id="lvl" type="number" inputmode="numeric" min="1" max="99" aria-label="Your level"></label>
+<button class="main" id="jump" type="button">Next up</button>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="#schedule" data-tab="schedule">Schedule</a><a href="#arcana" data-tab="arcana">Arcana</a><a href="#personas" data-tab="personas">Personas</a><a href="#fuse" data-tab="fuse">Fuse</a><a href="#fusion" data-tab="fusion">Guide</a></nav>
+</div></div>
+<main>
+
+<section class="panel" id="schedule">
+<div class="upnext" id="upnext"></div>
+<details class="notes">
+<summary>How to read this</summary>
+<ul>
+<li>Numbers in brackets are the options to pick at each prompt, in order. "Any" means any option works. Where two sets are given ("or"), the guide lists both.</li>
+<li>Red marks something you can miss for good.</li>
+<li>From 5/10 on, have a Persona of the matching Arcana in your stock before every Social Link hangout. The "Bring" chip names the highest-level one you can fuse at the level you set at the top; tap it for the whole Arcana.</li>
+<li>Your level box starts at your last "Reach level" target. Change it and every pick updates.</li>
+<li>Elizabeth: 82 requests done by 1/30 unlocks the room visit.</li>
+<li>The day after each Tartarus run, sell materials. If you're under the money target, reload your save from before you left.</li>
+<li>Fuuka's and Yukari's dorm events count toward trophies. Linked Episodes unlock Personas; their last step shows which.</li>
+<li>Behind on a link? Catch up on days where everything listed is optional.</li>
+<li>Days with no entry are free days.</li>
+</ul>
+<p>Colour key: Social Links use their Arcana's colour, the same on every tab. Other lines:</p>
+<div class="key" id="key"></div>
+</details>
+<div class="opts">
+<button type="button" id="showdone">Show finished days</button>
+<button type="button" id="reset">Start over at 4/18 evening</button>
+</div>
+<div id="list"></div>
+</section>
+
+<section class="panel" id="arcana" hidden>
+<h2>Arcana</h2>
+<p class="lead">Each card lists that Arcana's Personas with their base level. Bright: you can fuse it at your level. Filled: the one to bring to that Social Link. Dashed: locked until the date shown. Ranks come from your ticks.</p>
+<div class="idx" id="idx"></div>
+<h3>When the locked Personas open up</h3>
+<div class="tw"><table><thead><tr><th>Date</th><th>Persona</th><th>Unlocked by</th></tr></thead><tbody id="unlocks"></tbody></table></div>
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="panel" id="personas" hidden></section>
+<section class="panel" id="persona" hidden></section>
+<section class="panel" id="fuse" hidden></section>
+<datalist id="pnames"></datalist><datalist id="sknames"></datalist>
+
+<section class="panel" id="fusion" hidden>
+<h2>Fusion basics</h2>
+<div class="tw"><table><tbody>
+<tr><th>Where</th><td>The Velvet Room. Its doors are at the base of Tartarus and in the Paulownia Mall back alley.</td></tr>
+<tr><th>Normal fusion</th><td>Two Personas. The fusion chart picks the result's Arcana, and the ingredients' levels pick which Persona of that Arcana you get. Search Fusion lists what you can make.</td></tr>
+<tr><th>Special fusion</th><td>A fixed recipe. Most need 3 to 6 Personas; Shiva and Messiah take two. Recipes are on each Arcana card and each Persona's page.</td></tr>
+<tr><th>Level cap</th><td>You can't fuse a Persona whose level is above yours. The Sun card in Shuffle Time raises the cap by 5 until you leave Tartarus.</td></tr>
+<tr><th>Social Link bonus</th><td>A new Persona gets bonus EXP based on its Arcana's Social Link rank. The Lovers card in Shuffle Time raises it until you leave Tartarus.</td></tr>
+<tr><th>Accidents</th><td>Rarely a fusion gives a different result. Guides say it's likelier on new moon nights.</td></tr>
+<tr><th>Compendium</th><td>Register a Persona to summon it again later for yen, as it was when registered. <span class="unsure">Not confirmed by the pages read.</span></td></tr>
+</tbody></table></div>
+
+<h3>Passing on skills</h3>
+<div class="tw"><table><tbody>
+<tr><th>Your pick</th><td>You pick which skills the new Persona inherits. <span class="unsure">Two guides say otherwise; see below.</span></td></tr>
+<tr><th>How many</th><td>Higher-level ingredients pass on more skills. <span class="unsure">No source gave the exact counts.</span></td></tr>
+<tr><th>Elements</th><td>A Persona can't inherit skills of an element it can't learn. Jack Frost, for example, can't take Agi.</td></tr>
+<tr><th>Never passed on</th><td>Die for Me! (Alice), Black Viper (Satan), Magic Skill Up (Messiah).</td></tr>
+<tr><th>Skill cards</th><td>Teach any Persona, whatever its element limits.</td></tr>
+<tr><th>Limit</th><td>8 skills. A new one replaces one you choose. <span class="unsure">Only one source states the 8.</span></td></tr>
+</tbody></table></div>
+
+<h3>Upgrading Personas</h3>
+<div class="tw"><table><thead><tr><th>How</th><th>What it does</th></tr></thead><tbody>
+<tr><th>Social Links</th><td>Raise ranks before you fuse: the rank sets the EXP bonus above.</td></tr>
+<tr><th>Persona card, Shuffle Time</th><td>A new card gives you that Persona. One you already own gives big EXP to all your Personas of its Arcana.</td></tr>
+<tr><th>Swords, Shuffle Time</th><td>Skill cards.</td></tr>
+<tr><th>Hierophant card</th><td>Equipped Persona gains a level.</td></tr>
+<tr><th>Empress card</th><td>+2 Endurance, Agility and Luck to every Persona. <span class="unsure">Not confirmed whether it lasts; Prima only names Emperor as permanent.</span></td></tr>
+<tr><th>Emperor card</th><td>+2 Strength and Magic to every Persona, for good.</td></tr>
+<tr><th>Tower card</th><td>+1 to every stat of every Persona. <span class="unsure">Not confirmed whether it lasts; Prima only names Emperor as permanent.</span></td></tr>
+<tr><th>Heart items</th><td>A Persona can give you an item once it reaches a set level, usually around its last skill. Personas you got from Shuffle Time cards don't.</td></tr>
+<tr><th>Arcade, January</th><td>The schedule (PowerPyx) uses free January days at the arcade to raise Persona stats.</td></tr>
+</tbody></table></div>
+
+<h3>Route fusions</h3>
+<p class="lead">The fusions the schedule asks for. Tap a date to see it in the schedule.</p>
+<div class="tw"><table><thead><tr><th>Date</th><th>Make</th><th>From</th></tr></thead><tbody>
+<tr><td class="n"><a href="#day-20090421">4/21</a></td><td>Jack Frost, then Omoikane</td><td>Silky + Apsaras, then Jack Frost + Angel. Also have Ara Mitama, Pixie and Forneus.</td></tr>
+<tr><td class="n"><a href="#day-20090502">5/2</a></td><td>Valkyrie</td><td>Forneus + Omoikane</td></tr>
+<tr><td class="n"><a href="#day-20090503">5/3</a></td><td>Onmoraki</td><td>Valkyrie + Pixie</td></tr>
+<tr><td class="n"><a href="#day-20090506">5/6</a></td><td>Valkyrie again</td><td>Summon from the compendium</td></tr>
+<tr><td class="n"><a href="#day-20100121">1/21</a></td><td>Messiah</td><td>Orpheus + Thanatos, at level 91</td></tr>
+<tr><td class="n"><a href="#day-20100126">1/26</a></td><td>Orpheus Telos</td><td>Colorless Mask, then the six-Persona recipe on the Fool card</td></tr>
+</tbody></table></div>
+
+<h3>Elizabeth's Persona requests</h3>
+<p class="lead">None of these has a deadline.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Opens</th><th>She wants</th><th>How</th></tr></thead><tbody>
+<tr><td class="n">5</td><td class="n"><a href="#day-20090510">5/10</a></td><td>Any Persona at Lv 13+</td><td>Any fusion or levelling</td></tr>
+<tr><td class="n">6</td><td>After #5</td><td>A Persona with Kouha</td><td>Archangel: Nigi Mitama + Nekomata</td></tr>
+<tr><td class="n">17</td><td>After #5 (Game8 says #6)</td><td>Oberon with Mazio</td><td>King Frost + Take-Mikazuchi</td></tr>
+<tr><td class="n">23</td><td class="n"><a href="#day-20090613">6/13</a></td><td>20 fusions</td><td>Counts all fusions</td></tr>
+<tr><td class="n">24</td><td class="n"><a href="#day-20090613">6/13</a></td><td>Any Persona at Lv 23+</td><td></td></tr>
+<tr><td class="n">25</td><td>After #17</td><td>Mithras at Lv 26+</td><td>Leanan Sidhe + Oberon</td></tr>
+<tr><td class="n">33</td><td class="n"><a href="#day-20090613">6/13</a></td><td>35 fusions</td><td></td></tr>
+<tr><td class="n">34</td><td class="n"><a href="#day-20090709">7/9</a></td><td>A Persona with Torrent Shot</td><td>Eligor: Leanan Sidhe + Mokoi</td></tr>
+<tr><td class="n">35</td><td>Once you can fuse Mothman</td><td>Mothman with Agilao</td><td>Lamia + Dakini</td></tr>
+</tbody></table></div>
+
+<h3>Theurgy fusion spells</h3>
+<p class="lead">Each unlocks once both Personas are registered in your compendium.</p>
+<div class="tw"><table><thead><tr><th>Theurgy</th><th>Personas</th></tr></thead><tbody>
+<tr><td>Cadenza</td><td>Orpheus + Apsaras</td></tr>
+<tr><td>Jack Brothers</td><td>Jack Frost + Jack-o'-Lantern</td></tr>
+<tr><td>King and I</td><td>King Frost + Black Frost</td></tr>
+<tr><td>Best Friends</td><td>Decarabia + Forneus</td></tr>
+<tr><td>Scarlet Havoc</td><td>Siegfried + Mithras</td></tr>
+<tr><td>Trickster</td><td>Loki + Susano-o</td></tr>
+<tr><td>Armageddon</td><td>Satan + Helel</td></tr>
+</tbody></table></div>
+
+<h3>Useful early Personas</h3>
+<div class="tw"><table><thead><tr><th>Persona</th><th>Why</th></tr></thead><tbody>
+<tr><td>Omoikane</td><td>Zio and Dia; Auto-Rakukaja at Lv 12</td></tr>
+<tr><td>Lilim</td><td>Marin Karin at Lv 9, Mazio at Lv 13; weak only to Light</td></tr>
+<tr><td>Jack-o'-Lantern</td><td>Agilao at Lv 21; blocks Fire</td></tr>
+<tr><td>Oberon</td><td>Zio and Media; Mazio at Lv 17</td></tr>
+<tr><td>Archangel</td><td>Kouha</td></tr>
+</tbody></table></div>
+
+<h3>Where sources differ</h3>
+<div class="callout" id="diffs"><ul>
+<li>Same-Arcana fusion: guides give three rules for which Persona comes out. This tool follows the fusion calculator's rule, which matches every published example found, and marks the 112 pairs where the rules disagree.</li>
+<li>Locked Personas: the tool assumes a fusion skips a Persona you haven't unlocked yet and gives the next one, as the fan calculator does. No guide confirms this.</li>
+<li>Mother Harlot, Qitian Dasheng, Rangda, Sandalphon, Shiisaa and Thoth: affinity sources disagree. Each Persona's page says where.</li>
+<li>Chimera: one guide lists Bash as an innate skill; the others don't, so it isn't listed. Loki's Spell Master: Lv 76 in two sources, 75 in one.</li>
+<li>Heart items: names follow Prima and the fan data; Samurai Gamers' list names other items. Heart item levels come from one data set. Black Frost's item is "Black Frostite" in Prima; one other guide spells it "Black Frostbite".</li>
+<li>Mothman, Decarabia, Lilith and Houou: the Tartarus unlock items come from one guide (Game Rant). TheGamer says Houou needs a request item.</li>
+<li>Seiten Taisei (DLC): one guide says Tower, the fusion data says Chariot. Fusions here use Chariot.</li>
+<li>How many skills a fusion passes on is not confirmed; guides disagree.</li>
+<li>Summon costs are estimates (2,000 plus the square of the summed base stats) unless you enter the price you see in game.</li>
+<li>DLC Personas as fusion ingredients: confirmed only for Satanael; the other DLC recipes come from the fan data.</li>
+<li>Hell Biker: the schedule (PowerPyx) and Samurai Gamers' October walkthrough have Shinjiro's last step on 10/5. Game8 says his episodes must be done by 10/4 and Hell Biker can be fused after you clean his room on 10/28; The Escapist and Samurai Gamers' episode list also put the last episode on 10/28. This tool unlocks Hell Biker on 10/28.</li>
+<li>Mada: PowerPyx and Dotesports give Hanuman + Vasuki + Naga Raja + Ganesha; Prima lists only the first three. This tool uses the four.</li>
+<li>Akihiko's last Linked Episode: PowerPyx puts it on 1/8, The Escapist and Samurai Gamers on 1/4. Horus follows the schedule (1/8).</li>
+<li>Armageddon: Game8, Prima, Dexerto and Dotesports say Satan + Helel. PowerPyx and Samurai Gamers say Lucifer + Helel.</li>
+<li>Picking inherited skills: Game8 says you choose them. Samurai Gamers says you reroll the set instead. Dotesports says the moon phase decides.</li>
+<li>King and I: Prima lists the second Persona as "Black Jack"; Black Frost is the Persona that exists.</li>
+</ul></div>
+
+<h3 id="sources">Sources</h3>
+<p class="lead">Pages read to build and check this tool, and what each was used for.</p>
+<div class="tw"><table><tbody><tr><th>Persona levels, stats, affinities, skills, inheritance, heart items, special recipes (Personas and Fuse tabs)</th><td><a href="https://github.com/aqiu384/megaten-fusion-tool" target="_blank" rel="noopener">aqiu384 megaten-fusion-tool data (fan project)</a> · <a href="https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r" target="_blank" rel="noopener">Prima: compendium list</a> (cross-check) · <a href="https://arcanafuse.com/p3-reload/personas/" target="_blank" rel="noopener">Arcana Fuse: Personas</a> (cross-check)</td></tr><tr><th>Fusion rules</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/439718" target="_blank" rel="noopener">Game8: fusion guide and chart</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3210082034" target="_blank" rel="noopener">Steam: fusion guide</a> (same-Arcana examples) · <a href="https://megatenwiki.com/wiki/Fusion" target="_blank" rel="noopener">Megami Tensei Wiki: fusion</a> · <a href="https://samurai-gamers.com/?p=319296" target="_blank" rel="noopener">Samurai Gamers: fusion guide</a></td></tr><tr><th>Fusion results checked against</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/442763" target="_blank" rel="noopener">Game8 Persona page recipes</a> (116 of 116 match) · <a href="https://persona3reloadfusioncalculator.com/fusion-calculator/" target="_blank" rel="noopener">P3R fusion calculator</a> (recipe counts match; built on the same fan data)</td></tr><tr><th>Passing on skills</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/440333" target="_blank" rel="noopener">Game8: inheriting skills</a> · <a href="https://samurai-gamers.com/?p=305460" target="_blank" rel="noopener">Samurai Gamers: inheritance</a> · <a href="https://megatenwiki.com/wiki/Skills_in_Persona_3_Reload" target="_blank" rel="noopener">Megami Tensei Wiki: skills</a></td></tr><tr><th>Summon cost estimate</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/" target="_blank" rel="noopener">Samurai Gamers: Pixie</a> and <a href="https://persona3reloadfusioncalculator.com/personas/pixie/" target="_blank" rel="noopener">P3R fusion calculator: Pixie</a> (formula checks against both)</td></tr><tr><th>Heart items</th><td><a href="https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r" target="_blank" rel="noopener">Prima: all heart items</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: heart items</a> (disagrees; see below)</td></tr><tr><th>Tartarus and request unlocks</th><td><a href="https://gamerant.com/persona-3-reload-p3r-complete-compendium-guide-fusion-chart/" target="_blank" rel="noopener">Game Rant: compendium and fusion chart</a> · <a href="https://www.rpgsite.net/guide/15324-persona-3-reload-elizabeth-requests-guide-solutions-rewards-for-every-quest" target="_blank" rel="noopener">RPG Site: request rewards</a> · <a href="https://www.thegamer.com/persona-3-reload-p3r-complete-persona-fusion-guide-compendium-100/" target="_blank" rel="noopener">TheGamer: fusion guide</a></td></tr><tr><th>DLC Personas</th><td><a href="https://store.steampowered.com/sub/981711" target="_blank" rel="noopener">Steam: DLC pack</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443506" target="_blank" rel="noopener">Game8: DLC Personas</a> · <a href="https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/" target="_blank" rel="noopener">Siliconera: Satanael</a></td></tr><tr><th>Loki's Spell Master level</th><td><a href="https://gamerant.com/persona-3-reload-best-passive-skills/" target="_blank" rel="noopener">Game Rant: passive skills</a> · <a href="https://arcanafuse.com/p3-reload/personas/loki/" target="_blank" rel="noopener">Arcana Fuse: Loki</a></td></tr><tr><th>Schedule, route fusions, Linked Episode days, Colorless Mask</th><td><a href="https://www.powerpyx.com/persona-3-reload-100-walkthrough/" target="_blank" rel="noopener">PowerPyx 100% walkthrough</a></td></tr><tr><th>Where sources differ</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-october-walkthrough-and-guide/" target="_blank" rel="noopener">Samurai Gamers: October walkthrough</a> · <a href="https://www.powerpyx.com/persona-3-reload-full-persona-compendium/" target="_blank" rel="noopener">PowerPyx: compendium</a> · <a href="https://dotesports.com/persona/news/how-to-unlock-armageddon-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: Armageddon</a></td></tr><tr><th>Arcana Persona lists and base levels</th><td><a href="https://dotesports.com/persona/guides/all-personas-and-arcanas-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: all Personas and their minimum fusion levels</a></td></tr><tr><th>Special fusions, Orpheus Telos</th><td><a href="https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r" target="_blank" rel="noopener">Prima: full compendium</a> · <a href="https://primagames.com/gaming/how-to-fuse-orpheus-telos-in-persona-3-reload" target="_blank" rel="noopener">Prima: Orpheus Telos</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/442718" target="_blank" rel="noopener">Game8: Orpheus Telos</a></td></tr><tr><th>Social Link people, ultimate Personas, rank 10 items</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-social-link-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: Social Link list</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/435602" target="_blank" rel="noopener">Game8: Social Link rewards</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-hidetoshi-odagiri-character-guide" target="_blank" rel="noopener">Samurai Gamers: Hidetoshi</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/440746" target="_blank" rel="noopener">Game8: Screenshot Data</a></td></tr><tr><th>Linked Episode Personas</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-linked-episode-list-and-guide" target="_blank" rel="noopener">Samurai Gamers: Linked Episodes</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/435645" target="_blank" rel="noopener">Game8: Linked Episodes</a> · <a href="https://escapistmagazine.com/persona-3-reload-linked-episodes-rewards-dates" target="_blank" rel="noopener">The Escapist: Linked Episode dates</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443622" target="_blank" rel="noopener">Game8: Shinjiro</a></td></tr><tr><th>Elizabeth's requests</th><td><a href="https://www.powerpyx.com/persona-3-reload-elizabeth-request-guide/" target="_blank" rel="noopener">PowerPyx: request guide</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/439673" target="_blank" rel="noopener">Game8: request list</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-elizabeth-request-17-guide/" target="_blank" rel="noopener">Samurai Gamers: request 17</a></td></tr><tr><th>Theurgy</th><td><a href="https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r" target="_blank" rel="noopener">Prima: Theurgies</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-theurgy-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: Theurgies</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/439812" target="_blank" rel="noopener">Game8: Theurgies</a> · <a href="https://dexerto.com/gaming/persona-3-reload-how-to-unlock-every-theurgy-skill-fusion-spell-2534502" target="_blank" rel="noopener">Dexerto: Theurgies</a></td></tr><tr><th>Fusion basics and passing on skills</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/439718" target="_blank" rel="noopener">Game8: fusion</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/440333" target="_blank" rel="noopener">Game8: inheritance</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-skill-inheritance-guide/" target="_blank" rel="noopener">Samurai Gamers: inheritance</a> · <a href="https://dotesports.com/persona/news/how-to-fuse-personas-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: how to fuse</a></td></tr><tr><th>Shuffle Time cards</th><td><a href="https://primagames.com/tips/persona-3-reload-all-shuffle-time-cards-explained-p3r" target="_blank" rel="noopener">Prima: Shuffle Time cards</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443634" target="_blank" rel="noopener">Game8: Shuffle Time cards</a></td></tr><tr><th>Heart items</th><td><a href="https://primagames.com/tips/what-are-persona-heart-items-in-persona-3-reload-answered-p3r" target="_blank" rel="noopener">Prima: heart items</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: heart items</a> · <a href="https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them" target="_blank" rel="noopener">Dotesports: heart items</a></td></tr><tr><th>Useful early Personas</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/" target="_blank" rel="noopener">Samurai Gamers: Omoikane</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-lilim-persona-guide/" target="_blank" rel="noopener">Lilim</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-oberon-persona-guide/" target="_blank" rel="noopener">Oberon</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/" target="_blank" rel="noopener">Jack-o'-Lantern</a></td></tr><tr><th>Sun and Tower setup steps</th><td><a href="https://rpgsite.net/guide/15343-persona-3-reload-akinari-kamiki-sun-social-link-choices-unlock-guide" target="_blank" rel="noopener">RPG Site: Sun</a> · <a href="https://rpgsite.net/guide/15401-persona-3-reload-mutatsu-tower-social-link-choices-unlock-guide" target="_blank" rel="noopener">RPG Site: Tower</a></td></tr></tbody></table></div>
+</section>
+
+</main>
+<footer><span id="sync" class="sync">Saved on this device.</span></footer>
+<script type="text/plain" id="data">%%DATA%%</script>
+<script type="application/json" id="comp">%%COMP%%</script>
+<script>
+{
+const SLOTS={EM:["Early morning",0],M:["Morning",1],L:["Lunch",2],A:["Afternoon",3],D:["Daytime",4],AS:["After school",5],E:["Evening",6],DH:["Dark Hour",7]};
+const MONTHS=["","January","February","March","April","May","June","July","August","September","October","November","December"];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const KEY="p3r-100-v1",HKEY="p3r-100-hide",LKEY="p3r-100-lvl";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yr=m=>m>=4?2009:2010;
+const sk=(m,d)=>yr(m)*10000+m*100+d;
+const md=day=>`${day.m}/${day.d}`;
+
+/* ---------- Arcana and Persona data ---------- */
+const ARC_ORDER=["Fool","Magician","Priestess","Empress","Emperor","Hierophant","Lovers","Chariot","Justice","Hermit","Fortune","Strength","Hanged Man","Death","Temperance","Devil","Tower","Star","Moon","Sun","Judgement","Aeon"];
+const ARC={};
+ARC_ORDER.forEach((n,i)=>{ARC[n]={n,i,slug:n.toLowerCase().replace(/ /g,"-"),c:`oklch(0.8 0.13 ${Math.round(15+((i*5)%22)*360/22)})`}});
+const ARCDATA={
+"Fool":{who:"S.E.E.S., story ranks",ps:"Orpheus 1,Slime 12,Legion 26,Black Frost 37,Ose 41,Decarabia 54,Loki 69,Susano-o 77,Orpheus Telos 91",ult:["Susano-o",""]},
+"Magician":{who:"Kenji",ps:"Nekomata 3,Jack Frost 8,Jack-o'-Lantern 15,Hua Po 19,Sati 29,Orobas 39,Rangda 50,Surt 60,Futsunushi 74",ult:["Futsunushi","Handmade Choker"]},
+"Priestess":{who:"Fuuka",ps:"Apsaras 2,Unicorn 11,High Pixie 20,Sarasvati 32,Ganga 41,Parvati 48,Kikuri-Hime 61,Scathach 75",ult:["Scathach","Headphones"]},
+"Empress":{who:"Mitsuru",ps:"Leanan Sidhe 21,Yaksini 32,Hariti 48,Gabriel 62,Skadi 68,Mother Harlot 77,Alilat 84",ult:["Alilat","Motorcycle Key"]},
+"Emperor":{who:"Hidetoshi",ps:"Forneus 7,Oberon 16,Take-Mikazuchi 23,King Frost 34,Naga Raja 43,Belphegor 53,Barong 63,Odin 74",ult:["Odin","Cheap Lighter"]},
+"Hierophant":{who:"Old couple",ps:"Omoikane 7,Berith 13,Shiisaa 23,Flauros 33,Thoth 40,Mishaguji 48,Daisoujou 59,Kohryu 71",ult:["Kohryu","Persimmon Fruit"]},
+"Lovers":{who:"Yukari",ps:"Pixie 2,Silky 5,Tam Lin 13,Narcissus 23,Queen Medb 28,Saki Mitama 36,Titania 49,Raphael 60,Cybele 67",ult:["Cybele","Yukari's Strap"]},
+"Chariot":{who:"Kazushi",ps:"Ara Mitama 6,Chimera 9,Zouchouten 14,Mithras 24,Oni 31,Shiki-Ouji 45,Koumokuten 52,Thor 64",ult:["Thor","Sports Tape"]},
+"Justice":{who:"Chihiro",ps:"Angel 4,Archangel 10,Principality 16,Power 25,Virtue 32,Dominion 42,Throne 52,Melchizedek 66",ult:["Melchizedek","Manga"]},
+"Hermit":{who:"MMORPG",ps:"Onmoraki 8,Naga 17,Lamia 25,Mothman 31,Dakini 38,Kurama Tengu 46,Nebiros 52,Kumbhanda 61,Arahabaki 68",ult:["Arahabaki","Screenshot Data"]},
+"Fortune":{who:"Keisuke",ps:"Fortuna 15,Sandman 20,Kushi Mitama 28,Clotho 37,Lachesis 44,Atropos 56,Norn 65,Lakshmi 73",ult:["Lakshmi","Award Letter"]},
+"Strength":{who:"Yuko",ps:"Valkyrie 10,Rakshasa 15,Matador 22,Jikokuten 29,Hanuman 36,White Rider 46,Siegfried 54,Kali 63,Atavaka 72",ult:["Atavaka","Kids' Letter"]},
+"Hanged Man":{who:"Maiko",ps:"Inugami 10,Take-Minakata 20,Orthrus 27,Vasuki 38,Hecatoncheires 47,Mada 57,Hell Biker 65,Attis 73",ult:["Attis","Bead Ring"]},
+"Death":{who:"Pharos, story ranks",ps:"Pisaca 15,Pale Rider 23,Loa 33,Samael 41,Mot 58,Alice 68,Thanatos 78",ult:["Thanatos",""]},
+"Temperance":{who:"Bebe",ps:"Nigi Mitama 12,Mitra 22,Genbu 30,Seiryu 38,Okuninushi 44,Suzaku 55,Byakko 63,Yurlungur 71",ult:["Yurlungur","Money Pouch"]},
+"Devil":{who:"Tanaka",ps:"Lilim 8,Mokoi 18,Baphomet 30,Incubus 37,Succubus 47,Pazuzu 56,Lilith 65,Abaddon 76,Beelzebub 81",ult:["Beelzebub","Thank-you Letter"]},
+"Tower":{who:"The monk",ps:"Eligor 31,Cu Chulainn 40,Bishamonten 60,Qitian Dasheng 67,Mara 75,Masakado 79,Shiva 82,Chi You 86",ult:["Chi You","Reserve Tag"]},
+"Star":{who:"Mamoru",ps:"Neko Shogun 17,Setanta 29,Kaiwan 42,Ganesha 51,Garuda 64,Houou 70,Saturnus 76,Helel 88",ult:["Helel","Car Key"]},
+"Moon":{who:"Nozomi",ps:"Gurulu 14,Yamata-no-Orochi 25,Girimekhala 39,Dionysus 49,Chernobog 56,Seth 62,Baal Zebul 72,Sandalphon 80",ult:["Sandalphon","Gourmet License"]},
+"Sun":{who:"Akinari",ps:"Yatagarasu 24,Thunderbird 35,Quetzalcoatl 45,Jatayu 55,Horus 67,Vishnu 78,Asura 85",ult:["Asura","Worn Notebook"]},
+"Judgement":{who:"S.E.E.S., story ranks",ps:"Anubis 40,Trumpeter 59,Michael 70,Satan 82,Lucifer 89,Messiah 91",ult:["Messiah",""]},
+"Aeon":{who:"Aigis",ps:"Nidhoggr 47,Uriel 57,Ananta 73,Metatron 87",ult:["Metatron","Charred Screw"]}
+};
+const SPECIAL={
+"Fortuna":["Angel","Silky","Unicorn"],
+"Pale Rider":["Berith","Gurulu","Matador"],
+"Flauros":["Forneus","Berith","Eligor"],
+"Black Frost":["Jack Frost","Jack-o'-Lantern","King Frost"],
+"Parvati":["Sati","Sarasvati","Dakini"],
+"Mada":["Hanuman","Vasuki","Naga Raja","Ganesha"],
+"Norn":["Clotho","Lachesis","Atropos"],
+"Alice":["Pixie","Lilim","Narcissus","Titania"],
+"Kohryu":["Genbu","Seiryu","Suzaku","Byakko"],
+"Mara":["Incubus","Pazuzu","Mot","Kumbhanda","Attis"],
+"Susano-o":["Take-Minakata","Take-Mikazuchi","Okuninushi","Shiki-Ouji","Kikuri-Hime"],
+"Thanatos":["Pisaca","Pale Rider","Loa","Samael","Mot","Alice"],
+"Masakado":["Zouchouten","Jikokuten","Koumokuten","Bishamonten"],
+"Beelzebub":["Incubus","Succubus","Pazuzu","Lilith","Baal Zebul","Abaddon"],
+"Shiva":["Barong","Rangda"],
+"Asura":["Rakshasa","Girimekhala","Bishamonten","Qitian Dasheng","Atavaka","Vishnu"],
+"Metatron":["Uriel","Raphael","Gabriel","Michael"],
+"Lucifer":["Samael","Abaddon","Beelzebub","Satan","Helel"],
+"Messiah":["Orpheus","Thanatos"],
+"Orpheus Telos":["Thanatos","Asura","Chi You","Metatron","Helel","Messiah"]
+};
+const LINKED_AFTER={"Hell Biker":20091028};
+const LINKED=[["Surt","Junpei","Baseball Glove","Junpei: Linked Episode ending"],["Horus","Akihiko","Hand Wraps","Akihiko: Linked Episode ending"],["Byakko","Koromaru","Koromaru's Collar","Koromaru: Linked Episode ending"],["Michael","Ken","Silver Key","Ken: Linked Episode ending"],["Hell Biker","Shinjiro","Incomplete Form","Check Shinjiro's drawer"],["Saturnus","Ryoji","Music Box","Ryoji's Linked Episode ending"]];
+const PERS={};
+for(const a of ARC_ORDER){ARCDATA[a].list=ARCDATA[a].ps.split(",").map(s=>{const m=s.match(/^(.*) (\d+)$/);const p={n:m[1],l:+m[2],a};PERS[p.n]=p;return p})}
+const plink=n=>{const p=PERS[n];return p?`<a href="#p/${n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}">${esc(n)}</a>`:esc(n)};
+
+/* ---------- schedule parse ---------- */
+const days=[];const byKey=new Map();
+for(const line of document.getElementById("data").textContent.trim().split("\n")){
+  const [mdS,slot,facts]=line.split("|");const [m,d]=mdS.split("/").map(Number);
+  const k=sk(m,d);let day=byKey.get(k);
+  if(!day){day={m,d,k,slots:[]};byKey.set(k,day);days.push(day)}
+  day.slots.push({slot,items:facts.split(";").map((t,i)=>({id:`${m}-${d}-${slot}-${i}`,t:t.trim()}))});
+}
+days.sort((a,b)=>a.k-b.k);
+for(const day of days)day.slots.sort((a,b)=>SLOTS[a.slot][1]-SLOTS[b.slot][1]);
+const order=[];for(const day of days)for(const s of day.slots)for(const it of s.items){it.day=day;it.slot=s.slot;order.push(it)}
+const cutK=sk(4,18),cutS=SLOTS.E[1];
+const defaultDone=()=>new Set(order.filter(it=>it.day.k<cutK||(it.day.k===cutK&&SLOTS[it.slot][1]<cutS)).map(it=>it.id));
+
+/* classify each line: Social Link (by Arcana) or an activity type */
+const RANK=new RegExp(`→ (${ARC_ORDER.join("|")}) (\\d+)`);
+const WHO={"Maiko":"Hanged Man","Nozomi":"Moon","Old couple":"Hierophant","MMORPG":"Hermit","Tanaka":"Devil","Mamoru":"Star","Akinari":"Sun","Keisuke":"Fortune","Kenji":"Magician","Kazushi":"Chariot","Yuko":"Strength","Chihiro":"Justice","Bebe":"Temperance","Hidetoshi":"Emperor","Fuuka":"Priestess","Yukari":"Lovers","Mitsuru":"Empress","Aigis":"Aeon","Monk":"Tower"};
+const WHO_RE=new RegExp(`^(${Object.keys(WHO).join("|")})(?= \\(| →| event|$)`);
+const PHONE=/^Accept (\w+)'s phone invite/;
+const SETUP=[[/^(Talk to )?Chihiro on 2F/,"Justice"],[/give Maiko/,"Hanged Man"],[/Bookworms|Persimmon Leaf/,"Hierophant"],[/monk|^Drinks in order/,"Tower"],[/young man's pen|Red Fountain Pen/,"Sun"]];
+const CATS={link:"Linked Episode",vel:"Persona",req:"Request",tart:"Tartarus",cls:"School",stat:"Stats",money:"Money",dorm:"Dorm",story:"Story",misc:""};
+function classify(t){
+  let m=t.match(RANK);
+  if(m){const a=m[1];return{k:"sl",a,rank:+m[2],story:a==="Fool"||a==="Death"||a==="Judgement"||/^(Story|Automatic|Reach floor)/.test(t)}}
+  m=t.match(WHO_RE);if(m)return{k:"sl",a:WHO[m[1]]};
+  m=t.match(PHONE);if(m&&WHO[m[1]])return{k:"sl",a:WHO[m[1]]};
+  for(const [re,arc] of SETUP)if(re.test(t))return{k:"sl",a:arc,story:true};
+  if(/Linked Episode/.test(t))return{k:"link"};
+  if(/Velvet Room|[Ff]use |[Ff]usion|compendium|Persona|Colorless Mask/.test(t))return{k:"vel"};
+  if(/[Rr]equest|Elizabeth/.test(t))return{k:"req"};
+  if(/Tartarus|Reach floor|Reach level|Monad|missing person|Twilight|[Cc]hest|Reaper|Nyx|Story battle|Theurgy|Odd Morsel|materials out/.test(t))return{k:"tart"};
+  if(/Class answer|Class question|[Ee]xam|Stay awake|Career experience|Summer school|Leave the classroom/.test(t))return{k:"cls"};
+  if(/→ (Courage|Charm|Academics)|Arcade:|Wild Duck|Wakatsu|Hagakure|Dorm computer|Karaoke|Study|Nurse's office|[Nn]otes? from|Note/.test(t))return{k:"stat"};
+  if(/Sell|¥|part-time|fortune reading|Police station/.test(t))return{k:"money"};
+  if(/Read with|Cook with|[Gg]arden|Walk Koromaru|Watch TV|Watch a DVD|Make coffee|Tea with|Brush Koromaru|[Pp]lant |[Hh]arvest/.test(t))return{k:"dorm"};
+  if(/Story event|Automatic event/.test(t))return{k:"story"};
+  return{k:"misc"};
+}
+for(const it of order)it.c=classify(it.t);
+const findIt=f=>order.find(it=>typeof f==="string"?it.t.includes(f):f.test(it.t));
+
+/* gates: what unlocks each locked Persona */
+const GATES={};const UNL=new Map();
+const addUnl=(it,p)=>{if(!it)return;if(!UNL.has(it.id))UNL.set(it.id,[]);UNL.get(it.id).push(p)};
+for(const a of ARC_ORDER){const [p,item]=ARCDATA[a].ult;const it=findIt(new RegExp(`→ ${a} 10(?!\\d)`));
+  ARCDATA[a].maxIt=it;GATES[p]={it,why:`${a} rank 10${item?` (${item})`:""}`};addUnl(it,p)}
+for(const [p,who,item,f] of LINKED){const it=findIt(f);GATES[p]={it,after:LINKED_AFTER[p],why:`${who}'s Linked Episode (${item})`};addUnl(it,p)}
+{const it=findIt("receive the Colorless Mask");GATES["Orpheus Telos"]={it,why:"Colorless Mask, all Social Links at rank 10"};addUnl(it,"Orpheus Telos")}
+
+/* ---------- state ---------- */
+let state={done:defaultDone(),t:0,lvl:null};
+try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);state.done=new Set(v.done);state.t=v.t||0}}catch(e){}
+try{const l=+localStorage.getItem(LKEY);if(l>0)state.lvl=l}catch(e){}
+try{if(localStorage.getItem(HKEY)==="0")document.body.classList.remove("hide")}catch(e){}
+
+const atK=()=>{const nx=order.find(it=>!state.done.has(it.id));return nx?nx.day.k:99999999};
+const gateK=g=>Math.max(g.it.day.k,g.after||0);
+const gateMd=g=>{const k=gateK(g);return `${Math.floor(k/100)%100}/${k%100}`};
+const gateOpen=g=>!g||!g.it||((state.done.has(g.it.id)||(PT.dateK||0)>=g.it.day.k)&&(!g.after||progK()>=g.after));
+const derivedLvl=()=>{let L=0;for(const it of order){if(!state.done.has(it.id))continue;const m=it.t.match(/^Reach level (\d+)/);if(m)L=Math.max(L,+m[1])}return L||10};
+const curLvl=()=>state.lvl||derivedLvl();
+const best=(a,L)=>{let b=null;for(const p of ARCDATA[a].list)if(p.l<=L&&available(p.n))b=p;return b};
+const rankOf=a=>{let r=0;for(const it of order)if(it.c.a===a&&it.c.rank&&state.done.has(it.id))r=Math.max(r,it.c.rank);return r};
+
+/*%%FUSIONJS%%*/
+
+/* ---------- schedule render ---------- */
+const fmt=t=>{let h=esc(t);
+  h=h.replace(/(→ [A-Za-z ]+?(?:\d+|maxed))/g,'<span class="rank">$1</span>');
+  h=h.replace(/\(missable[^)]*\)/g,m=>`<span class="miss">${m}</span>`);
+  h=h.replace(/\(optional\)/g,'<span class="opt">(optional)</span>');
+  return h};
+const colOf=c=>c.a?ARC[c.a].c:`var(--c-${c.k})`;
+const itemHtml=it=>{const c=it.c;const tag=c.a?c.a:CATS[c.k];let extra="";
+  if(c.k==="sl"&&!c.story)extra+=`<span class="carry" data-a="${c.a}"></span>`;
+  const un=UNL.get(it.id);if(un)extra+=un.map(p=>{const P=PERS[p];return`<a class="chip" href="#p/${CP[p].slug}" style="--c:${ARC[P.a].c}"><b>Unlocks</b>${esc(p)} · Lv ${P.l}${GATES[p].after?` · from ${gateMd(GATES[p])}`:""}</a>`}).join("");
+  return `<label class="it" style="--c:${colOf(c)}"><input type="checkbox" data-id="${it.id}"><span class="box"></span><span class="t">${tag?`<span class="tag">${esc(tag)}</span>`:""}<span class="tx">${fmt(it.t)}</span>${extra?`<span class="chips">${extra}</span>`:""}</span></label>`};
+const dayHtml=(day,prev)=>{
+  const wd=WD[new Date(yr(day.m),day.m-1,day.d).getDay()];
+  let free="";
+  if(prev&&prev.m===day.m){const gap=[];for(let x=prev.d+1;x<day.d;x++)gap.push(`${day.m}/${x}`);if(gap.length)free=`<span class="free">Free before: ${gap.length>3?gap[0]+"–"+gap[gap.length-1]:gap.join(", ")}</span>`}
+  return `<section class="day" id="day-${day.k}"><div class="dh"><span class="date">${day.m}/${day.d} <span class="wd">${wd}</span></span><button class="dsum" type="button" data-k="${day.k}" aria-expanded="false" hidden></button>${free}</div>`+
+  day.slots.map(s=>`<div class="slot" data-s="${s.slot}"><div class="sl${s.slot==="DH"?" dh2":""}">${SLOTS[s.slot][0]}</div><div>`+s.items.map(itemHtml).join("")+`</div></div>`).join("")+`</section>`};
+const months=[];for(const day of days){const key=`${yr(day.m)}-${day.m}`;let mo=months[months.length-1];if(!mo||mo.key!==key){mo={key,m:day.m,days:[]};months.push(mo)}mo.days.push(day)}
+const list=document.getElementById("list");
+list.innerHTML=months.map(mo=>`<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${yr(mo.m)}</h2>`+mo.days.map((d,i)=>dayHtml(d,mo.days[i-1])).join("")+`</div>`).join("");
+const boxes=new Map();for(const b of list.querySelectorAll("input[data-id]"))boxes.set(b.dataset.id,b);
+const carries=[...list.querySelectorAll(".carry")];
+document.getElementById("key").innerHTML=Object.entries(CATS).filter(([k,v])=>v).map(([k,v])=>`<span class="tag" style="--c:var(--c-${k})">${v}</span>`).join("");
+
+const carryHtml=(a,L)=>{const b=best(a,L);const A=ARC[a];
+  return b?`<a class="chip" href="#p/${CP[b.n].slug}" style="--c:${A.c}"><b>Bring</b>${esc(b.n)} · Lv ${b.l}</a>`
+          :`<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>Bring</b>no ${esc(a)} Persona at Lv ${L} yet</a>`};
+
+/* ---------- arcana render ---------- */
+function renderArcana(L){
+  document.getElementById("idx").innerHTML=ARC_ORDER.map(a=>`<a href="#arc-${ARC[a].slug}" style="--c:${ARC[a].c}">${a}<span>${rankOf(a)}/10</span></a>`).join("");
+  const rows=[];for(const p in GATES){const g=GATES[p];if(g.it)rows.push({p,g})}
+  rows.sort((x,y)=>gateK(x.g)-gateK(y.g)||PERS[x.p].l-PERS[y.p].l);
+  document.getElementById("unlocks").innerHTML=rows.map(({p,g})=>{const P=PERS[p];const got=gateOpen(g);
+    return `<tr class="${got?"got":""}"><td class="n"><a href="#day-${g.it.day.k}">${gateMd(g)}</a></td><td><span class="pill" style="--c:${ARC[P.a].c}">${P.a}</span>${esc(p)} <small class="src">Lv ${P.l}</small></td><td>${esc(g.why)}${got?" ✓":""}</td></tr>`}).join("");
+  const nx=order.findIndex(it=>!state.done.has(it.id));
+  document.getElementById("cards").innerHTML=ARC_ORDER.map(a=>{const A=ARC[a],D=ARCDATA[a];const b=best(a,L);const r=rankOf(a);
+    const chips=D.list.map(p=>{const av=available(p.n);const lw=av?null:lockWhy(p.n);
+      const cls=!av?"p lock":p.l>L?"p":(p===b?"p best":"p ok");
+      return `<a class="${cls}" href="#p/${CP[p.n].slug}" title="${esc(lw?`${lw.why}${lw.when?", "+lw.when:""}`:"")}">${esc(p.n)}<b>LV ${p.l}</b>${lw?`<i>${lw.when?`from ${esc(lw.when)}`:lw.dlc?"DLC":lw.req?`request #${lw.req}`:"locked"}</i>`:""}</a>`}).join("");
+    const specials=D.list.filter(p=>SPECIAL[p.n]).map(p=>`<dd>${esc(p.n)} = ${SPECIAL[p.n].map(plink).join(" + ")}</dd>`).join("");
+    const gated=D.list.filter(p=>GATES[p.n]&&GATES[p.n].it).map(p=>{const g=GATES[p.n];return`<dd>${esc(p.n)}: ${esc(g.why)}, <a href="#day-${g.it.day.k}">${gateMd(g)}</a></dd>`}).join("");
+    const upcoming=order.slice(nx<0?order.length:nx).filter(it=>it.c.a===a&&!it.c.story&&!state.done.has(it.id));
+    const ups=upcoming.slice(0,6).map(it=>`<a href="#day-${it.day.k}">${md(it.day)}</a>`).join(", ")+(upcoming.length>6?` <small>and ${upcoming.length-6} more</small>`:"");
+    return `<section class="arc" id="arc-${A.slug}" style="--c:${A.c}"><div class="ah"><h3>${a}</h3><span class="who">${esc(D.who)}</span><span class="rk">RANK ${r}/10</span></div>
+<div class="meter"><i style="width:${r*10}%"></i></div>
+<div class="ps">${chips}</div>
+<dl>${b&&!/story/.test(D.who)?`<dt>Bring</dt><dd>${esc(b.n)} (Lv ${b.l}) at your Lv ${L}</dd>`:""}
+${gated?`<dt>Locked</dt>${gated}`:""}
+${specials?`<dt>Special</dt>${specials}`:""}
+${ups?`<dt>Next days</dt><dd>${ups}</dd>`:""}</dl></section>`}).join("");
+}
+
+/* ---------- paint ---------- */
+const nextItem=()=>order.find(it=>!state.done.has(it.id));
+const lvlIn=document.getElementById("lvl");
+function paint(){
+  for(const [id,b] of boxes){b.checked=state.done.has(id);b.parentElement.classList.toggle("x",b.checked)}
+  const nx=nextItem();
+  for(const day of days){const el=document.getElementById("day-"+day.k);
+    const all=day.slots.every(s=>s.items.every(it=>state.done.has(it.id)));
+    el.classList.toggle("done",all);el.classList.toggle("now",!!nx&&nx.day===day);
+    const fin=[];let tk=0;
+    for(const s of day.slots){const sd=s.items.every(it=>state.done.has(it.id));el.querySelector(`.slot[data-s="${s.slot}"]`).classList.toggle("sdone",sd);if(sd)fin.push(SLOTS[s.slot][0]);else tk+=s.items.filter(it=>state.done.has(it.id)).length}
+    if(tk)fin.push(`${tk} ticked`);
+    const sum=el.querySelector(".dsum");sum.hidden=all||!fin.length;
+    if(!sum.hidden){const op=el.classList.contains("open");sum.textContent=op?"Hide finished":`✓ ${fin.join(", ")} · show`;sum.setAttribute("aria-expanded",String(op))}}
+  for(const mo of months){document.getElementById("month-"+mo.key).classList.toggle("done",mo.days.every(d=>document.getElementById("day-"+d.k).classList.contains("done")))}
+  const n=state.done.size,tot=order.length;
+  document.getElementById("fill").style.width=(100*Math.min(n,tot)/tot).toFixed(1)+"%";
+  document.getElementById("where").textContent=nx?`Next: ${nx.day.m}/${nx.day.d} ${SLOTS[nx.slot][0].toLowerCase()} · ${Math.min(n,tot)} of ${tot} done`:`All ${tot} done`;
+  const L=curLvl();
+  if(document.activeElement!==lvlIn){lvlIn.value=L;lvlIn.classList.toggle("est",!state.lvl);lvlIn.title=state.lvl?"Your level":"Estimated from your ticks. Type your level."}
+  for(const s of carries)s.innerHTML=carryHtml(s.dataset.a,L);
+  const nxI=order.findIndex(it=>!state.done.has(it.id));
+  const up=nxI<0?[]:order.slice(nxI).filter(it=>it.c.k==="sl"&&!it.c.story&&!state.done.has(it.id)).slice(0,5);
+  document.getElementById("upnext").innerHTML=`<h3>Next Social Links</h3>`+(up.length?up.map(it=>{const A=ARC[it.c.a];const b=best(it.c.a,L);
+    return `<a class="ur" href="#day-${it.day.k}" style="--c:${A.c}"><span class="d">${md(it.day)}</span><span class="pill">${it.c.a}</span><span class="w"><span>${fmt(it.t)}</span><small>${b?`Bring ${esc(b.n)} (Lv ${b.l})`:`No ${esc(it.c.a)} Persona at your level yet`}</small></span></a>`}).join(""):`<p class="lead">None left.</p>`);
+  renderArcana(L);
+  paintComp();
+}
+
+/* ---------- tabs and links ---------- */
+const panels={};for(const k of ["schedule","arcana","personas","persona","fuse","fusion"])panels[k]=document.getElementById(k);
+const tabFor=h=>h.startsWith("arc-")||h==="arcana"?"arcana":h.startsWith("p/")?"persona":h==="personas"||h==="fuse"||h==="fusion"?h:h==="sources"||h==="diffs"?"fusion":"schedule";
+function route(scroll){const h=decodeURIComponent(location.hash.slice(1));const tab=tabFor(h);
+  for(const k in panels)panels[k].hidden=k!==tab;
+  const tabKey=tab==="persona"?"personas":tab;
+  for(const a of document.querySelectorAll(".tabs a"))a.toggleAttribute("aria-current",false),a.dataset.tab===tabKey&&a.setAttribute("aria-current","page");
+  paintComp();
+  if(!scroll)return;
+  const el=h&&!panels[h]&&!h.startsWith("p/")?document.getElementById(h):null;
+  if(el){if(el.classList.contains("day")&&el.classList.contains("done")&&document.body.classList.contains("hide")){document.body.classList.remove("hide");setSd()}
+    requestAnimationFrame(()=>el.scrollIntoView({block:"start"}))}
+  else if(tab==="schedule"&&!h)jump();else window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>route(true));
+function jump(){const nx=nextItem();if(!nx)return;
+  if(location.hash&&tabFor(location.hash.slice(1))!=="schedule"){history.replaceState(null,"","#schedule");route(false)}
+  document.getElementById("day-"+nx.day.k).scrollIntoView({block:"start"})}
+
+/* ---------- save ---------- */
+let ref=null,pending=null,writing=false;
+const syncEl=document.getElementById("sync");
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({done:[...state.done],t:state.t}));state.lvl?localStorage.setItem(LKEY,String(state.lvl)):localStorage.removeItem(LKEY)}catch(e){}}
+function queuePush(){if(!ref)return;clearTimeout(pending);pending=setTimeout(push,800)}
+async function push(){if(!ref||writing){queuePush();return}writing=true;
+  try{const doc={done:[...state.done].join(","),t:state.t};if(state.lvl)doc.lvl=state.lvl;await ref.set(doc);syncEl.textContent="Synced to your account."}catch(e){syncEl.textContent="Saved on this device. Account sync failed."}
+  writing=false}
+let pt=null;
+const changed=(later)=>{state.t=Date.now();saveLocal();queuePush();clearTimeout(pt);if(later)pt=setTimeout(paint,450);else paint()};
+const holds=new Map();
+list.addEventListener("change",e=>{const b=e.target;if(!b.dataset||!b.dataset.id)return;const id=b.dataset.id,lab=b.parentElement;
+  b.checked?state.done.add(id):state.done.delete(id);
+  state.t=Date.now();saveLocal();queuePush();
+  clearTimeout(holds.get(id));holds.delete(id);lab.classList.toggle("x",b.checked);
+  if(b.checked){lab.classList.add("hold");holds.set(id,setTimeout(()=>{holds.delete(id);lab.classList.remove("hold");if(!holds.size)paint()},2000))}
+  else{lab.classList.remove("hold");if(!holds.size)paint()}});
+list.addEventListener("click",e=>{const b=e.target.closest(".dsum");if(!b)return;document.getElementById("day-"+b.dataset.k).classList.toggle("open");paint()});
+lvlIn.addEventListener("change",()=>{const v=Math.round(+lvlIn.value);state.lvl=v>=1&&v<=99?v:null;changed()});
+document.getElementById("jump").addEventListener("click",jump);
+const sd=document.getElementById("showdone");
+function setSd(){sd.textContent=document.body.classList.contains("hide")?"Show finished days":"Hide finished days"}setSd();
+sd.addEventListener("click",()=>{document.body.classList.toggle("hide");setSd();try{localStorage.setItem(HKEY,document.body.classList.contains("hide")?"1":"0")}catch(e){}});
+const rs=document.getElementById("reset");let armed=false;
+rs.addEventListener("click",()=>{if(!armed){armed=true;rs.textContent="Tap again to confirm";setTimeout(()=>{armed=false;rs.textContent="Start over at 4/18 evening"},4000);return}
+  armed=false;rs.textContent="Start over at 4/18 evening";state.done=defaultDone();state.lvl=null;changed();jump()});
+
+compEvents();paint();route(true);
+
+/* account sync: newest save wins */
+if(window.claude&&claude.use)Promise.all([claude.use("db"),claude.use("user")]).then(async([d,u])=>{
+  if(!d||!u)return;const id=await u.id();if(!id)return;ptSync(d,id);ref=d.doc("data/users/"+id+"/p3r100");
+  ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;
+    const v=s.exists?s.data():null;
+    if(v&&v.t>state.t){state={done:new Set(v.done?v.done.split(","):[]),t:v.t,lvl:v.lvl||null};saveLocal();paint();if(!location.hash||tabFor(location.hash.slice(1))==="schedule")jump();syncEl.textContent="Synced to your account."}
+    else if(state.t>0&&(!v||v.t<state.t)){push()}
+    else syncEl.textContent="Synced to your account.";
+  },()=>{syncEl.textContent="Saved on this device. Account sync unavailable."});
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
