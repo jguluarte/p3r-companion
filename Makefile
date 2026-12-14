@@ -1,5 +1,5 @@
 
-.PHONY: build test npm clean
+.PHONY: build test npm lint clean
 
 build:
 	python3 build.py
@@ -12,6 +12,11 @@ npm: .make-timestamp.npm
 .make-timestamp.npm: tests/package.json tests/package-lock.json
 	npm --prefix tests install --silent
 	@touch $@
+
+lint:
+	yamllint --strict .
+	prettier --check .
+	editorconfig-checker
 
 clean:
 	-rm -rf dist/ .make-timestamp*
