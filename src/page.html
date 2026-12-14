@@ -3244,6 +3244,14 @@
       %%COMP%%
     </script>
     <script>
+      /* its own script, so it also reports a main script that fails to parse */
+      function showStartError(e) {
+        const where = document.getElementById("where");
+        where.textContent = `Couldn't start: ${e.message}`;
+      }
+      addEventListener("error", showStartError);
+    </script>
+    <script>
       {
         const SLOTS = {
           EM: ["Early morning", 0],
@@ -6182,6 +6190,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               await loadAccount();
             })
             .catch(() => {});
+        removeEventListener("error", showStartError);
       }
     </script>
   </body>
