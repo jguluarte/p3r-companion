@@ -1,0 +1,11 @@
+{
+  "name": "p3r-companion-tests",
+  "private": true,
+  "description": "Checks that drive the built page in jsdom",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "dependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
