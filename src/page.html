@@ -220,9 +220,6 @@
         margin: 0 0 8px;
         padding-left: 20px;
       }
-      details.notes li:nth-child(even) {
-        color: var(--ink);
-      }
       .key {
         display: flex;
         flex-wrap: wrap;
@@ -1436,6 +1433,9 @@
           sans-serif;
         text-decoration: none;
       }
+      ul.spaced > li + li {
+        margin-top: 0.5em;
+      }
       ul.rl,
       ul.bl {
         list-style: none;
@@ -1890,7 +1890,7 @@
         <div class="upnext" id="upnext"></div>
         <details class="notes">
           <summary>How to read this</summary>
-          <ul>
+          <ul class="spaced">
             <li>
               Numbers in brackets are the options to pick at each prompt, in
               order. "Any" means any option works. Where two sets are given
