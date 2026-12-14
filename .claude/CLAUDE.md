@@ -41,9 +41,6 @@ the slug `522e21df-0cd2-496e-a0b5-ca597ba11155`). It is built from
 new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
 the saving code uses.
 
-`make deploy` builds the page and runs the start-up test in WebKit, a real
-browser. The page is published only after it passes and Justin says yes.
-
 Read the claude-artifacts guide's pages topic before the first publish of a
 session. Ask Justin before every publish: it replaces what he plays with.
 
