@@ -181,7 +181,8 @@ function ptLoad(raw) {
       ? v.plan.sk.filter((s) => SK[s]).slice(0, 8)
       : [];
   }
-  /* carried marks set aside while the schedule gave the same, and ones a fusion line used up, so unchecking gives them back */
+  /* carried marks set aside while the schedule gave the same, and ones a fusion
+     line used up, so unchecking gives them back */
   if (obj(v.tr))
     for (const n of Object.keys(v.tr)) if (CP[n]) b.tr[n] = !!v.tr[n];
   if (obj(v.cl))
@@ -659,7 +660,8 @@ function reqOpen(n) {
 }
 /* a missing Persona costs more to plan around when it's a special fusion, and much more when it's locked */
 const missWeight = (p) => (p.rec ? p.rec.length : 1) + (usable(p) ? 0 : 10);
-/* a missing part he can fuse tonight from what he carries or has registered; a carried copy that isn't registered is used once */
+/* a missing part he can fuse tonight from what he carries or has registered; a
+   carried copy that isn't registered is used once */
 function ownRecipe(p, inPlan, taken) {
   if (p.rec || dlcOff(p) || !usable(p)) return null;
   const r =
@@ -697,7 +699,8 @@ function scoreSel(sel, W, S) {
   }
   let clash = 0,
     extra = 0;
-  /* a reg use already counts its summon in its option's cost; a held copy that's also registered costs a summon for each extra use */
+  /* a reg use already counts its summon in its option's cost; a held copy
+     that's also registered costs a summon for each extra use */
   for (const [p, { g, n }] of uses)
     if (n > 1) {
       if (g.k === "reg") {
@@ -830,7 +833,8 @@ function buildPlans(T, want, S) {
         continue;
       }
       own.set(Y, r);
-      /* a carried copy that's also the next Social Link pick: summon it back after if registered, else it clashes (as in scoreSel) */
+      /* a carried copy that's also the next Social Link pick: summon it back
+         after if registered, else it clashes (as in scoreSel) */
       for (const y of r.ings) {
         const o = mine(y) || {},
           c = o.cost != null ? o.cost : estCost(y);
@@ -852,7 +856,8 @@ function buildPlans(T, want, S) {
       b.cost += oc;
     }
     b.own = own;
-    /* passing on more than one skill in one fusion isn't confirmed for every level, so such a plan isn't called ready */
+    /* passing on more than one skill in one fusion isn't confirmed for every
+       level, so such a plan isn't called ready */
     const multi =
       b.cov.size > 1 ||
       b.sel.some(
@@ -1605,7 +1610,8 @@ function planHtml(T, pl, i, S) {
     return left;
   };
   const MULTI = ` <sup class="flag">?</sup>`;
-  /* the first use of a copy he carries is free; a registered one is summoned for each use; a second use of one he only carries clashes */
+  /* the first use of a copy he carries is free; a registered one is summoned
+     for each use; a second use of one he only carries clashes */
   const use = (p, g) => {
     const n = used.get(p) || 0;
     used.set(p, n + 1);

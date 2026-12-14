@@ -3627,7 +3627,9 @@
           story: "Story",
           misc: "",
         };
-        /* which social stat a line raises. Sources: MegaTen Wiki (Social Stat, P3R table), Dexerto (arcade schedule and computer programs), RPG Site (social stats guide).
+        /* which social stat a line raises. Sources: MegaTen Wiki (Social Stat,
+           P3R table), Dexerto (arcade schedule and computer programs), RPG Site
+           (social stats guide).
    Be Blue V and Screen Shot jobs stay untagged: the sources disagree on their stats */
         const STAT_OF = [
           [/→ (Courage|Charm|Academics)/, (m) => m[1]],
@@ -3778,12 +3780,14 @@
             };
           return null;
         }
-        /* hangouts that can raise a rank: rank-ups past 1, and hangouts or phone invites with no rank given. Not rank 1, setup or story steps */
+        /* hangouts that can raise a rank: rank-ups past 1, and hangouts or
+           phone invites with no rank given. Not rank 1, setup or story steps */
         const earns = (it) =>
           it.c.k === "sl" &&
           !it.c.story &&
           (it.c.rank ? it.c.rank >= 2 : !/\bevent\b/i.test(it.t));
-        /* Social Links between one Dark Hour and the next: the Velvet Room visit in that Dark Hour is the time to fuse for them */
+        /* Social Links between one Dark Hour and the next: the Velvet Room
+           visit in that Dark Hour is the time to fuse for them */
         const PREP = new Map();
         {
           let anchor = null;
@@ -3914,7 +3918,8 @@
           }
           return L;
         };
-        /* the Persona to carry for an Arcana: one he carries; then the one the schedule has him get for that day; then one registered
+        /* the Persona to carry for an Arcana: one he carries; then the one the
+           schedule has him get for that day; then one registered
    (cheapest to summon); then the strongest he can fuse. The Social Link bonus depends on the Arcana only */
         let BRING = new Map();
         function bringPick(a, L, avoid, ix) {
@@ -3969,7 +3974,8 @@
             let b = null;
             for (const p of ps)
               if (p.k !== "d" && p.l <= L && (!b || p.l > b.l)) b = p;
-            /* strict: nothing another pick or the schedule still needs; free: those too if registered, since he can summon them again */
+            /* strict: nothing another pick or the schedule still needs; free:
+               those too if registered, since he can summon them again */
             const strict = (x) => !avoid || !avoid.has(x.n),
               free = (x) => strict(x) || (mine(x) || {}).reg;
             const has = (x) => {
@@ -4004,7 +4010,8 @@
                   );
                 return RS.get(q);
               };
-            /* inside a tier, the recipe that takes the fewest Personas another pick still needs (each would cost a summon back) */
+            /* inside a tier, the recipe that takes the fewest Personas another
+               pick still needs (each would cost a summon back) */
             const pickIn = (rs, f) => {
               let bst = null,
                 bs = 1e9;
@@ -4043,7 +4050,9 @@
               }
               if (r) break;
             }
-            /* failing that, the one closest to doable: fewest ingredients he lacks (one he can fuse from what he has counts less), then the lowest level */
+            /* failing that, the one closest to doable: fewest ingredients he
+               lacks (one he can fuse from what he has counts less), then the
+               lowest level */
             if (!r && b) {
               const one = (y) => recipesOf(y).some((rc) => rc.ings.every(has));
               let bq = null,
@@ -4189,7 +4198,8 @@
           if (ps) it.ps = ps;
         }
         /* the walkthrough's own Persona route: lines where it has him get, fuse away or summon a Persona.
-   Each event: ix (order, with fractions inside one line), kind have / fuse / summon / used, the line, and the sub-box */
+   Each event: ix (order, with fractions inside one line), kind have / fuse /
+   summon / used, the line, and the sub-box */
         const ROUTE = new Map();
         {
           const ev = (n, e) => {
@@ -4222,7 +4232,8 @@
         }
         const stepDone = (it, j) =>
           state.done.has(it.id) || state.done.has(`${it.id}~${j}`);
-        /* a route Persona on hand just before order index ix. Once he has checked off the line that gets it, his own carried mark decides */
+        /* a route Persona on hand just before order index ix. Once he has
+           checked off the line that gets it, his own carried mark decides */
         function routeHas(n, ix) {
           let got = null;
           for (const e of ROUTE.get(n) || []) {
@@ -4240,7 +4251,8 @@
           }
           return best;
         }
-        /* what the checked-off schedule lines give him, replayed in order: a line that gets, fuses or summons a Persona puts it in hand
+        /* what the checked-off schedule lines give him, replayed in order: a
+           line that gets, fuses or summons a Persona puts it in hand
    and counts it registered (the schedule summons them back later); a fusion line uses up its ingredients */
         var ROWN = null,
           ROUTE_READY = true;
@@ -4275,7 +4287,8 @@
             m.set(n, r);
           }
           ROWN = m;
-          /* a carried mark set aside because the replay said the same comes back once the replay no longer has that Persona */
+          /* a carried mark set aside because the replay said the same comes
+             back once the replay no longer has that Persona */
           for (const n in PT.tr)
             if (!m.has(n)) {
               const o = PT.own[n] || (PT.own[n] = {});
@@ -4283,7 +4296,8 @@
               delete PT.tr[n];
               OWN_TRIM = true;
             }
-          /* his carried marks that now say the same as the replay add nothing: drop them, so later lines keep moving them.
+          /* his carried marks that now say the same as the replay add nothing:
+             drop them, so later lines keep moving them.
      A registered mark stays: registering is his record, whatever the schedule lines say */
           for (const n in PT.own) {
             const o = PT.own[n],
@@ -4309,7 +4323,8 @@
           }
         }
         var OWN_TRIM = false;
-        /* a fusion line he checks off uses up its ingredients, including ones he marked carried himself; unchecking it gives them back */
+        /* a fusion line he checks off uses up its ingredients, including ones
+           he marked carried himself; unchecking it gives them back */
         function useUp(it, j) {
           const rec = it.ps && it.ps.recs[j];
           if (!rec) return false;
@@ -4343,8 +4358,11 @@
           const e = (ROUTE.get(p.n) || []).find((e) => e.kind === "fuse");
           return e ? { rec: e.rec, day: e.it.day } : null;
         }
-        /* one plan per window of Social Link days (Dark Hour to Dark Hour), shared by the schedule chips, the Dark Hour box and Next Social Links.
-   A fusion recipe avoids the other picks, route Personas the schedule still needs, and anything he only carries once that an earlier fusion uses */
+        /* one plan per window of Social Link days (Dark Hour to Dark Hour),
+           shared by the schedule chips, the Dark Hour box and Next Social
+           Links.
+   A fusion recipe avoids the other picks, route Personas the schedule still
+   needs, and anything he only carries once that an earlier fusion uses */
         function planWindow(items, prev) {
           const out = new Map(),
             picks = [];
@@ -4440,7 +4458,8 @@
             const l = lastOf(z.n);
             return !(l && l.ix < x.it.ix);
           };
-          /* a missing ingredient he can fuse first from Personas he has with him; one another row needs is fine if registered
+          /* a missing ingredient he can fuse first from Personas he has with
+             him; one another row needs is fine if registered
      (summoned back after), though a recipe without one comes first */
           const makeFirst = (y, x) => {
             const ok = (z, loose) => {
@@ -4506,7 +4525,8 @@
               names.delete(x.b0.p.n);
               names.add(x.b.p.n);
             }
-            /* ingredients he has to make go first, so a registered one they also use is summoned again before the last fusion */
+            /* ingredients he has to make go first, so a registered one they
+               also use is summoned again before the last fusion */
             const mk = (y) => {
               const o = mine(y) || {};
               return (
@@ -4592,7 +4612,8 @@
                 hand.delete(y.n);
                 continue;
               }
-              /* registered: summon it to fuse when it isn't in hand, and summon it again after when something later needs it */
+              /* registered: summon it to fuse when it isn't in hand, and summon
+                 it again after when something later needs it */
               if (!inHand)
                 (x.pre.some((q) => q.I.includes(y)) ? x.mid : x.first).push(
                   cost(y),
@@ -4607,7 +4628,8 @@
               back.set(z.n, `${x.b.p.n} for ${md(x.it.day)}`);
               src.set(z.n, { it: x.it, back: 1 });
             }
-            /* a row that can't be done yet takes nothing and summons nothing: later rows plan as if it hadn't happened */
+            /* a row that can't be done yet takes nothing and summons nothing:
+               later rows plan as if it hadn't happened */
             if (x.lack.length) {
               spent.clear();
               hand.clear();
@@ -5109,7 +5131,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
         }
 
         /* ---------- paint ---------- */
-        /* locks only change with gate checkoffs, the date, DLC, requests or his compendium; rebuild them then, not on every checkoff */
+        /* locks only change with gate checkoffs, the date, DLC, requests or his
+           compendium; rebuild them then, not on every checkoff */
         let lastSig = null;
         function lockSig() {
           let x = `${PT.dateK || 0}|${progK()}|${JSON.stringify(PT.dlc)}|${PT.req.join(",")}|`;
@@ -5140,7 +5163,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                 ? "From the last Reach level line you checked off. Type your level if it's higher."
                 : "A guess until you type your level.";
         }
-        /* checking items off folds lines and days away above or around what he's reading: keep the next open line where it was */
+        /* checking items off folds lines and days away above or around what
+           he's reading: keep the next open line where it was */
         function schedAnchor(el) {
           const L = document.getElementById("schedule");
           if (L.hidden) return null;
@@ -5482,7 +5506,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           else paint();
         };
         const holds = new Map();
-        /* the same Persona on two cards of one time slot (4/21 has it on the "have" card and the fusion card) is one Persona */
+        /* the same Persona on two cards of one time slot (4/21 has it on the
+           "have" card and the fusion card) is one Persona */
         const subName = (b) => byId.get(b.dataset.sub).ps.ns[+b.dataset.n];
         const twins = (b) => {
           const it = byId.get(b.dataset.sub),
@@ -6079,7 +6104,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           if (took) repaintTaken();
           syncShow();
         }
-        /* back on this page, and every minute while it shows: one read of each stamp, to say if another device saved meanwhile */
+        /* back on this page, and every minute while it shows: one read of each
+           stamp, to say if another device saved meanwhile */
         let lastLook = 0;
         async function lookAgain() {
           if (!REF.s || STALE || Date.now() - lastLook < 5000) return;
