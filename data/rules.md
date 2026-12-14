@@ -169,37 +169,37 @@ These checks match [AQ]. The full per-type table comes only from [AQ]
 ([Steam] shows it in images the fetch tool couldn't read), so it is
 **UNCONFIRMED** beyond those two checks.
 
-| Type (AQ) | Can't inherit |
-|---|---|
-| almighty | (nothing) |
-| slashA | Pierce |
-| strikeA | Slash |
-| pierceA | Strike |
-| fireA | Ice |
-| iceA | Fire |
-| elecA | Wind |
-| windA | Elec |
-| lightA | Dark, Ailment |
-| darkA | Light, Recovery |
-| fireD | Ice, Light, Recovery |
-| iceD | Fire, Light, Recovery |
-| elecD | Wind, Light, Recovery |
-| windD | Elec, Light, Recovery |
-| fireL | Ice, Dark, Ailment |
-| iceL | Fire, Dark, Ailment |
-| elecL | Wind, Dark, Ailment |
-| windL | Elec, Dark, Ailment |
-| strikeB | Fire, Ice, Elec, Wind |
-| pierceB | Light, Dark, Ailment, Recovery |
-| fireB | Ice, Elec, Wind, Light, Dark, Ailment |
-| iceB | Fire, Elec, Wind, Light, Dark, Ailment |
-| elecB | Fire, Ice, Wind, Light, Dark, Ailment |
-| windB | Fire, Ice, Elec, Light, Dark, Ailment |
-| lightB | Fire, Ice, Elec, Wind, Dark, Ailment |
-| slashB | Fire, Ice, Elec, Wind, Light, Dark, Ailment, Recovery |
-| lidarkA | Slash, Strike, Pierce |
-| ailment | Slash, Strike, Pierce, Light, Recovery |
-| recovery | Slash, Strike, Pierce, Dark, Ailment |
+| Type (AQ) | Can't inherit                                         |
+| --------- | ----------------------------------------------------- |
+| almighty  | (nothing)                                             |
+| slashA    | Pierce                                                |
+| strikeA   | Slash                                                 |
+| pierceA   | Strike                                                |
+| fireA     | Ice                                                   |
+| iceA      | Fire                                                  |
+| elecA     | Wind                                                  |
+| windA     | Elec                                                  |
+| lightA    | Dark, Ailment                                         |
+| darkA     | Light, Recovery                                       |
+| fireD     | Ice, Light, Recovery                                  |
+| iceD      | Fire, Light, Recovery                                 |
+| elecD     | Wind, Light, Recovery                                 |
+| windD     | Elec, Light, Recovery                                 |
+| fireL     | Ice, Dark, Ailment                                    |
+| iceL      | Fire, Dark, Ailment                                   |
+| elecL     | Wind, Dark, Ailment                                   |
+| windL     | Elec, Dark, Ailment                                   |
+| strikeB   | Fire, Ice, Elec, Wind                                 |
+| pierceB   | Light, Dark, Ailment, Recovery                        |
+| fireB     | Ice, Elec, Wind, Light, Dark, Ailment                 |
+| iceB      | Fire, Elec, Wind, Light, Dark, Ailment                |
+| elecB     | Fire, Ice, Wind, Light, Dark, Ailment                 |
+| windB     | Fire, Ice, Elec, Light, Dark, Ailment                 |
+| lightB    | Fire, Ice, Elec, Wind, Dark, Ailment                  |
+| slashB    | Fire, Ice, Elec, Wind, Light, Dark, Ailment, Recovery |
+| lidarkA   | Slash, Strike, Pierce                                 |
+| ailment   | Slash, Strike, Pierce, Light, Recovery                |
+| recovery  | Slash, Strike, Pierce, Dark, Ailment                  |
 
 ## Skills that can never be inherited
 

@@ -1,16 +1,14 @@
 {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.5/.schema/devbox.schema.json",
-    "packages": [
-        "python@3.13",
-        "nodejs@22",
-        "direnv@latest",
-        "prettier@latest",
-        "yamllint@latest",
-        "editorconfig-checker@latest"
-    ],
-    "shell": {
-        "init_hook": [
-            "make npm"
-        ]
-    }
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.5/.schema/devbox.schema.json",
+  "packages": [
+    "python@3.13",
+    "nodejs@22",
+    "direnv@latest",
+    "prettier@latest",
+    "yamllint@latest",
+    "editorconfig-checker@latest"
+  ],
+  "shell": {
+    "init_hook": ["make npm"]
+  }
 }
