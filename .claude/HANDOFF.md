@@ -182,8 +182,8 @@ doesn't own.
   first build ran 16 Fable rounds overnight; he doesn't want that again.)
 - Don't run the year replay or a full test pass for a small change unless he
   asks.
-- Text in this repo is wrapped at 80 columns. Commits are authored as
-  Claude's noreply address, never his email. One concern per commit.
+- Text in this repo is wrapped at 80 columns. Commits use the global git config
+  identity. One concern per commit.
 - 24-hour time, plain prose, tables over bullet lists in docs for him.
 
 ## Open issues
