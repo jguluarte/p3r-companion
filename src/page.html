@@ -5678,7 +5678,6 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           sd.checked = !document.body.classList.contains("hide");
           setDot();
         }
-        setSd();
         sd.addEventListener("change", () => {
           const a = schedAnchor();
           document.body.classList.toggle("hide", !sd.checked);
@@ -5856,6 +5855,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                 bar.offsetHeight + 8 + "px";
             }).observe(bar);
         }
+        setSd();
         compEvents();
         paint();
         route(true);
