@@ -326,7 +326,10 @@ const usable = (p) =>
 const whyText = (p) => {
   const st = statusOf(p);
   return st.s === "lock"
-    ? `Locked: ${st.lk.why}${st.lk.when ? `, from ${st.lk.when}` : ""}${p.k !== "d" && p.l > curLvl() ? `. You also need to be Lv ${p.l}` : ""}`
+    ? `Locked: ${st.lk.why}${st.lk.when ? `, from ${st.lk.when}` : ""}` +
+        `${
+          p.k !== "d" && p.l > curLvl() ? `. You also need to be Lv ${p.l}` : ""
+        }`
     : st.s === "lvl"
       ? `Needs Lv ${p.l}`
       : "";
@@ -349,7 +352,13 @@ const whyFor = (ps) =>
     .map((p) => {
       const st = statusOf(p),
         lv = p.k !== "d" && p.l > curLvl();
-      return `${p.n}: ${st.s === "lock" ? `${lowFirst(st.lk.why)}${st.lk.when ? `, from ${st.lk.when}` : ""}${lv ? `, and Lv ${p.l}` : ""}` : `Lv ${p.l}`}`;
+      return `${p.n}: ${
+        st.s === "lock"
+          ? `${lowFirst(st.lk.why)}${
+              st.lk.when ? `, from ${st.lk.when}` : ""
+            }` + `${lv ? `, and Lv ${p.l}` : ""}`
+          : `Lv ${p.l}`
+      }`;
     })
     .join("; ");
 
@@ -875,7 +884,11 @@ const affCells = (r) =>
   COMP.elems
     .map((e, i) => {
       const c = RES[r[i]] || RES["-"];
-      return `<span class="af ${c[1]}" role="img" aria-label="${ELN[e]}: ${c[2] || "normal"}" title="${ELN[e]}${c[2] ? ": " + c[2] : ""}"><b>${ELS[e]}</b>${c[0] || "·"}</span>`;
+      return (
+        `<span class="af ${c[1]}" role="img" aria-label="${ELN[e]}: ` +
+        `${c[2] || "normal"}" title="${ELN[e]}${c[2] ? ": " + c[2] : ""}"><b>` +
+        `${ELS[e]}</b>${c[0] || "·"}</span>`
+      );
     })
     .join("");
 /* in the Personas list the two boxes already say registered or carrying, so only his own level shows */
@@ -887,7 +900,18 @@ const statusChip = (p, inList) => {
     h += `<span class="st mine">${o.held ? "Carrying" : "Registered"}${o.lvl ? ` · Lv ${o.lvl}` : ""}</span>`;
   else if (o && o.lvl) h += `<span class="st mine">Yours Lv ${o.lvl}</span>`;
   if (st.s === "lock")
-    h += `<span class="st lock">${esc(st.lk.when ? `From ${st.lk.when}` : st.lk.dlc ? "Not owned" : st.lk.req ? `Request #${st.lk.req}${reqOpen(st.lk.req) ? `, from ${reqOpen(st.lk.req)}` : ""}` : "Locked")}</span>`;
+    h +=
+      `<span class="st lock">` +
+      `${esc(
+        st.lk.when
+          ? `From ${st.lk.when}`
+          : st.lk.dlc
+            ? "Not owned"
+            : st.lk.req
+              ? `Request #${st.lk.req}` +
+                `${reqOpen(st.lk.req) ? `, from ${reqOpen(st.lk.req)}` : ""}`
+              : "Locked",
+      )}</span>`;
   else if (st.s === "lvl") h += `<span class="st lvl">Needs Lv ${p.l}</span>`;
   return h;
 };
@@ -898,10 +922,21 @@ const kindTag = (p) =>
       ? `<span class="kt dlc">DLC</span>`
       : "";
 const ownCls = (p) => (usable(p) ? (mine(p) ? "own" : "") : "lk");
-const DIFFER = `<span class="flag" title="Guides give different rules for same-Arcana fusion. Check in game.">sources differ</span>`;
-const CAPPED = `<span class="flag" title="These two add up past the highest Persona of the result's Arcana. The fan data (aqiu384) gives the highest one; no guide confirms it.">unconfirmed</span>`;
-const DLCR = `<span class="flag" title="A DLC Persona as a normal fusion result: only the fan data (aqiu384) says so.">fan data only</span>`;
-const FLAGNOTE = `<p class="lead"><span class="flag">sources differ</span>, <span class="flag">unconfirmed</span> and <span class="flag">fan data only</span> mark a recipe the guides disagree on or don't confirm. Check it in game.</p>`;
+const DIFFER =
+  `<span class="flag" title="Guides give different rules for ` +
+  `same-Arcana fusion. Check in game.">sources differ</span>`;
+const CAPPED =
+  `<span class="flag" title="These two add up past the highest Persona ` +
+  `of the result's Arcana. The fan data (aqiu384) gives the highest one; ` +
+  `no guide confirms it.">unconfirmed</span>`;
+const DLCR =
+  `<span class="flag" title="A DLC Persona as a normal fusion result: ` +
+  `only the fan data (aqiu384) says so.">fan data only</span>`;
+const FLAGNOTE =
+  `<p class="lead"><span class="flag">sources differ</span>, <span ` +
+  `class="flag">unconfirmed</span> and <span class="flag">fan data only` +
+  `</span> mark a recipe the guides disagree on or don't confirm. Check ` +
+  `it in game.</p>`;
 const flagNote = (h) => (/class="flag" title=/.test(h) ? FLAGNOTE : "");
 const flags = (rc) =>
   (rc.differ ? " " + DIFFER : "") +
@@ -913,18 +948,38 @@ function ptNowText() {
   const from = atK();
   return PT.opts.ignore
     ? "Planning past your progress: every Persona and level counts, except DLC you don't own"
-    : `At ${PT.dateK ? `${Math.floor(PT.dateK / 100) % 100}/${PT.dateK % 100} (date you set)` : from < 99999999 ? `${Math.floor(from / 100) % 100}/${from % 100}` : "the end"}, Lv ${curLvl()}`;
+    : `At ${
+        PT.dateK
+          ? `${
+              Math.floor(PT.dateK / 100) % 100
+            }/${PT.dateK % 100} (date you set)`
+          : from < 99999999
+            ? `${Math.floor(from / 100) % 100}/${from % 100}`
+            : "the end"
+      }` + `, Lv ${curLvl()}`;
 }
 function settingsHtml() {
   const on = [PT.opts.locked && "showing what you can't get yet"].filter(
     Boolean,
   );
-  return `<p class="ptline"><span>${esc(ptNowText())}${on.length ? ` · <span class="on">${on.join(", ")}</span>` : ""}</span><button type="button" class="sm" data-openset>Change</button></p>`;
+  return (
+    `<p class="ptline"><span>${esc(ptNowText())}` +
+    `${on.length ? ` · <span class="on">${on.join(", ")}</span>` : ""}` +
+    `</span><button type="button" class="sm" data-openset>Change` +
+    `</button></p>`
+  );
 }
 function panelCompHtml() {
-  return `<h3 class="lab">Progress</h3><label class="ck"><input type="checkbox" data-opt="locked" ${PT.opts.locked ? "checked" : ""}><span>Show what I can't get yet</span></label>
-<label class="ck"><input type="checkbox" data-opt="ignore" ${PT.opts.ignore ? "checked" : ""}><span>Plan past my progress</span></label>
-${setupHtml()}`;
+  return (
+    `<h3 class="lab">Progress</h3><label class="ck"><input ` +
+    `type="checkbox" data-opt="locked" ${PT.opts.locked ? "checked" : ""}>` +
+    `<span>Show what I can't get yet` +
+    `</span></label>
+<label class="ck"><input type="checkbox" ` +
+    `data-opt="ignore" ${PT.opts.ignore ? "checked" : ""}><span>Plan past ` +
+    `my progress</span></label>
+${setupHtml()}`
+  );
 }
 /* the game's year runs April 2009 to March 2010, so a month and a day name one date */
 const MON = [
@@ -953,23 +1008,79 @@ function setupHtml() {
   const dk = PT.dateK,
     m = dk ? Math.floor(dk / 100) % 100 : 0,
     d = dk ? dk % 100 : 0;
-  return `<div>
-<div><h3 class="lab">Game date</h3><p class="lead">Starts from what you've checked off. Pick a month to plan as if you were on another day. Your level is the Lv box at the top.</p>
-<div class="dsel"><label class="fld"><span>Month</span><select data-pt="month"><option value="">From what I've checked off</option>${[4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3].map((x) => `<option value="${x}"${x === m ? " selected" : ""}>${MON[x]} ${yrOf(x)}</option>`).join("")}</select></label>
-<label class="fld"><span>Day</span><select data-pt="day"${m ? "" : " disabled"}>${Array.from({ length: m ? dimOf(m) : 31 }, (_, i) => `<option value="${i + 1}"${i + 1 === d ? " selected" : ""}>${i + 1}</option>`).join("")}</select></label></div></div>
-<div><h3 class="lab">DLC owned</h3><p class="lead">Owned packs add their Personas to the compendium. <span class="unsure">Going by the fan data, they also become normal fusion results; no guide confirms it.</span></p>${COMP.packs.map((k) => `<label class="ck"><input type="checkbox" data-pack="${k.id}" ${PT.dlc[k.id] ? "checked" : ""}><span>${esc(k.name)} <small>${k.personas.length} Personas</small></span></label>`).join("")}</div>
-<div><h3 class="lab">Elizabeth's requests done</h3><p class="lead">Only the ones whose reward unlocks a Persona.</p>${REQ_UNLOCKS.map((p) => `<label class="ck"><input type="checkbox" data-req="${p.u.n}" ${PT.req.includes(p.u.n) ? "checked" : ""}><span>#${p.u.n} ${esc(p.u.item)} <small>${p.u.ask ? esc(p.u.ask) + "; " : ""}unlocks ${esc(p.n)}</small></span></label>`).join("")}</div>
-</div>`;
+  return (
+    `<div>
+<div><h3 class="lab">Game date</h3><p class="lead">Starts from ` +
+    `what you've checked off. Pick a month to plan as if you were on ` +
+    `another day. Your level is the Lv box at ` +
+    `the top.</p>
+<div class="dsel"><label class="fld"><span>Month</span>` +
+    `<select data-pt="month"><option value="">From what I've checked off` +
+    `</option>${[4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3]
+      .map(
+        (x) =>
+          `<option value="${x}"${x === m ? " selected" : ""}>${MON[x]} ` +
+          `${yrOf(x)}</option>`,
+      )
+      .join("")}` +
+    `</select></label>
+<label class="fld"><span>Day</span><select ` +
+    `data-pt="day"${m ? "" : " disabled"}>` +
+    `${Array.from(
+      { length: m ? dimOf(m) : 31 },
+      (_, i) =>
+        `<option value="${i + 1}"${i + 1 === d ? " selected" : ""}>${i + 1}` +
+        `</option>`,
+    ).join("")}` +
+    `</select></label></div></div>
+<div><h3 class="lab">DLC owned</h3><p ` +
+    `class="lead">Owned packs add their Personas to the compendium. <span ` +
+    `class="unsure">Going by the fan data, they also become normal fusion ` +
+    `results; no guide confirms it.</span></p>` +
+    `${COMP.packs
+      .map(
+        (k) =>
+          `<label class="ck"><input type="checkbox" data-pack="${k.id}" ` +
+          `${PT.dlc[k.id] ? "checked" : ""}><span>${esc(k.name)} <small>` +
+          `${k.personas.length} Personas</small></span></label>`,
+      )
+      .join("")}</div>
+<div><h3 class="lab">Elizabeth's ` +
+    `requests done</h3><p class="lead">Only the ones whose reward unlocks ` +
+    `a Persona.</p>` +
+    `${REQ_UNLOCKS.map(
+      (p) =>
+        `<label class="ck"><input type="checkbox" data-req="${p.u.n}" ` +
+        `${PT.req.includes(p.u.n) ? "checked" : ""}><span>#${p.u.n} ` +
+        `${esc(p.u.item)} <small>${
+          p.u.ask ? esc(p.u.ask) + "; " : ""
+        }unlocks ` +
+        `${esc(p.n)}</small></span></label>`,
+    ).join("")}</div>
+</div>`
+  );
 }
 
 function renderPersonas() {
   const el = document.getElementById("personas");
   if (!el.dataset.built) {
     el.dataset.built = 1;
-    el.innerHTML = `<h2>Personas</h2><div id="pset"></div>
-<div class="filt"><input type="search" id="pq" placeholder="Search Personas or skills" aria-label="Search Personas or skills"><select id="pa" aria-label="Arcana"><option value="">All Arcana</option>${ARC_ORDER.map((a) => `<option>${a}</option>`).join("")}</select>
-<select id="pm" aria-label="Which Personas"><option value="">All Personas</option><option value="1">Only mine</option></select></div>
-<div class="tw"><table class="plist"><thead><tr><th>Persona</th><th class="n">Lv</th><th class="afh">Affinities</th><th>Status</th><th class="rgh"><span>Registered</span></th><th class="rgh"><span>Carrying</span></th></tr></thead><tbody id="prows"></tbody></table></div><p class="lead" id="phid"></p>`;
+    el.innerHTML =
+      `<h2>Personas</h2><div id="pset"></div>
+<div class="filt"><input type="search" ` +
+      `id="pq" placeholder="Search Personas or skills" aria-label="Search ` +
+      `Personas or skills"><select id="pa" aria-label="Arcana"><option ` +
+      `value="">All Arcana</option>` +
+      `${ARC_ORDER.map((a) => `<option>${a}</option>`).join("")}</select>
+<select id="pm" aria-label="Which ` +
+      `Personas"><option value="">All Personas</option><option ` +
+      `value="1">Only mine</option>` +
+      `</select></div>
+<div class="tw"><table class="plist"><thead><tr>` +
+      `<th>Persona</th><th class="n">Lv</th><th class="afh">Affinities</th>` +
+      `<th>Status</th><th class="rgh"><span>Registered</span></th><th ` +
+      `class="rgh"><span>Carrying</span></th></tr></thead><tbody id="prows">` +
+      `</tbody></table></div><p class="lead" id="phid"></p>`;
     el.querySelector("#pq").addEventListener("input", (e) => {
       listQ = e.target.value.trim().toLowerCase();
       renderRows();
@@ -1007,22 +1118,44 @@ function renderRows() {
     rows
       .map((p) => {
         const dim = !usable(p);
-        return `<tr class="${dim ? "dim" : ""}" style="--c:${ARC[p.a].c}"><td><span class="pill">${p.a}</span>${pn(p)}${kindTag(p)}${
-          listQ && !p.n.toLowerCase().includes(listQ)
-            ? `<small class="skm">${p.sk
-                .filter(([s]) => s.toLowerCase().includes(listQ))
-                .slice(0, 2)
-                .map(
-                  ([s, l]) =>
-                    `${esc(s)} ${l ? `at Lv ${l}` : "from the start"}`,
-                )
-                .join(", ")}</small>`
-            : ""
-        }</td><td class="n">${p.l}</td><td class="afc"><span class="afs">${affCells(p.r)}</span></td><td class="stc">${statusChip(p, 1)}</td>${statusOf(p).s === "lock" || dlcOff(p) ? `<td class="rgc"></td><td class="rgc"></td>` : `<td class="rgc"><label class="lreg"><input type="checkbox" data-lreg="${esc(p.n)}" ${(mine(p) || {}).reg ? "checked" : ""} aria-label="${esc(p.n)} registered"></label></td><td class="rgc"><label class="lreg"><input type="checkbox" data-lheld="${esc(p.n)}" ${(mine(p) || {}).held ? "checked" : ""} aria-label="${esc(p.n)} carrying"></label></td>`}</tr>`;
+        return (
+          `<tr class="${dim ? "dim" : ""}" style="--c:${ARC[p.a].c}"><td><span ` +
+          `class="pill">${p.a}</span>${pn(p)}` +
+          `${kindTag(p)}${
+            listQ && !p.n.toLowerCase().includes(listQ)
+              ? `<small class="skm">${p.sk
+                  .filter(([s]) => s.toLowerCase().includes(listQ))
+                  .slice(0, 2)
+                  .map(
+                    ([s, l]) =>
+                      `${esc(s)} ${l ? `at Lv ${l}` : "from the start"}`,
+                  )
+                  .join(", ")}</small>`
+              : ""
+          }</td><td class="n">${p.l}` +
+          `</td><td class="afc"><span class="afs">${affCells(p.r)}</span></td>` +
+          `<td class="stc">${statusChip(p, 1)}</td>` +
+          `${
+            statusOf(p).s === "lock" || dlcOff(p)
+              ? `<td class="rgc"></td><td class="rgc"></td>`
+              : `<td class="rgc"><label class="lreg"><input type="checkbox" ` +
+                `data-lreg="${esc(p.n)}" ${
+                  (mine(p) || {}).reg ? "checked" : ""
+                } ` +
+                `aria-label="${esc(p.n)} registered"></label></td><td class="rgc">` +
+                `<label class="lreg"><input type="checkbox" data-lheld="${esc(p.n)}" ` +
+                `${
+                  (mine(p) || {}).held ? "checked" : ""
+                } aria-label="${esc(p.n)} ` +
+                `carrying"></label></td>`
+          }</tr>`
+        );
       })
       .join("") || `<tr><td colspan="6">Nothing matches.</td></tr>`;
   document.getElementById("phid").textContent = hid
-    ? `${more(hid, "Persona", "Personas")} you can't get yet ${hid === 1 ? "is" : "are"} hidden. Turn on "Show what I can't get yet" in Settings to see ${hid === 1 ? "it" : "them"}.`
+    ? `${more(hid, "Persona", "Personas")} you can't get yet ` +
+      `${hid === 1 ? "is" : "are"} hidden. Turn on "Show what I can't get ` +
+      `yet" in Settings to see ${hid === 1 ? "it" : "them"}.`
     : "";
 }
 
@@ -1043,7 +1176,12 @@ function recipeRows(T, rs, limit, lockedT, mark) {
     html: cut
       .map(({ rc, ok }) => {
         const w = whyFor(rc.ings);
-        return `<li class="${ok ? "" : "dim"}">${rc.ings.map((p) => pn(p, ownCls(p))).join(" + ")}${mark ? mark(rc) : ""}${flags(rc)}${w ? ` <small>${esc(w)}</small>` : ""}</li>`;
+        return (
+          `<li class="${ok ? "" : "dim"}">` +
+          `${rc.ings.map((p) => pn(p, ownCls(p))).join(" + ")}` +
+          `${mark ? mark(rc) : ""}${flags(rc)}` +
+          `${w ? ` <small>${esc(w)}</small>` : ""}</li>`
+        );
       })
       .join(""),
     n,
@@ -1053,14 +1191,20 @@ function recipeRows(T, rs, limit, lockedT, mark) {
 }
 const needLine = (n, listed) =>
   n
-    ? `<p class="lead">${listed ? more(n, "more recipe needs", "more recipes need") : more(n, "recipe needs", "recipes need")} Personas you can't get yet.</p>`
+    ? `<p class="lead">${
+        listed
+          ? more(n, "more recipe needs", "more recipes need")
+          : more(n, "recipe needs", "recipes need")
+      }` + ` Personas you can't get yet.</p>`
     : "";
 
 /* the header button: what he has of it, or a way to add it */
 function mineBtn(p) {
   const o = mine(p) || {};
   return o.reg || o.held
-    ? `<button type="button" class="mine-b" data-gomy>My copy: ${o.held ? "carrying" : "registered"}${o.lvl ? ` · Lv ${o.lvl}` : ""}</button>`
+    ? `<button type="button" class="mine-b" data-gomy>My copy: ` +
+        `${o.held ? "carrying" : "registered"}` +
+        `${o.lvl ? ` · Lv ${o.lvl}` : ""}</button>`
     : statusOf(p).s === "lock" || dlcOff(p)
       ? ""
       : `<button type="button" class="main" data-addreg="${esc(p.n)}">I have this Persona</button>`;
@@ -1079,13 +1223,22 @@ function renderPersona(slug) {
     p.sk
       .map(([s, l]) => {
         const d = SK[s] || [];
-        return `<tr><td class="n">${l ? l : "Base"}</td><td>${esc(s)}${d[3] ? "" : ` <span class="flag">not passed on</span>`}</td><td>${ELN[d[0]] || ""}</td><td class="n">${esc(d[1] || "")}</td><td>${esc(d[2] || "Not in the sources")}</td></tr>`;
+        return (
+          `<tr><td class="n">${l ? l : "Base"}</td><td>${esc(s)}` +
+          `${d[3] ? "" : ` <span class="flag">not passed on</span>`}</td><td>` +
+          `${ELN[d[0]] || ""}</td><td class="n">${esc(d[1] || "")}</td><td>` +
+          `${esc(d[2] || "Not in the sources")}</td></tr>`
+        );
       })
       .join("") +
     (p.th || [])
       .map((s) => {
         const d = SK[s] || [];
-        return `<tr class="th"><td class="n">Theurgy</td><td>${esc(s)}</td><td>${ELN[d[0]] || ""}</td><td class="n">${esc(d[1] || "")}</td><td>${esc(d[2] || "")}</td></tr>`;
+        return (
+          `<tr class="th"><td class="n">Theurgy</td><td>${esc(s)}</td><td>` +
+          `${ELN[d[0]] || ""}</td><td class="n">${esc(d[1] || "")}</td><td>` +
+          `${esc(d[2] || "")}</td></tr>`
+        );
       })
       .join("");
   const no = cantInherit(p);
@@ -1120,7 +1273,10 @@ function renderPersona(slug) {
   const becomes = gl
     .map(
       ([r, ps]) =>
-        `<li class="${usable(r) ? "" : "dim"}"><span class="res">${pn(r)} <small>${r.a} · Lv ${r.l}${ps[0].e.special ? " · special" : ""}</small></span><span class="with">with ${ps
+        `<li class="${usable(r) ? "" : "dim"}"><span class="res">${pn(r)} ` +
+        `<small>${r.a} · Lv ${r.l}${ps[0].e.special ? " · special" : ""}` +
+        `</small></span><span ` +
+        `class="with">with ${ps
           .sort(
             (a, b) =>
               ingScore(a.partner) - ingScore(b.partner) ||
@@ -1130,7 +1286,14 @@ function renderPersona(slug) {
             (x) =>
               pn(x.partner, ownCls(x.partner)) +
               (x.e.differ || x.e.cap || x.e.dlcr
-                ? `<sup class="flag" title="${x.e.differ ? "Guides differ on same-Arcana results" : x.e.cap ? "Level rule past the top of an Arcana is unconfirmed" : "Only the fan data makes DLC Personas normal results"}">?</sup>`
+                ? `<sup class="flag" title="` +
+                  `${
+                    x.e.differ
+                      ? "Guides differ on same-Arcana results"
+                      : x.e.cap
+                        ? "Level rule past the top of an Arcana is unconfirmed"
+                        : "Only the fan data makes DLC Personas normal results"
+                  }">?</sup>`
                 : ""),
           )
           .join(", ")}</span></li>`,
@@ -1147,7 +1310,9 @@ function renderPersona(slug) {
     })
     .map(
       (r) =>
-        `<li class="${usable(r) ? "" : "dim"}"><span class="res">${pn(r)} <small>${r.a} · Lv ${r.l} · special</small></span><span class="with">with ${r.rec
+        `<li class="${usable(r) ? "" : "dim"}"><span class="res">${pn(r)} ` +
+        `<small>${r.a} · Lv ${r.l} · special</small></span><span ` +
+        `class="with">with ${r.rec
           .filter((x) => x !== p.n)
           .map((x) => pn(x, ownCls(CP[x])))
           .join(" + ")}</span></li>`,
@@ -1160,44 +1325,204 @@ function renderPersona(slug) {
   const nerd = p.n === "Arsene";
   const dlc =
     p.u && p.u.t === "dlc"
-      ? `<p class="lead">From the ${esc(PACK[p.u.pack].name)}. Summon it from the compendium once the pack is installed, for ${yen(estCost(p))} est. <span class="unsure">One guide (Siliconera) says the first summon is free.</span>${p.rec ? (nerd ? " The fan data (aqiu384) also lists a special recipe for it, and The Nerd Stash confirms it." : ` <span class="unsure">The fan data (aqiu384) also lists a special recipe for it; no guide confirms one.</span>`) : ` <span class="unsure">The fan data (aqiu384) also lets it come out of normal fusions once installed; no guide confirms it.</span>`}</p>`
+      ? `<p class="lead">From the ${esc(PACK[p.u.pack].name)}. Summon it from ` +
+        `the compendium once the pack is installed, for ${yen(estCost(p))} ` +
+        `est. <span class="unsure">One guide (Siliconera) says the first ` +
+        `summon is free.</span>` +
+        `${
+          p.rec
+            ? nerd
+              ? " The fan data (aqiu384) also lists a special recipe for it, and The " +
+                "Nerd Stash confirms it."
+              : ` <span class="unsure">The fan data (aqiu384) also lists a special ` +
+                `recipe for it; no guide confirms one.</span>`
+            : ` <span class="unsure">The fan data (aqiu384) also lets it come out ` +
+              `of normal fusions once installed; no guide confirms it.</span>`
+        }</p>`
       : "";
   const lockedN = lockedT && !PT.opts.locked ? recipesOf(p, true).length : 0;
   const makeHead = p.rec
     ? p.k === "d"
-      ? `<p class="lead">${nerd ? "Special recipe from the fan data and The Nerd Stash." : "Special recipe from the fan data only."}</p>`
+      ? `<p class="lead">${
+          nerd
+            ? "Special recipe from the fan data and The Nerd Stash."
+            : "Special recipe from the fan data only."
+        }</p>`
       : `<p class="lead">Special fusion only.</p>`
     : lockedT && PT.opts.locked
       ? `<p class="lead">These open once ${esc(p.n)} is unlocked.</p>`
       : lockedN
-        ? `<p class="lead">${more(lockedN, "recipe opens", "recipes open")} once ${esc(p.n)} is unlocked. Turn on "Show what I can't get yet" in Settings to see ${lockedN === 1 ? "it" : "them"}.</p>`
+        ? `<p class="lead">${more(lockedN, "recipe opens", "recipes open")} ` +
+          `once ${esc(p.n)} is unlocked. Turn on "Show what I can't get yet" in ` +
+          `Settings to see ${lockedN === 1 ? "it" : "them"}.</p>`
         : "";
-  el.innerHTML = `<div class="ph" style="--c:${A.c}"><a href="#personas" class="back">All Personas</a>
-<div class="phh"><a class="pill" href="#arc-${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span class="lvb">Lv ${p.l}</span>${kindTag(p)}${st.s === "ok" ? statusChip(p).replace(/<span class="st mine">.*?<\/span>/, "") : statusChip(p).replace(/<span class="st (lvl|lock|mine)">.*?<\/span>/g, "")}${mineBtn(p)}</div>
-${st.s !== "ok" ? `<p class="lockwhy">${esc(whyText(p).replace(/([^.!?])$/, "$1."))}${st.s === "lock" && st.lk.day ? ` <a href="#day-${st.lk.day}">See the day</a>` : ""}${st.s === "lock" && st.lk.req ? ` <button type="button" class="sm" data-reqdone="${st.lk.req}">I've done this request</button>` : ""}</p>` : ""}
+  el.innerHTML =
+    `<div class="ph" style="--c:${A.c}"><a href="#personas" class="back">All Personas</a>
+<div class="phh"><a class="pill" ` +
+    `href="#arc-${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span ` +
+    `class="lvb">Lv ${p.l}</span>${kindTag(p)}` +
+    `${
+      st.s === "ok"
+        ? statusChip(p).replace(/<span class="st mine">.*?<\/span>/, "")
+        : statusChip(p).replace(
+            /<span class="st (lvl|lock|mine)">.*?<\/span>/g,
+            "",
+          )
+    }` +
+    `${mineBtn(p)}</div>
+${
+  st.s !== "ok"
+    ? `<p class="lockwhy">${esc(whyText(p).replace(/([^.!?])$/, "$1."))}` +
+      `${
+        st.s === "lock" && st.lk.day
+          ? ` <a href="#day-${st.lk.day}">See the day</a>`
+          : ""
+      }` +
+      `${
+        st.s === "lock" && st.lk.req
+          ? ` <button type="button" class="sm" data-reqdone="${st.lk.req}">I've ` +
+            `done this request</button>`
+          : ""
+      }</p>`
+    : ""
+}
 ${dlc}${(p.x || []).map((x) => `<p class="unsure">${esc(x)}</p>`).join("")}${settingsHtml()}</div>
 <div class="pgrid" style="--c:${A.c}">
-<section class="card"><h3>Stats</h3><div class="stats">${p.st.map((v, i) => `<span class="sn">${STATS[i]}</span><span class="sb"><i style="width:${Math.round((v / Math.max(...p.st)) * 100)}%"></i></span><span class="sv">${v}</span>`).join("")}</div>
-<h4>Affinities</h4><div class="afs big">${affCells(p.r)}</div><p class="lead">Wk weak, Rs resists, Nu nulls, Rp repels, Dr drains. Sl Slash, Stk Strike, Pi Pierce, then Fire, Ice, Elec, Wind, Light, Dark, Almighty.</p></section>
+<section class="card"><h3>Stats` +
+    `</h3><div class="stats">` +
+    `${p.st
+      .map(
+        (v, i) =>
+          `<span class="sn">${STATS[i]}</span><span class="sb"><i style="width:` +
+          `${Math.round((v / Math.max(...p.st)) * 100)}%"></i></span><span ` +
+          `class="sv">${v}</span>`,
+      )
+      .join("")}</div>
+<h4>Affinities</h4><div class="afs ` +
+    `big">${affCells(p.r)}</div><p class="lead">Wk weak, Rs resists, Nu ` +
+    `nulls, Rp repels, Dr drains. Sl Slash, Stk Strike, Pi Pierce, then ` +
+    `Fire, Ice, Elec, Wind, Light, Dark, Almighty.` +
+    `</p></section>
 <section class="card mycopy" id="mycopy" tabindex="-1"><h3>My copy</h3>
-<div class="own" data-n="${esc(p.n)}"><label class="ck"><input type="checkbox" data-own="reg" ${o.reg ? "checked" : ""}><span>Registered in my compendium</span></label>
+<div class="own" data-n="${esc(p.n)}` +
+    `"><label class="ck"><input type="checkbox" data-own="reg" ` +
+    `${o.reg ? "checked" : ""}><span>Registered in my compendium` +
+    `</span></label>
 <label class="ck"><input type="checkbox" data-own="held" ${o.held ? "checked" : ""}><span>Carrying it now</span></label>
-${o.def ? `<p class="lead">Your first Persona, so it counts as carried. Uncheck it if you've fused it away.</p>` : o.route ? `<p class="lead">Set from the schedule: you checked off the line that ${o.held ? "gets it" : "uses it"} (${md(o.day)}). Change either box if your game differs.</p>` : ""}
+${
+  o.def
+    ? `<p class="lead">Your first Persona, so it counts as carried. Uncheck ` +
+      `it if you've fused it away.</p>`
+    : o.route
+      ? `<p class="lead">Set from the schedule: you checked off the line that ` +
+        `${o.held ? "gets it" : "uses it"} (${md(o.day)}). Change either box ` +
+        `if your game differs.</p>`
+      : ""
+}
 ${
   o.reg || o.held
-    ? `<div class="ofl"><label class="fld"><span>Level</span><input type="number" inputmode="numeric" min="1" max="99" data-own="lvl" value="${o.lvl || ""}" placeholder="${p.l}"></label>
-<label class="fld"><span>Summon cost</span><input type="number" inputmode="numeric" min="0" data-own="cost" value="${o.cost != null ? o.cost : ""}" placeholder="${estCost(p)}"></label></div>
-<p class="why" data-ownmsg role="status" hidden></p><p class="lead">Leave cost empty to use the estimate, ${yen(estCost(p))} at base stats. <span class="unsure">Estimate from the fan data's formula; it matches the prices Samurai Gamers lists, such as Pixie ¥2,169 and Thor ¥46,521.</span></p>
-<h4>${esc(p.n)}'s skills now</h4><div class="osk">${Array.from({ length: 8 }, (_, i) => `<input data-ac="s" autocomplete="off" autocapitalize="off" spellcheck="false" data-sk="${i}" value="${esc((o.sk || [])[i] || "")}" placeholder="${esc(i < skOpts.length ? skOpts[i] : "empty")}" aria-label="Skill ${i + 1}">`).join("")}</div>
-<p class="lead">Leave every slot empty to use its base skills, plus what it learns by the level above. Fill any slot and only the filled skills count. The Builder plans from these.</p>`
-    : `<p class="lead">Not in your compendium yet. Check a box above once you have it, then enter its level, summon cost and skills.</p>`
+    ? `<div class="ofl"><label class="fld"><span>Level</span><input ` +
+      `type="number" inputmode="numeric" min="1" max="99" data-own="lvl" ` +
+      `value="${o.lvl || ""}" placeholder="` +
+      `${p.l}"></label>
+<label class="fld"><span>Summon cost</span><input ` +
+      `type="number" inputmode="numeric" min="0" data-own="cost" value="` +
+      `${o.cost != null ? o.cost : ""}" placeholder="${estCost(p)}">` +
+      `</label></div>
+<p class="why" data-ownmsg role="status" hidden></p><p ` +
+      `class="lead">Leave cost empty to use the estimate, ${yen(estCost(p))} ` +
+      `at base stats. <span class="unsure">Estimate from the fan data's ` +
+      `formula; it matches the prices Samurai Gamers lists, such as Pixie ` +
+      `¥2,169 and Thor ¥46,521.</span></p>
+<h4>${esc(p.n)}'s skills now</h4>` +
+      `<div class="osk">` +
+      `${Array.from(
+        { length: 8 },
+        (_, i) =>
+          `<input data-ac="s" autocomplete="off" autocapitalize="off" ` +
+          `spellcheck="false" data-sk="${i}" value="${esc((o.sk || [])[i] || "")}` +
+          `" placeholder="${esc(i < skOpts.length ? skOpts[i] : "empty")}" ` +
+          `aria-label="Skill ${i + 1}">`,
+      ).join("")}</div>
+<p class="lead">Leave every slot ` +
+      `empty to use its base skills, plus what it learns by the level above. ` +
+      `Fill any slot and only the filled skills count. The Builder plans ` +
+      `from these.</p>`
+    : `<p class="lead">Not in your compendium yet. Check a box above once ` +
+      `you have it, then enter its level, summon cost and skills.</p>`
 }</div>
 <p><a class="btn" href="#fuse" data-plan="${esc(p.n)}">Plan a build for ${esc(p.n)}</a></p></section>
-<section class="card"><h3>How to make it</h3>${makeHead}${R.html || !lockedN ? `<ul class="rl">${R.html || `<li>${p.k === "d" && !p.rec && dlcOff(p) ? "Mark its pack as owned in Settings to see recipes." : "No recipe you can use yet." + (p.k !== "d" && !p.rec && !p.u && p.n !== START && !(typeof GATES !== "undefined" && GATES[p.n]) ? " Shuffle Time can also hand out Persona cards, depending on the floor." : "")}</li>`}</ul>` : ""}
-${flagNote(R.html)}${R.more ? `<p class="lead">${R.more} more. <a href="#fuse" data-make="${esc(p.n)}">See them all</a></p>` : ""}${needLine(R.hidden, !!R.html)}</section>
-<section class="card wide"><h3>Skills</h3><div class="tw"><table class="sk"><thead><tr><th class="n">Lv</th><th>Skill</th><th>Type</th><th class="n">Cost</th><th>Effect</th></tr></thead><tbody>${skillRows}</tbody></table></div>
-<p class="lead">Inherits: ${no.length ? `can't take ${no.join(", ")} skills.` : "any element."}${p.h ? ` Heart item: ${esc(p.h[0])}${p.h[1] ? `, at Lv ${p.h[1]} <span class="unsure">(level from one data set)</span>` : ""}.` : " No heart item."}</p></section>
-<section class="card"><h3>What it can become</h3><ul class="bl">${becomes || (partOf ? "" : "<li>Nothing you can make with it yet.</li>")}${partOf}</ul>${/class="flag"/.test(becomes) ? `<p class="lead"><sup class="flag">?</sup> marks a result the guides disagree on or don't confirm. Check it in game.</p>` : ""}${fwHidden ? `<p class="lead">${becomes || partOf ? more(fwHidden, "more needs", "more need") : fwHidden + (fwHidden === 1 ? " result needs" : " results need")} a partner or result you can't get yet.</p>` : ""}</section>
+<section class="card"><h3>How to ` +
+    `make it</h3>${makeHead}` +
+    `${
+      R.html || !lockedN
+        ? `<ul class="rl">` +
+          `${
+            R.html ||
+            `<li>${
+              p.k === "d" && !p.rec && dlcOff(p)
+                ? "Mark its pack as owned in Settings to see recipes."
+                : "No recipe you can use yet." +
+                  (p.k !== "d" &&
+                  !p.rec &&
+                  !p.u &&
+                  p.n !== START &&
+                  !(typeof GATES !== "undefined" && GATES[p.n])
+                    ? " Shuffle Time can also hand out Persona cards, depending on the floor."
+                    : "")
+            }</li>`
+          }</ul>`
+        : ""
+    }
+${flagNote(R.html)}${
+      R.more
+        ? `<p class="lead">${R.more} more. <a href="#fuse" data-make="` +
+          `${esc(p.n)}">See them all</a></p>`
+        : ""
+    }` +
+    `${needLine(R.hidden, !!R.html)}</section>
+<section class="card wide"><h3>Skills` +
+    `</h3><div class="tw"><table class="sk"><thead><tr><th class="n">Lv` +
+    `</th><th>Skill</th><th>Type</th><th class="n">Cost</th><th>Effect</th>` +
+    `</tr></thead><tbody>${skillRows}</tbody>` +
+    `</table></div>
+<p class="lead">Inherits: ${
+      no.length ? `can't take ${no.join(", ")} skills.` : "any element."
+    }` +
+    `${
+      p.h
+        ? ` Heart item: ${esc(p.h[0])}` +
+          `${
+            p.h[1]
+              ? `, at Lv ${p.h[1]} <span class="unsure">(level from one data set)</span>`
+              : ""
+          }.`
+        : " No heart item."
+    }` +
+    `</p></section>
+<section class="card"><h3>What it can become</h3><ul ` +
+    `class="bl">` +
+    `${
+      becomes || (partOf ? "" : "<li>Nothing you can make with it yet.</li>")
+    }` +
+    `${partOf}</ul>` +
+    `${
+      /class="flag"/.test(becomes)
+        ? `<p class="lead"><sup class="flag">?</sup> marks a result the guides ` +
+          `disagree on or don't confirm. Check it in game.</p>`
+        : ""
+    }` +
+    `${
+      fwHidden
+        ? `<p class="lead">` +
+          `${
+            becomes || partOf
+              ? more(fwHidden, "more needs", "more need")
+              : fwHidden + (fwHidden === 1 ? " result needs" : " results need")
+          }` +
+          ` a partner or result you can't get yet.</p>`
+        : ""
+    }</section>
 </div>`;
 }
 
@@ -1248,7 +1573,9 @@ function planHtml(T, pl, i, S) {
     for (const Y of ps)
       if (gotFirst.has(Y)) {
         steps.push(
-          `<span class="lockwhy">This plan uses ${pn(Y)} in two fusions, and these steps make one. Make a second the same way, or pick another plan.</span>`,
+          `<span class="lockwhy">This plan uses ${pn(Y)} in two fusions, and ` +
+            `these steps make one. Make a second the same way, or pick another ` +
+            `plan.</span>`,
         );
         continue;
       } else if (!used.has(Y)) {
@@ -1298,7 +1625,9 @@ function planHtml(T, pl, i, S) {
           shop.push([p, { y: c, est: o.cost == null, back: md(sp.it.day) }]);
         } else
           steps.push(
-            `<span class="lockwhy">${pn(p)} is your ${esc(sp.a)} pick for ${md(sp.it.day)}, and it isn't registered: fusing it leaves nothing to bring.</span>`,
+            `<span class="lockwhy">${pn(p)} is your ${esc(sp.a)} pick for ` +
+              `${md(sp.it.day)}, and it isn't registered: fusing it leaves nothing ` +
+              `to bring.</span>`,
           );
       }
       return;
@@ -1312,7 +1641,8 @@ function planHtml(T, pl, i, S) {
       return;
     }
     steps.push(
-      `<span class="lockwhy">This plan needs a second ${pn(p)}, and you only carry one. Register it first, or pick another plan.</span>`,
+      `<span class="lockwhy">This plan needs a second ${pn(p)}, and you ` +
+        `only carry one. Register it first, or pick another plan.</span>`,
     );
   };
   let lvNeed = false;
@@ -1351,7 +1681,12 @@ function planHtml(T, pl, i, S) {
         .filter(([, c]) => c.how === "via" && c.X === o.X)
         .map(([s]) => s);
       steps.push(
-        `Fuse ${o.rc.ings.map((p) => pn(p)).join(" + ")} into ${pn(o.X)}${picks.length ? ` and pass on ${picks.map(esc).join(", ")}` : ""}.${o.rc.differ || o.rc.cap || o.rc.dlcr ? " " + flags(o.rc) : ""}${picks.length > 1 ? MULTI : ""}`,
+        `Fuse ${o.rc.ings.map((p) => pn(p)).join(" + ")} into ${pn(o.X)}` +
+          `${
+            picks.length ? ` and pass on ${picks.map(esc).join(", ")}` : ""
+          }.` +
+          `${o.rc.differ || o.rc.cap || o.rc.dlcr ? " " + flags(o.rc) : ""}` +
+          `${picks.length > 1 ? MULTI : ""}`,
       );
     }
   /* levelling a Persona goes right under the step that gets it */
@@ -1368,7 +1703,9 @@ function planHtml(T, pl, i, S) {
   lvSteps(lvAt.filter((e) => !lvDone.has(e)).map(([s, c]) => [c.X, c.lv, s]));
   const pick = [...pl.cov.keys()];
   steps.push(
-    `Fuse ${rc.ings.map((p) => pn(p)).join(" + ")} into ${pn(T)}${pick.length ? ` and pass on ${pick.map(esc).join(", ")}` : ""}.${pick.length > 1 ? MULTI : ""}`,
+    `Fuse ${rc.ings.map((p) => pn(p)).join(" + ")} into ${pn(T)}` +
+      `${pick.length ? ` and pass on ${pick.map(esc).join(", ")}` : ""}.` +
+      `${pick.length > 1 ? MULTI : ""}`,
   );
   const total = shop.reduce((t, [, g]) => t + g.y, 0),
     uniq = [...new Set(missing)];
@@ -1389,32 +1726,107 @@ function planHtml(T, pl, i, S) {
     const l = learners(s);
     return `${esc(s)}${l.length ? ` (learned by ${l.join(", ")})` : ""}`;
   });
-  return `<li class="plan${pl.ok ? "" : " dim"}"><div class="plh"><b>${i + 1}</b>${rc.ings.map((p) => pn(p, ownCls(p))).join(" + ")}${rc.special ? ` <span class="kt">Special</span>` : ""}${flags(rc)}
-<span class="cov">${[pl.want ? `${pl.got}/${pl.want} skills` : "", pl.complete ? (lvNeed ? "ready after levelling" : "ready") : ""].filter(Boolean).join(" · ")}</span></div>
+  return (
+    `<li class="plan${pl.ok ? "" : " dim"}"><div class="plh"><b>${i + 1}` +
+    `</b>${rc.ings.map((p) => pn(p, ownCls(p))).join(" + ")}` +
+    `${rc.special ? ` <span class="kt">Special</span>` : ""}` +
+    `${flags(rc)}
+<span class="cov">${[
+      pl.want ? `${pl.got}/${pl.want} skills` : "",
+      pl.complete ? (lvNeed ? "ready after levelling" : "ready") : "",
+    ]
+      .filter(Boolean)
+      .join(" · ")}` +
+    `</span></div>
 ${pl.ok ? "" : `<p class="lockwhy">${esc(whyFor(rc.ings) || (pl.lockedT ? whySentence(T) : ""))}</p>`}
 <ol>${steps.map((s) => `<li>${s}</li>`).join("")}</ol>
 ${lost.length ? `<p class="lead">Nothing in this plan passes on ${lost.join("; ")}.</p>` : ""}
 ${
   shop.length || uniq.length
-    ? `<table class="shop"><tbody>${shop.map(([p, g]) => `<tr><td>Summon ${esc(p.n)}${g.back ? ` back for ${g.back}` : g.again ? " again" : ""}${g.dlc ? ` <small>DLC, may be free the first time (one guide)</small>` : g.hi ? ` <small>costs more at its registered level</small>` : ""}</td><td class="n">${g.hi ? "from " : ""}${yen(g.y)}${g.est ? " est." : ""}</td></tr>`).join("")}
-${uniq.map((p) => (cantGet(p) ? `<tr class="miss lk"><td>Can't get yet: ${pn(p)} <small>${esc(cantGet(p))}</small></td>` : `<tr class="miss nr"><td>Not registered: ${pn(p)} <small>${missHow(p)}</small></td>`) + `<td class="n">no price</td></tr>`).join("")}
-${total ? `<tr class="tot"><td>Total${uniq.length ? " (plus what's missing)" : ""}</td><td class="n">${total && shop.some(([, g]) => g.hi) ? "from " : ""}${yen(total)}${shop.some(([, g]) => g.est) ? " est." : ""}</td></tr>` : ""}</tbody></table>`
+    ? `<table class="shop"><tbody>` +
+      `${shop
+        .map(
+          ([p, g]) =>
+            `<tr><td>Summon ${esc(p.n)}` +
+            `${g.back ? ` back for ${g.back}` : g.again ? " again" : ""}` +
+            `${
+              g.dlc
+                ? ` <small>DLC, may be free the first time (one guide)</small>`
+                : g.hi
+                  ? ` <small>costs more at its registered level</small>`
+                  : ""
+            }` +
+            `</td><td class="n">${g.hi ? "from " : ""}${yen(g.y)}` +
+            `${g.est ? " est." : ""}</td></tr>`,
+        )
+        .join("")}
+${uniq
+  .map(
+    (p) =>
+      (cantGet(p)
+        ? `<tr class="miss lk"><td>Can't get yet: ${pn(p)} <small>` +
+          `${esc(cantGet(p))}</small></td>`
+        : `<tr class="miss nr"><td>Not registered: ${pn(p)} <small>${missHow(p)}` +
+          `</small></td>`) + `<td class="n">no price</td></tr>`,
+  )
+  .join("")}
+${
+  total
+    ? `<tr class="tot"><td>Total${
+        uniq.length ? " (plus what's missing)" : ""
+      }` +
+      `</td><td class="n">` +
+      `${total && shop.some(([, g]) => g.hi) ? "from " : ""}${yen(total)}` +
+      `${shop.some(([, g]) => g.est) ? " est." : ""}</td></tr>`
     : ""
-}</li>`;
+}` +
+      `</tbody></table>`
+    : ""
+}</li>`
+  );
 }
 
 function renderFuse() {
   const el = document.getElementById("fuse");
   if (!el.dataset.built) {
     el.dataset.built = 1;
-    el.innerHTML = `<h2>Fuse</h2><div id="fset"></div>
-<section class="card"><h3>Builder</h3><p class="lead">Pick a target, the skills you want on it, and a Persona to start from if you have one. Plans prefer what you carry and have registered, and can fuse an ingredient first to pass a skill on.</p>
-<div class="bform"><label class="fld"><span>Target</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="bt" placeholder="Persona name" autocomplete="off"></label>
-<label class="fld"><span>Start from</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="bs" placeholder="Optional" autocomplete="off"></label>
-<label class="fld"><span>Add a skill</span><input data-ac="s" autocapitalize="off" spellcheck="false" id="bk" placeholder="Skill name" autocomplete="off"></label></div>
-<p class="why" id="bmsg" role="status" hidden></p><div class="bsk" id="bsk"></div><div id="bout" aria-live="polite"></div></section>
-<section class="card"><h3>Calculator</h3><div class="bform"><label class="fld"><span>Persona A</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="ca" placeholder="Persona name" autocomplete="off"></label><label class="fld"><span>Persona B</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="cb" placeholder="Persona name" autocomplete="off"></label></div><p class="why" id="abmsg" role="status" hidden></p><div id="cout" aria-live="polite"></div>
-<div class="bform"><label class="fld"><span>Recipes for</span><input data-ac="p" autocapitalize="off" spellcheck="false" id="cm" placeholder="Persona name" autocomplete="off"></label></div><p class="why" id="cmsg" role="status" hidden></p><div id="mout" aria-live="polite"></div></section>`;
+    el.innerHTML =
+      `<h2>Fuse</h2><div id="fset"></div>
+<section class="card"><h3>Builder` +
+      `</h3><p class="lead">Pick a target, the skills you want on it, and a ` +
+      `Persona to start from if you have one. Plans prefer what you carry ` +
+      `and have registered, and can fuse an ingredient first to pass a ` +
+      `skill on.</p>
+<div class="bform"><label class="fld"><span>Target` +
+      `</span><input data-ac="p" autocapitalize="off" spellcheck="false" ` +
+      `id="bt" placeholder="Persona name" ` +
+      `autocomplete="off"></label>
+<label class="fld"><span>Start from</span>` +
+      `<input data-ac="p" autocapitalize="off" spellcheck="false" id="bs" ` +
+      `placeholder="Optional" ` +
+      `autocomplete="off"></label>
+<label class="fld"><span>Add a skill` +
+      `</span><input data-ac="s" autocapitalize="off" spellcheck="false" ` +
+      `id="bk" placeholder="Skill name" autocomplete="off">` +
+      `</label></div>
+<p class="why" id="bmsg" role="status" hidden></p><div ` +
+      `class="bsk" id="bsk"></div><div id="bout" aria-live="polite">` +
+      `</div></section>
+<section class="card"><h3>Calculator</h3><div ` +
+      `class="bform"><label class="fld"><span>Persona A</span><input ` +
+      `data-ac="p" autocapitalize="off" spellcheck="false" id="ca" ` +
+      `placeholder="Persona name" autocomplete="off"></label><label ` +
+      `class="fld"><span>Persona B</span><input data-ac="p" ` +
+      `autocapitalize="off" spellcheck="false" id="cb" placeholder="Persona ` +
+      `name" autocomplete="off"></label></div><p class="why" id="abmsg" ` +
+      `role="status" hidden></p><div id="cout" ` +
+      `aria-live="polite"></div>
+<div class="bform"><label class="fld">` +
+      `<span>Recipes for</span><input data-ac="p" autocapitalize="off" ` +
+      `spellcheck="false" id="cm" placeholder="Persona name" ` +
+      `autocomplete="off"></label></div><p class="why" id="cmsg" ` +
+      `role="status" hidden></p><div id="mout" aria-live="polite"></div>` +
+      `</section>`;
     const say = (id, t) => {
       const m = el.querySelector(id);
       m.textContent = t;
@@ -1515,11 +1927,9 @@ function renderCalc() {
   if (A && B) {
     const r = fuse(A, B, !!PT.opts.ignore);
     h = r
-      ? `<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.p)} <small>${r.p.a} · Lv ${r.p.l}${r.special ? " · special" : ""}</small>${flags(r)}</p>${[
-          r.p,
-          A,
-          B,
-        ]
+      ? `<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.p)} <small>${r.p.a} · ` +
+        `Lv ${r.p.l}${r.special ? " · special" : ""}</small>` +
+        `${flags(r)}</p>${[r.p, A, B]
           .filter((p) => (!usable(p) && !dlcOff(p)) || dlcOff(p))
           .map((p) => `<p class="lockwhy">${esc(whySentence(p))}.</p>`)
           .join("")}`
@@ -1529,7 +1939,10 @@ function renderCalc() {
     if (r && r.differ)
       h += `<p class="unsure">Same-Arcana fusion: guides give different rules, so check this one in game.</p>`;
     if (r && r.cap)
-      h += `<p class="unsure">These two add up past the highest ${esc(r.p.a)} Persona. The fan data gives the highest one; no guide confirms it, so check in game.</p>`;
+      h +=
+        `<p class="unsure">These two add up past the highest ${esc(r.p.a)} ` +
+        `Persona. The fan data gives the highest one; no guide confirms it, so ` +
+        `check in game.</p>`;
   }
   el.querySelector("#cout").innerHTML = h;
   const M = CP[PT.calc.m];
@@ -1538,10 +1951,27 @@ function renderCalc() {
     const R = recipeRows(M, rs, 0, lockedT);
     const n = lockedT && !PT.opts.locked ? recipesOf(M, true).length : 0;
     const why = !usable(M)
-      ? `<p class="lockwhy">${esc(whySentence(M))}.${n ? ` ${more(n, "recipe opens", "recipes open")} once it's unlocked. Turn on "Show what I can't get yet" in Settings to see ${n === 1 ? "it" : "them"}.` : ""}</p>`
+      ? `<p class="lockwhy">${esc(whySentence(M))}.` +
+        `${
+          n
+            ? ` ${more(
+                n,
+                "recipe opens",
+                "recipes open",
+              )} once it's unlocked. Turn ` +
+              `on "Show what I can't get yet" in Settings to see ` +
+              `${n === 1 ? "it" : "them"}.`
+            : ""
+        }</p>`
       : "";
     el.querySelector("#mout").innerHTML =
-      `${why}${R.html || !n ? `<ul class="rl">${R.html || "<li>No recipe you can use yet.</li>"}</ul>` : ""}${flagNote(R.html)}${needLine(R.hidden, !!R.html)}`;
+      `${why}${
+        R.html || !n
+          ? `<ul class="rl">${
+              R.html || "<li>No recipe you can use yet.</li>"
+            }</ul>`
+          : ""
+      }` + `${flagNote(R.html)}${needLine(R.hidden, !!R.html)}`;
   } else el.querySelector("#mout").innerHTML = "";
 }
 
@@ -1553,7 +1983,9 @@ function renderBuild() {
   el.querySelector("#bsk").innerHTML = want
     .map(
       (s) =>
-        `<button type="button" class="skc" data-rm="${esc(s)}" aria-label="Remove ${esc(s)}">${esc(s)} <small>${ELN[(SK[s] || [])[0]] || ""}</small> ×</button>`,
+        `<button type="button" class="skc" data-rm="${esc(s)}" ` +
+        `aria-label="Remove ${esc(s)}">${esc(s)} <small>` +
+        `${ELN[(SK[s] || [])[0]] || ""}</small> ×</button>`,
     )
     .join("");
   const out = el.querySelector("#bout");
@@ -1570,15 +2002,22 @@ function renderBuild() {
         const ls = COMP.personas
           .filter((p) => learnLv(p, s) != null && shown(p))
           .sort((a, b) => learnLv(a, s) - learnLv(b, s));
-        return `<li><span class="res"><b>${esc(s)}</b> <small>${ELN[(SK[s] || [])[0]] || ""}${SK[s] && !SK[s][3] ? " · not passed on" : ""}</small></span><span class="with">${
-          ls
-            .slice(0, 10)
-            .map(
-              (p) =>
-                `${pn(p, ownCls(p))} <small>${learnLv(p, s) === p.l ? "at base" : "Lv " + learnLv(p, s)}</small>`,
-            )
-            .join(", ") || "Nobody you can get yet."
-        }${ls.length > 10 ? ` <small>and ${ls.length - 10} more</small>` : ""}</span></li>`;
+        return (
+          `<li><span class="res"><b>${esc(s)}</b> <small>` +
+          `${ELN[(SK[s] || [])[0]] || ""}` +
+          `${
+            SK[s] && !SK[s][3] ? " · not passed on" : ""
+          }</small></span><span ` +
+          `class="with">${
+            ls
+              .slice(0, 10)
+              .map(
+                (p) =>
+                  `${pn(p, ownCls(p))} <small>${learnLv(p, s) === p.l ? "at base" : "Lv " + learnLv(p, s)}</small>`,
+              )
+              .join(", ") || "Nobody you can get yet."
+          }${ls.length > 10 ? ` <small>and ${ls.length - 10} more</small>` : ""}</span></li>`
+        );
       })
       .join("");
     const fits = COMP.personas
@@ -1590,19 +2029,55 @@ function renderBuild() {
       .map((p) => ({ p, n: want.filter((s) => learnLv(p, s) != null).length }))
       .sort((a, b) => usable(b.p) - usable(a.p) || b.n - a.n || b.p.l - a.p.l)
       .slice(0, 12);
-    out.innerHTML = `<h4>Who learns them</h4><ul class="bl">${learners}</ul><h4>Targets that can hold all of them</h4><ul class="rl">${fits.map(({ p, n }) => `<li class="${usable(p) ? "" : "dim"}">${pn(p)} <small>${p.a} · Lv ${p.l}${n ? ` · learns ${n} itself` : ""}</small> <button type="button" class="sm" data-settarget="${esc(p.n)}" aria-label="Plan ${esc(p.n)}">Plan</button></li>`).join("") || "<li>None you can get yet.</li>"}</ul>`;
+    out.innerHTML =
+      `<h4>Who learns them</h4><ul class="bl">${learners}</ul><h4>Targets ` +
+      `that can hold all of them</h4><ul class="rl">` +
+      `${
+        fits
+          .map(
+            ({ p, n }) =>
+              `<li class="${usable(p) ? "" : "dim"}">${pn(p)} <small>${p.a} · Lv ` +
+              `${p.l}${n ? ` · learns ${n} itself` : ""}</small> <button ` +
+              `type="button" class="sm" data-settarget="${esc(p.n)}" ` +
+              `aria-label="Plan ${esc(p.n)}">Plan</button></li>`,
+          )
+          .join("") || "<li>None you can get yet.</li>"
+      }</ul>`;
     return;
   }
   const B = buildPlans(T, want, S);
   let h = "";
   if (B.tooHigh && statusOf(T).s !== "lock")
-    h += `<p class="lockwhy">You need to be Lv ${T.l} to fuse ${esc(T.n)}.${B.plans.length ? " The plans below work once you are." : ` Turn on "Plan past my progress" in Settings to plan anyway.`}</p>`;
+    h +=
+      `<p class="lockwhy">You need to be Lv ${T.l} to fuse ${esc(T.n)}.` +
+      `${
+        B.plans.length
+          ? " The plans below work once you are."
+          : ` Turn on "Plan past my progress" in Settings to plan anyway.`
+      }</p>`;
   if (!usable(T) && statusOf(T).s === "lock") {
     const lk = statusOf(T).lk;
-    h += `<p class="lockwhy">${esc(whySentence(T))}.${dlcOff(T) ? " Mark the pack as owned in Settings." : lk.req ? ` <button type="button" class="sm" data-reqdone="${lk.req}">I've done this request</button>` : ` Turn on "Plan past my progress" in Settings to plan anyway.`}</p>`;
+    h +=
+      `<p class="lockwhy">${esc(whySentence(T))}.` +
+      `${
+        dlcOff(T)
+          ? " Mark the pack as owned in Settings."
+          : lk.req
+            ? ` <button type="button" class="sm" data-reqdone="${lk.req}">I've done ` +
+              `this request</button>`
+            : ` Turn on "Plan past my progress" in Settings to plan anyway.`
+      }</p>`;
   }
   if (T.k === "d")
-    h += `<p class="lead">${esc(T.n)} can also be summoned from the compendium, with no level needed${dlcOwned(T) && !mine(T) ? `, for ${yen(estCost(T))} est. <span class="unsure">One guide (Siliconera) says the first summon is free.</span>` : "."}</p>`;
+    h +=
+      `<p class="lead">${esc(T.n)} can also be summoned from the ` +
+      `compendium, with no level ` +
+      `needed${
+        dlcOwned(T) && !mine(T)
+          ? `, for ${yen(estCost(T))} est. <span class="unsure">One guide ` +
+            `(Siliconera) says the first summon is free.</span>`
+          : "."
+      }</p>`;
   {
     const base = B.nat.filter(([, l]) => l === T.l),
       lat = B.nat.filter(([, l]) => l !== T.l);
@@ -1614,18 +2089,32 @@ function renderBuild() {
   {
     const o = mine(T) || {};
     if (o.reg && !o.held)
-      h += `<p class="lead">${esc(T.n)} is in your compendium: summon it for ${yen(o.cost != null ? o.cost : estCost(T))}${o.cost == null ? " est." : "."} Fuse a new one only for other skills.</p>`;
+      h +=
+        `<p class="lead">${esc(T.n)} is in your compendium: summon it for ` +
+        `${yen(o.cost != null ? o.cost : estCost(T))}` +
+        `${o.cost == null ? " est." : "."} Fuse a new one only for other ` +
+        `skills.</p>`;
   }
   if ((mine(T) || {}).held)
-    h += `<p class="unsure">You carry ${esc(T.n)} now. In the series you can't hold two of the same Persona, so you'd fuse it away first; no P3R guide here confirms it.</p>`;
+    h +=
+      `<p class="unsure">You carry ${esc(T.n)} now. In the series you can't ` +
+      `hold two of the same Persona, so you'd fuse it away first; no P3R ` +
+      `guide here confirms it.</p>`;
   if (B.blocked.length)
     h += `<p class="why">${B.blocked.map(([s, w]) => `${esc(s)}: ${esc(w)}`).join(". ")}.</p>`;
   const innate = T.sk.filter(([s, l]) => !l).length;
   if (B.inh.length) {
-    h += `<p class="lead">To pass on: ${B.inh.map(esc).join(", ")}. ${esc(T.n)} starts with ${more(innate, "skill", "skills")}. <span class="unsure">One source says 8 is the most. How many skills one fusion passes on isn't confirmed; see Where sources differ on the <a href="#diffs">Guide tab</a>.</span></p>`;
+    h +=
+      `<p class="lead">To pass on: ${B.inh.map(esc).join(", ")}. ${esc(T.n)}` +
+      ` starts with ${more(innate, "skill", "skills")}. <span ` +
+      `class="unsure">One source says 8 is the most. How many skills one ` +
+      `fusion passes on isn't confirmed; see Where sources differ on the <a ` +
+      `href="#diffs">Guide tab</a>.</span></p>`;
   }
   if (S && !B.plans.some((p) => p.start))
-    h += `<p class="lead">No recipe for ${esc(T.n)} uses ${esc(S.n)}, directly or one fusion back. ${pn(S)}'s page shows what it can become.</p>`;
+    h +=
+      `<p class="lead">No recipe for ${esc(T.n)} uses ${esc(S.n)}, directly ` +
+      `or one fusion back. ${pn(S)}'s page shows what it can become.</p>`;
   const top = B.plans.slice(0, 6);
   for (const pl of top) {
     pl.want = B.inh.length;
@@ -1634,11 +2123,39 @@ function renderBuild() {
   }
   const ph = top.map((pl, i) => planHtml(T, pl, i, S)).join("");
   h += top.length
-    ? `<ol class="plans">${ph}</ol>${/<sup class="flag">/.test(ph) ? `<p class="lead"><sup class="flag">?</sup> Passing on more than one skill at once isn't confirmed for every level; check in game.</p>` : ""}${/class="miss nr"/.test(ph) ? `<p class="lead">Have one marked "Not registered" already? Mark it registered on its page.</p>` : ""}`
-    : `<p class="lead">No recipe you can use yet${B.skipped ? `: ${more(B.skipped, "recipe needs", "recipes need")} Personas you can't get yet. Turn on "Show what I can't get yet" in Settings to see ${B.skipped === 1 ? "it" : "them"}` : ""}.</p>`;
+    ? `<ol class="plans">${ph}</ol>` +
+      `${
+        /<sup class="flag">/.test(ph)
+          ? `<p class="lead"><sup class="flag">?</sup> Passing on more than one ` +
+            `skill at once isn't confirmed for every level; check in game.</p>`
+          : ""
+      }` +
+      `${
+        /class="miss nr"/.test(ph)
+          ? `<p class="lead">Have one marked "Not registered" already? Mark it ` +
+            `registered on its page.</p>`
+          : ""
+      }`
+    : `<p class="lead">No recipe you can use ` +
+      `yet${
+        B.skipped
+          ? `: ${more(
+              B.skipped,
+              "recipe needs",
+              "recipes need",
+            )} Personas you ` +
+            `can't get yet. Turn on "Show what I can't get yet" in Settings to see ` +
+            `${B.skipped === 1 ? "it" : "them"}`
+          : ""
+      }.</p>`;
   const rest = B.plans.length - top.length;
   if (rest > 0)
-    h += `<p class="lead">${more(rest, "more recipe ranks", "more recipes rank")} lower. Every recipe is on ${pn(T)}'s page.</p>`;
+    h +=
+      `<p class="lead">${more(
+        rest,
+        "more recipe ranks",
+        "more recipes rank",
+      )}` + ` lower. Every recipe is on ${pn(T)}'s page.</p>`;
   out.innerHTML = h;
 }
 
@@ -1969,11 +2486,23 @@ function acShow(inp) {
     .map((x, i) => {
       if (x.p) {
         const A = ARC[x.p.a];
-        return `<li role="option" id="acl-${i}" style="--c:${A.c}"><b>${esc(x.v)}</b><small>${esc(x.p.a)} · Lv ${x.p.l}${usable(x.p) ? "" : " · can't get yet"}</small></li>`;
+        return (
+          `<li role="option" id="acl-${i}" style="--c:${A.c}"><b>${esc(x.v)}</b>` +
+          `<small>${esc(x.p.a)} · Lv ${x.p.l}` +
+          `${usable(x.p) ? "" : " · can't get yet"}</small></li>`
+        );
       }
       const d = SK[x.v] || [],
         no = T && !T.sk.some(([s]) => s === x.v) && !canInherit(T, x.v).ok;
-      return `<li role="option" id="acl-${i}"><b>${esc(x.v)}</b><small>${esc([ELN[d[0]], d[1], no && `${T.n} can't inherit it`].filter(Boolean).join(" · "))}</small></li>`;
+      return (
+        `<li role="option" id="acl-${i}"><b>${esc(x.v)}</b><small>` +
+        `${esc(
+          [ELN[d[0]], d[1], no && `${T.n} can't inherit it`]
+            .filter(Boolean)
+            .join(" · "),
+        )}` +
+        `</small></li>`
+      );
     })
     .join("");
   acl.hidden = false;

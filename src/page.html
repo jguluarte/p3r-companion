@@ -3335,7 +3335,9 @@
           },
           Magician: {
             who: "Kenji",
-            ps: "Nekomata 3,Jack Frost 8,Jack-o'-Lantern 15,Hua Po 19,Sati 29,Orobas 39,Rangda 50,Surt 60,Futsunushi 74",
+            ps:
+              "Nekomata 3,Jack Frost 8,Jack-o'-Lantern 15,Hua Po 19,Sati 29," +
+              "Orobas 39,Rangda 50,Surt 60,Futsunushi 74",
             ult: ["Futsunushi", "Handmade Choker"],
           },
           Priestess: {
@@ -3385,7 +3387,9 @@
           },
           Strength: {
             who: "Yuko",
-            ps: "Valkyrie 10,Rakshasa 15,Matador 22,Jikokuten 29,Hanuman 36,White Rider 46,Siegfried 54,Kali 63,Atavaka 72",
+            ps:
+              "Valkyrie 10,Rakshasa 15,Matador 22,Jikokuten 29,Hanuman 36," +
+              "White Rider 46,Siegfried 54,Kali 63,Atavaka 72",
             ult: ["Atavaka", "Kids' Letter"],
           },
           "Hanged Man": {
@@ -3420,7 +3424,9 @@
           },
           Moon: {
             who: "Nozomi",
-            ps: "Gurulu 14,Yamata-no-Orochi 25,Girimekhala 39,Dionysus 49,Chernobog 56,Seth 62,Baal Zebul 72,Sandalphon 80",
+            ps:
+              "Gurulu 14,Yamata-no-Orochi 25,Girimekhala 39,Dionysus 49," +
+              "Chernobog 56,Seth 62,Baal Zebul 72,Sandalphon 80",
             ult: ["Sandalphon", "Gourmet License"],
           },
           Sun: {
@@ -4119,7 +4125,15 @@
           const fz = `fuse ${b.rc.ings.map((y) => y.n).join(" + ")}`;
           /* a row he can't do yet: everything it waits for, and nothing to pay for until then */
           if (lack && lack.length)
-            return `${fz} once you have ${andList(lack)}${lvN ? ` and you're Lv ${lvN}` : ""}${x.after ? ` (after the ${x.after.c.a} hangout on ${md(x.after.day)})` : ""}`;
+            return (
+              `${fz} once you have ${andList(lack)}` +
+              `${lvN ? ` and you're Lv ${lvN}` : ""}` +
+              `${
+                x.after
+                  ? ` (after the ${x.after.c.a} hangout on ${md(x.after.day)})`
+                  : ""
+              }`
+            );
           /* a Persona fused away that isn't registered is gone for good: registering it comes first */
           const regs = [...new Set([...(clash || []), ...(uses || [])])],
             steps = [],
@@ -4150,8 +4164,11 @@
                 !order.some(
                   (it) => /^Reach level/.test(it.t) && state.done.has(it.id),
                 )
-              ? `<p class="lvnote">Picks use your level on each day. Lv 10 now is a guess until you type yours in the Lv box.</p>`
-              : `<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} now, going by the last "Reach level" line you checked off. Type yours in the Lv box.</p>`;
+              ? `<p class="lvnote">Picks use your level on each day. Lv 10 now is a ` +
+                `guess until you type yours in the Lv box.</p>`
+              : `<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} ` +
+                `now, going by the last "Reach level" line you checked off. Type yours ` +
+                `in the Lv box.</p>`;
         const pickLv = (b) => {
           const o = mine(b.p);
           return (o && o.lvl) || b.p.l;
@@ -4739,7 +4756,13 @@
             ? ` <small>${yen(estCost(CP[n0]))} est.</small>`
             : "";
           const tx = one
-            ? `${ps.pre ? esc(ps.pre) + ps.verb.toLowerCase() : ps.verb} ${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}${ps.recs[0] ? ` <span class="rec">from ${recHtml(ps.recs[0])}</span>` : ""}`
+            ? `${ps.pre ? esc(ps.pre) + ps.verb.toLowerCase() : ps.verb} ` +
+              `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}` +
+              `${
+                ps.recs[0]
+                  ? ` <span class="rec">from ${recHtml(ps.recs[0])}</span>`
+                  : ""
+              }`
             : esc(ps.head);
           const subs = one
             ? ""
@@ -4747,11 +4770,32 @@
               ps.ns
                 .map(
                   (n, i) =>
-                    `<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" data-sub="${it.id}" data-n="${i}"><span class="box"></span><span class="t">${pLink(n)}${ps.recs[i] ? `<span class="rec">from ${recHtml(ps.recs[i])}</span>` : ""}</span></label>`,
+                    `<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" ` +
+                    `data-sub="${it.id}" data-n="${i}"><span class="box"></span><span ` +
+                    `class="t">${pLink(n)}` +
+                    `${
+                      ps.recs[i]
+                        ? `<span class="rec">from ${recHtml(ps.recs[i])}</span>`
+                        : ""
+                    }` +
+                    `</span></label>`,
                 )
                 .join("") +
               `</div>`;
-          return `<div class="pstep" data-step="${it.id}" style="--c:${one ? arcC(n0) : "var(--c-vel)"}"><label class="it"><input type="checkbox" data-id="${it.id}"><span class="box"></span><span class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span><span class="tx">${tx}${ps.verb === "Fuse" ? `<small class="regn">Register each Persona before you fuse it away, so you can summon it back later.</small>` : ""}</span></span></label>${subs}</div>`;
+          return (
+            `<div class="pstep" data-step="${it.id}" style="--c:` +
+            `${one ? arcC(n0) : "var(--c-vel)"}"><label class="it"><input ` +
+            `type="checkbox" data-id="${it.id}"><span class="box"></span><span ` +
+            `class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span>` +
+            `<span class="tx">${tx}` +
+            `${
+              ps.verb === "Fuse"
+                ? `<small class="regn">Register each Persona before you fuse it away, ` +
+                  `so you can summon it back later.</small>`
+                : ""
+            }` +
+            `</span></span></label>${subs}</div>`
+          );
         };
         const itemHtml = (it) => {
           if (it.ps) return stepHtml(it);
@@ -4765,10 +4809,29 @@
             extra += un
               .map((p) => {
                 const P = PERS[p];
-                return `<a class="chip" href="#p/${CP[p].slug}" style="--c:${ARC[P.a].c}"><b>Unlocks</b>${esc(p)} · Lv ${P.l}${GATES[p].after ? ` · from ${gateMd(GATES[p])}` : ""}</a>`;
+                return (
+                  `<a class="chip" href="#p/${CP[p].slug}" style="--c:${ARC[P.a].c}">` +
+                  `<b>Unlocks</b>${esc(p)} · Lv ${P.l}` +
+                  `${GATES[p].after ? ` · from ${gateMd(GATES[p])}` : ""}</a>`
+                );
               })
               .join("");
-          return `<label class="it" style="--c:${colOf(c)}"><input type="checkbox" data-id="${it.id}"><span class="box"></span><span class="t">${tag ? `<span class="tag${c.a ? "" : " k"}"${STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""}>${esc(tag)}</span>` : ""}<span class="tx">${fmt(it.t)}</span>${extra ? `<span class="chips">${extra}</span>` : ""}</span></label>`;
+          return (
+            `<label class="it" style="--c:${colOf(c)}"><input type="checkbox" ` +
+            `data-id="${it.id}"><span class="box"></span><span class="t">` +
+            `${
+              tag
+                ? `<span class="tag${c.a ? "" : " k"}"` +
+                  `${
+                    STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""
+                  }>${esc(tag)}</span>`
+                : ""
+            }` +
+            `<span class="tx">${fmt(it.t)}</span>` +
+            `${
+              extra ? `<span class="chips">${extra}</span>` : ""
+            }</span></label>`
+          );
         };
         const dayHtml = (day, prev) => {
           const wd = WD[new Date(yr(day.m), day.m - 1, day.d).getDay()];
@@ -4777,14 +4840,25 @@
             const gap = [];
             for (let x = prev.d + 1; x < day.d; x++) gap.push(`${day.m}/${x}`);
             if (gap.length)
-              free = `<span class="free">Free before: ${gap.length > 3 ? gap[0] + "–" + gap[gap.length - 1] : gap.join(", ")}</span>`;
+              free =
+                `<span class="free">Free before: ` +
+                `${
+                  gap.length > 3
+                    ? gap[0] + "–" + gap[gap.length - 1]
+                    : gap.join(", ")
+                }</span>`;
           }
           return (
-            `<section class="day" id="day-${day.k}"><div class="dh"><h3 class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3><button class="dsum" type="button" data-k="${day.k}" aria-expanded="false" hidden></button>${free}</div>` +
+            `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
+            `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
+            `<button class="dsum" type="button" data-k="${day.k}" ` +
+            `aria-expanded="false" hidden></button>${free}</div>` +
             day.slots
               .map(
                 (s) =>
-                  `<div class="slot" data-s="${s.slot}"><div class="sl${s.slot === "DH" ? " dh2" : ""}">${SLOTS[s.slot][0]}</div><div>` +
+                  `<div class="slot" data-s="${s.slot}"><div ` +
+                  `class="sl${s.slot === "DH" ? " dh2" : ""}">${SLOTS[s.slot][0]}` +
+                  `</div><div>` +
                   (s.slot === "DH" && PREP.get(day.k) && PREP.get(day.k).length
                     ? `<div class="prep" data-k="${day.k}"></div>`
                     : "") +
@@ -4835,7 +4909,17 @@
             { b, Ld } = x;
           const A = ARC[it.c.a];
           return b
-            ? `<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(b.how === "fuse" ? (x.after ? `fuse it after the ${md(x.after.day)} hangout` : "fuse it") : b.how === "route" ? `schedule, ${md(b.e.it.day)}` : howText(b, x))}</a>`
+            ? `<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>` +
+                `${esc(b.p.n)} · Lv ${pickLv(b)} · ` +
+                `${esc(
+                  b.how === "fuse"
+                    ? x.after
+                      ? `fuse it after the ${md(x.after.day)} hangout`
+                      : "fuse it"
+                    : b.how === "route"
+                      ? `schedule, ${md(b.e.it.day)}`
+                      : howText(b, x),
+                )}</a>`
             : `<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</a>`;
         };
         /* a special recipe ingredient that opens later than the Persona's own gate */
@@ -4880,23 +4964,40 @@
               .map(({ p, g }) => {
                 const P = PERS[p];
                 const got = gateOpen(g);
-                return `<tr class="${got ? "got" : ""}"><td class="n"><a href="#day-${dayAt(gateK(g))}">${gateMd(g)}</a></td><td><span class="pill" style="--c:${ARC[P.a].c}">${P.a}</span>${plink(p)} <small class="src">Lv ${P.l}</small></td><td>${esc(g.why)}${(() => {
-                  const l = recLate(p);
-                  return l
-                    ? `. Its recipe also needs ${esc(l.x)}, from ${gateMd(l.g)}`
-                    : "";
-                })()}</td></tr>`;
+                return (
+                  `<tr class="${got ? "got" : ""}"><td class="n"><a href="#day-` +
+                  `${dayAt(gateK(g))}">${gateMd(g)}</a></td><td><span class="pill" ` +
+                  `style="--c:${ARC[P.a].c}">${P.a}</span>${plink(p)} <small ` +
+                  `class="src">Lv ${P.l}</small></td><td>` +
+                  `${esc(g.why)}${(() => {
+                    const l = recLate(p);
+                    return l
+                      ? `. Its recipe also needs ${esc(l.x)}, from ${gateMd(l.g)}`
+                      : "";
+                  })()}</td></tr>`
+                );
               })
               .join("") +
             /* Personas an Elizabeth request unlocks: no fixed date */
             REQ_UNLOCKS.filter((p) => unlOpen || !PT.req.includes(p.u.n))
               .map(
                 (p) =>
-                  `<tr class="${PT.req.includes(p.u.n) ? "got" : ""}"><td class="n">Request</td><td><span class="pill" style="--c:${ARC[p.a].c}">${p.a}</span>${plink(p.n)} <small class="src">Lv ${p.l}</small></td><td>Elizabeth's request #${p.u.n}${reqOpen(p.u.n) ? `, from ${reqOpen(p.u.n)}` : ""}, ${esc(p.u.ask || "")} (reward: ${esc(p.u.item)})</td></tr>`,
+                  `<tr class="${PT.req.includes(p.u.n) ? "got" : ""}"><td ` +
+                  `class="n">Request</td><td><span class="pill" style="--c:${ARC[p.a].c}` +
+                  `">${p.a}</span>${plink(p.n)} <small class="src">Lv ${p.l}</small></td>` +
+                  `<td>Elizabeth's request #${p.u.n}` +
+                  `${reqOpen(p.u.n) ? `, from ${reqOpen(p.u.n)}` : ""}, ` +
+                  `${esc(p.u.ask || "")} (reward: ${esc(p.u.item)})</td></tr>`,
               )
               .join("") +
             (nOpen
-              ? `<tr><td colspan="3"><button type="button" class="sm" id="unlshow">${unlOpen ? "Hide the ones already open" : `Show ${nOpen} already open`}</button></td></tr>`
+              ? `<tr><td colspan="3"><button type="button" class="sm" id="unlshow">` +
+                `${
+                  unlOpen
+                    ? "Hide the ones already open"
+                    : `Show ${nOpen} already open`
+                }` +
+                `</button></td></tr>`
               : "");
           const nx = order.findIndex((it) => !state.done.has(it.id));
           document.getElementById("cards").innerHTML = ARC_ORDER.map((a) => {
@@ -4928,7 +5029,44 @@
                     l ? `${l} <b>${esc(n)}</b>` : `<b>${esc(n)}</b>`,
                   )
                   .join(" · ");
-                return `<div class="pr${dim ? " dim" : ""}${isB ? " best" : ""}"><span class="prn">${pn(p)}${kindTag(p)}${isB ? `<span class="bring">Bring</span>` : ""}${statusOf(p).s === "lvl" ? statusChip(p).replace(/<span class="st lvl">.*?<\/span>/, "") : statusChip(p)}</span><span class="prl${p.k !== "d" && p.l > L ? " hi" : ""}" title="${p.k !== "d" && p.l > L ? "Above your level" : "Base level"}">Lv ${p.l}</span><span class="spw" role="img" aria-label="${STATS.map((x, i) => `${x} ${p.st[i]}`).join(", ")}"><span class="spark">${p.st.map((v) => `<i style="height:${Math.max(8, Math.round((v / Math.max(...p.st)) * 100))}%"></i>`).join("")}</span><span class="spv">${p.st.map((v) => `<b>${v}</b>`).join("")}</span></span><span class="prk">${sk}</span></div>`;
+                return (
+                  `<div class="pr${dim ? " dim" : ""}${isB ? " best" : ""}"><span ` +
+                  `class="prn">${pn(p)}${kindTag(p)}` +
+                  `${isB ? `<span class="bring">Bring</span>` : ""}` +
+                  `${
+                    statusOf(p).s === "lvl"
+                      ? statusChip(p).replace(
+                          /<span class="st lvl">.*?<\/span>/,
+                          "",
+                        )
+                      : statusChip(p)
+                  }` +
+                  `</span><span class="prl${
+                    p.k !== "d" && p.l > L ? " hi" : ""
+                  }" title="` +
+                  `${
+                    p.k !== "d" && p.l > L ? "Above your level" : "Base level"
+                  }">Lv ` +
+                  `${p.l}</span><span class="spw" role="img" aria-label="` +
+                  `${STATS.map((x, i) => `${x} ${p.st[i]}`).join(
+                    ", ",
+                  )}"><span ` +
+                  `class="spark">` +
+                  `${p.st
+                    .map(
+                      (v) =>
+                        `<i style="height:` +
+                        `${Math.max(
+                          8,
+                          Math.round((v / Math.max(...p.st)) * 100),
+                        )}%"></i>`,
+                    )
+                    .join("")}` +
+                  `</span><span class="spv">${p.st
+                    .map((v) => `<b>${v}</b>`)
+                    .join("")}` +
+                  `</span></span><span class="prk">${sk}</span></div>`
+                );
               })
               .join("");
             const specials = D.list
@@ -4951,12 +5089,22 @@
               (upcoming.length > 6
                 ? ` <small>and ${upcoming.length - 6} more</small>`
                 : "");
-            return `<section class="arc" id="arc-${A.slug}" style="--c:${A.c}"><div class="ah"><h3>${a}</h3><span class="who">${esc(D.who)}</span><span class="rk">Rank ${r}/10${reg ? ` · ${reg} registered` : ""}</span></div>
+            return (
+              `<section class="arc" id="arc-${A.slug}" style="--c:${A.c}"><div ` +
+              `class="ah"><h3>${a}</h3><span class="who">${esc(D.who)}</span><span ` +
+              `class="rk">Rank ${r}/10${reg ? ` · ${reg} registered` : ""}` +
+              `</span></div>
 <div class="meter"><i style="width:${r * 10}%"></i></div>
 <div class="prs">${chips}</div>
 <dl>${specials ? `<dt>Special</dt>${specials}` : ""}
-${b && nxA && !/story/.test(D.who) ? `<dt>Bring</dt><dd>For ${md(nxA.day)}: ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, pickFor(nxA)))}</dd>` : ""}
-${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`;
+${
+  b && nxA && !/story/.test(D.who)
+    ? `<dt>Bring</dt><dd>For ${md(nxA.day)}: ${esc(b.p.n)} · Lv ${pickLv(b)}` +
+      ` · ${esc(howText(b, pickFor(nxA)))}</dd>`
+    : ""
+}
+${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
+            );
           }).join("");
         }
 
@@ -5070,7 +5218,12 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`;
               const op = el.classList.contains("open");
               sum.textContent = op
                 ? "Hide done"
-                : `Show done: ${[...fin, lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : ""].filter(Boolean).join(", ")}`;
+                : `Show done: ${[
+                    ...fin,
+                    lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}`;
               sum.setAttribute("aria-expanded", String(op));
             }
           }
@@ -5090,7 +5243,14 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`;
           document.getElementById("fill").style.width =
             ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
           document.getElementById("where").innerHTML = nx
-            ? `Now: <b>${nx.day.m}/${nx.day.d} ${nx.slot === "DH" ? SLOTS[nx.slot][0] : SLOTS[nx.slot][0].toLowerCase()}</b> · <span class="nl">${n} of ${tot} done</span><span class="ns">${n}/${tot}</span>`
+            ? `Now: <b>${nx.day.m}/${nx.day.d} ` +
+              `${
+                nx.slot === "DH"
+                  ? SLOTS[nx.slot][0]
+                  : SLOTS[nx.slot][0].toLowerCase()
+              }` +
+              `</b> · <span class="nl">${n} of ${tot} done</span><span class="ns">` +
+              `${n}/${tot}</span>`
             : `All ${tot} done`;
           const L = curLvl();
           if (document.activeElement !== lvlIn) paintLvl();
@@ -5108,8 +5268,18 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`;
                   const { a, it, Ld, b } = x,
                     A = ARC[a];
                   if (!b)
-                    return `<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>${esc(a)}</b>None at Lv ${Ld} yet<small>${md(it.day)}</small></a>`;
-                  return `<a class="chip${b.how === "fuse" ? "" : " have"}" href="#p/${b.p.slug}" style="--c:${A.c}"><b>${esc(a)}</b>${esc(b.p.n)} · Lv ${pickLv(b)}<small>${md(it.day)}</small><i>${esc(howText(b, x))}</i></a>`;
+                    return (
+                      `<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>` +
+                      `${esc(a)}</b>None at Lv ${Ld} yet<small>${md(it.day)}</small></a>`
+                    );
+                  return (
+                    `<a class="chip${
+                      b.how === "fuse" ? "" : " have"
+                    }" href="#p/` +
+                    `${b.p.slug}" style="--c:${A.c}"><b>${esc(a)}</b>${esc(b.p.n)} · Lv ` +
+                    `${pickLv(b)}<small>${md(it.day)}</small><i>` +
+                    `${esc(howText(b, x))}</i></a>`
+                  );
                 })
                 .join("") +
               `</div>`;
@@ -5142,7 +5312,17 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`;
                     const x = pickFor(it),
                       b = x.b;
                     const [rc, rt] = rel(it.day);
-                    return `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">${it.c.a}</span><span class="w"><span>${fmt(it.t)}</span><small>${b ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}` : `None at Lv ${lvAt(it.day.k)} yet`}</small></span></a>`;
+                    return (
+                      `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span ` +
+                      `class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">` +
+                      `${it.c.a}</span><span class="w"><span>${fmt(it.t)}</span><small>` +
+                      `${
+                        b
+                          ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}`
+                          : `None at Lv ${lvAt(it.day.k)} yet`
+                      }` +
+                      `</small></span></a>`
+                    );
                   })
                   .join("")
               : `<p class="lead">None left.</p>`);
