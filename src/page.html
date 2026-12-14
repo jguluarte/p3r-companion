@@ -146,6 +146,10 @@ body.hide .day.done,body.hide .month.done{display:none}
 .ur .w{display:grid;gap:2px}
 .ur .w small{color:var(--dim);font-size:13px}
 .sync{color:var(--dim)}
+.stale{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid var(--warn);background:var(--bg2);color:var(--ink);font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.stale[hidden]{display:none}
+.stale span{flex:1}
+.isstale #setpanel{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 footer{max-width:1400px;margin:24px auto;padding:0 16px;color:var(--dim);font-size:13px}
 /* arcana */
 .idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 8px}
@@ -487,6 +491,7 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
 
 </main>
 <footer><span id="sync" class="sync">Saved on this device.</span></footer>
+<div id="stale" class="stale" role="status" hidden><span>Another device saved your progress. Refresh to load it. Changes here that hadn't reached your account won't be kept.</span><button class="main sm" id="restale">Refresh</button></div>
 <script type="text/plain" id="data">%%DATA%%</script>
 <script type="application/json" id="comp">%%COMP%%</script>
 <script>
@@ -636,7 +641,7 @@ for(const [p,who,item,f] of LINKED){const it=findIt(f);GATES[p]={it,after:LINKED
 let state={done:defaultDone(),t:0,lvl:null};
 /* saved checkoffs: a list, or ids joined by commas; anything else is not a save */
 const doneSet=d=>Array.isArray(d)?new Set(d.filter(x=>typeof x==="string")):typeof d==="string"?new Set(d.split(",").filter(Boolean)):null;
-try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);const s=doneSet(v.done);if(s)state.done=s;state.t=Math.min(+v.t||0,Date.now()+864e5)}}catch(e){}
+try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);const s=doneSet(v.done);if(s)state.done=s;state.t=+v.t||0}}catch(e){}
 const lvNum=v=>{const l=Math.round(+v);return l>=1&&l<=99?l:null};
 try{state.lvl=lvNum(localStorage.getItem(LKEY))}catch(e){}
 try{if(localStorage.getItem(HKEY)==="0")document.body.classList.remove("hide")}catch(e){}
@@ -893,8 +898,6 @@ list.innerHTML=months.map(mo=>`<div class="month" id="month-${mo.key}"><h2>${MON
 const boxes=new Map();for(const b of list.querySelectorAll("input[data-id]"))boxes.set(b.dataset.id,b);
 const subBoxes=[...list.querySelectorAll("input[data-sub]")];
 const subId=b=>`${b.dataset.sub}~${b.dataset.n}`;
-/* after a merge: a card whose boxes are all checked counts as done */
-function cardsDone(d){const par=new Set(subBoxes.map(x=>x.dataset.sub));for(const id of par){const it=byId.get(id);if(it&&it.ps&&it.ps.ns.every((n,j)=>d.has(`${id}~${j}`)))d.add(id)}}
 const byId=new Map(order.map(it=>[it.id,it]));
 const carries=[...list.querySelectorAll(".carry")],preps=[...list.querySelectorAll(".prep")];
 document.getElementById("key").innerHTML=Object.entries(CATS).filter(([k,v])=>v).map(([k,v])=>`<span class="tag k" style="--c:var(--c-${k})">${k==="vel"?"Persona, Fuse, Summon":v}</span>`).join("");
@@ -1018,37 +1021,15 @@ function jump(){const nx=nextItem();if(!nx)return;
   if(location.hash&&tabFor(location.hash.slice(1))!=="schedule"){history.replaceState(null,"","#schedule");route(false)}
   const d=document.getElementById("day-"+nx.day.k);(d.classList.contains("open")&&d.querySelector(`.slot[data-s="${nx.slot}"]`)||d).scrollIntoView({block:"start"})}
 
-/* ---------- save ---------- */
-let ref=null,pending=null,writing=false,retry=null,hear=null;
-/* back online: send only what this device hasn't sent yet */
-window.addEventListener("online",()=>{if(state.t!==ST0.t)queuePush();if(typeof ptPush==="function"&&PT.t!==(PT0&&PT0.t||0))ptPush()});
+/* ---------- save ----------
+   Every change saves on this device at once and to his account a moment later.
+   The page reads his account when it opens and takes a copy saved there by
+   another device. There is no live sync: if another device saves while this page
+   is open, the page stops writing to his account and offers a refresh. */
 const syncEl=document.getElementById("sync");
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({done:[...state.done],t:state.t}));state.lvl?localStorage.setItem(LKEY,String(state.lvl)):localStorage.removeItem(LKEY)}catch(e){}}
-/* nothing goes to his account until its copy has been heard once, so an old save on this device can't overwrite it */
-var HEARD=false;
-function queuePush(){if(!ref||!HEARD)return;syncShow();clearTimeout(pending);pending=setTimeout(push,800)}
-/* sync status: one failed flag per saved document, so "Synced" shows only when both went through */
-var SYNC_BAD={s:false,p:false,off:false};
-function syncShow(){syncEl.textContent=SYNC_BAD.off?"Saved on this device. Account sync is off until you open the page again.":SYNC_BAD.s||SYNC_BAD.p?"Saved on this device. Account sync didn't go through; trying again.":HEARD&&(!ptRef||PT_HEARD)?(state.t!==ST0.t||(ptRef&&PT.t!==(PT0&&PT0.t||0))?"Saved on this device. Sending to your account.":"Synced to your account."):"Saved on this device."}
-/* a read or write that never answers counts as the account being out of reach, so the retry takes over */
-function within(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:"unavailable"}),ms||10000))])}
-/* a failed write: try again only when the error says the account can't be reached for now */
-function syncFail(e,k,again){const c=e&&e.code;SYNC_BAD[k]=true;
-  if(!c||c==="unavailable")return setTimeout(again,15000);if(c==="resource_exhausted")return setTimeout(again,60000);
-  SYNC_BAD.off=true;syncShow();return null}
-/* before each write, read his account: if another device saved since this one last agreed with it, merge that first and don't write over it */
-async function push(){if(!ref||!HEARD||SYNC_BAD.off)return;if(writing){queuePush();return}writing=true;
-  try{const g=await within(ref.get());if(g.metadata&&g.metadata.fromCache)throw{code:"unavailable"};
-    const gv=g.exists?g.data():null,gt=gv?+gv.t||0:0;
-    if(gv&&gt>ST0.t&&gt!==state.t&&doneSet(gv.done)){writing=false;hear(gv);return}
-    if(gv&&gt===state.t){if(ST0.t!==gt)agreed(gv);SYNC_BAD.s=false;syncShow();writing=false;return}
-    /* a device whose clock is behind still writes a newer copy than the one it read */
-    if(gv&&gt>=state.t){state.t=gt+1;saveLocal()}
-    const doc={done:[...state.done].join(","),t:state.t};if(state.lvl)doc.lvl=state.lvl;await within(ref.set(doc));agreed(doc);SYNC_BAD.s=false;syncShow()}
-  catch(e){clearTimeout(retry);retry=syncFail(e,"s",push);if(!SYNC_BAD.off)syncShow()}
-  writing=false}
 let pt=null;
-const changed=(later)=>{state.t=Date.now();saveLocal();queuePush();clearTimeout(pt);if(later)pt=setTimeout(paint,450);else paint()};
+const changed=(later)=>{state.t=Date.now();saveLocal();queueSave("s");clearTimeout(pt);if(later)pt=setTimeout(paint,450);else paint()};
 const holds=new Map();
 /* the same Persona on two cards of one time slot (4/21 has it on the "have" card and the fusion card) is one Persona */
 const subName=b=>byId.get(b.dataset.sub).ps.ns[+b.dataset.n];
@@ -1065,7 +1046,7 @@ list.addEventListener("change",e=>{let b=e.target;if(!b.dataset)return;let fromS
     own=b.checked?useUp(pit,j):unUse(pit,j);b.checked?state.done.add(subId(b)):state.done.delete(subId(b));ROWN=null;b.parentElement.classList.toggle("x",b.checked);
     for(const x of twins(b))if(x.checked!==b.checked)queueMicrotask(()=>{if(x.checked!==b.checked){x.checked=b.checked;x.dispatchEvent(new Event("change",{bubbles:true}))}});
     const all=subs.every(x=>state.done.has(subId(x))),pb=boxes.get(pid);
-    if(all===state.done.has(pid)){state.t=Date.now();saveLocal();queuePush();if(own)ptSave();if(!holds.size)paint();return}
+    if(all===state.done.has(pid)){state.t=Date.now();saveLocal();queueSave("s");if(own)ptSave();if(!holds.size)paint();return}
     pb.checked=all;b=pb;fromSub=true}
   if(!b.dataset.id)return;const id=b.dataset.id,lab=b.parentElement,it=byId.get(id);
   if(it.ps&&!fromSub)it.ps.ns.forEach((n,j)=>{if(b.checked?!state.done.has(`${id}~${j}`)&&useUp(it,j):unUse(it,j))own=true});
@@ -1074,7 +1055,7 @@ list.addEventListener("change",e=>{let b=e.target;if(!b.dataset)return;let fromS
   /* the same Persona on another card of this slot follows */
   if(it.ps&&!fromSub)for(const s of subBoxes)if(s.dataset.sub===id)for(const x of twins(s))queueMicrotask(()=>{if(x.checked!==b.checked){x.checked=b.checked;x.dispatchEvent(new Event("change",{bubbles:true}))}});
   if(!b.checked&&!fromSub)for(const x of subBoxes)if(x.dataset.sub===id)state.done.delete(subId(x));
-  state.t=Date.now();saveLocal();queuePush();if(own)ptSave();
+  state.t=Date.now();saveLocal();queueSave("s");if(own)ptSave();
   clearTimeout(holds.get(id));holds.delete(id);lab.classList.remove("fade");lab.classList.toggle("x",b.checked);keepAnchor(an);
   if(b.checked){lab.classList.add("hold");holds.set(id,setTimeout(()=>{const end=()=>{holds.delete(id);if(!holds.size)endHolds()};
     if(REDUCED.matches||!willFold(it))end();else{lab.classList.add("fade");holds.set(id,setTimeout(end,220))}},2000))}
@@ -1092,9 +1073,7 @@ rs.addEventListener("click",()=>{if(!armed){armed=true;rs.textContent="Tap again
   /* registrations first, while the checkoffs that gave them still count */
   for(const p of COMP.personas){const o=mine(p);if(o&&o.reg&&!o.def)PT.own[p.n]=Object.assign(PT.own[p.n]||{},{reg:true})}
   state.done=defaultDone();state.lvl=null;PT.dateK=null;PT.cl={};PT.tr={};
-  for(const n in PT.own){const o=PT.own[n];delete o.held;if(!Object.keys(o).length)delete PT.own[n]}ROWN=null;refreshLocks();ptSave();changed();
-  /* a fresh start wins over his account: it becomes the copy both agree on, so nothing merges back on top */
-  agreed({done:[...state.done],lvl:null,t:state.t});ptAgreed(JSON.parse(JSON.stringify(PT)));jump()});
+  for(const n in PT.own){const o=PT.own[n];delete o.held;if(!Object.keys(o).length)delete PT.own[n]}ROWN=null;refreshLocks();ptSave();changed();jump()});
 
 /* the settings panel: one button in the header; what it holds follows the tab */
 var setb=document.getElementById("setb"),setp=document.getElementById("setpanel");
@@ -1127,33 +1106,77 @@ window.addEventListener("hashchange",()=>{closeSet(false);setDot()});
 /* day headers stop just under the sticky bar, whatever its height */
 {const bar=document.querySelector(".bar");if(window.ResizeObserver)new ResizeObserver(()=>{document.documentElement.style.scrollPaddingTop=(bar.offsetHeight+8)+"px"}).observe(bar)}
 compEvents();paint();route(true);
-/* what this device had when the page opened: the first answer from his account is compared with this, not with taps since */
-const BKEY="p3r-100-base",PBKEY="p3r-pt-base";
-/* the last copy this device and his account agreed on, kept across reloads; without one, what the device had at page open */
-var ST0=(()=>{try{const v=JSON.parse(localStorage.getItem(BKEY)||"null");const s=v&&doneSet(v.done);if(s)return{done:s,lvl:lvNum(v.lvl),t:+v.t||0}}catch(e){}return{done:new Set(state.done),lvl:state.lvl,t:state.t}})();
-/* read through ptLoad, the same way PT is, so the two compare like with like */
-var PT0=(()=>{try{const raw=localStorage.getItem(PBKEY);if(raw)return ptLoad(raw)}catch(e){}return ptLoad(JSON.stringify(PT))})();
-function agreed(doc){const d=typeof doc.done==="string"?doc.done.split(",").filter(Boolean):[...doc.done];ST0={done:new Set(d),lvl:lvNum(doc.lvl),t:+doc.t||0};
-  try{localStorage.setItem(BKEY,JSON.stringify({done:d,lvl:doc.lvl||null,t:doc.t}))}catch(e){}}
-function ptAgreed(p){const s=JSON.stringify(p);try{PT0=ptLoad(s)}catch(e){}try{localStorage.setItem(PBKEY,s)}catch(e){}}
-/* a device that has never heard from his account keeps what it had at its first open, so a reload before the answer still knows what changed */
-try{if(!localStorage.getItem(BKEY))agreed({done:[...ST0.done],lvl:ST0.lvl,t:ST0.t});if(!localStorage.getItem(PBKEY))ptAgreed(PT0)}catch(e){}
-
-/* account sync: newest save wins */
+/* his account copy of one saved document: "s" the schedule (checkoffs and level), "p" the playthrough.
+   Each save carries a stamp t; SEEN holds the stamp this device last read from or wrote to his account,
+   so a different stamp there means another device saved since. */
+const COPY={
+  s:{now:()=>state.t,bump:t=>{state.t=t;saveLocal()},
+     doc:()=>{const d={done:[...state.done].join(","),t:state.t};if(state.lvl)d.lvl=state.lvl;return d},
+     take:v=>{const s=doneSet(v.done);if(!s)return false;state={done:s.size?s:defaultDone(),t:+v.t||0,lvl:lvNum(v.lvl)};saveLocal();ROWN=null;return true}},
+  p:{now:()=>PT.t,bump:t=>{PT.t=t;ptStore()},
+     doc:()=>({json:JSON.stringify(PT),t:PT.t}),
+     take:v=>{let n=null;try{n=ptLoad(v.json)}catch(e){}if(!n)return false;n.t=+v.t||0;PT=n;ptStore();return true}}};
+const SEENKEY="p3r-seen";
+/* SENT holds the stamp of this device's last write, so a write that lands late is known as its own */
+const SENT={s:0,p:0};
+var SEEN=(()=>{try{const v=JSON.parse(localStorage.getItem(SEENKEY)||"null");if(v&&typeof v==="object"){if(v.sent){SENT.s=+v.sent.s||0;SENT.p=+v.sent.p||0}return{s:+v.s||0,p:+v.p||0}}}catch(e){}
+  /* first open since saving changed: the stamps this device and his account last agreed on */
+  const was=k=>{try{return +(JSON.parse(localStorage.getItem(k)||"null")||{}).t||0}catch(e){return 0}};
+  return{s:was("p3r-100-base"),p:was("p3r-pt-base")}})();
+function keepSeen(){try{localStorage.setItem(SEENKEY,JSON.stringify({s:SEEN.s,p:SEEN.p,sent:SENT}));localStorage.removeItem("p3r-100-base");localStorage.removeItem("p3r-pt-base")}catch(e){}}
+function seen(k,t){SEEN[k]=t;keepSeen()}
+/* the account's stamp is new to this device: neither the last one agreed nor this device's own last write */
+const fromElsewhere=(k,v)=>{const t=+v.t||0;if(t===SEEN[k])return false;if(t===SENT[k]){seen(k,t);return false}return true};
+const REF={s:null,p:null},OPEN={s:false,p:false},OPENING={s:false,p:false},UNSENT={s:false,p:false},BUSY={s:false,p:false},AGAIN={s:false,p:false},TIMER={},RETRY={};
+var STALE=false,MISSED=false;
+const staleEl=document.getElementById("stale");
+function syncShow(){syncEl.textContent=!REF.s?"Saved on this device.":STALE?"Saved on this device. Not sent to your account, because another device saved there since.":!OPEN.s||!OPEN.p?(MISSED?"Saved on this device. Couldn't reach your account yet.":"Saved on this device."):UNSENT.s||UNSENT.p?"Saved on this device. Not sent to your account yet.":"Saved on this device and to your account."}
+function showStale(){STALE=true;staleEl.hidden=false;document.body.classList.add("isstale");for(const k of ["s","p"]){clearTimeout(TIMER[k]);clearTimeout(RETRY[k])}syncShow()}
+/* a read or write that never answers counts as a failure */
+function within(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms||10000))])}
+async function readCopy(k){const g=await within(REF[k].get());if(g.metadata&&g.metadata.fromCache)throw new Error("cache");return g.exists?g.data():null}
+/* a change: send it once this copy has been read, unless another device has saved since */
+function queueSave(k){UNSENT[k]=true;syncShow();if(!REF[k]||STALE)return;if(!OPEN[k]){openTry(k);return}clearTimeout(TIMER[k]);TIMER[k]=setTimeout(()=>writeCopy(k),800)}
+function retryLater(k,f){clearTimeout(RETRY[k]);if(!STALE)RETRY[k]=setTimeout(f,15000)}
+async function writeCopy(k){if(!REF[k]||!OPEN[k]||STALE)return;if(BUSY[k]){AGAIN[k]=true;return}BUSY[k]=true;clearTimeout(TIMER[k]);
+  try{const v=await readCopy(k);if(v&&fromElsewhere(k,v)){showStale();return}
+    /* the stamp only has to differ from the last one sent */
+    if(COPY[k].now()<=SEEN[k])COPY[k].bump(SEEN[k]+1);
+    const d=COPY[k].doc();SENT[k]=d.t;keepSeen();await within(REF[k].set(d));seen(k,d.t);if(COPY[k].now()===d.t)UNSENT[k]=false}
+  catch(e){retryLater(k,()=>writeCopy(k))}
+  finally{BUSY[k]=false;syncShow();if(AGAIN[k]){AGAIN[k]=false;writeCopy(k)}}}
+/* the first read of a copy, at open, on Refresh or after a failed try: take a copy another device saved,
+   unless this device has changes it hasn't sent, which the bar then speaks for; else send what this device changed */
+async function openCopy(k){const v=await readCopy(k);
+  if(v&&fromElsewhere(k,v)){OPEN[k]=true;
+    if(COPY[k].now()!==SEEN[k]&&COPY[k].now()>0){showStale();return false}
+    if(COPY[k].take(v)){seen(k,+v.t||0);UNSENT[k]=false;return true}}
+  OPEN[k]=true;if(COPY[k].now()!==SEEN[k]&&COPY[k].now()>0){UNSENT[k]=true;await writeCopy(k)}return false}
+function repaintTaken(){refreshLocks();paint();if(!location.hash||tabFor(location.hash.slice(1))==="schedule")jump()}
+async function openTry(k){if(!REF[k]||OPEN[k]||OPENING[k]||STALE)return;OPENING[k]=true;
+  try{if(await openCopy(k))repaintTaken()}catch(e){MISSED=true;retryLater(k,()=>openTry(k))}
+  finally{OPENING[k]=false;syncShow()}}
+async function loadAccount(){let took=false;
+  for(const k of ["s","p"]){OPENING[k]=true;try{if(await openCopy(k))took=true}catch(e){MISSED=true;retryLater(k,()=>openTry(k))}finally{OPENING[k]=false}}
+  if(took)repaintTaken();syncShow()}
+/* back on this page, and every minute while it shows: one read of each stamp, to say if another device saved meanwhile */
+let lastLook=0;
+async function lookAgain(){if(!REF.s||STALE||Date.now()-lastLook<5000)return;lastLook=Date.now();
+  for(const k of ["s","p"])try{if(!OPEN[k]){openTry(k);continue}const v=await readCopy(k);if(v&&fromElsewhere(k,v)){showStale();return}if(UNSENT[k])writeCopy(k)}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")lookAgain();else sendNow()});
+window.addEventListener("focus",lookAgain);
+setInterval(()=>{if(document.visibilityState==="visible")lookAgain()},60000);
+/* leaving the page: send what's waiting now rather than after the short pause */
+function sendNow(){for(const k of ["s","p"])if(UNSENT[k]&&OPEN[k]&&!STALE)writeCopy(k)}
+window.addEventListener("pagehide",sendNow);
+window.addEventListener("online",()=>{for(const k of ["s","p"])if(!OPEN[k])openTry(k);else if(UNSENT[k])writeCopy(k)});
+document.getElementById("restale").addEventListener("click",async()=>{STALE=false;staleEl.hidden=true;document.body.classList.remove("isstale");
+  for(const k of ["s","p"]){OPEN[k]=false;clearTimeout(TIMER[k]);clearTimeout(RETRY[k])}
+  for(const k of ["s","p"])try{const v=await readCopy(k);if(v&&COPY[k].take(v)){seen(k,+v.t||0);UNSENT[k]=false}OPEN[k]=true;if(UNSENT[k])writeCopy(k)}catch(e){MISSED=true;retryLater(k,()=>openTry(k))}
+  refreshLocks();paint();syncShow()});
 if(window.claude&&claude.use)Promise.all([claude.use("db"),claude.use("user")]).then(async([d,u])=>{
-  if(!d||!u)return;const id=await u.id();if(!id)return;ptSync(d,id);ref=d.doc("data/users/"+id+"/p3r100");
-  hear=v=>{
-    if(!v){if(state.t>0)push();else syncShow();return}
-    const vt=+v.t||0;
-    /* both sides changed since they last agreed: his account's copy, with this device's own changes put back on top */
-    if(vt>ST0.t&&state.t>ST0.t&&vt!==state.t){const a=doneSet(v.done);if(a){const add=[...state.done].filter(x=>!ST0.done.has(x)),rem=[...ST0.done].filter(x=>!state.done.has(x));
-        const lv=state.lvl!==ST0.lvl?state.lvl:lvNum(v.lvl);agreed(v);
-        for(const x of add)a.add(x);for(const x of rem)a.delete(x);cardsDone(a);
-        state={done:a,t:Date.now(),lvl:lv};ROWN=null;saveLocal();paint();push();return}}
-    if(vt>state.t){const s=doneSet(v.done);state={done:s?(s.size?s:defaultDone()):state.done,t:Math.min(vt,Date.now()+864e5),lvl:lvNum(v.lvl)};saveLocal();agreed({done:[...state.done],lvl:state.lvl,t:state.t});paint();if(!location.hash||tabFor(location.hash.slice(1))==="schedule")jump();syncShow()}
-    else if(state.t>vt)push();
-    else{if(ST0.t!==vt)agreed(v);SYNC_BAD.s=false;syncShow()}};
-  ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;HEARD=true;hear(s.exists?s.data():null)},()=>{syncEl.textContent="Saved on this device. Account sync unavailable."});
+  if(!d||!u)return;const id=await u.id();if(!id)return;
+  REF.s=d.doc("data/users/"+id+"/p3r100");REF.p=d.doc("data/users/"+id+"/p3rpt");await loadAccount();
 }).catch(()=>{});
 }
 </script>

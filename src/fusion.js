@@ -37,7 +37,7 @@ const ptBlank=()=>({v:1,t:0,own:{},req:[],dlc:{},dateK:null,opts:{locked:false,i
 function ptLoad(raw){const v=JSON.parse(raw),b=ptBlank();
   const obj=x=>!!x&&typeof x==="object"&&!Array.isArray(x),num=x=>{x=Math.round(+x);return x>0&&x<1e7?x:null},name=x=>typeof x==="string"&&CP[x]?x:"";
   if(!obj(v))throw new Error("not a playthrough");
-  b.t=Math.min(+v.t||0,Date.now()+864e5);
+  b.t=+v.t||0;
   if(obj(v.own))for(const n of Object.keys(v.own)){const o=v.own[n];if(!CP[n]||!obj(o))continue;
     const c=Math.round(+o.cost);b.own[n]={...("reg" in o?{reg:!!o.reg}:{}),...("held" in o?{held:!!o.held}:{}),lvl:num(o.lvl)&&num(o.lvl)<100?num(o.lvl):null,cost:o.cost!==null&&o.cost!==""&&c>=0&&c<1e7?c:null,sk:Array.isArray(o.sk)?o.sk.slice(0,8).map(s=>SK[s]?s:""):[]}}
   if(Array.isArray(v.req))b.req=v.req.map(Number).filter(n=>REQ_UNLOCKS.some(p=>p.u.n===n));
@@ -52,52 +52,13 @@ function ptLoad(raw){const v=JSON.parse(raw),b=ptBlank();
   return b}
 let PT=ptBlank();
 try{const raw=localStorage.getItem(PTKEY);if(raw)PT=ptLoad(raw)}catch(e){}
-let ptRef=null,ptTimer=null;var OWN_DIRTY=false;
-/* writes this device only: no new time, so it never outranks a newer save from his account */
+var OWN_DIRTY=false;
+/* writes this device only, with no new stamp */
 function ptStore(){try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}}
-function ptSave(){PT.t=Date.now();ptStore();clearTimeout(ptTimer);if(ptRef){ptTimer=setTimeout(ptPush,800);if(typeof syncShow==="function")syncShow()}}
-var PT_HEARD=false;
-var ptRetry=null,ptHear=null,ptWriting=false;
-/* like the schedule: read his account first, merge another device's newer copy instead of writing over it, one write at a time */
-async function ptPush(){if(!ptRef||!PT_HEARD||SYNC_BAD.off)return;if(ptWriting){clearTimeout(ptTimer);ptTimer=setTimeout(ptPush,800);return}ptWriting=true;
-  try{const g=await within(ptRef.get());if(g.metadata&&g.metadata.fromCache)throw{code:"unavailable"};
-    const gv=g.exists?g.data():null,gt=gv?+gv.t||0:0,bt=PT0?PT0.t||0:0;
-    let ok=false;if(gv&&gt>bt&&gt!==PT.t){try{ptLoad(gv.json);ok=true}catch(e){}}
-    if(ok){ptWriting=false;ptHear(gv);return}
-    if(gv&&gt===PT.t){if(bt!==gt)ptAgreed(JSON.parse(gv.json));SYNC_BAD.p=false;syncShow();ptWriting=false;return}
-    if(gv&&gt>=PT.t){PT.t=gt+1;ptStore()}
-    const snap=JSON.parse(JSON.stringify(PT));await within(ptRef.set({json:JSON.stringify(snap),t:snap.t}));ptAgreed(snap);SYNC_BAD.p=false;syncShow()}
-  catch(e){clearTimeout(ptRetry);ptRetry=syncFail(e,"p",ptPush);if(!SYNC_BAD.off)syncShow()}
-  ptWriting=false}
-/* both devices changed it: his account's copy n, with what this device changed since they last agreed (b0 to P) put back,
-   field by field, request by request, and Persona by Persona down to each mark */
-function ptMerge(n,P,b0){const J=JSON.stringify,ob=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
-  const keyMerge=(dst,cur,base)=>{for(const k of new Set([...Object.keys(cur),...Object.keys(base)]))if(J(cur[k])!==J(base[k])){if(k in cur)dst[k]=cur[k];else delete dst[k]}};
-  for(const k in P){if(k==="t"||k==="own")continue;const c=P[k],b=b0[k];if(J(c)===J(b))continue;
-    if(Array.isArray(c)&&Array.isArray(b)){const s=new Set(n[k]);for(const x of c)if(!b.includes(x))s.add(x);for(const x of b)if(!c.includes(x))s.delete(x);n[k]=[...s]}
-    else if(ob(c)&&ob(b)&&ob(n[k]))keyMerge(n[k],c,b);else n[k]=c}
-  const bo=b0.own||{};
-  for(const m of new Set([...Object.keys(P.own),...Object.keys(bo)])){const c=P.own[m],b=bo[m];if(J(c)===J(b))continue;
-    /* field by field even when one side dropped the whole entry */
-    if(!n.own[m]){if(!c)continue;if(!b){n.own[m]=c;continue}n.own[m]={}}
-    /* new on both devices: blanks don't count as changes */
-    keyMerge(n.own[m],c||{},b||{lvl:null,cost:null,sk:[]});if(!Object.keys(n.own[m]).length)delete n.own[m]}
-  return n}
-function ptSync(d,id){ptRef=d.doc("data/users/"+id+"/p3rpt");
-  ptHear=v=>{
-    if(!v){if(PT.t>0)ptPush();return}
-    const vt=+v.t||0,b0=typeof PT0==="object"&&PT0?PT0:null,bt=b0?(b0.t||0):0;
-    /* both sides changed since they last agreed: his account's copy, with what this device changed put back on top */
-    if(b0&&vt>bt&&PT.t>bt&&vt!==PT.t){let n=null;try{n=ptLoad(v.json)}catch(e){}
-      if(n){const P=ptLoad(JSON.stringify(PT));ptAgreed(JSON.parse(v.json));ptMerge(n,P,b0);
-        n.t=Date.now();PT=n;try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}ptPush();refreshLocks();paint();return}}
-    if(vt>PT.t){let n=null;try{n=ptLoad(v.json)}catch(e){}
-      if(!n){if(PT.t>0)ptPush();return}
-      n.t=Math.min(vt,Date.now()+864e5);PT=n;try{localStorage.setItem(PTKEY,JSON.stringify(PT))}catch(e){}if(typeof ptAgreed==="function")ptAgreed(JSON.parse(JSON.stringify(PT)));
-      refreshLocks();paint()}
-    else if(PT.t>vt)ptPush();
-    else{if(b0&&bt!==vt)ptAgreed(JSON.parse(v.json));SYNC_BAD.p=false}};
-  ptRef.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;PT_HEARD=true;ptHear(s.exists?s.data():null);syncShow()},()=>{})}
+/* a change: saved here now, and to his account by the page's save code */
+/* his own tap repaints the Persona page at once: leave the text box he was in first, so what he typed saves */
+function leaveBox(t){const x=document.activeElement;if(x&&x!==t&&/^(INPUT|TEXTAREA)$/.test(x.tagName)&&!/^(checkbox|radio|button)$/.test(x.type))x.blur()}
+function ptSave(){PT.t=Date.now();ptStore();if(typeof queueSave==="function")queueSave("p")}
 /* his entry for a Persona: registered or carried. The schedule lines he has checked off give a starting point
    (ROUTE_OWN), and Orpheus counts as carried; his own marks on the Persona page override both */
 function baseOwn(n){const r=typeof ROUTE_OWN==="function"?ROUTE_OWN(n):null;if(r)return r;return n===START?{reg:true,held:true,def:true}:null}
@@ -474,7 +435,7 @@ function renderFuse(){const el=document.getElementById("fuse");
     el.querySelector("#cm").addEventListener("change",()=>{PT.calc.m=pick("#cm","#cmsg");ptSave();renderCalc()});
     el.addEventListener("click",e=>{const b=e.target.closest("[data-settarget]");if(!b)return;PT.plan.t=b.dataset.settarget;el.querySelector("#bt").value=PT.plan.t;ptSave();renderFuse()})}
   document.getElementById("fset").innerHTML=settingsHtml();
-  /* a box he's typing in keeps what he typed when a repaint (or the other device's save) comes in */
+  /* a box he's typing in keeps what he typed when a repaint comes in */
   const setV=(id,v)=>{const i=el.querySelector(id);if(i&&i!==document.activeElement)i.value=v};
   setV("#bt",PT.plan.t);setV("#bs",PT.plan.s);setV("#ca",PT.calc.a);setV("#cb",PT.calc.b);setV("#cm",PT.calc.m);
   renderBuild();renderCalc()}
@@ -524,18 +485,12 @@ function renderBuild(){const el=document.getElementById("fuse");const T=CP[PT.pl
   out.innerHTML=h}
 
 /* the views repaint after checkoffs, level or playthrough changes; paint() refreshes locks first */
-/* the Persona page text box whose repaint is held while he types in it (see paintComp) */
-let heldBox=null;
-/* his own tap repaints at once: leave the text box he was in first, which also saves what he typed */
-function releaseBox(t){const x=document.activeElement;if(x&&x!==t&&/^(INPUT|TEXTAREA)$/.test(x.tagName)&&!/^(checkbox|radio|button)$/.test(x.type))x.blur()}
 function paintComp(){const h=decodeURIComponent(location.hash.slice(1));
   /* a repaint replaces the controls; put focus back on the one he was using */
   const a=document.activeElement;let sel=null;
   if(a&&a!==document.body){if(a.id)sel="#"+CSS.escape(a.id);else for(const k of ["data-opt","data-own","data-sk","data-pack","data-req","data-pt","data-lreg","data-lheld"])if(a.hasAttribute(k)){sel=`[${k}="${CSS.escape(a.getAttribute(k))}"]`;break}}
   if(!document.getElementById("personas").hidden)renderPersonas();
-  /* while he's typing in a box on a Persona page, hold its repaint until he leaves the box */
-  const pg=document.getElementById("persona");
-  if(!pg.hidden&&h.startsWith("p/")){if(a&&pg.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|button)$/.test(a.type)){if(heldBox!==a){heldBox=a;a.addEventListener("blur",()=>{if(heldBox===a)heldBox=null;setTimeout(paintComp,0)},{once:true})}}else{heldBox=null;renderPersona(h.slice(2))}}
+  if(!document.getElementById("persona").hidden&&h.startsWith("p/"))renderPersona(h.slice(2));
   if(!document.getElementById("fuse").hidden)renderFuse();
   if(sel&&!document.contains(a)){const v=document.querySelector(`main section:not([hidden]) ${sel}`)||document.querySelector(`#setpanel ${sel}`);if(v)v.focus({preventScroll:true})}
   if(acIn&&!acIn.isConnected)acClose()}
@@ -550,7 +505,7 @@ function compEvents(){acInit();
     if(t.dataset.lreg){setOwn(t.dataset.lreg,{reg:t.checked});paint();return}
     if(t.dataset.lheld){setOwn(t.dataset.lheld,{held:t.checked});paint();return}
     const own=t.closest(".own");if(!own)return;const n=own.dataset.n;
-    if(t.dataset.own==="reg"||t.dataset.own==="held"){releaseBox(t);setOwn(n,{[t.dataset.own]:t.checked});paint();return}
+    if(t.dataset.own==="reg"||t.dataset.own==="held"){const on=t.checked;leaveBox(t);setOwn(n,{[t.dataset.own]:on});paint();return}
     /* level, cost and skill fields save without redrawing, so typing moves on to the next field */
     OWN_DIRTY=true;const P=CP[n],o=mine(P)||{},msg=own.querySelector("[data-ownmsg]"),say=x=>{if(msg){msg.textContent=x;msg.hidden=!x;msg.classList.toggle("ok",/Saved/.test(x))}};
     const head=()=>{const hb=document.querySelector(".phh [data-gomy],.phh [data-addreg]");if(hb)hb.outerHTML=mineBtn(P)};
@@ -572,9 +527,9 @@ function compEvents(){acInit();
     if(t.dataset.plan){PT.plan.t=t.dataset.plan;put("bt",PT.plan.t);ptSave()}
     else if(t.dataset.make){PT.calc.m=t.dataset.make;put("cm",PT.calc.m);ptSave()}})}
   /* an Elizabeth request he has handed in, marked from the Persona it unlocks */
-  document.querySelector("main").addEventListener("click",e=>{const t=e.target.closest("[data-reqdone]");if(!t)return;releaseBox(t);const n=+t.dataset.reqdone;
+  document.querySelector("main").addEventListener("click",e=>{const t=e.target.closest("[data-reqdone]");if(!t)return;const n=+t.dataset.reqdone;
     if(!PT.req.includes(n))PT.req.push(n);ptSave();refreshLocks();paint()});
-  document.querySelector("main").addEventListener("click",e=>{const t=e.target.closest("[data-addreg],[data-gomy]");if(!t)return;releaseBox(t);
+  document.querySelector("main").addEventListener("click",e=>{const t=e.target.closest("[data-addreg],[data-gomy]");if(!t)return;
     if(t.dataset.addreg){setOwn(t.dataset.addreg,{reg:true,held:true});paint()}
     const c=document.getElementById("mycopy");if(!c)return;c.scrollIntoView({block:"start"});
     const f=c.querySelector('[data-own="reg"]');if(f)f.focus({preventScroll:true})})
