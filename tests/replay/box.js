@@ -10,7 +10,8 @@ const { mk, sleep, errs } = require("./replay.js");
   const w = dom.window;
   console.log(
     w.__ev(
-      `[...WINP].slice(0,2).map(([g,ps])=>g+': '+ps.map(x=>x.a+' '+(x.b?x.b.p.n+' | '+howText(x.b,x):'none')).join('\\n   ')).join('\\n')`,
+      `[...WINP].slice(0,2).map(([g,ps])=>g+': '+ps.map(x=>x.a+' '+` +
+        `(x.b?x.b.p.n+' | '+howText(x.b,x):'none')).join('\\n   ')).join('\\n')`,
     ),
   );
   console.log(w.document.getElementById("upnext").textContent.slice(0, 600));

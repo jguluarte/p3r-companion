@@ -4,7 +4,9 @@ const show = (B) =>
     .slice(0, 4)
     .map(
       (p) =>
-        `${p.rc.ings.map((x) => x.n).join("+")} got${p.got} clash${p.clash} missW${p.missW} start${p.start} cost${p.cost} complete${p.complete} | ` +
+        `${p.rc.ings.map((x) => x.n).join("+")} got${p.got} clash${p.clash} ` +
+        `missW${p.missW} start${p.start} cost${p.cost} ` +
+        `complete${p.complete} | ` +
         p.sel
           .map(
             (o) =>

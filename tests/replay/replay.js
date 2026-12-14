@@ -15,7 +15,8 @@ if (process.env.FIX) {
   if (!html.includes(k)) throw 2;
   html = html.replace(
     k,
-    "keep=new Set([...ROUTE.keys()].filter(n=>routeHas(n,ix0)||(ROUTE.get(n)||[]).some(e=>e.kind==='used'&&e.ix>=ix0&&!stepDone(e.it,e.j))))",
+    "keep=new Set([...ROUTE.keys()].filter(n=>routeHas(n,ix0)||" +
+      "(ROUTE.get(n)||[]).some(e=>e.kind==='used'&&e.ix>=ix0&&!stepDone(e.it,e.j))))",
   );
 }
 const vc = new VirtualConsole();
