@@ -218,12 +218,18 @@
       }
       details.notes ul {
         margin: 0 0 8px;
-        padding-left: 20px;
+        padding-left: 0;
+        list-style: none;
       }
       details.notes li {
-        margin-left: -20px;
-        padding: 6px 8px 6px 28px;
+        position: relative;
+        padding: 6px 8px 6px 24px;
         border-radius: 6px;
+      }
+      details.notes li::before {
+        content: "\2022";
+        position: absolute;
+        left: 10px;
       }
       details.notes li:nth-child(even) {
         background: var(--bg2);
