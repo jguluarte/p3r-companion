@@ -24,3 +24,56 @@ a log of the work.
   sync devices live.
 - Cite a source for every piece of game data, and say where sources disagree
   instead of picking one silently.
+
+## Migrated from the Duet handoff
+
+These sections were migrated from the handoff received from the Duet-based
+code agents that built the first version. They describe what those agents
+did and what they were told, not decisions Justin has confirmed here: check
+with him before treating any of it as settled.
+
+### Publishing
+
+The page deploys as the Claude artifact `B9akACnz46WBuvT8Cg853i`
+(<https://claude.ai/artifact/B9akACnz46WBuvT8Cg853i>; the artifact tools take
+the slug `522e21df-0cd2-496e-a0b5-ca597ba11155`). It is built from
+`dist/index.html` and published as a new version of that artifact, never as a
+new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
+the saving code uses.
+
+Read the claude-artifacts guide's pages topic before the first publish of a
+session. Ask Justin before every publish: it replaces what he plays with.
+
+### How he plays it
+
+The page sits next to the game on an iPad Pro 11", in both orientations, and
+sometimes on an iPhone; it uses the space well on all three.
+
+It has a dark theme with Arcana-coloured accents, and the colours stay the
+same across tabs (per Arcana, per activity). Each tab's settings sit behind a
+button in the header.
+
+Checking something off shrinks its text for 2 seconds, then it goes, so he
+can uncheck it in that time. There is no Undo popup, and the item he's
+looking at stays where it is on screen as items fold away.
+
+Fuse inputs autocomplete Persona names. Anywhere he'll see it, the page says
+"checked off", never the past tense of "tick".
+
+### Game data
+
+Never invent a number or a URL. Where sources disagree, the page says so in
+the Guide tab rather than picking one. The schedule follows PowerPyx's 100%
+walkthrough for sequencing only, with no boss strategies.
+
+### Reviews and tests
+
+Reviews and tests cover only the change being made: its diff and its own
+test, not the whole tool, unless he asks. Reviews look for real problems
+(things that break, lose his data or give wrong results), not niche edge
+cases, and briefs give reviewers the same scope. Don't run the year replay or
+a full `make test` for a change unless he asks.
+
+"3x3" means up to 3 review rounds with Opus, then up to 3 with Fable, fixing
+between rounds. The cap is a hard stop for every tier, even while he's away:
+if a tier still finds problems after 3 rounds, stop and wait for him.
