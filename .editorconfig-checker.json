@@ -1,0 +1,3 @@
+{
+  "Exclude": ["devbox\\.json$", "devbox\\.lock$", "^vendor/aqiu384/"]
+}

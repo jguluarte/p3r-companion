@@ -3,3 +3,16 @@ node_modules/
 .make-timestamp*
 __pycache__/
 .devbox/
+.claude/worktrees/
+
+.DS_Store
+
+*~
+*.swp
+*.swo
+*.sublime-workspace
+
+*.local
+*.local.*
+
+*.log
