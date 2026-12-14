@@ -2,8 +2,11 @@
 
 ## How often
 
-The PR watch loop runs every 5 minutes. The artifact comment check runs every
-10 minutes.
+The PR watch paces itself as the pr-watch skill says.
+
+The artifact comment check is a loop of its own, separate from the PR watch:
+the watcher creates a recurring job for it (CronCreate) on its first check,
+every 10 minutes. It keeps running when the PR watch stops.
 
 ## The artifact's comments
 
@@ -19,6 +22,10 @@ the last-seen set: each thread's id and its comment count.
 It reports only new or changed threads: the thread id, the anchor label, the
 first author, and the new comment text. The raw JSON never comes back into the
 watcher's chat.
+
+A thread counts as changed when anyone adds to it, a cloud agent's reply
+included. A cloud agent may answer a thread and leave it for chat to pick up,
+so a reply from an agent doesn't mean the thread is handled.
 
 ## Where threads go
 
