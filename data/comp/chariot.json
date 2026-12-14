@@ -1,0 +1,443 @@
+[
+  {
+    "name": "Ara Mitama",
+    "arcana": "Chariot",
+    "level": 6,
+    "stats": {
+      "st": 8,
+      "ma": 3,
+      "en": 4,
+      "ag": 5,
+      "lu": 5
+    },
+    "affinities": {
+      "strike": "resist",
+      "fire": "resist",
+      "wind": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Bash",
+        "level": 6
+      },
+      {
+        "skill": "Rakukaja",
+        "level": 6
+      },
+      {
+        "skill": "Provoke",
+        "level": 6
+      },
+      {
+        "skill": "Agi",
+        "level": 7
+      },
+      {
+        "skill": "Rakunda",
+        "level": 8
+      },
+      {
+        "skill": "Rage Boost",
+        "level": 10
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442773",
+      "https://samurai-gamers.com/persona-3-reload/p3re-ara-mitama-persona-guide/"
+    ],
+    "unsure": "inheritance type not given by any Reload source found"
+  },
+  {
+    "name": "Chimera",
+    "arcana": "Chariot",
+    "level": 9,
+    "stats": {
+      "st": 8,
+      "ma": 4,
+      "en": 12,
+      "ag": 4,
+      "lu": 6
+    },
+    "affinities": {
+      "strike": "resist",
+      "fire": "resist",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Bewilder",
+        "level": 9
+      },
+      {
+        "skill": "Bash",
+        "level": 9
+      },
+      {
+        "skill": "Power Slash",
+        "level": 9
+      },
+      {
+        "skill": "Agi",
+        "level": 10
+      },
+      {
+        "skill": "Sonic Punch",
+        "level": 11
+      },
+      {
+        "skill": "Sukunda",
+        "level": 12
+      },
+      {
+        "skill": "Auto-Tarukaja",
+        "level": 14
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442774",
+      "https://samurai-gamers.com/persona-3-reload/p3re-chimera-persona-guide/"
+    ],
+    "unsure": "Game8 lists Bash as innate, SG omits it (SG page says its data may be incomplete); kept Game8; inheritance type not given by any Reload source found"
+  },
+  {
+    "name": "Zouchouten",
+    "arcana": "Chariot",
+    "level": 14,
+    "stats": {
+      "st": 14,
+      "ma": 7,
+      "en": 13,
+      "ag": 6,
+      "lu": 10
+    },
+    "affinities": {
+      "strike": "resist",
+      "wind": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Bash",
+        "level": 14
+      },
+      {
+        "skill": "Zio",
+        "level": 14
+      },
+      {
+        "skill": "Crit Rate Boost",
+        "level": 14
+      },
+      {
+        "skill": "Auto-Tarukaja",
+        "level": 15
+      },
+      {
+        "skill": "Assault Dive",
+        "level": 16
+      },
+      {
+        "skill": "Rebellion",
+        "level": 18
+      },
+      {
+        "skill": "Swift Strike",
+        "level": 19
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442775",
+      "https://samurai-gamers.com/persona-3-reload/p3re-zouchouten-persona-guide/"
+    ],
+    "unsure": "inheritance type not given by any Reload source found"
+  },
+  {
+    "name": "Mithras",
+    "arcana": "Chariot",
+    "level": 24,
+    "stats": {
+      "st": 16,
+      "ma": 19,
+      "en": 15,
+      "ag": 14,
+      "lu": 15
+    },
+    "affinities": {
+      "slash": "resist",
+      "fire": "drain",
+      "elec": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Makouha",
+        "level": 24
+      },
+      {
+        "skill": "Zan-ei",
+        "level": 24
+      },
+      {
+        "skill": "Rakunda",
+        "level": 24
+      },
+      {
+        "skill": "Agilao",
+        "level": 25
+      },
+      {
+        "skill": "Hama",
+        "level": 26
+      },
+      {
+        "skill": "Tentarafoo",
+        "level": 27
+      },
+      {
+        "skill": "Swift Strike",
+        "level": 29
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442781",
+      "https://samurai-gamers.com/persona-3-reload/p3re-mithras-persona-guide/"
+    ],
+    "unsure": "inheritance type not given by any Reload source found"
+  },
+  {
+    "name": "Oni",
+    "arcana": "Chariot",
+    "level": 31,
+    "stats": {
+      "st": 30,
+      "ma": 13,
+      "en": 26,
+      "ag": 21,
+      "lu": 19
+    },
+    "affinities": {
+      "strike": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Bash",
+        "level": 31
+      },
+      {
+        "skill": "Counter",
+        "level": 31
+      },
+      {
+        "skill": "Regenerate 1",
+        "level": 31
+      },
+      {
+        "skill": "Swift Strike",
+        "level": 32
+      },
+      {
+        "skill": "Anti-Electric Master",
+        "level": 33
+      },
+      {
+        "skill": "Counterstrike",
+        "level": 34
+      },
+      {
+        "skill": "Dizzy Boost",
+        "level": 36
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442782",
+      "https://samurai-gamers.com/persona-3-reload/p3re-oni-persona-guide/"
+    ],
+    "unsure": "SG lists Vorpal Blade innate instead of Bash and learn levels 25-29 (below base level); kept Game8; inheritance type not given by any Reload source found"
+  },
+  {
+    "name": "Shiki-Ouji",
+    "arcana": "Chariot",
+    "level": 45,
+    "stats": {
+      "st": 33,
+      "ma": 28,
+      "en": 28,
+      "ag": 25,
+      "lu": 28
+    },
+    "affinities": {
+      "strike": "repel",
+      "pierce": "null",
+      "fire": "weak",
+      "wind": "weak",
+      "light": "resist",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Torrent Shot",
+        "level": 45
+      },
+      {
+        "skill": "Dekaja",
+        "level": 45
+      },
+      {
+        "skill": "Kouga",
+        "level": 45
+      },
+      {
+        "skill": "Tetrakarn",
+        "level": 46
+      },
+      {
+        "skill": "Matarukaja",
+        "level": 47
+      },
+      {
+        "skill": "Evade Wind",
+        "level": 49
+      },
+      {
+        "skill": "Null Fire",
+        "level": 51
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442783",
+      "https://samurai-gamers.com/persona-3-reload/p3re-shiki-ouji-persona-guide/"
+    ],
+    "unsure": "inheritance type not given by any Reload source found"
+  },
+  {
+    "name": "Koumokuten",
+    "arcana": "Chariot",
+    "level": 52,
+    "stats": {
+      "st": 40,
+      "ma": 35,
+      "en": 40,
+      "ag": 25,
+      "lu": 29
+    },
+    "affinities": {
+      "strike": "resist",
+      "pierce": "resist",
+      "elec": "weak",
+      "wind": "null"
+    },
+    "skills": [
+      {
+        "skill": "Herculean Strike",
+        "level": 52
+      },
+      {
+        "skill": "Magarula",
+        "level": 52
+      },
+      {
+        "skill": "Masukukaja",
+        "level": 52
+      },
+      {
+        "skill": "Gigantic Fist",
+        "level": 53
+      },
+      {
+        "skill": "Auto-Tarukaja",
+        "level": 54
+      },
+      {
+        "skill": "Vile Assault",
+        "level": 56
+      },
+      {
+        "skill": "Enduring Soul",
+        "level": 57
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442779",
+      "https://samurai-gamers.com/persona-3-reload/p3re-koumokuten-persona-guide/"
+    ],
+    "unsure": "Game8 says resist Strike+Pierce, SG says resist Slash+Pierce; kept Game8; inheritance type not given by any Reload source found"
+  },
+  {
+    "name": "Thor",
+    "arcana": "Chariot",
+    "level": 64,
+    "stats": {
+      "st": 54,
+      "ma": 50,
+      "en": 42,
+      "ag": 30,
+      "lu": 35
+    },
+    "affinities": {
+      "strike": "null",
+      "elec": "null",
+      "wind": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Ziodyne",
+        "level": 64
+      },
+      {
+        "skill": "Maziodyne",
+        "level": 64
+      },
+      {
+        "skill": "Gigantic Fist",
+        "level": 64
+      },
+      {
+        "skill": "High Counter",
+        "level": 66
+      },
+      {
+        "skill": "Elec Amp",
+        "level": 68
+      },
+      {
+        "skill": "God's Hand",
+        "level": 71
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Chariot Social Link max rank (Kazushi)",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://game8.co/games/Persona-3-Reload/archives/442780",
+      "https://samurai-gamers.com/persona-3-reload/p3re-thor-persona-guide/"
+    ],
+    "unsure": "lock from Game8 only (megatenwiki list and SG give no note); max-rank item name not found; inheritance type not given by any Reload source found"
+  }
+]

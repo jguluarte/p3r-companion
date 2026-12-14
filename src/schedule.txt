@@ -1,0 +1,601 @@
+4/8|A|Class answer: vivid carp streamers
+4/9|M|Stay awake in class
+4/9|DH|Story battle
+4/18|A|Class answer: middens
+4/20|DH|Tartarus tutorial
+4/21|A|Stay awake in class
+4/21|AS|Skip weapons, save money for the arcade;Buy Weird Takoyaki at Octopia, Strip Mall (a later day is fine if short on cash);Arcade: House of the Deceased
+4/21|E|Go to Tartarus
+4/21|DH|Reach floor 22;Reach level 12;Pick up an Odd Morsel;Carry ¥40,000+ of materials out (save before leaving, don't save again until they're sold);Have Ara Mitama, Omoikane, Pixie and Forneus (cards or fusion);Fuse Jack Frost from Silky + Apsaras, then Omoikane from Jack Frost + Angel
+4/22|AS|Automatic event → Magician 1
+4/22|E|Sell all materials (under ¥40,000 total? reload);Karaoke solo, Paulownia Mall
+4/23|AS|Join the track team → Chariot 1;Yuko event (1, 1)
+4/23|E|Dorm 2F vending machine: buy Mad Bull;Arcade: High School of Youth
+4/24|AS|Kazushi (2, Any, Any) → Chariot 2;Yuko (1, 1, Any) → Strength 1
+4/24|E|Arcade: House of the Deceased
+4/25|AS|Go into Bookworms, Strip Mall;Take a Persimmon Leaf from the young tree in the school corridor;Go back into Bookworms → Hierophant 1
+4/25|E|Arcade: You're the Answer
+4/26|D|Old couple (1, 1, Any, Any, Any) → Hierophant 2
+4/26|E|Wild Duck Burger, Strip Mall
+4/27|A|Class answer: A
+4/27|AS|Faculty office: join the student council, then enter the council room → Emperor 1
+4/27|E|Wakatsu Kitchen, Strip Mall
+4/28|AS|Talk to Chihiro on 2F, pick "just wanted to talk";Kazushi (2, 1) → Chariot 3
+4/28|E|Wild Duck Burger → Courage 2
+4/29|D|MMORPG → Hermit 1
+4/29|E|Dorm computer: Digital Cram School
+4/30|A|Stay awake in class
+4/30|AS|Talk to Chihiro on 2F, pick "I'm a guy";Old couple (1, 2, Any, Any, Any, Any) → Hierophant 3
+4/30|E|Net cafe, Strip Mall: buy all software;Dorm computer: Animal Othello
+5/1|E|Club Escapade: buy both notes from the suspicious man;Dorm computer: TypinGhoul
+5/2|AS|Chihiro on 2F: "Hello.", then "Let's hang out.";Velvet Room: fuse Valkyrie (Forneus + Omoikane);Yuko (1, 2, 1) → Strength 2
+5/2|E|Dorm computer: Lessons in Etiquette
+5/3|D|Shopping channel: Rose Bouquet set (optional);Velvet Room: fuse Onmoraki (Valkyrie + Pixie);MMORPG (1, 2) → Hermit 2
+5/3|E|Dorm computer: Language Made Easy → Academics 2
+5/4|D|MMORPG (1, 1) → Hermit 3
+5/4|E|Dorm computer: Virtual Diet → Charm 2
+5/5|D|MMORPG (3) → Hermit 4
+5/5|E|Last chance for Mad Bull at the dorm 2F vending machine;Wild Duck Burger
+5/6|A|Class answer: a pantograph
+5/6|AS|Naganaki Shrine: give Maiko the Weird Takoyaki and Mad Bull, pick "Of course.";Velvet Room: summon Valkyrie from the compendium;Yuko (Any, 2, 1) → Strength 3
+5/6|E|Wild Duck Burger → Courage 3
+5/7|AS|Chihiro → Justice 1
+5/7|E|Arcade: High School of Youth
+5/8|AS|Home economics room: greet Bebe, join the fashion club → Temperance 1
+5/8|E|Wild Duck Burger
+5/9|DH|Story battle → Fool 3
+5/10|D|Shopping channel: Antibiotic Gel set (optional);MMORPG (3, 3) → Hermit 5
+5/10|E|Elizabeth requests open up (82 done needed for the room visit);Yukari: get Pine Resin, finish request 12 (missable);Junpei: get the handheld game console, finish request 13 (missable);Club Escapade: Rarity fortune reading for more money tonight (optional);Go to Tartarus
+5/10|DH|Reach floor 43;Reach level 15;Grind money: ¥100,000+ after selling;From now on, carry a Persona of the matching Arcana for every Social Link
+5/11|A|Stay awake in class
+5/11|AS|Sell all materials (under ¥100,000? reload);Naganaki Shrine: Maiko → Hanged Man 1
+5/11|E|Command room video (optional);Arcade: High School of Youth
+5/12|AS|Junpei: Linked Episode 1
+5/12|E|Paulownia cafe: part-time job
+5/13|A|Class answer: The Pendulum → Charm 3
+5/13|AS|Maiko (1, Any, Any) → Hanged Man 2
+5/13|E|Paulownia cafe: part-time job
+5/14|AS|Old couple (1, Any, 2) → Hierophant 4
+5/14|E|Wakatsu Kitchen: Seafood Full Course (Gourmand trophy)
+5/15|A|Class answer: May Blues
+5/15|AS|Old couple (1, 1) → Hierophant 5
+5/15|E|Study with Mitsuru and Akihiko
+5/16|A|Stay awake in class
+5/16|AS|Maiko (Any, 3) → Hanged Man 3
+5/16|E|Study with Yukari and Junpei
+5/17|D|Shopping channel: Blinding Flashlight set (optional);MMORPG
+5/17|E|Study with the team
+5/19|M|Exam answer: May Blues
+5/20|M|Exam answer: a pendulum
+5/21|M|Exam answer: electricity
+5/22|M|Exam answer: Jomon
+5/23|AS|Chihiro (1, 2, 1, Any, Any) → Justice 2
+5/23|E|Arcade: You're the Answer
+5/24|D|Shopping channel: All-Purpose Apron set (optional);MMORPG (2) → Hermit 6
+5/24|E|Wakatsu Kitchen: Seafood Full Course
+5/25|L|Exam results: top 10
+5/25|A|Stay awake in class
+5/25|AS|Mitsuru's exam reward, faculty office hallway (optional);Hidetoshi, council room (2) → Emperor 2
+5/25|E|Dorm rooftop: plant Healthy Tomato Sprout (optional);Wakatsu Kitchen: Seafood Full Course → Academics 3
+5/26|AS|Kenji (3, 1) → Magician 2
+5/26|E|Paulownia cafe: part-time job
+5/27|AS|Hidetoshi (1) → Emperor 3
+5/27|E|Paulownia cafe: part-time job
+5/28|A|Stay awake in class
+5/28|AS|Kenji (3, 2) → Magician 3
+5/28|E|Wakatsu Kitchen: Seafood Full Course
+5/29|A|Stay awake in class
+5/29|AS|Kenji (Any, 1) → Magician 4
+5/29|E|Akihiko: Linked Episode 1
+5/30|AS|Paulownia Mall, chubby student's quiz: Pheromone Coffee, Red, Hagakure Bowl;Give him the Odd Morsel, choose to spend time → Moon 1
+5/30|E|Arcade: You're the Answer
+5/31|D|Shopping channel: Health Sandals set (optional);Nozomi (1) → Moon 2
+5/31|E|Wakatsu Kitchen: Seafood Full Course
+6/1|AS|Hidetoshi (1, 2) → Emperor 4
+6/1|E|Paulownia cafe: part-time job
+6/2|A|Stay awake in class
+6/2|AS|Bebe (1, 1) → Temperance 2
+6/2|E|Paulownia cafe: part-time job
+6/3|AS|Bebe (1, 3) → Temperance 3
+6/3|E|Paulownia cafe: part-time job
+6/4|AS|Chihiro (1, 1) → Justice 3
+6/4|E|Rooftop: harvest the tomato (optional);Hagakure Ramen, Strip Mall → Charm 4
+6/5|AS|Flower shop: buy Buff Potato Sprout;Bebe (3, Any) → Temperance 4
+6/5|E|Rooftop: plant Buff Potato Sprout;Arcade: House of the Deceased
+6/6|AS|Maiko (1) → Hanged Man 4
+6/6|E|Paulownia Mall: pay the man in a suit ¥20,000;Arcade: You're the Answer
+6/7|D|Shopping channel: Perfume set (optional);Accept Kazushi's phone invite (2)
+6/7|E|Wakatsu Kitchen: Seafood Full Course
+6/8|DH|Story battle
+6/9|AS|Nurse's office: drink the medicine → Courage 4;Kazushi (Any, 2) → Chariot 4
+6/9|E|Paulownia cafe: part-time job
+6/10|M|Stay awake in class
+6/10|AS|Hidetoshi (1) → Emperor 5
+6/10|E|Arcade: You're the Answer
+6/11|AS|Kenji (2) → Magician 5
+6/11|E|Arcade: High School of Youth
+6/12|AS|Kazushi (1, 1) → Chariot 5
+6/12|E|Arcade: House of the Deceased
+6/12|DH|Story event → Death 1
+6/13|AS|Nozomi (2) → Moon 3
+6/13|DH|Theurgy tutorial
+6/14|D|Shopping channel: Brand Watch set (optional);MMORPG (3, 1) → Hermit 7
+6/14|E|Mitsuru: get Triangular Sword, finish request 27 (missable);Akihiko: get Protein, finish request 28 (missable);Club Escapade fortune reading (optional);Go to Tartarus
+6/14|DH|Reach floor 69;Use a Theurgy with Junpei, Fuuka, Mitsuru and Akihiko;¥100,000+ after selling tomorrow
+6/15|A|Class answer: Keen Eye
+6/15|AS|Sell materials (under ¥100,000? reload);Nurse's office medicine (go in twice if you took Elizabeth's medicine request);Kazushi (2, 2, 2) → Chariot 6
+6/15|E|Paulownia cafe: part-time job
+6/16|AS|Kenji (Any, 1) → Magician 6
+6/16|E|Paulownia Mall: pay the man in a suit ¥10,000;Talk to Fuuka, garden with her (Dorm Life)
+6/17|A|Class answer: Shamanism
+6/17|AS|Art room 1F: join the art club → Fortune 1
+6/17|E|Rooftop: harvest the potato (Eat Your Veggies, Peas!);Arcade: You're the Answer
+6/18|AS|Keisuke (Any, Any) → Fortune 2
+6/18|E|Read with Fuuka
+6/19|AS|Hidetoshi (Any, 1) → Emperor 6
+6/19|E|Arcade: House of the Deceased
+6/20|E|Paulownia Mall: pay the man in a suit ¥10,000, spend time → Devil 1
+6/21|D|Shopping channel: Amenity Suit set (optional);Accept Chihiro's phone invite (2)
+6/21|E|Wild Duck Burger → Courage 5
+6/22|A|Class answer: Witch of Agnesi
+6/22|AS|Kazushi (1, 1) → Chariot 7
+6/22|E|Command room video (optional);Read with Junpei
+6/23|AS|Keisuke (1, Any) → Fortune 3
+6/23|E|Paulownia cafe: part-time job
+6/24|AS|Keisuke (1, 1) → Fortune 4
+6/24|E|Paulownia cafe: part-time job
+6/25|A|Class answer: the flutter effect
+6/25|AS|Chihiro (Any, 2) → Justice 4
+6/25|E|Arcade: High School of Youth
+6/26|AS|Bebe (1, 2) → Temperance 5
+6/26|E|Arcade: House of the Deceased
+6/27|AS|Chihiro (1, 1, 1, 1) → Justice 5
+6/27|E|Watch a DVD with Akihiko
+6/28|D|Shopping channel: Amronion Sprout set (optional);Nozomi (2) → Moon 4
+6/28|E|Wild Duck Burger
+6/29|A|Class answer: Dowsing
+6/29|AS|Hidetoshi (2) → Emperor 7
+6/29|E|Go to Tartarus
+6/29|DH|Rescue the missing person on floor 50 (Extracurricular Excellence, and a later missable request needs it);Rescue all 3 missing persons (optional);Get Black Quartz for request 29 (optional);¥100,000+ after selling tomorrow
+6/30|AS|Sell materials (under ¥100,000? reload);Police station reward (optional);Nurse's office medicine;Bebe (2, 1, 1) → Temperance 6
+6/30|E|Club Escapade bartender: buy the Fashionable item (missable, and Black Quartz cuts the price);Paulownia cafe: part-time job
+7/1|AS|Keisuke (1) → Fortune 5
+7/1|E|Paulownia cafe: part-time job
+7/2|AS|Keisuke (Any, 2) → Fortune 6
+7/2|E|Club Escapade: buy Revenge Site Note, use it on the dorm computer → Courage maxed
+7/3|A|Class answer: the one about romance → Charm 5
+7/3|AS|Tell Fuuka you're free, agree to taste her cooking → Priestess 1
+7/3|E|Wakatsu Kitchen: Seafood Full Course
+7/4|AS|Fuuka (1, Any, 1) → Priestess 2
+7/4|E|Tanaka (1, 1) → Devil 2
+7/5|D|Shopping channel: YABA Chocolate set (optional);Accept Yuko's phone invite (3)
+7/5|E|Read with Mitsuru → Academics 4
+7/6|AS|Fuuka (1, 1, Any) → Priestess 3
+7/6|E|Arcade: High School of Youth
+7/7|DH|Story battle → Fool 4
+7/8|M|Class answer: "time" vs "it's"
+7/8|AS|Nozomi (1) → Moon 5
+7/8|E|Hagakure Ramen
+7/9|M|Class answer: social disparity
+7/9|AS|Accept Elizabeth request 42;Pharmacy: buy 4 Super Cat Food;Station outskirts: feed the weak cat;Nozomi (3) → Moon 6
+7/9|E|Study with Mitsuru and Akihiko
+7/10|M|Class answer: Kabbalah
+7/10|AS|Feed the weak cat;Nozomi (3, Any) → Moon 7
+7/10|E|Study with Yukari and Fuuka
+7/11|M|Class answer: the katana
+7/11|AS|Feed the weak cat;Maiko (1, 2) → Hanged Man 5
+7/11|E|Tanaka (1) → Devil 3
+7/12|D|Shopping channel: Max Safety Shoes set (needed for request 40);Feed the weak cat (Benevolent Purr-tector);MMORPG (2, 1) → Hermit 8
+7/12|E|Wakatsu Kitchen: Seafood Full Course
+7/12|DH|Story event → Death 3
+7/13|M|Stay awake in class
+7/13|AS|Maiko (2, 1) → Hanged Man 6
+7/13|E|Talk to Ikutsuki, study with everyone
+7/14|M|Exam answer: Dowsing
+7/15|M|Exam answer: an error in translation
+7/16|M|Exam answer: Taira no Masakado
+7/17|M|Exam answer: comma splice
+7/18|E|Tanaka (1) → Devil 4
+7/19|D|Shopping channel: Tetracone set (optional);Nozomi (2) → Moon 8
+7/19|E|Wakatsu Kitchen: Seafood Full Course
+7/20|D|Beach: pick up the Seashell by the bridge for Elizabeth (missable);Optional: Strange Seaweed (water by the bridge), Driftwood (beach near Fuuka), small crab (rocks)
+7/23|D|Story event → Fool 5
+7/23|E|Arcade: High School of Youth
+7/24|L|Exam results: top score (Top of the Class)
+7/24|AS|Fuuka (Any, 3, 1) → Priestess 4
+7/24|E|Akihiko: Linked Episode 2
+7/25|M|Stay awake in class
+7/25|AS|Yuko (Any, 1) → Strength 4
+7/25|E|Tanaka (2, Any, 1) → Devil 5
+7/26|D|Shopping channel: Brand Wallet set (optional);Nozomi (Any) → Moon 9
+7/26|E|Mitsuru's exam reward (optional);Read with Mitsuru
+7/27|E|Arcade: High School of Youth → Charm maxed
+7/28|E|Tanaka (1) → Devil 6
+7/29|E|Arcade: You're the Answer
+7/30|E|Read with Fuuka
+7/31|E|Wakatsu Kitchen: Seafood Full Course
+8/1|E|Tanaka (2, 1) → Devil 7
+8/2|E|Wakatsu Kitchen: Seafood Full Course
+8/3|D|Maiko (Any, Any) → Hanged Man 7
+8/3|E|Fuuka: get Christmas Star, finish request 43 (missable);Club Escapade fortune reading (optional);Go to Tartarus
+8/3|DH|Reach floor 92;Reach level 31;Open the deepest Monad Passage chest on 91F (Beyond the Darkness);Use a Theurgy with Aigis;¥100,000+ after selling tomorrow;Rescue 2 missing persons (optional)
+8/4|D|Sell materials (under ¥100,000? reload);Police station reward (optional);Accept Yuko's phone invite (3)
+8/4|E|Tanaka (2) → Devil 8
+8/5|D|Mamoru → Star 1
+8/5|E|Arcade: You're the Answer
+8/6|DH|Story battle;Twilight Fragments: 21M dead end and 33M opening (optional)
+8/7|D|Mamoru (2, 2) → Star 2
+8/7|E|Wakatsu Kitchen: Seafood Full Course
+8/7|DH|Story event → Death 5
+8/8|D|Maiko
+8/8|E|Tanaka (1) → Devil 9
+8/9|D|Shopping channel: Isotope Soda set (optional);Junpei: Linked Episode 2
+8/9|E|Wakatsu Kitchen: Seafood Full Course
+8/10|D|Summer school, 8/10 to 8/14 → Academics 5 over the week
+8/11|D|Summer school
+8/12|D|Summer school
+8/13|D|Summer school
+8/14|D|Summer school
+8/15|D|Summer school
+8/15|E|Tanaka → Devil 10 (Unbreakable Link)
+8/16|D|Shrine visit, pick anyone
+8/17|D|Shopping channel: Curse Paper set (optional);Maiko (1, 1, 1) → Hanged Man 8
+8/17|E|Watch TV with Koromaru
+8/18|D|Nozomi
+8/18|E|Study in your room
+8/19|D|Mamoru (1, 1) → Star 3
+8/19|E|Arcade: You're the Answer
+8/20|D|Old couple
+8/20|E|Wakatsu Kitchen: Seafood Full Course
+8/21|D|Mamoru (1, 1, 2) → Star 4
+8/21|E|Wakatsu Kitchen: Seafood Full Course
+8/22|D|Koromaru outside the dorm: Linked Episode 1
+8/22|E|Arcade: You're the Answer
+8/23|D|Shopping channel: Soul Spinach Sprout set (optional);Shrine: agree to find the thin young man's pen;Koromaru's paw in the dorm → Red Fountain Pen;Return the pen → Sun 1
+8/23|E|Wakatsu Kitchen: Seafood Full Course
+8/24|D|Maiko (1) → Hanged Man 9
+8/24|E|Watch TV with Koromaru
+8/25|D|Old couple (2, Any) → Hierophant 6
+8/25|E|Read with Fuuka (Through Thick and Thin)
+8/26|D|Mamoru (2, 2) → Star 5
+8/26|E|Arcade: You're the Answer
+8/27|D|Request 58 chain: station alley man, man outside, Strip Mall kid, report back (missable);Old couple (1, 2, 3) → Hierophant 7
+8/27|E|Wakatsu Kitchen: Seafood Full Course
+8/28|D|Mamoru (Any, Any, Any, 2) → Star 6
+8/28|E|Wakatsu Kitchen: Seafood Full Course
+8/29|D|Old couple (2, Any, 1) → Hierophant 8
+8/29|E|Arcade: You're the Answer
+8/30|D|Shopping channel: Fierce Sutra set (optional);Akinari (2, 1) → Sun 2
+8/30|E|Wakatsu Kitchen: Seafood Full Course
+8/31|D|Maiko → Hanged Man 10
+8/31|E|Watch TV with Koromaru
+9/1|M|Class answer: Resistance
+9/1|AS|Chihiro (1, 2) → Justice 6
+9/1|E|Paulownia cafe: part-time job
+9/2|E|Arcade: You're the Answer
+9/3|AS|Yukari in the classroom → Lovers 1
+9/3|E|Club Escapade fortune reading (optional);Go to Tartarus
+9/3|DH|Reach floor 118;Open the deepest Monad Passage chest on 117F (optional);Use a Theurgy with Ken, Koromaru and Shinjiro (The Strength of Our Hearts);¥100,000+ after selling tomorrow;Rescue 3 missing persons (optional)
+9/4|D|Sell materials (under ¥100,000? reload);Police station reward (optional);Mitsuru: take the envelope to Shinjiro in the station alley, spend time (Linked Episode 1)
+9/4|E|Wakatsu Kitchen: Seafood Full Course
+9/5|DH|Story battle
+9/6|D|Shopping channel: Brand Purse set (optional);Akinari (2, 2) → Sun 3
+9/6|E|Wakatsu Kitchen: Seafood Full Course → Academics maxed (Peak Performance)
+9/7|AS|Station flower shop: buy 10+ sprouts for garden nights;Yukari (1, 1) → Lovers 2
+9/7|E|Shinjiro: garden with him
+9/8|AS|Koromaru: Linked Episode 2
+9/8|E|Ken: Linked Episode 1
+9/9|AS|If request 9 is open, buy every drink at the station vending machine;Ask Yuko about the monk at the club, don't spend time with her;Koromaru: Linked Episode 3
+9/9|E|Turn in request 9, accept request 11;Wild Duck Burger Big Eater Challenge (2, 1, 2)
+9/10|M|Class answer: to reveal a secret
+9/10|AS|Yukari (Any) → Lovers 3
+9/10|E|Club Escapade: monk upstairs, bartender downstairs, both dancers, the two by the fortune teller, then the bartender;Drinks in order: Margarita, Bloody Mary, Screwdriver, Oolong Tea;Monk → Tower 1
+9/11|M|Class answer: Hermetica
+9/11|AS|Fuuka (2, 1, 3) → Priestess 5
+9/11|E|Monk (2, 1) → Tower 2
+9/12|M|Class question: any answer
+9/12|AS|Fuuka (1, 1) → Priestess 6
+9/12|E|Monk (2) → Tower 3
+9/12|DH|Story event → Death 6
+9/13|D|Shopping channel: Emergency Vest set (optional);Shinjiro: Linked Episode 2
+9/13|E|Monk (1) → Tower 4
+9/14|M|Class answer: their soulmate
+9/14|AS|Fuuka (Any, Any, 3, 1) → Priestess 7
+9/14|E|Shinjiro: garden with him
+9/15|AS|Koromaru: Linked Episode 4
+9/15|E|Watch a DVD with Yukari
+9/16|AS|Yuko (3, 3) → Strength 5
+9/16|E|Ken: Linked Episode 2
+9/17|AS|Keisuke (1) → Fortune 7
+9/17|E|Read with Fuuka
+9/18|E|Go to bed early
+9/21|D|Shinjiro: Linked Episode 3
+9/21|E|Paulownia cafe: part-time job
+9/22|D|MMORPG (2, Any, 1) → Hermit 9
+9/22|E|Club Escapade fortune reading (optional);Go to Tartarus
+9/22|DH|Reach floor 144;Open the 143F chest (optional);¥100,000+ after selling tomorrow;Rescue the missing person on floor 120 (required, or a Social Link locks);Rescue the other 2 (optional)
+9/23|D|Sell materials (under ¥100,000? reload);Police station reward (optional);MMORPG → Hermit 10
+9/23|E|Walk Koromaru with Shinjiro (optional)
+9/24|M|Class question: any answer
+9/24|AS|Talk to Mitsuru, pick "Wait a minute" (sets up Shinjiro's next Linked Episode);Chihiro (2, 2) → Justice 7
+9/24|E|Read with Fuuka
+9/25|AS|Kenji (1, 3, 1) → Magician 7
+9/25|E|Cook with Yukari
+9/26|M|Class answer: Tetractys
+9/26|AS|Yuko (1, 2) → Strength 6
+9/26|E|Cook with Shinjiro
+9/27|D|Shopping channel: R/C Geta set (optional);Shinjiro: Linked Episode 4
+9/27|E|Monk (1, 1) → Tower 5
+9/28|M|Class question: any answer
+9/28|AS|Hidetoshi, council room (Any, 1) → Emperor 8
+9/28|E|Shinjiro: get Fruit Knife, finish request 68 (missable);Aigis: get Oil, finish request 69 (missable);Shinjiro: garden with him
+9/29|AS|Bebe (2) → Temperance 7
+9/29|E|Command room videos (optional);Fuuka: garden with her
+9/30|AS|Yuko (Any, 2, 1) → Strength 7
+9/30|E|Cook with Akihiko
+10/1|M|Class question: any answer
+10/1|AS|Kenji (2, 2) → Magician 8
+10/1|E|Read with Fuuka
+10/2|AS|Bebe (2) → Temperance 8
+10/2|E|Cook with Yukari
+10/3|M|Class question: any answer
+10/3|AS|Yuko (Any, Any, 2) → Strength 8
+10/3|E|Cook with Shinjiro
+10/4|DH|Story battle
+10/5|E|Check Shinjiro's drawer (his Linked Episode ending);Walk Koromaru with Aigis (optional)
+10/6|AS|Naganaki Shrine: fortune for Yuko
+10/6|E|Dorm computer: Umiushi Fan Book
+10/6|DH|Story event → Death 8
+10/7|M|Class answer: dopamine
+10/7|AS|Mamoru (2, 1, Any, 2) → Star 7
+10/7|E|Dorm computer: School X Site Note
+10/8|AS|Naganaki Shrine: fortune for Fuuka
+10/8|E|Monk (2, 2) → Tower 6
+10/9|M|Class question: any answer
+10/9|AS|Mamoru (1, 2) → Star 8
+10/9|E|Akihiko: Linked Episode 3
+10/10|M|Class answer: Helena Blavatsky
+10/10|AS|Old couple (1, Any) → Hierophant 9
+10/10|E|Monk (2) → Tower 7
+10/11|D|Shopping channel: Paring Knife set (optional);Akinari (1, 2) → Sun 4
+10/11|E|Monk (1, 3, Any, 2) → Tower 8
+10/12|D|Naganaki Shrine: fortune for Yukari
+10/12|E|Study with everyone (optional)
+10/13|M|Exam answer: addiction
+10/14|M|Exam answer: Pythagoras
+10/15|M|Exam answer: superconductivity
+10/16|M|Exam answer: to reveal a secret
+10/17|AS|Yuko (Any, 2, Any, 2, 1) or (Any, 2, Any, 1, 1) → Strength 9
+10/17|E|Monk (2, 2, 1) → Tower 9
+10/18|D|Shopping channel: Instant Curry set (optional);Akinari (1) → Sun 5
+10/18|E|Walk Koromaru with Yuko
+10/19|L|Exam results: top score
+10/19|A|Class answer: India
+10/19|AS|Mitsuru's exam reward (optional);Yukari (3) → Lovers 4
+10/19|E|Read with Mitsuru
+10/20|AS|Chihiro (Any, 2) → Justice 8
+10/20|E|Watch a DVD with Yukari
+10/21|AS|Yukari (Any, Any, Any, Any, 1) → Lovers 5
+10/21|E|Cook with Akihiko
+10/22|M|Class answer: Venus
+10/22|AS|Yukari (2, 1) → Lovers 6
+10/22|E|Ikutsuki: get Glasses Wipe, finish request 76 (missable);Read with Fuuka
+10/23|M|Class question: any answer
+10/23|AS|Kazushi (2) → Chariot 8
+10/23|E|Cook with Yukari
+10/24|AS|Yukari (1) → Lovers 7
+10/24|E|Walk Koromaru with Keisuke
+10/25|D|Shopping channel: Pumpkin Mask set (optional);Accept Chihiro's phone invite (3) (In High Demand)
+10/25|E|Walk Koromaru with Mamoru
+10/26|M|Class answer: Izumo
+10/26|AS|Yukari (1, Any) → Lovers 8
+10/26|E|Read with Junpei
+10/27|AS|Keisuke (1, Any, Any) → Fortune 8
+10/27|E|Fuuka: garden with her
+10/28|AS|Yukari (2, 2) or (2, 1) → Lovers 9
+10/28|E|Cook with Akihiko
+10/29|M|Class question: any answer
+10/29|AS|Kenji (2) → Magician 9
+10/29|E|Read with Fuuka
+10/30|M|Class answer: beta-amylase
+10/30|AS|Hidetoshi, council room (1) → Emperor 9
+10/30|E|Club Escapade fortune reading (optional);Go to Tartarus
+10/30|DH|Reach floor 172;Open the deepest Monad Passage chest on 171F;¥100,000+ after selling tomorrow;Rescue the missing person on floor 146 (required for a Social Link);Rescue the other 2 (optional)
+10/31|AS|Sell materials (under ¥100,000? reload);Police station reward (optional);Fuuka (1, 1) → Priestess 8
+10/31|E|Monk → Tower 10
+11/1|D|Shopping channel: Myohou Muramasa set (optional);Naganaki Shrine: fortune for Kazushi
+11/1|E|Walk Koromaru with Yukari (optional)
+11/2|AS|Kazushi (1) → Chariot 9
+11/2|E|Story event → Fool 6;Dorm computer: Iwatodai Forum Note
+11/3|DH|Story battle
+11/4|EM|Story event → Death 10
+11/4|AS|Leave the classroom
+11/4|E|Story event → Fool 7
+11/5|E|Dorm computer: Muscle Boot Camp
+11/6|AS|Talk to the friendly student by the persimmon tree (missable);Bebe (2) → Temperance 9
+11/6|E|Dorm computer: Mindful Boot Camp
+11/7|M|Class answer: the Upanishads
+11/7|AS|Junpei: Linked Episode 3
+11/7|E|Walk Koromaru with Mamoru
+11/8|D|Shopping channel: Japanese Doll set (optional);Flower shop: buy a White Flower;Akinari (1, 1) → Sun 6
+11/8|E|Give the White Flower to Junpei;Walk Koromaru with Yuko
+11/9|E|Club Escapade: buy all notes from the suspicious man;Net cafe: buy all software;Dorm computer: Veggie Blog Note
+11/10|AS|Keisuke (1, Any, Any, Any, Any) → Fortune 9
+11/10|E|Ken: Linked Episode 3
+11/11|AS|Keisuke → Fortune 10
+11/11|E|Read with Aigis
+11/12|A|Class answer: her favorite time in winter
+11/12|AS|Ryoji: Linked Episode 1
+11/12|E|Read with Fuuka
+11/13|AS|Kenji → Magician 10
+11/13|E|Cook with Yukari
+11/14|M|Class question: any answer
+11/14|AS|Chihiro (1, 2, Any, 1, 2, Any) or (1, 2, Any, 1, 1, Any) → Justice 9
+11/14|E|Walk Koromaru with Chihiro
+11/15|D|Shopping channel: Sid's Jacket set (optional);Accept Fuuka's phone invite (1)
+11/15|E|Aigis: garden with her
+11/16|M|Class question: any answer
+11/16|AS|Fuuka (Any, Any, 2, 1) or (Any, Any, 1, Any) → Priestess 9
+11/16|E|Dorm computer: Security Site Note
+11/17|E|Kyoto souvenir shop items (optional);Kyoto vending machine items (needed for a missable request)
+11/18|E|Agree to hang out with Ryoji tomorrow (Linked Episode 2)
+11/19|E|Hot springs escape (1, 1, 2) (optional)
+11/20|E|Give Ken a souvenir (optional);Walk Koromaru with Ken (optional)
+11/21|M|Class question: any answer
+11/21|AS|Mitsuru, faculty office hallway → Empress 1
+11/21|E|Fuuka: garden with her
+11/22|D|Shopping channel: Garnet set (optional);Akinari (2) → Sun 7
+11/22|E|Make coffee with Ken
+11/23|D|Naganaki Shrine: fortune for Hidetoshi
+11/23|E|Dorm computer: Mental Instructor
+11/24|A|Career experience
+11/25|A|Career experience
+11/26|A|Career experience
+11/27|A|Career experience
+11/27|E|Brush Koromaru;Koromaru: get Dog Food, finish request 94 (missable)
+11/28|AS|Mitsuru (2) → Empress 2
+11/28|E|Story event → Fool 9;Club Escapade fortune reading (optional);Go to Tartarus
+11/28|DH|Reach floor 198;Open the deepest Monad Passage chest on 197F (optional);¥100,000+ after selling tomorrow;Rescue 2 missing persons (optional)
+11/29|D|Shopping channel: Shoes of Bane set (optional);Sell materials (under ¥100,000? reload);Police station reward (optional);Akinari (1, 2) → Sun 8
+11/29|E|Ken: get Featherman R figure, finish request 95 (missable);Make coffee with Ken
+11/30|A|Class answer: the cherry blossom
+11/30|AS|Hidetoshi, council room → Emperor 10
+11/30|E|Tea with Mitsuru
+12/1|AS|Ryoji: Linked Episode 3
+12/1|E|Fuuka: garden with her
+12/2|AS|Mitsuru (2, 2, 2, 2) → Empress 3
+12/2|E|Junpei: garden with him
+12/3|E|Club Escapade: buy all notes from the suspicious man;Dorm computer: Ninja Fansite Note
+12/4|AS|Mitsuru (2, 1, Any) → Empress 4
+12/4|E|Brush Koromaru
+12/5|AS|Mitsuru (2, 1, 2) → Empress 5
+12/5|E|Dorm computer: History Website Note
+12/6|D|Shopping channel: Hogyoku Apple set (optional);Akinari (2) → Sun 9
+12/6|E|Brush Koromaru
+12/7|A|Class answer: the ozone layer
+12/7|AS|Mitsuru (1, Any, 2, 3) → Empress 6
+12/7|E|Dorm computer: Assassin Site Note
+12/8|AS|Mitsuru (1) → Empress 7
+12/8|E|Walk Koromaru with Chihiro
+12/9|M|Class answer: Kido
+12/9|AS|Mitsuru (Any, 1, 1, 2, 1) → Empress 8
+12/9|E|Study with Ken and Koromaru (optional)
+12/10|AS|Mitsuru (3, Any, 2) or (3, Any, 1, Any) → Empress 9
+12/10|E|Dorm computer: Dating Site Note, pick Yukari
+12/11|A|Class answer: lives
+12/11|AS|Mitsuru → Empress 10
+12/11|E|Club Escapade: buy another Dating Site Note;Dorm computer: Dating Site Note, pick the old couple
+12/12|A|Class question: any answer
+12/12|AS|Old couple → Hierophant 10
+12/12|E|Akihiko: Linked Episode 4
+12/13|D|Shopping channel: Victory Headband set (optional);Akinari → Sun 10
+12/13|E|Study with everyone (optional)
+12/14|M|Exam answer: the number zero
+12/15|M|Exam answer: maltose
+12/16|M|Exam answer: Venus
+12/17|M|Exam answer: Murasaki-no-Ue
+12/18|M|Exam answer: Geeses
+12/19|AS|Junpei: Linked Episode 4
+12/19|E|Walk Koromaru with Kenji (optional)
+12/20|D|Shopping channel: Pink Duffle Coat set (optional);Mamoru (1, 2, 1, 1) → Star 9
+12/20|E|Accept Elizabeth's request 97, then talk to the man on Strip Mall 2F (missable);If you saved the floor 50 person in June, trade the Thank You Note for the Christmas Present and give it to Elizabeth (missable);Dorm computer: Image Muscle Trainer
+12/21|L|Exam results: top score
+12/21|A|Class question: any answer
+12/21|AS|Mitsuru's exam reward (optional);Fuuka → Priestess 10
+12/21|E|Walk Koromaru with Fuuka (optional)
+12/22|A|Class answer: euphoria
+12/22|AS|Bebe → Temperance 10
+12/22|E|Ken: Linked Episode 4
+12/23|D|Mamoru → Star 10
+12/23|E|Club Escapade fortune reading (optional);Go to Tartarus
+12/23|DH|Reach floor 226;Reach level 47;Open the deepest Monad Passage chest on 225F (optional);¥100,000+ after selling tomorrow;Rescue 2 missing persons (optional)
+12/24|AS|Christmas Eve date (optional)
+12/24|E|Sell materials (under ¥100,000? reload);Police station reward (optional);Dorm computer: Veggie Farmer Sim
+12/25|AS|Kazushi → Chariot 10
+12/25|E|Watch TV with Ken
+12/26|M|Class question: any answer
+12/26|AS|Yuko → Strength 10
+12/26|E|Watch TV with Akihiko
+12/27|D|Shopping channel: Ruby set (optional);Nozomi → Moon 10
+12/27|E|Make coffee with Ken
+12/28|D|Station: watch a movie at Screen Shot (optional)
+12/28|E|Tea with Mitsuru
+12/29|D|Station: part-time job at Screen Shot (The Grindset Mindset)
+12/29|E|Watch TV with Yukari
+12/30|D|Be Blue V, Paulownia Mall: part-time job or treatment (optional)
+12/30|E|Story event (A Newfound Strength);Dorm computer: Part-Time Master
+12/31|D|Be Blue V: part-time job or treatment (optional)
+12/31|E|In your room pick 1, 1 for the good ending path;Ryoji's Linked Episode ending plays if you saw all of them;Story event → Fool 10;Story event → Judgement 1
+1/1|D|Talk to Mitsuru when you're ready to leave the shrine
+1/1|E|Watch TV with Ken
+1/2|D|Arcade: raise Persona stats (optional)
+1/2|E|Command room videos (optional);Watch TV with Akihiko
+1/3|D|Arcade: raise Persona stats (optional)
+1/3|E|Dorm computer: Pickup Line Master (optional)
+1/4|D|Arcade: raise Persona stats (optional)
+1/4|E|Tea with Mitsuru
+1/5|D|Koromaru: Linked Episode ending
+1/5|E|Dorm computer: Sage Brain Training (optional)
+1/6|D|Accept Chihiro's phone invite (optional)
+1/6|E|Read with Aigis
+1/7|D|Accept Yukari's phone invite (optional)
+1/7|E|Walk Koromaru with Aigis (optional)
+1/8|M|Class answer: the underworld
+1/8|AS|Aigis in the classroom → Aeon 1 (People Person)
+1/8|E|Akihiko: Linked Episode ending
+1/9|AS|Chihiro → Justice 10
+1/9|E|Aigis: garden with her
+1/10|D|Arcade: raise Persona stats (optional)
+1/10|E|Aigis: garden with her
+1/11|D|Arcade: raise Persona stats (optional)
+1/11|E|Dorm computer: Sengoku Chronicles
+1/12|A|Class question: any answer
+1/12|AS|Aigis (1) → Aeon 2
+1/12|E|Arcade: raise Persona stats (optional)
+1/13|AS|Aigis (Any, 2) → Aeon 3
+1/13|E|Read with Aigis
+1/14|AS|Aigis (2, 1, Any) → Aeon 4
+1/14|E|Arcade: raise Persona stats (optional)
+1/15|A|Class question: any answer
+1/15|AS|Junpei: Linked Episode ending
+1/15|E|Watch TV with Ken
+1/16|AS|Aigis (1) → Aeon 5
+1/16|E|Junpei: garden with him
+1/17|D|Arcade: raise Persona stats (optional)
+1/17|E|Club Escapade: talk to the suspicious-looking man, agree to meet the Messiah
+1/18|M|Class answer: Circe
+1/18|AS|Aigis (2) → Aeon 6
+1/18|E|Read with Junpei
+1/19|AS|Aigis (Any, Any, Any) → Aeon 7
+1/19|E|Ken: Linked Episode ending
+1/20|AS|Yukari → Lovers 10
+1/20|E|Club Escapade: buy Believer's Blog Note;Dorm computer: Believer's Blog Note
+1/21|AS|Story event (only if you gave Junpei the White Flower in November)
+1/21|E|Club Escapade fortune reading (optional);Go to Tartarus
+1/21|DH|Reach floor 256 → Judgement 10;Open the deepest Monad Passage chest on 255F (optional);¥100,000+ after selling tomorrow;Rescue 2 missing persons (optional);Defeat the Reaper (Reaper Reaped);Reach level 91, fuse Messiah (Path to Salvation)
+1/22|A|Class question: any answer
+1/22|AS|Sell materials (under ¥100,000? reload);Police station reward (optional);Aigis (2, Any, 1) → Aeon 8
+1/22|E|Arcade: raise Persona stats (optional)
+1/23|AS|Aigis (1, 2) or (1, 1) → Aeon 9
+1/23|E|Junpei: garden with him
+1/24|D|Arcade: raise Persona stats (optional)
+1/24|E|Arcade: raise Persona stats (optional)
+1/25|A|Class question: any answer
+1/25|AS|Catch up any Social Link that's behind, else arcade (optional)
+1/25|E|Arcade: raise Persona stats (optional)
+1/26|AS|Aigis → Aeon 10
+1/26|E|Velvet Room: receive the Colorless Mask;Arcade: raise Persona stats (optional)
+1/27|AS|Everything should be done: catch up missed links, else arcade, requests or Tartarus
+1/27|E|Free time
+1/28|M|Class question: any answer
+1/28|AS|Free time
+1/28|E|Free time
+1/29|AS|Free time
+1/29|E|Walk Koromaru with everyone (optional);Under 82 Elizabeth requests? Go to Tartarus tonight, since tomorrow is the last chance to show her your room
+1/30|AS|Free time;Last chance: Elizabeth request 81, if it's open (82 requests done): accept it and show her your room today (its reward opens Lucifer)
+1/30|E|Tomorrow is the last day to trade gems at the antique shop: farm gems in Tartarus tonight if needed
+1/31|D|Command room video (optional);Free time
+1/31|E|Point of no return: buy what you need;Club Escapade fortune reading (optional);Go to Tartarus
+1/31|DH|Accept request 101 and beat Elizabeth at the deepest Monad Passage spot on 255F (optional);Finish any other Elizabeth requests (optional);Reach the top floor and beat Nyx
+3/4|AS|Ending scenes for every Social Link and Linked Episode (optional)
+3/4|E|Talk to Yukari and check the photo (optional);Harvest the garden (optional)

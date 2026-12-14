@@ -1,0 +1,878 @@
+{
+ "Pixie": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442763",
+  "recipes": [
+   [
+    "Silky",
+    "Tam Lin"
+   ]
+  ],
+  "complete": true,
+  "base_level_game8": 2,
+  "stats_game8": {
+   "St": 2,
+   "Ma": 2,
+   "En": 2,
+   "Ag": 4,
+   "Lu": 3
+  },
+  "note": "Single recipe; source2 states 1 total two-Persona recipe, so complete.",
+  "source2": "https://persona3reloadfusioncalculator.com/personas/pixie/",
+  "recipes2": [
+   [
+    "Silky",
+    "Tam Lin"
+   ]
+  ],
+  "complete2": true,
+  "total2_stated": 1,
+  "total2_nondlc_stated": null,
+  "compendium_cost2": 2169
+ },
+ "Jack Frost": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442720",
+  "recipes": [
+   [
+    "Ara Mitama",
+    "Angel"
+   ],
+   [
+    "Omoikane",
+    "Pixie"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 8,
+  "stats_game8": {
+   "St": 5,
+   "Ma": 9,
+   "En": 8,
+   "Ag": 6,
+   "Lu": 4
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample.",
+  "source2": "https://persona3reloadfusioncalculator.com/personas/jack-frost/",
+  "recipes2": [
+   [
+    "Apsaras",
+    "Silky"
+   ],
+   [
+    "Pixie",
+    "Omoikane"
+   ],
+   [
+    "Angel",
+    "Ara Mitama"
+   ],
+   [
+    "Silky",
+    "Omoikane"
+   ],
+   [
+    "Angel",
+    "Onmoraki"
+   ],
+   [
+    "Angel",
+    "Chimera"
+   ],
+   [
+    "Orpheus",
+    "Unicorn"
+   ],
+   [
+    "Pixie",
+    "Unicorn"
+   ],
+   [
+    "Apsaras",
+    "Slime"
+   ],
+   [
+    "Apsaras",
+    "Tam Lin"
+   ],
+   [
+    "Pixie",
+    "Berith"
+   ],
+   [
+    "Nekomata",
+    "Jack-o'-Lantern"
+   ],
+   [
+    "Nekomata",
+    "Hua Po"
+   ],
+   [
+    "Jack-o'-Lantern",
+    "Hua Po"
+   ]
+  ],
+  "complete2": false,
+  "total2_stated": 15,
+  "total2_nondlc_stated": 14,
+  "compendium_cost2": 3024,
+  "note2": "Page shows the 14 non-DLC pairs; the 15th (presumably a DLC pair) is not listed."
+ },
+ "Omoikane": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442754",
+  "recipes": [
+   [
+    "Orpheus",
+    "Nekomata"
+   ],
+   [
+    "Orpheus",
+    "Jack Frost"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 7,
+  "stats_game8": {
+   "St": 4,
+   "Ma": 8,
+   "En": 6,
+   "Ag": 4,
+   "Lu": 6
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample.",
+  "source2": "https://persona3reloadfusioncalculator.com/personas/omoikane/",
+  "recipes2": [
+   [
+    "Orpheus",
+    "Nekomata"
+   ],
+   [
+    "Nekomata",
+    "Angel"
+   ],
+   [
+    "Orpheus",
+    "Jack Frost"
+   ],
+   [
+    "Angel",
+    "Jack Frost"
+   ],
+   [
+    "Apsaras",
+    "Inugami"
+   ],
+   [
+    "Nekomata",
+    "Archangel"
+   ],
+   [
+    "Berith",
+    "Shiisaa"
+   ]
+  ],
+  "complete2": true,
+  "total2_stated": 7,
+  "total2_nondlc_stated": 7,
+  "compendium_cost2": 2784
+ },
+ "Valkyrie": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442812",
+  "recipes": [
+   [
+    "Onmoraki",
+    "Apsaras"
+   ],
+   [
+    "Onmoraki",
+    "Lilim"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 10,
+  "stats_game8": {
+   "St": 11,
+   "Ma": 7,
+   "En": 6,
+   "Ag": 8,
+   "Lu": 5
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample.",
+  "source2": "https://persona3reloadfusioncalculator.com/personas/valkyrie/",
+  "recipes2": [
+   [
+    "Apsaras",
+    "Onmoraki"
+   ],
+   [
+    "Forneus",
+    "Omoikane"
+   ],
+   [
+    "Lilim",
+    "Onmoraki"
+   ],
+   [
+    "Ara Mitama",
+    "Inugami"
+   ],
+   [
+    "Omoikane",
+    "Inugami"
+   ],
+   [
+    "Chimera",
+    "Inugami"
+   ],
+   [
+    "Nekomata",
+    "Gurulu"
+   ],
+   [
+    "Onmoraki",
+    "Unicorn"
+   ],
+   [
+    "Orpheus",
+    "Fortuna"
+   ],
+   [
+    "Apsaras",
+    "Naga"
+   ],
+   [
+    "Rakshasa",
+    "Matador"
+   ]
+  ],
+  "complete2": true,
+  "total2_stated": 11,
+  "total2_nondlc_stated": 11,
+  "compendium_cost2": 3369
+ },
+ "Lilim": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442847",
+  "recipes": [
+   [
+    "Nekomata",
+    "Ara Mitama"
+   ],
+   [
+    "Nekomata",
+    "Chimera"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 8,
+  "stats_game8": {
+   "St": 4,
+   "Ma": 10,
+   "En": 4,
+   "Ag": 6,
+   "Lu": 7
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Angel": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442784",
+  "recipes": [
+   [
+    "Orpheus",
+    "Pixie"
+   ],
+   [
+    "Orpheus",
+    "Silky"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 4,
+  "stats_game8": {
+   "St": 4,
+   "Ma": 5,
+   "En": 3,
+   "Ag": 4,
+   "Lu": 3
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample.",
+  "source2": "https://persona3reloadfusioncalculator.com/personas/angel/",
+  "recipes2": [
+   [
+    "Orpheus",
+    "Pixie"
+   ],
+   [
+    "Apsaras",
+    "Nekomata"
+   ],
+   [
+    "Orpheus",
+    "Silky"
+   ],
+   [
+    "Archangel",
+    "Principality"
+   ]
+  ],
+  "complete2": true,
+  "total2_stated": 4,
+  "total2_nondlc_stated": 4,
+  "compendium_cost2": 2361
+ },
+ "Forneus": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442745",
+  "recipes": [
+   [
+    "Orpheus",
+    "Ara Mitama"
+   ],
+   [
+    "Pixie",
+    "Angel"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 7,
+  "stats_game8": {
+   "St": 5,
+   "Ma": 6,
+   "En": 7,
+   "Ag": 6,
+   "Lu": 4
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample.",
+  "source2": "https://persona3reloadfusioncalculator.com/personas/forneus/",
+  "recipes2": [
+   [
+    "Pixie",
+    "Angel"
+   ],
+   [
+    "Orpheus",
+    "Ara Mitama"
+   ],
+   [
+    "Angel",
+    "Silky"
+   ],
+   [
+    "Apsaras",
+    "Lilim"
+   ],
+   [
+    "Orpheus",
+    "Chimera"
+   ],
+   [
+    "Pixie",
+    "Archangel"
+   ],
+   [
+    "Nekomata",
+    "Valkyrie"
+   ],
+   [
+    "Oberon",
+    "Take-Mikazuchi"
+   ]
+  ],
+  "complete2": false,
+  "total2_stated": 9,
+  "total2_nondlc_stated": 8,
+  "compendium_cost2": 2784,
+  "note2": "Page shows 8 non-DLC pairs; the 9th is not listed."
+ },
+ "Leanan Sidhe": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442736",
+  "recipes": [
+   [
+    "Fortuna",
+    "Lilim"
+   ],
+   [
+    "Gurulu",
+    "Orpheus"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 21,
+  "stats_game8": {
+   "St": 12,
+   "Ma": 22,
+   "En": 13,
+   "Ag": 15,
+   "Lu": 14
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Rakshasa": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442813",
+  "recipes": [
+   [
+    "Jack Frost",
+    "Neko Shogun"
+   ],
+   [
+    "Jack Frost",
+    "Gurulu"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 15,
+  "stats_game8": {
+   "St": 17,
+   "Ma": 8,
+   "En": 13,
+   "Ag": 11,
+   "Lu": 6
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Oberon": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442746",
+  "recipes": [
+   [
+    "Valkyrie",
+    "Jack Frost"
+   ],
+   [
+    "Valkyrie",
+    "Onmoraki"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 16,
+  "stats_game8": {
+   "St": 11,
+   "Ma": 15,
+   "En": 9,
+   "Ag": 12,
+   "Lu": 8
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Mithras": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442781",
+  "recipes": [
+   [
+    "Naga",
+    "Berith"
+   ],
+   [
+    "Valkyrie",
+    "Take-Minakata"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 24,
+  "stats_game8": {
+   "St": 16,
+   "Ma": 19,
+   "En": 15,
+   "Ag": 14,
+   "Lu": 15
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Narcissus": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442766",
+  "recipes": [
+   [
+    "Principality",
+    "Unicorn"
+   ],
+   [
+    "Principality",
+    "Slime"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 23,
+  "stats_game8": {
+   "St": 12,
+   "Ma": 18,
+   "En": 10,
+   "Ag": 17,
+   "Lu": 20
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Orthrus": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442824",
+  "recipes": [
+   [
+    "Oberon",
+    "Power"
+   ],
+   [
+    "Leanan Sidhe",
+    "Hua Po"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": null,
+  "stats_game8": {
+   "St": 22,
+   "Ma": 14,
+   "En": 20,
+   "Ag": 18,
+   "Lu": 15
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample. Game8's base-level field is blank for Orthrus."
+ },
+ "Yatagarasu": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442883",
+  "recipes": [
+   [
+    "Valkyrie",
+    "Sandman"
+   ],
+   [
+    "Valkyrie",
+    "Fortuna"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 24,
+  "stats_game8": {
+   "St": 16,
+   "Ma": 16,
+   "En": 14,
+   "Ag": 24,
+   "Lu": 13
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Mothman": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442795",
+  "recipes": [
+   [
+    "Narcissus",
+    "Jikokuten"
+   ],
+   [
+    "Shiisaa",
+    "Sati"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 31,
+  "stats_game8": {
+   "St": 15,
+   "Ma": 25,
+   "En": 18,
+   "Ag": 27,
+   "Lu": 22
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Kurama Tengu": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442797",
+  "recipes": [
+   [
+    "Ose",
+    "Incubus"
+   ],
+   [
+    "Thoth",
+    "Orobas"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 46,
+  "stats_game8": {
+   "St": 26,
+   "Ma": 32,
+   "En": 25,
+   "Ag": 37,
+   "Lu": 25
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Raphael": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442770",
+  "recipes": [
+   [
+    "Siegfried",
+    "Quetzalcoatl"
+   ],
+   [
+    "Chernobog",
+    "Naga Raja"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 60,
+  "stats_game8": {
+   "St": 46,
+   "Ma": 42,
+   "En": 37,
+   "Ag": 31,
+   "Lu": 40
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Siegfried": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442819",
+  "recipes": [
+   [
+    "Succubus",
+    "Kurama Tengu"
+   ],
+   [
+    "Rangda",
+    "Kaiwan"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 54,
+  "stats_game8": {
+   "St": 44,
+   "Ma": 29,
+   "En": 38,
+   "Ag": 36,
+   "Lu": 25
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample.",
+  "source2": "https://persona3reloadfusioncalculator.com/personas/siegfried/",
+  "recipes2": [
+   [
+    "Kaiwan",
+    "Rangda"
+   ],
+   [
+    "Shiki-Ouji",
+    "Hecatoncheires"
+   ],
+   [
+    "Kurama Tengu",
+    "Parvati"
+   ],
+   [
+    "Lachesis",
+    "Hariti"
+   ],
+   [
+    "Kurama Tengu",
+    "Succubus"
+   ],
+   [
+    "Ganga",
+    "Nebiros"
+   ],
+   [
+    "Dakini",
+    "Pazuzu"
+   ],
+   [
+    "Thoth",
+    "Belphegor"
+   ],
+   [
+    "Hecatoncheires",
+    "Mishaguji"
+   ],
+   [
+    "Cu Chulainn",
+    "Belphegor"
+   ],
+   [
+    "Black Frost",
+    "Atropos"
+   ],
+   [
+    "Mothman",
+    "Kikuri-Hime"
+   ],
+   [
+    "Vasuki",
+    "Mot"
+   ],
+   [
+    "Ose",
+    "Atropos"
+   ],
+   [
+    "King Frost",
+    "Daisoujou"
+   ],
+   [
+    "Sarasvati",
+    "Kumbhanda"
+   ],
+   [
+    "Dionysus",
+    "Rangda"
+   ],
+   [
+    "Orobas",
+    "Chernobog"
+   ],
+   [
+    "Quetzalcoatl",
+    "Koumokuten"
+   ],
+   [
+    "Lachesis",
+    "Decarabia"
+   ],
+   [
+    "King Frost",
+    "Bishamonten"
+   ],
+   [
+    "Vasuki",
+    "Daisoujou"
+   ],
+   [
+    "Dakini",
+    "Kikuri-Hime"
+   ],
+   [
+    "Eligor",
+    "Barong"
+   ]
+  ],
+  "complete2": false,
+  "total2_stated": 176,
+  "total2_nondlc_stated": 138,
+  "compendium_cost2": 31584,
+  "note2": "Page shows only the 24 lowest-cost non-DLC pairs of a stated 176 total (138 non-DLC)."
+ },
+ "Cu Chulainn": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442858",
+  "recipes": [
+   [
+    "Clotho",
+    "Genbu"
+   ],
+   [
+    "Flauros",
+    "Thunderbird"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 40,
+  "stats_game8": {
+   "St": 33,
+   "Ma": 29,
+   "En": 24,
+   "Ag": 26,
+   "Lu": 21
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Garuda": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442870",
+  "recipes": [
+   [
+    "Succubus",
+    "Uriel"
+   ],
+   [
+    "Gabriel",
+    "Ose"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 64,
+  "stats_game8": {
+   "St": 45,
+   "Ma": 41,
+   "En": 35,
+   "Ag": 51,
+   "Lu": 36
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Kali": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442818",
+  "recipes": [
+   [
+    "Kumbhanda",
+    "Parvati"
+   ],
+   [
+    "Kumbhanda",
+    "Succubus"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 63,
+  "stats_game8": {
+   "St": 53,
+   "Ma": 30,
+   "En": 34,
+   "Ag": 48,
+   "Lu": 34
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Trumpeter": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442892",
+  "recipes": [
+   [
+    "Legion",
+    "Jatayu"
+   ],
+   [
+    "Kaiwan",
+    "Cu Chulainn"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 59,
+  "stats_game8": {
+   "St": 44,
+   "Ma": 44,
+   "En": 37,
+   "Ag": 35,
+   "Lu": 33
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Thor": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442780",
+  "recipes": [
+   [
+    "Mada",
+    "Dionysus"
+   ],
+   [
+    "Byakko",
+    "Ose"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 64,
+  "stats_game8": {
+   "St": 54,
+   "Ma": 50,
+   "En": 42,
+   "Ag": 30,
+   "Lu": 35
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ },
+ "Skadi": {
+  "source": "https://game8.co/games/Persona-3-Reload/archives/442742",
+  "recipes": [
+   [
+    "Horus",
+    "Surt"
+   ],
+   [
+    "Horus",
+    "Uriel"
+   ]
+  ],
+  "complete": false,
+  "base_level_game8": 68,
+  "stats_game8": {
+   "St": 52,
+   "Ma": 58,
+   "En": 33,
+   "Ag": 40,
+   "Lu": 40
+  },
+  "note": "Game8 shows a short recipe list (two pairs for every Persona here, one for Pixie) with no stated total and no truncation marker; where a second source gives a total it is larger, so treat Game8 as a sample."
+ }
+}

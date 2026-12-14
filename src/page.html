@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#071330;--bg2:#0c1d45;--line:#1d3266;--ink:#eaf2ff;--dim:#93a6cc;--acc:#38d1ff;--warn:#ff6b8b;
---c-link:#ffa860;--c-vel:#7aa2ff;--c-req:#3fd6b5;--c-tart:#b49bff;--c-cls:#a9b8d8;--c-stat:#ff9ad5;--c-money:#ffd166;--c-dorm:#8fdc7a;--c-story:#e7a8ff;--c-misc:#4a5f8f;
+--c-link:#ffa860;--c-vel:#7aa2ff;--c-req:#3fd6b5;--c-tart:#b49bff;--c-cls:#a9b8d8;--c-stat:#ff9ad5;--c-money:#ffd166;--c-caution:#e6d6a0;--c-dorm:#8fdc7a;--c-story:#e7a8ff;--c-misc:#4a5f8f;
 --mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:100px}
@@ -45,7 +45,7 @@ details.notes ul{margin:0 0 8px;padding-left:20px}
 #acl li{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 10px;border-radius:8px;border-left:4px solid var(--c,var(--line));cursor:pointer}
 #acl li b{font-weight:600}#acl li small{color:var(--dim);font-size:13px}
 #acl li[aria-selected="true"],#acl li:hover{background:color-mix(in oklab,var(--acc) 18%,var(--bg2))}
-.mine-b{border-color:color-mix(in oklab,var(--c) 70%,var(--line))}
+.mine-b{border-color:var(--acc);color:var(--acc)}
 .setb{position:relative;padding:0 12px;display:inline-flex;align-items:center}
 .setb .dot{position:absolute;top:8px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--acc);border:2px solid var(--bg2)}
 .setb[aria-expanded="true"]{border-color:var(--acc)}
@@ -53,8 +53,8 @@ details.notes ul{margin:0 0 8px;padding-left:20px}
 .ns{display:none}
 @media(max-width:430px),(min-width:692px) and (max-width:960px){.nl{display:none}.ns{display:inline}}
 .dsel{display:flex;gap:8px;flex-wrap:wrap}.dsel .fld{flex:1 1 120px}
-.why.ok{color:var(--c-req)}
-.lockwhy{color:var(--ink);font-size:14px;margin:6px 0;padding:2px 0 2px 10px;border-left:3px solid var(--dim)}
+.why.ok{color:var(--acc)}
+.lockwhy{color:var(--ink);font-size:14px;margin:6px 0;padding:2px 0 2px 10px;border-left:3px solid var(--c-caution)}
 #reset{color:var(--warn);border-color:color-mix(in oklab,var(--warn) 50%,var(--line))}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #setpanel{position:fixed;z-index:9;right:max(8px,env(safe-area-inset-right));width:min(440px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 16px 14px;box-shadow:0 16px 40px #0009}
@@ -107,10 +107,12 @@ label.sub input:checked+.box::after{content:"";width:4px;height:8px;border:solid
 label.sub.x .t{color:var(--dim);text-decoration:line-through}
 label.sub.x .plk,label.it.x .plk{color:var(--dim);text-decoration:line-through;padding:0}
 label.it.x .rec{display:inline}
+.regn{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+label.it.x .regn{display:none}
 .plk{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--c) 70%,transparent);text-underline-offset:3px;display:inline-block;padding:11px 0}
 .pstep .rec{display:block;font-size:13px;color:var(--dim)}.pstep .rec .plk{padding:13px 0}
 .pstep small,label.sub small{color:var(--dim);font-size:13px}
-label.it.x{min-height:40px;padding:9px 0 9px 10px;font-size:13px;gap:8px}
+label.it.x{min-height:44px;padding:9px 0 9px 10px;font-size:13px;gap:8px}
 label.it.x .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 label.it.x .chips{display:none}
 label.it.x .box{width:16px;height:16px;border-radius:4px}
@@ -163,7 +165,7 @@ footer{max-width:1400px;margin:24px auto;padding:0 16px;color:var(--dim);font-si
 .pr.dim>*{opacity:.85}
 .pr .prn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
 .pr .prl{font:700 12px var(--mono);color:var(--dim)}
-.pr .prl.hi{color:var(--c-money)}
+.pr .prl.hi{color:var(--c-caution)}
 .pr.best{background:color-mix(in oklab,var(--c) 12%,transparent);border-radius:8px;padding:6px;margin:0 -6px}
 .bring{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#04122e;background:var(--c);border-radius:5px;padding:2px 5px}
 .spw{display:grid;gap:1px}.spark{display:flex;align-items:flex-end;gap:3px;height:22px}.spv{display:flex;gap:3px;font:700 11px/1 var(--mono);color:var(--dim)}.spv b{flex:1;text-align:center;font-weight:700}
@@ -183,12 +185,13 @@ thead th{border-top:0;font:700 11px var(--mono);text-transform:uppercase;letter-
 td.n{font:700 13px var(--mono);color:var(--dim);white-space:nowrap}
 tr.got td{color:var(--dim)}
 .src{color:var(--dim);font-size:13px}
-.unsure{color:var(--c-money);font-size:13px}
-.callout{border:1px solid var(--line);border-left:4px solid var(--c-money);border-radius:12px;background:var(--bg2);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.unsure{color:var(--c-caution);font-size:13px}
+.callout{border:1px solid var(--line);border-left:4px solid var(--c-caution);border-radius:12px;background:var(--bg2);padding:8px 12px;margin:0 0 12px;font-size:14px}
 .callout ul{margin:4px 0;padding-left:18px}
 /* personas, persona page, fuse */
 .sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
 .sw input,.ck input{width:20px;height:20px;accent-color:var(--acc)}
+.own .ck input{accent-color:var(--acc)}
 h4{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:10px 0 6px}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
 .ck small{color:var(--dim)}
@@ -198,12 +201,12 @@ h4{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color
 .filt input[type=search]{flex:1 1 220px}
 .filt input,.filt select{background:var(--bg2)}
 .pn{display:inline-block;color:var(--ink);font-weight:600;padding:6px 0;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--c) 60%,transparent);text-underline-offset:3px}
-.pn.own{color:var(--c)}
+.pn.own{color:var(--acc)}
 .pn.lk{color:var(--dim);text-decoration-style:dashed}
 .kt{display:inline-block;margin-left:6px;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 5px;vertical-align:2px}
 .kt.dlc{color:var(--c-vel);border-color:color-mix(in oklab,var(--c-vel) 45%,transparent)}
 .st{display:inline-block;margin:1px 6px 1px 0;font:700 11px var(--mono);letter-spacing:.03em;color:var(--dim);white-space:nowrap}
-.st.mine{color:var(--c-req)}.st.lock{color:var(--dim)}.st.lvl{color:var(--c-money)}
+.st.mine{color:var(--acc)}.st.lock{color:var(--dim)}.st.lvl{color:var(--c-caution)}
 .plist td{vertical-align:middle}.plist td:first-child{border-left:4px solid var(--c)}
 .plist tr.dim td{opacity:.85}
 .plist td .pill{min-width:0}
@@ -231,7 +234,7 @@ h4{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color
 .sn{color:var(--dim)}.sv{text-align:right}
 .sb{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}.sb i{display:block;height:100%;background:var(--c)}
 tr.th td:first-child{color:var(--c-vel)}
-.flag{display:inline-block;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--c-money);border:1px dashed color-mix(in oklab,var(--c-money) 55%,transparent);border-radius:5px;padding:1px 4px}
+.flag{display:inline-block;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--c-caution);border:1px dashed color-mix(in oklab,var(--c-caution) 55%,transparent);border-radius:5px;padding:1px 4px}
 sup.flag{padding:0 3px;margin-left:2px}
 .own .ofl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .own .ofl input{width:130px}
@@ -251,7 +254,7 @@ li.dim{opacity:.85}
 button.sm{padding:0 12px;font-size:13px}
 ul.rl .sm{margin-left:6px}
 ul.bl .pn,ul.rl .pn{padding:12px 0}
-.plist .pn,.pr .pn{padding:12px 0}
+.plist .pn,.pr .pn{padding:12px 0;min-width:44px}
 .plist .skm{display:block;color:var(--dim)}
 .plist td{padding-top:2px;padding-bottom:2px}
 ol.plans{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
@@ -263,15 +266,16 @@ label.it .t{max-width:90ch}
 li.plan{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .plh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:14px}
 .plh>b{font:700 13px var(--mono);color:var(--acc)}
-.plh .cov{margin-left:auto;font:700 12px var(--mono);color:var(--c-req)}
+.plh .cov{margin-left:auto;font:700 12px var(--mono);color:var(--acc)}
 li.plan ol{margin:6px 0;padding-left:20px;font-size:14px}
 li.plan ol li{margin:3px 0}
 table.shop{margin-top:4px}
 table.shop td{padding:5px 8px}
-table.shop tr.miss td{color:var(--c-money)}
+table.shop tr.miss td{color:var(--dim)}
 table.shop tr.tot td{font-weight:700}
 p.calc{font-size:16px}
-@container (max-width:560px){.afh,.afc{display:none}ul.bl li{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:760px){.afh,.afc{display:none}}
+@container (max-width:560px){ul.bl li{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:460px){table.sk th:nth-child(3),table.sk td:nth-child(3){display:none}table.sk td,table.sk th{white-space:normal;padding:5px 6px}}
 @media (max-width:480px){.idx{grid-template-columns:repeat(3,minmax(104px,1fr))}.idx a{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 8px;font-size:13px}}
 table.unl td,table.unl th{padding:4px 6px}td.n a{display:inline-block;padding:14px 8px 13px 0;min-width:44px}.phh a.pill{padding:16px 10px 15px}
@@ -290,8 +294,13 @@ details.notes li,details.notes p,.callout li,main>section>p.lead{max-width:90ch}
 li.plan ol .lockwhy{display:block}
 .tag.k{border-radius:4px}
 label.lreg{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;cursor:pointer}
-label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
+label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
 .plist .rgh,.plist .rgc{text-align:center;width:1%}
+@container (max-width:760px){.plist th,.plist td{padding-left:6px;padding-right:6px}.plist .rgh,.plist .rgc{padding-left:0;padding-right:0}
+  .plist .rgh span{display:none}.plist .rgh:nth-last-child(2)::after{content:"Reg.";font:700 11px var(--mono);letter-spacing:.06em}.plist .rgh:last-child::after{content:"Carry";font:700 11px var(--mono);letter-spacing:.06em}
+}
+.plist td.stc .st{white-space:normal}
+.lockwhy a{display:inline-block;padding:12px 0}
 </style>
 </head>
 <body class="hide">
@@ -325,8 +334,8 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 <li>Red marks something you can miss for good.</li>
 <li>Carry a Persona of the matching Arcana to every Social Link hangout that can raise a rank: it adds bonus points. Rank 1 and setup events don't need one. The "Bring" chip picks one you carry, then the one the schedule has you get, then one you've registered, then the strongest you can fuse from what you have; tap it for that Persona's page.</li>
 <li>You can carry 6 Personas at first and 12 at most; the limit rises as you play (Gamepressure; it doesn't say at which points). When a list is longer, carry what the next days need and summon the rest from the compendium on the day.</li>
-<li>Each Dark Hour lists the Personas to carry to the Social Links before the next one, and how to get each. Fuse and summon at the Velvet Room (its door is in Paulownia Mall) any time before the hangout, not only that night. "Carrying" means you have it with you; "summon" means it's registered. Picks avoid using up a Persona another pick or the schedule still needs; when one has to go, the chip says so.</li>
-<li>After a fusion, open the new Persona's page and check "Carrying it now", and uncheck it on the ones you used, so the picks count them. Fusions the schedule lists do this when you check them off.</li>
+<li>Each Dark Hour lists the Personas to carry to the Social Links before the next one, and how to get each. Fuse and summon at the Velvet Room (its door is in Paulownia Mall) any time before the hangout, not only that night. "Carrying" means you have it with you; "summon" means it's registered. Register a Persona before you fuse it away, so you can summon it back later. Picks avoid using up a Persona another pick or the schedule still needs; when one has to go, the chip says so.</li>
+<li>After a fusion, mark the new Persona Registered and Carrying in the Personas list (or on its page), and uncheck Carrying on the ones you used, so the picks count them. Fusions the schedule lists do this when you check them off.</li>
 <li>Your level box starts at your last "Reach level" target and stays dimmed until you type your level. Checking off a higher "Reach level" line raises it. Change it and every pick updates. Picks for later days use the schedule's level for that day when it's higher.</li>
 <li>A stat tag ending in "?" means the sources disagree on which stat it raises.</li>
 <li>Elizabeth: 82 requests done by 1/30 unlocks the room visit (PowerPyx; Game8's list says 70).</li>
@@ -346,7 +355,7 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 <h2>Arcana</h2>
 <div id="aset"></div>
 <details class="notes"><summary>How to read this</summary>
-<p>Each card lists that Arcana's Personas: base level, a stat chart (St, Ma, En, Ag, Lu, scaled to that Persona's best stat, numbers under it), and skills, innate first, then each with the level it's learned at. A yellow level is above yours. "Bring" marks the one to carry to that Social Link. Ranks come from what you've checked off. Unlock dates are on the <a href="#unlock-dates">Guide tab</a>.</p></details>
+<p>Each card lists that Arcana's Personas: base level, a stat chart (St, Ma, En, Ag, Lu, scaled to that Persona's best stat, numbers under it), and skills, innate first, then each with the level it's learned at. A sand-coloured level is above yours; the same colour marks anything unconfirmed. Cyan marks what's yours. "Bring" marks the one to carry to that Social Link. Ranks come from what you've checked off. Unlock dates are on the <a href="#unlock-dates">Guide tab</a>.</p></details>
 <div class="idx" id="idx"></div>
 <div class="cards" id="cards"></div>
 </section>
@@ -364,7 +373,7 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 <tr><th>Special fusion</th><td>A fixed recipe. Most need 3 to 6 Personas; Shiva and Messiah take 2. Recipes are on each Arcana card and each Persona's page.</td></tr>
 <tr><th>Level cap</th><td>You can't fuse a Persona whose level is above yours. The Sun card in Shuffle Time raises the cap by 5 until you leave Tartarus. DLC Personas aren't capped (Prima).</td></tr>
 <tr><th>Social Link bonus</th><td>A new Persona gets bonus EXP based on its Arcana's Social Link rank. The Lovers card in Shuffle Time raises it until you leave Tartarus.</td></tr>
-<tr><th>Accidents</th><td>Rarely a fusion gives a different result. Most guides say it's likelier on new moon nights; one says full moon.</td></tr>
+<tr><th>Accidents</th><td>Rarely a fusion gives a different result. Guides disagree on whether the moon phase changes the odds, so treat any moon rule as unconfirmed.</td></tr>
 <tr><th>Compendium</th><td>Register a Persona to summon it again later for yen. It comes back as you last registered it, and costs more if it was registered at a higher level. <span class="unsure">One source says this (<a href="https://www.ludo.guide/guide/persona-3-reload/velvet-room" target="_blank" rel="noopener">Ludo.guide</a>).</span></td></tr>
 </tbody></table></div>
 
@@ -395,29 +404,33 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 <p class="lead">Each Persona's page and the schedule also show these.</p>
 <div class="tw"><table class="unl"><thead><tr><th>Date</th><th>Persona</th><th>Unlocked by</th></tr></thead><tbody id="unlocks"></tbody></table></div>
 
-<h3>Route fusions</h3>
-<p class="lead">The fusions the schedule asks for. Tap a date to see it in the schedule.</p>
+<h3>Fusions the schedule asks for</h3>
+<p class="lead">Tap a date to see it in the schedule.</p>
 <div class="tw"><table><thead><tr><th>Date</th><th>Make</th><th>From</th></tr></thead><tbody>
 <tr><td class="n"><a href="#day-20090421">4/21</a></td><td>Jack Frost, then Omoikane</td><td>Silky + Apsaras, then Jack Frost + Angel. Also have Ara Mitama, Pixie and Forneus.</td></tr>
 <tr><td class="n"><a href="#day-20090502">5/2</a></td><td>Valkyrie</td><td>Forneus + Omoikane</td></tr>
 <tr><td class="n"><a href="#day-20090503">5/3</a></td><td>Onmoraki</td><td>Valkyrie + Pixie</td></tr>
 <tr><td class="n"><a href="#day-20090506">5/6</a></td><td>Valkyrie again</td><td>Summon from the compendium</td></tr>
-<tr><td class="n"><a href="#day-20100121">1/21</a></td><td>Messiah</td><td>Orpheus + Thanatos, at level 91</td></tr>
+<tr><td class="n"><a href="#day-20100121">1/21</a></td><td>Messiah</td><td>Orpheus + Thanatos, at Lv 91</td></tr>
 <tr><td class="n"><a href="#day-20100126">1/26</a></td><td>Orpheus Telos</td><td>Colorless Mask, then the six-Persona recipe on the Fool card</td></tr>
 </tbody></table></div>
 
 <h3>Elizabeth's Persona requests</h3>
-<p class="lead">None of these has a deadline.</p>
-<div class="tw"><table><thead><tr><th>#</th><th>Opens</th><th>She wants</th><th>How</th></tr></thead><tbody>
+<p class="lead">The early fusion requests and the fusion requests whose reward opens a Persona; PowerPyx's request guide has the full list. None of these has a deadline. The outings that open Hua Po, Thoth and Lucifer are under <a href="#unlock-dates">When the locked Personas open up</a>.</p>
+<div class="tw"><table id="reqs"><thead><tr><th>#</th><th>Available</th><th>She wants</th><th>How</th></tr></thead><tbody>
 <tr><td class="n">5</td><td class="n"><a href="#day-20090510">5/10</a></td><td>Any Persona at Lv 13+</td><td>Any fusion or levelling</td></tr>
 <tr><td class="n">6</td><td>After #5</td><td>A Persona with Kouha</td><td>Archangel: Nigi Mitama + Nekomata</td></tr>
-<tr><td class="n">17</td><td>After #5 (Game8 says #6)</td><td>Oberon with Mazio</td><td>Fuse Oberon and level it to 17 (it learns Mazio). Or Forneus + Take-Mikazuchi, passing on Mazio (same-Arcana pair: guides differ, check in game). PowerPyx's recipe, King Frost + Take-Mikazuchi, needs King Frost (request #24, Lv 34). <span class="unsure">With the Persona 5 Royal Persona Set 1 DLC, the fan data gives Goemon from this pair instead.</span></td></tr>
+<tr><td class="n">17</td><td>After #5 (Game8 says #6)</td><td>Oberon with Mazio</td><td>Fuse Oberon and level it to 17 (it learns Mazio). Or Forneus + Take-Mikazuchi, passing on Mazio (same-Arcana pair: guides differ, check in game). PowerPyx's recipe, King Frost + Take-Mikazuchi, needs King Frost, a Lv 34 Persona that opens with request #24. <span class="unsure">With the Persona 5 Royal Persona Set 1 DLC, the fan data gives Goemon from this pair instead.</span></td></tr>
 <tr><td class="n">23</td><td class="n"><a href="#day-20090613">6/13</a></td><td>20 fusions</td><td>Counts all fusions</td></tr>
-<tr><td class="n">24</td><td class="n"><a href="#day-20090613">6/13</a></td><td>Any Persona at Lv 23+</td><td></td></tr>
+<tr><td class="n">24</td><td class="n"><a href="#day-20090613">6/13</a></td><td>Any Persona at Lv 23+</td><td>Its reward, Sugar Key, opens King Frost.</td></tr>
 <tr><td class="n">25</td><td>After #17</td><td>Mithras at Lv 26+</td><td>Leanan Sidhe + Oberon</td></tr>
 <tr><td class="n">33</td><td class="n"><a href="#day-20090613">6/13</a></td><td>35 fusions</td><td></td></tr>
 <tr><td class="n">34</td><td class="n"><a href="#day-20090709">7/9</a></td><td>A Persona with Torrent Shot</td><td>Eligor: Leanan Sidhe + Mokoi</td></tr>
 <tr><td class="n">35</td><td>Once you can fuse Mothman</td><td>Mothman with Agilao</td><td>Lamia + Dakini</td></tr>
+<tr><td class="n">49</td><td>PowerPyx gives no date</td><td>Any Persona at Lv 38+</td><td>Its reward, Marionette, opens Nebiros.</td></tr>
+<tr><td class="n">71</td><td>PowerPyx gives no date</td><td>Siegfried with Endure</td><td>Ganesha with Endure (it learns Endure at Lv 55) + Rangda</td></tr>
+<tr><td class="n">72</td><td>After #63 and #71</td><td>Daisoujou with Regenerate 3</td><td>Mada + Suzaku with Regenerate 3 (it learns it at Lv 56)</td></tr>
+<tr><td class="n">87</td><td>After #71 and #72</td><td>Loki at Lv 75+</td><td>Siegfried + Mother Harlot. Its reward, Masakados, opens Masakado.</td></tr>
 </tbody></table></div>
 
 <h3>Theurgy fusion spells</h3>
@@ -434,7 +447,7 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 
 <h3>Useful early Personas</h3>
 <div class="tw"><table><thead><tr><th>Persona</th><th>Why</th></tr></thead><tbody>
-<tr><td>Omoikane</td><td>Zio and Dia; Auto-Rakukaja at Lv 12</td></tr>
+<tr><td>Omoikane</td><td>Zio and Dia; Auto Rakukaja at Lv 12</td></tr>
 <tr><td>Lilim</td><td>Marin Karin at Lv 9, Mazio at Lv 13; weak only to Light</td></tr>
 <tr><td>Jack-o'-Lantern</td><td>Agilao at Lv 21; blocks Fire</td></tr>
 <tr><td>Oberon</td><td>Zio and Media; Mazio at Lv 17</td></tr>
@@ -461,6 +474,7 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 <li>Hell Biker: the schedule (PowerPyx) and Samurai Gamers' October walkthrough have Shinjiro's last step on 10/5. Game8 says his episodes must be done by 10/4 and Hell Biker can be fused after you clean his room on 10/28; The Escapist and Samurai Gamers' episode list also put the last episode on 10/28. This tool unlocks Hell Biker on 10/28.</li>
 <li>Mada: PowerPyx and Dotesports give Hanuman + Vasuki + Naga Raja + Ganesha; Prima lists only the first three. This tool uses the four.</li>
 <li>Akihiko's last Linked Episode: PowerPyx puts it on 1/8, The Escapist and Samurai Gamers on 1/4. Horus follows the schedule (1/8).</li>
+<li>Level cap: Ludo.guide says a special unlock later in the game lets you fuse above your level, without saying what it is. No other source here mentions it, so the planner keeps the cap.</li>
 <li>Armageddon: Game8, Prima, Dexerto and Dotesports say Satan + Helel. PowerPyx and Samurai Gamers say Lucifer + Helel.</li>
 <li>Picking inherited skills: Game8 says you choose them. Samurai Gamers says you reroll the set instead. Dotesports says the moon phase decides.</li>
 <li>King and I: Prima lists the second Persona as "Black Jack"; Black Frost is the Persona that exists.</li>
@@ -468,7 +482,7 @@ label.lreg input{width:20px;height:20px;margin:0;accent-color:var(--c)}
 
 <h3 id="sources">Sources</h3>
 <p class="lead">Pages read to build and check this tool, and what each was used for.</p>
-<div class="tw"><table><tbody><tr><th>How many Personas you can carry</th><td><a href="https://www.gamepressure.com/newsroom/persona-3-reload-max-level-and-persona-limit-explained/z668a7" target="_blank" rel="noopener">Gamepressure: max level and Persona limit</a></td></tr><tr><th>Which social stat a schedule line raises (the stat tag on each line)</th><td><a href="https://megatenwiki.com/wiki/Social_Stat" target="_blank" rel="noopener">MegaTen Wiki: Social Stat</a> · <a href="https://dexerto.com/gaming/persona-3-reload-every-arcade-game-schedule-stat-boost-2553715" target="_blank" rel="noopener">Dexerto: arcade games</a> · <a href="https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673" target="_blank" rel="noopener">Dexerto: social stats and dorm computer programs</a> · <a href="https://rpgsite.net/guide/15441-persona-3-reload-social-stats-guide-how-to-increase-courage-charm-academics-fast" target="_blank" rel="noopener">RPG Site: social stats guide</a>. Hagakure Ramen shows "Charm?": RPG Site and the schedule (PowerPyx, 6/4) say Charm, MegaTen Wiki says Courage. Study lines raise Academics, going by the schedule's own lines.</td></tr><tr><th>Persona levels, stats, affinities, skills, inheritance, heart items, special recipes (Personas and Fuse tabs)</th><td><a href="https://github.com/aqiu384/megaten-fusion-tool" target="_blank" rel="noopener">The fan data (aqiu384 megaten-fusion-tool)</a> · <a href="https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r" target="_blank" rel="noopener">Prima: compendium list</a> (cross-check) · <a href="https://arcanafuse.com/p3-reload/personas/" target="_blank" rel="noopener">Arcana Fuse: Personas</a> (cross-check)</td></tr><tr><th>Fusion rules</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/439718" target="_blank" rel="noopener">Game8: fusion guide and chart</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3210082034" target="_blank" rel="noopener">Steam: fusion guide</a> (same-Arcana examples) · <a href="https://megatenwiki.com/wiki/Fusion" target="_blank" rel="noopener">MegaTen Wiki: fusion</a> (original P3 rules) · <a href="https://samurai-gamers.com/?p=319296" target="_blank" rel="noopener">Samurai Gamers: fusion guide</a></td></tr><tr><th>Fusion results checked against</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/442763" target="_blank" rel="noopener">Game8 Persona page recipes</a> (47 of 47 recipes on 24 pages match, without DLC) · <a href="https://persona3reloadfusioncalculator.com/fusion-calculator/" target="_blank" rel="noopener">P3R fusion calculator</a> (69 of 69 sampled recipes on 7 pages match; built on the same fan data)</td></tr><tr><th>Passing on skills</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/440333" target="_blank" rel="noopener">Game8: inheriting skills</a> · <a href="https://samurai-gamers.com/?p=305460" target="_blank" rel="noopener">Samurai Gamers: inheritance</a> · <a href="https://megatenwiki.com/wiki/Skills_in_Persona_3_Reload" target="_blank" rel="noopener">MegaTen Wiki: skills</a></td></tr><tr><th>Summon cost estimate</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/" target="_blank" rel="noopener">Samurai Gamers: Pixie</a>, <a href="https://samurai-gamers.com/?p=304200" target="_blank" rel="noopener">Samurai Gamers: Thor</a> and <a href="https://persona3reloadfusioncalculator.com/personas/pixie/" target="_blank" rel="noopener">P3R fusion calculator: Pixie</a> (formula checks against both)</td></tr><tr><th>Heart items</th><td><a href="https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r" target="_blank" rel="noopener">Prima: all heart items</a> · <a href="https://primagames.com/tips/what-are-persona-heart-items-in-persona-3-reload-answered-p3r" target="_blank" rel="noopener">Prima: heart items</a> · <a href="https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them" target="_blank" rel="noopener">Dotesports: heart items</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: heart items</a> (disagrees; see Where sources differ)</td></tr><tr><th>Tartarus and request unlocks</th><td><a href="https://gamerant.com/persona-3-reload-p3r-complete-compendium-guide-fusion-chart/" target="_blank" rel="noopener">Game Rant: compendium and fusion chart</a> · <a href="https://www.rpgsite.net/guide/15324-persona-3-reload-elizabeth-requests-guide-solutions-rewards-for-every-quest" target="_blank" rel="noopener">RPG Site: request rewards</a> · <a href="https://www.thegamer.com/persona-3-reload-p3r-complete-persona-fusion-guide-compendium-100/" target="_blank" rel="noopener">TheGamer: fusion guide</a></td></tr><tr><th>DLC Personas</th><td><a href="https://primagames.com/gaming/all-dlc-personas-in-persona-3-reload" target="_blank" rel="noopener">Prima: DLC Personas (no level cap)</a> · <a href="https://thenerdstash.com/how-to-fuse-king-frost-in-persona-3-reload/" target="_blank" rel="noopener">The Nerd Stash: Arsene recipe</a> · <a href="https://persona3reloadfusioncalculator.com/personas/goemon/" target="_blank" rel="noopener">P3R fusion calculator: Goemon</a> · <a href="https://store.steampowered.com/sub/981711" target="_blank" rel="noopener">Steam: DLC pack</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443506" target="_blank" rel="noopener">Game8: DLC Personas</a> · <a href="https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/" target="_blank" rel="noopener">Siliconera: Satanael</a></td></tr><tr><th>Loki's Spell Master level</th><td><a href="https://gamerant.com/persona-3-reload-best-passive-skills/" target="_blank" rel="noopener">Game Rant: passive skills</a> · <a href="https://arcanafuse.com/p3-reload/personas/loki/" target="_blank" rel="noopener">Arcana Fuse: Loki</a></td></tr><tr><th>Schedule, route fusions, Linked Episode days, Colorless Mask</th><td><a href="https://www.powerpyx.com/persona-3-reload-100-walkthrough/" target="_blank" rel="noopener">PowerPyx 100% walkthrough</a></td></tr><tr><th>Where sources differ</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-october-walkthrough-and-guide/" target="_blank" rel="noopener">Samurai Gamers: October walkthrough</a> · <a href="https://www.powerpyx.com/persona-3-reload-full-persona-compendium/" target="_blank" rel="noopener">PowerPyx: compendium</a> · <a href="https://dotesports.com/persona/news/how-to-unlock-armageddon-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: Armageddon</a></td></tr><tr><th>Arcana Persona lists and base levels</th><td><a href="https://dotesports.com/persona/guides/all-personas-and-arcanas-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: all Personas and their minimum fusion levels</a></td></tr><tr><th>Special fusions, Orpheus Telos</th><td><a href="https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r" target="_blank" rel="noopener">Prima: full compendium</a> · <a href="https://primagames.com/gaming/how-to-fuse-orpheus-telos-in-persona-3-reload" target="_blank" rel="noopener">Prima: Orpheus Telos</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/442718" target="_blank" rel="noopener">Game8: Orpheus Telos</a></td></tr><tr><th>Social Link people, ultimate Personas, rank 10 items</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-social-link-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: Social Link list</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/435602" target="_blank" rel="noopener">Game8: Social Link guide</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-hidetoshi-odagiri-character-guide" target="_blank" rel="noopener">Samurai Gamers: Hidetoshi</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/440746" target="_blank" rel="noopener">Game8: Screenshot Data</a></td></tr><tr><th>Linked Episode Personas</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-linked-episode-list-and-guide" target="_blank" rel="noopener">Samurai Gamers: Linked Episodes</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/435645" target="_blank" rel="noopener">Game8: Linked Episodes</a> · <a href="https://escapistmagazine.com/persona-3-reload-linked-episodes-rewards-dates" target="_blank" rel="noopener">The Escapist: Linked Episode dates</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443622" target="_blank" rel="noopener">Game8: Shinjiro</a></td></tr><tr><th>Elizabeth's requests</th><td><a href="https://www.powerpyx.com/persona-3-reload-elizabeth-request-guide/" target="_blank" rel="noopener">PowerPyx: request guide</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/439673" target="_blank" rel="noopener">Game8: request list</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-elizabeth-request-17-guide/" target="_blank" rel="noopener">Samurai Gamers: request 17</a></td></tr><tr><th>Theurgy</th><td><a href="https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r" target="_blank" rel="noopener">Prima: Theurgies</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-theurgy-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: Theurgies</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/439812" target="_blank" rel="noopener">Game8: Theurgies</a> · <a href="https://dexerto.com/gaming/persona-3-reload-how-to-unlock-every-theurgy-skill-fusion-spell-2534502" target="_blank" rel="noopener">Dexerto: Theurgies</a></td></tr><tr><th>Fusion basics and passing on skills</th><td><a href="https://www.ludo.guide/guide/persona-3-reload/velvet-room" target="_blank" rel="noopener">Ludo.guide: Velvet Room</a> (compendium) · <a href="https://game8.co/games/Persona-3-Reload/archives/439718" target="_blank" rel="noopener">Game8: fusion</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/440333" target="_blank" rel="noopener">Game8: inheritance</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-skill-inheritance-guide/" target="_blank" rel="noopener">Samurai Gamers: inheritance</a> · <a href="https://dotesports.com/persona/news/how-to-fuse-personas-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: how to fuse</a></td></tr><tr><th>Shuffle Time cards</th><td><a href="https://primagames.com/tips/persona-3-reload-all-shuffle-time-cards-explained-p3r" target="_blank" rel="noopener">Prima: Shuffle Time cards</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443634" target="_blank" rel="noopener">Game8: how to get all Major Arcana cards</a></td></tr><tr><th>Useful early Personas</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/" target="_blank" rel="noopener">Samurai Gamers: Omoikane</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-lilim-persona-guide/" target="_blank" rel="noopener">Lilim</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-oberon-persona-guide/" target="_blank" rel="noopener">Oberon</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/" target="_blank" rel="noopener">Jack-o'-Lantern</a></td></tr><tr><th>Sun and Tower setup steps</th><td><a href="https://rpgsite.net/guide/15343-persona-3-reload-akinari-kamiki-sun-social-link-choices-unlock-guide" target="_blank" rel="noopener">RPG Site: Sun</a> · <a href="https://rpgsite.net/guide/15401-persona-3-reload-mutatsu-tower-social-link-choices-unlock-guide" target="_blank" rel="noopener">RPG Site: Tower</a></td></tr></tbody></table></div>
+<div class="tw"><table><tbody><tr><th>How many Personas you can carry</th><td><a href="https://www.gamepressure.com/newsroom/persona-3-reload-max-level-and-persona-limit-explained/z668a7" target="_blank" rel="noopener">Gamepressure: max level and Persona limit</a></td></tr><tr><th>Which social stat a schedule line raises (the stat tag on each line)</th><td><a href="https://megatenwiki.com/wiki/Social_Stat" target="_blank" rel="noopener">MegaTen Wiki: Social Stat</a> · <a href="https://dexerto.com/gaming/persona-3-reload-every-arcade-game-schedule-stat-boost-2553715" target="_blank" rel="noopener">Dexerto: arcade games</a> · <a href="https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673" target="_blank" rel="noopener">Dexerto: social stats and dorm computer programs</a> · <a href="https://rpgsite.net/guide/15441-persona-3-reload-social-stats-guide-how-to-increase-courage-charm-academics-fast" target="_blank" rel="noopener">RPG Site: social stats guide</a>. Hagakure Ramen shows "Charm?": RPG Site and the schedule (PowerPyx, 6/4) say Charm, MegaTen Wiki says Courage. Study lines raise Academics, going by the schedule's own lines.</td></tr><tr><th>Persona levels, stats, affinities, skills, inheritance, heart items, special recipes (Personas and Fuse tabs)</th><td><a href="https://github.com/aqiu384/megaten-fusion-tool" target="_blank" rel="noopener">The fan data (aqiu384 megaten-fusion-tool)</a> · <a href="https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r" target="_blank" rel="noopener">Prima: compendium list</a> (cross-check) · <a href="https://arcanafuse.com/p3-reload/personas/" target="_blank" rel="noopener">Arcana Fuse: Personas</a> (cross-check)</td></tr><tr><th>Fusion rules</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/439718" target="_blank" rel="noopener">Game8: fusion guide and chart</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3210082034" target="_blank" rel="noopener">Steam: fusion guide</a> (same-Arcana examples) · <a href="https://megatenwiki.com/wiki/Fusion" target="_blank" rel="noopener">MegaTen Wiki: fusion</a> (original P3 rules) · <a href="https://samurai-gamers.com/?p=319296" target="_blank" rel="noopener">Samurai Gamers: fusion guide</a></td></tr><tr><th>Fusion results checked against</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/442763" target="_blank" rel="noopener">Game8 Persona page recipes</a> (47 of 47 recipes on 24 pages match, without DLC) · <a href="https://persona3reloadfusioncalculator.com/fusion-calculator/" target="_blank" rel="noopener">P3R fusion calculator</a> (69 of 69 sampled recipes on 7 pages match; built on the same fan data)</td></tr><tr><th>Passing on skills</th><td><a href="https://game8.co/games/Persona-3-Reload/archives/440333" target="_blank" rel="noopener">Game8: inheriting skills</a> · <a href="https://samurai-gamers.com/?p=305460" target="_blank" rel="noopener">Samurai Gamers: inheritance</a> · <a href="https://megatenwiki.com/wiki/Skills_in_Persona_3_Reload" target="_blank" rel="noopener">MegaTen Wiki: skills</a></td></tr><tr><th>Summon cost estimate</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/" target="_blank" rel="noopener">Samurai Gamers: Pixie</a>, <a href="https://samurai-gamers.com/?p=304200" target="_blank" rel="noopener">Samurai Gamers: Thor</a> and <a href="https://persona3reloadfusioncalculator.com/personas/pixie/" target="_blank" rel="noopener">P3R fusion calculator: Pixie</a> (formula checks against both)</td></tr><tr><th>Heart items</th><td><a href="https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r" target="_blank" rel="noopener">Prima: all heart items</a> · <a href="https://primagames.com/tips/what-are-persona-heart-items-in-persona-3-reload-answered-p3r" target="_blank" rel="noopener">Prima: heart items</a> · <a href="https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them" target="_blank" rel="noopener">Dotesports: heart items</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: heart items</a> (disagrees; see Where sources differ)</td></tr><tr><th>Tartarus and request unlocks</th><td><a href="https://gamerant.com/persona-3-reload-p3r-complete-compendium-guide-fusion-chart/" target="_blank" rel="noopener">Game Rant: compendium and fusion chart</a> · <a href="https://www.rpgsite.net/guide/15324-persona-3-reload-elizabeth-requests-guide-solutions-rewards-for-every-quest" target="_blank" rel="noopener">RPG Site: request rewards</a> · <a href="https://www.thegamer.com/persona-3-reload-p3r-complete-persona-fusion-guide-compendium-100/" target="_blank" rel="noopener">TheGamer: fusion guide</a></td></tr><tr><th>DLC Personas</th><td><a href="https://primagames.com/gaming/all-dlc-personas-in-persona-3-reload" target="_blank" rel="noopener">Prima: DLC Personas (no level cap)</a> · <a href="https://thenerdstash.com/how-to-fuse-king-frost-in-persona-3-reload/" target="_blank" rel="noopener">The Nerd Stash: Arsene recipe</a> · <a href="https://persona3reloadfusioncalculator.com/personas/goemon/" target="_blank" rel="noopener">P3R fusion calculator: Goemon</a> · <a href="https://store.steampowered.com/sub/981711" target="_blank" rel="noopener">Steam: DLC pack</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443506" target="_blank" rel="noopener">Game8: DLC Personas</a> · <a href="https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/" target="_blank" rel="noopener">Siliconera: Satanael</a></td></tr><tr><th>Loki's Spell Master level</th><td><a href="https://gamerant.com/persona-3-reload-best-passive-skills/" target="_blank" rel="noopener">Game Rant: passive skills</a> · <a href="https://arcanafuse.com/p3-reload/personas/loki/" target="_blank" rel="noopener">Arcana Fuse: Loki</a></td></tr><tr><th>Schedule and its fusions, Linked Episode days, Colorless Mask</th><td><a href="https://www.powerpyx.com/persona-3-reload-100-walkthrough/" target="_blank" rel="noopener">PowerPyx 100% walkthrough</a></td></tr><tr><th>Where sources differ</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-october-walkthrough-and-guide/" target="_blank" rel="noopener">Samurai Gamers: October walkthrough</a> · <a href="https://www.powerpyx.com/persona-3-reload-full-persona-compendium/" target="_blank" rel="noopener">PowerPyx: compendium</a> · <a href="https://dotesports.com/persona/news/how-to-unlock-armageddon-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: Armageddon</a></td></tr><tr><th>Arcana Persona lists and base levels</th><td><a href="https://dotesports.com/persona/guides/all-personas-and-arcanas-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: all Personas and their minimum fusion levels</a></td></tr><tr><th>Special fusions, Orpheus Telos</th><td><a href="https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r" target="_blank" rel="noopener">Prima: full compendium</a> · <a href="https://primagames.com/gaming/how-to-fuse-orpheus-telos-in-persona-3-reload" target="_blank" rel="noopener">Prima: Orpheus Telos</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/442718" target="_blank" rel="noopener">Game8: Orpheus Telos</a></td></tr><tr><th>Social Link people, ultimate Personas, rank 10 items</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-social-link-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: Social Link list</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/435602" target="_blank" rel="noopener">Game8: Social Link guide</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-hidetoshi-odagiri-character-guide" target="_blank" rel="noopener">Samurai Gamers: Hidetoshi</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/440746" target="_blank" rel="noopener">Game8: Screenshot Data</a></td></tr><tr><th>Linked Episode Personas</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-linked-episode-list-and-guide" target="_blank" rel="noopener">Samurai Gamers: Linked Episodes</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/435645" target="_blank" rel="noopener">Game8: Linked Episodes</a> · <a href="https://escapistmagazine.com/persona-3-reload-linked-episodes-rewards-dates" target="_blank" rel="noopener">The Escapist: Linked Episode dates</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443622" target="_blank" rel="noopener">Game8: Shinjiro</a></td></tr><tr><th>Elizabeth's requests</th><td><a href="https://www.powerpyx.com/persona-3-reload-elizabeth-request-guide/" target="_blank" rel="noopener">PowerPyx: request guide</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/439673" target="_blank" rel="noopener">Game8: request list</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-elizabeth-request-17-guide/" target="_blank" rel="noopener">Samurai Gamers: request 17</a></td></tr><tr><th>Skill effect text that the fan data leaves out (Single Shot)</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-pierce-skill-list/" target="_blank" rel="noopener">Samurai Gamers: Pierce skills</a></td></tr><tr><th>Theurgy</th><td><a href="https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r" target="_blank" rel="noopener">Prima: Theurgies</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-theurgy-list-and-guide/" target="_blank" rel="noopener">Samurai Gamers: Theurgies</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/439812" target="_blank" rel="noopener">Game8: Theurgies</a> · <a href="https://dexerto.com/gaming/persona-3-reload-how-to-unlock-every-theurgy-skill-fusion-spell-2534502" target="_blank" rel="noopener">Dexerto: Theurgies</a></td></tr><tr><th>Fusion basics and passing on skills</th><td><a href="https://www.ludo.guide/guide/persona-3-reload/velvet-room" target="_blank" rel="noopener">Ludo.guide: Velvet Room</a> (compendium) · <a href="https://game8.co/games/Persona-3-Reload/archives/439718" target="_blank" rel="noopener">Game8: fusion</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/440333" target="_blank" rel="noopener">Game8: inheritance</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-skill-inheritance-guide/" target="_blank" rel="noopener">Samurai Gamers: inheritance</a> · <a href="https://dotesports.com/persona/news/how-to-fuse-personas-in-persona-3-reload" target="_blank" rel="noopener">Dotesports: how to fuse</a></td></tr><tr><th>Shuffle Time cards</th><td><a href="https://primagames.com/tips/persona-3-reload-all-shuffle-time-cards-explained-p3r" target="_blank" rel="noopener">Prima: Shuffle Time cards</a> · <a href="https://game8.co/games/Persona-3-Reload/archives/443634" target="_blank" rel="noopener">Game8: how to get all Major Arcana cards</a></td></tr><tr><th>Useful early Personas</th><td><a href="https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/" target="_blank" rel="noopener">Samurai Gamers: Omoikane</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-lilim-persona-guide/" target="_blank" rel="noopener">Lilim</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-oberon-persona-guide/" target="_blank" rel="noopener">Oberon</a> · <a href="https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/" target="_blank" rel="noopener">Jack-o'-Lantern</a></td></tr><tr><th>Sun and Tower setup steps</th><td><a href="https://rpgsite.net/guide/15343-persona-3-reload-akinari-kamiki-sun-social-link-choices-unlock-guide" target="_blank" rel="noopener">RPG Site: Sun</a> · <a href="https://rpgsite.net/guide/15401-persona-3-reload-mutatsu-tower-social-link-choices-unlock-guide" target="_blank" rel="noopener">RPG Site: Tower</a></td></tr></tbody></table></div>
 </section>
 
 </main>
@@ -541,7 +555,7 @@ const LINKED_AFTER={"Hell Biker":20091028};
 const LINKED=[["Surt","Junpei","Baseball Glove","Junpei: Linked Episode ending"],["Horus","Akihiko","Hand Wraps","Akihiko: Linked Episode ending"],["Byakko","Koromaru","Koromaru's Collar","Koromaru: Linked Episode ending"],["Michael","Ken","Silver Key","Ken: Linked Episode ending"],["Hell Biker","Shinjiro","Incomplete Form","Check Shinjiro's drawer"],["Saturnus","Ryoji","Music Box","Ryoji's Linked Episode ending"]];
 const PERS={};
 for(const a of ARC_ORDER){ARCDATA[a].list=ARCDATA[a].ps.split(",").map(s=>{const m=s.match(/^(.*) (\d+)$/);const p={n:m[1],l:+m[2],a};PERS[p.n]=p;return p})}
-const plink=n=>{const p=PERS[n];return p?`<a href="#p/${n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}">${esc(n)}</a>`:esc(n)};
+const plink=n=>{const p=PERS[n];return p&&typeof pn==="function"?pn(n):p?`<a href="#p/${n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}">${esc(n)}</a>`:esc(n)};
 
 /* ---------- schedule parse ---------- */
 const days=[];const byKey=new Map();
@@ -672,31 +686,36 @@ function bringPick(a,L,avoid,ix){const rt=ix==null?null:routeAt(a,ix);
 /* what the schedule says about a pick it hands him */
 const routeText=e=>e.kind==="fuse"?`the schedule fuses it on ${md(e.it.day)} (${e.rec.join(" + ")})`:e.kind==="summon"?`the schedule summons it on ${md(e.it.day)}`:`the schedule has you get it by ${md(e.it.day)}`;
 /* clash: ingredients that another pick, or an earlier fusion, already needs */
-const orList=a=>a.length>1?a.slice(0,-1).join(", ")+" or "+a[a.length-1]:a[0];
 const andList=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0];
 const howText=(b,x={})=>{const {clash,lack,again,uses}=x,yn=a=>`${yen(a.y)}${a.est?" est.":""}`;
+  /* a Persona an earlier Dark Hour box gets him: he has it by then, but not yet */
+  if(b.from)return b.from.back?`the one you summon back on ${md(b.from.it.day)}`:`the one you bring on ${md(b.from.it.day)}`;
   if(b.how==="held")return"carrying";if(b.how==="route")return routeText(b.e);
   /* a later hangout with the same pick: done once, for the first one */
   if(x.rep&&x.it&&x.rep!==x.it)return`the one you bring on ${md(x.rep.day)}`;
   const notes=[];
-  if(x.after)notes.push(`after the ${x.after.c.a} hangout on ${md(x.after.day)}`);
+  const chain=!!b.rc&&b.how!=="reg"&&!(lack&&lack.length),waitT=x.after?`after the ${x.after.c.a} hangout on ${md(x.after.day)}`:"";
+  if(x.after&&!chain)notes.push(waitT);
   /* only for the Social Links coming up next: a pick above his level now (DLC Personas have no level cap) */
-  if(x.it&&NEARWIN.has(x.it.win||0)&&b.p&&b.p.k!=="d"&&!(mine(b.p)||{}).reg&&b.p.l>curLvl())notes.push(`once you're Lv ${b.p.l}`);
+  const lvN=x.it&&NEARWIN.has(x.it.win||0)&&b.p&&b.p.k!=="d"&&!(mine(b.p)||{}).reg&&b.p.l>curLvl()?b.p.l:0;
+  if(lvN)notes.push(`once you're Lv ${lvN}`);
   const nt=notes.length?` (${notes.join("; ")})`:"";
-  if(b.how==="reg")return x.backBy?`summon it back after you fuse ${x.backBy}`:`summon ${yn(b)}${nt}`;
+  if(b.how==="reg")return x.backBy?`you summon it back when you make ${x.backBy}`:`summon it (${yn(b)})${nt}`;
   if(!b.rc)return"fuse";
   const fz=`fuse ${b.rc.ings.map(y=>y.n).join(" + ")}`;
-  /* a row he can't do yet: what it waits for, and nothing to pay for until then */
-  if(lack&&lack.length)return `${fz} once you have ${orList(lack)}${nt}`;
+  /* a row he can't do yet: everything it waits for, and nothing to pay for until then */
+  if(lack&&lack.length)return `${fz} once you have ${andList(lack)}${lvN?` and you're Lv ${lvN}`:""}${x.after?` (after the ${x.after.c.a} hangout on ${md(x.after.day)})`:""}`;
   /* a Persona fused away that isn't registered is gone for good: registering it comes first */
-  const regs=[...new Set([...(clash||[]),...(uses||[])])],steps=[];
+  const regs=[...new Set([...(clash||[]),...(uses||[])])],steps=[],back=l=>`summon ${andList(l.map(a=>`${a.n} (${yn(a)})`))} back`;
   if(regs.length)steps.push(`register ${andList(regs)}`);
   if(x.first&&x.first.length)steps.push(`summon ${andList(x.first.map(a=>`${a.n} (${yn(a)})`))}`);
-  for(const q of x.pre||[])steps.push(`fuse ${q.I.map(z=>z.n).join(" + ")} into ${q.n}`);
-  if(x.mid&&x.mid.length)steps.push(`summon ${andList(x.mid.map(a=>`${a.n} again (${yn(a)})`))}`);
-  steps.push(fz+nt);
-  if(again&&again.length)steps.push(`summon ${andList(again.map(a=>`${a.n} again (${yn(a)})`))}`);
-  return steps.join(", then ")};
+  for(const q of x.pre||[]){if(q.before&&q.before.length)steps.push(back(q.before));steps.push(`fuse ${q.I.map(z=>z.n).join(" + ")} into ${q.n}`)}
+  if(x.regPre&&x.regPre.length)steps.push(`register ${andList(x.regPre)}`);
+  if(x.mid&&x.mid.length)steps.push(back(x.mid));
+  /* in a chain of fusions, name what the last one makes too */
+  steps.push(fz+(x.pre&&x.pre.length?` into ${b.p.n}`:"")+nt);
+  if(again&&again.length)steps.push(back(again));
+  return (chain&&waitT?waitT+": ":"")+steps.join(", then ")};
 /* picks use an estimated level until he types his own */
 const lvNote=()=>state.lvl?"":derivedLvl()===10&&!order.some(it=>/^Reach level/.test(it.t)&&state.done.has(it.id))?`<p class="lvnote">Picks use your level on each day. Lv 10 now is a guess until you type yours in the Lv box.</p>`:`<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} now, going by the last "Reach level" line you checked off. Type yours in the Lv box.</p>`;
 const pickLv=b=>{const o=mine(b.p);return o&&o.lvl||b.p.l};
@@ -751,14 +770,19 @@ const routeUses=(n,ix)=>(ROUTE.get(n)||[]).some(e=>e.kind==="used"&&e.ix<ix&&!st
 function SCHED_REC(p){const e=(ROUTE.get(p.n)||[]).find(e=>e.kind==="fuse");return e?{rec:e.rec,day:e.it.day}:null}
 /* one plan per window of Social Link days (Dark Hour to Dark Hour), shared by the schedule chips, the Dark Hour box and Next Social Links.
    A fusion recipe avoids the other picks, route Personas the schedule still needs, and anything he only carries once that an earlier fusion uses */
-function planWindow(items,prev){const out=new Map(),picks=[];prev=prev||{gone:new Set(),hand:new Set()};if(!items.length)return{out,picks,end:prev};
+function planWindow(items,prev){const out=new Map(),picks=[];prev=prev||{gone:new Set(),hand:new Set(),regd:new Set(),src:new Map()};if(!items.length)return{out,picks,end:prev};
   /* route Personas the schedule has on hand now, or still fuses away later: keep them out of other fusions */
   const ix0=items[0].ix,keep=new Set([...ROUTE.keys()].filter(n=>routeHas(n,ix0)||(ROUTE.get(n)||[]).some(e=>e.kind==="used"&&e.ix>=ix0&&!stepDone(e.it,e.j))));
   const first=new Map();for(const it of items)if(!first.has(it.c.a))first.set(it.c.a,it);
   /* the window before this one may have fused away a Persona he carries now, or left him carrying a new one */
-  const pick0=(a,Ld,ix)=>{for(const n of prev.hand){const p=CP[n];if(p&&p.a===a&&p.l<=Ld&&!routeUses(n,ix))return{p,how:"held"}}
+  /* registered, by his own mark or because an earlier row of the plan has him register it */
+  const regd=new Set(prev.regd),isReg=z=>(mine(z)||{}).reg||regd.has(z.n),src=new Map(prev.src);
+  const regPick=p=>{const o=mine(p)||{};return{p,how:"reg",y:o.cost!=null?o.cost:estCost(p),est:o.cost==null}};
+  const pick0=(a,Ld,ix)=>{for(const n of prev.hand){const p=CP[n];if(p&&p.a===a&&p.l<=Ld&&!routeUses(n,ix))return{p,how:"held",from:src.get(n)}}
     let b=bringPick(a,Ld,null,ix);
-    if(b&&b.how==="held"&&prev.gone.has(b.p.n)){const o=mine(b.p)||{};b=o.reg?{p:b.p,how:"reg",y:o.cost!=null?o.cost:estCost(b.p),est:o.cost==null}:bringPick(a,Ld,new Set(prev.gone),ix)}
+    if(b&&b.how==="held"&&prev.gone.has(b.p.n))b=isReg(b.p)?regPick(b.p):bringPick(a,Ld,new Set(prev.gone),ix);
+    /* a fusion pick fused away earlier but registered by the plan: summon it */
+    else if(b&&b.how==="fuse"&&prev.gone.has(b.p.n)&&regd.has(b.p.n))b=regPick(b.p);
     return b};
   for(const [a,it] of first){const Ld=lvAt(it.day.k);picks.push({a,it,Ld,b0:pick0(a,Ld,it.ix)})}
   const names=new Set([...keep,...picks.filter(x=>x.b0).map(x=>x.b0.p.n)]),spent=new Set(prev.gone),hand=new Set(prev.hand),back=new Map();
@@ -767,46 +791,67 @@ function planWindow(items,prev){const out=new Map(),picks=[];prev=prev||{gone:ne
   const lastA=new Map();for(const it of items)lastA.set(it.c.a,it);
   const lastOf=n=>{if(keep.has(n))return null;const p=picks.find(z=>(z.b||z.b0)&&(z.b||z.b0).p.n===n);return p?lastA.get(p.a):null};
   /* a missing ingredient he can fuse first from Personas he has with him */
-  const makeFirst=(y,x)=>{for(const rc of recipesOf(y)){const I=rc.ings;
-      if(I.every(z=>{const o=mine(z)||{};return usable(z)&&!names.has(z.n)&&z.n!==x.b.p.n&&(o.reg||!x.b.rc.ings.includes(z))&&(hand.has(z.n)||!spent.has(z.n)&&o.held||o.reg)}))return I}return null};
-  for(const x of picks){x.clash=[];x.lack=[];x.first=[];x.again=[];x.uses=[];x.pre=[];x.mid=[];if(!x.b0){x.b=null;continue}
+  /* another row still needs z after this one */
+  const needLater=(z,x)=>{if(!names.has(z.n)||z.n===x.b.p.n)return false;const l=lastOf(z.n);return !(l&&l.ix<x.it.ix)};
+  /* a missing ingredient he can fuse first from Personas he has with him; one another row needs is fine if registered
+     (summoned back after), though a recipe without one comes first */
+  const makeFirst=(y,x)=>{const ok=(z,loose)=>{const o=mine(z)||{},r=isReg(z);return usable(z)&&z.n!==x.b.p.n&&(loose?!needLater(z,x)||r:!names.has(z.n))&&(r||!x.b.rc.ings.includes(z))&&(hand.has(z.n)||!spent.has(z.n)&&o.held||r)};
+    for(const loose of [false,true])for(const rc of recipesOf(y))if(rc.ings.every(z=>ok(z,loose)))return rc.ings;return null};
+  for(const x of picks){x.clash=[];x.lack=[];x.first=[];x.again=[];x.uses=[];x.pre=[];x.mid=[];x.regPre=[];if(!x.b0){x.b=null;continue}
+    /* an earlier row of this window got it for him: he has it with him, or registered it and summons it */
+    if(x.b0.how==="fuse"){const n=x.b0.p.n;if(hand.has(n))x.b0={p:x.b0.p,how:"held",from:src.get(n)};else if(regd.has(n))x.b0=regPick(x.b0.p)}
     const avoid=new Set([...names,...spent]);avoid.delete(x.b0.p.n);x.avoid=avoid;
-    const S0=[new Set(spent),new Set(hand),new Map(back)];
+    const S0=[new Set(spent),new Set(hand),new Map(back),new Set(regd),new Map(src)];
     x.b=x.b0.how==="fuse"?bringPick(x.a,x.Ld,avoid,x.it.ix):x.b0;
     if(!x.b)continue;
     /* a pick he'd summon: once is enough. An earlier row may already summon it back after a fusion */
-    if(x.b.how==="reg"){if(back.has(x.b.p.n))x.backBy=back.get(x.b.p.n);hand.add(x.b.p.n);continue}
+    if(x.b.how==="reg"){if(back.has(x.b.p.n))x.backBy=back.get(x.b.p.n);hand.add(x.b.p.n);src.set(x.b.p.n,{it:x.it});continue}
+    if(x.b.how==="held"&&!x.b.from&&!hand.has(x.b.p.n))src.delete(x.b.p.n);
     /* the pick may change once others are avoided: protect the one it settled on instead */
     if(x.b.p!==x.b0.p){names.delete(x.b0.p.n);names.add(x.b.p.n)}
     /* ingredients he has to make go first, so a registered one they also use is summoned again before the last fusion */
-    const mk=y=>{const o=mine(y)||{};return !o.reg&&!o.held&&!hand.has(y.n)&&!routeHas(y.n,x.it.ix)};
-    const ings=x.b.how==="fuse"&&x.b.rc?x.b.rc.ings.slice().sort((p,q)=>mk(q)-mk(p)):[];
+    const mk=y=>{const o=mine(y)||{};return !isReg(y)&&!o.held&&!hand.has(y.n)&&!routeHas(y.n,x.it.ix)};
+    const needBack=new Set();const ings=x.b.how==="fuse"&&x.b.rc?x.b.rc.ings.slice().sort((p,q)=>mk(q)-mk(p)):[];
     for(const y of ings){const o=mine(y)||{},gone=spent.has(y.n);let later=names.has(y.n)&&y.n!==x.b.p.n;
       /* a pick whose hangouts here all come before this one: fuse after them, no second copy needed */
-      if(later&&!gone){const l=lastOf(y.n);if(l&&l.ix<x.it.ix){later=false;x.after=!x.after||l.ix>x.after.ix?l:x.after}}
+      if(later){const l=lastOf(y.n);if(l&&l.ix<x.it.ix){later=false;if(!gone||hand.has(y.n))x.after=!x.after||l.ix>x.after.ix?l:x.after}}
       const inHand=hand.has(y.n)||!gone&&(o.held||!!routeHas(y.n,x.it.ix));
-      if(!o.reg){let mf;if(gone||later)x.clash.push(y.n);
-        else if(!inHand&&getIng(y).k==="none"){if(mf=makeFirst(y,x)){x.pre.push({n:y.n,I:mf});for(const z of mf){const oz=mine(z)||{},zin=hand.has(z.n)||!spent.has(z.n)&&oz.held;if(!oz.reg)x.uses.push(z.n);else if(!zin)x.first.push(cost(z));spent.add(z.n);hand.delete(z.n)}}else x.lack.push(y.n)}
-        else if(o.held)x.uses.push(y.n);
-        spent.add(y.n);hand.delete(y.n);continue}
+      if(!isReg(y)){
+        /* one he doesn't have: fuse it first from what he has, or the row waits for it */
+        if(!inHand){let mf;if(getIng(y).k==="none"&&(mf=makeFirst(y,x))){const q={n:y.n,I:mf,before:[]};x.pre.push(q);
+            /* made here and another row's pick: register it once made, so that row can summon it */
+            if(later){x.regPre.push(y.n);regd.add(y.n)}spent.add(y.n);
+            for(const z of mf){const oz=mine(z)||{},zr=isReg(z),zin=hand.has(z.n)||!spent.has(z.n)&&oz.held;
+              /* the copy another row brings, used once that row's hangouts are over */
+              if(zin&&names.has(z.n)&&z.n!==x.b.p.n&&!needLater(z,x)){const l=lastOf(z.n);if(l&&(!x.after||l.ix>x.after.ix))x.after=l}
+              if(!zr){x.uses.push(z.n);regd.add(z.n)}
+              /* an earlier fusion in this chain used it up: summon it back just before this one */
+              else if(!zin)(x.pre.length>1&&x.pre.slice(0,-1).some(o=>o.I.includes(z))?q.before:x.first).push(cost(z));
+              if(zr&&needLater(z,x))needBack.add(z);spent.add(z.n);hand.delete(z.n)}}
+          else x.lack.push(y.n);continue}
+        /* in hand: register it before fusing it away; if another row needs it later, summon it back after */
+        if(later||gone||o.held||hand.has(y.n)){x.uses.push(y.n);regd.add(y.n)}
+        if(later)needBack.add(y);spent.add(y.n);hand.delete(y.n);
+        continue}
       /* registered: summon it to fuse when it isn't in hand, and summon it again after when something later needs it */
       if(!inHand)(x.pre.some(q=>q.I.includes(y))?x.mid:x.first).push(cost(y));
-      if(later){x.again.push(cost(y));hand.add(y.n);back.set(y.n,x.b.p.n)}else{spent.add(y.n);hand.delete(y.n)}}
+      if(later)needBack.add(y);spent.add(y.n);hand.delete(y.n)}
+    for(const z of needBack){x.again.push(cost(z));hand.add(z.n);back.set(z.n,`${x.b.p.n} for ${md(x.it.day)}`);src.set(z.n,{it:x.it,back:1})}
     /* a row that can't be done yet takes nothing and summons nothing: later rows plan as if it hadn't happened */
-    if(x.lack.length){spent.clear();hand.clear();back.clear();for(const n of S0[0])spent.add(n);for(const n of S0[1])hand.add(n);for(const [k,v] of S0[2])back.set(k,v);
-      x.first=[];x.again=[];x.uses=[];x.pre=[];x.mid=[];x.clash=[]}
-    else if(x.b.how==="fuse")hand.add(x.b.p.n)}
+    if(x.lack.length){spent.clear();hand.clear();back.clear();regd.clear();src.clear();for(const n of S0[0])spent.add(n);for(const n of S0[1])hand.add(n);for(const [k,v] of S0[2])back.set(k,v);for(const n of S0[3])regd.add(n);for(const [k,v] of S0[4])src.set(k,v);
+      /* name everything it waits for, the ones it could have fused first too */
+      x.lack=x.b.rc.ings.map(y=>y.n).filter(n=>x.lack.includes(n)||x.pre.some(q=>q.n===n));
+      x.first=[];x.again=[];x.uses=[];x.pre=[];x.mid=[];x.clash=[];x.regPre=[];x.after=null}
+    else if(x.b.how==="fuse"){hand.add(x.b.p.n);src.set(x.b.p.n,{it:x.it})}}
   const byA=new Map(picks.map(x=>[x.a,x]));
+  /* a later day of the same Arcana in this window keeps the box's pick, so every chip agrees with the box */
   for(const it of items){const x=byA.get(it.c.a);if(x.it===it){out.set(it.id,x);continue}
-    const Ld=lvAt(it.day.k);let b=bringPick(it.c.a,Ld,null,it.ix);
-    if(b&&x.b&&b.p===x.b.p&&b.how===x.b.how){out.set(it.id,{...x,it,Ld,b:x.b,rep:x.it});continue}
-    /* a later day of the same Arcana keeps the box's pick unless the level then allows a stronger one */
-    if(b&&b.how==="fuse"){const b2=x.avoid?bringPick(it.c.a,Ld,x.avoid,it.ix):b;
-      if(x.b&&(!b2||b2.p===x.b.p||b2.p.l<=x.b.p.l)){out.set(it.id,{...x,it,Ld,b:x.b,rep:x.it});continue}b=b2}
-    out.set(it.id,{a:it.c.a,it,Ld,b,clash:[]})}
+    const Ld=lvAt(it.day.k);
+    if(x.b){out.set(it.id,x.lack&&x.lack.length?{...x,it,Ld}:{...x,it,Ld,rep:x.it});continue}
+    out.set(it.id,{a:it.c.a,it,Ld,b:bringPick(it.c.a,Ld,null,it.ix),clash:[]})}
   /* what the next window starts from: fused away, and in hand */
   const gone=new Set([...spent].filter(n=>!hand.has(n)));
-  return{out,picks,end:{gone,hand}}}
+  return{out,picks,end:{gone,hand,regd,src}}}
 let PLAN=new Map(),WINP=new Map(),NEARWIN=new Set();
 function planAll(){PLAN=new Map();WINP=new Map();const groups=new Map();
   for(const it of order)if(earns(it)&&!state.done.has(it.id)){const g=it.win||0;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(it)}
@@ -831,7 +876,7 @@ const stepHtml=it=>{const ps=it.ps;const tag=ps.verb==="Fuse"?"Fuse":ps.verb==="
   const cost=ps.cost?` <small>${yen(estCost(CP[n0]))} est.</small>`:"";
   const tx=one?`${ps.pre?esc(ps.pre)+ps.verb.toLowerCase():ps.verb} ${pLink(n0)}${ps.post?esc(ps.post):""}${cost}${ps.recs[0]?` <span class="rec">from ${recHtml(ps.recs[0])}</span>`:""}`:esc(ps.head);
   const subs=one?"":`<div class="subs">`+ps.ns.map((n,i)=>`<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" data-sub="${it.id}" data-n="${i}"><span class="box"></span><span class="t">${pLink(n)}${ps.recs[i]?`<span class="rec">from ${recHtml(ps.recs[i])}</span>`:""}</span></label>`).join("")+`</div>`;
-  return `<div class="pstep" data-step="${it.id}" style="--c:${one?arcC(n0):"var(--c-vel)"}"><label class="it"><input type="checkbox" data-id="${it.id}"><span class="box"></span><span class="t"><span class="tag" style="--c:var(--c-vel)">${tag}</span><span class="tx">${tx}</span></span></label>${subs}</div>`};
+  return `<div class="pstep" data-step="${it.id}" style="--c:${one?arcC(n0):"var(--c-vel)"}"><label class="it"><input type="checkbox" data-id="${it.id}"><span class="box"></span><span class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span><span class="tx">${tx}${ps.verb==="Fuse"?`<small class="regn">Register each Persona before you fuse it away, so you can summon it back later.</small>`:""}</span></span></label>${subs}</div>`};
 const itemHtml=it=>{if(it.ps)return stepHtml(it);const c=it.c;const tag=c.a?c.a:c.k==="stat"?c.stat:CATS[c.k];let extra="";
   if(earns(it))extra+=`<span class="carry" data-id="${it.id}"></span>`;
   const un=UNL.get(it.id);if(un)extra+=un.map(p=>{const P=PERS[p];return`<a class="chip" href="#p/${CP[p].slug}" style="--c:${ARC[P.a].c}"><b>Unlocks</b>${esc(p)} · Lv ${P.l}${GATES[p].after?` · from ${gateMd(GATES[p])}`:""}</a>`}).join("");
@@ -848,12 +893,14 @@ list.innerHTML=months.map(mo=>`<div class="month" id="month-${mo.key}"><h2>${MON
 const boxes=new Map();for(const b of list.querySelectorAll("input[data-id]"))boxes.set(b.dataset.id,b);
 const subBoxes=[...list.querySelectorAll("input[data-sub]")];
 const subId=b=>`${b.dataset.sub}~${b.dataset.n}`;
+/* after a merge: a card whose boxes are all checked counts as done */
+function cardsDone(d){const par=new Set(subBoxes.map(x=>x.dataset.sub));for(const id of par){const it=byId.get(id);if(it&&it.ps&&it.ps.ns.every((n,j)=>d.has(`${id}~${j}`)))d.add(id)}}
 const byId=new Map(order.map(it=>[it.id,it]));
 const carries=[...list.querySelectorAll(".carry")],preps=[...list.querySelectorAll(".prep")];
-document.getElementById("key").innerHTML=Object.entries(CATS).filter(([k,v])=>v).map(([k,v])=>`<span class="tag k" style="--c:var(--c-${k})">${v}</span>`).join("");
+document.getElementById("key").innerHTML=Object.entries(CATS).filter(([k,v])=>v).map(([k,v])=>`<span class="tag k" style="--c:var(--c-${k})">${k==="vel"?"Persona, Fuse, Summon":v}</span>`).join("");
 
 const carryHtml=it=>{const x=pickFor(it),{b,Ld}=x;const A=ARC[it.c.a];
-  return b?`<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(b.how==="fuse"?"fuse it":b.how==="route"?`schedule, ${md(b.e.it.day)}`:howText(b,x))}</a>`
+  return b?`<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(b.how==="fuse"?(x.after?`fuse it after the ${md(x.after.day)} hangout`:"fuse it"):b.how==="route"?`schedule, ${md(b.e.it.day)}`:howText(b,x))}</a>`
           :`<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</a>`};
 /* a special recipe ingredient that opens later than the Persona's own gate */
 const recLate=p=>{let best=null;const k0=gateK(GATES[p]);for(const x of (CP[p].rec||[])){const g=GATES[x];if(g&&g.it&&gateK(g)>k0&&(!best||gateK(g)>gateK(best.g)))best={x,g}}return best};
@@ -868,7 +915,9 @@ function renderArcana(L){
   rows.sort((x,y)=>gateK(x.g)-gateK(y.g)||PERS[x.p].l-PERS[y.p].l);
   const nOpen=rows.filter(({g})=>gateOpen(g)).length;
   document.getElementById("unlocks").innerHTML=rows.filter(({g})=>unlOpen||!gateOpen(g)).map(({p,g})=>{const P=PERS[p];const got=gateOpen(g);
-    return `<tr class="${got?"got":""}"><td class="n"><a href="#day-${dayAt(gateK(g))}">${gateMd(g)}</a></td><td><span class="pill" style="--c:${ARC[P.a].c}">${P.a}</span>${plink(p)} <small class="src">Lv ${P.l}</small></td><td>${esc(g.why)}${(()=>{const l=recLate(p);return l?`. Its recipe also needs ${esc(l.x)}, from ${gateMd(l.g)}`:""})()}</td></tr>`}).join("")+(nOpen?`<tr><td colspan="3"><button type="button" class="sm" id="unlshow">${unlOpen?"Hide the ones already open":`Show ${nOpen} already open`}</button></td></tr>`:"");
+    return `<tr class="${got?"got":""}"><td class="n"><a href="#day-${dayAt(gateK(g))}">${gateMd(g)}</a></td><td><span class="pill" style="--c:${ARC[P.a].c}">${P.a}</span>${plink(p)} <small class="src">Lv ${P.l}</small></td><td>${esc(g.why)}${(()=>{const l=recLate(p);return l?`. Its recipe also needs ${esc(l.x)}, from ${gateMd(l.g)}`:""})()}</td></tr>`}).join("")
+    /* Personas an Elizabeth request unlocks: no fixed date */
+    +REQ_UNLOCKS.filter(p=>unlOpen||!PT.req.includes(p.u.n)).map(p=>`<tr class="${PT.req.includes(p.u.n)?"got":""}"><td class="n">Request</td><td><span class="pill" style="--c:${ARC[p.a].c}">${p.a}</span>${plink(p.n)} <small class="src">Lv ${p.l}</small></td><td>Elizabeth's request #${p.u.n}${reqOpen(p.u.n)?`, from ${reqOpen(p.u.n)}`:""}, ${esc(p.u.ask||"")} (reward: ${esc(p.u.item)})</td></tr>`).join("")+(nOpen?`<tr><td colspan="3"><button type="button" class="sm" id="unlshow">${unlOpen?"Hide the ones already open":`Show ${nOpen} already open`}</button></td></tr>`:"");
   const nx=order.findIndex(it=>!state.done.has(it.id));
   document.getElementById("cards").innerHTML=ARC_ORDER.map(a=>{const A=ARC[a],D=ARCDATA[a];const nxA=nx<0?null:order.slice(nx).find(it=>it.c.a===a&&earns(it)&&!state.done.has(it.id));const b=nxA?pickFor(nxA).b:bringPick(a,L,null,nx<0?order.length:nx);const r=rankOf(a);
     const ps=COMP.personas.filter(p=>p.a===a&&(!dlcOff(p)||PT.opts.locked));
@@ -896,6 +945,8 @@ function lockSig(){let x=`${PT.dateK||0}|${progK()}|${JSON.stringify(PT.dlc)}|${
   if(ROWN)for(const [n,o] of ROWN)x+=`r${n}${o.reg?1:0}${o.held?1:0};`;return x}
 const nextItem=()=>order.find(it=>!state.done.has(it.id));
 const lvlIn=document.getElementById("lvl");
+/* the Lv box shows the level the picks use, dimmed while it's a guess */
+function paintLvl(){const L=curLvl();lvlIn.value=L;lvlIn.classList.toggle("est",!state.lvl||state.lvl<L);lvlIn.title=state.lvl&&state.lvl>=L?"Your level":reachLvl()?"From the last Reach level line you checked off. Type your level if it's higher.":"A guess until you type your level."}
 /* checking items off folds lines and days away above or around what he's reading: keep the next open line where it was */
 function schedAnchor(el){const L=document.getElementById("schedule");if(L.hidden)return null;
   if(el)return{el,top:el.getBoundingClientRect().top};
@@ -923,12 +974,12 @@ function paintNow(){
   document.getElementById("fill").style.width=(100*Math.min(n,tot)/tot).toFixed(1)+"%";
   document.getElementById("where").innerHTML=nx?`Now: <b>${nx.day.m}/${nx.day.d} ${nx.slot==="DH"?SLOTS[nx.slot][0]:SLOTS[nx.slot][0].toLowerCase()}</b> · <span class="nl">${n} of ${tot} done</span><span class="ns">${n}/${tot}</span>`:`All ${tot} done`;
   const L=curLvl();
-  if(document.activeElement!==lvlIn){lvlIn.value=L;lvlIn.classList.toggle("est",!state.lvl||state.lvl<L);lvlIn.title=state.lvl&&state.lvl>=L?"Your level":reachLvl()?"From the last Reach level line you checked off. Type your level if it's higher.":"A guess until you type your level."}
+  if(document.activeElement!==lvlIn)paintLvl();
   planAll();
   for(const s of carries)s.innerHTML=carryHtml(byId.get(s.dataset.id));
   for(const el of preps){const picks=WINP.get(+el.dataset.k)||[];
     el.hidden=!picks.length;if(!picks.length)continue;
-    el.innerHTML=`<h4>Personas for the next Social Links</h4><p class="lead">Fuse and summon at the Velvet Room any time before each hangout. Its door is in Paulownia Mall. Register a Persona there before you fuse it away, so you can summon it back later.</p><div class="chips">`+picks.map(x=>{const {a,it,Ld,b}=x,A=ARC[a];
+    el.innerHTML=`<h4>Personas for the next Social Links</h4><div class="chips">`+picks.map(x=>{const {a,it,Ld,b}=x,A=ARC[a];
       if(!b)return`<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>${esc(a)}</b>None at Lv ${Ld} yet<small>${md(it.day)}</small></a>`;
       return`<a class="chip${b.how==="fuse"?"":" have"}" href="#p/${b.p.slug}" style="--c:${A.c}"><b>${esc(a)}</b>${esc(b.p.n)} · Lv ${pickLv(b)}<small>${md(it.day)}</small><i>${esc(howText(b,x))}</i></a>`}).join("")+`</div>`}
   const up=nxI>=order.length?[]:order.slice(nxI).filter(it=>earns(it)&&!state.done.has(it.id)).slice(0,5);
@@ -968,15 +1019,33 @@ function jump(){const nx=nextItem();if(!nx)return;
   const d=document.getElementById("day-"+nx.day.k);(d.classList.contains("open")&&d.querySelector(`.slot[data-s="${nx.slot}"]`)||d).scrollIntoView({block:"start"})}
 
 /* ---------- save ---------- */
-let ref=null,pending=null,writing=false,retry=null;
-window.addEventListener("online",()=>{queuePush();if(typeof ptPush==="function")ptPush()});
+let ref=null,pending=null,writing=false,retry=null,hear=null;
+/* back online: send only what this device hasn't sent yet */
+window.addEventListener("online",()=>{if(state.t!==ST0.t)queuePush();if(typeof ptPush==="function"&&PT.t!==(PT0&&PT0.t||0))ptPush()});
 const syncEl=document.getElementById("sync");
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify({done:[...state.done],t:state.t}));state.lvl?localStorage.setItem(LKEY,String(state.lvl)):localStorage.removeItem(LKEY)}catch(e){}}
 /* nothing goes to his account until its copy has been heard once, so an old save on this device can't overwrite it */
 var HEARD=false;
-function queuePush(){if(!ref||!HEARD)return;clearTimeout(pending);pending=setTimeout(push,800)}
-async function push(){if(!ref||!HEARD)return;if(writing){queuePush();return}writing=true;
-  try{const doc={done:[...state.done].join(","),t:state.t};if(state.lvl)doc.lvl=state.lvl;await ref.set(doc);agreed(doc);syncEl.textContent="Synced to your account."}catch(e){syncEl.textContent="Saved on this device. Account sync failed.";clearTimeout(retry);retry=setTimeout(push,15000)}
+function queuePush(){if(!ref||!HEARD)return;syncShow();clearTimeout(pending);pending=setTimeout(push,800)}
+/* sync status: one failed flag per saved document, so "Synced" shows only when both went through */
+var SYNC_BAD={s:false,p:false,off:false};
+function syncShow(){syncEl.textContent=SYNC_BAD.off?"Saved on this device. Account sync is off until you open the page again.":SYNC_BAD.s||SYNC_BAD.p?"Saved on this device. Account sync didn't go through; trying again.":HEARD&&(!ptRef||PT_HEARD)?(state.t!==ST0.t||(ptRef&&PT.t!==(PT0&&PT0.t||0))?"Saved on this device. Sending to your account.":"Synced to your account."):"Saved on this device."}
+/* a read or write that never answers counts as the account being out of reach, so the retry takes over */
+function within(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:"unavailable"}),ms||10000))])}
+/* a failed write: try again only when the error says the account can't be reached for now */
+function syncFail(e,k,again){const c=e&&e.code;SYNC_BAD[k]=true;
+  if(!c||c==="unavailable")return setTimeout(again,15000);if(c==="resource_exhausted")return setTimeout(again,60000);
+  SYNC_BAD.off=true;syncShow();return null}
+/* before each write, read his account: if another device saved since this one last agreed with it, merge that first and don't write over it */
+async function push(){if(!ref||!HEARD||SYNC_BAD.off)return;if(writing){queuePush();return}writing=true;
+  try{const g=await within(ref.get());if(g.metadata&&g.metadata.fromCache)throw{code:"unavailable"};
+    const gv=g.exists?g.data():null,gt=gv?+gv.t||0:0;
+    if(gv&&gt>ST0.t&&gt!==state.t&&doneSet(gv.done)){writing=false;hear(gv);return}
+    if(gv&&gt===state.t){if(ST0.t!==gt)agreed(gv);SYNC_BAD.s=false;syncShow();writing=false;return}
+    /* a device whose clock is behind still writes a newer copy than the one it read */
+    if(gv&&gt>=state.t){state.t=gt+1;saveLocal()}
+    const doc={done:[...state.done].join(","),t:state.t};if(state.lvl)doc.lvl=state.lvl;await within(ref.set(doc));agreed(doc);SYNC_BAD.s=false;syncShow()}
+  catch(e){clearTimeout(retry);retry=syncFail(e,"s",push);if(!SYNC_BAD.off)syncShow()}
   writing=false}
 let pt=null;
 const changed=(later)=>{state.t=Date.now();saveLocal();queuePush();clearTimeout(pt);if(later)pt=setTimeout(paint,450);else paint()};
@@ -1012,7 +1081,7 @@ list.addEventListener("change",e=>{let b=e.target;if(!b.dataset)return;let fromS
   else{lab.classList.remove("hold");if(!holds.size)paint()}});
 document.addEventListener("click",e=>{if(e.target.id==="unlshow"){unlOpen=!unlOpen;paint();const b=document.getElementById("unlshow");if(b)b.focus({preventScroll:true})}});
 list.addEventListener("click",e=>{const b=e.target.closest(".dsum");if(!b)return;document.getElementById("day-"+b.dataset.k).classList.toggle("open");paint(b)});
-lvlIn.addEventListener("change",()=>{state.lvl=lvNum(lvlIn.value);changed()});
+lvlIn.addEventListener("change",()=>{state.lvl=lvNum(lvlIn.value);changed();paintLvl()});
 document.getElementById("jump").addEventListener("click",jump);
 const sd=document.getElementById("showdone");
 function setSd(){sd.checked=!document.body.classList.contains("hide");setDot()}setSd();
@@ -1031,7 +1100,8 @@ rs.addEventListener("click",()=>{if(!armed){armed=true;rs.textContent="Tap again
 var setb=document.getElementById("setb"),setp=document.getElementById("setpanel");
 function curTab(){const s=document.querySelector("main section.panel:not([hidden])");return s?s.id:"schedule"}
 function setKind(){const k=curTab();return k==="schedule"?"schedule":k==="fusion"?null:"comp"}
-function setDot(){const k=setKind();setb.hidden=!k;
+/* on a tab with no settings the button keeps its place, so the header doesn't shift */
+function setDot(){const k=setKind();setb.hidden=false;setb.disabled=!k;setb.style.visibility=k?"":"hidden";
   const on=k==="schedule"?!document.body.classList.contains("hide"):k==="comp"?!!(PT.opts.locked||PT.opts.ignore||PT.dateK):false;
   setb.querySelector(".dot").hidden=!on;setb.setAttribute("aria-label",on?"Settings, some changed":"Settings")}
 /* under the button on iPad and wide screens; a sheet from the bottom, above the keyboard, on iPhone */
@@ -1072,19 +1142,18 @@ try{if(!localStorage.getItem(BKEY))agreed({done:[...ST0.done],lvl:ST0.lvl,t:ST0.
 /* account sync: newest save wins */
 if(window.claude&&claude.use)Promise.all([claude.use("db"),claude.use("user")]).then(async([d,u])=>{
   if(!d||!u)return;const id=await u.id();if(!id)return;ptSync(d,id);ref=d.doc("data/users/"+id+"/p3r100");
-  ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;
-    const v=s.exists?s.data():null;HEARD=true;
-    if(!v){if(state.t>0)push();else syncEl.textContent="Synced to your account.";return}
+  hear=v=>{
+    if(!v){if(state.t>0)push();else syncShow();return}
     const vt=+v.t||0;
     /* both sides changed since they last agreed: his account's copy, with this device's own changes put back on top */
     if(vt>ST0.t&&state.t>ST0.t&&vt!==state.t){const a=doneSet(v.done);if(a){const add=[...state.done].filter(x=>!ST0.done.has(x)),rem=[...ST0.done].filter(x=>!state.done.has(x));
         const lv=state.lvl!==ST0.lvl?state.lvl:lvNum(v.lvl);agreed(v);
-        for(const x of add)a.add(x);for(const x of rem)a.delete(x);
-        state={done:a,t:Date.now(),lvl:lv};saveLocal();paint();push();return}}
-    if(vt>state.t){const s=doneSet(v.done);state={done:s?(s.size?s:defaultDone()):state.done,t:Math.min(vt,Date.now()+864e5),lvl:lvNum(v.lvl)};saveLocal();agreed({done:[...state.done],lvl:state.lvl,t:state.t});paint();if(!location.hash||tabFor(location.hash.slice(1))==="schedule")jump();syncEl.textContent="Synced to your account."}
+        for(const x of add)a.add(x);for(const x of rem)a.delete(x);cardsDone(a);
+        state={done:a,t:Date.now(),lvl:lv};ROWN=null;saveLocal();paint();push();return}}
+    if(vt>state.t){const s=doneSet(v.done);state={done:s?(s.size?s:defaultDone()):state.done,t:Math.min(vt,Date.now()+864e5),lvl:lvNum(v.lvl)};saveLocal();agreed({done:[...state.done],lvl:state.lvl,t:state.t});paint();if(!location.hash||tabFor(location.hash.slice(1))==="schedule")jump();syncShow()}
     else if(state.t>vt)push();
-    else{if(ST0.t!==vt)agreed(v);syncEl.textContent="Synced to your account."}
-  },()=>{syncEl.textContent="Saved on this device. Account sync unavailable."});
+    else{if(ST0.t!==vt)agreed(v);SYNC_BAD.s=false;syncShow()}};
+  ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;HEARD=true;hear(s.exists?s.data():null)},()=>{syncEl.textContent="Saved on this device. Account sync unavailable."});
 }).catch(()=>{});
 }
 </script>

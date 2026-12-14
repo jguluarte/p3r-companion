@@ -1,0 +1,454 @@
+[
+  {
+    "name": "Forneus",
+    "arcana": "Emperor",
+    "level": 7,
+    "stats": {
+      "st": 5,
+      "ma": 6,
+      "en": 7,
+      "ag": 6,
+      "lu": 4
+    },
+    "affinities": {
+      "ice": "resist",
+      "elec": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Bufu",
+        "level": 7
+      },
+      {
+        "skill": "Bash",
+        "level": 7
+      },
+      {
+        "skill": "Tarukaja",
+        "level": 7
+      },
+      {
+        "skill": "Single Shot",
+        "level": 9
+      },
+      {
+        "skill": "Sharp Student",
+        "level": 10
+      },
+      {
+        "skill": "Dodge Ice",
+        "level": 12
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-forneus-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593",
+      "https://game8.co/games/Persona-3-Reload/archives/442745"
+    ],
+    "unsure": "inheritance type not found in any source fetched"
+  },
+  {
+    "name": "Oberon",
+    "arcana": "Emperor",
+    "level": 16,
+    "stats": {
+      "st": 11,
+      "ma": 15,
+      "en": 9,
+      "ag": 12,
+      "lu": 8
+    },
+    "affinities": {
+      "ice": "weak",
+      "elec": "null",
+      "light": "resist",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Zio",
+        "level": 16
+      },
+      {
+        "skill": "Media",
+        "level": 16
+      },
+      {
+        "skill": "Mazio",
+        "level": 17
+      },
+      {
+        "skill": "Zan-ei",
+        "level": 18
+      },
+      {
+        "skill": "Survive Dark",
+        "level": 19
+      },
+      {
+        "skill": "Zionga",
+        "level": 21
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Driblet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-oberon-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593",
+      "https://game8.co/games/Persona-3-Reload/archives/442746",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "inheritance type not found in any source fetched; Game8 also lists Light as a weakness (and a resistance); Samurai Gamers resist only"
+  },
+  {
+    "name": "Take-Mikazuchi",
+    "arcana": "Emperor",
+    "level": 23,
+    "stats": {
+      "st": 18,
+      "ma": 17,
+      "en": 13,
+      "ag": 15,
+      "lu": 14
+    },
+    "affinities": {
+      "slash": "resist",
+      "elec": "null",
+      "wind": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Mazio",
+        "level": 23
+      },
+      {
+        "skill": "Fatal End",
+        "level": 23
+      },
+      {
+        "skill": "Elec Break",
+        "level": 23
+      },
+      {
+        "skill": "Zionga",
+        "level": 24
+      },
+      {
+        "skill": "Auto-Tarukaja",
+        "level": 26
+      },
+      {
+        "skill": "Getsu-ei",
+        "level": 27
+      },
+      {
+        "skill": "Mazionga",
+        "level": 28
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-take-mikazuchi-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593",
+      "https://game8.co/games/Persona-3-Reload/archives/442747"
+    ],
+    "unsure": "inheritance type not found in any source fetched; Samurai Gamers lists heart item Lightning Armlet; the Reload heart-item lists (Prima, Dot Esports) list none"
+  },
+  {
+    "name": "King Frost",
+    "arcana": "Emperor",
+    "level": 34,
+    "stats": {
+      "st": 18,
+      "ma": 31,
+      "en": 26,
+      "ag": 14,
+      "lu": 20
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "drain"
+    },
+    "skills": [
+      {
+        "skill": "Bufula",
+        "level": 34
+      },
+      {
+        "skill": "Freeze Boost",
+        "level": 34
+      },
+      {
+        "skill": "Rakukaja",
+        "level": 34
+      },
+      {
+        "skill": "Mabufula",
+        "level": 35
+      },
+      {
+        "skill": "Ice Break",
+        "level": 36
+      },
+      {
+        "skill": "Marakukaja",
+        "level": 37
+      },
+      {
+        "skill": "Null Ice",
+        "level": 39
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-king-frost-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Naga Raja",
+    "arcana": "Emperor",
+    "level": 43,
+    "stats": {
+      "st": 33,
+      "ma": 31,
+      "en": 22,
+      "ag": 27,
+      "lu": 23
+    },
+    "affinities": {
+      "pierce": "resist",
+      "fire": "weak",
+      "elec": "null"
+    },
+    "skills": [
+      {
+        "skill": "Mazionga",
+        "level": 43
+      },
+      {
+        "skill": "Cruel Attack",
+        "level": 43
+      },
+      {
+        "skill": "Tentarafoo",
+        "level": 43
+      },
+      {
+        "skill": "Revolution",
+        "level": 44
+      },
+      {
+        "skill": "Elec Break",
+        "level": 45
+      },
+      {
+        "skill": "Confuse Boost",
+        "level": 46
+      },
+      {
+        "skill": "Null Pierce",
+        "level": 48
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-raja-naga-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593",
+      "https://game8.co/games/Persona-3-Reload/archives/442749"
+    ],
+    "unsure": "inheritance type not found in any source fetched"
+  },
+  {
+    "name": "Belphegor",
+    "arcana": "Emperor",
+    "level": 53,
+    "stats": {
+      "st": 34,
+      "ma": 43,
+      "en": 38,
+      "ag": 28,
+      "lu": 29
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "resist",
+      "elec": "resist",
+      "light": "weak",
+      "dark": "drain"
+    },
+    "skills": [
+      {
+        "skill": "Mabufula",
+        "level": 53
+      },
+      {
+        "skill": "Maeiga",
+        "level": 53
+      },
+      {
+        "skill": "Dodge Light",
+        "level": 53
+      },
+      {
+        "skill": "Mudoon",
+        "level": 54
+      },
+      {
+        "skill": "Stagnant Air",
+        "level": 55
+      },
+      {
+        "skill": "Endure Light",
+        "level": 57
+      },
+      {
+        "skill": "Maeigaon",
+        "level": 59
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-belphegor-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Barong",
+    "arcana": "Emperor",
+    "level": 63,
+    "stats": {
+      "st": 43,
+      "ma": 55,
+      "en": 41,
+      "ag": 31,
+      "lu": 32
+    },
+    "affinities": {
+      "elec": "null",
+      "wind": "weak",
+      "light": "null"
+    },
+    "skills": [
+      {
+        "skill": "Ziodyne",
+        "level": 63
+      },
+      {
+        "skill": "Elec Boost",
+        "level": 63
+      },
+      {
+        "skill": "Elec Break",
+        "level": 63
+      },
+      {
+        "skill": "Maziodyne",
+        "level": 64
+      },
+      {
+        "skill": "Eerie Sound",
+        "level": 65
+      },
+      {
+        "skill": "Auto-Masuku",
+        "level": 67
+      },
+      {
+        "skill": "Drain Elec",
+        "level": 69
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-barong-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593",
+      "https://game8.co/games/Persona-3-Reload/archives/442751",
+      "https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas"
+    ],
+    "unsure": "inheritance type not found in any source fetched; Samurai Gamers Arcana list shows Lv 68; its guide, Game8 and megatenwiki give 63"
+  },
+  {
+    "name": "Odin",
+    "arcana": "Emperor",
+    "level": 74,
+    "stats": {
+      "st": 44,
+      "ma": 63,
+      "en": 42,
+      "ag": 46,
+      "lu": 49
+    },
+    "affinities": {
+      "elec": "drain",
+      "wind": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Maziodyne",
+        "level": 74
+      },
+      {
+        "skill": "Primal Force",
+        "level": 74
+      },
+      {
+        "skill": "Marakunda",
+        "level": 74
+      },
+      {
+        "skill": "Thunder Reign",
+        "level": 75
+      },
+      {
+        "skill": "Elec Amp",
+        "level": 76
+      },
+      {
+        "skill": "Concentrate",
+        "level": 78
+      },
+      {
+        "skill": "Spell Master",
+        "level": 80
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Emperor rank 10",
+    "inherit": null,
+    "heart_item": "Eyepatch of Wisdom",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-odin-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439593",
+      "https://game8.co/games/Persona-3-Reload/archives/442752",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them",
+      "https://samurai-gamers.com/?p=303026"
+    ],
+    "unsure": "inheritance type not found in any source fetched; max-rank item name not found"
+  }
+]

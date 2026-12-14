@@ -1,0 +1,239 @@
+[
+  {
+    "name": "Nidhoggr",
+    "arcana": "Aeon",
+    "level": 47,
+    "stats": {
+      "st": 36,
+      "ma": 29,
+      "en": 43,
+      "ag": 21,
+      "lu": 28
+    },
+    "affinities": {
+      "pierce": "resist",
+      "ice": "null",
+      "elec": "null",
+      "wind": "weak",
+      "light": "weak",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Matarunda",
+        "level": 47
+      },
+      {
+        "skill": "Mudoon",
+        "level": 47
+      },
+      {
+        "skill": "Heat Wave",
+        "level": 47
+      },
+      {
+        "skill": "Virus Breath",
+        "level": 48
+      },
+      {
+        "skill": "Stagnant Air",
+        "level": 49
+      },
+      {
+        "skill": "Ailment Boost",
+        "level": 51
+      },
+      {
+        "skill": "Null Light",
+        "level": 53
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": "elec d",
+    "heart_item": "",
+    "sources": [
+      "https://megatenwiki.com/wiki/Gameplay:Nidhoggr",
+      "https://samurai-gamers.com/persona-3-reload/p3re-nidhoggr-persona-guide/"
+    ],
+    "unsure": "Null Light level: megatenwiki Reload 53 (Episode Aigis 51, Ailment Boost 50); SG says 33; used megatenwiki Reload table"
+  },
+  {
+    "name": "Uriel",
+    "arcana": "Aeon",
+    "level": 57,
+    "stats": {
+      "st": 47,
+      "ma": 42,
+      "en": 35,
+      "ag": 36,
+      "lu": 30
+    },
+    "affinities": {
+      "slash": "resist",
+      "fire": "drain",
+      "ice": "weak",
+      "elec": "null",
+      "light": "null",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Vorpal Blade",
+        "level": 57
+      },
+      {
+        "skill": "Kougaon",
+        "level": 57
+      },
+      {
+        "skill": "Sharp Student",
+        "level": 57
+      },
+      {
+        "skill": "Agidyne",
+        "level": 58
+      },
+      {
+        "skill": "Angelic Grace",
+        "level": 60
+      },
+      {
+        "skill": "Mahamaon",
+        "level": 61
+      },
+      {
+        "skill": "Heaven's Blade",
+        "level": 63
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-uriel-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442897"
+    ],
+    "unsure": "inheritance type not found in sources; Game8 also lists Dark under Repel; used SG (Dark weak, also on Game8)"
+  },
+  {
+    "name": "Ananta",
+    "arcana": "Aeon",
+    "level": 73,
+    "stats": {
+      "st": 51,
+      "ma": 51,
+      "en": 68,
+      "ag": 35,
+      "lu": 42
+    },
+    "affinities": {
+      "slash": "weak",
+      "pierce": "resist",
+      "ice": "drain",
+      "elec": "weak",
+      "light": "null"
+    },
+    "skills": [
+      {
+        "skill": "Vile Assault",
+        "level": 73
+      },
+      {
+        "skill": "Dekunda",
+        "level": 73
+      },
+      {
+        "skill": "Auto Maraku",
+        "level": 73
+      },
+      {
+        "skill": "Evade Slash",
+        "level": 74
+      },
+      {
+        "skill": "Resist Ailments",
+        "level": 75
+      },
+      {
+        "skill": "Growth 3",
+        "level": 77
+      },
+      {
+        "skill": "Drain Slash",
+        "level": 80
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-ananta-persona-guide/",
+      "https://fusionhelper.com/p3r/personas/ananta/",
+      "https://game8.co/games/Persona-3-Reload/archives/442899"
+    ],
+    "unsure": "inheritance type not found in sources"
+  },
+  {
+    "name": "Metatron",
+    "arcana": "Aeon",
+    "level": 87,
+    "stats": {
+      "st": 60,
+      "ma": 65,
+      "en": 65,
+      "ag": 55,
+      "lu": 53
+    },
+    "affinities": {
+      "fire": "repel",
+      "ice": "resist",
+      "elec": "weak",
+      "wind": "repel",
+      "light": "repel",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Makougaon",
+        "level": 87
+      },
+      {
+        "skill": "Divine Judgment",
+        "level": 87
+      },
+      {
+        "skill": "God's Hand",
+        "level": 87
+      },
+      {
+        "skill": "Megidolaon",
+        "level": 89
+      },
+      {
+        "skill": "Salvation",
+        "level": 90
+      },
+      {
+        "skill": "Light Amp",
+        "level": 92
+      },
+      {
+        "skill": "Repel Elec",
+        "level": 94
+      }
+    ],
+    "origin": "special",
+    "unlock": "Aeon rank 10; Uriel + Raphael + Gabriel + Michael",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-metatron-persona-guide/",
+      "https://fusionhelper.com/p3r/personas/metatron/",
+      "https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/"
+    ],
+    "unsure": "inheritance type not found in sources; SG spells it Divine Judgement"
+  }
+]

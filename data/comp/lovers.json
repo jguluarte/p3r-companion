@@ -1,0 +1,498 @@
+[
+  {
+    "name": "Pixie",
+    "arcana": "Lovers",
+    "level": 2,
+    "stats": {
+      "st": 2,
+      "ma": 2,
+      "en": 2,
+      "ag": 4,
+      "lu": 3
+    },
+    "affinities": {
+      "ice": "weak",
+      "elec": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Dia",
+        "level": 2
+      },
+      {
+        "skill": "Pulinpa",
+        "level": 2
+      },
+      {
+        "skill": "Zio",
+        "level": 4
+      },
+      {
+        "skill": "Tarukaja",
+        "level": 5
+      },
+      {
+        "skill": "Resist Confuse",
+        "level": 6
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Silky",
+    "arcana": "Lovers",
+    "level": 5,
+    "stats": {
+      "st": 3,
+      "ma": 7,
+      "en": 3,
+      "ag": 4,
+      "lu": 5
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "resist",
+      "elec": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Bewilder",
+        "level": 5
+      },
+      {
+        "skill": "Bufu",
+        "level": 5
+      },
+      {
+        "skill": "Dia",
+        "level": 6
+      },
+      {
+        "skill": "Baisudi",
+        "level": 7
+      },
+      {
+        "skill": "Sharp Student",
+        "level": 9
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-silky-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Tam Lin",
+    "arcana": "Lovers",
+    "level": 13,
+    "stats": {
+      "st": 12,
+      "ma": 11,
+      "en": 8,
+      "ag": 10,
+      "lu": 5
+    },
+    "affinities": {
+      "slash": "resist",
+      "elec": "null",
+      "light": "resist",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Power Slash",
+        "level": 13
+      },
+      {
+        "skill": "Zio",
+        "level": 13
+      },
+      {
+        "skill": "Sukukaja",
+        "level": 13
+      },
+      {
+        "skill": "Fatal End",
+        "level": 15
+      },
+      {
+        "skill": "Mazio",
+        "level": 17
+      },
+      {
+        "skill": "Survive Dark",
+        "level": 18
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-tam-lin-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Narcissus",
+    "arcana": "Lovers",
+    "level": 23,
+    "stats": {
+      "st": 12,
+      "ma": 18,
+      "en": 10,
+      "ag": 17,
+      "lu": 20
+    },
+    "affinities": {
+      "slash": "weak",
+      "ice": "resist",
+      "elec": "resist",
+      "wind": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Marin Karin",
+        "level": 23
+      },
+      {
+        "skill": "Charm Boost",
+        "level": 23
+      },
+      {
+        "skill": "Magaru",
+        "level": 23
+      },
+      {
+        "skill": "Sexy Dance",
+        "level": 24
+      },
+      {
+        "skill": "Sharp Student",
+        "level": 25
+      },
+      {
+        "skill": "Growth 1",
+        "level": 27
+      },
+      {
+        "skill": "Dodge Slash",
+        "level": 28
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Driblet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-narcissus-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only; Samurai Gamers gives heart item Narcissus Flower"
+  },
+  {
+    "name": "Queen Medb",
+    "arcana": "Lovers",
+    "level": 28,
+    "stats": {
+      "st": 14,
+      "ma": 26,
+      "en": 15,
+      "ag": 19,
+      "lu": 17
+    },
+    "affinities": {
+      "fire": "resist",
+      "elec": "null",
+      "wind": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Me Patra",
+        "level": 28
+      },
+      {
+        "skill": "Mazio",
+        "level": 28
+      },
+      {
+        "skill": "Maragi",
+        "level": 28
+      },
+      {
+        "skill": "Multi-Target Boost",
+        "level": 29
+      },
+      {
+        "skill": "Dodge Strike",
+        "level": 30
+      },
+      {
+        "skill": "Dodge Pierce",
+        "level": 31
+      },
+      {
+        "skill": "Matarunda",
+        "level": 33
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-queen-mab-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595",
+      "https://game8.co/games/Persona-3-Reload/archives/442767",
+      "https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas"
+    ],
+    "unsure": "inheritance type not found in any source fetched"
+  },
+  {
+    "name": "Saki Mitama",
+    "arcana": "Lovers",
+    "level": 36,
+    "stats": {
+      "st": 16,
+      "ma": 30,
+      "en": 20,
+      "ag": 22,
+      "lu": 28
+    },
+    "affinities": {
+      "strike": "weak",
+      "fire": "resist",
+      "ice": "resist",
+      "elec": "resist",
+      "wind": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Diarama",
+        "level": 36
+      },
+      {
+        "skill": "Mabufu",
+        "level": 36
+      },
+      {
+        "skill": "Ice Break",
+        "level": 36
+      },
+      {
+        "skill": "Mediarama",
+        "level": 37
+      },
+      {
+        "skill": "Dekunda",
+        "level": 38
+      },
+      {
+        "skill": "Null Shock",
+        "level": 39
+      },
+      {
+        "skill": "Divine Grace",
+        "level": 41
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-saki-mitama-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Titania",
+    "arcana": "Lovers",
+    "level": 49,
+    "stats": {
+      "st": 19,
+      "ma": 45,
+      "en": 23,
+      "ag": 34,
+      "lu": 36
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "null",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Bufudyne",
+        "level": 49
+      },
+      {
+        "skill": "Mabufula",
+        "level": 49
+      },
+      {
+        "skill": "Magarula",
+        "level": 50
+      },
+      {
+        "skill": "Freeze Boost",
+        "level": 51
+      },
+      {
+        "skill": "Concentrate",
+        "level": 53
+      },
+      {
+        "skill": "Mabufudyne",
+        "level": 55
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Droplet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-titania-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Raphael",
+    "arcana": "Lovers",
+    "level": 60,
+    "stats": {
+      "st": 46,
+      "ma": 42,
+      "en": 37,
+      "ag": 31,
+      "lu": 40
+    },
+    "affinities": {
+      "fire": "resist",
+      "elec": "weak",
+      "wind": "null",
+      "light": "null",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Tempest Slash",
+        "level": 60
+      },
+      {
+        "skill": "Mediarama",
+        "level": 60
+      },
+      {
+        "skill": "Dekaja",
+        "level": 60
+      },
+      {
+        "skill": "Auto-Maraku",
+        "level": 61
+      },
+      {
+        "skill": "Magarudyne",
+        "level": 62
+      },
+      {
+        "skill": "Angelic Grace",
+        "level": 64
+      },
+      {
+        "skill": "Heat Riser",
+        "level": 66
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-raphael-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Cybele",
+    "arcana": "Lovers",
+    "level": 67,
+    "stats": {
+      "st": 39,
+      "ma": 54,
+      "en": 40,
+      "ag": 42,
+      "lu": 45
+    },
+    "affinities": {
+      "fire": "resist",
+      "ice": "null",
+      "elec": "weak",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Makougaon",
+        "level": 67
+      },
+      {
+        "skill": "Garudyne",
+        "level": 67
+      },
+      {
+        "skill": "Diarahan",
+        "level": 67
+      },
+      {
+        "skill": "Mediarahan",
+        "level": 68
+      },
+      {
+        "skill": "Auto-Maraku",
+        "level": 69
+      },
+      {
+        "skill": "Light Amp",
+        "level": 71
+      },
+      {
+        "skill": "Spell Master",
+        "level": 73
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Lovers rank 10",
+    "inherit": null,
+    "heart_item": "Earth Goddess Ring",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-cybele-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439595",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them",
+      "https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas",
+      "https://samurai-gamers.com/?p=303026"
+    ],
+    "unsure": "inheritance type not found in any source fetched; Game8 lists only Garudyne and Diarahan as innate (no Makougaon); max-rank item name not found; affinities from Samurai Gamers only"
+  }
+]

@@ -1,0 +1,440 @@
+[
+  {
+    "name": "Omoikane",
+    "arcana": "Hierophant",
+    "level": 7,
+    "stats": {
+      "st": 4,
+      "ma": 8,
+      "en": 6,
+      "ag": 4,
+      "lu": 6
+    },
+    "affinities": {
+      "elec": "resist",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Zio",
+        "level": 7
+      },
+      {
+        "skill": "Dia",
+        "level": 7
+      },
+      {
+        "skill": "Rebellion",
+        "level": 8
+      },
+      {
+        "skill": "Resist Shock",
+        "level": 10
+      },
+      {
+        "skill": "Auto-Rakukaja",
+        "level": 12
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Berith",
+    "arcana": "Hierophant",
+    "level": 13,
+    "stats": {
+      "st": 12,
+      "ma": 7,
+      "en": 10,
+      "ag": 11,
+      "lu": 6
+    },
+    "affinities": {
+      "fire": "resist",
+      "elec": "weak",
+      "wind": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Single Shot",
+        "level": 13
+      },
+      {
+        "skill": "Agi",
+        "level": 13
+      },
+      {
+        "skill": "Rakukaja",
+        "level": 13
+      },
+      {
+        "skill": "Power Slash",
+        "level": 14
+      },
+      {
+        "skill": "Dodge Fire",
+        "level": 16
+      },
+      {
+        "skill": "Assault Dive",
+        "level": 18
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-berith-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Shiisaa",
+    "arcana": "Hierophant",
+    "level": 23,
+    "stats": {
+      "st": 15,
+      "ma": 15,
+      "en": 19,
+      "ag": 16,
+      "lu": 11
+    },
+    "affinities": {
+      "slash": "resist",
+      "fire": "weak",
+      "ice": "null",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Mabufu",
+        "level": 23
+      },
+      {
+        "skill": "Assault Dive",
+        "level": 23
+      },
+      {
+        "skill": "Rakukaja",
+        "level": 24
+      },
+      {
+        "skill": "Ice Boost",
+        "level": 26
+      },
+      {
+        "skill": "Dodge Fire",
+        "level": 27
+      },
+      {
+        "skill": "Herculean Strike",
+        "level": 29
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-shiisaa-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Flauros",
+    "arcana": "Hierophant",
+    "level": 33,
+    "stats": {
+      "st": 27,
+      "ma": 25,
+      "en": 20,
+      "ag": 18,
+      "lu": 16
+    },
+    "affinities": {
+      "fire": "null",
+      "ice": "weak",
+      "wind": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Agilao",
+        "level": 33
+      },
+      {
+        "skill": "Swift Strike",
+        "level": 33
+      },
+      {
+        "skill": "Auto-Sukukaja",
+        "level": 33
+      },
+      {
+        "skill": "Crit Rate Boost",
+        "level": 34
+      },
+      {
+        "skill": "Apt Pupil",
+        "level": 35
+      },
+      {
+        "skill": "Herculean Strike",
+        "level": 36
+      },
+      {
+        "skill": "Evade Wind",
+        "level": 38
+      }
+    ],
+    "origin": "special",
+    "unlock": "Forneus + Berith + Eligor",
+    "inherit": null,
+    "heart_item": "Soul Sea Droplet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-flauros-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them",
+      "https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/"
+    ],
+    "unsure": "inheritance type not found in any source fetched; special recipe from PowerPyx only; affinities from Samurai Gamers only"
+  },
+  {
+    "name": "Thoth",
+    "arcana": "Hierophant",
+    "level": 40,
+    "stats": {
+      "st": 20,
+      "ma": 40,
+      "en": 20,
+      "ag": 25,
+      "lu": 25
+    },
+    "affinities": {
+      "slash": "weak",
+      "elec": "null",
+      "light": "null",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Zionga",
+        "level": 40
+      },
+      {
+        "skill": "Mahama",
+        "level": 40
+      },
+      {
+        "skill": "Diarama",
+        "level": 40
+      },
+      {
+        "skill": "Mazionga",
+        "level": 41
+      },
+      {
+        "skill": "Soul Shift",
+        "level": 43
+      },
+      {
+        "skill": "Megido",
+        "level": 44
+      },
+      {
+        "skill": "Concentrate",
+        "level": 45
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-thoth-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Mishaguji",
+    "arcana": "Hierophant",
+    "level": 48,
+    "stats": {
+      "st": 36,
+      "ma": 35,
+      "en": 30,
+      "ag": 24,
+      "lu": 26
+    },
+    "affinities": {
+      "ice": "weak",
+      "elec": "null",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Mazionga",
+        "level": 48
+      },
+      {
+        "skill": "Deathbound",
+        "level": 48
+      },
+      {
+        "skill": "Marin Karin",
+        "level": 48
+      },
+      {
+        "skill": "Ziodyne",
+        "level": 49
+      },
+      {
+        "skill": "Matarukaja",
+        "level": 50
+      },
+      {
+        "skill": "Vile Assault",
+        "level": 52
+      },
+      {
+        "skill": "Null Strike",
+        "level": 54
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-mishaguji-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  },
+  {
+    "name": "Daisoujou",
+    "arcana": "Hierophant",
+    "level": 59,
+    "stats": {
+      "st": 33,
+      "ma": 49,
+      "en": 38,
+      "ag": 31,
+      "lu": 42
+    },
+    "affinities": {
+      "light": "null",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Hamaon",
+        "level": 59
+      },
+      {
+        "skill": "Diarahan",
+        "level": 59
+      },
+      {
+        "skill": "Growth 3",
+        "level": 59
+      },
+      {
+        "skill": "Samsara",
+        "level": 60
+      },
+      {
+        "skill": "Invigorate 3",
+        "level": 61
+      },
+      {
+        "skill": "Hama Boost",
+        "level": 63
+      },
+      {
+        "skill": "Null Dark",
+        "level": 65
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-daisoujou-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only; Game8 lists Hamaon twice"
+  },
+  {
+    "name": "Kohryu",
+    "arcana": "Hierophant",
+    "level": 71,
+    "stats": {
+      "st": 44,
+      "ma": 53,
+      "en": 58,
+      "ag": 31,
+      "lu": 40
+    },
+    "affinities": {
+      "elec": "repel",
+      "light": "null"
+    },
+    "skills": [
+      {
+        "skill": "Makougaon",
+        "level": 71
+      },
+      {
+        "skill": "Mediarahan",
+        "level": 71
+      },
+      {
+        "skill": "Invigorate 3",
+        "level": 71
+      },
+      {
+        "skill": "Concentrate",
+        "level": 73
+      },
+      {
+        "skill": "Makarakarn",
+        "level": 74
+      },
+      {
+        "skill": "Tetrakarn",
+        "level": 75
+      },
+      {
+        "skill": "Spell Master",
+        "level": 77
+      }
+    ],
+    "origin": "special",
+    "unlock": "Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10",
+    "inherit": null,
+    "heart_item": "God Dragon Whiskers",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-kohryu-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/439594",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them",
+      "https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/",
+      "https://samurai-gamers.com/?p=303026"
+    ],
+    "unsure": "inheritance type not found in any source fetched; affinities from Samurai Gamers only, second-source check not done"
+  }
+]

@@ -1,0 +1,498 @@
+[
+  {
+    "name": "Nekomata",
+    "arcana": "Magician",
+    "level": 3,
+    "stats": {
+      "st": 4,
+      "ma": 4,
+      "en": 2,
+      "ag": 5,
+      "lu": 2
+    },
+    "affinities": {
+      "elec": "weak",
+      "wind": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Agi",
+        "level": 3
+      },
+      {
+        "skill": "Rakunda",
+        "level": 3
+      },
+      {
+        "skill": "Power Slash",
+        "level": 4
+      },
+      {
+        "skill": "Resist Distress",
+        "level": 5
+      },
+      {
+        "skill": "Marin Karin",
+        "level": 6
+      },
+      {
+        "skill": "Maragi",
+        "level": 8
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-nekomata-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442719"
+    ],
+    "unsure": "Game8 also lists Dia as innate (SG does not); affinities from SG only (Game8 table garbled); inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Jack Frost",
+    "arcana": "Magician",
+    "level": 8,
+    "stats": {
+      "st": 5,
+      "ma": 9,
+      "en": 8,
+      "ag": 6,
+      "lu": 4
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "null"
+    },
+    "skills": [
+      {
+        "skill": "Bufu",
+        "level": 8
+      },
+      {
+        "skill": "Pulinpa",
+        "level": 8
+      },
+      {
+        "skill": "Mabufu",
+        "level": 10
+      },
+      {
+        "skill": "Sonic Punch",
+        "level": 11
+      },
+      {
+        "skill": "Freeze Boost",
+        "level": 12
+      },
+      {
+        "skill": "Ice Boost",
+        "level": 13
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Frost Cap",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-jack-frost-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442720",
+      "https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "heart item: SG list says Frost Cap, dotesports says Jacktite; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Jack-o'-Lantern",
+    "arcana": "Magician",
+    "level": 15,
+    "stats": {
+      "st": 8,
+      "ma": 15,
+      "en": 9,
+      "ag": 9,
+      "lu": 11
+    },
+    "affinities": {
+      "fire": "null",
+      "ice": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Agi",
+        "level": 15
+      },
+      {
+        "skill": "Maragi",
+        "level": 15
+      },
+      {
+        "skill": "Provoke",
+        "level": 15
+      },
+      {
+        "skill": "Rage Boost",
+        "level": 17
+      },
+      {
+        "skill": "Dodge Ice",
+        "level": 19
+      },
+      {
+        "skill": "Agilao",
+        "level": 21
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Jacktite",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442721",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "heart item from dotesports only; Fire null from SG only; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Hua Po",
+    "arcana": "Magician",
+    "level": 19,
+    "stats": {
+      "st": 8,
+      "ma": 21,
+      "en": 13,
+      "ag": 17,
+      "lu": 11
+    },
+    "affinities": {
+      "fire": "null",
+      "ice": "weak",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Maragi",
+        "level": 19
+      },
+      {
+        "skill": "Baisudi",
+        "level": 19
+      },
+      {
+        "skill": "Rakunda",
+        "level": 19
+      },
+      {
+        "skill": "Agilao",
+        "level": 20
+      },
+      {
+        "skill": "Resist Freeze",
+        "level": 21
+      },
+      {
+        "skill": "Fire Boost",
+        "level": 23
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Small Cheongsam (Elizabeth's request)",
+    "inherit": "fire a",
+    "heart_item": "Soul Sea Driblet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-hua-po-persona-guide/",
+      "https://megatenwiki.com/wiki/Gameplay:Hua_Po",
+      "https://game8.co/games/Persona-3-Reload/archives/442722",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "request number differs (Game8 #56, megatenwiki #77); inheritance as megatenwiki writes it ('Fire A'); heart item = megatenwiki 'Persona Conception' item, dotesports agrees"
+  },
+  {
+    "name": "Sati",
+    "arcana": "Magician",
+    "level": 29,
+    "stats": {
+      "st": 13,
+      "ma": 27,
+      "en": 13,
+      "ag": 21,
+      "lu": 20
+    },
+    "affinities": {
+      "fire": "null",
+      "ice": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Agilao",
+        "level": 29
+      },
+      {
+        "skill": "Maragi",
+        "level": 29
+      },
+      {
+        "skill": "Media",
+        "level": 29
+      },
+      {
+        "skill": "Baisudi",
+        "level": 30
+      },
+      {
+        "skill": "Maragion",
+        "level": 32
+      },
+      {
+        "skill": "Anti-Fire Master",
+        "level": 33
+      },
+      {
+        "skill": "Evade Ice",
+        "level": 35
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Driblet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-sati-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442723",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "heart item from dotesports only; Fire null from SG only; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Orobas",
+    "arcana": "Magician",
+    "level": 39,
+    "stats": {
+      "st": 22,
+      "ma": 33,
+      "en": 22,
+      "ag": 28,
+      "lu": 19
+    },
+    "affinities": {
+      "ice": "weak",
+      "wind": "null",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Magarula",
+        "level": 39
+      },
+      {
+        "skill": "Torrent Shot",
+        "level": 39
+      },
+      {
+        "skill": "Wind Break",
+        "level": 39
+      },
+      {
+        "skill": "Wind Boost",
+        "level": 40
+      },
+      {
+        "skill": "Masukukaja",
+        "level": 42
+      },
+      {
+        "skill": "Resist Ice",
+        "level": 44
+      },
+      {
+        "skill": "Survival Trick",
+        "level": 45
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-orobas-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442724"
+    ],
+    "unsure": "affinities from SG only (Game8 table garbled; SG page flags its data as possibly from older P3 titles); inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Rangda",
+    "arcana": "Magician",
+    "level": 50,
+    "stats": {
+      "st": 33,
+      "ma": 39,
+      "en": 28,
+      "ag": 30,
+      "lu": 30
+    },
+    "affinities": {
+      "slash": "repel",
+      "fire": "resist",
+      "ice": "weak",
+      "elec": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Myriad Arrows",
+        "level": 50
+      },
+      {
+        "skill": "Matarunda",
+        "level": 50
+      },
+      {
+        "skill": "Counterstrike",
+        "level": 50
+      },
+      {
+        "skill": "Agidyne",
+        "level": 51
+      },
+      {
+        "skill": "High Counter",
+        "level": 53
+      },
+      {
+        "skill": "Maeiga",
+        "level": 54
+      },
+      {
+        "skill": "Evade Ice",
+        "level": 56
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Droplet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-rangda-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442725",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "SG says Slash repel, Game8's garbled table reads as Strike repel; heart item from dotesports only; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Surt",
+    "arcana": "Magician",
+    "level": 60,
+    "stats": {
+      "st": 43,
+      "ma": 51,
+      "en": 40,
+      "ag": 28,
+      "lu": 34
+    },
+    "affinities": {
+      "fire": "drain",
+      "ice": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Agidyne",
+        "level": 60
+      },
+      {
+        "skill": "Deathbound",
+        "level": 60
+      },
+      {
+        "skill": "Auto-Tarukaja",
+        "level": 60
+      },
+      {
+        "skill": "Maragidyne",
+        "level": 61
+      },
+      {
+        "skill": "Marakunda",
+        "level": 62
+      },
+      {
+        "skill": "Inferno",
+        "level": 64
+      },
+      {
+        "skill": "Fire Amp",
+        "level": 66
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Junpei's Linked Episodes (Baseball Glove)",
+    "inherit": null,
+    "heart_item": "Blazing Flame",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-surt-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442726",
+      "https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "unlock from Game8 only; affinities from SG only (Game8 table garbled); heart item: SG list says Blazing Flame, dotesports says Muspell Rock; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Futsunushi",
+    "arcana": "Magician",
+    "level": 74,
+    "stats": {
+      "st": 62,
+      "ma": 49,
+      "en": 50,
+      "ag": 42,
+      "lu": 35
+    },
+    "affinities": {
+      "slash": "null",
+      "strike": "resist",
+      "elec": "resist",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Vorpal Blade",
+        "level": 74
+      },
+      {
+        "skill": "Bloody Charge",
+        "level": 74
+      },
+      {
+        "skill": "Apt Pupil",
+        "level": 74
+      },
+      {
+        "skill": "Matarukaja",
+        "level": 75
+      },
+      {
+        "skill": "Sharp Student",
+        "level": 76
+      },
+      {
+        "skill": "Brave Blade",
+        "level": 78
+      },
+      {
+        "skill": "Unshaken Will",
+        "level": 81
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Magician rank 10 (Handmade Choker)",
+    "inherit": null,
+    "heart_item": "Sword God Steel",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-futsunushi-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442939",
+      "https://game8.co/games/Persona-3-Reload/archives/435602",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "Slash null from SG only; heart item from dotesports only; inheritance type not found (megatenwiki P3R section unreachable)"
+  }
+]

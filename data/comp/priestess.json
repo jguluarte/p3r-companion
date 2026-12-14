@@ -1,0 +1,444 @@
+[
+  {
+    "name": "Apsaras",
+    "arcana": "Priestess",
+    "level": 2,
+    "stats": {
+      "st": 2,
+      "ma": 4,
+      "en": 2,
+      "ag": 3,
+      "lu": 2
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Bufu",
+        "level": 2
+      },
+      {
+        "skill": "Baisudi",
+        "level": 3
+      },
+      {
+        "skill": "Sukunda",
+        "level": 4
+      },
+      {
+        "skill": "Patra",
+        "level": 5
+      },
+      {
+        "skill": "Resist Freeze",
+        "level": 7
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-apsaras-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442727"
+    ],
+    "unsure": "affinities from SG only (Game8 table garbled); inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Unicorn",
+    "arcana": "Priestess",
+    "level": 11,
+    "stats": {
+      "st": 5,
+      "ma": 10,
+      "en": 12,
+      "ag": 8,
+      "lu": 7
+    },
+    "affinities": {
+      "ice": "null",
+      "wind": "weak",
+      "light": "null",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Kouha",
+        "level": 11
+      },
+      {
+        "skill": "Dia",
+        "level": 11
+      },
+      {
+        "skill": "Hama",
+        "level": 12
+      },
+      {
+        "skill": "Patra",
+        "level": 13
+      },
+      {
+        "skill": "Auto-Rakukaja",
+        "level": 15
+      },
+      {
+        "skill": "Resist Rage",
+        "level": 16
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Alicorn",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-unicorn-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442728",
+      "https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "heart item: SG list says Alicorn, dotesports says Soul Sea Driblet; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "High Pixie",
+    "arcana": "Priestess",
+    "level": 20,
+    "stats": {
+      "st": 11,
+      "ma": 20,
+      "en": 10,
+      "ag": 13,
+      "lu": 13
+    },
+    "affinities": {
+      "ice": "null",
+      "wind": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Arrow Rain",
+        "level": 20
+      },
+      {
+        "skill": "Mabufu",
+        "level": 20
+      },
+      {
+        "skill": "Media",
+        "level": 20
+      },
+      {
+        "skill": "Bufula",
+        "level": 22
+      },
+      {
+        "skill": "Tarukaja",
+        "level": 23
+      },
+      {
+        "skill": "Dodge Wind",
+        "level": 25
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-high-pixie-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442729"
+    ],
+    "unsure": "affinities from SG only (Game8 table garbled; SG page flags its data as possibly from older P3 titles); inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Sarasvati",
+    "arcana": "Priestess",
+    "level": 32,
+    "stats": {
+      "st": 17,
+      "ma": 26,
+      "en": 16,
+      "ag": 24,
+      "lu": 22
+    },
+    "affinities": {
+      "ice": "null",
+      "elec": "weak",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Diarama",
+        "level": 32
+      },
+      {
+        "skill": "Mabaisudi",
+        "level": 32
+      },
+      {
+        "skill": "Bufula",
+        "level": 32
+      },
+      {
+        "skill": "Dodge Elec",
+        "level": 33
+      },
+      {
+        "skill": "Anti-Wind Master",
+        "level": 34
+      },
+      {
+        "skill": "Mediarama",
+        "level": 35
+      },
+      {
+        "skill": "Masukukaja",
+        "level": 36
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Driblet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-sarasvati-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442730",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "affinities from SG only (Game8 table garbled; SG page flags its data as possibly from older P3 titles); heart item from dotesports only; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Ganga",
+    "arcana": "Priestess",
+    "level": 41,
+    "stats": {
+      "st": 24,
+      "ma": 30,
+      "en": 26,
+      "ag": 22,
+      "lu": 28
+    },
+    "affinities": {
+      "pierce": "resist",
+      "fire": "weak",
+      "ice": "resist",
+      "light": "resist",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Tentarafoo",
+        "level": 41
+      },
+      {
+        "skill": "Confuse Boost",
+        "level": 41
+      },
+      {
+        "skill": "Media",
+        "level": 41
+      },
+      {
+        "skill": "Neuro Slash",
+        "level": 42
+      },
+      {
+        "skill": "Bufula",
+        "level": 43
+      },
+      {
+        "skill": "Diarama",
+        "level": 44
+      },
+      {
+        "skill": "Endure Dark",
+        "level": 46
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-ganga-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442731"
+    ],
+    "unsure": "inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Parvati",
+    "arcana": "Priestess",
+    "level": 48,
+    "stats": {
+      "st": 26,
+      "ma": 40,
+      "en": 26,
+      "ag": 31,
+      "lu": 31
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "null"
+    },
+    "skills": [
+      {
+        "skill": "Mabufula",
+        "level": 48
+      },
+      {
+        "skill": "Diarama",
+        "level": 48
+      },
+      {
+        "skill": "Mabaisudi",
+        "level": 48
+      },
+      {
+        "skill": "Amrita Drop",
+        "level": 49
+      },
+      {
+        "skill": "Mediarama",
+        "level": 50
+      },
+      {
+        "skill": "Divine Grace",
+        "level": 52
+      },
+      {
+        "skill": "Bufudyne",
+        "level": 53
+      }
+    ],
+    "origin": "special",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Droplet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-parvati-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442732",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "special fusion per Game8 only (Sati + Sarasvati + Dakini); affinities and Lv50+ skills from SG only (Game8 garbled/cut off); heart item from dotesports only; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Kikuri-Hime",
+    "arcana": "Priestess",
+    "level": 61,
+    "stats": {
+      "st": 29,
+      "ma": 50,
+      "en": 34,
+      "ag": 41,
+      "lu": 39
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "null",
+      "wind": "resist",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Bufudyne",
+        "level": 61
+      },
+      {
+        "skill": "Mabufula",
+        "level": 61
+      },
+      {
+        "skill": "Mediarama",
+        "level": 61
+      },
+      {
+        "skill": "Amrita Shower",
+        "level": 62
+      },
+      {
+        "skill": "Marakukaja",
+        "level": 63
+      },
+      {
+        "skill": "Samarecarm",
+        "level": 65
+      },
+      {
+        "skill": "Mediarahan",
+        "level": 67
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Drop",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-kikuri-hime-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442733",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "Game8 page shows level 53 (given level 61 kept); heart item from dotesports only; inheritance type not found (megatenwiki P3R section unreachable)"
+  },
+  {
+    "name": "Scathach",
+    "arcana": "Priestess",
+    "level": 75,
+    "stats": {
+      "st": 55,
+      "ma": 58,
+      "en": 40,
+      "ag": 49,
+      "lu": 42
+    },
+    "affinities": {
+      "pierce": "null",
+      "fire": "weak",
+      "ice": "null",
+      "wind": "resist",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Mabufudyne",
+        "level": 75
+      },
+      {
+        "skill": "Magarudyne",
+        "level": 75
+      },
+      {
+        "skill": "Myriad Arrows",
+        "level": 75
+      },
+      {
+        "skill": "Auto-Masuku",
+        "level": 76
+      },
+      {
+        "skill": "Freeze Boost",
+        "level": 77
+      },
+      {
+        "skill": "Invigorate 3",
+        "level": 79
+      },
+      {
+        "skill": "Auto-Mataru",
+        "level": 81
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Priestess rank 10 (Headphones)",
+    "inherit": null,
+    "heart_item": "Preceptress Silk",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-scathach-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442734",
+      "https://game8.co/games/Persona-3-Reload/archives/435602",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "Pierce/Ice null from SG only (Game8 garbled table reads them differently; SG page flags data as possibly from older P3 titles); heart item from dotesports only; inheritance type not found (megatenwiki P3R section unreachable)"
+  }
+]

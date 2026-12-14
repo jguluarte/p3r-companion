@@ -1,0 +1,402 @@
+[
+  {
+    "name": "Pisaca",
+    "arcana": "Death",
+    "level": 15,
+    "stats": {
+      "st": 10,
+      "ma": 13,
+      "en": 16,
+      "ag": 9,
+      "lu": 7
+    },
+    "affinities": {
+      "strike": "resist",
+      "pierce": "weak",
+      "fire": "weak",
+      "elec": "resist",
+      "light": "weak",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Mudo",
+        "level": 15
+      },
+      {
+        "skill": "Eiha",
+        "level": 15
+      },
+      {
+        "skill": "Dekaja",
+        "level": 16
+      },
+      {
+        "skill": "Foul Breath",
+        "level": 17
+      },
+      {
+        "skill": "Maeiha",
+        "level": 18
+      },
+      {
+        "skill": "Mamudo",
+        "level": 19
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-pisaca-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442837"
+    ],
+    "unsure": "inherit type not found in Reload sources"
+  },
+  {
+    "name": "Pale Rider",
+    "arcana": "Death",
+    "level": 23,
+    "stats": {
+      "st": 20,
+      "ma": 18,
+      "en": 13,
+      "ag": 17,
+      "lu": 11
+    },
+    "affinities": {
+      "wind": "resist",
+      "light": "weak",
+      "dark": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Maeiha",
+        "level": 23
+      },
+      {
+        "skill": "Fatal End",
+        "level": 23
+      },
+      {
+        "skill": "Resist Fear",
+        "level": 23
+      },
+      {
+        "skill": "Mamudo",
+        "level": 24
+      },
+      {
+        "skill": "Eiga",
+        "level": 25
+      },
+      {
+        "skill": "Survive Light",
+        "level": 26
+      },
+      {
+        "skill": "Null Fear",
+        "level": 28
+      }
+    ],
+    "origin": "special",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-pale-rider-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442831",
+      "https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload"
+    ],
+    "unsure": "dark repel from SG only (Game8 table garbled). Special fusion: Berith + Gurulu + Matador; inherit type not found in Reload sources"
+  },
+  {
+    "name": "Loa",
+    "arcana": "Death",
+    "level": 33,
+    "stats": {
+      "st": 21,
+      "ma": 26,
+      "en": 24,
+      "ag": 19,
+      "lu": 18
+    },
+    "affinities": {
+      "elec": "resist",
+      "light": "weak",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Mamudo",
+        "level": 33
+      },
+      {
+        "skill": "Life Drain",
+        "level": 33
+      },
+      {
+        "skill": "Maeiha",
+        "level": 33
+      },
+      {
+        "skill": "Survive Light",
+        "level": 34
+      },
+      {
+        "skill": "Zionga",
+        "level": 36
+      },
+      {
+        "skill": "Marakunda",
+        "level": 37
+      },
+      {
+        "skill": "Mudo Boost",
+        "level": 38
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-loa-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442832"
+    ],
+    "unsure": "inherit type not found in Reload sources"
+  },
+  {
+    "name": "Samael",
+    "arcana": "Death",
+    "level": 41,
+    "stats": {
+      "st": 26,
+      "ma": 31,
+      "en": 27,
+      "ag": 21,
+      "lu": 25
+    },
+    "affinities": {
+      "ice": "resist",
+      "elec": "null",
+      "wind": "weak",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Maeiga",
+        "level": 41
+      },
+      {
+        "skill": "Masukunda",
+        "level": 41
+      },
+      {
+        "skill": "Poison Mist",
+        "level": 41
+      },
+      {
+        "skill": "Dekunda",
+        "level": 42
+      },
+      {
+        "skill": "Mudoon",
+        "level": 43
+      },
+      {
+        "skill": "Megido",
+        "level": 44
+      },
+      {
+        "skill": "Ghastly Wail",
+        "level": 46
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-samael-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442833",
+      "https://samurai-gamers.com/persona-3-reload/p3re-death-arcana-compendium/"
+    ],
+    "unsure": "Game8 table garbled and disagrees (weak elec/dark, resist wind/ice); used SG, whose compendium also gives wind weak; inherit type not found in Reload sources"
+  },
+  {
+    "name": "Mot",
+    "arcana": "Death",
+    "level": 58,
+    "stats": {
+      "st": 37,
+      "ma": 42,
+      "en": 44,
+      "ag": 29,
+      "lu": 33
+    },
+    "affinities": {
+      "elec": "null",
+      "wind": "weak",
+      "dark": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Mamudoon",
+        "level": 58
+      },
+      {
+        "skill": "Evil Smile",
+        "level": 58
+      },
+      {
+        "skill": "Null Fear",
+        "level": 58
+      },
+      {
+        "skill": "Ghastly Wail",
+        "level": 59
+      },
+      {
+        "skill": "Mazionga",
+        "level": 60
+      },
+      {
+        "skill": "Mudo Boost",
+        "level": 61
+      },
+      {
+        "skill": "Megidola",
+        "level": 63
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-mot-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442834",
+      "https://samurai-gamers.com/persona-3-reload/p3re-death-arcana-compendium/"
+    ],
+    "unsure": "affinities from SG only (Game8 table garbled); inherit type not found in Reload sources"
+  },
+  {
+    "name": "Alice",
+    "arcana": "Death",
+    "level": 68,
+    "stats": {
+      "st": 35,
+      "ma": 62,
+      "en": 31,
+      "ag": 51,
+      "lu": 44
+    },
+    "affinities": {
+      "light": "weak",
+      "dark": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Mudoon",
+        "level": 68
+      },
+      {
+        "skill": "Maeigaon",
+        "level": 68
+      },
+      {
+        "skill": "Spirit Drain",
+        "level": 68
+      },
+      {
+        "skill": "Die for Me!",
+        "level": 69
+      },
+      {
+        "skill": "Mudo Boost",
+        "level": 70
+      },
+      {
+        "skill": "Endure Light",
+        "level": 72
+      },
+      {
+        "skill": "Megidolaon",
+        "level": 74
+      }
+    ],
+    "origin": "special",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-alice-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442835",
+      "https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload"
+    ],
+    "unsure": "Special fusion: Pixie + Lilim + Narcissus + Titania; inherit type not found in Reload sources"
+  },
+  {
+    "name": "Thanatos",
+    "arcana": "Death",
+    "level": 78,
+    "stats": {
+      "st": 52,
+      "ma": 66,
+      "en": 53,
+      "ag": 45,
+      "lu": 40
+    },
+    "affinities": {
+      "fire": "resist",
+      "ice": "resist",
+      "elec": "resist",
+      "wind": "resist",
+      "light": "weak",
+      "dark": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Maeigaon",
+        "level": 78
+      },
+      {
+        "skill": "Mamudoon",
+        "level": 78
+      },
+      {
+        "skill": "Ghastly Wail",
+        "level": 78
+      },
+      {
+        "skill": "Dark Amp",
+        "level": 79
+      },
+      {
+        "skill": "Enduring Soul",
+        "level": 80
+      },
+      {
+        "skill": "Brave Blade",
+        "level": 82
+      },
+      {
+        "skill": "Megidolaon",
+        "level": 84
+      }
+    ],
+    "origin": "special",
+    "unlock": "Death rank 10 (max Death Social Link)",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-thanatos-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442836",
+      "https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas",
+      "https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload"
+    ],
+    "unsure": "dark repel per SG; Game8 table garbled (possibly null). Special fusion: Pisaca + Pale Rider + Loa + Samael + Mot + Alice; inherit type not found in Reload sources"
+  }
+]

@@ -1,0 +1,398 @@
+{
+ "packs": [
+  {
+   "id": "p5r-1",
+   "name": "Persona 5 Royal Persona Set 1",
+   "store_names": {
+    "steam": "Persona 3 Reload - Persona 5 Royal Persona Set 1",
+    "playstation": "Persona 3 Reload: Persona 5 Royal Persona Set 1"
+   },
+   "price": {
+    "steam_usd": "$5.99",
+    "playstation_id": "Rp 77,700"
+   },
+   "source": "https://store.steampowered.com/sub/981711",
+   "sources": [
+    "https://store.steampowered.com/sub/981711",
+    "https://store.playstation.com/en-id/product/UP0177-PPSA10872_00-ADDCONTENT000003",
+    "https://gematsu.com/2024/01/persona-3-reload-day-one-dlc-announced",
+    "https://www.rpgsite.net/news/15358-atlus-shares-information-screenshots-for-persona-3-reload-day-one-adlc"
+   ],
+   "personas": [
+    "Arsene",
+    "Captain Kidd",
+    "Zorro",
+    "Carmen",
+    "Goemon",
+    "Johanna",
+    "Milady",
+    "Robin Hood",
+    "Cendrillon"
+   ]
+  },
+  {
+   "id": "p5r-2",
+   "name": "Persona 5 Royal Persona Set 2",
+   "store_names": {
+    "steam": "Persona 3 Reload - Persona 5 Royal Persona Set 2"
+   },
+   "price": {
+    "steam_usd": "$5.99"
+   },
+   "source": "https://store.steampowered.com/sub/981711",
+   "sources": [
+    "https://store.steampowered.com/sub/981711",
+    "https://gematsu.com/2024/01/persona-3-reload-day-one-dlc-announced",
+    "https://www.rpgsite.net/news/15358-atlus-shares-information-screenshots-for-persona-3-reload-day-one-adlc"
+   ],
+   "personas": [
+    "Satanael",
+    "Seiten Taisei",
+    "Mercurius",
+    "Hecate",
+    "Kamu Susano-o",
+    "Anat",
+    "Astarte",
+    "Loki (DLC)",
+    "Vanadis"
+   ]
+  },
+  {
+   "id": "p4g",
+   "name": "Persona 4 Golden Persona Set",
+   "store_names": {
+    "steam": "Persona 3 Reload - Persona 4 Golden Persona Set"
+   },
+   "price": {
+    "steam_usd": "$3.99"
+   },
+   "source": "https://store.steampowered.com/sub/981711",
+   "sources": [
+    "https://store.steampowered.com/sub/981711",
+    "https://gematsu.com/2024/01/persona-3-reload-day-one-dlc-announced",
+    "https://www.rpgsite.net/news/15358-atlus-shares-information-screenshots-for-persona-3-reload-day-one-adlc"
+   ],
+   "personas": [
+    "Izanagi",
+    "Magatsu-Izanagi",
+    "Kaguya"
+   ]
+  }
+ ],
+ "personas": {
+  "Arsene": {
+   "pack": "p5r-1",
+   "arcana": "Fool",
+   "level": 23,
+   "obtain": "compendium summon after install; also a special fusion: Tam Lin + Jack-o'-Lantern + Neko Shogun",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://megamitensei.fandom.com/wiki/Ars%C3%A8ne",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "special-fusion recipe from Megami Tensei Wiki and aqiu384 special-recipes.json (fan sources, agree); not in any guide fetched. first-summon-free and later cost stated only by Siliconera; no source gives the summon price; ingredient use not confirmed"
+  },
+  "Captain Kidd": {
+   "pack": "p5r-1",
+   "arcana": "Chariot",
+   "level": 18,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Zorro": {
+   "pack": "p5r-1",
+   "arcana": "Magician",
+   "level": 22,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Carmen": {
+   "pack": "p5r-1",
+   "arcana": "Lovers",
+   "level": 19,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Goemon": {
+   "pack": "p5r-1",
+   "arcana": "Emperor",
+   "level": 27,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Johanna": {
+   "pack": "p5r-1",
+   "arcana": "Priestess",
+   "level": 28,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Milady": {
+   "pack": "p5r-1",
+   "arcana": "Empress",
+   "level": 36,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Robin Hood": {
+   "pack": "p5r-1",
+   "arcana": "Justice",
+   "level": 37,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Cendrillon": {
+   "pack": "p5r-1",
+   "arcana": "Star",
+   "level": 36,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Satanael": {
+   "pack": "p5r-2",
+   "arcana": "Fool",
+   "level": 89,
+   "obtain": "summoned from the compendium once Set 2 is installed (first summon free; summoned at player level 15 by Siliconera's author). aqiu384 data also lists a special fusion: Orpheus + Michael + Thanatos + Satan + Helel + Lucifer",
+   "fusable_as_ingredient": true,
+   "source": "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/",
+   "sources": [
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/",
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://samurai-gamers.com/persona-3-reload/p3re-satanael-persona-guide/",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)"
+   ],
+   "unsure": "ingredient use stated only by Siliconera; special-fusion recipe only in aqiu384 data (Siliconera says fusion isn't needed to obtain it); not in the project's special.json"
+  },
+  "Seiten Taisei": {
+   "pack": "p5r-2",
+   "arcana": null,
+   "level": 40,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "arcana conflict: Game8 lists Tower, aqiu384 data lists Chariot (both Lv 40); first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona; aqiu384 keys it 'Seiten Taisei A'"
+  },
+  "Mercurius": {
+   "pack": "p5r-2",
+   "arcana": "Magician",
+   "level": 43,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Hecate": {
+   "pack": "p5r-2",
+   "arcana": "Lovers",
+   "level": 42,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Kamu Susano-o": {
+   "pack": "p5r-2",
+   "arcana": "Emperor",
+   "level": 47,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Anat": {
+   "pack": "p5r-2",
+   "arcana": "Priestess",
+   "level": 53,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Astarte": {
+   "pack": "p5r-2",
+   "arcana": "Empress",
+   "level": 54,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Loki (DLC)": {
+   "pack": "p5r-2",
+   "arcana": "Justice",
+   "level": 60,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "P5R Akechi's Loki, distinct from base-game Loki (aqiu384: Fool Lv 69); aqiu384 keys it 'Loki A'; first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Vanadis": {
+   "pack": "p5r-2",
+   "arcana": "Star",
+   "level": 58,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Izanagi": {
+   "pack": "p4g",
+   "arcana": "Fool",
+   "level": 46,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Magatsu-Izanagi": {
+   "pack": "p4g",
+   "arcana": "Tower",
+   "level": 50,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  },
+  "Kaguya": {
+   "pack": "p4g",
+   "arcana": "Moon",
+   "level": 34,
+   "obtain": "summoned from the compendium once the pack is installed (first summon free, later summons cost money; no player-level requirement)",
+   "fusable_as_ingredient": null,
+   "source": "https://game8.co/games/Persona-3-Reload/archives/443506",
+   "sources": [
+    "https://game8.co/games/Persona-3-Reload/archives/443506",
+    "https://github.com/aqiu384/megaten-fusion-tool (src/app/p3r/data)",
+    "https://www.siliconera.com/how-to-get-satanael-in-persona-3-reload/"
+   ],
+   "unsure": "first-summon-free and later cost stated only by Siliconera; no source gives the summon price; whether usable as a fusion ingredient not confirmed for this Persona"
+  }
+ },
+ "notes": [
+  "Packs sold separately (Steam: Set 1 $5.99, Set 2 $5.99, P4G Set $3.99) and in the 'Persona 3 Reload - DLC Pack' ($26.99 on Steam; PlayStation list price $26.99) with 3 costume sets and the P5R BGM Set. Sources: https://store.steampowered.com/sub/981711 , https://store.playstation.com/en-us/product/UP0177-PPSA10872_00-ADDCONTENT200001",
+  "Japanese prices per Gematsu (press, not a store page): P5R Set 1 and Set 2 880 yen each, P4G Set 550 yen. https://gematsu.com/2024/01/persona-3-reload-day-one-dlc-announced",
+  "Digital Premium Edition includes all three Persona sets (Game8, RPG Site guide, RPG Site news). Its price differs between sources: RPG Site news $99.99, RPG Site DLC guide $89.99.",
+  "Digital Deluxe Edition (artbook + soundtrack) does NOT include the Persona sets; a 'Premium DLC Pack' ($36.99) upgrades base to Premium. Only the RPG Site DLC guide states this: https://www.rpgsite.net/guide/18685-persona-3-reload-dlc-guide-deluxe-content-premium-dlc-costumes-bgm-personas-episode-aigis-and-more",
+  "Game Pass (Xbox/PC) does not include the DLC; it must be bought separately (Game8 only).",
+  "Aigis edition includes the day-one DLC pack (Dotesports only): https://dotesports.com/?p=1099396",
+  "Official Atlus page and press releases say the sets let you 'summon and fuse' these Personas; none says whether they can be fusion results or only ingredients. https://p3re.jp/en/dlc",
+  "On install the Personas are unlocked in the Persona Compendium (Siliconera). Atlus's page says installed DLC is received from the bedroom closet; that line is general and may apply to costumes only.",
+  "No player-level gate to summon: Siliconera (summoned Lv 89 Satanael at player Lv 15) and Prima Games ('not capped by the MC's level', https://primagames.com/gaming/all-dlc-personas-in-persona-3-reload).",
+  "Arcana and levels: Game8 DLC list, all matching aqiu384 demon-data.json except Seiten Taisei's arcana.",
+  "aqiu384 demon-unlocks.json labels Izanagi 'Persona 4 Set 1' and the other two 'Persona 4 Set' (same pack).",
+  "Expansion Pass (Wave 1 P5R EX + P4G EX BGM Sets, Wave 2 Velvet Costume & BGM Set, Wave 3 Episode Aigis -The Answer-) adds no Personas. https://store.playstation.com/en-gb/product/EP0177-PPSA10873_00-ADDCONTENT200099",
+  "Pre-order bonus was the P4G BGM Set (no Personas), per RPG Site guide.",
+  "No DLC found that adds Persona items, skill cards, or Velvet Room/Elizabeth items; Velvet content is costumes and BGM only.",
+  "Episode Aigis can use Personas saved in the base-game compendium (Siliconera); no source says specifically whether DLC Personas carry over. https://www.siliconera.com/can-you-use-persona-3-reload-compendium-in-episode-aigis/",
+  "Research stopped early: the shared web-fetch budget ran out before the Xbox and Nintendo store pages and individual Samurai Gamers/Game8 Persona pages could be read."
+ ]
+}

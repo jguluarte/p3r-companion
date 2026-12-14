@@ -1,0 +1,515 @@
+[
+  {
+    "name": "Lilim",
+    "arcana": "Devil",
+    "level": 8,
+    "stats": {
+      "st": 4,
+      "ma": 10,
+      "en": 4,
+      "ag": 6,
+      "lu": 7
+    },
+    "affinities": {
+      "elec": "resist",
+      "light": "weak",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Agi",
+        "level": 8
+      },
+      {
+        "skill": "Zio",
+        "level": 8
+      },
+      {
+        "skill": "Marin Karin",
+        "level": 9
+      },
+      {
+        "skill": "Life Drain",
+        "level": 11
+      },
+      {
+        "skill": "Mazio",
+        "level": 13
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-lilim-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442847"
+    ],
+    "unsure": "inheritance type not given by any source reached"
+  },
+  {
+    "name": "Mokoi",
+    "arcana": "Devil",
+    "level": 18,
+    "stats": {
+      "st": 7,
+      "ma": 7,
+      "en": 12,
+      "ag": 16,
+      "lu": 22
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "null",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Evil Touch",
+        "level": 18
+      },
+      {
+        "skill": "Marin Karin",
+        "level": 18
+      },
+      {
+        "skill": "Sonic Punch",
+        "level": 18
+      },
+      {
+        "skill": "Fear Boost",
+        "level": 19
+      },
+      {
+        "skill": "Charm Boost",
+        "level": 21
+      },
+      {
+        "skill": "Evil Smile",
+        "level": 23
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-mokoi-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442848"
+    ],
+    "unsure": "inheritance type not given by any source reached"
+  },
+  {
+    "name": "Baphomet",
+    "arcana": "Devil",
+    "level": 30,
+    "stats": {
+      "st": 20,
+      "ma": 25,
+      "en": 22,
+      "ag": 16,
+      "lu": 19
+    },
+    "affinities": {
+      "fire": "resist",
+      "wind": "weak",
+      "light": "weak",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Maragi",
+        "level": 30
+      },
+      {
+        "skill": "Eiga",
+        "level": 30
+      },
+      {
+        "skill": "Dodge Fire",
+        "level": 30
+      },
+      {
+        "skill": "Fire Boost",
+        "level": 31
+      },
+      {
+        "skill": "Maeiga",
+        "level": 33
+      },
+      {
+        "skill": "Dark Boost",
+        "level": 34
+      },
+      {
+        "skill": "Endure Light",
+        "level": 36
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-baphomet-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442856"
+    ],
+    "unsure": "inheritance type not given by any source reached"
+  },
+  {
+    "name": "Incubus",
+    "arcana": "Devil",
+    "level": 37,
+    "stats": {
+      "st": 22,
+      "ma": 30,
+      "en": 20,
+      "ag": 21,
+      "lu": 28
+    },
+    "affinities": {
+      "slash": "weak",
+      "fire": "null",
+      "light": "weak",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Life Drain",
+        "level": 37
+      },
+      {
+        "skill": "Evil Touch",
+        "level": 37
+      },
+      {
+        "skill": "Eiga",
+        "level": 37
+      },
+      {
+        "skill": "Stagnant Air",
+        "level": 38
+      },
+      {
+        "skill": "Spirit Drain",
+        "level": 39
+      },
+      {
+        "skill": "Maragion",
+        "level": 40
+      },
+      {
+        "skill": "Drain Ability",
+        "level": 42
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-incubus-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442850"
+    ],
+    "unsure": "inheritance type not given by any source reached; En 20 per Samurai Gamers, 30 per Game8"
+  },
+  {
+    "name": "Succubus",
+    "arcana": "Devil",
+    "level": 47,
+    "stats": {
+      "st": 26,
+      "ma": 41,
+      "en": 28,
+      "ag": 33,
+      "lu": 27
+    },
+    "affinities": {
+      "pierce": "weak",
+      "fire": "repel",
+      "light": "weak",
+      "dark": "drain"
+    },
+    "skills": [
+      {
+        "skill": "Maeiga",
+        "level": 47
+      },
+      {
+        "skill": "Sexy Dance",
+        "level": 47
+      },
+      {
+        "skill": "Spirit Drain",
+        "level": 47
+      },
+      {
+        "skill": "Drain Ability",
+        "level": 48
+      },
+      {
+        "skill": "Maragion",
+        "level": 49
+      },
+      {
+        "skill": "Eigaon",
+        "level": 51
+      },
+      {
+        "skill": "Evade Light",
+        "level": 53
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Droplet",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-succubus-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442851",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "inheritance type not given by any source reached"
+  },
+  {
+    "name": "Pazuzu",
+    "arcana": "Devil",
+    "level": 56,
+    "stats": {
+      "st": 34,
+      "ma": 42,
+      "en": 35,
+      "ag": 32,
+      "lu": 34
+    },
+    "affinities": {
+      "ice": "repel",
+      "elec": "weak",
+      "wind": "null",
+      "light": "weak",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Eigaon",
+        "level": 56
+      },
+      {
+        "skill": "Poison Arrow",
+        "level": 56
+      },
+      {
+        "skill": "Poison Mist",
+        "level": 56
+      },
+      {
+        "skill": "Infuriate",
+        "level": 57
+      },
+      {
+        "skill": "Neuro Slash",
+        "level": 58
+      },
+      {
+        "skill": "Masukunda",
+        "level": 59
+      },
+      {
+        "skill": "Ailment Boost",
+        "level": 61
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-pazuzu-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442852"
+    ],
+    "unsure": "inheritance type not given by any source reached"
+  },
+  {
+    "name": "Lilith",
+    "arcana": "Devil",
+    "level": 65,
+    "stats": {
+      "st": 35,
+      "ma": 56,
+      "en": 38,
+      "ag": 44,
+      "lu": 35
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "resist",
+      "elec": "drain",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Mabufudyne",
+        "level": 65
+      },
+      {
+        "skill": "Maziodyne",
+        "level": 65
+      },
+      {
+        "skill": "Sexy Dance",
+        "level": 65
+      },
+      {
+        "skill": "Megidola",
+        "level": 66
+      },
+      {
+        "skill": "Makarakarn",
+        "level": 68
+      },
+      {
+        "skill": "Demonic Decree",
+        "level": 70
+      },
+      {
+        "skill": "Drain Wind",
+        "level": 72
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Soul Sea Drop",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-lilith-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442853",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "inheritance type not given by any source reached"
+  },
+  {
+    "name": "Abaddon",
+    "arcana": "Devil",
+    "level": 76,
+    "stats": {
+      "st": 53,
+      "ma": 61,
+      "en": 48,
+      "ag": 33,
+      "lu": 46
+    },
+    "affinities": {
+      "slash": "drain",
+      "strike": "drain",
+      "fire": "null",
+      "ice": "weak",
+      "light": "weak",
+      "dark": "drain"
+    },
+    "skills": [
+      {
+        "skill": "Virus Breath",
+        "level": 76
+      },
+      {
+        "skill": "Evil Smile",
+        "level": 76
+      },
+      {
+        "skill": "Deathbound",
+        "level": 76
+      },
+      {
+        "skill": "Ailment Boost",
+        "level": 78
+      },
+      {
+        "skill": "Vile Assault",
+        "level": 79
+      },
+      {
+        "skill": "Maragidyne",
+        "level": 81
+      },
+      {
+        "skill": "Drain Ice",
+        "level": 83
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "Abyssal King Tooth",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-abaddon-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442854",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "inheritance type not given by any source reached; Ailment Boost at 78 per Samurai Gamers, 81 per Game8"
+  },
+  {
+    "name": "Beelzebub",
+    "arcana": "Devil",
+    "level": 81,
+    "stats": {
+      "st": 50,
+      "ma": 62,
+      "en": 50,
+      "ag": 60,
+      "lu": 52
+    },
+    "affinities": {
+      "strike": "null",
+      "fire": "weak",
+      "elec": "null",
+      "wind": "null",
+      "light": "weak",
+      "dark": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Mamudoon",
+        "level": 81
+      },
+      {
+        "skill": "Maeigaon",
+        "level": 81
+      },
+      {
+        "skill": "Evil Smile",
+        "level": 81
+      },
+      {
+        "skill": "Demonic Decree",
+        "level": 82
+      },
+      {
+        "skill": "Megidolaon",
+        "level": 84
+      },
+      {
+        "skill": "Concentrate",
+        "level": 85
+      },
+      {
+        "skill": "Dark Amp",
+        "level": 87
+      }
+    ],
+    "origin": "special",
+    "unlock": "Devil Social Link rank 10",
+    "inherit": null,
+    "heart_item": "Lord of Flies Wings",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-beelzebub-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442855",
+      "https://www.powerpyx.com/persona-3-reload-full-persona-compendium/",
+      "https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r",
+      "https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them"
+    ],
+    "unsure": "inheritance type not given by any source reached; both special (Incubus, Succubus, Pazuzu, Lilith, Baal Zebul, Abaddon) and locked by max Devil Social Link; unlock item name not found; Demonic Decree 82 only in Samurai Gamers"
+  }
+]

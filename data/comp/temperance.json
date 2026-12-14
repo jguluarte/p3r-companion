@@ -1,0 +1,444 @@
+[
+  {
+    "name": "Nigi Mitama",
+    "arcana": "Temperance",
+    "level": 12,
+    "stats": {
+      "st": 6,
+      "ma": 10,
+      "en": 9,
+      "ag": 10,
+      "lu": 8
+    },
+    "affinities": {
+      "elec": "weak",
+      "wind": "null",
+      "light": "resist",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Media",
+        "level": 12
+      },
+      {
+        "skill": "Garu",
+        "level": 12
+      },
+      {
+        "skill": "Baisudi",
+        "level": 12
+      },
+      {
+        "skill": "Magaru",
+        "level": 14
+      },
+      {
+        "skill": "Sharp Student",
+        "level": 15
+      },
+      {
+        "skill": "Recarm",
+        "level": 17
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-nigi-mitama-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442838"
+    ],
+    "unsure": "inherit type not found in Reload sources"
+  },
+  {
+    "name": "Mitra",
+    "arcana": "Temperance",
+    "level": 22,
+    "stats": {
+      "st": 13,
+      "ma": 19,
+      "en": 16,
+      "ag": 10,
+      "lu": 15
+    },
+    "affinities": {
+      "ice": "null",
+      "elec": "weak",
+      "light": "null"
+    },
+    "skills": [
+      {
+        "skill": "Bufu",
+        "level": 22
+      },
+      {
+        "skill": "Makouha",
+        "level": 22
+      },
+      {
+        "skill": "Counter",
+        "level": 23
+      },
+      {
+        "skill": "Diarama",
+        "level": 24
+      },
+      {
+        "skill": "Kouga",
+        "level": 26
+      },
+      {
+        "skill": "Dodge Elec",
+        "level": 27
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-mithra-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442846",
+      "https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/"
+    ],
+    "unsure": "ice/light null per SG; Game8 table garbled (reads as resist); inherit type not found in Reload sources"
+  },
+  {
+    "name": "Genbu",
+    "arcana": "Temperance",
+    "level": 30,
+    "stats": {
+      "st": 18,
+      "ma": 17,
+      "en": 30,
+      "ag": 12,
+      "lu": 20
+    },
+    "affinities": {
+      "ice": "null",
+      "elec": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Dekunda",
+        "level": 30
+      },
+      {
+        "skill": "Auto-Rakukaja",
+        "level": 30
+      },
+      {
+        "skill": "Null Confuse",
+        "level": 30
+      },
+      {
+        "skill": "Resist Strike",
+        "level": 31
+      },
+      {
+        "skill": "Null Rage",
+        "level": 32
+      },
+      {
+        "skill": "Anti-Ice Master",
+        "level": 33
+      },
+      {
+        "skill": "Resist Wind",
+        "level": 35
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-genbu-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442840",
+      "https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/"
+    ],
+    "unsure": "ice null from SG only (Game8 table garbled); Lv33 skill named Anti-Ice by Game8; inherit type not found in Reload sources"
+  },
+  {
+    "name": "Seiryu",
+    "arcana": "Temperance",
+    "level": 38,
+    "stats": {
+      "st": 24,
+      "ma": 31,
+      "en": 27,
+      "ag": 21,
+      "lu": 18
+    },
+    "affinities": {
+      "ice": "null",
+      "elec": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Mabufula",
+        "level": 38
+      },
+      {
+        "skill": "Mediarama",
+        "level": 38
+      },
+      {
+        "skill": "Matarunda",
+        "level": 39
+      },
+      {
+        "skill": "Tetrakarn",
+        "level": 40
+      },
+      {
+        "skill": "Amrita Drop",
+        "level": 41
+      },
+      {
+        "skill": "Bufudyne",
+        "level": 43
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-seiryu-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442841",
+      "https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/"
+    ],
+    "unsure": "ice null from SG only (Game8 table garbled); inherit type not found in Reload sources"
+  },
+  {
+    "name": "Okuninushi",
+    "arcana": "Temperance",
+    "level": 44,
+    "stats": {
+      "st": 35,
+      "ma": 32,
+      "en": 29,
+      "ag": 24,
+      "lu": 19
+    },
+    "affinities": {
+      "fire": "null",
+      "elec": "repel",
+      "wind": "weak",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Getsu-ei",
+        "level": 44
+      },
+      {
+        "skill": "Deathbound",
+        "level": 44
+      },
+      {
+        "skill": "Maragion",
+        "level": 44
+      },
+      {
+        "skill": "Marakukaja",
+        "level": 45
+      },
+      {
+        "skill": "Fire Break",
+        "level": 46
+      },
+      {
+        "skill": "Agidyne",
+        "level": 47
+      },
+      {
+        "skill": "Evade Fire",
+        "level": 49
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-okuninushi-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442842"
+    ],
+    "unsure": "fire null/elec repel from SG only (Game8 table garbled); inherit type not found in Reload sources"
+  },
+  {
+    "name": "Suzaku",
+    "arcana": "Temperance",
+    "level": 55,
+    "stats": {
+      "st": 31,
+      "ma": 40,
+      "en": 32,
+      "ag": 42,
+      "lu": 31
+    },
+    "affinities": {
+      "fire": "repel",
+      "ice": "weak",
+      "light": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Maragion",
+        "level": 55
+      },
+      {
+        "skill": "Diarahan",
+        "level": 55
+      },
+      {
+        "skill": "Samarecarm",
+        "level": 55
+      },
+      {
+        "skill": "Regenerate 3",
+        "level": 56
+      },
+      {
+        "skill": "Agidyne",
+        "level": 57
+      },
+      {
+        "skill": "Fast Heal",
+        "level": 59
+      },
+      {
+        "skill": "Fire Amp",
+        "level": 61
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-suzaku-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442843"
+    ],
+    "unsure": "inherit type not found in Reload sources"
+  },
+  {
+    "name": "Byakko",
+    "arcana": "Temperance",
+    "level": 63,
+    "stats": {
+      "st": 45,
+      "ma": 44,
+      "en": 50,
+      "ag": 39,
+      "lu": 30
+    },
+    "affinities": {
+      "fire": "weak",
+      "ice": "null",
+      "elec": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Mabufula",
+        "level": 63
+      },
+      {
+        "skill": "Freeze Boost",
+        "level": 63
+      },
+      {
+        "skill": "Heat Wave",
+        "level": 63
+      },
+      {
+        "skill": "Soul Shift",
+        "level": 64
+      },
+      {
+        "skill": "Evade Fire",
+        "level": 66
+      },
+      {
+        "skill": "Mabufudyne",
+        "level": 67
+      },
+      {
+        "skill": "Enduring Soul",
+        "level": 69
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Koromaru's Linked Episodes (Koromaru's Collar)",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-byakko-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442844",
+      "https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/"
+    ],
+    "unsure": "affinities per SG; Game8 table garbled and disagrees; inherit type not found in Reload sources"
+  },
+  {
+    "name": "Yurlungur",
+    "arcana": "Temperance",
+    "level": 71,
+    "stats": {
+      "st": 41,
+      "ma": 45,
+      "en": 63,
+      "ag": 42,
+      "lu": 38
+    },
+    "affinities": {
+      "fire": "resist",
+      "elec": "resist",
+      "light": "resist",
+      "dark": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Kougaon",
+        "level": 71
+      },
+      {
+        "skill": "Evade Elec",
+        "level": 71
+      },
+      {
+        "skill": "Evade Fire",
+        "level": 71
+      },
+      {
+        "skill": "Maziodyne",
+        "level": 72
+      },
+      {
+        "skill": "Revolution",
+        "level": 74
+      },
+      {
+        "skill": "Makougaon",
+        "level": 75
+      },
+      {
+        "skill": "Evade Dark",
+        "level": 77
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Temperance rank 10 (max Temperance Social Link)",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-yurlungur-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442845",
+      "https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas"
+    ],
+    "unsure": "inherit type not found in Reload sources"
+  }
+]

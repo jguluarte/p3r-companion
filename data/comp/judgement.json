@@ -1,0 +1,359 @@
+[
+  {
+    "name": "Anubis",
+    "arcana": "Judgement",
+    "level": 40,
+    "stats": {
+      "st": 27,
+      "ma": 35,
+      "en": 30,
+      "ag": 21,
+      "lu": 26
+    },
+    "affinities": {
+      "light": "null",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Hamaon",
+        "level": 40
+      },
+      {
+        "skill": "Mudoon",
+        "level": 40
+      },
+      {
+        "skill": "Maeiga",
+        "level": 40
+      },
+      {
+        "skill": "Makouga",
+        "level": 41
+      },
+      {
+        "skill": "Makarakarn",
+        "level": 43
+      },
+      {
+        "skill": "Growth 2",
+        "level": 44
+      },
+      {
+        "skill": "Resist Dark",
+        "level": 45
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-anubis-persona-guide/",
+      "https://game8.co/games/Persona-3-Reload/archives/442891"
+    ],
+    "unsure": "inheritance type not found in sources"
+  },
+  {
+    "name": "Trumpeter",
+    "arcana": "Judgement",
+    "level": 59,
+    "stats": {
+      "st": 44,
+      "ma": 44,
+      "en": 37,
+      "ag": 35,
+      "lu": 33
+    },
+    "affinities": {
+      "ice": "null",
+      "wind": "weak",
+      "light": "repel",
+      "dark": "null"
+    },
+    "skills": [
+      {
+        "skill": "Hamaon",
+        "level": 59
+      },
+      {
+        "skill": "Mudoon",
+        "level": 59
+      },
+      {
+        "skill": "High Counter",
+        "level": 59
+      },
+      {
+        "skill": "Makougaon",
+        "level": 60
+      },
+      {
+        "skill": "Resist Ailments",
+        "level": 62
+      },
+      {
+        "skill": "Mediarahan",
+        "level": 63
+      },
+      {
+        "skill": "Debilitate",
+        "level": 65
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": "almighty",
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-trumpeter-persona-guide/",
+      "https://fusionhelper.com/p3r/personas/trumpeter/",
+      "https://megatenwiki.com/wiki/Gameplay:Trumpeter"
+    ],
+    "unsure": "megatenwiki Episode Aigis table gives learn levels 60/61/62/63; used SG and fusionhelper"
+  },
+  {
+    "name": "Michael",
+    "arcana": "Judgement",
+    "level": 70,
+    "stats": {
+      "st": 56,
+      "ma": 48,
+      "en": 46,
+      "ag": 37,
+      "lu": 42
+    },
+    "affinities": {
+      "slash": "resist",
+      "pierce": "resist",
+      "wind": "weak",
+      "light": "repel",
+      "dark": "resist"
+    },
+    "skills": [
+      {
+        "skill": "Heaven's Blade",
+        "level": 70
+      },
+      {
+        "skill": "Divine Judgment",
+        "level": 70
+      },
+      {
+        "skill": "Angelic Grace",
+        "level": 70
+      },
+      {
+        "skill": "Makougaon",
+        "level": 72
+      },
+      {
+        "skill": "Maziodyne",
+        "level": 73
+      },
+      {
+        "skill": "Heat Riser",
+        "level": 75
+      },
+      {
+        "skill": "Drain Pierce",
+        "level": 77
+      }
+    ],
+    "origin": "locked",
+    "unlock": "Ken's Social Link max (Ken's Silver Key)",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-michael-persona-guide/",
+      "https://fusionhelper.com/p3r/personas/michael/",
+      "https://game8.co/games/Persona-3-Reload/archives/442893"
+    ],
+    "unsure": "inheritance type not found in sources; SG spells it Divine Judgement"
+  },
+  {
+    "name": "Satan",
+    "arcana": "Judgement",
+    "level": 82,
+    "stats": {
+      "st": 55,
+      "ma": 68,
+      "en": 52,
+      "ag": 43,
+      "lu": 53
+    },
+    "affinities": {
+      "fire": "resist",
+      "ice": "repel",
+      "wind": "weak",
+      "dark": "drain"
+    },
+    "skills": [
+      {
+        "skill": "Diamond Dust",
+        "level": 82
+      },
+      {
+        "skill": "Maeigaon",
+        "level": 82
+      },
+      {
+        "skill": "Resist Ailments",
+        "level": 82
+      },
+      {
+        "skill": "Megidolaon",
+        "level": 83
+      },
+      {
+        "skill": "Concentrate",
+        "level": 84
+      },
+      {
+        "skill": "Debilitate",
+        "level": 86
+      },
+      {
+        "skill": "Repel Wind",
+        "level": 88
+      },
+      {
+        "skill": "Black Viper",
+        "level": 89
+      }
+    ],
+    "origin": "normal",
+    "unlock": "",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-satan-persona-guide/",
+      "https://fusionhelper.com/p3r/personas/satan/",
+      "https://game8.co/games/Persona-3-Reload/archives/442894"
+    ],
+    "unsure": "inheritance type not found in sources"
+  },
+  {
+    "name": "Lucifer",
+    "arcana": "Judgement",
+    "level": 89,
+    "stats": {
+      "st": 70,
+      "ma": 70,
+      "en": 61,
+      "ag": 51,
+      "lu": 55
+    },
+    "affinities": {
+      "fire": "drain",
+      "elec": "drain",
+      "dark": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Megidolaon",
+        "level": 89
+      },
+      {
+        "skill": "Debilitate",
+        "level": 89
+      },
+      {
+        "skill": "Brave Blade",
+        "level": 89
+      },
+      {
+        "skill": "Inferno",
+        "level": 90
+      },
+      {
+        "skill": "Panta Rhei",
+        "level": 92
+      },
+      {
+        "skill": "Diamond Dust",
+        "level": 94
+      },
+      {
+        "skill": "Resist Phys",
+        "level": 96
+      }
+    ],
+    "origin": "special",
+    "unlock": "Elizabeth's Request #81; Samael + Abaddon + Beelzebub + Satan + Helel",
+    "inherit": null,
+    "heart_item": "",
+    "sources": [
+      "https://samurai-gamers.com/persona-3-reload/p3re-lucifer-persona-guide/",
+      "https://fusionhelper.com/p3r/personas/lucifer/",
+      "https://game8.co/games/Persona-3-Reload/archives/442895",
+      "https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/"
+    ],
+    "unsure": "inheritance type not found in sources"
+  },
+  {
+    "name": "Messiah",
+    "arcana": "Judgement",
+    "level": 91,
+    "stats": {
+      "st": 65,
+      "ma": 70,
+      "en": 62,
+      "ag": 59,
+      "lu": 59
+    },
+    "affinities": {
+      "fire": "resist",
+      "ice": "resist",
+      "elec": "resist",
+      "wind": "resist",
+      "light": "repel",
+      "dark": "repel"
+    },
+    "skills": [
+      {
+        "skill": "Megidolaon",
+        "level": 91
+      },
+      {
+        "skill": "God's Hand",
+        "level": 91
+      },
+      {
+        "skill": "Salvation",
+        "level": 91
+      },
+      {
+        "skill": "Enduring Soul",
+        "level": 92
+      },
+      {
+        "skill": "Regenerate 3",
+        "level": 93
+      },
+      {
+        "skill": "Invigorate 3",
+        "level": 94
+      },
+      {
+        "skill": "Null Phys",
+        "level": 96
+      },
+      {
+        "skill": "Magic Ability",
+        "level": 98
+      }
+    ],
+    "origin": "special",
+    "unlock": "Judgement rank 10; Orpheus + Thanatos",
+    "inherit": "light a",
+    "heart_item": "Savior's Augite",
+    "sources": [
+      "https://megatenwiki.com/wiki/Gameplay:Messiah",
+      "https://samurai-gamers.com/persona-3-reload/p3re-messiah-persona-guide/",
+      "https://fusionhelper.com/p3r/personas/messiah/",
+      "https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/"
+    ],
+    "unsure": "heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 99); Episode Aigis table has Null Phys 95, Magic Ability 96"
+  }
+]
