@@ -1810,8 +1810,9 @@ function renderFuse() {
     el.dataset.built = 1;
     el.innerHTML =
       `<h2>Fuse</h2><div id="fset"></div>
-<section class="card"><h3>Builder` +
-      `</h3><p class="lead">Pick a target, the skills you want on it, and a ` +
+<section class="card" aria-labelledby="builder-heading">` +
+      `<h3 id="builder-heading">Builder</h3><p class="lead">Pick a target, ` +
+      `the skills you want on it, and a ` +
       `Persona to start from if you have one. Plans prefer what you carry ` +
       `and have registered, and can fuse an ingredient first to pass a ` +
       `skill on.</p>
@@ -1830,7 +1831,8 @@ function renderFuse() {
 <p class="why" id="bmsg" role="status" hidden></p><div ` +
       `class="bsk" id="bsk"></div><div id="bout" aria-live="polite">` +
       `</div></section>
-<section class="card"><h3>Calculator</h3><div ` +
+<section class="card" aria-labelledby="calculator-heading">` +
+      `<h3 id="calculator-heading">Calculator</h3><div ` +
       `class="bform"><label class="fld"><span>Persona A</span><input ` +
       `data-ac="p" autocapitalize="off" spellcheck="false" id="ca" ` +
       `placeholder="Persona name" autocomplete="off"></label><label ` +
@@ -1943,7 +1945,8 @@ function renderCalc() {
     B = CP[PT.calc.b];
   let h = "";
   if (A && B) {
-    const r = fuse(A, B, !!PT.opts.ignore);
+    const r = fuse(A, B, !!PT.opts.ignore),
+      lockedOut = !PT.opts.ignore && COMP.chart[A.ai][B.ai] >= 0;
     h = r
       ? `<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.p)} <small>${r.p.a} · ` +
         `Lv ${r.p.l}${r.special ? " · special" : ""}</small>` +
@@ -1953,7 +1956,7 @@ function renderCalc() {
           .join("")}`
       : A === B
         ? `<p class="lead">Pick two different Personas.</p>`
-        : `<p class="lead">These two don't fuse into anything${PT.opts.ignore ? "" : " you can get yet"}.</p>`;
+        : `<p class="lead">These two don't fuse into anything${lockedOut ? " you can get yet" : ""}.</p>`;
     if (r && r.differ)
       h += `<p class="unsure">Same-Arcana fusion: guides give different rules, so check this one in game.</p>`;
     if (r && r.cap)
