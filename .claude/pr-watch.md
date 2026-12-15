@@ -16,8 +16,10 @@ comment tools take its slug, `522e21df-0cd2-496e-a0b5-ca597ba11155`.
 
 ## Each comment check
 
-A subagent calls `read_comments` on that slug and compares the threads with
-the last-seen set: each thread's id and its comment count.
+A subagent calls `read_comments` on that slug and looks only at open
+(unresolved) threads, comparing them with the last-seen set: each thread's id
+and its comment count. An open thread it hasn't seen is new; an open thread
+whose comment count grew is changed. Resolved threads are done and skipped.
 
 It reports only new or changed threads: the thread id, the anchor label, the
 first author, and the new comment text. The raw JSON never comes back into the
