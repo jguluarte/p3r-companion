@@ -84,9 +84,9 @@ test.describe("a page with no account to save to", () => {
   });
 
   test("keeps what he checked off over a reload", async ({ page }) => {
-    await page.getByLabel("Tartarus tutorial").check();
+    await day(page, "4/18").getByLabel("Story event → Fool 1").check();
     await page.reload();
-    await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
+    await expect(page.locator("#where")).toHaveText("4/20 ~ Evening");
   });
 
   test("keeps what he unchecked again over a reload", async ({ page }) => {
@@ -122,19 +122,19 @@ test.describe("his progress saved from his iPad", () => {
 
   test.beforeEach(async ({ account }) => {
     ipad = await account.openPage();
-    await ipad.getByLabel("Tartarus tutorial").check();
+    await day(ipad, "4/18").getByLabel("Story event → Fool 1").check();
     await sentToAccount(ipad);
   });
 
   test("his iPhone opens where the iPad got to", async ({ account }) => {
     const iphone = await account.openPage();
-    await expect(iphone.locator("#where")).toHaveText("4/21 ~ Afternoon");
+    await expect(iphone.locator("#where")).toHaveText("4/20 ~ Evening");
   });
 
   test("comes back after the browser forgot the page", async () => {
     await ipad.evaluate(() => localStorage.clear());
     await ipad.reload();
-    await expect(ipad.locator("#where")).toHaveText("4/21 ~ Afternoon");
+    await expect(ipad.locator("#where")).toHaveText("4/20 ~ Evening");
   });
 
   test("comes back when the browser's copy isn't a save", async () => {
@@ -142,14 +142,14 @@ test.describe("his progress saved from his iPad", () => {
       for (const key of Object.keys(localStorage)) localStorage[key] = "{";
     });
     await ipad.reload();
-    await expect(ipad.locator("#where")).toHaveText("4/21 ~ Afternoon");
+    await expect(ipad.locator("#where")).toHaveText("4/20 ~ Evening");
   });
 
   test("stays when his account holds empty documents", async ({ account }) => {
     for (const docPath of account.docs.keys()) account.docs.set(docPath, {});
     await ipad.reload();
     await matchesAccount(ipad);
-    await expect(ipad.locator("#where")).toHaveText("4/21 ~ Afternoon");
+    await expect(ipad.locator("#where")).toHaveText("4/20 ~ Evening");
   });
 });
 
@@ -159,7 +159,7 @@ test.describe("his iPad left open while he plays on his iPhone", () => {
   test.beforeEach(async ({ account }) => {
     ipad = await account.openPage();
     const iphone = await account.openPage();
-    await iphone.getByLabel("Tartarus tutorial").check();
+    await day(iphone, "4/18").getByLabel("Story event → Fool 1").check();
     await sentToAccount(iphone);
   });
 
@@ -168,14 +168,14 @@ test.describe("his iPad left open while he plays on his iPhone", () => {
     await expect(ipad.getByRole("status")).toContainText(
       "Another device saved your progress.",
     );
-    await expect(ipad.locator("#where")).toHaveText("4/20 ~ Dark Hour");
+    await expect(ipad.locator("#where")).toHaveText("4/18 ~ Evening");
   });
 
   test("loads the iPhone's save when he taps Refresh", async () => {
     await comeBackTo(ipad);
     await ipad.getByRole("button", { name: "Refresh" }).click();
     await expect(ipad.getByRole("status")).toBeHidden();
-    await expect(ipad.locator("#where")).toHaveText("4/21 ~ Afternoon");
+    await expect(ipad.locator("#where")).toHaveText("4/20 ~ Evening");
   });
 
   test("never sends the iPad's older progress", async ({ account }) => {
@@ -184,7 +184,7 @@ test.describe("his iPad left open while he plays on his iPhone", () => {
       "Another device saved your progress.",
     );
     const mac = await account.openPage();
-    await expect(mac.locator("#where")).toHaveText("4/21 ~ Afternoon");
+    await expect(mac.locator("#where")).toHaveText("4/20 ~ Evening");
   });
 });
 

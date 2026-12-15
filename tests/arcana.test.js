@@ -125,6 +125,27 @@ test.describe("Magician rank 2 checked off on the Schedule", () => {
   });
 });
 
+test.describe("the Fool's ranks 1 and 2 checked off on the Schedule", () => {
+  let fool;
+
+  test.beforeEach(async ({ page }) => {
+    const day = (date) =>
+      page.locator("section.day", {
+        has: page.getByRole("heading", { name: date }),
+      });
+    await day("4/18").getByLabel("Story event → Fool 1").check();
+    await day("4/20").getByLabel("Story event → Fool 2").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    fool = page.getByRole("region", { name: "Fool" });
+  });
+
+  test("shows rank 2 on the Fool card", async ({ page }) => {
+    await expect(fool).toContainText("Rank 2/10");
+    await expect(page.getByRole("link", { name: "Fool 2/10" })).toBeVisible();
+  });
+});
+
 test.describe("a new game's Next Social Links, on the Schedule", () => {
   let nextLinks;
 
@@ -133,7 +154,7 @@ test.describe("a new game's Next Social Links, on the Schedule", () => {
   });
 
   test("lists the next five rank-ups past rank 1", async () => {
-    // the first five such lines from 4/20 on (src/schedule.txt)
+    // the first five such lines from 4/18 on (src/schedule.txt)
     await expect(nextLinks).toHaveCount(5);
     await expect(nextLinks).toContainText([
       "Kazushi (2, Any, Any) → Chariot 2",
@@ -145,9 +166,9 @@ test.describe("a new game's Next Social Links, on the Schedule", () => {
   });
 
   test("dates a rank-up and counts the days to it from Now", async () => {
-    // Now is 4/20's Dark Hour, and Kazushi's Chariot 2 is on 4/24
+    // Now is 4/18's evening, and Kazushi's Chariot 2 is on 4/24
     await expect(nextLinks.nth(0)).toContainText("4/24");
-    await expect(nextLinks.nth(0)).toContainText("In 4 days");
+    await expect(nextLinks.nth(0)).toContainText("In 6 days");
   });
 
   test("moves on past a rank-up once it's checked off", async ({ page }) => {

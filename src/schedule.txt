@@ -2,6 +2,8 @@
 4/9|M|Stay awake in class
 4/9|DH|Story battle
 4/18|A|Class answer: middens
+4/18|E|Story event → Fool 1
+4/20|E|Story event → Fool 2
 4/20|DH|Tartarus tutorial
 4/21|A|Stay awake in class
 4/21|AS|Skip weapons, save money for the arcade;Buy Weird Takoyaki at Octopia, Strip Mall (a later day is fine if short on cash);Arcade: House of the Deceased
