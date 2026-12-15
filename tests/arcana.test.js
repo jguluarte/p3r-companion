@@ -155,3 +155,41 @@ test.describe("a new game's Next Social Links, on the Schedule", () => {
     await expect(nextLinks.nth(4)).toContainText("MMORPG (1, 2) → Hermit 2");
   });
 });
+
+test.describe("a new game's Social Link days, on the Schedule", () => {
+  const day = (page, date) =>
+    page
+      .locator("#list section")
+      .filter({ has: page.getByRole("heading", { name: date }) });
+
+  test("marks a day with a rank-up for its Arcana", async ({ page }) => {
+    // "Kazushi (2, Any, Any) → Chariot 2" on 4/24 (src/schedule.txt)
+    await expect(
+      day(page, "4/24").getByRole("img", { name: "Chariot rank-up" }),
+    ).toBeVisible();
+  });
+
+  test("marks each Arcana that ranks up on a day", async ({ page }) => {
+    // "Fuuka (1, Any, 1) → Priestess 2", "Tanaka (1, 1) → Devil 2" on 7/4
+    const marks = day(page, "7/4").getByRole("img");
+    await expect(marks).toHaveCount(2);
+    await expect(marks.nth(0)).toHaveAccessibleName("Priestess rank-up");
+    await expect(marks.nth(1)).toHaveAccessibleName("Devil rank-up");
+  });
+
+  test("leaves a day with only rank 1 unmarked", async ({ page }) => {
+    // "Join the track team → Chariot 1" and "Yuko event (1, 1)" on 4/23
+    await expect(day(page, "4/23").getByRole("img")).toHaveCount(0);
+  });
+
+  test("colours a day's mark as its Arcana", async ({ page }) => {
+    const colour = (text) => text.evaluate((e) => getComputedStyle(e).color);
+    const mark = day(page, "4/24").getByRole("img", {
+      name: "Chariot rank-up",
+    });
+    const tag = page
+      .locator("label", { hasText: "Kazushi (2, Any, Any) → Chariot 2" })
+      .getByText("Chariot", { exact: true });
+    expect(await colour(mark)).toEqual(await colour(tag));
+  });
+});
