@@ -1377,7 +1377,7 @@ function renderPersona(slug) {
     `<div class="ph" style="--c:${A.c}"><a href="#personas" class="back">All Personas</a>
 <div class="phh"><a class="pill" ` +
     `href="#arc-${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span ` +
-    `class="lvb">Lv ${p.l}</span>${kindTag(p)}` +
+    `class="lvb" title="Base level">Lv ${p.l}</span>${kindTag(p)}` +
     `${
       st.s !== "lock"
         ? statusChip(p).replace(/<span class="st mine">.*?<\/span>/, "")
@@ -1406,7 +1406,8 @@ ${
 ${dlc}${(p.x || []).map((x) => `<p class="unsure">${esc(x)}</p>`).join("")}${settingsHtml()}</div>
 <div class="pgrid" style="--c:${A.c}">
 <section class="card"><h3>Stats` +
-    `</h3><div class="stats">` +
+    `</h3><div class="stats" role="img" aria-label="` +
+    `${STATS.map((x, i) => `${x} ${p.st[i]}`).join(", ")}">` +
     `${p.st
       .map(
         (v, i) =>
