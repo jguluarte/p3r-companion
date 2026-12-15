@@ -5178,15 +5178,9 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
            otherwise its recipe's ingredients he hasn't registered or isn't
            carrying */
         const needsFor = (it, j) =>
-          !it.ps.recs[j] ||
-          stepDone(it, j) ||
-          unchecked.has(`${it.id}~${j}`) ||
-          mine(CP[it.ps.ns[j]])
+          !it.ps.recs[j] || stepDone(it, j) || mine(CP[it.ps.ns[j]])
             ? []
             : it.ps.recs[j].filter((n) => !mine(CP[n]));
-        /* fuse lines he unchecked since the page opened: they were checked
-           off, so they stay free to check off again */
-        const unchecked = new Set();
         function showNeeds(box, needs) {
           const line = box.parentElement;
           box.disabled = needs.length > 0;
@@ -5580,7 +5574,6 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             if (state.done.has(pid))
               subs.forEach((x) => state.done.add(subId(x)));
             own = b.checked ? useUp(pit, j) : unUse(pit, j);
-            if (!b.checked) unchecked.add(subId(b));
             b.checked ? state.done.add(subId(b)) : state.done.delete(subId(b));
             ROWN = null;
             b.parentElement.classList.toggle("x", b.checked);
@@ -5633,11 +5626,9 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                       x.dispatchEvent(new Event("change", { bubbles: true }));
                     }
                   });
-          if (!b.checked && !fromSub) {
+          if (!b.checked && !fromSub)
             for (const x of subBoxes)
               if (x.dataset.sub === id) state.done.delete(subId(x));
-            if (it.ps) it.ps.ns.forEach((n, j) => unchecked.add(`${id}~${j}`));
-          }
           state.t = Date.now();
           saveLocal();
           queueSave("s");

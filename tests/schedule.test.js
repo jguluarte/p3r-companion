@@ -137,21 +137,6 @@ test.describe("a new game", () => {
     ).toBeEnabled();
   });
 
-  test("lets 5/2's Valkyrie be checked off again after he unchecks it", async ({
-    page,
-  }) => {
-    const have = page.getByRole("checkbox", { name: "Have these 4 Personas" });
-    const valkyrie = page.getByRole("checkbox", {
-      name: "Velvet Room: fuse Valkyrie",
-    });
-    await have.check();
-    await page.clock.runFor(2500);
-    await valkyrie.check();
-    await have.uncheck();
-    await valkyrie.uncheck();
-    await expect(valkyrie).toBeEnabled();
-  });
-
   test("keeps 5/2's Valkyrie from being checked off until Forneus and Omoikane are his", async ({
     page,
   }) => {
