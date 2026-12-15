@@ -23,18 +23,19 @@ test.describe("a new game, opened in WebKit", () => {
     await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
   });
 
-  test("colours the slot in the bar as the Schedule outlines 4/20", async ({
+  test("shows Dark Hour in the bar as 4/20's card labels it", async ({
     page,
   }) => {
+    const look = (e) => {
+      const { color, fontSize, textTransform } = getComputedStyle(e);
+      return { color, fontSize, textTransform };
+    };
     const april20 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/20" }),
     });
-    const slot = page.locator("#where").getByText("Dark Hour");
-    const outline = await april20.evaluate(
-      (e) => getComputedStyle(e).borderColor,
-    );
-    const colour = await slot.evaluate((e) => getComputedStyle(e).color);
-    expect(colour).toBe(outline);
+    const inBar = page.locator("#where").getByText("Dark Hour");
+    const onCard = april20.getByText("Dark Hour", { exact: true });
+    expect(await inBar.evaluate(look)).toEqual(await onCard.evaluate(look));
   });
 
   test("opens Settings", async ({ page }) => {

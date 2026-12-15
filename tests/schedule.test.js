@@ -105,18 +105,19 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
-  test("colours the slot in the bar as the Schedule outlines 4/21", async ({
+  test("shows Afternoon in the bar as 4/21's card labels it", async ({
     page,
   }) => {
+    const look = (e) => {
+      const { color, fontSize, textTransform } = getComputedStyle(e);
+      return { color, fontSize, textTransform };
+    };
     const april21 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/21" }),
     });
-    const slot = page.locator("#where").getByText("Afternoon");
-    const outline = await april21.evaluate(
-      (e) => getComputedStyle(e).borderColor,
-    );
-    const colour = await slot.evaluate((e) => getComputedStyle(e).color);
-    expect(colour).toBe(outline);
+    const inBar = page.locator("#where").getByText("Afternoon");
+    const onCard = april21.getByText("Afternoon", { exact: true });
+    expect(await inBar.evaluate(look)).toEqual(await onCard.evaluate(look));
   });
 
   test("folds 4/20 away", async ({ page }) => {

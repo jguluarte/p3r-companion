@@ -118,9 +118,6 @@
         color: var(--ink);
         font-weight: 600;
       }
-      .prog span {
-        color: var(--acc);
-      }
       .track {
         height: 3px;
         background: var(--line);
@@ -5247,7 +5244,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
           document.getElementById("where").innerHTML = nx
             ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
-              `<span>${SLOTS[nx.slot][0]}</span>`
+              `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
+              `${SLOTS[nx.slot][0]}</span>`
             : `All ${tot} done`;
           const L = curLvl();
           if (document.activeElement !== lvlIn) paintLvl();
