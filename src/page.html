@@ -265,17 +265,6 @@
       .setb[hidden] {
         display: none;
       }
-      .ns {
-        display: none;
-      }
-      @media (max-width: 430px), (min-width: 692px) and (max-width: 960px) {
-        .nl {
-          display: none;
-        }
-        .ns {
-          display: inline;
-        }
-      }
       .dsel {
         display: flex;
         gap: 8px;
@@ -1784,7 +1773,14 @@
     <div class="bar">
       <div class="in">
         <div class="row1">
-          <div class="prog" id="where">Loading…</div>
+          <button
+            class="main"
+            id="jump"
+            type="button"
+            aria-label="Go to where you are now"
+          >
+            Now
+          </button>
           <button
             type="button"
             class="setb"
@@ -1820,14 +1816,7 @@
               /></svg
             ><i class="dot" hidden></i>
           </button>
-          <button
-            class="main"
-            id="jump"
-            type="button"
-            aria-label="Go to where you are now"
-          >
-            Now
-          </button>
+          <div class="prog" id="where">Loading…</div>
         </div>
         <nav class="tabs" aria-label="Sections">
           <a href="#schedule" data-tab="schedule">Schedule</a
@@ -5254,14 +5243,9 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           document.getElementById("fill").style.width =
             ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
           document.getElementById("where").innerHTML = nx
-            ? `Now: <b>${nx.day.m}/${nx.day.d} ` +
-              `${
-                nx.slot === "DH"
-                  ? SLOTS[nx.slot][0]
-                  : SLOTS[nx.slot][0].toLowerCase()
-              }` +
-              `</b> · <span class="nl">${n} of ${tot} done</span><span class="ns">` +
-              `${n}/${tot}</span>`
+            ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
+              `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
+              `${SLOTS[nx.slot][0]}</span>`
             : `All ${tot} done`;
           const L = curLvl();
           if (document.activeElement !== lvlIn) paintLvl();
