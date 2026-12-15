@@ -409,6 +409,17 @@
         font-family: Inter, sans-serif;
         font-weight: 600;
       }
+      .rankups {
+        display: flex;
+        gap: 5px;
+      }
+      .rankup {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        color: var(--c);
+        background: currentColor;
+      }
       .free {
         color: var(--dim);
         font-size: 13px;
@@ -4865,9 +4876,20 @@
                     : gap.join(", ")
                 }</span>`;
           }
+          const rankUps = new Set(
+            day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.c.a)),
+          );
+          const rankUpMarks = [...rankUps]
+            .map(
+              (a) =>
+                `<span class="rankup" role="img" title="${a} rank-up" ` +
+                `style="--c:${ARC[a].c}"></span>`,
+            )
+            .join("");
           return (
             `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
             `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
+            `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
             `<button class="dsum" type="button" data-k="${day.k}" ` +
             `aria-expanded="false" hidden></button>${free}</div>` +
             day.slots
