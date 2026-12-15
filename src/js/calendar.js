@@ -8,5 +8,5 @@ export const SLOTS = {
   E: ["Evening", 6],
   DH: ["Dark Hour", 7],
 };
-export const yr = (m) => (m >= 4 ? 2009 : 2010);
-export const sk = (m, d) => yr(m) * 10000 + m * 100 + d;
+export const year = (month) => (month >= 4 ? 2009 : 2010);
+export const dateKey = (month, day) => year(month) * 10000 + month * 100 + day;

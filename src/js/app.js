@@ -1,5 +1,5 @@
 import { GameState } from "./game_state.js";
-import { SLOTS, yr, sk } from "./calendar.js";
+import { SLOTS, year, dateKey } from "./calendar.js";
 import {
   PHONE,
   SETUP,
@@ -195,7 +195,7 @@ for (const line of document
   .split("\n")) {
   const [mdS, slot, facts] = line.split("|");
   const [m, d] = mdS.split("/").map(Number);
-  const k = sk(m, d);
+  const k = dateKey(m, d);
   let day = byKey.get(k);
   if (!day) {
     day = { m, d, k, slots: [] };
@@ -220,7 +220,7 @@ for (const day of days)
       it.slot = s.slot;
       order.push(it);
     }
-const cutK = sk(4, 18),
+const cutK = dateKey(4, 18),
   cutS = SLOTS.E[1];
 const defaultDone = () =>
   new Set(
@@ -410,7 +410,7 @@ for (const [who, episode] of Object.entries(LINKED_EPISODES)) {
   const unlocksOn = episode.persona_unlocks_on;
   GATES[p] = {
     it,
-    after: unlocksOn && sk(...unlocksOn.split("/").map(Number)),
+    after: unlocksOn && dateKey(...unlocksOn.split("/").map(Number)),
     why: `${who}'s Linked Episode (${item})`,
   };
   addUnl(it, p);
@@ -4031,7 +4031,7 @@ const itemHtml = (it) => {
   );
 };
 const dayHtml = (day, prev) => {
-  const wd = WD[new Date(yr(day.m), day.m - 1, day.d).getDay()];
+  const wd = WD[new Date(year(day.m), day.m - 1, day.d).getDay()];
   let free = "";
   if (prev && prev.m === day.m) {
     const gap = [];
@@ -4077,7 +4077,7 @@ const dayHtml = (day, prev) => {
 };
 const months = [];
 for (const day of days) {
-  const key = `${yr(day.m)}-${day.m}`;
+  const key = `${year(day.m)}-${day.m}`;
   let mo = months[months.length - 1];
   if (!mo || mo.key !== key) {
     mo = { key, m: day.m, days: [] };
@@ -4089,7 +4089,7 @@ const list = document.getElementById("list");
 list.innerHTML = months
   .map(
     (mo) =>
-      `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${yr(mo.m)}</h2>` +
+      `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${year(mo.m)}</h2>` +
       mo.days.map((d, i) => dayHtml(d, mo.days[i - 1])).join("") +
       `</div>`,
   )
@@ -4496,7 +4496,7 @@ function paintNow() {
           .slice(nxI)
           .filter((it) => earns(it) && !state.done.has(it.id))
           .slice(0, 5);
-  const dn = (day) => Date.UTC(yr(day.m), day.m - 1, day.d) / 864e5,
+  const dn = (day) => Date.UTC(year(day.m), day.m - 1, day.d) / 864e5,
     now = nx ? dn(nx.day) : 0;
   const rel = (day) => {
     const g = dn(day) - now;
