@@ -4992,6 +4992,8 @@
                 )}</a>`
             : `<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</a>`;
         };
+
+        /* ---------- guide render ---------- */
         /* a special recipe ingredient that opens later than the Persona's own gate */
         const recLate = (p) => {
           let best = null;
@@ -5011,14 +5013,7 @@
         const dayAt = (k) =>
           (days.find((d) => d.k >= k) || days[days.length - 1]).k;
         let unlOpen = false;
-
-        /* ---------- arcana render ---------- */
-        function renderArcana(L) {
-          document.getElementById("aset").innerHTML = settingsHtml();
-          document.getElementById("idx").innerHTML = ARC_ORDER.map(
-            (a) =>
-              `<a href="#arc-${ARC[a].slug}" style="--c:${ARC[a].c}">${a}<span>${rankOf(a)}/10</span></a>`,
-          ).join("");
+        function renderUnlocks() {
           const rows = [];
           for (const p in GATES) {
             const g = GATES[p];
@@ -5069,6 +5064,15 @@
                 }` +
                 `</button></td></tr>`
               : "");
+        }
+
+        /* ---------- arcana render ---------- */
+        function renderArcana(L) {
+          document.getElementById("aset").innerHTML = settingsHtml();
+          document.getElementById("idx").innerHTML = ARC_ORDER.map(
+            (a) =>
+              `<a href="#arc-${ARC[a].slug}" style="--c:${ARC[a].c}">${a}<span>${rankOf(a)}/10</span></a>`,
+          ).join("");
           const nx = order.findIndex((it) => !state.done.has(it.id));
           document.getElementById("cards").innerHTML = ARC_ORDER.map((a) => {
             const A = ARC[a],
@@ -5415,6 +5419,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                   })
                   .join("")
               : `<p class="lead">None left.</p>`);
+          renderUnlocks();
           renderArcana(L);
           paintComp();
           if (!setp.hidden && setKind() === "comp") {
