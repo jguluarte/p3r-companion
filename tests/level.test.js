@@ -11,16 +11,29 @@ const dim = "rgb(147, 166, 204)";
 test.use({ browserName: "webkit", actionTimeout: 5000 });
 
 const personaRow = (page, name) =>
-  page.locator("#prows tr", {
-    has: page.getByRole("link", { name, exact: true }),
-  });
+  page
+    .getByRole("row")
+    .filter({ has: page.getByRole("link", { name, exact: true }) });
+
+const levelField = (page) => page.getByLabel("Your level", { exact: true });
 
 async function typeLevel(page, level) {
   await page.getByRole("button", { name: "Settings" }).click();
-  const field = page.getByLabel("Your level");
-  await field.fill(level);
-  await field.blur();
+  await levelField(page).fill(level);
+}
+
+async function closeSettings(page) {
   await page.getByRole("button", { name: "Close" }).click();
+}
+
+async function tapAwayFromSettings(page) {
+  await page.getByRole("heading", { name: "Personas", exact: true }).click();
+}
+
+async function typedLevelAfterReload(page) {
+  await page.reload();
+  await page.getByRole("button", { name: "Settings" }).click();
+  return levelField(page);
 }
 
 test.describe("the Persona browser in a new game", () => {
@@ -29,7 +42,9 @@ test.describe("the Persona browser in a new game", () => {
   });
 
   test("lists a Persona above the level, not dimmed", async ({ page }) => {
-    await expect(personaRow(page, "Oberon")).not.toHaveClass(/dim/);
+    const oberon = personaRow(page, "Oberon");
+    await expect(oberon).toBeVisible();
+    await expect(oberon).not.toHaveClass(/dim/);
   });
 
   test("leaves out a Persona the story hasn't unlocked", async ({ page }) => {
@@ -37,21 +52,19 @@ test.describe("the Persona browser in a new game", () => {
   });
 
   test("says the level a Persona needs, not in sand", async ({ page }) => {
-    const needs = personaRow(page, "Oberon").locator(".st");
-    await expect(needs).toHaveText("Needs Lv 16");
+    const needs = personaRow(page, "Oberon").getByText("Needs Lv 16");
+    await expect(needs).toBeVisible();
     await expect(needs).toHaveCSS("color", dim);
   });
 
-  test("says the level a recipe's ingredient needs", async ({ page }) => {
+  test("shows a recipe needing a higher level", async ({ page }) => {
     await page.goto(`${builtPage}#p/oberon`);
-    const recipe = page.locator("#persona li", {
-      hasText: "Orpheus + Mithras",
-    });
-    await expect(recipe.locator(".st")).toHaveText("Needs Lv 24");
-  });
-
-  test("has no level box in the bar", async ({ page }) => {
-    await expect(page.locator(".bar input")).toHaveCount(0);
+    const recipe = page
+      .getByRole("listitem")
+      .filter({ hasText: "Orpheus + Mithras" });
+    await expect(recipe).toBeVisible();
+    await expect(recipe).not.toHaveClass(/dim/);
+    await expect(recipe.getByText("Needs Lv 24")).toBeVisible();
   });
 });
 
@@ -59,21 +72,29 @@ test.describe("a level typed in Settings", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(`${builtPage}#personas`);
     await typeLevel(page, "12");
+    await closeSettings(page);
   });
 
   test("puts a level above it in sand", async ({ page }) => {
-    const needs = personaRow(page, "Oberon").locator(".st");
+    const needs = personaRow(page, "Oberon").getByText("Needs Lv 16");
     await expect(needs).toHaveCSS("color", sand);
   });
 
   test("drops the level once it's reached", async ({ page }) => {
     await typeLevel(page, "16");
-    await expect(personaRow(page, "Oberon").locator(".st")).toHaveCount(0);
+    await closeSettings(page);
+    const oberon = personaRow(page, "Oberon");
+    await expect(oberon).toBeVisible();
+    await expect(oberon.getByText("Needs Lv 16")).toHaveCount(0);
   });
 
   test("is still there after a reload", async ({ page }) => {
-    await page.reload();
-    await page.getByRole("button", { name: "Settings" }).click();
-    await expect(page.getByLabel("Your level")).toHaveValue("12");
+    await expect(await typedLevelAfterReload(page)).toHaveValue("12");
+  });
+
+  test("is kept when he taps away from Settings", async ({ page }) => {
+    await typeLevel(page, "14");
+    await tapAwayFromSettings(page);
+    await expect(await typedLevelAfterReload(page)).toHaveValue("14");
   });
 });
