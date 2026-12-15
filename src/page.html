@@ -377,6 +377,7 @@
       .lvrow {
         display: flex;
         flex-wrap: wrap;
+        justify-content: space-between;
         align-items: end;
         gap: 0 16px;
       }
@@ -1090,6 +1091,16 @@
       .filt input[type="search"] {
         flex: 1 1 220px;
       }
+      @container (max-width:760px) {
+        .filt select {
+          flex: 1 1 0;
+          min-width: 0;
+        }
+        .filt input[type="search"] {
+          order: 1;
+          flex-basis: 100%;
+        }
+      }
       .filt input,
       .filt select {
         background: var(--bg2);
@@ -1777,17 +1788,17 @@
         checked-off "Reach level" line when that's higher.
       </p>
       <div class="lvrow">
+        <label class="ck"
+          ><input
+            type="checkbox"
+            id="showabove"
+            data-opt="showAboveLevel"
+          /><span>Show Personas above my level</span></label
+        >
         <label class="fld"
           ><span>Your level</span
           ><input id="lvl" type="number" inputmode="numeric" min="1" max="99"
         /></label>
-        <label class="ck"
-          ><input
-            type="checkbox"
-            id="hideabove"
-            data-opt="hideAboveLevel"
-          /><span>Hide Personas above my level</span></label
-        >
       </div>
       <div class="sp-sec" data-for="schedule">
         <h3 class="lab">Schedule</h3>
@@ -5003,12 +5014,12 @@
         }
         const nextItem = () => order.find((it) => !state.done.has(it.id));
         const lvlIn = document.getElementById("lvl"),
-          hideAboveIn = document.getElementById("hideabove");
+          showAboveIn = document.getElementById("showabove");
         function paintLvl() {
           lvlIn.value = state.lvl || "";
           lvlIn.placeholder = curLvl();
-          hideAboveIn.checked = PT.opts.hideAboveLevel;
-          hideAboveIn.disabled = !state.lvl;
+          showAboveIn.checked = PT.opts.showAboveLevel;
+          showAboveIn.disabled = !state.lvl;
         }
         /* checking items off folds lines and days away above or around what
            he's reading: keep the next open line where it was */
@@ -5676,7 +5687,7 @@
                     PT.opts.locked ||
                     PT.opts.ignore ||
                     PT.dateK ||
-                    !PT.opts.hideAboveLevel
+                    PT.opts.showAboveLevel
                   )
                 : false;
           setb.querySelector(".dot").hidden = !on;

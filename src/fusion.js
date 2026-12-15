@@ -129,7 +129,7 @@ const ptBlank = () => ({
   req: [],
   dlc: {},
   dateK: null,
-  opts: { locked: false, ignore: false, hideAboveLevel: true },
+  opts: { locked: false, ignore: false, showAboveLevel: false },
   plan: { t: "", s: "", sk: [] },
   calc: { a: "", b: "", m: "" },
   tr: {},
@@ -173,7 +173,7 @@ function ptLoad(raw) {
   if (obj(v.opts)) {
     b.opts.locked = !!v.opts.locked;
     b.opts.ignore = !!v.opts.ignore;
-    b.opts.hideAboveLevel = v.opts.hideAboveLevel !== false;
+    b.opts.showAboveLevel = !!v.opts.showAboveLevel;
   }
   if (obj(v.plan)) {
     b.plan.t = name(v.plan.t);
@@ -330,7 +330,7 @@ const usable = (p) =>
 const listed = (p) => PT.opts.ignore || PT.opts.locked || available(p);
 /* only a level he typed hides Personas, never the page's own estimate */
 const hiddenByLevel = (p) =>
-  PT.opts.hideAboveLevel && !!state.lvl && aboveLevel(p);
+  !PT.opts.showAboveLevel && !!state.lvl && aboveLevel(p);
 const obtainable = (p) => !dlcOff(p) && (PT.opts.ignore || available(p));
 const whyText = (p) => {
   const st = statusOf(p);
@@ -1184,7 +1184,7 @@ function renderRows() {
     : "";
   const levelNote = hidAbove
     ? `${more(hidAbove, "Persona", "Personas")} above Lv ${curLvl()} ` +
-      `${hidAbove === 1 ? "is" : "are"} hidden. Turn off "Hide Personas ` +
+      `${hidAbove === 1 ? "is" : "are"} hidden. Turn on "Show Personas ` +
       `above my level" in Settings to see ${hidAbove === 1 ? "it" : "them"}.`
     : "";
   document.getElementById("phid").textContent = [lockedNote, levelNote]

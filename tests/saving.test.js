@@ -116,16 +116,16 @@ test.describe("a page with no account to save to", () => {
     ).toBeChecked();
   });
 
-  test("keeps hiding above his level off over a reload", async ({ page }) => {
+  test("keeps Personas above his level shown over a reload", async ({
+    page,
+  }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByLabel("Your level").fill("12");
     await page.getByLabel("Your level").press("Enter");
-    await page.getByLabel("Hide Personas above my level").uncheck();
+    await page.getByLabel("Show Personas above my level").check();
     await page.reload();
     await page.getByRole("button", { name: "Settings" }).click();
-    await expect(
-      page.getByLabel("Hide Personas above my level"),
-    ).not.toBeChecked();
+    await expect(page.getByLabel("Show Personas above my level")).toBeChecked();
   });
 
   test("hides above his level in a save from before the switch", async ({
@@ -142,7 +142,9 @@ test.describe("a page with no account to save to", () => {
     );
     await page.reload();
     await page.getByRole("button", { name: "Settings" }).click();
-    await expect(page.getByLabel("Hide Personas above my level")).toBeChecked();
+    await expect(
+      page.getByLabel("Show Personas above my level"),
+    ).not.toBeChecked();
   });
 });
 
