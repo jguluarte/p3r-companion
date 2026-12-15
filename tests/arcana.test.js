@@ -125,6 +125,24 @@ test.describe("Magician rank 2 checked off on the Schedule", () => {
   });
 });
 
+test.describe("Magician rank 2 checked off, then unchecked", () => {
+  let magician;
+
+  test.beforeEach(async ({ page }) => {
+    const rank2 = page.getByLabel("Kenji (3, 1) → Magician 2");
+    await page.getByLabel("Automatic event → Magician 1").check();
+    await rank2.check();
+    await page.clock.runFor(2500);
+    await rank2.uncheck();
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    magician = page.getByRole("region", { name: "Magician" });
+  });
+
+  test("drops the Magician back to rank 1", async () => {
+    await expect(magician).toContainText("Rank 1/10");
+  });
+});
+
 test.describe("the Fool's ranks 1 and 2 checked off on the Schedule", () => {
   let fool;
 
@@ -143,6 +161,28 @@ test.describe("the Fool's ranks 1 and 2 checked off on the Schedule", () => {
   test("shows rank 2 on the Fool card", async ({ page }) => {
     await expect(fool).toContainText("Rank 2/10");
     await expect(page.getByRole("link", { name: "Fool 2/10" })).toBeVisible();
+  });
+});
+
+test.describe("the Fool's ranks 1 to 3 checked off on the Schedule", () => {
+  let fool;
+
+  test.beforeEach(async ({ page }) => {
+    const day = (date) =>
+      page.locator("section.day", {
+        has: page.getByRole("heading", { name: date }),
+      });
+    await day("4/18").getByLabel("Story event → Fool 1").check();
+    await day("4/20").getByLabel("Story event → Fool 2").check();
+    await day("5/9").getByLabel("Story battle → Fool 3").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    fool = page.getByRole("region", { name: "Fool" });
+  });
+
+  test("shows rank 3 on the Fool card after 5/9's story battle", async () => {
+    // "Story battle → Fool 3" on 5/9 (src/schedule.txt)
+    await expect(fool).toContainText("Rank 3/10");
   });
 });
 
