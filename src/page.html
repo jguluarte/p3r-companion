@@ -374,6 +374,12 @@
       #setpanel .fld {
         display: grid;
       }
+      .lvrow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 0 16px;
+      }
       #setpanel .help {
         display: inline-grid;
         place-items: center;
@@ -1770,10 +1776,19 @@
         Personas above it show "Needs Lv" in sand. The page uses your last
         checked-off "Reach level" line when that's higher.
       </p>
-      <label class="fld"
-        ><span>Your level</span
-        ><input id="lvl" type="number" inputmode="numeric" min="1" max="99"
-      /></label>
+      <div class="lvrow">
+        <label class="fld"
+          ><span>Your level</span
+          ><input id="lvl" type="number" inputmode="numeric" min="1" max="99"
+        /></label>
+        <label class="ck"
+          ><input
+            type="checkbox"
+            id="hideabove"
+            data-opt="hideAboveLevel"
+          /><span>Hide Personas above my level</span></label
+        >
+      </div>
       <div class="sp-sec" data-for="schedule">
         <h3 class="lab">Schedule</h3>
         <label class="ck"
@@ -4987,10 +5002,13 @@
           return x;
         }
         const nextItem = () => order.find((it) => !state.done.has(it.id));
-        const lvlIn = document.getElementById("lvl");
+        const lvlIn = document.getElementById("lvl"),
+          hideAboveIn = document.getElementById("hideabove");
         function paintLvl() {
           lvlIn.value = state.lvl || "";
           lvlIn.placeholder = curLvl();
+          hideAboveIn.checked = PT.opts.hideAboveLevel;
+          hideAboveIn.disabled = !state.lvl;
         }
         /* checking items off folds lines and days away above or around what
            he's reading: keep the next open line where it was */
@@ -5654,7 +5672,12 @@
             k === "schedule"
               ? !document.body.classList.contains("hide")
               : k === "comp"
-                ? !!(PT.opts.locked || PT.opts.ignore || PT.dateK)
+                ? !!(
+                    PT.opts.locked ||
+                    PT.opts.ignore ||
+                    PT.dateK ||
+                    !PT.opts.hideAboveLevel
+                  )
                 : false;
           setb.querySelector(".dot").hidden = !on;
           setb.setAttribute(
