@@ -32,6 +32,14 @@ Coder or a coder agent resolves a thread as soon as its ask is in hand:
 briefed, put in the backlog, or built. Open threads are only the ones nobody
 has picked up yet.
 
+## Screenshots on UI PRs
+
+Every PR that changes what the page shows carries before and after
+screenshots in its description before it goes ready. His words: "you need to
+put screenshots on your PRs. the code is all slop until we do more work on
+it". Upload them through the Claude-driven Chrome, which is signed in to
+GitHub; they never go in the repo.
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
