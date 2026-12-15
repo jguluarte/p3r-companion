@@ -2591,9 +2591,25 @@
                     target="_blank"
                     rel="noopener"
                     >RPG Site: social stats guide</a
+                  >
+                  ·
+                  <a
+                    href="https://ecruteakforest.com/p3rsoft"
+                    target="_blank"
+                    rel="noopener"
+                    >Ecruteak Forest: software and shared computer</a
+                  >
+                  ·
+                  <a
+                    href="https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+                    target="_blank"
+                    rel="noopener"
+                    >Game Rant: shared computer guide</a
                   >. Hagakure Ramen shows "Charm?": RPG Site and the schedule
-                  (PowerPyx, 6/4) say Charm, MegaTen Wiki says Courage. Study
-                  lines raise Academics, going by the schedule's own lines.
+                  (PowerPyx, 6/4) say Charm, MegaTen Wiki says Courage. Mindful
+                  Boot Camp shows no stat: Ecruteak Forest and Game Rant say it
+                  raises max SP, Dexerto says Academics. Study lines raise
+                  Academics, going by the schedule's own lines.
                 </td>
               </tr>
               <tr>
@@ -3191,6 +3207,9 @@
     <script type="application/json" id="linked-episodes">
       %%LINKED_EPISODES%%
     </script>
+    <script type="application/json" id="social-stats">
+      %%SOCIAL_STATS%%
+    </script>
     <script type="application/json" id="carry-limit">
       %%CARRY_LIMIT%%
     </script>
@@ -3294,6 +3313,9 @@
         );
         const LINKED_EPISODES = JSON.parse(
           document.getElementById("linked-episodes").textContent,
+        );
+        const SOCIAL_STATS = JSON.parse(
+          document.getElementById("social-stats").textContent,
         );
         const CARRY_LIMIT = JSON.parse(
           document.getElementById("carry-limit").textContent,
@@ -3467,8 +3489,7 @@
         };
         const FORCED = /^(Story event|Story battle|Automatic event)/;
         /* which social stat a line raises. Sources: MegaTen Wiki (Social Stat,
-           P3R table), Dexerto (arcade schedule and computer programs), RPG Site
-           (social stats guide).
+           P3R table), Dexerto (arcade schedule), RPG Site (social stats guide).
    Be Blue V and Screen Shot jobs stay untagged: the sources disagree on their stats */
         const STAT_OF = [
           [/→ (Courage|Charm|Academics)/, (m) => m[1]],
@@ -3487,9 +3508,6 @@
           ],
           [/^Nurse's office medicine/, "Courage"],
           [/^Paulownia cafe: part-time job/, "Charm, Courage"],
-          [/Lessons in Etiquette/, "Charm"],
-          [/Animal Othello|TypinGhoul/, "Courage"],
-          [/Mindful Boot Camp/, "Academics"],
         ];
         const STAT_NOTE = {
           "Charm?":
@@ -3500,6 +3518,14 @@
             const m = t.match(re);
             if (m) return typeof v === "function" ? v(m) : v;
           }
+          const software = Object.keys(SOCIAL_STATS.software).find((name) =>
+            t.startsWith(`Dorm computer: ${name}`),
+          );
+          if (software) return SOCIAL_STATS.software[software].stat;
+          const classActivity = Object.keys(SOCIAL_STATS.class).find((start) =>
+            t.startsWith(start),
+          );
+          if (classActivity) return SOCIAL_STATS.class[classActivity].stat;
           return null;
         }
         function classify(t) {
@@ -3542,12 +3568,12 @@
               t,
             )
           )
-            return { k: "cls" };
+            return { k: "cls", stat: statOf(t) };
+          if (/^Dorm computer:/.test(t)) return { k: "dorm", stat: statOf(t) };
           {
             const st = statOf(t);
             if (st) return { k: "stat", stat: st };
           }
-          if (/^Dorm computer:/.test(t)) return { k: "dorm" };
           if (/^Club Escapade: buy/.test(t)) return { k: "money" };
           if (/Sell|¥|part-time|fortune reading|Police station/.test(t))
             return { k: "money" };
@@ -4693,6 +4719,10 @@
             forced && tag !== CATS.story
               ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
               : "";
+          const statTag =
+            c.k !== "stat" && c.stat
+              ? `<span class="tag k" style="--c:var(--c-stat)">${esc(c.stat)}</span>`
+              : "";
           let extra = "";
           if (earns(it))
             extra += `<span class="carry" data-id="${it.id}"></span>`;
@@ -4719,7 +4749,7 @@
                     STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""
                   }>${esc(tag)}</span>`
                 : ""
-            }` +
+            }${statTag}` +
             `<span class="tx">${fmt(it.t)}</span>` +
             `${
               extra ? `<span class="chips">${extra}</span>` : ""

@@ -1,9 +1,16 @@
+const fs = require("node:fs");
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 const { pathToFileURL } = require("node:url");
 const { rankLines } = require("./rank_lines");
 
 const builtPage = path.resolve(__dirname, "..", "dist", "index.html");
+const socialStats = JSON.parse(
+  fs.readFileSync(
+    path.resolve(__dirname, "..", "data", "social_stats.json"),
+    "utf8",
+  ),
+);
 
 test.use({ browserName: "webkit", actionTimeout: 5000 });
 
@@ -242,6 +249,35 @@ test.describe("a new game", () => {
       const line = day.locator("label", { hasText: text });
       await expect(line.getByText(arcana, { exact: true })).toBeVisible();
     }
+  });
+
+  test("tags 4/29's Dorm computer line Dorm, then its software's stat", async ({
+    page,
+  }) => {
+    const { stat } = socialStats.software["Digital Cram School"];
+    const line = page.locator("label", {
+      hasText: "Dorm computer: Digital Cram School",
+    });
+    await expect(line.locator(".tag")).toHaveText(["Dorm", stat]);
+  });
+
+  test("tags 4/27's Class answer School, then its stat", async ({ page }) => {
+    const { stat } = socialStats.class["Class answer"];
+    const april27 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/27" }),
+    });
+    const line = april27.locator("label", { hasText: "Class answer: A" });
+    await expect(line.locator(".tag")).toHaveText(["School", stat]);
+  });
+
+  test("leaves Muscle Boot Camp's Dorm computer line without a stat", async ({
+    page,
+  }) => {
+    const line = page.locator("label", {
+      hasText: "Dorm computer: Muscle Boot Camp",
+    });
+    await expect(line).toBeVisible();
+    await expect(line.getByText(/^(Academics|Charm|Courage)$/)).toHaveCount(0);
   });
 
   test("leaves Karaoke solo unmarked", async ({ page }) => {
