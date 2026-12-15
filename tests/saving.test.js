@@ -115,6 +115,37 @@ test.describe("a page with no account to save to", () => {
       page.getByRole("checkbox", { name: "Have these 7 Personas" }),
     ).toBeChecked();
   });
+
+  test("keeps Personas above his level shown over a reload", async ({
+    page,
+  }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByLabel("Your level").fill("12");
+    await page.getByLabel("Your level").press("Enter");
+    await page.getByLabel("Show Personas above my level").check();
+    await page.reload();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await expect(page.getByLabel("Show Personas above my level")).toBeChecked();
+  });
+
+  test("hides above his level in a save from before the switch", async ({
+    page,
+  }) => {
+    const olderPlaythrough = {
+      v: 1,
+      t: 1,
+      opts: { locked: false, ignore: false },
+    };
+    await page.evaluate(
+      (save) => localStorage.setItem("p3r-pt-v1", JSON.stringify(save)),
+      olderPlaythrough,
+    );
+    await page.reload();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await expect(
+      page.getByLabel("Show Personas above my level"),
+    ).not.toBeChecked();
+  });
 });
 
 test.describe("his progress saved from his iPad", () => {

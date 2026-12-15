@@ -71,6 +71,33 @@ test.describe("the Personas list in a new game", () => {
   });
 });
 
+test.describe("the Personas list on a narrow screen", () => {
+  // without smooth scrolling, the page holds still while its boxes are measured
+  test.use({ viewport: { width: 500, height: 900 }, reducedMotion: "reduce" });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto(`${builtPage}#personas`);
+  });
+
+  test("sets the dropdowns side by side above a full-width search", async ({
+    page,
+  }) => {
+    const arcana = await page
+      .getByRole("combobox", { name: "Arcana" })
+      .boundingBox();
+    const which = await page
+      .getByRole("combobox", { name: "Which Personas" })
+      .boundingBox();
+    const search = await page.getByRole("searchbox").boundingBox();
+    const list = await page.getByRole("table").boundingBox();
+    expect(which.y).toBe(arcana.y);
+    expect(which.width).toBeCloseTo(arcana.width, 0);
+    expect(arcana.width + which.width).toBeGreaterThan(list.width * 0.9);
+    expect(search.y).toBeGreaterThan(arcana.y + arcana.height);
+    expect(search.width).toBeGreaterThanOrEqual(list.width);
+  });
+});
+
 test.describe("Pixie, marked in the list and on its page", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(`${builtPage}#personas`);

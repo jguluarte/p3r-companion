@@ -129,7 +129,7 @@ const ptBlank = () => ({
   req: [],
   dlc: {},
   dateK: null,
-  opts: { locked: false, ignore: false },
+  opts: { locked: false, ignore: false, showAboveLevel: false },
   plan: { t: "", s: "", sk: [] },
   calc: { a: "", b: "", m: "" },
   tr: {},
@@ -173,6 +173,7 @@ function ptLoad(raw) {
   if (obj(v.opts)) {
     b.opts.locked = !!v.opts.locked;
     b.opts.ignore = !!v.opts.ignore;
+    b.opts.showAboveLevel = !!v.opts.showAboveLevel;
   }
   if (obj(v.plan)) {
     b.plan.t = name(v.plan.t);
@@ -311,12 +312,13 @@ function refreshLocks() {
 }
 const available = (n) => !lockOf(n);
 const lockWhy = (n) => lockOf(n);
-/* ok: can get now. lvl: above his level. lock: an event, request or DLC first.
-   DLC Personas are summoned, with no level requirement */
+/* DLC Personas are summoned, with no level requirement */
+const aboveLevel = (p) => p.k !== "d" && p.l > curLvl() && !mine(p);
+/* ok: can get now. lvl: above his level. lock: an event, request or DLC first */
 function statusOf(p) {
   const lk = lockOf(p);
   if (lk) return { s: "lock", lk };
-  if (p.k !== "d" && p.l > curLvl() && !mine(p)) return { s: "lvl" };
+  if (aboveLevel(p)) return { s: "lvl" };
   return { s: "ok" };
 }
 const lvOk = (lv) => PT.opts.ignore || lv <= curLvl();
@@ -326,6 +328,9 @@ const usable = (p) =>
   !dlcOff(p) && (PT.opts.ignore || !!mine(p) || statusOf(p).s === "ok");
 /* the Persona browser's shown and usable: story locks only, never his level */
 const listed = (p) => PT.opts.ignore || PT.opts.locked || available(p);
+/* only a level he typed hides Personas, never the page's own estimate */
+const hiddenByLevel = (p) =>
+  !PT.opts.showAboveLevel && !!state.lvl && aboveLevel(p);
 const obtainable = (p) => !dlcOff(p) && (PT.opts.ignore || available(p));
 const whyText = (p) => {
   const st = statusOf(p);
@@ -1113,7 +1118,8 @@ function renderPersonas() {
   renderRows();
 }
 function renderRows() {
-  let hid = 0;
+  let hid = 0,
+    hidAbove = 0;
   const rows = COMP.personas.filter((p) => {
     if (listA && p.a !== listA) return false;
     if (listMine && !mine(p)) return false;
@@ -1125,6 +1131,10 @@ function renderRows() {
       return false;
     if (!listed(p)) {
       hid++;
+      return false;
+    }
+    if (hiddenByLevel(p)) {
+      hidAbove++;
       return false;
     }
     return true;
@@ -1167,11 +1177,19 @@ function renderRows() {
         );
       })
       .join("") || `<tr><td colspan="6">Nothing matches.</td></tr>`;
-  document.getElementById("phid").textContent = hid
+  const lockedNote = hid
     ? `${more(hid, "Persona", "Personas")} you can't get yet ` +
       `${hid === 1 ? "is" : "are"} hidden. Turn on "Show what I can't get ` +
       `yet" in Settings to see ${hid === 1 ? "it" : "them"}.`
     : "";
+  const levelNote = hidAbove
+    ? `${more(hidAbove, "Persona", "Personas")} above Lv ${curLvl()} ` +
+      `${hidAbove === 1 ? "is" : "are"} hidden. Turn on "Show Personas ` +
+      `above my level" in Settings to see ${hidAbove === 1 ? "it" : "them"}.`
+    : "";
+  document.getElementById("phid").textContent = [lockedNote, levelNote]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function recipeRows(T, rs, limit, lockedT, canGet, mark) {

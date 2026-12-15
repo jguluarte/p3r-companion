@@ -17,6 +17,9 @@ const personaRow = (page, name) =>
 
 const levelField = (page) => page.getByLabel("Your level", { exact: true });
 
+const showAboveLevel = (page) =>
+  page.getByLabel("Show Personas above my level", { exact: true });
+
 async function typeLevel(page, level) {
   await page.getByRole("button", { name: "Settings" }).click();
   await levelField(page).fill(level);
@@ -57,6 +60,11 @@ test.describe("the Persona browser in a new game", () => {
     await expect(needs).toHaveCSS("color", dim);
   });
 
+  test("greys out showing above a level he hasn't typed", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await expect(showAboveLevel(page)).toBeDisabled();
+  });
+
   test("shows a recipe needing a higher level", async ({ page }) => {
     await page.goto(`${builtPage}#p/oberon`);
     const recipe = page
@@ -75,9 +83,15 @@ test.describe("a level typed in Settings", () => {
     await closeSettings(page);
   });
 
-  test("puts a level above it in sand", async ({ page }) => {
-    const needs = personaRow(page, "Oberon").getByText("Needs Lv 16");
-    await expect(needs).toHaveCSS("color", sand);
+  test("hides a Persona above it from the list", async ({ page }) => {
+    // Oberon is Lv 16 (data/comp/emperor.json)
+    await expect(page.locator("#personas")).not.toContainText("Oberon");
+  });
+
+  test("says how many Personas above it are hidden", async ({ page }) => {
+    await expect(page.locator("#personas")).toContainText(
+      /\d+ Personas above Lv 12 are hidden\./,
+    );
   });
 
   test("drops the level once it's reached", async ({ page }) => {
@@ -96,5 +110,24 @@ test.describe("a level typed in Settings", () => {
     await typeLevel(page, "14");
     await tapAwayFromSettings(page);
     await expect(await typedLevelAfterReload(page)).toHaveValue("14");
+  });
+});
+
+test.describe("a level typed with Personas above it shown", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(`${builtPage}#personas`);
+    await typeLevel(page, "12");
+    await levelField(page).press("Enter");
+    await showAboveLevel(page).check();
+    await closeSettings(page);
+  });
+
+  test("lists a Persona above it", async ({ page }) => {
+    await expect(personaRow(page, "Oberon")).toBeVisible();
+  });
+
+  test("puts a level above it in sand", async ({ page }) => {
+    const needs = personaRow(page, "Oberon").getByText("Needs Lv 16");
+    await expect(needs).toHaveCSS("color", sand);
   });
 });
