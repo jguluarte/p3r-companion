@@ -923,9 +923,9 @@ const statusChip = (p, inList) => {
   else if (st.s === "lvl") h += needsLv(p);
   return h;
 };
+/* shown only above the level the page goes by, which is never below a level he typed */
 const needsLv = (p) =>
-  `<span class="st lvl${state.lvl && p.l > state.lvl ? " hi" : ""}">` +
-  `Needs Lv ${p.l}</span>`;
+  `<span class="st lvl${state.lvl ? " hi" : ""}">Needs Lv ${p.l}</span>`;
 const kindTag = (p) =>
   p.k === "s"
     ? `<span class="kt">Special</span>`
