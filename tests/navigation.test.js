@@ -271,14 +271,52 @@ test.describe("Jack Frost's page, opened from the Personas list", () => {
 });
 
 test.describe("a new game, scrolled down the Personas list", () => {
-  test("goes back to Uriel's row from Uriel's page", async ({ page }) => {
+  let uriel, top;
+
+  test.beforeEach(async ({ page }) => {
     await page.goto(pathToFileURL(builtPage).href + "#personas");
-    const uriel = page.getByRole("row", { name: /Uriel/ });
+    uriel = page.getByRole("row", { name: /Uriel/ });
     await uriel.scrollIntoViewIfNeeded();
-    const top = await restingTopOf(uriel);
+    top = await restingTopOf(uriel);
     await uriel.getByRole("link", { name: "Uriel", exact: true }).click();
+  });
+
+  test("goes back to Uriel's row from Uriel's page", async ({ page }) => {
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(uriel)).toBe(top);
+  });
+
+  test("goes back to Uriel's row by the browser's back", async ({ page }) => {
     await page.goBack();
     expect(await restingTopOf(uriel)).toBe(top);
+  });
+
+  test("goes back to Uriel's row after a reload of Uriel's page", async ({
+    page,
+  }) => {
+    await page.reload();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(uriel)).toBe(top);
+  });
+});
+
+test.describe("a new game, opened on Jack Frost's page", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#p/jack-frost");
+  });
+
+  test("goes to the Personas list from All Personas", async ({ page }) => {
+    await page.getByRole("link", { name: "All Personas" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Personas", exact: true, level: 2 }),
+    ).toBeVisible();
+  });
+
+  test("still has All Personas after a reload", async ({ page }) => {
+    await page.reload();
+    await expect(
+      page.getByRole("link", { name: "All Personas" }),
+    ).toBeVisible();
   });
 });
 
@@ -296,7 +334,7 @@ test.describe("a new game, scrolled past Now on the Schedule", () => {
     await pixie.scrollIntoViewIfNeeded();
     const top = await restingTopOf(pixie);
     await pixie.click();
-    await page.goBack();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
     expect(await restingTopOf(pixie)).toBe(top);
   });
 
@@ -310,7 +348,7 @@ test.describe("a new game, scrolled past Now on the Schedule", () => {
     await jackFrost.scrollIntoViewIfNeeded();
     const top = await restingTopOf(jackFrost);
     await jackFrost.click();
-    await page.goBack();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
     expect(await restingTopOf(jackFrost)).toBe(top);
   });
 
@@ -327,7 +365,7 @@ test.describe("a new game, scrolled past Now on the Schedule", () => {
     await bring.scrollIntoViewIfNeeded();
     const top = await restingTopOf(bring);
     await bring.click();
-    await page.goBack();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
     expect(await restingTopOf(bring)).toBe(top);
   });
 });
@@ -348,8 +386,26 @@ test.describe("every rank 1 checked off, scrolled down the Social tab", () => {
     await aigis.scrollIntoViewIfNeeded();
     const top = await restingTopOf(aigis);
     await aigis.click();
-    await page.goBack();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
     expect(await restingTopOf(aigis)).toBe(top);
+  });
+});
+
+test.describe("Magician rank 10 checked off, on Kenji's page", () => {
+  test("goes back to Futsunushi's line from Futsunushi's page", async ({
+    page,
+  }) => {
+    await page.goto(pathToFileURL(builtPage).href);
+    // "Kenji → Magician 10" on 11/13 (src/schedule.txt); Futsunushi is the
+    // Magician's rank 10 Persona (data/social_links.json)
+    await page.getByLabel("Kenji → Magician 10").check();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+    await page.getByRole("link", { name: "Kenji" }).click();
+    const futsunushi = page.getByRole("link", { name: "Futsunushi" });
+    const top = await restingTopOf(futsunushi);
+    await futsunushi.click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(futsunushi)).toBe(top);
   });
 });
 
@@ -366,7 +422,7 @@ test.describe("a new game, scrolled down the Fuse tab's Builder", () => {
     await chimera.scrollIntoViewIfNeeded();
     const top = await restingTopOf(chimera);
     await chimera.click();
-    await page.goBack();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
     expect(await restingTopOf(chimera)).toBe(top);
   });
 });

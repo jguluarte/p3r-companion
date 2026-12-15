@@ -1374,7 +1374,7 @@ function renderPersona(slug) {
           `Settings to see ${lockedN === 1 ? "it" : "them"}.</p>`
         : "";
   el.innerHTML =
-    `<div class="ph" style="--c:${A.c}"><a href="#personas" class="back">All Personas</a>
+    `<div class="ph" style="--c:${A.c}">${backLink("#personas", "All Personas")}
 <div class="phh"><a class="pill" ` +
     `href="#social/${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span ` +
     `class="lvb" title="Base level">Lv ${p.l}</span>${kindTag(p)}` +

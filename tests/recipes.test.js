@@ -105,7 +105,7 @@ test.describe("with Show what I can't get yet on, on the Personas tab", () => {
           `${persona}, as ${siteOf(found.source)} lists it`,
         )
         .toHaveText(`Lv ${found.base_level_game8}`);
-      await page.getByRole("link", { name: "All Personas" }).click();
+      await page.getByRole("link", { name: "Back", exact: true }).click();
     }
   });
 
@@ -122,7 +122,7 @@ test.describe("with Show what I can't get yet on, on the Personas tab", () => {
           `${persona}, as ${siteOf(found.source)} lists it`,
         )
         .toHaveAccessibleName(stats);
-      await page.getByRole("link", { name: "All Personas" }).click();
+      await page.getByRole("link", { name: "Back", exact: true }).click();
     }
   });
 
@@ -137,7 +137,7 @@ test.describe("with Show what I can't get yet on, on the Personas tab", () => {
           `${persona}, as ${siteOf(found.source2)} lists it`,
         )
         .toHaveAttribute("placeholder", String(found.compendium_cost2));
-      await page.getByRole("link", { name: "All Personas" }).click();
+      await page.getByRole("link", { name: "Back", exact: true }).click();
     }
   });
 });
