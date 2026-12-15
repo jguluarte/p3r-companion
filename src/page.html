@@ -106,13 +106,23 @@
       }
       .prog {
         flex: 1;
+        font: inherit;
         font-size: 13px;
         line-height: 1.2;
         color: var(--dim);
         display: -webkit-box;
         -webkit-box-orient: vertical;
+        -webkit-box-pack: center;
         -webkit-line-clamp: 2;
         overflow: hidden;
+        min-width: 0;
+        padding: 0 8px;
+        text-align: left;
+        background: none;
+        border-color: transparent;
+      }
+      .prog:hover {
+        border-color: var(--line);
       }
       .prog b {
         color: var(--ink);
@@ -1799,14 +1809,6 @@
       <div class="in">
         <div class="row1">
           <button
-            class="main"
-            id="jump"
-            type="button"
-            aria-label="Go to where you are now"
-          >
-            Now
-          </button>
-          <button
             type="button"
             class="setb"
             id="setb"
@@ -1842,7 +1844,14 @@
             ><i class="dot" hidden></i>
           </button>
           <button type="button" id="guideback" hidden>Back</button>
-          <div class="prog" id="where">Loading…</div>
+          <button
+            type="button"
+            class="prog"
+            id="where"
+            aria-label="Go to where you are now"
+          >
+            Loading…
+          </button>
         </div>
         <nav class="tabs" aria-label="Sections">
           <a href="#schedule" data-tab="schedule">Schedule</a
@@ -5729,7 +5738,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           changed();
           paintLvl();
         });
-        document.getElementById("jump").addEventListener("click", jump);
+        document.getElementById("where").addEventListener("click", jump);
         const sd = document.getElementById("showdone");
         function setSd() {
           sd.checked = !document.body.classList.contains("hide");

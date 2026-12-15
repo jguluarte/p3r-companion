@@ -175,7 +175,7 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.getByRole("heading", { name: "4/20" })).toBeVisible();
   });
 
-  test("goes from the Guide to 4/21 with Now", async ({ page }) => {
+  test("goes from the Guide to 4/21 from where you are", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page
       .getByRole("dialog", { name: "Settings" })
@@ -183,6 +183,18 @@ test.describe("the Tartarus tutorial checked off", () => {
       .click();
     await page.keyboard.press("End");
     await page.getByRole("button", { name: "Go to where you are now" }).click();
+    await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
+  });
+
+  test("goes from Arcana to 4/21 by tapping where you are", async ({
+    page,
+  }) => {
+    const whereYouAre = page.getByRole("button", {
+      name: "Go to where you are now",
+    });
+    await expect(whereYouAre).toHaveText("4/21 ~ Afternoon");
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    await whereYouAre.click();
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
   });
 
