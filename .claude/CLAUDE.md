@@ -32,6 +32,22 @@ a log of the work.
 - Cite a source for every piece of game data, and say where sources disagree
   instead of picking one silently.
 - Hide what the player hasn't reached yet: no spoilers by default.
+- Anything the player's progress or links point at gets a stable id, written
+  in the data from a clear, deterministic formula, never from its position or
+  wording. Here that's the schedule's checklist lines; another game's tool
+  might track quests, items or map locations.
+- State facts as data fields, not inside sentences a pattern has to match; a
+  parser that finds nothing fails the build.
+- A lock that can't find its condition stays locked and says so; it never
+  fails open.
+- Ship only data the build reads from the sourced files: one source of truth,
+  with its version recorded.
+- Keep the calculation rules (fusion, locks) runnable without the page, so
+  they can be tested on their own.
+- Version the saved state from the first save.
+- Use one test runner from the start, with a full run reported as a single
+  pass or fail line.
+- Put screenshots on every UI PR from the first one.
 
 ## Page comments
 
