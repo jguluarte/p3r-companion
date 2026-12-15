@@ -12,7 +12,7 @@ test.describe("a new game, going from tab to tab", () => {
   });
 
   const tabs = [
-    ["Arcana", "Arcana"],
+    ["Social", "Social Links"],
     ["Personas", "Personas"],
     ["Fuse", "Fuse"],
     ["Schedule", "Next Social Links"],
@@ -22,7 +22,7 @@ test.describe("a new game, going from tab to tab", () => {
       const link = page.getByRole("link", { name: tab, exact: true });
       await link.click();
       await expect(
-        page.getByRole("heading", { name: heading, level: 2 }),
+        page.getByRole("heading", { name: heading, exact: true, level: 2 }),
       ).toBeVisible();
       await expect(link).toHaveAttribute("aria-current", "page");
       await expect(
@@ -33,32 +33,46 @@ test.describe("a new game, going from tab to tab", () => {
     });
 
   test("names the tab in the page's title", async ({ page }) => {
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    await expect(page).toHaveTitle("Arcana · P3 Reload companion");
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+    await expect(page).toHaveTitle("Social · P3 Reload companion");
   });
 
   test("moves the focus to the tab's heading", async ({ page }) => {
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
     await expect(
-      page.getByRole("heading", { name: "Arcana", level: 2 }),
+      page.getByRole("heading", {
+        name: "Social Links",
+        exact: true,
+        level: 2,
+      }),
     ).toBeFocused();
   });
 
-  test("goes to the unlock dates from the Arcana tab's note", async ({
+  test("goes to the unlock dates from the Guide's requests", async ({
     page,
   }) => {
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    await page.getByText("How to read this").filter({ visible: true }).click();
-    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
+    await page
+      .getByRole("link", { name: "When the locked Personas open up" })
+      .click();
     await expect(
       page.getByRole("heading", { name: "When the locked Personas open up" }),
     ).toBeInViewport();
   });
 
   test("keeps Back in view at the unlock dates", async ({ page }) => {
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    await page.getByText("How to read this").filter({ visible: true }).click();
-    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
+    await page
+      .getByRole("link", { name: "When the locked Personas open up" })
+      .click();
     await expect(
       page.getByRole("heading", { name: "When the locked Personas open up" }),
     ).toBeInViewport();
@@ -68,10 +82,10 @@ test.describe("a new game, going from tab to tab", () => {
   test("has no Guide tab", async ({ page }) => {
     await expect(
       page.getByRole("navigation", { name: "Sections" }).getByRole("link"),
-    ).toHaveText(["Schedule", "Arcana", "Personas", "Fuse"]);
+    ).toHaveText(["Schedule", "Social", "Personas", "Fuse"]);
   });
 
-  for (const tab of ["Schedule", "Arcana", "Personas", "Fuse"])
+  for (const tab of ["Schedule", "Social", "Personas", "Fuse"])
     test(`opens the Guide from Settings on the ${tab} tab`, async ({
       page,
     }) => {
@@ -87,13 +101,13 @@ test.describe("a new game, going from tab to tab", () => {
     });
 });
 
-test.describe("a new game, the Guide opened from the Arcana tab", () => {
+test.describe("a new game, the Guide opened from the Social tab", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(pathToFileURL(builtPage).href);
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
   });
 
-  test("goes back to the Arcana tab", async ({ page }) => {
+  test("goes back to the Social tab", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page
       .getByRole("dialog", { name: "Settings" })
@@ -101,20 +115,8 @@ test.describe("a new game, the Guide opened from the Arcana tab", () => {
       .click();
     await page.getByRole("button", { name: "Back" }).click();
     await expect(
-      page.getByRole("link", { name: "Arcana", exact: true }),
+      page.getByRole("link", { name: "Social", exact: true }),
     ).toHaveAttribute("aria-current", "page");
-  });
-
-  test("goes back to the Hermit card he was looking at", async ({ page }) => {
-    const hermit = page.getByRole("region", { name: "Hermit" });
-    await hermit.getByRole("heading").scrollIntoViewIfNeeded();
-    await page.getByRole("button", { name: "Settings" }).click();
-    await page
-      .getByRole("dialog", { name: "Settings" })
-      .getByRole("link", { name: "Guide" })
-      .click();
-    await page.getByRole("button", { name: "Back" }).click();
-    await expect(hermit.getByRole("heading")).toBeInViewport();
   });
 
   test("leaves the Guide out of the browser's back", async ({ page }) => {
@@ -130,7 +132,7 @@ test.describe("a new game, the Guide opened from the Arcana tab", () => {
     ).toBeHidden();
   });
 
-  test("goes back to the Arcana tab after a look at 11/13", async ({
+  test("goes back to the Social tab after a look at 11/13", async ({
     page,
   }) => {
     // Futsunushi opens with Magician rank 10, "Kenji → Magician 10" on 11/13
@@ -147,21 +149,30 @@ test.describe("a new game, the Guide opened from the Arcana tab", () => {
     await page.goBack();
     await page.getByRole("button", { name: "Back" }).click();
     await expect(
-      page.getByRole("link", { name: "Arcana", exact: true }),
+      page.getByRole("link", { name: "Social", exact: true }),
     ).toHaveAttribute("aria-current", "page");
   });
 });
 
-test.describe("Jack Frost's page, opened from the Magician card", () => {
-  let magician;
-
-  test.beforeEach(async ({ page }) => {
-    await page.goto(pathToFileURL(builtPage).href + "#arcana");
-    await page.getByRole("link", { name: "Magician 0/10" }).click();
-    magician = page.getByRole("region", { name: "Magician" });
-    await magician
-      .getByRole("link", { name: "Jack Frost", exact: true })
+test.describe("a new game, the Guide opened from the Personas list", () => {
+  test("goes back to the row he was looking at", async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#personas");
+    const uriel = page.getByRole("row", { name: /Uriel/ });
+    await uriel.scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
       .click();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(uriel).toBeInViewport();
+  });
+});
+
+test.describe("Jack Frost's page, opened from the Personas list", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#personas");
+    await page.getByRole("link", { name: "Jack Frost", exact: true }).click();
   });
 
   test("shows Jack Frost under the Personas tab", async ({ page }) => {
@@ -177,28 +188,36 @@ test.describe("Jack Frost's page, opened from the Magician card", () => {
     await expect(page).toHaveTitle("Jack Frost · P3 Reload companion");
   });
 
-  test("goes back to the Magician card", async ({ page }) => {
+  test("goes back to the Personas list", async ({ page }) => {
     await page.goBack();
-    await expect(magician.getByRole("heading")).toBeInViewport();
+    await expect(
+      page.getByRole("heading", { name: "Personas", exact: true, level: 2 }),
+    ).toBeVisible();
   });
 
-  test("goes to the Magician card from his Arcana", async ({ page }) => {
+  test("goes to the Social Links from his Arcana before its rank 1", async ({
+    page,
+  }) => {
     await page.getByRole("link", { name: "Magician", exact: true }).click();
-    await expect(magician.getByRole("heading")).toBeInViewport();
+    await expect(
+      page.getByRole("heading", {
+        name: "Social Links",
+        exact: true,
+        level: 2,
+      }),
+    ).toBeVisible();
   });
 });
 
-test.describe("a new game, scrolled down the Arcana tab", () => {
+test.describe("a new game, scrolled down the Personas list", () => {
   // back lands at the top of the tab: the page scrolls up on every tab change
-  test.fixme("goes back to the Hermit card from Mothman's page", async ({
-    page,
-  }) => {
-    await page.goto(pathToFileURL(builtPage).href + "#arcana");
-    const hermit = page.getByRole("region", { name: "Hermit" });
-    await hermit.getByRole("heading").scrollIntoViewIfNeeded();
-    await hermit.getByRole("link", { name: "Mothman", exact: true }).click();
+  test.fixme("goes back to Uriel's row from Uriel's page", async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#personas");
+    const uriel = page.getByRole("row", { name: /Uriel/ });
+    await uriel.scrollIntoViewIfNeeded();
+    await uriel.getByRole("link", { name: "Uriel", exact: true }).click();
     await page.goBack();
-    await expect(hermit.getByRole("heading")).toBeInViewport();
+    await expect(uriel).toBeInViewport();
   });
 });
 
@@ -217,10 +236,16 @@ test.describe("a new game, opened from a link", () => {
     ).toBeVisible();
   });
 
-  test("to the Hermit card", async ({ page }) => {
-    await page.goto(pathToFileURL(builtPage).href + "#arc-hermit");
+  test("to the Social Links, for the Hermit before its rank 1", async ({
+    page,
+  }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#social/hermit");
     await expect(
-      page.getByRole("heading", { name: "Hermit", level: 3 }),
-    ).toBeInViewport();
+      page.getByRole("heading", {
+        name: "Social Links",
+        exact: true,
+        level: 2,
+      }),
+    ).toBeVisible();
   });
 });

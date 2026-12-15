@@ -201,7 +201,7 @@ test.describe("a new game", () => {
   });
 
   test("never says ticked, on any tab", async ({ page }) => {
-    for (const tab of ["Arcana", "Personas", "Fuse", "Schedule"])
+    for (const tab of ["Social", "Personas", "Fuse", "Schedule"])
       await page.getByRole("link", { name: tab, exact: true }).click();
     await page.getByRole("button", { name: "Settings" }).click();
     await page
@@ -343,14 +343,14 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
   });
 
-  test("goes from Arcana to 4/21 by tapping where you are", async ({
+  test("goes from Social to 4/21 by tapping where you are", async ({
     page,
   }) => {
     const whereYouAre = page.getByRole("button", {
       name: "Go to where you are now",
     });
     await expect(whereYouAre).toHaveText("4/21 ~ Afternoon");
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
     await whereYouAre.click();
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
   });
