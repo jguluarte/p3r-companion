@@ -40,6 +40,16 @@ put screenshots on your PRs. the code is all slop until we do more work on
 it". Upload them through the Claude-driven Chrome, which is signed in to
 GitHub; they never go in the repo.
 
+## How the page is tested
+
+Most behaviour gets unit tests that run without a browser; the component
+split is what makes that possible. Playwright (`make integration-test`) is a
+smoke test plus the checks that need a real browser, not the default for
+everything. His words: "we shouldn't require full playwright tests for
+everything. We should be able to unit test quite a bit of things, and then
+augment with a smoke test, and specific things which require a full browser".
+The jsdom tests stay for now.
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
