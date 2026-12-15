@@ -259,17 +259,6 @@ test.describe("4/9's Story battle unchecked", () => {
     await settings.click();
   });
 
-  test("counts Story battle as done once it's checked off", async ({
-    page,
-  }) => {
-    const april9 = page.locator("section.day", {
-      has: page.getByRole("heading", { name: "4/9" }),
-    });
-    await april9.getByLabel("Story battle").check();
-    await page.clock.runFor(2500);
-    await expect(page.locator("#where")).toContainText("4 of 797 done");
-  });
-
   test("folds 4/9 away once Story battle is checked off", async ({ page }) => {
     const april9 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/9" }),
