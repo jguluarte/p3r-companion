@@ -543,6 +543,9 @@
         gap: 2px 10px;
         padding: 0 10px 6px 34px;
       }
+      .pstep .subs.ordered {
+        grid-template-columns: 1fr;
+      }
       .pstep label.it.x + .subs {
         display: none;
       }
@@ -605,7 +608,6 @@
         text-decoration-style: dashed;
       }
       .needs {
-        display: block;
         color: var(--dim);
         font-size: 13px;
       }
@@ -4748,7 +4750,7 @@
           `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
         const arcC = (n) => ARC[CP[n].a].c;
         /* filled in by paint with what a fusion line is waiting for */
-        const needsHtml = (rec) => (rec ? `<span class="needs"></span>` : "");
+        const needsHtml = (rec) => (rec ? ` <span class="needs"></span>` : "");
         const stepHtml = (it) => {
           const ps = it.ps;
           const tag =
@@ -4769,7 +4771,7 @@
             : esc(ps.head);
           const subs = one
             ? ""
-            : `<div class="subs">` +
+            : `<div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
               ps.ns
                 .map(
                   (n, i) =>
