@@ -8,8 +8,8 @@ build:
 test: build npm
 	node tests/run.js
 
-integration-test: build npm
-	PLAYWRIGHT_BROWSERS_PATH=$(DEVBOX_PACKAGES_DIR) node --test tests/startup.test.js
+integration-test: build
+	playwright test tests/startup.test.js --output dist/test-results
 
 npm: .make-timestamp.npm
 .make-timestamp.npm: tests/package.json tests/package-lock.json

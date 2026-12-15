@@ -7,7 +7,7 @@
         "prettier@latest",
         "yamllint@latest",
         "editorconfig-checker@latest",
-        "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers"
+        "playwright-test@1.64.1"
     ],
     "shell": {
         "init_hook": [
