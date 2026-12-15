@@ -120,6 +120,44 @@
         }
       }
     },
+    "playwright-test@1.64.1": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-test",
+      "source": "devbox-search",
+      "version": "1.64.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/1bkp790fh7w6538myaxa41mmcprwjhg2-playwright-test-1.64.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/1bkp790fh7w6538myaxa41mmcprwjhg2-playwright-test-1.64.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/mbl4jdylkfafab54dack5gq3f9v2ww84-playwright-test-1.64.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/mbl4jdylkfafab54dack5gq3f9v2ww84-playwright-test-1.64.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/9qh1n25irdkfv1hs5wfwz6qb8f2vb7ix-playwright-test-1.64.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/9qh1n25irdkfv1hs5wfwz6qb8f2vb7ix-playwright-test-1.64.1"
+        }
+      }
+    },
     "prettier@latest": {
       "last_modified": "2026-12-11T21:24:11Z",
       "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#prettier",

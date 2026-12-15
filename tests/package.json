@@ -1,7 +1,7 @@
 {
   "name": "p3r-companion-tests",
   "private": true,
-  "description": "Checks that drive the built page in jsdom",
+  "description": "Checks that drive the built page in jsdom and WebKit",
   "scripts": {
     "test": "node run.js"
   },
