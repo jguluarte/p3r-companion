@@ -563,9 +563,9 @@
         display: none;
       }
       .pstep {
+        --show-done-width: 170px;
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
         margin: 4px 0 4px 0;
         border: 1px solid color-mix(in oklab, var(--c-vel) 45%, transparent);
         border-left: 3px solid var(--c);
@@ -573,14 +573,38 @@
         background: color-mix(in oklab, var(--c-vel) 6%, transparent);
       }
       .pstep label.it {
-        flex: 1 1 auto;
+        flex-basis: 100%;
         min-width: 0;
         margin: 0;
         border-left: 0;
       }
+      /* a card's Show done button sits over the end of its title's last row,
+         where the title leaves it room. The label's top padding moves into
+         the title's first row, so a one-row title keeps the label's height
+         and the button uses that padding */
       .pstep .dsum {
         flex: none;
-        margin: 0 10px 0 auto;
+        width: var(--show-done-width);
+        margin: -44px 10px 0 auto;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) {
+        padding-block: 0;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .box {
+        margin-top: 10px;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .t::before {
+        content: "";
+        display: inline-block;
+        height: calc(1lh + 9px);
+        vertical-align: bottom;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .t::after {
+        content: "";
+        display: inline-block;
+        width: calc(var(--show-done-width) + 18px);
+        height: 44px;
+        vertical-align: middle;
       }
       .day.open .pstep label.it.x ~ .subs,
       .day.done .pstep label.it.x ~ .subs {

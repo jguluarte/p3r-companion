@@ -326,6 +326,22 @@ test.describe("Silky checked off on 4/21's Have card", () => {
     ).toBeVisible();
   });
 
+  test("puts the card's Show done button beside its title's last row", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    const lastRow = await haveCard(page)
+      .getByText("Have these 7 Personas")
+      .evaluate((e) => [...e.getClientRects()].at(-1).toJSON());
+    const button = await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .boundingBox();
+    const buttonMiddle = button.y + button.height / 2;
+    expect(buttonMiddle).toBeGreaterThan(lastRow.top);
+    expect(buttonMiddle).toBeLessThan(lastRow.bottom);
+    expect(button.x).toBeGreaterThan(lastRow.right);
+  });
+
   test("keeps the card's other Personas", async ({ page }) => {
     // the rest of 4/21's Have card (src/schedule.txt), levels from data/comp/
     const others = [
