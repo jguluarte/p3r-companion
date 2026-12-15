@@ -42,7 +42,7 @@
         min-width: 0;
       }
       html {
-        scroll-padding-top: calc(var(--bar-h, 92px) + 8px);
+        scroll-padding-top: 100px;
       }
       body {
         margin: 0;
@@ -335,19 +335,6 @@
       #setpanel .guide {
         display: inline-block;
         padding: 12px 0;
-      }
-      #fusion {
-        --back-h: 44px;
-      }
-      #guideback {
-        position: sticky;
-        top: calc(var(--bar-h, 92px) + 8px);
-        z-index: 4;
-        min-height: var(--back-h);
-        margin: 14px 4px 0;
-      }
-      #fusion [id] {
-        scroll-margin-top: calc(var(--back-h) + 12px);
       }
       @media (max-width: 520px) {
         #setpanel {
@@ -1851,6 +1838,7 @@
               /></svg
             ><i class="dot" hidden></i>
           </button>
+          <button type="button" id="guideback" hidden>Back</button>
           <div class="prog" id="where">Loading…</div>
         </div>
         <nav class="tabs" aria-label="Sections">
@@ -2006,7 +1994,6 @@
       <section class="panel" id="fuse" hidden></section>
 
       <section class="panel" id="fusion" hidden>
-        <button type="button" id="guideback">Back</button>
         <h2>Guide</h2>
         <h3>Fusion basics</h3>
         <div class="tw">
@@ -5792,12 +5779,11 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           const k = curTab();
           return k === "schedule" ? "schedule" : k === "fusion" ? null : "comp";
         }
-        /* on a tab with no settings the button keeps its place, so the header doesn't shift */
+        /* the Guide has no settings: Back takes the button's place there */
         function setDot() {
           const k = setKind();
-          setb.hidden = false;
-          setb.disabled = !k;
-          setb.style.visibility = k ? "" : "hidden";
+          setb.hidden = !k;
+          document.getElementById("guideback").hidden = !!k;
           const on =
             k === "schedule"
               ? !document.body.classList.contains("hide")
@@ -5900,15 +5886,13 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           setDot();
         });
 
-        /* day headers and the Guide's Back stop just under the sticky bar, whatever its height */
+        /* day headers stop just under the sticky bar, whatever its height */
         {
           const bar = document.querySelector(".bar");
           if (window.ResizeObserver)
             new ResizeObserver(() => {
-              document.documentElement.style.setProperty(
-                "--bar-h",
-                bar.offsetHeight + "px",
-              );
+              document.documentElement.style.scrollPaddingTop =
+                bar.offsetHeight + 8 + "px";
             }).observe(bar);
         }
         setSd();
