@@ -6,6 +6,7 @@ const socialLinks = {
   Magician: { schedule_name: "Kenji" },
   Chariot: { schedule_name: "Kazushi" },
   "Hanged Man": { schedule_name: "Maiko" },
+  Judgement: { schedule_name: null },
 };
 const socialStats = {
   software: { "Digital Cram School": { stat: "Academics" } },
@@ -25,8 +26,8 @@ describe("a rank-up line", () => {
   });
 
   it("is story for a story Social Link", () => {
-    const kind = lineKinds.classify("Story event → Fool 1");
-    expect(kind).toEqual({ k: "sl", a: "Fool", rank: 1, story: true });
+    const kind = lineKinds.classify("Clear floor 230 → Judgement 3");
+    expect(kind).toEqual({ k: "sl", a: "Judgement", rank: 3, story: true });
   });
 
   it("is story when an event brings it", () => {
