@@ -9,7 +9,6 @@
     "jsdom": "^24.1.3"
   },
   "devDependencies": {
-    "happy-dom": "^20.14.6",
     "vitest": "~4.0.18"
   }
 }
