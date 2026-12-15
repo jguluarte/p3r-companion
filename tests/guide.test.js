@@ -116,6 +116,19 @@ test.describe("a new game, on the Guide", () => {
   });
 });
 
+test.describe("a new game, opened on the unlock dates", () => {
+  test("opens Futsunushi on the day of Magician rank 10", async ({
+    context,
+  }) => {
+    const guide = await context.newPage();
+    await guide.goto(`${pathToFileURL(builtPage).href}#unlock-dates`);
+    // "Kenji → Magician 10" on 11/13 (src/schedule.txt)
+    await expect(guide.getByRole("row", { name: /Futsunushi/ })).toContainText(
+      "11/13",
+    );
+  });
+});
+
 test.describe("Reach floor 92 checked off", () => {
   let unlockDates;
 
