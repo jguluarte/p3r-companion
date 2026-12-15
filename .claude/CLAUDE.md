@@ -25,6 +25,13 @@ a log of the work.
 - Cite a source for every piece of game data, and say where sources disagree
   instead of picking one silently.
 
+## Page comments
+
+Justin's comments on the published page come to chat from the watcher. Chat,
+Coder or a coder agent resolves a thread as soon as its ask is in hand:
+briefed, put in the backlog, or built. Open threads are only the ones nobody
+has picked up yet.
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
