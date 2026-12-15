@@ -1,3 +1,5 @@
+import { GameState } from "./game_state.js";
+
       {
         const SLOTS = {
           EM: ["Early morning", 0],
@@ -824,7 +826,6 @@
           const o = mine(b.p);
           return (o && o.lvl) || b.p.l;
         };
-        /*%%game_state.js%%*/
 
         /* ---------- compendium: reference data shared by every playthrough ---------- */
 const COMP = JSON.parse(document.getElementById("comp").textContent);

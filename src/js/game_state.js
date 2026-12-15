@@ -1,4 +1,4 @@
-class GameState {
+export class GameState {
   static MAX_RANK = 10;
   #lines;
   #checked;
