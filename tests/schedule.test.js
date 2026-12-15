@@ -111,16 +111,19 @@ test.describe("a new game", () => {
     expect(await box.evaluate(topInLine)).toBe(before);
   });
 
-  test("keeps a Persona on its card unchecked within its 2 seconds", async ({
+  test("folds Pixie once Silky, checked off after it, is unchecked", async ({
     page,
   }) => {
     const silky = haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" });
-    await silky.check();
+    await haveCard(page).getByRole("checkbox", { name: "Pixie Lv 2" }).check();
     await page.clock.runFor(1000);
+    await silky.check();
+    await page.clock.runFor(1300);
     await silky.uncheck();
-    await page.clock.runFor(2500);
-    await expect(silky).not.toBeChecked();
-    await expect(haveCard(page).getByText("Silky")).toBeVisible();
+    await expect(haveCard(page).getByText("Pixie")).toBeHidden();
+    await expect(
+      haveCard(page).getByRole("button", { name: "Show done: 1 Persona" }),
+    ).toBeVisible();
   });
 
   test("leaves the schedule's recipes off the fusion lines", async ({
@@ -559,6 +562,43 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(april21.getByText("Stay awake in class")).toBeVisible();
     await expect(
       april21.getByRole("button", { name: "Hide done" }),
+    ).toBeVisible();
+  });
+
+  test("folds Stay awake in class once Skip weapons, checked off after it, is unchecked", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    const skipWeapons = april21.getByLabel(
+      "Skip weapons, save money for the arcade",
+    );
+    await april21.getByLabel("Stay awake in class").check();
+    await page.clock.runFor(1000);
+    await skipWeapons.check();
+    await page.clock.runFor(1300);
+    await skipWeapons.uncheck();
+    await expect(april21.getByText("Stay awake in class")).toBeHidden();
+    await expect(
+      april21.getByRole("button", { name: "Show done: Afternoon" }),
+    ).toBeVisible();
+  });
+
+  test("leaves 4/21's Show done button alone when a card's opens", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Stay awake in class").check();
+    await haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.clock.runFor(2500);
+    await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .click();
+    await expect(
+      april21.getByRole("button", { name: "Show done: Afternoon" }),
     ).toBeVisible();
   });
 

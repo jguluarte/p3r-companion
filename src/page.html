@@ -5630,7 +5630,10 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           holds.delete(key);
           lab.classList.remove("fade");
           lab.classList.toggle("hold", checked);
-          if (!checked) return;
+          if (!checked) {
+            if (!holds.size && list.querySelector("label.hold")) endHolds();
+            return;
+          }
           holds.set(
             key,
             setTimeout(() => {
@@ -5654,8 +5657,10 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           paintNow();
           keepAnchor(a);
         }
-        /* a repaint while a line is held would fold its day early */
-        const isLineHeld = () => list.querySelector("label.it.hold") !== null;
+        /* a repaint folds a held day line's day early; a held Persona folds
+           nothing but itself */
+        const isDayLineHeld = () =>
+          list.querySelector("label.it.hold") !== null;
         list.addEventListener("change", (e) => {
           let b = e.target;
           if (!b.dataset) return;
@@ -5695,7 +5700,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                 b.checked,
                 () => b.checked && !card.classList.contains("open"),
               );
-              if (!isLineHeld()) paint();
+              if (!isDayLineHeld()) paint();
               return;
             }
             pb.checked = all;
@@ -5739,7 +5744,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           lab.classList.toggle("x", b.checked);
           keepAnchor(an);
           holdLine(lab, id, b.checked, () => willFold(it));
-          if (!b.checked && !isLineHeld()) paint();
+          if (!b.checked && !isDayLineHeld()) paint();
         });
         document.addEventListener("click", (e) => {
           if (e.target.id === "unlshow") {
