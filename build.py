@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-COMPONENT = re.compile(r'/\*%%(\w+\.js)%%\*/')
+COMPONENT = re.compile(r'/\*%%(\w+\.(?:js|css))%%\*/')
 
 
 def read(*path):
