@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { GameState } from "../game_state.js";
 
-const chariot1 = { id: "4-23-AS-0", kind: { a: "Chariot", rank: 1 } };
-const chariot2 = { id: "4-30-AS-0", kind: { a: "Chariot", rank: 2 } };
-const chariot3 = { id: "5-7-AS-0", kind: { a: "Chariot", rank: 3 } };
-const hangedMan1 = { id: "6-9-AS-0", kind: { a: "Hanged Man", rank: 1 } };
-const chariot10 = { id: "11-12-AS-0", kind: { a: "Chariot", rank: 10 } };
+const chariot1 = { id: "4-23-AS-0", kind: { arcana: "Chariot", rank: 1 } };
+const chariot2 = { id: "4-30-AS-0", kind: { arcana: "Chariot", rank: 2 } };
+const chariot3 = { id: "5-7-AS-0", kind: { arcana: "Chariot", rank: 3 } };
+const hangedMan1 = { id: "6-9-AS-0", kind: { arcana: "Hanged Man", rank: 1 } };
+const chariot10 = { id: "11-12-AS-0", kind: { arcana: "Chariot", rank: 10 } };
 const lines = [chariot1, chariot2, chariot3, hangedMan1, chariot10];
 
 function checked(...checkedLines) {

@@ -257,7 +257,7 @@ function personaStep(t) {
 /* hangouts that can raise a rank: rank-ups past 1, and hangouts or
            phone invites with no rank given. Not rank 1, setup or story steps */
 const earns = (it) =>
-  it.kind.k === "sl" &&
+  it.kind.category === "sl" &&
   !it.kind.story &&
   (it.kind.rank ? it.kind.rank >= 2 : !/\bevent\b/i.test(it.text));
 /* Social Links between one Dark Hour and the next: the Velvet Room
@@ -576,7 +576,7 @@ const howText = (b, x = {}) => {
   const notes = [];
   const chain = !!b.rc && b.how !== "reg" && !(lack && lack.length),
     waitT = x.after
-      ? `after the ${x.after.kind.a} hangout on ${md(x.after.day)}`
+      ? `after the ${x.after.kind.arcana} hangout on ${md(x.after.day)}`
       : "";
   if (x.after && !chain) notes.push(waitT);
   /* only for the Social Links coming up next: a pick above his level now (DLC Personas have no level cap) */
@@ -604,7 +604,7 @@ const howText = (b, x = {}) => {
       `${lvN ? ` and you're Lv ${lvN}` : ""}` +
       `${
         x.after
-          ? ` (after the ${x.after.kind.a} hangout on ${md(x.after.day)})`
+          ? ` (after the ${x.after.kind.arcana} hangout on ${md(x.after.day)})`
           : ""
       }`
     );
@@ -3510,7 +3510,8 @@ function planWindow(items, prev) {
       ),
     );
   const first = new Map();
-  for (const it of items) if (!first.has(it.kind.a)) first.set(it.kind.a, it);
+  for (const it of items)
+    if (!first.has(it.kind.arcana)) first.set(it.kind.arcana, it);
   /* the window before this one may have fused away a Persona he carries now, or left him carrying a new one */
   /* registered, by his own mark or because an earlier row of the plan has him register it */
   const regd = new Set(prev.regd),
@@ -3560,7 +3561,7 @@ function planWindow(items, prev) {
   };
   /* the last day in this window that needs each Arcana's pick */
   const lastA = new Map();
-  for (const it of items) lastA.set(it.kind.a, it);
+  for (const it of items) lastA.set(it.kind.arcana, it);
   const lastOf = (n) => {
     if (keep.has(n)) return null;
     const p = picks.find((z) => (z.b || z.b0) && (z.b || z.b0).p.n === n);
@@ -3768,7 +3769,7 @@ function planWindow(items, prev) {
   const byA = new Map(picks.map((x) => [x.a, x]));
   /* a later day of the same Arcana in this window keeps the box's pick, so every chip agrees with the box */
   for (const it of items) {
-    const x = byA.get(it.kind.a);
+    const x = byA.get(it.kind.arcana);
     if (x.it === it) {
       out.set(it.id, x);
       continue;
@@ -3784,10 +3785,10 @@ function planWindow(items, prev) {
       continue;
     }
     out.set(it.id, {
-      a: it.kind.a,
+      a: it.kind.arcana,
       it,
       Ld,
-      b: bringPick(it.kind.a, Ld, null, it.place),
+      b: bringPick(it.kind.arcana, Ld, null, it.place),
       clash: [],
     });
   }
@@ -3832,7 +3833,7 @@ function soonPick(n) {
 }
 const pickFor = (it) =>
   PLAN.get(it.id) || {
-    b: bringPick(it.kind.a, lvAt(it.day.k), null, it.place),
+    b: bringPick(it.kind.arcana, lvAt(it.day.k), null, it.place),
     Ld: lvAt(it.day.k),
     clash: [],
   };
@@ -3847,7 +3848,8 @@ const fmt = (t) => {
   h = h.replace(/\(optional\)/g, '<span class="opt">(optional)</span>');
   return h;
 };
-const colOf = (c) => (c.a ? ARC[c.a].c : `var(--c-${c.k})`);
+const colOf = (kind) =>
+  kind.arcana ? ARC[kind.arcana].c : `var(--c-${kind.category})`;
 const pLink = (n) =>
   `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
 const arcC = (n) => ARC[CP[n].a].c;
@@ -3886,16 +3888,20 @@ const stepHtml = (it) => {
 };
 const itemHtml = (it) => {
   if (it.ps) return stepHtml(it);
-  const c = it.kind;
-  const tag = c.a ? c.a : c.k === "stat" ? c.stat : CATS[c.k];
+  const kind = it.kind;
+  const tag = kind.arcana
+    ? kind.arcana
+    : kind.category === "stat"
+      ? kind.stat
+      : CATS[kind.category];
   const forced = FORCED.test(it.text);
   const storyTag =
     forced && tag !== CATS.story
       ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
       : "";
   const statTag =
-    c.k !== "stat" && c.stat
-      ? `<span class="tag k" style="--c:var(--c-stat)">${esc(c.stat)}</span>`
+    kind.category !== "stat" && kind.stat
+      ? `<span class="tag k" style="--c:var(--c-stat)">${esc(kind.stat)}</span>`
       : "";
   let extra = "";
   if (earns(it)) extra += `<span class="carry" data-id="${it.id}"></span>`;
@@ -3912,12 +3918,12 @@ const itemHtml = (it) => {
       })
       .join("");
   return (
-    `<label class="it${forced ? " forced" : ""}" style="--c:${colOf(c)}">` +
+    `<label class="it${forced ? " forced" : ""}" style="--c:${colOf(kind)}">` +
     `<input type="checkbox" data-id="${it.id}"><span class="box"></span>` +
     `<span class="t">${storyTag}` +
     `${
       tag
-        ? `<span class="tag${c.a ? "" : " k"}"` +
+        ? `<span class="tag${kind.arcana ? "" : " k"}"` +
           `${
             STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""
           }>${esc(tag)}</span>`
@@ -3941,7 +3947,7 @@ const dayHtml = (day, prev) => {
         }</span>`;
   }
   const rankUps = new Set(
-    day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.kind.a)),
+    day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.kind.arcana)),
   );
   const rankUpMarks = [...rankUps]
     .map(
@@ -4011,7 +4017,7 @@ document.getElementById("key").innerHTML = Object.entries(CATS)
 const carryHtml = (it) => {
   const x = pickFor(it),
     { b, Ld } = x;
-  const A = ARC[it.kind.a];
+  const A = ARC[it.kind.arcana];
   return b
     ? `<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>` +
         `${esc(b.p.n)} · Lv ${pickLv(b)} · ` +
@@ -4410,14 +4416,14 @@ function paintNow() {
     (up.length
       ? up
           .map((it) => {
-            const A = ARC[it.kind.a];
+            const A = ARC[it.kind.arcana];
             const x = pickFor(it),
               b = x.b;
             const [rc, rt] = rel(it.day);
             return (
               `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span ` +
               `class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">` +
-              `${it.kind.a}</span><span class="w"><span>${fmt(it.text)}</span><small>` +
+              `${it.kind.arcana}</span><span class="w"><span>${fmt(it.text)}</span><small>` +
               `${
                 b
                   ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}`

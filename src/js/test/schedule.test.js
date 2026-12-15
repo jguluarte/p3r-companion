@@ -76,8 +76,8 @@ describe("a line", () => {
   it("knows its kind", () => {
     const schedule = new Schedule(row, calendar, lineKinds);
     expect(schedule.lines[0].kind).toEqual({
-      k: "sl",
-      a: "Fool",
+      category: "sl",
+      arcana: "Fool",
       rank: 1,
       story: true,
     });

@@ -23,6 +23,6 @@ export class GameState {
     return this.#lines.find((line) => this.#rankSetBy(line, arcana) > rank);
   }
   #rankSetBy(line, arcana) {
-    return line.kind.a === arcana ? line.kind.rank || 0 : 0;
+    return line.kind.arcana === arcana ? line.kind.rank || 0 : 0;
   }
 }
