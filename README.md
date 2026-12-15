@@ -15,7 +15,7 @@ off.
 
 | Path       | What it is                                               |
 | ---------- | -------------------------------------------------------- |
-| `src/`     | The page template, the fusion script and the schedule    |
+| `src/`     | The page template, its scripts and the schedule          |
 | `data/`    | Compendium, chart, skills, recipes, DLC and Social Links |
 | `vendor/`  | aqiu384's megaten-fusion-tool P3R data files (read only) |
 | `tools/`   | Builds the compendium blob from `data/` and `vendor/`    |
