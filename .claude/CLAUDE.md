@@ -12,6 +12,13 @@ Every agent working here keeps that in mind, and keeps what is specific to
 Persona 3 Reload (its data, rules and schedule) apart from what the next game
 can reuse.
 
+## No spoilers
+
+Justin plays alongside this page and avoids spoilers: "part of why I'm doing
+this is to make sure I can avoid spoilers". Anything past his progress
+(Personas, Social Links, events, requests) stays hidden by default, and
+showing it is his choice. The schedule makes sure he doesn't miss things.
+
 ## Lessons for the next game
 
 When something turns out to make this kind of tool much easier to build
@@ -24,6 +31,7 @@ a log of the work.
   sync devices live.
 - Cite a source for every piece of game data, and say where sources disagree
   instead of picking one silently.
+- Hide what the player hasn't reached yet: no spoilers by default.
 
 ## Page comments
 
