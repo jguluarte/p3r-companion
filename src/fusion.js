@@ -1933,7 +1933,8 @@ function renderCalc() {
     B = CP[PT.calc.b];
   let h = "";
   if (A && B) {
-    const r = fuse(A, B, !!PT.opts.ignore);
+    const r = fuse(A, B, !!PT.opts.ignore),
+      lockedOut = !PT.opts.ignore && COMP.chart[A.ai][B.ai] >= 0;
     h = r
       ? `<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.p)} <small>${r.p.a} · ` +
         `Lv ${r.p.l}${r.special ? " · special" : ""}</small>` +
@@ -1943,7 +1944,7 @@ function renderCalc() {
           .join("")}`
       : A === B
         ? `<p class="lead">Pick two different Personas.</p>`
-        : `<p class="lead">These two don't fuse into anything${PT.opts.ignore ? "" : " you can get yet"}.</p>`;
+        : `<p class="lead">These two don't fuse into anything${lockedOut ? " you can get yet" : ""}.</p>`;
     if (r && r.differ)
       h += `<p class="unsure">Same-Arcana fusion: guides give different rules, so check this one in game.</p>`;
     if (r && r.cap)

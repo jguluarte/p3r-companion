@@ -141,6 +141,19 @@ test.describe("a new game, on the Fuse tab", () => {
       await expect(calculator).toContainText("Pick two different Personas.");
     });
 
+    test("Death and Aeon fuse into nothing", async () => {
+      await calculator.getByLabel("Persona A").fill("Pisaca");
+      await calculator.getByLabel("Persona A").press("Tab");
+      await calculator.getByLabel("Persona B").fill("Nidhoggr");
+      await calculator.getByLabel("Persona B").press("Tab");
+      // Death x Aeon has no result (data/chart.json, data/rules.md)
+      await expect(
+        calculator.getByText("These two don't fuse into anything.", {
+          exact: true,
+        }),
+      ).toBeVisible();
+    });
+
     test("says why Black Frost can't be fused yet", async () => {
       await calculator.getByLabel("Persona A").fill("Slime");
       await calculator.getByLabel("Persona A").press("Tab");
