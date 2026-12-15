@@ -13,12 +13,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("a new game", () => {
-  test("counts the lines before free time on 4/18 as done", async ({
-    page,
-  }) => {
-    await expect(page.locator("#where")).toContainText("4 of 797 done");
-  });
-
   test("shrinks a line's text when it's checked off", async ({ page }) => {
     const text = page.getByText("Tartarus tutorial");
     const before = await text.evaluate((e) => getComputedStyle(e).fontSize);
@@ -54,7 +48,7 @@ test.describe("a new game", () => {
   }) => {
     await page.getByLabel("Skip weapons, save money for the arcade").check();
     await page.clock.runFor(2500);
-    await expect(page.locator("#where")).toContainText("Now: 4/20 Dark Hour");
+    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
   });
 
   test("checks off Have these 4 Personas with its fourth Persona", async ({
@@ -108,11 +102,7 @@ test.describe("the Tartarus tutorial checked off", () => {
   });
 
   test("moves Now to 4/21's afternoon", async ({ page }) => {
-    await expect(page.locator("#where")).toContainText("Now: 4/21 afternoon");
-  });
-
-  test("counts the line as done", async ({ page }) => {
-    await expect(page.locator("#where")).toContainText("5 of 797 done");
+    await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
   test("folds 4/20 away", async ({ page }) => {
@@ -168,15 +158,13 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(
       page.getByRole("button", { name: "Tap again to confirm" }),
     ).toBeVisible();
-    await expect(page.locator("#where")).toContainText("Now: 4/21 afternoon");
+    await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
   test("starts over at 4/20's Dark Hour", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByRole("button", { name: "Start over" }).click();
     await page.getByRole("button", { name: "Tap again to confirm" }).click();
-    await expect(page.locator("#where")).toContainText(
-      "Now: 4/20 Dark Hour · 4 of 797 done",
-    );
+    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
   });
 });
