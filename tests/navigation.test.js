@@ -77,7 +77,10 @@ test.describe("a new game, going from tab to tab", () => {
     }) => {
       await page.getByRole("link", { name: tab, exact: true }).click();
       await page.getByRole("button", { name: "Settings" }).click();
-      await page.getByRole("link", { name: "Open the Guide" }).click();
+      await page
+        .getByRole("dialog", { name: "Settings" })
+        .getByRole("link", { name: "Guide" })
+        .click();
       await expect(
         page.getByRole("heading", { name: "Guide", level: 2 }),
       ).toBeVisible();
@@ -92,7 +95,10 @@ test.describe("a new game, the Guide opened from the Arcana tab", () => {
 
   test("goes back to the Arcana tab", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     await page.getByRole("button", { name: "Back" }).click();
     await expect(
       page.getByRole("link", { name: "Arcana", exact: true }),
@@ -103,14 +109,20 @@ test.describe("a new game, the Guide opened from the Arcana tab", () => {
     const hermit = page.getByRole("region", { name: "Hermit" });
     await hermit.getByRole("heading").scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     await page.getByRole("button", { name: "Back" }).click();
     await expect(hermit.getByRole("heading")).toBeInViewport();
   });
 
   test("leaves the Guide out of the browser's back", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     await page.getByRole("button", { name: "Back" }).click();
     await page.goBack();
     await expect(
@@ -124,7 +136,10 @@ test.describe("a new game, the Guide opened from the Arcana tab", () => {
     // Futsunushi opens with Magician rank 10, "Kenji → Magician 10" on 11/13
     // (src/schedule.txt)
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     await page
       .getByRole("row", { name: /Futsunushi/ })
       .getByRole("link", { name: "11/13" })

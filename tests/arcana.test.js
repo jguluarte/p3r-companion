@@ -83,7 +83,10 @@ test.describe("a new game, on the Arcana tab", () => {
         .getByText("Magician", { exact: true }),
     );
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     const onGuide = await colour(
       page
         .getByRole("row", { name: /Futsunushi/ })
