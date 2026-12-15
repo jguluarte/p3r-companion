@@ -54,6 +54,8 @@ with their reasons and limits, not rules to stamp everywhere.
 - `start-with-a-repo.md`: the repo exists before the first line.
 - `modules-and-a-bundler-from-the-first-commit.md`: no single inline script
   to split later.
+- `svelte-from-the-first-commit.md`: Svelte from the start, so the model and
+  the view are separate.
 - `one-test-runner-from-the-start.md`: one way to run the tests, one result.
 - `screenshots-on-every-ui-pr.md`: before and after on every visible change.
 - `understand-the-use-before-the-algorithm.md`: plan how a feature is used

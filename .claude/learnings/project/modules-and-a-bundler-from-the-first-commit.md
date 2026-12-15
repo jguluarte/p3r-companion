@@ -37,4 +37,5 @@ and one-file output agree.
 
 Any tool with more than a page of script. A throwaway single-purpose page
 may not need it, but these companion tools grow, and retrofitting modules
-into one big script is the expensive part.
+into one big script is the expensive part. The step after this one is
+Svelte, also from the first commit: see `svelte-from-the-first-commit.md`.
