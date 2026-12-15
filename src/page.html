@@ -596,15 +596,6 @@
       label.it.x .rec {
         display: inline;
       }
-      .regn {
-        display: block;
-        color: var(--dim);
-        font-size: 13px;
-        margin-top: 2px;
-      }
-      label.it.x .regn {
-        display: none;
-      }
       .plk {
         color: var(--ink);
         font-weight: 600;
@@ -4804,14 +4795,7 @@
             `${one ? arcC(n0) : "var(--c-vel)"}"><label class="it"><input ` +
             `type="checkbox" data-id="${it.id}"><span class="box"></span><span ` +
             `class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span>` +
-            `<span class="tx">${tx}` +
-            `${
-              ps.verb === "Fuse"
-                ? `<small class="regn">Register each Persona before you fuse it away, ` +
-                  `so you can summon it back later.</small>`
-                : ""
-            }` +
-            `</span></span></label>${subs}</div>`
+            `<span class="tx">${tx}</span></span></label>${subs}</div>`
           );
         };
         const itemHtml = (it) => {

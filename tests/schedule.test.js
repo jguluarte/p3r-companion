@@ -93,6 +93,12 @@ test.describe("a new game", () => {
     ).toBeChecked();
   });
 
+  test("says nothing about registering before a fusion", async ({ page }) => {
+    await expect(
+      page.getByText("Register each Persona before you fuse it away"),
+    ).toHaveCount(0);
+  });
+
   test("never says ticked, on any tab", async ({ page }) => {
     for (const tab of ["Arcana", "Personas", "Fuse", "Guide", "Schedule"])
       await page.getByRole("link", { name: tab, exact: true }).click();
