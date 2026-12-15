@@ -404,16 +404,18 @@ test.describe("Silky checked off on 4/21's Have card", () => {
 test.describe("4/9's Story battle unchecked", () => {
   test.beforeEach(async ({ page }) => {
     const settings = page.getByRole("button", { name: "Settings" });
+    const close = page.getByRole("button", { name: "Close" });
     const showDoneDays = page.getByLabel("Show done days");
     const april9 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/9" }),
     });
     await settings.click();
     await showDoneDays.check();
+    await close.click();
     await april9.getByLabel("Story battle").uncheck();
     await settings.click();
     await showDoneDays.uncheck();
-    await settings.click();
+    await close.click();
   });
 
   test("folds 4/9 away once Story battle is checked off", async ({ page }) => {
