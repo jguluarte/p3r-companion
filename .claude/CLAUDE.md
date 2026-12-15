@@ -65,8 +65,9 @@ new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
 the saving code uses.
 
 Read the claude-artifacts guide's pages topic before the first publish of a
-session. Once his approved PRs merge and the whole suite passes on main, Coder
-runs `/deploy` without asking: he expects the page to follow main.
+session. The page follows main without asking him: Coder decides when to run
+`/deploy` after his approved PRs merge and the whole suite passes on main. With
+several PRs in flight, it waits until they merge and deploys them together.
 
 ### How he plays it
 
