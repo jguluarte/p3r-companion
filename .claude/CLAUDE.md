@@ -21,17 +21,9 @@ showing it is his choice. The schedule makes sure he doesn't miss things.
 
 ## Lessons for the next game
 
-When something turns out to make this kind of tool much easier to build
-again, add it here as one line. This is a short list of general lessons, not
-a log of the work.
-
-- Start with a repo up front.
-- Keep the data separate from the implementation.
-- Load on open, save on change, and refresh when another device saved; don't
-  sync devices live.
-- Cite a source for every piece of game data, and say where sources disagree
-  instead of picking one silently.
-- Hide what the player hasn't reached yet: no spoilers by default.
+`.claude/LEARNINGS.md` holds the general lessons for building the next game's
+tool. When something turns out to make this kind of tool much easier to build
+again, add it there as one line.
 
 ## Page comments
 
@@ -65,7 +57,9 @@ new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
 the saving code uses.
 
 Read the claude-artifacts guide's pages topic before the first publish of a
-session. Ask Justin before every publish: it replaces what he plays with.
+session. The page follows main without asking him: Coder decides when to run
+`/deploy` after his approved PRs merge and the whole suite passes on main. With
+several PRs in flight, it waits until they merge and deploys them together.
 
 ### How he plays it
 

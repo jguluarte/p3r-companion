@@ -86,7 +86,7 @@ test.describe("Pixie, marked in the list and on its page", () => {
   test("the list shows it carried from its page", async ({ page }) => {
     await page.getByRole("link", { name: "Pixie", exact: true }).click();
     await page.getByLabel("Carrying it now").check();
-    await page.getByRole("link", { name: "All Personas" }).click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
     await expect(
       page.getByLabel("Pixie carrying", { exact: true }),
     ).toBeChecked();
@@ -102,6 +102,55 @@ test.describe("Pixie, marked in the list and on its page", () => {
     await page.getByRole("button", { name: "I have this Persona" }).click();
     await expect(page.getByLabel("Registered in my compendium")).toBeChecked();
     await expect(page.getByLabel("Carrying it now")).toBeChecked();
+  });
+});
+
+test.describe("12 Personas marked carrying, the most he can carry", () => {
+  // you can carry 12 at most (data/carry_limit.json)
+  const overLimit = (page) => page.getByText(/^You've marked \d+ Personas/);
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto(`${builtPage}#personas`);
+    // Orpheus is his first Persona, so he carries it from the start
+    for (const name of [
+      "Pixie",
+      "Apsaras",
+      "Nekomata",
+      "Angel",
+      "Silky",
+      "Ara Mitama",
+      "Forneus",
+      "Omoikane",
+      "Lilim",
+      "Jack Frost",
+      "Onmoraki",
+    ])
+      await page.getByLabel(`${name} carrying`, { exact: true }).check();
+  });
+
+  test("the list doesn't warn at the limit", async ({ page }) => {
+    await expect(overLimit(page)).toBeHidden();
+  });
+
+  test("the list warns at 13", async ({ page }) => {
+    await page.getByLabel("Chimera carrying", { exact: true }).check();
+    await expect(overLimit(page)).toHaveText(
+      "You've marked 13 Personas as carrying; you can carry 12 at most.",
+    );
+  });
+
+  test("the warning goes when one is unchecked", async ({ page }) => {
+    await page.getByLabel("Chimera carrying", { exact: true }).check();
+    await page.getByLabel("Pixie carrying", { exact: true }).uncheck();
+    await expect(overLimit(page)).toBeHidden();
+  });
+
+  test("Chimera's page warns once it's carried", async ({ page }) => {
+    await page.getByRole("link", { name: "Chimera", exact: true }).click();
+    await page.getByLabel("Carrying it now").check();
+    await expect(overLimit(page)).toHaveText(
+      "You've marked 13 Personas as carrying; you can carry 12 at most.",
+    );
   });
 });
 

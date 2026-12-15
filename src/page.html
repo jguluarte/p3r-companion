@@ -325,6 +325,13 @@
         padding: 2px 0 2px 10px;
         border-left: 3px solid var(--c-caution);
       }
+      .carrywarn {
+        color: var(--c-caution);
+        font-size: 14px;
+        margin: 6px 4px;
+        padding: 2px 0 2px 10px;
+        border-left: 3px solid var(--c-caution);
+      }
       #reset {
         color: var(--warn);
         border-color: color-mix(in oklab, var(--warn) 50%, var(--line));
@@ -1722,7 +1729,7 @@
               /></svg
             ><i class="dot" hidden></i>
           </button>
-          <button type="button" id="guideback" hidden>Back</button>
+          <button type="button" id="guideback" data-back hidden>Back</button>
           <button
             type="button"
             class="prog"
@@ -3177,6 +3184,9 @@
     <script type="application/json" id="social-stats">
       %%SOCIAL_STATS%%
     </script>
+    <script type="application/json" id="carry-limit">
+      %%CARRY_LIMIT%%
+    </script>
     <script>
       /* its own script, so it also reports a main script that fails to parse */
       function showStartError(e) {
@@ -3280,6 +3290,9 @@
         );
         const SOCIAL_STATS = JSON.parse(
           document.getElementById("social-stats").textContent,
+        );
+        const CARRY_LIMIT = JSON.parse(
+          document.getElementById("carry-limit").textContent,
         );
         const ARCDATA = {
           Fool: {
@@ -4947,8 +4960,8 @@
               ? `<p class="lead">The story ranks this link.</p>`
               : "";
             return (
-              `<div class="ph" style="--c:${ARC[arcana].c}"><a href="#social" ` +
-              `class="back">All Social Links</a><div class="phh"><span ` +
+              `<div class="ph" style="--c:${ARC[arcana].c}">` +
+              `${backLink("#social", "All Social Links")}<div class="phh"><span ` +
               `class="pill">${arcana}</span><h2>${esc(link.person)}</h2>` +
               `<span class="rank">Rank ${this.#gameState.rank(arcana)}/` +
               `${GameState.MAX_RANK}</span></div></div>${story}`
@@ -5360,38 +5373,64 @@
               ),
             );
         }
-        /* each Guide entry in history holds the steps back to where he opened
-   the Guide and his scroll spot there; no steps when the page opened on it */
-        if (tabFor(location.hash.slice(1)) === "fusion" && !history.state)
+        /* the Guide, a Persona's page and a Social Link's page have a Back: each
+   of their entries in history holds the steps back to where he came from,
+   past all of the Guide's own entries; no steps when the page opened on it */
+        const hasBack = (h) =>
+          tabFor(h) === "fusion" ||
+          h.startsWith("p/") ||
+          h.startsWith("social/");
+        if (hasBack(location.hash.slice(1)) && !history.state)
           history.replaceState({ steps: 0 }, "");
         let shownEntry = history.state;
-        function guideEntry(oldURL) {
-          if (tabFor(new URL(oldURL).hash.slice(1)) !== "fusion")
-            return { steps: 1, y: scrollY };
-          const { steps, y } = shownEntry;
-          return { steps: steps ? steps + 1 : 0, y };
+        function backEntry(oldURL) {
+          const isWithinGuide =
+            tabFor(location.hash.slice(1)) === "fusion" &&
+            tabFor(new URL(oldURL).hash.slice(1)) === "fusion";
+          if (!isWithinGuide) return { steps: 1 };
+          const { steps } = shownEntry;
+          return { steps: steps ? steps + 1 : 0 };
         }
-        /* added before route's listener, which scrolls to the top of the Guide */
+        /* added before route's listener, which paints the page's Back from it
+   and scrolls to the top of the Guide */
         window.addEventListener("hashchange", (e) => {
-          const isNewGuideEntry =
-            tabFor(location.hash.slice(1)) === "fusion" && !history.state;
-          if (isNewGuideEntry) history.replaceState(guideEntry(e.oldURL), "");
+          const isNewEntry = hasBack(location.hash.slice(1)) && !history.state;
+          if (isNewEntry) history.replaceState(backEntry(e.oldURL), "");
           shownEntry = history.state;
         });
-        let backY = null;
-        document.getElementById("guideback").addEventListener("click", () => {
-          const { steps, y } = shownEntry;
+        /* the link at the top of a Persona's or Social Link's page: Back to
+   where he came from, or the whole list when the page opened on it */
+        function backLink(list, listName) {
+          return shownEntry.steps
+            ? `<a href="${list}" class="back" data-back>Back</a>`
+            : `<a href="${list}" class="back">${listName}</a>`;
+        }
+        /* Back, the bar's button on the Guide and the link on a page */
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest("[data-back]")) return;
+          e.preventDefault();
+          const { steps } = shownEntry;
           if (!steps) return jump();
-          backY = y;
           history.go(-steps);
         });
+        /* a link he taps keeps his scroll spot in the entry he leaves */
+        document.addEventListener(
+          "click",
+          (e) => {
+            if (e.target.closest('a[href^="#"]'))
+              history.replaceState({ ...history.state, y: scrollY }, "");
+          },
+          true,
+        );
         window.addEventListener("hashchange", () => route(true));
-        /* after route's scroll, which waits a frame for a card or a day */
+        /* after route's scroll, which waits a frame for a card or a day;
+   instant, so it ends route's smooth scroll instead of waiting behind it */
         window.addEventListener("hashchange", () => {
-          if (backY === null) return;
-          const y = backY;
-          backY = null;
-          requestAnimationFrame(() => scrollTo(0, y));
+          const entry = history.state;
+          if (!entry || !("y" in entry)) return;
+          requestAnimationFrame(() =>
+            scrollTo({ top: entry.y, behavior: "instant" }),
+          );
         });
         function jump() {
           const nx = nextItem();

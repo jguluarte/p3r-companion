@@ -1,10 +1,23 @@
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 const { pathToFileURL } = require("node:url");
+const { rankLines } = require("./rank_lines");
 
 const builtPage = path.resolve(__dirname, "..", "dist", "index.html");
 
 test.use({ browserName: "webkit", actionTimeout: 5000 });
+
+// where a thing sits in the window once the page's smooth scroll has stopped
+async function restingTopOf(thing) {
+  await thing.page().waitForFunction(
+    () =>
+      new Promise((stopped) => {
+        const y = scrollY;
+        setTimeout(() => stopped(scrollY === y), 200);
+      }),
+  );
+  return Math.round((await thing.boundingBox()).y);
+}
 
 test.describe("a new game, going from tab to tab", () => {
   test.beforeEach(async ({ page }) => {
@@ -117,12 +130,14 @@ test.describe("a new game, going from tab to tab", () => {
 });
 
 test.describe("a new game, the header's Sources link", () => {
+  let sources, top;
+
   test.beforeEach(async ({ page }) => {
     await page.goto(pathToFileURL(builtPage).href);
-    await page
-      .getByRole("banner")
-      .getByRole("link", { name: "Sources" })
-      .click();
+    sources = page.getByRole("banner").getByRole("link", { name: "Sources" });
+    await sources.scrollIntoViewIfNeeded();
+    top = await restingTopOf(sources);
+    await sources.click();
   });
 
   test("opens the Guide at its Sources", async ({ page }) => {
@@ -136,6 +151,13 @@ test.describe("a new game, the header's Sources link", () => {
     await expect(
       page.getByRole("link", { name: "Schedule", exact: true }),
     ).toHaveAttribute("aria-current", "page");
+  });
+
+  test("goes back to the Schedule's top, where he tapped it", async ({
+    page,
+  }) => {
+    await page.getByRole("button", { name: "Back" }).click();
+    expect(await restingTopOf(sources)).toBe(top);
   });
 });
 
@@ -198,12 +220,13 @@ test.describe("a new game, the Guide opened from the Personas list", () => {
     const uriel = page.getByRole("row", { name: /Uriel/ });
     await uriel.scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Settings" }).click();
+    const top = await restingTopOf(uriel);
     await page
       .getByRole("dialog", { name: "Settings" })
       .getByRole("link", { name: "Guide" })
       .click();
     await page.getByRole("button", { name: "Back" }).click();
-    await expect(uriel).toBeInViewport();
+    expect(await restingTopOf(uriel)).toBe(top);
   });
 });
 
@@ -248,14 +271,159 @@ test.describe("Jack Frost's page, opened from the Personas list", () => {
 });
 
 test.describe("a new game, scrolled down the Personas list", () => {
-  // back lands at the top of the tab: the page scrolls up on every tab change
-  test.fixme("goes back to Uriel's row from Uriel's page", async ({ page }) => {
+  let uriel, top;
+
+  test.beforeEach(async ({ page }) => {
     await page.goto(pathToFileURL(builtPage).href + "#personas");
-    const uriel = page.getByRole("row", { name: /Uriel/ });
+    uriel = page.getByRole("row", { name: /Uriel/ });
     await uriel.scrollIntoViewIfNeeded();
+    top = await restingTopOf(uriel);
     await uriel.getByRole("link", { name: "Uriel", exact: true }).click();
+  });
+
+  test("goes back to Uriel's row from Uriel's page", async ({ page }) => {
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(uriel)).toBe(top);
+  });
+
+  test("goes back to Uriel's row by the browser's back", async ({ page }) => {
     await page.goBack();
-    await expect(uriel).toBeInViewport();
+    expect(await restingTopOf(uriel)).toBe(top);
+  });
+
+  test("goes back to Uriel's row after a reload of Uriel's page", async ({
+    page,
+  }) => {
+    await page.reload();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(uriel)).toBe(top);
+  });
+});
+
+test.describe("a new game, opened on Jack Frost's page", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#p/jack-frost");
+  });
+
+  test("goes to the Personas list from All Personas", async ({ page }) => {
+    await page.getByRole("link", { name: "All Personas" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Personas", exact: true, level: 2 }),
+    ).toBeVisible();
+  });
+
+  test("still has All Personas after a reload", async ({ page }) => {
+    await page.reload();
+    await expect(
+      page.getByRole("link", { name: "All Personas" }),
+    ).toBeVisible();
+  });
+});
+
+test.describe("a new game, scrolled past Now on the Schedule", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href);
+    await page.mouse.wheel(0, 300);
+  });
+
+  test("goes back to 4/21's Have card from Pixie's page", async ({ page }) => {
+    // Have Ara Mitama, Omoikane, Pixie and Forneus on 4/21 (src/schedule.txt)
+    const pixie = page
+      .getByRole("group", { name: "Have these 7 Personas" })
+      .getByRole("link", { name: "Pixie", exact: true });
+    await pixie.scrollIntoViewIfNeeded();
+    const top = await restingTopOf(pixie);
+    await pixie.click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(pixie)).toBe(top);
+  });
+
+  test("goes back to 4/21's Fuse card from Jack Frost's page", async ({
+    page,
+  }) => {
+    // Fuse Jack Frost from Silky + Apsaras on 4/21 (src/schedule.txt)
+    const jackFrost = page
+      .getByRole("group", { name: "Fuse 2 Personas" })
+      .getByRole("link", { name: "Jack Frost", exact: true });
+    await jackFrost.scrollIntoViewIfNeeded();
+    const top = await restingTopOf(jackFrost);
+    await jackFrost.click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(jackFrost)).toBe(top);
+  });
+
+  test("goes back to 4/24's Bring chip from Ara Mitama's page", async ({
+    page,
+  }) => {
+    // Kazushi (2, Any, Any) → Chariot 2 on 4/24 (src/schedule.txt) brings
+    // Ara Mitama, a Chariot Persona the 4/21 Have card gets
+    const bring = page
+      .locator("section.day", {
+        has: page.getByRole("heading", { name: "4/24" }),
+      })
+      .getByRole("link", { name: /^Bring Ara Mitama/ });
+    await bring.scrollIntoViewIfNeeded();
+    const top = await restingTopOf(bring);
+    await bring.click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(bring)).toBe(top);
+  });
+});
+
+test.describe("every rank 1 checked off, scrolled down the Social tab", () => {
+  const day = (page, date) =>
+    page.locator("section.day", {
+      has: page.getByRole("heading", { name: new RegExp(`^${date} `) }),
+    });
+
+  test("goes back to Aigis's row from her page", async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href);
+    for (const line of rankLines.filter((line) => line.rank === 1))
+      await day(page, line.date).getByLabel(line.text).check();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+    // Aigis is the Aeon, the last Social Link (data/social_links.json)
+    const aigis = page.getByRole("link", { name: "Aigis", exact: true });
+    await aigis.scrollIntoViewIfNeeded();
+    const top = await restingTopOf(aigis);
+    await aigis.click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(aigis)).toBe(top);
+  });
+});
+
+test.describe("Magician rank 10 checked off, on Kenji's page", () => {
+  test("goes back to Futsunushi's line from Futsunushi's page", async ({
+    page,
+  }) => {
+    await page.goto(pathToFileURL(builtPage).href);
+    // "Kenji → Magician 10" on 11/13 (src/schedule.txt); Futsunushi is the
+    // Magician's rank 10 Persona (data/social_links.json)
+    await page.getByLabel("Kenji → Magician 10").check();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+    await page.getByRole("link", { name: "Kenji" }).click();
+    const futsunushi = page.getByRole("link", { name: "Futsunushi" });
+    const top = await restingTopOf(futsunushi);
+    await futsunushi.click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(futsunushi)).toBe(top);
+  });
+});
+
+test.describe("a new game, scrolled down the Fuse tab's Builder", () => {
+  test("goes back to its plan from Chimera's page", async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#fuse");
+    const builder = page.getByRole("region", { name: "Builder" });
+    await builder.getByLabel("Target").fill("Jack Frost");
+    await builder.getByLabel("Target").press("Tab");
+    // Chimera + Angel makes Jack Frost (data/), the Builder's sixth plan
+    const chimera = builder
+      .getByText("Fuse Chimera + Angel into Jack Frost.")
+      .getByRole("link", { name: "Chimera", exact: true });
+    await chimera.scrollIntoViewIfNeeded();
+    const top = await restingTopOf(chimera);
+    await chimera.click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
+    expect(await restingTopOf(chimera)).toBe(top);
   });
 });
 
