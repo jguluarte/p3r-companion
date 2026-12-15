@@ -186,6 +186,84 @@ test.describe("the Fool's ranks 1 to 3 checked off on the Schedule", () => {
   });
 });
 
+test.describe("a story link's rank lines checked off in order", () => {
+  const day = (page, date) =>
+    page.locator("section.day", {
+      has: page.getByRole("heading", { name: date }),
+    });
+
+  test("reads each Fool rank on the Arcana tab", async ({ page }) => {
+    // the Fool's rank lines (src/schedule.txt); the game skips rank 8
+    const lines = [
+      ["4/18", "Story event → Fool 1", 1],
+      ["4/20", "Story event → Fool 2", 2],
+      ["5/9", "Story battle → Fool 3", 3],
+      ["7/7", "Story battle → Fool 4", 4],
+      ["7/23", "Story event → Fool 5", 5],
+      ["11/2", "Story event → Fool 6", 6],
+      ["11/4", "Story event → Fool 7", 7],
+      ["11/28", "Story event → Fool 9", 9],
+      ["12/31", "Story event → Fool 10", 10],
+    ];
+    for (const [date, line, rank] of lines) {
+      await page.getByRole("link", { name: "Schedule", exact: true }).click();
+      await day(page, date).getByLabel(line).check();
+      await page.clock.runFor(2500);
+      await page.getByRole("link", { name: "Arcana", exact: true }).click();
+      await expect(
+        page.getByRole("link", { name: `Fool ${rank}/10` }),
+      ).toBeVisible();
+    }
+  });
+
+  test("reads each Death rank on the Arcana tab", async ({ page }) => {
+    // the Death rank lines (src/schedule.txt); the game skips 2, 4, 7 and 9
+    const lines = [
+      ["6/12", "Story event → Death 1", 1],
+      ["7/12", "Story event → Death 3", 3],
+      ["8/7", "Story event → Death 5", 5],
+      ["9/12", "Story event → Death 6", 6],
+      ["10/6", "Story event → Death 8", 8],
+      ["11/4", "Story event → Death 10", 10],
+    ];
+    for (const [date, line, rank] of lines) {
+      await page.getByRole("link", { name: "Schedule", exact: true }).click();
+      await day(page, date).getByLabel(line).check();
+      await page.clock.runFor(2500);
+      await page.getByRole("link", { name: "Arcana", exact: true }).click();
+      await expect(
+        page.getByRole("link", { name: `Death ${rank}/10` }),
+      ).toBeVisible();
+    }
+  });
+
+  test("reads each Judgement rank on the Arcana tab", async ({ page }) => {
+    // the Judgement rank lines (src/schedule.txt); 2 to 10 are all floors
+    // of 1/21's Dark Hour
+    const lines = [
+      ["12/31", "Story event → Judgement 1", 1],
+      ["1/21", "Reach floor 227 → Judgement 2", 2],
+      ["1/21", "Clear floor 230 → Judgement 3", 3],
+      ["1/21", "Clear floor 236 → Judgement 4", 4],
+      ["1/21", "Clear floor 241 → Judgement 5", 5],
+      ["1/21", "Clear floor 246 → Judgement 6", 6],
+      ["1/21", "Clear floor 247 → Judgement 7", 7],
+      ["1/21", "Clear floor 253 → Judgement 8", 8],
+      ["1/21", "Clear floor 254 → Judgement 9", 9],
+      ["1/21", "Reach floor 256 → Judgement 10", 10],
+    ];
+    for (const [date, line, rank] of lines) {
+      await page.getByRole("link", { name: "Schedule", exact: true }).click();
+      await day(page, date).getByLabel(line).check();
+      await page.clock.runFor(2500);
+      await page.getByRole("link", { name: "Arcana", exact: true }).click();
+      await expect(
+        page.getByRole("link", { name: `Judgement ${rank}/10` }),
+      ).toBeVisible();
+    }
+  });
+});
+
 test.describe("a new game's Next Social Links, on the Schedule", () => {
   let nextLinks;
 

@@ -272,6 +272,18 @@
     "sources": [
       "https://samurai-gamers.com/persona-3-reload/p3re-social-link-list-and-guide/",
       "https://game8.co/games/Persona-3-Reload/archives/435602"
+    ],
+    "disagreements": [
+      {
+        "field": "story_ranks",
+        "says": "rank 2 at floor 215 and rank 5 at floor 228 (search snippet; page not fetched)",
+        "in": "https://megamitensei.fandom.com/wiki/Social_Link/Nyx_Annihilation_Team"
+      },
+      {
+        "field": "story_ranks",
+        "says": "rank 2 at floor 215 and rank 5 at floor 228 (search snippet; page not fetched)",
+        "in": "https://www.dualshockers.com/persona-3-reload-nyx-annihilation-team-social-link-guide/"
+      }
     ]
   },
   "Aeon": {
