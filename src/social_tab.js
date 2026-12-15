@@ -14,9 +14,7 @@ class SocialTab {
     this.#panel.innerHTML = isOpen ? this.#page(arcana) : this.#list();
   }
   #list() {
-    const unlocked = ARC_ORDER.filter((a) =>
-      this.#gameState.isUnlocked(a),
-    );
+    const unlocked = ARC_ORDER.filter((a) => this.#gameState.isUnlocked(a));
     if (!unlocked.length)
       return (
         `<h2>Social Links</h2><p class="lead">A Social Link shows ` +
@@ -65,9 +63,7 @@ class SocialTab {
   }
   #nextRankUpDate(arcana) {
     const line = this.#gameState.nextRankUp(arcana);
-    return line
-      ? `<a href="#day-${line.day.k}">${md(line.day)}</a>`
-      : "";
+    return line ? `<a href="#day-${line.day.k}">${md(line.day)}</a>` : "";
   }
   #whatYouGet(arcana) {
     const { fact, source } = this.#bonus;

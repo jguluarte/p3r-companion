@@ -20,9 +20,7 @@ class GameState {
   }
   nextRankUp(arcana) {
     const rank = this.rank(arcana);
-    return this.#lines.find(
-      (line) => this.#rankSetBy(line, arcana) > rank,
-    );
+    return this.#lines.find((line) => this.#rankSetBy(line, arcana) > rank);
   }
   #rankSetBy(line, arcana) {
     return line.c.a === arcana ? line.c.rank || 0 : 0;
