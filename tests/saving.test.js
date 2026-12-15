@@ -222,11 +222,14 @@ test.describe("Personas and settings saved from his iPad", () => {
   });
 
   test("his iPhone shows his level", async ({ account }) => {
-    await ipad.getByLabel("Lv, your level").fill("12");
-    await ipad.getByLabel("Lv, your level").press("Enter");
+    await ipad.getByRole("button", { name: "Settings" }).click();
+    await ipad.getByLabel("Your level").fill("12");
+    await ipad.getByLabel("Your level").press("Enter");
     await sentToAccount(ipad);
     const iphone = await account.openPage();
     await matchesAccount(iphone);
-    await expect(iphone.getByLabel("Lv, your level")).toHaveValue("12");
+    await iphone.getByRole("link", { name: "Personas" }).click();
+    await iphone.getByRole("button", { name: "Settings" }).click();
+    await expect(iphone.getByLabel("Your level")).toHaveValue("12");
   });
 });
