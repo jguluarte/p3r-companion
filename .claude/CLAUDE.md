@@ -65,7 +65,8 @@ new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
 the saving code uses.
 
 Read the claude-artifacts guide's pages topic before the first publish of a
-session. Ask Justin before every publish: it replaces what he plays with.
+session. Once his approved PRs merge and the whole suite passes on main, Coder
+runs `/deploy` without asking: he expects the page to follow main.
 
 ### How he plays it
 
