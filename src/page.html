@@ -5104,7 +5104,7 @@
                 ? ` <small>and ${upcoming.length - 6} more</small>`
                 : "");
             return (
-              `<section class="arc" id="arc-${A.slug}" style="--c:${A.c}"><div ` +
+              `<section class="arc" id="arc-${A.slug}" aria-label="${a}" style="--c:${A.c}"><div ` +
               `class="ah"><h3>${a}</h3><span class="who">${esc(D.who)}</span><span ` +
               `class="rk">Rank ${r}/10${reg ? ` · ${reg} registered` : ""}` +
               `</span></div>
