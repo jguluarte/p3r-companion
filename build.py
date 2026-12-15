@@ -1,6 +1,6 @@
 """Assemble dist/index.html from the page template, the schedule, the
 compendium, the Social Link, Linked Episode and social stat data, the carry
-limit and the script components under src/."""
+limit and the style sheet and script components under src/."""
 import os
 import re
 import subprocess
