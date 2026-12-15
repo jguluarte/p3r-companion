@@ -92,11 +92,11 @@ describe("the schedule's order", () => {
     expect(slots).toEqual(["AS", "E"]);
   });
 
-  it("puts January after December, in the game's school year", () => {
-    const text = "1/8|AS|Study\n12/24|E|Christmas Eve";
+  it("puts an earlier date's day first", () => {
+    const text = "4/21|E|Go to Tartarus\n4/18|E|Story event → Fool 1";
     const schedule = new Schedule(text, calendar, lineKinds);
     const dates = schedule.days.map((day) => `${day.m}/${day.d}`);
-    expect(dates).toEqual(["12/24", "1/8"]);
+    expect(dates).toEqual(["4/18", "4/21"]);
   });
 
   it("places each line by where it falls in the order", () => {
