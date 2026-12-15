@@ -257,9 +257,9 @@ function personaStep(t) {
 /* hangouts that can raise a rank: rank-ups past 1, and hangouts or
            phone invites with no rank given. Not rank 1, setup or story steps */
 const earns = (it) =>
-  it.c.k === "sl" &&
-  !it.c.story &&
-  (it.c.rank ? it.c.rank >= 2 : !/\bevent\b/i.test(it.t));
+  it.kind.k === "sl" &&
+  !it.kind.story &&
+  (it.kind.rank ? it.kind.rank >= 2 : !/\bevent\b/i.test(it.text));
 /* Social Links between one Dark Hour and the next: the Velvet Room
            visit in that Dark Hour is the time to fuse for them */
 const PREP = new Map();
@@ -278,7 +278,9 @@ const PREP = new Map();
   }
 }
 const findIt = (f) =>
-  order.find((it) => (typeof f === "string" ? it.t.includes(f) : f.test(it.t)));
+  order.find((it) =>
+    typeof f === "string" ? it.text.includes(f) : f.test(it.text),
+  );
 
 /* gates: what unlocks each locked Persona */
 const GATES = {};
@@ -363,7 +365,7 @@ const reachLvl = () => {
   let L = 0;
   for (const it of order) {
     if (!state.done.has(it.id)) continue;
-    const m = it.t.match(/^Reach level (\d+)/);
+    const m = it.text.match(/^Reach level (\d+)/);
     if (m) L = Math.max(L, +m[1]);
   }
   return L;
@@ -375,7 +377,7 @@ const RLV = [];
 {
   let L = 0;
   for (const it of order) {
-    const m = it.t.match(/^Reach level (\d+)/);
+    const m = it.text.match(/^Reach level (\d+)/);
     if (m && +m[1] > L) {
       L = +m[1];
       RLV.push([it.day.k, L]);
@@ -574,7 +576,7 @@ const howText = (b, x = {}) => {
   const notes = [];
   const chain = !!b.rc && b.how !== "reg" && !(lack && lack.length),
     waitT = x.after
-      ? `after the ${x.after.c.a} hangout on ${md(x.after.day)}`
+      ? `after the ${x.after.kind.a} hangout on ${md(x.after.day)}`
       : "";
   if (x.after && !chain) notes.push(waitT);
   /* only for the Social Links coming up next: a pick above his level now (DLC Personas have no level cap) */
@@ -602,7 +604,7 @@ const howText = (b, x = {}) => {
       `${lvN ? ` and you're Lv ${lvN}` : ""}` +
       `${
         x.after
-          ? ` (after the ${x.after.c.a} hangout on ${md(x.after.day)})`
+          ? ` (after the ${x.after.kind.a} hangout on ${md(x.after.day)})`
           : ""
       }`
     );
@@ -629,7 +631,9 @@ const lvNote = () =>
   state.lvl
     ? ""
     : derivedLvl() === 10 &&
-        !order.some((it) => /^Reach level/.test(it.t) && state.done.has(it.id))
+        !order.some(
+          (it) => /^Reach level/.test(it.text) && state.done.has(it.id),
+        )
       ? `<p class="lvnote">Picks use your level on each day. Lv 10 now is a ` +
         `guess until you type yours in Settings.</p>`
       : `<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} ` +
@@ -744,7 +748,7 @@ const lsum = (ps) => ps.reduce((s, p) => s + p.l, 0);
 /* Tartarus guardian items: open at the schedule's first "Reach floor" past that floor */
 const floorIts = order
   .map((it) => {
-    const m = it.t.match(/^Reach floor (\d+)/);
+    const m = it.text.match(/^Reach floor (\d+)/);
     return m ? { it, f: +m[1] } : null;
   })
   .filter(Boolean);
@@ -3297,7 +3301,7 @@ function acInit() {
 
 /* ---------- schedule render ---------- */
 for (const it of order) {
-  const ps = personaStep(it.t);
+  const ps = personaStep(it.text);
   if (ps) it.ps = ps;
 }
 /* a Have card also lists the bases its time slot's fusions need that
@@ -3337,7 +3341,7 @@ const ROUTE = new Map();
     const ps = it.ps;
     if (!ps) continue;
     ps.ns.forEach((n, j) => {
-      const x = it.ix + j * 0.01,
+      const x = it.place + j * 0.01,
         rec = ps.recs[j];
       if (rec) for (const y of rec) ev(y, { ix: x, kind: "used", it, j });
       ev(n, {
@@ -3495,7 +3499,7 @@ function planWindow(items, prev) {
   };
   if (!items.length) return { out, picks, end: prev };
   /* route Personas the schedule has on hand now, or still fuses away later: keep them out of other fusions */
-  const ix0 = items[0].ix,
+  const ix0 = items[0].place,
     keep = new Set(
       [...ROUTE.keys()].filter(
         (n) =>
@@ -3506,7 +3510,7 @@ function planWindow(items, prev) {
       ),
     );
   const first = new Map();
-  for (const it of items) if (!first.has(it.c.a)) first.set(it.c.a, it);
+  for (const it of items) if (!first.has(it.kind.a)) first.set(it.kind.a, it);
   /* the window before this one may have fused away a Persona he carries now, or left him carrying a new one */
   /* registered, by his own mark or because an earlier row of the plan has him register it */
   const regd = new Set(prev.regd),
@@ -3537,7 +3541,7 @@ function planWindow(items, prev) {
   };
   for (const [a, it] of first) {
     const Ld = lvAt(it.day.k);
-    picks.push({ a, it, Ld, b0: pick0(a, Ld, it.ix) });
+    picks.push({ a, it, Ld, b0: pick0(a, Ld, it.place) });
   }
   const names = new Set([
       ...keep,
@@ -3556,7 +3560,7 @@ function planWindow(items, prev) {
   };
   /* the last day in this window that needs each Arcana's pick */
   const lastA = new Map();
-  for (const it of items) lastA.set(it.c.a, it);
+  for (const it of items) lastA.set(it.kind.a, it);
   const lastOf = (n) => {
     if (keep.has(n)) return null;
     const p = picks.find((z) => (z.b || z.b0) && (z.b || z.b0).p.n === n);
@@ -3567,7 +3571,7 @@ function planWindow(items, prev) {
   const needLater = (z, x) => {
     if (!names.has(z.n) || z.n === x.b.p.n) return false;
     const l = lastOf(z.n);
-    return !(l && l.ix < x.it.ix);
+    return !(l && l.place < x.it.place);
   };
   /* a missing ingredient he can fuse first from Personas he has with
              him; one another row needs is fine if registered
@@ -3618,7 +3622,7 @@ function planWindow(items, prev) {
       new Set(regd),
       new Map(src),
     ];
-    x.b = x.b0.how === "fuse" ? bringPick(x.a, x.Ld, avoid, x.it.ix) : x.b0;
+    x.b = x.b0.how === "fuse" ? bringPick(x.a, x.Ld, avoid, x.it.place) : x.b0;
     if (!x.b) continue;
     /* a pick he'd summon: once is enough. An earlier row may already summon it back after a fusion */
     if (x.b.how === "reg") {
@@ -3638,7 +3642,9 @@ function planWindow(items, prev) {
                also use is summoned again before the last fusion */
     const mk = (y) => {
       const o = mine(y) || {};
-      return !isReg(y) && !o.held && !hand.has(y.n) && !routeHas(y.n, x.it.ix);
+      return (
+        !isReg(y) && !o.held && !hand.has(y.n) && !routeHas(y.n, x.it.place)
+      );
     };
     const needBack = new Set();
     const ings =
@@ -3652,14 +3658,14 @@ function planWindow(items, prev) {
       /* a pick whose hangouts here all come before this one: fuse after them, no second copy needed */
       if (later) {
         const l = lastOf(y.n);
-        if (l && l.ix < x.it.ix) {
+        if (l && l.place < x.it.place) {
           later = false;
           if (!gone || hand.has(y.n))
-            x.after = !x.after || l.ix > x.after.ix ? l : x.after;
+            x.after = !x.after || l.place > x.after.place ? l : x.after;
         }
       }
       const inHand =
-        hand.has(y.n) || (!gone && (o.held || !!routeHas(y.n, x.it.ix)));
+        hand.has(y.n) || (!gone && (o.held || !!routeHas(y.n, x.it.place)));
       if (!isReg(y)) {
         /* one he doesn't have: fuse it first from what he has, or the row waits for it */
         if (!inHand) {
@@ -3685,7 +3691,7 @@ function planWindow(items, prev) {
                 !needLater(z, x)
               ) {
                 const l = lastOf(z.n);
-                if (l && (!x.after || l.ix > x.after.ix)) x.after = l;
+                if (l && (!x.after || l.place > x.after.place)) x.after = l;
               }
               if (!zr) {
                 x.uses.push(z.n);
@@ -3762,7 +3768,7 @@ function planWindow(items, prev) {
   const byA = new Map(picks.map((x) => [x.a, x]));
   /* a later day of the same Arcana in this window keeps the box's pick, so every chip agrees with the box */
   for (const it of items) {
-    const x = byA.get(it.c.a);
+    const x = byA.get(it.kind.a);
     if (x.it === it) {
       out.set(it.id, x);
       continue;
@@ -3778,10 +3784,10 @@ function planWindow(items, prev) {
       continue;
     }
     out.set(it.id, {
-      a: it.c.a,
+      a: it.kind.a,
       it,
       Ld,
-      b: bringPick(it.c.a, Ld, null, it.ix),
+      b: bringPick(it.kind.a, Ld, null, it.place),
       clash: [],
     });
   }
@@ -3816,7 +3822,7 @@ function soonPick(n) {
   const nx = nextItem();
   if (!nx) return null;
   const it = order
-    .slice(nx.ix)
+    .slice(nx.place)
     .find((it) => earns(it) && !state.done.has(it.id));
   if (!it) return null;
   for (const x of WINP.get(it.win || 0) || [])
@@ -3826,7 +3832,7 @@ function soonPick(n) {
 }
 const pickFor = (it) =>
   PLAN.get(it.id) || {
-    b: bringPick(it.c.a, lvAt(it.day.k), null, it.ix),
+    b: bringPick(it.kind.a, lvAt(it.day.k), null, it.place),
     Ld: lvAt(it.day.k),
     clash: [],
   };
@@ -3880,9 +3886,9 @@ const stepHtml = (it) => {
 };
 const itemHtml = (it) => {
   if (it.ps) return stepHtml(it);
-  const c = it.c;
+  const c = it.kind;
   const tag = c.a ? c.a : c.k === "stat" ? c.stat : CATS[c.k];
-  const forced = FORCED.test(it.t);
+  const forced = FORCED.test(it.text);
   const storyTag =
     forced && tag !== CATS.story
       ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
@@ -3917,7 +3923,7 @@ const itemHtml = (it) => {
           }>${esc(tag)}</span>`
         : ""
     }${statTag}` +
-    `<span class="tx">${fmt(it.t)}</span>` +
+    `<span class="tx">${fmt(it.text)}</span>` +
     `${extra ? `<span class="chips">${extra}</span>` : ""}</span></label>`
   );
 };
@@ -3935,7 +3941,7 @@ const dayHtml = (day, prev) => {
         }</span>`;
   }
   const rankUps = new Set(
-    day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.c.a)),
+    day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.kind.a)),
   );
   const rankUpMarks = [...rankUps]
     .map(
@@ -4005,7 +4011,7 @@ document.getElementById("key").innerHTML = Object.entries(CATS)
 const carryHtml = (it) => {
   const x = pickFor(it),
     { b, Ld } = x;
-  const A = ARC[it.c.a];
+  const A = ARC[it.kind.a];
   return b
     ? `<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>` +
         `${esc(b.p.n)} · Lv ${pickLv(b)} · ` +
@@ -4269,15 +4275,15 @@ function paintNow() {
   }
   BRING = new Map();
   const nx = nextItem(),
-    nxI = nx ? nx.ix : order.length;
+    nxI = nx ? nx.place : order.length;
   for (const [id, b] of boxes) {
     b.checked = state.done.has(id);
     const lab = b.parentElement;
     lab.classList.toggle("x", b.checked);
-    lab.classList.toggle("past", byId.get(id).ix < nxI);
+    lab.classList.toggle("past", byId.get(id).place < nxI);
     const st = lab.parentElement;
     if (st.classList.contains("pstep"))
-      st.classList.toggle("past", b.checked && byId.get(id).ix < nxI);
+      st.classList.toggle("past", b.checked && byId.get(id).place < nxI);
   }
   for (const b of subBoxes) {
     b.checked = state.done.has(b.dataset.sub) || state.done.has(subId(b));
@@ -4303,7 +4309,7 @@ function paintNow() {
   }
   for (const day of days) {
     const el = document.getElementById("day-" + day.k);
-    const past = (it) => it.ix < nxI;
+    const past = (it) => it.place < nxI;
     const all = day.slots.every((s) => s.items.every(past));
     el.classList.toggle("done", all);
     el.classList.toggle("now", !!nx && nx.day === day);
@@ -4404,14 +4410,14 @@ function paintNow() {
     (up.length
       ? up
           .map((it) => {
-            const A = ARC[it.c.a];
+            const A = ARC[it.kind.a];
             const x = pickFor(it),
               b = x.b;
             const [rc, rt] = rel(it.day);
             return (
               `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span ` +
               `class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">` +
-              `${it.c.a}</span><span class="w"><span>${fmt(it.t)}</span><small>` +
+              `${it.kind.a}</span><span class="w"><span>${fmt(it.text)}</span><small>` +
               `${
                 b
                   ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}`
@@ -4639,12 +4645,12 @@ const twins = (b) => {
 /* a checked line folds away after its hold once nothing before it is left open */
 function willFold(it) {
   const nx = nextItem(),
-    nxI = nx ? nx.ix : order.length;
-  if (it.ix >= nxI) return false;
+    nxI = nx ? nx.place : order.length;
+  if (it.place >= nxI) return false;
   if (document.getElementById("day-" + it.day.k).classList.contains("open"))
     return false;
   return (
-    !it.day.slots.every((s) => s.items.every((x) => x.ix < nxI)) ||
+    !it.day.slots.every((s) => s.items.every((x) => x.place < nxI)) ||
     document.body.classList.contains("hide")
   );
 }

@@ -28,11 +28,11 @@ class Row {
 class Line {
   constructor({ day, slot, index, text, kind, place }) {
     this.id = `${day.m}-${day.d}-${slot}-${index}`;
-    this.t = text;
+    this.text = text;
     this.day = day;
     this.slot = slot;
-    this.c = kind;
-    this.ix = place;
+    this.kind = kind;
+    this.place = place;
   }
   subLineId(step) {
     return `${this.id}~${step}`;

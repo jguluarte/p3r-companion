@@ -24,7 +24,7 @@ describe("a row of schedule text", () => {
 
   it("reads each item as a line", () => {
     const schedule = new Schedule(row, calendar, lineKinds);
-    const texts = schedule.lines.map((line) => line.t);
+    const texts = schedule.lines.map((line) => line.text);
     expect(texts).toEqual(["Story event → Fool 1", "Skip weapons"]);
   });
 
@@ -75,7 +75,7 @@ describe("a line", () => {
 
   it("knows its kind", () => {
     const schedule = new Schedule(row, calendar, lineKinds);
-    expect(schedule.lines[0].c).toEqual({
+    expect(schedule.lines[0].kind).toEqual({
       k: "sl",
       a: "Fool",
       rank: 1,
@@ -102,7 +102,7 @@ describe("the schedule's order", () => {
   it("places each line by where it falls in the order", () => {
     const text = "4/21|E|Go to Tartarus\n4/21|AS|Skip weapons;Arcade";
     const schedule = new Schedule(text, calendar, lineKinds);
-    const places = schedule.lines.map((line) => [line.t, line.ix]);
+    const places = schedule.lines.map((line) => [line.text, line.place]);
     expect(places).toEqual([
       ["Skip weapons", 0],
       ["Arcade", 1],
