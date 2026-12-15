@@ -55,14 +55,22 @@ test.describe("a new game, going from tab to tab", () => {
     ).toBeInViewport();
   });
 
-  test("keeps Back in view at the unlock dates", async ({ page }) => {
+  test("keeps Back in view above the unlock dates", async ({ page }) => {
+    // the page scrolls smoothly unless reduced motion is on, and the boxes
+    // are compared where the scroll lands
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.getByRole("link", { name: "Arcana", exact: true }).click();
     await page.getByText("How to read this").filter({ visible: true }).click();
     await page.getByRole("link", { name: "Guide", exact: true }).click();
-    await expect(
-      page.getByRole("heading", { name: "When the locked Personas open up" }),
-    ).toBeInViewport();
-    await expect(page.getByRole("button", { name: "Back" })).toBeInViewport();
+    const unlockDates = page.getByRole("heading", {
+      name: "When the locked Personas open up",
+    });
+    await expect(unlockDates).toBeInViewport();
+    const back = page.getByRole("button", { name: "Back" });
+    await expect(back).toBeInViewport();
+    const backBox = await back.boundingBox();
+    const headingBox = await unlockDates.boundingBox();
+    expect(headingBox.y).toBeGreaterThanOrEqual(backBox.y + backBox.height);
   });
 
   test("has no Guide tab", async ({ page }) => {

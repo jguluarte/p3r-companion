@@ -42,7 +42,7 @@
         min-width: 0;
       }
       html {
-        scroll-padding-top: 100px;
+        scroll-padding-top: calc(var(--bar-h, 92px) + 8px);
       }
       body {
         margin: 0;
@@ -336,14 +336,18 @@
         display: inline-block;
         padding: 12px 0;
       }
+      #fusion {
+        --back-h: 44px;
+      }
       #guideback {
         position: sticky;
-        top: calc(var(--bar-h) + 8px);
+        top: calc(var(--bar-h, 92px) + 8px);
         z-index: 4;
+        min-height: var(--back-h);
         margin: 14px 4px 0;
       }
       #fusion [id] {
-        scroll-margin-top: 56px;
+        scroll-margin-top: calc(var(--back-h) + 12px);
       }
       @media (max-width: 520px) {
         #setpanel {
@@ -5495,7 +5499,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
         });
         let backY = null;
         document.getElementById("guideback").addEventListener("click", () => {
-          const { steps, y } = history.state;
+          const { steps, y } = shownEntry;
           if (!steps) return jump();
           backY = y;
           history.go(-steps);
@@ -5887,8 +5891,6 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           const bar = document.querySelector(".bar");
           if (window.ResizeObserver)
             new ResizeObserver(() => {
-              document.documentElement.style.scrollPaddingTop =
-                bar.offsetHeight + 8 + "px";
               document.documentElement.style.setProperty(
                 "--bar-h",
                 bar.offsetHeight + "px",
