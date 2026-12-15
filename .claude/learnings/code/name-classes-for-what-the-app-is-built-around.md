@@ -61,9 +61,11 @@ class Schedule {}
 The row of the file is read by a private function or a plain object inside
 `Timeline`, and `Calendar` goes away (see
 `cut-classes-by-who-needs-them.md` and
-`a-reader-helper-is-a-record-not-a-class.md`). His note on it: the app's
-schedule "is built around these objects, and it can hold more of the logic
-about a given date or entry."
+`a-reader-helper-is-a-record-not-a-class.md`). His words: "`Line` should
+really probably be named `Schedule` because the app's schedule is oriented
+around these objects. It then allows this particular class to contain maybe
+more of the logic surrounding what we can get from a given date, or specific
+entry to take care of."
 
 ## Recognising it again
 

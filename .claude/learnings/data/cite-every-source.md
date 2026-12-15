@@ -3,8 +3,8 @@
 ## The situation
 
 Game facts come from wikis and guides, and for Persona 3 Reload they
-disagree: on fusion rules, on which stat an activity raises, on the numbers
-a request asks for. The owner builds these tools for games where the wikis
+disagree: on fusion rules, on which stat an activity raises, on which number
+a request has in the game's list. The owner builds these tools for games where the wikis
 aren't quite good enough, so a tool that quietly picks one source repeats
 their problem.
 

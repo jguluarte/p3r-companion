@@ -51,8 +51,9 @@ that is all it needs.
 
 ## What the lesson is, and isn't
 
-It isn't "fewer classes". He said the opposite of that too: "you
-overcorrected too hard on using classes ... you're not very good at
+It isn't "fewer classes". He said of the same code: "I think you
+overcorrected too hard on using classes. It's definitely better than your
+usual functional programming style....but....still, you're not very good at
 identifying the appropriate domain divisions yet." The lesson is finding the
 division. A class says to a reader "this is a thing that has properties,
 holds state, or behaves". When a piece is a fixed table and one lookup, a
