@@ -12,6 +12,14 @@ test.beforeEach(async ({ page }) => {
   await page.clock.pauseAt(new Date("2026-12-14T20:00:10"));
 });
 
+// Have Ara Mitama, Omoikane, Pixie and Forneus, and the Personas the next
+// line fuses from, on 4/21 (src/schedule.txt)
+const haveCard = (page) =>
+  page.getByRole("group", { name: "Have these 7 Personas" });
+
+// Fuse Jack Frost ..., then Omoikane ... on 4/21 (src/schedule.txt)
+const fuseCard = (page) => page.getByRole("group", { name: "Fuse 2 Personas" });
+
 test.describe("a new game", () => {
   test("shrinks a line's text when it's checked off", async ({ page }) => {
     const text = page.getByText("Tartarus tutorial");
@@ -51,22 +59,25 @@ test.describe("a new game", () => {
     await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
   });
 
-  test("checks off Have these 4 Personas with its fourth Persona", async ({
+  test("checks off Have these 7 Personas with its last Persona", async ({
     page,
   }) => {
-    const have = page.getByLabel("Have these 4 Personas");
+    const have = page.getByRole("checkbox", { name: "Have these 7 Personas" });
     await page.getByRole("checkbox", { name: "Ara Mitama Lv 6" }).check();
     await page.getByRole("checkbox", { name: "Pixie Lv 2" }).check();
     await page.getByRole("checkbox", { name: "Forneus Lv 7" }).check();
+    await page.getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.getByRole("checkbox", { name: "Apsaras Lv 2" }).check();
+    await page.getByRole("checkbox", { name: "Angel Lv 4" }).check();
     await expect(have).not.toBeChecked();
-    await page
-      .getByRole("checkbox", { name: "Omoikane Lv 7", exact: true })
+    await haveCard(page)
+      .getByRole("checkbox", { name: "Omoikane Lv 7" })
       .check();
     await expect(have).toBeChecked();
   });
 
-  test("unchecks the Personas with Have these 4 Personas", async ({ page }) => {
-    const have = page.getByLabel("Have these 4 Personas");
+  test("unchecks the Personas with Have these 7 Personas", async ({ page }) => {
+    const have = page.getByRole("checkbox", { name: "Have these 7 Personas" });
     const pixie = page.getByRole("checkbox", { name: "Pixie Lv 2" });
     await pixie.check();
     await have.check();
@@ -77,14 +88,101 @@ test.describe("a new game", () => {
   test("checks off Omoikane on both of 4/21's Persona cards at once", async ({
     page,
   }) => {
-    await page
-      .getByRole("checkbox", { name: "Omoikane Lv 7", exact: true })
+    await haveCard(page)
+      .getByRole("checkbox", { name: "Omoikane Lv 7" })
       .check();
     await expect(
-      page.getByRole("checkbox", {
-        name: "Omoikane Lv 7 from Jack Frost + Angel",
-      }),
+      fuseCard(page).getByRole("checkbox", { name: "Omoikane Lv 7" }),
     ).toBeChecked();
+  });
+
+  test("leaves the schedule's recipes off the fusion lines", async ({
+    page,
+  }) => {
+    await expect(fuseCard(page)).not.toContainText(" from ");
+  });
+
+  test("says nothing about registering before a fusion", async ({ page }) => {
+    await expect(
+      page.getByText("Register each Persona before you fuse it away"),
+    ).toHaveCount(0);
+  });
+
+  test("leaves what a fusion line needs off the line", async ({ page }) => {
+    await expect(fuseCard(page)).not.toContainText("Needs");
+  });
+
+  test("lists the Personas 4/21's fusions start from on its Have card", async ({
+    page,
+  }) => {
+    // Jack Frost from Silky + Apsaras, then Omoikane from Jack Frost + Angel
+    // (src/schedule.txt); Silky Lv 5 (data/comp/lovers.json), Apsaras Lv 2
+    // (data/comp/priestess.json), Angel Lv 4 (data/comp/justice.json)
+    const have = haveCard(page);
+    await expect(
+      have.getByRole("checkbox", { name: "Silky Lv 5" }),
+    ).toBeVisible();
+    await expect(
+      have.getByRole("checkbox", { name: "Apsaras Lv 2" }),
+    ).toBeVisible();
+    await expect(
+      have.getByRole("checkbox", { name: "Angel Lv 4" }),
+    ).toBeVisible();
+  });
+
+  test("lets Jack Frost be checked off once Silky and Apsaras are", async ({
+    page,
+  }) => {
+    await page.getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.getByRole("checkbox", { name: "Apsaras Lv 2" }).check();
+    await expect(
+      page.getByRole("checkbox", { name: "Jack Frost Lv 8" }),
+    ).toBeEnabled();
+  });
+
+  test("keeps Jack Frost from being checked off until Silky and Apsaras are his", async ({
+    page,
+  }) => {
+    // Jack Frost from Silky + Apsaras on 4/21 (src/schedule.txt)
+    const jackFrost = page.getByRole("checkbox", { name: "Jack Frost Lv 8" });
+    await expect(jackFrost).toBeDisabled();
+    await expect(jackFrost).toHaveAccessibleDescription(
+      "Needs Silky and Apsaras",
+    );
+  });
+
+  test("lets Jack Frost be checked off when he already has it", async ({
+    page,
+  }) => {
+    await page.getByRole("link", { name: "Personas", exact: true }).click();
+    await page.getByLabel("Jack Frost registered", { exact: true }).check();
+    await page.getByRole("link", { name: "Schedule", exact: true }).click();
+    await expect(
+      page.getByRole("checkbox", { name: "Jack Frost Lv 8" }),
+    ).toBeEnabled();
+  });
+
+  test("keeps 5/2's Valkyrie from being checked off until Forneus and Omoikane are his", async ({
+    page,
+  }) => {
+    // Velvet Room: fuse Valkyrie (Forneus + Omoikane) on 5/2 (src/schedule.txt)
+    const valkyrie = page.getByRole("checkbox", {
+      name: "Velvet Room: fuse Valkyrie",
+    });
+    await expect(valkyrie).toBeDisabled();
+    await expect(valkyrie).toHaveAccessibleDescription(
+      "Needs Forneus and Omoikane",
+    );
+  });
+
+  test("lets 5/2's Valkyrie be checked off once he has 4/21's Personas", async ({
+    page,
+  }) => {
+    await page.getByRole("checkbox", { name: "Have these 7 Personas" }).check();
+    await page.clock.runFor(2500);
+    await expect(
+      page.getByRole("checkbox", { name: "Velvet Room: fuse Valkyrie" }),
+    ).toBeEnabled();
   });
 
   test("marks Automatic event → Magician 1 as Story", async ({ page }) => {
@@ -112,6 +210,65 @@ test.describe("a new game", () => {
       .click();
     const text = await page.locator("body > :not(script)").allTextContents();
     expect(text.join(" ")).not.toMatch(/\bticked\b/i);
+  });
+});
+
+test.describe("Silky and Apsaras registered", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.getByRole("link", { name: "Personas", exact: true }).click();
+    await page.getByLabel("Silky registered", { exact: true }).check();
+    await page.getByLabel("Apsaras registered", { exact: true }).check();
+    await page.getByRole("link", { name: "Schedule", exact: true }).click();
+  });
+
+  test("lets Jack Frost be checked off", async ({ page }) => {
+    await expect(
+      page.getByRole("checkbox", { name: "Jack Frost Lv 8" }),
+    ).toBeEnabled();
+  });
+
+  test("names only Jack Frost on its line", async ({ page }) => {
+    await expect(
+      fuseCard(page).getByRole("checkbox", {
+        name: "Jack Frost Lv 8",
+        exact: true,
+      }),
+    ).toHaveCount(1);
+  });
+
+  test("leaves Omoikane needing Angel once Jack Frost is checked off", async ({
+    page,
+  }) => {
+    // Omoikane from Jack Frost + Angel on 4/21 (src/schedule.txt)
+    await page.getByRole("checkbox", { name: "Jack Frost Lv 8" }).check();
+    const omoikane = fuseCard(page).getByRole("checkbox", {
+      name: "Omoikane Lv 7",
+    });
+    await expect(omoikane).toBeDisabled();
+    await expect(omoikane).toHaveAccessibleDescription("Needs Angel");
+  });
+
+  test("lets Omoikane be checked off once Jack Frost is and Angel is his", async ({
+    page,
+  }) => {
+    await page.getByRole("checkbox", { name: "Jack Frost Lv 8" }).check();
+    await page.getByRole("link", { name: "Personas", exact: true }).click();
+    await page.getByLabel("Angel registered", { exact: true }).check();
+    await page.getByRole("link", { name: "Schedule", exact: true }).click();
+    await expect(
+      fuseCard(page).getByRole("checkbox", { name: "Omoikane Lv 7" }),
+    ).toBeEnabled();
+  });
+
+  test("lets the card's box fuse both once Angel is his too", async ({
+    page,
+  }) => {
+    await page.getByRole("link", { name: "Personas", exact: true }).click();
+    await page.getByLabel("Angel registered", { exact: true }).check();
+    await page.getByRole("link", { name: "Schedule", exact: true }).click();
+    await expect(
+      fuseCard(page).getByRole("checkbox", { name: "Fuse 2 Personas" }),
+    ).toBeEnabled();
   });
 });
 

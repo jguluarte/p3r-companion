@@ -557,13 +557,16 @@
         gap: 2px 10px;
         padding: 0 10px 6px 34px;
       }
+      .pstep .subs.ordered {
+        grid-template-columns: 1fr;
+      }
       .pstep label.it.x + .subs {
         display: none;
       }
       label.sub {
         display: flex;
         gap: 8px;
-        align-items: center;
+        align-items: flex-start;
         min-height: 44px;
         cursor: pointer;
         font-size: 14px;
@@ -579,6 +582,8 @@
       label.sub .box {
         width: 18px;
         height: 18px;
+        /* level with the first row of text, below the link's 11px padding */
+        margin-top: calc(11px + (1lh - 18px) / 2);
         border-radius: 5px;
         border: 2px solid var(--c);
         display: grid;
@@ -601,23 +606,25 @@
         color: var(--dim);
         text-decoration: line-through;
       }
+      label.sub.x .box {
+        margin-top: calc((1lh - 18px) / 2);
+      }
       label.sub.x .plk,
       label.it.x .plk {
         color: var(--dim);
         text-decoration: line-through;
         padding: 0;
       }
-      label.it.x .rec {
-        display: inline;
+      .blocked {
+        cursor: default;
       }
-      .regn {
-        display: block;
+      label.blocked > .box {
+        border-color: var(--dim);
+        border-style: dashed;
+      }
+      .blocked .plk {
         color: var(--dim);
-        font-size: 13px;
-        margin-top: 2px;
-      }
-      label.it.x .regn {
-        display: none;
+        text-decoration-style: dashed;
       }
       .plk {
         color: var(--ink);
@@ -628,13 +635,8 @@
         display: inline-block;
         padding: 11px 0;
       }
-      .pstep .rec {
-        display: block;
-        font-size: 13px;
-        color: var(--dim);
-      }
-      .pstep .rec .plk {
-        padding: 13px 0;
+      .pstep label.it:not(.x):has(.plk) > .box {
+        margin-top: calc(11px + (1lh - 22px) / 2);
       }
       .pstep small,
       label.sub small {
@@ -3761,7 +3763,9 @@
                 verb: "Have",
                 ns,
                 recs: ns.map(() => null),
-                head: `Have these ${ns.length} Personas (cards or fusion)`,
+                get head() {
+                  return `Have these ${this.ns.length} Personas (cards or fusion)`;
+                },
               };
           }
           m = t.match(/^Fuse (.+)$/);
@@ -3781,10 +3785,7 @@
                 verb: "Fuse",
                 ns,
                 recs: parts.map((r) => (r[2] ? [r[2], r[3]] : null)),
-                head:
-                  ns.length > 1
-                    ? `Fuse ${ns.length} Personas, in this order`
-                    : null,
+                head: ns.length > 1 ? `Fuse ${ns.length} Personas` : null,
               };
           }
           m = t.match(/^Velvet Room: fuse (.+?) \((.+) \+ (.+)\)$/);
@@ -4225,6 +4226,32 @@
         for (const it of order) {
           const ps = personaStep(it.t);
           if (ps) it.ps = ps;
+        }
+        /* a Have card also lists the bases its time slot's fusions need that
+           no earlier line gives him */
+        {
+          const given = new Set();
+          for (const it of order) {
+            const ps = it.ps;
+            if (!ps) continue;
+            const have = order.find(
+              (x) =>
+                x.day === it.day &&
+                x.slot === it.slot &&
+                x.ps &&
+                x.ps.verb === "Have",
+            );
+            if (have)
+              ps.recs.forEach((rec, j) => {
+                for (const y of rec || [])
+                  if (!given.has(y) && !ps.ns.slice(0, j).includes(y)) {
+                    have.ps.ns.push(y);
+                    have.ps.recs.push(null);
+                    given.add(y);
+                  }
+              });
+            for (const n of ps.ns) given.add(n);
+          }
         }
         /* the walkthrough's own Persona route: lines where it has him get, fuse away or summon a Persona.
    Each event: ix (order, with fractions inside one line), kind have / fuse /
@@ -4785,14 +4812,6 @@
         const pLink = (n) =>
           `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
         const arcC = (n) => ARC[CP[n].a].c;
-        const recHtml = (r) =>
-          r
-            .map((n) =>
-              CP[n]
-                ? `<a class="plk" href="#p/${CP[n].slug}" style="--c:${arcC(n)}">${esc(n)}</a>`
-                : esc(n),
-            )
-            .join(" + ");
         const stepHtml = (it) => {
           const ps = it.ps;
           const tag =
@@ -4808,44 +4827,27 @@
             : "";
           const tx = one
             ? `${ps.pre ? esc(ps.pre) + ps.verb.toLowerCase() : ps.verb} ` +
-              `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}` +
-              `${
-                ps.recs[0]
-                  ? ` <span class="rec">from ${recHtml(ps.recs[0])}</span>`
-                  : ""
-              }`
+              `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}`
             : esc(ps.head);
           const subs = one
             ? ""
-            : `<div class="subs">` +
+            : `<div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
               ps.ns
                 .map(
                   (n, i) =>
                     `<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" ` +
                     `data-sub="${it.id}" data-n="${i}"><span class="box"></span><span ` +
-                    `class="t">${pLink(n)}` +
-                    `${
-                      ps.recs[i]
-                        ? `<span class="rec">from ${recHtml(ps.recs[i])}</span>`
-                        : ""
-                    }` +
-                    `</span></label>`,
+                    `class="t">${pLink(n)}</span></label>`,
                 )
                 .join("") +
               `</div>`;
           return (
-            `<div class="pstep" data-step="${it.id}" style="--c:` +
+            `<div class="pstep" data-step="${it.id}" role="group" ` +
+            `aria-labelledby="step-${it.id}" style="--c:` +
             `${one ? arcC(n0) : "var(--c-vel)"}"><label class="it"><input ` +
             `type="checkbox" data-id="${it.id}"><span class="box"></span><span ` +
             `class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span>` +
-            `<span class="tx">${tx}` +
-            `${
-              ps.verb === "Fuse"
-                ? `<small class="regn">Register each Persona before you fuse it away, ` +
-                  `so you can summon it back later.</small>`
-                : ""
-            }` +
-            `</span></span></label>${subs}</div>`
+            `<span class="tx" id="step-${it.id}">${tx}</span></span></label>${subs}</div>`
           );
         };
         const itemHtml = (it) => {
@@ -5224,6 +5226,18 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           if (Math.abs(d) >= 1)
             window.scrollBy({ top: d, behavior: "instant" });
         }
+        /* what a fusion line waits for: nothing once its Persona is his,
+           otherwise its recipe's ingredients he hasn't registered or isn't
+           carrying */
+        const needsFor = (it, j) =>
+          !it.ps.recs[j] || stepDone(it, j) || mine(CP[it.ps.ns[j]])
+            ? []
+            : it.ps.recs[j].filter((n) => !mine(CP[n]));
+        function showNeeds(box, needs) {
+          box.disabled = needs.length > 0;
+          box.parentElement.classList.toggle("blocked", box.disabled);
+          box.title = box.disabled ? `Needs ${andList(needs)}` : "";
+        }
         function paint(el) {
           const a = schedAnchor(el);
           paintNow();
@@ -5256,6 +5270,24 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             b.checked =
               state.done.has(b.dataset.sub) || state.done.has(subId(b));
             b.parentElement.classList.toggle("x", b.checked);
+            const it = byId.get(b.dataset.sub),
+              j = +b.dataset.n;
+            if (it.ps.recs[j]) showNeeds(b, needsFor(it, j));
+          }
+          for (const [id, b] of boxes) {
+            const ps = byId.get(id).ps;
+            if (!ps || ps.verb !== "Fuse") continue;
+            if (ps.ns.length === 1) {
+              if (ps.recs[0]) showNeeds(b, needsFor(byId.get(id), 0));
+              continue;
+            }
+            /* the card's own box fuses every line in order, so what an
+               earlier line makes counts as his */
+            const it = byId.get(id);
+            b.disabled = ps.ns.some((n, j) =>
+              needsFor(it, j).some((y) => !ps.ns.slice(0, j).includes(y)),
+            );
+            b.parentElement.classList.toggle("blocked", b.disabled);
           }
           for (const day of days) {
             const el = document.getElementById("day-" + day.k);

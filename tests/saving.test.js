@@ -97,17 +97,23 @@ test.describe("a page with no account to save to", () => {
     await expect(line).not.toBeChecked();
   });
 
-  test("keeps Have these 4 Personas checked off by its Personas", async ({
+  test("keeps Have these 7 Personas checked off by its Personas", async ({
     page,
   }) => {
     await page.getByRole("checkbox", { name: "Ara Mitama Lv 6" }).check();
     await page.getByRole("checkbox", { name: "Pixie Lv 2" }).check();
     await page.getByRole("checkbox", { name: "Forneus Lv 7" }).check();
+    await page.getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.getByRole("checkbox", { name: "Apsaras Lv 2" }).check();
+    await page.getByRole("checkbox", { name: "Angel Lv 4" }).check();
     await page
-      .getByRole("checkbox", { name: "Omoikane Lv 7", exact: true })
+      .getByRole("group", { name: "Have these 7 Personas" })
+      .getByRole("checkbox", { name: "Omoikane Lv 7" })
       .check();
     await page.reload();
-    await expect(page.getByLabel("Have these 4 Personas")).toBeChecked();
+    await expect(
+      page.getByRole("checkbox", { name: "Have these 7 Personas" }),
+    ).toBeChecked();
   });
 });
 
