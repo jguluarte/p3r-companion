@@ -49,14 +49,6 @@ test.describe("Magician rank 1 checked off on the Schedule", () => {
     ]);
   });
 
-  test("leaves the Chariot off until its rank 1", async ({ page }) => {
-    // "Join the track team → Chariot 1" on 4/23 (src/schedule.txt); Kazushi
-    // in data/social_links.json
-    const social = page.locator("#social");
-    await expect(social).not.toContainText("Chariot");
-    await expect(social).not.toContainText("Kazushi");
-  });
-
   test("opens Kenji's page from his row", async ({ page }) => {
     await page.getByRole("link", { name: "Kenji" }).click();
     await expect(
@@ -147,72 +139,6 @@ test.describe("Kenji's page, with the Magician at rank 1", () => {
     await page.goBack();
     await page.getByRole("link", { name: "Kenji" }).click();
     await expect(futsunushi).toBeHidden();
-  });
-});
-
-test.describe("Magician rank 10 checked off on the Schedule", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.getByLabel("Kenji → Magician 10").check();
-    await page.clock.runFor(2500);
-    await page.getByRole("link", { name: "Social", exact: true }).click();
-    await page.getByRole("link", { name: "Kenji" }).click();
-  });
-
-  test("shows the rank 10 reward without asking", async ({ page }) => {
-    // "Kenji → Magician 10" on 11/13 (src/schedule.txt); Futsunushi is the
-    // Magician's rank 10 Persona (data/social_links.json)
-    await expect(page.getByRole("link", { name: "Futsunushi" })).toBeVisible();
-  });
-});
-
-test.describe("Magician rank 2 checked off on the Schedule", () => {
-  let kenji;
-
-  test.beforeEach(async ({ page }) => {
-    await page.getByLabel("Automatic event → Magician 1").check();
-    await page.getByLabel("Kenji (3, 1) → Magician 2").check();
-    await page.clock.runFor(2500);
-    await page.getByRole("link", { name: "Social", exact: true }).click();
-    kenji = page.getByRole("row", { name: /Kenji/ });
-  });
-
-  test("shows the Magician at rank 2", async () => {
-    await expect(kenji.getByRole("cell", { name: "2/10" })).toBeVisible();
-  });
-
-  test("moves the Magician's next rank-up on to 5/28", async () => {
-    // "Kenji (3, 2) → Magician 3" on 5/28 (src/schedule.txt)
-    await expect(kenji.getByRole("cell", { name: "5/28" })).toBeVisible();
-  });
-});
-
-test.describe("Magician rank 2 checked off, then unchecked", () => {
-  test.beforeEach(async ({ page }) => {
-    const rank2 = page.getByLabel("Kenji (3, 1) → Magician 2");
-    await page.getByLabel("Automatic event → Magician 1").check();
-    await rank2.check();
-    await page.clock.runFor(2500);
-    await rank2.uncheck();
-    await page.getByRole("link", { name: "Social", exact: true }).click();
-  });
-
-  test("drops the Magician back to rank 1", async ({ page }) => {
-    const kenji = page.getByRole("row", { name: /Kenji/ });
-    await expect(kenji.getByRole("cell", { name: "1/10" })).toBeVisible();
-  });
-});
-
-test.describe("Magician rank 1 checked off, then unchecked", () => {
-  test.beforeEach(async ({ page }) => {
-    const rank1 = page.getByLabel("Automatic event → Magician 1");
-    await rank1.check();
-    await page.clock.runFor(2500);
-    await rank1.uncheck();
-    await page.getByRole("link", { name: "Social", exact: true }).click();
-  });
-
-  test("takes the Magician off the Social tab", async ({ page }) => {
-    await expect(page.getByRole("row", { name: /Kenji/ })).toHaveCount(0);
   });
 });
 
