@@ -1,5 +1,13 @@
 import { GameState } from "./game_state.js";
 import { SLOTS, yr, sk } from "./calendar.js";
+import {
+  PHONE,
+  SETUP,
+  CATS,
+  FORCED,
+  STAT_OF,
+  STAT_NOTE,
+} from "./line_kinds.js";
 
 const MONTHS = [
   "",
@@ -232,49 +240,6 @@ for (const [a, link] of Object.entries(SOCIAL_LINKS))
 const WHO_RE = new RegExp(
   `^(${Object.keys(WHO).join("|")})(?= \\(| →| event|$)`,
 );
-const PHONE = /^Accept (\w+)'s phone invite/;
-const SETUP = [
-  [/^(Talk to )?Chihiro on 2F/, "Justice"],
-  [/give Maiko/, "Hanged Man"],
-  [/Bookworms|Persimmon Leaf/, "Hierophant"],
-  [/monk|^Drinks in order/, "Tower"],
-  [/young man's pen|Red Fountain Pen/, "Sun"],
-];
-const CATS = {
-  link: "Linked Episode",
-  vel: "Persona",
-  req: "Request",
-  tart: "Tartarus",
-  cls: "School",
-  stat: "Stats",
-  money: "Money",
-  dorm: "Dorm",
-  story: "Story",
-  misc: "",
-};
-const FORCED = /^(Story event|Story battle|Automatic event)/;
-/* which social stat a line raises. Sources: MegaTen Wiki (Social Stat,
-           P3R table), Dexerto (arcade schedule), RPG Site (social stats guide).
-   Be Blue V and Screen Shot jobs stay untagged: the sources disagree on their stats */
-const STAT_OF = [
-  [/→ (Courage|Charm|Academics)/, (m) => m[1]],
-  [/^Arcade: You're the Answer/, "Academics"],
-  [/^Arcade: House of the Deceased/, "Courage"],
-  [/^Arcade: High School of Youth/, "Charm"],
-  [/^Arcade: raise Persona stats/, "Persona stats"],
-  [/Big Eater Challenge/, "Academics, Charm, Courage"],
-  [/^Wild Duck Burger/, "Courage"],
-  [/^Wakatsu/, "Academics"],
-  [/^Hagakure Ramen/, "Charm?"],
-  [/^Karaoke/, "Courage"],
-  [/^Study/, "Academics" /* the schedule's own study lines raise Academics */],
-  [/^Nurse's office medicine/, "Courage"],
-  [/^Paulownia cafe: part-time job/, "Charm, Courage"],
-];
-const STAT_NOTE = {
-  "Charm?":
-    "RPG Site and the schedule (PowerPyx, 6/4) say Charm; MegaTen Wiki says Courage",
-};
 function statOf(t) {
   for (const [re, v] of STAT_OF) {
     const m = t.match(re);
