@@ -12,67 +12,87 @@ test.beforeEach(async ({ page }) => {
   await page.clock.pauseAt(new Date("2026-12-14T20:00:10"));
 });
 
-test.describe("a new game, on the Arcana tab", () => {
-  let magician;
-
+test.describe("a new game, on the Social tab", () => {
   test.beforeEach(async ({ page }) => {
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    magician = page.getByRole("region", { name: "Magician" });
+    await page.getByRole("link", { name: "Social", exact: true }).click();
   });
 
-  test("names Kenji as the Magician's Social Link", async () => {
-    // "Kenji (3, 1) → Magician 2" on 5/26 (src/schedule.txt)
-    await expect(magician).toContainText("Kenji");
-  });
-
-  test("starts the Magician at rank 0", async ({ page }) => {
-    await expect(magician).toContainText("Rank 0/10");
+  test("lists none, and says how a Social Link shows up", async ({ page }) => {
+    await expect(page.getByRole("table")).toHaveCount(0);
     await expect(
-      page.getByRole("link", { name: "Magician 0/10" }),
+      page.getByText(
+        "A Social Link shows here once you check off its first rank on the " +
+          "Schedule.",
+      ),
     ).toBeVisible();
   });
+});
 
-  test("lists the Magician's Personas, lowest level first", async () => {
-    // the Magician list in data/arcana_list.json
-    await expect(magician.getByRole("link")).toContainText([
-      "Nekomata",
-      "Jack Frost",
-      "Jack-o'-Lantern",
-      "Hua Po",
-      "Sati",
-      "Orobas",
-      "Rangda",
-      "Surt",
-      "Futsunushi",
+test.describe("Magician rank 1 checked off on the Schedule", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.getByLabel("Automatic event → Magician 1").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+  });
+
+  test("lists the Magician with Kenji, rank 1 and its next rank-up", async ({
+    page,
+  }) => {
+    // "Automatic event → Magician 1" on 4/22, then "Kenji (3, 1) → Magician
+    // 2" on 5/26 (src/schedule.txt); Kenji in data/social_links.json
+    await expect(page.getByRole("cell")).toHaveText([
+      "Magician",
+      "Kenji",
+      "1/10",
+      "5/26",
     ]);
   });
 
-  test("gives Parvati's recipe on the Priestess card", async ({ page }) => {
-    // Parvati in data/special.json
-    await expect(page.getByRole("region", { name: "Priestess" })).toContainText(
-      "Parvati = Sati + Sarasvati + Dakini",
-    );
+  test("leaves the Chariot off until its rank 1", async ({ page }) => {
+    // "Join the track team → Chariot 1" on 4/23 (src/schedule.txt); Kazushi
+    // in data/social_links.json
+    const social = page.locator("#social");
+    await expect(social).not.toContainText("Chariot");
+    await expect(social).not.toContainText("Kazushi");
   });
 
-  test("lists the days the Magician ranks up next", async () => {
-    // Kenji's lines for Magician 2 to 10 (src/schedule.txt); rank 1 on 4/22
-    // is an automatic event
-    await expect(magician).toContainText(
-      "5/26, 5/28, 5/29, 6/11, 6/16, 9/25 and 3 more",
-    );
+  test("opens Kenji's page from his row", async ({ page }) => {
+    await page.getByRole("link", { name: "Kenji" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Kenji", level: 2 }),
+    ).toBeVisible();
   });
 
-  test("goes to the Magician card from its rank", async ({ page }) => {
-    await page.getByRole("link", { name: "Magician 0/10" }).click();
-    await expect(magician.getByRole("heading")).toBeInViewport();
+  test("goes back to the list from Kenji's page", async ({ page }) => {
+    await page.getByRole("link", { name: "Kenji" }).click();
+    await page.goBack();
+    await expect(
+      page.getByRole("heading", {
+        name: "Social Links",
+        exact: true,
+        level: 2,
+      }),
+    ).toBeVisible();
+  });
+
+  test("opens Kenji's page from Jack Frost's Arcana", async ({ page }) => {
+    await page.getByRole("link", { name: "Personas", exact: true }).click();
+    await page.getByRole("link", { name: "Jack Frost", exact: true }).click();
+    await page.getByRole("link", { name: "Magician", exact: true }).click();
+    await expect(
+      page.getByRole("heading", { name: "Kenji", level: 2 }),
+    ).toBeVisible();
   });
 
   test("colours the Magician the same on every tab", async ({ page }) => {
     const colour = (text) => text.evaluate((e) => getComputedStyle(e).color);
-    const onArcana = await colour(magician.getByRole("heading"));
-    await magician
-      .getByRole("link", { name: "Jack Frost", exact: true })
-      .click();
+    const onSocial = await colour(
+      page
+        .getByRole("row", { name: /Kenji/ })
+        .getByText("Magician", { exact: true }),
+    );
+    await page.getByRole("link", { name: "Personas", exact: true }).click();
+    await page.getByRole("link", { name: "Jack Frost", exact: true }).click();
     const onPersona = await colour(
       page.getByRole("heading", { name: "Jack Frost", level: 2 }),
     );
@@ -93,59 +113,109 @@ test.describe("a new game, on the Arcana tab", () => {
         .getByText("Magician", { exact: true }),
     );
     expect([onPersona, onSchedule, onGuide]).toEqual([
-      onArcana,
-      onArcana,
-      onArcana,
+      onSocial,
+      onSocial,
+      onSocial,
     ]);
   });
 });
 
+test.describe("Kenji's page, with the Magician at rank 1", () => {
+  let futsunushi;
+
+  test.beforeEach(async ({ page }) => {
+    await page.getByLabel("Automatic event → Magician 1").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+    await page.getByRole("link", { name: "Kenji" }).click();
+    // the Magician's rank 10 Persona (data/social_links.json)
+    futsunushi = page.getByRole("link", { name: "Futsunushi" });
+  });
+
+  test("hides the rank 10 reward", async () => {
+    await expect(futsunushi).toBeHidden();
+  });
+
+  test("shows the rank 10 reward once he asks", async ({ page }) => {
+    await page.getByText("A reward waits at rank 10").click();
+    await expect(futsunushi).toBeVisible();
+  });
+
+  test("hides the reward again on his next visit", async ({ page }) => {
+    await page.getByText("A reward waits at rank 10").click();
+    await page.goBack();
+    await page.getByRole("link", { name: "Kenji" }).click();
+    await expect(futsunushi).toBeHidden();
+  });
+});
+
+test.describe("Magician rank 10 checked off on the Schedule", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.getByLabel("Kenji → Magician 10").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+    await page.getByRole("link", { name: "Kenji" }).click();
+  });
+
+  test("shows the rank 10 reward without asking", async ({ page }) => {
+    // "Kenji → Magician 10" on 11/13 (src/schedule.txt); Futsunushi is the
+    // Magician's rank 10 Persona (data/social_links.json)
+    await expect(page.getByRole("link", { name: "Futsunushi" })).toBeVisible();
+  });
+});
+
 test.describe("Magician rank 2 checked off on the Schedule", () => {
-  let magician;
+  let kenji;
 
   test.beforeEach(async ({ page }) => {
     await page.getByLabel("Automatic event → Magician 1").check();
     await page.getByLabel("Kenji (3, 1) → Magician 2").check();
     await page.clock.runFor(2500);
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    magician = page.getByRole("region", { name: "Magician" });
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+    kenji = page.getByRole("row", { name: /Kenji/ });
   });
 
-  test("shows rank 2 on the Magician card", async ({ page }) => {
-    await expect(magician).toContainText("Rank 2/10");
-    await expect(
-      page.getByRole("link", { name: "Magician 2/10" }),
-    ).toBeVisible();
+  test("shows the Magician at rank 2", async () => {
+    await expect(kenji.getByRole("cell", { name: "2/10" })).toBeVisible();
   });
 
-  test("moves the Magician's next days on to 5/28", async () => {
-    await expect(magician).toContainText(
-      "5/28, 5/29, 6/11, 6/16, 9/25, 10/1 and 2 more",
-    );
+  test("moves the Magician's next rank-up on to 5/28", async () => {
+    // "Kenji (3, 2) → Magician 3" on 5/28 (src/schedule.txt)
+    await expect(kenji.getByRole("cell", { name: "5/28" })).toBeVisible();
   });
 });
 
 test.describe("Magician rank 2 checked off, then unchecked", () => {
-  let magician;
-
   test.beforeEach(async ({ page }) => {
     const rank2 = page.getByLabel("Kenji (3, 1) → Magician 2");
     await page.getByLabel("Automatic event → Magician 1").check();
     await rank2.check();
     await page.clock.runFor(2500);
     await rank2.uncheck();
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    magician = page.getByRole("region", { name: "Magician" });
+    await page.getByRole("link", { name: "Social", exact: true }).click();
   });
 
-  test("drops the Magician back to rank 1", async () => {
-    await expect(magician).toContainText("Rank 1/10");
+  test("drops the Magician back to rank 1", async ({ page }) => {
+    const kenji = page.getByRole("row", { name: /Kenji/ });
+    await expect(kenji.getByRole("cell", { name: "1/10" })).toBeVisible();
+  });
+});
+
+test.describe("Magician rank 1 checked off, then unchecked", () => {
+  test.beforeEach(async ({ page }) => {
+    const rank1 = page.getByLabel("Automatic event → Magician 1");
+    await rank1.check();
+    await page.clock.runFor(2500);
+    await rank1.uncheck();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+  });
+
+  test("takes the Magician off the Social tab", async ({ page }) => {
+    await expect(page.getByRole("row", { name: /Kenji/ })).toHaveCount(0);
   });
 });
 
 test.describe("the Fool's ranks 1 and 2 checked off on the Schedule", () => {
-  let fool;
-
   test.beforeEach(async ({ page }) => {
     const day = (date) =>
       page.locator("section.day", {
@@ -154,19 +224,22 @@ test.describe("the Fool's ranks 1 and 2 checked off on the Schedule", () => {
     await day("4/18").getByLabel("Story event → Fool 1").check();
     await day("4/20").getByLabel("Story event → Fool 2").check();
     await page.clock.runFor(2500);
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    fool = page.getByRole("region", { name: "Fool" });
+    await page.getByRole("link", { name: "Social", exact: true }).click();
   });
 
-  test("shows rank 2 on the Fool card", async ({ page }) => {
-    await expect(fool).toContainText("Rank 2/10");
-    await expect(page.getByRole("link", { name: "Fool 2/10" })).toBeVisible();
+  test("lists the Fool with S.E.E.S. at rank 2", async ({ page }) => {
+    // "Story event → Fool 2" on 4/20, then "Story battle → Fool 3" on 5/9
+    // (src/schedule.txt); S.E.E.S. in data/social_links.json
+    await expect(page.getByRole("cell")).toHaveText([
+      "Fool",
+      "S.E.E.S.",
+      "2/10",
+      "5/9",
+    ]);
   });
 });
 
 test.describe("the Fool's ranks 1 to 3 checked off on the Schedule", () => {
-  let fool;
-
   test.beforeEach(async ({ page }) => {
     const day = (date) =>
       page.locator("section.day", {
@@ -176,13 +249,18 @@ test.describe("the Fool's ranks 1 to 3 checked off on the Schedule", () => {
     await day("4/20").getByLabel("Story event → Fool 2").check();
     await day("5/9").getByLabel("Story battle → Fool 3").check();
     await page.clock.runFor(2500);
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
-    fool = page.getByRole("region", { name: "Fool" });
+    await page.getByRole("link", { name: "Social", exact: true }).click();
   });
 
-  test("shows rank 3 on the Fool card after 5/9's story battle", async () => {
-    // "Story battle → Fool 3" on 5/9 (src/schedule.txt)
-    await expect(fool).toContainText("Rank 3/10");
+  test("lists the Fool with S.E.E.S. at rank 3", async ({ page }) => {
+    // "Story battle → Fool 3" on 5/9, then "Story battle → Fool 4" on 7/7
+    // (src/schedule.txt); S.E.E.S. in data/social_links.json
+    await expect(page.getByRole("cell")).toHaveText([
+      "Fool",
+      "S.E.E.S.",
+      "3/10",
+      "7/7",
+    ]);
   });
 });
 
@@ -192,7 +270,7 @@ test.describe("a story link's rank lines checked off in order", () => {
       has: page.getByRole("heading", { name: date }),
     });
 
-  test("reads each Fool rank on the Arcana tab", async ({ page }) => {
+  test("reads each Fool rank on the Social tab", async ({ page }) => {
     // the Fool's rank lines (src/schedule.txt); the game skips rank 8
     const lines = [
       ["4/18", "Story event → Fool 1", 1],
@@ -209,14 +287,16 @@ test.describe("a story link's rank lines checked off in order", () => {
       await page.getByRole("link", { name: "Schedule", exact: true }).click();
       await day(page, date).getByLabel(line).check();
       await page.clock.runFor(2500);
-      await page.getByRole("link", { name: "Arcana", exact: true }).click();
+      await page.getByRole("link", { name: "Social", exact: true }).click();
       await expect(
-        page.getByRole("link", { name: `Fool ${rank}/10` }),
+        page
+          .getByRole("row", { name: /Fool/ })
+          .getByRole("cell", { name: `${rank}/10`, exact: true }),
       ).toBeVisible();
     }
   });
 
-  test("reads each Death rank on the Arcana tab", async ({ page }) => {
+  test("reads each Death rank on the Social tab", async ({ page }) => {
     // the Death rank lines (src/schedule.txt); the game skips 2, 4, 7 and 9
     const lines = [
       ["6/12", "Story event → Death 1", 1],
@@ -230,14 +310,16 @@ test.describe("a story link's rank lines checked off in order", () => {
       await page.getByRole("link", { name: "Schedule", exact: true }).click();
       await day(page, date).getByLabel(line).check();
       await page.clock.runFor(2500);
-      await page.getByRole("link", { name: "Arcana", exact: true }).click();
+      await page.getByRole("link", { name: "Social", exact: true }).click();
       await expect(
-        page.getByRole("link", { name: `Death ${rank}/10` }),
+        page
+          .getByRole("row", { name: /Death/ })
+          .getByRole("cell", { name: `${rank}/10`, exact: true }),
       ).toBeVisible();
     }
   });
 
-  test("reads each Judgement rank on the Arcana tab", async ({ page }) => {
+  test("reads each Judgement rank on the Social tab", async ({ page }) => {
     // the Judgement rank lines (src/schedule.txt); 2 to 10 are all floors
     // of 1/21's Dark Hour
     const lines = [
@@ -256,9 +338,11 @@ test.describe("a story link's rank lines checked off in order", () => {
       await page.getByRole("link", { name: "Schedule", exact: true }).click();
       await day(page, date).getByLabel(line).check();
       await page.clock.runFor(2500);
-      await page.getByRole("link", { name: "Arcana", exact: true }).click();
+      await page.getByRole("link", { name: "Social", exact: true }).click();
       await expect(
-        page.getByRole("link", { name: `Judgement ${rank}/10` }),
+        page
+          .getByRole("row", { name: /Judgement/ })
+          .getByRole("cell", { name: `${rank}/10`, exact: true }),
       ).toBeVisible();
     }
   });
