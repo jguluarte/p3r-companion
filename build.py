@@ -1,5 +1,5 @@
 """Assemble dist/index.html from the page template, the schedule, the
-compendium and the fusion script."""
+compendium, the Social Link and Linked Episode data and the fusion script."""
 import os
 import subprocess
 import sys
@@ -12,13 +12,20 @@ def read(*path):
         return f.read()
 
 
+def read_json(*path):
+    """The file's text, escaped so it can't close the <script> it sits in."""
+    return read(*path).replace('</', '<\\/')
+
+
 def main():
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools',
                     'build_compendium.py')], check=True)
     page = read('src', 'page.html')
     parts = {
         '%%DATA%%': read('src', 'schedule.txt').rstrip('\n'),
-        '%%COMP%%': read('dist', 'compendium.json').replace('</', '<\\/'),
+        '%%COMP%%': read_json('dist', 'compendium.json'),
+        '%%SOCIAL_LINKS%%': read_json('data', 'social_links.json'),
+        '%%LINKED_EPISODES%%': read_json('data', 'linked_episodes.json'),
         '/*%%FUSIONJS%%*/': read('src', 'fusion.js'),
     }
     for marker, text in parts.items():
