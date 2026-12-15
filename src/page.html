@@ -1772,7 +1772,10 @@
       <h1>Persona 3 Reload companion</h1>
       <p class="credit">
         Schedule condensed from
-        <a href="https://www.powerpyx.com/persona-3-reload-100-walkthrough/"
+        <a
+          href="https://www.powerpyx.com/persona-3-reload-100-walkthrough/"
+          target="_blank"
+          rel="noopener"
           >PowerPyx's Persona 3 Reload 100% walkthrough</a
         >, all credit to them. Persona and fusion facts are from the guides
         named on the Guide tab.
@@ -5104,7 +5107,7 @@
                 ? ` <small>and ${upcoming.length - 6} more</small>`
                 : "");
             return (
-              `<section class="arc" id="arc-${A.slug}" style="--c:${A.c}"><div ` +
+              `<section class="arc" id="arc-${A.slug}" aria-label="${a}" style="--c:${A.c}"><div ` +
               `class="ah"><h3>${a}</h3><span class="who">${esc(D.who)}</span><span ` +
               `class="rk">Rank ${r}/10${reg ? ` · ${reg} registered` : ""}` +
               `</span></div>

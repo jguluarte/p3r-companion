@@ -1,0 +1,156 @@
+const path = require("node:path");
+const { test, expect } = require("@playwright/test");
+const { pathToFileURL } = require("node:url");
+
+const builtPage = path.resolve(__dirname, "..", "dist", "index.html");
+
+test.use({ browserName: "webkit", actionTimeout: 5000 });
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-14T20:00:00") });
+  await page.goto(pathToFileURL(builtPage).href);
+  await page.clock.pauseAt(new Date("2026-12-14T20:00:10"));
+});
+
+test.describe("a new game, on the Arcana tab", () => {
+  let magician;
+
+  test.beforeEach(async ({ page }) => {
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    magician = page.getByRole("region", { name: "Magician" });
+  });
+
+  test("names Kenji as the Magician's Social Link", async () => {
+    // "Kenji (3, 1) → Magician 2" on 5/26 (src/schedule.txt)
+    await expect(magician).toContainText("Kenji");
+  });
+
+  test("starts the Magician at rank 0", async ({ page }) => {
+    await expect(magician).toContainText("Rank 0/10");
+    await expect(
+      page.getByRole("link", { name: "Magician 0/10" }),
+    ).toBeVisible();
+  });
+
+  test("lists the Magician's Personas, lowest level first", async () => {
+    // the Magician list in data/arcana_list.json
+    await expect(magician.getByRole("link")).toContainText([
+      "Nekomata",
+      "Jack Frost",
+      "Jack-o'-Lantern",
+      "Hua Po",
+      "Sati",
+      "Orobas",
+      "Rangda",
+      "Surt",
+      "Futsunushi",
+    ]);
+  });
+
+  test("gives Parvati's recipe on the Priestess card", async ({ page }) => {
+    // Parvati in data/special.json
+    await expect(page.getByRole("region", { name: "Priestess" })).toContainText(
+      "Parvati = Sati + Sarasvati + Dakini",
+    );
+  });
+
+  test("lists the days the Magician ranks up next", async () => {
+    // Kenji's lines for Magician 2 to 10 (src/schedule.txt); rank 1 on 4/22
+    // is an automatic event
+    await expect(magician).toContainText(
+      "5/26, 5/28, 5/29, 6/11, 6/16, 9/25 and 3 more",
+    );
+  });
+
+  test("goes to the Magician card from its rank", async ({ page }) => {
+    await page.getByRole("link", { name: "Magician 0/10" }).click();
+    await expect(magician.getByRole("heading")).toBeInViewport();
+  });
+
+  test("colours the Magician the same on every tab", async ({ page }) => {
+    const colour = (text) => text.evaluate((e) => getComputedStyle(e).color);
+    const onArcana = await colour(magician.getByRole("heading"));
+    await magician
+      .getByRole("link", { name: "Jack Frost", exact: true })
+      .click();
+    const onPersona = await colour(
+      page.getByRole("heading", { name: "Jack Frost", level: 2 }),
+    );
+    await page.getByRole("link", { name: "Schedule", exact: true }).click();
+    const onSchedule = await colour(
+      page
+        .locator("label", { hasText: "Kenji (3, 1) → Magician 2" })
+        .getByText("Magician", { exact: true }),
+    );
+    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    const onGuide = await colour(
+      page
+        .getByRole("row", { name: /Futsunushi/ })
+        .getByText("Magician", { exact: true }),
+    );
+    expect([onPersona, onSchedule, onGuide]).toEqual([
+      onArcana,
+      onArcana,
+      onArcana,
+    ]);
+  });
+});
+
+test.describe("Magician rank 2 checked off on the Schedule", () => {
+  let magician;
+
+  test.beforeEach(async ({ page }) => {
+    await page.getByLabel("Automatic event → Magician 1").check();
+    await page.getByLabel("Kenji (3, 1) → Magician 2").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    magician = page.getByRole("region", { name: "Magician" });
+  });
+
+  test("shows rank 2 on the Magician card", async ({ page }) => {
+    await expect(magician).toContainText("Rank 2/10");
+    await expect(
+      page.getByRole("link", { name: "Magician 2/10" }),
+    ).toBeVisible();
+  });
+
+  test("moves the Magician's next days on to 5/28", async () => {
+    await expect(magician).toContainText(
+      "5/28, 5/29, 6/11, 6/16, 9/25, 10/1 and 2 more",
+    );
+  });
+});
+
+test.describe("a new game's Next Social Links, on the Schedule", () => {
+  let nextLinks;
+
+  test.beforeEach(async ({ page }) => {
+    nextLinks = page.locator("#upnext").getByRole("link");
+  });
+
+  test("lists the next five rank-ups past rank 1", async () => {
+    // the first five such lines from 4/20 on (src/schedule.txt)
+    await expect(nextLinks).toHaveCount(5);
+    await expect(nextLinks).toContainText([
+      "Kazushi (2, Any, Any) → Chariot 2",
+      "Old couple (1, 1, Any, Any, Any) → Hierophant 2",
+      "Kazushi (2, 1) → Chariot 3",
+      "Old couple (1, 2, Any, Any, Any, Any) → Hierophant 3",
+      "Yuko (1, 2, 1) → Strength 2",
+    ]);
+  });
+
+  test("dates a rank-up and counts the days to it from Now", async () => {
+    // Now is 4/20's Dark Hour, and Kazushi's Chariot 2 is on 4/24
+    await expect(nextLinks.nth(0)).toContainText("4/24");
+    await expect(nextLinks.nth(0)).toContainText("In 4 days");
+  });
+
+  test("moves on past a rank-up once it's checked off", async ({ page }) => {
+    await page.getByLabel("Kazushi (2, Any, Any) → Chariot 2").check();
+    await page.clock.runFor(2500);
+    // the sixth such line, on 5/3 (src/schedule.txt), takes the last place
+    await expect(nextLinks.nth(0)).toContainText("→ Hierophant 2");
+    await expect(nextLinks.nth(4)).toContainText("MMORPG (1, 2) → Hermit 2");
+  });
+});
