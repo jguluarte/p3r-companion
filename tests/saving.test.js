@@ -193,21 +193,25 @@ test.describe("Personas and settings saved from his iPad", () => {
   });
 
   test("his iPhone shows Pixie registered", async ({ account }) => {
-    await ipad.getByLabel("Pixie registered").check();
+    await ipad.getByLabel("Pixie registered", { exact: true }).check();
     await sentToAccount(ipad);
     const iphone = await account.openPage();
     await matchesAccount(iphone);
     await iphone.getByRole("link", { name: "Personas" }).click();
-    await expect(iphone.getByLabel("Pixie registered")).toBeChecked();
+    await expect(
+      iphone.getByLabel("Pixie registered", { exact: true }),
+    ).toBeChecked();
   });
 
   test("his iPhone shows Pixie carrying", async ({ account }) => {
-    await ipad.getByLabel("Pixie carrying").check();
+    await ipad.getByLabel("Pixie carrying", { exact: true }).check();
     await sentToAccount(ipad);
     const iphone = await account.openPage();
     await matchesAccount(iphone);
     await iphone.getByRole("link", { name: "Personas" }).click();
-    await expect(iphone.getByLabel("Pixie carrying")).toBeChecked();
+    await expect(
+      iphone.getByLabel("Pixie carrying", { exact: true }),
+    ).toBeChecked();
   });
 
   test("his iPhone shows what he can't get yet", async ({ account }) => {
