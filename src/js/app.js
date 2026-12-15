@@ -1,15 +1,8 @@
+import { Calendar } from "./calendar.js";
+import { Schedule } from "./schedule.js";
 import { GameState } from "./game_state.js";
+import { CATS, FORCED, STAT_NOTE, LineKinds } from "./line_kinds.js";
 
-const SLOTS = {
-  EM: ["Early morning", 0],
-  M: ["Morning", 1],
-  L: ["Lunch", 2],
-  A: ["Afternoon", 3],
-  D: ["Daytime", 4],
-  AS: ["After school", 5],
-  E: ["Evening", 6],
-  DH: ["Dark Hour", 7],
-};
 const MONTHS = [
   "",
   "January",
@@ -44,8 +37,6 @@ const esc = (s) =>
         "'": "&#39;",
       })[c],
   );
-const yr = (m) => (m >= 4 ? 2009 : 2010);
-const sk = (m, d) => yr(m) * 10000 + m * 100 + d;
 const md = (day) => `${day.m}/${day.d}`;
 
 /* ---------- Arcana and Persona data ---------- */
@@ -190,173 +181,27 @@ const plink = (n) => {
 };
 
 /* ---------- schedule parse ---------- */
-const days = [];
-const byKey = new Map();
-for (const line of document
-  .getElementById("data")
-  .textContent.trim()
-  .split("\n")) {
-  const [mdS, slot, facts] = line.split("|");
-  const [m, d] = mdS.split("/").map(Number);
-  const k = sk(m, d);
-  let day = byKey.get(k);
-  if (!day) {
-    day = { m, d, k, slots: [] };
-    byKey.set(k, day);
-    days.push(day);
-  }
-  day.slots.push({
-    slot,
-    items: facts
-      .split(";")
-      .map((t, i) => ({ id: `${m}-${d}-${slot}-${i}`, t: t.trim() })),
-  });
-}
-days.sort((a, b) => a.k - b.k);
-for (const day of days)
-  day.slots.sort((a, b) => SLOTS[a.slot][1] - SLOTS[b.slot][1]);
-const order = [];
-for (const day of days)
-  for (const s of day.slots)
-    for (const it of s.items) {
-      it.day = day;
-      it.slot = s.slot;
-      order.push(it);
-    }
-const cutK = sk(4, 18),
-  cutS = SLOTS.E[1];
+const calendar = new Calendar();
+const schedule = new Schedule(
+  document.getElementById("data").textContent,
+  calendar,
+  new LineKinds(SOCIAL_LINKS, SOCIAL_STATS),
+);
+const days = schedule.days;
+const order = schedule.lines;
+const cutK = calendar.dateKey(4, 18),
+  cutS = calendar.slotOrder("E");
 const defaultDone = () =>
   new Set(
     order
       .filter(
         (it) =>
-          it.day.k < cutK || (it.day.k === cutK && SLOTS[it.slot][1] < cutS),
+          it.day.k < cutK ||
+          (it.day.k === cutK && calendar.slotOrder(it.slot) < cutS),
       )
       .map((it) => it.id),
   );
 
-/* classify each line: Social Link (by Arcana) or an activity type */
-const RANK = new RegExp(`→ (${ARC_ORDER.join("|")}) (\\d+)`);
-const WHO = {};
-for (const [a, link] of Object.entries(SOCIAL_LINKS))
-  if (link.schedule_name) WHO[link.schedule_name] = a;
-const WHO_RE = new RegExp(
-  `^(${Object.keys(WHO).join("|")})(?= \\(| →| event|$)`,
-);
-const PHONE = /^Accept (\w+)'s phone invite/;
-const SETUP = [
-  [/^(Talk to )?Chihiro on 2F/, "Justice"],
-  [/give Maiko/, "Hanged Man"],
-  [/Bookworms|Persimmon Leaf/, "Hierophant"],
-  [/monk|^Drinks in order/, "Tower"],
-  [/young man's pen|Red Fountain Pen/, "Sun"],
-];
-const CATS = {
-  link: "Linked Episode",
-  vel: "Persona",
-  req: "Request",
-  tart: "Tartarus",
-  cls: "School",
-  stat: "Stats",
-  money: "Money",
-  dorm: "Dorm",
-  story: "Story",
-  misc: "",
-};
-const FORCED = /^(Story event|Story battle|Automatic event)/;
-/* which social stat a line raises. Sources: MegaTen Wiki (Social Stat,
-           P3R table), Dexerto (arcade schedule), RPG Site (social stats guide).
-   Be Blue V and Screen Shot jobs stay untagged: the sources disagree on their stats */
-const STAT_OF = [
-  [/→ (Courage|Charm|Academics)/, (m) => m[1]],
-  [/^Arcade: You're the Answer/, "Academics"],
-  [/^Arcade: House of the Deceased/, "Courage"],
-  [/^Arcade: High School of Youth/, "Charm"],
-  [/^Arcade: raise Persona stats/, "Persona stats"],
-  [/Big Eater Challenge/, "Academics, Charm, Courage"],
-  [/^Wild Duck Burger/, "Courage"],
-  [/^Wakatsu/, "Academics"],
-  [/^Hagakure Ramen/, "Charm?"],
-  [/^Karaoke/, "Courage"],
-  [/^Study/, "Academics" /* the schedule's own study lines raise Academics */],
-  [/^Nurse's office medicine/, "Courage"],
-  [/^Paulownia cafe: part-time job/, "Charm, Courage"],
-];
-const STAT_NOTE = {
-  "Charm?":
-    "RPG Site and the schedule (PowerPyx, 6/4) say Charm; MegaTen Wiki says Courage",
-};
-function statOf(t) {
-  for (const [re, v] of STAT_OF) {
-    const m = t.match(re);
-    if (m) return typeof v === "function" ? v(m) : v;
-  }
-  const software = Object.keys(SOCIAL_STATS.software).find((name) =>
-    t.startsWith(`Dorm computer: ${name}`),
-  );
-  if (software) return SOCIAL_STATS.software[software].stat;
-  const classActivity = Object.keys(SOCIAL_STATS.class).find((start) =>
-    t.startsWith(start),
-  );
-  if (classActivity) return SOCIAL_STATS.class[classActivity].stat;
-  return null;
-}
-function classify(t) {
-  let m = t.match(RANK);
-  if (m) {
-    const a = m[1];
-    return {
-      k: "sl",
-      a,
-      rank: +m[2],
-      story:
-        a === "Fool" ||
-        a === "Death" ||
-        a === "Judgement" ||
-        /^(Story|Automatic|Reach floor)/.test(t),
-    };
-  }
-  m = t.match(WHO_RE);
-  if (m) return { k: "sl", a: WHO[m[1]] };
-  m = t.match(PHONE);
-  if (m && WHO[m[1]]) return { k: "sl", a: WHO[m[1]] };
-  for (const [re, arc] of SETUP)
-    if (re.test(t)) return { k: "sl", a: arc, story: true };
-  if (/Linked Episode/.test(t)) return { k: "link" };
-  if (
-    /Velvet Room|[Ff]use |[Ff]usion|compendium|Persona|Colorless Mask/.test(t)
-  )
-    return { k: "vel" };
-  if (/[Rr]equest|Elizabeth/.test(t)) return { k: "req" };
-  if (
-    /Tartarus|Reach floor|Reach level|Monad|missing person|Twilight/.test(t) ||
-    /[Cc]hest|Reaper|Nyx|Story battle|Theurgy|Odd Morsel|materials out/.test(t)
-  )
-    return { k: "tart" };
-  if (
-    /Class answer|Class question|[Ee]xam|Stay awake|Career experience|Summer school|Leave the classroom/.test(
-      t,
-    )
-  )
-    return { k: "cls", stat: statOf(t) };
-  if (/^Dorm computer:/.test(t)) return { k: "dorm", stat: statOf(t) };
-  {
-    const st = statOf(t);
-    if (st) return { k: "stat", stat: st };
-  }
-  if (/^Club Escapade: buy/.test(t)) return { k: "money" };
-  if (/Sell|¥|part-time|fortune reading|Police station/.test(t))
-    return { k: "money" };
-  if (
-    /Read with|Cook with|Tea with|Make coffee|Watch TV|Watch a DVD/.test(t) ||
-    /[Gg]arden|[Pp]lant |[Hh]arvest|Walk Koromaru|Brush Koromaru/.test(t)
-  )
-    return { k: "dorm" };
-  if (/Story event|Automatic event/.test(t)) return { k: "story" };
-  return { k: "misc" };
-}
-for (const it of order) it.c = classify(it.t);
-order.forEach((it, i) => (it.ix = i));
 function personaStep(t) {
   let m = t.match(/^Have (.+) \(cards or fusion\)$/);
   if (m) {
@@ -456,7 +301,7 @@ for (const [who, episode] of Object.entries(LINKED_EPISODES)) {
   const unlocksOn = episode.persona_unlocks_on;
   GATES[p] = {
     it,
-    after: unlocksOn && sk(...unlocksOn.split("/").map(Number)),
+    after: unlocksOn && calendar.dateKey(...unlocksOn.split("/").map(Number)),
     why: `${who}'s Linked Episode (${item})`,
   };
   addUnl(it, p);
@@ -3507,7 +3352,7 @@ const ROUTE = new Map();
   }
 }
 const stepDone = (it, j) =>
-  state.done.has(it.id) || state.done.has(`${it.id}~${j}`);
+  state.done.has(it.id) || state.done.has(it.subLineId(j));
 /* a route Persona on hand just before order index ix. Once he has
            checked off the line that gets it, his own carried mark decides */
 function routeHas(n, ix) {
@@ -3612,11 +3457,11 @@ function useUp(it, j) {
       got.push(y);
     }
   }
-  if (got.length) PT.cl[`${it.id}~${j}`] = got;
+  if (got.length) PT.cl[it.subLineId(j)] = got;
   return got.length > 0;
 }
 function unUse(it, j) {
-  const k = `${it.id}~${j}`,
+  const k = it.subLineId(j),
     got = PT.cl[k];
   if (!got) return false;
   delete PT.cl[k];
@@ -4077,7 +3922,7 @@ const itemHtml = (it) => {
   );
 };
 const dayHtml = (day, prev) => {
-  const wd = WD[new Date(yr(day.m), day.m - 1, day.d).getDay()];
+  const wd = WD[new Date(calendar.year(day.m), day.m - 1, day.d).getDay()];
   let free = "";
   if (prev && prev.m === day.m) {
     const gap = [];
@@ -4109,7 +3954,7 @@ const dayHtml = (day, prev) => {
       .map(
         (s) =>
           `<div class="slot" data-s="${s.slot}"><div ` +
-          `class="sl${s.slot === "DH" ? " dh2" : ""}">${SLOTS[s.slot][0]}` +
+          `class="sl${s.slot === "DH" ? " dh2" : ""}">${calendar.slots[s.slot][0]}` +
           `</div><div>` +
           (s.slot === "DH" && PREP.get(day.k) && PREP.get(day.k).length
             ? `<div class="prep" data-k="${day.k}"></div>`
@@ -4123,7 +3968,7 @@ const dayHtml = (day, prev) => {
 };
 const months = [];
 for (const day of days) {
-  const key = `${yr(day.m)}-${day.m}`;
+  const key = `${calendar.year(day.m)}-${day.m}`;
   let mo = months[months.length - 1];
   if (!mo || mo.key !== key) {
     mo = { key, m: day.m, days: [] };
@@ -4135,7 +3980,7 @@ const list = document.getElementById("list");
 list.innerHTML = months
   .map(
     (mo) =>
-      `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${yr(mo.m)}</h2>` +
+      `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${calendar.year(mo.m)}</h2>` +
       mo.days.map((d, i) => dayHtml(d, mo.days[i - 1])).join("") +
       `</div>`,
   )
@@ -4144,9 +3989,9 @@ const boxes = new Map();
 for (const b of list.querySelectorAll("input[data-id]"))
   boxes.set(b.dataset.id, b);
 const subBoxes = [...list.querySelectorAll("input[data-sub]")];
-const subId = (b) => `${b.dataset.sub}~${b.dataset.n}`;
 const personaCards = [...list.querySelectorAll(".pstep:has(.subs)")];
 const byId = new Map(order.map((it) => [it.id, it]));
+const subId = (b) => byId.get(b.dataset.sub).subLineId(b.dataset.n);
 const carries = [...list.querySelectorAll(".carry")],
   preps = [...list.querySelectorAll(".prep")];
 document.getElementById("key").innerHTML = Object.entries(CATS)
@@ -4470,7 +4315,7 @@ function paintNow() {
         "sdone",
         sd,
       );
-      if (sd) fin.push(SLOTS[s.slot][0]);
+      if (sd) fin.push(calendar.slots[s.slot][0]);
       else lines += s.items.filter(past).length;
     }
     const folded = [
@@ -4505,7 +4350,7 @@ function paintNow() {
   document.getElementById("where").innerHTML = nx
     ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
       `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
-      `${SLOTS[nx.slot][0]}</span>`
+      `${calendar.slots[nx.slot][0]}</span>`
     : `All ${tot} done`;
   if (document.activeElement !== lvlIn) paintLvl();
   planAll();
@@ -4542,7 +4387,7 @@ function paintNow() {
           .slice(nxI)
           .filter((it) => earns(it) && !state.done.has(it.id))
           .slice(0, 5);
-  const dn = (day) => Date.UTC(yr(day.m), day.m - 1, day.d) / 864e5,
+  const dn = (day) => Date.UTC(calendar.year(day.m), day.m - 1, day.d) / 864e5,
     now = nx ? dn(nx.day) : 0;
   const rel = (day) => {
     const g = dn(day) - now;
@@ -4892,7 +4737,9 @@ list.addEventListener("change", (e) => {
   if (it.ps && !fromSub)
     it.ps.ns.forEach((n, j) => {
       if (
-        b.checked ? !state.done.has(`${id}~${j}`) && useUp(it, j) : unUse(it, j)
+        b.checked
+          ? !state.done.has(it.subLineId(j)) && useUp(it, j)
+          : unUse(it, j)
       )
         own = true;
     });
