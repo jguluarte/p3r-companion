@@ -934,10 +934,9 @@ const kindTag = (p) =>
       : "";
 const ownCls = (p, canGet = usable) =>
   canGet(p) ? (mine(p) ? "own" : "") : "lk";
-/* a recipe's ingredient, with the level it needs when that level doesn't keep him from it */
+/* a recipe's ingredient, with the level it needs when that level is all that keeps him from using it */
 const ingHtml = (p, canGet) =>
-  pn(p, ownCls(p, canGet)) +
-  (canGet(p) && statusOf(p).s === "lvl" ? ` ${needsLv(p)}` : "");
+  pn(p, ownCls(p, canGet)) + (canGet(p) && !usable(p) ? ` ${needsLv(p)}` : "");
 const DIFFER =
   `<span class="flag" title="Guides give different rules for ` +
   `same-Arcana fusion. Check in game.">sources differ</span>`;
