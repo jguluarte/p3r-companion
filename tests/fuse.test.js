@@ -207,4 +207,16 @@ test.describe("a new game, on the Fuse tab", () => {
       builder.getByText(/^Fuse .+ \+ .+ into Jack Frost\.$/).first(),
     ).toBeVisible();
   });
+
+  test("the builder says Jack Frost can't take a Fire skill", async () => {
+    await builder.getByLabel("Target").fill("Jack Frost");
+    await builder.getByLabel("Target").press("Tab");
+    await builder.getByLabel("Add a skill").fill("Agi");
+    await builder.getByLabel("Add a skill").press("Tab");
+    // Game8's example in data/check/rules_confirm.md, "Skills inherited in
+    // a normal fusion"; Agi is a Fire skill in data/skills.json
+    await expect(builder).toContainText(
+      "Agi: Jack Frost can't inherit Fire skills.",
+    );
+  });
 });
