@@ -1,0 +1,101 @@
+{
+  "software": {
+    "Digital Cram School": {
+      "stat": "Academics",
+      "sources": ["https://ecruteakforest.com/p3rsoft"]
+    },
+    "Animal Othello": {
+      "stat": "Courage",
+      "sources": [
+        "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673",
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    },
+    "TypinGhoul": {
+      "stat": "Courage",
+      "sources": [
+        "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673",
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    },
+    "Lessons in Etiquette": {
+      "stat": "Charm",
+      "sources": [
+        "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673",
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    },
+    "Language Made Easy": {
+      "stat": "Academics",
+      "sources": [
+        "https://www.powerpyx.com/persona-3-reload-100-walkthrough/",
+        "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673",
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    },
+    "Virtual Diet": {
+      "stat": "Charm",
+      "sources": [
+        "https://www.powerpyx.com/persona-3-reload-100-walkthrough/",
+        "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673",
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    },
+    "Mindful Boot Camp": {
+      "stat": null,
+      "sources": [
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ],
+      "disagreements": [
+        {
+          "field": "stat",
+          "says": "Academics",
+          "in": "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673"
+        }
+      ]
+    },
+    "Pickup Line Master": {
+      "stat": "Charm",
+      "sources": [
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    },
+    "Sage Brain Training": {
+      "stat": "Academics",
+      "sources": [
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    },
+    "Sengoku Chronicles": {
+      "stat": "Courage",
+      "sources": [
+        "https://ecruteakforest.com/p3rsoft",
+        "https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/"
+      ]
+    }
+  },
+  "class": {
+    "Class answer": {
+      "stat": "Charm",
+      "sources": [
+        "https://www.powerpyx.com/persona-3-reload-100-walkthrough/",
+        "https://rpgsite.net/guide/15441-persona-3-reload-social-stats-guide-how-to-increase-courage-charm-academics-fast",
+        "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673"
+      ]
+    },
+    "Stay awake in class": {
+      "stat": "Academics",
+      "sources": [
+        "https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673"
+      ]
+    }
+  }
+}
