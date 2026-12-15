@@ -37,7 +37,7 @@ const esc = (s) =>
         "'": "&#39;",
       })[c],
   );
-const md = (day) => `${day.m}/${day.d}`;
+const md = (day) => `${day.month}/${day.day}`;
 
 /* ---------- Arcana and Persona data ---------- */
 const ARC_ORDER = [
@@ -196,8 +196,8 @@ const defaultDone = () =>
     order
       .filter(
         (it) =>
-          it.day.k < cutK ||
-          (it.day.k === cutK && calendar.slotOrder(it.slot) < cutS),
+          it.day.key < cutK ||
+          (it.day.key === cutK && calendar.slotOrder(it.slot) < cutS),
       )
       .map((it) => it.id),
   );
@@ -257,9 +257,9 @@ function personaStep(t) {
 /* hangouts that can raise a rank: rank-ups past 1, and hangouts or
            phone invites with no rank given. Not rank 1, setup or story steps */
 const earns = (it) =>
-  it.c.k === "sl" &&
-  !it.c.story &&
-  (it.c.rank ? it.c.rank >= 2 : !/\bevent\b/i.test(it.t));
+  it.kind.category === "sl" &&
+  !it.kind.story &&
+  (it.kind.rank ? it.kind.rank >= 2 : !/\bevent\b/i.test(it.text));
 /* Social Links between one Dark Hour and the next: the Velvet Room
            visit in that Dark Hour is the time to fuse for them */
 const PREP = new Map();
@@ -269,16 +269,18 @@ const PREP = new Map();
     if (it.slot === "DH") {
       if (anchor !== it.day) {
         anchor = it.day;
-        PREP.set(anchor.k, []);
+        PREP.set(anchor.key, []);
       }
     } else if (earns(it)) {
-      it.win = anchor ? anchor.k : 0;
-      if (anchor) PREP.get(anchor.k).push(it);
+      it.win = anchor ? anchor.key : 0;
+      if (anchor) PREP.get(anchor.key).push(it);
     }
   }
 }
 const findIt = (f) =>
-  order.find((it) => (typeof f === "string" ? it.t.includes(f) : f.test(it.t)));
+  order.find((it) =>
+    typeof f === "string" ? it.text.includes(f) : f.test(it.text),
+  );
 
 /* gates: what unlocks each locked Persona */
 const GATES = {};
@@ -347,9 +349,9 @@ try {
 
 const atK = () => {
   const nx = order.find((it) => !state.done.has(it.id));
-  return nx ? nx.day.k : 99999999;
+  return nx ? nx.day.key : 99999999;
 };
-const gateK = (g) => Math.max(g.it.day.k, g.after || 0);
+const gateK = (g) => Math.max(g.it.day.key, g.after || 0);
 const gateMd = (g) => {
   const k = gateK(g);
   return `${Math.floor(k / 100) % 100}/${k % 100}`;
@@ -357,13 +359,13 @@ const gateMd = (g) => {
 const gateOpen = (g) =>
   !g ||
   !g.it ||
-  ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.k) &&
+  ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.key) &&
     (!g.after || progK() >= g.after));
 const reachLvl = () => {
   let L = 0;
   for (const it of order) {
     if (!state.done.has(it.id)) continue;
-    const m = it.t.match(/^Reach level (\d+)/);
+    const m = it.text.match(/^Reach level (\d+)/);
     if (m) L = Math.max(L, +m[1]);
   }
   return L;
@@ -375,17 +377,17 @@ const RLV = [];
 {
   let L = 0;
   for (const it of order) {
-    const m = it.t.match(/^Reach level (\d+)/);
+    const m = it.text.match(/^Reach level (\d+)/);
     if (m && +m[1] > L) {
       L = +m[1];
-      RLV.push([it.day.k, L]);
+      RLV.push([it.day.key, L]);
     }
   }
 }
 const lvAt = (k) => {
   let L = curLvl();
   const nx = order.find((it) => !state.done.has(it.id));
-  if (!nx || k <= nx.day.k) return L;
+  if (!nx || k <= nx.day.key) return L;
   for (const [dk, l] of RLV) {
     if (dk >= k) break;
     if (l > L) L = l;
@@ -574,7 +576,7 @@ const howText = (b, x = {}) => {
   const notes = [];
   const chain = !!b.rc && b.how !== "reg" && !(lack && lack.length),
     waitT = x.after
-      ? `after the ${x.after.c.a} hangout on ${md(x.after.day)}`
+      ? `after the ${x.after.kind.arcana} hangout on ${md(x.after.day)}`
       : "";
   if (x.after && !chain) notes.push(waitT);
   /* only for the Social Links coming up next: a pick above his level now (DLC Personas have no level cap) */
@@ -602,7 +604,7 @@ const howText = (b, x = {}) => {
       `${lvN ? ` and you're Lv ${lvN}` : ""}` +
       `${
         x.after
-          ? ` (after the ${x.after.c.a} hangout on ${md(x.after.day)})`
+          ? ` (after the ${x.after.kind.arcana} hangout on ${md(x.after.day)})`
           : ""
       }`
     );
@@ -629,7 +631,9 @@ const lvNote = () =>
   state.lvl
     ? ""
     : derivedLvl() === 10 &&
-        !order.some((it) => /^Reach level/.test(it.t) && state.done.has(it.id))
+        !order.some(
+          (it) => /^Reach level/.test(it.text) && state.done.has(it.id),
+        )
       ? `<p class="lvnote">Picks use your level on each day. Lv 10 now is a ` +
         `guess until you type yours in Settings.</p>`
       : `<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} ` +
@@ -744,7 +748,7 @@ const lsum = (ps) => ps.reduce((s, p) => s + p.l, 0);
 /* Tartarus guardian items: open at the schedule's first "Reach floor" past that floor */
 const floorIts = order
   .map((it) => {
-    const m = it.t.match(/^Reach floor (\d+)/);
+    const m = it.text.match(/^Reach floor (\d+)/);
     return m ? { it, f: +m[1] } : null;
   })
   .filter(Boolean);
@@ -927,7 +931,7 @@ function lockOf(p) {
           dlc: u.pack,
         };
   else if (g && g.it && !gateOpen(g))
-    r = { why: g.why, when: gateMd(g), k: gateK(g), day: g.it.day.k };
+    r = { why: g.why, when: gateMd(g), k: gateK(g), day: g.it.day.key };
   else if (u && u.t === "req" && !PT.req.includes(u.n)) {
     const o = reqOpen(u.n);
     r = {
@@ -1935,7 +1939,7 @@ function renderPersona(slug) {
   const rs = sr ? [...rs0.filter(isSr), ...rs0.filter((rc) => !isSr(rc))] : rs0;
   const R = recipeRows(p, rs, 12, lockedT, obtainable, (rc) =>
     isSr(rc)
-      ? ` <span class="kt">Schedule, ${sr.day.m}/${sr.day.d}</span>`
+      ? ` <span class="kt">Schedule, ${sr.day.month}/${sr.day.day}</span>`
       : "",
   );
   const fw = (table().fw.get(p) || []).filter(
@@ -3297,7 +3301,7 @@ function acInit() {
 
 /* ---------- schedule render ---------- */
 for (const it of order) {
-  const ps = personaStep(it.t);
+  const ps = personaStep(it.text);
   if (ps) it.ps = ps;
 }
 /* a Have card also lists the bases its time slot's fusions need that
@@ -3337,7 +3341,7 @@ const ROUTE = new Map();
     const ps = it.ps;
     if (!ps) continue;
     ps.ns.forEach((n, j) => {
-      const x = it.ix + j * 0.01,
+      const x = it.place + j * 0.01,
         rec = ps.recs[j];
       if (rec) for (const y of rec) ev(y, { ix: x, kind: "used", it, j });
       ev(n, {
@@ -3495,7 +3499,7 @@ function planWindow(items, prev) {
   };
   if (!items.length) return { out, picks, end: prev };
   /* route Personas the schedule has on hand now, or still fuses away later: keep them out of other fusions */
-  const ix0 = items[0].ix,
+  const ix0 = items[0].place,
     keep = new Set(
       [...ROUTE.keys()].filter(
         (n) =>
@@ -3506,7 +3510,8 @@ function planWindow(items, prev) {
       ),
     );
   const first = new Map();
-  for (const it of items) if (!first.has(it.c.a)) first.set(it.c.a, it);
+  for (const it of items)
+    if (!first.has(it.kind.arcana)) first.set(it.kind.arcana, it);
   /* the window before this one may have fused away a Persona he carries now, or left him carrying a new one */
   /* registered, by his own mark or because an earlier row of the plan has him register it */
   const regd = new Set(prev.regd),
@@ -3536,8 +3541,8 @@ function planWindow(items, prev) {
     return b;
   };
   for (const [a, it] of first) {
-    const Ld = lvAt(it.day.k);
-    picks.push({ a, it, Ld, b0: pick0(a, Ld, it.ix) });
+    const Ld = lvAt(it.day.key);
+    picks.push({ a, it, Ld, b0: pick0(a, Ld, it.place) });
   }
   const names = new Set([
       ...keep,
@@ -3556,7 +3561,7 @@ function planWindow(items, prev) {
   };
   /* the last day in this window that needs each Arcana's pick */
   const lastA = new Map();
-  for (const it of items) lastA.set(it.c.a, it);
+  for (const it of items) lastA.set(it.kind.arcana, it);
   const lastOf = (n) => {
     if (keep.has(n)) return null;
     const p = picks.find((z) => (z.b || z.b0) && (z.b || z.b0).p.n === n);
@@ -3567,7 +3572,7 @@ function planWindow(items, prev) {
   const needLater = (z, x) => {
     if (!names.has(z.n) || z.n === x.b.p.n) return false;
     const l = lastOf(z.n);
-    return !(l && l.ix < x.it.ix);
+    return !(l && l.place < x.it.place);
   };
   /* a missing ingredient he can fuse first from Personas he has with
              him; one another row needs is fine if registered
@@ -3618,7 +3623,7 @@ function planWindow(items, prev) {
       new Set(regd),
       new Map(src),
     ];
-    x.b = x.b0.how === "fuse" ? bringPick(x.a, x.Ld, avoid, x.it.ix) : x.b0;
+    x.b = x.b0.how === "fuse" ? bringPick(x.a, x.Ld, avoid, x.it.place) : x.b0;
     if (!x.b) continue;
     /* a pick he'd summon: once is enough. An earlier row may already summon it back after a fusion */
     if (x.b.how === "reg") {
@@ -3638,7 +3643,9 @@ function planWindow(items, prev) {
                also use is summoned again before the last fusion */
     const mk = (y) => {
       const o = mine(y) || {};
-      return !isReg(y) && !o.held && !hand.has(y.n) && !routeHas(y.n, x.it.ix);
+      return (
+        !isReg(y) && !o.held && !hand.has(y.n) && !routeHas(y.n, x.it.place)
+      );
     };
     const needBack = new Set();
     const ings =
@@ -3652,14 +3659,14 @@ function planWindow(items, prev) {
       /* a pick whose hangouts here all come before this one: fuse after them, no second copy needed */
       if (later) {
         const l = lastOf(y.n);
-        if (l && l.ix < x.it.ix) {
+        if (l && l.place < x.it.place) {
           later = false;
           if (!gone || hand.has(y.n))
-            x.after = !x.after || l.ix > x.after.ix ? l : x.after;
+            x.after = !x.after || l.place > x.after.place ? l : x.after;
         }
       }
       const inHand =
-        hand.has(y.n) || (!gone && (o.held || !!routeHas(y.n, x.it.ix)));
+        hand.has(y.n) || (!gone && (o.held || !!routeHas(y.n, x.it.place)));
       if (!isReg(y)) {
         /* one he doesn't have: fuse it first from what he has, or the row waits for it */
         if (!inHand) {
@@ -3685,7 +3692,7 @@ function planWindow(items, prev) {
                 !needLater(z, x)
               ) {
                 const l = lastOf(z.n);
-                if (l && (!x.after || l.ix > x.after.ix)) x.after = l;
+                if (l && (!x.after || l.place > x.after.place)) x.after = l;
               }
               if (!zr) {
                 x.uses.push(z.n);
@@ -3762,12 +3769,12 @@ function planWindow(items, prev) {
   const byA = new Map(picks.map((x) => [x.a, x]));
   /* a later day of the same Arcana in this window keeps the box's pick, so every chip agrees with the box */
   for (const it of items) {
-    const x = byA.get(it.c.a);
+    const x = byA.get(it.kind.arcana);
     if (x.it === it) {
       out.set(it.id, x);
       continue;
     }
-    const Ld = lvAt(it.day.k);
+    const Ld = lvAt(it.day.key);
     if (x.b) {
       out.set(
         it.id,
@@ -3778,10 +3785,10 @@ function planWindow(items, prev) {
       continue;
     }
     out.set(it.id, {
-      a: it.c.a,
+      a: it.kind.arcana,
       it,
       Ld,
-      b: bringPick(it.c.a, Ld, null, it.ix),
+      b: bringPick(it.kind.arcana, Ld, null, it.place),
       clash: [],
     });
   }
@@ -3816,7 +3823,7 @@ function soonPick(n) {
   const nx = nextItem();
   if (!nx) return null;
   const it = order
-    .slice(nx.ix)
+    .slice(nx.place)
     .find((it) => earns(it) && !state.done.has(it.id));
   if (!it) return null;
   for (const x of WINP.get(it.win || 0) || [])
@@ -3826,8 +3833,8 @@ function soonPick(n) {
 }
 const pickFor = (it) =>
   PLAN.get(it.id) || {
-    b: bringPick(it.c.a, lvAt(it.day.k), null, it.ix),
-    Ld: lvAt(it.day.k),
+    b: bringPick(it.kind.arcana, lvAt(it.day.key), null, it.place),
+    Ld: lvAt(it.day.key),
     clash: [],
   };
 const fmt = (t) => {
@@ -3841,7 +3848,8 @@ const fmt = (t) => {
   h = h.replace(/\(optional\)/g, '<span class="opt">(optional)</span>');
   return h;
 };
-const colOf = (c) => (c.a ? ARC[c.a].c : `var(--c-${c.k})`);
+const colOf = (kind) =>
+  kind.arcana ? ARC[kind.arcana].c : `var(--c-${kind.category})`;
 const pLink = (n) =>
   `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
 const arcC = (n) => ARC[CP[n].a].c;
@@ -3880,16 +3888,20 @@ const stepHtml = (it) => {
 };
 const itemHtml = (it) => {
   if (it.ps) return stepHtml(it);
-  const c = it.c;
-  const tag = c.a ? c.a : c.k === "stat" ? c.stat : CATS[c.k];
-  const forced = FORCED.test(it.t);
+  const kind = it.kind;
+  const tag = kind.arcana
+    ? kind.arcana
+    : kind.category === "stat"
+      ? kind.stat
+      : CATS[kind.category];
+  const forced = FORCED.test(it.text);
   const storyTag =
     forced && tag !== CATS.story
       ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
       : "";
   const statTag =
-    c.k !== "stat" && c.stat
-      ? `<span class="tag k" style="--c:var(--c-stat)">${esc(c.stat)}</span>`
+    kind.category !== "stat" && kind.stat
+      ? `<span class="tag k" style="--c:var(--c-stat)">${esc(kind.stat)}</span>`
       : "";
   let extra = "";
   if (earns(it)) extra += `<span class="carry" data-id="${it.id}"></span>`;
@@ -3906,27 +3918,28 @@ const itemHtml = (it) => {
       })
       .join("");
   return (
-    `<label class="it${forced ? " forced" : ""}" style="--c:${colOf(c)}">` +
+    `<label class="it${forced ? " forced" : ""}" style="--c:${colOf(kind)}">` +
     `<input type="checkbox" data-id="${it.id}"><span class="box"></span>` +
     `<span class="t">${storyTag}` +
     `${
       tag
-        ? `<span class="tag${c.a ? "" : " k"}"` +
+        ? `<span class="tag${kind.arcana ? "" : " k"}"` +
           `${
             STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""
           }>${esc(tag)}</span>`
         : ""
     }${statTag}` +
-    `<span class="tx">${fmt(it.t)}</span>` +
+    `<span class="tx">${fmt(it.text)}</span>` +
     `${extra ? `<span class="chips">${extra}</span>` : ""}</span></label>`
   );
 };
 const dayHtml = (day, prev) => {
-  const wd = WD[new Date(calendar.year(day.m), day.m - 1, day.d).getDay()];
+  const wd =
+    WD[new Date(calendar.year(day.month), day.month - 1, day.day).getDay()];
   let free = "";
-  if (prev && prev.m === day.m) {
+  if (prev && prev.month === day.month) {
     const gap = [];
-    for (let x = prev.d + 1; x < day.d; x++) gap.push(`${day.m}/${x}`);
+    for (let x = prev.day + 1; x < day.day; x++) gap.push(`${day.month}/${x}`);
     if (gap.length)
       free =
         `<span class="free">Free before: ` +
@@ -3935,7 +3948,7 @@ const dayHtml = (day, prev) => {
         }</span>`;
   }
   const rankUps = new Set(
-    day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.c.a)),
+    day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.kind.arcana)),
   );
   const rankUpMarks = [...rankUps]
     .map(
@@ -3945,8 +3958,8 @@ const dayHtml = (day, prev) => {
     )
     .join("");
   return (
-    `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
-    `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
+    `<section class="day" id="day-${day.key}"><div class="dh"><h3 ` +
+    `class="date">${day.month}/${day.day} <span class="wd">${wd}</span></h3>` +
     `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
     `<button class="dsum" type="button" aria-expanded="false" ` +
     `hidden></button>${free}</div>` +
@@ -3956,8 +3969,8 @@ const dayHtml = (day, prev) => {
           `<div class="slot" data-s="${s.slot}"><div ` +
           `class="sl${s.slot === "DH" ? " dh2" : ""}">${calendar.slots[s.slot][0]}` +
           `</div><div>` +
-          (s.slot === "DH" && PREP.get(day.k) && PREP.get(day.k).length
-            ? `<div class="prep" data-k="${day.k}"></div>`
+          (s.slot === "DH" && PREP.get(day.key) && PREP.get(day.key).length
+            ? `<div class="prep" data-k="${day.key}"></div>`
             : "") +
           s.items.map(itemHtml).join("") +
           `</div></div>`,
@@ -3968,10 +3981,10 @@ const dayHtml = (day, prev) => {
 };
 const months = [];
 for (const day of days) {
-  const key = `${calendar.year(day.m)}-${day.m}`;
+  const key = `${calendar.year(day.month)}-${day.month}`;
   let mo = months[months.length - 1];
   if (!mo || mo.key !== key) {
-    mo = { key, m: day.m, days: [] };
+    mo = { key, m: day.month, days: [] };
     months.push(mo);
   }
   mo.days.push(day);
@@ -4005,7 +4018,7 @@ document.getElementById("key").innerHTML = Object.entries(CATS)
 const carryHtml = (it) => {
   const x = pickFor(it),
     { b, Ld } = x;
-  const A = ARC[it.c.a];
+  const A = ARC[it.kind.arcana];
   return b
     ? `<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>` +
         `${esc(b.p.n)} · Lv ${pickLv(b)} · ` +
@@ -4033,7 +4046,8 @@ const recLate = (p) => {
   }
   return best;
 };
-const dayAt = (k) => (days.find((d) => d.k >= k) || days[days.length - 1]).k;
+const dayAt = (k) =>
+  (days.find((d) => d.key >= k) || days[days.length - 1]).key;
 let unlOpen = false;
 function renderUnlocks() {
   const rows = [];
@@ -4150,7 +4164,7 @@ class SocialTab {
   }
   #nextRankUpDate(arcana) {
     const line = this.#gameState.nextRankUp(arcana);
-    return line ? `<a href="#day-${line.day.k}">${md(line.day)}</a>` : "";
+    return line ? `<a href="#day-${line.day.key}">${md(line.day)}</a>` : "";
   }
   #whatYouGet(arcana) {
     const { fact, source } = this.#bonus;
@@ -4269,15 +4283,15 @@ function paintNow() {
   }
   BRING = new Map();
   const nx = nextItem(),
-    nxI = nx ? nx.ix : order.length;
+    nxI = nx ? nx.place : order.length;
   for (const [id, b] of boxes) {
     b.checked = state.done.has(id);
     const lab = b.parentElement;
     lab.classList.toggle("x", b.checked);
-    lab.classList.toggle("past", byId.get(id).ix < nxI);
+    lab.classList.toggle("past", byId.get(id).place < nxI);
     const st = lab.parentElement;
     if (st.classList.contains("pstep"))
-      st.classList.toggle("past", b.checked && byId.get(id).ix < nxI);
+      st.classList.toggle("past", b.checked && byId.get(id).place < nxI);
   }
   for (const b of subBoxes) {
     b.checked = state.done.has(b.dataset.sub) || state.done.has(subId(b));
@@ -4302,8 +4316,8 @@ function paintNow() {
     b.parentElement.classList.toggle("blocked", b.disabled);
   }
   for (const day of days) {
-    const el = document.getElementById("day-" + day.k);
-    const past = (it) => it.ix < nxI;
+    const el = document.getElementById("day-" + day.key);
+    const past = (it) => it.place < nxI;
     const all = day.slots.every((s) => s.items.every(past));
     el.classList.toggle("done", all);
     el.classList.toggle("now", !!nx && nx.day === day);
@@ -4338,7 +4352,7 @@ function paintNow() {
     document.getElementById("month-" + mo.key).classList.toggle(
       "done",
       mo.days.every((d) =>
-        document.getElementById("day-" + d.k).classList.contains("done"),
+        document.getElementById("day-" + d.key).classList.contains("done"),
       ),
     );
   }
@@ -4348,7 +4362,7 @@ function paintNow() {
   document.getElementById("fill").style.width =
     ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
   document.getElementById("where").innerHTML = nx
-    ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
+    ? `<b>${nx.day.month}/${nx.day.day}</b> ~ ` +
       `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
       `${calendar.slots[nx.slot][0]}</span>`
     : `All ${tot} done`;
@@ -4387,7 +4401,8 @@ function paintNow() {
           .slice(nxI)
           .filter((it) => earns(it) && !state.done.has(it.id))
           .slice(0, 5);
-  const dn = (day) => Date.UTC(calendar.year(day.m), day.m - 1, day.d) / 864e5,
+  const dn = (day) =>
+      Date.UTC(calendar.year(day.month), day.month - 1, day.day) / 864e5,
     now = nx ? dn(nx.day) : 0;
   const rel = (day) => {
     const g = dn(day) - now;
@@ -4404,18 +4419,18 @@ function paintNow() {
     (up.length
       ? up
           .map((it) => {
-            const A = ARC[it.c.a];
+            const A = ARC[it.kind.arcana];
             const x = pickFor(it),
               b = x.b;
             const [rc, rt] = rel(it.day);
             return (
-              `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span ` +
+              `<a class="ur ${rc}" href="#day-${it.day.key}" style="--c:${A.c}"><span ` +
               `class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">` +
-              `${it.c.a}</span><span class="w"><span>${fmt(it.t)}</span><small>` +
+              `${it.kind.arcana}</span><span class="w"><span>${fmt(it.text)}</span><small>` +
               `${
                 b
                   ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}`
-                  : `None at Lv ${lvAt(it.day.k)} yet`
+                  : `None at Lv ${lvAt(it.day.key)} yet`
               }` +
               `</small></span></a>`
             );
@@ -4586,7 +4601,7 @@ function jump() {
     history.replaceState(null, "", "#schedule");
     route(false);
   }
-  const d = document.getElementById("day-" + nx.day.k);
+  const d = document.getElementById("day-" + nx.day.key);
   (
     (d.classList.contains("open") &&
       d.querySelector(`.slot[data-s="${nx.slot}"]`)) ||
@@ -4639,12 +4654,12 @@ const twins = (b) => {
 /* a checked line folds away after its hold once nothing before it is left open */
 function willFold(it) {
   const nx = nextItem(),
-    nxI = nx ? nx.ix : order.length;
-  if (it.ix >= nxI) return false;
-  if (document.getElementById("day-" + it.day.k).classList.contains("open"))
+    nxI = nx ? nx.place : order.length;
+  if (it.place >= nxI) return false;
+  if (document.getElementById("day-" + it.day.key).classList.contains("open"))
     return false;
   return (
-    !it.day.slots.every((s) => s.items.every((x) => x.ix < nxI)) ||
+    !it.day.slots.every((s) => s.items.every((x) => x.place < nxI)) ||
     document.body.classList.contains("hide")
   );
 }

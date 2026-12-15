@@ -27,12 +27,12 @@ class Row {
 
 class Line {
   constructor({ day, slot, index, text, kind, place }) {
-    this.id = `${day.m}-${day.d}-${slot}-${index}`;
-    this.t = text;
+    this.id = `${day.month}-${day.day}-${slot}-${index}`;
+    this.text = text;
     this.day = day;
     this.slot = slot;
-    this.c = kind;
-    this.ix = place;
+    this.kind = kind;
+    this.place = place;
   }
   subLineId(step) {
     return `${this.id}~${step}`;
@@ -68,8 +68,13 @@ export class Schedule {
   }
   #dayOf(row) {
     const last = this.days[this.days.length - 1];
-    if (last && last.k === row.dateKey) return last;
-    const day = { m: row.month, d: row.day, k: row.dateKey, slots: [] };
+    if (last && last.key === row.dateKey) return last;
+    const day = {
+      month: row.month,
+      day: row.day,
+      key: row.dateKey,
+      slots: [],
+    };
     this.days.push(day);
     return day;
   }

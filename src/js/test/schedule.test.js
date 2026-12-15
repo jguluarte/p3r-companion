@@ -14,7 +14,7 @@ describe("a row of schedule text", () => {
 
   it("reads its date into a day", () => {
     const schedule = new Schedule(row, calendar, lineKinds);
-    expect(schedule.days[0]).toMatchObject({ m: 4, d: 18 });
+    expect(schedule.days[0]).toMatchObject({ month: 4, day: 18 });
   });
 
   it("reads its slot", () => {
@@ -24,7 +24,7 @@ describe("a row of schedule text", () => {
 
   it("reads each item as a line", () => {
     const schedule = new Schedule(row, calendar, lineKinds);
-    const texts = schedule.lines.map((line) => line.t);
+    const texts = schedule.lines.map((line) => line.text);
     expect(texts).toEqual(["Story event → Fool 1", "Skip weapons"]);
   });
 
@@ -75,9 +75,9 @@ describe("a line", () => {
 
   it("knows its kind", () => {
     const schedule = new Schedule(row, calendar, lineKinds);
-    expect(schedule.lines[0].c).toEqual({
-      k: "sl",
-      a: "Fool",
+    expect(schedule.lines[0].kind).toEqual({
+      category: "sl",
+      arcana: "Fool",
       rank: 1,
       story: true,
     });
@@ -95,14 +95,14 @@ describe("the schedule's order", () => {
   it("puts an earlier date's day first", () => {
     const text = "4/21|E|Go to Tartarus\n4/18|E|Story event → Fool 1";
     const schedule = new Schedule(text, calendar, lineKinds);
-    const dates = schedule.days.map((day) => `${day.m}/${day.d}`);
+    const dates = schedule.days.map((day) => `${day.month}/${day.day}`);
     expect(dates).toEqual(["4/18", "4/21"]);
   });
 
   it("places each line by where it falls in the order", () => {
     const text = "4/21|E|Go to Tartarus\n4/21|AS|Skip weapons;Arcade";
     const schedule = new Schedule(text, calendar, lineKinds);
-    const places = schedule.lines.map((line) => [line.t, line.ix]);
+    const places = schedule.lines.map((line) => [line.text, line.place]);
     expect(places).toEqual([
       ["Skip weapons", 0],
       ["Arcade", 1],

@@ -18,7 +18,7 @@ const CHECK = `(()=>{const out=[];
      ': uses carried-only '+y.n+' without uses-up note | '+txt);
     used.set(y.n,x.a)}}
   for(const x of picks){if(!x.b)continue;const it0=x.it;
-   for(const it of order){if(it.win!==g||it.c.a!==x.a||!earns(it)||state.done.has(it.id))continue;
+   for(const it of order){if(it.win!==g||it.kind.arcana!==x.a||!earns(it)||state.done.has(it.id))continue;
     const p=PLAN.get(it.id);
     if(p&&p.b&&p.b.p!==x.b.p)out.push(g+' '+x.a+': box says '+x.b.p.n+' but '+md(it.day)+
      ' chip says '+p.b.p.n+' ('+howText(p.b,p)+')')}}}
@@ -47,9 +47,9 @@ if (require.main === module)
     const w = dom.window;
     const order = w.__ev("order").map((it) => ({
       id: it.id,
-      k: it.day.k,
+      k: it.day.key,
       slot: it.slot,
-      t: it.t,
+      t: it.text,
       ps: !!it.ps,
     }));
     const dhs = [

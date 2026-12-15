@@ -61,8 +61,8 @@ export class LineKinds {
     if (rankUp) {
       const arcana = rankUp[1];
       return {
-        k: "sl",
-        a: arcana,
+        category: "sl",
+        arcana,
         rank: +rankUp[2],
         story:
           arcana === "Fool" ||
@@ -72,20 +72,21 @@ export class LineKinds {
       };
     }
     const hangout = text.match(this.#hangout);
-    if (hangout) return { k: "sl", a: this.#arcanaOf.get(hangout[1]) };
+    if (hangout)
+      return { category: "sl", arcana: this.#arcanaOf.get(hangout[1]) };
     const phone = text.match(PHONE);
     if (phone && this.#arcanaOf.has(phone[1]))
-      return { k: "sl", a: this.#arcanaOf.get(phone[1]) };
+      return { category: "sl", arcana: this.#arcanaOf.get(phone[1]) };
     for (const [pattern, arcana] of SETUP)
-      if (pattern.test(text)) return { k: "sl", a: arcana, story: true };
-    if (/Linked Episode/.test(text)) return { k: "link" };
+      if (pattern.test(text)) return { category: "sl", arcana, story: true };
+    if (/Linked Episode/.test(text)) return { category: "link" };
     if (
       /Velvet Room|[Ff]use |[Ff]usion|compendium|Persona|Colorless Mask/.test(
         text,
       )
     )
-      return { k: "vel" };
-    if (/[Rr]equest|Elizabeth/.test(text)) return { k: "req" };
+      return { category: "vel" };
+    if (/[Rr]equest|Elizabeth/.test(text)) return { category: "req" };
     if (
       /Tartarus|Reach floor|Reach level|Monad|missing person|Twilight/.test(
         text,
@@ -94,29 +95,29 @@ export class LineKinds {
         text,
       )
     )
-      return { k: "tart" };
+      return { category: "tart" };
     if (
       /Class answer|Class question|[Ee]xam|Stay awake|Career experience|Summer school|Leave the classroom/.test(
         text,
       )
     )
-      return { k: "cls", stat: this.#stat(text) };
+      return { category: "cls", stat: this.#stat(text) };
     if (/^Dorm computer:/.test(text))
-      return { k: "dorm", stat: this.#stat(text) };
+      return { category: "dorm", stat: this.#stat(text) };
     const stat = this.#stat(text);
-    if (stat) return { k: "stat", stat };
-    if (/^Club Escapade: buy/.test(text)) return { k: "money" };
+    if (stat) return { category: "stat", stat };
+    if (/^Club Escapade: buy/.test(text)) return { category: "money" };
     if (/Sell|¥|part-time|fortune reading|Police station/.test(text))
-      return { k: "money" };
+      return { category: "money" };
     if (
       /Read with|Cook with|Tea with|Make coffee|Watch TV|Watch a DVD/.test(
         text,
       ) ||
       /[Gg]arden|[Pp]lant |[Hh]arvest|Walk Koromaru|Brush Koromaru/.test(text)
     )
-      return { k: "dorm" };
-    if (/Story event|Automatic event/.test(text)) return { k: "story" };
-    return { k: "misc" };
+      return { category: "dorm" };
+    if (/Story event|Automatic event/.test(text)) return { category: "story" };
+    return { category: "misc" };
   }
   #stat(text) {
     for (const [pattern, stat] of STAT_OF) {
