@@ -27,3 +27,5 @@ a log of the work.
 - Use one test runner from the start, with a full run reported as a single
   pass or fail line.
 - Put screenshots on every UI PR from the first one.
+- Start as ES modules with a bundler from the first commit; retrofitting
+  modules into one big inline script is the expensive part.

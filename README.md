@@ -15,12 +15,14 @@ off.
 
 | Path       | What it is                                               |
 | ---------- | -------------------------------------------------------- |
-| `src/`     | The page template, its scripts and the schedule          |
+| `src/`     | The page template, its style sheet and the schedule      |
+| `src/js/`  | The page's script, with unit tests in `src/js/test/`     |
 | `data/`    | Compendium, chart, skills, recipes, DLC and Social Links |
 | `vendor/`  | aqiu384's megaten-fusion-tool P3R data files (read only) |
 | `tools/`   | Builds the compendium blob from `data/` and `vendor/`    |
 | `build.py` | Puts it all together into `dist/index.html`              |
 | `tests/`   | Checks that drive the built page in jsdom and WebKit     |
+| `.config/` | The unit tests' vitest config                            |
 
 `src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
 The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
@@ -36,11 +38,12 @@ The page itself has a Sources section, too.
 ## Building and testing
 
 Tooling comes from [devbox](https://www.jetify.com/devbox) and direnv (Python
-for the build, Node for the checks, Playwright's WebKit for the start-up
-test).
+and esbuild for the build, Node for the checks, Playwright's WebKit for the
+start-up test).
 
 ```bash
-make build            # writes dist/index.html
+make build            # bundles src/js/app.js, then writes dist/index.html
+make unit             # runs src/js/test in vitest: no browser, no build
 make test             # builds, then runs the year replay
 make integration-test # builds, then runs every tests/*.test.js on the page in WebKit
 ```

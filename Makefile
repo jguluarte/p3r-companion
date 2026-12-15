@@ -1,5 +1,5 @@
 
-.PHONY: build test integration-test npm lint clean
+.PHONY: build test unit integration-test npm lint clean
 
 build:
 	python3 build.py
@@ -7,6 +7,9 @@ build:
 # the checks drive the built page, so build first
 test: build npm
 	node tests/run.js
+
+unit: npm
+	tests/node_modules/.bin/vitest run --config .config/vitest.config.js
 
 integration-test: build
 	playwright test tests/*.test.js --fully-parallel --output dist/test-results

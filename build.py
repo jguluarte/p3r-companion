@@ -1,13 +1,13 @@
 """Assemble dist/index.html from the page template, the schedule, the
 compendium, the Social Link, Linked Episode and social stat data, the carry
-limit and the style sheet and script components under src/."""
+limit, the style sheet under src/ and the script esbuild bundled."""
 import os
 import re
 import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-COMPONENT = re.compile(r'/\*%%(\w+\.(?:js|css))%%\*/')
+COMPONENT = re.compile(r'/\*%%(\w+\.css)%%\*/')
 
 
 def read(*path):
@@ -23,6 +23,8 @@ def read_json(*path):
 def main():
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools',
                     'build_compendium.py')], check=True)
+    subprocess.run(['esbuild', 'src/js/app.js', '--bundle', '--format=iife',
+                    '--outfile=dist/app.js'], cwd=ROOT, check=True)
     page = read('src', 'page.html')
     parts = {
         '%%DATA%%': read('src', 'schedule.txt').rstrip('\n'),
@@ -32,6 +34,7 @@ def main():
         '%%LINKED_EPISODES%%': read_json('data', 'linked_episodes.json'),
         '%%SOCIAL_STATS%%': read_json('data', 'social_stats.json'),
         '%%CARRY_LIMIT%%': read_json('data', 'carry_limit.json'),
+        '%%APP%%': read('dist', 'app.js'),
     }
     for marker, text in parts.items():
         assert page.count(marker) == 1, marker
