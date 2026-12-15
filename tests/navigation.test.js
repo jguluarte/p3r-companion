@@ -55,6 +55,16 @@ test.describe("a new game, going from tab to tab", () => {
     ).toBeInViewport();
   });
 
+  test("keeps Back in view at the unlock dates", async ({ page }) => {
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    await page.getByText("How to read this").filter({ visible: true }).click();
+    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await expect(
+      page.getByRole("heading", { name: "When the locked Personas open up" }),
+    ).toBeInViewport();
+    await expect(page.getByRole("button", { name: "Back" })).toBeInViewport();
+  });
+
   test("has no Guide tab", async ({ page }) => {
     await expect(
       page.getByRole("navigation", { name: "Sections" }).getByRole("link"),
@@ -76,7 +86,8 @@ test.describe("a new game, going from tab to tab", () => {
 
 test.describe("a new game, the Guide opened from the Arcana tab", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(pathToFileURL(builtPage).href + "#arcana");
+    await page.goto(pathToFileURL(builtPage).href);
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
   });
 
   test("goes back to the Arcana tab", async ({ page }) => {
@@ -95,6 +106,34 @@ test.describe("a new game, the Guide opened from the Arcana tab", () => {
     await page.getByRole("link", { name: "Open the Guide" }).click();
     await page.getByRole("button", { name: "Back" }).click();
     await expect(hermit.getByRole("heading")).toBeInViewport();
+  });
+
+  test("leaves the Guide out of the browser's back", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page.getByRole("button", { name: "Back" }).click();
+    await page.goBack();
+    await expect(
+      page.getByRole("heading", { name: "Guide", level: 2 }),
+    ).toBeHidden();
+  });
+
+  test("goes back to the Arcana tab after a look at 11/13", async ({
+    page,
+  }) => {
+    // Futsunushi opens with Magician rank 10, "Kenji → Magician 10" on 11/13
+    // (src/schedule.txt)
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page
+      .getByRole("row", { name: /Futsunushi/ })
+      .getByRole("link", { name: "11/13" })
+      .click();
+    await page.goBack();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(
+      page.getByRole("link", { name: "Arcana", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
   });
 });
 

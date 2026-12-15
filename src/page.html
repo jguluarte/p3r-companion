@@ -348,7 +348,13 @@
         padding: 12px 0;
       }
       #guideback {
+        position: sticky;
+        top: calc(var(--bar-h) + 8px);
+        z-index: 4;
         margin: 14px 4px 0;
+      }
+      #fusion [id] {
+        scroll-margin-top: 56px;
       }
       @media (max-width: 520px) {
         #setpanel {
@@ -5463,23 +5469,39 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               ),
             );
         }
-        let beforeGuide = null;
+        /* each Guide entry in history holds the steps back to where he opened
+   the Guide and his scroll spot there; no steps when the page opened on it */
+        if (tabFor(location.hash.slice(1)) === "fusion" && !history.state)
+          history.replaceState({ steps: 0 }, "");
+        let shownEntry = history.state;
+        function guideEntry(oldURL) {
+          if (tabFor(new URL(oldURL).hash.slice(1)) !== "fusion")
+            return { steps: 1, y: scrollY };
+          const { steps, y } = shownEntry;
+          return { steps: steps ? steps + 1 : 0, y };
+        }
         /* added before route's listener, which scrolls to the top of the Guide */
         window.addEventListener("hashchange", (e) => {
-          const from = new URL(e.oldURL).hash;
-          const entersGuide =
-            tabFor(location.hash.slice(1)) === "fusion" &&
-            tabFor(from.slice(1)) !== "fusion";
-          if (entersGuide)
-            beforeGuide = { hash: from || "#schedule", y: scrollY };
+          const isNewGuideEntry =
+            tabFor(location.hash.slice(1)) === "fusion" && !history.state;
+          if (isNewGuideEntry) history.replaceState(guideEntry(e.oldURL), "");
+          shownEntry = history.state;
         });
+        let backY = null;
         document.getElementById("guideback").addEventListener("click", () => {
-          if (!beforeGuide) return jump();
-          history.pushState(null, "", beforeGuide.hash);
-          route(false);
-          scrollTo(0, beforeGuide.y);
+          const { steps, y } = history.state;
+          if (!steps) return jump();
+          backY = y;
+          history.go(-steps);
         });
         window.addEventListener("hashchange", () => route(true));
+        /* after route's scroll, which waits a frame for a card or a day */
+        window.addEventListener("hashchange", () => {
+          if (backY === null) return;
+          const y = backY;
+          backY = null;
+          requestAnimationFrame(() => scrollTo(0, y));
+        });
         function jump() {
           const nx = nextItem();
           if (!nx) return;
@@ -5854,13 +5876,17 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           setDot();
         });
 
-        /* day headers stop just under the sticky bar, whatever its height */
+        /* day headers and the Guide's Back stop just under the sticky bar, whatever its height */
         {
           const bar = document.querySelector(".bar");
           if (window.ResizeObserver)
             new ResizeObserver(() => {
               document.documentElement.style.scrollPaddingTop =
                 bar.offsetHeight + 8 + "px";
+              document.documentElement.style.setProperty(
+                "--bar-h",
+                bar.offsetHeight + "px",
+              );
             }).observe(bar);
         }
         setSd();
