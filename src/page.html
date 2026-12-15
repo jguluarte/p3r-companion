@@ -540,27 +540,33 @@
       .day:not(.done):not(.open) .slot.sdone {
         display: none;
       }
-      label.it {
+      label.it,
+      label.sub {
         transition: opacity 0.3s;
       }
-      label.it.hold {
+      label.hold {
         opacity: 0.75;
       }
-      label.it.hold.fade {
+      label.hold.fade {
         opacity: 0;
         transition: opacity 0.2s;
       }
       @media (prefers-reduced-motion: reduce) {
         label.it,
-        label.it.hold.fade {
+        label.sub,
+        label.hold.fade {
           transition: none;
         }
       }
       .day:not(.done):not(.open) label.it.x.past:not(.hold),
-      .day:not(.done):not(.open) .pstep.past:not(:has(.hold)) {
+      .day:not(.done):not(.open) .pstep.past:not(:has(.hold)),
+      .pstep:not(.open) label.it:not(.x) ~ .subs label.sub.x:not(.hold) {
         display: none;
       }
       .pstep {
+        --show-done-width: 170px;
+        display: flex;
+        flex-wrap: wrap;
         margin: 4px 0 4px 0;
         border: 1px solid color-mix(in oklab, var(--c-vel) 45%, transparent);
         border-left: 3px solid var(--c);
@@ -568,15 +574,46 @@
         background: color-mix(in oklab, var(--c-vel) 6%, transparent);
       }
       .pstep label.it {
+        flex-basis: 100%;
+        min-width: 0;
         margin: 0;
         border-left: 0;
       }
-      .day.open .pstep label.it.x + .subs,
-      .day.done .pstep label.it.x + .subs {
+      /* a card's Show done button sits over the end of its title's last row,
+         where the title leaves it room. The label's top padding moves into
+         the title's first row, so a one-row title keeps the label's height
+         and the button uses that padding */
+      .pstep .dsum {
+        flex: none;
+        width: var(--show-done-width);
+        margin: -44px 10px 0 auto;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) {
+        padding-block: 0;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .box {
+        margin-top: 10px;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .t::before {
+        content: "";
+        display: inline-block;
+        height: calc(1lh + 9px);
+        vertical-align: bottom;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .t::after {
+        content: "";
+        display: inline-block;
+        width: calc(var(--show-done-width) + 18px);
+        height: 44px;
+        vertical-align: middle;
+      }
+      .day.open .pstep label.it.x ~ .subs,
+      .day.done .pstep label.it.x ~ .subs {
         display: grid;
       }
       .pstep .subs {
         display: grid;
+        flex-basis: 100%;
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
         gap: 2px 10px;
         padding: 0 10px 6px 34px;
@@ -584,7 +621,8 @@
       .pstep .subs.ordered {
         grid-template-columns: 1fr;
       }
-      .pstep label.it.x + .subs {
+      .pstep label.it.x ~ .dsum,
+      .pstep label.it.x ~ .subs {
         display: none;
       }
       label.sub {
@@ -628,15 +666,15 @@
       }
       label.sub.x .t {
         color: var(--dim);
+        font-size: 13px;
         text-decoration: line-through;
-      }
-      label.sub.x .box {
-        margin-top: calc((1lh - 18px) / 2);
       }
       label.sub.x .plk,
       label.it.x .plk {
         color: var(--dim);
         text-decoration: line-through;
+      }
+      label.it.x .plk {
         padding: 0;
       }
       .blocked {
@@ -4574,7 +4612,8 @@
             : esc(ps.head);
           const subs = one
             ? ""
-            : `<div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
+            : `<button class="dsum" type="button" aria-expanded="false" hidden>` +
+              `</button><div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
               ps.ns
                 .map(
                   (n, i) =>
@@ -4664,8 +4703,8 @@
             `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
             `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
             `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
-            `<button class="dsum" type="button" data-k="${day.k}" ` +
-            `aria-expanded="false" hidden></button>${free}</div>` +
+            `<button class="dsum" type="button" aria-expanded="false" ` +
+            `hidden></button>${free}</div>` +
             day.slots
               .map(
                 (s) =>
@@ -4706,6 +4745,7 @@
           boxes.set(b.dataset.id, b);
         const subBoxes = [...list.querySelectorAll("input[data-sub]")];
         const subId = (b) => `${b.dataset.sub}~${b.dataset.n}`;
+        const personaCards = [...list.querySelectorAll(".pstep:has(.subs)")];
         const byId = new Map(order.map((it) => [it.id, it]));
         const carries = [...list.querySelectorAll(".carry")],
           preps = [...list.querySelectorAll(".prep")];
@@ -4974,6 +5014,14 @@
           box.parentElement.classList.toggle("blocked", box.disabled);
           box.title = box.disabled ? `Needs ${andList(needs)}` : "";
         }
+        /* a day's or a card's button for the lines it folded away */
+        function paintShowDone(sum, folded) {
+          sum.hidden = !folded;
+          if (sum.hidden) return;
+          const open = sum.closest(".pstep, .day").classList.contains("open");
+          sum.textContent = open ? "Hide done" : `Show done: ${folded}`;
+          sum.setAttribute("aria-expanded", String(open));
+        }
         function paint(el) {
           const a = schedAnchor(el);
           paintNow();
@@ -5042,20 +5090,21 @@
               if (sd) fin.push(SLOTS[s.slot][0]);
               else lines += s.items.filter(past).length;
             }
-            const sum = el.querySelector(".dsum");
-            sum.hidden = all || !(fin.length || lines);
-            if (!sum.hidden) {
-              const op = el.classList.contains("open");
-              sum.textContent = op
-                ? "Hide done"
-                : `Show done: ${[
-                    ...fin,
-                    lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : "",
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}`;
-              sum.setAttribute("aria-expanded", String(op));
-            }
+            const folded = [
+              ...fin,
+              lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : "",
+            ];
+            paintShowDone(
+              el.querySelector(".dh .dsum"),
+              all ? "" : folded.filter(Boolean).join(", "),
+            );
+          }
+          for (const card of personaCards) {
+            const n = card.querySelectorAll("label.sub.x:not(.hold)").length;
+            paintShowDone(
+              card.querySelector(".dsum"),
+              n ? `${n} ${n === 1 ? "Persona" : "Personas"}` : "",
+            );
           }
           for (const mo of months) {
             document.getElementById("month-" + mo.key).classList.toggle(
@@ -5374,14 +5423,44 @@
             document.body.classList.contains("hide")
           );
         }
+        /* a line checked off stays for 2 seconds, then folds if folds() says
+           so; one unchecked stays where it is */
+        function holdLine(lab, key, checked, folds) {
+          clearTimeout(holds.get(key));
+          holds.delete(key);
+          lab.classList.remove("fade");
+          lab.classList.toggle("hold", checked);
+          if (!checked) {
+            if (!holds.size && list.querySelector("label.hold")) endHolds();
+            return;
+          }
+          holds.set(
+            key,
+            setTimeout(() => {
+              const end = () => {
+                holds.delete(key);
+                if (!holds.size) endHolds();
+              };
+              if (REDUCED.matches || !folds()) end();
+              else {
+                lab.classList.add("fade");
+                holds.set(key, setTimeout(end, 220));
+              }
+            }, 2000),
+          );
+        }
         /* the last hold to end clears every hold at once, so lines that folded together go in one repaint */
         function endHolds() {
           const a = schedAnchor();
-          for (const l of list.querySelectorAll("label.it.hold"))
+          for (const l of list.querySelectorAll("label.hold"))
             l.classList.remove("hold", "fade");
           paintNow();
           keepAnchor(a);
         }
+        /* a repaint folds a held day line's day early; a held Persona folds
+           nothing but itself */
+        const isDayLineHeld = () =>
+          list.querySelector("label.it.hold") !== null;
         list.addEventListener("change", (e) => {
           let b = e.target;
           if (!b.dataset) return;
@@ -5413,7 +5492,15 @@
               saveLocal();
               queueSave("s");
               if (own) ptSave();
-              if (!holds.size) paint();
+              const line = b.parentElement,
+                card = line.closest(".pstep");
+              holdLine(
+                line,
+                subId(b),
+                b.checked,
+                () => b.checked && !card.classList.contains("open"),
+              );
+              if (!isDayLineHeld()) paint();
               return;
             }
             pb.checked = all;
@@ -5454,31 +5541,10 @@
           saveLocal();
           queueSave("s");
           if (own) ptSave();
-          clearTimeout(holds.get(id));
-          holds.delete(id);
-          lab.classList.remove("fade");
           lab.classList.toggle("x", b.checked);
           keepAnchor(an);
-          if (b.checked) {
-            lab.classList.add("hold");
-            holds.set(
-              id,
-              setTimeout(() => {
-                const end = () => {
-                  holds.delete(id);
-                  if (!holds.size) endHolds();
-                };
-                if (REDUCED.matches || !willFold(it)) end();
-                else {
-                  lab.classList.add("fade");
-                  holds.set(id, setTimeout(end, 220));
-                }
-              }, 2000),
-            );
-          } else {
-            lab.classList.remove("hold");
-            if (!holds.size) paint();
-          }
+          holdLine(lab, id, b.checked, () => willFold(it));
+          if (!b.checked && !isDayLineHeld()) paint();
         });
         document.addEventListener("click", (e) => {
           if (e.target.id === "unlshow") {
@@ -5491,9 +5557,7 @@
         list.addEventListener("click", (e) => {
           const b = e.target.closest(".dsum");
           if (!b) return;
-          document
-            .getElementById("day-" + b.dataset.k)
-            .classList.toggle("open");
+          b.closest(".pstep, .day").classList.toggle("open");
           paint(b);
         });
         lvlIn.addEventListener("change", () => {
