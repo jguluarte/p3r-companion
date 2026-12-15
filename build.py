@@ -8,11 +8,18 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 COMPONENT = re.compile(r'/\*%%(\w+\.js)%%\*/')
+MODULE_SYNTAX = re.compile(r'^import .*\n|^export ', re.MULTILINE)
 
 
 def read(*path):
     with open(os.path.join(ROOT, *path), encoding='utf-8') as f:
         return f.read()
+
+
+def read_component(name):
+    """The module's text as plain script: its imports and exports go, since
+    every component shares the page's one script."""
+    return MODULE_SYNTAX.sub('', read('src', name))
 
 
 def read_json(*path):
@@ -36,7 +43,7 @@ def main():
     for marker, text in parts.items():
         assert page.count(marker) == 1, marker
         page = page.replace(marker, text)
-    page = COMPONENT.sub(lambda marker: read('src', marker[1]), page)
+    page = COMPONENT.sub(lambda marker: read_component(marker[1]), page)
     out = os.path.join(ROOT, 'dist', 'index.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
