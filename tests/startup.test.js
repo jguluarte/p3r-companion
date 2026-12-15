@@ -49,7 +49,7 @@ test.describe("a new game, opened in WebKit", () => {
     const size = (e) => getComputedStyle(e).fontSize;
     const label = page.locator("#where");
     expect(await label.locator("b").evaluate(size)).toBe("15px");
-    expect(await label.getByText("Dark Hour").evaluate(size)).toBe("13px");
+    expect(await label.locator(".sl").evaluate(size)).toBe("13px");
   });
 
   test("sizes the bar's date and slot at 13px and 11px in the two-row bar", async ({
@@ -59,7 +59,7 @@ test.describe("a new game, opened in WebKit", () => {
     const size = (e) => getComputedStyle(e).fontSize;
     const label = page.locator("#where");
     expect(await label.locator("b").evaluate(size)).toBe("13px");
-    expect(await label.getByText("Dark Hour").evaluate(size)).toBe("11px");
+    expect(await label.locator(".sl").evaluate(size)).toBe("11px");
   });
 
   test("opens Settings", async ({ page }) => {
