@@ -29,3 +29,23 @@ a log of the work.
 - Put screenshots on every UI PR from the first one.
 - Start as ES modules with a bundler from the first commit; retrofitting
   modules into one big inline script is the expensive part.
+
+## Shaping the domain
+
+- Name a class for what the app is built around, in the player's words, not
+  for the shape of the file it was read from: the thing checked off is a
+  schedule entry and the ordered whole is a timeline; "row" and "line" only
+  describe the text file.
+- An object that lives only while a file is being read is a plain record
+  inside its reader, not a class of its own.
+- Cut classes by who needs the thing, not by game-specific versus reusable: a
+  calendar class split out only to keep the game's facts apart leaves the
+  ordering rules away from the classes that order things.
+- Put whole dates in the data, year included, even when the year is never
+  shown; a rule that works the year out from the month exists only because
+  the data left it out.
+- Two lookups are two named constants (a slot's label, a slot's position),
+  not one table of pairs read by index.
+- When a cheap mechanism stands in for the real structure, it is the wrong
+  design even when the diff is small; check how the owner solved the same
+  problem in a sibling repo before proposing one.
