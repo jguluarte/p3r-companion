@@ -125,6 +125,41 @@ test.describe("Magician rank 2 checked off on the Schedule", () => {
   });
 });
 
+test.describe("Magician rank 2 checked off, then unchecked", () => {
+  let magician;
+
+  test.beforeEach(async ({ page }) => {
+    const rank2 = page.getByLabel("Kenji (3, 1) → Magician 2");
+    await page.getByLabel("Automatic event → Magician 1").check();
+    await rank2.check();
+    await page.clock.runFor(2500);
+    await rank2.uncheck();
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    magician = page.getByRole("region", { name: "Magician" });
+  });
+
+  test("drops the Magician back to rank 1", async () => {
+    await expect(magician).toContainText("Rank 1/10");
+  });
+});
+
+test.describe("the Fool's first story rank checked off", () => {
+  let fool;
+
+  test.beforeEach(async ({ page }) => {
+    await page.getByLabel("Story battle → Fool 3").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    fool = page.getByRole("region", { name: "Fool" });
+  });
+
+  test("starts the Fool at rank 3", async () => {
+    // "Story battle → Fool 3" on 5/9 is the Fool's first rank line; it has
+    // no rank 1 or 2 (src/schedule.txt)
+    await expect(fool).toContainText("Rank 3/10");
+  });
+});
+
 test.describe("a new game's Next Social Links, on the Schedule", () => {
   let nextLinks;
 

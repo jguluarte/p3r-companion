@@ -4167,13 +4167,23 @@
           const o = mine(b.p);
           return (o && o.lvl) || b.p.l;
         };
-        const rankOf = (a) => {
-          let r = 0;
-          for (const it of order)
-            if (it.c.a === a && it.c.rank && state.done.has(it.id))
-              r = Math.max(r, it.c.rank);
-          return r;
-        };
+        class GameState {
+          #lines;
+          #checked;
+          constructor(lines, checked) {
+            this.#lines = lines;
+            this.#checked = checked;
+          }
+          rank(arcana) {
+            const ranks = this.#lines
+              .filter((line) => this.#checked.has(line.id))
+              .map((line) => this.#rankSetBy(line, arcana));
+            return Math.max(0, ...ranks);
+          }
+          #rankSetBy(line, arcana) {
+            return line.c.a === arcana ? line.c.rank || 0 : 0;
+          }
+        }
 
         /*%%FUSIONJS%%*/
 
@@ -5023,10 +5033,11 @@
 
         /* ---------- arcana render ---------- */
         function renderArcana(L) {
+          const gameState = new GameState(order, state.done);
           document.getElementById("aset").innerHTML = settingsHtml();
           document.getElementById("idx").innerHTML = ARC_ORDER.map(
             (a) =>
-              `<a href="#arc-${ARC[a].slug}" style="--c:${ARC[a].c}">${a}<span>${rankOf(a)}/10</span></a>`,
+              `<a href="#arc-${ARC[a].slug}" style="--c:${ARC[a].c}">${a}<span>${gameState.rank(a)}/10</span></a>`,
           ).join("");
           const nx = order.findIndex((it) => !state.done.has(it.id));
           document.getElementById("cards").innerHTML = ARC_ORDER.map((a) => {
@@ -5048,7 +5059,7 @@
             const b = nxA
               ? pickFor(nxA).b
               : bringPick(a, L, null, nx < 0 ? order.length : nx);
-            const r = rankOf(a);
+            const r = gameState.rank(a);
             const ps = COMP.personas.filter(
               (p) => p.a === a && (!dlcOff(p) || PT.opts.locked),
             );
