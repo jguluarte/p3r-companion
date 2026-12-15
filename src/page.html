@@ -5331,15 +5331,15 @@
             );
         }
         /* each Guide entry in history holds the steps back to where he opened
-   the Guide and his scroll spot there; no steps when the page opened on it */
+   the Guide; no steps when the page opened on it */
         if (tabFor(location.hash.slice(1)) === "fusion" && !history.state)
           history.replaceState({ steps: 0 }, "");
         let shownEntry = history.state;
         function guideEntry(oldURL) {
           if (tabFor(new URL(oldURL).hash.slice(1)) !== "fusion")
-            return { steps: 1, y: scrollY };
-          const { steps, y } = shownEntry;
-          return { steps: steps ? steps + 1 : 0, y };
+            return { steps: 1 };
+          const { steps } = shownEntry;
+          return { steps: steps ? steps + 1 : 0 };
         }
         /* added before route's listener, which scrolls to the top of the Guide */
         window.addEventListener("hashchange", (e) => {
@@ -5348,20 +5348,29 @@
           if (isNewGuideEntry) history.replaceState(guideEntry(e.oldURL), "");
           shownEntry = history.state;
         });
-        let backY = null;
         document.getElementById("guideback").addEventListener("click", () => {
-          const { steps, y } = shownEntry;
+          const { steps } = shownEntry;
           if (!steps) return jump();
-          backY = y;
           history.go(-steps);
         });
+        /* a link he taps keeps his scroll spot in the entry he leaves */
+        document.addEventListener(
+          "click",
+          (e) => {
+            if (e.target.closest('a[href^="#"]'))
+              history.replaceState({ ...history.state, y: scrollY }, "");
+          },
+          true,
+        );
         window.addEventListener("hashchange", () => route(true));
-        /* after route's scroll, which waits a frame for a card or a day */
+        /* after route's scroll, which waits a frame for a card or a day;
+   instant, so it ends route's smooth scroll instead of waiting behind it */
         window.addEventListener("hashchange", () => {
-          if (backY === null) return;
-          const y = backY;
-          backY = null;
-          requestAnimationFrame(() => scrollTo(0, y));
+          const entry = history.state;
+          if (!entry || !("y" in entry)) return;
+          requestAnimationFrame(() =>
+            scrollTo({ top: entry.y, behavior: "instant" }),
+          );
         });
         function jump() {
           const nx = nextItem();
