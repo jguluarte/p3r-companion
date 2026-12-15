@@ -25,9 +25,15 @@ export class Calendar {
     M: ["Morning", 1],
     // ... through DH: ["Dark Hour", 7]
   };
-  year(month) { return month >= 4 ? 2009 : 2010; }
-  dateKey(month, day) { return this.year(month) * 10000 + month * 100 + day; }
-  slotOrder(slot) { return this.slots[slot][1]; }
+  year(month) {
+    return month >= 4 ? 2009 : 2010;
+  }
+  dateKey(month, day) {
+    return this.year(month) * 10000 + month * 100 + day;
+  }
+  slotOrder(slot) {
+    return this.slots[slot][1];
+  }
 }
 ```
 

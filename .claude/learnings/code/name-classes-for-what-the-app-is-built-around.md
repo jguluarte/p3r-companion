@@ -23,10 +23,14 @@ When the parsing moved out of the page's one big script into its own module
 (source: PR #51), the code got four classes:
 
 ```js
-class Row { /* one row of schedule.txt: month, day, slot, items */ }
-class Line { /* one checkable item: id, text, day, slot, kind */ }
-export class Schedule { /* reads the file, builds every Row and Line */ }
-export class Calendar { /* the slot names and the school year's dates */ }
+// one row of schedule.txt: month, day, slot, items
+class Row {}
+// one checkable item: id, text, day, slot, kind
+class Line {}
+// reads the file, builds every Row and Line
+export class Schedule {}
+// the slot names and the school year's dates
+export class Calendar {}
 ```
 
 Each name described the text file: a row is a row of the file, a line is a
@@ -48,8 +52,10 @@ to order itself within its day.
 His shape, agreed and not built yet at the time of writing:
 
 ```js
-class Timeline { /* loads every Schedule and keeps them in date order */ }
-class Schedule { /* the thing he checks off; orders itself within its day */ }
+// loads every Schedule and keeps them in date order
+class Timeline {}
+// the thing he checks off; orders itself within its day
+class Schedule {}
 ```
 
 The row of the file is read by a private function or a plain object inside

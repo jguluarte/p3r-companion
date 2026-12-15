@@ -3,14 +3,15 @@
 ## The situation
 
 Game facts come from wikis and guides, and for Persona 3 Reload they
-disagree: on fusion rules, on which stat an activity raises, on numbers. The
-owner builds these tools for games where the wikis aren't quite good enough,
-so a tool that quietly picks one source repeats their problem.
+disagree: on fusion rules, on which stat an activity raises, on the numbers
+a request asks for. The owner builds these tools for games where the wikis
+aren't quite good enough, so a tool that quietly picks one source repeats
+their problem.
 
 ## What is done here
 
-Every record in `data/` carries the pages it came from. From
-`data/social_stats.json`:
+The rule from the start was never to invent a number or a URL. Every record
+in `data/` carries the pages it came from. From `data/social_stats.json`:
 
 ```json
 "Digital Cram School": {
@@ -19,16 +20,23 @@ Every record in `data/` carries the pages it came from. From
 }
 ```
 
-Fusion rules are listed with their sources in `data/rules.md`, and where
-sources disagree the rule is marked UNCONFIRMED and the page's Guide says so
-rather than picking one silently. Agents are told never to invent a number or
-a URL. The page has a Sources link in its header.
+Fusion rules are listed with their sources in `data/rules.md`; where sources
+disagree the rule is marked UNCONFIRMED and the page's Guide says so. When
+the Schedule's lines were given the social stat they raise (source: PR #45),
+one item's stat was left blank because its sources differ, rather than
+picking one. The page has a Sources link in its header.
+
+## Where it isn't done yet
+
+Two early requests (tasks the game's Velvet Room attendant sets) have numbers
+that differ between sources, and at the time of writing the page doesn't say
+so. Saying where sources disagree is the part most easily missed.
 
 ## Why it matters
 
 A fact with a source can be rechecked when someone doubts it, and a
 disagreement shown to the player lets him decide, instead of the tool being
-confidently wrong. A fact without a source is one nobody can verify later.
+confidently wrong.
 
 ## When it applies
 

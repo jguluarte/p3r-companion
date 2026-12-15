@@ -5,23 +5,43 @@
 The companion's page is one HTML file. `build.py` assembles it from a
 template, the Schedule's text file, JSON files under `data/`, and a
 compendium (every Persona with its stats and skills) that
-`tools/build_compendium.py` builds from `data/` and from a vendored copy of
-a community fusion tool's data (`vendor/aqiu384/`).
+`tools/build_compendium.py` builds, mostly from a vendored copy of a fan
+fusion tool's data (`vendor/aqiu384/`).
 
-## The lesson
+## What the first version had
 
-Every fact the page shows should come from those sourced files through the
-build, so there is one place to fix it and one place its source is recorded.
-A fact typed into the page template or the script is a second copy that can
-drift. Record the version of any vendored data (which commit or release it
-was copied from), so a later reader can tell how old it is and refresh it.
+The first version, built by another agent system, had the same facts in
+several places that didn't all reach the page:
 
-## What is known here
+- `data/comp/`, 22 hand-researched files with sources, which the notes
+  called the compendium. The build read none of them.
+- The vendored fan dataset, which the page was really built from.
+- Tables hard-coded in the page's script (see
+  `keep-the-data-apart-from-the-code.md`); special fusion recipes were in
+  three places.
 
-This lesson was recorded from an inventory of the codebase. Facts have been
-moving out of the script into `data/` (see
-`keep-the-data-apart-from-the-code.md`). The vendored data's version isn't recorded in the repo at the time of
-writing.
+The sourced files and the vendored data differed on 5 heart items, 6
+affinities, 4 skill entries and the numbers for both requests they covered,
+and editing `data/comp/` changed nothing on the page. The vendored copy
+recorded no version. Other files (`data/arcana_list.json`, `data/SCHEMA.md`,
+two research files under `data/check/`) were read by nothing.
+
+These were findings from reading the code in an inventory of the first
+version, not from a bug he reported.
+
+## What it costs
+
+A fact fixed in the sourced file doesn't reach the page, and nobody can tell
+which copy the page shows. Without the vendored data's version, nobody can
+tell how old it is or refresh it with confidence.
+
+## The better answer
+
+Every fact the page shows comes through the build from one sourced file, and
+vendored data records which release or commit it was copied from. Not done
+yet at the time of writing. The owner kept `data/comp/` and
+`data/arcana_list.json` because he wants the app to reference that kind of
+data; the aim is that the page reads it, not that it goes.
 
 ## When it applies
 

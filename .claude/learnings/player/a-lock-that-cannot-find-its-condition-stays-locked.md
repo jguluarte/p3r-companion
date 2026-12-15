@@ -3,45 +3,56 @@
 ## The situation
 
 The companion hides Personas the player can't get yet (see
-`no-spoilers-by-default.md`). Some unlock when a Social Link reaches rank 10
-(a Social Link is a bond tied to one Arcana, a Persona's suit). The code
-finds the Schedule line where that happens by matching its text, and treats
-the Persona as locked until that line is checked off.
+`no-spoilers-by-default.md`). Many unlock at a point on the Schedule (a
+day-by-day checklist): a Social Link reaching rank 10 (a Social Link is a
+bond tied to one Arcana, a Persona's suit), the end of a character's side
+story, reaching a floor of the game's dungeon. The code finds that point by
+matching the wording of a Schedule line, such as `→ Fool 10`, and treats the
+Persona as locked until that line is checked off.
 
 ## What is built
 
-From `src/js/app.js`:
+From `src/js/app.js`, the gate is found by text:
 
 ```js
 const it = findIt(new RegExp(`→ ${a} 10(?!\\d)`));
 GATES[p] = { it, why: `${a} rank 10` /* ... */ };
 ```
 
-and in `lockOf`, the gate applies only when the line was found:
+and is open when its line wasn't found:
 
 ```js
-else if (g && g.it && !gateOpen(g))
-  r = { why: g.why /* ... */ };
+const gateOpen = (g) =>
+  !g ||
+  !g.it ||
+  ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.key) &&
+    (!g.after || progK() >= g.after));
 ```
 
-If the pattern matches nothing (the line was reworded, say), `it` is
-`undefined`, the gate is skipped, and the Persona shows as available. The
-lock fails open, silently.
+`findIt` returns `undefined` when nothing matches. So if a line is reworded
+and the pattern misses, `gateOpen` returns true and the Persona silently
+shows as unlocked. This is still true on main at the time of writing.
 
 ## Why it matters
 
-Failing open shows a Persona the player can't get yet, which is a spoiler
-and a wrong answer at once, and nothing tells anyone the data broke. Failing
-closed keeps it hidden and can say why ("unlock condition not found"), which
-someone will notice and fix.
+Failing open is wrong in two ways at once for this tool: the page shows a
+Persona the player can't get yet, which is a spoiler, and the fusion
+planner offers plans that use it. Nothing tells anyone the data broke.
+Failing closed keeps it hidden and can say why ("unlock condition not
+found"), which someone will notice and fix.
+
+## Where the lesson came from
+
+It was found by reading the first version's code in an inventory, not from a
+reported bug; no case is known where it actually showed something early.
 
 ## The better answer
 
-A lock whose condition can't be found stays locked and says so; better
+A lock whose condition can't be found stays locked and says so. Better
 still, the build fails when a gate's line can't be found (see
-`../data/facts-are-fields-not-sentences.md`). Not built yet at the time of
-writing. This lesson was recorded from an inventory of the codebase, not
-from a reported bug.
+`../data/facts-are-fields-not-sentences.md`), or the gate names its line by
+a stable id instead of wording (see
+`../data/stable-ids-for-what-progress-points-at.md`). Not built yet.
 
 ## When it applies
 

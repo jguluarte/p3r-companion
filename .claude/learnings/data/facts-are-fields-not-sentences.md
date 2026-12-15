@@ -11,44 +11,51 @@ list of human-readable items:
 
 Several features need facts buried in that text: the Social tab needs the
 rank a line sets (a Social Link is a bond tied to one Arcana, with ranks 1 to
-10), and locks need to know which line unlocks a Persona.
+10), the stat tags need which social stat an activity raises, and locks need
+to know which line unlocks a Persona.
 
 ## What was built
 
-The code pulls the facts out of the sentences with patterns. From
+The first version, built by another agent system, pulled every fact out of
+the sentences with patterns: about 45 regex or string tests on line wording
+decided a line's kind, rank, stat, Persona steps and locks. Some are still in
 `src/js/line_kinds.js`:
 
 ```js
 this.#rankUp = new RegExp(`→ (${arcanas}) (\\d+)`);
-```
-
-and from the lock code, which finds the line where an Arcana reaches rank 10:
-
-```js
-const it = findIt(new RegExp(`→ ${a} 10(?!\\d)`));
+// ...
+[/^Wild Duck Burger/, "Courage"],
+[/^Karaoke/, "Courage"],
 ```
 
 It worked with no change to the data, which was written for people to read.
 
-## What it costs
+## What it cost
 
-The wording becomes a format. Reword a line, and a fact silently vanishes:
-`findIt` returns `undefined` when nothing matches, and the code carries on.
-A reader can't see from the data which words are load-bearing.
+The wording became a format nobody could see. Reword a line and its fact
+silently vanishes; none of the tests failed loudly. And a miss looked
+normal: of the year's lines, 236 set a rank, floor, level or request and 509
+set nothing, so "no match" was the common case. About 20 Dorm computer
+lines had no stat tag until PR #45 put their stats in a sourced data file.
 
-This lesson was recorded from an inventory of the codebase; the repo doesn't
-show a specific break it caused.
+The owner had made the same point in another repo, about a value packed into
+an id for the receiver to split back out: "Don't split on `_` to derive value
+like this... can't we pass in values?"
+
+These were findings from reading the code in an inventory of the first
+version. No case is known where a parser finding nothing broke something he
+saw, beyond the missing stat tags.
 
 ## The better answer
 
 Give each fact a field of its own in the data, beside the text people read,
 so the text can be reworded freely. Where a pattern must stay for now, a
-pattern that finds nothing should fail the build loudly, never yield an empty
-answer. Neither is built yet for ranks at the time of writing; see
-`put-the-answer-in-the-data.md` for the wider lesson.
+pattern that finds nothing fails the build loudly, never yields an empty
+answer. Ranks and locks are still read from wording at the time of writing;
+see `put-the-answer-in-the-data.md` for the wider lesson.
 
 ## When it doesn't apply
 
-Classifying text for display (which tag or colour a line gets) can match
-patterns cheaply, because a miss shows up on screen. The lesson is for facts
-other features depend on.
+Classifying text for display alone can match patterns cheaply when a miss
+shows up plainly on screen. The lesson is for facts other features depend
+on.
