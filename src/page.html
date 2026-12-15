@@ -325,6 +325,13 @@
         padding: 2px 0 2px 10px;
         border-left: 3px solid var(--c-caution);
       }
+      .carrywarn {
+        color: var(--c-caution);
+        font-size: 14px;
+        margin: 6px 4px;
+        padding: 2px 0 2px 10px;
+        border-left: 3px solid var(--c-caution);
+      }
       #reset {
         color: var(--warn);
         border-color: color-mix(in oklab, var(--warn) 50%, var(--line));
@@ -3158,6 +3165,9 @@
     <script type="application/json" id="linked-episodes">
       %%LINKED_EPISODES%%
     </script>
+    <script type="application/json" id="carry-limit">
+      %%CARRY_LIMIT%%
+    </script>
     <script>
       /* its own script, so it also reports a main script that fails to parse */
       function showStartError(e) {
@@ -3258,6 +3268,9 @@
         );
         const LINKED_EPISODES = JSON.parse(
           document.getElementById("linked-episodes").textContent,
+        );
+        const CARRY_LIMIT = JSON.parse(
+          document.getElementById("carry-limit").textContent,
         );
         const ARCDATA = {
           Fool: {

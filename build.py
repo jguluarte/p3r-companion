@@ -1,5 +1,6 @@
 """Assemble dist/index.html from the page template, the schedule, the
-compendium, the Social Link and Linked Episode data and the fusion script."""
+compendium, the Social Link and Linked Episode data, the carry limit and the
+fusion script."""
 import os
 import subprocess
 import sys
@@ -27,6 +28,7 @@ def main():
         '%%SOCIAL_LINKS%%': read_json('data', 'social_links.json'),
         '%%SOCIAL_LINK_BONUS%%': read_json('data', 'social_link_bonus.json'),
         '%%LINKED_EPISODES%%': read_json('data', 'linked_episodes.json'),
+        '%%CARRY_LIMIT%%': read_json('data', 'carry_limit.json'),
         '/*%%FUSIONJS%%*/': read('src', 'fusion.js'),
     }
     for marker, text in parts.items():
