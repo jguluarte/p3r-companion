@@ -332,7 +332,7 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.getByRole("heading", { name: "4/20" })).toBeVisible();
   });
 
-  test("goes from the Guide to 4/21 with Now", async ({ page }) => {
+  test("goes from the Guide to 4/21 from where you are", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page
       .getByRole("dialog", { name: "Settings" })
@@ -341,6 +341,31 @@ test.describe("the Tartarus tutorial checked off", () => {
     await page.keyboard.press("End");
     await page.getByRole("button", { name: "Go to where you are now" }).click();
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
+  });
+
+  test("goes from Arcana to 4/21 by tapping where you are", async ({
+    page,
+  }) => {
+    const whereYouAre = page.getByRole("button", {
+      name: "Go to where you are now",
+    });
+    await expect(whereYouAre).toHaveText("4/21 ~ Afternoon");
+    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    await whereYouAre.click();
+    await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
+  });
+
+  test("puts where you are above the tabs on a narrow screen", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    const whereYouAre = await page
+      .getByRole("button", { name: "Go to where you are now" })
+      .boundingBox();
+    const schedule = await page
+      .getByRole("link", { name: "Schedule", exact: true })
+      .boundingBox();
+    expect(whereYouAre.y + whereYouAre.height).toBeLessThan(schedule.y);
   });
 
   test("keeps an evening line checked off ahead of Now in place", async ({
