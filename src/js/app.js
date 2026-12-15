@@ -1,6 +1,6 @@
-import { GameState } from "./game_state.js";
-import { SLOTS, year, dateKey } from "./calendar.js";
 import { Schedule } from "./schedule.js";
+import { GameState } from "./game_state.js";
+import { SLOTS, year, dateKey, Calendar } from "./calendar.js";
 import { CATS, FORCED, STAT_NOTE, LineKinds } from "./line_kinds.js";
 
 const MONTHS = [
@@ -183,6 +183,7 @@ const plink = (n) => {
 /* ---------- schedule parse ---------- */
 const schedule = new Schedule(
   document.getElementById("data").textContent,
+  new Calendar(),
   new LineKinds(SOCIAL_LINKS, SOCIAL_STATS),
 );
 const days = schedule.days;

@@ -1,5 +1,3 @@
-import { SLOTS, dateKey } from "./calendar.js";
-
 export class UnreadableDate extends Error {
   constructor(date) {
     super(`"${date}" is not a month/day date`);
@@ -13,21 +11,17 @@ export class UnknownSlot extends Error {
 }
 
 class Row {
-  constructor(text) {
+  constructor(text, calendar) {
     const [date, slot, items] = text.split("|");
     const monthAndDay = date.match(/^(\d+)\/(\d+)$/);
     if (!monthAndDay) throw new UnreadableDate(date);
-    if (!Object.hasOwn(SLOTS, slot)) throw new UnknownSlot(slot);
+    if (!calendar.hasSlot(slot)) throw new UnknownSlot(slot);
     this.month = +monthAndDay[1];
     this.day = +monthAndDay[2];
     this.slot = slot;
     this.items = items.split(";").map((item) => item.trim());
-  }
-  get dateKey() {
-    return dateKey(this.month, this.day);
-  }
-  get slotOrder() {
-    return SLOTS[this.slot][1];
+    this.dateKey = calendar.dateKey(this.month, this.day);
+    this.slotOrder = calendar.slotOrder(slot);
   }
 }
 
@@ -48,11 +42,11 @@ class Line {
 export class Schedule {
   days = [];
   lines = [];
-  constructor(text, lineKinds) {
+  constructor(text, calendar, lineKinds) {
     const rows = text
       .trim()
       .split("\n")
-      .map((row) => new Row(row));
+      .map((row) => new Row(row, calendar));
     rows.sort((a, b) => a.dateKey - b.dateKey || a.slotOrder - b.slotOrder);
     for (const row of rows) this.#add(row, lineKinds);
   }

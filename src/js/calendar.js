@@ -10,3 +10,15 @@ export const SLOTS = {
 };
 export const year = (month) => (month >= 4 ? 2009 : 2010);
 export const dateKey = (month, day) => year(month) * 10000 + month * 100 + day;
+
+export class Calendar {
+  hasSlot(slot) {
+    return Object.hasOwn(SLOTS, slot);
+  }
+  slotOrder(slot) {
+    return SLOTS[slot][1];
+  }
+  dateKey(month, day) {
+    return dateKey(month, day);
+  }
+}
