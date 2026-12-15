@@ -1,832 +1,803 @@
 import { GameState } from "./game_state.js";
 
-        const SLOTS = {
-          EM: ["Early morning", 0],
-          M: ["Morning", 1],
-          L: ["Lunch", 2],
-          A: ["Afternoon", 3],
-          D: ["Daytime", 4],
-          AS: ["After school", 5],
-          E: ["Evening", 6],
-          DH: ["Dark Hour", 7],
-        };
-        const MONTHS = [
-          "",
-          "January",
-          "February",
-          "March",
-          "April",
-          "May",
-          "June",
-          "July",
-          "August",
-          "September",
-          "October",
-          "November",
-          "December",
-        ];
-        const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        const REDUCED = window.matchMedia
-          ? matchMedia("(prefers-reduced-motion: reduce)")
-          : { matches: false };
-        const KEY = "p3r-100-v1",
-          HKEY = "p3r-100-hide",
-          LKEY = "p3r-100-lvl";
-        const esc = (s) =>
-          String(s).replace(
-            /[&<>"']/g,
-            (c) =>
-              ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;",
-              })[c],
-          );
-        const yr = (m) => (m >= 4 ? 2009 : 2010);
-        const sk = (m, d) => yr(m) * 10000 + m * 100 + d;
-        const md = (day) => `${day.m}/${day.d}`;
+const SLOTS = {
+  EM: ["Early morning", 0],
+  M: ["Morning", 1],
+  L: ["Lunch", 2],
+  A: ["Afternoon", 3],
+  D: ["Daytime", 4],
+  AS: ["After school", 5],
+  E: ["Evening", 6],
+  DH: ["Dark Hour", 7],
+};
+const MONTHS = [
+  "",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const REDUCED = window.matchMedia
+  ? matchMedia("(prefers-reduced-motion: reduce)")
+  : { matches: false };
+const KEY = "p3r-100-v1",
+  HKEY = "p3r-100-hide",
+  LKEY = "p3r-100-lvl";
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c],
+  );
+const yr = (m) => (m >= 4 ? 2009 : 2010);
+const sk = (m, d) => yr(m) * 10000 + m * 100 + d;
+const md = (day) => `${day.m}/${day.d}`;
 
-        /* ---------- Arcana and Persona data ---------- */
-        const ARC_ORDER = [
-          "Fool",
-          "Magician",
-          "Priestess",
-          "Empress",
-          "Emperor",
-          "Hierophant",
-          "Lovers",
-          "Chariot",
-          "Justice",
-          "Hermit",
-          "Fortune",
-          "Strength",
-          "Hanged Man",
-          "Death",
-          "Temperance",
-          "Devil",
-          "Tower",
-          "Star",
-          "Moon",
-          "Sun",
-          "Judgement",
-          "Aeon",
-        ];
-        const ARC = {};
-        ARC_ORDER.forEach((n, i) => {
-          ARC[n] = {
-            n,
-            i,
-            slug: n.toLowerCase().replace(/ /g, "-"),
-            c: `oklch(0.8 0.13 ${Math.round(15 + (((i * 5) % 22) * 360) / 22)})`,
-          };
-        });
-        const SOCIAL_LINKS = JSON.parse(
-          document.getElementById("social-links").textContent,
-        );
-        const SOCIAL_LINK_BONUS = JSON.parse(
-          document.getElementById("social-link-bonus").textContent,
-        );
-        const LINKED_EPISODES = JSON.parse(
-          document.getElementById("linked-episodes").textContent,
-        );
-        const SOCIAL_STATS = JSON.parse(
-          document.getElementById("social-stats").textContent,
-        );
-        const CARRY_LIMIT = JSON.parse(
-          document.getElementById("carry-limit").textContent,
-        );
-        const ARCDATA = {
-          Fool: {
-            ps: "Orpheus 1,Slime 12,Legion 26,Black Frost 37,Ose 41,Decarabia 54,Loki 69,Susano-o 77,Orpheus Telos 91",
-          },
-          Magician: {
-            ps:
-              "Nekomata 3,Jack Frost 8,Jack-o'-Lantern 15,Hua Po 19,Sati 29," +
-              "Orobas 39,Rangda 50,Surt 60,Futsunushi 74",
-          },
-          Priestess: {
-            ps: "Apsaras 2,Unicorn 11,High Pixie 20,Sarasvati 32,Ganga 41,Parvati 48,Kikuri-Hime 61,Scathach 75",
-          },
-          Empress: {
-            ps: "Leanan Sidhe 21,Yakshini 32,Hariti 48,Gabriel 62,Skadi 68,Mother Harlot 77,Alilat 84",
-          },
-          Emperor: {
-            ps: "Forneus 7,Oberon 16,Take-Mikazuchi 23,King Frost 34,Naga Raja 43,Belphegor 53,Barong 63,Odin 74",
-          },
-          Hierophant: {
-            ps: "Omoikane 7,Berith 13,Shiisaa 23,Flauros 33,Thoth 40,Mishaguji 48,Daisoujou 59,Kohryu 71",
-          },
-          Lovers: {
-            ps: "Pixie 2,Silky 5,Tam Lin 13,Narcissus 23,Queen Medb 28,Saki Mitama 36,Titania 49,Raphael 60,Cybele 67",
-          },
-          Chariot: {
-            ps: "Ara Mitama 6,Chimera 9,Zouchouten 14,Mithras 24,Oni 31,Shiki-Ouji 45,Koumokuten 52,Thor 64",
-          },
-          Justice: {
-            ps: "Angel 4,Archangel 10,Principality 16,Power 25,Virtue 32,Dominion 42,Throne 52,Melchizedek 66",
-          },
-          Hermit: {
-            ps: "Onmoraki 8,Naga 17,Lamia 25,Mothman 31,Dakini 38,Kurama Tengu 46,Nebiros 52,Kumbhanda 61,Arahabaki 68",
-          },
-          Fortune: {
-            ps: "Fortuna 15,Sandman 20,Kushi Mitama 28,Clotho 37,Lachesis 44,Atropos 56,Norn 65,Lakshmi 73",
-          },
-          Strength: {
-            ps:
-              "Valkyrie 10,Rakshasa 15,Matador 22,Jikokuten 29,Hanuman 36," +
-              "White Rider 46,Siegfried 54,Kali 63,Atavaka 72",
-          },
-          "Hanged Man": {
-            ps: "Inugami 10,Take-Minakata 20,Orthrus 27,Vasuki 38,Hecatoncheires 47,Mada 57,Hell Biker 65,Attis 73",
-          },
-          Death: {
-            ps: "Pisaca 15,Pale Rider 23,Loa 33,Samael 41,Mot 58,Alice 68,Thanatos 78",
-          },
-          Temperance: {
-            ps: "Nigi Mitama 12,Mitra 22,Genbu 30,Seiryu 38,Okuninushi 44,Suzaku 55,Byakko 63,Yurlungur 71",
-          },
-          Devil: {
-            ps: "Lilim 8,Mokoi 18,Baphomet 30,Incubus 37,Succubus 47,Pazuzu 56,Lilith 65,Abaddon 76,Beelzebub 81",
-          },
-          Tower: {
-            ps: "Eligor 31,Cu Chulainn 40,Bishamonten 60,Qitian Dasheng 67,Mara 75,Masakado 79,Shiva 82,Chi You 86",
-          },
-          Star: {
-            ps: "Neko Shogun 17,Setanta 29,Kaiwan 42,Ganesha 51,Garuda 64,Houou 70,Saturnus 76,Helel 88",
-          },
-          Moon: {
-            ps:
-              "Gurulu 14,Yamata-no-Orochi 25,Girimekhala 39,Dionysus 49," +
-              "Chernobog 56,Seth 62,Baal Zebul 72,Sandalphon 80",
-          },
-          Sun: {
-            ps: "Yatagarasu 24,Thunderbird 35,Quetzalcoatl 45,Jatayu 55,Horus 67,Vishnu 78,Asura 85",
-          },
-          Judgement: {
-            ps: "Anubis 40,Trumpeter 59,Michael 70,Satan 82,Lucifer 89,Messiah 91",
-          },
-          Aeon: {
-            ps: "Nidhoggr 47,Uriel 57,Ananta 73,Metatron 87",
-          },
-        };
-        const PERS = {};
-        for (const a of ARC_ORDER)
-          for (const s of ARCDATA[a].ps.split(",")) {
-            const m = s.match(/^(.*) (\d+)$/);
-            PERS[m[1]] = { n: m[1], l: +m[2], a };
-          }
-        const plink = (n) => {
-          const p = PERS[n];
-          return p && typeof pn === "function"
-            ? pn(n)
-            : p
-              ? `<a href="#p/${n
-                  .toLowerCase()
-                  .replace(/[^a-z0-9]+/g, "-")
-                  .replace(/^-|-$/g, "")}">${esc(n)}</a>`
-              : esc(n);
-        };
+/* ---------- Arcana and Persona data ---------- */
+const ARC_ORDER = [
+  "Fool",
+  "Magician",
+  "Priestess",
+  "Empress",
+  "Emperor",
+  "Hierophant",
+  "Lovers",
+  "Chariot",
+  "Justice",
+  "Hermit",
+  "Fortune",
+  "Strength",
+  "Hanged Man",
+  "Death",
+  "Temperance",
+  "Devil",
+  "Tower",
+  "Star",
+  "Moon",
+  "Sun",
+  "Judgement",
+  "Aeon",
+];
+const ARC = {};
+ARC_ORDER.forEach((n, i) => {
+  ARC[n] = {
+    n,
+    i,
+    slug: n.toLowerCase().replace(/ /g, "-"),
+    c: `oklch(0.8 0.13 ${Math.round(15 + (((i * 5) % 22) * 360) / 22)})`,
+  };
+});
+const SOCIAL_LINKS = JSON.parse(
+  document.getElementById("social-links").textContent,
+);
+const SOCIAL_LINK_BONUS = JSON.parse(
+  document.getElementById("social-link-bonus").textContent,
+);
+const LINKED_EPISODES = JSON.parse(
+  document.getElementById("linked-episodes").textContent,
+);
+const SOCIAL_STATS = JSON.parse(
+  document.getElementById("social-stats").textContent,
+);
+const CARRY_LIMIT = JSON.parse(
+  document.getElementById("carry-limit").textContent,
+);
+const ARCDATA = {
+  Fool: {
+    ps: "Orpheus 1,Slime 12,Legion 26,Black Frost 37,Ose 41,Decarabia 54,Loki 69,Susano-o 77,Orpheus Telos 91",
+  },
+  Magician: {
+    ps:
+      "Nekomata 3,Jack Frost 8,Jack-o'-Lantern 15,Hua Po 19,Sati 29," +
+      "Orobas 39,Rangda 50,Surt 60,Futsunushi 74",
+  },
+  Priestess: {
+    ps: "Apsaras 2,Unicorn 11,High Pixie 20,Sarasvati 32,Ganga 41,Parvati 48,Kikuri-Hime 61,Scathach 75",
+  },
+  Empress: {
+    ps: "Leanan Sidhe 21,Yakshini 32,Hariti 48,Gabriel 62,Skadi 68,Mother Harlot 77,Alilat 84",
+  },
+  Emperor: {
+    ps: "Forneus 7,Oberon 16,Take-Mikazuchi 23,King Frost 34,Naga Raja 43,Belphegor 53,Barong 63,Odin 74",
+  },
+  Hierophant: {
+    ps: "Omoikane 7,Berith 13,Shiisaa 23,Flauros 33,Thoth 40,Mishaguji 48,Daisoujou 59,Kohryu 71",
+  },
+  Lovers: {
+    ps: "Pixie 2,Silky 5,Tam Lin 13,Narcissus 23,Queen Medb 28,Saki Mitama 36,Titania 49,Raphael 60,Cybele 67",
+  },
+  Chariot: {
+    ps: "Ara Mitama 6,Chimera 9,Zouchouten 14,Mithras 24,Oni 31,Shiki-Ouji 45,Koumokuten 52,Thor 64",
+  },
+  Justice: {
+    ps: "Angel 4,Archangel 10,Principality 16,Power 25,Virtue 32,Dominion 42,Throne 52,Melchizedek 66",
+  },
+  Hermit: {
+    ps: "Onmoraki 8,Naga 17,Lamia 25,Mothman 31,Dakini 38,Kurama Tengu 46,Nebiros 52,Kumbhanda 61,Arahabaki 68",
+  },
+  Fortune: {
+    ps: "Fortuna 15,Sandman 20,Kushi Mitama 28,Clotho 37,Lachesis 44,Atropos 56,Norn 65,Lakshmi 73",
+  },
+  Strength: {
+    ps:
+      "Valkyrie 10,Rakshasa 15,Matador 22,Jikokuten 29,Hanuman 36," +
+      "White Rider 46,Siegfried 54,Kali 63,Atavaka 72",
+  },
+  "Hanged Man": {
+    ps: "Inugami 10,Take-Minakata 20,Orthrus 27,Vasuki 38,Hecatoncheires 47,Mada 57,Hell Biker 65,Attis 73",
+  },
+  Death: {
+    ps: "Pisaca 15,Pale Rider 23,Loa 33,Samael 41,Mot 58,Alice 68,Thanatos 78",
+  },
+  Temperance: {
+    ps: "Nigi Mitama 12,Mitra 22,Genbu 30,Seiryu 38,Okuninushi 44,Suzaku 55,Byakko 63,Yurlungur 71",
+  },
+  Devil: {
+    ps: "Lilim 8,Mokoi 18,Baphomet 30,Incubus 37,Succubus 47,Pazuzu 56,Lilith 65,Abaddon 76,Beelzebub 81",
+  },
+  Tower: {
+    ps: "Eligor 31,Cu Chulainn 40,Bishamonten 60,Qitian Dasheng 67,Mara 75,Masakado 79,Shiva 82,Chi You 86",
+  },
+  Star: {
+    ps: "Neko Shogun 17,Setanta 29,Kaiwan 42,Ganesha 51,Garuda 64,Houou 70,Saturnus 76,Helel 88",
+  },
+  Moon: {
+    ps:
+      "Gurulu 14,Yamata-no-Orochi 25,Girimekhala 39,Dionysus 49," +
+      "Chernobog 56,Seth 62,Baal Zebul 72,Sandalphon 80",
+  },
+  Sun: {
+    ps: "Yatagarasu 24,Thunderbird 35,Quetzalcoatl 45,Jatayu 55,Horus 67,Vishnu 78,Asura 85",
+  },
+  Judgement: {
+    ps: "Anubis 40,Trumpeter 59,Michael 70,Satan 82,Lucifer 89,Messiah 91",
+  },
+  Aeon: {
+    ps: "Nidhoggr 47,Uriel 57,Ananta 73,Metatron 87",
+  },
+};
+const PERS = {};
+for (const a of ARC_ORDER)
+  for (const s of ARCDATA[a].ps.split(",")) {
+    const m = s.match(/^(.*) (\d+)$/);
+    PERS[m[1]] = { n: m[1], l: +m[2], a };
+  }
+const plink = (n) => {
+  const p = PERS[n];
+  return p && typeof pn === "function"
+    ? pn(n)
+    : p
+      ? `<a href="#p/${n
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "")}">${esc(n)}</a>`
+      : esc(n);
+};
 
-        /* ---------- schedule parse ---------- */
-        const days = [];
-        const byKey = new Map();
-        for (const line of document
-          .getElementById("data")
-          .textContent.trim()
-          .split("\n")) {
-          const [mdS, slot, facts] = line.split("|");
-          const [m, d] = mdS.split("/").map(Number);
-          const k = sk(m, d);
-          let day = byKey.get(k);
-          if (!day) {
-            day = { m, d, k, slots: [] };
-            byKey.set(k, day);
-            days.push(day);
-          }
-          day.slots.push({
-            slot,
-            items: facts
-              .split(";")
-              .map((t, i) => ({ id: `${m}-${d}-${slot}-${i}`, t: t.trim() })),
-          });
-        }
-        days.sort((a, b) => a.k - b.k);
-        for (const day of days)
-          day.slots.sort((a, b) => SLOTS[a.slot][1] - SLOTS[b.slot][1]);
-        const order = [];
-        for (const day of days)
-          for (const s of day.slots)
-            for (const it of s.items) {
-              it.day = day;
-              it.slot = s.slot;
-              order.push(it);
-            }
-        const cutK = sk(4, 18),
-          cutS = SLOTS.E[1];
-        const defaultDone = () =>
-          new Set(
-            order
-              .filter(
-                (it) =>
-                  it.day.k < cutK ||
-                  (it.day.k === cutK && SLOTS[it.slot][1] < cutS),
-              )
-              .map((it) => it.id),
-          );
+/* ---------- schedule parse ---------- */
+const days = [];
+const byKey = new Map();
+for (const line of document
+  .getElementById("data")
+  .textContent.trim()
+  .split("\n")) {
+  const [mdS, slot, facts] = line.split("|");
+  const [m, d] = mdS.split("/").map(Number);
+  const k = sk(m, d);
+  let day = byKey.get(k);
+  if (!day) {
+    day = { m, d, k, slots: [] };
+    byKey.set(k, day);
+    days.push(day);
+  }
+  day.slots.push({
+    slot,
+    items: facts
+      .split(";")
+      .map((t, i) => ({ id: `${m}-${d}-${slot}-${i}`, t: t.trim() })),
+  });
+}
+days.sort((a, b) => a.k - b.k);
+for (const day of days)
+  day.slots.sort((a, b) => SLOTS[a.slot][1] - SLOTS[b.slot][1]);
+const order = [];
+for (const day of days)
+  for (const s of day.slots)
+    for (const it of s.items) {
+      it.day = day;
+      it.slot = s.slot;
+      order.push(it);
+    }
+const cutK = sk(4, 18),
+  cutS = SLOTS.E[1];
+const defaultDone = () =>
+  new Set(
+    order
+      .filter(
+        (it) =>
+          it.day.k < cutK || (it.day.k === cutK && SLOTS[it.slot][1] < cutS),
+      )
+      .map((it) => it.id),
+  );
 
-        /* classify each line: Social Link (by Arcana) or an activity type */
-        const RANK = new RegExp(`→ (${ARC_ORDER.join("|")}) (\\d+)`);
-        const WHO = {};
-        for (const [a, link] of Object.entries(SOCIAL_LINKS))
-          if (link.schedule_name) WHO[link.schedule_name] = a;
-        const WHO_RE = new RegExp(
-          `^(${Object.keys(WHO).join("|")})(?= \\(| →| event|$)`,
-        );
-        const PHONE = /^Accept (\w+)'s phone invite/;
-        const SETUP = [
-          [/^(Talk to )?Chihiro on 2F/, "Justice"],
-          [/give Maiko/, "Hanged Man"],
-          [/Bookworms|Persimmon Leaf/, "Hierophant"],
-          [/monk|^Drinks in order/, "Tower"],
-          [/young man's pen|Red Fountain Pen/, "Sun"],
-        ];
-        const CATS = {
-          link: "Linked Episode",
-          vel: "Persona",
-          req: "Request",
-          tart: "Tartarus",
-          cls: "School",
-          stat: "Stats",
-          money: "Money",
-          dorm: "Dorm",
-          story: "Story",
-          misc: "",
-        };
-        const FORCED = /^(Story event|Story battle|Automatic event)/;
-        /* which social stat a line raises. Sources: MegaTen Wiki (Social Stat,
+/* classify each line: Social Link (by Arcana) or an activity type */
+const RANK = new RegExp(`→ (${ARC_ORDER.join("|")}) (\\d+)`);
+const WHO = {};
+for (const [a, link] of Object.entries(SOCIAL_LINKS))
+  if (link.schedule_name) WHO[link.schedule_name] = a;
+const WHO_RE = new RegExp(
+  `^(${Object.keys(WHO).join("|")})(?= \\(| →| event|$)`,
+);
+const PHONE = /^Accept (\w+)'s phone invite/;
+const SETUP = [
+  [/^(Talk to )?Chihiro on 2F/, "Justice"],
+  [/give Maiko/, "Hanged Man"],
+  [/Bookworms|Persimmon Leaf/, "Hierophant"],
+  [/monk|^Drinks in order/, "Tower"],
+  [/young man's pen|Red Fountain Pen/, "Sun"],
+];
+const CATS = {
+  link: "Linked Episode",
+  vel: "Persona",
+  req: "Request",
+  tart: "Tartarus",
+  cls: "School",
+  stat: "Stats",
+  money: "Money",
+  dorm: "Dorm",
+  story: "Story",
+  misc: "",
+};
+const FORCED = /^(Story event|Story battle|Automatic event)/;
+/* which social stat a line raises. Sources: MegaTen Wiki (Social Stat,
            P3R table), Dexerto (arcade schedule), RPG Site (social stats guide).
    Be Blue V and Screen Shot jobs stay untagged: the sources disagree on their stats */
-        const STAT_OF = [
-          [/→ (Courage|Charm|Academics)/, (m) => m[1]],
-          [/^Arcade: You're the Answer/, "Academics"],
-          [/^Arcade: House of the Deceased/, "Courage"],
-          [/^Arcade: High School of Youth/, "Charm"],
-          [/^Arcade: raise Persona stats/, "Persona stats"],
-          [/Big Eater Challenge/, "Academics, Charm, Courage"],
-          [/^Wild Duck Burger/, "Courage"],
-          [/^Wakatsu/, "Academics"],
-          [/^Hagakure Ramen/, "Charm?"],
-          [/^Karaoke/, "Courage"],
-          [
-            /^Study/,
-            "Academics" /* the schedule's own study lines raise Academics */,
-          ],
-          [/^Nurse's office medicine/, "Courage"],
-          [/^Paulownia cafe: part-time job/, "Charm, Courage"],
-        ];
-        const STAT_NOTE = {
-          "Charm?":
-            "RPG Site and the schedule (PowerPyx, 6/4) say Charm; MegaTen Wiki says Courage",
-        };
-        function statOf(t) {
-          for (const [re, v] of STAT_OF) {
-            const m = t.match(re);
-            if (m) return typeof v === "function" ? v(m) : v;
-          }
-          const software = Object.keys(SOCIAL_STATS.software).find((name) =>
-            t.startsWith(`Dorm computer: ${name}`),
-          );
-          if (software) return SOCIAL_STATS.software[software].stat;
-          const classActivity = Object.keys(SOCIAL_STATS.class).find((start) =>
-            t.startsWith(start),
-          );
-          if (classActivity) return SOCIAL_STATS.class[classActivity].stat;
-          return null;
-        }
-        function classify(t) {
-          let m = t.match(RANK);
-          if (m) {
-            const a = m[1];
-            return {
-              k: "sl",
-              a,
-              rank: +m[2],
-              story:
-                a === "Fool" ||
-                a === "Death" ||
-                a === "Judgement" ||
-                /^(Story|Automatic|Reach floor)/.test(t),
-            };
-          }
-          m = t.match(WHO_RE);
-          if (m) return { k: "sl", a: WHO[m[1]] };
-          m = t.match(PHONE);
-          if (m && WHO[m[1]]) return { k: "sl", a: WHO[m[1]] };
-          for (const [re, arc] of SETUP)
-            if (re.test(t)) return { k: "sl", a: arc, story: true };
-          if (/Linked Episode/.test(t)) return { k: "link" };
-          if (
-            /Velvet Room|[Ff]use |[Ff]usion|compendium|Persona|Colorless Mask/.test(
-              t,
-            )
-          )
-            return { k: "vel" };
-          if (/[Rr]equest|Elizabeth/.test(t)) return { k: "req" };
-          if (
-            /Tartarus|Reach floor|Reach level|Monad|missing person|Twilight|[Cc]hest|Reaper|Nyx|Story battle|Theurgy|Odd Morsel|materials out/.test(
-              t,
-            )
-          )
-            return { k: "tart" };
-          if (
-            /Class answer|Class question|[Ee]xam|Stay awake|Career experience|Summer school|Leave the classroom/.test(
-              t,
-            )
-          )
-            return { k: "cls", stat: statOf(t) };
-          if (/^Dorm computer:/.test(t)) return { k: "dorm", stat: statOf(t) };
-          {
-            const st = statOf(t);
-            if (st) return { k: "stat", stat: st };
-          }
-          if (/^Club Escapade: buy/.test(t)) return { k: "money" };
-          if (/Sell|¥|part-time|fortune reading|Police station/.test(t))
-            return { k: "money" };
-          if (
-            /Read with|Cook with|[Gg]arden|Walk Koromaru|Watch TV|Watch a DVD|Make coffee|Tea with|Brush Koromaru|[Pp]lant |[Hh]arvest/.test(
-              t,
-            )
-          )
-            return { k: "dorm" };
-          if (/Story event|Automatic event/.test(t)) return { k: "story" };
-          return { k: "misc" };
-        }
-        for (const it of order) it.c = classify(it.t);
-        order.forEach((it, i) => (it.ix = i));
-        function personaStep(t) {
-          let m = t.match(/^Have (.+) \(cards or fusion\)$/);
-          if (m) {
-            const ns = m[1].split(/, | and /);
-            if (ns.every((n) => CP[n]))
-              return {
-                verb: "Have",
-                ns,
-                recs: ns.map(() => null),
-                get head() {
-                  return `Have these ${this.ns.length} Personas (cards or fusion)`;
-                },
-              };
-          }
-          m = t.match(/^Fuse (.+)$/);
-          if (m) {
-            const parts = m[1]
-              .split(", then ")
-              .map(
-                (x) =>
-                  x.trim().match(/^(.+?) from (.+) \+ (.+)$/) || [
-                    null,
-                    x.trim(),
-                  ],
-              );
-            const ns = parts.map((r) => r[1]);
-            if (ns.every((n) => CP[n]))
-              return {
-                verb: "Fuse",
-                ns,
-                recs: parts.map((r) => (r[2] ? [r[2], r[3]] : null)),
-                head: ns.length > 1 ? `Fuse ${ns.length} Personas` : null,
-              };
-          }
-          m = t.match(/^Velvet Room: fuse (.+?) \((.+) \+ (.+)\)$/);
-          if (m && CP[m[1]])
-            return {
-              verb: "Fuse",
-              ns: [m[1]],
-              recs: [[m[2], m[3]]],
-              head: null,
-              pre: "Velvet Room: ",
-            };
-          m = t.match(/^Velvet Room: summon (.+) from the compendium$/);
-          if (m && CP[m[1]])
-            return {
-              verb: "Summon",
-              ns: [m[1]],
-              recs: [null],
-              head: null,
-              pre: "Velvet Room: ",
-              post: " from the compendium",
-              cost: 1,
-            };
-          return null;
-        }
-        /* hangouts that can raise a rank: rank-ups past 1, and hangouts or
+const STAT_OF = [
+  [/→ (Courage|Charm|Academics)/, (m) => m[1]],
+  [/^Arcade: You're the Answer/, "Academics"],
+  [/^Arcade: House of the Deceased/, "Courage"],
+  [/^Arcade: High School of Youth/, "Charm"],
+  [/^Arcade: raise Persona stats/, "Persona stats"],
+  [/Big Eater Challenge/, "Academics, Charm, Courage"],
+  [/^Wild Duck Burger/, "Courage"],
+  [/^Wakatsu/, "Academics"],
+  [/^Hagakure Ramen/, "Charm?"],
+  [/^Karaoke/, "Courage"],
+  [/^Study/, "Academics" /* the schedule's own study lines raise Academics */],
+  [/^Nurse's office medicine/, "Courage"],
+  [/^Paulownia cafe: part-time job/, "Charm, Courage"],
+];
+const STAT_NOTE = {
+  "Charm?":
+    "RPG Site and the schedule (PowerPyx, 6/4) say Charm; MegaTen Wiki says Courage",
+};
+function statOf(t) {
+  for (const [re, v] of STAT_OF) {
+    const m = t.match(re);
+    if (m) return typeof v === "function" ? v(m) : v;
+  }
+  const software = Object.keys(SOCIAL_STATS.software).find((name) =>
+    t.startsWith(`Dorm computer: ${name}`),
+  );
+  if (software) return SOCIAL_STATS.software[software].stat;
+  const classActivity = Object.keys(SOCIAL_STATS.class).find((start) =>
+    t.startsWith(start),
+  );
+  if (classActivity) return SOCIAL_STATS.class[classActivity].stat;
+  return null;
+}
+function classify(t) {
+  let m = t.match(RANK);
+  if (m) {
+    const a = m[1];
+    return {
+      k: "sl",
+      a,
+      rank: +m[2],
+      story:
+        a === "Fool" ||
+        a === "Death" ||
+        a === "Judgement" ||
+        /^(Story|Automatic|Reach floor)/.test(t),
+    };
+  }
+  m = t.match(WHO_RE);
+  if (m) return { k: "sl", a: WHO[m[1]] };
+  m = t.match(PHONE);
+  if (m && WHO[m[1]]) return { k: "sl", a: WHO[m[1]] };
+  for (const [re, arc] of SETUP)
+    if (re.test(t)) return { k: "sl", a: arc, story: true };
+  if (/Linked Episode/.test(t)) return { k: "link" };
+  if (
+    /Velvet Room|[Ff]use |[Ff]usion|compendium|Persona|Colorless Mask/.test(t)
+  )
+    return { k: "vel" };
+  if (/[Rr]equest|Elizabeth/.test(t)) return { k: "req" };
+  if (
+    /Tartarus|Reach floor|Reach level|Monad|missing person|Twilight|[Cc]hest|Reaper|Nyx|Story battle|Theurgy|Odd Morsel|materials out/.test(
+      t,
+    )
+  )
+    return { k: "tart" };
+  if (
+    /Class answer|Class question|[Ee]xam|Stay awake|Career experience|Summer school|Leave the classroom/.test(
+      t,
+    )
+  )
+    return { k: "cls", stat: statOf(t) };
+  if (/^Dorm computer:/.test(t)) return { k: "dorm", stat: statOf(t) };
+  {
+    const st = statOf(t);
+    if (st) return { k: "stat", stat: st };
+  }
+  if (/^Club Escapade: buy/.test(t)) return { k: "money" };
+  if (/Sell|¥|part-time|fortune reading|Police station/.test(t))
+    return { k: "money" };
+  if (
+    /Read with|Cook with|[Gg]arden|Walk Koromaru|Watch TV|Watch a DVD|Make coffee|Tea with|Brush Koromaru|[Pp]lant |[Hh]arvest/.test(
+      t,
+    )
+  )
+    return { k: "dorm" };
+  if (/Story event|Automatic event/.test(t)) return { k: "story" };
+  return { k: "misc" };
+}
+for (const it of order) it.c = classify(it.t);
+order.forEach((it, i) => (it.ix = i));
+function personaStep(t) {
+  let m = t.match(/^Have (.+) \(cards or fusion\)$/);
+  if (m) {
+    const ns = m[1].split(/, | and /);
+    if (ns.every((n) => CP[n]))
+      return {
+        verb: "Have",
+        ns,
+        recs: ns.map(() => null),
+        get head() {
+          return `Have these ${this.ns.length} Personas (cards or fusion)`;
+        },
+      };
+  }
+  m = t.match(/^Fuse (.+)$/);
+  if (m) {
+    const parts = m[1]
+      .split(", then ")
+      .map(
+        (x) => x.trim().match(/^(.+?) from (.+) \+ (.+)$/) || [null, x.trim()],
+      );
+    const ns = parts.map((r) => r[1]);
+    if (ns.every((n) => CP[n]))
+      return {
+        verb: "Fuse",
+        ns,
+        recs: parts.map((r) => (r[2] ? [r[2], r[3]] : null)),
+        head: ns.length > 1 ? `Fuse ${ns.length} Personas` : null,
+      };
+  }
+  m = t.match(/^Velvet Room: fuse (.+?) \((.+) \+ (.+)\)$/);
+  if (m && CP[m[1]])
+    return {
+      verb: "Fuse",
+      ns: [m[1]],
+      recs: [[m[2], m[3]]],
+      head: null,
+      pre: "Velvet Room: ",
+    };
+  m = t.match(/^Velvet Room: summon (.+) from the compendium$/);
+  if (m && CP[m[1]])
+    return {
+      verb: "Summon",
+      ns: [m[1]],
+      recs: [null],
+      head: null,
+      pre: "Velvet Room: ",
+      post: " from the compendium",
+      cost: 1,
+    };
+  return null;
+}
+/* hangouts that can raise a rank: rank-ups past 1, and hangouts or
            phone invites with no rank given. Not rank 1, setup or story steps */
-        const earns = (it) =>
-          it.c.k === "sl" &&
-          !it.c.story &&
-          (it.c.rank ? it.c.rank >= 2 : !/\bevent\b/i.test(it.t));
-        /* Social Links between one Dark Hour and the next: the Velvet Room
+const earns = (it) =>
+  it.c.k === "sl" &&
+  !it.c.story &&
+  (it.c.rank ? it.c.rank >= 2 : !/\bevent\b/i.test(it.t));
+/* Social Links between one Dark Hour and the next: the Velvet Room
            visit in that Dark Hour is the time to fuse for them */
-        const PREP = new Map();
-        {
-          let anchor = null;
-          for (const it of order) {
-            if (it.slot === "DH") {
-              if (anchor !== it.day) {
-                anchor = it.day;
-                PREP.set(anchor.k, []);
-              }
-            } else if (earns(it)) {
-              it.win = anchor ? anchor.k : 0;
-              if (anchor) PREP.get(anchor.k).push(it);
-            }
-          }
-        }
-        const findIt = (f) =>
-          order.find((it) =>
-            typeof f === "string" ? it.t.includes(f) : f.test(it.t),
-          );
+const PREP = new Map();
+{
+  let anchor = null;
+  for (const it of order) {
+    if (it.slot === "DH") {
+      if (anchor !== it.day) {
+        anchor = it.day;
+        PREP.set(anchor.k, []);
+      }
+    } else if (earns(it)) {
+      it.win = anchor ? anchor.k : 0;
+      if (anchor) PREP.get(anchor.k).push(it);
+    }
+  }
+}
+const findIt = (f) =>
+  order.find((it) => (typeof f === "string" ? it.t.includes(f) : f.test(it.t)));
 
-        /* gates: what unlocks each locked Persona */
-        const GATES = {};
-        const UNL = new Map();
-        const addUnl = (it, p) => {
-          if (!it) return;
-          if (!UNL.has(it.id)) UNL.set(it.id, []);
-          UNL.get(it.id).push(p);
-        };
-        for (const a of ARC_ORDER) {
-          const { rank_10_persona: p, rank_10_item: item } = SOCIAL_LINKS[a];
-          const it = findIt(new RegExp(`→ ${a} 10(?!\\d)`));
-          ARCDATA[a].maxIt = it;
-          GATES[p] = { it, why: `${a} rank 10${item ? ` (${item})` : ""}` };
-          addUnl(it, p);
-        }
-        for (const [who, episode] of Object.entries(LINKED_EPISODES)) {
-          const { persona: p, item } = episode;
-          const it = findIt(episode.last_line);
-          const unlocksOn = episode.persona_unlocks_on;
-          GATES[p] = {
-            it,
-            after: unlocksOn && sk(...unlocksOn.split("/").map(Number)),
-            why: `${who}'s Linked Episode (${item})`,
-          };
-          addUnl(it, p);
-        }
-        {
-          const it = findIt("receive the Colorless Mask");
-          GATES["Orpheus Telos"] = {
-            it,
-            why: "Colorless Mask, all Social Links at rank 10",
-          };
-          addUnl(it, "Orpheus Telos");
-        }
+/* gates: what unlocks each locked Persona */
+const GATES = {};
+const UNL = new Map();
+const addUnl = (it, p) => {
+  if (!it) return;
+  if (!UNL.has(it.id)) UNL.set(it.id, []);
+  UNL.get(it.id).push(p);
+};
+for (const a of ARC_ORDER) {
+  const { rank_10_persona: p, rank_10_item: item } = SOCIAL_LINKS[a];
+  const it = findIt(new RegExp(`→ ${a} 10(?!\\d)`));
+  ARCDATA[a].maxIt = it;
+  GATES[p] = { it, why: `${a} rank 10${item ? ` (${item})` : ""}` };
+  addUnl(it, p);
+}
+for (const [who, episode] of Object.entries(LINKED_EPISODES)) {
+  const { persona: p, item } = episode;
+  const it = findIt(episode.last_line);
+  const unlocksOn = episode.persona_unlocks_on;
+  GATES[p] = {
+    it,
+    after: unlocksOn && sk(...unlocksOn.split("/").map(Number)),
+    why: `${who}'s Linked Episode (${item})`,
+  };
+  addUnl(it, p);
+}
+{
+  const it = findIt("receive the Colorless Mask");
+  GATES["Orpheus Telos"] = {
+    it,
+    why: "Colorless Mask, all Social Links at rank 10",
+  };
+  addUnl(it, "Orpheus Telos");
+}
 
-        /* ---------- state ---------- */
-        let state = { done: defaultDone(), t: 0, lvl: null };
-        /* saved checkoffs: a list, or ids joined by commas; anything else is not a save */
-        const doneSet = (d) =>
-          Array.isArray(d)
-            ? new Set(d.filter((x) => typeof x === "string"))
-            : typeof d === "string"
-              ? new Set(d.split(",").filter(Boolean))
-              : null;
-        try {
-          const raw = localStorage.getItem(KEY);
-          if (raw) {
-            const v = JSON.parse(raw);
-            const s = doneSet(v.done);
-            if (s) state.done = s;
-            state.t = +v.t || 0;
-          }
-        } catch (e) {}
-        const lvNum = (v) => {
-          const l = Math.round(+v);
-          return l >= 1 && l <= 99 ? l : null;
-        };
-        try {
-          state.lvl = lvNum(localStorage.getItem(LKEY));
-        } catch (e) {}
-        try {
-          if (localStorage.getItem(HKEY) === "0")
-            document.body.classList.remove("hide");
-        } catch (e) {}
+/* ---------- state ---------- */
+let state = { done: defaultDone(), t: 0, lvl: null };
+/* saved checkoffs: a list, or ids joined by commas; anything else is not a save */
+const doneSet = (d) =>
+  Array.isArray(d)
+    ? new Set(d.filter((x) => typeof x === "string"))
+    : typeof d === "string"
+      ? new Set(d.split(",").filter(Boolean))
+      : null;
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const v = JSON.parse(raw);
+    const s = doneSet(v.done);
+    if (s) state.done = s;
+    state.t = +v.t || 0;
+  }
+} catch (e) {}
+const lvNum = (v) => {
+  const l = Math.round(+v);
+  return l >= 1 && l <= 99 ? l : null;
+};
+try {
+  state.lvl = lvNum(localStorage.getItem(LKEY));
+} catch (e) {}
+try {
+  if (localStorage.getItem(HKEY) === "0")
+    document.body.classList.remove("hide");
+} catch (e) {}
 
-        const atK = () => {
-          const nx = order.find((it) => !state.done.has(it.id));
-          return nx ? nx.day.k : 99999999;
-        };
-        const gateK = (g) => Math.max(g.it.day.k, g.after || 0);
-        const gateMd = (g) => {
-          const k = gateK(g);
-          return `${Math.floor(k / 100) % 100}/${k % 100}`;
-        };
-        const gateOpen = (g) =>
-          !g ||
-          !g.it ||
-          ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.k) &&
-            (!g.after || progK() >= g.after));
-        const reachLvl = () => {
-          let L = 0;
-          for (const it of order) {
-            if (!state.done.has(it.id)) continue;
-            const m = it.t.match(/^Reach level (\d+)/);
-            if (m) L = Math.max(L, +m[1]);
-          }
-          return L;
-        };
-        const derivedLvl = () => reachLvl() || 10;
-        const curLvl = () => Math.max(state.lvl || 0, reachLvl()) || 10;
-        /* the schedule's level by a later day: its last "Reach level" target before that day, if above yours */
-        const RLV = [];
-        {
-          let L = 0;
-          for (const it of order) {
-            const m = it.t.match(/^Reach level (\d+)/);
-            if (m && +m[1] > L) {
-              L = +m[1];
-              RLV.push([it.day.k, L]);
-            }
-          }
-        }
-        const lvAt = (k) => {
-          let L = curLvl();
-          const nx = order.find((it) => !state.done.has(it.id));
-          if (!nx || k <= nx.day.k) return L;
-          for (const [dk, l] of RLV) {
-            if (dk >= k) break;
-            if (l > L) L = l;
-          }
-          return L;
-        };
-        /* the Persona to carry for an Arcana: one he carries; then the one the
+const atK = () => {
+  const nx = order.find((it) => !state.done.has(it.id));
+  return nx ? nx.day.k : 99999999;
+};
+const gateK = (g) => Math.max(g.it.day.k, g.after || 0);
+const gateMd = (g) => {
+  const k = gateK(g);
+  return `${Math.floor(k / 100) % 100}/${k % 100}`;
+};
+const gateOpen = (g) =>
+  !g ||
+  !g.it ||
+  ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.k) &&
+    (!g.after || progK() >= g.after));
+const reachLvl = () => {
+  let L = 0;
+  for (const it of order) {
+    if (!state.done.has(it.id)) continue;
+    const m = it.t.match(/^Reach level (\d+)/);
+    if (m) L = Math.max(L, +m[1]);
+  }
+  return L;
+};
+const derivedLvl = () => reachLvl() || 10;
+const curLvl = () => Math.max(state.lvl || 0, reachLvl()) || 10;
+/* the schedule's level by a later day: its last "Reach level" target before that day, if above yours */
+const RLV = [];
+{
+  let L = 0;
+  for (const it of order) {
+    const m = it.t.match(/^Reach level (\d+)/);
+    if (m && +m[1] > L) {
+      L = +m[1];
+      RLV.push([it.day.k, L]);
+    }
+  }
+}
+const lvAt = (k) => {
+  let L = curLvl();
+  const nx = order.find((it) => !state.done.has(it.id));
+  if (!nx || k <= nx.day.k) return L;
+  for (const [dk, l] of RLV) {
+    if (dk >= k) break;
+    if (l > L) L = l;
+  }
+  return L;
+};
+/* the Persona to carry for an Arcana: one he carries; then the one the
            schedule has him get for that day; then one registered
    (cheapest to summon); then the strongest he can fuse. The Social Link bonus depends on the Arcana only */
-        let BRING = new Map();
-        function bringPick(a, L, avoid, ix) {
-          const rt = ix == null ? null : routeAt(a, ix);
-          const key =
-            a +
-            "|" +
-            L +
-            "|" +
-            (avoid ? [...avoid].sort().join(",") : "") +
-            "|" +
-            (rt ? rt.p.n + rt.e.ix : "");
-          if (BRING.has(key)) return BRING.get(key);
-          const ps = COMP.personas.filter(
-            (p) => p.a === a && !dlcOff(p) && available(p.n),
-          );
-          let r = null;
-          const held = ps
-            .filter(
-              (p) =>
-                (mine(p) || {}).held &&
-                (!avoid || !avoid.has(p.n)) &&
-                (ix == null ||
-                  typeof routeUses !== "function" ||
-                  !routeUses(p.n, ix)),
-            )
-            .sort((x, y) => y.l - x.l);
-          const cost = (p) => {
-            const o = mine(p);
-            return o && o.cost != null
-              ? { y: o.cost }
-              : { y: estCost(p), est: 1 };
-          };
-          const reg = ps
-            .filter((p) => {
-              const o = mine(p) || {};
-              return o.reg && (o.lvl || p.l) <= L;
-            })
-            .map((p) => ({ p, ...cost(p) }))
-            .sort((x, y) => x.y - y.y);
-          const dlc = ps
-            .filter((p) => dlcOwned(p) && !mine(p))
-            .map((p) => ({ p, y: estCost(p) }))
-            .sort((x, y) => x.y - y.y);
-          if (held.length) r = { p: held[0], how: "held" };
-          else if (rt) r = { p: rt.p, how: "route", e: rt.e };
-          else if (reg.length)
-            r = { p: reg[0].p, how: "reg", y: reg[0].y, est: reg[0].est };
-          else if (dlc.length)
-            r = { p: dlc[0].p, how: "reg", y: dlc[0].y, dlc: 1, est: 1 };
-          else {
-            let b = null;
-            for (const p of ps)
-              if (p.k !== "d" && p.l <= L && (!b || p.l > b.l)) b = p;
-            /* strict: nothing another pick or the schedule still needs; free:
+let BRING = new Map();
+function bringPick(a, L, avoid, ix) {
+  const rt = ix == null ? null : routeAt(a, ix);
+  const key =
+    a +
+    "|" +
+    L +
+    "|" +
+    (avoid ? [...avoid].sort().join(",") : "") +
+    "|" +
+    (rt ? rt.p.n + rt.e.ix : "");
+  if (BRING.has(key)) return BRING.get(key);
+  const ps = COMP.personas.filter(
+    (p) => p.a === a && !dlcOff(p) && available(p.n),
+  );
+  let r = null;
+  const held = ps
+    .filter(
+      (p) =>
+        (mine(p) || {}).held &&
+        (!avoid || !avoid.has(p.n)) &&
+        (ix == null || typeof routeUses !== "function" || !routeUses(p.n, ix)),
+    )
+    .sort((x, y) => y.l - x.l);
+  const cost = (p) => {
+    const o = mine(p);
+    return o && o.cost != null ? { y: o.cost } : { y: estCost(p), est: 1 };
+  };
+  const reg = ps
+    .filter((p) => {
+      const o = mine(p) || {};
+      return o.reg && (o.lvl || p.l) <= L;
+    })
+    .map((p) => ({ p, ...cost(p) }))
+    .sort((x, y) => x.y - y.y);
+  const dlc = ps
+    .filter((p) => dlcOwned(p) && !mine(p))
+    .map((p) => ({ p, y: estCost(p) }))
+    .sort((x, y) => x.y - y.y);
+  if (held.length) r = { p: held[0], how: "held" };
+  else if (rt) r = { p: rt.p, how: "route", e: rt.e };
+  else if (reg.length)
+    r = { p: reg[0].p, how: "reg", y: reg[0].y, est: reg[0].est };
+  else if (dlc.length)
+    r = { p: dlc[0].p, how: "reg", y: dlc[0].y, dlc: 1, est: 1 };
+  else {
+    let b = null;
+    for (const p of ps) if (p.k !== "d" && p.l <= L && (!b || p.l > b.l)) b = p;
+    /* strict: nothing another pick or the schedule still needs; free:
                those too if registered, since he can summon them again */
-            const strict = (x) => !avoid || !avoid.has(x.n),
-              free = (x) => strict(x) || (mine(x) || {}).reg;
-            const has = (x) => {
-              const o = mine(x);
-              return (
-                (o && (o.reg || o.held)) || (ix != null && routeHas(x.n, ix))
-              );
-            };
-            const tiers = [
-              (rc) => rc.ings.every(strict) && rc.ings.every(has),
-              (rc) => rc.ings.every(free) && rc.ings.every(has),
-              (rc) => rc.ings.every(strict),
-              (rc) => rc.ings.every(free),
-            ];
-            const RS = new Map(),
-              rsOf = (q) => {
-                if (!RS.has(q))
-                  RS.set(
-                    q,
-                    q.rec
-                      ? [{ ings: q.rec.map((n) => CP[n]), special: 1 }]
-                      : sortRecipes(
-                          recipesOf(q).filter((rc) =>
-                            rc.ings.every(
-                              (x) =>
-                                !dlcOff(x) &&
-                                available(x.n) &&
-                                (x.k === "d" || x.l <= L || mine(x)),
-                            ),
-                          ),
-                        ),
-                  );
-                return RS.get(q);
-              };
-            /* inside a tier, the recipe that takes the fewest Personas another
+    const strict = (x) => !avoid || !avoid.has(x.n),
+      free = (x) => strict(x) || (mine(x) || {}).reg;
+    const has = (x) => {
+      const o = mine(x);
+      return (o && (o.reg || o.held)) || (ix != null && routeHas(x.n, ix));
+    };
+    const tiers = [
+      (rc) => rc.ings.every(strict) && rc.ings.every(has),
+      (rc) => rc.ings.every(free) && rc.ings.every(has),
+      (rc) => rc.ings.every(strict),
+      (rc) => rc.ings.every(free),
+    ];
+    const RS = new Map(),
+      rsOf = (q) => {
+        if (!RS.has(q))
+          RS.set(
+            q,
+            q.rec
+              ? [{ ings: q.rec.map((n) => CP[n]), special: 1 }]
+              : sortRecipes(
+                  recipesOf(q).filter((rc) =>
+                    rc.ings.every(
+                      (x) =>
+                        !dlcOff(x) &&
+                        available(x.n) &&
+                        (x.k === "d" || x.l <= L || mine(x)),
+                    ),
+                  ),
+                ),
+          );
+        return RS.get(q);
+      };
+    /* inside a tier, the recipe that takes the fewest Personas another
                pick still needs (each would cost a summon back) */
-            const pickIn = (rs, f) => {
-              let bst = null,
-                bs = 1e9;
-              for (const rc of rs)
-                if (f(rc)) {
-                  const s = avoid
-                    ? rc.ings.filter((x) => avoid.has(x.n)).length
-                    : 0;
-                  if (s < bs) {
-                    bs = s;
-                    bst = rc;
-                    if (!s) break;
-                  }
-                }
-              return bst;
-            };
-            const best = (q) => {
-              const rs = rsOf(q);
-              for (const f of tiers) {
-                const rc = pickIn(rs, f);
-                if (rc) return rc;
-              }
-              return rs[0] || null;
-            };
-            /* the strongest one he can make from what he has */
-            const cands = ps
-              .filter((p) => p.k !== "d" && p.l <= L)
-              .sort((x, y) => y.l - x.l);
-            for (const f of tiers.slice(0, 2)) {
-              for (const q of cands) {
-                const rc = pickIn(rsOf(q), f);
-                if (rc) {
-                  r = { p: q, how: "fuse", rc };
-                  break;
-                }
-              }
-              if (r) break;
-            }
-            /* failing that, the one closest to doable: fewest ingredients he
+    const pickIn = (rs, f) => {
+      let bst = null,
+        bs = 1e9;
+      for (const rc of rs)
+        if (f(rc)) {
+          const s = avoid ? rc.ings.filter((x) => avoid.has(x.n)).length : 0;
+          if (s < bs) {
+            bs = s;
+            bst = rc;
+            if (!s) break;
+          }
+        }
+      return bst;
+    };
+    const best = (q) => {
+      const rs = rsOf(q);
+      for (const f of tiers) {
+        const rc = pickIn(rs, f);
+        if (rc) return rc;
+      }
+      return rs[0] || null;
+    };
+    /* the strongest one he can make from what he has */
+    const cands = ps
+      .filter((p) => p.k !== "d" && p.l <= L)
+      .sort((x, y) => y.l - x.l);
+    for (const f of tiers.slice(0, 2)) {
+      for (const q of cands) {
+        const rc = pickIn(rsOf(q), f);
+        if (rc) {
+          r = { p: q, how: "fuse", rc };
+          break;
+        }
+      }
+      if (r) break;
+    }
+    /* failing that, the one closest to doable: fewest ingredients he
                lacks (one he can fuse from what he has counts less), then the
                lowest level */
-            if (!r && b) {
-              const one = (y) => recipesOf(y).some((rc) => rc.ings.every(has));
-              let bq = null,
-                bc = 1e9,
-                brc = null;
-              const cost = (rc) =>
-                rc.ings.reduce(
-                  (s, y) =>
-                    s +
-                    (has(y) ? 0 : one(y) ? 1 : 3) +
-                    (avoid && avoid.has(y.n) ? 0.5 : 0),
-                  0,
-                );
-              for (const q of cands.slice().reverse())
-                for (const rc of rsOf(q)) {
-                  const c = cost(rc);
-                  if (c < bc) {
-                    bc = c;
-                    bq = q;
-                    brc = rc;
-                  }
-                }
-              r = bq
-                ? { p: bq, how: "fuse", rc: brc }
-                : { p: b, how: "fuse", rc: best(b) };
-            }
+    if (!r && b) {
+      const one = (y) => recipesOf(y).some((rc) => rc.ings.every(has));
+      let bq = null,
+        bc = 1e9,
+        brc = null;
+      const cost = (rc) =>
+        rc.ings.reduce(
+          (s, y) =>
+            s +
+            (has(y) ? 0 : one(y) ? 1 : 3) +
+            (avoid && avoid.has(y.n) ? 0.5 : 0),
+          0,
+        );
+      for (const q of cands.slice().reverse())
+        for (const rc of rsOf(q)) {
+          const c = cost(rc);
+          if (c < bc) {
+            bc = c;
+            bq = q;
+            brc = rc;
           }
-          BRING.set(key, r);
-          return r;
         }
-        /* what the schedule says about a pick it hands him */
-        const routeText = (e) =>
-          e.kind === "fuse"
-            ? `the schedule fuses it on ${md(e.it.day)} (${e.rec.join(" + ")})`
-            : e.kind === "summon"
-              ? `the schedule summons it on ${md(e.it.day)}`
-              : `the schedule has you get it by ${md(e.it.day)}`;
-        /* clash: ingredients that another pick, or an earlier fusion, already needs */
-        const andList = (a) =>
-          a.length > 1
-            ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1]
-            : a[0];
-        const howText = (b, x = {}) => {
-          const { clash, lack, again, uses } = x,
-            yn = (a) => `${yen(a.y)}${a.est ? " est." : ""}`;
-          /* a Persona an earlier Dark Hour box gets him: he has it by then, but not yet */
-          if (b.from)
-            return b.from.back
-              ? `the one you summon back on ${md(b.from.it.day)}`
-              : `the one you bring on ${md(b.from.it.day)}`;
-          if (b.how === "held") return "carrying";
-          if (b.how === "route") return routeText(b.e);
-          /* a later hangout with the same pick: done once, for the first one */
-          if (x.rep && x.it && x.rep !== x.it)
-            return `the one you bring on ${md(x.rep.day)}`;
-          const notes = [];
-          const chain = !!b.rc && b.how !== "reg" && !(lack && lack.length),
-            waitT = x.after
-              ? `after the ${x.after.c.a} hangout on ${md(x.after.day)}`
-              : "";
-          if (x.after && !chain) notes.push(waitT);
-          /* only for the Social Links coming up next: a pick above his level now (DLC Personas have no level cap) */
-          const lvN =
-            x.it &&
-            NEARWIN.has(x.it.win || 0) &&
-            b.p &&
-            b.p.k !== "d" &&
-            !(mine(b.p) || {}).reg &&
-            b.p.l > curLvl()
-              ? b.p.l
-              : 0;
-          if (lvN) notes.push(`once you're Lv ${lvN}`);
-          const nt = notes.length ? ` (${notes.join("; ")})` : "";
-          if (b.how === "reg")
-            return x.backBy
-              ? `you summon it back when you make ${x.backBy}`
-              : `summon it (${yn(b)})${nt}`;
-          if (!b.rc) return "fuse";
-          const fz = `fuse ${b.rc.ings.map((y) => y.n).join(" + ")}`;
-          /* a row he can't do yet: everything it waits for, and nothing to pay for until then */
-          if (lack && lack.length)
-            return (
-              `${fz} once you have ${andList(lack)}` +
-              `${lvN ? ` and you're Lv ${lvN}` : ""}` +
-              `${
-                x.after
-                  ? ` (after the ${x.after.c.a} hangout on ${md(x.after.day)})`
-                  : ""
-              }`
-            );
-          /* a Persona fused away that isn't registered is gone for good: registering it comes first */
-          const regs = [...new Set([...(clash || []), ...(uses || [])])],
-            steps = [],
-            back = (l) =>
-              `summon ${andList(l.map((a) => `${a.n} (${yn(a)})`))} back`;
-          if (regs.length) steps.push(`register ${andList(regs)}`);
-          if (x.first && x.first.length)
-            steps.push(
-              `summon ${andList(x.first.map((a) => `${a.n} (${yn(a)})`))}`,
-            );
-          for (const q of x.pre || []) {
-            if (q.before && q.before.length) steps.push(back(q.before));
-            steps.push(`fuse ${q.I.map((z) => z.n).join(" + ")} into ${q.n}`);
-          }
-          if (x.regPre && x.regPre.length)
-            steps.push(`register ${andList(x.regPre)}`);
-          if (x.mid && x.mid.length) steps.push(back(x.mid));
-          /* in a chain of fusions, name what the last one makes too */
-          steps.push(fz + (x.pre && x.pre.length ? ` into ${b.p.n}` : "") + nt);
-          if (again && again.length) steps.push(back(again));
-          return (chain && waitT ? waitT + ": " : "") + steps.join(", then ");
-        };
-        /* picks use an estimated level until he types his own */
-        const lvNote = () =>
-          state.lvl
-            ? ""
-            : derivedLvl() === 10 &&
-                !order.some(
-                  (it) => /^Reach level/.test(it.t) && state.done.has(it.id),
-                )
-              ? `<p class="lvnote">Picks use your level on each day. Lv 10 now is a ` +
-                `guess until you type yours in Settings.</p>`
-              : `<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} ` +
-                `now, going by the last "Reach level" line you checked off. Type yours ` +
-                `in Settings.</p>`;
-        const pickLv = (b) => {
-          const o = mine(b.p);
-          return (o && o.lvl) || b.p.l;
-        };
+      r = bq
+        ? { p: bq, how: "fuse", rc: brc }
+        : { p: b, how: "fuse", rc: best(b) };
+    }
+  }
+  BRING.set(key, r);
+  return r;
+}
+/* what the schedule says about a pick it hands him */
+const routeText = (e) =>
+  e.kind === "fuse"
+    ? `the schedule fuses it on ${md(e.it.day)} (${e.rec.join(" + ")})`
+    : e.kind === "summon"
+      ? `the schedule summons it on ${md(e.it.day)}`
+      : `the schedule has you get it by ${md(e.it.day)}`;
+/* clash: ingredients that another pick, or an earlier fusion, already needs */
+const andList = (a) =>
+  a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0];
+const howText = (b, x = {}) => {
+  const { clash, lack, again, uses } = x,
+    yn = (a) => `${yen(a.y)}${a.est ? " est." : ""}`;
+  /* a Persona an earlier Dark Hour box gets him: he has it by then, but not yet */
+  if (b.from)
+    return b.from.back
+      ? `the one you summon back on ${md(b.from.it.day)}`
+      : `the one you bring on ${md(b.from.it.day)}`;
+  if (b.how === "held") return "carrying";
+  if (b.how === "route") return routeText(b.e);
+  /* a later hangout with the same pick: done once, for the first one */
+  if (x.rep && x.it && x.rep !== x.it)
+    return `the one you bring on ${md(x.rep.day)}`;
+  const notes = [];
+  const chain = !!b.rc && b.how !== "reg" && !(lack && lack.length),
+    waitT = x.after
+      ? `after the ${x.after.c.a} hangout on ${md(x.after.day)}`
+      : "";
+  if (x.after && !chain) notes.push(waitT);
+  /* only for the Social Links coming up next: a pick above his level now (DLC Personas have no level cap) */
+  const lvN =
+    x.it &&
+    NEARWIN.has(x.it.win || 0) &&
+    b.p &&
+    b.p.k !== "d" &&
+    !(mine(b.p) || {}).reg &&
+    b.p.l > curLvl()
+      ? b.p.l
+      : 0;
+  if (lvN) notes.push(`once you're Lv ${lvN}`);
+  const nt = notes.length ? ` (${notes.join("; ")})` : "";
+  if (b.how === "reg")
+    return x.backBy
+      ? `you summon it back when you make ${x.backBy}`
+      : `summon it (${yn(b)})${nt}`;
+  if (!b.rc) return "fuse";
+  const fz = `fuse ${b.rc.ings.map((y) => y.n).join(" + ")}`;
+  /* a row he can't do yet: everything it waits for, and nothing to pay for until then */
+  if (lack && lack.length)
+    return (
+      `${fz} once you have ${andList(lack)}` +
+      `${lvN ? ` and you're Lv ${lvN}` : ""}` +
+      `${
+        x.after
+          ? ` (after the ${x.after.c.a} hangout on ${md(x.after.day)})`
+          : ""
+      }`
+    );
+  /* a Persona fused away that isn't registered is gone for good: registering it comes first */
+  const regs = [...new Set([...(clash || []), ...(uses || [])])],
+    steps = [],
+    back = (l) => `summon ${andList(l.map((a) => `${a.n} (${yn(a)})`))} back`;
+  if (regs.length) steps.push(`register ${andList(regs)}`);
+  if (x.first && x.first.length)
+    steps.push(`summon ${andList(x.first.map((a) => `${a.n} (${yn(a)})`))}`);
+  for (const q of x.pre || []) {
+    if (q.before && q.before.length) steps.push(back(q.before));
+    steps.push(`fuse ${q.I.map((z) => z.n).join(" + ")} into ${q.n}`);
+  }
+  if (x.regPre && x.regPre.length) steps.push(`register ${andList(x.regPre)}`);
+  if (x.mid && x.mid.length) steps.push(back(x.mid));
+  /* in a chain of fusions, name what the last one makes too */
+  steps.push(fz + (x.pre && x.pre.length ? ` into ${b.p.n}` : "") + nt);
+  if (again && again.length) steps.push(back(again));
+  return (chain && waitT ? waitT + ": " : "") + steps.join(", then ");
+};
+/* picks use an estimated level until he types his own */
+const lvNote = () =>
+  state.lvl
+    ? ""
+    : derivedLvl() === 10 &&
+        !order.some((it) => /^Reach level/.test(it.t) && state.done.has(it.id))
+      ? `<p class="lvnote">Picks use your level on each day. Lv 10 now is a ` +
+        `guess until you type yours in Settings.</p>`
+      : `<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} ` +
+        `now, going by the last "Reach level" line you checked off. Type yours ` +
+        `in Settings.</p>`;
+const pickLv = (b) => {
+  const o = mine(b.p);
+  return (o && o.lvl) || b.p.l;
+};
 
-        /* ---------- compendium: reference data shared by every playthrough ---------- */
+/* ---------- compendium: reference data shared by every playthrough ---------- */
 const COMP = JSON.parse(document.getElementById("comp").textContent);
 const SK = Object.assign(Object.create(null), COMP.skills);
 const ELN = {
@@ -3481,859 +3452,797 @@ function acInit() {
       });
 }
 
-
-        /* ---------- schedule render ---------- */
-        for (const it of order) {
-          const ps = personaStep(it.t);
-          if (ps) it.ps = ps;
-        }
-        /* a Have card also lists the bases its time slot's fusions need that
+/* ---------- schedule render ---------- */
+for (const it of order) {
+  const ps = personaStep(it.t);
+  if (ps) it.ps = ps;
+}
+/* a Have card also lists the bases its time slot's fusions need that
            no earlier line gives him */
-        {
-          const given = new Set();
-          for (const it of order) {
-            const ps = it.ps;
-            if (!ps) continue;
-            const have = order.find(
-              (x) =>
-                x.day === it.day &&
-                x.slot === it.slot &&
-                x.ps &&
-                x.ps.verb === "Have",
-            );
-            if (have)
-              ps.recs.forEach((rec, j) => {
-                for (const y of rec || [])
-                  if (!given.has(y) && !ps.ns.slice(0, j).includes(y)) {
-                    have.ps.ns.push(y);
-                    have.ps.recs.push(null);
-                    given.add(y);
-                  }
-              });
-            for (const n of ps.ns) given.add(n);
+{
+  const given = new Set();
+  for (const it of order) {
+    const ps = it.ps;
+    if (!ps) continue;
+    const have = order.find(
+      (x) =>
+        x.day === it.day && x.slot === it.slot && x.ps && x.ps.verb === "Have",
+    );
+    if (have)
+      ps.recs.forEach((rec, j) => {
+        for (const y of rec || [])
+          if (!given.has(y) && !ps.ns.slice(0, j).includes(y)) {
+            have.ps.ns.push(y);
+            have.ps.recs.push(null);
+            given.add(y);
           }
-        }
-        /* the walkthrough's own Persona route: lines where it has him get, fuse away or summon a Persona.
+      });
+    for (const n of ps.ns) given.add(n);
+  }
+}
+/* the walkthrough's own Persona route: lines where it has him get, fuse away or summon a Persona.
    Each event: ix (order, with fractions inside one line), kind have / fuse /
    summon / used, the line, and the sub-box */
-        const ROUTE = new Map();
-        {
-          const ev = (n, e) => {
-            if (!CP[n]) return;
-            if (!ROUTE.has(n)) ROUTE.set(n, []);
-            ROUTE.get(n).push(e);
-          };
-          for (const it of order) {
-            const ps = it.ps;
-            if (!ps) continue;
-            ps.ns.forEach((n, j) => {
-              const x = it.ix + j * 0.01,
-                rec = ps.recs[j];
-              if (rec)
-                for (const y of rec) ev(y, { ix: x, kind: "used", it, j });
-              ev(n, {
-                ix: x + 0.001,
-                kind:
-                  ps.verb === "Have"
-                    ? "have"
-                    : ps.verb === "Fuse"
-                      ? "fuse"
-                      : "summon",
-                rec,
-                it,
-                j,
-              });
-            });
-          }
-        }
-        const stepDone = (it, j) =>
-          state.done.has(it.id) || state.done.has(`${it.id}~${j}`);
-        /* a route Persona on hand just before order index ix. Once he has
+const ROUTE = new Map();
+{
+  const ev = (n, e) => {
+    if (!CP[n]) return;
+    if (!ROUTE.has(n)) ROUTE.set(n, []);
+    ROUTE.get(n).push(e);
+  };
+  for (const it of order) {
+    const ps = it.ps;
+    if (!ps) continue;
+    ps.ns.forEach((n, j) => {
+      const x = it.ix + j * 0.01,
+        rec = ps.recs[j];
+      if (rec) for (const y of rec) ev(y, { ix: x, kind: "used", it, j });
+      ev(n, {
+        ix: x + 0.001,
+        kind:
+          ps.verb === "Have" ? "have" : ps.verb === "Fuse" ? "fuse" : "summon",
+        rec,
+        it,
+        j,
+      });
+    });
+  }
+}
+const stepDone = (it, j) =>
+  state.done.has(it.id) || state.done.has(`${it.id}~${j}`);
+/* a route Persona on hand just before order index ix. Once he has
            checked off the line that gets it, his own carried mark decides */
-        function routeHas(n, ix) {
-          let got = null;
-          for (const e of ROUTE.get(n) || []) {
-            if (e.ix >= ix) break;
-            got = e.kind === "used" ? null : e;
-          }
-          return got && !stepDone(got.it, got.j) && !lockOf(n) ? got : null;
-        }
-        function routeAt(a, ix) {
-          let best = null;
-          for (const n of ROUTE.keys()) {
-            if (CP[n].a !== a) continue;
-            const e = routeHas(n, ix);
-            if (e && (!best || e.ix > best.e.ix)) best = { p: CP[n], e };
-          }
-          return best;
-        }
-        /* what the checked-off schedule lines give him, replayed in order: a
+function routeHas(n, ix) {
+  let got = null;
+  for (const e of ROUTE.get(n) || []) {
+    if (e.ix >= ix) break;
+    got = e.kind === "used" ? null : e;
+  }
+  return got && !stepDone(got.it, got.j) && !lockOf(n) ? got : null;
+}
+function routeAt(a, ix) {
+  let best = null;
+  for (const n of ROUTE.keys()) {
+    if (CP[n].a !== a) continue;
+    const e = routeHas(n, ix);
+    if (e && (!best || e.ix > best.e.ix)) best = { p: CP[n], e };
+  }
+  return best;
+}
+/* what the checked-off schedule lines give him, replayed in order: a
            line that gets, fuses or summons a Persona puts it in hand
    and counts it registered (the schedule summons them back later); a fusion line uses up its ingredients */
-        var ROWN = null,
-          ROUTE_READY = true;
-        function ROUTE_OWN(n) {
-          if (!ROUTE_READY) return null;
-          if (!ROWN) routeOwnCompute();
-          const r = ROWN.get(n);
-          return r && (r.reg || r.held) ? r : null;
-        }
-        function routeOwnCompute() {
-          const evs = [];
-          for (const [n, es] of ROUTE)
-            for (const e of es) if (stepDone(e.it, e.j)) evs.push([n, e]);
-          evs.sort((x, y) => x[1].ix - y[1].ix);
-          const m = new Map();
-          for (const [n, e] of evs) {
-            const r = m.get(n) || {
-              reg: false,
-              held: false,
-              route: 1,
-              day: e.it.day,
-            };
-            /* an ingredient he fuses away was his, and the walkthrough registers what it fuses */
-            if (e.kind === "used") {
-              r.held = false;
-              r.reg = true;
-            } else {
-              r.held = true;
-              r.reg = true;
-            }
-            r.day = e.it.day;
-            m.set(n, r);
-          }
-          ROWN = m;
-          /* a carried mark set aside because the replay said the same comes
+var ROWN = null,
+  ROUTE_READY = true;
+function ROUTE_OWN(n) {
+  if (!ROUTE_READY) return null;
+  if (!ROWN) routeOwnCompute();
+  const r = ROWN.get(n);
+  return r && (r.reg || r.held) ? r : null;
+}
+function routeOwnCompute() {
+  const evs = [];
+  for (const [n, es] of ROUTE)
+    for (const e of es) if (stepDone(e.it, e.j)) evs.push([n, e]);
+  evs.sort((x, y) => x[1].ix - y[1].ix);
+  const m = new Map();
+  for (const [n, e] of evs) {
+    const r = m.get(n) || {
+      reg: false,
+      held: false,
+      route: 1,
+      day: e.it.day,
+    };
+    /* an ingredient he fuses away was his, and the walkthrough registers what it fuses */
+    if (e.kind === "used") {
+      r.held = false;
+      r.reg = true;
+    } else {
+      r.held = true;
+      r.reg = true;
+    }
+    r.day = e.it.day;
+    m.set(n, r);
+  }
+  ROWN = m;
+  /* a carried mark set aside because the replay said the same comes
              back once the replay no longer has that Persona */
-          for (const n in PT.tr)
-            if (!m.has(n)) {
-              const o = PT.own[n] || (PT.own[n] = {});
-              if (!("held" in o)) o.held = PT.tr[n];
-              delete PT.tr[n];
-              OWN_TRIM = true;
-            }
-          /* his carried marks that now say the same as the replay add nothing:
+  for (const n in PT.tr)
+    if (!m.has(n)) {
+      const o = PT.own[n] || (PT.own[n] = {});
+      if (!("held" in o)) o.held = PT.tr[n];
+      delete PT.tr[n];
+      OWN_TRIM = true;
+    }
+  /* his carried marks that now say the same as the replay add nothing:
              drop them, so later lines keep moving them.
      A registered mark stays: registering is his record, whatever the schedule lines say */
-          for (const n in PT.own) {
-            const o = PT.own[n],
-              b = baseOwn(n);
-            let ch = false;
-            if ("held" in o && !!o.held === !!(b && b.held)) {
-              if (b && b.route) PT.tr[n] = !!o.held;
-              delete o.held;
-              ch = true;
-            }
-            if (o.reg === false && !(b && b.reg)) {
-              delete o.reg;
-              ch = true;
-            }
-            if (
-              ch &&
-              !Object.keys(o).filter(
-                (k) => o[k] != null && !(Array.isArray(o[k]) && !o[k].length),
-              ).length
-            )
-              delete PT.own[n];
-            if (ch) OWN_TRIM = true;
-          }
-        }
-        var OWN_TRIM = false;
-        /* a fusion line he checks off uses up its ingredients, including ones
+  for (const n in PT.own) {
+    const o = PT.own[n],
+      b = baseOwn(n);
+    let ch = false;
+    if ("held" in o && !!o.held === !!(b && b.held)) {
+      if (b && b.route) PT.tr[n] = !!o.held;
+      delete o.held;
+      ch = true;
+    }
+    if (o.reg === false && !(b && b.reg)) {
+      delete o.reg;
+      ch = true;
+    }
+    if (
+      ch &&
+      !Object.keys(o).filter(
+        (k) => o[k] != null && !(Array.isArray(o[k]) && !o[k].length),
+      ).length
+    )
+      delete PT.own[n];
+    if (ch) OWN_TRIM = true;
+  }
+}
+var OWN_TRIM = false;
+/* a fusion line he checks off uses up its ingredients, including ones
            he marked carried himself; unchecking it gives them back */
-        function useUp(it, j) {
-          const rec = it.ps && it.ps.recs[j];
-          if (!rec) return false;
-          const got = [];
-          for (const y of rec) {
-            const o = PT.own[y];
-            if (o && o.held) {
-              delete o.held;
-              got.push(y);
-            }
-          }
-          if (got.length) PT.cl[`${it.id}~${j}`] = got;
-          return got.length > 0;
-        }
-        function unUse(it, j) {
-          const k = `${it.id}~${j}`,
-            got = PT.cl[k];
-          if (!got) return false;
-          delete PT.cl[k];
-          for (const y of got)
-            PT.own[y] = Object.assign(PT.own[y] || {}, { held: true });
-          return true;
-        }
-        /* a fusion line he hasn't checked off yet that uses n up before order index ix */
-        const routeUses = (n, ix) =>
-          (ROUTE.get(n) || []).some(
-            (e) => e.kind === "used" && e.ix < ix && !stepDone(e.it, e.j),
-          );
-        /* the Persona to recipe for the Persona page: the schedule's fusion of it, if any */
-        function SCHED_REC(p) {
-          const e = (ROUTE.get(p.n) || []).find((e) => e.kind === "fuse");
-          return e ? { rec: e.rec, day: e.it.day } : null;
-        }
-        /* one plan per window of Social Link days (Dark Hour to Dark Hour),
+function useUp(it, j) {
+  const rec = it.ps && it.ps.recs[j];
+  if (!rec) return false;
+  const got = [];
+  for (const y of rec) {
+    const o = PT.own[y];
+    if (o && o.held) {
+      delete o.held;
+      got.push(y);
+    }
+  }
+  if (got.length) PT.cl[`${it.id}~${j}`] = got;
+  return got.length > 0;
+}
+function unUse(it, j) {
+  const k = `${it.id}~${j}`,
+    got = PT.cl[k];
+  if (!got) return false;
+  delete PT.cl[k];
+  for (const y of got)
+    PT.own[y] = Object.assign(PT.own[y] || {}, { held: true });
+  return true;
+}
+/* a fusion line he hasn't checked off yet that uses n up before order index ix */
+const routeUses = (n, ix) =>
+  (ROUTE.get(n) || []).some(
+    (e) => e.kind === "used" && e.ix < ix && !stepDone(e.it, e.j),
+  );
+/* the Persona to recipe for the Persona page: the schedule's fusion of it, if any */
+function SCHED_REC(p) {
+  const e = (ROUTE.get(p.n) || []).find((e) => e.kind === "fuse");
+  return e ? { rec: e.rec, day: e.it.day } : null;
+}
+/* one plan per window of Social Link days (Dark Hour to Dark Hour),
            shared by the schedule chips, the Dark Hour box and Next Social
            Links.
    A fusion recipe avoids the other picks, route Personas the schedule still
    needs, and anything he only carries once that an earlier fusion uses */
-        function planWindow(items, prev) {
-          const out = new Map(),
-            picks = [];
-          prev = prev || {
-            gone: new Set(),
-            hand: new Set(),
-            regd: new Set(),
-            src: new Map(),
-          };
-          if (!items.length) return { out, picks, end: prev };
-          /* route Personas the schedule has on hand now, or still fuses away later: keep them out of other fusions */
-          const ix0 = items[0].ix,
-            keep = new Set(
-              [...ROUTE.keys()].filter(
-                (n) =>
-                  routeHas(n, ix0) ||
-                  (ROUTE.get(n) || []).some(
-                    (e) =>
-                      e.kind === "used" && e.ix >= ix0 && !stepDone(e.it, e.j),
-                  ),
-              ),
-            );
-          const first = new Map();
-          for (const it of items) if (!first.has(it.c.a)) first.set(it.c.a, it);
-          /* the window before this one may have fused away a Persona he carries now, or left him carrying a new one */
-          /* registered, by his own mark or because an earlier row of the plan has him register it */
-          const regd = new Set(prev.regd),
-            isReg = (z) => (mine(z) || {}).reg || regd.has(z.n),
-            src = new Map(prev.src);
-          const regPick = (p) => {
-            const o = mine(p) || {};
-            return {
-              p,
-              how: "reg",
-              y: o.cost != null ? o.cost : estCost(p),
-              est: o.cost == null,
-            };
-          };
-          const pick0 = (a, Ld, ix) => {
-            for (const n of prev.hand) {
-              const p = CP[n];
-              if (p && p.a === a && p.l <= Ld && !routeUses(n, ix))
-                return { p, how: "held", from: src.get(n) };
-            }
-            let b = bringPick(a, Ld, null, ix);
-            if (b && b.how === "held" && prev.gone.has(b.p.n))
-              b = isReg(b.p)
-                ? regPick(b.p)
-                : bringPick(a, Ld, new Set(prev.gone), ix);
-            /* a fusion pick fused away earlier but registered by the plan: summon it */
-            else if (
-              b &&
-              b.how === "fuse" &&
-              prev.gone.has(b.p.n) &&
-              regd.has(b.p.n)
-            )
-              b = regPick(b.p);
-            return b;
-          };
-          for (const [a, it] of first) {
-            const Ld = lvAt(it.day.k);
-            picks.push({ a, it, Ld, b0: pick0(a, Ld, it.ix) });
-          }
-          const names = new Set([
-              ...keep,
-              ...picks.filter((x) => x.b0).map((x) => x.b0.p.n),
-            ]),
-            spent = new Set(prev.gone),
-            hand = new Set(prev.hand),
-            back = new Map();
-          const cost = (y) => {
-            const o = mine(y) || {};
-            return {
-              n: y.n,
-              y: o.cost != null ? o.cost : estCost(y),
-              est: o.cost == null,
-            };
-          };
-          /* the last day in this window that needs each Arcana's pick */
-          const lastA = new Map();
-          for (const it of items) lastA.set(it.c.a, it);
-          const lastOf = (n) => {
-            if (keep.has(n)) return null;
-            const p = picks.find(
-              (z) => (z.b || z.b0) && (z.b || z.b0).p.n === n,
-            );
-            return p ? lastA.get(p.a) : null;
-          };
-          /* a missing ingredient he can fuse first from Personas he has with him */
-          /* another row still needs z after this one */
-          const needLater = (z, x) => {
-            if (!names.has(z.n) || z.n === x.b.p.n) return false;
-            const l = lastOf(z.n);
-            return !(l && l.ix < x.it.ix);
-          };
-          /* a missing ingredient he can fuse first from Personas he has with
+function planWindow(items, prev) {
+  const out = new Map(),
+    picks = [];
+  prev = prev || {
+    gone: new Set(),
+    hand: new Set(),
+    regd: new Set(),
+    src: new Map(),
+  };
+  if (!items.length) return { out, picks, end: prev };
+  /* route Personas the schedule has on hand now, or still fuses away later: keep them out of other fusions */
+  const ix0 = items[0].ix,
+    keep = new Set(
+      [...ROUTE.keys()].filter(
+        (n) =>
+          routeHas(n, ix0) ||
+          (ROUTE.get(n) || []).some(
+            (e) => e.kind === "used" && e.ix >= ix0 && !stepDone(e.it, e.j),
+          ),
+      ),
+    );
+  const first = new Map();
+  for (const it of items) if (!first.has(it.c.a)) first.set(it.c.a, it);
+  /* the window before this one may have fused away a Persona he carries now, or left him carrying a new one */
+  /* registered, by his own mark or because an earlier row of the plan has him register it */
+  const regd = new Set(prev.regd),
+    isReg = (z) => (mine(z) || {}).reg || regd.has(z.n),
+    src = new Map(prev.src);
+  const regPick = (p) => {
+    const o = mine(p) || {};
+    return {
+      p,
+      how: "reg",
+      y: o.cost != null ? o.cost : estCost(p),
+      est: o.cost == null,
+    };
+  };
+  const pick0 = (a, Ld, ix) => {
+    for (const n of prev.hand) {
+      const p = CP[n];
+      if (p && p.a === a && p.l <= Ld && !routeUses(n, ix))
+        return { p, how: "held", from: src.get(n) };
+    }
+    let b = bringPick(a, Ld, null, ix);
+    if (b && b.how === "held" && prev.gone.has(b.p.n))
+      b = isReg(b.p) ? regPick(b.p) : bringPick(a, Ld, new Set(prev.gone), ix);
+    /* a fusion pick fused away earlier but registered by the plan: summon it */
+    else if (b && b.how === "fuse" && prev.gone.has(b.p.n) && regd.has(b.p.n))
+      b = regPick(b.p);
+    return b;
+  };
+  for (const [a, it] of first) {
+    const Ld = lvAt(it.day.k);
+    picks.push({ a, it, Ld, b0: pick0(a, Ld, it.ix) });
+  }
+  const names = new Set([
+      ...keep,
+      ...picks.filter((x) => x.b0).map((x) => x.b0.p.n),
+    ]),
+    spent = new Set(prev.gone),
+    hand = new Set(prev.hand),
+    back = new Map();
+  const cost = (y) => {
+    const o = mine(y) || {};
+    return {
+      n: y.n,
+      y: o.cost != null ? o.cost : estCost(y),
+      est: o.cost == null,
+    };
+  };
+  /* the last day in this window that needs each Arcana's pick */
+  const lastA = new Map();
+  for (const it of items) lastA.set(it.c.a, it);
+  const lastOf = (n) => {
+    if (keep.has(n)) return null;
+    const p = picks.find((z) => (z.b || z.b0) && (z.b || z.b0).p.n === n);
+    return p ? lastA.get(p.a) : null;
+  };
+  /* a missing ingredient he can fuse first from Personas he has with him */
+  /* another row still needs z after this one */
+  const needLater = (z, x) => {
+    if (!names.has(z.n) || z.n === x.b.p.n) return false;
+    const l = lastOf(z.n);
+    return !(l && l.ix < x.it.ix);
+  };
+  /* a missing ingredient he can fuse first from Personas he has with
              him; one another row needs is fine if registered
      (summoned back after), though a recipe without one comes first */
-          const makeFirst = (y, x) => {
-            const ok = (z, loose) => {
-              const o = mine(z) || {},
-                r = isReg(z);
-              return (
-                usable(z) &&
-                z.n !== x.b.p.n &&
-                (loose ? !needLater(z, x) || r : !names.has(z.n)) &&
-                (r || !x.b.rc.ings.includes(z)) &&
-                (hand.has(z.n) || (!spent.has(z.n) && o.held) || r)
-              );
-            };
-            for (const loose of [false, true])
-              for (const rc of recipesOf(y))
-                if (rc.ings.every((z) => ok(z, loose))) return rc.ings;
-            return null;
-          };
-          for (const x of picks) {
-            x.clash = [];
-            x.lack = [];
-            x.first = [];
-            x.again = [];
-            x.uses = [];
-            x.pre = [];
-            x.mid = [];
-            x.regPre = [];
-            if (!x.b0) {
-              x.b = null;
-              continue;
-            }
-            /* an earlier row of this window got it for him: he has it with him, or registered it and summons it */
-            if (x.b0.how === "fuse") {
-              const n = x.b0.p.n;
-              if (hand.has(n))
-                x.b0 = { p: x.b0.p, how: "held", from: src.get(n) };
-              else if (regd.has(n)) x.b0 = regPick(x.b0.p);
-            }
-            const avoid = new Set([...names, ...spent]);
-            avoid.delete(x.b0.p.n);
-            x.avoid = avoid;
-            const S0 = [
-              new Set(spent),
-              new Set(hand),
-              new Map(back),
-              new Set(regd),
-              new Map(src),
-            ];
-            x.b =
-              x.b0.how === "fuse" ? bringPick(x.a, x.Ld, avoid, x.it.ix) : x.b0;
-            if (!x.b) continue;
-            /* a pick he'd summon: once is enough. An earlier row may already summon it back after a fusion */
-            if (x.b.how === "reg") {
-              if (back.has(x.b.p.n)) x.backBy = back.get(x.b.p.n);
-              hand.add(x.b.p.n);
-              src.set(x.b.p.n, { it: x.it });
-              continue;
-            }
-            if (x.b.how === "held" && !x.b.from && !hand.has(x.b.p.n))
-              src.delete(x.b.p.n);
-            /* the pick may change once others are avoided: protect the one it settled on instead */
-            if (x.b.p !== x.b0.p) {
-              names.delete(x.b0.p.n);
-              names.add(x.b.p.n);
-            }
-            /* ingredients he has to make go first, so a registered one they
+  const makeFirst = (y, x) => {
+    const ok = (z, loose) => {
+      const o = mine(z) || {},
+        r = isReg(z);
+      return (
+        usable(z) &&
+        z.n !== x.b.p.n &&
+        (loose ? !needLater(z, x) || r : !names.has(z.n)) &&
+        (r || !x.b.rc.ings.includes(z)) &&
+        (hand.has(z.n) || (!spent.has(z.n) && o.held) || r)
+      );
+    };
+    for (const loose of [false, true])
+      for (const rc of recipesOf(y))
+        if (rc.ings.every((z) => ok(z, loose))) return rc.ings;
+    return null;
+  };
+  for (const x of picks) {
+    x.clash = [];
+    x.lack = [];
+    x.first = [];
+    x.again = [];
+    x.uses = [];
+    x.pre = [];
+    x.mid = [];
+    x.regPre = [];
+    if (!x.b0) {
+      x.b = null;
+      continue;
+    }
+    /* an earlier row of this window got it for him: he has it with him, or registered it and summons it */
+    if (x.b0.how === "fuse") {
+      const n = x.b0.p.n;
+      if (hand.has(n)) x.b0 = { p: x.b0.p, how: "held", from: src.get(n) };
+      else if (regd.has(n)) x.b0 = regPick(x.b0.p);
+    }
+    const avoid = new Set([...names, ...spent]);
+    avoid.delete(x.b0.p.n);
+    x.avoid = avoid;
+    const S0 = [
+      new Set(spent),
+      new Set(hand),
+      new Map(back),
+      new Set(regd),
+      new Map(src),
+    ];
+    x.b = x.b0.how === "fuse" ? bringPick(x.a, x.Ld, avoid, x.it.ix) : x.b0;
+    if (!x.b) continue;
+    /* a pick he'd summon: once is enough. An earlier row may already summon it back after a fusion */
+    if (x.b.how === "reg") {
+      if (back.has(x.b.p.n)) x.backBy = back.get(x.b.p.n);
+      hand.add(x.b.p.n);
+      src.set(x.b.p.n, { it: x.it });
+      continue;
+    }
+    if (x.b.how === "held" && !x.b.from && !hand.has(x.b.p.n))
+      src.delete(x.b.p.n);
+    /* the pick may change once others are avoided: protect the one it settled on instead */
+    if (x.b.p !== x.b0.p) {
+      names.delete(x.b0.p.n);
+      names.add(x.b.p.n);
+    }
+    /* ingredients he has to make go first, so a registered one they
                also use is summoned again before the last fusion */
-            const mk = (y) => {
-              const o = mine(y) || {};
-              return (
-                !isReg(y) &&
-                !o.held &&
-                !hand.has(y.n) &&
-                !routeHas(y.n, x.it.ix)
-              );
-            };
-            const needBack = new Set();
-            const ings =
-              x.b.how === "fuse" && x.b.rc
-                ? x.b.rc.ings.slice().sort((p, q) => mk(q) - mk(p))
-                : [];
-            for (const y of ings) {
-              const o = mine(y) || {},
-                gone = spent.has(y.n);
-              let later = names.has(y.n) && y.n !== x.b.p.n;
-              /* a pick whose hangouts here all come before this one: fuse after them, no second copy needed */
-              if (later) {
-                const l = lastOf(y.n);
-                if (l && l.ix < x.it.ix) {
-                  later = false;
-                  if (!gone || hand.has(y.n))
-                    x.after = !x.after || l.ix > x.after.ix ? l : x.after;
-                }
+    const mk = (y) => {
+      const o = mine(y) || {};
+      return !isReg(y) && !o.held && !hand.has(y.n) && !routeHas(y.n, x.it.ix);
+    };
+    const needBack = new Set();
+    const ings =
+      x.b.how === "fuse" && x.b.rc
+        ? x.b.rc.ings.slice().sort((p, q) => mk(q) - mk(p))
+        : [];
+    for (const y of ings) {
+      const o = mine(y) || {},
+        gone = spent.has(y.n);
+      let later = names.has(y.n) && y.n !== x.b.p.n;
+      /* a pick whose hangouts here all come before this one: fuse after them, no second copy needed */
+      if (later) {
+        const l = lastOf(y.n);
+        if (l && l.ix < x.it.ix) {
+          later = false;
+          if (!gone || hand.has(y.n))
+            x.after = !x.after || l.ix > x.after.ix ? l : x.after;
+        }
+      }
+      const inHand =
+        hand.has(y.n) || (!gone && (o.held || !!routeHas(y.n, x.it.ix)));
+      if (!isReg(y)) {
+        /* one he doesn't have: fuse it first from what he has, or the row waits for it */
+        if (!inHand) {
+          let mf;
+          if (getIng(y).k === "none" && (mf = makeFirst(y, x))) {
+            const q = { n: y.n, I: mf, before: [] };
+            x.pre.push(q);
+            /* made here and another row's pick: register it once made, so that row can summon it */
+            if (later) {
+              x.regPre.push(y.n);
+              regd.add(y.n);
+            }
+            spent.add(y.n);
+            for (const z of mf) {
+              const oz = mine(z) || {},
+                zr = isReg(z),
+                zin = hand.has(z.n) || (!spent.has(z.n) && oz.held);
+              /* the copy another row brings, used once that row's hangouts are over */
+              if (
+                zin &&
+                names.has(z.n) &&
+                z.n !== x.b.p.n &&
+                !needLater(z, x)
+              ) {
+                const l = lastOf(z.n);
+                if (l && (!x.after || l.ix > x.after.ix)) x.after = l;
               }
-              const inHand =
-                hand.has(y.n) ||
-                (!gone && (o.held || !!routeHas(y.n, x.it.ix)));
-              if (!isReg(y)) {
-                /* one he doesn't have: fuse it first from what he has, or the row waits for it */
-                if (!inHand) {
-                  let mf;
-                  if (getIng(y).k === "none" && (mf = makeFirst(y, x))) {
-                    const q = { n: y.n, I: mf, before: [] };
-                    x.pre.push(q);
-                    /* made here and another row's pick: register it once made, so that row can summon it */
-                    if (later) {
-                      x.regPre.push(y.n);
-                      regd.add(y.n);
-                    }
-                    spent.add(y.n);
-                    for (const z of mf) {
-                      const oz = mine(z) || {},
-                        zr = isReg(z),
-                        zin = hand.has(z.n) || (!spent.has(z.n) && oz.held);
-                      /* the copy another row brings, used once that row's hangouts are over */
-                      if (
-                        zin &&
-                        names.has(z.n) &&
-                        z.n !== x.b.p.n &&
-                        !needLater(z, x)
-                      ) {
-                        const l = lastOf(z.n);
-                        if (l && (!x.after || l.ix > x.after.ix)) x.after = l;
-                      }
-                      if (!zr) {
-                        x.uses.push(z.n);
-                        regd.add(z.n);
-                      }
-                      /* an earlier fusion in this chain used it up: summon it back just before this one */
-                      else if (!zin)
-                        (x.pre.length > 1 &&
-                        x.pre.slice(0, -1).some((o) => o.I.includes(z))
-                          ? q.before
-                          : x.first
-                        ).push(cost(z));
-                      if (zr && needLater(z, x)) needBack.add(z);
-                      spent.add(z.n);
-                      hand.delete(z.n);
-                    }
-                  } else x.lack.push(y.n);
-                  continue;
-                }
-                /* in hand: register it before fusing it away; if another row needs it later, summon it back after */
-                if (later || gone || o.held || hand.has(y.n)) {
-                  x.uses.push(y.n);
-                  regd.add(y.n);
-                }
-                if (later) needBack.add(y);
-                spent.add(y.n);
-                hand.delete(y.n);
-                continue;
+              if (!zr) {
+                x.uses.push(z.n);
+                regd.add(z.n);
               }
-              /* registered: summon it to fuse when it isn't in hand, and summon
+              /* an earlier fusion in this chain used it up: summon it back just before this one */
+              else if (!zin)
+                (x.pre.length > 1 &&
+                x.pre.slice(0, -1).some((o) => o.I.includes(z))
+                  ? q.before
+                  : x.first
+                ).push(cost(z));
+              if (zr && needLater(z, x)) needBack.add(z);
+              spent.add(z.n);
+              hand.delete(z.n);
+            }
+          } else x.lack.push(y.n);
+          continue;
+        }
+        /* in hand: register it before fusing it away; if another row needs it later, summon it back after */
+        if (later || gone || o.held || hand.has(y.n)) {
+          x.uses.push(y.n);
+          regd.add(y.n);
+        }
+        if (later) needBack.add(y);
+        spent.add(y.n);
+        hand.delete(y.n);
+        continue;
+      }
+      /* registered: summon it to fuse when it isn't in hand, and summon
                  it again after when something later needs it */
-              if (!inHand)
-                (x.pre.some((q) => q.I.includes(y)) ? x.mid : x.first).push(
-                  cost(y),
-                );
-              if (later) needBack.add(y);
-              spent.add(y.n);
-              hand.delete(y.n);
-            }
-            for (const z of needBack) {
-              x.again.push(cost(z));
-              hand.add(z.n);
-              back.set(z.n, `${x.b.p.n} for ${md(x.it.day)}`);
-              src.set(z.n, { it: x.it, back: 1 });
-            }
-            /* a row that can't be done yet takes nothing and summons nothing:
+      if (!inHand)
+        (x.pre.some((q) => q.I.includes(y)) ? x.mid : x.first).push(cost(y));
+      if (later) needBack.add(y);
+      spent.add(y.n);
+      hand.delete(y.n);
+    }
+    for (const z of needBack) {
+      x.again.push(cost(z));
+      hand.add(z.n);
+      back.set(z.n, `${x.b.p.n} for ${md(x.it.day)}`);
+      src.set(z.n, { it: x.it, back: 1 });
+    }
+    /* a row that can't be done yet takes nothing and summons nothing:
                later rows plan as if it hadn't happened */
-            if (x.lack.length) {
-              spent.clear();
-              hand.clear();
-              back.clear();
-              regd.clear();
-              src.clear();
-              for (const n of S0[0]) spent.add(n);
-              for (const n of S0[1]) hand.add(n);
-              for (const [k, v] of S0[2]) back.set(k, v);
-              for (const n of S0[3]) regd.add(n);
-              for (const [k, v] of S0[4]) src.set(k, v);
-              /* name everything it waits for, the ones it could have fused first too */
-              x.lack = x.b.rc.ings
-                .map((y) => y.n)
-                .filter(
-                  (n) => x.lack.includes(n) || x.pre.some((q) => q.n === n),
-                );
-              x.first = [];
-              x.again = [];
-              x.uses = [];
-              x.pre = [];
-              x.mid = [];
-              x.clash = [];
-              x.regPre = [];
-              x.after = null;
-            } else if (x.b.how === "fuse") {
-              hand.add(x.b.p.n);
-              src.set(x.b.p.n, { it: x.it });
-            }
-          }
-          const byA = new Map(picks.map((x) => [x.a, x]));
-          /* a later day of the same Arcana in this window keeps the box's pick, so every chip agrees with the box */
-          for (const it of items) {
-            const x = byA.get(it.c.a);
-            if (x.it === it) {
-              out.set(it.id, x);
-              continue;
-            }
-            const Ld = lvAt(it.day.k);
-            if (x.b) {
-              out.set(
-                it.id,
-                x.lack && x.lack.length
-                  ? { ...x, it, Ld }
-                  : { ...x, it, Ld, rep: x.it },
-              );
-              continue;
-            }
-            out.set(it.id, {
-              a: it.c.a,
-              it,
-              Ld,
-              b: bringPick(it.c.a, Ld, null, it.ix),
-              clash: [],
-            });
-          }
-          /* what the next window starts from: fused away, and in hand */
-          const gone = new Set([...spent].filter((n) => !hand.has(n)));
-          return { out, picks, end: { gone, hand, regd, src } };
-        }
-        let PLAN = new Map(),
-          WINP = new Map(),
-          NEARWIN = new Set();
-        function planAll() {
-          PLAN = new Map();
-          WINP = new Map();
-          const groups = new Map();
-          for (const it of order)
-            if (earns(it) && !state.done.has(it.id)) {
-              const g = it.win || 0;
-              if (!groups.has(g)) groups.set(g, []);
-              groups.get(g).push(it);
-            }
-          NEARWIN = new Set([...groups.keys()].slice(0, 2));
-          let prev = null;
-          for (const [g, items] of groups) {
-            const r = planWindow(items, prev);
-            prev = r.end;
-            WINP.set(g, r.picks);
-            for (const [id, x] of r.out) PLAN.set(id, x);
-          }
-        }
-        /* the soonest window's pick that is n, if he carries it or the schedule has it for him */
-        function soonPick(n) {
-          const nx = nextItem();
-          if (!nx) return null;
-          const it = order
-            .slice(nx.ix)
-            .find((it) => earns(it) && !state.done.has(it.id));
-          if (!it) return null;
-          for (const x of WINP.get(it.win || 0) || [])
-            if (
-              x.b &&
-              x.b.p.n === n &&
-              (x.b.how === "held" || x.b.how === "route")
-            )
-              return x;
-          return null;
-        }
-        const pickFor = (it) =>
-          PLAN.get(it.id) || {
-            b: bringPick(it.c.a, lvAt(it.day.k), null, it.ix),
-            Ld: lvAt(it.day.k),
-            clash: [],
-          };
-        const fmt = (t) => {
-          let h = esc(t);
-          h = h.replace(
-            /(→ [A-Za-z ]+?(?:\d+|maxed))/g,
-            '<span class="rank">$1</span>',
-          );
-          h = h.replace(
-            /\(missable[^)]*\)/g,
-            (m) => `<span class="miss">${m}</span>`,
-          );
-          h = h.replace(
-            /^Last chance\b/,
-            (m) => `<span class="miss">${m}</span>`,
-          );
-          h = h.replace(/\(optional\)/g, '<span class="opt">(optional)</span>');
-          return h;
-        };
-        const colOf = (c) => (c.a ? ARC[c.a].c : `var(--c-${c.k})`);
-        const pLink = (n) =>
-          `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
-        const arcC = (n) => ARC[CP[n].a].c;
-        const stepHtml = (it) => {
-          const ps = it.ps;
-          const tag =
-            ps.verb === "Fuse"
-              ? "Fuse"
-              : ps.verb === "Summon"
-                ? "Summon"
-                : "Persona";
-          const one = ps.ns.length === 1,
-            n0 = ps.ns[0];
-          const cost = ps.cost
-            ? ` <small>${yen(estCost(CP[n0]))} est.</small>`
-            : "";
-          const tx = one
-            ? `${ps.pre ? esc(ps.pre) + ps.verb.toLowerCase() : ps.verb} ` +
-              `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}`
-            : esc(ps.head);
-          const subs = one
-            ? ""
-            : `<button class="dsum" type="button" aria-expanded="false" hidden>` +
-              `</button><div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
-              ps.ns
-                .map(
-                  (n, i) =>
-                    `<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" ` +
-                    `data-sub="${it.id}" data-n="${i}"><span class="box"></span><span ` +
-                    `class="t">${pLink(n)}</span></label>`,
-                )
-                .join("") +
-              `</div>`;
-          return (
-            `<div class="pstep" data-step="${it.id}" role="group" ` +
-            `aria-labelledby="step-${it.id}" style="--c:` +
-            `${one ? arcC(n0) : "var(--c-vel)"}"><label class="it"><input ` +
-            `type="checkbox" data-id="${it.id}"><span class="box"></span><span ` +
-            `class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span>` +
-            `<span class="tx" id="step-${it.id}">${tx}</span></span></label>${subs}</div>`
-          );
-        };
-        const itemHtml = (it) => {
-          if (it.ps) return stepHtml(it);
-          const c = it.c;
-          const tag = c.a ? c.a : c.k === "stat" ? c.stat : CATS[c.k];
-          const forced = FORCED.test(it.t);
-          const storyTag =
-            forced && tag !== CATS.story
-              ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
+    if (x.lack.length) {
+      spent.clear();
+      hand.clear();
+      back.clear();
+      regd.clear();
+      src.clear();
+      for (const n of S0[0]) spent.add(n);
+      for (const n of S0[1]) hand.add(n);
+      for (const [k, v] of S0[2]) back.set(k, v);
+      for (const n of S0[3]) regd.add(n);
+      for (const [k, v] of S0[4]) src.set(k, v);
+      /* name everything it waits for, the ones it could have fused first too */
+      x.lack = x.b.rc.ings
+        .map((y) => y.n)
+        .filter((n) => x.lack.includes(n) || x.pre.some((q) => q.n === n));
+      x.first = [];
+      x.again = [];
+      x.uses = [];
+      x.pre = [];
+      x.mid = [];
+      x.clash = [];
+      x.regPre = [];
+      x.after = null;
+    } else if (x.b.how === "fuse") {
+      hand.add(x.b.p.n);
+      src.set(x.b.p.n, { it: x.it });
+    }
+  }
+  const byA = new Map(picks.map((x) => [x.a, x]));
+  /* a later day of the same Arcana in this window keeps the box's pick, so every chip agrees with the box */
+  for (const it of items) {
+    const x = byA.get(it.c.a);
+    if (x.it === it) {
+      out.set(it.id, x);
+      continue;
+    }
+    const Ld = lvAt(it.day.k);
+    if (x.b) {
+      out.set(
+        it.id,
+        x.lack && x.lack.length
+          ? { ...x, it, Ld }
+          : { ...x, it, Ld, rep: x.it },
+      );
+      continue;
+    }
+    out.set(it.id, {
+      a: it.c.a,
+      it,
+      Ld,
+      b: bringPick(it.c.a, Ld, null, it.ix),
+      clash: [],
+    });
+  }
+  /* what the next window starts from: fused away, and in hand */
+  const gone = new Set([...spent].filter((n) => !hand.has(n)));
+  return { out, picks, end: { gone, hand, regd, src } };
+}
+let PLAN = new Map(),
+  WINP = new Map(),
+  NEARWIN = new Set();
+function planAll() {
+  PLAN = new Map();
+  WINP = new Map();
+  const groups = new Map();
+  for (const it of order)
+    if (earns(it) && !state.done.has(it.id)) {
+      const g = it.win || 0;
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(it);
+    }
+  NEARWIN = new Set([...groups.keys()].slice(0, 2));
+  let prev = null;
+  for (const [g, items] of groups) {
+    const r = planWindow(items, prev);
+    prev = r.end;
+    WINP.set(g, r.picks);
+    for (const [id, x] of r.out) PLAN.set(id, x);
+  }
+}
+/* the soonest window's pick that is n, if he carries it or the schedule has it for him */
+function soonPick(n) {
+  const nx = nextItem();
+  if (!nx) return null;
+  const it = order
+    .slice(nx.ix)
+    .find((it) => earns(it) && !state.done.has(it.id));
+  if (!it) return null;
+  for (const x of WINP.get(it.win || 0) || [])
+    if (x.b && x.b.p.n === n && (x.b.how === "held" || x.b.how === "route"))
+      return x;
+  return null;
+}
+const pickFor = (it) =>
+  PLAN.get(it.id) || {
+    b: bringPick(it.c.a, lvAt(it.day.k), null, it.ix),
+    Ld: lvAt(it.day.k),
+    clash: [],
+  };
+const fmt = (t) => {
+  let h = esc(t);
+  h = h.replace(
+    /(→ [A-Za-z ]+?(?:\d+|maxed))/g,
+    '<span class="rank">$1</span>',
+  );
+  h = h.replace(/\(missable[^)]*\)/g, (m) => `<span class="miss">${m}</span>`);
+  h = h.replace(/^Last chance\b/, (m) => `<span class="miss">${m}</span>`);
+  h = h.replace(/\(optional\)/g, '<span class="opt">(optional)</span>');
+  return h;
+};
+const colOf = (c) => (c.a ? ARC[c.a].c : `var(--c-${c.k})`);
+const pLink = (n) =>
+  `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
+const arcC = (n) => ARC[CP[n].a].c;
+const stepHtml = (it) => {
+  const ps = it.ps;
+  const tag =
+    ps.verb === "Fuse" ? "Fuse" : ps.verb === "Summon" ? "Summon" : "Persona";
+  const one = ps.ns.length === 1,
+    n0 = ps.ns[0];
+  const cost = ps.cost ? ` <small>${yen(estCost(CP[n0]))} est.</small>` : "";
+  const tx = one
+    ? `${ps.pre ? esc(ps.pre) + ps.verb.toLowerCase() : ps.verb} ` +
+      `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}`
+    : esc(ps.head);
+  const subs = one
+    ? ""
+    : `<button class="dsum" type="button" aria-expanded="false" hidden>` +
+      `</button><div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
+      ps.ns
+        .map(
+          (n, i) =>
+            `<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" ` +
+            `data-sub="${it.id}" data-n="${i}"><span class="box"></span><span ` +
+            `class="t">${pLink(n)}</span></label>`,
+        )
+        .join("") +
+      `</div>`;
+  return (
+    `<div class="pstep" data-step="${it.id}" role="group" ` +
+    `aria-labelledby="step-${it.id}" style="--c:` +
+    `${one ? arcC(n0) : "var(--c-vel)"}"><label class="it"><input ` +
+    `type="checkbox" data-id="${it.id}"><span class="box"></span><span ` +
+    `class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span>` +
+    `<span class="tx" id="step-${it.id}">${tx}</span></span></label>${subs}</div>`
+  );
+};
+const itemHtml = (it) => {
+  if (it.ps) return stepHtml(it);
+  const c = it.c;
+  const tag = c.a ? c.a : c.k === "stat" ? c.stat : CATS[c.k];
+  const forced = FORCED.test(it.t);
+  const storyTag =
+    forced && tag !== CATS.story
+      ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
+      : "";
+  const statTag =
+    c.k !== "stat" && c.stat
+      ? `<span class="tag k" style="--c:var(--c-stat)">${esc(c.stat)}</span>`
+      : "";
+  let extra = "";
+  if (earns(it)) extra += `<span class="carry" data-id="${it.id}"></span>`;
+  const un = UNL.get(it.id);
+  if (un)
+    extra += un
+      .map((p) => {
+        const P = PERS[p];
+        return (
+          `<a class="chip" href="#p/${CP[p].slug}" style="--c:${ARC[P.a].c}">` +
+          `<b>Unlocks</b>${esc(p)} · Lv ${P.l}` +
+          `${GATES[p].after ? ` · from ${gateMd(GATES[p])}` : ""}</a>`
+        );
+      })
+      .join("");
+  return (
+    `<label class="it${forced ? " forced" : ""}" style="--c:${colOf(c)}">` +
+    `<input type="checkbox" data-id="${it.id}"><span class="box"></span>` +
+    `<span class="t">${storyTag}` +
+    `${
+      tag
+        ? `<span class="tag${c.a ? "" : " k"}"` +
+          `${
+            STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""
+          }>${esc(tag)}</span>`
+        : ""
+    }${statTag}` +
+    `<span class="tx">${fmt(it.t)}</span>` +
+    `${extra ? `<span class="chips">${extra}</span>` : ""}</span></label>`
+  );
+};
+const dayHtml = (day, prev) => {
+  const wd = WD[new Date(yr(day.m), day.m - 1, day.d).getDay()];
+  let free = "";
+  if (prev && prev.m === day.m) {
+    const gap = [];
+    for (let x = prev.d + 1; x < day.d; x++) gap.push(`${day.m}/${x}`);
+    if (gap.length)
+      free =
+        `<span class="free">Free before: ` +
+        `${
+          gap.length > 3 ? gap[0] + "–" + gap[gap.length - 1] : gap.join(", ")
+        }</span>`;
+  }
+  const rankUps = new Set(
+    day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.c.a)),
+  );
+  const rankUpMarks = [...rankUps]
+    .map(
+      (a) =>
+        `<span class="rankup" role="img" title="${a} rank-up" ` +
+        `style="--c:${ARC[a].c}"></span>`,
+    )
+    .join("");
+  return (
+    `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
+    `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
+    `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
+    `<button class="dsum" type="button" aria-expanded="false" ` +
+    `hidden></button>${free}</div>` +
+    day.slots
+      .map(
+        (s) =>
+          `<div class="slot" data-s="${s.slot}"><div ` +
+          `class="sl${s.slot === "DH" ? " dh2" : ""}">${SLOTS[s.slot][0]}` +
+          `</div><div>` +
+          (s.slot === "DH" && PREP.get(day.k) && PREP.get(day.k).length
+            ? `<div class="prep" data-k="${day.k}"></div>`
+            : "") +
+          s.items.map(itemHtml).join("") +
+          `</div></div>`,
+      )
+      .join("") +
+    `</section>`
+  );
+};
+const months = [];
+for (const day of days) {
+  const key = `${yr(day.m)}-${day.m}`;
+  let mo = months[months.length - 1];
+  if (!mo || mo.key !== key) {
+    mo = { key, m: day.m, days: [] };
+    months.push(mo);
+  }
+  mo.days.push(day);
+}
+const list = document.getElementById("list");
+list.innerHTML = months
+  .map(
+    (mo) =>
+      `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${yr(mo.m)}</h2>` +
+      mo.days.map((d, i) => dayHtml(d, mo.days[i - 1])).join("") +
+      `</div>`,
+  )
+  .join("");
+const boxes = new Map();
+for (const b of list.querySelectorAll("input[data-id]"))
+  boxes.set(b.dataset.id, b);
+const subBoxes = [...list.querySelectorAll("input[data-sub]")];
+const subId = (b) => `${b.dataset.sub}~${b.dataset.n}`;
+const personaCards = [...list.querySelectorAll(".pstep:has(.subs)")];
+const byId = new Map(order.map((it) => [it.id, it]));
+const carries = [...list.querySelectorAll(".carry")],
+  preps = [...list.querySelectorAll(".prep")];
+document.getElementById("key").innerHTML = Object.entries(CATS)
+  .filter(([k, v]) => v)
+  .map(
+    ([k, v]) =>
+      `<span class="tag k" style="--c:var(--c-${k})">${k === "vel" ? "Persona, Fuse, Summon" : v}</span>`,
+  )
+  .join("");
+
+const carryHtml = (it) => {
+  const x = pickFor(it),
+    { b, Ld } = x;
+  const A = ARC[it.c.a];
+  return b
+    ? `<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>` +
+        `${esc(b.p.n)} · Lv ${pickLv(b)} · ` +
+        `${esc(
+          b.how === "fuse"
+            ? x.after
+              ? `fuse it after the ${md(x.after.day)} hangout`
+              : "fuse it"
+            : b.how === "route"
+              ? `schedule, ${md(b.e.it.day)}`
+              : howText(b, x),
+        )}</a>`
+    : `<span class="chip dim" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</span>`;
+};
+
+/* ---------- guide render ---------- */
+/* a special recipe ingredient that opens later than the Persona's own gate */
+const recLate = (p) => {
+  let best = null;
+  const k0 = gateK(GATES[p]);
+  for (const x of CP[p].rec || []) {
+    const g = GATES[x];
+    if (g && g.it && gateK(g) > k0 && (!best || gateK(g) > gateK(best.g)))
+      best = { x, g };
+  }
+  return best;
+};
+const dayAt = (k) => (days.find((d) => d.k >= k) || days[days.length - 1]).k;
+let unlOpen = false;
+function renderUnlocks() {
+  const rows = [];
+  for (const p in GATES) {
+    const g = GATES[p];
+    if (g.it) rows.push({ p, g });
+  }
+  rows.sort((x, y) => gateK(x.g) - gateK(y.g) || PERS[x.p].l - PERS[y.p].l);
+  const nOpen = rows.filter(({ g }) => gateOpen(g)).length;
+  document.getElementById("unlocks").innerHTML =
+    rows
+      .filter(({ g }) => unlOpen || !gateOpen(g))
+      .map(({ p, g }) => {
+        const P = PERS[p];
+        const got = gateOpen(g);
+        return (
+          `<tr class="${got ? "got" : ""}"><td class="n"><a href="#day-` +
+          `${dayAt(gateK(g))}">${gateMd(g)}</a></td><td><span class="pill" ` +
+          `style="--c:${ARC[P.a].c}">${P.a}</span>${plink(p)} <small ` +
+          `class="src">Lv ${P.l}</small></td><td>` +
+          `${esc(g.why)}${(() => {
+            const l = recLate(p);
+            return l
+              ? `. Its recipe also needs ${esc(l.x)}, from ${gateMd(l.g)}`
               : "";
-          const statTag =
-            c.k !== "stat" && c.stat
-              ? `<span class="tag k" style="--c:var(--c-stat)">${esc(c.stat)}</span>`
-              : "";
-          let extra = "";
-          if (earns(it))
-            extra += `<span class="carry" data-id="${it.id}"></span>`;
-          const un = UNL.get(it.id);
-          if (un)
-            extra += un
-              .map((p) => {
-                const P = PERS[p];
-                return (
-                  `<a class="chip" href="#p/${CP[p].slug}" style="--c:${ARC[P.a].c}">` +
-                  `<b>Unlocks</b>${esc(p)} · Lv ${P.l}` +
-                  `${GATES[p].after ? ` · from ${gateMd(GATES[p])}` : ""}</a>`
-                );
-              })
-              .join("");
-          return (
-            `<label class="it${forced ? " forced" : ""}" style="--c:${colOf(c)}">` +
-            `<input type="checkbox" data-id="${it.id}"><span class="box"></span>` +
-            `<span class="t">${storyTag}` +
-            `${
-              tag
-                ? `<span class="tag${c.a ? "" : " k"}"` +
-                  `${
-                    STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""
-                  }>${esc(tag)}</span>`
-                : ""
-            }${statTag}` +
-            `<span class="tx">${fmt(it.t)}</span>` +
-            `${
-              extra ? `<span class="chips">${extra}</span>` : ""
-            }</span></label>`
-          );
-        };
-        const dayHtml = (day, prev) => {
-          const wd = WD[new Date(yr(day.m), day.m - 1, day.d).getDay()];
-          let free = "";
-          if (prev && prev.m === day.m) {
-            const gap = [];
-            for (let x = prev.d + 1; x < day.d; x++) gap.push(`${day.m}/${x}`);
-            if (gap.length)
-              free =
-                `<span class="free">Free before: ` +
-                `${
-                  gap.length > 3
-                    ? gap[0] + "–" + gap[gap.length - 1]
-                    : gap.join(", ")
-                }</span>`;
-          }
-          const rankUps = new Set(
-            day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.c.a)),
-          );
-          const rankUpMarks = [...rankUps]
-            .map(
-              (a) =>
-                `<span class="rankup" role="img" title="${a} rank-up" ` +
-                `style="--c:${ARC[a].c}"></span>`,
-            )
-            .join("");
-          return (
-            `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
-            `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
-            `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
-            `<button class="dsum" type="button" aria-expanded="false" ` +
-            `hidden></button>${free}</div>` +
-            day.slots
-              .map(
-                (s) =>
-                  `<div class="slot" data-s="${s.slot}"><div ` +
-                  `class="sl${s.slot === "DH" ? " dh2" : ""}">${SLOTS[s.slot][0]}` +
-                  `</div><div>` +
-                  (s.slot === "DH" && PREP.get(day.k) && PREP.get(day.k).length
-                    ? `<div class="prep" data-k="${day.k}"></div>`
-                    : "") +
-                  s.items.map(itemHtml).join("") +
-                  `</div></div>`,
-              )
-              .join("") +
-            `</section>`
-          );
-        };
-        const months = [];
-        for (const day of days) {
-          const key = `${yr(day.m)}-${day.m}`;
-          let mo = months[months.length - 1];
-          if (!mo || mo.key !== key) {
-            mo = { key, m: day.m, days: [] };
-            months.push(mo);
-          }
-          mo.days.push(day);
-        }
-        const list = document.getElementById("list");
-        list.innerHTML = months
-          .map(
-            (mo) =>
-              `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${yr(mo.m)}</h2>` +
-              mo.days.map((d, i) => dayHtml(d, mo.days[i - 1])).join("") +
-              `</div>`,
-          )
-          .join("");
-        const boxes = new Map();
-        for (const b of list.querySelectorAll("input[data-id]"))
-          boxes.set(b.dataset.id, b);
-        const subBoxes = [...list.querySelectorAll("input[data-sub]")];
-        const subId = (b) => `${b.dataset.sub}~${b.dataset.n}`;
-        const personaCards = [...list.querySelectorAll(".pstep:has(.subs)")];
-        const byId = new Map(order.map((it) => [it.id, it]));
-        const carries = [...list.querySelectorAll(".carry")],
-          preps = [...list.querySelectorAll(".prep")];
-        document.getElementById("key").innerHTML = Object.entries(CATS)
-          .filter(([k, v]) => v)
-          .map(
-            ([k, v]) =>
-              `<span class="tag k" style="--c:var(--c-${k})">${k === "vel" ? "Persona, Fuse, Summon" : v}</span>`,
-          )
-          .join("");
+          })()}</td></tr>`
+        );
+      })
+      .join("") +
+    /* Personas an Elizabeth request unlocks: no fixed date */
+    REQ_UNLOCKS.filter((p) => unlOpen || !PT.req.includes(p.u.n))
+      .map(
+        (p) =>
+          `<tr class="${PT.req.includes(p.u.n) ? "got" : ""}"><td ` +
+          `class="n">Request</td><td><span class="pill" style="--c:${ARC[p.a].c}` +
+          `">${p.a}</span>${plink(p.n)} <small class="src">Lv ${p.l}</small></td>` +
+          `<td>Elizabeth's request #${p.u.n}` +
+          `${reqOpen(p.u.n) ? `, from ${reqOpen(p.u.n)}` : ""}, ` +
+          `${esc(p.u.ask || "")} (reward: ${esc(p.u.item)})</td></tr>`,
+      )
+      .join("") +
+    (nOpen
+      ? `<tr><td colspan="3"><button type="button" class="sm" id="unlshow">` +
+        `${
+          unlOpen ? "Hide the ones already open" : `Show ${nOpen} already open`
+        }` +
+        `</button></td></tr>`
+      : "");
+}
 
-        const carryHtml = (it) => {
-          const x = pickFor(it),
-            { b, Ld } = x;
-          const A = ARC[it.c.a];
-          return b
-            ? `<a class="chip" href="#p/${b.p.slug}" style="--c:${A.c}"><b>Bring</b>` +
-                `${esc(b.p.n)} · Lv ${pickLv(b)} · ` +
-                `${esc(
-                  b.how === "fuse"
-                    ? x.after
-                      ? `fuse it after the ${md(x.after.day)} hangout`
-                      : "fuse it"
-                    : b.how === "route"
-                      ? `schedule, ${md(b.e.it.day)}`
-                      : howText(b, x),
-                )}</a>`
-            : `<span class="chip dim" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</span>`;
-        };
-
-        /* ---------- guide render ---------- */
-        /* a special recipe ingredient that opens later than the Persona's own gate */
-        const recLate = (p) => {
-          let best = null;
-          const k0 = gateK(GATES[p]);
-          for (const x of CP[p].rec || []) {
-            const g = GATES[x];
-            if (
-              g &&
-              g.it &&
-              gateK(g) > k0 &&
-              (!best || gateK(g) > gateK(best.g))
-            )
-              best = { x, g };
-          }
-          return best;
-        };
-        const dayAt = (k) =>
-          (days.find((d) => d.k >= k) || days[days.length - 1]).k;
-        let unlOpen = false;
-        function renderUnlocks() {
-          const rows = [];
-          for (const p in GATES) {
-            const g = GATES[p];
-            if (g.it) rows.push({ p, g });
-          }
-          rows.sort(
-            (x, y) => gateK(x.g) - gateK(y.g) || PERS[x.p].l - PERS[y.p].l,
-          );
-          const nOpen = rows.filter(({ g }) => gateOpen(g)).length;
-          document.getElementById("unlocks").innerHTML =
-            rows
-              .filter(({ g }) => unlOpen || !gateOpen(g))
-              .map(({ p, g }) => {
-                const P = PERS[p];
-                const got = gateOpen(g);
-                return (
-                  `<tr class="${got ? "got" : ""}"><td class="n"><a href="#day-` +
-                  `${dayAt(gateK(g))}">${gateMd(g)}</a></td><td><span class="pill" ` +
-                  `style="--c:${ARC[P.a].c}">${P.a}</span>${plink(p)} <small ` +
-                  `class="src">Lv ${P.l}</small></td><td>` +
-                  `${esc(g.why)}${(() => {
-                    const l = recLate(p);
-                    return l
-                      ? `. Its recipe also needs ${esc(l.x)}, from ${gateMd(l.g)}`
-                      : "";
-                  })()}</td></tr>`
-                );
-              })
-              .join("") +
-            /* Personas an Elizabeth request unlocks: no fixed date */
-            REQ_UNLOCKS.filter((p) => unlOpen || !PT.req.includes(p.u.n))
-              .map(
-                (p) =>
-                  `<tr class="${PT.req.includes(p.u.n) ? "got" : ""}"><td ` +
-                  `class="n">Request</td><td><span class="pill" style="--c:${ARC[p.a].c}` +
-                  `">${p.a}</span>${plink(p.n)} <small class="src">Lv ${p.l}</small></td>` +
-                  `<td>Elizabeth's request #${p.u.n}` +
-                  `${reqOpen(p.u.n) ? `, from ${reqOpen(p.u.n)}` : ""}, ` +
-                  `${esc(p.u.ask || "")} (reward: ${esc(p.u.item)})</td></tr>`,
-              )
-              .join("") +
-            (nOpen
-              ? `<tr><td colspan="3"><button type="button" class="sm" id="unlshow">` +
-                `${
-                  unlOpen
-                    ? "Hide the ones already open"
-                    : `Show ${nOpen} already open`
-                }` +
-                `</button></td></tr>`
-              : "");
-        }
-
-        /* ---------- social tab ---------- */
-        class SocialTab {
+/* ---------- social tab ---------- */
+class SocialTab {
   #panel;
   #links;
   #bonus;
@@ -4423,1178 +4332,1127 @@ function acInit() {
   }
 }
 
-        function paintSocial() {
-          const gameState = new GameState(order, state.done);
-          const address = decodeURIComponent(location.hash.slice(1));
-          new SocialTab(
-            panels.social,
-            SOCIAL_LINKS,
-            SOCIAL_LINK_BONUS,
-            gameState,
-          ).paint(socialLinkAt(address));
-        }
+function paintSocial() {
+  const gameState = new GameState(order, state.done);
+  const address = decodeURIComponent(location.hash.slice(1));
+  new SocialTab(
+    panels.social,
+    SOCIAL_LINKS,
+    SOCIAL_LINK_BONUS,
+    gameState,
+  ).paint(socialLinkAt(address));
+}
 
-        /* ---------- paint ---------- */
-        /* locks only change with gate checkoffs, the date, DLC, requests or his
+/* ---------- paint ---------- */
+/* locks only change with gate checkoffs, the date, DLC, requests or his
            compendium; rebuild them then, not on every checkoff */
-        let lastSig = null;
-        function lockSig() {
-          let x = `${PT.dateK || 0}|${progK()}|${JSON.stringify(PT.dlc)}|${PT.req.join(",")}|`;
-          for (const n in GATES) {
-            const g = GATES[n];
-            x += g.it && state.done.has(g.it.id) ? 1 : 0;
-          }
-          for (const n in PT.own) {
-            const o = PT.own[n];
-            x += `${n}${o.reg ? 1 : o.reg === false ? 0 : ""}${o.held ? 1 : o.held === false ? 0 : ""};`;
-          }
-          if (ROWN)
-            for (const [n, o] of ROWN)
-              x += `r${n}${o.reg ? 1 : 0}${o.held ? 1 : 0};`;
-          return x;
-        }
-        const nextItem = () => order.find((it) => !state.done.has(it.id));
-        const lvlIn = document.getElementById("lvl"),
-          showAboveIn = document.getElementById("showabove");
-        function paintLvl() {
-          lvlIn.value = state.lvl || "";
-          lvlIn.placeholder = curLvl();
-          showAboveIn.checked = PT.opts.showAboveLevel;
-          showAboveIn.disabled = !state.lvl;
-        }
-        /* checking items off folds lines and days away above or around what
+let lastSig = null;
+function lockSig() {
+  let x = `${PT.dateK || 0}|${progK()}|${JSON.stringify(PT.dlc)}|${PT.req.join(",")}|`;
+  for (const n in GATES) {
+    const g = GATES[n];
+    x += g.it && state.done.has(g.it.id) ? 1 : 0;
+  }
+  for (const n in PT.own) {
+    const o = PT.own[n];
+    x += `${n}${o.reg ? 1 : o.reg === false ? 0 : ""}${o.held ? 1 : o.held === false ? 0 : ""};`;
+  }
+  if (ROWN)
+    for (const [n, o] of ROWN) x += `r${n}${o.reg ? 1 : 0}${o.held ? 1 : 0};`;
+  return x;
+}
+const nextItem = () => order.find((it) => !state.done.has(it.id));
+const lvlIn = document.getElementById("lvl"),
+  showAboveIn = document.getElementById("showabove");
+function paintLvl() {
+  lvlIn.value = state.lvl || "";
+  lvlIn.placeholder = curLvl();
+  showAboveIn.checked = PT.opts.showAboveLevel;
+  showAboveIn.disabled = !state.lvl;
+}
+/* checking items off folds lines and days away above or around what
            he's reading: keep the next open line where it was */
-        function schedAnchor(el) {
-          const L = document.getElementById("schedule");
-          if (L.hidden) return null;
-          if (el) return { el, top: el.getBoundingClientRect().top };
-          const top = document
-            .querySelector(".bar")
-            .getBoundingClientRect().bottom;
-          for (const lab of document.querySelectorAll(
-            "#list label.it:not(.x)",
-          )) {
-            const r = lab.getBoundingClientRect();
-            if (r.height > 0 && r.top >= top) return { el: lab, top: r.top };
-          }
-          return null;
-        }
-        function keepAnchor(a) {
-          if (!a || !a.el.isConnected) return;
-          const d = a.el.getBoundingClientRect().top - a.top;
-          if (Math.abs(d) >= 1)
-            window.scrollBy({ top: d, behavior: "instant" });
-        }
-        /* what a fusion line waits for: nothing once its Persona is his,
+function schedAnchor(el) {
+  const L = document.getElementById("schedule");
+  if (L.hidden) return null;
+  if (el) return { el, top: el.getBoundingClientRect().top };
+  const top = document.querySelector(".bar").getBoundingClientRect().bottom;
+  for (const lab of document.querySelectorAll("#list label.it:not(.x)")) {
+    const r = lab.getBoundingClientRect();
+    if (r.height > 0 && r.top >= top) return { el: lab, top: r.top };
+  }
+  return null;
+}
+function keepAnchor(a) {
+  if (!a || !a.el.isConnected) return;
+  const d = a.el.getBoundingClientRect().top - a.top;
+  if (Math.abs(d) >= 1) window.scrollBy({ top: d, behavior: "instant" });
+}
+/* what a fusion line waits for: nothing once its Persona is his,
            otherwise its recipe's ingredients he hasn't registered or isn't
            carrying */
-        const needsFor = (it, j) =>
-          !it.ps.recs[j] || stepDone(it, j) || mine(CP[it.ps.ns[j]])
-            ? []
-            : it.ps.recs[j].filter((n) => !mine(CP[n]));
-        function showNeeds(box, needs) {
-          box.disabled = needs.length > 0;
-          box.parentElement.classList.toggle("blocked", box.disabled);
-          box.title = box.disabled ? `Needs ${andList(needs)}` : "";
-        }
-        /* a day's or a card's button for the lines it folded away */
-        function paintShowDone(sum, folded) {
-          sum.hidden = !folded;
-          if (sum.hidden) return;
-          const open = sum.closest(".pstep, .day").classList.contains("open");
-          sum.textContent = open ? "Hide done" : `Show done: ${folded}`;
-          sum.setAttribute("aria-expanded", String(open));
-        }
-        function paint(el) {
-          const a = schedAnchor(el);
-          paintNow();
-          keepAnchor(a);
-        }
-        function paintNow() {
-          routeOwnCompute();
-          if (OWN_TRIM) {
-            OWN_TRIM = false;
-            ptStore();
-          }
-          const sig = lockSig();
-          if (sig !== lastSig) {
-            lastSig = sig;
-            refreshLocks();
-          }
-          BRING = new Map();
-          const nx = nextItem(),
-            nxI = nx ? nx.ix : order.length;
-          for (const [id, b] of boxes) {
-            b.checked = state.done.has(id);
-            const lab = b.parentElement;
-            lab.classList.toggle("x", b.checked);
-            lab.classList.toggle("past", byId.get(id).ix < nxI);
-            const st = lab.parentElement;
-            if (st.classList.contains("pstep"))
-              st.classList.toggle("past", b.checked && byId.get(id).ix < nxI);
-          }
-          for (const b of subBoxes) {
-            b.checked =
-              state.done.has(b.dataset.sub) || state.done.has(subId(b));
-            b.parentElement.classList.toggle("x", b.checked);
-            const it = byId.get(b.dataset.sub),
-              j = +b.dataset.n;
-            if (it.ps.recs[j]) showNeeds(b, needsFor(it, j));
-          }
-          for (const [id, b] of boxes) {
-            const ps = byId.get(id).ps;
-            if (!ps || ps.verb !== "Fuse") continue;
-            if (ps.ns.length === 1) {
-              if (ps.recs[0]) showNeeds(b, needsFor(byId.get(id), 0));
-              continue;
-            }
-            /* the card's own box fuses every line in order, so what an
+const needsFor = (it, j) =>
+  !it.ps.recs[j] || stepDone(it, j) || mine(CP[it.ps.ns[j]])
+    ? []
+    : it.ps.recs[j].filter((n) => !mine(CP[n]));
+function showNeeds(box, needs) {
+  box.disabled = needs.length > 0;
+  box.parentElement.classList.toggle("blocked", box.disabled);
+  box.title = box.disabled ? `Needs ${andList(needs)}` : "";
+}
+/* a day's or a card's button for the lines it folded away */
+function paintShowDone(sum, folded) {
+  sum.hidden = !folded;
+  if (sum.hidden) return;
+  const open = sum.closest(".pstep, .day").classList.contains("open");
+  sum.textContent = open ? "Hide done" : `Show done: ${folded}`;
+  sum.setAttribute("aria-expanded", String(open));
+}
+function paint(el) {
+  const a = schedAnchor(el);
+  paintNow();
+  keepAnchor(a);
+}
+function paintNow() {
+  routeOwnCompute();
+  if (OWN_TRIM) {
+    OWN_TRIM = false;
+    ptStore();
+  }
+  const sig = lockSig();
+  if (sig !== lastSig) {
+    lastSig = sig;
+    refreshLocks();
+  }
+  BRING = new Map();
+  const nx = nextItem(),
+    nxI = nx ? nx.ix : order.length;
+  for (const [id, b] of boxes) {
+    b.checked = state.done.has(id);
+    const lab = b.parentElement;
+    lab.classList.toggle("x", b.checked);
+    lab.classList.toggle("past", byId.get(id).ix < nxI);
+    const st = lab.parentElement;
+    if (st.classList.contains("pstep"))
+      st.classList.toggle("past", b.checked && byId.get(id).ix < nxI);
+  }
+  for (const b of subBoxes) {
+    b.checked = state.done.has(b.dataset.sub) || state.done.has(subId(b));
+    b.parentElement.classList.toggle("x", b.checked);
+    const it = byId.get(b.dataset.sub),
+      j = +b.dataset.n;
+    if (it.ps.recs[j]) showNeeds(b, needsFor(it, j));
+  }
+  for (const [id, b] of boxes) {
+    const ps = byId.get(id).ps;
+    if (!ps || ps.verb !== "Fuse") continue;
+    if (ps.ns.length === 1) {
+      if (ps.recs[0]) showNeeds(b, needsFor(byId.get(id), 0));
+      continue;
+    }
+    /* the card's own box fuses every line in order, so what an
                earlier line makes counts as his */
-            const it = byId.get(id);
-            b.disabled = ps.ns.some((n, j) =>
-              needsFor(it, j).some((y) => !ps.ns.slice(0, j).includes(y)),
+    const it = byId.get(id);
+    b.disabled = ps.ns.some((n, j) =>
+      needsFor(it, j).some((y) => !ps.ns.slice(0, j).includes(y)),
+    );
+    b.parentElement.classList.toggle("blocked", b.disabled);
+  }
+  for (const day of days) {
+    const el = document.getElementById("day-" + day.k);
+    const past = (it) => it.ix < nxI;
+    const all = day.slots.every((s) => s.items.every(past));
+    el.classList.toggle("done", all);
+    el.classList.toggle("now", !!nx && nx.day === day);
+    const fin = [];
+    let lines = 0;
+    for (const s of day.slots) {
+      const sd = s.items.every(past);
+      el.querySelector(`.slot[data-s="${s.slot}"]`).classList.toggle(
+        "sdone",
+        sd,
+      );
+      if (sd) fin.push(SLOTS[s.slot][0]);
+      else lines += s.items.filter(past).length;
+    }
+    const folded = [
+      ...fin,
+      lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : "",
+    ];
+    paintShowDone(
+      el.querySelector(".dh .dsum"),
+      all ? "" : folded.filter(Boolean).join(", "),
+    );
+  }
+  for (const card of personaCards) {
+    const n = card.querySelectorAll("label.sub.x:not(.hold)").length;
+    paintShowDone(
+      card.querySelector(".dsum"),
+      n ? `${n} ${n === 1 ? "Persona" : "Personas"}` : "",
+    );
+  }
+  for (const mo of months) {
+    document.getElementById("month-" + mo.key).classList.toggle(
+      "done",
+      mo.days.every((d) =>
+        document.getElementById("day-" + d.k).classList.contains("done"),
+      ),
+    );
+  }
+  let n = 0;
+  for (const id of state.done) if (boxes.has(id)) n++;
+  const tot = order.length;
+  document.getElementById("fill").style.width =
+    ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
+  document.getElementById("where").innerHTML = nx
+    ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
+      `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
+      `${SLOTS[nx.slot][0]}</span>`
+    : `All ${tot} done`;
+  if (document.activeElement !== lvlIn) paintLvl();
+  planAll();
+  for (const s of carries) s.innerHTML = carryHtml(byId.get(s.dataset.id));
+  for (const el of preps) {
+    const picks = WINP.get(+el.dataset.k) || [];
+    el.hidden = !picks.length;
+    if (!picks.length) continue;
+    el.innerHTML =
+      `<h4>Personas for the next Social Links</h4><div class="chips">` +
+      picks
+        .map((x) => {
+          const { a, it, Ld, b } = x,
+            A = ARC[a];
+          if (!b)
+            return (
+              `<span class="chip dim" style="--c:${A.c}"><b>${esc(a)}</b>` +
+              `None at Lv ${Ld} yet<small>${md(it.day)}</small></span>`
             );
-            b.parentElement.classList.toggle("blocked", b.disabled);
-          }
-          for (const day of days) {
-            const el = document.getElementById("day-" + day.k);
-            const past = (it) => it.ix < nxI;
-            const all = day.slots.every((s) => s.items.every(past));
-            el.classList.toggle("done", all);
-            el.classList.toggle("now", !!nx && nx.day === day);
-            const fin = [];
-            let lines = 0;
-            for (const s of day.slots) {
-              const sd = s.items.every(past);
-              el.querySelector(`.slot[data-s="${s.slot}"]`).classList.toggle(
-                "sdone",
-                sd,
-              );
-              if (sd) fin.push(SLOTS[s.slot][0]);
-              else lines += s.items.filter(past).length;
-            }
-            const folded = [
-              ...fin,
-              lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : "",
-            ];
-            paintShowDone(
-              el.querySelector(".dh .dsum"),
-              all ? "" : folded.filter(Boolean).join(", "),
+          return (
+            `<a class="chip${b.how === "fuse" ? "" : " have"}" href="#p/` +
+            `${b.p.slug}" style="--c:${A.c}"><b>${esc(a)}</b>${esc(b.p.n)} · Lv ` +
+            `${pickLv(b)}<small>${md(it.day)}</small><i>` +
+            `${esc(howText(b, x))}</i></a>`
+          );
+        })
+        .join("") +
+      `</div>`;
+  }
+  const up =
+    nxI >= order.length
+      ? []
+      : order
+          .slice(nxI)
+          .filter((it) => earns(it) && !state.done.has(it.id))
+          .slice(0, 5);
+  const dn = (day) => Date.UTC(yr(day.m), day.m - 1, day.d) / 864e5,
+    now = nx ? dn(nx.day) : 0;
+  const rel = (day) => {
+    const g = dn(day) - now;
+    return g <= 0
+      ? ["today", "Today"]
+      : g === 1
+        ? ["soon", "Tomorrow"]
+        : g <= 3
+          ? ["soon", `In ${g} days`]
+          : ["", `In ${g} days`];
+  };
+  document.getElementById("upnext").innerHTML =
+    `<h2>Next Social Links</h2>${up.length ? lvNote() : ""}` +
+    (up.length
+      ? up
+          .map((it) => {
+            const A = ARC[it.c.a];
+            const x = pickFor(it),
+              b = x.b;
+            const [rc, rt] = rel(it.day);
+            return (
+              `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span ` +
+              `class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">` +
+              `${it.c.a}</span><span class="w"><span>${fmt(it.t)}</span><small>` +
+              `${
+                b
+                  ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}`
+                  : `None at Lv ${lvAt(it.day.k)} yet`
+              }` +
+              `</small></span></a>`
             );
-          }
-          for (const card of personaCards) {
-            const n = card.querySelectorAll("label.sub.x:not(.hold)").length;
-            paintShowDone(
-              card.querySelector(".dsum"),
-              n ? `${n} ${n === 1 ? "Persona" : "Personas"}` : "",
-            );
-          }
-          for (const mo of months) {
-            document.getElementById("month-" + mo.key).classList.toggle(
-              "done",
-              mo.days.every((d) =>
-                document
-                  .getElementById("day-" + d.k)
-                  .classList.contains("done"),
-              ),
-            );
-          }
-          let n = 0;
-          for (const id of state.done) if (boxes.has(id)) n++;
-          const tot = order.length;
-          document.getElementById("fill").style.width =
-            ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
-          document.getElementById("where").innerHTML = nx
-            ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
-              `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
-              `${SLOTS[nx.slot][0]}</span>`
-            : `All ${tot} done`;
-          if (document.activeElement !== lvlIn) paintLvl();
-          planAll();
-          for (const s of carries)
-            s.innerHTML = carryHtml(byId.get(s.dataset.id));
-          for (const el of preps) {
-            const picks = WINP.get(+el.dataset.k) || [];
-            el.hidden = !picks.length;
-            if (!picks.length) continue;
-            el.innerHTML =
-              `<h4>Personas for the next Social Links</h4><div class="chips">` +
-              picks
-                .map((x) => {
-                  const { a, it, Ld, b } = x,
-                    A = ARC[a];
-                  if (!b)
-                    return (
-                      `<span class="chip dim" style="--c:${A.c}"><b>${esc(a)}</b>` +
-                      `None at Lv ${Ld} yet<small>${md(it.day)}</small></span>`
-                    );
-                  return (
-                    `<a class="chip${
-                      b.how === "fuse" ? "" : " have"
-                    }" href="#p/` +
-                    `${b.p.slug}" style="--c:${A.c}"><b>${esc(a)}</b>${esc(b.p.n)} · Lv ` +
-                    `${pickLv(b)}<small>${md(it.day)}</small><i>` +
-                    `${esc(howText(b, x))}</i></a>`
-                  );
-                })
-                .join("") +
-              `</div>`;
-          }
-          const up =
-            nxI >= order.length
-              ? []
-              : order
-                  .slice(nxI)
-                  .filter((it) => earns(it) && !state.done.has(it.id))
-                  .slice(0, 5);
-          const dn = (day) => Date.UTC(yr(day.m), day.m - 1, day.d) / 864e5,
-            now = nx ? dn(nx.day) : 0;
-          const rel = (day) => {
-            const g = dn(day) - now;
-            return g <= 0
-              ? ["today", "Today"]
-              : g === 1
-                ? ["soon", "Tomorrow"]
-                : g <= 3
-                  ? ["soon", `In ${g} days`]
-                  : ["", `In ${g} days`];
-          };
-          document.getElementById("upnext").innerHTML =
-            `<h2>Next Social Links</h2>${up.length ? lvNote() : ""}` +
-            (up.length
-              ? up
-                  .map((it) => {
-                    const A = ARC[it.c.a];
-                    const x = pickFor(it),
-                      b = x.b;
-                    const [rc, rt] = rel(it.day);
-                    return (
-                      `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span ` +
-                      `class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">` +
-                      `${it.c.a}</span><span class="w"><span>${fmt(it.t)}</span><small>` +
-                      `${
-                        b
-                          ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}`
-                          : `None at Lv ${lvAt(it.day.k)} yet`
-                      }` +
-                      `</small></span></a>`
-                    );
-                  })
-                  .join("")
-              : `<p class="lead">None left.</p>`);
-          renderUnlocks();
-          paintSocial();
-          paintComp();
-          if (!setp.hidden && setKind() === "comp") {
-            const a = document.activeElement,
-              sel =
-                a && setp.contains(a)
-                  ? [...a.attributes]
-                      .filter((x) => x.name.startsWith("data-"))
-                      .map((x) => `[${x.name}="${CSS.escape(x.value)}"]`)
-                      .join("")
-                  : "";
-            fillSet();
-            if (sel) {
-              const v =
-                setp.querySelector(sel) ||
-                setp.querySelector('[data-pt="month"]');
-              if (v) v.focus({ preventScroll: true });
-            }
-          }
-          setDot();
-        }
+          })
+          .join("")
+      : `<p class="lead">None left.</p>`);
+  renderUnlocks();
+  paintSocial();
+  paintComp();
+  if (!setp.hidden && setKind() === "comp") {
+    const a = document.activeElement,
+      sel =
+        a && setp.contains(a)
+          ? [...a.attributes]
+              .filter((x) => x.name.startsWith("data-"))
+              .map((x) => `[${x.name}="${CSS.escape(x.value)}"]`)
+              .join("")
+          : "";
+    fillSet();
+    if (sel) {
+      const v =
+        setp.querySelector(sel) || setp.querySelector('[data-pt="month"]');
+      if (v) v.focus({ preventScroll: true });
+    }
+  }
+  setDot();
+}
 
-        /* ---------- tabs and links ---------- */
-        const panels = {};
-        for (const k of [
-          "schedule",
-          "social",
-          "personas",
-          "persona",
-          "fuse",
-          "fusion",
-        ])
-          panels[k] = document.getElementById(k);
-        const tabFor = (h) =>
-          h === "social" || h.startsWith("social/")
-            ? "social"
-            : h.startsWith("p/")
-              ? "persona"
-              : h === "personas" || h === "fuse" || h === "fusion"
-                ? h
-                : h === "sources" || h === "diffs" || h === "unlock-dates"
-                  ? "fusion"
-                  : "schedule";
-        function socialLinkAt(address) {
-          return ARC_ORDER.find((a) => address === `social/${ARC[a].slug}`);
-        }
-        const BASE_TITLE = document.title;
-        const TAB_NAMES = {
-          schedule: "Schedule",
-          social: "Social",
-          personas: "Personas",
-          fuse: "Fuse",
-          fusion: "Guide",
-        };
-        function route(scroll) {
-          const h = decodeURIComponent(location.hash.slice(1));
-          const tab = tabFor(h);
-          for (const k in panels) panels[k].hidden = k !== tab;
-          /* level, cost and skills typed on a Persona page reach the schedule once he leaves it */
-          if (OWN_DIRTY && tab !== "persona") {
-            OWN_DIRTY = false;
-            paintNow();
-          }
-          {
-            const p = tab === "persona" ? BYSLUG[h.slice(2)] : null;
-            document.title = `${p ? p.n : TAB_NAMES[tab] || "Personas"} · ${BASE_TITLE}`;
-          }
-          const tabKey = tab === "persona" ? "personas" : tab;
-          for (const a of document.querySelectorAll(".tabs a"))
-            (a.toggleAttribute("aria-current", false),
-              a.dataset.tab === tabKey &&
-                a.setAttribute("aria-current", "page"));
-          paintSocial();
-          paintComp();
-          if (typeof setDot === "function") setDot();
-          if (
-            scroll &&
-            location.hash &&
-            tab !== "schedule" &&
-            (panels[h] || h.startsWith("p/") || h.startsWith("social/"))
-          ) {
-            const hd = panels[tab].querySelector("h2");
-            if (hd) {
-              hd.tabIndex = -1;
-              hd.focus({ preventScroll: true });
-            }
-          }
-          if (!scroll) return;
-          const el =
-            h && !panels[h] && !h.startsWith("p/")
-              ? document.getElementById(h)
-              : null;
-          if (el) {
-            if (
-              el.classList.contains("day") &&
-              el.classList.contains("done") &&
-              document.body.classList.contains("hide")
-            ) {
-              document.body.classList.remove("hide");
-              setSd();
-            }
-            const f = el.matches("h1,h2,h3")
-              ? el
-              : el.querySelector("h3,h2") || el;
-            f.tabIndex = -1;
-            f.focus({ preventScroll: true });
-            requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
-          } else if (tab === "schedule" && !h) jump();
-          else
-            window.scrollTo(
-              0,
-              Math.min(
-                scrollY,
-                document.querySelector("header.top").offsetHeight,
-              ),
-            );
-        }
-        /* the Guide, a Persona's page and a Social Link's page have a Back: each
+/* ---------- tabs and links ---------- */
+const panels = {};
+for (const k of ["schedule", "social", "personas", "persona", "fuse", "fusion"])
+  panels[k] = document.getElementById(k);
+const tabFor = (h) =>
+  h === "social" || h.startsWith("social/")
+    ? "social"
+    : h.startsWith("p/")
+      ? "persona"
+      : h === "personas" || h === "fuse" || h === "fusion"
+        ? h
+        : h === "sources" || h === "diffs" || h === "unlock-dates"
+          ? "fusion"
+          : "schedule";
+function socialLinkAt(address) {
+  return ARC_ORDER.find((a) => address === `social/${ARC[a].slug}`);
+}
+const BASE_TITLE = document.title;
+const TAB_NAMES = {
+  schedule: "Schedule",
+  social: "Social",
+  personas: "Personas",
+  fuse: "Fuse",
+  fusion: "Guide",
+};
+function route(scroll) {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const tab = tabFor(h);
+  for (const k in panels) panels[k].hidden = k !== tab;
+  /* level, cost and skills typed on a Persona page reach the schedule once he leaves it */
+  if (OWN_DIRTY && tab !== "persona") {
+    OWN_DIRTY = false;
+    paintNow();
+  }
+  {
+    const p = tab === "persona" ? BYSLUG[h.slice(2)] : null;
+    document.title = `${p ? p.n : TAB_NAMES[tab] || "Personas"} · ${BASE_TITLE}`;
+  }
+  const tabKey = tab === "persona" ? "personas" : tab;
+  for (const a of document.querySelectorAll(".tabs a"))
+    (a.toggleAttribute("aria-current", false),
+      a.dataset.tab === tabKey && a.setAttribute("aria-current", "page"));
+  paintSocial();
+  paintComp();
+  if (typeof setDot === "function") setDot();
+  if (
+    scroll &&
+    location.hash &&
+    tab !== "schedule" &&
+    (panels[h] || h.startsWith("p/") || h.startsWith("social/"))
+  ) {
+    const hd = panels[tab].querySelector("h2");
+    if (hd) {
+      hd.tabIndex = -1;
+      hd.focus({ preventScroll: true });
+    }
+  }
+  if (!scroll) return;
+  const el =
+    h && !panels[h] && !h.startsWith("p/") ? document.getElementById(h) : null;
+  if (el) {
+    if (
+      el.classList.contains("day") &&
+      el.classList.contains("done") &&
+      document.body.classList.contains("hide")
+    ) {
+      document.body.classList.remove("hide");
+      setSd();
+    }
+    const f = el.matches("h1,h2,h3") ? el : el.querySelector("h3,h2") || el;
+    f.tabIndex = -1;
+    f.focus({ preventScroll: true });
+    requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+  } else if (tab === "schedule" && !h) jump();
+  else
+    window.scrollTo(
+      0,
+      Math.min(scrollY, document.querySelector("header.top").offsetHeight),
+    );
+}
+/* the Guide, a Persona's page and a Social Link's page have a Back: each
    of their entries in history holds the steps back to where he came from,
    past all of the Guide's own entries; no steps when the page opened on it */
-        const hasBack = (h) =>
-          tabFor(h) === "fusion" ||
-          h.startsWith("p/") ||
-          h.startsWith("social/");
-        if (hasBack(location.hash.slice(1)) && !history.state)
-          history.replaceState({ steps: 0 }, "");
-        let shownEntry = history.state;
-        function backEntry(oldURL) {
-          const isWithinGuide =
-            tabFor(location.hash.slice(1)) === "fusion" &&
-            tabFor(new URL(oldURL).hash.slice(1)) === "fusion";
-          if (!isWithinGuide) return { steps: 1 };
-          const { steps } = shownEntry;
-          return { steps: steps ? steps + 1 : 0 };
-        }
-        /* added before route's listener, which paints the page's Back from it
+const hasBack = (h) =>
+  tabFor(h) === "fusion" || h.startsWith("p/") || h.startsWith("social/");
+if (hasBack(location.hash.slice(1)) && !history.state)
+  history.replaceState({ steps: 0 }, "");
+let shownEntry = history.state;
+function backEntry(oldURL) {
+  const isWithinGuide =
+    tabFor(location.hash.slice(1)) === "fusion" &&
+    tabFor(new URL(oldURL).hash.slice(1)) === "fusion";
+  if (!isWithinGuide) return { steps: 1 };
+  const { steps } = shownEntry;
+  return { steps: steps ? steps + 1 : 0 };
+}
+/* added before route's listener, which paints the page's Back from it
    and scrolls to the top of the Guide */
-        window.addEventListener("hashchange", (e) => {
-          const isNewEntry = hasBack(location.hash.slice(1)) && !history.state;
-          if (isNewEntry) history.replaceState(backEntry(e.oldURL), "");
-          shownEntry = history.state;
-        });
-        /* the link at the top of a Persona's or Social Link's page: Back to
+window.addEventListener("hashchange", (e) => {
+  const isNewEntry = hasBack(location.hash.slice(1)) && !history.state;
+  if (isNewEntry) history.replaceState(backEntry(e.oldURL), "");
+  shownEntry = history.state;
+});
+/* the link at the top of a Persona's or Social Link's page: Back to
    where he came from, or the whole list when the page opened on it */
-        function backLink(list, listName) {
-          return shownEntry.steps
-            ? `<a href="${list}" class="back" data-back>Back</a>`
-            : `<a href="${list}" class="back">${listName}</a>`;
-        }
-        /* Back, the bar's button on the Guide and the link on a page */
-        document.addEventListener("click", (e) => {
-          if (!e.target.closest("[data-back]")) return;
-          e.preventDefault();
-          const { steps } = shownEntry;
-          if (!steps) return jump();
-          history.go(-steps);
-        });
-        /* a link he taps keeps his scroll spot in the entry he leaves */
-        document.addEventListener(
-          "click",
-          (e) => {
-            if (e.target.closest('a[href^="#"]'))
-              history.replaceState({ ...history.state, y: scrollY }, "");
-          },
-          true,
-        );
-        window.addEventListener("hashchange", () => route(true));
-        /* after route's scroll, which waits a frame for a card or a day;
+function backLink(list, listName) {
+  return shownEntry.steps
+    ? `<a href="${list}" class="back" data-back>Back</a>`
+    : `<a href="${list}" class="back">${listName}</a>`;
+}
+/* Back, the bar's button on the Guide and the link on a page */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-back]")) return;
+  e.preventDefault();
+  const { steps } = shownEntry;
+  if (!steps) return jump();
+  history.go(-steps);
+});
+/* a link he taps keeps his scroll spot in the entry he leaves */
+document.addEventListener(
+  "click",
+  (e) => {
+    if (e.target.closest('a[href^="#"]'))
+      history.replaceState({ ...history.state, y: scrollY }, "");
+  },
+  true,
+);
+window.addEventListener("hashchange", () => route(true));
+/* after route's scroll, which waits a frame for a card or a day;
    instant, so it ends route's smooth scroll instead of waiting behind it */
-        window.addEventListener("hashchange", () => {
-          const entry = history.state;
-          if (!entry || !("y" in entry)) return;
-          requestAnimationFrame(() =>
-            scrollTo({ top: entry.y, behavior: "instant" }),
-          );
-        });
-        function jump() {
-          const nx = nextItem();
-          if (!nx) return;
-          if (location.hash && tabFor(location.hash.slice(1)) !== "schedule") {
-            history.replaceState(null, "", "#schedule");
-            route(false);
-          }
-          const d = document.getElementById("day-" + nx.day.k);
-          (
-            (d.classList.contains("open") &&
-              d.querySelector(`.slot[data-s="${nx.slot}"]`)) ||
-            d
-          ).scrollIntoView({ block: "start" });
-        }
+window.addEventListener("hashchange", () => {
+  const entry = history.state;
+  if (!entry || !("y" in entry)) return;
+  requestAnimationFrame(() => scrollTo({ top: entry.y, behavior: "instant" }));
+});
+function jump() {
+  const nx = nextItem();
+  if (!nx) return;
+  if (location.hash && tabFor(location.hash.slice(1)) !== "schedule") {
+    history.replaceState(null, "", "#schedule");
+    route(false);
+  }
+  const d = document.getElementById("day-" + nx.day.k);
+  (
+    (d.classList.contains("open") &&
+      d.querySelector(`.slot[data-s="${nx.slot}"]`)) ||
+    d
+  ).scrollIntoView({ block: "start" });
+}
 
-        /* ---------- save ----------
+/* ---------- save ----------
    Every change saves on this device at once and to his account a moment later.
    The page reads his account when it opens and takes a copy saved there by
    another device. There is no live sync: if another device saves while this page
    is open, the page stops writing to his account and offers a refresh. */
-        const syncEl = document.getElementById("sync");
-        function saveLocal() {
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify({ done: [...state.done], t: state.t }),
-            );
-            state.lvl
-              ? localStorage.setItem(LKEY, String(state.lvl))
-              : localStorage.removeItem(LKEY);
-          } catch (e) {}
-        }
-        let pt = null;
-        const changed = (later) => {
-          state.t = Date.now();
-          saveLocal();
-          queueSave("s");
-          clearTimeout(pt);
-          if (later) pt = setTimeout(paint, 450);
-          else paint();
-        };
-        const holds = new Map();
-        /* the same Persona on two cards of one time slot (4/21 has it on the
+const syncEl = document.getElementById("sync");
+function saveLocal() {
+  try {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ done: [...state.done], t: state.t }),
+    );
+    state.lvl
+      ? localStorage.setItem(LKEY, String(state.lvl))
+      : localStorage.removeItem(LKEY);
+  } catch (e) {}
+}
+let pt = null;
+const changed = (later) => {
+  state.t = Date.now();
+  saveLocal();
+  queueSave("s");
+  clearTimeout(pt);
+  if (later) pt = setTimeout(paint, 450);
+  else paint();
+};
+const holds = new Map();
+/* the same Persona on two cards of one time slot (4/21 has it on the
            "have" card and the fusion card) is one Persona */
-        const subName = (b) => byId.get(b.dataset.sub).ps.ns[+b.dataset.n];
-        const twins = (b) => {
-          const it = byId.get(b.dataset.sub),
-            n = subName(b);
-          return subBoxes.filter(
-            (x) =>
-              x !== b &&
-              x.dataset.sub !== b.dataset.sub &&
-              subName(x) === n &&
-              byId.get(x.dataset.sub).day === it.day &&
-              byId.get(x.dataset.sub).slot === it.slot,
-          );
-        };
-        /* a checked line folds away after its hold once nothing before it is left open */
-        function willFold(it) {
-          const nx = nextItem(),
-            nxI = nx ? nx.ix : order.length;
-          if (it.ix >= nxI) return false;
-          if (
-            document
-              .getElementById("day-" + it.day.k)
-              .classList.contains("open")
-          )
-            return false;
-          return (
-            !it.day.slots.every((s) => s.items.every((x) => x.ix < nxI)) ||
-            document.body.classList.contains("hide")
-          );
-        }
-        /* a line checked off stays for 2 seconds, then folds if folds() says
+const subName = (b) => byId.get(b.dataset.sub).ps.ns[+b.dataset.n];
+const twins = (b) => {
+  const it = byId.get(b.dataset.sub),
+    n = subName(b);
+  return subBoxes.filter(
+    (x) =>
+      x !== b &&
+      x.dataset.sub !== b.dataset.sub &&
+      subName(x) === n &&
+      byId.get(x.dataset.sub).day === it.day &&
+      byId.get(x.dataset.sub).slot === it.slot,
+  );
+};
+/* a checked line folds away after its hold once nothing before it is left open */
+function willFold(it) {
+  const nx = nextItem(),
+    nxI = nx ? nx.ix : order.length;
+  if (it.ix >= nxI) return false;
+  if (document.getElementById("day-" + it.day.k).classList.contains("open"))
+    return false;
+  return (
+    !it.day.slots.every((s) => s.items.every((x) => x.ix < nxI)) ||
+    document.body.classList.contains("hide")
+  );
+}
+/* a line checked off stays for 2 seconds, then folds if folds() says
            so; one unchecked stays where it is */
-        function holdLine(lab, key, checked, folds) {
-          clearTimeout(holds.get(key));
-          holds.delete(key);
-          lab.classList.remove("fade");
-          lab.classList.toggle("hold", checked);
-          if (!checked) {
-            if (!holds.size && list.querySelector("label.hold")) endHolds();
-            return;
-          }
-          holds.set(
-            key,
-            setTimeout(() => {
-              const end = () => {
-                holds.delete(key);
-                if (!holds.size) endHolds();
-              };
-              if (REDUCED.matches || !folds()) end();
-              else {
-                lab.classList.add("fade");
-                holds.set(key, setTimeout(end, 220));
-              }
-            }, 2000),
-          );
-        }
-        /* the last hold to end clears every hold at once, so lines that folded together go in one repaint */
-        function endHolds() {
-          const a = schedAnchor();
-          for (const l of list.querySelectorAll("label.hold"))
-            l.classList.remove("hold", "fade");
-          paintNow();
-          keepAnchor(a);
-        }
-        /* a repaint folds a held day line's day early; a held Persona folds
+function holdLine(lab, key, checked, folds) {
+  clearTimeout(holds.get(key));
+  holds.delete(key);
+  lab.classList.remove("fade");
+  lab.classList.toggle("hold", checked);
+  if (!checked) {
+    if (!holds.size && list.querySelector("label.hold")) endHolds();
+    return;
+  }
+  holds.set(
+    key,
+    setTimeout(() => {
+      const end = () => {
+        holds.delete(key);
+        if (!holds.size) endHolds();
+      };
+      if (REDUCED.matches || !folds()) end();
+      else {
+        lab.classList.add("fade");
+        holds.set(key, setTimeout(end, 220));
+      }
+    }, 2000),
+  );
+}
+/* the last hold to end clears every hold at once, so lines that folded together go in one repaint */
+function endHolds() {
+  const a = schedAnchor();
+  for (const l of list.querySelectorAll("label.hold"))
+    l.classList.remove("hold", "fade");
+  paintNow();
+  keepAnchor(a);
+}
+/* a repaint folds a held day line's day early; a held Persona folds
            nothing but itself */
-        const isDayLineHeld = () =>
-          list.querySelector("label.it.hold") !== null;
-        list.addEventListener("change", (e) => {
-          let b = e.target;
-          if (!b.dataset) return;
-          let fromSub = false,
-            own = false;
-          if (b.dataset.sub) {
-            const pid = b.dataset.sub,
-              subs = subBoxes.filter((x) => x.dataset.sub === pid),
-              pit = byId.get(pid),
-              j = +b.dataset.n;
-            if (state.done.has(pid))
-              subs.forEach((x) => state.done.add(subId(x)));
-            own = b.checked ? useUp(pit, j) : unUse(pit, j);
-            b.checked ? state.done.add(subId(b)) : state.done.delete(subId(b));
-            ROWN = null;
-            b.parentElement.classList.toggle("x", b.checked);
-            for (const x of twins(b))
-              if (x.checked !== b.checked)
-                queueMicrotask(() => {
-                  if (x.checked !== b.checked) {
-                    x.checked = b.checked;
-                    x.dispatchEvent(new Event("change", { bubbles: true }));
-                  }
-                });
-            const all = subs.every((x) => state.done.has(subId(x))),
-              pb = boxes.get(pid);
-            if (all === state.done.has(pid)) {
-              state.t = Date.now();
-              saveLocal();
-              queueSave("s");
-              if (own) ptSave();
-              const line = b.parentElement,
-                card = line.closest(".pstep");
-              holdLine(
-                line,
-                subId(b),
-                b.checked,
-                () => b.checked && !card.classList.contains("open"),
-              );
-              if (!isDayLineHeld()) paint();
-              return;
+const isDayLineHeld = () => list.querySelector("label.it.hold") !== null;
+list.addEventListener("change", (e) => {
+  let b = e.target;
+  if (!b.dataset) return;
+  let fromSub = false,
+    own = false;
+  if (b.dataset.sub) {
+    const pid = b.dataset.sub,
+      subs = subBoxes.filter((x) => x.dataset.sub === pid),
+      pit = byId.get(pid),
+      j = +b.dataset.n;
+    if (state.done.has(pid)) subs.forEach((x) => state.done.add(subId(x)));
+    own = b.checked ? useUp(pit, j) : unUse(pit, j);
+    b.checked ? state.done.add(subId(b)) : state.done.delete(subId(b));
+    ROWN = null;
+    b.parentElement.classList.toggle("x", b.checked);
+    for (const x of twins(b))
+      if (x.checked !== b.checked)
+        queueMicrotask(() => {
+          if (x.checked !== b.checked) {
+            x.checked = b.checked;
+            x.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+    const all = subs.every((x) => state.done.has(subId(x))),
+      pb = boxes.get(pid);
+    if (all === state.done.has(pid)) {
+      state.t = Date.now();
+      saveLocal();
+      queueSave("s");
+      if (own) ptSave();
+      const line = b.parentElement,
+        card = line.closest(".pstep");
+      holdLine(
+        line,
+        subId(b),
+        b.checked,
+        () => b.checked && !card.classList.contains("open"),
+      );
+      if (!isDayLineHeld()) paint();
+      return;
+    }
+    pb.checked = all;
+    b = pb;
+    fromSub = true;
+  }
+  if (!b.dataset.id) return;
+  const id = b.dataset.id,
+    lab = b.parentElement,
+    it = byId.get(id);
+  if (it.ps && !fromSub)
+    it.ps.ns.forEach((n, j) => {
+      if (
+        b.checked ? !state.done.has(`${id}~${j}`) && useUp(it, j) : unUse(it, j)
+      )
+        own = true;
+    });
+  const an = schedAnchor();
+  b.checked ? state.done.add(id) : state.done.delete(id);
+  ROWN = null;
+  /* the same Persona on another card of this slot follows */
+  if (it.ps && !fromSub)
+    for (const s of subBoxes)
+      if (s.dataset.sub === id)
+        for (const x of twins(s))
+          queueMicrotask(() => {
+            if (x.checked !== b.checked) {
+              x.checked = b.checked;
+              x.dispatchEvent(new Event("change", { bubbles: true }));
             }
-            pb.checked = all;
-            b = pb;
-            fromSub = true;
-          }
-          if (!b.dataset.id) return;
-          const id = b.dataset.id,
-            lab = b.parentElement,
-            it = byId.get(id);
-          if (it.ps && !fromSub)
-            it.ps.ns.forEach((n, j) => {
-              if (
-                b.checked
-                  ? !state.done.has(`${id}~${j}`) && useUp(it, j)
-                  : unUse(it, j)
-              )
-                own = true;
-            });
-          const an = schedAnchor();
-          b.checked ? state.done.add(id) : state.done.delete(id);
-          ROWN = null;
-          /* the same Persona on another card of this slot follows */
-          if (it.ps && !fromSub)
-            for (const s of subBoxes)
-              if (s.dataset.sub === id)
-                for (const x of twins(s))
-                  queueMicrotask(() => {
-                    if (x.checked !== b.checked) {
-                      x.checked = b.checked;
-                      x.dispatchEvent(new Event("change", { bubbles: true }));
-                    }
-                  });
-          if (!b.checked && !fromSub)
-            for (const x of subBoxes)
-              if (x.dataset.sub === id) state.done.delete(subId(x));
-          state.t = Date.now();
-          saveLocal();
-          queueSave("s");
-          if (own) ptSave();
-          lab.classList.toggle("x", b.checked);
-          keepAnchor(an);
-          holdLine(lab, id, b.checked, () => willFold(it));
-          if (!b.checked && !isDayLineHeld()) paint();
-        });
-        document.addEventListener("click", (e) => {
-          if (e.target.id === "unlshow") {
-            unlOpen = !unlOpen;
-            paint();
-            const b = document.getElementById("unlshow");
-            if (b) b.focus({ preventScroll: true });
-          }
-        });
-        list.addEventListener("click", (e) => {
-          const b = e.target.closest(".dsum");
-          if (!b) return;
-          b.closest(".pstep, .day").classList.toggle("open");
-          paint(b);
-        });
-        lvlIn.addEventListener("change", () => {
-          state.lvl = lvNum(lvlIn.value);
-          changed();
-          paintLvl();
-        });
-        document.getElementById("where").addEventListener("click", jump);
-        const sd = document.getElementById("showdone");
-        function setSd() {
-          sd.checked = !document.body.classList.contains("hide");
-          setDot();
-        }
-        sd.addEventListener("change", () => {
-          const a = schedAnchor();
-          document.body.classList.toggle("hide", !sd.checked);
-          keepAnchor(a);
-          setDot();
-          try {
-            localStorage.setItem(
-              HKEY,
-              document.body.classList.contains("hide") ? "1" : "0",
-            );
-          } catch (e) {}
-        });
-        const rs = document.getElementById("reset");
-        let armed = false;
-        rs.addEventListener("click", () => {
-          if (!armed) {
-            armed = true;
-            rs.textContent = "Tap again to confirm";
-            setTimeout(() => {
-              armed = false;
-              rs.textContent = "Start over";
-            }, 4000);
-            return;
-          }
-          armed = false;
-          rs.textContent = "Start over";
-          /* registrations first, while the checkoffs that gave them still count */
-          for (const p of COMP.personas) {
-            const o = mine(p);
-            if (o && o.reg && !o.def)
-              PT.own[p.n] = Object.assign(PT.own[p.n] || {}, { reg: true });
-          }
-          state.done = defaultDone();
-          state.lvl = null;
-          PT.dateK = null;
-          PT.cl = {};
-          PT.tr = {};
-          for (const n in PT.own) {
-            const o = PT.own[n];
-            delete o.held;
-            if (!Object.keys(o).length) delete PT.own[n];
-          }
-          ROWN = null;
-          refreshLocks();
-          ptSave();
-          changed();
-          jump();
-        });
+          });
+  if (!b.checked && !fromSub)
+    for (const x of subBoxes)
+      if (x.dataset.sub === id) state.done.delete(subId(x));
+  state.t = Date.now();
+  saveLocal();
+  queueSave("s");
+  if (own) ptSave();
+  lab.classList.toggle("x", b.checked);
+  keepAnchor(an);
+  holdLine(lab, id, b.checked, () => willFold(it));
+  if (!b.checked && !isDayLineHeld()) paint();
+});
+document.addEventListener("click", (e) => {
+  if (e.target.id === "unlshow") {
+    unlOpen = !unlOpen;
+    paint();
+    const b = document.getElementById("unlshow");
+    if (b) b.focus({ preventScroll: true });
+  }
+});
+list.addEventListener("click", (e) => {
+  const b = e.target.closest(".dsum");
+  if (!b) return;
+  b.closest(".pstep, .day").classList.toggle("open");
+  paint(b);
+});
+lvlIn.addEventListener("change", () => {
+  state.lvl = lvNum(lvlIn.value);
+  changed();
+  paintLvl();
+});
+document.getElementById("where").addEventListener("click", jump);
+const sd = document.getElementById("showdone");
+function setSd() {
+  sd.checked = !document.body.classList.contains("hide");
+  setDot();
+}
+sd.addEventListener("change", () => {
+  const a = schedAnchor();
+  document.body.classList.toggle("hide", !sd.checked);
+  keepAnchor(a);
+  setDot();
+  try {
+    localStorage.setItem(
+      HKEY,
+      document.body.classList.contains("hide") ? "1" : "0",
+    );
+  } catch (e) {}
+});
+const rs = document.getElementById("reset");
+let armed = false;
+rs.addEventListener("click", () => {
+  if (!armed) {
+    armed = true;
+    rs.textContent = "Tap again to confirm";
+    setTimeout(() => {
+      armed = false;
+      rs.textContent = "Start over";
+    }, 4000);
+    return;
+  }
+  armed = false;
+  rs.textContent = "Start over";
+  /* registrations first, while the checkoffs that gave them still count */
+  for (const p of COMP.personas) {
+    const o = mine(p);
+    if (o && o.reg && !o.def)
+      PT.own[p.n] = Object.assign(PT.own[p.n] || {}, { reg: true });
+  }
+  state.done = defaultDone();
+  state.lvl = null;
+  PT.dateK = null;
+  PT.cl = {};
+  PT.tr = {};
+  for (const n in PT.own) {
+    const o = PT.own[n];
+    delete o.held;
+    if (!Object.keys(o).length) delete PT.own[n];
+  }
+  ROWN = null;
+  refreshLocks();
+  ptSave();
+  changed();
+  jump();
+});
 
-        /* the settings panel: one button in the header; what it holds follows the tab */
-        var setb = document.getElementById("setb"),
-          setp = document.getElementById("setpanel");
-        function curTab() {
-          const s = document.querySelector("main section.panel:not([hidden])");
-          return s ? s.id : "schedule";
-        }
-        function setKind() {
-          const k = curTab();
-          if (k === "fusion") return null;
-          return k === "schedule" || k === "social" ? k : "comp";
-        }
-        /* the Guide has no settings: Back takes the button's place there */
-        function setDot() {
-          const k = setKind();
-          setb.hidden = !k;
-          document.getElementById("guideback").hidden = !!k;
-          const on =
-            k === "schedule"
-              ? !document.body.classList.contains("hide")
-              : k === "comp"
-                ? !!(
-                    PT.opts.locked ||
-                    PT.opts.ignore ||
-                    PT.dateK ||
-                    PT.opts.showAboveLevel
-                  )
-                : false;
-          setb.querySelector(".dot").hidden = !on;
-          setb.setAttribute(
-            "aria-label",
-            on ? "Settings, some changed" : "Settings",
-          );
-        }
-        /* under the button on iPad and wide screens; a sheet from the bottom, above the keyboard, on iPhone */
-        const SHEET = window.matchMedia
-          ? matchMedia("(max-width:520px)")
-          : { matches: false };
-        function placeSet() {
-          const vv = window.visualViewport,
-            vt = vv ? vv.offsetTop : 0,
-            vh = vv ? vv.height : innerHeight;
-          if (SHEET.matches) {
-            setp.style.top = "";
-            setp.style.right = "";
-            setp.style.bottom = Math.max(0, innerHeight - vt - vh) + "px";
-            setp.style.maxHeight = Math.round(vh * 0.85) + "px";
-            return;
-          }
-          const r = document.querySelector(".bar").getBoundingClientRect(),
-            bb = setb.getBoundingClientRect(),
-            top = Math.max(0, r.bottom) + 6;
-          setp.style.bottom = "";
-          setp.style.top = top + "px";
-          setp.style.right =
-            Math.max(
-              8,
-              Math.min(
-                innerWidth - bb.right,
-                innerWidth - Math.min(440, innerWidth - 16) - 8,
-              ),
-            ) + "px";
-          setp.style.maxHeight = vt + vh - top - 12 + "px";
-        }
-        function fillSet() {
-          const k = setKind();
-          for (const s of setp.querySelectorAll(".sp-sec"))
-            s.hidden = s.dataset.for !== k;
-          if (k === "comp")
-            document.getElementById("spcomp").innerHTML = panelCompHtml();
-        }
-        function openSet() {
-          if (!setKind()) return;
-          fillSet();
-          placeSet();
-          setp.hidden = false;
-          setb.setAttribute("aria-expanded", "true");
-          const f = setp.querySelector(
-            ".sp-sec:not([hidden]) input,.sp-sec:not([hidden]) button",
-          );
-          (f || document.getElementById("spx")).focus({ preventScroll: true });
-        }
-        function closeSet(back) {
-          if (setp.hidden) return;
-          setp.hidden = true;
-          setb.setAttribute("aria-expanded", "false");
-          if (back) setb.focus({ preventScroll: true });
-        }
-        setb.addEventListener("click", () =>
-          setp.hidden ? openSet() : closeSet(true),
-        );
-        document
-          .getElementById("spx")
-          .addEventListener("click", () => closeSet(true));
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && !setp.hidden && !acOpen()) {
-            closeSet(true);
-          }
-        });
-        document.addEventListener("pointerdown", (e) => {
-          if (
-            !setp.hidden &&
-            !setp.contains(e.target) &&
-            !setb.contains(e.target) &&
-            !e.target.closest("#acl")
+/* the settings panel: one button in the header; what it holds follows the tab */
+var setb = document.getElementById("setb"),
+  setp = document.getElementById("setpanel");
+function curTab() {
+  const s = document.querySelector("main section.panel:not([hidden])");
+  return s ? s.id : "schedule";
+}
+function setKind() {
+  const k = curTab();
+  if (k === "fusion") return null;
+  return k === "schedule" || k === "social" ? k : "comp";
+}
+/* the Guide has no settings: Back takes the button's place there */
+function setDot() {
+  const k = setKind();
+  setb.hidden = !k;
+  document.getElementById("guideback").hidden = !!k;
+  const on =
+    k === "schedule"
+      ? !document.body.classList.contains("hide")
+      : k === "comp"
+        ? !!(
+            PT.opts.locked ||
+            PT.opts.ignore ||
+            PT.dateK ||
+            PT.opts.showAboveLevel
           )
-            closeSet(false);
-        });
-        document.addEventListener("click", (e) => {
-          if (e.target.closest("[data-openset]")) openSet();
-        });
-        window.addEventListener("resize", () => {
-          if (!setp.hidden) placeSet();
-        });
-        if (window.visualViewport)
-          for (const ev of ["resize", "scroll"])
-            visualViewport.addEventListener(ev, () => {
-              if (!setp.hidden) placeSet();
-            });
-        window.addEventListener("hashchange", () => {
-          closeSet(false);
-          setDot();
-        });
+        : false;
+  setb.querySelector(".dot").hidden = !on;
+  setb.setAttribute("aria-label", on ? "Settings, some changed" : "Settings");
+}
+/* under the button on iPad and wide screens; a sheet from the bottom, above the keyboard, on iPhone */
+const SHEET = window.matchMedia
+  ? matchMedia("(max-width:520px)")
+  : { matches: false };
+function placeSet() {
+  const vv = window.visualViewport,
+    vt = vv ? vv.offsetTop : 0,
+    vh = vv ? vv.height : innerHeight;
+  if (SHEET.matches) {
+    setp.style.top = "";
+    setp.style.right = "";
+    setp.style.bottom = Math.max(0, innerHeight - vt - vh) + "px";
+    setp.style.maxHeight = Math.round(vh * 0.85) + "px";
+    return;
+  }
+  const r = document.querySelector(".bar").getBoundingClientRect(),
+    bb = setb.getBoundingClientRect(),
+    top = Math.max(0, r.bottom) + 6;
+  setp.style.bottom = "";
+  setp.style.top = top + "px";
+  setp.style.right =
+    Math.max(
+      8,
+      Math.min(
+        innerWidth - bb.right,
+        innerWidth - Math.min(440, innerWidth - 16) - 8,
+      ),
+    ) + "px";
+  setp.style.maxHeight = vt + vh - top - 12 + "px";
+}
+function fillSet() {
+  const k = setKind();
+  for (const s of setp.querySelectorAll(".sp-sec"))
+    s.hidden = s.dataset.for !== k;
+  if (k === "comp")
+    document.getElementById("spcomp").innerHTML = panelCompHtml();
+}
+function openSet() {
+  if (!setKind()) return;
+  fillSet();
+  placeSet();
+  setp.hidden = false;
+  setb.setAttribute("aria-expanded", "true");
+  const f = setp.querySelector(
+    ".sp-sec:not([hidden]) input,.sp-sec:not([hidden]) button",
+  );
+  (f || document.getElementById("spx")).focus({ preventScroll: true });
+}
+function closeSet(back) {
+  if (setp.hidden) return;
+  setp.hidden = true;
+  setb.setAttribute("aria-expanded", "false");
+  if (back) setb.focus({ preventScroll: true });
+}
+setb.addEventListener("click", () =>
+  setp.hidden ? openSet() : closeSet(true),
+);
+document.getElementById("spx").addEventListener("click", () => closeSet(true));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !setp.hidden && !acOpen()) {
+    closeSet(true);
+  }
+});
+document.addEventListener("pointerdown", (e) => {
+  if (
+    !setp.hidden &&
+    !setp.contains(e.target) &&
+    !setb.contains(e.target) &&
+    !e.target.closest("#acl")
+  )
+    closeSet(false);
+});
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-openset]")) openSet();
+});
+window.addEventListener("resize", () => {
+  if (!setp.hidden) placeSet();
+});
+if (window.visualViewport)
+  for (const ev of ["resize", "scroll"])
+    visualViewport.addEventListener(ev, () => {
+      if (!setp.hidden) placeSet();
+    });
+window.addEventListener("hashchange", () => {
+  closeSet(false);
+  setDot();
+});
 
-        /* day headers stop just under the sticky bar, whatever its height */
-        {
-          const bar = document.querySelector(".bar");
-          if (window.ResizeObserver)
-            new ResizeObserver(() => {
-              document.documentElement.style.scrollPaddingTop =
-                bar.offsetHeight + 8 + "px";
-            }).observe(bar);
-        }
-        setSd();
-        compEvents();
-        paint();
-        route(true);
-        /* his account copy of one saved document: "s" the schedule (checkoffs and level), "p" the playthrough.
+/* day headers stop just under the sticky bar, whatever its height */
+{
+  const bar = document.querySelector(".bar");
+  if (window.ResizeObserver)
+    new ResizeObserver(() => {
+      document.documentElement.style.scrollPaddingTop =
+        bar.offsetHeight + 8 + "px";
+    }).observe(bar);
+}
+setSd();
+compEvents();
+paint();
+route(true);
+/* his account copy of one saved document: "s" the schedule (checkoffs and level), "p" the playthrough.
    Each save carries a stamp t; SEEN holds the stamp this device last read from or wrote to his account,
    so a different stamp there means another device saved since. */
-        const COPY = {
-          s: {
-            now: () => state.t,
-            bump: (t) => {
-              state.t = t;
-              saveLocal();
-            },
-            doc: () => {
-              const d = { done: [...state.done].join(","), t: state.t };
-              if (state.lvl) d.lvl = state.lvl;
-              return d;
-            },
-            take: (v) => {
-              const s = doneSet(v.done);
-              if (!s) return false;
-              state = {
-                done: s.size ? s : defaultDone(),
-                t: +v.t || 0,
-                lvl: lvNum(v.lvl),
-              };
-              saveLocal();
-              ROWN = null;
-              return true;
-            },
-          },
-          p: {
-            now: () => PT.t,
-            bump: (t) => {
-              PT.t = t;
-              ptStore();
-            },
-            doc: () => ({ json: JSON.stringify(PT), t: PT.t }),
-            take: (v) => {
-              let n = null;
-              try {
-                n = ptLoad(v.json);
-              } catch (e) {}
-              if (!n) return false;
-              n.t = +v.t || 0;
-              PT = n;
-              ptStore();
-              return true;
-            },
-          },
-        };
-        const SEENKEY = "p3r-seen";
-        /* SENT holds the stamp of this device's last write, so a write that lands late is known as its own */
-        const SENT = { s: 0, p: 0 };
-        var SEEN = (() => {
-          try {
-            const v = JSON.parse(localStorage.getItem(SEENKEY) || "null");
-            if (v && typeof v === "object") {
-              if (v.sent) {
-                SENT.s = +v.sent.s || 0;
-                SENT.p = +v.sent.p || 0;
-              }
-              return { s: +v.s || 0, p: +v.p || 0 };
-            }
-          } catch (e) {}
-          /* first open since saving changed: the stamps this device and his account last agreed on */
-          const was = (k) => {
-            try {
-              return (
-                +(JSON.parse(localStorage.getItem(k) || "null") || {}).t || 0
-              );
-            } catch (e) {
-              return 0;
-            }
-          };
-          return { s: was("p3r-100-base"), p: was("p3r-pt-base") };
-        })();
-        function keepSeen() {
-          try {
-            localStorage.setItem(
-              SEENKEY,
-              JSON.stringify({ s: SEEN.s, p: SEEN.p, sent: SENT }),
-            );
-            localStorage.removeItem("p3r-100-base");
-            localStorage.removeItem("p3r-pt-base");
-          } catch (e) {}
-        }
-        function seen(k, t) {
-          SEEN[k] = t;
-          keepSeen();
-        }
-        /* the account's stamp is new to this device: neither the last one agreed nor this device's own last write */
-        const fromElsewhere = (k, v) => {
-          const t = +v.t || 0;
-          if (t === SEEN[k]) return false;
-          if (t === SENT[k]) {
-            seen(k, t);
-            return false;
-          }
-          return true;
-        };
-        const REF = { s: null, p: null },
-          OPEN = { s: false, p: false },
-          OPENING = { s: false, p: false },
-          UNSENT = { s: false, p: false },
-          BUSY = { s: false, p: false },
-          AGAIN = { s: false, p: false },
-          TIMER = {},
-          RETRY = {};
-        var STALE = false,
-          MISSED = false;
-        const staleEl = document.getElementById("stale");
-        function syncShow() {
-          syncEl.textContent = !REF.s
-            ? "Saved on this device."
-            : STALE
-              ? "Saved on this device. Not sent to your account, because another device saved there since."
-              : !OPEN.s || !OPEN.p
-                ? MISSED
-                  ? "Saved on this device. Couldn't reach your account yet."
-                  : "Saved on this device."
-                : UNSENT.s || UNSENT.p
-                  ? "Saved on this device. Not sent to your account yet."
-                  : "Saved on this device and to your account.";
-        }
-        function showStale() {
-          STALE = true;
-          staleEl.hidden = false;
-          document.body.classList.add("isstale");
-          for (const k of ["s", "p"]) {
-            clearTimeout(TIMER[k]);
-            clearTimeout(RETRY[k]);
-          }
-          syncShow();
-        }
-        /* a read or write that never answers counts as a failure */
-        function within(p, ms) {
-          return Promise.race([
-            p,
-            new Promise((_, r) =>
-              setTimeout(() => r(new Error("timeout")), ms || 10000),
-            ),
-          ]);
-        }
-        async function readCopy(k) {
-          const g = await within(REF[k].get());
-          if (g.metadata && g.metadata.fromCache) throw new Error("cache");
-          return g.exists ? g.data() : null;
-        }
-        /* a change: send it once this copy has been read, unless another device has saved since */
-        function queueSave(k) {
-          UNSENT[k] = true;
-          syncShow();
-          if (!REF[k] || STALE) return;
-          if (!OPEN[k]) {
-            openTry(k);
-            return;
-          }
-          clearTimeout(TIMER[k]);
-          TIMER[k] = setTimeout(() => writeCopy(k), 800);
-        }
-        function retryLater(k, f) {
-          clearTimeout(RETRY[k]);
-          if (!STALE) RETRY[k] = setTimeout(f, 15000);
-        }
-        async function writeCopy(k) {
-          if (!REF[k] || !OPEN[k] || STALE) return;
-          if (BUSY[k]) {
-            AGAIN[k] = true;
-            return;
-          }
-          BUSY[k] = true;
-          clearTimeout(TIMER[k]);
-          try {
-            const v = await readCopy(k);
-            if (v && fromElsewhere(k, v)) {
-              showStale();
-              return;
-            }
-            /* the stamp only has to differ from the last one sent */
-            if (COPY[k].now() <= SEEN[k]) COPY[k].bump(SEEN[k] + 1);
-            const d = COPY[k].doc();
-            SENT[k] = d.t;
-            keepSeen();
-            await within(REF[k].set(d));
-            seen(k, d.t);
-            if (COPY[k].now() === d.t) UNSENT[k] = false;
-          } catch (e) {
-            retryLater(k, () => writeCopy(k));
-          } finally {
-            BUSY[k] = false;
-            syncShow();
-            if (AGAIN[k]) {
-              AGAIN[k] = false;
-              writeCopy(k);
-            }
-          }
-        }
-        /* the first read of a copy, at open, on Refresh or after a failed try: take a copy another device saved,
+const COPY = {
+  s: {
+    now: () => state.t,
+    bump: (t) => {
+      state.t = t;
+      saveLocal();
+    },
+    doc: () => {
+      const d = { done: [...state.done].join(","), t: state.t };
+      if (state.lvl) d.lvl = state.lvl;
+      return d;
+    },
+    take: (v) => {
+      const s = doneSet(v.done);
+      if (!s) return false;
+      state = {
+        done: s.size ? s : defaultDone(),
+        t: +v.t || 0,
+        lvl: lvNum(v.lvl),
+      };
+      saveLocal();
+      ROWN = null;
+      return true;
+    },
+  },
+  p: {
+    now: () => PT.t,
+    bump: (t) => {
+      PT.t = t;
+      ptStore();
+    },
+    doc: () => ({ json: JSON.stringify(PT), t: PT.t }),
+    take: (v) => {
+      let n = null;
+      try {
+        n = ptLoad(v.json);
+      } catch (e) {}
+      if (!n) return false;
+      n.t = +v.t || 0;
+      PT = n;
+      ptStore();
+      return true;
+    },
+  },
+};
+const SEENKEY = "p3r-seen";
+/* SENT holds the stamp of this device's last write, so a write that lands late is known as its own */
+const SENT = { s: 0, p: 0 };
+var SEEN = (() => {
+  try {
+    const v = JSON.parse(localStorage.getItem(SEENKEY) || "null");
+    if (v && typeof v === "object") {
+      if (v.sent) {
+        SENT.s = +v.sent.s || 0;
+        SENT.p = +v.sent.p || 0;
+      }
+      return { s: +v.s || 0, p: +v.p || 0 };
+    }
+  } catch (e) {}
+  /* first open since saving changed: the stamps this device and his account last agreed on */
+  const was = (k) => {
+    try {
+      return +(JSON.parse(localStorage.getItem(k) || "null") || {}).t || 0;
+    } catch (e) {
+      return 0;
+    }
+  };
+  return { s: was("p3r-100-base"), p: was("p3r-pt-base") };
+})();
+function keepSeen() {
+  try {
+    localStorage.setItem(
+      SEENKEY,
+      JSON.stringify({ s: SEEN.s, p: SEEN.p, sent: SENT }),
+    );
+    localStorage.removeItem("p3r-100-base");
+    localStorage.removeItem("p3r-pt-base");
+  } catch (e) {}
+}
+function seen(k, t) {
+  SEEN[k] = t;
+  keepSeen();
+}
+/* the account's stamp is new to this device: neither the last one agreed nor this device's own last write */
+const fromElsewhere = (k, v) => {
+  const t = +v.t || 0;
+  if (t === SEEN[k]) return false;
+  if (t === SENT[k]) {
+    seen(k, t);
+    return false;
+  }
+  return true;
+};
+const REF = { s: null, p: null },
+  OPEN = { s: false, p: false },
+  OPENING = { s: false, p: false },
+  UNSENT = { s: false, p: false },
+  BUSY = { s: false, p: false },
+  AGAIN = { s: false, p: false },
+  TIMER = {},
+  RETRY = {};
+var STALE = false,
+  MISSED = false;
+const staleEl = document.getElementById("stale");
+function syncShow() {
+  syncEl.textContent = !REF.s
+    ? "Saved on this device."
+    : STALE
+      ? "Saved on this device. Not sent to your account, because another device saved there since."
+      : !OPEN.s || !OPEN.p
+        ? MISSED
+          ? "Saved on this device. Couldn't reach your account yet."
+          : "Saved on this device."
+        : UNSENT.s || UNSENT.p
+          ? "Saved on this device. Not sent to your account yet."
+          : "Saved on this device and to your account.";
+}
+function showStale() {
+  STALE = true;
+  staleEl.hidden = false;
+  document.body.classList.add("isstale");
+  for (const k of ["s", "p"]) {
+    clearTimeout(TIMER[k]);
+    clearTimeout(RETRY[k]);
+  }
+  syncShow();
+}
+/* a read or write that never answers counts as a failure */
+function within(p, ms) {
+  return Promise.race([
+    p,
+    new Promise((_, r) =>
+      setTimeout(() => r(new Error("timeout")), ms || 10000),
+    ),
+  ]);
+}
+async function readCopy(k) {
+  const g = await within(REF[k].get());
+  if (g.metadata && g.metadata.fromCache) throw new Error("cache");
+  return g.exists ? g.data() : null;
+}
+/* a change: send it once this copy has been read, unless another device has saved since */
+function queueSave(k) {
+  UNSENT[k] = true;
+  syncShow();
+  if (!REF[k] || STALE) return;
+  if (!OPEN[k]) {
+    openTry(k);
+    return;
+  }
+  clearTimeout(TIMER[k]);
+  TIMER[k] = setTimeout(() => writeCopy(k), 800);
+}
+function retryLater(k, f) {
+  clearTimeout(RETRY[k]);
+  if (!STALE) RETRY[k] = setTimeout(f, 15000);
+}
+async function writeCopy(k) {
+  if (!REF[k] || !OPEN[k] || STALE) return;
+  if (BUSY[k]) {
+    AGAIN[k] = true;
+    return;
+  }
+  BUSY[k] = true;
+  clearTimeout(TIMER[k]);
+  try {
+    const v = await readCopy(k);
+    if (v && fromElsewhere(k, v)) {
+      showStale();
+      return;
+    }
+    /* the stamp only has to differ from the last one sent */
+    if (COPY[k].now() <= SEEN[k]) COPY[k].bump(SEEN[k] + 1);
+    const d = COPY[k].doc();
+    SENT[k] = d.t;
+    keepSeen();
+    await within(REF[k].set(d));
+    seen(k, d.t);
+    if (COPY[k].now() === d.t) UNSENT[k] = false;
+  } catch (e) {
+    retryLater(k, () => writeCopy(k));
+  } finally {
+    BUSY[k] = false;
+    syncShow();
+    if (AGAIN[k]) {
+      AGAIN[k] = false;
+      writeCopy(k);
+    }
+  }
+}
+/* the first read of a copy, at open, on Refresh or after a failed try: take a copy another device saved,
    unless this device has changes it hasn't sent, which the bar then speaks for; else send what this device changed */
-        async function openCopy(k) {
-          const v = await readCopy(k);
-          if (v && fromElsewhere(k, v)) {
-            OPEN[k] = true;
-            if (COPY[k].now() !== SEEN[k] && COPY[k].now() > 0) {
-              showStale();
-              return false;
-            }
-            if (COPY[k].take(v)) {
-              seen(k, +v.t || 0);
-              UNSENT[k] = false;
-              return true;
-            }
-          }
-          OPEN[k] = true;
-          if (COPY[k].now() !== SEEN[k] && COPY[k].now() > 0) {
-            UNSENT[k] = true;
-            await writeCopy(k);
-          }
-          return false;
-        }
-        function repaintTaken() {
-          refreshLocks();
-          paint();
-          if (!location.hash || tabFor(location.hash.slice(1)) === "schedule")
-            jump();
-        }
-        async function openTry(k) {
-          if (!REF[k] || OPEN[k] || OPENING[k] || STALE) return;
-          OPENING[k] = true;
-          try {
-            if (await openCopy(k)) repaintTaken();
-          } catch (e) {
-            MISSED = true;
-            retryLater(k, () => openTry(k));
-          } finally {
-            OPENING[k] = false;
-            syncShow();
-          }
-        }
-        async function loadAccount() {
-          let took = false;
-          for (const k of ["s", "p"]) {
-            OPENING[k] = true;
-            try {
-              if (await openCopy(k)) took = true;
-            } catch (e) {
-              MISSED = true;
-              retryLater(k, () => openTry(k));
-            } finally {
-              OPENING[k] = false;
-            }
-          }
-          if (took) repaintTaken();
-          syncShow();
-        }
-        /* back on this page, and every minute while it shows: one read of each
+async function openCopy(k) {
+  const v = await readCopy(k);
+  if (v && fromElsewhere(k, v)) {
+    OPEN[k] = true;
+    if (COPY[k].now() !== SEEN[k] && COPY[k].now() > 0) {
+      showStale();
+      return false;
+    }
+    if (COPY[k].take(v)) {
+      seen(k, +v.t || 0);
+      UNSENT[k] = false;
+      return true;
+    }
+  }
+  OPEN[k] = true;
+  if (COPY[k].now() !== SEEN[k] && COPY[k].now() > 0) {
+    UNSENT[k] = true;
+    await writeCopy(k);
+  }
+  return false;
+}
+function repaintTaken() {
+  refreshLocks();
+  paint();
+  if (!location.hash || tabFor(location.hash.slice(1)) === "schedule") jump();
+}
+async function openTry(k) {
+  if (!REF[k] || OPEN[k] || OPENING[k] || STALE) return;
+  OPENING[k] = true;
+  try {
+    if (await openCopy(k)) repaintTaken();
+  } catch (e) {
+    MISSED = true;
+    retryLater(k, () => openTry(k));
+  } finally {
+    OPENING[k] = false;
+    syncShow();
+  }
+}
+async function loadAccount() {
+  let took = false;
+  for (const k of ["s", "p"]) {
+    OPENING[k] = true;
+    try {
+      if (await openCopy(k)) took = true;
+    } catch (e) {
+      MISSED = true;
+      retryLater(k, () => openTry(k));
+    } finally {
+      OPENING[k] = false;
+    }
+  }
+  if (took) repaintTaken();
+  syncShow();
+}
+/* back on this page, and every minute while it shows: one read of each
            stamp, to say if another device saved meanwhile */
-        let lastLook = 0;
-        async function lookAgain() {
-          if (!REF.s || STALE || Date.now() - lastLook < 5000) return;
-          lastLook = Date.now();
-          for (const k of ["s", "p"])
-            try {
-              if (!OPEN[k]) {
-                openTry(k);
-                continue;
-              }
-              const v = await readCopy(k);
-              if (v && fromElsewhere(k, v)) {
-                showStale();
-                return;
-              }
-              if (UNSENT[k]) writeCopy(k);
-            } catch (e) {}
-        }
-        document.addEventListener("visibilitychange", () => {
-          if (document.visibilityState === "visible") lookAgain();
-          else sendNow();
-        });
-        window.addEventListener("focus", lookAgain);
-        setInterval(() => {
-          if (document.visibilityState === "visible") lookAgain();
-        }, 60000);
-        /* leaving the page: send what's waiting now rather than after the short pause */
-        function sendNow() {
-          for (const k of ["s", "p"])
-            if (UNSENT[k] && OPEN[k] && !STALE) writeCopy(k);
-        }
-        window.addEventListener("pagehide", sendNow);
-        window.addEventListener("online", () => {
-          for (const k of ["s", "p"])
-            if (!OPEN[k]) openTry(k);
-            else if (UNSENT[k]) writeCopy(k);
-        });
-        document
-          .getElementById("restale")
-          .addEventListener("click", async () => {
-            STALE = false;
-            staleEl.hidden = true;
-            document.body.classList.remove("isstale");
-            for (const k of ["s", "p"]) {
-              OPEN[k] = false;
-              clearTimeout(TIMER[k]);
-              clearTimeout(RETRY[k]);
-            }
-            for (const k of ["s", "p"])
-              try {
-                const v = await readCopy(k);
-                if (v && COPY[k].take(v)) {
-                  seen(k, +v.t || 0);
-                  UNSENT[k] = false;
-                }
-                OPEN[k] = true;
-                if (UNSENT[k]) writeCopy(k);
-              } catch (e) {
-                MISSED = true;
-                retryLater(k, () => openTry(k));
-              }
-            refreshLocks();
-            paint();
-            syncShow();
-          });
-        if (window.claude && claude.use)
-          Promise.all([claude.use("db"), claude.use("user")])
-            .then(async ([d, u]) => {
-              if (!d || !u) return;
-              const id = await u.id();
-              if (!id) return;
-              REF.s = d.doc("data/users/" + id + "/p3r100");
-              REF.p = d.doc("data/users/" + id + "/p3rpt");
-              await loadAccount();
-            })
-            .catch(() => {});
-        removeEventListener("error", showStartError);
+let lastLook = 0;
+async function lookAgain() {
+  if (!REF.s || STALE || Date.now() - lastLook < 5000) return;
+  lastLook = Date.now();
+  for (const k of ["s", "p"])
+    try {
+      if (!OPEN[k]) {
+        openTry(k);
+        continue;
+      }
+      const v = await readCopy(k);
+      if (v && fromElsewhere(k, v)) {
+        showStale();
+        return;
+      }
+      if (UNSENT[k]) writeCopy(k);
+    } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") lookAgain();
+  else sendNow();
+});
+window.addEventListener("focus", lookAgain);
+setInterval(() => {
+  if (document.visibilityState === "visible") lookAgain();
+}, 60000);
+/* leaving the page: send what's waiting now rather than after the short pause */
+function sendNow() {
+  for (const k of ["s", "p"]) if (UNSENT[k] && OPEN[k] && !STALE) writeCopy(k);
+}
+window.addEventListener("pagehide", sendNow);
+window.addEventListener("online", () => {
+  for (const k of ["s", "p"])
+    if (!OPEN[k]) openTry(k);
+    else if (UNSENT[k]) writeCopy(k);
+});
+document.getElementById("restale").addEventListener("click", async () => {
+  STALE = false;
+  staleEl.hidden = true;
+  document.body.classList.remove("isstale");
+  for (const k of ["s", "p"]) {
+    OPEN[k] = false;
+    clearTimeout(TIMER[k]);
+    clearTimeout(RETRY[k]);
+  }
+  for (const k of ["s", "p"])
+    try {
+      const v = await readCopy(k);
+      if (v && COPY[k].take(v)) {
+        seen(k, +v.t || 0);
+        UNSENT[k] = false;
+      }
+      OPEN[k] = true;
+      if (UNSENT[k]) writeCopy(k);
+    } catch (e) {
+      MISSED = true;
+      retryLater(k, () => openTry(k));
+    }
+  refreshLocks();
+  paint();
+  syncShow();
+});
+if (window.claude && claude.use)
+  Promise.all([claude.use("db"), claude.use("user")])
+    .then(async ([d, u]) => {
+      if (!d || !u) return;
+      const id = await u.id();
+      if (!id) return;
+      REF.s = d.doc("data/users/" + id + "/p3r100");
+      REF.p = d.doc("data/users/" + id + "/p3rpt");
+      await loadAccount();
+    })
+    .catch(() => {});
+removeEventListener("error", showStartError);
