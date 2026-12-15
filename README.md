@@ -20,7 +20,7 @@ off.
 | `vendor/`  | aqiu384's megaten-fusion-tool P3R data files (read only) |
 | `tools/`   | Builds the compendium blob from `data/` and `vendor/`    |
 | `build.py` | Puts it all together into `dist/index.html`              |
-| `tests/`   | Checks that drive the built page in jsdom and WebKit     |
+| `tests/`   | Unit tests; built-page checks in jsdom and WebKit        |
 
 `src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
 The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
@@ -41,6 +41,7 @@ test).
 
 ```bash
 make build            # writes dist/index.html
+make unit             # runs tests/unit in vitest: no browser, no build
 make test             # builds, then runs the year replay
 make integration-test # builds, then runs every tests/*.test.js on the page in WebKit
 ```
