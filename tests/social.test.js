@@ -51,12 +51,9 @@ test.describe("Magician rank 1 checked off on the Schedule", () => {
   test("leaves the Chariot off until its rank 1", async ({ page }) => {
     // "Join the track team → Chariot 1" on 4/23 (src/schedule.txt); Kazushi
     // in data/social_links.json
-    await expect(
-      page.getByText("Chariot").filter({ visible: true }),
-    ).toHaveCount(0);
-    await expect(
-      page.getByText("Kazushi").filter({ visible: true }),
-    ).toHaveCount(0);
+    const social = page.locator("#social");
+    await expect(social).not.toContainText("Chariot");
+    await expect(social).not.toContainText("Kazushi");
   });
 
   test("opens Kenji's page from his row", async ({ page }) => {

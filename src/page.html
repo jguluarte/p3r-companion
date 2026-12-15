@@ -3088,6 +3088,9 @@
     <script type="application/json" id="social-links">
       %%SOCIAL_LINKS%%
     </script>
+    <script type="application/json" id="social-link-bonus">
+      %%SOCIAL_LINK_BONUS%%
+    </script>
     <script type="application/json" id="linked-episodes">
       %%LINKED_EPISODES%%
     </script>
@@ -3185,6 +3188,9 @@
         });
         const SOCIAL_LINKS = JSON.parse(
           document.getElementById("social-links").textContent,
+        );
+        const SOCIAL_LINK_BONUS = JSON.parse(
+          document.getElementById("social-link-bonus").textContent,
         );
         const LINKED_EPISODES = JSON.parse(
           document.getElementById("linked-episodes").textContent,
@@ -3914,6 +3920,7 @@
           return (o && o.lvl) || b.p.l;
         };
         class GameState {
+          static MAX_RANK = 10;
           #lines;
           #checked;
           constructor(lines, checked) {
@@ -3928,6 +3935,9 @@
           }
           isUnlocked(arcana) {
             return this.rank(arcana) > 0;
+          }
+          isMaxed(arcana) {
+            return this.rank(arcana) === GameState.MAX_RANK;
           }
           nextRankUp(arcana) {
             const rank = this.rank(arcana);
@@ -4710,7 +4720,7 @@
                       ? `schedule, ${md(b.e.it.day)}`
                       : howText(b, x),
                 )}</a>`
-            : `<a class="chip dim" href="#social/${A.slug}" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</a>`;
+            : `<span class="chip dim" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</span>`;
         };
 
         /* ---------- guide render ---------- */
@@ -4790,24 +4800,22 @@
         class SocialTab {
           #panel;
           #links;
+          #bonus;
           #gameState;
-          constructor(panel, links, gameState) {
+          constructor(panel, links, bonus, gameState) {
             this.#panel = panel;
             this.#links = links;
+            this.#bonus = bonus;
             this.#gameState = gameState;
           }
-          paint(address) {
+          paint(arcana) {
+            const isOpen = arcana && this.#gameState.isUnlocked(arcana);
+            this.#panel.innerHTML = isOpen ? this.#page(arcana) : this.#list();
+          }
+          #list() {
             const unlocked = ARC_ORDER.filter((a) =>
               this.#gameState.isUnlocked(a),
             );
-            const opened = unlocked.find(
-              (a) => address === `social/${ARC[a].slug}`,
-            );
-            this.#panel.innerHTML = opened
-              ? this.#page(opened)
-              : this.#list(unlocked);
-          }
-          #list(unlocked) {
             if (!unlocked.length)
               return (
                 `<h2>Social Links</h2><p class="lead">A Social Link shows ` +
@@ -4826,14 +4834,14 @@
               `<tr style="--c:${c}"><td><span class="pill">${arcana}</span>` +
               `</td><td><a class="pn" href="#social/${slug}">` +
               `${esc(this.#links[arcana].person)}</a></td><td class="n">` +
-              `${this.#gameState.rank(arcana)}/10</td><td class="n">` +
-              `${this.#nextRankUpDay(arcana)}</td></tr>`
+              `${this.#gameState.rank(arcana)}/${GameState.MAX_RANK}</td>` +
+              `<td class="n">${this.#nextRankUpDate(arcana)}</td></tr>`
             );
           }
           #page(arcana) {
             return (
               this.#heading(arcana) +
-              this.#nextRankUp(arcana) +
+              this.#nextRankUpSection(arcana) +
               this.#whatYouGet(arcana)
             );
           }
@@ -4846,26 +4854,26 @@
               `<div class="ph" style="--c:${ARC[arcana].c}"><a href="#social" ` +
               `class="back">All Social Links</a><div class="phh"><span ` +
               `class="pill">${arcana}</span><h2>${esc(link.person)}</h2>` +
-              `<span class="rank">Rank ${this.#gameState.rank(arcana)}/10` +
-              `</span></div></div>${story}`
+              `<span class="rank">Rank ${this.#gameState.rank(arcana)}/` +
+              `${GameState.MAX_RANK}</span></div></div>${story}`
             );
           }
-          #nextRankUp(arcana) {
-            const day = this.#nextRankUpDay(arcana);
-            return day ? `<h3>Next rank-up</h3><p>${day}</p>` : "";
+          #nextRankUpSection(arcana) {
+            const date = this.#nextRankUpDate(arcana);
+            return date ? `<h3>Next rank-up</h3><p>${date}</p>` : "";
           }
-          #nextRankUpDay(arcana) {
+          #nextRankUpDate(arcana) {
             const line = this.#gameState.nextRankUp(arcana);
             return line
               ? `<a href="#day-${line.day.k}">${md(line.day)}</a>`
               : "";
           }
           #whatYouGet(arcana) {
-            const source = "https://www.escapistmagazine.com/?p=180946";
+            const { fact, source } = this.#bonus;
             return (
-              `<h3>What you get</h3><p>Each ${arcana} Persona you fuse gets ` +
-              `bonus EXP, more at higher ranks (<a href="${source}" ` +
-              `target="_blank" rel="noopener">The Escapist</a>).</p>` +
+              `<h3>What you get</h3><p>` +
+              `${esc(fact.replace("{arcana}", arcana))} (<a href="${source.url}" ` +
+              `target="_blank" rel="noopener">${esc(source.name)}</a>).</p>` +
               this.#reward(arcana)
             );
           }
@@ -4873,20 +4881,24 @@
             const { rank_10_persona: persona, rank_10_item: item } =
               this.#links[arcana];
             const reward =
-              `<p>At rank 10 you can fuse ${pn(persona)}` +
+              `<p>At rank ${GameState.MAX_RANK} you can fuse ${pn(persona)}` +
               `${item ? `, and you get the item ${esc(item)}` : ""}.</p>`;
-            if (this.#gameState.rank(arcana) === 10) return reward;
+            if (this.#gameState.isMaxed(arcana)) return reward;
             return (
-              `<details class="reveal"><summary>A reward waits at rank 10` +
-              `</summary>${reward}</details>`
+              `<details class="reveal"><summary>A reward waits at rank ` +
+              `${GameState.MAX_RANK}</summary>${reward}</details>`
             );
           }
         }
         function paintSocial() {
           const gameState = new GameState(order, state.done);
-          new SocialTab(panels.social, SOCIAL_LINKS, gameState).paint(
-            decodeURIComponent(location.hash.slice(1)),
-          );
+          const address = decodeURIComponent(location.hash.slice(1));
+          new SocialTab(
+            panels.social,
+            SOCIAL_LINKS,
+            SOCIAL_LINK_BONUS,
+            gameState,
+          ).paint(socialLinkAt(address));
         }
 
         /* ---------- paint ---------- */
@@ -5068,8 +5080,8 @@
                     A = ARC[a];
                   if (!b)
                     return (
-                      `<a class="chip dim" href="#social/${A.slug}" style="--c:${A.c}"><b>` +
-                      `${esc(a)}</b>None at Lv ${Ld} yet<small>${md(it.day)}</small></a>`
+                      `<span class="chip dim" style="--c:${A.c}"><b>${esc(a)}</b>` +
+                      `None at Lv ${Ld} yet<small>${md(it.day)}</small></span>`
                     );
                   return (
                     `<a class="chip${
@@ -5169,6 +5181,9 @@
                 : h === "sources" || h === "diffs" || h === "unlock-dates"
                   ? "fusion"
                   : "schedule";
+        function socialLinkAt(address) {
+          return ARC_ORDER.find((a) => address === `social/${ARC[a].slug}`);
+        }
         const BASE_TITLE = document.title;
         const TAB_NAMES = {
           schedule: "Schedule",
