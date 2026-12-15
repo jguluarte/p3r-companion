@@ -34,8 +34,10 @@ decisions when it recorded what another system had done and been told. His
 words: "all of these other sections will hopefully not be treated as
 "decided fact" quite as easily as you were treating the old handoff doc."
 
-On December 15, 2026, he decided to rebuild the page, in a new `src/` beside
-the old code.
+On December 15, 2026, he asked whether a rebuild would be more straightforward
+than fixing the old setup, and left the judgement to the agent. The answer was a
+rebuild, in a new `src/` beside the old code. It should have been the agent's
+question, days earlier.
 
 ## Which agents build the foundation
 

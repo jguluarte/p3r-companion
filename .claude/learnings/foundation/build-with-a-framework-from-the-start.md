@@ -1,11 +1,11 @@
 # Build with a framework from the start
 
-A companion tool has state that changes while it's open: a checklist he
-checks off, filters he sets, progress that's saved. Start it on a UI
-framework from the first commit: Svelte, as in his earlier tool. The framework gives each kind
-of thing a place (data, model, view, styles), and it tells you exactly when a
-value changes, so values can be captured once and kept instead of worked out
-again on every question.
+A companion tool has state that changes while it's open: a checklist he checks
+off, filters he sets, progress that's saved. Start it on a UI framework from the
+first commit: Svelte, as in his earlier tool. The framework gives each kind of
+thing a place (data, model, view, styles), and it tells you exactly when a value
+changes, so values can be captured once and kept instead of worked out again on
+every question.
 
 The owner's steer: "build with a framework from the start. consider dos2's
 svelte pattern".

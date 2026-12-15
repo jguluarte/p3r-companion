@@ -42,13 +42,13 @@ fuse(first, second, leftOut = new Set()) {
 }
 ```
 
-It has five steps: a Persona can't fuse with itself; a special recipe wins;
-the chart gives the Arcana; the candidates are that Arcana's Personas, minus
-some; and the rule differs for one Arcana or two. There are no breaks between
-them, so the reader has to find each step by reading every line. The fields
-make it worse: `n`, `a`, `l`, `rec` for name, Arcana, level and recipe. The
-owner found short names like `persona.l` made the file unreadable, and the
-tests beside it "more dense than I tend to like".
+It has five steps: a Persona can't fuse with itself; a special recipe wins; the
+chart gives the Arcana; the candidates are that Arcana's Personas, minus some;
+and the rule differs for one Arcana or two. There are no breaks between them, so
+the reader has to find each step by reading every line. The fields make it
+worse: `n`, `a`, `l`, `rec` for name, Arcana, level and recipe. The owner said
+of that file that "the short names also make it difficult to understand", and of
+the tests here that they were a "little more dense than I tend to like".
 
 ## His code
 

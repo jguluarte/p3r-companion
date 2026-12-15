@@ -213,6 +213,25 @@ The suite then grew in layers: Playwright checks in a real browser, then
 Vitest unit tests beside the source. That made three runners, three ways to
 run tests, and no single answer to "does it pass?".
 
+## The shape he wants for the next one
+
+Planning the rebuild of this page, he settled what each kind of test is for.
+
+An object validates itself, and its unit tests show that it works and that it
+fails on something invalid, with examples from early in the game. The data tests
+are then general: "we're just making sure that everything loads without error."
+dos2's one named test per entry suits a list of skills. In a story game, those
+names would print spoilers on every run.
+
+The full data isn't replayed in tests: "we don't need to run tests on the entire
+timeline. we just need to make sure the behaviors work as intended."
+
+A few integration tests run through the whole page, and "might not need the full
+set of data". The smoke test "could be the same as integration tests, just with
+full data", run before a deploy. For the same tests to pass on both, the small
+set is a cut of the real data, and the page is handed its data instead of
+reaching for it.
+
 ## Noticing the drift
 
 A test that prints instead of asserting. A second runner added because the
