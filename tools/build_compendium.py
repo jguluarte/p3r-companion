@@ -24,7 +24,7 @@ RACE = {'Hanged': 'Hanged Man'}
 # aqiu names -> names the page shows
 RENAME = {'Seiten Taisei A': 'Seiten Taisei', 'Loki A': 'Loki (DLC)'}
 
-# Where sources disagree. Shown on the Persona and listed on the Guide tab.
+# Where sources disagree. Shown on the Persona and listed in the Guide.
 AFFINITY_NOTE = ("Guides disagree on its {what}: one lists {a}, another {b}. "
                  "Shown as the fan data (aqiu384) has it; check in game.")
 AFFINITY_CONFLICTS = {

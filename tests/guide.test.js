@@ -14,7 +14,11 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("a new game, on the Guide", () => {
   test.beforeEach(async ({ page }) => {
-    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
   });
 
   test("opens Futsunushi on the day of Magician rank 10", async ({ page }) => {
@@ -118,7 +122,11 @@ test.describe("Reach floor 92 checked off", () => {
   test.beforeEach(async ({ page }) => {
     await page.getByLabel("Reach floor 92").check();
     await page.clock.runFor(2500);
-    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     unlockDates = page.getByRole("table").filter({
       has: page.getByRole("columnheader", { name: "Unlocked by" }),
     });

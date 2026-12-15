@@ -103,8 +103,13 @@ test.describe("a new game", () => {
   });
 
   test("never says ticked, on any tab", async ({ page }) => {
-    for (const tab of ["Arcana", "Personas", "Fuse", "Guide", "Schedule"])
+    for (const tab of ["Arcana", "Personas", "Fuse", "Schedule"])
       await page.getByRole("link", { name: tab, exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     const text = await page.locator("body > :not(script)").allTextContents();
     expect(text.join(" ")).not.toMatch(/\bticked\b/i);
   });
@@ -171,7 +176,11 @@ test.describe("the Tartarus tutorial checked off", () => {
   });
 
   test("goes from the Guide to 4/21 with Now", async ({ page }) => {
-    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
     await page.keyboard.press("End");
     await page.getByRole("button", { name: "Go to where you are now" }).click();
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();

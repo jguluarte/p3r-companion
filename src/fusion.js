@@ -2130,8 +2130,8 @@ function renderBuild() {
       `<p class="lead">To pass on: ${B.inh.map(esc).join(", ")}. ${esc(T.n)}` +
       ` starts with ${more(innate, "skill", "skills")}. <span ` +
       `class="unsure">One source says 8 is the most. How many skills one ` +
-      `fusion passes on isn't confirmed; see Where sources differ on the <a ` +
-      `href="#diffs">Guide tab</a>.</span></p>`;
+      `fusion passes on isn't confirmed; see Where sources differ in the <a ` +
+      `href="#diffs">Guide</a>.</span></p>`;
   }
   if (S && !B.plans.some((p) => p.start))
     h +=

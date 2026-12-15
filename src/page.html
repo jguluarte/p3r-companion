@@ -332,6 +332,13 @@
       #setpanel .fld {
         display: grid;
       }
+      #setpanel .help {
+        display: inline-grid;
+        place-items: center;
+        min-width: 44px;
+        min-height: 44px;
+        margin-right: auto;
+      }
       @media (max-width: 520px) {
         #setpanel {
           left: 0;
@@ -1785,7 +1792,7 @@
           rel="noopener"
           >PowerPyx's Persona 3 Reload 100% walkthrough</a
         >, all credit to them. Persona and fusion facts are from the guides
-        named on the Guide tab.
+        named in the Guide.
       </p>
     </header>
     <div class="bar">
@@ -1834,14 +1841,14 @@
               /></svg
             ><i class="dot" hidden></i>
           </button>
+          <button type="button" id="guideback" hidden>Back</button>
           <div class="prog" id="where">Loading…</div>
         </div>
         <nav class="tabs" aria-label="Sections">
           <a href="#schedule" data-tab="schedule">Schedule</a
           ><a href="#arcana" data-tab="arcana">Arcana</a
           ><a href="#personas" data-tab="personas">Personas</a
-          ><a href="#fuse" data-tab="fuse">Fuse</a
-          ><a href="#fusion" data-tab="fusion">Guide</a>
+          ><a href="#fuse" data-tab="fuse">Fuse</a>
         </nav>
       </div>
       <div class="track"><i id="fill"></i></div>
@@ -1849,6 +1856,25 @@
     <div id="setpanel" role="dialog" aria-labelledby="sph" hidden>
       <div class="sp-h">
         <h2 id="sph">Settings</h2>
+        <a class="help" href="#fusion" aria-label="Guide" title="Guide"
+          ><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <circle
+              cx="12"
+              cy="12"
+              r="9"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+            />
+            <path
+              d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <circle cx="12" cy="17" r="1.2" fill="currentColor" /></svg
+        ></a>
         <button type="button" id="spx">Close</button>
       </div>
       <h3 class="lab">Level</h3>
@@ -1971,8 +1997,8 @@
             learned at. A sand-coloured level is above yours; the same colour
             marks anything unconfirmed. Cyan marks what's yours. "Bring" marks
             the one to carry to that Social Link. Ranks come from what you've
-            checked off. Unlock dates are on the
-            <a href="#unlock-dates">Guide tab</a>.
+            checked off. Unlock dates are in the
+            <a href="#unlock-dates">Guide</a>.
           </p>
         </details>
         <div class="idx" id="idx"></div>
@@ -5470,7 +5496,39 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               ),
             );
         }
+        /* each Guide entry in history holds the steps back to where he opened
+   the Guide and his scroll spot there; no steps when the page opened on it */
+        if (tabFor(location.hash.slice(1)) === "fusion" && !history.state)
+          history.replaceState({ steps: 0 }, "");
+        let shownEntry = history.state;
+        function guideEntry(oldURL) {
+          if (tabFor(new URL(oldURL).hash.slice(1)) !== "fusion")
+            return { steps: 1, y: scrollY };
+          const { steps, y } = shownEntry;
+          return { steps: steps ? steps + 1 : 0, y };
+        }
+        /* added before route's listener, which scrolls to the top of the Guide */
+        window.addEventListener("hashchange", (e) => {
+          const isNewGuideEntry =
+            tabFor(location.hash.slice(1)) === "fusion" && !history.state;
+          if (isNewGuideEntry) history.replaceState(guideEntry(e.oldURL), "");
+          shownEntry = history.state;
+        });
+        let backY = null;
+        document.getElementById("guideback").addEventListener("click", () => {
+          const { steps, y } = shownEntry;
+          if (!steps) return jump();
+          backY = y;
+          history.go(-steps);
+        });
         window.addEventListener("hashchange", () => route(true));
+        /* after route's scroll, which waits a frame for a card or a day */
+        window.addEventListener("hashchange", () => {
+          if (backY === null) return;
+          const y = backY;
+          backY = null;
+          requestAnimationFrame(() => scrollTo(0, y));
+        });
         function jump() {
           const nx = nextItem();
           if (!nx) return;
@@ -5737,12 +5795,11 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           const k = curTab();
           return k === "schedule" ? "schedule" : k === "fusion" ? null : "comp";
         }
-        /* on a tab with no settings the button keeps its place, so the header doesn't shift */
+        /* the Guide has no settings: Back takes the button's place there */
         function setDot() {
           const k = setKind();
-          setb.hidden = false;
-          setb.disabled = !k;
-          setb.style.visibility = k ? "" : "hidden";
+          setb.hidden = !k;
+          document.getElementById("guideback").hidden = !!k;
           const on =
             k === "schedule"
               ? !document.body.classList.contains("hide")
