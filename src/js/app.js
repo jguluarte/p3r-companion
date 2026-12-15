@@ -1,13 +1,6 @@
 import { GameState } from "./game_state.js";
 import { SLOTS, year, dateKey } from "./calendar.js";
-import {
-  PHONE,
-  SETUP,
-  CATS,
-  FORCED,
-  STAT_OF,
-  STAT_NOTE,
-} from "./line_kinds.js";
+import { CATS, FORCED, STAT_NOTE, LineKinds } from "./line_kinds.js";
 
 const MONTHS = [
   "",
@@ -232,84 +225,8 @@ const defaultDone = () =>
       .map((it) => it.id),
   );
 
-/* classify each line: Social Link (by Arcana) or an activity type */
-const RANK = new RegExp(`→ (${ARC_ORDER.join("|")}) (\\d+)`);
-const WHO = {};
-for (const [a, link] of Object.entries(SOCIAL_LINKS))
-  if (link.schedule_name) WHO[link.schedule_name] = a;
-const WHO_RE = new RegExp(
-  `^(${Object.keys(WHO).join("|")})(?= \\(| →| event|$)`,
-);
-function statOf(t) {
-  for (const [re, v] of STAT_OF) {
-    const m = t.match(re);
-    if (m) return typeof v === "function" ? v(m) : v;
-  }
-  const software = Object.keys(SOCIAL_STATS.software).find((name) =>
-    t.startsWith(`Dorm computer: ${name}`),
-  );
-  if (software) return SOCIAL_STATS.software[software].stat;
-  const classActivity = Object.keys(SOCIAL_STATS.class).find((start) =>
-    t.startsWith(start),
-  );
-  if (classActivity) return SOCIAL_STATS.class[classActivity].stat;
-  return null;
-}
-function classify(t) {
-  let m = t.match(RANK);
-  if (m) {
-    const a = m[1];
-    return {
-      k: "sl",
-      a,
-      rank: +m[2],
-      story:
-        a === "Fool" ||
-        a === "Death" ||
-        a === "Judgement" ||
-        /^(Story|Automatic|Reach floor)/.test(t),
-    };
-  }
-  m = t.match(WHO_RE);
-  if (m) return { k: "sl", a: WHO[m[1]] };
-  m = t.match(PHONE);
-  if (m && WHO[m[1]]) return { k: "sl", a: WHO[m[1]] };
-  for (const [re, arc] of SETUP)
-    if (re.test(t)) return { k: "sl", a: arc, story: true };
-  if (/Linked Episode/.test(t)) return { k: "link" };
-  if (
-    /Velvet Room|[Ff]use |[Ff]usion|compendium|Persona|Colorless Mask/.test(t)
-  )
-    return { k: "vel" };
-  if (/[Rr]equest|Elizabeth/.test(t)) return { k: "req" };
-  if (
-    /Tartarus|Reach floor|Reach level|Monad|missing person|Twilight/.test(t) ||
-    /[Cc]hest|Reaper|Nyx|Story battle|Theurgy|Odd Morsel|materials out/.test(t)
-  )
-    return { k: "tart" };
-  if (
-    /Class answer|Class question|[Ee]xam|Stay awake|Career experience|Summer school|Leave the classroom/.test(
-      t,
-    )
-  )
-    return { k: "cls", stat: statOf(t) };
-  if (/^Dorm computer:/.test(t)) return { k: "dorm", stat: statOf(t) };
-  {
-    const st = statOf(t);
-    if (st) return { k: "stat", stat: st };
-  }
-  if (/^Club Escapade: buy/.test(t)) return { k: "money" };
-  if (/Sell|¥|part-time|fortune reading|Police station/.test(t))
-    return { k: "money" };
-  if (
-    /Read with|Cook with|Tea with|Make coffee|Watch TV|Watch a DVD/.test(t) ||
-    /[Gg]arden|[Pp]lant |[Hh]arvest|Walk Koromaru|Brush Koromaru/.test(t)
-  )
-    return { k: "dorm" };
-  if (/Story event|Automatic event/.test(t)) return { k: "story" };
-  return { k: "misc" };
-}
-for (const it of order) it.c = classify(it.t);
+const lineKinds = new LineKinds(SOCIAL_LINKS, SOCIAL_STATS);
+for (const it of order) it.c = lineKinds.classify(it.t);
 order.forEach((it, i) => (it.ix = i));
 function personaStep(t) {
   let m = t.match(/^Have (.+) \(cards or fusion\)$/);
