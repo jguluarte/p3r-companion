@@ -93,11 +93,62 @@ test.describe("a new game", () => {
     ).toBeChecked();
   });
 
+  test("marks Automatic event → Magician 1 as Story", async ({ page }) => {
+    const line = page.locator("label", { hasText: "Automatic event" });
+    await expect(line.getByText("Story", { exact: true })).toBeVisible();
+  });
+
+  test("keeps Magician on Automatic event → Magician 1", async ({ page }) => {
+    const line = page.locator("label", { hasText: "Automatic event" });
+    await expect(line.getByText("Magician", { exact: true })).toBeVisible();
+  });
+
+  test("leaves Karaoke solo unmarked", async ({ page }) => {
+    const line = page.locator("label", { hasText: "Karaoke solo" });
+    await expect(line.getByText("Story", { exact: true })).toHaveCount(0);
+  });
+
   test("never says ticked, on any tab", async ({ page }) => {
     for (const tab of ["Arcana", "Personas", "Fuse", "Guide", "Schedule"])
       await page.getByRole("link", { name: tab, exact: true }).click();
     const text = await page.locator("body > :not(script)").allTextContents();
     expect(text.join(" ")).not.toMatch(/\bticked\b/i);
+  });
+});
+
+test.describe("4/9's Story battle unchecked", () => {
+  test.beforeEach(async ({ page }) => {
+    const settings = page.getByRole("button", { name: "Settings" });
+    const showDoneDays = page.getByLabel("Show done days");
+    const april9 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/9" }),
+    });
+    await settings.click();
+    await showDoneDays.check();
+    await april9.getByLabel("Story battle").uncheck();
+    await settings.click();
+    await showDoneDays.uncheck();
+    await settings.click();
+  });
+
+  test("counts Story battle as done once it's checked off", async ({
+    page,
+  }) => {
+    const april9 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/9" }),
+    });
+    await april9.getByLabel("Story battle").check();
+    await page.clock.runFor(2500);
+    await expect(page.locator("#where")).toContainText("4 of 797 done");
+  });
+
+  test("folds 4/9 away once Story battle is checked off", async ({ page }) => {
+    const april9 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/9" }),
+    });
+    await april9.getByLabel("Story battle").check();
+    await page.clock.runFor(2500);
+    await expect(april9).toBeHidden();
   });
 });
 
