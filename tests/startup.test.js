@@ -23,18 +23,18 @@ test.describe("a new game, opened in WebKit", () => {
     await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
   });
 
-  test("colours Dark Hour in the bar as the Schedule does", async ({
+  test("colours the slot in the bar as the Schedule outlines 4/20", async ({
     page,
   }) => {
-    const colour = (e) => getComputedStyle(e).color;
     const april20 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/20" }),
     });
-    const inBar = page.locator("#where").getByText("Dark Hour");
-    const onSchedule = april20.getByText("Dark Hour", { exact: true });
-    expect(await inBar.evaluate(colour)).toBe(
-      await onSchedule.evaluate(colour),
+    const slot = page.locator("#where").getByText("Dark Hour");
+    const outline = await april20.evaluate(
+      (e) => getComputedStyle(e).borderColor,
     );
+    const colour = await slot.evaluate((e) => getComputedStyle(e).color);
+    expect(colour).toBe(outline);
   });
 
   test("opens Settings", async ({ page }) => {

@@ -118,6 +118,9 @@
         color: var(--ink);
         font-weight: 600;
       }
+      .prog span {
+        color: var(--acc);
+      }
       .track {
         height: 3px;
         background: var(--line);
@@ -420,7 +423,7 @@
         color: var(--dim);
         padding-top: 13px;
       }
-      .dh2 {
+      .sl.dh2 {
         color: var(--c-tart);
       }
       label.it {
@@ -5244,8 +5247,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
           document.getElementById("where").innerHTML = nx
             ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
-              `<span class="${nx.slot === "DH" ? "dh2" : ""}">` +
-              `${SLOTS[nx.slot][0]}</span>`
+              `<span>${SLOTS[nx.slot][0]}</span>`
             : `All ${tot} done`;
           const L = curLvl();
           if (document.activeElement !== lvlIn) paintLvl();

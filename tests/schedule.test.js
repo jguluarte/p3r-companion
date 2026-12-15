@@ -105,6 +105,20 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
+  test("colours the slot in the bar as the Schedule outlines 4/21", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    const slot = page.locator("#where").getByText("Afternoon");
+    const outline = await april21.evaluate(
+      (e) => getComputedStyle(e).borderColor,
+    );
+    const colour = await slot.evaluate((e) => getComputedStyle(e).color);
+    expect(colour).toBe(outline);
+  });
+
   test("folds 4/20 away", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "4/20" })).toBeHidden();
   });
