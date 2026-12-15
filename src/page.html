@@ -3385,122 +3385,84 @@
             c: `oklch(0.8 0.13 ${Math.round(15 + (((i * 5) % 22) * 360) / 22)})`,
           };
         });
+        const SOCIAL_LINKS = JSON.parse(
+          document.getElementById("social-links").textContent,
+        );
+        const LINKED_EPISODES = JSON.parse(
+          document.getElementById("linked-episodes").textContent,
+        );
         const ARCDATA = {
           Fool: {
-            who: "S.E.E.S., story ranks",
             ps: "Orpheus 1,Slime 12,Legion 26,Black Frost 37,Ose 41,Decarabia 54,Loki 69,Susano-o 77,Orpheus Telos 91",
-            ult: ["Susano-o", ""],
           },
           Magician: {
-            who: "Kenji",
             ps:
               "Nekomata 3,Jack Frost 8,Jack-o'-Lantern 15,Hua Po 19,Sati 29," +
               "Orobas 39,Rangda 50,Surt 60,Futsunushi 74",
-            ult: ["Futsunushi", "Handmade Choker"],
           },
           Priestess: {
-            who: "Fuuka",
             ps: "Apsaras 2,Unicorn 11,High Pixie 20,Sarasvati 32,Ganga 41,Parvati 48,Kikuri-Hime 61,Scathach 75",
-            ult: ["Scathach", "Headphones"],
           },
           Empress: {
-            who: "Mitsuru",
             ps: "Leanan Sidhe 21,Yakshini 32,Hariti 48,Gabriel 62,Skadi 68,Mother Harlot 77,Alilat 84",
-            ult: ["Alilat", "Motorcycle Key"],
           },
           Emperor: {
-            who: "Hidetoshi",
             ps: "Forneus 7,Oberon 16,Take-Mikazuchi 23,King Frost 34,Naga Raja 43,Belphegor 53,Barong 63,Odin 74",
-            ult: ["Odin", "Cheap Lighter"],
           },
           Hierophant: {
-            who: "Old couple",
             ps: "Omoikane 7,Berith 13,Shiisaa 23,Flauros 33,Thoth 40,Mishaguji 48,Daisoujou 59,Kohryu 71",
-            ult: ["Kohryu", "Persimmon Fruit"],
           },
           Lovers: {
-            who: "Yukari",
             ps: "Pixie 2,Silky 5,Tam Lin 13,Narcissus 23,Queen Medb 28,Saki Mitama 36,Titania 49,Raphael 60,Cybele 67",
-            ult: ["Cybele", "Yukari's Strap"],
           },
           Chariot: {
-            who: "Kazushi",
             ps: "Ara Mitama 6,Chimera 9,Zouchouten 14,Mithras 24,Oni 31,Shiki-Ouji 45,Koumokuten 52,Thor 64",
-            ult: ["Thor", "Sports Tape"],
           },
           Justice: {
-            who: "Chihiro",
             ps: "Angel 4,Archangel 10,Principality 16,Power 25,Virtue 32,Dominion 42,Throne 52,Melchizedek 66",
-            ult: ["Melchizedek", "Manga"],
           },
           Hermit: {
-            who: "MMORPG",
             ps: "Onmoraki 8,Naga 17,Lamia 25,Mothman 31,Dakini 38,Kurama Tengu 46,Nebiros 52,Kumbhanda 61,Arahabaki 68",
-            ult: ["Arahabaki", "Screenshot Data"],
           },
           Fortune: {
-            who: "Keisuke",
             ps: "Fortuna 15,Sandman 20,Kushi Mitama 28,Clotho 37,Lachesis 44,Atropos 56,Norn 65,Lakshmi 73",
-            ult: ["Lakshmi", "Award Letter"],
           },
           Strength: {
-            who: "Yuko",
             ps:
               "Valkyrie 10,Rakshasa 15,Matador 22,Jikokuten 29,Hanuman 36," +
               "White Rider 46,Siegfried 54,Kali 63,Atavaka 72",
-            ult: ["Atavaka", "Kids' Letter"],
           },
           "Hanged Man": {
-            who: "Maiko",
             ps: "Inugami 10,Take-Minakata 20,Orthrus 27,Vasuki 38,Hecatoncheires 47,Mada 57,Hell Biker 65,Attis 73",
-            ult: ["Attis", "Bead Ring"],
           },
           Death: {
-            who: "Pharos, story ranks",
             ps: "Pisaca 15,Pale Rider 23,Loa 33,Samael 41,Mot 58,Alice 68,Thanatos 78",
-            ult: ["Thanatos", ""],
           },
           Temperance: {
-            who: "Bebe",
             ps: "Nigi Mitama 12,Mitra 22,Genbu 30,Seiryu 38,Okuninushi 44,Suzaku 55,Byakko 63,Yurlungur 71",
-            ult: ["Yurlungur", "Money Pouch"],
           },
           Devil: {
-            who: "Tanaka",
             ps: "Lilim 8,Mokoi 18,Baphomet 30,Incubus 37,Succubus 47,Pazuzu 56,Lilith 65,Abaddon 76,Beelzebub 81",
-            ult: ["Beelzebub", "Thank-you Letter"],
           },
           Tower: {
-            who: "The monk",
             ps: "Eligor 31,Cu Chulainn 40,Bishamonten 60,Qitian Dasheng 67,Mara 75,Masakado 79,Shiva 82,Chi You 86",
-            ult: ["Chi You", "Reserve Tag"],
           },
           Star: {
-            who: "Mamoru",
             ps: "Neko Shogun 17,Setanta 29,Kaiwan 42,Ganesha 51,Garuda 64,Houou 70,Saturnus 76,Helel 88",
-            ult: ["Helel", "Car Key"],
           },
           Moon: {
-            who: "Nozomi",
             ps:
               "Gurulu 14,Yamata-no-Orochi 25,Girimekhala 39,Dionysus 49," +
               "Chernobog 56,Seth 62,Baal Zebul 72,Sandalphon 80",
-            ult: ["Sandalphon", "Gourmet License"],
           },
           Sun: {
-            who: "Akinari",
             ps: "Yatagarasu 24,Thunderbird 35,Quetzalcoatl 45,Jatayu 55,Horus 67,Vishnu 78,Asura 85",
-            ult: ["Asura", "Worn Notebook"],
           },
           Judgement: {
-            who: "S.E.E.S., story ranks",
             ps: "Anubis 40,Trumpeter 59,Michael 70,Satan 82,Lucifer 89,Messiah 91",
-            ult: ["Messiah", ""],
           },
           Aeon: {
-            who: "Aigis",
             ps: "Nidhoggr 47,Uriel 57,Ananta 73,Metatron 87",
-            ult: ["Metatron", "Charred Screw"],
           },
         };
         const SPECIAL = {
@@ -3552,25 +3514,6 @@
             "Messiah",
           ],
         };
-        const LINKED_AFTER = { "Hell Biker": 20091028 };
-        const LINKED = [
-          ["Surt", "Junpei", "Baseball Glove", "Junpei: Linked Episode ending"],
-          ["Horus", "Akihiko", "Hand Wraps", "Akihiko: Linked Episode ending"],
-          [
-            "Byakko",
-            "Koromaru",
-            "Koromaru's Collar",
-            "Koromaru: Linked Episode ending",
-          ],
-          ["Michael", "Ken", "Silver Key", "Ken: Linked Episode ending"],
-          [
-            "Hell Biker",
-            "Shinjiro",
-            "Incomplete Form",
-            "Check Shinjiro's drawer",
-          ],
-          ["Saturnus", "Ryoji", "Music Box", "Ryoji's Linked Episode ending"],
-        ];
         const PERS = {};
         for (const a of ARC_ORDER) {
           ARCDATA[a].list = ARCDATA[a].ps.split(",").map((s) => {
@@ -3641,27 +3584,9 @@
 
         /* classify each line: Social Link (by Arcana) or an activity type */
         const RANK = new RegExp(`→ (${ARC_ORDER.join("|")}) (\\d+)`);
-        const WHO = {
-          Maiko: "Hanged Man",
-          Nozomi: "Moon",
-          "Old couple": "Hierophant",
-          MMORPG: "Hermit",
-          Tanaka: "Devil",
-          Mamoru: "Star",
-          Akinari: "Sun",
-          Keisuke: "Fortune",
-          Kenji: "Magician",
-          Kazushi: "Chariot",
-          Yuko: "Strength",
-          Chihiro: "Justice",
-          Bebe: "Temperance",
-          Hidetoshi: "Emperor",
-          Fuuka: "Priestess",
-          Yukari: "Lovers",
-          Mitsuru: "Empress",
-          Aigis: "Aeon",
-          Monk: "Tower",
-        };
+        const WHO = {};
+        for (const [a, link] of Object.entries(SOCIAL_LINKS))
+          if (link.schedule_name) WHO[link.schedule_name] = a;
         const WHO_RE = new RegExp(
           `^(${Object.keys(WHO).join("|")})(?= \\(| →| event|$)`,
         );
@@ -3875,17 +3800,19 @@
           UNL.get(it.id).push(p);
         };
         for (const a of ARC_ORDER) {
-          const [p, item] = ARCDATA[a].ult;
+          const { rank_10_persona: p, rank_10_item: item } = SOCIAL_LINKS[a];
           const it = findIt(new RegExp(`→ ${a} 10(?!\\d)`));
           ARCDATA[a].maxIt = it;
           GATES[p] = { it, why: `${a} rank 10${item ? ` (${item})` : ""}` };
           addUnl(it, p);
         }
-        for (const [p, who, item, f] of LINKED) {
-          const it = findIt(f);
+        for (const [who, episode] of Object.entries(LINKED_EPISODES)) {
+          const { persona: p, item } = episode;
+          const it = findIt(episode.last_line);
+          const unlocksOn = episode.persona_unlocks_on;
           GATES[p] = {
             it,
-            after: LINKED_AFTER[p],
+            after: unlocksOn && sk(...unlocksOn.split("/").map(Number)),
             why: `${who}'s Linked Episode (${item})`,
           };
           addUnl(it, p);
@@ -5104,7 +5031,11 @@
           const nx = order.findIndex((it) => !state.done.has(it.id));
           document.getElementById("cards").innerHTML = ARC_ORDER.map((a) => {
             const A = ARC[a],
-              D = ARCDATA[a];
+              D = ARCDATA[a],
+              link = SOCIAL_LINKS[a];
+            const who = link.story_ranks
+              ? `${link.person}, story ranks`
+              : link.person;
             const nxA =
               nx < 0
                 ? null
@@ -5124,7 +5055,7 @@
             const reg = ps.filter((p) => (mine(p) || {}).reg).length;
             const chips = ps
               .map((p) => {
-                const isB = nxA && b && b.p === p && !/story/.test(D.who);
+                const isB = nxA && b && b.p === p && !link.story_ranks;
                 const dim = !usable(p);
                 const sk = p.sk
                   .map(([n, l]) =>
@@ -5193,14 +5124,14 @@
                 : "");
             return (
               `<section class="arc" id="arc-${A.slug}" aria-label="${a}" style="--c:${A.c}"><div ` +
-              `class="ah"><h3>${a}</h3><span class="who">${esc(D.who)}</span><span ` +
+              `class="ah"><h3>${a}</h3><span class="who">${esc(who)}</span><span ` +
               `class="rk">Rank ${r}/10${reg ? ` · ${reg} registered` : ""}` +
               `</span></div>
 <div class="meter"><i style="width:${r * 10}%"></i></div>
 <div class="prs">${chips}</div>
 <dl>${specials ? `<dt>Special</dt>${specials}` : ""}
 ${
-  b && nxA && !/story/.test(D.who)
+  b && nxA && !link.story_ranks
     ? `<dt>Bring</dt><dd>For ${md(nxA.day)}: ${esc(b.p.n)} · Lv ${pickLv(b)}` +
       ` · ${esc(howText(b, pickFor(nxA)))}</dd>`
     : ""
