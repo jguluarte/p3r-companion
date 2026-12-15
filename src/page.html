@@ -36,6 +36,7 @@
         --c-story: #e7a8ff;
         --c-misc: #4a5f8f;
         --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        --bar-button: 40px;
       }
       * {
         box-sizing: border-box;
@@ -170,6 +171,7 @@
           border-top: 1px solid var(--line);
         }
         .prog {
+          min-height: var(--bar-button);
           border-color: var(--line);
           background: var(--bg2);
         }
@@ -266,9 +268,13 @@
         border-color: var(--acc);
         color: var(--acc);
       }
+      .setb,
+      #guideback {
+        min-height: var(--bar-button);
+      }
       .setb {
         position: relative;
-        padding: 0 12px;
+        padding: 0 11px;
         display: inline-flex;
         align-items: center;
       }
@@ -1832,7 +1838,7 @@
             aria-controls="setpanel"
             aria-label="Settings"
           >
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path
                 d="M4 7h9M17 7h3M4 17h3M11 17h9"
                 stroke="currentColor"
