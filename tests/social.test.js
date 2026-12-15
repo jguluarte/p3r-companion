@@ -1,6 +1,7 @@
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 const { pathToFileURL } = require("node:url");
+const { socialLinks, rankLines } = require("./rank_lines");
 
 const builtPage = path.resolve(__dirname, "..", "dist", "index.html");
 
@@ -344,6 +345,56 @@ test.describe("a story link's rank lines checked off in order", () => {
           .getByRole("row", { name: /Judgement/ })
           .getByRole("cell", { name: `${rank}/10`, exact: true }),
       ).toBeVisible();
+    }
+  });
+});
+
+test.describe("every Social Link's rank lines checked off in order", () => {
+  const day = (page, date) =>
+    page.locator("section.day", {
+      has: page.getByRole("heading", { name: new RegExp(`^${date} `) }),
+    });
+  const rankLinesOf = (arcana) =>
+    rankLines
+      .filter((line) => line.arcana === arcana)
+      .sort((a, b) => a.rank - b.rank);
+  const byLink = Object.keys(socialLinks).map(rankLinesOf);
+
+  // a link's row once its first n rank lines are checked off
+  const rowAfter = (lines, n) => {
+    const reached = lines.slice(0, n).at(-1);
+    const next = lines[n];
+    return [
+      reached.arcana,
+      socialLinks[reached.arcana].person,
+      `${reached.rank}/10`,
+      next ? next.date : "",
+    ];
+  };
+
+  test("lists each link at each rank, then shows its rank 10 reward", async ({
+    page,
+  }) => {
+    const longest = Math.max(...byLink.map((lines) => lines.length));
+    for (let n = 1; n <= longest; n++) {
+      await page.getByRole("link", { name: "Schedule", exact: true }).click();
+      for (const line of byLink.flatMap((lines) => lines.slice(n - 1, n)))
+        await day(page, line.date).getByLabel(line.text).check();
+      await page.clock.runFor(2500);
+      await page.getByRole("link", { name: "Social", exact: true }).click();
+      await expect(page.getByRole("cell")).toHaveText(
+        byLink.flatMap((lines) => rowAfter(lines, n)),
+      );
+    }
+    for (const [arcana, link] of Object.entries(socialLinks)) {
+      await page
+        .getByRole("row", { name: new RegExp(`^${arcana} `) })
+        .getByRole("link")
+        .click();
+      await expect(
+        page.getByRole("link", { name: link.rank_10_persona }),
+      ).toBeVisible();
+      await page.goBack();
     }
   });
 });
