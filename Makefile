@@ -1,5 +1,5 @@
 
-.PHONY: build test test-startup npm lint clean
+.PHONY: build test integration-test npm lint clean
 
 build:
 	python3 build.py
@@ -8,7 +8,7 @@ build:
 test: build npm
 	node tests/run.js
 
-test-startup: build npm
+integration-test: build npm
 	PLAYWRIGHT_BROWSERS_PATH=$(DEVBOX_PACKAGES_DIR) node --test tests/startup.test.js
 
 npm: .make-timestamp.npm

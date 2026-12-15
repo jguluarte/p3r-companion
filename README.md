@@ -40,9 +40,9 @@ for the build, Node for the checks, Playwright's WebKit for the start-up
 test).
 
 ```bash
-make build           # writes dist/index.html
-make test            # builds, then runs the checks and the year replay
-make test-startup    # builds, then opens the page in WebKit and checks it starts
+make build            # writes dist/index.html
+make test             # builds, then runs the checks and the year replay
+make integration-test # builds, then opens the page in WebKit and checks it starts
 ```
 
 The checks started life as probes written during review rounds. Most of them
@@ -50,7 +50,7 @@ print what they found rather than asserting it, so `make test` fails on a
 crash, a timeout or a page error, and on any problem the year replay turns up.
 It's worth reading the output when you change something.
 
-`make test-startup` runs on demand, on a Mac, before a merge and before a
+`make integration-test` runs on demand, on a Mac, before a merge and before a
 publish. jsdom runs a page differently from a browser, so a page can pass the
 checks and still stop at "Loading…" on the iPad.
 
