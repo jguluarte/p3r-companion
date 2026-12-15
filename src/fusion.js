@@ -324,6 +324,9 @@ const shown = (p) =>
   PT.opts.ignore || PT.opts.locked || statusOf(p).s === "ok" || !!mine(p);
 const usable = (p) =>
   !dlcOff(p) && (PT.opts.ignore || !!mine(p) || statusOf(p).s === "ok");
+/* the Persona browser's shown and usable: story locks only, never his level */
+const listed = (p) => PT.opts.ignore || PT.opts.locked || available(p);
+const obtainable = (p) => !dlcOff(p) && (PT.opts.ignore || available(p));
 const whyText = (p) => {
   const st = statusOf(p);
   return st.s === "lock"
@@ -917,16 +920,24 @@ const statusChip = (p, inList) => {
                 `${reqOpen(st.lk.req) ? `, from ${reqOpen(st.lk.req)}` : ""}`
               : "Locked",
       )}</span>`;
-  else if (st.s === "lvl") h += `<span class="st lvl">Needs Lv ${p.l}</span>`;
+  else if (st.s === "lvl") h += needsLv(p);
   return h;
 };
+const needsLv = (p) =>
+  `<span class="st lvl${state.lvl && p.l > state.lvl ? " hi" : ""}">` +
+  `Needs Lv ${p.l}</span>`;
 const kindTag = (p) =>
   p.k === "s"
     ? `<span class="kt">Special</span>`
     : p.k === "d"
       ? `<span class="kt dlc">DLC</span>`
       : "";
-const ownCls = (p) => (usable(p) ? (mine(p) ? "own" : "") : "lk");
+const ownCls = (p, canGet = usable) =>
+  canGet(p) ? (mine(p) ? "own" : "") : "lk";
+/* a recipe's ingredient, with the level it needs when that level doesn't keep him from it */
+const ingHtml = (p, canGet) =>
+  pn(p, ownCls(p, canGet)) +
+  (canGet(p) && statusOf(p).s === "lvl" ? ` ${needsLv(p)}` : "");
 const DIFFER =
   `<span class="flag" title="Guides give different rules for ` +
   `same-Arcana fusion. Check in game.">sources differ</span>`;
@@ -1113,7 +1124,7 @@ function renderRows() {
       !p.sk.some(([s]) => s.toLowerCase().includes(listQ))
     )
       return false;
-    if (!shown(p)) {
+    if (!listed(p)) {
       hid++;
       return false;
     }
@@ -1122,10 +1133,10 @@ function renderRows() {
   document.getElementById("prows").innerHTML =
     rows
       .map((p) => {
-        const dim = !usable(p);
+        const dim = !obtainable(p);
         return (
           `<tr class="${dim ? "dim" : ""}" style="--c:${ARC[p.a].c}"><td><span ` +
-          `class="pill">${p.a}</span>${pn(p)}` +
+          `class="pill">${p.a}</span>${pn(p, ownCls(p, obtainable))}` +
           `${kindTag(p)}${
             listQ && !p.n.toLowerCase().includes(listQ)
               ? `<small class="skm">${p.sk
@@ -1164,11 +1175,11 @@ function renderRows() {
     : "";
 }
 
-function recipeRows(T, rs, limit, lockedT, mark) {
+function recipeRows(T, rs, limit, lockedT, canGet, mark) {
   const out = [];
   let hidden = 0;
   for (const rc of rs) {
-    const ok = !lockedT && rc.ings.every(usable);
+    const ok = !lockedT && rc.ings.every(canGet);
     if (!ok && !PT.opts.locked && !rc.special) {
       hidden++;
       continue;
@@ -1180,10 +1191,10 @@ function recipeRows(T, rs, limit, lockedT, mark) {
   return {
     html: cut
       .map(({ rc, ok }) => {
-        const w = whyFor(rc.ings);
+        const w = whyFor(rc.ings.filter((p) => !canGet(p)));
         return (
           `<li class="${ok ? "" : "dim"}">` +
-          `${rc.ings.map((p) => pn(p, ownCls(p))).join(" + ")}` +
+          `${rc.ings.map((p) => ingHtml(p, canGet)).join(" + ")}` +
           `${mark ? mark(rc) : ""}${flags(rc)}` +
           `${w ? ` <small>${esc(w)}</small>` : ""}</li>`
         );
@@ -1254,7 +1265,7 @@ function renderPersona(slug) {
     rc.ings.length === 2 &&
     sr.rec.every((n) => rc.ings.some((x) => x.n === n));
   const rs = sr ? [...rs0.filter(isSr), ...rs0.filter((rc) => !isSr(rc))] : rs0;
-  const R = recipeRows(p, rs, 12, lockedT, (rc) =>
+  const R = recipeRows(p, rs, 12, lockedT, obtainable, (rc) =>
     isSr(rc)
       ? ` <span class="kt">Schedule, ${sr.day.m}/${sr.day.d}</span>`
       : "",
@@ -1266,7 +1277,7 @@ function renderPersona(slug) {
   let fwHidden = 0;
   for (const e of fw) {
     const partner = e.a === p ? e.b : e.a;
-    const vis = (usable(partner) && usable(e.r)) || PT.opts.locked;
+    const vis = (obtainable(partner) && obtainable(e.r)) || PT.opts.locked;
     if (!vis) {
       fwHidden++;
       continue;
@@ -1278,7 +1289,8 @@ function renderPersona(slug) {
   const becomes = gl
     .map(
       ([r, ps]) =>
-        `<li class="${usable(r) ? "" : "dim"}"><span class="res">${pn(r)} ` +
+        `<li class="${obtainable(r) ? "" : "dim"}"><span class="res">` +
+        `${pn(r, ownCls(r, obtainable))} ` +
         `<small>${r.a} · Lv ${r.l}${ps[0].e.special ? " · special" : ""}` +
         `</small></span><span ` +
         `class="with">with ${ps
@@ -1289,7 +1301,7 @@ function renderPersona(slug) {
           )
           .map(
             (x) =>
-              pn(x.partner, ownCls(x.partner)) +
+              pn(x.partner, ownCls(x.partner, obtainable)) +
               (x.e.differ || x.e.cap || x.e.dlcr
                 ? `<sup class="flag" title="` +
                   `${
@@ -1309,17 +1321,18 @@ function renderPersona(slug) {
     .filter((r) => {
       const vis =
         PT.opts.locked ||
-        (usable(r) && r.rec.every((x) => !CP[x] || usable(CP[x])));
+        (obtainable(r) && r.rec.every((x) => !CP[x] || obtainable(CP[x])));
       if (!vis) fwHidden++;
       return vis;
     })
     .map(
       (r) =>
-        `<li class="${usable(r) ? "" : "dim"}"><span class="res">${pn(r)} ` +
+        `<li class="${obtainable(r) ? "" : "dim"}"><span class="res">` +
+        `${pn(r, ownCls(r, obtainable))} ` +
         `<small>${r.a} · Lv ${r.l} · special</small></span><span ` +
         `class="with">with ${r.rec
           .filter((x) => x !== p.n)
-          .map((x) => pn(x, ownCls(CP[x])))
+          .map((x) => pn(x, ownCls(CP[x], obtainable)))
           .join(" + ")}</span></li>`,
     )
     .join("");
@@ -1367,7 +1380,7 @@ function renderPersona(slug) {
     `href="#arc-${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span ` +
     `class="lvb">Lv ${p.l}</span>${kindTag(p)}` +
     `${
-      st.s === "ok"
+      st.s !== "lock"
         ? statusChip(p).replace(/<span class="st mine">.*?<\/span>/, "")
         : statusChip(p).replace(
             /<span class="st (lvl|lock|mine)">.*?<\/span>/g,
@@ -1376,7 +1389,7 @@ function renderPersona(slug) {
     }` +
     `${mineBtn(p)}</div>
 ${
-  st.s !== "ok"
+  st.s === "lock"
     ? `<p class="lockwhy">${esc(whyText(p).replace(/([^.!?])$/, "$1."))}` +
       `${
         st.s === "lock" && st.lk.day
@@ -1954,7 +1967,7 @@ function renderCalc() {
   const M = CP[PT.calc.m];
   if (M) {
     const { rs, lockedT } = recipesFor(M);
-    const R = recipeRows(M, rs, 0, lockedT);
+    const R = recipeRows(M, rs, 0, lockedT, usable);
     const n = lockedT && !PT.opts.locked ? recipesOf(M, true).length : 0;
     const why = !usable(M)
       ? `<p class="lockwhy">${esc(whySentence(M))}.` +

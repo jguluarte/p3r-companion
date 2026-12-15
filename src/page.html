@@ -1241,7 +1241,7 @@
       .st.lock {
         color: var(--dim);
       }
-      .st.lvl {
+      .st.lvl.hi {
         color: var(--c-caution);
       }
       .plist td {
@@ -5073,7 +5073,7 @@
                   `${
                     statusOf(p).s === "lvl"
                       ? statusChip(p).replace(
-                          /<span class="st lvl">.*?<\/span>/,
+                          /<span class="st lvl.*?<\/span>/,
                           "",
                         )
                       : statusChip(p)
