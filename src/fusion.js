@@ -1109,7 +1109,7 @@ function renderPersonas() {
       renderRows();
     });
   }
-  document.getElementById("pset").innerHTML = settingsHtml();
+  document.getElementById("pset").innerHTML = settingsHtml() + carryWarning();
   renderRows();
 }
 function renderRows() {
@@ -1213,6 +1213,15 @@ const needLine = (n, listed) =>
       }` + ` Personas you can't get yet.</p>`
     : "";
 
+/* the warning when more Personas are marked carrying than the game lets him
+   carry; his boxes stay as he set them */
+function carryWarning() {
+  const carried = COMP.personas.filter((p) => (mine(p) || {}).held).length;
+  return carried > CARRY_LIMIT.most
+    ? `<p class="carrywarn">You've marked ${carried} Personas as carrying; ` +
+        `you can carry ${CARRY_LIMIT.most} at most.</p>`
+    : "";
+}
 /* the header button: what he has of it, or a way to add it */
 function mineBtn(p) {
   const o = mine(p) || {};
@@ -1427,6 +1436,7 @@ ${dlc}${(p.x || []).map((x) => `<p class="unsure">${esc(x)}</p>`).join("")}${set
     `${o.reg ? "checked" : ""}><span>Registered in my compendium` +
     `</span></label>
 <label class="ck"><input type="checkbox" data-own="held" ${o.held ? "checked" : ""}><span>Carrying it now</span></label>
+${carryWarning()}
 ${
   o.def
     ? `<p class="lead">Your first Persona, so it counts as carried. Uncheck ` +
