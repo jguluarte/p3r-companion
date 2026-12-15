@@ -1798,8 +1798,9 @@ function renderFuse() {
     el.dataset.built = 1;
     el.innerHTML =
       `<h2>Fuse</h2><div id="fset"></div>
-<section class="card"><h3>Builder` +
-      `</h3><p class="lead">Pick a target, the skills you want on it, and a ` +
+<section class="card" aria-labelledby="builder-heading">` +
+      `<h3 id="builder-heading">Builder</h3><p class="lead">Pick a target, ` +
+      `the skills you want on it, and a ` +
       `Persona to start from if you have one. Plans prefer what you carry ` +
       `and have registered, and can fuse an ingredient first to pass a ` +
       `skill on.</p>
@@ -1818,7 +1819,8 @@ function renderFuse() {
 <p class="why" id="bmsg" role="status" hidden></p><div ` +
       `class="bsk" id="bsk"></div><div id="bout" aria-live="polite">` +
       `</div></section>
-<section class="card"><h3>Calculator</h3><div ` +
+<section class="card" aria-labelledby="calculator-heading">` +
+      `<h3 id="calculator-heading">Calculator</h3><div ` +
       `class="bform"><label class="fld"><span>Persona A</span><input ` +
       `data-ac="p" autocapitalize="off" spellcheck="false" id="ca" ` +
       `placeholder="Persona name" autocomplete="off"></label><label ` +
