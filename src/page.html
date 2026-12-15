@@ -36,6 +36,7 @@
         --c-story: #e7a8ff;
         --c-misc: #4a5f8f;
         --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        --bar-button: 36px;
       }
       * {
         box-sizing: border-box;
@@ -161,6 +162,15 @@
         color: var(--ink);
         border-bottom-color: var(--acc);
       }
+      /* the one-row bar has room for a larger label */
+      @media (min-width: 724px) {
+        .prog {
+          font-size: 15px;
+        }
+        .prog .sl {
+          font-size: 13px;
+        }
+      }
       /* below this width .row1's 280px and the tabs' 400px no longer fit */
       @media (max-width: 723px) {
         .bar .in {
@@ -170,6 +180,7 @@
           border-top: 1px solid var(--line);
         }
         .prog {
+          min-height: var(--bar-button);
           border-color: var(--line);
           background: var(--bg2);
         }
@@ -267,16 +278,22 @@
         border-color: var(--acc);
         color: var(--acc);
       }
+      .setb,
+      #guideback {
+        min-height: var(--bar-button);
+      }
       .setb {
         position: relative;
-        padding: 0 12px;
+        width: var(--bar-button);
+        padding: 0;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
       }
       .setb .dot {
         position: absolute;
-        top: 8px;
-        right: 7px;
+        top: 2px;
+        right: 2px;
         width: 8px;
         height: 8px;
         border-radius: 50%;
@@ -1687,7 +1704,7 @@
             aria-controls="setpanel"
             aria-label="Settings"
           >
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path
                 d="M4 7h9M17 7h3M4 17h3M11 17h9"
                 stroke="currentColor"

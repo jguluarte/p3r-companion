@@ -435,8 +435,8 @@ test.describe("everything through 4/20 checked off", () => {
     page,
   }) => {
     const look = (e) => {
-      const { color, fontSize, textTransform } = getComputedStyle(e);
-      return { color, fontSize, textTransform };
+      const { color, textTransform } = getComputedStyle(e);
+      return { color, textTransform };
     };
     const april21 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/21" }),

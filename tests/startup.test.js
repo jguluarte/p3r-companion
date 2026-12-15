@@ -27,8 +27,8 @@ test.describe("a new game, opened in WebKit", () => {
     page,
   }) => {
     const look = (e) => {
-      const { color, fontSize, textTransform } = getComputedStyle(e);
-      return { color, fontSize, textTransform };
+      const { color, textTransform } = getComputedStyle(e);
+      return { color, textTransform };
     };
     const april18 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/18" }),
@@ -41,6 +41,25 @@ test.describe("a new game, opened in WebKit", () => {
     const inBar = page.locator("#where").getByText("Dark Hour");
     const onCard = april20.getByText("Dark Hour", { exact: true });
     expect(await inBar.evaluate(look)).toEqual(await onCard.evaluate(look));
+  });
+
+  test("sizes the bar's date and slot at 15px and 13px in the one-row bar", async ({
+    page,
+  }) => {
+    const size = (e) => getComputedStyle(e).fontSize;
+    const label = page.locator("#where");
+    expect(await label.locator("b").evaluate(size)).toBe("15px");
+    expect(await label.locator(".sl").evaluate(size)).toBe("13px");
+  });
+
+  test("sizes the bar's date and slot at 13px and 11px in the two-row bar", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    const size = (e) => getComputedStyle(e).fontSize;
+    const label = page.locator("#where");
+    expect(await label.locator("b").evaluate(size)).toBe("13px");
+    expect(await label.locator(".sl").evaluate(size)).toBe("11px");
   });
 
   test("opens Settings", async ({ page }) => {
