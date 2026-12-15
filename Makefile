@@ -9,7 +9,7 @@ test: build npm
 	node tests/run.js
 
 test-startup: build npm
-	node --test tests/startup.test.js
+	PLAYWRIGHT_BROWSERS_PATH=$(DEVBOX_PACKAGES_DIR) node --test tests/startup.test.js
 
 npm: .make-timestamp.npm
 .make-timestamp.npm: tests/package.json tests/package-lock.json

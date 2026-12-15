@@ -50,7 +50,7 @@ print what they found rather than asserting it, so `make test` fails on a
 crash, a timeout or a page error, and on any problem the year replay turns up.
 It's worth reading the output when you change something.
 
-`make test-startup` runs on this Mac, on demand, before a merge and before a
+`make test-startup` runs on demand, on a Mac, before a merge and before a
 publish. jsdom runs a page differently from a browser, so a page can pass the
 checks and still stop at "Loading…" on the iPad.
 
