@@ -1028,8 +1028,8 @@ function setupHtml() {
     `<div>
 <div><h3 class="lab">Game date</h3><p class="lead">Starts from ` +
     `what you've checked off. Pick a month to plan as if you were on ` +
-    `another day. Your level is the Lv box at ` +
-    `the top.</p>
+    `another day. Your level is the field ` +
+    `above.</p>
 <div class="dsel"><label class="fld"><span>Month</span>` +
     `<select data-pt="month"><option value="">From what I've checked off` +
     `</option>${[4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3]

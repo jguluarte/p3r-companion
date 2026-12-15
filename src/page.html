@@ -129,28 +129,6 @@
         background: var(--acc);
         width: 0;
       }
-      .lv {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font: 700 12px var(--mono);
-        color: var(--dim);
-      }
-      .lv input {
-        width: 56px;
-        min-height: 44px;
-        font:
-          600 16px Inter,
-          sans-serif;
-        text-align: center;
-        border-radius: 10px;
-        border: 1px solid color-mix(in oklab, var(--ink) 45%, var(--bg));
-        background: var(--bg2);
-        color: var(--ink);
-      }
-      .lv input.est {
-        color: var(--dim);
-      }
       .tabs {
         display: flex;
         gap: 2px;
@@ -1804,16 +1782,6 @@
       <div class="in">
         <div class="row1">
           <div class="prog" id="where">Loading…</div>
-          <label class="lv" title="Your level. Persona picks use it."
-            ><span>Lv</span
-            ><input
-              id="lvl"
-              type="number"
-              inputmode="numeric"
-              min="1"
-              max="99"
-              aria-label="Lv, your level"
-          /></label>
           <button
             type="button"
             class="setb"
@@ -1873,6 +1841,15 @@
         <h2 id="sph">Settings</h2>
         <button type="button" id="spx">Close</button>
       </div>
+      <h3 class="lab">Level</h3>
+      <p class="lead">
+        Personas above it show "Needs Lv" in sand. The page uses your last
+        checked-off "Reach level" line when that's higher.
+      </p>
+      <label class="fld"
+        ><span>Your level</span
+        ><input id="lvl" type="number" inputmode="numeric" min="1" max="99"
+      /></label>
       <div class="sp-sec" data-for="schedule">
         <h3 class="lab">Schedule</h3>
         <label class="ck"
@@ -1932,10 +1909,10 @@
               do this when you check them off.
             </li>
             <li>
-              Your level box starts at your last "Reach level" target and stays
-              dimmed until you type your level. Checking off a higher "Reach
-              level" line raises it. Change it and every pick updates. Picks for
-              later days use the schedule's level for that day when it's higher.
+              Picks use the level you type in Settings, or your last checked-off
+              "Reach level" target when that's higher. Change it and every pick
+              updates. Picks for later days use the schedule's level for that
+              day when it's higher.
             </li>
             <li>
               A stat tag ending in "?" means the sources disagree on which stat
@@ -4189,10 +4166,10 @@
                   (it) => /^Reach level/.test(it.t) && state.done.has(it.id),
                 )
               ? `<p class="lvnote">Picks use your level on each day. Lv 10 now is a ` +
-                `guess until you type yours in the Lv box.</p>`
+                `guess until you type yours in Settings.</p>`
               : `<p class="lvnote">Picks use your level on each day: Lv ${curLvl()} ` +
                 `now, going by the last "Reach level" line you checked off. Type yours ` +
-                `in the Lv box.</p>`;
+                `in Settings.</p>`;
         const pickLv = (b) => {
           const o = mine(b.p);
           return (o && o.lvl) || b.p.l;
@@ -5166,17 +5143,9 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
         }
         const nextItem = () => order.find((it) => !state.done.has(it.id));
         const lvlIn = document.getElementById("lvl");
-        /* the Lv box shows the level the picks use, dimmed while it's a guess */
         function paintLvl() {
-          const L = curLvl();
-          lvlIn.value = L;
-          lvlIn.classList.toggle("est", !state.lvl || state.lvl < L);
-          lvlIn.title =
-            state.lvl && state.lvl >= L
-              ? "Your level"
-              : reachLvl()
-                ? "From the last Reach level line you checked off. Type your level if it's higher."
-                : "A guess until you type your level.";
+          lvlIn.value = state.lvl || "";
+          lvlIn.placeholder = curLvl();
         }
         /* checking items off folds lines and days away above or around what
            he's reading: keep the next open line where it was */
