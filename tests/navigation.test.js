@@ -64,6 +64,21 @@ test.describe("a new game, going from tab to tab", () => {
     ).toBeInViewport();
   });
 
+  test("goes to the Sources from the Guide's top", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page
+      .getByRole("dialog", { name: "Settings" })
+      .getByRole("link", { name: "Guide" })
+      .click();
+    await page
+      .getByRole("main")
+      .getByRole("link", { name: "Sources", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Sources", exact: true }),
+    ).toBeInViewport();
+  });
+
   test("keeps Back in view at the unlock dates", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page
@@ -99,6 +114,29 @@ test.describe("a new game, going from tab to tab", () => {
         page.getByRole("heading", { name: "Guide", level: 2 }),
       ).toBeVisible();
     });
+});
+
+test.describe("a new game, the header's Sources link", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href);
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Sources" })
+      .click();
+  });
+
+  test("opens the Guide at its Sources", async ({ page }) => {
+    await expect(
+      page.getByRole("heading", { name: "Sources", exact: true }),
+    ).toBeInViewport();
+  });
+
+  test("goes back to the Schedule", async ({ page }) => {
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(
+      page.getByRole("link", { name: "Schedule", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+  });
 });
 
 test.describe("a new game, the Guide opened from the Social tab", () => {
