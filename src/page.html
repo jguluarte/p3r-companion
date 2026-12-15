@@ -6,7 +6,7 @@
     <title>P3 Reload companion</title>
     <meta
       name="claude:search"
-      content="A Persona 3 Reload companion: a day-by-day 100% checklist with Social Link ranks, dialogue picks, class answers and Tartarus targets, joined to a Persona compendium, fusion calculator and skill builder that plan from your own registration, plus a Persona and fusion guide. Each Social Link day names a Persona to bring at your level, and each Arcana lists its Personas, levels, special fusion recipes and the date its strongest Persona unlocks. Checkboxes and level are saved. Dark navy, colour coded by Arcana and by activity."
+      content="A Persona 3 Reload companion: a day-by-day 100% checklist with Social Link ranks, dialogue picks, class answers and Tartarus targets, joined to a Persona compendium, fusion calculator and skill builder that plan from your own registration, plus a Persona and fusion guide. Each Social Link day names a Persona to bring at your level, and each Social Link you've unlocked shows its rank and the next day it ranks up. Checkboxes and level are saved. Dark navy, colour coded by Arcana and by activity."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -221,7 +221,8 @@
         color: var(--dim);
         font-size: 14px;
       }
-      details.notes summary {
+      details.notes summary,
+      details.reveal summary {
         cursor: pointer;
         min-height: 0;
         display: list-item;
@@ -556,27 +557,33 @@
       .day:not(.done):not(.open) .slot.sdone {
         display: none;
       }
-      label.it {
+      label.it,
+      label.sub {
         transition: opacity 0.3s;
       }
-      label.it.hold {
+      label.hold {
         opacity: 0.75;
       }
-      label.it.hold.fade {
+      label.hold.fade {
         opacity: 0;
         transition: opacity 0.2s;
       }
       @media (prefers-reduced-motion: reduce) {
         label.it,
-        label.it.hold.fade {
+        label.sub,
+        label.hold.fade {
           transition: none;
         }
       }
       .day:not(.done):not(.open) label.it.x.past:not(.hold),
-      .day:not(.done):not(.open) .pstep.past:not(:has(.hold)) {
+      .day:not(.done):not(.open) .pstep.past:not(:has(.hold)),
+      .pstep:not(.open) label.it:not(.x) ~ .subs label.sub.x:not(.hold) {
         display: none;
       }
       .pstep {
+        --show-done-width: 170px;
+        display: flex;
+        flex-wrap: wrap;
         margin: 4px 0 4px 0;
         border: 1px solid color-mix(in oklab, var(--c-vel) 45%, transparent);
         border-left: 3px solid var(--c);
@@ -584,15 +591,46 @@
         background: color-mix(in oklab, var(--c-vel) 6%, transparent);
       }
       .pstep label.it {
+        flex-basis: 100%;
+        min-width: 0;
         margin: 0;
         border-left: 0;
       }
-      .day.open .pstep label.it.x + .subs,
-      .day.done .pstep label.it.x + .subs {
+      /* a card's Show done button sits over the end of its title's last row,
+         where the title leaves it room. The label's top padding moves into
+         the title's first row, so a one-row title keeps the label's height
+         and the button uses that padding */
+      .pstep .dsum {
+        flex: none;
+        width: var(--show-done-width);
+        margin: -44px 10px 0 auto;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) {
+        padding-block: 0;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .box {
+        margin-top: 10px;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .t::before {
+        content: "";
+        display: inline-block;
+        height: calc(1lh + 9px);
+        vertical-align: bottom;
+      }
+      .pstep label.it:not(.x):has(~ .dsum:not([hidden])) .t::after {
+        content: "";
+        display: inline-block;
+        width: calc(var(--show-done-width) + 18px);
+        height: 44px;
+        vertical-align: middle;
+      }
+      .day.open .pstep label.it.x ~ .subs,
+      .day.done .pstep label.it.x ~ .subs {
         display: grid;
       }
       .pstep .subs {
         display: grid;
+        flex-basis: 100%;
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
         gap: 2px 10px;
         padding: 0 10px 6px 34px;
@@ -600,7 +638,8 @@
       .pstep .subs.ordered {
         grid-template-columns: 1fr;
       }
-      .pstep label.it.x + .subs {
+      .pstep label.it.x ~ .dsum,
+      .pstep label.it.x ~ .subs {
         display: none;
       }
       label.sub {
@@ -644,15 +683,15 @@
       }
       label.sub.x .t {
         color: var(--dim);
+        font-size: 13px;
         text-decoration: line-through;
-      }
-      label.sub.x .box {
-        margin-top: calc((1lh - 18px) / 2);
       }
       label.sub.x .plk,
       label.it.x .plk {
         color: var(--dim);
         text-decoration: line-through;
+      }
+      label.it.x .plk {
         padding: 0;
       }
       .blocked {
@@ -919,187 +958,6 @@
         color: var(--dim);
         font-size: 13px;
       }
-      /* arcana */
-      .idx {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 6px;
-        margin: 0 0 8px;
-      }
-      .idx a {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 6px;
-        min-height: 44px;
-        padding: 0 10px;
-        border-radius: 10px;
-        text-decoration: none;
-        color: var(--ink);
-        background: var(--bg2);
-        border: 1px solid var(--line);
-        border-left: 4px solid var(--c);
-        font-size: 14px;
-        font-weight: 600;
-      }
-      .idx a span {
-        font: 700 11px var(--mono);
-        color: var(--c);
-      }
-      .cards {
-        display: grid;
-        gap: 10px;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-      }
-      .arc {
-        container-type: inline-size;
-        min-width: 0;
-        background: var(--bg2);
-        border: 1px solid var(--line);
-        border-left: 4px solid var(--c);
-        border-radius: 14px;
-        padding: 10px 12px;
-      }
-      .arc .ah {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 4px 10px;
-      }
-      .arc .ah h3 {
-        margin: 0;
-        font-size: 24px;
-        color: var(--c);
-      }
-      .arc .ah .who {
-        color: var(--dim);
-        font-size: 14px;
-      }
-      .arc .ah .rk {
-        margin-left: auto;
-        font: 700 12px var(--mono);
-        text-transform: uppercase;
-        color: var(--c);
-      }
-      .meter {
-        height: 5px;
-        border-radius: 3px;
-        background: var(--line);
-        margin: 6px 0 8px;
-        overflow: hidden;
-      }
-      .meter i {
-        display: block;
-        height: 100%;
-        background: var(--c);
-      }
-      .prs {
-        margin: 2px 0 6px;
-      }
-      .pr {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto 100px;
-        gap: 2px 10px;
-        align-items: center;
-        padding: 6px 0;
-        border-top: 1px solid var(--line);
-      }
-      .pr:first-child {
-        border-top: 0;
-      }
-      .pr.dim > * {
-        opacity: 0.85;
-      }
-      .pr .prn {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 4px 6px;
-        min-width: 0;
-      }
-      .pr .prl {
-        font: 700 12px var(--mono);
-        color: var(--dim);
-      }
-      .pr .prl.hi {
-        color: var(--c-caution);
-      }
-      .pr.best {
-        background: color-mix(in oklab, var(--c) 12%, transparent);
-        border-radius: 8px;
-        padding: 6px;
-        margin: 0 -6px;
-      }
-      .bring {
-        font: 700 11px var(--mono);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #04122e;
-        background: var(--c);
-        border-radius: 5px;
-        padding: 2px 5px;
-      }
-      .spw {
-        display: grid;
-        gap: 1px;
-      }
-      .spark {
-        display: flex;
-        align-items: flex-end;
-        gap: 3px;
-        height: 22px;
-      }
-      .spv {
-        display: flex;
-        gap: 3px;
-        font: 700 11px/1 var(--mono);
-        color: var(--dim);
-      }
-      .spv b {
-        flex: 1;
-        text-align: center;
-        font-weight: 700;
-      }
-      .spark i {
-        flex: 1;
-        background: var(--c);
-        border-radius: 2px 2px 0 0;
-        min-height: 2px;
-      }
-      .pr .prk {
-        grid-column: 1/-1;
-        font-size: 13px;
-        color: var(--dim);
-      }
-      .pr .prk b {
-        color: var(--ink);
-        font-weight: 600;
-      }
-      .arc dl {
-        margin: 0;
-        font-size: 14px;
-        overflow-wrap: anywhere;
-      }
-      .arc dt {
-        margin-top: 6px;
-        font: 700 11px/1.9 var(--mono);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--dim);
-      }
-      .arc dd {
-        margin: 0 0 3px;
-      }
-      .arc dd a {
-        white-space: nowrap;
-        display: inline-block;
-        padding: 12px 6px;
-        min-width: 44px;
-        text-align: center;
-      }
-      .arc dd small {
-        color: var(--dim);
-      }
       /* tables */
       .tw {
         overflow-x: auto;
@@ -1278,11 +1136,20 @@
       .st.lvl.hi {
         color: var(--c-caution);
       }
-      .plist td {
+      .plist td,
+      #social td {
         vertical-align: middle;
       }
-      .plist td:first-child {
+      .plist td:first-child,
+      #social td:first-child {
         border-left: 4px solid var(--c);
+      }
+      #social > p,
+      #social > details {
+        margin: 0 4px 12px;
+      }
+      details.reveal p {
+        margin: 0;
       }
       .plist tr.dim td {
         opacity: 0.85;
@@ -1538,7 +1405,7 @@
         padding: 12px 0;
       }
       .plist .pn,
-      .pr .pn {
+      #social td .pn {
         padding: 12px 0;
         min-width: 44px;
       }
@@ -1546,7 +1413,8 @@
         display: block;
         color: var(--dim);
       }
-      .plist td {
+      .plist td,
+      #social td {
         padding-top: 2px;
         padding-bottom: 2px;
       }
@@ -1640,19 +1508,6 @@
         table.sk th {
           white-space: normal;
           padding: 5px 6px;
-        }
-      }
-      @media (max-width: 480px) {
-        .idx {
-          grid-template-columns: repeat(3, minmax(104px, 1fr));
-        }
-        .idx a {
-          flex-direction: column;
-          align-items: flex-start;
-          justify-content: center;
-          gap: 0;
-          padding: 4px 8px;
-          font-size: 13px;
         }
       }
       table.unl td,
@@ -1887,7 +1742,7 @@
         </div>
         <nav class="tabs" aria-label="Sections">
           <a href="#schedule" data-tab="schedule">Schedule</a
-          ><a href="#arcana" data-tab="arcana">Arcana</a
+          ><a href="#social" data-tab="social">Social</a
           ><a href="#personas" data-tab="personas">Personas</a
           ><a href="#fuse" data-tab="fuse">Fuse</a>
         </nav>
@@ -2026,25 +1881,7 @@
         <div id="list"></div>
       </section>
 
-      <section class="panel" id="arcana" hidden>
-        <h2>Arcana</h2>
-        <div id="aset"></div>
-        <details class="notes">
-          <summary>How to read this</summary>
-          <p>
-            Each card lists that Arcana's Personas: base level, a stat chart
-            (St, Ma, En, Ag, Lu, scaled to that Persona's best stat, numbers
-            under it), and skills, innate first, then each with the level it's
-            learned at. A sand-coloured level is above yours; the same colour
-            marks anything unconfirmed. Cyan marks what's yours. "Bring" marks
-            the one to carry to that Social Link. Ranks come from what you've
-            checked off. Unlock dates are in the
-            <a href="#unlock-dates">Guide</a>.
-          </p>
-        </details>
-        <div class="idx" id="idx"></div>
-        <div class="cards" id="cards"></div>
-      </section>
+      <section class="panel" id="social" hidden></section>
 
       <section class="panel" id="personas" hidden></section>
       <section class="panel" id="persona" hidden></section>
@@ -2075,8 +1912,7 @@
                 <th>Special fusion</th>
                 <td>
                   A fixed recipe. Most need 3 to 6 Personas; Shiva and Messiah
-                  take 2. Recipes are on each Arcana card and each Persona's
-                  page.
+                  take 2. Recipes are on each Persona's page.
                 </td>
               </tr>
               <tr>
@@ -2985,6 +2821,19 @@
                 </td>
               </tr>
               <tr>
+                <th>
+                  The schedule's Fool ranks 1 and 2, Judgement ranks 2 to 9
+                </th>
+                <td>
+                  <a
+                    href="https://aqiu384.github.io/megaten-database/p3r/social-events.html"
+                    target="_blank"
+                    rel="noopener"
+                    >aqiu384: social events</a
+                  >
+                </td>
+              </tr>
+              <tr>
                 <th>Where sources differ</th>
                 <td>
                   <a
@@ -3307,6 +3156,9 @@
     <script type="application/json" id="social-links">
       %%SOCIAL_LINKS%%
     </script>
+    <script type="application/json" id="social-link-bonus">
+      %%SOCIAL_LINK_BONUS%%
+    </script>
     <script type="application/json" id="linked-episodes">
       %%LINKED_EPISODES%%
     </script>
@@ -3405,6 +3257,9 @@
         const SOCIAL_LINKS = JSON.parse(
           document.getElementById("social-links").textContent,
         );
+        const SOCIAL_LINK_BONUS = JSON.parse(
+          document.getElementById("social-link-bonus").textContent,
+        );
         const LINKED_EPISODES = JSON.parse(
           document.getElementById("linked-episodes").textContent,
         );
@@ -3482,64 +3337,12 @@
             ps: "Nidhoggr 47,Uriel 57,Ananta 73,Metatron 87",
           },
         };
-        const SPECIAL = {
-          Fortuna: ["Angel", "Silky", "Unicorn"],
-          "Pale Rider": ["Berith", "Gurulu", "Matador"],
-          Flauros: ["Forneus", "Berith", "Eligor"],
-          "Black Frost": ["Jack Frost", "Jack-o'-Lantern", "King Frost"],
-          Parvati: ["Sati", "Sarasvati", "Dakini"],
-          Mada: ["Hanuman", "Vasuki", "Naga Raja", "Ganesha"],
-          Norn: ["Clotho", "Lachesis", "Atropos"],
-          Alice: ["Pixie", "Lilim", "Narcissus", "Titania"],
-          Kohryu: ["Genbu", "Seiryu", "Suzaku", "Byakko"],
-          Mara: ["Incubus", "Pazuzu", "Mot", "Kumbhanda", "Attis"],
-          "Susano-o": [
-            "Take-Minakata",
-            "Take-Mikazuchi",
-            "Okuninushi",
-            "Shiki-Ouji",
-            "Kikuri-Hime",
-          ],
-          Thanatos: ["Pisaca", "Pale Rider", "Loa", "Samael", "Mot", "Alice"],
-          Masakado: ["Zouchouten", "Jikokuten", "Koumokuten", "Bishamonten"],
-          Beelzebub: [
-            "Incubus",
-            "Succubus",
-            "Pazuzu",
-            "Lilith",
-            "Baal Zebul",
-            "Abaddon",
-          ],
-          Shiva: ["Barong", "Rangda"],
-          Asura: [
-            "Rakshasa",
-            "Girimekhala",
-            "Bishamonten",
-            "Qitian Dasheng",
-            "Atavaka",
-            "Vishnu",
-          ],
-          Metatron: ["Uriel", "Raphael", "Gabriel", "Michael"],
-          Lucifer: ["Samael", "Abaddon", "Beelzebub", "Satan", "Helel"],
-          Messiah: ["Orpheus", "Thanatos"],
-          "Orpheus Telos": [
-            "Thanatos",
-            "Asura",
-            "Chi You",
-            "Metatron",
-            "Helel",
-            "Messiah",
-          ],
-        };
         const PERS = {};
-        for (const a of ARC_ORDER) {
-          ARCDATA[a].list = ARCDATA[a].ps.split(",").map((s) => {
+        for (const a of ARC_ORDER)
+          for (const s of ARCDATA[a].ps.split(",")) {
             const m = s.match(/^(.*) (\d+)$/);
-            const p = { n: m[1], l: +m[2], a };
-            PERS[p.n] = p;
-            return p;
-          });
-        }
+            PERS[m[1]] = { n: m[1], l: +m[2], a };
+          }
         const plink = (n) => {
           const p = PERS[n];
           return p && typeof pn === "function"
@@ -4185,6 +3988,7 @@
           return (o && o.lvl) || b.p.l;
         };
         class GameState {
+          static MAX_RANK = 10;
           #lines;
           #checked;
           constructor(lines, checked) {
@@ -4196,6 +4000,18 @@
               .filter((line) => this.#checked.has(line.id))
               .map((line) => this.#rankSetBy(line, arcana));
             return Math.max(0, ...ranks);
+          }
+          isUnlocked(arcana) {
+            return this.rank(arcana) > 0;
+          }
+          isMaxed(arcana) {
+            return this.rank(arcana) === GameState.MAX_RANK;
+          }
+          nextRankUp(arcana) {
+            const rank = this.rank(arcana);
+            return this.#lines.find(
+              (line) => this.#rankSetBy(line, arcana) > rank,
+            );
           }
           #rankSetBy(line, arcana) {
             return line.c.a === arcana ? line.c.rank || 0 : 0;
@@ -4813,7 +4629,8 @@
             : esc(ps.head);
           const subs = one
             ? ""
-            : `<div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
+            : `<button class="dsum" type="button" aria-expanded="false" hidden>` +
+              `</button><div class="subs${ps.verb === "Fuse" ? " ordered" : ""}">` +
               ps.ns
                 .map(
                   (n, i) =>
@@ -4903,8 +4720,8 @@
             `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
             `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
             `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
-            `<button class="dsum" type="button" data-k="${day.k}" ` +
-            `aria-expanded="false" hidden></button>${free}</div>` +
+            `<button class="dsum" type="button" aria-expanded="false" ` +
+            `hidden></button>${free}</div>` +
             day.slots
               .map(
                 (s) =>
@@ -4945,6 +4762,7 @@
           boxes.set(b.dataset.id, b);
         const subBoxes = [...list.querySelectorAll("input[data-sub]")];
         const subId = (b) => `${b.dataset.sub}~${b.dataset.n}`;
+        const personaCards = [...list.querySelectorAll(".pstep:has(.subs)")];
         const byId = new Map(order.map((it) => [it.id, it]));
         const carries = [...list.querySelectorAll(".carry")],
           preps = [...list.querySelectorAll(".prep")];
@@ -4972,7 +4790,7 @@
                       ? `schedule, ${md(b.e.it.day)}`
                       : howText(b, x),
                 )}</a>`
-            : `<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</a>`;
+            : `<span class="chip dim" style="--c:${A.c}"><b>Bring</b>None at Lv ${Ld} yet</span>`;
         };
 
         /* ---------- guide render ---------- */
@@ -5048,125 +4866,109 @@
               : "");
         }
 
-        /* ---------- arcana render ---------- */
-        function renderArcana(L) {
-          const gameState = new GameState(order, state.done);
-          document.getElementById("aset").innerHTML = settingsHtml();
-          document.getElementById("idx").innerHTML = ARC_ORDER.map(
-            (a) =>
-              `<a href="#arc-${ARC[a].slug}" style="--c:${ARC[a].c}">${a}<span>${gameState.rank(a)}/10</span></a>`,
-          ).join("");
-          const nx = order.findIndex((it) => !state.done.has(it.id));
-          document.getElementById("cards").innerHTML = ARC_ORDER.map((a) => {
-            const A = ARC[a],
-              D = ARCDATA[a],
-              link = SOCIAL_LINKS[a];
-            const who = link.story_ranks
-              ? `${link.person}, story ranks`
-              : link.person;
-            const nxA =
-              nx < 0
-                ? null
-                : order
-                    .slice(nx)
-                    .find(
-                      (it) =>
-                        it.c.a === a && earns(it) && !state.done.has(it.id),
-                    );
-            const b = nxA
-              ? pickFor(nxA).b
-              : bringPick(a, L, null, nx < 0 ? order.length : nx);
-            const r = gameState.rank(a);
-            const ps = COMP.personas.filter(
-              (p) => p.a === a && (!dlcOff(p) || PT.opts.locked),
+        /* ---------- social tab ---------- */
+        class SocialTab {
+          #panel;
+          #links;
+          #bonus;
+          #gameState;
+          constructor(panel, links, bonus, gameState) {
+            this.#panel = panel;
+            this.#links = links;
+            this.#bonus = bonus;
+            this.#gameState = gameState;
+          }
+          paint(arcana) {
+            const isOpen = arcana && this.#gameState.isUnlocked(arcana);
+            this.#panel.innerHTML = isOpen ? this.#page(arcana) : this.#list();
+          }
+          #list() {
+            const unlocked = ARC_ORDER.filter((a) =>
+              this.#gameState.isUnlocked(a),
             );
-            const reg = ps.filter((p) => (mine(p) || {}).reg).length;
-            const chips = ps
-              .map((p) => {
-                const isB = nxA && b && b.p === p && !link.story_ranks;
-                const dim = !usable(p);
-                const sk = p.sk
-                  .map(([n, l]) =>
-                    l ? `${l} <b>${esc(n)}</b>` : `<b>${esc(n)}</b>`,
-                  )
-                  .join(" · ");
-                return (
-                  `<div class="pr${dim ? " dim" : ""}${isB ? " best" : ""}"><span ` +
-                  `class="prn">${pn(p)}${kindTag(p)}` +
-                  `${isB ? `<span class="bring">Bring</span>` : ""}` +
-                  `${
-                    statusOf(p).s === "lvl"
-                      ? statusChip(p).replace(
-                          /<span class="st lvl.*?<\/span>/,
-                          "",
-                        )
-                      : statusChip(p)
-                  }` +
-                  `</span><span class="prl${
-                    p.k !== "d" && p.l > L ? " hi" : ""
-                  }" title="` +
-                  `${
-                    p.k !== "d" && p.l > L ? "Above your level" : "Base level"
-                  }">Lv ` +
-                  `${p.l}</span><span class="spw" role="img" aria-label="` +
-                  `${STATS.map((x, i) => `${x} ${p.st[i]}`).join(
-                    ", ",
-                  )}"><span ` +
-                  `class="spark">` +
-                  `${p.st
-                    .map(
-                      (v) =>
-                        `<i style="height:` +
-                        `${Math.max(
-                          8,
-                          Math.round((v / Math.max(...p.st)) * 100),
-                        )}%"></i>`,
-                    )
-                    .join("")}` +
-                  `</span><span class="spv">${p.st
-                    .map((v) => `<b>${v}</b>`)
-                    .join("")}` +
-                  `</span></span><span class="prk">${sk}</span></div>`
-                );
-              })
-              .join("");
-            const specials = D.list
-              .filter((p) => SPECIAL[p.n])
-              .map(
-                (p) =>
-                  `<dd>${esc(p.n)} = ${SPECIAL[p.n].map(plink).join(" + ")}</dd>`,
-              )
-              .join("");
-            const upcoming = order
-              .slice(nx < 0 ? order.length : nx)
-              .filter(
-                (it) => it.c.a === a && earns(it) && !state.done.has(it.id),
+            if (!unlocked.length)
+              return (
+                `<h2>Social Links</h2><p class="lead">A Social Link shows ` +
+                `here once you check off its first rank on the Schedule.</p>`
               );
-            const ups =
-              upcoming
-                .slice(0, 6)
-                .map((it) => `<a href="#day-${it.day.k}">${md(it.day)}</a>`)
-                .join(", ") +
-              (upcoming.length > 6
-                ? ` <small>and ${upcoming.length - 6} more</small>`
-                : "");
             return (
-              `<section class="arc" id="arc-${A.slug}" aria-label="${a}" style="--c:${A.c}"><div ` +
-              `class="ah"><h3>${a}</h3><span class="who">${esc(who)}</span><span ` +
-              `class="rk">Rank ${r}/10${reg ? ` · ${reg} registered` : ""}` +
-              `</span></div>
-<div class="meter"><i style="width:${r * 10}%"></i></div>
-<div class="prs">${chips}</div>
-<dl>${specials ? `<dt>Special</dt>${specials}` : ""}
-${
-  b && nxA && !link.story_ranks
-    ? `<dt>Bring</dt><dd>For ${md(nxA.day)}: ${esc(b.p.n)} · Lv ${pickLv(b)}` +
-      ` · ${esc(howText(b, pickFor(nxA)))}</dd>`
-    : ""
-}
-${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
+              `<h2>Social Links</h2><div class="tw"><table><thead><tr>` +
+              `<th>Arcana</th><th>With</th><th>Rank</th><th>Next rank-up</th>` +
+              `</tr></thead><tbody>${unlocked.map((a) => this.#row(a)).join("")}` +
+              `</tbody></table></div>`
             );
-          }).join("");
+          }
+          #row(arcana) {
+            const { c, slug } = ARC[arcana];
+            return (
+              `<tr style="--c:${c}"><td><span class="pill">${arcana}</span>` +
+              `</td><td><a class="pn" href="#social/${slug}">` +
+              `${esc(this.#links[arcana].person)}</a></td><td class="n">` +
+              `${this.#gameState.rank(arcana)}/${GameState.MAX_RANK}</td>` +
+              `<td class="n">${this.#nextRankUpDate(arcana)}</td></tr>`
+            );
+          }
+          #page(arcana) {
+            return (
+              this.#heading(arcana) +
+              this.#nextRankUpSection(arcana) +
+              this.#whatYouGet(arcana)
+            );
+          }
+          #heading(arcana) {
+            const link = this.#links[arcana];
+            const story = link.story_ranks
+              ? `<p class="lead">The story ranks this link.</p>`
+              : "";
+            return (
+              `<div class="ph" style="--c:${ARC[arcana].c}"><a href="#social" ` +
+              `class="back">All Social Links</a><div class="phh"><span ` +
+              `class="pill">${arcana}</span><h2>${esc(link.person)}</h2>` +
+              `<span class="rank">Rank ${this.#gameState.rank(arcana)}/` +
+              `${GameState.MAX_RANK}</span></div></div>${story}`
+            );
+          }
+          #nextRankUpSection(arcana) {
+            const date = this.#nextRankUpDate(arcana);
+            return date ? `<h3>Next rank-up</h3><p>${date}</p>` : "";
+          }
+          #nextRankUpDate(arcana) {
+            const line = this.#gameState.nextRankUp(arcana);
+            return line
+              ? `<a href="#day-${line.day.k}">${md(line.day)}</a>`
+              : "";
+          }
+          #whatYouGet(arcana) {
+            const { fact, source } = this.#bonus;
+            return (
+              `<h3>What you get</h3><p>` +
+              `${esc(fact.replace("{arcana}", arcana))} (<a href="${source.url}" ` +
+              `target="_blank" rel="noopener">${esc(source.name)}</a>).</p>` +
+              this.#reward(arcana)
+            );
+          }
+          #reward(arcana) {
+            const { rank_10_persona: persona, rank_10_item: item } =
+              this.#links[arcana];
+            const reward =
+              `<p>At rank ${GameState.MAX_RANK} you can fuse ${pn(persona)}` +
+              `${item ? `, and you get the item ${esc(item)}` : ""}.</p>`;
+            if (this.#gameState.isMaxed(arcana)) return reward;
+            return (
+              `<details class="reveal"><summary>A reward waits at rank ` +
+              `${GameState.MAX_RANK}</summary>${reward}</details>`
+            );
+          }
+        }
+        function paintSocial() {
+          const gameState = new GameState(order, state.done);
+          const address = decodeURIComponent(location.hash.slice(1));
+          new SocialTab(
+            panels.social,
+            SOCIAL_LINKS,
+            SOCIAL_LINK_BONUS,
+            gameState,
+          ).paint(socialLinkAt(address));
         }
 
         /* ---------- paint ---------- */
@@ -5228,6 +5030,14 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           box.disabled = needs.length > 0;
           box.parentElement.classList.toggle("blocked", box.disabled);
           box.title = box.disabled ? `Needs ${andList(needs)}` : "";
+        }
+        /* a day's or a card's button for the lines it folded away */
+        function paintShowDone(sum, folded) {
+          sum.hidden = !folded;
+          if (sum.hidden) return;
+          const open = sum.closest(".pstep, .day").classList.contains("open");
+          sum.textContent = open ? "Hide done" : `Show done: ${folded}`;
+          sum.setAttribute("aria-expanded", String(open));
         }
         function paint(el) {
           const a = schedAnchor(el);
@@ -5297,20 +5107,21 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               if (sd) fin.push(SLOTS[s.slot][0]);
               else lines += s.items.filter(past).length;
             }
-            const sum = el.querySelector(".dsum");
-            sum.hidden = all || !(fin.length || lines);
-            if (!sum.hidden) {
-              const op = el.classList.contains("open");
-              sum.textContent = op
-                ? "Hide done"
-                : `Show done: ${[
-                    ...fin,
-                    lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : "",
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}`;
-              sum.setAttribute("aria-expanded", String(op));
-            }
+            const folded = [
+              ...fin,
+              lines ? `${lines} ${lines === 1 ? "line" : "lines"}` : "",
+            ];
+            paintShowDone(
+              el.querySelector(".dh .dsum"),
+              all ? "" : folded.filter(Boolean).join(", "),
+            );
+          }
+          for (const card of personaCards) {
+            const n = card.querySelectorAll("label.sub.x:not(.hold)").length;
+            paintShowDone(
+              card.querySelector(".dsum"),
+              n ? `${n} ${n === 1 ? "Persona" : "Personas"}` : "",
+            );
           }
           for (const mo of months) {
             document.getElementById("month-" + mo.key).classList.toggle(
@@ -5332,7 +5143,6 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
               `${SLOTS[nx.slot][0]}</span>`
             : `All ${tot} done`;
-          const L = curLvl();
           if (document.activeElement !== lvlIn) paintLvl();
           planAll();
           for (const s of carries)
@@ -5349,8 +5159,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                     A = ARC[a];
                   if (!b)
                     return (
-                      `<a class="chip dim" href="#arc-${A.slug}" style="--c:${A.c}"><b>` +
-                      `${esc(a)}</b>None at Lv ${Ld} yet<small>${md(it.day)}</small></a>`
+                      `<span class="chip dim" style="--c:${A.c}"><b>${esc(a)}</b>` +
+                      `None at Lv ${Ld} yet<small>${md(it.day)}</small></span>`
                     );
                   return (
                     `<a class="chip${
@@ -5407,7 +5217,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                   .join("")
               : `<p class="lead">None left.</p>`);
           renderUnlocks();
-          renderArcana(L);
+          paintSocial();
           paintComp();
           if (!setp.hidden && setKind() === "comp") {
             const a = document.activeElement,
@@ -5433,7 +5243,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
         const panels = {};
         for (const k of [
           "schedule",
-          "arcana",
+          "social",
           "personas",
           "persona",
           "fuse",
@@ -5441,8 +5251,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
         ])
           panels[k] = document.getElementById(k);
         const tabFor = (h) =>
-          h.startsWith("arc-") || h === "arcana"
-            ? "arcana"
+          h === "social" || h.startsWith("social/")
+            ? "social"
             : h.startsWith("p/")
               ? "persona"
               : h === "personas" || h === "fuse" || h === "fusion"
@@ -5450,10 +5260,13 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                 : h === "sources" || h === "diffs" || h === "unlock-dates"
                   ? "fusion"
                   : "schedule";
+        function socialLinkAt(address) {
+          return ARC_ORDER.find((a) => address === `social/${ARC[a].slug}`);
+        }
         const BASE_TITLE = document.title;
         const TAB_NAMES = {
           schedule: "Schedule",
-          arcana: "Arcana",
+          social: "Social",
           personas: "Personas",
           fuse: "Fuse",
           fusion: "Guide",
@@ -5476,13 +5289,14 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             (a.toggleAttribute("aria-current", false),
               a.dataset.tab === tabKey &&
                 a.setAttribute("aria-current", "page"));
+          paintSocial();
           paintComp();
           if (typeof setDot === "function") setDot();
           if (
             scroll &&
             location.hash &&
             tab !== "schedule" &&
-            (panels[h] || h.startsWith("p/"))
+            (panels[h] || h.startsWith("p/") || h.startsWith("social/"))
           ) {
             const hd = panels[tab].querySelector("h2");
             if (hd) {
@@ -5626,14 +5440,44 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             document.body.classList.contains("hide")
           );
         }
+        /* a line checked off stays for 2 seconds, then folds if folds() says
+           so; one unchecked stays where it is */
+        function holdLine(lab, key, checked, folds) {
+          clearTimeout(holds.get(key));
+          holds.delete(key);
+          lab.classList.remove("fade");
+          lab.classList.toggle("hold", checked);
+          if (!checked) {
+            if (!holds.size && list.querySelector("label.hold")) endHolds();
+            return;
+          }
+          holds.set(
+            key,
+            setTimeout(() => {
+              const end = () => {
+                holds.delete(key);
+                if (!holds.size) endHolds();
+              };
+              if (REDUCED.matches || !folds()) end();
+              else {
+                lab.classList.add("fade");
+                holds.set(key, setTimeout(end, 220));
+              }
+            }, 2000),
+          );
+        }
         /* the last hold to end clears every hold at once, so lines that folded together go in one repaint */
         function endHolds() {
           const a = schedAnchor();
-          for (const l of list.querySelectorAll("label.it.hold"))
+          for (const l of list.querySelectorAll("label.hold"))
             l.classList.remove("hold", "fade");
           paintNow();
           keepAnchor(a);
         }
+        /* a repaint folds a held day line's day early; a held Persona folds
+           nothing but itself */
+        const isDayLineHeld = () =>
+          list.querySelector("label.it.hold") !== null;
         list.addEventListener("change", (e) => {
           let b = e.target;
           if (!b.dataset) return;
@@ -5665,7 +5509,15 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               saveLocal();
               queueSave("s");
               if (own) ptSave();
-              if (!holds.size) paint();
+              const line = b.parentElement,
+                card = line.closest(".pstep");
+              holdLine(
+                line,
+                subId(b),
+                b.checked,
+                () => b.checked && !card.classList.contains("open"),
+              );
+              if (!isDayLineHeld()) paint();
               return;
             }
             pb.checked = all;
@@ -5706,31 +5558,10 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           saveLocal();
           queueSave("s");
           if (own) ptSave();
-          clearTimeout(holds.get(id));
-          holds.delete(id);
-          lab.classList.remove("fade");
           lab.classList.toggle("x", b.checked);
           keepAnchor(an);
-          if (b.checked) {
-            lab.classList.add("hold");
-            holds.set(
-              id,
-              setTimeout(() => {
-                const end = () => {
-                  holds.delete(id);
-                  if (!holds.size) endHolds();
-                };
-                if (REDUCED.matches || !willFold(it)) end();
-                else {
-                  lab.classList.add("fade");
-                  holds.set(id, setTimeout(end, 220));
-                }
-              }, 2000),
-            );
-          } else {
-            lab.classList.remove("hold");
-            if (!holds.size) paint();
-          }
+          holdLine(lab, id, b.checked, () => willFold(it));
+          if (!b.checked && !isDayLineHeld()) paint();
         });
         document.addEventListener("click", (e) => {
           if (e.target.id === "unlshow") {
@@ -5743,9 +5574,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
         list.addEventListener("click", (e) => {
           const b = e.target.closest(".dsum");
           if (!b) return;
-          document
-            .getElementById("day-" + b.dataset.k)
-            .classList.toggle("open");
+          b.closest(".pstep, .day").classList.toggle("open");
           paint(b);
         });
         lvlIn.addEventListener("change", () => {
@@ -5817,7 +5646,8 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
         }
         function setKind() {
           const k = curTab();
-          return k === "schedule" ? "schedule" : k === "fusion" ? null : "comp";
+          if (k === "fusion") return null;
+          return k === "schedule" || k === "social" ? k : "comp";
         }
         /* the Guide has no settings: Back takes the button's place there */
         function setDot() {

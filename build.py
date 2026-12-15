@@ -25,6 +25,7 @@ def main():
         '%%DATA%%': read('src', 'schedule.txt').rstrip('\n'),
         '%%COMP%%': read_json('dist', 'compendium.json'),
         '%%SOCIAL_LINKS%%': read_json('data', 'social_links.json'),
+        '%%SOCIAL_LINK_BONUS%%': read_json('data', 'social_link_bonus.json'),
         '%%LINKED_EPISODES%%': read_json('data', 'linked_episodes.json'),
         '/*%%FUSIONJS%%*/': read('src', 'fusion.js'),
     }

@@ -1376,7 +1376,7 @@ function renderPersona(slug) {
   el.innerHTML =
     `<div class="ph" style="--c:${A.c}"><a href="#personas" class="back">All Personas</a>
 <div class="phh"><a class="pill" ` +
-    `href="#arc-${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span ` +
+    `href="#social/${A.slug}">${p.a}</a><h2>${esc(p.n)}</h2><span ` +
     `class="lvb" title="Base level">Lv ${p.l}</span>${kindTag(p)}` +
     `${
       st.s !== "lock"

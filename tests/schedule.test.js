@@ -56,7 +56,7 @@ test.describe("a new game", () => {
   }) => {
     await page.getByLabel("Skip weapons, save money for the arcade").check();
     await page.clock.runFor(2500);
-    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
+    await expect(page.locator("#where")).toHaveText("4/18 ~ Evening");
   });
 
   test("checks off Have these 7 Personas with its last Persona", async ({
@@ -94,6 +94,36 @@ test.describe("a new game", () => {
     await expect(
       fuseCard(page).getByRole("checkbox", { name: "Omoikane Lv 7" }),
     ).toBeChecked();
+  });
+
+  test("keeps a Persona's box where it was when it's checked off", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    const topInLine = (e) =>
+      e.getBoundingClientRect().top -
+      e.closest("label").getBoundingClientRect().top;
+    const box = haveCard(page)
+      .locator("label", { hasText: "Pixie" })
+      .locator(".box");
+    const before = await box.evaluate(topInLine);
+    await page.getByRole("checkbox", { name: "Pixie Lv 2" }).check();
+    expect(await box.evaluate(topInLine)).toBe(before);
+  });
+
+  test("folds Pixie once Silky, checked off after it, is unchecked", async ({
+    page,
+  }) => {
+    const silky = haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" });
+    await haveCard(page).getByRole("checkbox", { name: "Pixie Lv 2" }).check();
+    await page.clock.runFor(1000);
+    await silky.check();
+    await page.clock.runFor(1300);
+    await silky.uncheck();
+    await expect(haveCard(page).getByText("Pixie")).toBeHidden();
+    await expect(
+      haveCard(page).getByRole("button", { name: "Show done: 1 Persona" }),
+    ).toBeVisible();
   });
 
   test("leaves the schedule's recipes off the fusion lines", async ({
@@ -195,13 +225,21 @@ test.describe("a new game", () => {
     await expect(line.getByText("Magician", { exact: true })).toBeVisible();
   });
 
+  test("marks 4/18's Story event → Fool 1 as Story", async ({ page }) => {
+    const april18 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/18" }),
+    });
+    const line = april18.locator("label", { hasText: "→ Fool 1" });
+    await expect(line.getByText("Story", { exact: true })).toBeVisible();
+  });
+
   test("leaves Karaoke solo unmarked", async ({ page }) => {
     const line = page.locator("label", { hasText: "Karaoke solo" });
     await expect(line.getByText("Story", { exact: true })).toHaveCount(0);
   });
 
   test("never says ticked, on any tab", async ({ page }) => {
-    for (const tab of ["Arcana", "Personas", "Fuse", "Schedule"])
+    for (const tab of ["Social", "Personas", "Fuse", "Schedule"])
       await page.getByRole("link", { name: tab, exact: true }).click();
     await page.getByRole("button", { name: "Settings" }).click();
     await page
@@ -260,6 +298,14 @@ test.describe("Silky and Apsaras registered", () => {
     ).toBeEnabled();
   });
 
+  test("folds Jack Frost out of its card once it's checked off", async ({
+    page,
+  }) => {
+    await page.getByRole("checkbox", { name: "Jack Frost Lv 8" }).check();
+    await page.clock.runFor(2500);
+    await expect(fuseCard(page).getByText("Jack Frost")).toBeHidden();
+  });
+
   test("lets the card's box fuse both once Angel is his too", async ({
     page,
   }) => {
@@ -269,6 +315,78 @@ test.describe("Silky and Apsaras registered", () => {
     await expect(
       fuseCard(page).getByRole("checkbox", { name: "Fuse 2 Personas" }),
     ).toBeEnabled();
+  });
+});
+
+test.describe("Silky checked off on 4/21's Have card", () => {
+  test.beforeEach(async ({ page }) => {
+    await haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.clock.runFor(2500);
+  });
+
+  test("folds Silky out of the card", async ({ page }) => {
+    await expect(haveCard(page).getByText("Silky")).toBeHidden();
+  });
+
+  test("says on the card that 1 Persona folded", async ({ page }) => {
+    await expect(
+      haveCard(page).getByRole("button", { name: "Show done: 1 Persona" }),
+    ).toBeVisible();
+  });
+
+  test("puts the card's Show done button beside its title's last row", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    const lastRow = await haveCard(page)
+      .getByText("Have these 7 Personas")
+      .evaluate((e) => [...e.getClientRects()].at(-1).toJSON());
+    const button = await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .boundingBox();
+    const buttonMiddle = button.y + button.height / 2;
+    expect(buttonMiddle).toBeGreaterThan(lastRow.top);
+    expect(buttonMiddle).toBeLessThan(lastRow.bottom);
+    expect(button.x).toBeGreaterThan(lastRow.right);
+  });
+
+  test("keeps the card's other Personas", async ({ page }) => {
+    // the rest of 4/21's Have card (src/schedule.txt), levels from data/comp/
+    const others = [
+      "Ara Mitama Lv 6",
+      "Pixie Lv 2",
+      "Forneus Lv 7",
+      "Omoikane Lv 7",
+      "Apsaras Lv 2",
+      "Angel Lv 4",
+    ];
+    for (const name of others)
+      await expect(
+        haveCard(page).getByRole("checkbox", { name }),
+      ).toBeVisible();
+  });
+
+  test("shows Silky again from the card's Show done button", async ({
+    page,
+  }) => {
+    await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .click();
+    await expect(haveCard(page).getByText("Silky")).toBeVisible();
+    await expect(
+      haveCard(page).getByRole("button", { name: "Hide done" }),
+    ).toBeVisible();
+  });
+
+  test("lets Silky be unchecked once it's shown again", async ({ page }) => {
+    const silky = haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" });
+    await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .click();
+    await silky.uncheck();
+    await page.clock.runFor(2500);
+    await expect(silky).not.toBeChecked();
+    await expect(haveCard(page).getByText("Silky")).toBeVisible();
   });
 });
 
@@ -297,8 +415,14 @@ test.describe("4/9's Story battle unchecked", () => {
   });
 });
 
-test.describe("the Tartarus tutorial checked off", () => {
+test.describe("everything through 4/20 checked off", () => {
   test.beforeEach(async ({ page }) => {
+    const day = (date) =>
+      page.locator("section.day", {
+        has: page.getByRole("heading", { name: date }),
+      });
+    await day("4/18").getByLabel("Story event → Fool 1").check();
+    await day("4/20").getByLabel("Story event → Fool 2").check();
     await page.getByLabel("Tartarus tutorial").check();
     await page.clock.runFor(2500);
   });
@@ -343,14 +467,14 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
   });
 
-  test("goes from Arcana to 4/21 by tapping where you are", async ({
+  test("goes from Social to 4/21 by tapping where you are", async ({
     page,
   }) => {
     const whereYouAre = page.getByRole("button", {
       name: "Go to where you are now",
     });
     await expect(whereYouAre).toHaveText("4/21 ~ Afternoon");
-    await page.getByRole("link", { name: "Arcana", exact: true }).click();
+    await page.getByRole("link", { name: "Social", exact: true }).click();
     await whereYouAre.click();
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
   });
@@ -471,6 +595,43 @@ test.describe("the Tartarus tutorial checked off", () => {
     ).toBeVisible();
   });
 
+  test("folds Stay awake in class once Skip weapons, checked off after it, is unchecked", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    const skipWeapons = april21.getByLabel(
+      "Skip weapons, save money for the arcade",
+    );
+    await april21.getByLabel("Stay awake in class").check();
+    await page.clock.runFor(1000);
+    await skipWeapons.check();
+    await page.clock.runFor(1300);
+    await skipWeapons.uncheck();
+    await expect(april21.getByText("Stay awake in class")).toBeHidden();
+    await expect(
+      april21.getByRole("button", { name: "Show done: Afternoon" }),
+    ).toBeVisible();
+  });
+
+  test("leaves 4/21's Show done button alone when a card's opens", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Stay awake in class").check();
+    await haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.clock.runFor(2500);
+    await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .click();
+    await expect(
+      april21.getByRole("button", { name: "Show done: Afternoon" }),
+    ).toBeVisible();
+  });
+
   test("asks for a second tap before Start over", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByRole("button", { name: "Start over" }).click();
@@ -480,10 +641,10 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
-  test("starts over at 4/20's Dark Hour", async ({ page }) => {
+  test("starts over at 4/18's evening", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByRole("button", { name: "Start over" }).click();
     await page.getByRole("button", { name: "Tap again to confirm" }).click();
-    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
+    await expect(page.locator("#where")).toHaveText("4/18 ~ Evening");
   });
 });
