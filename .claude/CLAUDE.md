@@ -21,9 +21,11 @@ showing it is his choice. The schedule makes sure he doesn't miss things.
 
 ## Lessons for the next game
 
-`.claude/LEARNINGS.md` holds the general lessons for building the next game's
-tool. When something turns out to make this kind of tool much easier to build
-again, add it there as one line.
+`.claude/learnings/` holds the general lessons for building the next game's
+tool, one write-up per lesson, listed in its `README.md`. When something turns
+out to make this kind of tool much easier to build again, write it up there
+for a reader with no context: what happened, what was tried first, the better
+answer with its code or data, and when it applies.
 
 ## Page comments
 
