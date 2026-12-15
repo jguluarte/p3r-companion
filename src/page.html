@@ -559,7 +559,7 @@
       label.sub {
         display: flex;
         gap: 8px;
-        align-items: center;
+        align-items: flex-start;
         min-height: 44px;
         cursor: pointer;
         font-size: 14px;
@@ -575,6 +575,8 @@
       label.sub .box {
         width: 18px;
         height: 18px;
+        /* level with the first row of text, below the link's 11px padding */
+        margin-top: calc(11px + (1lh - 18px) / 2);
         border-radius: 5px;
         border: 2px solid var(--c);
         display: grid;
@@ -597,6 +599,9 @@
         color: var(--dim);
         text-decoration: line-through;
       }
+      label.sub.x .box {
+        margin-top: calc((1lh - 18px) / 2);
+      }
       label.sub.x .plk,
       label.it.x .plk {
         color: var(--dim);
@@ -614,10 +619,6 @@
         color: var(--dim);
         text-decoration-style: dashed;
       }
-      .needs {
-        color: var(--dim);
-        font-size: 13px;
-      }
       .plk {
         color: var(--ink);
         font-weight: 600;
@@ -626,6 +627,9 @@
         text-underline-offset: 3px;
         display: inline-block;
         padding: 11px 0;
+      }
+      .pstep label.it:not(.x):has(.plk) > .box {
+        margin-top: calc(11px + (1lh - 22px) / 2);
       }
       .pstep small,
       label.sub small {
@@ -3733,7 +3737,9 @@
                 verb: "Have",
                 ns,
                 recs: ns.map(() => null),
-                head: `Have these ${ns.length} Personas (cards or fusion)`,
+                get head() {
+                  return `Have these ${this.ns.length} Personas (cards or fusion)`;
+                },
               };
           }
           m = t.match(/^Fuse (.+)$/);
@@ -3753,10 +3759,7 @@
                 verb: "Fuse",
                 ns,
                 recs: parts.map((r) => (r[2] ? [r[2], r[3]] : null)),
-                head:
-                  ns.length > 1
-                    ? `Fuse ${ns.length} Personas, in this order`
-                    : null,
+                head: ns.length > 1 ? `Fuse ${ns.length} Personas` : null,
               };
           }
           m = t.match(/^Velvet Room: fuse (.+?) \((.+) \+ (.+)\)$/);
@@ -4197,6 +4200,32 @@
         for (const it of order) {
           const ps = personaStep(it.t);
           if (ps) it.ps = ps;
+        }
+        /* a Have card also lists the bases its time slot's fusions need that
+           no earlier line gives him */
+        {
+          const given = new Set();
+          for (const it of order) {
+            const ps = it.ps;
+            if (!ps) continue;
+            const have = order.find(
+              (x) =>
+                x.day === it.day &&
+                x.slot === it.slot &&
+                x.ps &&
+                x.ps.verb === "Have",
+            );
+            if (have)
+              ps.recs.forEach((rec, j) => {
+                for (const y of rec || [])
+                  if (!given.has(y) && !ps.ns.slice(0, j).includes(y)) {
+                    have.ps.ns.push(y);
+                    have.ps.recs.push(null);
+                    given.add(y);
+                  }
+              });
+            for (const n of ps.ns) given.add(n);
+          }
         }
         /* the walkthrough's own Persona route: lines where it has him get, fuse away or summon a Persona.
    Each event: ix (order, with fractions inside one line), kind have / fuse /
@@ -4757,8 +4786,6 @@
         const pLink = (n) =>
           `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
         const arcC = (n) => ARC[CP[n].a].c;
-        /* filled in by paint with what a fusion line is waiting for */
-        const needsHtml = (rec) => (rec ? ` <span class="needs"></span>` : "");
         const stepHtml = (it) => {
           const ps = it.ps;
           const tag =
@@ -4774,8 +4801,7 @@
             : "";
           const tx = one
             ? `${ps.pre ? esc(ps.pre) + ps.verb.toLowerCase() : ps.verb} ` +
-              `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}` +
-              needsHtml(ps.recs[0])
+              `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}`
             : esc(ps.head);
           const subs = one
             ? ""
@@ -4785,7 +4811,7 @@
                   (n, i) =>
                     `<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" ` +
                     `data-sub="${it.id}" data-n="${i}"><span class="box"></span><span ` +
-                    `class="t">${pLink(n)}${needsHtml(ps.recs[i])}</span></label>`,
+                    `class="t">${pLink(n)}</span></label>`,
                 )
                 .join("") +
               `</div>`;
@@ -5182,12 +5208,9 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             ? []
             : it.ps.recs[j].filter((n) => !mine(CP[n]));
         function showNeeds(box, needs) {
-          const line = box.parentElement;
           box.disabled = needs.length > 0;
-          line.classList.toggle("blocked", box.disabled);
-          line.querySelector(".needs").innerHTML = box.disabled
-            ? `Needs ${andList(needs.map((n) => pn(n)))}`
-            : "";
+          box.parentElement.classList.toggle("blocked", box.disabled);
+          box.title = box.disabled ? `Needs ${andList(needs)}` : "";
         }
         function paint(el) {
           const a = schedAnchor(el);

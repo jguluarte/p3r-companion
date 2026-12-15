@@ -178,6 +178,14 @@ test.describe("Personas the schedule hands him", () => {
     ).toBeChecked();
   });
 
+  test("Silky checked off on 4/21 is registered", async ({ page }) => {
+    // Jack Frost from Silky + Apsaras on 4/21 puts Silky on its Have card
+    // (src/schedule.txt)
+    await page.getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.goto(`${builtPage}#p/silky`);
+    await expect(page.getByLabel("Registered in my compendium")).toBeChecked();
+  });
+
   test("Pixie's page says the schedule set its marks", async ({ page }) => {
     await page.getByRole("checkbox", { name: "Pixie Lv 2" }).check();
     await page.goto(`${builtPage}#p/pixie`);
@@ -190,10 +198,10 @@ test.describe("Personas the schedule hands him", () => {
     ).toBeVisible();
   });
 
-  test("Pixie is neither once Have these 4 Personas is unchecked", async ({
+  test("Pixie is neither once Have these 7 Personas is unchecked", async ({
     page,
   }) => {
-    const have = page.getByRole("checkbox", { name: "Have these 4 Personas" });
+    const have = page.getByRole("checkbox", { name: "Have these 7 Personas" });
     await have.check();
     await have.uncheck();
     await page.getByRole("link", { name: "Personas", exact: true }).click();
@@ -214,9 +222,7 @@ test.describe("Personas the schedule hands him", () => {
         .getByLabel(`${ingredient} registered`, { exact: true })
         .check();
     await page.getByRole("link", { name: "Schedule", exact: true }).click();
-    const fuseCard = page.getByRole("group", {
-      name: "Fuse 2 Personas, in this order",
-    });
+    const fuseCard = page.getByRole("group", { name: "Fuse 2 Personas" });
     await fuseCard.getByRole("checkbox", { name: "Jack Frost Lv 8" }).check();
     await fuseCard.getByRole("checkbox", { name: "Omoikane Lv 7" }).check();
     await page.getByRole("link", { name: "Personas", exact: true }).click();
@@ -246,7 +252,7 @@ test.describe("Personas the schedule hands him", () => {
   test("follows the schedule again once his mark matches it", async ({
     page,
   }) => {
-    const have = page.getByRole("checkbox", { name: "Have these 4 Personas" });
+    const have = page.getByRole("checkbox", { name: "Have these 7 Personas" });
     await have.check();
     await page.getByRole("link", { name: "Personas", exact: true }).click();
     const carrying = page.getByLabel("Pixie carrying", { exact: true });
