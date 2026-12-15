@@ -188,6 +188,27 @@ test.describe("his iPad left open while he plays on his iPhone", () => {
   });
 });
 
+test.describe("his iPad, last opened when saves kept a base copy", () => {
+  let ipad;
+
+  test.beforeEach(async ({ account }) => {
+    ipad = await account.openPage();
+    await ipad.getByLabel("Tartarus tutorial").check();
+    await sentToAccount(ipad);
+    await ipad.evaluate(() => {
+      localStorage.setItem("p3r-100-base", localStorage.getItem("p3r-100-v1"));
+      localStorage.setItem("p3r-pt-base", localStorage.getItem("p3r-pt-v1"));
+      localStorage.removeItem("p3r-seen");
+    });
+    await ipad.reload();
+  });
+
+  test("opens on his account without offering another save", async () => {
+    await matchesAccount(ipad);
+    await expect(ipad.getByRole("status")).toBeHidden();
+  });
+});
+
 test.describe("Personas and settings saved from his iPad", () => {
   let ipad;
 
