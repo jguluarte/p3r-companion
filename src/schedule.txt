@@ -2,6 +2,8 @@
 4/9|M|Stay awake in class
 4/9|DH|Story battle
 4/18|A|Class answer: middens
+4/18|E|Story event → Fool 1
+4/20|E|Story event → Fool 2
 4/20|DH|Tartarus tutorial
 4/21|A|Stay awake in class
 4/21|AS|Skip weapons, save money for the arcade;Buy Weird Takoyaki at Octopia, Strip Mall (a later day is fine if short on cash);Arcade: House of the Deceased
@@ -572,7 +574,7 @@
 1/20|E|Club Escapade: buy Believer's Blog Note;Dorm computer: Believer's Blog Note
 1/21|AS|Story event (only if you gave Junpei the White Flower in November)
 1/21|E|Club Escapade fortune reading (optional);Go to Tartarus
-1/21|DH|Reach floor 256 → Judgement 10;Open the deepest Monad Passage chest on 255F (optional);¥100,000+ after selling tomorrow;Rescue 2 missing persons (optional);Defeat the Reaper (Reaper Reaped);Reach level 91, fuse Messiah (Path to Salvation)
+1/21|DH|Reach floor 256 → Judgement 10;Open the deepest Monad Passage chest on 255F (optional);¥100,000+ after selling tomorrow;Rescue 2 missing persons (optional);Defeat the Reaper (Reaper Reaped);Reach level 91, fuse Messiah (Path to Salvation);Reach floor 227 → Judgement 2;Clear floor 230 → Judgement 3;Clear floor 236 → Judgement 4;Clear floor 241 → Judgement 5;Clear floor 246 → Judgement 6;Clear floor 247 → Judgement 7;Clear floor 253 → Judgement 8;Clear floor 254 → Judgement 9
 1/22|A|Class question: any answer
 1/22|AS|Sell materials (under ¥100,000? reload);Police station reward (optional);Aigis (2, Any, 1) → Aeon 8
 1/22|E|Arcade: raise Persona stats (optional)
