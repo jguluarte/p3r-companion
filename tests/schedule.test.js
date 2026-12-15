@@ -111,6 +111,18 @@ test.describe("a new game", () => {
     expect(await box.evaluate(topInLine)).toBe(before);
   });
 
+  test("keeps a Persona on its card unchecked within its 2 seconds", async ({
+    page,
+  }) => {
+    const silky = haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" });
+    await silky.check();
+    await page.clock.runFor(1000);
+    await silky.uncheck();
+    await page.clock.runFor(2500);
+    await expect(silky).not.toBeChecked();
+    await expect(haveCard(page).getByText("Silky")).toBeVisible();
+  });
+
   test("leaves the schedule's recipes off the fusion lines", async ({
     page,
   }) => {
@@ -275,6 +287,14 @@ test.describe("Silky and Apsaras registered", () => {
     ).toBeEnabled();
   });
 
+  test("folds Jack Frost out of its card once it's checked off", async ({
+    page,
+  }) => {
+    await page.getByRole("checkbox", { name: "Jack Frost Lv 8" }).check();
+    await page.clock.runFor(2500);
+    await expect(fuseCard(page).getByText("Jack Frost")).toBeHidden();
+  });
+
   test("lets the card's box fuse both once Angel is his too", async ({
     page,
   }) => {
@@ -284,6 +304,62 @@ test.describe("Silky and Apsaras registered", () => {
     await expect(
       fuseCard(page).getByRole("checkbox", { name: "Fuse 2 Personas" }),
     ).toBeEnabled();
+  });
+});
+
+test.describe("Silky checked off on 4/21's Have card", () => {
+  test.beforeEach(async ({ page }) => {
+    await haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" }).check();
+    await page.clock.runFor(2500);
+  });
+
+  test("folds Silky out of the card", async ({ page }) => {
+    await expect(haveCard(page).getByText("Silky")).toBeHidden();
+  });
+
+  test("says on the card that 1 Persona folded", async ({ page }) => {
+    await expect(
+      haveCard(page).getByRole("button", { name: "Show done: 1 Persona" }),
+    ).toBeVisible();
+  });
+
+  test("keeps the card's other Personas", async ({ page }) => {
+    // the rest of 4/21's Have card (src/schedule.txt), levels from data/comp/
+    const others = [
+      "Ara Mitama Lv 6",
+      "Pixie Lv 2",
+      "Forneus Lv 7",
+      "Omoikane Lv 7",
+      "Apsaras Lv 2",
+      "Angel Lv 4",
+    ];
+    for (const name of others)
+      await expect(
+        haveCard(page).getByRole("checkbox", { name }),
+      ).toBeVisible();
+  });
+
+  test("shows Silky again from the card's Show done button", async ({
+    page,
+  }) => {
+    await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .click();
+    await expect(haveCard(page).getByText("Silky")).toBeVisible();
+    await expect(
+      haveCard(page).getByRole("button", { name: "Hide done" }),
+    ).toBeVisible();
+  });
+
+  test("lets Silky be unchecked once it's shown again", async ({ page }) => {
+    const silky = haveCard(page).getByRole("checkbox", { name: "Silky Lv 5" });
+    await haveCard(page)
+      .getByRole("button", { name: "Show done: 1 Persona" })
+      .click();
+    await silky.uncheck();
+    await page.clock.runFor(2500);
+    await expect(silky).not.toBeChecked();
+    await expect(haveCard(page).getByText("Silky")).toBeVisible();
   });
 });
 
