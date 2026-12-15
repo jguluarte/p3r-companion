@@ -1,11 +1,13 @@
 """Assemble dist/index.html from the page template, the schedule, the
 compendium, the Social Link, Linked Episode and social stat data, the carry
-limit and the fusion script."""
+limit and the script components under src/."""
 import os
+import re
 import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+COMPONENT = re.compile(r'/\*%%(\w+\.js)%%\*/')
 
 
 def read(*path):
@@ -30,11 +32,11 @@ def main():
         '%%LINKED_EPISODES%%': read_json('data', 'linked_episodes.json'),
         '%%SOCIAL_STATS%%': read_json('data', 'social_stats.json'),
         '%%CARRY_LIMIT%%': read_json('data', 'carry_limit.json'),
-        '/*%%FUSIONJS%%*/': read('src', 'fusion.js'),
     }
     for marker, text in parts.items():
         assert page.count(marker) == 1, marker
         page = page.replace(marker, text)
+    page = COMPONENT.sub(lambda marker: read('src', marker[1]), page)
     out = os.path.join(ROOT, 'dist', 'index.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
