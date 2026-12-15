@@ -1,6 +1,6 @@
+import { Calendar } from "./calendar.js";
 import { Schedule } from "./schedule.js";
 import { GameState } from "./game_state.js";
-import { SLOTS, year, dateKey, Calendar } from "./calendar.js";
 import { CATS, FORCED, STAT_NOTE, LineKinds } from "./line_kinds.js";
 
 const MONTHS = [
@@ -181,21 +181,23 @@ const plink = (n) => {
 };
 
 /* ---------- schedule parse ---------- */
+const calendar = new Calendar();
 const schedule = new Schedule(
   document.getElementById("data").textContent,
-  new Calendar(),
+  calendar,
   new LineKinds(SOCIAL_LINKS, SOCIAL_STATS),
 );
 const days = schedule.days;
 const order = schedule.lines;
-const cutK = dateKey(4, 18),
-  cutS = SLOTS.E[1];
+const cutK = calendar.dateKey(4, 18),
+  cutS = calendar.slotOrder("E");
 const defaultDone = () =>
   new Set(
     order
       .filter(
         (it) =>
-          it.day.k < cutK || (it.day.k === cutK && SLOTS[it.slot][1] < cutS),
+          it.day.k < cutK ||
+          (it.day.k === cutK && calendar.slotOrder(it.slot) < cutS),
       )
       .map((it) => it.id),
   );
@@ -299,7 +301,7 @@ for (const [who, episode] of Object.entries(LINKED_EPISODES)) {
   const unlocksOn = episode.persona_unlocks_on;
   GATES[p] = {
     it,
-    after: unlocksOn && dateKey(...unlocksOn.split("/").map(Number)),
+    after: unlocksOn && calendar.dateKey(...unlocksOn.split("/").map(Number)),
     why: `${who}'s Linked Episode (${item})`,
   };
   addUnl(it, p);
@@ -3920,7 +3922,7 @@ const itemHtml = (it) => {
   );
 };
 const dayHtml = (day, prev) => {
-  const wd = WD[new Date(year(day.m), day.m - 1, day.d).getDay()];
+  const wd = WD[new Date(calendar.year(day.m), day.m - 1, day.d).getDay()];
   let free = "";
   if (prev && prev.m === day.m) {
     const gap = [];
@@ -3952,7 +3954,7 @@ const dayHtml = (day, prev) => {
       .map(
         (s) =>
           `<div class="slot" data-s="${s.slot}"><div ` +
-          `class="sl${s.slot === "DH" ? " dh2" : ""}">${SLOTS[s.slot][0]}` +
+          `class="sl${s.slot === "DH" ? " dh2" : ""}">${calendar.slots[s.slot][0]}` +
           `</div><div>` +
           (s.slot === "DH" && PREP.get(day.k) && PREP.get(day.k).length
             ? `<div class="prep" data-k="${day.k}"></div>`
@@ -3966,7 +3968,7 @@ const dayHtml = (day, prev) => {
 };
 const months = [];
 for (const day of days) {
-  const key = `${year(day.m)}-${day.m}`;
+  const key = `${calendar.year(day.m)}-${day.m}`;
   let mo = months[months.length - 1];
   if (!mo || mo.key !== key) {
     mo = { key, m: day.m, days: [] };
@@ -3978,7 +3980,7 @@ const list = document.getElementById("list");
 list.innerHTML = months
   .map(
     (mo) =>
-      `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${year(mo.m)}</h2>` +
+      `<div class="month" id="month-${mo.key}"><h2>${MONTHS[mo.m]} ${calendar.year(mo.m)}</h2>` +
       mo.days.map((d, i) => dayHtml(d, mo.days[i - 1])).join("") +
       `</div>`,
   )
@@ -4313,7 +4315,7 @@ function paintNow() {
         "sdone",
         sd,
       );
-      if (sd) fin.push(SLOTS[s.slot][0]);
+      if (sd) fin.push(calendar.slots[s.slot][0]);
       else lines += s.items.filter(past).length;
     }
     const folded = [
@@ -4348,7 +4350,7 @@ function paintNow() {
   document.getElementById("where").innerHTML = nx
     ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
       `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
-      `${SLOTS[nx.slot][0]}</span>`
+      `${calendar.slots[nx.slot][0]}</span>`
     : `All ${tot} done`;
   if (document.activeElement !== lvlIn) paintLvl();
   planAll();
@@ -4385,7 +4387,7 @@ function paintNow() {
           .slice(nxI)
           .filter((it) => earns(it) && !state.done.has(it.id))
           .slice(0, 5);
-  const dn = (day) => Date.UTC(year(day.m), day.m - 1, day.d) / 864e5,
+  const dn = (day) => Date.UTC(calendar.year(day.m), day.m - 1, day.d) / 864e5,
     now = nx ? dn(nx.day) : 0;
   const rel = (day) => {
     const g = dn(day) - now;
