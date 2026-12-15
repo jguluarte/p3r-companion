@@ -2,6 +2,7 @@ import { Calendar } from "./calendar.js";
 import { Schedule } from "./schedule.js";
 import { GameState } from "./game_state.js";
 import { CATS, FORCED, STAT_NOTE, LineKinds } from "./line_kinds.js";
+import { FusionRule } from "./fusion.js";
 
 const MONTHS = [
   "",
@@ -647,6 +648,7 @@ const pickLv = (b) => {
 /* ---------- compendium: reference data shared by every playthrough ---------- */
 const COMP = JSON.parse(document.getElementById("comp").textContent);
 const SK = Object.assign(Object.create(null), COMP.skills);
+const fusionRule = new FusionRule(COMP);
 const ELN = {
   sla: "Slash",
   str: "Strike",
@@ -692,20 +694,15 @@ const slugOf = (n) =>
     .replace(/^-|-$/g, "");
 const CP = Object.create(null),
   BYSLUG = Object.create(null),
-  NORM = Object.create(null),
   CPL = Object.create(null),
   SKL = Object.create(null);
-/* normal fusion results: regular Personas, and DLC Personas without a special recipe once their pack is installed */
 COMP.personas.forEach((p) => {
   p.ai = COMP.arcana.indexOf(p.a);
   p.slug = slugOf(p.n);
   CP[p.n] = p;
   BYSLUG[p.slug] = p;
   CPL[p.n.toLowerCase()] = p;
-  if (p.k === "n" || (p.k === "d" && !p.rec))
-    (NORM[p.a] = NORM[p.a] || []).push(p);
 });
-for (const a in NORM) NORM[a].sort((x, y) => x.l - y.l);
 for (const s in SK) SKL[s.toLowerCase()] = s;
 const findP = (v) => {
   v = String(v || "").trim();
@@ -717,10 +714,6 @@ const findS = (v) => {
 };
 const PACK = Object.create(null);
 for (const k of COMP.packs) PACK[k.id] = k;
-const PAIR_SPECIAL = new Map();
-for (const p of COMP.personas)
-  if (p.rec && p.rec.length === 2)
-    PAIR_SPECIAL.set([...p.rec].sort().join("|"), p);
 const PART_OF = new Map();
 for (const p of COMP.personas)
   if (p.rec)
@@ -1018,87 +1011,28 @@ const whyFor = (ps) =>
     .join("; ");
 
 /* ---------- fusion ---------- */
-/* Two Arcana: the chart gives the Arcana; the result is the lowest Persona of it at or above
-   floor(average base level)+1. Past the highest one, the fan data gives the highest (not confirmed by a guide).
-   Same Arcana: the highest Persona at or below average+1, never an ingredient.
-   Special-fusion Personas are never normal results; locked ones are skipped until unlocked. */
-function fuse(A, B, ign) {
-  if (A === B) return null;
-  const sp = PAIR_SPECIAL.get([A.n, B.n].sort().join("|"));
-  if (sp) return { p: sp, special: 1 };
-  const ra = COMP.chart[A.ai][B.ai];
-  if (ra < 0) return null;
-  const list = NORM[COMP.arcana[ra]] || [],
-    s = A.l + B.l;
-  const ok = (p) => p !== A && p !== B && !dlcOff(p) && (ign || !lockOf(p));
-  const tag = (r) => {
-    if (r && r.p.k === "d") r.dlcr = 1;
-    return r;
-  };
-  if (A.a !== B.a) {
-    const t = Math.floor(s / 2) + 1;
-    let top = null;
-    for (const p of list) {
-      if (!ok(p)) continue;
-      if (p.l >= t) return tag({ p });
-      top = p;
-    }
-    return tag(top ? { p: top, cap: 1 } : null);
-  }
-  let r = null,
-    a = null,
-    b = null;
-  for (let i = list.length - 1; i >= 0; i--) {
-    const p = list[i];
-    if (!ok(p)) continue;
-    if (!r && 2 * p.l <= s + 2) r = p;
-    if (!a && 2 * p.l < s) a = p;
-    if (!b && p.l <= Math.floor(s / 2)) b = p;
-  }
-  return tag(r ? { p: r, same: 1, differ: a !== r || b !== r } : null);
-}
+/* the Personas fusion leaves out: DLC he hasn't marked as owned, and, unless
+   he plans past his progress, what he can't get yet */
+const leftOut = (ign) =>
+  new Set(COMP.personas.filter((p) => dlcOff(p) || (!ign && lockOf(p))));
 const TBS = {};
 function table(ign) {
   ign = ign === undefined ? !!PT.opts.ignore : !!ign;
   const c = TBS[ign];
-  if (c && c.v === LOCKV) return c;
-  const fw = new Map(),
-    rv = new Map(),
-    ps = COMP.personas,
-    add = (m, k, e) => {
-      let l = m.get(k);
-      if (!l) m.set(k, (l = []));
-      l.push(e);
-    };
-  for (let i = 0; i < ps.length; i++)
-    for (let j = i + 1; j < ps.length; j++) {
-      const r = fuse(ps[i], ps[j], ign);
-      if (!r) continue;
-      const e = {
-        a: ps[i],
-        b: ps[j],
-        r: r.p,
-        special: r.special,
-        differ: r.differ,
-        cap: r.cap,
-        dlcr: r.dlcr,
-      };
-      add(fw, ps[i], e);
-      add(fw, ps[j], e);
-      add(rv, r.p, e);
-    }
-  return (TBS[ign] = { v: LOCKV, fw, rv });
+  if (c && c.v === LOCKV) return c.table;
+  TBS[ign] = { v: LOCKV, table: fusionRule.table(leftOut(ign)) };
+  return TBS[ign].table;
 }
 /* recipes that make T: its special recipe, or every normal pair */
 const recipesOf = (T, ign) =>
   T.rec
     ? [{ ings: T.rec.map((n) => CP[n]), special: 1 }]
-    : (table(ign).rv.get(T) || []).map((e) => ({
-        ings: [e.a, e.b],
-        differ: e.differ,
-        special: e.special,
-        cap: e.cap,
-        dlcr: e.dlcr,
+    : (table(ign).byResult.get(T) || []).map((fusion) => ({
+        ings: [fusion.first, fusion.second],
+        guidesDiffer: fusion.guidesDiffer,
+        special: fusion.special,
+        capped: fusion.capped,
+        dlcResult: fusion.dlcResult,
       }));
 const ingScore = (p) => {
   const o = mine(p);
@@ -1605,9 +1539,9 @@ const FLAGNOTE =
   `it in game.</p>`;
 const flagNote = (h) => (/class="flag" title=/.test(h) ? FLAGNOTE : "");
 const flags = (rc) =>
-  (rc.differ ? " " + DIFFER : "") +
-  (rc.cap ? " " + CAPPED : "") +
-  (rc.dlcr ? " " + DLCR : "");
+  (rc.guidesDiffer ? " " + DIFFER : "") +
+  (rc.capped ? " " + CAPPED : "") +
+  (rc.dlcResult ? " " + DLCR : "");
 
 /* where the Persona views think he is, and any option that changes what they show */
 function ptNowText() {
@@ -1942,20 +1876,20 @@ function renderPersona(slug) {
       ? ` <span class="kt">Schedule, ${sr.day.month}/${sr.day.day}</span>`
       : "",
   );
-  const fw = (table().fw.get(p) || []).filter(
-    (e) => !e.special || e.r.rec.length === 2,
+  const fw = (table().byIngredient.get(p) || []).filter(
+    (e) => !e.special || e.result.rec.length === 2,
   );
   const groups = new Map();
   let fwHidden = 0;
   for (const e of fw) {
-    const partner = e.a === p ? e.b : e.a;
-    const vis = (obtainable(partner) && obtainable(e.r)) || PT.opts.locked;
+    const partner = e.first === p ? e.second : e.first;
+    const vis = (obtainable(partner) && obtainable(e.result)) || PT.opts.locked;
     if (!vis) {
       fwHidden++;
       continue;
     }
-    if (!groups.has(e.r)) groups.set(e.r, []);
-    groups.get(e.r).push({ partner, e });
+    if (!groups.has(e.result)) groups.set(e.result, []);
+    groups.get(e.result).push({ partner, e });
   }
   const gl = [...groups].sort((x, y) => x[0].l - y[0].l);
   const becomes = gl
@@ -1974,12 +1908,12 @@ function renderPersona(slug) {
           .map(
             (x) =>
               pn(x.partner, ownCls(x.partner, obtainable)) +
-              (x.e.differ || x.e.cap || x.e.dlcr
+              (x.e.guidesDiffer || x.e.capped || x.e.dlcResult
                 ? `<sup class="flag" title="` +
                   `${
-                    x.e.differ
+                    x.e.guidesDiffer
                       ? "Guides differ on same-Arcana results"
-                      : x.e.cap
+                      : x.e.capped
                         ? "Level rule past the top of an Arcana is unconfirmed"
                         : "Only the fan data makes DLC Personas normal results"
                   }">?</sup>`
@@ -2378,7 +2312,7 @@ function planHtml(T, pl, i, S) {
           `${
             picks.length ? ` and pass on ${picks.map(esc).join(", ")}` : ""
           }.` +
-          `${o.rc.differ || o.rc.cap || o.rc.dlcr ? " " + flags(o.rc) : ""}` +
+          `${o.rc.guidesDiffer || o.rc.capped || o.rc.dlcResult ? " " + flags(o.rc) : ""}` +
           `${picks.length > 1 ? MULTI : ""}`,
       );
     }
@@ -2620,23 +2554,24 @@ function renderCalc() {
     B = CP[PT.calc.b];
   let h = "";
   if (A && B) {
-    const r = fuse(A, B, !!PT.opts.ignore),
+    const r = fusionRule.fuse(A, B, leftOut(!!PT.opts.ignore)),
       lockedOut = !PT.opts.ignore && COMP.chart[A.ai][B.ai] >= 0;
     h = r
-      ? `<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.p)} <small>${r.p.a} · ` +
-        `Lv ${r.p.l}${r.special ? " · special" : ""}</small>` +
-        `${flags(r)}</p>${[r.p, A, B]
+      ? `<p class="calc">${pn(A)} + ${pn(B)} = ${pn(r.result)} ` +
+        `<small>${r.result.a} · ` +
+        `Lv ${r.result.l}${r.special ? " · special" : ""}</small>` +
+        `${flags(r)}</p>${[r.result, A, B]
           .filter((p) => (!usable(p) && !dlcOff(p)) || dlcOff(p))
           .map((p) => `<p class="lockwhy">${esc(whySentence(p))}.</p>`)
           .join("")}`
       : A === B
         ? `<p class="lead">Pick two different Personas.</p>`
         : `<p class="lead">These two don't fuse into anything${lockedOut ? " you can get yet" : ""}.</p>`;
-    if (r && r.differ)
+    if (r && r.guidesDiffer)
       h += `<p class="unsure">Same-Arcana fusion: guides give different rules, so check this one in game.</p>`;
-    if (r && r.cap)
+    if (r && r.capped)
       h +=
-        `<p class="unsure">These two add up past the highest ${esc(r.p.a)} ` +
+        `<p class="unsure">These two add up past the highest ${esc(r.result.a)} ` +
         `Persona. The fan data gives the highest one; no guide confirms it, so ` +
         `check in game.</p>`;
   }
