@@ -73,8 +73,11 @@ about a second later (`claude.use("db")`, docs `data/users/<id>/p3r100` and
 `data/users/<id>/p3rpt`). Each save carries a stamp. On open, the page takes
 the account copy if another device saved since; while open, it checks again
 on focus and every minute, and shows a "refresh" bar instead of overwriting
-a newer copy. There is no live sync. `tests/probes/save.js` covers this; run
-it alone with `node tests/probes/save.js dist/index.html`.
+a newer copy. There is no live sync. `tests/saving.test.js` checks this in
+WebKit, with a stand-in for the account shared by several browsers.
+`tests/probes/save.js` checks one case more, a device carrying over a save
+from before the stamps; run it alone with
+`node tests/probes/save.js dist/index.html`.
 
 ## Open issues
 
