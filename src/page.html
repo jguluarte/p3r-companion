@@ -265,17 +265,6 @@
       .setb[hidden] {
         display: none;
       }
-      .ns {
-        display: none;
-      }
-      @media (max-width: 430px), (min-width: 692px) and (max-width: 960px) {
-        .nl {
-          display: none;
-        }
-        .ns {
-          display: inline;
-        }
-      }
       .dsel {
         display: flex;
         gap: 8px;
@@ -409,6 +398,17 @@
         font-family: Inter, sans-serif;
         font-weight: 600;
       }
+      .rankups {
+        display: flex;
+        gap: 5px;
+      }
+      .rankup {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        color: var(--c);
+        background: currentColor;
+      }
       .free {
         color: var(--dim);
         font-size: 13px;
@@ -477,6 +477,13 @@
       }
       label.it input:checked ~ .t .tx {
         text-decoration: line-through;
+      }
+      label.it.forced .tx {
+        color: var(--dim);
+        font-style: italic;
+      }
+      label.it.forced .rank {
+        font-style: normal;
       }
       .dsum {
         display: block;
@@ -1782,7 +1789,14 @@
     <div class="bar">
       <div class="in">
         <div class="row1">
-          <div class="prog" id="where">Loading…</div>
+          <button
+            class="main"
+            id="jump"
+            type="button"
+            aria-label="Go to where you are now"
+          >
+            Now
+          </button>
           <button
             type="button"
             class="setb"
@@ -1818,14 +1832,7 @@
               /></svg
             ><i class="dot" hidden></i>
           </button>
-          <button
-            class="main"
-            id="jump"
-            type="button"
-            aria-label="Go to where you are now"
-          >
-            Now
-          </button>
+          <div class="prog" id="where">Loading…</div>
         </div>
         <nav class="tabs" aria-label="Sections">
           <a href="#schedule" data-tab="schedule">Schedule</a
@@ -3620,6 +3627,7 @@
           story: "Story",
           misc: "",
         };
+        const FORCED = /^(Story event|Story battle|Automatic event)/;
         /* which social stat a line raises. Sources: MegaTen Wiki (Social Stat,
            P3R table), Dexerto (arcade schedule and computer programs), RPG Site
            (social stats guide).
@@ -4794,6 +4802,11 @@
           if (it.ps) return stepHtml(it);
           const c = it.c;
           const tag = c.a ? c.a : c.k === "stat" ? c.stat : CATS[c.k];
+          const forced = FORCED.test(it.t);
+          const storyTag =
+            forced && tag !== CATS.story
+              ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
+              : "";
           let extra = "";
           if (earns(it))
             extra += `<span class="carry" data-id="${it.id}"></span>`;
@@ -4810,8 +4823,9 @@
               })
               .join("");
           return (
-            `<label class="it" style="--c:${colOf(c)}"><input type="checkbox" ` +
-            `data-id="${it.id}"><span class="box"></span><span class="t">` +
+            `<label class="it${forced ? " forced" : ""}" style="--c:${colOf(c)}">` +
+            `<input type="checkbox" data-id="${it.id}"><span class="box"></span>` +
+            `<span class="t">${storyTag}` +
             `${
               tag
                 ? `<span class="tag${c.a ? "" : " k"}"` +
@@ -4841,9 +4855,20 @@
                     : gap.join(", ")
                 }</span>`;
           }
+          const rankUps = new Set(
+            day.slots.flatMap((s) => s.items.filter(earns).map((it) => it.c.a)),
+          );
+          const rankUpMarks = [...rankUps]
+            .map(
+              (a) =>
+                `<span class="rankup" role="img" title="${a} rank-up" ` +
+                `style="--c:${ARC[a].c}"></span>`,
+            )
+            .join("");
           return (
             `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
             `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
+            `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
             `<button class="dsum" type="button" data-k="${day.k}" ` +
             `aria-expanded="false" hidden></button>${free}</div>` +
             day.slots
@@ -5269,14 +5294,9 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           document.getElementById("fill").style.width =
             ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
           document.getElementById("where").innerHTML = nx
-            ? `Now: <b>${nx.day.m}/${nx.day.d} ` +
-              `${
-                nx.slot === "DH"
-                  ? SLOTS[nx.slot][0]
-                  : SLOTS[nx.slot][0].toLowerCase()
-              }` +
-              `</b> · <span class="nl">${n} of ${tot} done</span><span class="ns">` +
-              `${n}/${tot}</span>`
+            ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
+              `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
+              `${SLOTS[nx.slot][0]}</span>`
             : `All ${tot} done`;
           const L = curLvl();
           if (document.activeElement !== lvlIn) paintLvl();

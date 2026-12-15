@@ -20,8 +20,22 @@ test.describe("a new game, opened in WebKit", () => {
   });
 
   test("shows the Tartarus tutorial in the bar", async ({ page }) => {
-    const bar = await page.locator("#where").innerText();
-    expect(bar.split(" · ")[0]).toBe("Now: 4/20 Dark Hour");
+    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
+  });
+
+  test("shows Dark Hour in the bar as 4/20's card labels it", async ({
+    page,
+  }) => {
+    const look = (e) => {
+      const { color, fontSize, textTransform } = getComputedStyle(e);
+      return { color, fontSize, textTransform };
+    };
+    const april20 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/20" }),
+    });
+    const inBar = page.locator("#where").getByText("Dark Hour");
+    const onCard = april20.getByText("Dark Hour", { exact: true });
+    expect(await inBar.evaluate(look)).toEqual(await onCard.evaluate(look));
   });
 
   test("opens Settings", async ({ page }) => {

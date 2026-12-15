@@ -17,12 +17,6 @@ const fuseCard = (page) =>
   page.getByRole("group", { name: "Fuse 2 Personas, in this order" });
 
 test.describe("a new game", () => {
-  test("counts the lines before free time on 4/18 as done", async ({
-    page,
-  }) => {
-    await expect(page.locator("#where")).toContainText("4 of 797 done");
-  });
-
   test("shrinks a line's text when it's checked off", async ({ page }) => {
     const text = page.getByText("Tartarus tutorial");
     const before = await text.evaluate((e) => getComputedStyle(e).fontSize);
@@ -58,7 +52,7 @@ test.describe("a new game", () => {
   }) => {
     await page.getByLabel("Skip weapons, save money for the arcade").check();
     await page.clock.runFor(2500);
-    await expect(page.locator("#where")).toContainText("Now: 4/20 Dark Hour");
+    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
   });
 
   test("checks off Have these 4 Personas with its fourth Persona", async ({
@@ -181,6 +175,21 @@ test.describe("a new game", () => {
     ).toBeEnabled();
   });
 
+  test("marks Automatic event → Magician 1 as Story", async ({ page }) => {
+    const line = page.locator("label", { hasText: "Automatic event" });
+    await expect(line.getByText("Story", { exact: true })).toBeVisible();
+  });
+
+  test("keeps Magician on Automatic event → Magician 1", async ({ page }) => {
+    const line = page.locator("label", { hasText: "Automatic event" });
+    await expect(line.getByText("Magician", { exact: true })).toBeVisible();
+  });
+
+  test("leaves Karaoke solo unmarked", async ({ page }) => {
+    const line = page.locator("label", { hasText: "Karaoke solo" });
+    await expect(line.getByText("Story", { exact: true })).toHaveCount(0);
+  });
+
   test("never says ticked, on any tab", async ({ page }) => {
     for (const tab of ["Arcana", "Personas", "Fuse", "Guide", "Schedule"])
       await page.getByRole("link", { name: tab, exact: true }).click();
@@ -250,6 +259,42 @@ test.describe("Silky and Apsaras registered", () => {
   });
 });
 
+test.describe("4/9's Story battle unchecked", () => {
+  test.beforeEach(async ({ page }) => {
+    const settings = page.getByRole("button", { name: "Settings" });
+    const showDoneDays = page.getByLabel("Show done days");
+    const april9 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/9" }),
+    });
+    await settings.click();
+    await showDoneDays.check();
+    await april9.getByLabel("Story battle").uncheck();
+    await settings.click();
+    await showDoneDays.uncheck();
+    await settings.click();
+  });
+
+  test("counts Story battle as done once it's checked off", async ({
+    page,
+  }) => {
+    const april9 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/9" }),
+    });
+    await april9.getByLabel("Story battle").check();
+    await page.clock.runFor(2500);
+    await expect(page.locator("#where")).toContainText("4 of 797 done");
+  });
+
+  test("folds 4/9 away once Story battle is checked off", async ({ page }) => {
+    const april9 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/9" }),
+    });
+    await april9.getByLabel("Story battle").check();
+    await page.clock.runFor(2500);
+    await expect(april9).toBeHidden();
+  });
+});
+
 test.describe("the Tartarus tutorial checked off", () => {
   test.beforeEach(async ({ page }) => {
     await page.getByLabel("Tartarus tutorial").check();
@@ -257,11 +302,22 @@ test.describe("the Tartarus tutorial checked off", () => {
   });
 
   test("moves Now to 4/21's afternoon", async ({ page }) => {
-    await expect(page.locator("#where")).toContainText("Now: 4/21 afternoon");
+    await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
-  test("counts the line as done", async ({ page }) => {
-    await expect(page.locator("#where")).toContainText("5 of 797 done");
+  test("shows Afternoon in the bar as 4/21's card labels it", async ({
+    page,
+  }) => {
+    const look = (e) => {
+      const { color, fontSize, textTransform } = getComputedStyle(e);
+      return { color, fontSize, textTransform };
+    };
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    const inBar = page.locator("#where").getByText("Afternoon");
+    const onCard = april21.getByText("Afternoon", { exact: true });
+    expect(await inBar.evaluate(look)).toEqual(await onCard.evaluate(look));
   });
 
   test("folds 4/20 away", async ({ page }) => {
@@ -390,15 +446,13 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(
       page.getByRole("button", { name: "Tap again to confirm" }),
     ).toBeVisible();
-    await expect(page.locator("#where")).toContainText("Now: 4/21 afternoon");
+    await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
   test("starts over at 4/20's Dark Hour", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByRole("button", { name: "Start over" }).click();
     await page.getByRole("button", { name: "Tap again to confirm" }).click();
-    await expect(page.locator("#where")).toContainText(
-      "Now: 4/20 Dark Hour · 4 of 797 done",
-    );
+    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
   });
 });
