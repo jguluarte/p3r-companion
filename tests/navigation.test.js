@@ -15,7 +15,6 @@ test.describe("a new game, going from tab to tab", () => {
     ["Arcana", "Arcana"],
     ["Personas", "Personas"],
     ["Fuse", "Fuse"],
-    ["Guide", "Guide"],
     ["Schedule", "Next Social Links"],
   ];
   for (const [tab, heading] of tabs)
@@ -50,10 +49,52 @@ test.describe("a new game, going from tab to tab", () => {
   }) => {
     await page.getByRole("link", { name: "Arcana", exact: true }).click();
     await page.getByText("How to read this").filter({ visible: true }).click();
-    await page.getByRole("link", { name: "Guide tab" }).click();
+    await page.getByRole("link", { name: "Guide", exact: true }).click();
     await expect(
       page.getByRole("heading", { name: "When the locked Personas open up" }),
     ).toBeInViewport();
+  });
+
+  test("has no Guide tab", async ({ page }) => {
+    await expect(
+      page.getByRole("navigation", { name: "Sections" }).getByRole("link"),
+    ).toHaveText(["Schedule", "Arcana", "Personas", "Fuse"]);
+  });
+
+  for (const tab of ["Schedule", "Arcana", "Personas", "Fuse"])
+    test(`opens the Guide from Settings on the ${tab} tab`, async ({
+      page,
+    }) => {
+      await page.getByRole("link", { name: tab, exact: true }).click();
+      await page.getByRole("button", { name: "Settings" }).click();
+      await page.getByRole("link", { name: "Open the Guide" }).click();
+      await expect(
+        page.getByRole("heading", { name: "Guide", level: 2 }),
+      ).toBeVisible();
+    });
+});
+
+test.describe("a new game, the Guide opened from the Arcana tab", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href + "#arcana");
+  });
+
+  test("goes back to the Arcana tab", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(
+      page.getByRole("link", { name: "Arcana", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+  });
+
+  test("goes back to the Hermit card he was looking at", async ({ page }) => {
+    const hermit = page.getByRole("region", { name: "Hermit" });
+    await hermit.getByRole("heading").scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("link", { name: "Open the Guide" }).click();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(hermit.getByRole("heading")).toBeInViewport();
   });
 });
 

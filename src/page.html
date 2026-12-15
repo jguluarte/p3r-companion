@@ -343,6 +343,13 @@
       #setpanel .fld {
         display: grid;
       }
+      #setpanel .guide {
+        display: inline-block;
+        padding: 12px 0;
+      }
+      #guideback {
+        margin: 14px 4px 0;
+      }
       @media (max-width: 520px) {
         #setpanel {
           left: 0;
@@ -1778,7 +1785,7 @@
           rel="noopener"
           >PowerPyx's Persona 3 Reload 100% walkthrough</a
         >, all credit to them. Persona and fusion facts are from the guides
-        named on the Guide tab.
+        named in the Guide.
       </p>
     </header>
     <div class="bar">
@@ -1833,8 +1840,7 @@
           <a href="#schedule" data-tab="schedule">Schedule</a
           ><a href="#arcana" data-tab="arcana">Arcana</a
           ><a href="#personas" data-tab="personas">Personas</a
-          ><a href="#fuse" data-tab="fuse">Fuse</a
-          ><a href="#fusion" data-tab="fusion">Guide</a>
+          ><a href="#fuse" data-tab="fuse">Fuse</a>
         </nav>
       </div>
       <div class="track"><i id="fill"></i></div>
@@ -1853,6 +1859,12 @@
         ><span>Your level</span
         ><input id="lvl" type="number" inputmode="numeric" min="1" max="99"
       /></label>
+      <h3 class="lab">Guide</h3>
+      <p class="lead">
+        Fusion rules, when locked Personas open up, Elizabeth's requests, where
+        sources differ and the sources.
+      </p>
+      <a class="guide" href="#fusion">Open the Guide</a>
       <div class="sp-sec" data-for="schedule">
         <h3 class="lab">Schedule</h3>
         <label class="ck"
@@ -1964,8 +1976,8 @@
             learned at. A sand-coloured level is above yours; the same colour
             marks anything unconfirmed. Cyan marks what's yours. "Bring" marks
             the one to carry to that Social Link. Ranks come from what you've
-            checked off. Unlock dates are on the
-            <a href="#unlock-dates">Guide tab</a>.
+            checked off. Unlock dates are in the
+            <a href="#unlock-dates">Guide</a>.
           </p>
         </details>
         <div class="idx" id="idx"></div>
@@ -1977,6 +1989,7 @@
       <section class="panel" id="fuse" hidden></section>
 
       <section class="panel" id="fusion" hidden>
+        <button type="button" id="guideback">Back</button>
         <h2>Guide</h2>
         <h3>Fusion basics</h3>
         <div class="tw">
@@ -5450,6 +5463,22 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               ),
             );
         }
+        let beforeGuide = null;
+        /* added before route's listener, which scrolls to the top of the Guide */
+        window.addEventListener("hashchange", (e) => {
+          const from = new URL(e.oldURL).hash;
+          const entersGuide =
+            tabFor(location.hash.slice(1)) === "fusion" &&
+            tabFor(from.slice(1)) !== "fusion";
+          if (entersGuide)
+            beforeGuide = { hash: from || "#schedule", y: scrollY };
+        });
+        document.getElementById("guideback").addEventListener("click", () => {
+          if (!beforeGuide) return jump();
+          history.pushState(null, "", beforeGuide.hash);
+          route(false);
+          scrollTo(0, beforeGuide.y);
+        });
         window.addEventListener("hashchange", () => route(true));
         function jump() {
           const nx = nextItem();

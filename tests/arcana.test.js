@@ -82,7 +82,8 @@ test.describe("a new game, on the Arcana tab", () => {
         .locator("label", { hasText: "Kenji (3, 1) → Magician 2" })
         .getByText("Magician", { exact: true }),
     );
-    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("link", { name: "Open the Guide" }).click();
     const onGuide = await colour(
       page
         .getByRole("row", { name: /Futsunushi/ })
