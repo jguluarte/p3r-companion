@@ -593,8 +593,21 @@
         text-decoration: line-through;
         padding: 0;
       }
-      label.it.x .rec {
-        display: inline;
+      .blocked {
+        cursor: default;
+      }
+      label.blocked > .box {
+        border-color: var(--dim);
+        border-style: dashed;
+      }
+      .blocked .plk {
+        color: var(--dim);
+        text-decoration-style: dashed;
+      }
+      .needs {
+        display: block;
+        color: var(--dim);
+        font-size: 13px;
       }
       .plk {
         color: var(--ink);
@@ -604,14 +617,6 @@
         text-underline-offset: 3px;
         display: inline-block;
         padding: 11px 0;
-      }
-      .pstep .rec {
-        display: block;
-        font-size: 13px;
-        color: var(--dim);
-      }
-      .pstep .rec .plk {
-        padding: 13px 0;
       }
       .pstep small,
       label.sub small {
@@ -4742,14 +4747,8 @@
         const pLink = (n) =>
           `<a class="plk" href="#p/${CP[n].slug}">${esc(n)}</a> <small>Lv ${CP[n].l}</small>`;
         const arcC = (n) => ARC[CP[n].a].c;
-        const recHtml = (r) =>
-          r
-            .map((n) =>
-              CP[n]
-                ? `<a class="plk" href="#p/${CP[n].slug}" style="--c:${arcC(n)}">${esc(n)}</a>`
-                : esc(n),
-            )
-            .join(" + ");
+        /* filled in by paint with what a fusion line is waiting for */
+        const needsHtml = (rec) => (rec ? `<span class="needs"></span>` : "");
         const stepHtml = (it) => {
           const ps = it.ps;
           const tag =
@@ -4766,11 +4765,7 @@
           const tx = one
             ? `${ps.pre ? esc(ps.pre) + ps.verb.toLowerCase() : ps.verb} ` +
               `${pLink(n0)}${ps.post ? esc(ps.post) : ""}${cost}` +
-              `${
-                ps.recs[0]
-                  ? ` <span class="rec">from ${recHtml(ps.recs[0])}</span>`
-                  : ""
-              }`
+              needsHtml(ps.recs[0])
             : esc(ps.head);
           const subs = one
             ? ""
@@ -4780,13 +4775,7 @@
                   (n, i) =>
                     `<label class="sub" style="--c:${arcC(n)}"><input type="checkbox" ` +
                     `data-sub="${it.id}" data-n="${i}"><span class="box"></span><span ` +
-                    `class="t">${pLink(n)}` +
-                    `${
-                      ps.recs[i]
-                        ? `<span class="rec">from ${recHtml(ps.recs[i])}</span>`
-                        : ""
-                    }` +
-                    `</span></label>`,
+                    `class="t">${pLink(n)}${needsHtml(ps.recs[i])}</span></label>`,
                 )
                 .join("") +
               `</div>`;
@@ -5157,6 +5146,18 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           if (Math.abs(d) >= 1)
             window.scrollBy({ top: d, behavior: "instant" });
         }
+        /* what a fusion line waits for: its recipe's ingredients that he
+           hasn't registered or isn't carrying */
+        const needsFor = (it, j) =>
+          stepDone(it, j) ? [] : it.ps.recs[j].filter((n) => !mine(CP[n]));
+        function showNeeds(box, needs) {
+          const line = box.parentElement;
+          box.disabled = needs.length > 0;
+          line.classList.toggle("blocked", box.disabled);
+          line.querySelector(".needs").innerHTML = box.disabled
+            ? `Needs ${andList(needs.map((n) => pn(n)))}`
+            : "";
+        }
         function paint(el) {
           const a = schedAnchor(el);
           paintNow();
@@ -5189,6 +5190,22 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             b.checked =
               state.done.has(b.dataset.sub) || state.done.has(subId(b));
             b.parentElement.classList.toggle("x", b.checked);
+            const it = byId.get(b.dataset.sub),
+              j = +b.dataset.n;
+            if (it.ps.recs[j]) showNeeds(b, needsFor(it, j));
+          }
+          for (const [id, b] of boxes) {
+            const ps = byId.get(id).ps;
+            if (!ps || ps.verb !== "Fuse") continue;
+            if (ps.ns.length === 1) {
+              if (ps.recs[0]) showNeeds(b, needsFor(byId.get(id), 0));
+              continue;
+            }
+            /* the card's own box checks off every line, so it waits for them all */
+            b.disabled = subBoxes.some(
+              (x) => x.dataset.sub === id && x.disabled,
+            );
+            b.parentElement.classList.toggle("blocked", b.disabled);
           }
           for (const day of days) {
             const el = document.getElementById("day-" + day.k);

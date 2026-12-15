@@ -208,12 +208,17 @@ test.describe("Personas the schedule hands him", () => {
   test("Jack Frost fused into Omoikane stays registered", async ({ page }) => {
     // 4/21: Jack Frost from Silky + Apsaras, then Omoikane from Jack Frost +
     // Angel (src/schedule.txt)
-    await page
-      .getByRole("checkbox", { name: "Jack Frost Lv 8 from Silky + Apsaras" })
-      .check();
-    await page
-      .getByRole("checkbox", { name: "Omoikane Lv 7 from Jack Frost + Angel" })
-      .check();
+    await page.getByRole("link", { name: "Personas", exact: true }).click();
+    for (const ingredient of ["Silky", "Apsaras", "Angel"])
+      await page
+        .getByLabel(`${ingredient} registered`, { exact: true })
+        .check();
+    await page.getByRole("link", { name: "Schedule", exact: true }).click();
+    const fuseCard = page.locator(".pstep", {
+      has: page.getByLabel("Fuse 2 Personas, in this order"),
+    });
+    await fuseCard.getByRole("checkbox", { name: "Jack Frost Lv 8" }).check();
+    await fuseCard.getByRole("checkbox", { name: "Omoikane Lv 7" }).check();
     await page.getByRole("link", { name: "Personas", exact: true }).click();
     await expect(
       page.getByLabel("Jack Frost registered", { exact: true }),
