@@ -2,7 +2,6 @@
 .PHONY: build test unit integration-test npm lint clean
 
 build:
-	esbuild src/js/app.js --bundle --format=iife --outfile=dist/app.js
 	python3 build.py
 
 # the checks drive the built page, so build first

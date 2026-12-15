@@ -23,6 +23,8 @@ def read_json(*path):
 def main():
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools',
                     'build_compendium.py')], check=True)
+    subprocess.run(['esbuild', 'src/js/app.js', '--bundle', '--format=iife',
+                    '--outfile=dist/app.js'], cwd=ROOT, check=True)
     page = read('src', 'page.html')
     parts = {
         '%%DATA%%': read('src', 'schedule.txt').rstrip('\n'),
