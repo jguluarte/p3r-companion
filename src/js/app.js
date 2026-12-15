@@ -1,6 +1,5 @@
 import { GameState } from "./game_state.js";
 
-      {
         const SLOTS = {
           EM: ["Early morning", 0],
           M: ["Morning", 1],
@@ -5599,4 +5598,3 @@ function acInit() {
             })
             .catch(() => {});
         removeEventListener("error", showStartError);
-      }
