@@ -198,6 +198,19 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
   });
 
+  test("puts where you are above the tabs on a narrow screen", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    const whereYouAre = await page
+      .getByRole("button", { name: "Go to where you are now" })
+      .boundingBox();
+    const schedule = await page
+      .getByRole("link", { name: "Schedule", exact: true })
+      .boundingBox();
+    expect(whereYouAre.y + whereYouAre.height).toBeLessThan(schedule.y);
+  });
+
   test("keeps an evening line checked off ahead of Now in place", async ({
     page,
   }) => {
