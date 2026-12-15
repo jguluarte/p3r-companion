@@ -3524,17 +3524,17 @@
             )
           )
             return { k: "tart" };
-          {
-            const st = statOf(t);
-            if (st) return { k: "stat", stat: st };
-          }
           if (
             /Class answer|Class question|[Ee]xam|Stay awake|Career experience|Summer school|Leave the classroom/.test(
               t,
             )
           )
-            return { k: "cls" };
-          if (/^Dorm computer:/.test(t)) return { k: "dorm" };
+            return { k: "cls", stat: statOf(t) };
+          if (/^Dorm computer:/.test(t)) return { k: "dorm", stat: statOf(t) };
+          {
+            const st = statOf(t);
+            if (st) return { k: "stat", stat: st };
+          }
           if (/^Club Escapade: buy/.test(t)) return { k: "money" };
           if (/Sell|¥|part-time|fortune reading|Police station/.test(t))
             return { k: "money" };
@@ -4680,6 +4680,10 @@
             forced && tag !== CATS.story
               ? `<span class="tag k" style="--c:var(--c-story)">${CATS.story}</span>`
               : "";
+          const statTag =
+            c.k !== "stat" && c.stat
+              ? `<span class="tag k" style="--c:var(--c-stat)">${esc(c.stat)}</span>`
+              : "";
           let extra = "";
           if (earns(it))
             extra += `<span class="carry" data-id="${it.id}"></span>`;
@@ -4706,7 +4710,7 @@
                     STAT_NOTE[tag] ? ` title="${esc(STAT_NOTE[tag])}"` : ""
                   }>${esc(tag)}</span>`
                 : ""
-            }` +
+            }${statTag}` +
             `<span class="tx">${fmt(it.t)}</span>` +
             `${
               extra ? `<span class="chips">${extra}</span>` : ""

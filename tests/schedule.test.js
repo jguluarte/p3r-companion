@@ -251,23 +251,23 @@ test.describe("a new game", () => {
     }
   });
 
-  test("tags 4/29's Dorm computer line with its software's stat", async ({
+  test("tags 4/29's Dorm computer line Dorm, then its software's stat", async ({
     page,
   }) => {
     const { stat } = socialStats.software["Digital Cram School"];
     const line = page.locator("label", {
       hasText: "Dorm computer: Digital Cram School",
     });
-    await expect(line.getByText(stat, { exact: true })).toBeVisible();
+    await expect(line.locator(".tag")).toHaveText(["Dorm", stat]);
   });
 
-  test("tags 4/27's Class answer with its stat", async ({ page }) => {
+  test("tags 4/27's Class answer School, then its stat", async ({ page }) => {
     const { stat } = socialStats.class["Class answer"];
     const april27 = page.locator("section.day", {
       has: page.getByRole("heading", { name: "4/27" }),
     });
     const line = april27.locator("label", { hasText: "Class answer: A" });
-    await expect(line.getByText(stat, { exact: true })).toBeVisible();
+    await expect(line.locator(".tag")).toHaveText(["School", stat]);
   });
 
   test("leaves Muscle Boot Camp's Dorm computer line without a stat", async ({
