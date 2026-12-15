@@ -37,7 +37,7 @@ const esc = (s) =>
         "'": "&#39;",
       })[c],
   );
-const md = (day) => `${day.m}/${day.d}`;
+const md = (day) => `${day.month}/${day.day}`;
 
 /* ---------- Arcana and Persona data ---------- */
 const ARC_ORDER = [
@@ -196,8 +196,8 @@ const defaultDone = () =>
     order
       .filter(
         (it) =>
-          it.day.k < cutK ||
-          (it.day.k === cutK && calendar.slotOrder(it.slot) < cutS),
+          it.day.key < cutK ||
+          (it.day.key === cutK && calendar.slotOrder(it.slot) < cutS),
       )
       .map((it) => it.id),
   );
@@ -269,11 +269,11 @@ const PREP = new Map();
     if (it.slot === "DH") {
       if (anchor !== it.day) {
         anchor = it.day;
-        PREP.set(anchor.k, []);
+        PREP.set(anchor.key, []);
       }
     } else if (earns(it)) {
-      it.win = anchor ? anchor.k : 0;
-      if (anchor) PREP.get(anchor.k).push(it);
+      it.win = anchor ? anchor.key : 0;
+      if (anchor) PREP.get(anchor.key).push(it);
     }
   }
 }
@@ -349,9 +349,9 @@ try {
 
 const atK = () => {
   const nx = order.find((it) => !state.done.has(it.id));
-  return nx ? nx.day.k : 99999999;
+  return nx ? nx.day.key : 99999999;
 };
-const gateK = (g) => Math.max(g.it.day.k, g.after || 0);
+const gateK = (g) => Math.max(g.it.day.key, g.after || 0);
 const gateMd = (g) => {
   const k = gateK(g);
   return `${Math.floor(k / 100) % 100}/${k % 100}`;
@@ -359,7 +359,7 @@ const gateMd = (g) => {
 const gateOpen = (g) =>
   !g ||
   !g.it ||
-  ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.k) &&
+  ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.key) &&
     (!g.after || progK() >= g.after));
 const reachLvl = () => {
   let L = 0;
@@ -380,14 +380,14 @@ const RLV = [];
     const m = it.text.match(/^Reach level (\d+)/);
     if (m && +m[1] > L) {
       L = +m[1];
-      RLV.push([it.day.k, L]);
+      RLV.push([it.day.key, L]);
     }
   }
 }
 const lvAt = (k) => {
   let L = curLvl();
   const nx = order.find((it) => !state.done.has(it.id));
-  if (!nx || k <= nx.day.k) return L;
+  if (!nx || k <= nx.day.key) return L;
   for (const [dk, l] of RLV) {
     if (dk >= k) break;
     if (l > L) L = l;
@@ -931,7 +931,7 @@ function lockOf(p) {
           dlc: u.pack,
         };
   else if (g && g.it && !gateOpen(g))
-    r = { why: g.why, when: gateMd(g), k: gateK(g), day: g.it.day.k };
+    r = { why: g.why, when: gateMd(g), k: gateK(g), day: g.it.day.key };
   else if (u && u.t === "req" && !PT.req.includes(u.n)) {
     const o = reqOpen(u.n);
     r = {
@@ -1939,7 +1939,7 @@ function renderPersona(slug) {
   const rs = sr ? [...rs0.filter(isSr), ...rs0.filter((rc) => !isSr(rc))] : rs0;
   const R = recipeRows(p, rs, 12, lockedT, obtainable, (rc) =>
     isSr(rc)
-      ? ` <span class="kt">Schedule, ${sr.day.m}/${sr.day.d}</span>`
+      ? ` <span class="kt">Schedule, ${sr.day.month}/${sr.day.day}</span>`
       : "",
   );
   const fw = (table().fw.get(p) || []).filter(
@@ -3541,7 +3541,7 @@ function planWindow(items, prev) {
     return b;
   };
   for (const [a, it] of first) {
-    const Ld = lvAt(it.day.k);
+    const Ld = lvAt(it.day.key);
     picks.push({ a, it, Ld, b0: pick0(a, Ld, it.place) });
   }
   const names = new Set([
@@ -3774,7 +3774,7 @@ function planWindow(items, prev) {
       out.set(it.id, x);
       continue;
     }
-    const Ld = lvAt(it.day.k);
+    const Ld = lvAt(it.day.key);
     if (x.b) {
       out.set(
         it.id,
@@ -3833,8 +3833,8 @@ function soonPick(n) {
 }
 const pickFor = (it) =>
   PLAN.get(it.id) || {
-    b: bringPick(it.kind.arcana, lvAt(it.day.k), null, it.place),
-    Ld: lvAt(it.day.k),
+    b: bringPick(it.kind.arcana, lvAt(it.day.key), null, it.place),
+    Ld: lvAt(it.day.key),
     clash: [],
   };
 const fmt = (t) => {
@@ -3934,11 +3934,12 @@ const itemHtml = (it) => {
   );
 };
 const dayHtml = (day, prev) => {
-  const wd = WD[new Date(calendar.year(day.m), day.m - 1, day.d).getDay()];
+  const wd =
+    WD[new Date(calendar.year(day.month), day.month - 1, day.day).getDay()];
   let free = "";
-  if (prev && prev.m === day.m) {
+  if (prev && prev.month === day.month) {
     const gap = [];
-    for (let x = prev.d + 1; x < day.d; x++) gap.push(`${day.m}/${x}`);
+    for (let x = prev.day + 1; x < day.day; x++) gap.push(`${day.month}/${x}`);
     if (gap.length)
       free =
         `<span class="free">Free before: ` +
@@ -3957,8 +3958,8 @@ const dayHtml = (day, prev) => {
     )
     .join("");
   return (
-    `<section class="day" id="day-${day.k}"><div class="dh"><h3 ` +
-    `class="date">${day.m}/${day.d} <span class="wd">${wd}</span></h3>` +
+    `<section class="day" id="day-${day.key}"><div class="dh"><h3 ` +
+    `class="date">${day.month}/${day.day} <span class="wd">${wd}</span></h3>` +
     `${rankUpMarks ? `<span class="rankups">${rankUpMarks}</span>` : ""}` +
     `<button class="dsum" type="button" aria-expanded="false" ` +
     `hidden></button>${free}</div>` +
@@ -3968,8 +3969,8 @@ const dayHtml = (day, prev) => {
           `<div class="slot" data-s="${s.slot}"><div ` +
           `class="sl${s.slot === "DH" ? " dh2" : ""}">${calendar.slots[s.slot][0]}` +
           `</div><div>` +
-          (s.slot === "DH" && PREP.get(day.k) && PREP.get(day.k).length
-            ? `<div class="prep" data-k="${day.k}"></div>`
+          (s.slot === "DH" && PREP.get(day.key) && PREP.get(day.key).length
+            ? `<div class="prep" data-k="${day.key}"></div>`
             : "") +
           s.items.map(itemHtml).join("") +
           `</div></div>`,
@@ -3980,10 +3981,10 @@ const dayHtml = (day, prev) => {
 };
 const months = [];
 for (const day of days) {
-  const key = `${calendar.year(day.m)}-${day.m}`;
+  const key = `${calendar.year(day.month)}-${day.month}`;
   let mo = months[months.length - 1];
   if (!mo || mo.key !== key) {
-    mo = { key, m: day.m, days: [] };
+    mo = { key, m: day.month, days: [] };
     months.push(mo);
   }
   mo.days.push(day);
@@ -4045,7 +4046,8 @@ const recLate = (p) => {
   }
   return best;
 };
-const dayAt = (k) => (days.find((d) => d.k >= k) || days[days.length - 1]).k;
+const dayAt = (k) =>
+  (days.find((d) => d.key >= k) || days[days.length - 1]).key;
 let unlOpen = false;
 function renderUnlocks() {
   const rows = [];
@@ -4162,7 +4164,7 @@ class SocialTab {
   }
   #nextRankUpDate(arcana) {
     const line = this.#gameState.nextRankUp(arcana);
-    return line ? `<a href="#day-${line.day.k}">${md(line.day)}</a>` : "";
+    return line ? `<a href="#day-${line.day.key}">${md(line.day)}</a>` : "";
   }
   #whatYouGet(arcana) {
     const { fact, source } = this.#bonus;
@@ -4314,7 +4316,7 @@ function paintNow() {
     b.parentElement.classList.toggle("blocked", b.disabled);
   }
   for (const day of days) {
-    const el = document.getElementById("day-" + day.k);
+    const el = document.getElementById("day-" + day.key);
     const past = (it) => it.place < nxI;
     const all = day.slots.every((s) => s.items.every(past));
     el.classList.toggle("done", all);
@@ -4350,7 +4352,7 @@ function paintNow() {
     document.getElementById("month-" + mo.key).classList.toggle(
       "done",
       mo.days.every((d) =>
-        document.getElementById("day-" + d.k).classList.contains("done"),
+        document.getElementById("day-" + d.key).classList.contains("done"),
       ),
     );
   }
@@ -4360,7 +4362,7 @@ function paintNow() {
   document.getElementById("fill").style.width =
     ((100 * Math.min(n, tot)) / tot).toFixed(1) + "%";
   document.getElementById("where").innerHTML = nx
-    ? `<b>${nx.day.m}/${nx.day.d}</b> ~ ` +
+    ? `<b>${nx.day.month}/${nx.day.day}</b> ~ ` +
       `<span class="sl${nx.slot === "DH" ? " dh2" : ""}">` +
       `${calendar.slots[nx.slot][0]}</span>`
     : `All ${tot} done`;
@@ -4399,7 +4401,8 @@ function paintNow() {
           .slice(nxI)
           .filter((it) => earns(it) && !state.done.has(it.id))
           .slice(0, 5);
-  const dn = (day) => Date.UTC(calendar.year(day.m), day.m - 1, day.d) / 864e5,
+  const dn = (day) =>
+      Date.UTC(calendar.year(day.month), day.month - 1, day.day) / 864e5,
     now = nx ? dn(nx.day) : 0;
   const rel = (day) => {
     const g = dn(day) - now;
@@ -4421,13 +4424,13 @@ function paintNow() {
               b = x.b;
             const [rc, rt] = rel(it.day);
             return (
-              `<a class="ur ${rc}" href="#day-${it.day.k}" style="--c:${A.c}"><span ` +
+              `<a class="ur ${rc}" href="#day-${it.day.key}" style="--c:${A.c}"><span ` +
               `class="d">${md(it.day)}<em>${rt}</em></span><span class="pill">` +
               `${it.kind.arcana}</span><span class="w"><span>${fmt(it.text)}</span><small>` +
               `${
                 b
                   ? `Bring ${esc(b.p.n)} · Lv ${pickLv(b)} · ${esc(howText(b, x))}`
-                  : `None at Lv ${lvAt(it.day.k)} yet`
+                  : `None at Lv ${lvAt(it.day.key)} yet`
               }` +
               `</small></span></a>`
             );
@@ -4598,7 +4601,7 @@ function jump() {
     history.replaceState(null, "", "#schedule");
     route(false);
   }
-  const d = document.getElementById("day-" + nx.day.k);
+  const d = document.getElementById("day-" + nx.day.key);
   (
     (d.classList.contains("open") &&
       d.querySelector(`.slot[data-s="${nx.slot}"]`)) ||
@@ -4653,7 +4656,7 @@ function willFold(it) {
   const nx = nextItem(),
     nxI = nx ? nx.place : order.length;
   if (it.place >= nxI) return false;
-  if (document.getElementById("day-" + it.day.k).classList.contains("open"))
+  if (document.getElementById("day-" + it.day.key).classList.contains("open"))
     return false;
   return (
     !it.day.slots.every((s) => s.items.every((x) => x.place < nxI)) ||

@@ -47,7 +47,7 @@ if (require.main === module)
     const w = dom.window;
     const order = w.__ev("order").map((it) => ({
       id: it.id,
-      k: it.day.k,
+      k: it.day.key,
       slot: it.slot,
       t: it.text,
       ps: !!it.ps,

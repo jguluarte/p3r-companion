@@ -3,7 +3,7 @@ const { mk, sleep, errs } = require("./replay.js");
   let dom = mk();
   await sleep(500);
   const ids = dom.window.__ev(
-    "order.filter(it=>it.day.k<" + process.argv[2] + ").map(it=>it.id)",
+    "order.filter(it=>it.day.key<" + process.argv[2] + ").map(it=>it.id)",
   );
   dom = mk(JSON.stringify({ done: ids, t: 1 }));
   await sleep(600);

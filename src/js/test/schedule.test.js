@@ -14,7 +14,7 @@ describe("a row of schedule text", () => {
 
   it("reads its date into a day", () => {
     const schedule = new Schedule(row, calendar, lineKinds);
-    expect(schedule.days[0]).toMatchObject({ m: 4, d: 18 });
+    expect(schedule.days[0]).toMatchObject({ month: 4, day: 18 });
   });
 
   it("reads its slot", () => {
@@ -95,7 +95,7 @@ describe("the schedule's order", () => {
   it("puts an earlier date's day first", () => {
     const text = "4/21|E|Go to Tartarus\n4/18|E|Story event → Fool 1";
     const schedule = new Schedule(text, calendar, lineKinds);
-    const dates = schedule.days.map((day) => `${day.m}/${day.d}`);
+    const dates = schedule.days.map((day) => `${day.month}/${day.day}`);
     expect(dates).toEqual(["4/18", "4/21"]);
   });
 
