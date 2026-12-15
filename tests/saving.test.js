@@ -1,0 +1,232 @@
+const path = require("node:path");
+const { test: base, expect } = require("@playwright/test");
+const { pathToFileURL } = require("node:url");
+
+const builtPage = path.resolve(__dirname, "..", "dist", "index.html");
+
+/* his account as the artifact runtime holds it: one document per path, read
+   and written whole, shared by every device he signs in on */
+class Account {
+  docs = new Map();
+  #devices = [];
+
+  constructor(browser) {
+    this.browser = browser;
+  }
+
+  /* a new device signed in to this account, with the page open on it */
+  async openPage() {
+    const device = await this.browser.newContext();
+    this.#devices.push(device);
+    await device.exposeBinding(
+      "readDoc",
+      (_, docPath) => this.docs.get(docPath) ?? null,
+    );
+    await device.exposeBinding("writeDoc", (_, docPath, data) =>
+      this.docs.set(docPath, data),
+    );
+    await device.addInitScript(() => {
+      const doc = (docPath) => ({
+        get: async () => {
+          const data = await window.readDoc(docPath);
+          return { exists: data !== null, data: () => data, metadata: {} };
+        },
+        set: (data) => window.writeDoc(docPath, data),
+      });
+      const capabilities = { db: { doc }, user: { id: async () => "player" } };
+      window.claude = { use: async (name) => capabilities[name] };
+    });
+    const page = await device.newPage();
+    await page.goto(pathToFileURL(builtPage).href);
+    return page;
+  }
+
+  async signOut() {
+    for (const device of this.#devices) await device.close();
+  }
+}
+
+const test = base.extend({
+  account: async ({ browser }, use) => {
+    const account = new Account(browser);
+    await use(account);
+    await account.signOut();
+  },
+});
+
+test.use({ browserName: "webkit", actionTimeout: 5000 });
+
+const day = (page, date) =>
+  page.locator("section.day", {
+    has: page.getByRole("heading", { name: date }),
+  });
+
+const matchesAccount = (page) =>
+  expect(
+    page.getByText("Saved on this device and to your account."),
+  ).toBeVisible();
+
+/* the page sends a change to his account a moment after he makes it */
+async function sentToAccount(page) {
+  await expect(
+    page.getByText("Saved on this device. Not sent to your account yet."),
+  ).toBeVisible();
+  await matchesAccount(page);
+}
+
+/* what the browser tells the page when he switches back to it from the game */
+const comeBackTo = (page) =>
+  page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+
+test.describe("a page with no account to save to", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(pathToFileURL(builtPage).href);
+  });
+
+  test("keeps what he checked off over a reload", async ({ page }) => {
+    await page.getByLabel("Tartarus tutorial").check();
+    await page.reload();
+    await expect(page.locator("#where")).toHaveText(/^Now: 4\/21 afternoon ·/);
+  });
+
+  test("keeps what he unchecked again over a reload", async ({ page }) => {
+    const line = page.getByLabel("Tartarus tutorial");
+    await line.check();
+    await line.uncheck();
+    await page.reload();
+    await expect(line).not.toBeChecked();
+  });
+
+  test("keeps Have these 4 Personas checked off by its Personas", async ({
+    page,
+  }) => {
+    await page.getByRole("checkbox", { name: "Ara Mitama Lv 6" }).check();
+    await page.getByRole("checkbox", { name: "Pixie Lv 2" }).check();
+    await page.getByRole("checkbox", { name: "Forneus Lv 7" }).check();
+    await page
+      .getByRole("checkbox", { name: "Omoikane Lv 7", exact: true })
+      .check();
+    await page.reload();
+    await expect(page.getByLabel("Have these 4 Personas")).toBeChecked();
+  });
+});
+
+test.describe("his progress saved from his iPad", () => {
+  let ipad;
+
+  test.beforeEach(async ({ account }) => {
+    ipad = await account.openPage();
+    await ipad.getByLabel("Tartarus tutorial").check();
+    await sentToAccount(ipad);
+  });
+
+  test("his iPhone opens where the iPad got to", async ({ account }) => {
+    const iphone = await account.openPage();
+    await expect(iphone.locator("#where")).toHaveText(
+      /^Now: 4\/21 afternoon ·/,
+    );
+  });
+
+  test("comes back after the browser forgot the page", async () => {
+    await ipad.evaluate(() => localStorage.clear());
+    await ipad.reload();
+    await expect(ipad.locator("#where")).toHaveText(/^Now: 4\/21 afternoon ·/);
+  });
+
+  test("comes back when the browser's copy isn't a save", async () => {
+    await ipad.evaluate(() => {
+      for (const key of Object.keys(localStorage)) localStorage[key] = "{";
+    });
+    await ipad.reload();
+    await expect(ipad.locator("#where")).toHaveText(/^Now: 4\/21 afternoon ·/);
+  });
+
+  test("stays when his account holds empty documents", async ({ account }) => {
+    for (const docPath of account.docs.keys()) account.docs.set(docPath, {});
+    await ipad.reload();
+    await matchesAccount(ipad);
+    await expect(ipad.locator("#where")).toHaveText(/^Now: 4\/21 afternoon ·/);
+  });
+});
+
+test.describe("his iPad left open while he plays on his iPhone", () => {
+  let ipad;
+
+  test.beforeEach(async ({ account }) => {
+    ipad = await account.openPage();
+    const iphone = await account.openPage();
+    await iphone.getByLabel("Tartarus tutorial").check();
+    await sentToAccount(iphone);
+  });
+
+  test("offers the iPhone's save when he comes back", async () => {
+    await comeBackTo(ipad);
+    await expect(ipad.getByRole("status")).toContainText(
+      "Another device saved your progress.",
+    );
+    await expect(ipad.locator("#where")).toHaveText(/^Now: 4\/20 Dark Hour ·/);
+  });
+
+  test("loads the iPhone's save when he taps Refresh", async () => {
+    await comeBackTo(ipad);
+    await ipad.getByRole("button", { name: "Refresh" }).click();
+    await expect(ipad.getByRole("status")).toBeHidden();
+    await expect(ipad.locator("#where")).toHaveText(/^Now: 4\/21 afternoon ·/);
+  });
+
+  test("never sends the iPad's older progress", async ({ account }) => {
+    await day(ipad, "4/21").getByLabel("Stay awake in class").check();
+    await expect(ipad.getByRole("status")).toContainText(
+      "Another device saved your progress.",
+    );
+    const mac = await account.openPage();
+    await expect(mac.locator("#where")).toHaveText(/^Now: 4\/21 afternoon ·/);
+  });
+});
+
+test.describe("Personas and settings saved from his iPad", () => {
+  let ipad;
+
+  test.beforeEach(async ({ account }) => {
+    ipad = await account.openPage();
+    await ipad.getByRole("link", { name: "Personas" }).click();
+  });
+
+  test("his iPhone shows Pixie registered", async ({ account }) => {
+    await ipad.getByLabel("Pixie registered").check();
+    await sentToAccount(ipad);
+    const iphone = await account.openPage();
+    await matchesAccount(iphone);
+    await iphone.getByRole("link", { name: "Personas" }).click();
+    await expect(iphone.getByLabel("Pixie registered")).toBeChecked();
+  });
+
+  test("his iPhone shows Pixie carrying", async ({ account }) => {
+    await ipad.getByLabel("Pixie carrying").check();
+    await sentToAccount(ipad);
+    const iphone = await account.openPage();
+    await matchesAccount(iphone);
+    await iphone.getByRole("link", { name: "Personas" }).click();
+    await expect(iphone.getByLabel("Pixie carrying")).toBeChecked();
+  });
+
+  test("his iPhone shows what he can't get yet", async ({ account }) => {
+    await ipad.getByRole("button", { name: "Settings" }).click();
+    await ipad.getByLabel("Show what I can't get yet").check();
+    await sentToAccount(ipad);
+    const iphone = await account.openPage();
+    await matchesAccount(iphone);
+    await iphone.getByRole("link", { name: "Personas" }).click();
+    await iphone.getByRole("button", { name: "Settings" }).click();
+    await expect(iphone.getByLabel("Show what I can't get yet")).toBeChecked();
+  });
+
+  test("his iPhone shows his level", async ({ account }) => {
+    await ipad.getByLabel("Lv, your level").fill("12");
+    await ipad.getByLabel("Lv, your level").press("Enter");
+    await sentToAccount(ipad);
+    const iphone = await account.openPage();
+    await matchesAccount(iphone);
+    await expect(iphone.getByLabel("Lv, your level")).toHaveValue("12");
+  });
+});
