@@ -96,6 +96,21 @@ test.describe("a new game", () => {
     ).toBeChecked();
   });
 
+  test("keeps a Persona's box where it was when it's checked off", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    const topInLine = (e) =>
+      e.getBoundingClientRect().top -
+      e.closest("label").getBoundingClientRect().top;
+    const box = haveCard(page)
+      .locator("label", { hasText: "Pixie" })
+      .locator(".box");
+    const before = await box.evaluate(topInLine);
+    await page.getByRole("checkbox", { name: "Pixie Lv 2" }).check();
+    expect(await box.evaluate(topInLine)).toBe(before);
+  });
+
   test("leaves the schedule's recipes off the fusion lines", async ({
     page,
   }) => {
