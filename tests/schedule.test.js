@@ -135,6 +135,46 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
   });
 
+  test("keeps an evening line checked off ahead of Now in place", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Go to Tartarus").check();
+    await page.clock.runFor(2500);
+    await expect(april21.getByText("Go to Tartarus")).toBeVisible();
+  });
+
+  test("crosses out a line checked off ahead of Now", async ({ page }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Go to Tartarus").check();
+    await page.clock.runFor(2500);
+    const decoration = await april21
+      .getByText("Go to Tartarus")
+      .evaluate((e) => getComputedStyle(e).textDecorationLine);
+    expect(decoration).toBe("line-through");
+  });
+
+  test("shows a line checked off ahead of Now smaller than an open line", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Go to Tartarus").check();
+    await page.clock.runFor(2500);
+    const open = await april21
+      .getByText("Stay awake in class")
+      .evaluate((e) => getComputedStyle(e).fontSize);
+    const ahead = await april21
+      .getByText("Go to Tartarus")
+      .evaluate((e) => getComputedStyle(e).fontSize);
+    expect(parseFloat(ahead)).toBeLessThan(parseFloat(open));
+  });
+
   test("folds a line checked off ahead once the lines before it are done", async ({
     page,
   }) => {
@@ -148,6 +188,39 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(
       april21.getByRole("button", { name: "Show done: Afternoon, 1 line" }),
     ).toBeVisible();
+  });
+
+  test("folds an evening line checked off ahead once after school is done", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Go to Tartarus").check();
+    await april21.getByLabel("Stay awake in class").check();
+    await april21.getByLabel("Skip weapons, save money for the arcade").check();
+    await april21.getByLabel("Buy Weird Takoyaki at Octopia").check();
+    await april21.getByLabel("Arcade: House of the Deceased").check();
+    await page.clock.runFor(2500);
+    await expect(april21.getByText("Go to Tartarus")).toBeHidden();
+    await expect(
+      april21.getByRole("button", {
+        name: "Show done: Afternoon, After school, Evening",
+      }),
+    ).toBeVisible();
+  });
+
+  test("keeps a day checked off ahead of Now from folding", async ({
+    page,
+  }) => {
+    const april24 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/24" }),
+    });
+    await april24.getByLabel("Kazushi (2, Any, Any) → Chariot 2").check();
+    await april24.getByLabel("Yuko (1, 1, Any) → Strength 1").check();
+    await april24.getByLabel("Arcade: House of the Deceased").check();
+    await page.clock.runFor(2500);
+    await expect(page.getByRole("heading", { name: "4/24" })).toBeVisible();
   });
 
   test("shows a day's finished lines again from its Show done button", async ({
