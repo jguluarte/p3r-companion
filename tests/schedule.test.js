@@ -56,7 +56,7 @@ test.describe("a new game", () => {
   }) => {
     await page.getByLabel("Skip weapons, save money for the arcade").check();
     await page.clock.runFor(2500);
-    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
+    await expect(page.locator("#where")).toHaveText("4/18 ~ Evening");
   });
 
   test("checks off Have these 7 Personas with its last Persona", async ({
@@ -223,6 +223,14 @@ test.describe("a new game", () => {
   test("keeps Magician on Automatic event → Magician 1", async ({ page }) => {
     const line = page.locator("label", { hasText: "Automatic event" });
     await expect(line.getByText("Magician", { exact: true })).toBeVisible();
+  });
+
+  test("marks 4/18's Story event → Fool 1 as Story", async ({ page }) => {
+    const april18 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/18" }),
+    });
+    const line = april18.locator("label", { hasText: "→ Fool 1" });
+    await expect(line.getByText("Story", { exact: true })).toBeVisible();
   });
 
   test("leaves Karaoke solo unmarked", async ({ page }) => {
@@ -407,8 +415,14 @@ test.describe("4/9's Story battle unchecked", () => {
   });
 });
 
-test.describe("the Tartarus tutorial checked off", () => {
+test.describe("everything through 4/20 checked off", () => {
   test.beforeEach(async ({ page }) => {
+    const day = (date) =>
+      page.locator("section.day", {
+        has: page.getByRole("heading", { name: date }),
+      });
+    await day("4/18").getByLabel("Story event → Fool 1").check();
+    await day("4/20").getByLabel("Story event → Fool 2").check();
     await page.getByLabel("Tartarus tutorial").check();
     await page.clock.runFor(2500);
   });
@@ -627,10 +641,10 @@ test.describe("the Tartarus tutorial checked off", () => {
     await expect(page.locator("#where")).toHaveText("4/21 ~ Afternoon");
   });
 
-  test("starts over at 4/20's Dark Hour", async ({ page }) => {
+  test("starts over at 4/18's evening", async ({ page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByRole("button", { name: "Start over" }).click();
     await page.getByRole("button", { name: "Tap again to confirm" }).click();
-    await expect(page.locator("#where")).toHaveText("4/20 ~ Dark Hour");
+    await expect(page.locator("#where")).toHaveText("4/18 ~ Evening");
   });
 });

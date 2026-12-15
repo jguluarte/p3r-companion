@@ -215,9 +215,39 @@ test.describe("Magician rank 1 checked off, then unchecked", () => {
   });
 });
 
-test.describe("the Fool's first story rank checked off", () => {
+test.describe("the Fool's ranks 1 and 2 checked off on the Schedule", () => {
   test.beforeEach(async ({ page }) => {
-    await page.getByLabel("Story battle → Fool 3").check();
+    const day = (date) =>
+      page.locator("section.day", {
+        has: page.getByRole("heading", { name: date }),
+      });
+    await day("4/18").getByLabel("Story event → Fool 1").check();
+    await day("4/20").getByLabel("Story event → Fool 2").check();
+    await page.clock.runFor(2500);
+    await page.getByRole("link", { name: "Social", exact: true }).click();
+  });
+
+  test("lists the Fool with S.E.E.S. at rank 2", async ({ page }) => {
+    // "Story event → Fool 2" on 4/20, then "Story battle → Fool 3" on 5/9
+    // (src/schedule.txt); S.E.E.S. in data/social_links.json
+    await expect(page.getByRole("cell")).toHaveText([
+      "Fool",
+      "S.E.E.S.",
+      "2/10",
+      "5/9",
+    ]);
+  });
+});
+
+test.describe("the Fool's ranks 1 to 3 checked off on the Schedule", () => {
+  test.beforeEach(async ({ page }) => {
+    const day = (date) =>
+      page.locator("section.day", {
+        has: page.getByRole("heading", { name: date }),
+      });
+    await day("4/18").getByLabel("Story event → Fool 1").check();
+    await day("4/20").getByLabel("Story event → Fool 2").check();
+    await day("5/9").getByLabel("Story battle → Fool 3").check();
     await page.clock.runFor(2500);
     await page.getByRole("link", { name: "Social", exact: true }).click();
   });
@@ -234,6 +264,90 @@ test.describe("the Fool's first story rank checked off", () => {
   });
 });
 
+test.describe("a story link's rank lines checked off in order", () => {
+  const day = (page, date) =>
+    page.locator("section.day", {
+      has: page.getByRole("heading", { name: date }),
+    });
+
+  test("reads each Fool rank on the Social tab", async ({ page }) => {
+    // the Fool's rank lines (src/schedule.txt); the game skips rank 8
+    const lines = [
+      ["4/18", "Story event → Fool 1", 1],
+      ["4/20", "Story event → Fool 2", 2],
+      ["5/9", "Story battle → Fool 3", 3],
+      ["7/7", "Story battle → Fool 4", 4],
+      ["7/23", "Story event → Fool 5", 5],
+      ["11/2", "Story event → Fool 6", 6],
+      ["11/4", "Story event → Fool 7", 7],
+      ["11/28", "Story event → Fool 9", 9],
+      ["12/31", "Story event → Fool 10", 10],
+    ];
+    for (const [date, line, rank] of lines) {
+      await page.getByRole("link", { name: "Schedule", exact: true }).click();
+      await day(page, date).getByLabel(line).check();
+      await page.clock.runFor(2500);
+      await page.getByRole("link", { name: "Social", exact: true }).click();
+      await expect(
+        page
+          .getByRole("row", { name: /Fool/ })
+          .getByRole("cell", { name: `${rank}/10`, exact: true }),
+      ).toBeVisible();
+    }
+  });
+
+  test("reads each Death rank on the Social tab", async ({ page }) => {
+    // the Death rank lines (src/schedule.txt); the game skips 2, 4, 7 and 9
+    const lines = [
+      ["6/12", "Story event → Death 1", 1],
+      ["7/12", "Story event → Death 3", 3],
+      ["8/7", "Story event → Death 5", 5],
+      ["9/12", "Story event → Death 6", 6],
+      ["10/6", "Story event → Death 8", 8],
+      ["11/4", "Story event → Death 10", 10],
+    ];
+    for (const [date, line, rank] of lines) {
+      await page.getByRole("link", { name: "Schedule", exact: true }).click();
+      await day(page, date).getByLabel(line).check();
+      await page.clock.runFor(2500);
+      await page.getByRole("link", { name: "Social", exact: true }).click();
+      await expect(
+        page
+          .getByRole("row", { name: /Death/ })
+          .getByRole("cell", { name: `${rank}/10`, exact: true }),
+      ).toBeVisible();
+    }
+  });
+
+  test("reads each Judgement rank on the Social tab", async ({ page }) => {
+    // the Judgement rank lines (src/schedule.txt); 2 to 10 are all floors
+    // of 1/21's Dark Hour
+    const lines = [
+      ["12/31", "Story event → Judgement 1", 1],
+      ["1/21", "Reach floor 227 → Judgement 2", 2],
+      ["1/21", "Clear floor 230 → Judgement 3", 3],
+      ["1/21", "Clear floor 236 → Judgement 4", 4],
+      ["1/21", "Clear floor 241 → Judgement 5", 5],
+      ["1/21", "Clear floor 246 → Judgement 6", 6],
+      ["1/21", "Clear floor 247 → Judgement 7", 7],
+      ["1/21", "Clear floor 253 → Judgement 8", 8],
+      ["1/21", "Clear floor 254 → Judgement 9", 9],
+      ["1/21", "Reach floor 256 → Judgement 10", 10],
+    ];
+    for (const [date, line, rank] of lines) {
+      await page.getByRole("link", { name: "Schedule", exact: true }).click();
+      await day(page, date).getByLabel(line).check();
+      await page.clock.runFor(2500);
+      await page.getByRole("link", { name: "Social", exact: true }).click();
+      await expect(
+        page
+          .getByRole("row", { name: /Judgement/ })
+          .getByRole("cell", { name: `${rank}/10`, exact: true }),
+      ).toBeVisible();
+    }
+  });
+});
+
 test.describe("a new game's Next Social Links, on the Schedule", () => {
   let nextLinks;
 
@@ -242,7 +356,7 @@ test.describe("a new game's Next Social Links, on the Schedule", () => {
   });
 
   test("lists the next five rank-ups past rank 1", async () => {
-    // the first five such lines from 4/20 on (src/schedule.txt)
+    // the first five such lines from 4/18 on (src/schedule.txt)
     await expect(nextLinks).toHaveCount(5);
     await expect(nextLinks).toContainText([
       "Kazushi (2, Any, Any) → Chariot 2",
@@ -254,9 +368,9 @@ test.describe("a new game's Next Social Links, on the Schedule", () => {
   });
 
   test("dates a rank-up and counts the days to it from Now", async () => {
-    // Now is 4/20's Dark Hour, and Kazushi's Chariot 2 is on 4/24
+    // Now is 4/18's evening, and Kazushi's Chariot 2 is on 4/24
     await expect(nextLinks.nth(0)).toContainText("4/24");
-    await expect(nextLinks.nth(0)).toContainText("In 4 days");
+    await expect(nextLinks.nth(0)).toContainText("In 6 days");
   });
 
   test("moves on past a rank-up once it's checked off", async ({ page }) => {
