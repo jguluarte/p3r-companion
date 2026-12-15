@@ -86,7 +86,7 @@ Fuse inputs autocomplete Persona names. Anywhere he'll see it, the page says
 ### Game data
 
 Never invent a number or a URL. Where sources disagree, the page says so in
-the Guide tab rather than picking one. The schedule follows PowerPyx's 100%
+the Guide rather than picking one. The schedule follows PowerPyx's 100%
 walkthrough for sequencing only, with no boss strategies.
 
 ### Reviews and tests
