@@ -3,8 +3,8 @@ name: deploy
 description: >-
   Publishes the P3 Reload companion page: builds it, runs the real-browser
   integration test, and publishes `dist/index.html` as a new version of the
-  page's artifact. Run by hand ("/deploy"); running it is Justin's yes to
-  publish.
+  page's artifact. Run after Justin's approved PRs merge, or by hand
+  ("/deploy").
 ---
 
 # deploy
