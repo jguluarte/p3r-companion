@@ -42,7 +42,7 @@ test).
 ```bash
 make build            # writes dist/index.html
 make test             # builds, then runs the checks and the year replay
-make integration-test # builds, then opens the page in WebKit and checks it starts
+make integration-test # builds, then runs every tests/*.test.js on the page in WebKit
 ```
 
 The checks started life as probes written during review rounds. Most of them

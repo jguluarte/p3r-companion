@@ -1,0 +1,182 @@
+const path = require("node:path");
+const { test, expect } = require("@playwright/test");
+const { pathToFileURL } = require("node:url");
+
+const builtPage = path.resolve(__dirname, "..", "dist", "index.html");
+
+test.use({ browserName: "webkit", actionTimeout: 5000 });
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-14T20:00:00") });
+  await page.goto(pathToFileURL(builtPage).href);
+  await page.clock.pauseAt(new Date("2026-12-14T20:00:10"));
+});
+
+test.describe("a new game", () => {
+  test("counts the lines before free time on 4/18 as done", async ({
+    page,
+  }) => {
+    await expect(page.locator("#where")).toContainText("4 of 797 done");
+  });
+
+  test("shrinks a line's text when it's checked off", async ({ page }) => {
+    const text = page.getByText("Tartarus tutorial");
+    const before = await text.evaluate((e) => getComputedStyle(e).fontSize);
+    await page.getByLabel("Tartarus tutorial").check();
+    const after = await text.evaluate((e) => getComputedStyle(e).fontSize);
+    expect(parseFloat(after)).toBeLessThan(parseFloat(before));
+  });
+
+  test("keeps a checked-off line for 2 seconds", async ({ page }) => {
+    await page.getByLabel("Tartarus tutorial").check();
+    await page.clock.runFor(1900);
+    await expect(page.getByText("Tartarus tutorial")).toBeVisible();
+  });
+
+  test("keeps a line unchecked within its 2 seconds", async ({ page }) => {
+    const line = page.getByLabel("Tartarus tutorial");
+    await line.check();
+    await page.clock.runFor(1000);
+    await line.uncheck();
+    await page.clock.runFor(2500);
+    await expect(line).not.toBeChecked();
+    await expect(page.getByText("Tartarus tutorial")).toBeVisible();
+  });
+
+  test("keeps a line checked off ahead of Now in place", async ({ page }) => {
+    await page.getByLabel("Skip weapons, save money for the arcade").check();
+    await page.clock.runFor(2500);
+    await expect(page.getByText("Skip weapons")).toBeVisible();
+  });
+
+  test("leaves Now on the first open line when a later one is checked off", async ({
+    page,
+  }) => {
+    await page.getByLabel("Skip weapons, save money for the arcade").check();
+    await page.clock.runFor(2500);
+    await expect(page.locator("#where")).toContainText("Now: 4/20 Dark Hour");
+  });
+
+  test("checks off Have these 4 Personas with its fourth Persona", async ({
+    page,
+  }) => {
+    const have = page.getByLabel("Have these 4 Personas");
+    await page.getByRole("checkbox", { name: "Ara Mitama Lv 6" }).check();
+    await page.getByRole("checkbox", { name: "Pixie Lv 2" }).check();
+    await page.getByRole("checkbox", { name: "Forneus Lv 7" }).check();
+    await expect(have).not.toBeChecked();
+    await page
+      .getByRole("checkbox", { name: "Omoikane Lv 7", exact: true })
+      .check();
+    await expect(have).toBeChecked();
+  });
+
+  test("unchecks the Personas with Have these 4 Personas", async ({ page }) => {
+    const have = page.getByLabel("Have these 4 Personas");
+    const pixie = page.getByRole("checkbox", { name: "Pixie Lv 2" });
+    await pixie.check();
+    await have.check();
+    await have.uncheck();
+    await expect(pixie).not.toBeChecked();
+  });
+
+  test("checks off Omoikane on both of 4/21's Persona cards at once", async ({
+    page,
+  }) => {
+    await page
+      .getByRole("checkbox", { name: "Omoikane Lv 7", exact: true })
+      .check();
+    await expect(
+      page.getByRole("checkbox", {
+        name: "Omoikane Lv 7 from Jack Frost + Angel",
+      }),
+    ).toBeChecked();
+  });
+
+  test("never says ticked, on any tab", async ({ page }) => {
+    for (const tab of ["Arcana", "Personas", "Fuse", "Guide", "Schedule"])
+      await page.getByRole("link", { name: tab, exact: true }).click();
+    const text = await page.locator("body > :not(script)").allTextContents();
+    expect(text.join(" ")).not.toMatch(/\bticked\b/i);
+  });
+});
+
+test.describe("the Tartarus tutorial checked off", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.getByLabel("Tartarus tutorial").check();
+    await page.clock.runFor(2500);
+  });
+
+  test("moves Now to 4/21's afternoon", async ({ page }) => {
+    await expect(page.locator("#where")).toContainText("Now: 4/21 afternoon");
+  });
+
+  test("counts the line as done", async ({ page }) => {
+    await expect(page.locator("#where")).toContainText("5 of 797 done");
+  });
+
+  test("folds 4/20 away", async ({ page }) => {
+    await expect(page.getByRole("heading", { name: "4/20" })).toBeHidden();
+  });
+
+  test("shows 4/20 again with Show done days", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByLabel("Show done days").check();
+    await expect(page.getByRole("heading", { name: "4/20" })).toBeVisible();
+  });
+
+  test("goes from the Guide to 4/21 with Now", async ({ page }) => {
+    await page.getByRole("link", { name: "Guide", exact: true }).click();
+    await page.keyboard.press("End");
+    await page.getByRole("button", { name: "Go to where you are now" }).click();
+    await expect(page.getByRole("heading", { name: "4/21" })).toBeInViewport();
+  });
+
+  test("folds a line checked off ahead once the lines before it are done", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Skip weapons, save money for the arcade").check();
+    await april21.getByLabel("Stay awake in class").check();
+    await page.clock.runFor(2500);
+    await expect(april21.getByText("Skip weapons")).toBeHidden();
+    await expect(
+      april21.getByRole("button", { name: "Show done: Afternoon, 1 line" }),
+    ).toBeVisible();
+  });
+
+  test("shows a day's finished lines again from its Show done button", async ({
+    page,
+  }) => {
+    const april21 = page.locator("section.day", {
+      has: page.getByRole("heading", { name: "4/21" }),
+    });
+    await april21.getByLabel("Stay awake in class").check();
+    await page.clock.runFor(2500);
+    await april21.getByRole("button", { name: "Show done: Afternoon" }).click();
+    await expect(april21.getByText("Stay awake in class")).toBeVisible();
+    await expect(
+      april21.getByRole("button", { name: "Hide done" }),
+    ).toBeVisible();
+  });
+
+  test("asks for a second tap before Start over", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("button", { name: "Start over" }).click();
+    await expect(
+      page.getByRole("button", { name: "Tap again to confirm" }),
+    ).toBeVisible();
+    await expect(page.locator("#where")).toContainText("Now: 4/21 afternoon");
+  });
+
+  test("starts over at 4/20's Dark Hour", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("button", { name: "Start over" }).click();
+    await page.getByRole("button", { name: "Tap again to confirm" }).click();
+    await expect(page.locator("#where")).toContainText(
+      "Now: 4/20 Dark Hour · 4 of 797 done",
+    );
+  });
+});
