@@ -329,9 +329,8 @@ function classify(t) {
     return { k: "vel" };
   if (/[Rr]equest|Elizabeth/.test(t)) return { k: "req" };
   if (
-    /Tartarus|Reach floor|Reach level|Monad|missing person|Twilight|[Cc]hest|Reaper|Nyx|Story battle|Theurgy|Odd Morsel|materials out/.test(
-      t,
-    )
+    /Tartarus|Reach floor|Reach level|Monad|missing person|Twilight/.test(t) ||
+    /[Cc]hest|Reaper|Nyx|Story battle|Theurgy|Odd Morsel|materials out/.test(t)
   )
     return { k: "tart" };
   if (
@@ -349,9 +348,8 @@ function classify(t) {
   if (/Sell|¥|part-time|fortune reading|Police station/.test(t))
     return { k: "money" };
   if (
-    /Read with|Cook with|[Gg]arden|Walk Koromaru|Watch TV|Watch a DVD|Make coffee|Tea with|Brush Koromaru|[Pp]lant |[Hh]arvest/.test(
-      t,
-    )
+    /Read with|Cook with|Tea with|Make coffee|Watch TV|Watch a DVD/.test(t) ||
+    /[Gg]arden|[Pp]lant |[Hh]arvest|Walk Koromaru|Brush Koromaru/.test(t)
   )
     return { k: "dorm" };
   if (/Story event|Automatic event/.test(t)) return { k: "story" };
