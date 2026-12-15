@@ -107,7 +107,9 @@ test.describe("a page with no account to save to", () => {
       .getByRole("checkbox", { name: "Omoikane Lv 7", exact: true })
       .check();
     await page.reload();
-    await expect(page.getByLabel("Have these 4 Personas")).toBeChecked();
+    await expect(
+      page.getByRole("checkbox", { name: "Have these 4 Personas" }),
+    ).toBeChecked();
   });
 });
 

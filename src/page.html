@@ -4782,11 +4782,12 @@
                 .join("") +
               `</div>`;
           return (
-            `<div class="pstep" data-step="${it.id}" style="--c:` +
+            `<div class="pstep" data-step="${it.id}" role="group" ` +
+            `aria-labelledby="step-${it.id}" style="--c:` +
             `${one ? arcC(n0) : "var(--c-vel)"}"><label class="it"><input ` +
             `type="checkbox" data-id="${it.id}"><span class="box"></span><span ` +
             `class="t"><span class="tag k" style="--c:var(--c-vel)">${tag}</span>` +
-            `<span class="tx">${tx}</span></span></label>${subs}</div>`
+            `<span class="tx" id="step-${it.id}">${tx}</span></span></label>${subs}</div>`
           );
         };
         const itemHtml = (it) => {
@@ -5148,10 +5149,19 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
           if (Math.abs(d) >= 1)
             window.scrollBy({ top: d, behavior: "instant" });
         }
-        /* what a fusion line waits for: its recipe's ingredients that he
-           hasn't registered or isn't carrying */
+        /* what a fusion line waits for: nothing once its Persona is his,
+           otherwise its recipe's ingredients he hasn't registered or isn't
+           carrying */
         const needsFor = (it, j) =>
-          stepDone(it, j) ? [] : it.ps.recs[j].filter((n) => !mine(CP[n]));
+          !it.ps.recs[j] ||
+          stepDone(it, j) ||
+          unchecked.has(`${it.id}~${j}`) ||
+          mine(CP[it.ps.ns[j]])
+            ? []
+            : it.ps.recs[j].filter((n) => !mine(CP[n]));
+        /* fuse lines he unchecked since the page opened: they were checked
+           off, so they stay free to check off again */
+        const unchecked = new Set();
         function showNeeds(box, needs) {
           const line = box.parentElement;
           box.disabled = needs.length > 0;
@@ -5203,9 +5213,11 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
               if (ps.recs[0]) showNeeds(b, needsFor(byId.get(id), 0));
               continue;
             }
-            /* the card's own box checks off every line, so it waits for them all */
-            b.disabled = subBoxes.some(
-              (x) => x.dataset.sub === id && x.disabled,
+            /* the card's own box fuses every line in order, so what an
+               earlier line makes counts as his */
+            const it = byId.get(id);
+            b.disabled = ps.ns.some((n, j) =>
+              needsFor(it, j).some((y) => !ps.ns.slice(0, j).includes(y)),
             );
             b.parentElement.classList.toggle("blocked", b.disabled);
           }
@@ -5548,6 +5560,7 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
             if (state.done.has(pid))
               subs.forEach((x) => state.done.add(subId(x)));
             own = b.checked ? useUp(pit, j) : unUse(pit, j);
+            if (!b.checked) unchecked.add(subId(b));
             b.checked ? state.done.add(subId(b)) : state.done.delete(subId(b));
             ROWN = null;
             b.parentElement.classList.toggle("x", b.checked);
@@ -5600,9 +5613,11 @@ ${ups ? `<dt>Next days</dt><dd>${ups}</dd>` : ""}</dl></section>`
                       x.dispatchEvent(new Event("change", { bubbles: true }));
                     }
                   });
-          if (!b.checked && !fromSub)
+          if (!b.checked && !fromSub) {
             for (const x of subBoxes)
               if (x.dataset.sub === id) state.done.delete(subId(x));
+            if (it.ps) it.ps.ns.forEach((n, j) => unchecked.add(`${id}~${j}`));
+          }
           state.t = Date.now();
           saveLocal();
           queueSave("s");

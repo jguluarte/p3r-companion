@@ -193,7 +193,7 @@ test.describe("Personas the schedule hands him", () => {
   test("Pixie is neither once Have these 4 Personas is unchecked", async ({
     page,
   }) => {
-    const have = page.getByLabel("Have these 4 Personas");
+    const have = page.getByRole("checkbox", { name: "Have these 4 Personas" });
     await have.check();
     await have.uncheck();
     await page.getByRole("link", { name: "Personas", exact: true }).click();
@@ -214,8 +214,8 @@ test.describe("Personas the schedule hands him", () => {
         .getByLabel(`${ingredient} registered`, { exact: true })
         .check();
     await page.getByRole("link", { name: "Schedule", exact: true }).click();
-    const fuseCard = page.locator(".pstep", {
-      has: page.getByLabel("Fuse 2 Personas, in this order"),
+    const fuseCard = page.getByRole("group", {
+      name: "Fuse 2 Personas, in this order",
     });
     await fuseCard.getByRole("checkbox", { name: "Jack Frost Lv 8" }).check();
     await fuseCard.getByRole("checkbox", { name: "Omoikane Lv 7" }).check();
@@ -246,7 +246,7 @@ test.describe("Personas the schedule hands him", () => {
   test("follows the schedule again once his mark matches it", async ({
     page,
   }) => {
-    const have = page.getByLabel("Have these 4 Personas");
+    const have = page.getByRole("checkbox", { name: "Have these 4 Personas" });
     await have.check();
     await page.getByRole("link", { name: "Personas", exact: true }).click();
     const carrying = page.getByLabel("Pixie carrying", { exact: true });
