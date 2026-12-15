@@ -1,5 +1,6 @@
 import { GameState } from "./game_state.js";
 import { SLOTS, year, dateKey } from "./calendar.js";
+import { Schedule } from "./schedule.js";
 import { CATS, FORCED, STAT_NOTE, LineKinds } from "./line_kinds.js";
 
 const MONTHS = [
@@ -180,39 +181,12 @@ const plink = (n) => {
 };
 
 /* ---------- schedule parse ---------- */
-const days = [];
-const byKey = new Map();
-for (const line of document
-  .getElementById("data")
-  .textContent.trim()
-  .split("\n")) {
-  const [mdS, slot, facts] = line.split("|");
-  const [m, d] = mdS.split("/").map(Number);
-  const k = dateKey(m, d);
-  let day = byKey.get(k);
-  if (!day) {
-    day = { m, d, k, slots: [] };
-    byKey.set(k, day);
-    days.push(day);
-  }
-  day.slots.push({
-    slot,
-    items: facts
-      .split(";")
-      .map((t, i) => ({ id: `${m}-${d}-${slot}-${i}`, t: t.trim() })),
-  });
-}
-days.sort((a, b) => a.k - b.k);
-for (const day of days)
-  day.slots.sort((a, b) => SLOTS[a.slot][1] - SLOTS[b.slot][1]);
-const order = [];
-for (const day of days)
-  for (const s of day.slots)
-    for (const it of s.items) {
-      it.day = day;
-      it.slot = s.slot;
-      order.push(it);
-    }
+const schedule = new Schedule(
+  document.getElementById("data").textContent,
+  new LineKinds(SOCIAL_LINKS, SOCIAL_STATS),
+);
+const days = schedule.days;
+const order = schedule.lines;
 const cutK = dateKey(4, 18),
   cutS = SLOTS.E[1];
 const defaultDone = () =>
@@ -225,9 +199,6 @@ const defaultDone = () =>
       .map((it) => it.id),
   );
 
-const lineKinds = new LineKinds(SOCIAL_LINKS, SOCIAL_STATS);
-for (const it of order) it.c = lineKinds.classify(it.t);
-order.forEach((it, i) => (it.ix = i));
 function personaStep(t) {
   let m = t.match(/^Have (.+) \(cards or fusion\)$/);
   if (m) {
@@ -3378,7 +3349,7 @@ const ROUTE = new Map();
   }
 }
 const stepDone = (it, j) =>
-  state.done.has(it.id) || state.done.has(`${it.id}~${j}`);
+  state.done.has(it.id) || state.done.has(it.subLineId(j));
 /* a route Persona on hand just before order index ix. Once he has
            checked off the line that gets it, his own carried mark decides */
 function routeHas(n, ix) {
@@ -3483,11 +3454,11 @@ function useUp(it, j) {
       got.push(y);
     }
   }
-  if (got.length) PT.cl[`${it.id}~${j}`] = got;
+  if (got.length) PT.cl[it.subLineId(j)] = got;
   return got.length > 0;
 }
 function unUse(it, j) {
-  const k = `${it.id}~${j}`,
+  const k = it.subLineId(j),
     got = PT.cl[k];
   if (!got) return false;
   delete PT.cl[k];
@@ -4015,9 +3986,9 @@ const boxes = new Map();
 for (const b of list.querySelectorAll("input[data-id]"))
   boxes.set(b.dataset.id, b);
 const subBoxes = [...list.querySelectorAll("input[data-sub]")];
-const subId = (b) => `${b.dataset.sub}~${b.dataset.n}`;
 const personaCards = [...list.querySelectorAll(".pstep:has(.subs)")];
 const byId = new Map(order.map((it) => [it.id, it]));
+const subId = (b) => byId.get(b.dataset.sub).subLineId(b.dataset.n);
 const carries = [...list.querySelectorAll(".carry")],
   preps = [...list.querySelectorAll(".prep")];
 document.getElementById("key").innerHTML = Object.entries(CATS)
@@ -4763,7 +4734,9 @@ list.addEventListener("change", (e) => {
   if (it.ps && !fromSub)
     it.ps.ns.forEach((n, j) => {
       if (
-        b.checked ? !state.done.has(`${id}~${j}`) && useUp(it, j) : unUse(it, j)
+        b.checked
+          ? !state.done.has(it.subLineId(j)) && useUp(it, j)
+          : unUse(it, j)
       )
         own = true;
     });
