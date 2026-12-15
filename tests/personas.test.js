@@ -86,7 +86,7 @@ test.describe("Pixie, marked in the list and on its page", () => {
   test("the list shows it carried from its page", async ({ page }) => {
     await page.getByRole("link", { name: "Pixie", exact: true }).click();
     await page.getByLabel("Carrying it now").check();
-    await page.getByRole("link", { name: "All Personas" }).click();
+    await page.getByRole("link", { name: "Back", exact: true }).click();
     await expect(
       page.getByLabel("Pixie carrying", { exact: true }),
     ).toBeChecked();
