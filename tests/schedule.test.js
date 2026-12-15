@@ -1,6 +1,7 @@
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 const { pathToFileURL } = require("node:url");
+const { rankLines } = require("./rank_lines");
 
 const builtPage = path.resolve(__dirname, "..", "dist", "index.html");
 
@@ -201,6 +202,16 @@ test.describe("a new game", () => {
     });
     const line = april18.locator("label", { hasText: "→ Fool 1" });
     await expect(line.getByText("Story", { exact: true })).toBeVisible();
+  });
+
+  test("tags every Social Link rank line with its Arcana", async ({ page }) => {
+    for (const { arcana, date, text } of rankLines) {
+      const day = page.locator("section.day", {
+        has: page.getByRole("heading", { name: new RegExp(`^${date} `) }),
+      });
+      const line = day.locator("label", { hasText: text });
+      await expect(line.getByText(arcana, { exact: true })).toBeVisible();
+    }
   });
 
   test("leaves Karaoke solo unmarked", async ({ page }) => {
