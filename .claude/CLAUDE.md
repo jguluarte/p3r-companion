@@ -28,6 +28,15 @@ reader with no context: the lesson first, what it looks like done well, what
 happened here as the example, and how to notice drifting from it. Where it
 overlaps a lesson already there, add to that file instead.
 
+A lesson that points at code here names it by its commit sha on main, since
+the files it describes will be deleted once the tool is done.
+
+## Changes to `.claude/`
+
+Changes to `.claude/` are committed straight to main, with no PR, and never
+ride inside a code PR. In his words: "keep .claude directory changes separate
+moving forward. I think you can maintain those without a PR moving forward."
+
 ## Page comments
 
 Justin's comments on the published page come to chat from the watcher. Chat,
