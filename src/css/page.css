@@ -1,9 +1,19 @@
 :root {
   color-scheme: dark;
   --background: #071330;
+  --surface: #0c1d45;
+  --line: #1d3266;
   --ink: #eaf2ff;
   --dim: #93a6cc;
-  --line: #1d3266;
+  --accent: #38d1ff;
+  --heading-font: "Barlow Condensed", Inter, sans-serif;
+  --mono-font: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bar-button-size: 36px;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 body {
@@ -14,4 +24,39 @@ body {
     16px/1.45 Inter,
     system-ui,
     sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  font-size: 26px;
+  margin: 26px 4px 8px;
+  color: var(--accent);
+}
+
+button {
+  font:
+    600 15px Inter,
+    sans-serif;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
