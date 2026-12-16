@@ -12,77 +12,57 @@
     ];
 </script>
 
+<h1>Persona 3 Reload companion</h1>
+
 <header>
-    <title-content>
-        <h1>Persona 3 Reload companion</h1>
-    </title-content>
+    <group>
+        <Settings />
+        <GameState {date} {timeOfDay} onclick={goToNow} />
+    </group>
+
+    <nav aria-label="Sections">
+        {#each tabs as tab (tab.id)}
+            {#if tab.disabled}
+                <span class="tab" role="link" aria-disabled="true"
+                    >{tab.name}</span
+                >
+            {:else}
+                <a
+                    class="tab"
+                    href="#{tab.id}"
+                    aria-current={tab.id === current ? "page" : undefined}
+                    >{tab.name}</a
+                >
+            {/if}
+        {/each}
+    </nav>
 </header>
 
-<tab-bar>
-    <bar-content>
-        <bar-controls>
-            <Settings />
-            <GameState {date} {timeOfDay} onclick={goToNow} />
-        </bar-controls>
-
-        <nav aria-label="Sections">
-            {#each tabs as tab (tab.id)}
-                {#if tab.disabled}
-                    <span class="tab" role="link" aria-disabled="true"
-                        >{tab.name}</span
-                    >
-                {:else}
-                    <a
-                        class="tab"
-                        href="#{tab.id}"
-                        aria-current={tab.id === current ? "page" : undefined}
-                        >{tab.name}</a
-                    >
-                {/if}
-            {/each}
-        </nav>
-    </bar-content>
-</tab-bar>
-
 <style>
-    header {
-        background: var(--surface);
-    }
-
-    title-content {
-        display: block;
-        max-width: 1400px;
-        margin: auto;
-        padding: 20px 16px 8px;
-    }
-
     h1 {
-        display: inline;
+        margin: 0;
+        padding: 20px max(16px, env(safe-area-inset-right), (100% - 1400px) / 2)
+            8px max(16px, env(safe-area-inset-left), (100% - 1400px) / 2);
+        background: var(--surface);
         font-size: 34px;
         line-height: 1.05;
     }
 
-    tab-bar {
-        display: block;
+    header {
         position: sticky;
         top: 0;
         z-index: 5;
-        background: var(--surface);
-        border-bottom: 1px solid var(--line);
-    }
-
-    bar-content {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 0 12px;
-        max-width: 1400px;
-        margin: auto;
-        padding: 4px max(16px, env(safe-area-inset-right)) 0
-            max(16px, env(safe-area-inset-left));
+        padding: 4px max(16px, env(safe-area-inset-right), (100% - 1400px) / 2)
+            0 max(16px, env(safe-area-inset-left), (100% - 1400px) / 2);
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
     }
 
-    bar-controls {
+    group {
         display: flex;
         flex: 2 1 280px;
         align-items: center;
@@ -121,7 +101,7 @@
     }
 
     @media (max-width: 723px) {
-        bar-content {
+        header {
             row-gap: 6px;
         }
 

@@ -1,3 +1,4 @@
 *.lock
 legacy/
 devbox.json
+src/index.html

@@ -1,6 +1,8 @@
-<svelte:head>
-    <title>Schedule · P3 Reload companion</title>
-</svelte:head>
+<script>
+    import PageTitle from "@components/PageTitle.svelte";
+</script>
+
+<PageTitle name="Schedule" />
 
 <section>
     <h2>Schedule</h2>

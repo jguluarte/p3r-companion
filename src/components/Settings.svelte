@@ -3,38 +3,32 @@
 
     let isOpen = $state(false);
 
-    let button;
+    let settingsButton;
     let panel;
-    let closeButton;
+    let dismissButton;
 
     async function open() {
         isOpen = true;
 
         await tick();
-        closeButton.focus({ preventScroll: true });
+        dismissButton.focus({ preventScroll: true });
     }
 
-    function close() {
-        isOpen = false;
-    }
+    const close = () => (isOpen = false);
 
-    function toggle() {
-        if (isOpen) closeToButton();
+    const toggle = () => (isOpen ? closeButton() : open());
 
-        else open();
-    }
-
-    function closeToButton() {
+    function closeButton() {
         close();
-        button.focus({ preventScroll: true });
+        settingsButton.focus({ preventScroll: true });
     }
 
     function closeOnEscape(event) {
-        if (isOpen && event.key === "Escape") closeToButton();
+        if (isOpen && event.key === "Escape") closeButton();
     }
 
-    function closeOnPressOutside({ target }) {
-        const isInside = panel.contains(target) || button.contains(target);
+    function closeOnClick({ target }) {
+        const isInside = panel.contains(target) || settingsButton.contains(target);
 
         if (isOpen && !isInside) close();
     }
@@ -42,12 +36,12 @@
 
 <svelte:document
     onkeydown={closeOnEscape}
-    onpointerdown={closeOnPressOutside}
+    onpointerdown={closeOnClick}
 />
 <svelte:window onhashchange={close} />
 
 <button
-    bind:this={button}
+    bind:this={settingsButton}
     type="button"
     class="toggle"
     aria-label="Settings"
@@ -75,7 +69,7 @@
 >
     <div class="heading">
         <h2 id="settings-heading">Settings</h2>
-        <button bind:this={closeButton} type="button" onclick={closeToButton}>
+        <button bind:this={dismissButton} type="button" onclick={closeButton}>
             Close
         </button>
     </div>

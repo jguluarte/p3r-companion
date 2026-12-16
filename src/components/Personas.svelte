@@ -1,6 +1,8 @@
-<svelte:head>
-    <title>Personas · P3 Reload companion</title>
-</svelte:head>
+<script>
+    import PageTitle from "@components/PageTitle.svelte";
+</script>
+
+<PageTitle name="Personas" />
 
 <section>
     <h2>Personas</h2>
