@@ -3,9 +3,10 @@
 
     let isOpen = $state(false);
 
-    let settingsButton;
-    let panel;
-    let dismissButton;
+    let panel, dismissButton, settingsButton;
+
+    const close  = () => (isOpen = false);
+    const toggle = $derived(isOpen ? closeButton : open);
 
     async function open() {
         isOpen = true;
@@ -13,10 +14,6 @@
         await tick();
         dismissButton.focus({ preventScroll: true });
     }
-
-    const close = () => (isOpen = false);
-
-    const toggle = () => (isOpen ? closeButton() : open());
 
     function closeButton() {
         close();

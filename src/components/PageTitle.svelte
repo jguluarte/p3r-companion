@@ -1,7 +1,12 @@
 <script>
     let { name } = $props();
+    let title = "P3 Reload companion";
+
+    if (name) {
+        title = `${name} · ${title}`;
+    }
 </script>
 
 <svelte:head>
-    <title>{name} · P3 Reload companion</title>
+    <title>{title}</title>
 </svelte:head>
