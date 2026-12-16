@@ -1,15 +1,19 @@
 <script>
+    import { page } from "$app/state";
+
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
 
-    let { current, date, timeOfDay, goToNow } = $props();
+    let { date, timeOfDay, goToNow } = $props();
 
     const tabs = [
-        { id: "schedule", name: "Schedule" },
-        { id: "social", name: "Social", disabled: true },
-        { id: "personas", name: "Personas" },
-        { id: "fuse", name: "Fuse", disabled: true },
+        { route: "/", name: "Schedule" },
+        { route: "/social", name: "Social", disabled: true },
+        { route: "/personas", name: "Personas" },
+        { route: "/fuse", name: "Fuse", disabled: true },
     ];
+
+    const isCurrent = (tab) => tab.route === page.route.id;
 </script>
 
 <h1>Persona 3 Reload companion</h1>
@@ -21,7 +25,7 @@
     </group>
 
     <nav aria-label="Sections">
-        {#each tabs as tab (tab.id)}
+        {#each tabs as tab (tab.route)}
             {#if tab.disabled}
                 <span class="tab" role="link" aria-disabled="true"
                     >{tab.name}</span
@@ -29,8 +33,8 @@
             {:else}
                 <a
                     class="tab"
-                    href="#{tab.id}"
-                    aria-current={tab.id === current ? "page" : undefined}
+                    href="#{tab.route}"
+                    aria-current={isCurrent(tab) ? "page" : undefined}
                     >{tab.name}</a
                 >
             {/if}

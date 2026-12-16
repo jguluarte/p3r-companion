@@ -3,6 +3,6 @@
     "devbox\\.json$",
     "devbox\\.lock$",
     "^legacy/",
-    "^src/index\\.html$"
+    "^src/app\\.html$"
   ]
 }

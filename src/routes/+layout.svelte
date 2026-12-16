@@ -1,27 +1,19 @@
 <script>
-    import { Address } from "@js/url-state.svelte.js";
+    import "../css/page.css";
+
+    import { goto } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
-    import Schedule from "@components/Schedule.svelte";
-    import Personas from "@components/Personas.svelte";
 
-    const views = { schedule: Schedule, personas: Personas };
+    let { children } = $props();
 
-    const address = new Address();
-    const current = $derived(
-        Object.hasOwn(views, address.hash) ? address.hash : "schedule",
-    );
-    const View = $derived(views[current]);
-
-    function goToNow() {
-        if (current !== "schedule") address.replace("schedule");
-    }
+    const goToNow = () => goto("#/", { replaceState: true });
 </script>
 
-<Header {current} date="4/18" timeOfDay="Evening" {goToNow} />
+<Header date="4/18" timeOfDay="Evening" {goToNow} />
 
 <main>
-    <View />
+    {@render children()}
 </main>
 
 <style>
