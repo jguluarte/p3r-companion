@@ -85,7 +85,7 @@ So the wording became a format nobody could see. Reword an item and its fact
 silently vanished. And a miss looked normal: of the year's items, 236 set a
 rank, floor, level or request and 509 set nothing, so "no match" was the
 common case. About 20 items had no stat tag until PR #45 moved those stats
-into a sourced data file, `data/social_stats.json`, one entry per activity:
+into a sourced data file, [`data/social_stats.json`][1], one entry per activity:
 
 ```json
 "Digital Cram School": {
@@ -117,3 +117,5 @@ result from it by level is a rule the game defines, and code is its home. The
 question is whether the code computes something real, or recovers something
 the data dropped. Matching text is also fine where it only changes how
 something looks and a miss shows plainly on screen.
+
+[1]: https://github.com/jguluarte/p3r-companion/blob/fa4f52e683a3383e2a477590cf24d4de266ceb96/data/social_stats.json

@@ -74,13 +74,13 @@ No page, no store, no browser. The test is the size of the rule.
 
 ## What happened here
 
-The first version of this Persona 3 Reload companion was one inline script.
-Its fusion rules (which two Personas make which) lived in `fusion.js`, which
+The first version of this Persona 3 Reload companion was one inline script. Its
+fusion rules (which two Personas make which) lived in [`fusion.js`][1], which
 the build spliced into the middle of that script, sharing its variables, with
-references running both ways and `typeof` guards for names that might not
-exist yet.
+references running both ways and `typeof` guards for names that might not exist
+yet.
 
-To test fusion, `tests/lib/harness.js` stubbed about 15 of the page's
+To test fusion, [`tests/lib/harness.js`][2] stubbed about 15 of the page's
 globals so it could run outside the page. A stub could hand fusion a fake
 answer, so a test could pass against the stub rather than the real rule. The
 year replay reached into the page through `eval`.
@@ -89,7 +89,7 @@ The agents here kept writing tests around that design instead of changing it
 (see `do-not-build-on-a-weak-foundation.md`). Once the page's script became
 ES modules, the pieces that moved got plain unit tests: the progress
 questions, the Schedule's parsing, and the kinds of schedule entry, under
-`src/js/test/`.
+[`src/js/test/`][3].
 
 The owner had met this in dos2-skills as well. A first attempt at tests
 there read the untouched global script as text and ran it in Node's `vm`
@@ -117,3 +117,7 @@ next feature built on it will be tangled too.
 Some things only a browser can show: layout, real storage, a browser's own
 bugs. Those get a few real-browser tests. They are the exception the unit
 tests leave room for, not the way the rules get tested.
+
+[1]: https://github.com/jguluarte/p3r-companion/blob/16db2ffd2acd113e8b57f075a3985be53875307f/src/fusion.js
+[2]: https://github.com/jguluarte/p3r-companion/blob/8b0880df1f0fe9a8a2eec2dafbb2666b09b082c7/tests/lib/harness.js
+[3]: https://github.com/jguluarte/p3r-companion/tree/fa4f52e683a3383e2a477590cf24d4de266ceb96/src/js/test

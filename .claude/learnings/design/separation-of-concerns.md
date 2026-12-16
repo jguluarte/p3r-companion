@@ -95,7 +95,7 @@ Now the call site says what it gets: `POSITION[slot]`, `LABEL[slot]`.
 
 ## Game facts inside page code
 
-The first version kept game facts in the page's script. `src/page.html`
+The first version kept game facts in the page's script. [`src/page.html`][1]
 hard-coded the order of the Arcana (a Persona's suit), every Arcana's
 Personas with their levels (173 entries), 20 special fusion recipes, and the
 Social Link facts: who each link is with, and what rank 10 gives. The same
@@ -106,7 +106,7 @@ time, by luck rather than design.
 Facts in code can't be checked against their sources, and can't be read by a
 build step or a test without loading the page. They moved into data files,
 one record per thing with its sources. The Social Link facts went first
-(PR #32), into `data/social_links.json`:
+(PR #32), into [`data/social_links.json`][2]:
 
 ```json
 "Chariot": {
@@ -138,3 +138,6 @@ calendar a schedule, a planner and a reminder view all use), one class
 serving them all is right: it has one concern and several callers. And a
 split costs a name and a place to look, so tiny things don't always earn one
 (see `design-intentional-components.md`).
+
+[1]: https://github.com/jguluarte/p3r-companion/blob/cbcfd49847626c2ae24a4118dc011844342f3100/src/page.html
+[2]: https://github.com/jguluarte/p3r-companion/blob/fa4f52e683a3383e2a477590cf24d4de266ceb96/data/social_links.json

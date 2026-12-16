@@ -9,3 +9,6 @@ with their reasons and limits, not rules to stamp everywhere.
 
 The folders group lessons by kind. A lesson that touches another folder's
 names the related files itself, by path.
+
+Lessons link to this repo's files at a commit on main, so the links outlive the
+files.

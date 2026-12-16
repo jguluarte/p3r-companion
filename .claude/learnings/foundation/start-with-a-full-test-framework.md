@@ -196,10 +196,10 @@ it('renders name as a link when url is present', () => {
 
 ## What happened here
 
-The first version of this Persona 3 Reload companion came with 22 probe
-scripts, `t.js` to `t17.js` and a few others, that loaded the built page in
-jsdom and drove it, run by a small custom runner, `tests/run.js`. Only one,
-`save.js`, asserted anything. The rest printed what they found, and the
+The first version of this Persona 3 Reload companion came with 22 probe scripts,
+[`t.js`][1] to [`t17.js`][2] and a few others, that loaded the built page in
+jsdom and drove it, run by a small custom runner, [`tests/run.js`][3]. Only one,
+[`save.js`][4], asserted anything. The rest printed what they found, and the
 runner failed a probe only on a crash, a timeout or a page error.
 
 So `make test` passed while the year replay checked nothing, because of a
@@ -246,3 +246,8 @@ A real-browser smoke test alongside the unit tests is expected, as are the
 few checks only a browser can make: real storage, layout, a browser's own
 bugs. The aim is one obvious way to run the suite and one clear result, with
 most of the weight on tests that need no browser.
+
+[1]: https://github.com/jguluarte/p3r-companion/blob/c845830a0285a29eb9a16f6b16ab9622090c26ff/tests/probes/t.js
+[2]: https://github.com/jguluarte/p3r-companion/blob/c845830a0285a29eb9a16f6b16ab9622090c26ff/tests/probes/t17.js
+[3]: https://github.com/jguluarte/p3r-companion/blob/c845830a0285a29eb9a16f6b16ab9622090c26ff/tests/run.js
+[4]: https://github.com/jguluarte/p3r-companion/blob/c845830a0285a29eb9a16f6b16ab9622090c26ff/tests/probes/save.js
