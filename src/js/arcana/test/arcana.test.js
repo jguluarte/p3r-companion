@@ -1,7 +1,12 @@
 import { ZodError } from "zod";
 import { describe, it, expect } from "vitest";
 
-import { Arcana, ALL_ARCANA } from "@js/arcana/arcana.js";
+import {
+  Arcana,
+  ALL_ARCANA,
+  UnknownArcana,
+  arcanaNamed,
+} from "@js/arcana/arcana.js";
 
 describe("Arcana", () => {
   it("has a name and a colour", () => {
@@ -22,9 +27,19 @@ describe("Arcana", () => {
 });
 
 describe("ALL_ARCANA", () => {
-  it("holds the 22 in the game's order", () => {
+  it("holds 22, with Fool first and Magician second", () => {
     expect(ALL_ARCANA).toHaveLength(22);
     expect(ALL_ARCANA[0].name).toBe("Fool");
     expect(ALL_ARCANA[1].name).toBe("Magician");
+  });
+});
+
+describe("arcanaNamed", () => {
+  it("finds the Arcana in ALL_ARCANA", () => {
+    expect(arcanaNamed("Magician")).toBe(ALL_ARCANA[1]);
+  });
+
+  it("throws on a name the game doesn't have", () => {
+    expect(() => arcanaNamed("Joker")).toThrow(UnknownArcana);
   });
 });

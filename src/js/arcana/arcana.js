@@ -19,4 +19,18 @@ export class Arcana {
   }
 }
 
+export class UnknownArcana extends Error {
+  constructor(name) {
+    super(`No Arcana is named ${name}`);
+  }
+}
+
 export const ALL_ARCANA = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
+
+export function arcanaNamed(name) {
+  const found = ALL_ARCANA.find((arcana) => arcana.name === name);
+
+  if (!found) throw new UnknownArcana(name);
+
+  return found;
+}
