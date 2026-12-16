@@ -1,11 +1,7 @@
-<script>
-    import { onMount } from "svelte";
-
-    let heading;
-
-    onMount(() => heading.focus({ preventScroll: true }));
-</script>
+<svelte:head>
+    <title>Personas · P3 Reload companion</title>
+</svelte:head>
 
 <section>
-    <h2 bind:this={heading} tabindex="-1">Personas</h2>
+    <h2>Personas</h2>
 </section>

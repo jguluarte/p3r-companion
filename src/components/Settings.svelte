@@ -89,6 +89,7 @@
         width: var(--bar-button-size);
         min-height: var(--bar-button-size);
         padding: 0;
+        background: var(--background);
     }
 
     .toggle[aria-expanded="true"] {

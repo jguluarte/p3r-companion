@@ -1,45 +1,27 @@
 <script>
-    import { Address } from "@js/address.svelte.js";
-    import { Tab, DisabledTab, Tabs } from "@js/tabs.js";
+    import { Address } from "@js/url-state.svelte.js";
 
     import Header from "@components/Header.svelte";
+    import Schedule from "@components/Schedule.svelte";
     import Personas from "@components/Personas.svelte";
 
-    const schedule = new Tab("schedule", "Schedule");
-    const personas = new Tab("personas", "Personas");
-
-    const tabs = new Tabs([
-        schedule,
-        new DisabledTab("social", "Social"),
-        personas,
-        new DisabledTab("fuse", "Fuse"),
-    ]);
+    const views = { schedule: Schedule, personas: Personas };
 
     const address = new Address();
-    const current = $derived(tabs.at(address.hash));
+    const current = $derived(
+        Object.hasOwn(views, address.hash) ? address.hash : "schedule",
+    );
+    const View = $derived(views[current]);
 
     function goToNow() {
-        if (current !== schedule) address.replace(schedule.id);
+        if (current !== "schedule") address.replace("schedule");
     }
 </script>
 
-<svelte:head>
-    <title>{current.name} · P3 Reload companion</title>
-</svelte:head>
-
-<Header
-    {tabs}
-    {current}
-    date="4/18"
-    timeOfDay="Evening"
-    percentDone={0.5}
-    {goToNow}
-/>
+<Header {current} date="4/18" timeOfDay="Evening" {goToNow} />
 
 <main>
-    {#if current === personas}
-        <Personas />
-    {/if}
+    <View />
 </main>
 
 <style>

@@ -1,33 +1,56 @@
 <script>
-    import TabRow from "@components/TabRow.svelte";
     import Settings from "@components/Settings.svelte";
-    import WhereNow from "@components/WhereNow.svelte";
-    import Progress from "@components/Progress.svelte";
+    import GameState from "@components/GameState.svelte";
 
-    let { tabs, current, date, timeOfDay, percentDone, goToNow } = $props();
+    let { current, date, timeOfDay, goToNow } = $props();
+
+    const tabs = [
+        { id: "schedule", name: "Schedule" },
+        { id: "social", name: "Social", disabled: true },
+        { id: "personas", name: "Personas" },
+        { id: "fuse", name: "Fuse", disabled: true },
+    ];
 </script>
 
 <header>
-    <h1>Persona 3 Reload companion</h1>
+    <title-content>
+        <h1>Persona 3 Reload companion</h1>
+    </title-content>
 </header>
 
-<div class="bar">
-    <div class="content">
-        <div class="controls">
+<tab-bar>
+    <bar-content>
+        <bar-controls>
             <Settings />
-            <WhereNow {date} {timeOfDay} onclick={goToNow} />
-        </div>
+            <GameState {date} {timeOfDay} onclick={goToNow} />
+        </bar-controls>
 
-        <div class="tabs">
-            <TabRow {tabs} {current} />
-        </div>
-    </div>
-
-    <Progress {percentDone} />
-</div>
+        <nav aria-label="Sections">
+            {#each tabs as tab (tab.id)}
+                {#if tab.disabled}
+                    <span class="tab" role="link" aria-disabled="true"
+                        >{tab.name}</span
+                    >
+                {:else}
+                    <a
+                        class="tab"
+                        href="#{tab.id}"
+                        aria-current={tab.id === current ? "page" : undefined}
+                        >{tab.name}</a
+                    >
+                {/if}
+            {/each}
+        </nav>
+    </bar-content>
+</tab-bar>
 
 <style>
     header {
+        background: var(--surface);
+    }
+
+    title-content {
+        display: block;
         max-width: 1400px;
         margin: auto;
         padding: 20px 16px 8px;
@@ -39,15 +62,16 @@
         line-height: 1.05;
     }
 
-    .bar {
+    tab-bar {
+        display: block;
         position: sticky;
         top: 0;
         z-index: 5;
-        background: var(--background);
+        background: var(--surface);
         border-bottom: 1px solid var(--line);
     }
 
-    .content {
+    bar-content {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -58,23 +82,50 @@
             max(16px, env(safe-area-inset-left));
     }
 
-    .controls {
+    bar-controls {
         display: flex;
         flex: 2 1 280px;
         align-items: center;
         gap: 8px;
     }
 
-    .tabs {
+    nav {
+        display: flex;
+        gap: 2px;
         flex: 1 1 400px;
     }
 
+    .tab {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+
+        font: 700 12px var(--mono-font);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--dim);
+
+        border-bottom: 3px solid transparent;
+    }
+
+    .tab[aria-current="page"] {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+    }
+
+    .tab[aria-disabled="true"] {
+        opacity: 0.4;
+        cursor: default;
+    }
+
     @media (max-width: 723px) {
-        .content {
+        bar-content {
             row-gap: 6px;
         }
 
-        .tabs {
+        nav {
             border-top: 1px solid var(--line);
         }
     }

@@ -22,7 +22,7 @@
         text-align: left;
         color: var(--dim);
 
-        background: none;
+        background: var(--background);
         border-color: transparent;
     }
 
@@ -54,7 +54,6 @@
     @media (max-width: 723px) {
         button {
             min-height: var(--bar-button-size);
-            background: var(--surface);
             border-color: var(--line);
         }
     }
