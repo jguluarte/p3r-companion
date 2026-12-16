@@ -1,14 +1,12 @@
 <script>
-    import { personasOf } from "@js/persona/persona.js";
-
-    let { arcana } = $props();
+    let { arcana, personas } = $props();
 </script>
 
 <section style:--arcana-color={arcana.color}>
     <h2>{arcana.name}</h2>
 
     <ol>
-        {#each personasOf(arcana) as persona (persona.name)}
+        {#each personas as persona (persona.name)}
             <li>
                 <persona-name>{persona.name}</persona-name>
                 <persona-level>{persona.level}</persona-level>

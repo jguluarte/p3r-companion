@@ -1,10 +1,10 @@
 import { ZodError } from "zod";
 import { describe, it, expect } from "vitest";
 
-import { ALL_ARCANA } from "@js/arcana/arcana.js";
+import { UnknownArcana, arcanaNamed } from "@js/arcana/arcana.js";
 import { Persona, personasOf } from "@js/persona/persona.js";
 
-const magician = ALL_ARCANA.find((arcana) => arcana.name === "Magician");
+const magician = arcanaNamed("Magician");
 
 describe("Persona", () => {
   it("has a name, a level and its Arcana", () => {
@@ -21,7 +21,7 @@ describe("Persona", () => {
   it("throws on an Arcana the game doesn't have", () => {
     const nekomata = { name: "Nekomata", level: 3, arcana: "Joker" };
 
-    expect(() => Persona.fromYAML(nekomata)).toThrow(ZodError);
+    expect(() => Persona.fromYAML(nekomata)).toThrow(UnknownArcana);
   });
 
   it("throws without a level", () => {
@@ -32,16 +32,15 @@ describe("Persona", () => {
 });
 
 describe("personasOf", () => {
-  const personas = personasOf(magician);
-  const levels = personas.map((persona) => persona.level);
+  it("gives that Arcana's Personas by level", () => {
+    const personas = [
+      { name: "Jack Frost", level: 8, arcana: "Magician" },
+      { name: "Orpheus", level: 1, arcana: "Fool" },
+      { name: "Nekomata", level: 3, arcana: "Magician" },
+    ].map(Persona.fromYAML);
 
-  it("holds only that Arcana's Personas", () => {
-    const arcanas = new Set(personas.map((persona) => persona.arcana));
+    const names = personasOf(magician, personas).map((persona) => persona.name);
 
-    expect(arcanas).toEqual(new Set([magician]));
-  });
-
-  it("lists them by level", () => {
-    expect(levels).toEqual(levels.toSorted((a, b) => a - b));
+    expect(names).toEqual(["Nekomata", "Jack Frost"]);
   });
 });

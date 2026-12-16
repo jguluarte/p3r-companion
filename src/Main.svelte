@@ -1,7 +1,13 @@
 <script>
+    import jsyaml from "js-yaml";
+    import personasYaml from "@data/personas.yaml?raw";
+
     import { ALL_ARCANA } from "@js/arcana/arcana.js";
+    import { Persona, personasOf } from "@js/persona/persona.js";
 
     import ArcanaGroup from "@components/ArcanaGroup.svelte";
+
+    const allPersonas = jsyaml.load(personasYaml).map(Persona.fromYAML);
 </script>
 
 <main>
@@ -9,7 +15,7 @@
 
     <persona-list>
         {#each ALL_ARCANA as arcana (arcana.name)}
-            <ArcanaGroup {arcana} />
+            <ArcanaGroup {arcana} personas={personasOf(arcana, allPersonas)} />
         {/each}
     </persona-list>
 </main>
