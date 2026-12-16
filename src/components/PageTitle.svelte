@@ -1,10 +1,8 @@
 <script>
     let { name } = $props();
-    let title = "P3 Reload companion";
 
-    if (name) {
-        title = `${name} · ${title}`;
-    }
+    const appName = "P3 Reload companion";
+    const title = $derived(name ? `${name} · ${appName}` : appName);
 </script>
 
 <svelte:head>
