@@ -23,4 +23,4 @@ lint:
 	editorconfig-checker
 
 clean: legacy-clean
-	-rm -rf dist/ .make-timestamp*
+	-rm -rf dist/ .svelte-kit/ .make-timestamp*
