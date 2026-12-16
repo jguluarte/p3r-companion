@@ -95,7 +95,7 @@ Now the call site says what it gets: `POSITION[slot]`, `LABEL[slot]`.
 
 ## Game facts inside page code
 
-The first version kept game facts in the page's script. `src/page.html`
+The first version kept game facts in the page's script. `legacy/src/page.html`
 hard-coded the order of the Arcana (a Persona's suit), every Arcana's
 Personas with their levels (173 entries), 20 special fusion recipes, and the
 Social Link facts: who each link is with, and what rank 10 gives. The same
@@ -106,7 +106,7 @@ time, by luck rather than design.
 Facts in code can't be checked against their sources, and can't be read by a
 build step or a test without loading the page. They moved into data files,
 one record per thing with its sources. The Social Link facts went first
-(PR #32), into `data/social_links.json`:
+(PR #32), into `legacy/data/social_links.json`:
 
 ```json
 "Chariot": {

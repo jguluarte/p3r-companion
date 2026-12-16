@@ -45,13 +45,12 @@ GitHub; they never go in the repo.
 
 ## How the page is tested
 
-Most behaviour gets unit tests that run without a browser; the component
-split is what makes that possible. Playwright (`make integration-test`) is a
+Most behaviour gets unit tests that run without a browser; the component split
+is what makes that possible. Playwright (`make legacy-integration-test`) is a
 smoke test plus the checks that need a real browser, not the default for
 everything. His words: "we shouldn't require full playwright tests for
 everything. We should be able to unit test quite a bit of things, and then
 augment with a smoke test, and specific things which require a full browser".
-The jsdom tests stay for now.
 
 ## Migrated from the Duet handoff
 
@@ -65,8 +64,8 @@ with him before treating any of it as settled.
 The page deploys as the Claude artifact `B9akACnz46WBuvT8Cg853i`
 (<https://claude.ai/artifact/B9akACnz46WBuvT8Cg853i>; the artifact tools take
 the slug `522e21df-0cd2-496e-a0b5-ca597ba11155`). It is built from
-`dist/index.html` and published as a new version of that artifact, never as a
-new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
+`legacy/dist/index.html` and published as a new version of that artifact, never
+as a new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
 the saving code uses.
 
 Read the claude-artifacts guide's pages topic before the first publish of a
@@ -98,11 +97,11 @@ walkthrough for sequencing only, with no boss strategies.
 
 ### Reviews and tests
 
-Reviews and tests cover only the change being made: its diff and its own
-test, not the whole tool, unless he asks. Reviews look for real problems
-(things that break, lose his data or give wrong results), not niche edge
-cases, and briefs give reviewers the same scope. Don't run the year replay or
-a full `make test` for a change unless he asks.
+Reviews and tests cover only the change being made: its diff and its own test,
+not the whole tool, unless he asks. Reviews look for real problems (things that
+break, lose his data or give wrong results), not niche edge cases, and briefs
+give reviewers the same scope. Don't run the whole integration suite
+(`make legacy-integration-test`) for a change unless he asks.
 
 "3x3" means up to 3 review rounds with Opus, then up to 3 with Fable, fixing
 between rounds. The cap is a hard stop for every tier, even while he's away:

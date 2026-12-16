@@ -1,5 +1,5 @@
 export default {
   test: {
-    include: ["src/**/test/*.test.js"],
+    include: ["legacy/src/**/test/*.test.js"],
   },
 };

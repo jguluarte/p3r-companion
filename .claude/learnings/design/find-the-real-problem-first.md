@@ -85,7 +85,8 @@ So the wording became a format nobody could see. Reword an item and its fact
 silently vanished. And a miss looked normal: of the year's items, 236 set a
 rank, floor, level or request and 509 set nothing, so "no match" was the
 common case. About 20 items had no stat tag until PR #45 moved those stats
-into a sourced data file, `data/social_stats.json`, one entry per activity:
+into a sourced data file, `legacy/data/social_stats.json`, one entry per
+activity:
 
 ```json
 "Digital Cram School": {

@@ -2,10 +2,10 @@
   "Exclude": [
     "devbox\\.json$",
     "devbox\\.lock$",
-    "^vendor/aqiu384/",
-    "^data/.*\\.json$",
-    "^data/check/rules_confirm\\.md$",
-    "^src/schedule\\.txt$",
-    "^src/page\\.html$"
+    "^legacy/vendor/aqiu384/",
+    "^legacy/data/.*\\.json$",
+    "^legacy/data/check/rules_confirm\\.md$",
+    "^legacy/src/schedule\\.txt$",
+    "^legacy/src/page\\.html$"
   ]
 }

@@ -1,17 +1,17 @@
-.PHONY: build unit integration-test npm lint clean
+.PHONY: legacy-build legacy-unit legacy-integration-test npm lint clean
 
-build:
-	python3 build.py
+legacy-build:
+	python3 legacy/build.py
 
-unit: npm
-	tests/node_modules/.bin/vitest run --config .config/vitest.config.js
+legacy-unit: npm
+	legacy/tests/node_modules/.bin/vitest run --config .config/vitest.config.js
 
-integration-test: build
-	playwright test tests/*.test.js --fully-parallel --output dist/test-results
+legacy-integration-test: legacy-build
+	playwright test legacy/tests/*.test.js --fully-parallel --output legacy/dist/test-results
 
 npm: .make-timestamp.npm
-.make-timestamp.npm: tests/package.json tests/package-lock.json
-	npm --prefix tests install --silent
+.make-timestamp.npm: legacy/tests/package.json legacy/tests/package-lock.json
+	npm --prefix legacy/tests install --silent
 	@touch $@
 
 lint:
@@ -20,4 +20,4 @@ lint:
 	editorconfig-checker
 
 clean:
-	-rm -rf dist/ .make-timestamp*
+	-rm -rf legacy/dist/ .make-timestamp*

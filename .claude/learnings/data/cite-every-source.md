@@ -11,10 +11,10 @@ enough. A tool that silently picks one source repeats their problem.
 
 ## What is done here
 
-Wikis and guides for Persona 3 Reload disagree: on fusion rules, on which
-stat an activity raises, on which number a request has in the game's list.
-Every record in this companion's `data/` carries the pages it came from. From
-`data/social_stats.json`:
+Wikis and guides for Persona 3 Reload disagree: on fusion rules, on which stat
+an activity raises, on which number a request has in the game's list. Every
+record in this companion's `legacy/data/` carries the pages it came from. From
+`legacy/data/social_stats.json`:
 
 ```json
 "Digital Cram School": {
@@ -23,11 +23,11 @@ Every record in this companion's `data/` carries the pages it came from. From
 }
 ```
 
-Fusion rules are listed with their sources in `data/rules.md`; where sources
-disagree, the rule is marked UNCONFIRMED and the page's Guide says so. When
-the Schedule's items were given the social stat they raise (PR #45), one
-item's stat was left blank because its sources differ, rather than picking
-one. The page has a Sources link in its header.
+Fusion rules are listed with their sources in `legacy/data/rules.md`; where
+sources disagree, the rule is marked UNCONFIRMED and the page's Guide says so.
+When the Schedule's items were given the social stat they raise (PR #45), one
+item's stat was left blank because its sources differ, rather than picking one.
+The page has a Sources link in its header.
 
 ## Where it isn't done yet
 
