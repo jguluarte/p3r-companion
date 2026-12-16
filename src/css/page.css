@@ -1,9 +1,17 @@
 :root {
   color-scheme: dark;
   --background: #071330;
+  --panel: #0c1d45;
   --ink: #eaf2ff;
   --dim: #93a6cc;
   --line: #1d3266;
+  --accent: #38d1ff;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 body {

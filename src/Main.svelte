@@ -2,37 +2,40 @@
     import jsyaml from "js-yaml";
     import personasYaml from "@data/personas.yaml?raw";
 
-    import { ALL_ARCANA } from "@js/arcana/arcana.js";
-    import { Persona, personasOf } from "@js/persona/persona.js";
+    import { Persona } from "@js/persona/persona.js";
+    import { PersonaFilter } from "@js/persona/filter.js";
 
-    import ArcanaGroup from "@components/ArcanaGroup.svelte";
+    import FilterRow from "@components/FilterRow.svelte";
+    import PersonaTable from "@components/PersonaTable.svelte";
 
     const allPersonas = jsyaml.load(personasYaml).map(Persona.fromYAML);
+
+    let search = $state("");
+    let arcana = $state(null);
+
+    const filter = $derived(new PersonaFilter({ search, arcana }));
+    const shown = $derived(allPersonas.filter((p) => filter.shows(p)));
 </script>
 
 <main>
     <h1>Personas</h1>
 
-    <persona-list>
-        {#each ALL_ARCANA as arcana (arcana.name)}
-            <ArcanaGroup {arcana} personas={personasOf(arcana, allPersonas)} />
-        {/each}
-    </persona-list>
+    <FilterRow bind:search bind:arcana />
+    <PersonaTable personas={shown} {filter} />
 </main>
 
 <style>
     main {
-        padding: 1.5rem;
+        max-width: 1400px;
+        margin: auto;
+        padding: 0 12px;
+        container-type: inline-size;
     }
 
     h1 {
-        margin: 0 0 1.5rem;
-        font-size: 1.5rem;
-    }
-
-    persona-list {
-        display: block;
-        columns: 14rem;
-        column-gap: 2.5rem;
+        margin: 26px 4px 8px;
+        color: var(--accent);
+        font: 700 26px/1.45 "Barlow Condensed", Inter, sans-serif;
+        letter-spacing: 0.01em;
     }
 </style>
