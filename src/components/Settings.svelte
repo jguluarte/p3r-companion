@@ -9,6 +9,8 @@
     const close  = () => (isOpen = false);
     const toggle = $derived(isOpen ? closeButton : open);
 
+    afterNavigate(close);
+
     async function open() {
         isOpen = true;
 
@@ -20,8 +22,6 @@
         close();
         settingsButton.focus({ preventScroll: true });
     }
-
-    afterNavigate(close);
 
     function closeOnEscape(event) {
         if (isOpen && event.key === "Escape") closeButton();

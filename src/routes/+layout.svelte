@@ -1,6 +1,7 @@
 <script>
     import "../css/page.css";
 
+    import { page } from "$app/state";
     import { goto, afterNavigate } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
@@ -9,7 +10,9 @@
 
     let main;
 
-    const goToNow = () => goto("#/", { replaceState: true });
+    const goToNow = () => {
+        if (page.route.id !== "/") goto("#/", { replaceState: true });
+    };
 
     afterNavigate(({ type }) => {
         if (type !== "enter") main.focus({ preventScroll: true });
