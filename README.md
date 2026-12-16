@@ -13,27 +13,27 @@ off.
 
 ## What's in here
 
-| Path       | What it is                                               |
-| ---------- | -------------------------------------------------------- |
-| `src/`     | The page template, its style sheet and the schedule      |
-| `src/js/`  | The page's script, with unit tests in `src/js/test/`     |
-| `data/`    | Compendium, chart, skills, recipes, DLC and Social Links |
-| `vendor/`  | aqiu384's megaten-fusion-tool P3R data files (read only) |
-| `tools/`   | Builds the compendium blob from `data/` and `vendor/`    |
-| `build.py` | Puts it all together into `dist/index.html`              |
-| `tests/`   | Checks that drive the built page in jsdom and WebKit     |
-| `.config/` | The unit tests' vitest config                            |
+| Path                      | What it is                                                          |
+| ------------------------- | ------------------------------------------------------------------- |
+| `legacy/src/`             | The page template, its style sheet and the schedule                 |
+| `legacy/src/js/`          | The page's script, with unit tests in `legacy/src/js/test/`         |
+| `legacy/data/`            | Compendium, chart, skills, recipes, DLC and Social Links            |
+| `legacy/vendor/`          | aqiu384's megaten-fusion-tool P3R data files (read only)            |
+| `legacy/tools/`           | Builds the compendium blob from `legacy/data/` and `legacy/vendor/` |
+| `legacy/build.py`         | Puts it all together into `legacy/dist/index.html`                  |
+| `legacy/tests/`           | Checks that drive the built page in WebKit                          |
+| `legacy/vitest.config.js` | The unit tests' vitest config                                       |
 
-`src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
+`legacy/src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
 The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
 (no boss strategies).
 
 ## Where the data comes from
 
 Every fusion rule and every source it came from is in
-[data/rules.md](data/rules.md), with anything the sources disagree on marked
-as unconfirmed. [data/SCHEMA.md](data/SCHEMA.md) covers the compendium files.
-The page itself has a Sources section, too.
+[legacy/data/rules.md](legacy/data/rules.md), with anything the sources disagree
+on marked as unconfirmed. [legacy/data/SCHEMA.md](legacy/data/SCHEMA.md) covers
+the compendium files. The page itself has a Sources section, too.
 
 ## Building and testing
 
@@ -42,17 +42,15 @@ and esbuild for the build, Node for the checks, Playwright's WebKit for the
 start-up test).
 
 ```bash
-make build            # bundles src/js/app.js, then writes dist/index.html
-make unit             # runs src/js/test in vitest: no browser, no build
-make test             # builds, then runs the year replay
-make integration-test # builds, then runs every tests/*.test.js on the page in WebKit
+make legacy-build             # writes legacy/dist/index.html
+make legacy-unit              # runs legacy/src/js/test in vitest: no browser
+make legacy-integration-test  # builds, then drives the page in WebKit
 ```
 
-`make integration-test` runs on demand, on a Mac, before a merge and before a
-publish. jsdom runs a page differently from a browser, so a page can pass the
-year replay and still stop at "Loading…" on the iPad.
+`make legacy-integration-test` runs on demand, on a Mac, before a merge and
+before a publish.
 
-To publish, put `dist/index.html` up as a new version of the artifact.
+To publish, put `legacy/dist/index.html` up as a new version of the artifact.
 
 ## The Playthrough
 
@@ -66,17 +64,15 @@ costs.
 
 ## Saving
 
-Progress saves to the browser at once and to the signed-in Claude account
-about a second later (`claude.use("db")`, docs `data/users/<id>/p3r100` and
-`data/users/<id>/p3rpt`). Each save carries a stamp. On open, the page takes
-the account copy if another device saved since; while open, it checks again
-on focus and every minute, and shows a "refresh" bar instead of overwriting
-a newer copy. There is no live sync. `tests/saving.test.js` checks this in
-WebKit, with a stand-in for the account shared by several browsers.
+Progress saves to the browser at once and to the signed-in Claude account about
+a second later (`claude.use("db")`, docs `data/users/<id>/p3r100` and
+`data/users/<id>/p3rpt`). Each save carries a stamp. On open, the page takes the
+account copy if another device saved since; while open, it checks again on focus
+and every minute, and shows a "refresh" bar instead of overwriting a newer copy.
+There is no live sync. `legacy/tests/saving.test.js` checks this in WebKit, with
+a stand-in for the account shared by several browsers.
 
 ## Open issues
 
-- The year replay is slow (over 10 minutes) and wasn't run on the saving
-  change.
 - In the Fuse tab, the autocomplete list can stay open, and a stale "No
   Persona named" line can stay after a Plan tap.
