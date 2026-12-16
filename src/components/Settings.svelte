@@ -1,5 +1,6 @@
 <script>
     import { tick } from "svelte";
+    import { afterNavigate } from "$app/navigation";
 
     let isOpen = $state(false);
 
@@ -20,6 +21,8 @@
         settingsButton.focus({ preventScroll: true });
     }
 
+    afterNavigate(close);
+
     function closeOnEscape(event) {
         if (isOpen && event.key === "Escape") closeButton();
     }
@@ -35,7 +38,6 @@
     onkeydown={closeOnEscape}
     onpointerdown={closeOnClick}
 />
-<svelte:window onhashchange={close} />
 
 <button
     bind:this={settingsButton}
