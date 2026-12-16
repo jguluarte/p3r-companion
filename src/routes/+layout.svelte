@@ -1,18 +1,24 @@
 <script>
     import "../css/page.css";
 
-    import { goto } from "$app/navigation";
+    import { goto, afterNavigate } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
 
     let { children } = $props();
 
+    let main;
+
     const goToNow = () => goto("#/", { replaceState: true });
+
+    afterNavigate(({ type }) => {
+        if (type !== "enter") main.focus({ preventScroll: true });
+    });
 </script>
 
 <Header date="4/18" timeOfDay="Evening" {goToNow} />
 
-<main>
+<main bind:this={main} tabindex="-1">
     {@render children()}
 </main>
 
@@ -22,5 +28,9 @@
         margin: auto;
         padding: 0 max(12px, env(safe-area-inset-right)) 0
             max(12px, env(safe-area-inset-left));
+    }
+
+    main:focus-visible {
+        outline: none;
     }
 </style>
