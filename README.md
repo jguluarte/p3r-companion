@@ -15,6 +15,9 @@ off.
 
 | Path              | What it is                                                          |
 | ----------------- | ------------------------------------------------------------------- |
+| `src/`            | The new Svelte page, its script in `src/js/`                        |
+| `src/data/`       | The new page's game data, in YAML                                   |
+| `.config/`        | The new page's Vite and vitest configs                              |
 | `legacy/src/`     | The page template, its style sheet and the schedule                 |
 | `legacy/src/js/`  | The page's script, with unit tests in `legacy/src/js/test/`         |
 | `legacy/data/`    | Compendium, chart, skills, recipes, DLC and Social Links            |
@@ -22,7 +25,6 @@ off.
 | `legacy/tools/`   | Builds the compendium blob from `legacy/data/` and `legacy/vendor/` |
 | `legacy/build.py` | Puts it all together into `legacy/dist/index.html`                  |
 | `legacy/tests/`   | Checks that drive the built page in WebKit                          |
-| `.config/`        | The unit tests' vitest config                                       |
 
 `legacy/src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
 The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
@@ -37,11 +39,14 @@ the compendium files. The page itself has a Sources section, too.
 
 ## Building and testing
 
-Tooling comes from [devbox](https://www.jetify.com/devbox) and direnv (Python
-and esbuild for the build, Node for the checks, Playwright's WebKit for the
-start-up test).
+Tooling comes from [devbox](https://www.jetify.com/devbox) and direnv (Node and
+Vite for the new page, Python and esbuild for the old one, Playwright's WebKit
+for the old page's start-up test).
 
 ```bash
+make build                    # writes dist/index.html, which opens from disk
+make start                    # serves the new page on port 8000 as you edit
+make unit                     # runs the new page's tests in vitest
 make legacy-build             # writes legacy/dist/index.html
 make legacy-unit              # runs legacy/src/js/test in vitest: no browser
 make legacy-integration-test  # builds, then drives the page in WebKit
