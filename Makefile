@@ -1,4 +1,4 @@
-.PHONY: build start unit npm lint clean
+.PHONY: build start unit npm lint lint-css clean
 
 legacy-%:
 	$(MAKE) -C legacy $*
@@ -17,10 +17,13 @@ npm: legacy-npm .make-timestamp.npm
 	npm install --silent
 	@touch $@
 
-lint:
+lint: lint-css
 	yamllint --strict .
 	prettier --check .
 	editorconfig-checker
+
+lint-css: npm
+	npx stylelint --config .config/stylelintrc.json src/css/
 
 clean: legacy-clean
 	-rm -rf dist/ .svelte-kit/ .make-timestamp*
