@@ -5,6 +5,7 @@
     import { setContext } from "svelte";
     import { goto, afterNavigate } from "$app/navigation";
 
+    import { Save } from "@js/save.js";
     import { Game } from "@js/game.svelte.js";
     import { TIMELINE } from "@js/schedule/timeline.js";
 
@@ -12,7 +13,8 @@
 
     let { children } = $props();
 
-    const game = Game.newGame(TIMELINE);
+    const save = Save.read();
+    const game = save ? new Game(TIMELINE, save) : Game.newGame(TIMELINE);
 
     setContext(Game, game);
 

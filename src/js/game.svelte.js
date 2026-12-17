@@ -1,5 +1,6 @@
 import { SvelteSet } from "svelte/reactivity";
 
+import { Save } from "@js/save.js";
 import { TIME_OF_DAY } from "@constants";
 
 const NEW_GAME_STARTS = {
@@ -56,10 +57,16 @@ export class Game {
 
   isCheckedOff = (schedule) => this.#checkedOff.has(schedule.id);
 
-  checkOff = (schedule) => this.#checkedOff.add(schedule.id);
+  checkOff = (schedule) => {
+    this.#checkedOff.add(schedule.id);
+
+    Save.write(this.#checkedOff);
+  };
 
   uncheck = (schedule) => {
     schedule.ids.forEach((id) => this.#checkedOff.delete(id));
+
+    Save.write(this.#checkedOff);
   };
 
   isPersonaCheckedOff = (checklist, persona) => {
@@ -78,6 +85,8 @@ export class Game {
     if (checklist.personas.every(isCheckedOffHere)) {
       this.#checkedOff.add(checklist.id);
     }
+
+    Save.write(this.#checkedOff);
   };
 
   uncheckPersona = (checklist, persona) => {
@@ -87,6 +96,8 @@ export class Game {
 
     this.#checkedOff.delete(checklist.id);
     this.#checkedOff.delete(checklist.idOf(persona));
+
+    Save.write(this.#checkedOff);
   };
 
   copy() {
