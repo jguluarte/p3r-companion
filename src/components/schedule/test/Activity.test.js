@@ -13,7 +13,7 @@ afterEach(cleanup);
 
 function renderActivity(yaml) {
   const schedule = scheduleFromYAML(yaml);
-  const game = new Game(new Timeline([schedule]));
+  const game = Game.newGame(new Timeline([schedule]));
 
   render(Activity, { props: { schedule }, context: gameContext(game) });
 }
@@ -56,7 +56,7 @@ describe("an entry's checkbox", () => {
   const stayAwake = scheduleFromYAML(raw.stayAwake);
 
   test("checks the entry off", async () => {
-    const game = new Game(new Timeline([stayAwake]));
+    const game = Game.newGame(new Timeline([stayAwake]));
 
     render(Activity, {
       props: { schedule: stayAwake },
@@ -68,7 +68,7 @@ describe("an entry's checkbox", () => {
   });
 
   test("unchecks an entry checked off", async () => {
-    const game = new Game(new Timeline([stayAwake]));
+    const game = Game.newGame(new Timeline([stayAwake]));
 
     game.checkOff(stayAwake);
     render(Activity, {

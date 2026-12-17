@@ -25,6 +25,7 @@ describe("the Timeline", () => {
       "Stay awake in class",
       "Reach floor 22",
       "Reach level 12",
+      "Fuse these Personas",
     ]);
   });
 
@@ -72,6 +73,7 @@ describe("the Timeline's days", () => {
     expect(wordsOf(times.get(TIME_OF_DAY.DARK_HOUR))).toEqual([
       "Reach floor 22",
       "Reach level 12",
+      "Fuse these Personas",
     ]);
   });
 

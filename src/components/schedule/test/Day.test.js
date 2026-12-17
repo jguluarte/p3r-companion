@@ -18,13 +18,13 @@ function renderFirstDay(game) {
 }
 
 function renderDay(yaml) {
-  renderFirstDay(new Game(Timeline.fromYAML(yaml)));
+  renderFirstDay(Game.newGame(Timeline.fromYAML(yaml)));
 }
 
 function renderSecondDay(yaml) {
   const timeline = Timeline.fromYAML(yaml);
   const [previous, day] = timeline.days;
-  const context = gameContext(new Game(timeline));
+  const context = gameContext(Game.newGame(timeline));
 
   render(Day, { props: { day, previous }, context });
 }
@@ -39,7 +39,7 @@ describe("a Day", () => {
   });
 
   test("draws each entry as its kind, in order", () => {
-    renderDay([raw.darkHour, raw.fusion, raw.afterSchool, raw.afternoon]);
+    renderDay([raw.darkHour, raw.afterSchool, raw.afternoon]);
 
     const checkboxes = [
       "school Stay awake in class",
@@ -106,7 +106,7 @@ describe("the day he's in", () => {
   });
 });
 
-const april21 = Timeline.fromYAML([raw.afternoon, raw.darkHour, raw.fusion]);
+const april21 = Timeline.fromYAML([raw.afternoon, raw.darkHour]);
 const [stayAwake, reachFloor, reachLevel] = april21.schedules;
 
 const showDone = (name) => screen.getByRole("button", { name });
@@ -118,7 +118,7 @@ async function endHold() {
 
 describe("a Day's entries behind him", () => {
   test("fold away", () => {
-    const game = new Game(april21);
+    const game = Game.newGame(april21);
 
     [stayAwake, reachFloor].forEach(game.checkOff);
     renderFirstDay(game);
@@ -129,7 +129,7 @@ describe("a Day's entries behind him", () => {
   });
 
   test("fold their time of day when it has nothing else", () => {
-    const game = new Game(april21);
+    const game = Game.newGame(april21);
 
     game.checkOff(stayAwake);
     renderFirstDay(game);
@@ -142,7 +142,7 @@ describe("a Day's entries behind him", () => {
 
 describe("an entry checked off ahead of him", () => {
   test("stays in its place", () => {
-    const game = new Game(april21);
+    const game = Game.newGame(april21);
 
     game.checkOff(reachFloor);
     renderFirstDay(game);
@@ -155,7 +155,7 @@ describe("an entry checked off ahead of him", () => {
 
 describe("a Day's Show done button", () => {
   test("names the times of day folded, then counts the other lines", () => {
-    const game = new Game(april21);
+    const game = Game.newGame(april21);
 
     [stayAwake, reachFloor].forEach(game.checkOff);
     renderFirstDay(game);
@@ -164,7 +164,7 @@ describe("a Day's Show done button", () => {
   });
 
   test("counts more than one line as lines", () => {
-    const game = new Game(april21);
+    const game = Game.newGame(april21);
 
     [stayAwake, reachFloor, reachLevel].forEach(game.checkOff);
     renderFirstDay(game);
@@ -173,7 +173,7 @@ describe("a Day's Show done button", () => {
   });
 
   test("shows what was folded", async () => {
-    const game = new Game(april21);
+    const game = Game.newGame(april21);
 
     game.checkOff(stayAwake);
     renderFirstDay(game);
@@ -185,7 +185,7 @@ describe("a Day's Show done button", () => {
   });
 
   test("hides it again", async () => {
-    const game = new Game(april21);
+    const game = Game.newGame(april21);
 
     game.checkOff(stayAwake);
     renderFirstDay(game);
@@ -198,7 +198,7 @@ describe("a Day's Show done button", () => {
   });
 
   test("isn't there with nothing folded", () => {
-    renderFirstDay(new Game(april21));
+    renderFirstDay(Game.newGame(april21));
 
     expect(screen.queryByRole("button")).toBeNull();
   });
@@ -211,7 +211,7 @@ describe("an entry checked off", () => {
   afterEach(() => vi.useRealTimers());
 
   test("stays in its place right after", async () => {
-    renderFirstDay(new Game(april21));
+    renderFirstDay(Game.newGame(april21));
 
     await fireEvent.click(screen.getByRole("checkbox", { name }));
 
@@ -219,7 +219,7 @@ describe("an entry checked off", () => {
   });
 
   test("folds away once the hold is up", async () => {
-    renderFirstDay(new Game(april21));
+    renderFirstDay(Game.newGame(april21));
 
     await fireEvent.click(screen.getByRole("checkbox", { name }));
     await endHold();
@@ -228,7 +228,7 @@ describe("an entry checked off", () => {
   });
 
   test("stays when he unchecks it before the hold is up", async () => {
-    renderFirstDay(new Game(april21));
+    renderFirstDay(Game.newGame(april21));
 
     const checkbox = screen.getByRole("checkbox", { name });
 

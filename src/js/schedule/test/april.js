@@ -109,13 +109,6 @@ export const darkHour = {
   entries: [
     { kind: "tartarus", text: "Reach floor 22" },
     { kind: "tartarus", text: "Reach level 12" },
-  ],
-};
-
-export const fusion = {
-  date: april21,
-  time: "Dark Hour",
-  entries: [
     { kind: "fuse", text: "Fuse these Personas", personas: ["Jack Frost"] },
   ],
 };

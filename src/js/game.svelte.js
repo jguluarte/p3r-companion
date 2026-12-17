@@ -1,4 +1,4 @@
-import { SvelteMap, SvelteSet } from "svelte/reactivity";
+import { SvelteSet } from "svelte/reactivity";
 
 import { TIME_OF_DAY } from "@constants";
 
@@ -8,8 +8,7 @@ const NEW_GAME_STARTS = {
 };
 
 export class Game {
-  #checkedOff = new SvelteSet();
-  #personasCheckedOff = new SvelteMap();
+  #checkedOff;
 
   #nextSchedule = $derived(
     this.timeline.schedules.find((schedule) => !this.isCheckedOff(schedule)),
@@ -22,10 +21,16 @@ export class Game {
     return new Set(this.isAllCheckedOff ? schedules : schedules.slice(0, next));
   });
 
-  constructor(timeline) {
+  constructor(timeline, checkedOff) {
     this.timeline = timeline;
+    this.#checkedOff = new SvelteSet(checkedOff);
+  }
 
-    timeline.schedulesBefore(NEW_GAME_STARTS).forEach(this.checkOff);
+  static newGame(timeline) {
+    const schedules = timeline.schedulesBefore(NEW_GAME_STARTS);
+    const checkedOff = schedules.map((schedule) => schedule.id);
+
+    return new Game(timeline, checkedOff);
   }
 
   get date() {
@@ -41,55 +46,50 @@ export class Game {
   }
 
   get progress() {
-    return this.#checkedOff.size / this.timeline.schedules.length;
+    const { schedules } = this.timeline;
+
+    return schedules.filter(this.isCheckedOff).length / schedules.length;
   }
 
   isToday = (day) => day.schedules.includes(this.#nextSchedule);
   isBehind = (schedule) => this.#schedulesBehind.has(schedule);
 
-  isCheckedOff = (schedule) => this.#checkedOff.has(schedule);
-  checkOff = (schedule) => this.#checkedOff.add(schedule);
+  isCheckedOff = (schedule) => this.#checkedOff.has(schedule.id);
+
+  checkOff = (schedule) => this.#checkedOff.add(schedule.id);
 
   uncheck = (schedule) => {
-    this.#checkedOff.delete(schedule);
-    this.#personasCheckedOff.delete(schedule);
+    schedule.ids.forEach((id) => this.#checkedOff.delete(id));
   };
 
   isPersonaCheckedOff = (checklist, persona) => {
-    return this.#personasCheckedOffOn(checklist).has(persona);
+    const id = checklist.idOf(persona);
+
+    return this.isCheckedOff(checklist) || this.#checkedOff.has(id);
   };
 
   checkOffPersona = (checklist, persona) => {
-    const personas = this.#personasCheckedOffOn(checklist).add(persona);
-    const isLast = personas.size === checklist.personas.length;
+    const isCheckedOffHere = (other) => {
+      return this.isPersonaCheckedOff(checklist, other);
+    };
 
-    this.#personasCheckedOff.set(checklist, personas);
+    this.#checkedOff.add(checklist.idOf(persona));
 
-    if (isLast) this.checkOff(checklist);
+    if (checklist.personas.every(isCheckedOffHere)) {
+      this.#checkedOff.add(checklist.id);
+    }
   };
 
   uncheckPersona = (checklist, persona) => {
-    const personas = this.#personasCheckedOffOn(checklist);
+    if (this.isCheckedOff(checklist)) {
+      checklist.ids.forEach((id) => this.#checkedOff.add(id));
+    }
 
-    personas.delete(persona);
-    this.#personasCheckedOff.set(checklist, personas);
-
-    this.#checkedOff.delete(checklist);
+    this.#checkedOff.delete(checklist.id);
+    this.#checkedOff.delete(checklist.idOf(persona));
   };
 
   copy() {
-    const copy = new Game(this.timeline);
-
-    copy.#checkedOff = new SvelteSet(this.#checkedOff);
-    copy.#personasCheckedOff = new SvelteMap(this.#personasCheckedOff);
-
-    return copy;
+    return new Game(this.timeline, this.#checkedOff);
   }
-
-  #personasCheckedOffOn = (checklist) => {
-    const everyPersona = checklist.personas;
-    const oneAtATime = this.#personasCheckedOff.get(checklist);
-
-    return new Set(this.isCheckedOff(checklist) ? everyPersona : oneAtATime);
-  };
 }

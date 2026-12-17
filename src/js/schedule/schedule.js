@@ -60,6 +60,10 @@ export class Schedule {
     this.isForced = forced;
     this.text = text;
   }
+
+  get ids() {
+    return [this.id];
+  }
 }
 
 const ActivityKind = z.enum([
@@ -136,6 +140,10 @@ export class PersonaChecklist extends Schedule {
 
     return `${this.id}~${place}`;
   };
+
+  get ids() {
+    return [this.id, ...this.personas.map(this.idOf)];
+  }
 }
 
 const SCHEDULE_OF_KIND = {

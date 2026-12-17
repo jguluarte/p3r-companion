@@ -11,12 +11,13 @@ const storyBattle = scheduleFromYAML(raw.storyBattle);
 const stayAwake = scheduleFromYAML(raw.stayAwake);
 const haveThese = scheduleFromYAML(raw.haveThese);
 const kazushi = scheduleFromYAML(raw.kazushi);
+const bookworms = scheduleFromYAML(raw.bookworms);
 
 const timeline = new Timeline([storyBattle, stayAwake, haveThese, kazushi]);
 
 describe("a new game", () => {
   test("has what comes before 4/18 Evening checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     expect(game.isCheckedOff(storyBattle)).toBe(true);
   });
@@ -24,14 +25,14 @@ describe("a new game", () => {
 
 describe("where he is in the game", () => {
   test("is the first entry not checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     expect(game.date).toEqual(new Date(2009, 3, 21));
     expect(game.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
   });
 
   test("moves on as he checks entries off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(stayAwake);
 
@@ -39,7 +40,7 @@ describe("where he is in the game", () => {
   });
 
   test("moves back to an entry he unchecks", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(stayAwake);
     game.checkOff(haveThese);
@@ -49,7 +50,7 @@ describe("where he is in the game", () => {
   });
 
   test("is all done once everything is checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     [stayAwake, haveThese, kazushi].forEach(game.checkOff);
 
@@ -59,7 +60,7 @@ describe("where he is in the game", () => {
 
 describe("the day he's in", () => {
   test("is the day of the first entry not checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const [april9, april21, april24] = timeline.days;
 
     expect(game.isToday(april9)).toBe(false);
@@ -70,19 +71,19 @@ describe("the day he's in", () => {
 
 describe("what's behind him", () => {
   test("is what comes before where he is", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     expect(game.isBehind(storyBattle)).toBe(true);
   });
 
   test("isn't where he is", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     expect(game.isBehind(stayAwake)).toBe(false);
   });
 
   test("isn't an entry checked off ahead of where he is", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(kazushi);
 
@@ -90,7 +91,7 @@ describe("what's behind him", () => {
   });
 
   test("is everything once everything is checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     [stayAwake, haveThese, kazushi].forEach(game.checkOff);
 
@@ -100,7 +101,7 @@ describe("what's behind him", () => {
 
 describe("a copy of the game", () => {
   test("has what's checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(stayAwake);
 
@@ -108,7 +109,7 @@ describe("a copy of the game", () => {
   });
 
   test("has what he unchecked from a new game", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.uncheck(storyBattle);
 
@@ -116,7 +117,7 @@ describe("a copy of the game", () => {
   });
 
   test("has the Personas checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const [araMitama] = haveThese.personas;
 
     game.checkOffPersona(haveThese, araMitama);
@@ -125,7 +126,7 @@ describe("a copy of the game", () => {
   });
 
   test("stays as it was as the game changes", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const copy = game.copy();
 
     game.checkOff(stayAwake);
@@ -136,11 +137,18 @@ describe("a copy of the game", () => {
 
 describe("the game's progress", () => {
   test("is the share of entries checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(stayAwake);
 
     expect(game.progress).toBe(0.5);
+  });
+
+  test("counts only the entries on its Timeline", () => {
+    const [araMitama] = haveThese.personas;
+    const game = new Game(timeline, [bookworms.id, haveThese.idOf(araMitama)]);
+
+    expect(game.progress).toBe(0);
   });
 });
 
@@ -149,7 +157,7 @@ describe("a Persona checklist", () => {
   const [araMitama, ...others] = personas;
 
   test("is checked off with its last Persona", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     personas.forEach((persona) => game.checkOffPersona(haveThese, persona));
 
@@ -157,7 +165,7 @@ describe("a Persona checklist", () => {
   });
 
   test("isn't checked off while a Persona is left", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     others.forEach((persona) => game.checkOffPersona(haveThese, persona));
 
@@ -165,7 +173,7 @@ describe("a Persona checklist", () => {
   });
 
   test("checked off has every Persona checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(haveThese);
 
@@ -175,7 +183,7 @@ describe("a Persona checklist", () => {
   });
 
   test("is unchecked with any of its Personas", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(haveThese);
     game.uncheckPersona(haveThese, araMitama);
@@ -184,7 +192,7 @@ describe("a Persona checklist", () => {
   });
 
   test("keeps the others checked off when one is unchecked", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(haveThese);
     game.uncheckPersona(haveThese, araMitama);
@@ -195,7 +203,7 @@ describe("a Persona checklist", () => {
   });
 
   test("unchecked has none of its Personas checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     personas.forEach((persona) => game.checkOffPersona(haveThese, persona));
     game.uncheck(haveThese);

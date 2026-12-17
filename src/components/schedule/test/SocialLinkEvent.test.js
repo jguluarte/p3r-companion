@@ -13,7 +13,7 @@ afterEach(cleanup);
 
 function renderEvent(yaml) {
   const schedule = scheduleFromYAML(yaml);
-  const game = new Game(new Timeline([schedule]));
+  const game = Game.newGame(new Timeline([schedule]));
 
   render(SocialLinkEvent, { props: { schedule }, context: gameContext(game) });
 }

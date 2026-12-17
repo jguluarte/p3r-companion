@@ -18,7 +18,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("the Hold on an entry checked off", () => {
   test("checks it off in the game at once", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const hold = new Hold(game);
 
     hold.checkOff(stayAwake);
@@ -27,7 +27,7 @@ describe("the Hold on an entry checked off", () => {
   });
 
   test("keeps it from folding for 2 seconds", () => {
-    const hold = new Hold(new Game(timeline));
+    const hold = new Hold(Game.newGame(timeline));
 
     hold.checkOff(stayAwake);
     vi.advanceTimersByTime(1999);
@@ -36,7 +36,7 @@ describe("the Hold on an entry checked off", () => {
   });
 
   test("folds it once its 2 seconds are up", () => {
-    const hold = new Hold(new Game(timeline));
+    const hold = new Hold(Game.newGame(timeline));
 
     hold.checkOff(stayAwake);
     vi.advanceTimersByTime(2000);
@@ -47,7 +47,7 @@ describe("the Hold on an entry checked off", () => {
 
 describe("the Hold on entries checked off in a row", () => {
   test("keeps the first until the last one's 2 seconds are up", () => {
-    const hold = new Hold(new Game(timeline));
+    const hold = new Hold(Game.newGame(timeline));
 
     hold.checkOff(stayAwake);
     vi.advanceTimersByTime(1000);
@@ -58,7 +58,7 @@ describe("the Hold on entries checked off in a row", () => {
   });
 
   test("folds them together then", () => {
-    const hold = new Hold(new Game(timeline));
+    const hold = new Hold(Game.newGame(timeline));
 
     hold.checkOff(stayAwake);
     vi.advanceTimersByTime(1000);
@@ -74,7 +74,7 @@ describe("the Hold on a Persona checked off", () => {
   const [araMitama] = haveThese.personas;
 
   test("checks it off in the game at once", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const hold = new Hold(game);
 
     hold.checkOffPersona(haveThese, araMitama);
@@ -83,7 +83,7 @@ describe("the Hold on a Persona checked off", () => {
   });
 
   test("keeps it from folding until the hold is up", () => {
-    const hold = new Hold(new Game(timeline));
+    const hold = new Hold(Game.newGame(timeline));
 
     hold.checkOffPersona(haveThese, araMitama);
 
@@ -94,7 +94,7 @@ describe("the Hold on a Persona checked off", () => {
 describe("a Hold given what runs around its fold", () => {
   test("hands it the fold once the hold is up", () => {
     const aroundFold = vi.fn((fold) => fold());
-    const hold = new Hold(new Game(timeline), aroundFold);
+    const hold = new Hold(Game.newGame(timeline), aroundFold);
 
     hold.checkOff(stayAwake);
     vi.runAllTimers();
@@ -106,7 +106,7 @@ describe("a Hold given what runs around its fold", () => {
 
 describe("what the Hold shows", () => {
   test("is the game itself while nothing is held", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     expect(new Hold(game).shown).toBe(game);
   });

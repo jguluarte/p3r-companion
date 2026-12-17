@@ -15,7 +15,7 @@ afterEach(cleanup);
 
 const timeline = Timeline.fromYAML([raw.evening, raw.afternoon]);
 
-function renderHeader(route, game = new Game(timeline)) {
+function renderHeader(route, game = Game.newGame(timeline)) {
   page.route.id = route;
 
   render(Header, { props: { game, showActiveSchedule() {} } });
@@ -63,7 +63,7 @@ describe("the tabs in the header", () => {
 
 describe("the header's progress bar", () => {
   test("fills with the share of entries checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const [karaoke] = timeline.schedules;
 
     game.checkOff(karaoke);

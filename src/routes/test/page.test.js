@@ -20,7 +20,7 @@ function renderSchedule(game) {
 
 describe("a day with nothing but entries behind him", () => {
   test("is hidden", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(karaoke);
     renderSchedule(game);
@@ -31,7 +31,7 @@ describe("a day with nothing but entries behind him", () => {
   });
 
   test("shows again from the top of the Schedule", async () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(karaoke);
     renderSchedule(game);
@@ -46,7 +46,7 @@ describe("a day with nothing but entries behind him", () => {
 
 describe("the first day shown below a hidden day", () => {
   test("counts its free days from the hidden day", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     game.checkOff(karaoke);
     renderSchedule(game);
@@ -57,7 +57,7 @@ describe("the first day shown below a hidden day", () => {
 
 describe("a month with every day hidden", () => {
   test("is hidden", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
 
     [karaoke, stayAwake].forEach(game.checkOff);
     renderSchedule(game);

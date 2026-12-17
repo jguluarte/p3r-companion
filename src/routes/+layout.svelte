@@ -12,7 +12,7 @@
 
     let { children } = $props();
 
-    const game = new Game(TIMELINE);
+    const game = Game.newGame(TIMELINE);
 
     setContext(Game, game);
 

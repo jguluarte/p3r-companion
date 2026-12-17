@@ -17,7 +17,7 @@ afterEach(() => vi.useRealTimers());
 
 function renderChecklist(yaml) {
   const schedule = scheduleFromYAML(yaml);
-  const game = new Game(new Timeline([schedule]));
+  const game = Game.newGame(new Timeline([schedule]));
 
   render(PersonaChecklist, { props: { schedule }, context: gameContext(game) });
 }

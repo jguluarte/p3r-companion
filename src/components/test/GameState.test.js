@@ -21,13 +21,13 @@ function renderGameState(game) {
 
 describe("the game state button", () => {
   test("shows the date and time of day he's at", () => {
-    const button = renderGameState(new Game(timeline));
+    const button = renderGameState(Game.newGame(timeline));
 
     expect(button.textContent).toBe("4/18 ~ Evening");
   });
 
   test("follows him as he checks entries off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const button = renderGameState(game);
 
     game.checkOff(karaoke);
@@ -37,7 +37,7 @@ describe("the game state button", () => {
   });
 
   test("says all are done once everything is checked off", () => {
-    const game = new Game(timeline);
+    const game = Game.newGame(timeline);
     const button = renderGameState(game);
 
     game.checkOff(karaoke);
