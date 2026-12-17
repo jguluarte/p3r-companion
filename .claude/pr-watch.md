@@ -4,9 +4,9 @@
 
 The PR watch paces itself as the pr-watch skill says.
 
-The artifact comment check is a loop of its own, separate from the PR watch:
-the watcher creates a recurring job for it (CronCreate) on its first check,
-every 10 minutes. It keeps running when the PR watch stops.
+The artifact comment check runs only when Justin asks the watcher for one:
+"artifact comments don't need to be polled anymore. I'll tell watcher when to
+do it on demand." No recurring job.
 
 ## The artifact's comments
 
