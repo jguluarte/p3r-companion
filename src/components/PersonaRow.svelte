@@ -1,5 +1,6 @@
 <script>
     import Affinities from "@components/Affinities.svelte";
+    import PersonaLink from "@components/PersonaLink.svelte";
 
     let { persona, filter } = $props();
 
@@ -17,7 +18,7 @@
 <tr style:--arcana-color={persona.arcana.color}>
     <td>
         <arcana>{persona.arcana.name}</arcana>
-        <a href="#/personas/{persona.slug}">{persona.name}</a>
+        <PersonaLink {persona} />
 
         {#if persona.isDLC}
             <tag class="dlc">DLC</tag>

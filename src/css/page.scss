@@ -391,15 +391,6 @@ table.personas {
         display: inline-block;
         min-width: $touch-target;
         padding: 12px 0;
-        font-weight: 600;
-
-        color: inherit;
-        text-decoration-color: color-mix(
-            in oklab,
-            var(--arcana-color) 60%,
-            transparent
-        );
-        text-underline-offset: 3px;
     }
 
     tag {
@@ -410,6 +401,21 @@ table.personas {
         display: block;
         color: $text-color-alt;
     }
+}
+
+// ===========================
+// Persona links
+// ===========================
+
+a.persona {
+    font-weight: 600;
+    color: $text-color;
+    text-decoration-color: color-mix(
+        in oklab,
+        var(--arcana-color) 60%,
+        transparent
+    );
+    text-underline-offset: 3px;
 }
 
 // ===========================
