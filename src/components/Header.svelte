@@ -13,8 +13,8 @@
         { route: "/fuse", name: "Fuse", disabled: true },
     ];
 
-    const getCurrent = (route) => {
-        return route === page.route.id ? "page" : undefined;
+    const getCurrent = (tab) => {
+        return tab.route === page.route.id ? "page" : undefined;
     };
 </script>
 
@@ -27,13 +27,13 @@
     </group>
 
     <nav aria-label="Sections">
-        {#each tabs as { route, name, disabled } (route)}
-            {#if disabled}
-                <tab role="link" aria-disabled="true">{name}</tab>
+        {#each tabs as tab (tab.route)}
+            {#if tab.disabled}
+                <tab role="link" aria-disabled="true">{tab.name}</tab>
             {:else}
                 <tab>
-                    <a href="#{route}" aria-current={getCurrent(route)}>
-                        {name}
+                    <a href="#{tab.route}" aria-current={getCurrent(tab)}>
+                        {tab.name}
                     </a>
                 </tab>
             {/if}
