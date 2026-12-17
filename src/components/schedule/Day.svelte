@@ -4,12 +4,14 @@
 
     import Activity from "@components/schedule/Activity.svelte";
     import SocialLinkEvent from "@components/schedule/SocialLinkEvent.svelte";
+    import PersonaChecklist from "@components/schedule/PersonaChecklist.svelte";
 
     let { day, previous } = $props();
 
     const ENTRY_OF_SCHEDULE = new Map([
         [Schedule.Activity, Activity],
         [Schedule.SocialLinkEvent, SocialLinkEvent],
+        [Schedule.PersonaChecklist, PersonaChecklist],
     ]);
 
     const entryOf = (schedule) => ENTRY_OF_SCHEDULE.get(schedule.constructor);

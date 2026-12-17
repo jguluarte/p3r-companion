@@ -306,6 +306,8 @@ $kind-colors: (
     money: $money,
     school: $school,
     tartarus: $tartarus,
+    fuse: $persona,
+    persona: $persona,
 );
 
 @mixin checkbox($size) {
@@ -415,6 +417,19 @@ day {
             }
         }
 
+        &[data-kind="fuse"] {
+            margin: 4px 0;
+            background: color-mix(in oklab, var(--color) 6%, transparent);
+            border: 1px solid;
+            border-color: color-mix(in oklab, var(--color) 45%, transparent);
+            border-left: colored-edge(var(--color));
+            border-radius: 0 10px 10px 0;
+
+            personas {
+                flex-direction: column;
+            }
+        }
+
         > label {
             display: flex;
             gap: 10px;
@@ -483,6 +498,47 @@ day {
         display: block;
         font-size: $note-size;
         color: $text-color-alt;
+    }
+
+    personas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 10px;
+        padding: 0 10px 6px 34px;
+
+        label {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            min-height: $touch-target;
+            padding-left: 8px;
+
+            font-size: 14px;
+            border-left: colored-edge(var(--arcana-color));
+            cursor: pointer;
+        }
+
+        input {
+            @include checkbox(18px);
+
+            border: 2px solid var(--arcana-color);
+            border-radius: 5px;
+
+            &:checked::after {
+                width: 4px;
+                height: 8px;
+                border-width: 0 2px 2px 0;
+            }
+        }
+
+        name {
+            font-weight: 600;
+        }
+
+        small {
+            font-size: $note-size;
+            color: $text-color-alt;
+        }
     }
 }
 

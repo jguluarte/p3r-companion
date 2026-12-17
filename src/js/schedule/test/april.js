@@ -31,6 +31,22 @@ export const reachFloor = {
   text: "Reach floor 22",
 };
 
+export const haveThese = {
+  date: april21,
+  time: "Dark Hour",
+  kind: "persona",
+  text: "Have these Personas (cards or fusion)",
+  personas: ["Ara Mitama", "Omoikane", "Pixie", "Forneus"],
+};
+
+export const fuseThese = {
+  date: april21,
+  time: "Dark Hour",
+  kind: "fuse",
+  text: "Fuse these Personas",
+  personas: ["Jack Frost", "Omoikane"],
+};
+
 export const kazushi = {
   date: new Date("2009-04-24"),
   time: "After school",
@@ -84,5 +100,13 @@ export const darkHour = {
   entries: [
     { kind: "tartarus", text: "Reach floor 22" },
     { kind: "tartarus", text: "Reach level 12" },
+  ],
+};
+
+export const fusion = {
+  date: april21,
+  time: "Dark Hour",
+  entries: [
+    { kind: "fuse", text: "Fuse these Personas", personas: ["Jack Frost"] },
   ],
 };

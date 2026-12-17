@@ -3,10 +3,12 @@ import { describe, expect, test } from "vitest";
 
 import { SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 import { UnknownArcana, arcanaNamed } from "@js/arcana/arcana.js";
+import { UnknownPersona, personaNamed } from "@js/persona/persona.js";
 import {
   KIND,
   Activity,
   SocialLinkEvent,
+  PersonaChecklist,
   scheduleFromYAML,
 } from "@js/schedule/schedule.js";
 
@@ -124,9 +126,28 @@ describe("a Social Link event", () => {
   });
 });
 
+describe("a Persona checklist", () => {
+  test("has its Personas, in order", () => {
+    const fuseThese = PersonaChecklist.fromYAML(raw.fuseThese);
+
+    expect(fuseThese.personas).toEqual([
+      personaNamed("Jack Frost"),
+      personaNamed("Omoikane"),
+    ]);
+  });
+
+  test("throws on a Persona the game doesn't have", () => {
+    const fuseThese = { ...raw.fuseThese, personas: ["Jack Frots"] };
+
+    expect(() => PersonaChecklist.fromYAML(fuseThese)).toThrow(UnknownPersona);
+  });
+});
+
 describe("scheduleFromYAML", () => {
   test("reads each entry as its kind", () => {
     expect(scheduleFromYAML(raw.kazushi)).toBeInstanceOf(SocialLinkEvent);
+    expect(scheduleFromYAML(raw.haveThese)).toBeInstanceOf(PersonaChecklist);
+    expect(scheduleFromYAML(raw.fuseThese)).toBeInstanceOf(PersonaChecklist);
     expect(scheduleFromYAML(raw.reachFloor)).toBeInstanceOf(Activity);
   });
 

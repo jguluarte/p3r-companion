@@ -30,13 +30,15 @@ describe("a Day", () => {
   });
 
   test("draws each entry as its kind, in order", () => {
-    renderDay([raw.darkHour, raw.afterSchool, raw.afternoon]);
+    renderDay([raw.darkHour, raw.fusion, raw.afterSchool, raw.afternoon]);
 
     const checkboxes = [
       "school Stay awake in class",
       "Chariot Kazushi",
       "tartarus Reach floor 22",
       "tartarus Reach level 12",
+      "fuse Fuse these Personas",
+      "Jack Frost Lv 8",
     ].map((name) => screen.getByRole("checkbox", { name }));
 
     expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);

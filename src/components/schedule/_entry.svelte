@@ -1,5 +1,5 @@
 <script>
-    let { schedule, color, children } = $props();
+    let { schedule, color, children, below } = $props();
 
     const forced = $derived(schedule.isForced);
 </script>
@@ -13,4 +13,6 @@
             {@render children()}
         </text>
     </label>
+
+    {@render below?.()}
 </entry>

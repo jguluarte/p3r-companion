@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { arcanaNamed } from "@js/arcana/arcana.js";
+import { personaNamed } from "@js/persona/persona.js";
 import { SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 
 export const KIND = Object.freeze({
@@ -11,6 +12,9 @@ export const KIND = Object.freeze({
   TARTARUS: "tartarus",
 
   SOCIAL_LINK: "social link",
+
+  FUSE: "fuse",
+  PERSONA: "persona",
 });
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -89,8 +93,27 @@ export class SocialLinkEvent extends Schedule {
   }
 }
 
+const PersonaChecklistSchema = ScheduleSchema.extend({
+  kind: z.enum([KIND.FUSE, KIND.PERSONA]),
+  personas: z.array(z.string().transform(personaNamed)).min(1),
+});
+
+export class PersonaChecklist extends Schedule {
+  constructor({ personas, ...schedule }) {
+    super(schedule);
+
+    this.personas = personas;
+  }
+
+  static fromYAML(yaml) {
+    return new PersonaChecklist(PersonaChecklistSchema.parse(yaml));
+  }
+}
+
 const SCHEDULE_OF_KIND = {
   [KIND.SOCIAL_LINK]: SocialLinkEvent,
+  [KIND.PERSONA]: PersonaChecklist,
+  [KIND.FUSE]: PersonaChecklist,
 };
 
 export function scheduleFromYAML(yaml) {
