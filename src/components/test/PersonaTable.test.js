@@ -65,6 +65,14 @@ describe("a Persona's row", () => {
     expect(screen.getByRole("cell", { name: "2" })).toBeTruthy();
   });
 
+  test("links its name to its page", () => {
+    renderTable([pixie]);
+
+    const link = screen.getByRole("link", { name: "Pixie" });
+
+    expect(link.getAttribute("href")).toBe("#/personas/pixie");
+  });
+
   test("tags a DLC Persona", () => {
     renderTable([Persona.fromYAML(raw.arsene)]);
 

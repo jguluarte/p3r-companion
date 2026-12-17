@@ -15,7 +15,7 @@
 <tr style:--arcana-color={persona.arcana.color}>
     <td>
         <arcana>{persona.arcana.name}</arcana>
-        <name>{persona.name}</name>
+        <a href="#/personas/{persona.slug}">{persona.name}</a>
 
         {#if persona.isDLC}
             <tag class="dlc">DLC</tag>

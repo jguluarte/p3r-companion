@@ -36,6 +36,14 @@ describe("the tabs in the header", () => {
     expect(personas.getAttribute("aria-current")).toBe("page");
   });
 
+  test("the Personas tab stays marked on a Persona's page", () => {
+    renderHeader("/personas/[slug]");
+
+    const personas = screen.getByRole("link", { name: "Personas" });
+
+    expect(personas.getAttribute("aria-current")).toBe("page");
+  });
+
   test("the other enabled tab is not marked", () => {
     renderHeader("/personas");
 

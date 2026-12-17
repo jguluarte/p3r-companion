@@ -31,6 +31,11 @@ a {
     color: $accent;
 }
 
+dl,
+dd {
+    margin: 0;
+}
+
 h1,
 h2 {
     font-weight: 700;
@@ -382,11 +387,19 @@ table.personas {
         border-radius: 999px;
     }
 
-    name {
+    a {
         display: inline-block;
         min-width: $touch-target;
         padding: 12px 0;
         font-weight: 600;
+
+        color: inherit;
+        text-decoration-color: color-mix(
+            in oklab,
+            var(--arcana-color) 60%,
+            transparent
+        );
+        text-underline-offset: 3px;
     }
 
     tag {
@@ -419,6 +432,20 @@ tag {
     &.dlc {
         color: $dlc;
         border-color: color-mix(in oklab, $dlc 45%, transparent);
+    }
+}
+
+// ===========================
+// Levels
+// ===========================
+
+level {
+    color: $text-color-alt;
+
+    b {
+        font-size: 1.2em;
+        font-variant-numeric: tabular-nums;
+        color: $text-color;
     }
 }
 
@@ -473,5 +500,190 @@ affinity {
     &.drain {
         color: $drain;
         background: color-mix(in oklab, $drain-tint 18%, $bg-color);
+    }
+}
+
+// ===========================
+// Persona page
+// ===========================
+
+$short-screen: "(orientation: landscape) and (height <= 500px)";
+
+article.persona {
+    display: grid;
+    gap: 22px 32px;
+    padding: 12px 0 40px;
+
+    @media (width > $narrow-width) {
+        grid-template-columns: 2fr 3fr;
+    }
+
+    @media #{$short-screen} {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 24px;
+        padding-top: 4px;
+    }
+
+    heading {
+        grid-column: 1 / -1;
+    }
+
+    h3 {
+        margin: 0 0 10px;
+
+        font: $label-font;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $text-color-alt;
+
+        @media #{$short-screen} {
+            margin-bottom: 6px;
+        }
+    }
+}
+
+// ===========================
+// Persona heading
+// ===========================
+
+article.persona heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 28px;
+    padding-bottom: 16px;
+    border-bottom: $edge;
+
+    hgroup,
+    p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 14px;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        color: $text-color;
+
+        @media #{$short-screen} {
+            font-size: 22px;
+        }
+    }
+
+    p {
+        margin: 0;
+        font-size: 15px;
+
+        @media #{$short-screen} {
+            font-size: 13px;
+        }
+    }
+
+    arcana {
+        font-weight: 600;
+        color: var(--arcana-color);
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 7px;
+            background: var(--arcana-color);
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+    }
+
+    dl {
+        display: flex;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    dt {
+        color: $text-color-alt;
+    }
+
+    dd {
+        font-weight: 600;
+    }
+}
+
+// ===========================
+// Stat graph
+// ===========================
+
+stat-graph {
+    dl {
+        display: grid;
+        gap: 12px;
+
+        @media #{$short-screen} {
+            gap: 6px;
+        }
+    }
+
+    div {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+    }
+
+    dt {
+        font-size: 13px;
+        font-weight: 600;
+        color: $text-color-alt;
+    }
+
+    abbr {
+        text-decoration: none;
+    }
+
+    dd {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 26px;
+        align-items: center;
+        gap: 10px;
+
+        font-size: 18px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+
+        @media #{$short-screen} {
+            font-size: 15px;
+        }
+
+        &::before {
+            content: "";
+            height: 12px;
+            background: linear-gradient(
+                to right,
+                var(--arcana-color) calc(var(--share) * 100%),
+                $bg-color-alt 0
+            );
+            mask: repeating-linear-gradient(
+                to right,
+                #000 0 calc(10% - 3px),
+                transparent 0 10%
+            );
+
+            @media #{$short-screen} {
+                height: 10px;
+            }
+        }
+    }
+
+    .highest {
+        dt,
+        dd {
+            color: var(--arcana-color);
+        }
     }
 }

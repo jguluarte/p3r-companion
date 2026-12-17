@@ -26,6 +26,38 @@ describe("a Persona", () => {
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
+
+  test("has its stats", () => {
+    const pixie = Persona.fromYAML(raw.pixie);
+
+    expect(pixie.stats).toEqual({
+      strength: 2,
+      magic: 2,
+      endurance: 2,
+      agility: 4,
+      luck: 3,
+    });
+  });
+
+  test("throws without a stat", () => {
+    const { luck, ...stats } = raw.pixie.stats;
+    const pixie = { ...raw.pixie, stats };
+
+    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+  });
+
+  test("throws on a stat over 99", () => {
+    const stats = { ...raw.pixie.stats, luck: 100 };
+    const pixie = { ...raw.pixie, stats };
+
+    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+  });
+
+  test("has an address made of its name", () => {
+    const jackFrost = Persona.fromYAML(raw.jackFrost);
+
+    expect(jackFrost.slug).toBe("jack-frost");
+  });
 });
 
 describe("where a Persona comes from", () => {
@@ -100,5 +132,19 @@ describe("a Persona's skills", () => {
 
     expect(jackFrost.isInnate(bufu)).toBe(true);
     expect(jackFrost.isInnate(mabufu)).toBe(false);
+  });
+});
+
+describe("a Persona's heart item", () => {
+  test("is named", () => {
+    const jackFrost = Persona.fromYAML(raw.jackFrost);
+
+    expect(jackFrost.heartItem).toBe("Frost Cap");
+  });
+
+  test("is missing on a Persona without one", () => {
+    const pixie = Persona.fromYAML(raw.pixie);
+
+    expect(pixie.heartItem).toBeUndefined();
   });
 });

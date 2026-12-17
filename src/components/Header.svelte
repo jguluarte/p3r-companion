@@ -14,7 +14,9 @@
     ];
 
     const getCurrent = (tab) => {
-        return tab.route === page.route.id ? "page" : undefined;
+        const isUnder = page.route.id?.startsWith(`${tab.route}/`);
+
+        return tab.route === page.route.id || isUnder ? "page" : undefined;
     };
 </script>
 
