@@ -336,7 +336,7 @@
       level: 77
     - skill: Charge
       level: 77
-    - skill: Auto-Mataru
+    - skill: Auto Mataru
       level: 78
     - skill: High Counter
       level: 79
@@ -748,7 +748,7 @@
       level: 60
     - skill: Deathbound
       level: 60
-    - skill: Auto-Tarukaja
+    - skill: Auto Tarukaja
       level: 60
     - skill: Maragidyne
       level: 61
@@ -861,7 +861,7 @@
       level: 12
     - skill: Patra
       level: 13
-    - skill: Auto-Rakukaja
+    - skill: Auto Rakukaja
       level: 15
     - skill: Resist Rage
       level: 16
@@ -1142,13 +1142,13 @@
       level: 75
     - skill: Myriad Arrows
       level: 75
-    - skill: Auto-Masuku
+    - skill: Auto Masuku
       level: 76
     - skill: Freeze Boost
       level: 77
     - skill: Invigorate 3
       level: 79
-    - skill: Auto-Mataru
+    - skill: Auto Mataru
       level: 81
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-scathach-persona-guide/
@@ -1345,7 +1345,7 @@
       level: 62
     - skill: Diarahan
       level: 62
-    - skill: Divine Judgement
+    - skill: Divine Judgment
       level: 64
     - skill: Evade Wind
       level: 65
@@ -1574,7 +1574,7 @@
       level: 23
     - skill: Zionga
       level: 24
-    - skill: Auto-Tarukaja
+    - skill: Auto Tarukaja
       level: 26
     - skill: Getsu-ei
       level: 27
@@ -1778,7 +1778,7 @@
       level: 64
     - skill: Eerie Sound
       level: 65
-    - skill: Auto-Masuku
+    - skill: Auto Masuku
       level: 67
     - skill: Drain Elec
       level: 69
@@ -1851,7 +1851,7 @@
       level: 8
     - skill: Resist Shock
       level: 10
-    - skill: Auto-Rakukaja
+    - skill: Auto Rakukaja
       level: 12
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/
@@ -1944,7 +1944,7 @@
       level: 33
     - skill: Swift Strike
       level: 33
-    - skill: Auto-Sukukaja
+    - skill: Auto Sukukaja
       level: 33
     - skill: Crit Rate Boost
       level: 34
@@ -2427,7 +2427,7 @@
       level: 60
     - skill: Dekaja
       level: 60
-    - skill: Auto-Maraku
+    - skill: Auto Maraku
       level: 61
     - skill: Magarudyne
       level: 62
@@ -2466,7 +2466,7 @@
       level: 67
     - skill: Mediarahan
       level: 68
-    - skill: Auto-Maraku
+    - skill: Auto Maraku
       level: 69
     - skill: Light Amp
       level: 71
@@ -2541,7 +2541,7 @@
       level: 11
     - skill: Sukunda
       level: 12
-    - skill: Auto-Tarukaja
+    - skill: Auto Tarukaja
       level: 14
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442774
@@ -2569,7 +2569,7 @@
       level: 14
     - skill: Crit Rate Boost
       level: 14
-    - skill: Auto-Tarukaja
+    - skill: Auto Tarukaja
       level: 15
     - skill: Assault Dive
       level: 16
@@ -2770,7 +2770,7 @@
       level: 52
     - skill: Gigantic Fist
       level: 53
-    - skill: Auto-Tarukaja
+    - skill: Auto Tarukaja
       level: 54
     - skill: Vile Assault
       level: 56
@@ -3293,7 +3293,7 @@
       level: 38
     - skill: Counterstrike
       level: 38
-    - skill: Auto-Tarukaja
+    - skill: Auto Tarukaja
       level: 39
     - skill: Getsu-ei
       level: 40
@@ -3434,7 +3434,7 @@
       level: 68
     - skill: Repel Dark
       level: 70
-    - skill: Auto-Maraku
+    - skill: Auto Maraku
       level: 71
     - skill: Virus Breath
       level: 72
@@ -3737,7 +3737,7 @@
       level: 10
     - skill: Dodge Slash
       level: 10
-    - skill: Auto-Sukukaja
+    - skill: Auto Sukukaja
       level: 12
     - skill: Vacuum Slash
       level: 13
@@ -3804,7 +3804,7 @@
       level: 22
     - skill: Dodge Pierce
       level: 22
-    - skill: Auto-Sukukaja
+    - skill: Auto Sukukaja
       level: 23
     - skill: Dodge Fire
       level: 25
@@ -3835,7 +3835,7 @@
   skills:
     - skill: Zan-ei
       level: 29
-    - skill: Auto-Sukukaja
+    - skill: Auto Sukukaja
       level: 29
     - skill: Crit Rate Boost
       level: 29
@@ -3943,7 +3943,7 @@
       level: 54
     - skill: Auto Rebellion
       level: 54
-    - skill: Auto-Masuku
+    - skill: Auto Masuku
       level: 55
     - skill: Crit Rate Amp
       level: 57
@@ -4014,7 +4014,7 @@
       level: 72
     - skill: God's Hand
       level: 74
-    - skill: Auto-Mataru
+    - skill: Auto Mataru
       level: 75
     - skill: Mediarahan
       level: 77
@@ -4075,7 +4075,7 @@
   skills:
     - skill: Zio
       level: 20
-    - skill: Auto-Rakukaja
+    - skill: Auto Rakukaja
       level: 20
     - skill: Dekaja
       level: 20
@@ -4189,7 +4189,7 @@
       level: 49
     - skill: Heat Wave
       level: 51
-    - skill: Auto-Maraku
+    - skill: Auto Maraku
       level: 53
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-hecatoncheires-persona-guide/
@@ -4514,7 +4514,7 @@
       level: 68
     - skill: Spirit Drain
       level: 68
-    - skill: Die for Me!
+    - skill: Die For Me!
       level: 69
     - skill: Mudo Boost
       level: 70
@@ -4650,7 +4650,7 @@
   skills:
     - skill: Dekunda
       level: 30
-    - skill: Auto-Rakukaja
+    - skill: Auto Rakukaja
       level: 30
     - skill: Null Confuse
       level: 30
@@ -5545,7 +5545,7 @@
   skills:
     - skill: Torrent Shot
       level: 29
-    - skill: Auto-Tarukaja
+    - skill: Auto Tarukaja
       level: 29
     - skill: Sharp Student
       level: 29
@@ -5872,7 +5872,7 @@
       level: 14
     - skill: Raging Tiger
       level: 15
-    - skill: Auto-Sukukaja
+    - skill: Auto Sukukaja
       level: 16
     - skill: Poison Mist
       level: 18
@@ -6147,7 +6147,7 @@
     light: repel
     dark: weak
   skills:
-    - skill: Divine Judgement
+    - skill: Divine Judgment
       level: 80
     - skill: Mediarahan
       level: 80
