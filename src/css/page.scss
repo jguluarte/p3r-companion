@@ -22,7 +22,6 @@ $body-font:
 }
 
 body {
-    background: $bg-primary;
     color: $text-primary;
     font: 16px/1.45 $body-font;
 }
@@ -33,7 +32,6 @@ a {
 
 h1,
 h2 {
-    font-family: $body-font;
     font-weight: 700;
     letter-spacing: 0.01em;
 }
