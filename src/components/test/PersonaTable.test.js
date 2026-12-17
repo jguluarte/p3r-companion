@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Persona } from "@js/persona/persona.js";
-import * as raw from "@js/persona/test/early_game.js";
+import * as raw from "@js/persona/test/personas.js";
 
 import PersonaTable from "@components/PersonaTable.svelte";
 

@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { UnknownArcana, arcanaNamed } from "@js/arcana/arcana.js";
 import { Persona } from "@js/persona/persona.js";
 
-import * as raw from "./early_game.js";
+import * as raw from "./personas.js";
 
 describe("a Persona", () => {
   test("has a name, a level and its Arcana", () => {
