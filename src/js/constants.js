@@ -31,10 +31,9 @@ export const AFFINITY = Object.freeze({
   DRAIN: { name: "drain", acronym: "Dr" },
 });
 
-export const ORIGIN = Object.freeze({
+export const FUSION = Object.freeze({
   NORMAL: "normal",
   SPECIAL: "special",
-  LOCKED: "locked",
 });
 
 export const TAG = Object.freeze({

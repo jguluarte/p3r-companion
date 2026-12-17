@@ -1,7 +1,6 @@
 - name: Orpheus
   arcana: Fool
   level: 1
-  origin: normal
   inherit: wind a
   stats:
     strength: 2
@@ -32,7 +31,6 @@
 - name: Slime
   arcana: Fool
   level: 12
-  origin: normal
   stats:
     strength: 10
     magic: 6
@@ -97,7 +95,6 @@
 - name: Legion
   arcana: Fool
   level: 26
-  origin: normal
   heart_item: Unbreakable Cage
   stats:
     strength: 16
@@ -136,7 +133,7 @@
 - name: Black Frost
   arcana: Fool
   level: 37
-  origin: special
+  fusion: special
   heart_item: Black Frostbite
   stats:
     strength: 22
@@ -178,7 +175,6 @@
 - name: Ose
   arcana: Fool
   level: 41
-  origin: normal
   stats:
     strength: 32
     magic: 23
@@ -246,7 +242,6 @@
 - name: Decarabia
   arcana: Fool
   level: 54
-  origin: locked
   unlock: Pentagram Stone (Tartarus floor 143, Isolated Castle)
   stats:
     strength: 35
@@ -280,7 +275,6 @@
 - name: Loki
   arcana: Fool
   level: 69
-  origin: normal
   stats:
     strength: 48
     magic: 60
@@ -319,7 +313,7 @@
 - name: Susano-o
   arcana: Fool
   level: 77
-  origin: special
+  fusion: special
   unlock: Fool Social Link (S.E.E.S.) max rank
   heart_item: Susano-o's Cloth
   stats:
@@ -395,7 +389,7 @@
 - name: Orpheus Telos
   arcana: Fool
   level: 91
-  origin: special
+  fusion: special
   unlock: Colorless Mask (all Social Links maxed)
   stats:
     strength: 63
@@ -426,7 +420,6 @@
 - name: Nekomata
   arcana: Magician
   level: 3
-  origin: normal
   stats:
     strength: 4
     magic: 4
@@ -459,7 +452,6 @@
 - name: Jack Frost
   arcana: Magician
   level: 8
-  origin: normal
   heart_item: Frost Cap
   stats:
     strength: 5
@@ -494,7 +486,6 @@
 - name: Jack-o'-Lantern
   arcana: Magician
   level: 15
-  origin: normal
   heart_item: Jacktite
   stats:
     strength: 8
@@ -528,7 +519,6 @@
 - name: Hua Po
   arcana: Magician
   level: 19
-  origin: locked
   unlock: Small Cheongsam (Elizabeth's request)
   inherit: fire a
   heart_item: Soul Sea Driblet
@@ -598,7 +588,6 @@
 - name: Sati
   arcana: Magician
   level: 29
-  origin: normal
   heart_item: Soul Sea Driblet
   stats:
     strength: 13
@@ -634,7 +623,6 @@
 - name: Orobas
   arcana: Magician
   level: 39
-  origin: normal
   stats:
     strength: 22
     magic: 33
@@ -702,7 +690,6 @@
 - name: Rangda
   arcana: Magician
   level: 50
-  origin: normal
   heart_item: Soul Sea Droplet
   stats:
     strength: 33
@@ -741,7 +728,6 @@
 - name: Surt
   arcana: Magician
   level: 60
-  origin: locked
   unlock: Junpei's Linked Episodes (Baseball Glove)
   heart_item: Blazing Flame
   stats:
@@ -780,7 +766,6 @@
 - name: Futsunushi
   arcana: Magician
   level: 74
-  origin: locked
   unlock: Magician rank 10 (Handmade Choker)
   heart_item: Sword God Steel
   stats:
@@ -820,7 +805,6 @@
 - name: Apsaras
   arcana: Priestess
   level: 2
-  origin: normal
   stats:
     strength: 2
     magic: 4
@@ -850,7 +834,6 @@
 - name: Unicorn
   arcana: Priestess
   level: 11
-  origin: normal
   heart_item: Alicorn
   stats:
     strength: 5
@@ -887,7 +870,6 @@
 - name: High Pixie
   arcana: Priestess
   level: 20
-  origin: normal
   stats:
     strength: 11
     magic: 20
@@ -951,7 +933,6 @@
 - name: Sarasvati
   arcana: Priestess
   level: 32
-  origin: normal
   heart_item: Soul Sea Driblet
   stats:
     strength: 17
@@ -989,7 +970,6 @@
 - name: Ganga
   arcana: Priestess
   level: 41
-  origin: normal
   stats:
     strength: 24
     magic: 30
@@ -1025,7 +1005,7 @@
 - name: Parvati
   arcana: Priestess
   level: 48
-  origin: special
+  fusion: special
   heart_item: Soul Sea Droplet
   stats:
     strength: 26
@@ -1095,7 +1075,6 @@
 - name: Kikuri-Hime
   arcana: Priestess
   level: 61
-  origin: normal
   heart_item: Soul Sea Drop
   stats:
     strength: 29
@@ -1133,7 +1112,6 @@
 - name: Scathach
   arcana: Priestess
   level: 75
-  origin: locked
   unlock: Priestess rank 10 (Headphones)
   heart_item: Preceptress Silk
   stats:
@@ -1176,7 +1154,6 @@
 - name: Leanan Sidhe
   arcana: Empress
   level: 21
-  origin: normal
   inherit: recovery
   stats:
     strength: 12
@@ -1210,7 +1187,6 @@
 - name: Yakshini
   arcana: Empress
   level: 32
-  origin: normal
   stats:
     strength: 33
     magic: 16
@@ -1276,7 +1252,6 @@
 - name: Hariti
   arcana: Empress
   level: 48
-  origin: normal
   stats:
     strength: 24
     magic: 42
@@ -1340,7 +1315,6 @@
 - name: Gabriel
   arcana: Empress
   level: 62
-  origin: normal
   heart_item: Soul Sea Drop
   stats:
     strength: 40
@@ -1380,7 +1354,6 @@
 - name: Skadi
   arcana: Empress
   level: 68
-  origin: normal
   heart_item: Shadow Lipstick
   stats:
     strength: 52
@@ -1419,7 +1392,6 @@
 - name: Mother Harlot
   arcana: Empress
   level: 77
-  origin: normal
   heart_item: Soul Sea Drop
   stats:
     strength: 44
@@ -1460,7 +1432,6 @@
 - name: Alilat
   arcana: Empress
   level: 84
-  origin: locked
   unlock: Empress rank 10 (Motorcycle Key)
   heart_item: Black Pillar Shard
   stats:
@@ -1502,7 +1473,6 @@
 - name: Forneus
   arcana: Emperor
   level: 7
-  origin: normal
   stats:
     strength: 5
     magic: 6
@@ -1533,7 +1503,6 @@
 - name: Oberon
   arcana: Emperor
   level: 16
-  origin: normal
   heart_item: Soul Sea Driblet
   stats:
     strength: 11
@@ -1571,7 +1540,6 @@
 - name: Take-Mikazuchi
   arcana: Emperor
   level: 23
-  origin: normal
   stats:
     strength: 18
     magic: 17
@@ -1639,7 +1607,6 @@
 - name: King Frost
   arcana: Emperor
   level: 34
-  origin: normal
   stats:
     strength: 18
     magic: 31
@@ -1673,7 +1640,6 @@
 - name: Naga Raja
   arcana: Emperor
   level: 43
-  origin: normal
   stats:
     strength: 33
     magic: 31
@@ -1739,7 +1705,6 @@
 - name: Belphegor
   arcana: Emperor
   level: 53
-  origin: normal
   stats:
     strength: 34
     magic: 43
@@ -1776,7 +1741,6 @@
 - name: Barong
   arcana: Emperor
   level: 63
-  origin: normal
   stats:
     strength: 43
     magic: 55
@@ -1813,7 +1777,6 @@
 - name: Odin
   arcana: Emperor
   level: 74
-  origin: locked
   unlock: Emperor rank 10
   heart_item: Eyepatch of Wisdom
   stats:
@@ -1853,7 +1816,6 @@
 - name: Omoikane
   arcana: Hierophant
   level: 7
-  origin: normal
   stats:
     strength: 4
     magic: 8
@@ -1883,7 +1845,6 @@
 - name: Berith
   arcana: Hierophant
   level: 13
-  origin: normal
   stats:
     strength: 12
     magic: 7
@@ -1916,7 +1877,6 @@
 - name: Shiisaa
   arcana: Hierophant
   level: 23
-  origin: normal
   stats:
     strength: 15
     magic: 15
@@ -1950,7 +1910,7 @@
 - name: Flauros
   arcana: Hierophant
   level: 33
-  origin: special
+  fusion: special
   unlock: Forneus + Berith + Eligor
   heart_item: Soul Sea Droplet
   stats:
@@ -1990,7 +1950,6 @@
 - name: Thoth
   arcana: Hierophant
   level: 40
-  origin: normal
   stats:
     strength: 20
     magic: 40
@@ -2026,7 +1985,6 @@
 - name: Mishaguji
   arcana: Hierophant
   level: 48
-  origin: normal
   stats:
     strength: 36
     magic: 35
@@ -2061,7 +2019,6 @@
 - name: Daisoujou
   arcana: Hierophant
   level: 59
-  origin: normal
   stats:
     strength: 33
     magic: 49
@@ -2095,7 +2052,7 @@
 - name: Kohryu
   arcana: Hierophant
   level: 71
-  origin: special
+  fusion: special
   unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
   heart_item: God Dragon Whiskers
   stats:
@@ -2135,7 +2092,6 @@
 - name: Pixie
   arcana: Lovers
   level: 2
-  origin: normal
   stats:
     strength: 2
     magic: 2
@@ -2165,7 +2121,6 @@
 - name: Silky
   arcana: Lovers
   level: 5
-  origin: normal
   stats:
     strength: 3
     magic: 7
@@ -2196,7 +2151,6 @@
 - name: Tam Lin
   arcana: Lovers
   level: 13
-  origin: normal
   stats:
     strength: 12
     magic: 11
@@ -2261,7 +2215,6 @@
 - name: Narcissus
   arcana: Lovers
   level: 23
-  origin: normal
   heart_item: Soul Sea Driblet
   stats:
     strength: 12
@@ -2300,7 +2253,6 @@
 - name: Queen Medb
   arcana: Lovers
   level: 28
-  origin: normal
   stats:
     strength: 14
     magic: 26
@@ -2335,7 +2287,6 @@
 - name: Saki Mitama
   arcana: Lovers
   level: 36
-  origin: normal
   stats:
     strength: 16
     magic: 30
@@ -2404,7 +2355,6 @@
 - name: Titania
   arcana: Lovers
   level: 49
-  origin: normal
   heart_item: Soul Sea Droplet
   stats:
     strength: 19
@@ -2440,7 +2390,6 @@
 - name: Raphael
   arcana: Lovers
   level: 60
-  origin: normal
   stats:
     strength: 46
     magic: 42
@@ -2477,7 +2426,6 @@
 - name: Cybele
   arcana: Lovers
   level: 67
-  origin: locked
   unlock: Lovers rank 10
   heart_item: Earth Goddess Ring
   stats:
@@ -2520,7 +2468,6 @@
 - name: Ara Mitama
   arcana: Chariot
   level: 6
-  origin: normal
   stats:
     strength: 8
     magic: 3
@@ -2551,7 +2498,6 @@
 - name: Chimera
   arcana: Chariot
   level: 9
-  origin: normal
   stats:
     strength: 8
     magic: 4
@@ -2587,7 +2533,6 @@
 - name: Zouchouten
   arcana: Chariot
   level: 14
-  origin: normal
   stats:
     strength: 14
     magic: 7
@@ -2650,7 +2595,6 @@
 - name: Mithras
   arcana: Chariot
   level: 24
-  origin: normal
   stats:
     strength: 16
     magic: 19
@@ -2683,7 +2627,6 @@
 - name: Oni
   arcana: Chariot
   level: 31
-  origin: normal
   stats:
     strength: 30
     magic: 13
@@ -2749,7 +2692,6 @@
 - name: Shiki-Ouji
   arcana: Chariot
   level: 45
-  origin: normal
   stats:
     strength: 33
     magic: 28
@@ -2785,7 +2727,6 @@
 - name: Koumokuten
   arcana: Chariot
   level: 52
-  origin: normal
   stats:
     strength: 40
     magic: 35
@@ -2821,7 +2762,6 @@
 - name: Thor
   arcana: Chariot
   level: 64
-  origin: locked
   unlock: Chariot Social Link max rank (Kazushi)
   stats:
     strength: 54
@@ -2855,7 +2795,6 @@
 - name: Angel
   arcana: Justice
   level: 4
-  origin: normal
   stats:
     strength: 4
     magic: 5
@@ -2884,7 +2823,6 @@
 - name: Archangel
   arcana: Justice
   level: 10
-  origin: normal
   stats:
     strength: 8
     magic: 8
@@ -2916,7 +2854,6 @@
 - name: Principality
   arcana: Justice
   level: 16
-  origin: normal
   stats:
     strength: 11
     magic: 13
@@ -2947,7 +2884,6 @@
 - name: Power
   arcana: Justice
   level: 25
-  origin: normal
   stats:
     strength: 20
     magic: 16
@@ -2981,7 +2917,6 @@
 - name: Virtue
   arcana: Justice
   level: 32
-  origin: normal
   stats:
     strength: 21
     magic: 24
@@ -3043,7 +2978,6 @@
 - name: Dominion
   arcana: Justice
   level: 42
-  origin: normal
   stats:
     strength: 25
     magic: 32
@@ -3077,7 +3011,6 @@
 - name: Throne
   arcana: Justice
   level: 52
-  origin: normal
   stats:
     strength: 39
     magic: 35
@@ -3144,7 +3077,6 @@
 - name: Melchizedek
   arcana: Justice
   level: 66
-  origin: locked
   unlock: Justice Social Link max rank (Chihiro)
   stats:
     strength: 54
@@ -3180,7 +3112,6 @@
 - name: Onmoraki
   arcana: Hermit
   level: 8
-  origin: normal
   stats:
     strength: 4
     magic: 7
@@ -3214,7 +3145,6 @@
 - name: Naga
   arcana: Hermit
   level: 17
-  origin: normal
   stats:
     strength: 14
     magic: 10
@@ -3245,7 +3175,6 @@
 - name: Lamia
   arcana: Hermit
   level: 25
-  origin: normal
   stats:
     strength: 15
     magic: 20
@@ -3277,7 +3206,6 @@
 - name: Mothman
   arcana: Hermit
   level: 31
-  origin: locked
   unlock: Vibrant Feather (from defeating Arcanist Decapitator)
   stats:
     strength: 15
@@ -3314,7 +3242,6 @@
 - name: Dakini
   arcana: Hermit
   level: 38
-  origin: normal
   stats:
     strength: 36
     magic: 22
@@ -3347,7 +3274,6 @@
 - name: Kurama Tengu
   arcana: Hermit
   level: 46
-  origin: normal
   stats:
     strength: 26
     magic: 32
@@ -3378,7 +3304,6 @@
 - name: Nebiros
   arcana: Hermit
   level: 52
-  origin: locked
   unlock: Marionette (Elizabeth's Request 42)
   stats:
     strength: 28
@@ -3414,7 +3339,6 @@
 - name: Kumbhanda
   arcana: Hermit
   level: 61
-  origin: normal
   stats:
     strength: 48
     magic: 44
@@ -3448,7 +3372,6 @@
 - name: Arahabaki
   arcana: Hermit
   level: 68
-  origin: locked
   unlock: Hermit Social Link max rank (Maya); Screenshot Data
   stats:
     strength: 47
@@ -3485,7 +3408,7 @@
 - name: Fortuna
   arcana: Fortune
   level: 15
-  origin: special
+  fusion: special
   unlock: "Special fusion: Angel + Silky + Unicorn"
   stats:
     strength: 7
@@ -3521,7 +3444,6 @@
 - name: Sandman
   arcana: Fortune
   level: 20
-  origin: normal
   stats:
     strength: 13
     magic: 13
@@ -3553,7 +3475,6 @@
 - name: Kushi Mitama
   arcana: Fortune
   level: 28
-  origin: normal
   stats:
     strength: 16
     magic: 22
@@ -3589,7 +3510,6 @@
 - name: Clotho
   arcana: Fortune
   level: 37
-  origin: normal
   stats:
     strength: 20
     magic: 29
@@ -3621,7 +3541,6 @@
 - name: Lachesis
   arcana: Fortune
   level: 44
-  origin: normal
   stats:
     strength: 22
     magic: 37
@@ -3654,7 +3573,6 @@
 - name: Atropos
   arcana: Fortune
   level: 56
-  origin: normal
   stats:
     strength: 26
     magic: 45
@@ -3688,7 +3606,7 @@
 - name: Norn
   arcana: Fortune
   level: 65
-  origin: special
+  fusion: special
   unlock: "Special fusion: Clotho + Lachesis + Atropos"
   stats:
     strength: 37
@@ -3723,7 +3641,6 @@
 - name: Lakshmi
   arcana: Fortune
   level: 73
-  origin: locked
   unlock: Fortune Social Link max rank (Keisuke)
   stats:
     strength: 39
@@ -3759,7 +3676,6 @@
 - name: Valkyrie
   arcana: Strength
   level: 10
-  origin: normal
   stats:
     strength: 11
     magic: 7
@@ -3793,7 +3709,6 @@
 - name: Rakshasa
   arcana: Strength
   level: 15
-  origin: normal
   stats:
     strength: 17
     magic: 8
@@ -3828,7 +3743,6 @@
 - name: Matador
   arcana: Strength
   level: 22
-  origin: normal
   stats:
     strength: 17
     magic: 14
@@ -3862,7 +3776,6 @@
 - name: Jikokuten
   arcana: Strength
   level: 29
-  origin: normal
   stats:
     strength: 27
     magic: 13
@@ -3896,7 +3809,6 @@
 - name: Hanuman
   arcana: Strength
   level: 36
-  origin: normal
   stats:
     strength: 30
     magic: 17
@@ -3931,7 +3843,6 @@
 - name: White Rider
   arcana: Strength
   level: 46
-  origin: normal
   stats:
     strength: 36
     magic: 27
@@ -3966,7 +3877,6 @@
 - name: Siegfried
   arcana: Strength
   level: 54
-  origin: normal
   stats:
     strength: 44
     magic: 29
@@ -4003,7 +3913,6 @@
 - name: Kali
   arcana: Strength
   level: 63
-  origin: normal
   stats:
     strength: 53
     magic: 30
@@ -4036,7 +3945,6 @@
 - name: Atavaka
   arcana: Strength
   level: 72
-  origin: locked
   unlock: Strength rank 10 (max Strength Social Link)
   stats:
     strength: 63
@@ -4073,7 +3981,6 @@
 - name: Inugami
   arcana: Hanged Man
   level: 10
-  origin: normal
   stats:
     strength: 4
     magic: 8
@@ -4103,7 +4010,6 @@
 - name: Take-Minakata
   arcana: Hanged Man
   level: 20
-  origin: normal
   stats:
     strength: 14
     magic: 14
@@ -4138,7 +4044,6 @@
 - name: Orthrus
   arcana: Hanged Man
   level: 27
-  origin: normal
   stats:
     strength: 22
     magic: 14
@@ -4173,7 +4078,6 @@
 - name: Vasuki
   arcana: Hanged Man
   level: 38
-  origin: normal
   stats:
     strength: 27
     magic: 27
@@ -4207,7 +4111,6 @@
 - name: Hecatoncheires
   arcana: Hanged Man
   level: 47
-  origin: normal
   stats:
     strength: 37
     magic: 24
@@ -4246,7 +4149,7 @@
 - name: Mada
   arcana: Hanged Man
   level: 57
-  origin: special
+  fusion: special
   inherit: fire a
   stats:
     strength: 42
@@ -4290,7 +4193,6 @@
 - name: Hell Biker
   arcana: Hanged Man
   level: 65
-  origin: locked
   unlock: Shinjiro's Linked Episodes (Incomplete Form)
   inherit: dark a
   stats:
@@ -4327,7 +4229,6 @@
 - name: Attis
   arcana: Hanged Man
   level: 73
-  origin: locked
   unlock: Hanged Man rank 10 (max Hanged Man Social Link)
   stats:
     strength: 45
@@ -4368,7 +4269,6 @@
 - name: Pisaca
   arcana: Death
   level: 15
-  origin: normal
   stats:
     strength: 10
     magic: 13
@@ -4402,7 +4302,7 @@
 - name: Pale Rider
   arcana: Death
   level: 23
-  origin: special
+  fusion: special
   stats:
     strength: 20
     magic: 18
@@ -4438,7 +4338,6 @@
 - name: Loa
   arcana: Death
   level: 33
-  origin: normal
   stats:
     strength: 21
     magic: 26
@@ -4471,7 +4370,6 @@
 - name: Samael
   arcana: Death
   level: 41
-  origin: normal
   stats:
     strength: 26
     magic: 31
@@ -4509,7 +4407,6 @@
 - name: Mot
   arcana: Death
   level: 58
-  origin: normal
   stats:
     strength: 37
     magic: 42
@@ -4545,7 +4442,7 @@
 - name: Alice
   arcana: Death
   level: 68
-  origin: special
+  fusion: special
   stats:
     strength: 35
     magic: 62
@@ -4580,7 +4477,7 @@
 - name: Thanatos
   arcana: Death
   level: 78
-  origin: special
+  fusion: special
   unlock: Death rank 10 (max Death Social Link)
   stats:
     strength: 52
@@ -4622,7 +4519,6 @@
 - name: Nigi Mitama
   arcana: Temperance
   level: 12
-  origin: normal
   stats:
     strength: 6
     magic: 10
@@ -4654,7 +4550,6 @@
 - name: Mitra
   arcana: Temperance
   level: 22
-  origin: normal
   stats:
     strength: 13
     magic: 19
@@ -4688,7 +4583,6 @@
 - name: Genbu
   arcana: Temperance
   level: 30
-  origin: normal
   stats:
     strength: 18
     magic: 17
@@ -4723,7 +4617,6 @@
 - name: Seiryu
   arcana: Temperance
   level: 38
-  origin: normal
   stats:
     strength: 24
     magic: 31
@@ -4756,7 +4649,6 @@
 - name: Okuninushi
   arcana: Temperance
   level: 44
-  origin: normal
   stats:
     strength: 35
     magic: 32
@@ -4792,7 +4684,6 @@
 - name: Suzaku
   arcana: Temperance
   level: 55
-  origin: normal
   stats:
     strength: 31
     magic: 40
@@ -4825,7 +4716,6 @@
 - name: Byakko
   arcana: Temperance
   level: 63
-  origin: locked
   unlock: Koromaru's Linked Episodes (Koromaru's Collar)
   stats:
     strength: 45
@@ -4862,7 +4752,6 @@
 - name: Yurlungur
   arcana: Temperance
   level: 71
-  origin: locked
   unlock: Temperance rank 10 (max Temperance Social Link)
   stats:
     strength: 41
@@ -4898,7 +4787,6 @@
 - name: Lilim
   arcana: Devil
   level: 8
-  origin: normal
   stats:
     strength: 4
     magic: 10
@@ -4927,7 +4815,6 @@
 - name: Mokoi
   arcana: Devil
   level: 18
-  origin: normal
   stats:
     strength: 7
     magic: 7
@@ -4958,7 +4845,6 @@
 - name: Baphomet
   arcana: Devil
   level: 30
-  origin: normal
   stats:
     strength: 20
     magic: 25
@@ -4992,7 +4878,6 @@
 - name: Incubus
   arcana: Devil
   level: 37
-  origin: normal
   stats:
     strength: 22
     magic: 30
@@ -5028,7 +4913,6 @@
 - name: Succubus
   arcana: Devil
   level: 47
-  origin: normal
   heart_item: Soul Sea Droplet
   stats:
     strength: 26
@@ -5065,7 +4949,6 @@
 - name: Pazuzu
   arcana: Devil
   level: 56
-  origin: normal
   stats:
     strength: 34
     magic: 42
@@ -5100,7 +4983,6 @@
 - name: Lilith
   arcana: Devil
   level: 65
-  origin: normal
   heart_item: Soul Sea Drop
   stats:
     strength: 35
@@ -5137,7 +5019,6 @@
 - name: Abaddon
   arcana: Devil
   level: 76
-  origin: normal
   heart_item: Abyssal King Tooth
   stats:
     strength: 53
@@ -5178,7 +5059,7 @@
 - name: Beelzebub
   arcana: Devil
   level: 81
-  origin: special
+  fusion: special
   unlock: Devil Social Link rank 10
   heart_item: Lord of Flies Wings
   stats:
@@ -5223,7 +5104,6 @@
 - name: Eligor
   arcana: Tower
   level: 31
-  origin: normal
   stats:
     strength: 26
     magic: 21
@@ -5255,7 +5135,6 @@
 - name: Cu Chulainn
   arcana: Tower
   level: 40
-  origin: normal
   heart_item: Fetching Hero's Comb
   stats:
     strength: 33
@@ -5327,7 +5206,6 @@
 - name: Bishamonten
   arcana: Tower
   level: 60
-  origin: normal
   stats:
     strength: 50
     magic: 38
@@ -5361,7 +5239,6 @@
 - name: Qitian Dasheng
   arcana: Tower
   level: 67
-  origin: normal
   stats:
     strength: 52
     magic: 38
@@ -5396,7 +5273,7 @@
 - name: Mara
   arcana: Tower
   level: 75
-  origin: special
+  fusion: special
   heart_item: Mara's Head
   stats:
     strength: 60
@@ -5435,7 +5312,7 @@
 - name: Masakado
   arcana: Tower
   level: 79
-  origin: special
+  fusion: special
   heart_item: Emperor's Sake Cup
   stats:
     strength: 67
@@ -5475,7 +5352,7 @@
 - name: Shiva
   arcana: Tower
   level: 82
-  origin: special
+  fusion: special
   heart_item: Destroyer's Drums
   stats:
     strength: 63
@@ -5515,7 +5392,6 @@
 - name: Chi You
   arcana: Tower
   level: 86
-  origin: locked
   unlock: Tower Social Link rank 10 (Reserve Tag)
   heart_item: Bull Warrior Horns
   stats:
@@ -5555,7 +5431,6 @@
 - name: Neko Shogun
   arcana: Star
   level: 17
-  origin: normal
   stats:
     strength: 15
     magic: 12
@@ -5587,7 +5462,6 @@
 - name: Setanta
   arcana: Star
   level: 29
-  origin: normal
   stats:
     strength: 26
     magic: 19
@@ -5652,7 +5526,6 @@
 - name: Kaiwan
   arcana: Star
   level: 42
-  origin: normal
   stats:
     strength: 23
     magic: 28
@@ -5689,7 +5562,6 @@
 - name: Ganesha
   arcana: Star
   level: 51
-  origin: normal
   stats:
     strength: 39
     magic: 31
@@ -5757,7 +5629,6 @@
 - name: Garuda
   arcana: Star
   level: 64
-  origin: normal
   stats:
     strength: 45
     magic: 41
@@ -5795,7 +5666,6 @@
 - name: Houou
   arcana: Star
   level: 70
-  origin: normal
   heart_item: Soul Sea Drop
   stats:
     strength: 35
@@ -5834,7 +5704,6 @@
 - name: Saturnus
   arcana: Star
   level: 76
-  origin: locked
   unlock: Ryoji's Music Box (all Ryoji Linked Episodes)
   heart_item: Black Sun Candle
   stats:
@@ -5872,7 +5741,6 @@
 - name: Helel
   arcana: Star
   level: 88
-  origin: locked
   unlock: Star Social Link rank 10
   stats:
     strength: 63
@@ -5910,7 +5778,6 @@
 - name: Gurulu
   arcana: Moon
   level: 14
-  origin: normal
   stats:
     strength: 13
     magic: 8
@@ -5946,7 +5813,6 @@
 - name: Yamata-no-Orochi
   arcana: Moon
   level: 25
-  origin: normal
   heart_item: Soul Sea Driblet
   stats:
     strength: 19
@@ -6017,7 +5883,6 @@
 - name: Girimekhala
   arcana: Moon
   level: 39
-  origin: normal
   stats:
     strength: 36
     magic: 26
@@ -6053,7 +5918,6 @@
 - name: Dionysus
   arcana: Moon
   level: 49
-  origin: normal
   stats:
     strength: 30
     magic: 38
@@ -6088,7 +5952,6 @@
 - name: Chernobog
   arcana: Moon
   level: 56
-  origin: normal
   heart_item: Soul Sea Drop
   stats:
     strength: 48
@@ -6125,7 +5988,6 @@
 - name: Seth
   arcana: Moon
   level: 62
-  origin: normal
   stats:
     strength: 47
     magic: 49
@@ -6159,7 +6021,6 @@
 - name: Baal Zebul
   arcana: Moon
   level: 72
-  origin: normal
   stats:
     strength: 51
     magic: 56
@@ -6195,7 +6056,6 @@
 - name: Sandalphon
   arcana: Moon
   level: 80
-  origin: locked
   unlock: Moon Social Link rank 10
   heart_item: Prayer Angel Garland
   stats:
@@ -6236,7 +6096,6 @@
 - name: Yatagarasu
   arcana: Sun
   level: 24
-  origin: normal
   stats:
     strength: 16
     magic: 16
@@ -6269,7 +6128,6 @@
 - name: Thunderbird
   arcana: Sun
   level: 35
-  origin: normal
   inherit: magic a
   stats:
     strength: 18
@@ -6300,7 +6158,6 @@
 - name: Quetzalcoatl
   arcana: Sun
   level: 45
-  origin: normal
   stats:
     strength: 25
     magic: 35
@@ -6334,7 +6191,6 @@
 - name: Jatayu
   arcana: Sun
   level: 55
-  origin: normal
   inherit: slash a
   heart_item: Soul Sea Drop
   stats:
@@ -6374,7 +6230,6 @@
 - name: Horus
   arcana: Sun
   level: 67
-  origin: locked
   unlock: Akihiko's Linked Episode complete (Akihiko's Hand Wraps)
   inherit: light a
   heart_item: Eye of Wadjet
@@ -6413,7 +6268,6 @@
 - name: Vishnu
   arcana: Sun
   level: 78
-  origin: normal
   stats:
     strength: 65
     magic: 55
@@ -6448,7 +6302,7 @@
 - name: Asura
   arcana: Sun
   level: 85
-  origin: special
+  fusion: special
   unlock: >-
     Sun rank 10; Rakshasa + Girimekhala + Bishamonten + Qitian Dasheng + Atavaka
     + Vishnu
@@ -6489,7 +6343,6 @@
 - name: Anubis
   arcana: Judgement
   level: 40
-  origin: normal
   stats:
     strength: 27
     magic: 35
@@ -6521,7 +6374,6 @@
 - name: Trumpeter
   arcana: Judgement
   level: 59
-  origin: normal
   inherit: almighty
   stats:
     strength: 44
@@ -6559,7 +6411,6 @@
 - name: Michael
   arcana: Judgement
   level: 70
-  origin: locked
   unlock: Ken's Social Link max (Ken's Silver Key)
   stats:
     strength: 56
@@ -6597,7 +6448,6 @@
 - name: Satan
   arcana: Judgement
   level: 82
-  origin: normal
   stats:
     strength: 55
     magic: 68
@@ -6634,7 +6484,7 @@
 - name: Lucifer
   arcana: Judgement
   level: 89
-  origin: special
+  fusion: special
   unlock: >-
     Elizabeth's Request #81; Samael + Abaddon + Beelzebub + Satan + Helel
   stats:
@@ -6671,7 +6521,7 @@
 - name: Messiah
   arcana: Judgement
   level: 91
-  origin: special
+  fusion: special
   unlock: Judgement rank 10; Orpheus + Thanatos
   inherit: light a
   heart_item: Savior's Augite
@@ -6716,7 +6566,6 @@
 - name: Nidhoggr
   arcana: Aeon
   level: 47
-  origin: normal
   inherit: elec d
   stats:
     strength: 36
@@ -6755,7 +6604,6 @@
 - name: Uriel
   arcana: Aeon
   level: 57
-  origin: normal
   stats:
     strength: 47
     magic: 42
@@ -6793,7 +6641,6 @@
 - name: Ananta
   arcana: Aeon
   level: 73
-  origin: normal
   stats:
     strength: 51
     magic: 51
@@ -6829,7 +6676,7 @@
 - name: Metatron
   arcana: Aeon
   level: 87
-  origin: special
+  fusion: special
   unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
   stats:
     strength: 60

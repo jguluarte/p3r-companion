@@ -2,7 +2,7 @@ import { z } from "zod";
 import jsyaml from "js-yaml";
 
 import { Arcana } from "@js/arcana/arcana.js";
-import { AFFINITY, ELEMENT, ORIGIN, TAG } from "@constants";
+import { AFFINITY, ELEMENT, FUSION, TAG } from "@constants";
 
 const names = (constants) => Object.values(constants).map(({ name }) => name);
 
@@ -20,7 +20,7 @@ const Schema = z.object({
   level: z.int().min(1).max(99),
   arcana: z.string(),
 
-  origin: z.enum(ORIGIN).optional(),
+  fusion: z.enum(FUSION).default(FUSION.NORMAL),
   dlc: z.string().optional(),
 
   affinities: z.partialRecord(Element, Affinity),
@@ -31,14 +31,15 @@ export class Persona {
 
   #affinities;
 
-  constructor({ name, level, arcana, origin, dlc, affinities }) {
+  constructor({ name, level, arcana, fusion, dlc, affinities }) {
     this.name = name;
     this.level = level;
     this.arcana = new Arcana(arcana);
+    this.fusionType = fusion;
 
     this.tags = [];
     if (dlc) this.tags.push(TAG.DLC);
-    if (origin === ORIGIN.SPECIAL) this.tags.push(TAG.SPECIAL);
+    if (fusion === FUSION.SPECIAL) this.tags.push(TAG.SPECIAL);
 
     this.#affinities = affinities;
   }

@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { AFFINITY, ELEMENT, TAG } from "@constants";
+import { AFFINITY, ELEMENT, FUSION, TAG } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
@@ -26,6 +26,20 @@ describe("a Persona", () => {
     const { level, ...pixie } = fixture.pixie;
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+  });
+});
+
+describe("a Persona's fusion", () => {
+  test("is normal where the data leaves it unsaid", () => {
+    const jackFrost = Persona.fromYAML(fixture.jackFrost);
+
+    expect(jackFrost.fusionType).toBe(FUSION.NORMAL);
+  });
+
+  test("is special where the data says so", () => {
+    const blackFrost = Persona.fromYAML(fixture.blackFrost);
+
+    expect(blackFrost.fusionType).toBe(FUSION.SPECIAL);
   });
 });
 
