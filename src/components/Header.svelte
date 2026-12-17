@@ -27,12 +27,9 @@
     <nav aria-label="Sections">
         {#each tabs as tab (tab.route)}
             {#if tab.disabled}
-                <span class="tab" role="link" aria-disabled="true"
-                    >{tab.name}</span
-                >
+                <span role="link" aria-disabled="true">{tab.name}</span>
             {:else}
                 <a
-                    class="tab"
                     href="#{tab.route}"
                     aria-current={getAriaCurrent(tab)}
                     >{tab.name}</a

@@ -100,30 +100,31 @@ header {
         @media (width < $one-row-header-width) {
             border-top: 1px solid $border;
         }
-    }
 
-    .tab {
-        flex: 1;
-        display: grid;
-        place-items: center;
-        min-height: 44px;
+        a,
+        [role="link"] {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            min-height: 44px;
 
-        font: 700 12px $mono-font;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-decoration: none;
-        color: $text-secondary;
+            font: 700 12px $mono-font;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: $text-secondary;
 
-        border-bottom: 3px solid transparent;
+            border-bottom: 3px solid transparent;
 
-        &[aria-current="page"] {
-            color: $text-primary;
-            border-bottom-color: $accent;
-        }
+            &[aria-current="page"] {
+                color: $text-primary;
+                border-bottom-color: $accent;
+            }
 
-        &[aria-disabled="true"] {
-            opacity: 0.4;
-            cursor: default;
+            &[aria-disabled="true"] {
+                opacity: 0.4;
+                cursor: default;
+            }
         }
     }
 }
