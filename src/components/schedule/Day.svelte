@@ -1,5 +1,8 @@
 <script>
+    import { getContext } from "svelte";
+
     import { TIME_OF_DAY } from "@constants";
+    import { Game } from "@js/game.svelte.js";
     import * as Schedule from "@js/schedule/schedule.js";
 
     import Activity from "@components/schedule/Activity.svelte";
@@ -7,6 +10,8 @@
     import PersonaChecklist from "@components/schedule/PersonaChecklist.svelte";
 
     let { day, previous } = $props();
+
+    const game = getContext(Game);
 
     const ENTRY_OF_SCHEDULE = new Map([
         [Schedule.Activity, Activity],
@@ -25,6 +30,7 @@
 
     const date = $derived(shortDate(day.date));
     const weekday = $derived(weekdayOf(day.date));
+    const current = $derived(game.isToday(day) ? "date" : undefined);
 
     const freeDays = $derived(previous ? day.freeDaysSince(previous) : []);
     const freeBefore = $derived(listDates(freeDays.map(shortDate)));
@@ -36,7 +42,7 @@
     }
 </script>
 
-<day>
+<day aria-current={current}>
     <heading>
         <h3>{date} <weekday>{weekday}</weekday></h3>
         {#if freeBefore}<free>Free before: {freeBefore}</free>{/if}

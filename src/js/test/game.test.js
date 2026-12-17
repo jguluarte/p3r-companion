@@ -1,50 +1,141 @@
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
-import {
-  Game,
-  UnknownTimeOfDay,
-  DateOutsideSchedule,
-} from "@js/game.svelte.js";
+import { Game } from "@js/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
+import { scheduleFromYAML } from "@js/schedule/schedule.js";
 
-describe("the game's date", () => {
-  test("takes a day in the schedule", () => {
-    const game = new Game();
-    const date = new Date(2009, 3, 21);
+import * as raw from "@js/schedule/test/april.js";
 
-    game.date = date;
+const storyBattle = scheduleFromYAML(raw.storyBattle);
+const stayAwake = scheduleFromYAML(raw.stayAwake);
+const haveThese = scheduleFromYAML(raw.haveThese);
+const kazushi = scheduleFromYAML(raw.kazushi);
 
-    expect(game.date).toBe(date);
-  });
+const timeline = new Timeline([storyBattle, stayAwake, haveThese, kazushi]);
 
-  test("refuses the day before the schedule starts", () => {
-    const game = new Game();
-    const date = new Date(2009, 3, 7);
+describe("a new game", () => {
+  test("has what comes before 4/18 Evening checked off", () => {
+    const game = new Game(timeline);
 
-    expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
-  });
-
-  test("refuses the day after the schedule ends", () => {
-    const game = new Game();
-    const date = new Date(2010, 2, 5);
-
-    expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
+    expect(game.isCheckedOff(storyBattle)).toBe(true);
   });
 });
 
-describe("the game's time of day", () => {
-  test("takes a time of day", () => {
-    const game = new Game();
-    const timeOfDay = TIME_OF_DAY.AFTER_SCHOOL;
+describe("where he is in the game", () => {
+  test("is the first entry not checked off", () => {
+    const game = new Game(timeline);
 
-    game.timeOfDay = timeOfDay;
-
-    expect(game.timeOfDay).toBe(timeOfDay);
+    expect(game.date).toEqual(new Date(2009, 3, 21));
+    expect(game.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
   });
 
-  test("refuses one it doesn't know", () => {
-    const game = new Game();
+  test("moves on as he checks entries off", () => {
+    const game = new Game(timeline);
 
-    expect(() => (game.timeOfDay = "Brunch")).toThrow(UnknownTimeOfDay);
+    game.checkOff(stayAwake);
+
+    expect(game.timeOfDay).toBe(TIME_OF_DAY.DARK_HOUR);
+  });
+
+  test("moves back to an entry he unchecks", () => {
+    const game = new Game(timeline);
+
+    game.checkOff(stayAwake);
+    game.checkOff(haveThese);
+    game.uncheck(stayAwake);
+
+    expect(game.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
+  });
+
+  test("is all done once everything is checked off", () => {
+    const game = new Game(timeline);
+
+    [stayAwake, haveThese, kazushi].forEach(game.checkOff);
+
+    expect(game.isAllCheckedOff).toBe(true);
+  });
+});
+
+describe("the day he's in", () => {
+  test("is the day of the first entry not checked off", () => {
+    const game = new Game(timeline);
+    const [april9, april21, april24] = timeline.days;
+
+    expect(game.isToday(april9)).toBe(false);
+    expect(game.isToday(april21)).toBe(true);
+    expect(game.isToday(april24)).toBe(false);
+  });
+});
+
+describe("the game's progress", () => {
+  test("is the share of entries checked off", () => {
+    const game = new Game(timeline);
+
+    game.checkOff(stayAwake);
+
+    expect(game.progress).toBe(0.5);
+  });
+});
+
+describe("a Persona checklist", () => {
+  const { personas } = haveThese;
+  const [araMitama, ...others] = personas;
+
+  test("is checked off with its last Persona", () => {
+    const game = new Game(timeline);
+
+    personas.forEach((persona) => game.checkOffPersona(haveThese, persona));
+
+    expect(game.isCheckedOff(haveThese)).toBe(true);
+  });
+
+  test("isn't checked off while a Persona is left", () => {
+    const game = new Game(timeline);
+
+    others.forEach((persona) => game.checkOffPersona(haveThese, persona));
+
+    expect(game.isCheckedOff(haveThese)).toBe(false);
+  });
+
+  test("checked off has every Persona checked off", () => {
+    const game = new Game(timeline);
+
+    game.checkOff(haveThese);
+
+    personas.forEach((persona) => {
+      expect(game.isPersonaCheckedOff(haveThese, persona)).toBe(true);
+    });
+  });
+
+  test("is unchecked with any of its Personas", () => {
+    const game = new Game(timeline);
+
+    game.checkOff(haveThese);
+    game.uncheckPersona(haveThese, araMitama);
+
+    expect(game.isCheckedOff(haveThese)).toBe(false);
+  });
+
+  test("keeps the others checked off when one is unchecked", () => {
+    const game = new Game(timeline);
+
+    game.checkOff(haveThese);
+    game.uncheckPersona(haveThese, araMitama);
+
+    others.forEach((persona) => {
+      expect(game.isPersonaCheckedOff(haveThese, persona)).toBe(true);
+    });
+  });
+
+  test("unchecked has none of its Personas checked off", () => {
+    const game = new Game(timeline);
+
+    personas.forEach((persona) => game.checkOffPersona(haveThese, persona));
+    game.uncheck(haveThese);
+
+    personas.forEach((persona) => {
+      expect(game.isPersonaCheckedOff(haveThese, persona)).toBe(false);
+    });
   });
 });

@@ -27,6 +27,19 @@ describe("the Timeline", () => {
       "Reach level 12",
     ]);
   });
+
+  test("gives the Schedules before a date and time of day", () => {
+    const yaml = [raw.darkHour, raw.afternoon, raw.evening];
+    const timeline = Timeline.fromYAML(yaml);
+
+    const april21Afternoon = {
+      date: new Date(2009, 3, 21),
+      timeOfDay: TIME_OF_DAY.AFTERNOON,
+    };
+    const before = timeline.schedulesBefore(april21Afternoon);
+
+    expect(wordsOf(before)).toEqual(["Karaoke solo"]);
+  });
 });
 
 describe("the Timeline's days", () => {

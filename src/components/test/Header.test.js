@@ -2,6 +2,8 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
+import * as raw from "@js/schedule/test/april.js";
 
 import Header from "@components/Header.svelte";
 
@@ -11,10 +13,12 @@ vi.mock("$app/state", () => ({ page }));
 
 afterEach(cleanup);
 
-function renderHeader(route) {
+const timeline = Timeline.fromYAML([raw.evening, raw.afternoon]);
+
+function renderHeader(route, game = new Game(timeline)) {
   page.route.id = route;
 
-  render(Header, { props: { game: new Game(), showActiveSchedule() {} } });
+  render(Header, { props: { game, showActiveSchedule() {} } });
 }
 
 describe("the tabs in the header", () => {
@@ -54,5 +58,19 @@ describe("the tabs in the header", () => {
     expect(social.hasAttribute("href")).toBe(false);
     expect(fuse.getAttribute("aria-disabled")).toBe("true");
     expect(fuse.hasAttribute("href")).toBe(false);
+  });
+});
+
+describe("the header's progress bar", () => {
+  test("fills with the share of entries checked off", () => {
+    const game = new Game(timeline);
+    const [karaoke] = timeline.schedules;
+
+    game.checkOff(karaoke);
+    renderHeader("/", game);
+
+    const bar = screen.getByRole("progressbar", { name: "Checked off" });
+
+    expect(bar.value).toBe(0.5);
   });
 });

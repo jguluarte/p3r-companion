@@ -2,20 +2,26 @@
     import "../css/page.scss";
 
     import { page } from "$app/state";
+    import { setContext } from "svelte";
     import { goto, afterNavigate } from "$app/navigation";
 
     import { Game } from "@js/game.svelte.js";
+    import { TIMELINE } from "@js/schedule/timeline.js";
 
     import Header from "@components/Header.svelte";
 
     let { children } = $props();
 
-    const game = new Game();
+    const game = new Game(TIMELINE);
+
+    setContext(Game, game);
 
     let main;
 
-    const showActiveSchedule = () => {
-        if (page.route.id !== "/") goto("#/", { replaceState: true });
+    const showActiveSchedule = async () => {
+        if (page.route.id !== "/") await goto("#/", { replaceState: true });
+
+        document.querySelector("day[aria-current=date]")?.scrollIntoView();
     };
 
     afterNavigate(({ type }) => {

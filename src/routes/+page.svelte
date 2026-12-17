@@ -1,13 +1,17 @@
 <script>
-    import { TIMELINE } from "@js/schedule/timeline.js";
+    import { getContext } from "svelte";
+
+    import { Game } from "@js/game.svelte.js";
 
     import Day from "@components/schedule/Day.svelte";
     import PageTitle from "@components/PageTitle.svelte";
 
+    const game = getContext(Game);
+
     const monthAndYear = { month: "long", year: "numeric" };
     const monthOf = (day) => day.date.toLocaleDateString("en-US", monthAndYear);
 
-    const months = Map.groupBy(TIMELINE.days, monthOf);
+    const months = Map.groupBy(game.timeline.days, monthOf);
 </script>
 
 <PageTitle name="Schedule" />

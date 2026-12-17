@@ -13,8 +13,19 @@ $one-row-header-width: 724px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
+$progress-height: 3px;
 
-$edge: 1px solid $border;
+$edge-width: 1px;
+$edge: $edge-width solid $border;
+
+$header-padding: 4px;
+$header-row-gap: 6px;
+$header-bottom: $progress-height + $edge-width;
+$header-rows: $bar-button-size + $header-row-gap + $edge-width + $touch-target;
+$one-row-header-height: $header-padding + $touch-target + $header-bottom;
+$two-row-header-height: $header-padding + $header-rows + $header-bottom;
+
+$day-gap: 10px;
 
 * {
     box-sizing: border-box;
@@ -66,6 +77,14 @@ button {
     @return max(16px, env(safe-area-inset-#{$side}), (100% - $page-width) / 2);
 }
 
+html {
+    scroll-padding-top: $one-row-header-height + $day-gap;
+
+    @media (width < $one-row-header-width) {
+        scroll-padding-top: $two-row-header-height + $day-gap;
+    }
+}
+
 h1 {
     margin: 0;
     padding: 20px header-inset(right) 8px header-inset(left);
@@ -82,12 +101,13 @@ header {
     flex-wrap: wrap;
     align-items: center;
     gap: 0 12px;
-    padding: 4px header-inset(right) 0 header-inset(left);
+    padding-block: $header-padding $progress-height;
+    padding-inline: header-inset(left) header-inset(right);
     background: $bg-color-alt;
     border-bottom: $edge;
 
     @media (width < $one-row-header-width) {
-        row-gap: 6px;
+        row-gap: $header-row-gap;
     }
 
     group {
@@ -135,6 +155,23 @@ header {
                 color: inherit;
                 text-decoration: none;
             }
+        }
+    }
+
+    progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: $progress-height;
+        appearance: none;
+
+        &::-webkit-progress-bar {
+            background: $border;
+        }
+
+        &::-webkit-progress-value {
+            background: $accent;
         }
     }
 }
@@ -335,12 +372,17 @@ $kind-colors: (
 day {
     display: block;
     container-type: inline-size;
-    margin-bottom: 10px;
+    margin-bottom: $day-gap;
     padding: 10px 12px;
 
     background: $bg-color-alt;
     border: $edge;
     border-radius: 14px;
+
+    &[aria-current="date"] {
+        border-color: $accent;
+        box-shadow: 0 0 0 $edge-width $accent;
+    }
 
     heading {
         display: flex;

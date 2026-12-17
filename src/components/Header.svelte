@@ -39,4 +39,6 @@
             {/if}
         {/each}
     </nav>
+
+    <progress aria-label="Checked off" value={game.progress}></progress>
 </header>

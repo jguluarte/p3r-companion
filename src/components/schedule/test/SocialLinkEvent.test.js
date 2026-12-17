@@ -1,15 +1,21 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
+import { Game } from "@js/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import { scheduleFromYAML } from "@js/schedule/schedule.js";
 import * as raw from "@js/schedule/test/april.js";
 
+import { gameContext } from "@components/test/game-context.js";
 import SocialLinkEvent from "@components/schedule/SocialLinkEvent.svelte";
 
 afterEach(cleanup);
 
 function renderEvent(yaml) {
-  render(SocialLinkEvent, { props: { schedule: scheduleFromYAML(yaml) } });
+  const schedule = scheduleFromYAML(yaml);
+  const game = new Game(new Timeline([schedule]));
+
+  render(SocialLinkEvent, { props: { schedule }, context: gameContext(game) });
 }
 
 describe("a Social Link event's entry", () => {

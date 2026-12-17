@@ -34,6 +34,12 @@ export class Timeline {
 
     return [...byDate.values()].map((schedules) => new Day(schedules));
   }
+
+  schedulesBefore(moment) {
+    const isBefore = (schedule) => inOrder(schedule, moment) < 0;
+
+    return this.schedules.filter(isBefore);
+  }
 }
 
 export const TIMELINE = Timeline.fromYAML(jsyaml.load(scheduleYaml));

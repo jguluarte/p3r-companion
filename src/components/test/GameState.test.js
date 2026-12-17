@@ -2,12 +2,16 @@ import { flushSync } from "svelte";
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
-import { TIME_OF_DAY } from "@constants";
 import { Game } from "@js/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
+import * as raw from "@js/schedule/test/april.js";
 
 import GameState from "@components/GameState.svelte";
 
 afterEach(cleanup);
+
+const timeline = Timeline.fromYAML([raw.evening, raw.afternoon]);
+const [karaoke, stayAwake] = timeline.schedules;
 
 function renderGameState(game) {
   render(GameState, { props: { game, onclick() {} } });
@@ -16,20 +20,30 @@ function renderGameState(game) {
 }
 
 describe("the game state button", () => {
-  test("shows the game's date and time of day", () => {
-    const button = renderGameState(new Game());
+  test("shows the date and time of day he's at", () => {
+    const button = renderGameState(new Game(timeline));
 
     expect(button.textContent).toBe("4/18 ~ Evening");
   });
 
-  test("follows the game as its day moves on", () => {
-    const game = new Game();
+  test("follows him as he checks entries off", () => {
+    const game = new Game(timeline);
     const button = renderGameState(game);
 
-    game.date = new Date(2009, 3, 19);
-    game.timeOfDay = TIME_OF_DAY.AFTERNOON;
+    game.checkOff(karaoke);
     flushSync();
 
-    expect(button.textContent).toBe("4/19 ~ Afternoon");
+    expect(button.textContent).toBe("4/21 ~ Afternoon");
+  });
+
+  test("says all are done once everything is checked off", () => {
+    const game = new Game(timeline);
+    const button = renderGameState(game);
+
+    game.checkOff(karaoke);
+    game.checkOff(stayAwake);
+    flushSync();
+
+    expect(button.textContent).toBe("All 2 done");
   });
 });

@@ -1,15 +1,21 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
+import { Game } from "@js/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import { scheduleFromYAML } from "@js/schedule/schedule.js";
 import * as raw from "@js/schedule/test/april.js";
 
 import Activity from "@components/schedule/Activity.svelte";
+import { gameContext } from "@components/test/game-context.js";
 
 afterEach(cleanup);
 
 function renderActivity(yaml) {
-  render(Activity, { props: { schedule: scheduleFromYAML(yaml) } });
+  const schedule = scheduleFromYAML(yaml);
+  const game = new Game(new Timeline([schedule]));
+
+  render(Activity, { props: { schedule }, context: gameContext(game) });
 }
 
 describe("an Activity's entry", () => {
@@ -43,5 +49,34 @@ describe("an Activity's entry", () => {
     const name = "Story tartarus Story battle";
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+  });
+});
+
+describe("an entry's checkbox", () => {
+  const stayAwake = scheduleFromYAML(raw.stayAwake);
+
+  test("checks the entry off", async () => {
+    const game = new Game(new Timeline([stayAwake]));
+
+    render(Activity, {
+      props: { schedule: stayAwake },
+      context: gameContext(game),
+    });
+    await fireEvent.click(screen.getByRole("checkbox"));
+
+    expect(game.isCheckedOff(stayAwake)).toBe(true);
+  });
+
+  test("unchecks an entry checked off", async () => {
+    const game = new Game(new Timeline([stayAwake]));
+
+    game.checkOff(stayAwake);
+    render(Activity, {
+      props: { schedule: stayAwake },
+      context: gameContext(game),
+    });
+    await fireEvent.click(screen.getByRole("checkbox"));
+
+    expect(game.isCheckedOff(stayAwake)).toBe(false);
   });
 });
