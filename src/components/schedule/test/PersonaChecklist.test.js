@@ -19,6 +19,7 @@ function renderChecklist(yaml) {
 }
 
 const checkbox = (name) => screen.getByRole("checkbox", { name });
+const showDone = (name) => screen.getByRole("button", { name });
 
 describe("a Persona checklist's entry", () => {
   test("has its own checkbox, then one for each Persona", () => {
@@ -49,17 +50,45 @@ describe("a Persona checklist's checkboxes", () => {
 
     expect(entry.checked).toBe(true);
   });
+});
 
-  test("check off every Persona with the entry", async () => {
+describe("a Persona checklist checked off", () => {
+  test("folds its Personas into its line", async () => {
     renderChecklist(raw.fuseThese);
 
     const entry = checkbox("fuse Fuse these Personas");
-    const jackFrost = checkbox("Jack Frost Lv 8");
-    const omoikane = checkbox("Omoikane Lv 7");
 
     await fireEvent.click(entry);
 
-    expect(jackFrost.checked).toBe(true);
-    expect(omoikane.checked).toBe(true);
+    expect(screen.getAllByRole("checkbox")).toEqual([entry]);
+  });
+});
+
+describe("a Persona checked off", () => {
+  test("folds into its row", async () => {
+    renderChecklist(raw.haveThese);
+
+    await fireEvent.click(checkbox("Pixie Lv 2"));
+
+    const name = "Pixie Lv 2";
+
+    expect(screen.queryByRole("checkbox", { name })).toBeNull();
+  });
+
+  test("is counted on the row's Show done button", async () => {
+    renderChecklist(raw.haveThese);
+
+    await fireEvent.click(checkbox("Pixie Lv 2"));
+
+    expect(showDone("Show done: 1 Persona")).toBeTruthy();
+  });
+
+  test("shows again from the row's Show done button", async () => {
+    renderChecklist(raw.haveThese);
+
+    await fireEvent.click(checkbox("Pixie Lv 2"));
+    await fireEvent.click(showDone("Show done: 1 Persona"));
+
+    expect(checkbox("Pixie Lv 2").checked).toBe(true);
   });
 });

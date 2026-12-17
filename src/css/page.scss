@@ -390,6 +390,11 @@ day {
         align-items: center;
         gap: 4px 10px;
         min-height: $touch-target;
+
+        .show-done {
+            flex: 1 1 0;
+            max-width: max-content;
+        }
     }
 
     h3 {
@@ -469,6 +474,10 @@ day {
 
             personas {
                 flex-direction: column;
+            }
+
+            .show-done {
+                align-self: flex-start;
             }
         }
 
@@ -582,6 +591,27 @@ day {
             color: $text-color-alt;
         }
     }
+}
+
+// ===========================
+// Show done
+// ===========================
+
+.show-done {
+    padding: 0;
+    font-size: $note-size;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: left;
+    text-decoration: underline dashed;
+    text-underline-offset: 3px;
+    color: $text-color-alt;
+    background: transparent;
+    border: none;
+}
+
+main > .show-done {
+    margin-top: 16px;
 }
 
 // ===========================

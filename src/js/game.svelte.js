@@ -15,6 +15,13 @@ export class Game {
     this.timeline.schedules.find((schedule) => !this.isCheckedOff(schedule)),
   );
 
+  #schedulesBehind = $derived.by(() => {
+    const { schedules } = this.timeline;
+    const next = schedules.indexOf(this.#nextSchedule);
+
+    return new Set(this.isAllCheckedOff ? schedules : schedules.slice(0, next));
+  });
+
   constructor(timeline) {
     this.timeline = timeline;
 
@@ -38,6 +45,7 @@ export class Game {
   }
 
   isToday = (day) => day.schedules.includes(this.#nextSchedule);
+  isBehind = (schedule) => this.#schedulesBehind.has(schedule);
 
   isCheckedOff = (schedule) => this.#checkedOff.has(schedule);
   checkOff = (schedule) => this.#checkedOff.add(schedule);

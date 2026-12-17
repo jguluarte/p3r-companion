@@ -3,25 +3,39 @@
 
     import { Game } from "@js/game.svelte.js";
 
+    import ShowDone from "@components/ShowDone.svelte";
     import Day from "@components/schedule/Day.svelte";
     import PageTitle from "@components/PageTitle.svelte";
 
     const game = getContext(Game);
+    const days = game.timeline.days;
+
+    let isOpen = $state(false);
 
     const monthAndYear = { month: "long", year: "numeric" };
     const monthOf = (day) => day.date.toLocaleDateString("en-US", monthAndYear);
+    const months = Map.groupBy(days, monthOf);
 
-    const months = Map.groupBy(game.timeline.days, monthOf);
+    const isDayBehind = (day) => day.schedules.every(game.isBehind);
+    const isShown = (day) => isOpen || !isDayBehind(day);
+
+    const daysBehind = $derived(days.filter(isDayBehind));
 </script>
 
 <PageTitle name="Schedule" />
 
-{#each months as [month, days]}
-    <section>
-        <h2>{month}</h2>
+<ShowDone count={daysBehind.length} noun="day" bind:isOpen />
 
-        {#each days as day, index}
-            <Day {day} previous={days[index - 1]} />
-        {/each}
-    </section>
+{#each months as [month, daysOfMonth] (month)}
+    {#if daysOfMonth.some(isShown)}
+        <section>
+            <h2>{month}</h2>
+
+            {#each daysOfMonth as day, index (day)}
+                {#if isShown(day)}
+                    <Day {day} previous={daysOfMonth[index - 1]} />
+                {/if}
+            {/each}
+        </section>
+    {/if}
 {/each}

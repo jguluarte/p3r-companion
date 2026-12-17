@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/game.svelte.js";
 import { Timeline } from "@js/schedule/timeline.js";
@@ -10,12 +10,14 @@ import { gameContext } from "@components/test/game-context.js";
 
 afterEach(cleanup);
 
-function renderDay(yaml) {
-  const timeline = Timeline.fromYAML(yaml);
-  const [day] = timeline.days;
-  const context = gameContext(new Game(timeline));
+function renderFirstDay(game) {
+  const [day] = game.timeline.days;
 
-  render(Day, { props: { day }, context });
+  render(Day, { props: { day }, context: gameContext(game) });
+}
+
+function renderDay(yaml) {
+  renderFirstDay(new Game(Timeline.fromYAML(yaml)));
 }
 
 function renderSecondDay(yaml) {
@@ -100,5 +102,98 @@ describe("the day he's in", () => {
     const heading = screen.getByRole("heading", { name: "4/21 Tue" });
 
     expect(heading.closest("day").hasAttribute("aria-current")).toBe(false);
+  });
+});
+
+const april21 = Timeline.fromYAML([raw.afternoon, raw.darkHour, raw.fusion]);
+const [stayAwake, reachFloor, reachLevel] = april21.schedules;
+
+const showDone = (name) => screen.getByRole("button", { name });
+
+describe("a Day's entries behind him", () => {
+  test("fold away", () => {
+    const game = new Game(april21);
+
+    [stayAwake, reachFloor].forEach(game.checkOff);
+    renderFirstDay(game);
+
+    const name = "tartarus Reach floor 22";
+
+    expect(screen.queryByRole("checkbox", { name })).toBeNull();
+  });
+
+  test("fold their time of day when it has nothing else", () => {
+    const game = new Game(april21);
+
+    game.checkOff(stayAwake);
+    renderFirstDay(game);
+
+    const name = "Afternoon";
+
+    expect(screen.queryByRole("heading", { name })).toBeNull();
+  });
+});
+
+describe("an entry checked off ahead of him", () => {
+  test("stays in its place", () => {
+    const game = new Game(april21);
+
+    game.checkOff(reachFloor);
+    renderFirstDay(game);
+
+    const name = "tartarus Reach floor 22";
+
+    expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
+  });
+});
+
+describe("a Day's Show done button", () => {
+  test("names the times of day folded, then counts the other lines", () => {
+    const game = new Game(april21);
+
+    [stayAwake, reachFloor].forEach(game.checkOff);
+    renderFirstDay(game);
+
+    expect(showDone("Show done: Afternoon, 1 line")).toBeTruthy();
+  });
+
+  test("counts more than one line as lines", () => {
+    const game = new Game(april21);
+
+    [stayAwake, reachFloor, reachLevel].forEach(game.checkOff);
+    renderFirstDay(game);
+
+    expect(showDone("Show done: Afternoon, 2 lines")).toBeTruthy();
+  });
+
+  test("shows what was folded", async () => {
+    const game = new Game(april21);
+
+    game.checkOff(stayAwake);
+    renderFirstDay(game);
+    await fireEvent.click(showDone("Show done: Afternoon"));
+
+    const name = "school Stay awake in class";
+
+    expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
+  });
+
+  test("hides it again", async () => {
+    const game = new Game(april21);
+
+    game.checkOff(stayAwake);
+    renderFirstDay(game);
+    await fireEvent.click(showDone("Show done: Afternoon"));
+    await fireEvent.click(showDone("Hide done"));
+
+    const name = "school Stay awake in class";
+
+    expect(screen.queryByRole("checkbox", { name })).toBeNull();
+  });
+
+  test("isn't there with nothing folded", () => {
+    renderFirstDay(new Game(april21));
+
+    expect(screen.queryByRole("button")).toBeNull();
   });
 });

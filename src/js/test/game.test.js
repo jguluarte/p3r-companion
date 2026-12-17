@@ -68,6 +68,36 @@ describe("the day he's in", () => {
   });
 });
 
+describe("what's behind him", () => {
+  test("is what comes before where he is", () => {
+    const game = new Game(timeline);
+
+    expect(game.isBehind(storyBattle)).toBe(true);
+  });
+
+  test("isn't where he is", () => {
+    const game = new Game(timeline);
+
+    expect(game.isBehind(stayAwake)).toBe(false);
+  });
+
+  test("isn't an entry checked off ahead of where he is", () => {
+    const game = new Game(timeline);
+
+    game.checkOff(kazushi);
+
+    expect(game.isBehind(kazushi)).toBe(false);
+  });
+
+  test("is everything once everything is checked off", () => {
+    const game = new Game(timeline);
+
+    [stayAwake, haveThese, kazushi].forEach(game.checkOff);
+
+    expect(game.isBehind(kazushi)).toBe(true);
+  });
+});
+
 describe("the game's progress", () => {
   test("is the share of entries checked off", () => {
     const game = new Game(timeline);
