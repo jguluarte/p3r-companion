@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
+import { Game } from "@js/game.svelte.js";
+
 import Header from "@components/Header.svelte";
 
 const page = vi.hoisted(() => ({ route: { id: null } }));
@@ -12,9 +14,7 @@ afterEach(cleanup);
 function renderHeader(route) {
   page.route.id = route;
 
-  render(Header, {
-    props: { date: "4/18", timeOfDay: "Evening", showActiveSchedule() {} },
-  });
+  render(Header, { props: { game: new Game(), showActiveSchedule() {} } });
 }
 
 describe("the tabs in the header", () => {
