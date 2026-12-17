@@ -1,4 +1,45 @@
+import { TIME_OF_DAY } from "@constants";
+
+const FIRST_DAY = new Date(2009, 3, 8);
+const LAST_DAY = new Date(2010, 2, 4);
+
+export class DateOutsideSchedule extends Error {
+  constructor(date) {
+    super(`${date.toDateString()} is outside the schedule`);
+  }
+}
+
+export class UnknownTimeOfDay extends Error {
+  constructor(timeOfDay) {
+    super(`"${timeOfDay}" is not a time of day`);
+  }
+}
+
 export class Game {
-  date = $state("4/18");
-  timeOfDay = $state("Evening");
+  #date = $state(new Date(2009, 3, 18));
+  #timeOfDay = $state(TIME_OF_DAY.EVENING);
+
+  get date() {
+    return this.#date;
+  }
+
+  set date(date) {
+    const isInSchedule = date >= FIRST_DAY && date <= LAST_DAY;
+
+    if (!isInSchedule) throw new DateOutsideSchedule(date);
+
+    this.#date = date;
+  }
+
+  get timeOfDay() {
+    return this.#timeOfDay;
+  }
+
+  set timeOfDay(timeOfDay) {
+    const isKnown = Object.values(TIME_OF_DAY).includes(timeOfDay);
+
+    if (!isKnown) throw new UnknownTimeOfDay(timeOfDay);
+
+    this.#timeOfDay = timeOfDay;
+  }
 }

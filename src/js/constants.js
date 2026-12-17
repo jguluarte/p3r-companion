@@ -1,0 +1,10 @@
+export const TIME_OF_DAY = Object.freeze({
+  EARLY_MORNING: "Early morning",
+  MORNING: "Morning",
+  LUNCH: "Lunch",
+  AFTERNOON: "Afternoon",
+  DAYTIME: "Daytime",
+  AFTER_SCHOOL: "After school",
+  EVENING: "Evening",
+  DARK_HOUR: "Dark Hour",
+});

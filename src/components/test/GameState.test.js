@@ -2,6 +2,7 @@ import { flushSync } from "svelte";
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
+import { TIME_OF_DAY } from "@constants";
 import { Game } from "@js/game.svelte.js";
 
 import GameState from "@components/GameState.svelte";
@@ -11,7 +12,7 @@ afterEach(cleanup);
 function renderGameState(game) {
   render(GameState, { props: { game, onclick() {} } });
 
-  return screen.getByRole("button", { name: "Go to where you are now" });
+  return screen.getByRole("button", { name: "Go to your timeline" });
 }
 
 describe("the game state button", () => {
@@ -25,8 +26,8 @@ describe("the game state button", () => {
     const game = new Game();
     const button = renderGameState(game);
 
-    game.date = "4/19";
-    game.timeOfDay = "Afternoon";
+    game.date = new Date(2009, 3, 19);
+    game.timeOfDay = TIME_OF_DAY.AFTERNOON;
     flushSync();
 
     expect(button.textContent).toBe("4/19 ~ Afternoon");
