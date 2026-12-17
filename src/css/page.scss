@@ -22,6 +22,10 @@ $edge: 1px solid $border;
     text-transform: uppercase;
 }
 
+@function tint($color, $amount, $base: transparent) {
+    @return color-mix(in oklab, $color $amount, $base);
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -278,38 +282,44 @@ main {
 // ===========================
 
 persona {
-    arcana {
+    $pill-gap: 6px;
+    $pill-edge: 45%;
+
+    arcana,
+    tag {
         display: inline-block;
-        margin-right: 7px;
-        padding: 4px 7px 3px;
         vertical-align: 2px;
         white-space: nowrap;
 
         @include label;
+
+        border: 1px solid;
+    }
+
+    arcana {
+        margin-right: $pill-gap;
+        padding: 4px 7px 3px;
+
         line-height: 1;
         color: var(--arcana-color);
 
-        background: color-mix(in oklab, var(--arcana-color) 16%, transparent);
-        border: 1px solid
-            color-mix(in oklab, var(--arcana-color) 45%, transparent);
+        background: tint(var(--arcana-color), 16%);
+        border-color: tint(var(--arcana-color), $pill-edge);
         border-radius: 999px;
     }
 
     tag {
-        display: inline-block;
-        margin-left: 6px;
+        margin-left: $pill-gap;
         padding: 2px 5px;
-        vertical-align: 2px;
 
-        @include label(0.05em);
         color: $text-color-alt;
 
-        border: $edge;
+        border-color: $border;
         border-radius: 6px;
 
         &.dlc {
             color: $dlc;
-            border-color: color-mix(in oklab, $dlc 45%, transparent);
+            border-color: tint($dlc, $pill-edge);
         }
     }
 
@@ -337,28 +347,21 @@ persona {
                 color: $text-color-alt;
             }
 
-            &.weak {
-                color: $weak;
-                background: color-mix(in oklab, $weak-tint 18%, $bg-color);
-            }
-
             &.resist {
                 color: $resist;
             }
 
-            &.null {
-                color: $null;
-                background: color-mix(in oklab, $accent 14%, $bg-color);
-            }
+            $tints:
+                "weak" $weak $weak-tint 18%,
+                "null" $null $null-tint 14%,
+                "repel" $repel $repel-tint 20%,
+                "drain" $drain $drain-tint 18%;
 
-            &.repel {
-                color: $repel;
-                background: color-mix(in oklab, $repel-tint 20%, $bg-color);
-            }
-
-            &.drain {
-                color: $drain;
-                background: color-mix(in oklab, $drain-tint 18%, $bg-color);
+            @each $affinity, $color, $tint, $amount in $tints {
+                &.#{$affinity} {
+                    color: $color;
+                    background: tint($tint, $amount, $bg-color);
+                }
             }
         }
     }
@@ -389,6 +392,7 @@ persona-list {
         display: grid;
         grid-template-columns: subgrid;
         align-items: center;
+        border-left: 4px solid transparent;
 
         > * {
             padding-inline: 10px;
@@ -412,11 +416,10 @@ persona-list {
     > persona {
         padding-block: 2px;
         border-top: $edge;
-        border-left: 4px solid var(--arcana-color);
+        border-left-color: var(--arcana-color);
 
         name {
             display: inline-block;
-            min-width: $touch-target;
             padding: 12px 0;
             font-weight: 600;
         }

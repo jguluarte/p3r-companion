@@ -22,6 +22,19 @@ export const ELEMENT = Object.freeze({
   ALMIGHTY: "almighty",
 });
 
+export const ELEMENT_LABEL = Object.freeze({
+  [ELEMENT.SLASH]: { name: "Slash", short: "Sl" },
+  [ELEMENT.STRIKE]: { name: "Strike", short: "Stk" },
+  [ELEMENT.PIERCE]: { name: "Pierce", short: "Pi" },
+  [ELEMENT.FIRE]: { name: "Fire", short: "Fi" },
+  [ELEMENT.ICE]: { name: "Ice", short: "Ic" },
+  [ELEMENT.ELEC]: { name: "Elec", short: "El" },
+  [ELEMENT.WIND]: { name: "Wind", short: "Wi" },
+  [ELEMENT.LIGHT]: { name: "Light", short: "Li" },
+  [ELEMENT.DARK]: { name: "Dark", short: "Da" },
+  [ELEMENT.ALMIGHTY]: { name: "Almighty", short: "Al" },
+});
+
 export const AFFINITY = Object.freeze({
   NORMAL: "normal",
   WEAK: "weak",
@@ -29,6 +42,15 @@ export const AFFINITY = Object.freeze({
   NULL: "null",
   REPEL: "repel",
   DRAIN: "drain",
+});
+
+export const AFFINITY_LABEL = Object.freeze({
+  [AFFINITY.NORMAL]: { name: "normal", short: "·" },
+  [AFFINITY.WEAK]: { name: "Weak", short: "Wk" },
+  [AFFINITY.RESIST]: { name: "Resist", short: "Rs" },
+  [AFFINITY.NULL]: { name: "Null", short: "Nu" },
+  [AFFINITY.REPEL]: { name: "Repel", short: "Rp" },
+  [AFFINITY.DRAIN]: { name: "Drain", short: "Dr" },
 });
 
 export const ORIGIN = Object.freeze({

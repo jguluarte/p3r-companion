@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
+import { ELEMENT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -82,8 +83,9 @@ describe("a Persona's entry", () => {
 describe("a Persona's affinities", () => {
   test("name its affinity to each element", () => {
     renderList([pixie]);
+    const elements = Object.values(ELEMENT);
 
-    expect(screen.getAllByRole("img")).toHaveLength(10);
+    expect(screen.getAllByRole("img")).toHaveLength(elements.length);
     expect(screen.getByRole("img", { name: "Ice: Weak" })).toBeTruthy();
     expect(screen.getByRole("img", { name: "Elec: Resist" })).toBeTruthy();
   });
