@@ -58,18 +58,17 @@
     </svg>
 </button>
 
-<div
+<settings
     bind:this={panel}
     id="settings"
-    class="panel"
     role="dialog"
     aria-labelledby="settings-heading"
     hidden={!isOpen}
 >
-    <div class="heading">
+    <settings-header>
         <h2 id="settings-heading">Settings</h2>
         <button bind:this={dismissButton} type="button" onclick={closeButton}>
             Close
         </button>
-    </div>
-</div>
+    </settings-header>
+</settings>
