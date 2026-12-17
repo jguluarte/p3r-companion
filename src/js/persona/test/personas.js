@@ -143,6 +143,16 @@ export const tamLin = {
   skills: [{ skill: "Zio", level: 13 }],
 };
 
+export const angel = {
+  name: "Angel",
+  arcana: "Justice",
+  level: 4,
+  origin: "normal",
+  stats: { strength: 4, magic: 5, endurance: 3, agility: 4, luck: 3 },
+  affinities: { elec: "resist", light: "resist", dark: "weak" },
+  skills: [{ skill: "Garu", level: 4 }],
+};
+
 export const fortuna = {
   name: "Fortuna",
   arcana: "Fortune",

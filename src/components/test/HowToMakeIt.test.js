@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { Persona } from "@js/persona/persona.js";
-import { PairFusion } from "@js/fusion/fusion.js";
+import { PairFusion, RecipeFusion } from "@js/fusion/fusion.js";
 import * as raw from "@js/persona/test/personas.js";
 
 import HowToMakeIt from "@components/HowToMakeIt.svelte";
@@ -16,7 +16,10 @@ const apsaras = Persona.fromYAML(raw.apsaras);
 const unicorn = Persona.fromYAML(raw.unicorn);
 const highPixie = Persona.fromYAML(raw.highPixie);
 const pixie = Persona.fromYAML(raw.pixie);
+const silky = Persona.fromYAML(raw.silky);
 const tamLin = Persona.fromYAML(raw.tamLin);
+const angel = Persona.fromYAML(raw.angel);
+const fortuna = Persona.fromYAML(raw.fortuna);
 
 function renderList(fusions) {
   render(HowToMakeIt, { props: { fusions } });
@@ -67,6 +70,15 @@ describe("how to make a Persona", () => {
     const link = screen.getByRole("link", { name: "Apsaras" });
 
     expect(link.getAttribute("href")).toBe("#/personas/apsaras");
+  });
+
+  test("shows a special recipe and says it's special", () => {
+    const recipe = new RecipeFusion([angel, silky, unicorn], fortuna);
+
+    const [row] = renderList([recipe]);
+
+    expect(linkNames(row)).toEqual(["Angel", "Silky", "Unicorn"]);
+    expect(row.textContent).toContain("Special");
   });
 
   test("marks a pair whose result the sources disagree on", () => {

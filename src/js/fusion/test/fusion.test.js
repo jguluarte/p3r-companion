@@ -1,7 +1,12 @@
 import { describe, expect, test } from "vitest";
 
 import { Persona } from "@js/persona/persona.js";
-import { PairFusion, fuse } from "@js/fusion/fusion.js";
+import {
+  PairFusion,
+  RecipeFusion,
+  fuse,
+  fuseRecipe,
+} from "@js/fusion/fusion.js";
 
 import * as raw from "@js/persona/test/personas.js";
 
@@ -19,6 +24,7 @@ const highPixie = Persona.fromYAML(raw.highPixie);
 const pixie = Persona.fromYAML(raw.pixie);
 const silky = Persona.fromYAML(raw.silky);
 const tamLin = Persona.fromYAML(raw.tamLin);
+const angel = Persona.fromYAML(raw.angel);
 const nigiMitama = Persona.fromYAML(raw.nigiMitama);
 
 const fortuna = Persona.fromYAML(raw.fortuna);
@@ -86,6 +92,28 @@ describe("two Personas of the same Arcana", () => {
   });
 });
 
+describe("a special recipe", () => {
+  test("makes its Persona from every ingredient", () => {
+    const personas = [angel, silky, unicorn, fortuna];
+
+    const fusion = fuseRecipe(fortuna, personas);
+
+    expect(fusion.ingredients).toEqual([angel, silky, unicorn]);
+    expect(fusion.result).toBe(fortuna);
+  });
+
+  test("makes nothing when an ingredient isn't among the Personas", () => {
+    expect(fuseRecipe(fortuna, [angel, silky, fortuna])).toBeNull();
+  });
+
+  test("is made of exactly its ingredients", () => {
+    const fusion = new RecipeFusion([angel, silky, unicorn], fortuna);
+
+    expect(fusion.isMadeOf([unicorn, angel, silky])).toBe(true);
+    expect(fusion.isMadeOf([angel, silky])).toBe(false);
+  });
+});
+
 describe("a fusion", () => {
   test("needs the level of its highest ingredient", () => {
     const fusion = new PairFusion([orpheus, apsaras], nekomata);
@@ -121,6 +149,12 @@ describe("where sources disagree", () => {
 
   test("not on a result that reaches the target", () => {
     const fusion = new PairFusion([orpheus, apsaras], nekomata);
+
+    expect(fusion.sourcesDisagree).toBe(false);
+  });
+
+  test("not on a special recipe", () => {
+    const fusion = new RecipeFusion([angel, silky, unicorn], fortuna);
 
     expect(fusion.sourcesDisagree).toBe(false);
   });

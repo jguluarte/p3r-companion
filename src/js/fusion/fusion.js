@@ -5,7 +5,7 @@ const averageLevel = (first, second) => (first.level + second.level) / 2;
 const targetLevel = (first, second) =>
   Math.floor(averageLevel(first, second)) + 1;
 
-export class PairFusion {
+class Fusion {
   constructor(ingredients, result) {
     this.ingredients = ingredients;
     this.result = result;
@@ -20,7 +20,9 @@ export class PairFusion {
   get totalLevel() {
     return this.ingredients.reduce((total, { level }) => total + level, 0);
   }
+}
 
+export class PairFusion extends Fusion {
   // Sources agree on a same-Arcana result only below the average level, and
   // on one from two Arcana only when it reaches the target level.
   get sourcesDisagree() {
@@ -31,6 +33,17 @@ export class PairFusion {
     }
 
     return this.result.level < targetLevel(first, second);
+  }
+}
+
+export class RecipeFusion extends Fusion {
+  sourcesDisagree = false;
+
+  isMadeOf(personas) {
+    const isIngredient = (persona) => this.ingredients.includes(persona);
+    const isSameSize = personas.length === this.ingredients.length;
+
+    return isSameSize && personas.every(isIngredient);
   }
 }
 
@@ -58,6 +71,15 @@ function resultOf(first, second, personas) {
   }
 
   return lowestAtOrAbove(target, candidates) ?? highest(candidates);
+}
+
+export function fuseRecipe(special, personas) {
+  const named = (name) => personas.find((persona) => persona.name === name);
+  const ingredients = special.recipe.map(named);
+
+  if (ingredients.includes(undefined)) return null;
+
+  return new RecipeFusion(ingredients, special);
 }
 
 const byLevel = (lower, higher) => lower.level - higher.level;

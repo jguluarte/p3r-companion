@@ -24,6 +24,10 @@
                         <PersonaLink persona={ingredient} />
                     {/each}
 
+                    {#if fusion.result.isSpecial}
+                        <tag>Special</tag>
+                    {/if}
+
                     {#if fusion.sourcesDisagree}
                         <unsure role="img" aria-label="Sources disagree">
                             ?
