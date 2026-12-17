@@ -15,7 +15,7 @@ $one-row-header-width: 724px;
 }
 
 body {
-    color: $text-primary;
+    color: $text-color;
     font: 16px/1.45 $body-font;
 }
 
@@ -41,8 +41,8 @@ button {
     padding: 0 14px;
     border-radius: 10px;
     border: 1px solid $border;
-    background: $bg-secondary;
-    color: $text-primary;
+    background: $bg-raised;
+    color: $text-color;
     cursor: pointer;
 }
 
@@ -64,7 +64,7 @@ $bar-button-size: 36px;
 h1 {
     margin: 0;
     padding: 20px header-inset(right) 8px header-inset(left);
-    background: $bg-secondary;
+    background: $bg-raised;
     font-size: 34px;
     line-height: 1.05;
 }
@@ -78,7 +78,7 @@ header {
     align-items: center;
     gap: 0 12px;
     padding: 4px header-inset(right) 0 header-inset(left);
-    background: $bg-secondary;
+    background: $bg-raised;
     border-bottom: 1px solid $border;
 
     @media (width < $one-row-header-width) {
@@ -112,12 +112,12 @@ header {
             letter-spacing: 0.08em;
             text-transform: uppercase;
             text-decoration: none;
-            color: $text-secondary;
+            color: $text-color-muted;
 
             border-bottom: 3px solid transparent;
 
             &[aria-current="page"] {
-                color: $text-primary;
+                color: $text-color;
                 border-bottom-color: $accent;
             }
 
@@ -140,7 +140,7 @@ header {
     width: $bar-button-size;
     min-height: $bar-button-size;
     padding: 0;
-    background: $bg-primary;
+    background: $bg-page;
 
     &[aria-expanded="true"] {
         border-color: $accent;
@@ -157,7 +157,7 @@ settings {
     overscroll-behavior: contain;
     padding: 0 16px 14px;
 
-    background: $bg-secondary;
+    background: $bg-raised;
     border: 1px solid $border;
     border-radius: 14px;
     box-shadow: 0 16px 40px $shadow;
@@ -180,7 +180,7 @@ settings {
         padding: 8px 0 4px;
         margin-bottom: 4px;
 
-        background: $bg-secondary;
+        background: $bg-raised;
         border-bottom: 1px solid $border;
     }
 
@@ -206,9 +206,9 @@ settings {
     font-size: 13px;
     line-height: 1.2;
     text-align: left;
-    color: $text-secondary;
+    color: $text-color-muted;
 
-    background: $bg-primary;
+    background: $bg-page;
     border-color: transparent;
 
     &:hover {
@@ -225,7 +225,7 @@ settings {
     }
 
     b {
-        color: $text-primary;
+        color: $text-color;
         font-weight: 600;
     }
 
