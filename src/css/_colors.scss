@@ -46,10 +46,11 @@ $arcana-colors: (
     "Aeon":        #c1adff,
 );
 
-// Affinities, keyed as constants.js names them: the text, then the box
-$affinity-colors:
-    "weak"    #ff8fa6  tint(#ff6b8b, 18%, $bg-color),
-    "resist"  #9fd3ff  $bg-color,
-    "null"    #c8f0ff  tint($accent, 14%, $bg-color),
-    "repel"   #d5c2ff  tint(#b49bff, 20%, $bg-color),
-    "drain"   #a8f0c4  tint(#8fdc7a, 18%, $bg-color);
+// Affinities, keyed as constants.js names them
+$affinity-colors: (
+    "weak":    (text: #ff8fa6, box: tint(#ff6b8b, 18%, $bg-color)),
+    "resist":  (text: #9fd3ff),
+    "null":    (text: #c8f0ff, box: tint($accent, 14%, $bg-color)),
+    "repel":   (text: #d5c2ff, box: tint(#b49bff, 20%, $bg-color)),
+    "drain":   (text: #a8f0c4, box: tint(#8fdc7a, 18%, $bg-color)),
+);

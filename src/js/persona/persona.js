@@ -6,11 +6,14 @@ import { AFFINITY, ELEMENT, ORIGIN, TAG } from "@constants";
 
 const names = (constants) => Object.values(constants).map(({ name }) => name);
 
+const affinityNamed = (name) =>
+  Object.values(AFFINITY).find((affinity) => affinity.name === name);
+
 const Element = z.enum(names(ELEMENT));
 const Affinity = z
   .enum(names(AFFINITY))
   .exclude([AFFINITY.NORMAL.name])
-  .transform((name) => AFFINITY[name.toUpperCase()]);
+  .transform(affinityNamed);
 
 const Schema = z.object({
   name: z.string(),

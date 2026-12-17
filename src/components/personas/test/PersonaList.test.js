@@ -54,16 +54,20 @@ describe("a Persona's entry", () => {
   test("shows its Arcana, name and level", () => {
     const entry = renderEntry(pixie);
 
+    expect(entry.querySelector("arcana").textContent).toBe("Lovers");
+    expect(entry.querySelector("name").textContent).toBe("Pixie");
+    expect(entry.querySelector("level").textContent).toBe("2");
+  });
+
+  test("lays out its Arcana, name, level and affinities in order", () => {
+    const entry = renderEntry(pixie);
+
     expect(columnsOf(entry)).toEqual([
       "arcana",
       "name",
       "level",
       "elemental-affinities",
     ]);
-
-    expect(entry.querySelector("arcana").textContent).toBe("Lovers");
-    expect(entry.querySelector("name").textContent).toBe("Pixie");
-    expect(entry.querySelector("level").textContent).toBe("2");
   });
 
   test("carries its Arcana for the stylesheet to colour", () => {

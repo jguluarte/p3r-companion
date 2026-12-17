@@ -4,6 +4,10 @@ import { describe, expect, test } from "vitest";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
 describe("an Arcana", () => {
+  test("has its name", () => {
+    expect(new Arcana("Magician").name).toBe("Magician");
+  });
+
   test("is the one Arcana of its name", () => {
     expect(new Arcana("Magician")).toBe(new Arcana("Magician"));
   });

@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "colors" as *;
 
 $body-font:
@@ -349,10 +350,13 @@ persona {
                 color: $text-color-alt;
             }
 
-            @each $affinity, $color, $box in $affinity-colors {
+            @each $affinity, $colors in $affinity-colors {
                 &[data-affinity="#{$affinity}"] {
-                    color: $color;
-                    background: $box;
+                    color: map.get($colors, text);
+
+                    @if map.has-key($colors, box) {
+                        background: map.get($colors, box);
+                    }
                 }
             }
         }
