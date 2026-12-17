@@ -1,7 +1,7 @@
 <script>
     import { TIMELINE } from "@js/schedule/timeline.js";
 
-    import Day from "@components/Day.svelte";
+    import Day from "@components/schedule/Day.svelte";
     import PageTitle from "@components/PageTitle.svelte";
 
     const monthAndYear = { month: "long", year: "numeric" };

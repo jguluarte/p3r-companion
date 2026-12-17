@@ -4,7 +4,7 @@ import { cleanup, render, screen } from "@testing-library/svelte";
 import { Timeline } from "@js/schedule/timeline.js";
 import * as raw from "@js/schedule/test/april.js";
 
-import Day from "@components/Day.svelte";
+import Day from "@components/schedule/Day.svelte";
 
 afterEach(cleanup);
 
