@@ -23,8 +23,8 @@ function renderEntry(persona) {
   return renderList([persona]).querySelector("persona");
 }
 
-function columnsOf(element) {
-  return [...element.children].map((column) => column.localName);
+function piecesOf(element) {
+  return new Set([...element.children].map((piece) => piece.localName));
 }
 
 function affinityLabel(element, affinity) {
@@ -42,11 +42,9 @@ describe("the Persona list", () => {
     const list = renderList([pixie]);
     const header = list.querySelector("header");
 
-    expect(columnsOf(header)).toEqual([
-      "heading",
-      "level",
-      "elemental-affinities",
-    ]);
+    expect(piecesOf(header)).toEqual(
+      new Set(["heading", "level", "elemental-affinities"]),
+    );
   });
 });
 
@@ -59,15 +57,12 @@ describe("a Persona's entry", () => {
     expect(entry.querySelector("level").textContent).toBe("2");
   });
 
-  test("lays out its Arcana, name, level and affinities in order", () => {
+  test("is made of its Arcana, name, level and affinities", () => {
     const entry = renderEntry(pixie);
 
-    expect(columnsOf(entry)).toEqual([
-      "arcana",
-      "name",
-      "level",
-      "elemental-affinities",
-    ]);
+    expect(piecesOf(entry)).toEqual(
+      new Set(["arcana", "name", "level", "elemental-affinities"]),
+    );
   });
 
   test("carries its Arcana for the stylesheet to colour", () => {

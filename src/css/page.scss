@@ -398,6 +398,22 @@ persona-list {
         place-items: center start;
         padding-inline: var(--cell-inset);
         border-left: 4px solid transparent;
+
+        > * {
+            grid-row: 1;
+        }
+    }
+
+    arcana {
+        grid-column: arcana;
+    }
+
+    name {
+        grid-column: name;
+    }
+
+    tags {
+        grid-column: tags;
     }
 
     level {
