@@ -24,16 +24,3 @@
 <main bind:this={main} tabindex="-1">
     {@render children()}
 </main>
-
-<style>
-    main {
-        max-width: 1400px;
-        margin: auto;
-        padding: 0 max(12px, env(safe-area-inset-right)) 0
-            max(12px, env(safe-area-inset-left));
-    }
-
-    main:focus-visible {
-        outline: none;
-    }
-</style>
