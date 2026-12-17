@@ -76,4 +76,10 @@ describe("a Persona's affinities", () => {
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
+
+  test("throws on normal, which the data leaves unsaid", () => {
+    const pixie = { ...raw.pixie, affinities: { ice: "normal" } };
+
+    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+  });
 });
