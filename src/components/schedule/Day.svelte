@@ -3,6 +3,7 @@
 
     import { TIME_OF_DAY } from "@constants";
     import { Game } from "@js/game.svelte.js";
+    import { Hold } from "@js/schedule/hold.svelte.js";
     import * as Schedule from "@js/schedule/schedule.js";
 
     import ShowDone from "@components/ShowDone.svelte";
@@ -13,6 +14,7 @@
     let { day, previous } = $props();
 
     const game = getContext(Game);
+    const hold = getContext(Hold);
 
     let isOpen = $state(false);
 
@@ -45,7 +47,7 @@
     }
 
     const times = $derived(day.times);
-    const { isBehind } = game;
+    const isBehind = (schedule) => hold.shown.isBehind(schedule);
 
     const isTimeBehind = (timeOfDay) => times.get(timeOfDay).every(isBehind);
 

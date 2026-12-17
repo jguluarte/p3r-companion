@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { tick } from "svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/game.svelte.js";
@@ -9,7 +10,10 @@ import * as raw from "@js/schedule/test/april.js";
 import { gameContext } from "@components/test/game-context.js";
 import PersonaChecklist from "@components/schedule/PersonaChecklist.svelte";
 
+beforeEach(() => vi.useFakeTimers());
+
 afterEach(cleanup);
+afterEach(() => vi.useRealTimers());
 
 function renderChecklist(yaml) {
   const schedule = scheduleFromYAML(yaml);
@@ -20,6 +24,11 @@ function renderChecklist(yaml) {
 
 const checkbox = (name) => screen.getByRole("checkbox", { name });
 const showDone = (name) => screen.getByRole("button", { name });
+
+async function endHold() {
+  vi.runAllTimers();
+  await tick();
+}
 
 describe("a Persona checklist's entry", () => {
   test("has its own checkbox, then one for each Persona", () => {
@@ -59,16 +68,26 @@ describe("a Persona checklist checked off", () => {
     const entry = checkbox("fuse Fuse these Personas");
 
     await fireEvent.click(entry);
+    await endHold();
 
     expect(screen.getAllByRole("checkbox")).toEqual([entry]);
   });
 });
 
 describe("a Persona checked off", () => {
-  test("folds into its row", async () => {
+  test("stays in its row right after", async () => {
     renderChecklist(raw.haveThese);
 
     await fireEvent.click(checkbox("Pixie Lv 2"));
+
+    expect(checkbox("Pixie Lv 2").checked).toBe(true);
+  });
+
+  test("folds into its row once the hold is up", async () => {
+    renderChecklist(raw.haveThese);
+
+    await fireEvent.click(checkbox("Pixie Lv 2"));
+    await endHold();
 
     const name = "Pixie Lv 2";
 
@@ -79,6 +98,7 @@ describe("a Persona checked off", () => {
     renderChecklist(raw.haveThese);
 
     await fireEvent.click(checkbox("Pixie Lv 2"));
+    await endHold();
 
     expect(showDone("Show done: 1 Persona")).toBeTruthy();
   });
@@ -87,6 +107,7 @@ describe("a Persona checked off", () => {
     renderChecklist(raw.haveThese);
 
     await fireEvent.click(checkbox("Pixie Lv 2"));
+    await endHold();
     await fireEvent.click(showDone("Show done: 1 Persona"));
 
     expect(checkbox("Pixie Lv 2").checked).toBe(true);

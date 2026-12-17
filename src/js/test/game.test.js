@@ -98,6 +98,42 @@ describe("what's behind him", () => {
   });
 });
 
+describe("a copy of the game", () => {
+  test("has what's checked off", () => {
+    const game = new Game(timeline);
+
+    game.checkOff(stayAwake);
+
+    expect(game.copy().isCheckedOff(stayAwake)).toBe(true);
+  });
+
+  test("has what he unchecked from a new game", () => {
+    const game = new Game(timeline);
+
+    game.uncheck(storyBattle);
+
+    expect(game.copy().isCheckedOff(storyBattle)).toBe(false);
+  });
+
+  test("has the Personas checked off", () => {
+    const game = new Game(timeline);
+    const [araMitama] = haveThese.personas;
+
+    game.checkOffPersona(haveThese, araMitama);
+
+    expect(game.copy().isPersonaCheckedOff(haveThese, araMitama)).toBe(true);
+  });
+
+  test("stays as it was as the game changes", () => {
+    const game = new Game(timeline);
+    const copy = game.copy();
+
+    game.checkOff(stayAwake);
+
+    expect(copy.isCheckedOff(stayAwake)).toBe(false);
+  });
+});
+
 describe("the game's progress", () => {
   test("is the share of entries checked off", () => {
     const game = new Game(timeline);

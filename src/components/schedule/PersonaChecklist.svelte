@@ -2,6 +2,7 @@
     import { getContext } from "svelte";
 
     import { Game } from "@js/game.svelte.js";
+    import { Hold } from "@js/schedule/hold.svelte.js";
 
     import ShowDone from "@components/ShowDone.svelte";
     import Entry from "@components/schedule/_entry.svelte";
@@ -9,6 +10,7 @@
     let { schedule } = $props();
 
     const game = getContext(Game);
+    const hold = getContext(Hold);
 
     let isOpen = $state(false);
 
@@ -16,11 +18,15 @@
         return game.isPersonaCheckedOff(schedule, persona);
     };
 
-    const checkedOff = $derived(schedule.personas.filter(isCheckedOff).length);
-    const isShown = (persona) => isOpen || !isCheckedOff(persona);
+    const isFolded = (persona) => {
+        return hold.shown.isPersonaCheckedOff(schedule, persona);
+    };
+
+    const folded = $derived(schedule.personas.filter(isFolded).length);
+    const isShown = (persona) => isOpen || !isFolded(persona);
 
     function toggle(persona, checked) {
-        const change = checked ? game.uncheckPersona : game.checkOffPersona;
+        const change = checked ? game.uncheckPersona : hold.checkOffPersona;
 
         change(schedule, persona);
     }
@@ -31,7 +37,7 @@
     {schedule.text}
 
     {#snippet below()}
-        {#if !game.isCheckedOff(schedule)}
+        {#if !hold.shown.isCheckedOff(schedule)}
             <personas>
                 {#each schedule.personas.filter(isShown) as persona (persona)}
                     {@const checked = isCheckedOff(persona)}
@@ -47,7 +53,7 @@
                     </label>
                 {/each}
 
-                <ShowDone count={checkedOff} noun="Persona" bind:isOpen />
+                <ShowDone count={folded} noun="Persona" bind:isOpen />
             </personas>
         {/if}
     {/snippet}

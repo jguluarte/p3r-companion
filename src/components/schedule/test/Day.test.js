@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { tick } from "svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/game.svelte.js";
@@ -110,6 +111,11 @@ const [stayAwake, reachFloor, reachLevel] = april21.schedules;
 
 const showDone = (name) => screen.getByRole("button", { name });
 
+async function endHold() {
+  vi.runAllTimers();
+  await tick();
+}
+
 describe("a Day's entries behind him", () => {
   test("fold away", () => {
     const game = new Game(april21);
@@ -195,5 +201,41 @@ describe("a Day's Show done button", () => {
     renderFirstDay(new Game(april21));
 
     expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+describe("an entry checked off", () => {
+  const name = "school Stay awake in class";
+
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  test("stays in its place right after", async () => {
+    renderFirstDay(new Game(april21));
+
+    await fireEvent.click(screen.getByRole("checkbox", { name }));
+
+    expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
+  });
+
+  test("folds away once the hold is up", async () => {
+    renderFirstDay(new Game(april21));
+
+    await fireEvent.click(screen.getByRole("checkbox", { name }));
+    await endHold();
+
+    expect(screen.queryByRole("checkbox", { name })).toBeNull();
+  });
+
+  test("stays when he unchecks it before the hold is up", async () => {
+    renderFirstDay(new Game(april21));
+
+    const checkbox = screen.getByRole("checkbox", { name });
+
+    await fireEvent.click(checkbox);
+    await fireEvent.click(checkbox);
+    await endHold();
+
+    expect(screen.getByRole("checkbox", { name }).checked).toBe(false);
   });
 });

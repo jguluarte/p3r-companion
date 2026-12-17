@@ -508,6 +508,11 @@ day {
     text {
         max-width: 90ch;
         overflow-wrap: anywhere;
+        transform-origin: left;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: scale 0.2s;
+        }
     }
 
     entry.forced text {
@@ -516,6 +521,7 @@ day {
     }
 
     input:checked + text {
+        scale: 0.8;
         color: $text-color-alt;
         text-decoration: line-through;
     }

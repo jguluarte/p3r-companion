@@ -77,6 +77,15 @@ export class Game {
     this.#checkedOff.delete(checklist);
   };
 
+  copy() {
+    const copy = new Game(this.timeline);
+
+    copy.#checkedOff = new SvelteSet(this.#checkedOff);
+    copy.#personasCheckedOff = new SvelteMap(this.#personasCheckedOff);
+
+    return copy;
+  }
+
   #personasCheckedOffOn = (checklist) => {
     const everyPersona = checklist.personas;
     const oneAtATime = this.#personasCheckedOff.get(checklist);

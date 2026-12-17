@@ -2,16 +2,18 @@
     import { getContext } from "svelte";
 
     import { Game } from "@js/game.svelte.js";
+    import { Hold } from "@js/schedule/hold.svelte.js";
 
     let { schedule, color, children, below } = $props();
 
     const game = getContext(Game);
+    const hold = getContext(Hold);
 
     const forced = $derived(schedule.isForced);
     const checked = $derived(game.isCheckedOff(schedule));
 
     function onchange() {
-        const change = checked ? game.uncheck : game.checkOff;
+        const change = checked ? game.uncheck : hold.checkOff;
 
         change(schedule);
     }
