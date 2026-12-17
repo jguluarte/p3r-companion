@@ -28,7 +28,8 @@
     }
 
     function closeOnClick({ target }) {
-        const isInside = panel.contains(target) || settingsButton.contains(target);
+        const isInside = panel.contains(target) ||
+            settingsButton.contains(target);
 
         if (isOpen && !isInside) close();
     }

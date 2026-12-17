@@ -13,7 +13,8 @@
         { route: "/fuse", name: "Fuse", disabled: true },
     ];
 
-    const getAriaCurrent = (tab) => (tab.route === page.route.id ? "page" : undefined);
+    const getAriaCurrent = (tab) =>
+        tab.route === page.route.id ? "page" : undefined;
 </script>
 
 <h1>Persona 3 Reload companion</h1>
