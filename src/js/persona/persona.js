@@ -64,4 +64,18 @@ export class Persona {
   }
 }
 
+export class UnknownPersona extends Error {
+  constructor(name) {
+    super(`No Persona is named ${name}`);
+  }
+}
+
 export const ALL_PERSONAS = jsyaml.load(personasYaml).map(Persona.fromYAML);
+
+export function personaNamed(name) {
+  const found = ALL_PERSONAS.find((persona) => persona.name === name);
+
+  if (!found) throw new UnknownPersona(name);
+
+  return found;
+}

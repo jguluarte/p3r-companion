@@ -2,7 +2,12 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { UnknownArcana, arcanaNamed } from "@js/arcana/arcana.js";
-import { Persona } from "@js/persona/persona.js";
+import {
+  Persona,
+  ALL_PERSONAS,
+  UnknownPersona,
+  personaNamed,
+} from "@js/persona/persona.js";
 
 import * as raw from "./personas.js";
 
@@ -81,5 +86,18 @@ describe("a Persona's affinities", () => {
     const pixie = { ...raw.pixie, affinities: { ice: "normal" } };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+  });
+});
+
+describe("personaNamed", () => {
+  test("finds the Persona in ALL_PERSONAS", () => {
+    const slime = personaNamed("Slime");
+
+    expect(slime.name).toBe("Slime");
+    expect(ALL_PERSONAS).toContain(slime);
+  });
+
+  test("throws on a name the game doesn't have", () => {
+    expect(() => personaNamed("Slyme")).toThrow(UnknownPersona);
   });
 });
