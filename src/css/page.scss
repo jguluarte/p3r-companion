@@ -6,6 +6,8 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 
 $page-width: 1400px;
+$phone-width: 520px;
+$one-row-header-width: 724px;
 
 * {
     box-sizing: border-box;
@@ -79,7 +81,7 @@ header {
     background: $bg-secondary;
     border-bottom: 1px solid $border;
 
-    @media (width < 724px) {
+    @media (width < $one-row-header-width) {
         row-gap: 6px;
     }
 
@@ -95,7 +97,7 @@ header {
         gap: 2px;
         flex: 1 1 400px;
 
-        @media (width < 724px) {
+        @media (width < $one-row-header-width) {
             border-top: 1px solid $border;
         }
     }
@@ -159,7 +161,7 @@ settings {
     border-radius: 14px;
     box-shadow: 0 16px 40px #0009;
 
-    @media (width <= 520px) {
+    @media (width <= $phone-width) {
         position: fixed;
         top: auto;
         right: 0;
@@ -216,11 +218,11 @@ settings {
         border-color: $border;
     }
 
-    @media (width >= 724px) {
+    @media (width >= $one-row-header-width) {
         font-size: 15px;
     }
 
-    @media (width < 724px) {
+    @media (width < $one-row-header-width) {
         min-height: $bar-button-size;
         border-color: $border;
     }
@@ -235,7 +237,7 @@ settings {
         text-transform: uppercase;
         letter-spacing: 0.05em;
 
-        @media (width >= 724px) {
+        @media (width >= $one-row-header-width) {
             font-size: 13px;
         }
     }
