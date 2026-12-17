@@ -5,11 +5,11 @@ $body-font:
     cantarell, sans-serif;
 
 :root {
-    --background: #{$bg-page};
-    --surface: #{$bg-raised};
+    --background: #{$bg-color};
+    --surface: #{$bg-color-alt};
     --line: #{$border};
     --ink: #{$text-color};
-    --dim: #{$text-color-muted};
+    --dim: #{$text-color-alt};
     --accent: #{$accent};
 
     --mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
@@ -48,7 +48,7 @@ button {
     padding: 0 14px;
     border-radius: 10px;
     border: 1px solid $border;
-    background: $bg-raised;
+    background: $bg-color-alt;
     color: $text-color;
     cursor: pointer;
 }
