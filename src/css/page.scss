@@ -820,16 +820,37 @@ stat-graph {
 }
 
 // ===========================
+// Row lists
+// ===========================
+
+skill-list,
+fusion-list {
+    ul,
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: $edge;
+    }
+
+    li {
+        display: grid;
+        gap: 12px;
+        min-height: $touch-target;
+        border-bottom: $edge;
+    }
+
+    level {
+        font-size: 13px;
+    }
+}
+
+// ===========================
 // Skill list
 // ===========================
 
 skill-list {
     ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        border-top: $edge;
-
         @media #{$short-screen} {
             columns: 2;
             column-gap: 16px;
@@ -838,13 +859,9 @@ skill-list {
     }
 
     li {
-        display: grid;
         grid-template-columns: 64px minmax(0, 1fr);
         align-items: baseline;
-        gap: 12px;
-        min-height: $touch-target;
         padding: 10px 0;
-        border-bottom: $edge;
 
         @media #{$short-screen} {
             break-inside: avoid;
@@ -852,10 +869,6 @@ skill-list {
             gap: 8px;
             padding: 6px 0;
         }
-    }
-
-    level {
-        font-size: 13px;
     }
 
     innate {
@@ -879,5 +892,62 @@ skill-list {
 
     type {
         text-transform: capitalize;
+    }
+}
+
+// ===========================
+// Persona fusions
+// ===========================
+
+persona-fusions {
+    count {
+        display: inline-block;
+        min-width: 22px;
+        margin-left: 6px;
+        padding: 1px 6px;
+
+        font: $label-font;
+        letter-spacing: 0;
+        text-align: center;
+        color: $text-color-alt;
+
+        background: $bg-color-alt;
+        border-radius: 9px;
+    }
+
+    unsure {
+        font-weight: 700;
+        color: $accent;
+    }
+
+    p {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: $text-color-alt;
+    }
+}
+
+fusion-list {
+    display: block;
+
+    li {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+
+        font-size: 14px;
+        color: $text-color-alt;
+    }
+
+    fusion {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 2px 6px;
+        padding: 10px 0;
+    }
+
+    level {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
     }
 }

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import PersonaPage from "../+page.svelte";
 
@@ -22,6 +22,21 @@ describe("a Persona's page", () => {
     const heading = screen.getByRole("heading", { level: 2 });
 
     expect(heading.textContent).toBe("Jack Frost");
+  });
+
+  test("leaves out a DLC Persona's fusions, as Nekomata and Zorro's", () => {
+    renderPage("jack-frost");
+
+    const fusions = screen.getByRole("region", { name: "Fusions" });
+    const zorro = within(fusions).queryByRole("link", { name: "Zorro" });
+
+    expect(zorro).toBeNull();
+  });
+
+  test("leaves fusions off a DLC Persona's page", () => {
+    renderPage("arsene");
+
+    expect(screen.queryByRole("region", { name: "Fusions" })).toBeNull();
   });
 
   test("says when no Persona has its address, with a link to the list", () => {
