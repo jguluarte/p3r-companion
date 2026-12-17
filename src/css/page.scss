@@ -3,18 +3,9 @@
 $body-font:
     -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
     cantarell, sans-serif;
+$mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 
-:root {
-    --background: #{$bg-primary};
-    --surface: #{$bg-secondary};
-    --line: #{$border};
-    --ink: #{$text-primary};
-    --dim: #{$text-secondary};
-    --accent: #{$accent};
-
-    --mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
-    --bar-button-size: 36px;
-}
+$page-width: 1400px;
 
 * {
     box-sizing: border-box;
@@ -62,11 +53,16 @@ button {
 // Header
 // ===========================
 
+@function header-inset($side) {
+    @return max(16px, env(safe-area-inset-#{$side}), (100% - $page-width) / 2);
+}
+
+$bar-button-size: 36px;
+
 h1 {
     margin: 0;
-    padding: 20px max(16px, env(safe-area-inset-right), (100% - 1400px) / 2)
-        8px max(16px, env(safe-area-inset-left), (100% - 1400px) / 2);
-    background: var(--surface);
+    padding: 20px header-inset(right) 8px header-inset(left);
+    background: $bg-secondary;
     font-size: 34px;
     line-height: 1.05;
 }
@@ -79,10 +75,9 @@ header {
     flex-wrap: wrap;
     align-items: center;
     gap: 0 12px;
-    padding: 4px max(16px, env(safe-area-inset-right), (100% - 1400px) / 2)
-        0 max(16px, env(safe-area-inset-left), (100% - 1400px) / 2);
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+    padding: 4px header-inset(right) 0 header-inset(left);
+    background: $bg-secondary;
+    border-bottom: 1px solid $border;
 }
 
 group {
@@ -104,18 +99,18 @@ nav {
     place-items: center;
     min-height: 44px;
 
-    font: 700 12px var(--mono-font);
+    font: 700 12px $mono-font;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
-    color: var(--dim);
+    color: $text-secondary;
 
     border-bottom: 3px solid transparent;
 }
 
 .tab[aria-current="page"] {
-    color: var(--ink);
-    border-bottom-color: var(--accent);
+    color: $text-primary;
+    border-bottom-color: $accent;
 }
 
 .tab[aria-disabled="true"] {
@@ -129,7 +124,7 @@ nav {
     }
 
     nav {
-        border-top: 1px solid var(--line);
+        border-top: 1px solid $border;
     }
 }
 
@@ -141,14 +136,14 @@ nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--bar-button-size);
-    min-height: var(--bar-button-size);
+    width: $bar-button-size;
+    min-height: $bar-button-size;
     padding: 0;
-    background: var(--background);
+    background: $bg-primary;
 }
 
 .toggle[aria-expanded="true"] {
-    border-color: var(--accent);
+    border-color: $accent;
 }
 
 .panel {
@@ -161,8 +156,8 @@ nav {
     overscroll-behavior: contain;
     padding: 0 16px 14px;
 
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: $bg-secondary;
+    border: 1px solid $border;
     border-radius: 14px;
     box-shadow: 0 16px 40px #0009;
 }
@@ -176,8 +171,8 @@ nav {
     padding: 8px 0 4px;
     margin-bottom: 4px;
 
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+    background: $bg-secondary;
+    border-bottom: 1px solid $border;
 }
 
 .panel h2 {
@@ -216,23 +211,23 @@ button:has(.time-of-day) {
     font-size: 13px;
     line-height: 1.2;
     text-align: left;
-    color: var(--dim);
+    color: $text-secondary;
 
-    background: var(--background);
+    background: $bg-primary;
     border-color: transparent;
 }
 
 button:has(.time-of-day):hover {
-    border-color: var(--line);
+    border-color: $border;
 }
 
 b {
-    color: var(--ink);
+    color: $text-primary;
     font-weight: 600;
 }
 
 .time-of-day {
-    font: 700 11px/1.3 var(--mono-font);
+    font: 700 11px/1.3 $mono-font;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -249,8 +244,8 @@ b {
 
 @media (max-width: 723px) {
     button:has(.time-of-day) {
-        min-height: var(--bar-button-size);
-        border-color: var(--line);
+        min-height: $bar-button-size;
+        border-color: $border;
     }
 }
 
@@ -259,7 +254,7 @@ b {
 // ===========================
 
 main {
-    max-width: 1400px;
+    max-width: $page-width;
     margin: auto;
     padding: 0 max(12px, env(safe-area-inset-right)) 0
         max(12px, env(safe-area-inset-left));
