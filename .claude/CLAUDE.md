@@ -62,6 +62,18 @@ everything. We should be able to unit test quite a bit of things, and then
 augment with a smoke test, and specific things which require a full browser".
 The jsdom tests stay for now.
 
+## The Svelte page's shape
+
+From his reviews of the rebuild:
+
+- The route files define the pages: "routes are _really_ where we are
+  defining the pages".
+- SCSS is written as `~/code/dos2-skills/.claude/scss-rebuild.md` says.
+- An Arcana's colour comes from a `data-arcana` attribute, mapped in SCSS.
+- Width variables are named `$page-width-<target>`.
+- "Affinity" is a relationship: the component is `ElementalAffinities`,
+  holding `Element`s, while the data keeps `persona.affinities`.
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
