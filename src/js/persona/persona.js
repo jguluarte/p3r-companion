@@ -20,6 +20,10 @@ export const ELEMENTS = [
 
 const AFFINITIES = ["weak", "resist", "null", "repel", "drain"];
 
+const LearnedSkill = z
+  .object({ skill: z.string(), level: z.int() })
+  .transform(({ skill, level }) => ({ name: skill, level }));
+
 const Schema = z.object({
   name: z.string(),
   level: z.int().min(1).max(99),
@@ -29,12 +33,13 @@ const Schema = z.object({
   dlc: z.string().optional(),
 
   affinities: z.partialRecord(z.enum(ELEMENTS), z.enum(AFFINITIES)),
+  skills: z.array(LearnedSkill),
 });
 
 export class Persona {
   #affinities;
 
-  constructor({ name, level, arcana, origin, dlc, affinities }) {
+  constructor({ name, level, arcana, origin, dlc, affinities, skills }) {
     this.name = name;
     this.level = level;
     this.arcana = arcana;
@@ -43,6 +48,7 @@ export class Persona {
     this.isDLC = dlc !== undefined;
 
     this.#affinities = affinities;
+    this.skills = skills;
   }
 
   static fromYAML(yaml) {
@@ -51,6 +57,10 @@ export class Persona {
 
   affinityTo(element) {
     return this.#affinities[element] ?? "normal";
+  }
+
+  isInnate(skill) {
+    return skill.level <= this.level;
   }
 }
 

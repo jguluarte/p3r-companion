@@ -1,7 +1,15 @@
 <script>
     import Affinities from "@components/Affinities.svelte";
 
-    let { persona } = $props();
+    let { persona, filter } = $props();
+
+    const skillsFound = $derived(filter.skillsFound(persona).slice(0, 2));
+
+    const describeSkill = (skill) => {
+        if (persona.isInnate(skill)) return `${skill.name} from the start`;
+
+        return `${skill.name} at Lv ${skill.level}`;
+    };
 </script>
 
 <tr style:--arcana-color={persona.arcana.color}>
@@ -13,6 +21,10 @@
             <tag class="dlc">DLC</tag>
         {:else if persona.isSpecial}
             <tag>Special</tag>
+        {/if}
+
+        {#if skillsFound.length}
+            <small>{skillsFound.map(describeSkill).join(", ")}</small>
         {/if}
     </td>
 

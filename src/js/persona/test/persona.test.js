@@ -77,3 +77,22 @@ describe("a Persona's affinities", () => {
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
 });
+
+describe("a Persona's skills", () => {
+  test("each has the level it's learned at", () => {
+    const jackFrost = Persona.fromYAML(raw.jackFrost);
+
+    expect(jackFrost.skills).toEqual([
+      { name: "Bufu", level: 8 },
+      { name: "Mabufu", level: 10 },
+    ]);
+  });
+
+  test("one at or under its own level is known from the start", () => {
+    const jackFrost = Persona.fromYAML(raw.jackFrost);
+    const [bufu, mabufu] = jackFrost.skills;
+
+    expect(jackFrost.isInnate(bufu)).toBe(true);
+    expect(jackFrost.isInnate(mabufu)).toBe(false);
+  });
+});
