@@ -42,11 +42,8 @@
 
 <button
     bind:this={settingsButton}
-    type="button"
-    class="settings-button"
+    class="settings"
     aria-label="Settings"
-    aria-haspopup="dialog"
-    aria-controls="settings"
     aria-expanded={isOpen}
     onclick={toggle}
 >
@@ -61,15 +58,12 @@
 
 <settings
     bind:this={panel}
-    id="settings"
     role="dialog"
-    aria-labelledby="settings-heading"
+    aria-label="Settings"
     hidden={!isOpen}
 >
-    <settings-header>
-        <h2 id="settings-heading">Settings</h2>
-        <button bind:this={dismissButton} type="button" onclick={closeButton}>
-            Close
-        </button>
-    </settings-header>
+    <heading>
+        <h2>Settings</h2>
+        <button bind:this={dismissButton} onclick={closeButton}>Close</button>
+    </heading>
 </settings>
