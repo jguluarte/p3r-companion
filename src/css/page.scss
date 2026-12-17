@@ -8,11 +8,11 @@ $heading-font: $body-font;
 :root {
   color-scheme: dark;
 
-  --background: #{$background};
-  --surface: #{$surface};
-  --line: #{$line};
-  --ink: #{$ink};
-  --dim: #{$dim};
+  --background: #{$bg-primary};
+  --surface: #{$bg-secondary};
+  --line: #{$border};
+  --ink: #{$text-primary};
+  --dim: #{$text-secondary};
   --accent: #{$accent};
 
   --mono-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -26,8 +26,8 @@ $heading-font: $body-font;
 
 body {
   margin: 0;
-  background: $background;
-  color: $ink;
+  background: $bg-primary;
+  color: $text-primary;
   font: 16px/1.45 $body-font;
 }
 
@@ -53,9 +53,9 @@ button {
   min-height: 44px;
   padding: 0 14px;
   border-radius: 10px;
-  border: 1px solid $line;
-  background: $surface;
-  color: $ink;
+  border: 1px solid $border;
+  background: $bg-secondary;
+  color: $text-primary;
   cursor: pointer;
 }
 
