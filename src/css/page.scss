@@ -1,18 +1,26 @@
+@use "sass:map";
 @use "colors" as *;
 
 $body-font:
     -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
     cantarell, sans-serif;
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
+$label-font: 700 11px $mono-font;
 
-$page-width: 1400px;
-$phone-width: 520px;
-$one-row-header-width: 724px;
+$page-width-phone: 520px;
+$page-width-tablet: 724px;
+$page-width-desktop: 1400px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
+
+@mixin label($tracking: 0.06em) {
+    font: $label-font;
+    letter-spacing: $tracking;
+    text-transform: uppercase;
+}
 
 * {
     box-sizing: border-box;
@@ -29,8 +37,8 @@ a {
 }
 
 h1,
-h2 {
-    font-weight: 700;
+h2,
+h3 {
     letter-spacing: 0.01em;
 }
 
@@ -61,77 +69,84 @@ button {
 // ===========================
 
 @function header-inset($side) {
-    @return max(16px, env(safe-area-inset-#{$side}), (100% - $page-width) / 2);
+    $page-inset: calc((100% - $page-width-desktop) / 2);
+
+    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
 }
 
-h1 {
-    margin: 0;
-    padding: 20px header-inset(right) 8px header-inset(left);
-    background: $bg-color-alt;
-    font-size: 34px;
-    line-height: 1.05;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 12px;
-    padding: 4px header-inset(right) 0 header-inset(left);
-    background: $bg-color-alt;
-    border-bottom: $edge;
-
-    @media (width < $one-row-header-width) {
-        row-gap: 6px;
+body {
+    > h1,
+    > header {
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
     }
 
-    group {
+    > h1 {
+        margin: 0;
+        padding-block: 20px 8px;
+        font-size: 34px;
+        line-height: 1.05;
+    }
+
+    > header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
         display: flex;
-        flex: 2 1 280px;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-    }
+        gap: 0 12px;
+        padding-top: 4px;
+        border-bottom: $edge;
 
-    nav {
-        display: flex;
-        gap: 2px;
-        flex: 1 1 400px;
-
-        @media (width < $one-row-header-width) {
-            border-top: $edge;
+        @media (width < $page-width-tablet) {
+            row-gap: 6px;
         }
 
-        tab {
-            flex: 1;
-            display: grid;
-            min-height: $touch-target;
+        group {
+            display: flex;
+            flex: 2 1 280px;
+            align-items: center;
+            gap: 8px;
+        }
 
-            font: 700 12px $mono-font;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: $text-color-alt;
+        nav {
+            display: flex;
+            gap: 2px;
+            flex: 1 1 400px;
 
-            border-bottom: 3px solid transparent;
-
-            &:has([aria-current="page"]) {
-                color: $text-color;
-                border-bottom-color: $accent;
+            @media (width < $page-width-tablet) {
+                border-top: $edge;
             }
 
-            &[aria-disabled="true"] {
-                place-items: center;
-                opacity: 0.4;
-                cursor: default;
-            }
-
-            a {
+            tab {
+                flex: 1;
                 display: grid;
-                place-items: center;
-                color: inherit;
-                text-decoration: none;
+                min-height: $touch-target;
+
+                @include label(0.08em);
+                font-size: 12px;
+                color: $text-color-alt;
+
+                border-bottom: 3px solid transparent;
+
+                &:has([aria-current="page"]) {
+                    color: $text-color;
+                    border-bottom-color: $accent;
+                }
+
+                &[aria-disabled="true"] {
+                    place-items: center;
+                    opacity: 0.4;
+                    cursor: default;
+                }
+
+                a {
+                    display: grid;
+                    place-items: center;
+                    color: inherit;
+                    text-decoration: none;
+                }
             }
         }
     }
@@ -173,7 +188,7 @@ settings {
     border-radius: 14px;
     box-shadow: 0 16px 40px $shadow;
 
-    @media (width <= $phone-width) {
+    @media (width <= $page-width-phone) {
         position: fixed;
         inset: auto 0 0;
         width: auto;
@@ -224,11 +239,11 @@ settings {
         border-color: $border;
     }
 
-    @media (width >= $one-row-header-width) {
+    @media (width >= $page-width-tablet) {
         font-size: 15px;
     }
 
-    @media (width < $one-row-header-width) {
+    @media (width < $page-width-tablet) {
         min-height: $bar-button-size;
         border-color: $border;
     }
@@ -239,11 +254,10 @@ settings {
     }
 
     time-of-day {
-        font: 700 11px/1.3 $mono-font;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        @include label(0.05em);
+        line-height: 1.3;
 
-        @media (width >= $one-row-header-width) {
+        @media (width >= $page-width-tablet) {
             font-size: 13px;
         }
     }
@@ -254,12 +268,176 @@ settings {
 // ===========================
 
 main {
-    max-width: $page-width;
+    max-width: $page-width-desktop;
     margin: auto;
     padding: 0 max(12px, env(safe-area-inset-right)) 0
         max(12px, env(safe-area-inset-left));
 
     &:focus-visible {
         outline: none;
+    }
+}
+
+// ===========================
+// Schedule
+// ===========================
+
+day {
+    display: block;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 14px;
+
+    h3 {
+        min-height: $touch-target;
+        align-content: center;
+        margin: 0;
+
+        font-size: 24px;
+
+        weekday {
+            font-size: 14px;
+            font-weight: 600;
+            color: $text-color-alt;
+        }
+    }
+
+    time-of-day {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 8px;
+        padding: 4px 0;
+        border-top: $edge;
+
+        @media (width <= $page-width-phone) {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        h4 {
+            margin: 0;
+            padding-top: 13px;
+
+            @include label(0.05em);
+            line-height: 1.3;
+            color: $text-color-alt;
+
+            @media (width <= $page-width-phone) {
+                padding-top: 8px;
+            }
+        }
+
+        &[data-time="Dark Hour"] h4 {
+            color: map.get($kind-colors, "tartarus");
+        }
+    }
+
+    entry {
+        --kind-color: #{$plain};
+
+        display: block;
+        margin: 2px 0;
+        border-left: 3px solid var(--kind-color);
+
+        @each $kind, $color in $kind-colors {
+            &[data-kind="#{$kind}"] {
+                --kind-color: #{$color};
+            }
+        }
+
+        &.forced text {
+            font-style: italic;
+            color: $text-color-alt;
+        }
+
+        label {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            min-height: $touch-target;
+            padding: 9px 0 9px 10px;
+            cursor: pointer;
+        }
+
+        input {
+            $size: calc($touch-target / 2);
+
+            appearance: none;
+            display: grid;
+            flex: none;
+            place-items: center;
+            width: $size;
+            height: $size;
+            margin: 1px 0 0;
+
+            border: 2px solid $text-color-alt;
+            border-radius: 6px;
+            cursor: pointer;
+
+            &:checked {
+                background: $accent;
+                border-color: $accent;
+
+                &::after {
+                    content: "";
+                    width: 6px;
+                    height: calc($size / 2);
+                    border: solid $bg-color;
+                    border-width: 0 3px 3px 0;
+                    transform: rotate(45deg) translate(-1px, -1px);
+                }
+
+                + text {
+                    color: $text-color-alt;
+                    text-decoration: line-through;
+                }
+            }
+        }
+
+        text {
+            max-width: 90ch;
+            overflow-wrap: anywhere;
+        }
+
+        story,
+        kind,
+        stat {
+            // with the space after each tag in the markup, a 7px gap
+            margin-right: 3px;
+            padding: 4px 7px 3px;
+
+            display: inline-block;
+            vertical-align: 2px;
+            white-space: nowrap;
+
+            @include label;
+            line-height: 1;
+            color: var(--tag-color);
+
+            background: tint(var(--tag-color), 16%);
+            border: 1px solid tint(var(--tag-color), 45%);
+            border-radius: 4px;
+        }
+
+        story {
+            --tag-color: #{$story};
+        }
+
+        kind {
+            --tag-color: var(--kind-color);
+        }
+
+        stat {
+            --tag-color: #{map.get($kind-colors, "stat")};
+        }
+
+        rank {
+            font-weight: 700;
+            white-space: nowrap;
+            color: var(--kind-color);
+        }
     }
 }

@@ -12,3 +12,20 @@ $accent:           #38d1ff;
 
 // Shadows
 $shadow:           #0009;
+
+// Schedule entries with no kind, and the Story tag
+$plain:            #4a5f8f;
+$story:            #e7a8ff;
+
+@function tint($color, $amount, $base: transparent) {
+    @return color-mix(in oklab, $color $amount, $base);
+}
+
+// Schedule kinds, keyed as constants.js names them
+$kind-colors: (
+    "stat":      #ff9ad5,
+    "dorm":      #8fdc7a,
+    "money":     #ffd166,
+    "school":    #a9b8d8,
+    "tartarus":  #b49bff,
+);
