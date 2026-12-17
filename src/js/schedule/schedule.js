@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { arcanaNamed } from "@js/arcana/arcana.js";
 import { SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 
 export const KIND = Object.freeze({
@@ -8,6 +9,8 @@ export const KIND = Object.freeze({
   MONEY: "money",
   SCHOOL: "school",
   TARTARUS: "tartarus",
+
+  SOCIAL_LINK: "social link",
 });
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -62,6 +65,34 @@ export class Activity extends Schedule {
   }
 }
 
+const Answer = z.union([z.int().min(1), z.literal("Any")]);
+
+const SocialLinkSchema = ScheduleSchema.extend({
+  kind: z.literal(KIND.SOCIAL_LINK),
+  arcana: z.string().transform(arcanaNamed),
+
+  rank: z.int().min(1).max(10).optional(),
+  answers: z.array(Answer).optional(),
+});
+
+export class SocialLinkEvent extends Schedule {
+  constructor({ arcana, rank, answers, ...schedule }) {
+    super(schedule);
+
+    this.arcana = arcana;
+    this.rank = rank;
+    this.answers = answers;
+  }
+
+  static fromYAML(yaml) {
+    return new SocialLinkEvent(SocialLinkSchema.parse(yaml));
+  }
+}
+
+const SCHEDULE_OF_KIND = {
+  [KIND.SOCIAL_LINK]: SocialLinkEvent,
+};
+
 export function scheduleFromYAML(yaml) {
-  return Activity.fromYAML(yaml);
+  return (SCHEDULE_OF_KIND[yaml.kind] ?? Activity).fromYAML(yaml);
 }

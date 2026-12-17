@@ -2,7 +2,13 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { SOCIAL_STAT, TIME_OF_DAY } from "@constants";
-import { KIND, Activity } from "@js/schedule/schedule.js";
+import { UnknownArcana, arcanaNamed } from "@js/arcana/arcana.js";
+import {
+  KIND,
+  Activity,
+  SocialLinkEvent,
+  scheduleFromYAML,
+} from "@js/schedule/schedule.js";
 
 import * as raw from "./april.js";
 
@@ -86,5 +92,45 @@ describe("an Activity", () => {
     const reachFloor = { ...raw.reachFloor, kind: "dungeon" };
 
     expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+  });
+});
+
+describe("a Social Link event", () => {
+  test("has its Arcana, the rank it reaches and the answers to pick", () => {
+    const kazushi = SocialLinkEvent.fromYAML(raw.kazushi);
+
+    expect(kazushi.arcana).toBe(arcanaNamed("Chariot"));
+    expect(kazushi.rank).toBe(2);
+    expect(kazushi.answers).toEqual([2, "Any", "Any"]);
+  });
+
+  test("may reach no rank and have no answers", () => {
+    const bookworms = SocialLinkEvent.fromYAML(raw.bookworms);
+
+    expect(bookworms.rank).toBeUndefined();
+    expect(bookworms.answers).toBeUndefined();
+  });
+
+  test("throws on an Arcana the game doesn't have", () => {
+    const kazushi = { ...raw.kazushi, arcana: "Joker" };
+
+    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(UnknownArcana);
+  });
+
+  test("throws on an answer that is neither a number nor Any", () => {
+    const kazushi = { ...raw.kazushi, answers: [2, "Either"] };
+
+    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
+  });
+});
+
+describe("scheduleFromYAML", () => {
+  test("reads each entry as its kind", () => {
+    expect(scheduleFromYAML(raw.kazushi)).toBeInstanceOf(SocialLinkEvent);
+    expect(scheduleFromYAML(raw.reachFloor)).toBeInstanceOf(Activity);
+  });
+
+  test("reads an entry with no kind as an Activity", () => {
+    expect(scheduleFromYAML(raw.skipWeapons)).toBeInstanceOf(Activity);
   });
 });

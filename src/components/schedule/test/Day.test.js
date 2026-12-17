@@ -29,11 +29,12 @@ describe("a Day", () => {
     expect(heading.textContent).toBe("4/21 Tue");
   });
 
-  test("draws each entry, in order", () => {
-    renderDay([raw.darkHour, raw.afternoon]);
+  test("draws each entry as its kind, in order", () => {
+    renderDay([raw.darkHour, raw.afterSchool, raw.afternoon]);
 
     const checkboxes = [
       "school Stay awake in class",
+      "Chariot Kazushi",
       "tartarus Reach floor 22",
       "tartarus Reach level 12",
     ].map((name) => screen.getByRole("checkbox", { name }));

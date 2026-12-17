@@ -466,11 +466,23 @@ day {
         @include tag($story);
     }
 
+    arcana {
+        @include tag(var(--color));
+
+        border-radius: 999px;
+    }
+
     rank {
         font-style: normal;
         font-weight: 700;
         white-space: nowrap;
         color: var(--color);
+    }
+
+    answers {
+        display: block;
+        font-size: $note-size;
+        color: $text-color-alt;
     }
 }
 

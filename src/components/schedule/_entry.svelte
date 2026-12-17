@@ -1,10 +1,10 @@
 <script>
-    let { schedule, children } = $props();
+    let { schedule, color, children } = $props();
 
     const forced = $derived(schedule.isForced);
 </script>
 
-<entry class:forced data-kind={schedule.kind}>
+<entry class:forced data-kind={schedule.kind} style:--color={color}>
     <label>
         <input type="checkbox" />
 

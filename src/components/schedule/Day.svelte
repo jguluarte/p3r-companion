@@ -1,9 +1,18 @@
 <script>
     import { TIME_OF_DAY } from "@constants";
+    import * as Schedule from "@js/schedule/schedule.js";
 
     import Activity from "@components/schedule/Activity.svelte";
+    import SocialLinkEvent from "@components/schedule/SocialLinkEvent.svelte";
 
     let { day, previous } = $props();
+
+    const ENTRY_OF_SCHEDULE = new Map([
+        [Schedule.Activity, Activity],
+        [Schedule.SocialLinkEvent, SocialLinkEvent],
+    ]);
+
+    const entryOf = (schedule) => ENTRY_OF_SCHEDULE.get(schedule.constructor);
 
     const monthAndDay = { month: "numeric", day: "numeric" };
     const weekdayOnly = { weekday: "short" };
@@ -37,7 +46,8 @@
 
             <entries>
                 {#each schedules as schedule}
-                    <Activity {schedule} />
+                    {@const ScheduleEntry = entryOf(schedule)}
+                    <ScheduleEntry {schedule} />
                 {/each}
             </entries>
         </time-of-day>
