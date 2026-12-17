@@ -267,6 +267,214 @@ main {
 }
 
 // ===========================
+// Tags
+// ===========================
+
+@mixin tag($color) {
+    // with the space after each tag in the markup, a 7px gap
+    margin-right: 3px;
+    padding: 4px 7px 3px;
+
+    display: inline-block;
+    vertical-align: 2px;
+    white-space: nowrap;
+
+    font: $label-font;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color;
+
+    background: color-mix(in oklab, $color 16%, transparent);
+    border: 1px solid color-mix(in oklab, $color 45%, transparent);
+    border-radius: 4px;
+}
+
+// ===========================
+// Schedule
+// ===========================
+
+@function colored-edge($color) {
+    @return 3px solid $color;
+}
+
+$note-size: 13px;
+
+$kind-colors: (
+    dorm: $dorm,
+    stat: $stat,
+    money: $money,
+    school: $school,
+    tartarus: $tartarus,
+);
+
+@mixin checkbox($size) {
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: $size;
+    height: $size;
+    margin: 0;
+    cursor: pointer;
+
+    &:checked {
+        background: $accent;
+        border-color: $accent;
+    }
+
+    &:checked::after {
+        content: "";
+        border: solid $bg-color;
+        transform: rotate(45deg) translate(-1px, -1px);
+    }
+}
+
+day {
+    display: block;
+    container-type: inline-size;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 14px;
+
+    heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        min-height: $touch-target;
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: 0.01em;
+    }
+
+    weekday {
+        font-size: 14px;
+        font-weight: 600;
+        color: $text-color-alt;
+    }
+
+    free {
+        margin-left: auto;
+        font-size: $note-size;
+        color: $text-color-alt;
+    }
+
+    time-of-day {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 8px;
+        padding: 4px 0;
+        border-top: $edge;
+
+        @container (width >= 640px) {
+            grid-template-columns: 112px minmax(0, 1fr);
+        }
+
+        @container (width <= 430px) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+        }
+    }
+
+    h4 {
+        margin: 0;
+        padding-top: 13px;
+
+        font: $label-font;
+        line-height: 1.3;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: $text-color-alt;
+
+        &.dark-hour {
+            color: $tartarus;
+        }
+
+        @container (width <= 430px) {
+            padding-top: 8px;
+        }
+    }
+
+    entry {
+        --color: #{$plain};
+
+        display: block;
+        margin: 2px 0;
+        border-left: colored-edge(var(--color));
+
+        @each $kind, $color in $kind-colors {
+            &[data-kind="#{$kind}"] {
+                --color: #{$color};
+            }
+        }
+
+        > label {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            min-height: $touch-target;
+            padding: 9px 0 9px 10px;
+            cursor: pointer;
+        }
+
+        > label > input {
+            @include checkbox(22px);
+
+            margin-top: 1px;
+            border: 2px solid $text-color-alt;
+            border-radius: 6px;
+
+            &:checked::after {
+                width: 6px;
+                height: 11px;
+                border-width: 0 3px 3px 0;
+            }
+        }
+    }
+
+    text {
+        max-width: 90ch;
+        overflow-wrap: anywhere;
+    }
+
+    entry.forced text {
+        font-style: italic;
+        color: $text-color-alt;
+    }
+
+    input:checked + text {
+        color: $text-color-alt;
+        text-decoration: line-through;
+    }
+
+    tag {
+        @include tag(var(--color));
+    }
+
+    stat {
+        @include tag($stat);
+    }
+
+    story {
+        @include tag($story);
+    }
+
+    rank {
+        font-style: normal;
+        font-weight: 700;
+        white-space: nowrap;
+        color: var(--color);
+    }
+}
+
+// ===========================
 // Persona table
 // ===========================
 
@@ -323,21 +531,9 @@ table.personas {
     }
 
     arcana {
-        display: inline-block;
+        @include tag(var(--arcana-color));
+
         margin-right: 7px;
-        padding: 4px 7px 3px;
-        vertical-align: 2px;
-        white-space: nowrap;
-
-        font: $label-font;
-        line-height: 1;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--arcana-color);
-
-        background: color-mix(in oklab, var(--arcana-color) 16%, transparent);
-        border: 1px solid
-            color-mix(in oklab, var(--arcana-color) 45%, transparent);
         border-radius: 999px;
     }
 
