@@ -9,6 +9,7 @@ export const orpheus = {
     { skill: "Agi", level: 1 },
     { skill: "Dia", level: 3 },
   ],
+  theurgy: "Cadenza",
 };
 
 export const pixie = {
@@ -49,6 +50,7 @@ export const jackFrost = {
     { skill: "Bufu", level: 8 },
     { skill: "Mabufu", level: 10 },
   ],
+  theurgy: "Jack Brothers",
 };
 
 export const blackFrost = {

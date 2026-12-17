@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { skillNamed } from "@js/skill/skill.js";
 import { arcanaNamed } from "@js/arcana/arcana.js";
 import { Persona } from "@js/persona/persona.js";
 import { PersonaFilter } from "@js/persona/filter.svelte.js";
@@ -55,8 +56,10 @@ describe("searching", () => {
 
     filter.search = "zio";
 
+    const zio = { skill: skillNamed("Zio"), level: 4 };
+
     expect(namesShown(filter)).toEqual(["Pixie"]);
-    expect(filter.skillsFound(pixie)).toEqual([{ name: "Zio", level: 4 }]);
+    expect(filter.skillsFound(pixie)).toEqual([zio]);
   });
 
   test("finds no skills for a Persona found by its name", () => {

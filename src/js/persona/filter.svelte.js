@@ -11,7 +11,7 @@ export class PersonaFilter {
   skillsFound(persona) {
     if (this.#matches(persona.name)) return [];
 
-    return persona.skills.filter((skill) => this.#matches(skill.name));
+    return persona.skills.filter(({ skill }) => this.#matches(skill.name));
   }
 
   #isPicked(arcana) {

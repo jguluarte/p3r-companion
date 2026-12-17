@@ -22,10 +22,12 @@
       level: 4
     - skill: Tarunda
       level: 5
+  theurgy: Cadenza
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Orpheus
     - https://samurai-gamers.com/persona-3-reload/p3re-orpheus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442710
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: "Game8 has Bash at Lv3 (SG and megatenwiki: Lv4); inheritance
     as megatenwiki writes it ('Wind A')"
 - name: Slime
@@ -164,10 +166,12 @@
       level: 42
     - skill: Resist Light
       level: 43
+  theurgy: King and I
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-black-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442713
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: "affinities from SG only (Game8 table garbled, Light
     weak agrees); special recipe per Game8: Jack Frost + Jack-o'-Lantern
     + King Frost; heart item from dotesports only; inheritance
@@ -268,9 +272,11 @@
       level: 58
     - skill: Null Slash
       level: 60
+  theurgy: Best Friends
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-decarabia-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442715
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: unlock item from Game8 only; affinities from SG only
     (Game8 table garbled); inheritance type not found (megatenwiki
     P3R section unreachable)
@@ -306,9 +312,11 @@
       level: 74
     - skill: Spell Master
       level: 75
+  theurgy: Trickster
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-loki-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442716
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: Spell Master Lv75 per SG, Lv76 per Game8; affinities
     from SG only (Game8 table garbled); inheritance type not found
     (megatenwiki P3R section unreachable)
@@ -344,11 +352,13 @@
       level: 81
     - skill: Repel Light
       level: 84
+  theurgy: Trickster
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-susano-o-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442717
     - https://game8.co/games/Persona-3-Reload/archives/435602
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: special fusion and also needs max Fool S.Link (Game8
     S.Link table, no item); Pierce repel/Wind null from SG only;
     heart item from dotesports only; inheritance type not found
@@ -478,11 +488,13 @@
       level: 12
     - skill: Ice Boost
       level: 13
+  theurgy: Jack Brothers
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-jack-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442720
     - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: "heart item: SG list says Frost Cap, dotesports says
     Jacktite; inheritance type not found (megatenwiki P3R section
     unreachable)"
@@ -513,10 +525,12 @@
       level: 19
     - skill: Agilao
       level: 21
+  theurgy: Jack Brothers
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442721
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: heart item from dotesports only; Fire null from SG only;
     inheritance type not found (megatenwiki P3R section unreachable)
 - name: Hua Po
@@ -831,9 +845,11 @@
       level: 5
     - skill: Resist Freeze
       level: 7
+  theurgy: Cadenza
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-apsaras-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442727
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: affinities from SG only (Game8 table garbled); inheritance
     type not found (megatenwiki P3R section unreachable)
 - name: Unicorn
@@ -1508,10 +1524,12 @@
       level: 10
     - skill: Dodge Ice
       level: 12
+  theurgy: Best Friends
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-forneus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
     - https://game8.co/games/Persona-3-Reload/archives/442745
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: inheritance type not found in any source fetched
 - name: Oberon
   arcana: Emperor
@@ -1646,9 +1664,11 @@
       level: 37
     - skill: Null Ice
       level: 39
+  theurgy: King and I
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-king-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: inheritance type not found in any source fetched; affinities
     from Samurai Gamers only, second-source check not done
 - name: Naga Raja
@@ -2641,9 +2661,11 @@
       level: 27
     - skill: Swift Strike
       level: 29
+  theurgy: Scarlet Havoc
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442781
     - https://samurai-gamers.com/persona-3-reload/p3re-mithras-persona-guide/
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: inheritance type not given by any Reload source found
 - name: Oni
   arcana: Chariot
@@ -3951,10 +3973,12 @@
       level: 59
     - skill: Slash Amp
       level: 61
+  theurgy: Scarlet Havoc
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-siegfried-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442819
     - https://samurai-gamers.com/persona-3-reload/p3re-strength-arcana-compendium/
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: affinities from SG only (Game8 table garbled); slash/strike
     could be swapped; inherit type not found in Reload sources
 - name: Kali
@@ -5843,9 +5867,11 @@
       level: 94
     - skill: Almighty Boost
       level: 95
+  theurgy: Armageddon
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-helel-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442873
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: inheritance type not given by any source reached; unlock
     item name not found
 - name: Gurulu
@@ -6559,10 +6585,12 @@
       level: 88
     - skill: Black Viper
       level: 89
+  theurgy: Armageddon
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-satan-persona-guide/
     - https://fusionhelper.com/p3r/personas/satan/
     - https://game8.co/games/Persona-3-Reload/archives/442894
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
   unsure: inheritance type not found in sources
 - name: Lucifer
   arcana: Judgement

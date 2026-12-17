@@ -5,10 +5,12 @@
 
     const skillsFound = $derived(filter.skillsFound(persona).slice(0, 2));
 
-    const describeSkill = (skill) => {
-        if (persona.isInnate(skill)) return `${skill.name} from the start`;
+    const describeSkill = (learned) => {
+        const { name } = learned.skill;
 
-        return `${skill.name} at Lv ${skill.level}`;
+        if (persona.isInnate(learned)) return `${name} from the start`;
+
+        return `${name} at Lv ${learned.level}`;
     };
 </script>
 

@@ -1,6 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import { UnknownSkill, skillNamed } from "@js/skill/skill.js";
 import { UnknownArcana, arcanaNamed } from "@js/arcana/arcana.js";
 import { Persona } from "@js/persona/persona.js";
 
@@ -117,13 +118,20 @@ describe("a Persona's affinities", () => {
 });
 
 describe("a Persona's skills", () => {
-  test("each has the level it's learned at", () => {
+  test("each is a skill and the level it's learned at", () => {
     const jackFrost = Persona.fromYAML(raw.jackFrost);
 
     expect(jackFrost.skills).toEqual([
-      { name: "Bufu", level: 8 },
-      { name: "Mabufu", level: 10 },
+      { skill: skillNamed("Bufu"), level: 8 },
+      { skill: skillNamed("Mabufu"), level: 10 },
     ]);
+  });
+
+  test("throws on a skill the game doesn't have", () => {
+    const skills = [{ skill: "Bufu Prime", level: 8 }];
+    const jackFrost = { ...raw.jackFrost, skills };
+
+    expect(() => Persona.fromYAML(jackFrost)).toThrow(UnknownSkill);
   });
 
   test("one at or under its own level is known from the start", () => {
@@ -132,6 +140,20 @@ describe("a Persona's skills", () => {
 
     expect(jackFrost.isInnate(bufu)).toBe(true);
     expect(jackFrost.isInnate(mabufu)).toBe(false);
+  });
+});
+
+describe("a Persona's Theurgy", () => {
+  test("is a skill", () => {
+    const orpheus = Persona.fromYAML(raw.orpheus);
+
+    expect(orpheus.theurgy).toBe(skillNamed("Cadenza"));
+  });
+
+  test("is missing on a Persona without one", () => {
+    const pixie = Persona.fromYAML(raw.pixie);
+
+    expect(pixie.theurgy).toBeUndefined();
   });
 });
 

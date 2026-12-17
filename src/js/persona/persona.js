@@ -3,6 +3,7 @@ import jsyaml from "js-yaml";
 
 import personasYaml from "@data/personas.yaml?raw";
 
+import { skillNamed } from "@js/skill/skill.js";
 import { ELEMENTS } from "@js/element/element.js";
 import { arcanaNamed } from "@js/arcana/arcana.js";
 
@@ -27,9 +28,10 @@ const Stat = z.enum(Object.keys(STATS));
 const Element = z.enum(Object.keys(ELEMENTS));
 const Affinity = z.enum(Object.keys(AFFINITIES)).exclude(["normal"]);
 
-const LearnedSkill = z
-  .object({ skill: z.string(), level: z.int() })
-  .transform(({ skill, level }) => ({ name: skill, level }));
+const LearnedSkill = z.object({
+  skill: z.string().transform(skillNamed),
+  level: z.int(),
+});
 
 const Schema = z.object({
   name: z.string(),
@@ -43,6 +45,7 @@ const Schema = z.object({
   affinities: z.partialRecord(Element, Affinity),
 
   skills: z.array(LearnedSkill),
+  theurgy: z.string().transform(skillNamed).optional(),
   heart_item: z.string().optional(),
 });
 
@@ -58,6 +61,7 @@ export class Persona {
     stats,
     affinities,
     skills,
+    theurgy,
     heart_item: heartItem,
   }) {
     this.name = name;
@@ -71,6 +75,7 @@ export class Persona {
     this.#affinities = affinities;
 
     this.skills = skills;
+    this.theurgy = theurgy;
     this.heartItem = heartItem;
   }
 
@@ -88,8 +93,8 @@ export class Persona {
     return this.#affinities[element] ?? "normal";
   }
 
-  isInnate(skill) {
-    return skill.level <= this.level;
+  isInnate(learned) {
+    return learned.level <= this.level;
   }
 }
 
