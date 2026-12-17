@@ -1,21 +1,37 @@
 import { z } from "zod";
 import jsyaml from "js-yaml";
 
-import arcanaYaml from "@data/arcana.yaml?raw";
-
 const Schema = z.object({
   name: z.string(),
-  color: z.string(),
+  color: z.string().regex(/^#[0-9a-f]{6}$/),
 });
 
 export class Arcana {
-  constructor({ name, color }) {
+  static #loaded = false;
+  static #ARCANA = new Map();
+
+  constructor(name, color) {
+    const arcana = Arcana.#ARCANA.get(name);
+    if (arcana) return arcana;
+
+    if (Arcana.#loaded) throw new UnknownArcana(name);
+
     this.name = name;
     this.color = color;
+
+    Arcana.#ARCANA.set(name, this);
   }
 
   static fromYAML(yaml) {
-    return new Arcana(Schema.parse(yaml));
+    const { name, color } = Schema.parse(yaml);
+
+    return new Arcana(name, color);
+  }
+
+  static loadYAML(yaml) {
+    jsyaml.load(yaml).forEach(Arcana.fromYAML);
+
+    Arcana.#loaded = true;
   }
 }
 
@@ -23,14 +39,4 @@ export class UnknownArcana extends Error {
   constructor(name) {
     super(`No Arcana is named ${name}`);
   }
-}
-
-export const ALL_ARCANA = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
-
-export function arcanaNamed(name) {
-  const found = ALL_ARCANA.find((arcana) => arcana.name === name);
-
-  if (!found) throw new UnknownArcana(name);
-
-  return found;
 }

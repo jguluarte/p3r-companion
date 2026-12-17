@@ -1,11 +1,11 @@
 <script>
-    import Affinities from "@components/Affinities.svelte";
+    import Affinities from "@components/personas/Affinities.svelte";
 
     let { persona } = $props();
 </script>
 
-<tr style:--arcana-color={persona.arcana.color}>
-    <td>
+<persona style:--arcana-color={persona.arcana.color}>
+    <heading>
         <arcana>{persona.arcana.name}</arcana>
         <name>{persona.name}</name>
 
@@ -14,9 +14,9 @@
         {:else if persona.isSpecial}
             <tag>Special</tag>
         {/if}
-    </td>
+    </heading>
 
-    <td class="level">{persona.level}</td>
+    <level>{persona.level}</level>
 
-    <td class="affinities"><Affinities {persona} /></td>
-</tr>
+    <Affinities {persona} />
+</persona>

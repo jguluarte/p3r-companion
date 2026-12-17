@@ -1,67 +1,52 @@
 import { z } from "zod";
 import jsyaml from "js-yaml";
 
-import personasYaml from "@data/personas.yaml?raw";
+import { Arcana } from "@js/arcana/arcana.js";
+import { AFFINITY, ELEMENT, ORIGIN } from "@constants";
 
-import { arcanaNamed } from "@js/arcana/arcana.js";
-
-export const ELEMENTS = {
-  slash: { name: "Slash", short: "Sl" },
-  strike: { name: "Strike", short: "Stk" },
-  pierce: { name: "Pierce", short: "Pi" },
-  fire: { name: "Fire", short: "Fi" },
-  ice: { name: "Ice", short: "Ic" },
-  elec: { name: "Elec", short: "El" },
-  wind: { name: "Wind", short: "Wi" },
-  light: { name: "Light", short: "Li" },
-  dark: { name: "Dark", short: "Da" },
-  almighty: { name: "Almighty", short: "Al" },
-};
-
-export const AFFINITIES = {
-  normal: { name: "normal", short: "·" },
-  weak: { name: "Weak", short: "Wk" },
-  resist: { name: "Resist", short: "Rs" },
-  null: { name: "Null", short: "Nu" },
-  repel: { name: "Repel", short: "Rp" },
-  drain: { name: "Drain", short: "Dr" },
-};
-
-const Element = z.enum(Object.keys(ELEMENTS));
-const Affinity = z.enum(Object.keys(AFFINITIES)).exclude(["normal"]);
+const Element = z.enum(ELEMENT);
+const Affinity = z.enum(Object.values(AFFINITY)).exclude([AFFINITY.NORMAL]);
 
 const Schema = z.object({
   name: z.string(),
   level: z.int().min(1).max(99),
-  arcana: z.string().transform(arcanaNamed),
+  arcana: z.string(),
 
-  origin: z.enum(["normal", "special", "locked"]).optional(),
+  origin: z.enum(ORIGIN).optional(),
   dlc: z.string().optional(),
 
   affinities: z.partialRecord(Element, Affinity),
 });
 
 export class Persona {
+  static #PERSONAS = [];
+
   #affinities;
 
   constructor({ name, level, arcana, origin, dlc, affinities }) {
     this.name = name;
     this.level = level;
-    this.arcana = arcana;
+    this.arcana = new Arcana(arcana);
 
-    this.isSpecial = origin === "special";
+    this.isSpecial = origin === ORIGIN.SPECIAL;
     this.isDLC = dlc !== undefined;
 
     this.#affinities = affinities;
+  }
+
+  static get all() {
+    return Persona.#PERSONAS;
   }
 
   static fromYAML(yaml) {
     return new Persona(Schema.parse(yaml));
   }
 
+  static loadYAML(yaml) {
+    Persona.#PERSONAS = jsyaml.load(yaml).map(Persona.fromYAML);
+  }
+
   affinityTo(element) {
-    return this.#affinities[element] ?? "normal";
+    return this.#affinities[element] ?? AFFINITY.NORMAL;
   }
 }
-
-export const ALL_PERSONAS = jsyaml.load(personasYaml).map(Persona.fromYAML);

@@ -1,44 +1,44 @@
 - name: Fool
-  color: oklch(0.8 0.13 15)
+  color: "#ff99a3"
 - name: Magician
-  color: oklch(0.8 0.13 97)
+  color: "#d5be51"
 - name: Priestess
-  color: oklch(0.8 0.13 179)
+  color: "#42d9bf"
 - name: Empress
-  color: oklch(0.8 0.13 260)
+  color: "#92bfff"
 - name: Emperor
-  color: oklch(0.8 0.13 342)
+  color: "#f79bd5"
 - name: Hierophant
-  color: oklch(0.8 0.13 64)
+  color: "#f8ab5e"
 - name: Lovers
-  color: oklch(0.8 0.13 146)
+  color: "#84d48a"
 - name: Chariot
-  color: oklch(0.8 0.13 228)
+  color: "#4fceff"
 - name: Justice
-  color: oklch(0.8 0.13 310)
+  color: "#d7a6fc"
 - name: Hermit
-  color: oklch(0.8 0.13 31)
+  color: "#ff9d8a"
 - name: Fortune
-  color: oklch(0.8 0.13 113)
+  color: "#bec65d"
 - name: Strength
-  color: oklch(0.8 0.13 195)
+  color: "#2ad7d7"
 - name: Hanged Man
-  color: oklch(0.8 0.13 277)
+  color: "#abb7ff"
 - name: Death
-  color: oklch(0.8 0.13 359)
+  color: "#ff99bc"
 - name: Temperance
-  color: oklch(0.8 0.13 80)
+  color: "#e9b452"
 - name: Devil
-  color: oklch(0.8 0.13 162)
+  color: "#64d8a4"
 - name: Tower
-  color: oklch(0.8 0.13 244)
+  color: "#6ec6ff"
 - name: Star
-  color: oklch(0.8 0.13 326)
+  color: "#e9a0eb"
 - name: Moon
-  color: oklch(0.8 0.13 48)
+  color: "#ffa371"
 - name: Sun
-  color: oklch(0.8 0.13 130)
+  color: "#a2ce72"
 - name: Judgement
-  color: oklch(0.8 0.13 211)
+  color: "#31d4ed"
 - name: Aeon
-  color: oklch(0.8 0.13 293)
+  color: "#c1adff"
