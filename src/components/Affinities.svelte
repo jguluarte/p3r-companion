@@ -1,5 +1,6 @@
 <script>
-    import { AFFINITIES, ELEMENTS } from "@js/persona/persona.js";
+    import { ELEMENTS } from "@js/element/element.js";
+    import { AFFINITIES } from "@js/persona/persona.js";
 
     let { persona } = $props();
 </script>
