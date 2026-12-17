@@ -42,7 +42,7 @@
 <button
     bind:this={settingsButton}
     type="button"
-    class="toggle"
+    class="settings-button"
     aria-label="Settings"
     aria-haspopup="dialog"
     aria-controls="settings"
