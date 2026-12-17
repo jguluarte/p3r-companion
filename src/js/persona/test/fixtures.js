@@ -6,8 +6,8 @@ export const pixie = {
   level: 2,
   origin: ORIGIN.NORMAL,
   affinities: {
-    [ELEMENT.ICE]: AFFINITY.WEAK,
-    [ELEMENT.ELEC]: AFFINITY.RESIST,
+    [ELEMENT.ICE.name]: AFFINITY.WEAK.name,
+    [ELEMENT.ELEC.name]: AFFINITY.RESIST.name,
   },
 };
 
@@ -17,8 +17,8 @@ export const nekomata = {
   level: 3,
   origin: ORIGIN.NORMAL,
   affinities: {
-    [ELEMENT.ELEC]: AFFINITY.WEAK,
-    [ELEMENT.WIND]: AFFINITY.RESIST,
+    [ELEMENT.ELEC.name]: AFFINITY.WEAK.name,
+    [ELEMENT.WIND.name]: AFFINITY.RESIST.name,
   },
 };
 
@@ -28,8 +28,8 @@ export const jackFrost = {
   level: 8,
   origin: ORIGIN.NORMAL,
   affinities: {
-    [ELEMENT.FIRE]: AFFINITY.WEAK,
-    [ELEMENT.ICE]: AFFINITY.NULL,
+    [ELEMENT.FIRE.name]: AFFINITY.WEAK.name,
+    [ELEMENT.ICE.name]: AFFINITY.NULL.name,
   },
 };
 
@@ -39,10 +39,10 @@ export const blackFrost = {
   level: 37,
   origin: ORIGIN.SPECIAL,
   affinities: {
-    [ELEMENT.FIRE]: AFFINITY.NULL,
-    [ELEMENT.ICE]: AFFINITY.DRAIN,
-    [ELEMENT.LIGHT]: AFFINITY.WEAK,
-    [ELEMENT.DARK]: AFFINITY.REPEL,
+    [ELEMENT.FIRE.name]: AFFINITY.NULL.name,
+    [ELEMENT.ICE.name]: AFFINITY.DRAIN.name,
+    [ELEMENT.LIGHT.name]: AFFINITY.WEAK.name,
+    [ELEMENT.DARK.name]: AFFINITY.REPEL.name,
   },
 };
 
@@ -52,7 +52,7 @@ export const arsene = {
   level: 23,
   dlc: "p5r-1",
   affinities: {
-    [ELEMENT.LIGHT]: AFFINITY.WEAK,
-    [ELEMENT.DARK]: AFFINITY.RESIST,
+    [ELEMENT.LIGHT.name]: AFFINITY.WEAK.name,
+    [ELEMENT.DARK.name]: AFFINITY.RESIST.name,
   },
 };

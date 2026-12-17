@@ -1,5 +1,5 @@
 <script>
-    import Persona from "@components/personas/PersonaListEntry.svelte";
+    import Persona from "./PersonaListEntry.svelte";
 
     let { personas } = $props();
 </script>
@@ -8,7 +8,7 @@
     <header>
         <heading>Persona</heading>
         <level>Lv</level>
-        <affinities>Affinities</affinities>
+        <elemental-affinities>Affinities</elemental-affinities>
     </header>
 
     {#each personas as persona (persona.name)}

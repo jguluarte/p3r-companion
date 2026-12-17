@@ -6,10 +6,9 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 
-$page-width: 1400px;
-$phone-width: 520px;
-$narrow-width: 760px;
-$one-row-header-width: 724px;
+$page-width-phone: 520px;
+$page-width-tablet: 724px;
+$page-width-desktop: 1400px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
@@ -20,10 +19,6 @@ $edge: 1px solid $border;
     font: $label-font;
     letter-spacing: $tracking;
     text-transform: uppercase;
-}
-
-@function tint($color, $amount, $base: transparent) {
-    @return color-mix(in oklab, $color $amount, $base);
 }
 
 * {
@@ -72,80 +67,84 @@ button {
 // ===========================
 
 @function header-inset($side) {
-    @return max(16px, env(safe-area-inset-#{$side}), (100% - $page-width) / 2);
+    $page-inset: calc((100% - $page-width-desktop) / 2);
+
+    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
 }
 
-body > h1,
-body > header {
-    padding-inline: header-inset(left) header-inset(right);
-    background: $bg-color-alt;
-}
-
-body > h1 {
-    margin: 0;
-    padding-block: 20px 8px;
-    font-size: 34px;
-    line-height: 1.05;
-}
-
-body > header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 12px;
-    padding-top: 4px;
-    border-bottom: $edge;
-
-    @media (width < $one-row-header-width) {
-        row-gap: 6px;
+body {
+    > h1,
+    > header {
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
     }
 
-    group {
+    > h1 {
+        margin: 0;
+        padding-block: 20px 8px;
+        font-size: 34px;
+        line-height: 1.05;
+    }
+
+    > header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
         display: flex;
-        flex: 2 1 280px;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-    }
+        gap: 0 12px;
+        padding-top: 4px;
+        border-bottom: $edge;
 
-    nav {
-        display: flex;
-        gap: 2px;
-        flex: 1 1 400px;
-
-        @media (width < $one-row-header-width) {
-            border-top: $edge;
+        @media (width < $page-width-tablet) {
+            row-gap: 6px;
         }
 
-        tab {
-            flex: 1;
-            display: grid;
-            min-height: $touch-target;
+        group {
+            display: flex;
+            flex: 2 1 280px;
+            align-items: center;
+            gap: 8px;
+        }
 
-            @include label(0.08em);
-            font-size: 12px;
-            color: $text-color-alt;
+        nav {
+            display: flex;
+            gap: 2px;
+            flex: 1 1 400px;
 
-            border-bottom: 3px solid transparent;
-
-            &:has([aria-current="page"]) {
-                color: $text-color;
-                border-bottom-color: $accent;
+            @media (width < $page-width-tablet) {
+                border-top: $edge;
             }
 
-            &[aria-disabled="true"] {
-                place-items: center;
-                opacity: 0.4;
-                cursor: default;
-            }
-
-            a {
+            tab {
+                flex: 1;
                 display: grid;
-                place-items: center;
-                color: inherit;
-                text-decoration: none;
+                min-height: $touch-target;
+
+                @include label(0.08em);
+                font-size: 12px;
+                color: $text-color-alt;
+
+                border-bottom: 3px solid transparent;
+
+                &:has([aria-current="page"]) {
+                    color: $text-color;
+                    border-bottom-color: $accent;
+                }
+
+                &[aria-disabled="true"] {
+                    place-items: center;
+                    opacity: 0.4;
+                    cursor: default;
+                }
+
+                a {
+                    display: grid;
+                    place-items: center;
+                    color: inherit;
+                    text-decoration: none;
+                }
             }
         }
     }
@@ -187,7 +186,7 @@ settings {
     border-radius: 14px;
     box-shadow: 0 16px 40px $shadow;
 
-    @media (width <= $phone-width) {
+    @media (width <= $page-width-phone) {
         position: fixed;
         inset: auto 0 0;
         width: auto;
@@ -238,11 +237,11 @@ settings {
         border-color: $border;
     }
 
-    @media (width >= $one-row-header-width) {
+    @media (width >= $page-width-tablet) {
         font-size: 15px;
     }
 
-    @media (width < $one-row-header-width) {
+    @media (width < $page-width-tablet) {
         min-height: $bar-button-size;
         border-color: $border;
     }
@@ -256,7 +255,7 @@ settings {
         @include label(0.05em);
         line-height: 1.3;
 
-        @media (width >= $one-row-header-width) {
+        @media (width >= $page-width-tablet) {
             font-size: 13px;
         }
     }
@@ -267,7 +266,7 @@ settings {
 // ===========================
 
 main {
-    max-width: $page-width;
+    max-width: $page-width-desktop;
     margin: auto;
     padding: 0 max(12px, env(safe-area-inset-right)) 0
         max(12px, env(safe-area-inset-left));
@@ -282,22 +281,22 @@ main {
 // ===========================
 
 persona {
-    $pill-gap: 6px;
     $pill-edge: 45%;
+
+    @each $arcana, $color in $arcana-colors {
+        &[data-arcana="#{$arcana}"] {
+            --arcana-color: #{$color};
+        }
+    }
 
     arcana,
     tag {
-        display: inline-block;
-        vertical-align: 2px;
-        white-space: nowrap;
-
         @include label;
 
         border: 1px solid;
     }
 
     arcana {
-        margin-right: $pill-gap;
         padding: 4px 7px 3px;
 
         line-height: 1;
@@ -308,8 +307,11 @@ persona {
         border-radius: 999px;
     }
 
+    tags {
+        display: flex;
+    }
+
     tag {
-        margin-left: $pill-gap;
         padding: 2px 5px;
 
         color: $text-color-alt;
@@ -317,27 +319,27 @@ persona {
         border-color: $border;
         border-radius: 6px;
 
-        &.dlc {
+        &[data-tag="dlc"] {
             color: $dlc;
             border-color: tint($dlc, $pill-edge);
         }
     }
 
-    affinities {
-        display: inline-grid;
+    elemental-affinities {
+        display: grid;
         grid-auto-flow: column;
         grid-auto-columns: minmax(26px, 1fr);
         gap: 2px;
 
-        affinity {
+        font: $label-font;
+        line-height: 1.1;
+        color: $text-color-alt;
+
+        element {
             display: grid;
             place-items: center;
             min-height: 28px;
             padding: 2px 0;
-
-            font: $label-font;
-            line-height: 1.1;
-            color: $text-color-alt;
 
             background: $bg-color;
             border-radius: 5px;
@@ -347,20 +349,10 @@ persona {
                 color: $text-color-alt;
             }
 
-            &.resist {
-                color: $resist;
-            }
-
-            $tints:
-                "weak" $weak $weak-tint 18%,
-                "null" $null $null-tint 14%,
-                "repel" $repel $repel-tint 20%,
-                "drain" $drain $drain-tint 18%;
-
-            @each $affinity, $color, $tint, $amount in $tints {
-                &.#{$affinity} {
+            @each $affinity, $color, $box in $affinity-colors {
+                &[data-affinity="#{$affinity}"] {
                     color: $color;
-                    background: tint($tint, $amount, $bg-color);
+                    background: $box;
                 }
             }
         }
@@ -372,8 +364,14 @@ persona {
 // ===========================
 
 persona-list {
+    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
+    $affinities-column: [affinities] minmax(min-content, 1fr);
+
+    --cell-inset: 10px;
+
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: $columns $affinities-column;
+    column-gap: calc(2 * var(--cell-inset));
     margin-bottom: 12px;
     font-size: 14px;
 
@@ -382,8 +380,10 @@ persona-list {
     border-radius: 12px;
     overflow: clip;
 
-    @media (width <= $narrow-width) {
-        grid-template-columns: 1fr auto;
+    @media (width < $page-width-tablet) {
+        --cell-inset: 6px;
+
+        grid-template-columns: $columns;
     }
 
     > header,
@@ -391,15 +391,20 @@ persona-list {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: subgrid;
-        align-items: center;
+        place-items: center start;
+        padding-inline: var(--cell-inset);
         border-left: 4px solid transparent;
+    }
 
-        > * {
-            padding-inline: 10px;
+    level {
+        grid-column: level;
+    }
 
-            @media (width <= $narrow-width) {
-                padding-inline: 6px;
-            }
+    elemental-affinities {
+        grid-column: affinities;
+
+        @media (width < $page-width-tablet) {
+            display: none;
         }
     }
 
@@ -411,6 +416,10 @@ persona-list {
         @include label;
         color: $text-color-alt;
         background: $bg-color-alt;
+
+        heading {
+            grid-column: arcana / level;
+        }
     }
 
     > persona {
@@ -419,7 +428,6 @@ persona-list {
         border-left-color: var(--arcana-color);
 
         name {
-            display: inline-block;
             padding: 12px 0;
             font-weight: 600;
         }
@@ -427,14 +435,6 @@ persona-list {
         level {
             font: 700 13px $mono-font;
             color: $text-color-alt;
-        }
-    }
-
-    affinities {
-        justify-self: start;
-
-        @media (width <= $narrow-width) {
-            display: none;
         }
     }
 }

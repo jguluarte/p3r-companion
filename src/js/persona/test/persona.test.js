@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { AFFINITY, ELEMENT } from "@constants";
+import { AFFINITY, ELEMENT, TAG } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
@@ -29,26 +29,26 @@ describe("a Persona", () => {
   });
 });
 
-describe("where a Persona comes from", () => {
-  test("a special fusion is special", () => {
+describe("a Persona's tags", () => {
+  test("a special fusion is tagged special", () => {
     const blackFrost = Persona.fromYAML(fixture.blackFrost);
 
-    expect(blackFrost.isSpecial).toBe(true);
-    expect(blackFrost.isDLC).toBe(false);
+    expect(blackFrost.hasTags()).toBe(true);
+    expect(blackFrost.tags).toEqual([TAG.SPECIAL]);
   });
 
-  test("a DLC pack is DLC", () => {
+  test("a DLC Persona is tagged DLC", () => {
     const arsene = Persona.fromYAML(fixture.arsene);
 
-    expect(arsene.isDLC).toBe(true);
-    expect(arsene.isSpecial).toBe(false);
+    expect(arsene.hasTags()).toBe(true);
+    expect(arsene.tags).toEqual([TAG.DLC]);
   });
 
-  test("a normal fusion is neither", () => {
+  test("a normal fusion has none", () => {
     const jackFrost = Persona.fromYAML(fixture.jackFrost);
 
-    expect(jackFrost.isSpecial).toBe(false);
-    expect(jackFrost.isDLC).toBe(false);
+    expect(jackFrost.hasTags()).toBe(false);
+    expect(jackFrost.tags).toEqual([]);
   });
 });
 
@@ -67,21 +67,21 @@ describe("a Persona's affinities", () => {
   });
 
   test("throws on an element the game doesn't have", () => {
-    const affinities = { sound: AFFINITY.WEAK };
+    const affinities = { sound: AFFINITY.WEAK.name };
     const pixie = { ...fixture.pixie, affinities };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
 
   test("throws on an affinity the game doesn't have", () => {
-    const affinities = { [ELEMENT.ICE]: "absorb" };
+    const affinities = { [ELEMENT.ICE.name]: "absorb" };
     const pixie = { ...fixture.pixie, affinities };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
 
   test("throws on normal, which the data leaves unsaid", () => {
-    const affinities = { [ELEMENT.ICE]: AFFINITY.NORMAL };
+    const affinities = { [ELEMENT.ICE.name]: AFFINITY.NORMAL.name };
     const pixie = { ...fixture.pixie, affinities };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
