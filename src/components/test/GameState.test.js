@@ -14,7 +14,7 @@ function renderGameState(game) {
   return screen.getByRole("button", { name: "Go to where you are now" });
 }
 
-describe("the game state in the header", () => {
+describe("the game state button", () => {
   test("shows the game's date and time of day", () => {
     const button = renderGameState(new Game());
 
