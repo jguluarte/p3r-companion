@@ -84,6 +84,20 @@ describe("where a Persona comes from", () => {
   });
 });
 
+describe("a special Persona's recipe", () => {
+  test("names the Personas it's made from", () => {
+    const fortuna = Persona.fromYAML(raw.fortuna);
+
+    expect(fortuna.recipe).toEqual(["Angel", "Silky", "Unicorn"]);
+  });
+
+  test("throws on a Persona the game doesn't have", () => {
+    const fortuna = { ...raw.fortuna, recipe: ["Angel", "Silky", "Joker"] };
+
+    expect(() => Persona.fromYAML(fortuna)).toThrow(ZodError);
+  });
+});
+
 describe("a Persona's affinities", () => {
   test("names its affinity to an element", () => {
     const jackFrost = Persona.fromYAML(raw.jackFrost);

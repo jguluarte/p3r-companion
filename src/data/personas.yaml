@@ -137,6 +137,10 @@
   arcana: Fool
   level: 37
   origin: special
+  recipe:
+    - Jack Frost
+    - Jack-o'-Lantern
+    - King Frost
   heart_item: Black Frostbite
   stats:
     strength: 22
@@ -324,6 +328,12 @@
   arcana: Fool
   level: 77
   origin: special
+  recipe:
+    - Take-Minakata
+    - Take-Mikazuchi
+    - Okuninushi
+    - Shiki-Ouji
+    - Kikuri-Hime
   unlock: Fool Social Link (S.E.E.S.) max rank
   heart_item: Susano-o's Cloth
   stats:
@@ -402,6 +412,13 @@
   arcana: Fool
   level: 91
   origin: special
+  recipe:
+    - Thanatos
+    - Asura
+    - Chi You
+    - Metatron
+    - Helel
+    - Messiah
   unlock: Colorless Mask (all Social Links maxed)
   stats:
     strength: 63
@@ -1030,6 +1047,10 @@
   arcana: Priestess
   level: 48
   origin: special
+  recipe:
+    - Sati
+    - Sarasvati
+    - Dakini
   heart_item: Soul Sea Droplet
   stats:
     strength: 26
@@ -1947,6 +1968,10 @@
   arcana: Hierophant
   level: 33
   origin: special
+  recipe:
+    - Forneus
+    - Berith
+    - Eligor
   unlock: Forneus + Berith + Eligor
   heart_item: Soul Sea Droplet
   stats:
@@ -2089,6 +2114,11 @@
   arcana: Hierophant
   level: 71
   origin: special
+  recipe:
+    - Genbu
+    - Seiryu
+    - Suzaku
+    - Byakko
   unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
   heart_item: God Dragon Whiskers
   stats:
@@ -3470,6 +3500,10 @@
   arcana: Fortune
   level: 15
   origin: special
+  recipe:
+    - Angel
+    - Silky
+    - Unicorn
   unlock: "Special fusion: Angel + Silky + Unicorn"
   stats:
     strength: 7
@@ -3672,6 +3706,10 @@
   arcana: Fortune
   level: 65
   origin: special
+  recipe:
+    - Clotho
+    - Lachesis
+    - Atropos
   unlock: "Special fusion: Clotho + Lachesis + Atropos"
   stats:
     strength: 37
@@ -4225,6 +4263,11 @@
   arcana: Hanged Man
   level: 57
   origin: special
+  recipe:
+    - Hanuman
+    - Vasuki
+    - Naga Raja
+    - Ganesha
   inherit: fire a
   stats:
     strength: 42
@@ -4381,6 +4424,10 @@
   arcana: Death
   level: 23
   origin: special
+  recipe:
+    - Berith
+    - Gurulu
+    - Matador
   stats:
     strength: 20
     magic: 18
@@ -4522,6 +4569,11 @@
   arcana: Death
   level: 68
   origin: special
+  recipe:
+    - Pixie
+    - Lilim
+    - Narcissus
+    - Titania
   stats:
     strength: 35
     magic: 62
@@ -4556,6 +4608,13 @@
   arcana: Death
   level: 78
   origin: special
+  recipe:
+    - Pisaca
+    - Pale Rider
+    - Loa
+    - Samael
+    - Mot
+    - Alice
   unlock: Death rank 10 (max Death Social Link)
   stats:
     strength: 52
@@ -5147,6 +5206,13 @@
   arcana: Devil
   level: 81
   origin: special
+  recipe:
+    - Incubus
+    - Succubus
+    - Pazuzu
+    - Lilith
+    - Baal Zebul
+    - Abaddon
   unlock: Devil Social Link rank 10
   heart_item: Lord of Flies Wings
   stats:
@@ -5364,6 +5430,12 @@
   arcana: Tower
   level: 75
   origin: special
+  recipe:
+    - Incubus
+    - Pazuzu
+    - Mot
+    - Kumbhanda
+    - Attis
   heart_item: Mara's Head
   stats:
     strength: 60
@@ -5403,6 +5475,11 @@
   arcana: Tower
   level: 79
   origin: special
+  recipe:
+    - Zouchouten
+    - Jikokuten
+    - Koumokuten
+    - Bishamonten
   heart_item: Emperor's Sake Cup
   stats:
     strength: 67
@@ -5443,6 +5520,9 @@
   arcana: Tower
   level: 82
   origin: special
+  recipe:
+    - Rangda
+    - Barong
   heart_item: Destroyer's Drums
   stats:
     strength: 63
@@ -6411,6 +6491,13 @@
   arcana: Sun
   level: 85
   origin: special
+  recipe:
+    - Rakshasa
+    - Girimekhala
+    - Bishamonten
+    - Qitian Dasheng
+    - Atavaka
+    - Vishnu
   unlock: Sun rank 10; Rakshasa + Girimekhala + Bishamonten +
     Qitian Dasheng + Atavaka + Vishnu
   stats:
@@ -6596,6 +6683,12 @@
   arcana: Judgement
   level: 89
   origin: special
+  recipe:
+    - Samael
+    - Abaddon
+    - Beelzebub
+    - Satan
+    - Helel
   unlock: "Elizabeth's Request #81; Samael + Abaddon + Beelzebub
     + Satan + Helel"
   stats:
@@ -6633,6 +6726,9 @@
   arcana: Judgement
   level: 91
   origin: special
+  recipe:
+    - Orpheus
+    - Thanatos
   unlock: Judgement rank 10; Orpheus + Thanatos
   inherit: light a
   heart_item: Savior's Augite
@@ -6790,6 +6886,11 @@
   arcana: Aeon
   level: 87
   origin: special
+  recipe:
+    - Uriel
+    - Raphael
+    - Gabriel
+    - Michael
   unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
   stats:
     strength: 60

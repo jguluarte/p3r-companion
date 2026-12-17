@@ -148,6 +148,7 @@ export const fortuna = {
   arcana: "Fortune",
   level: 15,
   origin: "special",
+  recipe: ["Angel", "Silky", "Unicorn"],
   stats: { strength: 7, magic: 17, endurance: 10, agility: 13, luck: 11 },
   affinities: { fire: "null", elec: "weak", wind: "null" },
   skills: [{ skill: "Garu", level: 15 }],

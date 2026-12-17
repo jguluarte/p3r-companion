@@ -7,6 +7,8 @@ import { skillNamed } from "@js/skill/skill.js";
 import { ELEMENTS } from "@js/element/element.js";
 import { arcanaNamed } from "@js/arcana/arcana.js";
 
+const personasData = jsyaml.load(personasYaml);
+
 export const AFFINITIES = {
   normal: { name: "normal", short: "·" },
   weak: { name: "Weak", short: "Wk" },
@@ -27,6 +29,7 @@ export const STATS = {
 const Stat = z.enum(Object.keys(STATS));
 const Element = z.enum(Object.keys(ELEMENTS));
 const Affinity = z.enum(Object.keys(AFFINITIES)).exclude(["normal"]);
+const PersonaName = z.enum(personasData.map((persona) => persona.name));
 
 const LearnedSkill = z.object({
   skill: z.string().transform(skillNamed),
@@ -39,6 +42,7 @@ const Schema = z.object({
   arcana: z.string().transform(arcanaNamed),
 
   origin: z.enum(["normal", "special", "locked"]).optional(),
+  recipe: z.array(PersonaName).optional(),
   dlc: z.string().optional(),
 
   stats: z.record(Stat, z.int().min(1).max(99)),
@@ -57,6 +61,7 @@ export class Persona {
     level,
     arcana,
     origin,
+    recipe,
     dlc,
     stats,
     affinities,
@@ -69,6 +74,7 @@ export class Persona {
     this.arcana = arcana;
 
     this.isSpecial = origin === "special";
+    this.recipe = recipe;
     this.isDLC = dlc !== undefined;
 
     this.stats = stats;
@@ -98,4 +104,4 @@ export class Persona {
   }
 }
 
-export const ALL_PERSONAS = jsyaml.load(personasYaml).map(Persona.fromYAML);
+export const ALL_PERSONAS = personasData.map(Persona.fromYAML);
