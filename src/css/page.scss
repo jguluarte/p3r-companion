@@ -41,7 +41,7 @@ button {
     padding: 0 14px;
     border-radius: 10px;
     border: 1px solid $border;
-    background: $bg-raised;
+    background: $bg-color-alt;
     color: $text-color;
     cursor: pointer;
 }
@@ -64,7 +64,7 @@ $bar-button-size: 36px;
 h1 {
     margin: 0;
     padding: 20px header-inset(right) 8px header-inset(left);
-    background: $bg-raised;
+    background: $bg-color-alt;
     font-size: 34px;
     line-height: 1.05;
 }
@@ -78,7 +78,7 @@ header {
     align-items: center;
     gap: 0 12px;
     padding: 4px header-inset(right) 0 header-inset(left);
-    background: $bg-raised;
+    background: $bg-color-alt;
     border-bottom: 1px solid $border;
 
     @media (width < $one-row-header-width) {
@@ -112,7 +112,7 @@ header {
             letter-spacing: 0.08em;
             text-transform: uppercase;
             text-decoration: none;
-            color: $text-color-muted;
+            color: $text-color-alt;
 
             border-bottom: 3px solid transparent;
 
@@ -140,7 +140,7 @@ header {
     width: $bar-button-size;
     min-height: $bar-button-size;
     padding: 0;
-    background: $bg-page;
+    background: $bg-color;
 
     &[aria-expanded="true"] {
         border-color: $accent;
@@ -157,7 +157,7 @@ settings {
     overscroll-behavior: contain;
     padding: 0 16px 14px;
 
-    background: $bg-raised;
+    background: $bg-color-alt;
     border: 1px solid $border;
     border-radius: 14px;
     box-shadow: 0 16px 40px $shadow;
@@ -180,7 +180,7 @@ settings {
         padding: 8px 0 4px;
         margin-bottom: 4px;
 
-        background: $bg-raised;
+        background: $bg-color-alt;
         border-bottom: 1px solid $border;
     }
 
@@ -206,9 +206,9 @@ settings {
     font-size: 13px;
     line-height: 1.2;
     text-align: left;
-    color: $text-color-muted;
+    color: $text-color-alt;
 
-    background: $bg-page;
+    background: $bg-color;
     border-color: transparent;
 
     &:hover {
