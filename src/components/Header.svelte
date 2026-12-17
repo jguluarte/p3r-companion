@@ -4,7 +4,7 @@
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
 
-    let { date, timeOfDay, showActiveSchedule } = $props();
+    let { game, showActiveSchedule } = $props();
 
     const tabs = [
         { route: "/", name: "Schedule" },
@@ -23,7 +23,7 @@
 <header>
     <group>
         <Settings />
-        <GameState {date} {timeOfDay} onclick={showActiveSchedule} />
+        <GameState {game} onclick={showActiveSchedule} />
     </group>
 
     <nav aria-label="Sections">
