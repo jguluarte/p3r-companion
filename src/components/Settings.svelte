@@ -1,5 +1,6 @@
 <script>
     import { tick } from "svelte";
+    import { afterNavigate } from "$app/navigation";
 
     let isOpen = $state(false);
 
@@ -7,6 +8,8 @@
 
     const close  = () => (isOpen = false);
     const toggle = $derived(isOpen ? closeButton : open);
+
+    afterNavigate(close);
 
     async function open() {
         isOpen = true;
@@ -35,7 +38,6 @@
     onkeydown={closeOnEscape}
     onpointerdown={closeOnClick}
 />
-<svelte:window onhashchange={close} />
 
 <button
     bind:this={settingsButton}
