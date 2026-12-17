@@ -1,0 +1,64 @@
+// js-yaml reads `date: 2009-04-21` as this: midnight UTC
+const april18 = new Date("2009-04-18");
+const april21 = new Date("2009-04-21");
+
+export const storyBattle = {
+  date: new Date("2009-04-09"),
+  time: "Dark Hour",
+  kind: "tartarus",
+  forced: true,
+  text: "Story battle",
+};
+
+export const skipWeapons = {
+  date: april21,
+  time: "After school",
+  text: "Skip weapons, save money for the arcade",
+};
+
+export const stayAwake = {
+  date: april21,
+  time: "Afternoon",
+  kind: "school",
+  stat: "Academics",
+  text: "Stay awake in class",
+};
+
+export const reachFloor = {
+  date: april21,
+  time: "Dark Hour",
+  kind: "tartarus",
+  text: "Reach floor 22",
+};
+
+export const wildDuckBurger = {
+  date: new Date("2009-04-28"),
+  time: "Evening",
+  kind: "stat",
+  stat: "Courage",
+  text: "Wild Duck Burger",
+  rank: 2,
+};
+
+// Times of day as schedule.yaml writes them, each holding its entries
+
+export const evening = {
+  date: april18,
+  time: "Evening",
+  entries: [{ kind: "stat", stat: "Courage", text: "Karaoke solo" }],
+};
+
+export const afternoon = {
+  date: april21,
+  time: "Afternoon",
+  entries: [{ kind: "school", text: "Stay awake in class" }],
+};
+
+export const darkHour = {
+  date: april21,
+  time: "Dark Hour",
+  entries: [
+    { kind: "tartarus", text: "Reach floor 22" },
+    { kind: "tartarus", text: "Reach level 12" },
+  ],
+};

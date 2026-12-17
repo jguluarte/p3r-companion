@@ -8,3 +8,9 @@ export const TIME_OF_DAY = Object.freeze({
   EVENING: "Evening",
   DARK_HOUR: "Dark Hour",
 });
+
+export const SOCIAL_STAT = Object.freeze({
+  CHARM: "Charm",
+  COURAGE: "Courage",
+  ACADEMICS: "Academics",
+});

@@ -1,0 +1,90 @@
+import { ZodError } from "zod";
+import { describe, expect, test } from "vitest";
+
+import { SOCIAL_STAT, TIME_OF_DAY } from "@constants";
+import { KIND, Activity } from "@js/schedule/schedule.js";
+
+import * as raw from "./april.js";
+
+describe("a Schedule", () => {
+  test("is on its day in the game, wherever the player is", () => {
+    const reachFloor = Activity.fromYAML(raw.reachFloor);
+
+    expect(reachFloor.date).toEqual(new Date(2009, 3, 21));
+  });
+
+  test("has its time of day, kind and words", () => {
+    const reachFloor = Activity.fromYAML(raw.reachFloor);
+
+    expect(reachFloor.timeOfDay).toBe(TIME_OF_DAY.DARK_HOUR);
+    expect(reachFloor.kind).toBe(KIND.TARTARUS);
+    expect(reachFloor.text).toBe("Reach floor 22");
+  });
+
+  test("throws on a time of day the game doesn't have", () => {
+    const reachFloor = { ...raw.reachFloor, time: "Brunch" };
+
+    expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+  });
+
+  test("throws on a field it doesn't have", () => {
+    const reachFloor = { ...raw.reachFloor, floor: 22 };
+
+    expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+  });
+});
+
+describe("a forced event", () => {
+  test("is forced when its entry says so", () => {
+    const storyBattle = Activity.fromYAML(raw.storyBattle);
+
+    expect(storyBattle.isForced).toBe(true);
+  });
+
+  test("is not forced when its entry doesn't say", () => {
+    const reachFloor = Activity.fromYAML(raw.reachFloor);
+
+    expect(reachFloor.isForced).toBe(false);
+  });
+});
+
+describe("an Activity", () => {
+  test("has the stat it raises", () => {
+    const stayAwake = Activity.fromYAML(raw.stayAwake);
+
+    expect(stayAwake.stat).toBe(SOCIAL_STAT.ACADEMICS);
+  });
+
+  test("may have no kind and no stat", () => {
+    const skipWeapons = Activity.fromYAML(raw.skipWeapons);
+
+    expect(skipWeapons.kind).toBeUndefined();
+    expect(skipWeapons.stat).toBeUndefined();
+  });
+
+  test("for a stat has the rank it raises the stat to", () => {
+    const wildDuckBurger = Activity.fromYAML(raw.wildDuckBurger);
+
+    expect(wildDuckBurger.kind).toBe(KIND.STAT);
+    expect(wildDuckBurger.stat).toBe(SOCIAL_STAT.COURAGE);
+    expect(wildDuckBurger.rank).toBe(2);
+  });
+
+  test("for a stat throws without the stat", () => {
+    const { stat, ...wildDuckBurger } = raw.wildDuckBurger;
+
+    expect(() => Activity.fromYAML(wildDuckBurger)).toThrow(ZodError);
+  });
+
+  test("throws on a stat the game doesn't have", () => {
+    const stayAwake = { ...raw.stayAwake, stat: "Luck" };
+
+    expect(() => Activity.fromYAML(stayAwake)).toThrow(ZodError);
+  });
+
+  test("throws on a kind the schedule doesn't have", () => {
+    const reachFloor = { ...raw.reachFloor, kind: "dungeon" };
+
+    expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+  });
+});
