@@ -159,7 +159,7 @@ settings {
     background: $bg-secondary;
     border: 1px solid $border;
     border-radius: 14px;
-    box-shadow: 0 16px 40px #0009;
+    box-shadow: 0 16px 40px $shadow;
 
     @media (width <= $phone-width) {
         position: fixed;
