@@ -1,3 +1,7 @@
+<script module>
+    export const title = "How to make it";
+</script>
+
 <script>
     import FusionList from "@components/FusionList.svelte";
     import PersonaLink from "@components/PersonaLink.svelte";
@@ -14,7 +18,7 @@
 </script>
 
 <FusionList
-    title="How to make it"
+    {title}
     fusions={fusions.toSorted(lowestLevelsFirst)}
     levelOf={levelNeeded}
 >

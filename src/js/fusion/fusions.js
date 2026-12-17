@@ -27,4 +27,10 @@ export class Fusions {
   making(persona) {
     return this.#fusions.filter((fusion) => fusion.result === persona);
   }
+
+  using(persona) {
+    const usesPersona = (fusion) => fusion.ingredients.includes(persona);
+
+    return this.#fusions.filter(usesPersona);
+  }
 }

@@ -126,6 +126,12 @@ describe("a fusion", () => {
 
     expect(fusion.totalLevel).toBe(3);
   });
+
+  test("names the partners of one ingredient", () => {
+    const fusion = new RecipeFusion([angel, silky, unicorn], fortuna);
+
+    expect(fusion.partnersOf(silky)).toEqual([angel, unicorn]);
+  });
 });
 
 describe("where sources disagree", () => {

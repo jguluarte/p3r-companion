@@ -43,4 +43,21 @@ describe("the fusions of some Personas", () => {
     expect(fusions.making(pairFortuna)).toHaveLength(1);
     expect(fusions.making(angel)).toHaveLength(0);
   });
+
+  test("list the fusions using a Persona", () => {
+    const fusions = new Fusions([orpheus, apsaras, nekomata, jackFrost]);
+
+    const using = fusions.using(apsaras);
+
+    expect(using).toHaveLength(1);
+    expect(using[0].result).toBe(nekomata);
+  });
+
+  test("list a special recipe under each of its ingredients", () => {
+    const fusions = new Fusions([angel, silky, unicorn, fortuna]);
+
+    const results = fusions.using(silky).map((fusion) => fusion.result);
+
+    expect(results).toContain(fortuna);
+  });
 });

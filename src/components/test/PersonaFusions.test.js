@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Persona } from "@js/persona/persona.js";
 import { Fusions } from "@js/fusion/fusions.js";
@@ -27,6 +27,28 @@ describe("a Persona's fusions", () => {
     renderFusions(nekomata, [orpheus, apsaras, nekomata, jackFrost]);
 
     expect(screen.getByRole("region", { name: "Fusions" })).toBeTruthy();
+  });
+
+  test("show how to make it first, with each list's count", () => {
+    renderFusions(orpheus, [orpheus, apsaras, nekomata, jackFrost]);
+
+    const making = { name: "How to make it 0", pressed: true };
+    const using = { name: "What it can become 1", pressed: false };
+
+    expect(screen.getByRole("button", making)).toBeTruthy();
+    expect(screen.getByRole("button", using)).toBeTruthy();
+  });
+
+  test("show what it can become once that button is pressed", async () => {
+    renderFusions(orpheus, [orpheus, apsaras, nekomata, jackFrost]);
+
+    const making = { name: "How to make it 0", pressed: false };
+    const using = { name: "What it can become 1", pressed: true };
+
+    await fireEvent.click(screen.getByRole("button", { name: using.name }));
+
+    expect(screen.getByRole("button", making)).toBeTruthy();
+    expect(screen.getByRole("button", using)).toBeTruthy();
   });
 
   test("explain the mark on a result the sources disagree on", () => {

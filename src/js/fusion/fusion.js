@@ -20,6 +20,10 @@ class Fusion {
   get totalLevel() {
     return this.ingredients.reduce((total, { level }) => total + level, 0);
   }
+
+  partnersOf(persona) {
+    return this.ingredients.filter((ingredient) => ingredient !== persona);
+  }
 }
 
 export class PairFusion extends Fusion {

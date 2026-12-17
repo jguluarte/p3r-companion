@@ -15,7 +15,13 @@ $touch-target: 44px;
 $control-radius: 10px;
 $bar-button-size: 36px;
 
-$edge: 1px solid $border;
+$edge-width: 1px;
+$edge: $edge-width solid $border;
+
+$header-padding: 4px;
+$header-row-gap: 6px;
+$header-rows-height: $bar-button-size + $header-row-gap + $touch-target;
+$two-row-header-height: $header-padding + $header-rows-height + 2 * $edge-width;
 
 * {
     box-sizing: border-box;
@@ -72,6 +78,16 @@ button {
     @return max(16px, env(safe-area-inset-#{$side}), (100% - $page-width) / 2);
 }
 
+@mixin tab {
+    color: $text-color-alt;
+    border-bottom: 3px solid transparent;
+}
+
+@mixin current-tab {
+    color: $text-color;
+    border-bottom-color: $accent;
+}
+
 h1 {
     margin: 0;
     padding: 20px header-inset(right) 8px header-inset(left);
@@ -88,12 +104,12 @@ header {
     flex-wrap: wrap;
     align-items: center;
     gap: 0 12px;
-    padding: 4px header-inset(right) 0 header-inset(left);
+    padding: $header-padding header-inset(right) 0 header-inset(left);
     background: $bg-color-alt;
     border-bottom: $edge;
 
     @media (width < $one-row-header-width) {
-        row-gap: 6px;
+        row-gap: $header-row-gap;
     }
 
     group {
@@ -120,13 +136,11 @@ header {
             font: 700 12px $mono-font;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: $text-color-alt;
 
-            border-bottom: 3px solid transparent;
+            @include tab;
 
             &:has([aria-current="page"]) {
-                color: $text-color;
-                border-bottom-color: $accent;
+                @include current-tab;
             }
 
             &[aria-disabled="true"] {
@@ -545,7 +559,8 @@ article.persona {
     }
 
     heading,
-    affinity-strip {
+    affinity-strip,
+    persona-fusions {
         grid-column: 1 / -1;
     }
 
@@ -900,6 +915,57 @@ skill-list {
 // ===========================
 
 persona-fusions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+
+    @media (width <= $phone-width) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    tabs {
+        display: none;
+
+        @media (width <= $phone-width) {
+            position: sticky;
+            top: $two-row-header-height;
+            z-index: 1;
+            display: flex;
+            background: $bg-color;
+            border-bottom: $edge;
+        }
+
+        button {
+            flex: 1;
+            padding: 0 6px;
+
+            font-size: 14px;
+            white-space: nowrap;
+
+            background: none;
+            border: 0;
+            border-radius: 0;
+
+            @include tab;
+
+            &[aria-pressed="true"] {
+                @include current-tab;
+            }
+        }
+    }
+
+    panel {
+        @media (width <= $phone-width) {
+            &:not(.shown) {
+                display: none;
+            }
+
+            h3 {
+                display: none;
+            }
+        }
+    }
+
     count {
         display: inline-block;
         min-width: 22px;
@@ -921,6 +987,7 @@ persona-fusions {
     }
 
     p {
+        grid-column: 1 / -1;
         margin: 10px 0 0;
         font-size: 13px;
         color: $text-color-alt;
