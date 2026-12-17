@@ -543,12 +543,16 @@ article.persona {
         grid-column: 1 / -1;
     }
 
-    h3 {
-        margin: 0 0 10px;
-
+    h3,
+    innate,
+    theurgy {
         font: $label-font;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+    }
+
+    h3 {
+        margin: 0 0 10px;
         color: $text-color-alt;
 
         @media #{$short-screen} {
@@ -806,5 +810,68 @@ stat-graph {
         dd {
             color: var(--arcana-color);
         }
+    }
+}
+
+// ===========================
+// Skill list
+// ===========================
+
+skill-list {
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: $edge;
+
+        @media #{$short-screen} {
+            columns: 2;
+            column-gap: 16px;
+            border-top: 0;
+        }
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        align-items: baseline;
+        gap: 12px;
+        min-height: $touch-target;
+        padding: 10px 0;
+        border-bottom: $edge;
+
+        @media #{$short-screen} {
+            break-inside: avoid;
+            grid-template-columns: 52px minmax(0, 1fr);
+            gap: 8px;
+            padding: 6px 0;
+        }
+    }
+
+    level {
+        font-size: 13px;
+    }
+
+    innate {
+        color: var(--arcana-color);
+    }
+
+    theurgy {
+        color: $accent;
+    }
+
+    skill b {
+        font-weight: 600;
+    }
+
+    small {
+        display: block;
+        margin-top: 2px;
+        font-size: 13px;
+        color: $text-color-alt;
+    }
+
+    type {
+        text-transform: capitalize;
     }
 }

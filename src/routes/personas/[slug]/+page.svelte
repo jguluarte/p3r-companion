@@ -4,6 +4,7 @@
     import { ALL_PERSONAS } from "@js/persona/persona.js";
 
     import PageTitle from "@components/PageTitle.svelte";
+    import SkillList from "@components/SkillList.svelte";
     import StatGraph from "@components/StatGraph.svelte";
     import AffinityStrip from "@components/AffinityStrip.svelte";
     import PersonaHeading from "@components/PersonaHeading.svelte";
@@ -25,6 +26,7 @@
         <PersonaHeading {persona} bind:compendiumView />
         <AffinityStrip {persona} />
         <StatGraph {persona} />
+        <SkillList {persona} />
     </article>
 {:else}
     <PageTitle name="Personas" />
