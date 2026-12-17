@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT, TAG } from "@constants";
+import { AFFINITY, ELEMENT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -40,9 +40,9 @@ describe("the Persona list", () => {
 
   test("heads the Persona, level and affinity columns", () => {
     const list = renderList([pixie]);
-    const header = list.querySelector("header");
+    const columnNames = list.querySelector("column-names");
 
-    expect(piecesOf(header)).toEqual(
+    expect(piecesOf(columnNames)).toEqual(
       new Set(["heading", "level", "elemental-affinities"]),
     );
   });
@@ -74,17 +74,19 @@ describe("a Persona's entry", () => {
   test("tags a DLC Persona", () => {
     const entry = renderEntry(Persona.fromYAML(fixture.arsene));
     const tag = entry.querySelector("tags > tag");
+    const dlc = "dlc";
 
-    expect(tag.textContent).toBe(TAG.DLC);
-    expect(tag.dataset.tag).toBe(TAG.DLC);
+    expect(tag.textContent).toBe(dlc);
+    expect(tag.dataset.tag).toBe(dlc);
   });
 
   test("tags a special Persona", () => {
     const entry = renderEntry(Persona.fromYAML(fixture.blackFrost));
     const tag = entry.querySelector("tags > tag");
+    const special = "special";
 
-    expect(tag.textContent).toBe(TAG.SPECIAL);
-    expect(tag.dataset.tag).toBe(TAG.SPECIAL);
+    expect(tag.textContent).toBe(special);
+    expect(tag.dataset.tag).toBe(special);
   });
 
   test("has no tags for a normal fusion", () => {

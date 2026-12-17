@@ -2,18 +2,10 @@ import { z } from "zod";
 import jsyaml from "js-yaml";
 
 import { Arcana } from "@js/arcana/arcana.js";
-import { AFFINITY, ELEMENT, FUSION, TAG } from "@constants";
+import { AFFINITY, ELEMENT, FUSION } from "@constants";
 
-const names = (constants) => Object.values(constants).map(({ name }) => name);
-
-const affinityNamed = (name) =>
-  Object.values(AFFINITY).find((affinity) => affinity.name === name);
-
-const Element = z.enum(names(ELEMENT));
-const Affinity = z
-  .enum(names(AFFINITY))
-  .exclude([AFFINITY.NORMAL.name])
-  .transform(affinityNamed);
+const elementNames = Object.values(ELEMENT).map((element) => element.name);
+const affinityNames = Object.values(AFFINITY).map((affinity) => affinity.name);
 
 const Schema = z.object({
   name: z.string(),
@@ -23,7 +15,7 @@ const Schema = z.object({
   fusion: z.enum(FUSION).default(FUSION.NORMAL),
   dlc: z.string().optional(),
 
-  affinities: z.partialRecord(Element, Affinity),
+  affinities: z.partialRecord(z.enum(elementNames), z.enum(affinityNames)),
 });
 
 export class Persona {
@@ -35,11 +27,9 @@ export class Persona {
     this.name = name;
     this.level = level;
     this.arcana = new Arcana(arcana);
-    this.fusionType = fusion;
 
-    this.tags = [];
-    if (dlc) this.tags.push(TAG.DLC);
-    if (fusion === FUSION.SPECIAL) this.tags.push(TAG.SPECIAL);
+    this.fusionType = fusion;
+    this.isDLC = dlc !== undefined;
 
     this.#affinities = affinities;
   }
@@ -56,11 +46,9 @@ export class Persona {
     return new Persona(Schema.parse(yaml));
   }
 
-  hasTags() {
-    return this.tags.length > 0;
-  }
-
   affinityTo(element) {
-    return this.#affinities[element.name] ?? AFFINITY.NORMAL;
+    const name = this.#affinities[element.name] ?? AFFINITY.NORMAL.name;
+
+    return Object.values(AFFINITY).find((affinity) => affinity.name === name);
   }
 }

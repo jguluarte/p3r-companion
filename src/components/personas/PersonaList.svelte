@@ -5,11 +5,11 @@
 </script>
 
 <persona-list>
-    <header>
+    <column-names>
         <heading>Persona</heading>
-        <level>Lv</level>
+        <level>Lvl</level>
         <elemental-affinities>Affinities</elemental-affinities>
-    </header>
+    </column-names>
 
     {#each personas as persona (persona.name)}
         <Persona {persona} />

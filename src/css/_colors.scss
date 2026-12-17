@@ -13,8 +13,41 @@ $accent:           #38d1ff;
 // Shadows
 $shadow:           #0009;
 
+// Palette
+$salmon:           #ff9d8a;
+$peach:            #ffa371;
+$orange:           #f8ab5e;
+$amber:            #e9b452;
+$mustard:          #d5be51;
+$olive:            #bec65d;
+$pistachio:        #a2ce72;
+$light-green:      #8fdc7a;
+$fern:             #84d48a;
+$mint:             #a8f0c4;
+$emerald:          #64d8a4;
+$teal:             #42d9bf;
+$turquoise:        #2ad7d7;
+$cyan:             #31d4ed;
+$ice-blue:         #c8f0ff;
+$sky-blue:         #4fceff;
+$light-blue:       #6ec6ff;
+$baby-blue:        #9fd3ff;
+$light-cornflower: #92bfff;
+$cornflower:       #7aa2ff;
+$periwinkle:       #abb7ff;
+$lavender:         #c1adff;
+$violet:           #b49bff;
+$pale-violet:      #d5c2ff;
+$mauve:            #d7a6fc;
+$plum:             #e9a0eb;
+$orchid:           #f79bd5;
+$bubblegum:        #ff99bc;
+$rose:             #ff6b8b;
+$pink:             #ff8fa6;
+$salmon-pink:      #ff99a3;
+
 // Tags
-$dlc:              #7aa2ff;
+$dlc:              $cornflower;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
@@ -22,35 +55,35 @@ $dlc:              #7aa2ff;
 
 // Arcana, keyed as arcana.yaml names them
 $arcana-colors: (
-    "Fool":        #ff99a3,
-    "Magician":    #d5be51,
-    "Priestess":   #42d9bf,
-    "Empress":     #92bfff,
-    "Emperor":     #f79bd5,
-    "Hierophant":  #f8ab5e,
-    "Lovers":      #84d48a,
-    "Chariot":     #4fceff,
-    "Justice":     #d7a6fc,
-    "Hermit":      #ff9d8a,
-    "Fortune":     #bec65d,
-    "Strength":    #2ad7d7,
-    "Hanged Man":  #abb7ff,
-    "Death":       #ff99bc,
-    "Temperance":  #e9b452,
-    "Devil":       #64d8a4,
-    "Tower":       #6ec6ff,
-    "Star":        #e9a0eb,
-    "Moon":        #ffa371,
-    "Sun":         #a2ce72,
-    "Judgement":   #31d4ed,
-    "Aeon":        #c1adff,
+    "Fool":        $salmon-pink,
+    "Magician":    $mustard,
+    "Priestess":   $teal,
+    "Empress":     $light-cornflower,
+    "Emperor":     $orchid,
+    "Hierophant":  $orange,
+    "Lovers":      $fern,
+    "Chariot":     $sky-blue,
+    "Justice":     $mauve,
+    "Hermit":      $salmon,
+    "Fortune":     $olive,
+    "Strength":    $turquoise,
+    "Hanged Man":  $periwinkle,
+    "Death":       $bubblegum,
+    "Temperance":  $amber,
+    "Devil":       $emerald,
+    "Tower":       $light-blue,
+    "Star":        $plum,
+    "Moon":        $peach,
+    "Sun":         $pistachio,
+    "Judgement":   $cyan,
+    "Aeon":        $lavender,
 );
 
 // Affinities, keyed as constants.js names them
 $affinity-colors: (
-    "weak":    (text: #ff8fa6, box: tint(#ff6b8b, 18%, $bg-color)),
-    "resist":  (text: #9fd3ff),
-    "null":    (text: #c8f0ff, box: tint($accent, 14%, $bg-color)),
-    "repel":   (text: #d5c2ff, box: tint(#b49bff, 20%, $bg-color)),
-    "drain":   (text: #a8f0c4, box: tint(#8fdc7a, 18%, $bg-color)),
+    "weak":    (text: $pink, box: tint($rose, 18%, $bg-color)),
+    "resist":  (text: $baby-blue),
+    "null":    (text: $ice-blue, box: tint($accent, 14%, $bg-color)),
+    "repel":   (text: $pale-violet, box: tint($violet, 20%, $bg-color)),
+    "drain":   (text: $mint, box: tint($light-green, 18%, $bg-color)),
 );

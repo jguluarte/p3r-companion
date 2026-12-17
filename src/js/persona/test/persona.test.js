@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { AFFINITY, ELEMENT, FUSION, TAG } from "@constants";
+import { AFFINITY, ELEMENT, FUSION } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
@@ -43,26 +43,17 @@ describe("a Persona's fusion", () => {
   });
 });
 
-describe("a Persona's tags", () => {
-  test("a special fusion is tagged special", () => {
-    const blackFrost = Persona.fromYAML(fixture.blackFrost);
-
-    expect(blackFrost.hasTags()).toBe(true);
-    expect(blackFrost.tags).toEqual([TAG.SPECIAL]);
-  });
-
-  test("a DLC Persona is tagged DLC", () => {
+describe("whether a Persona is DLC", () => {
+  test("it is where the data names its pack", () => {
     const arsene = Persona.fromYAML(fixture.arsene);
 
-    expect(arsene.hasTags()).toBe(true);
-    expect(arsene.tags).toEqual([TAG.DLC]);
+    expect(arsene.isDLC).toBe(true);
   });
 
-  test("a normal fusion has none", () => {
+  test("it isn't where the data leaves the pack unsaid", () => {
     const jackFrost = Persona.fromYAML(fixture.jackFrost);
 
-    expect(jackFrost.hasTags()).toBe(false);
-    expect(jackFrost.tags).toEqual([]);
+    expect(jackFrost.isDLC).toBe(false);
   });
 });
 
@@ -89,13 +80,6 @@ describe("a Persona's affinities", () => {
 
   test("throws on an affinity the game doesn't have", () => {
     const affinities = { [ELEMENT.ICE.name]: "absorb" };
-    const pixie = { ...fixture.pixie, affinities };
-
-    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
-  });
-
-  test("throws on normal, which the data leaves unsaid", () => {
-    const affinities = { [ELEMENT.ICE.name]: AFFINITY.NORMAL.name };
     const pixie = { ...fixture.pixie, affinities };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
