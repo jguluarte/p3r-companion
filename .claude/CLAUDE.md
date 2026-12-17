@@ -44,13 +44,12 @@ Coder or a coder agent resolves a thread as soon as its ask is in hand:
 briefed, put in the backlog, or built. Open threads are only the ones nobody
 has picked up yet.
 
-## Screenshots on UI PRs
+## Seeing UI changes
 
-Every PR that changes what the page shows carries before and after
-screenshots in its description before it goes ready. His words: "you need to
-put screenshots on your PRs. the code is all slop until we do more work on
-it". Upload them through the Claude-driven Chrome, which is signed in to
-GitHub; they never go in the repo.
+A PR that changes what the page shows needs no screenshots, as long as he can
+see it in a browser: "screenshots aren't needed as long as I can see a browser
+preview". When he asks about one, build it and show it in his Browser pane, as
+"Showing him pages" in `~/.claude/CLAUDE.md` says.
 
 ## How the page is tested
 
