@@ -13,7 +13,7 @@ function renderHeader(route) {
   page.route.id = route;
 
   render(Header, {
-    props: { date: "4/18", timeOfDay: "Evening", goToNow() {} },
+    props: { date: "4/18", timeOfDay: "Evening", showActiveSchedule() {} },
   });
 }
 

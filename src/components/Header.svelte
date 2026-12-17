@@ -4,7 +4,7 @@
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
 
-    let { date, timeOfDay, goToNow } = $props();
+    let { date, timeOfDay, showActiveSchedule } = $props();
 
     const tabs = [
         { route: "/", name: "Schedule" },
@@ -13,7 +13,7 @@
         { route: "/fuse", name: "Fuse", disabled: true },
     ];
 
-    const isCurrent = (tab) => tab.route === page.route.id;
+    const getAriaCurrent = (tab) => (tab.route === page.route.id ? "page" : undefined);
 </script>
 
 <h1>Persona 3 Reload companion</h1>
@@ -21,7 +21,7 @@
 <header>
     <group>
         <Settings />
-        <GameState {date} {timeOfDay} onclick={goToNow} />
+        <GameState {date} {timeOfDay} onclick={showActiveSchedule} />
     </group>
 
     <nav aria-label="Sections">
@@ -34,7 +34,7 @@
                 <a
                     class="tab"
                     href="#{tab.route}"
-                    aria-current={isCurrent(tab) ? "page" : undefined}
+                    aria-current={getAriaCurrent(tab)}
                     >{tab.name}</a
                 >
             {/if}

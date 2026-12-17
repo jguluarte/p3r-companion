@@ -10,7 +10,7 @@
 
     let main;
 
-    const goToNow = () => {
+    const showActiveSchedule = () => {
         if (page.route.id !== "/") goto("#/", { replaceState: true });
     };
 
@@ -19,7 +19,7 @@
     });
 </script>
 
-<Header date="4/18" timeOfDay="Evening" {goToNow} />
+<Header date="4/18" timeOfDay="Evening" {showActiveSchedule} />
 
 <main bind:this={main} tabindex="-1">
     {@render children()}
