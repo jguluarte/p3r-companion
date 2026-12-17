@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Persona } from "@js/persona/persona.js";
 import * as raw from "@js/persona/test/personas.js";
@@ -52,5 +52,36 @@ describe("a Persona's heading", () => {
     renderHeading(raw.pixie);
 
     expect(screen.queryByRole("term")).toBeNull();
+  });
+});
+
+describe("the compendium view", () => {
+  const name = "Compendium view";
+
+  test("is off at first", () => {
+    renderHeading(raw.jackFrost);
+
+    expect(screen.getByRole("button", { name, pressed: false })).toBeTruthy();
+  });
+
+  test("turns on, and says so by the name", async () => {
+    renderHeading(raw.jackFrost);
+
+    await fireEvent.click(screen.getByRole("button", { name }));
+
+    expect(screen.getByRole("button", { name, pressed: true })).toBeTruthy();
+    expect(details()).toContain("Compendium");
+  });
+
+  test("turns off again", async () => {
+    renderHeading(raw.jackFrost);
+
+    const button = screen.getByRole("button", { name });
+
+    await fireEvent.click(button);
+    await fireEvent.click(button);
+
+    expect(screen.getByRole("button", { name, pressed: false })).toBeTruthy();
+    expect(details()).not.toContain("Compendium");
   });
 });
