@@ -5,20 +5,30 @@ import personasYaml from "@data/personas.yaml?raw";
 
 import { arcanaNamed } from "@js/arcana/arcana.js";
 
-export const ELEMENTS = [
-  "slash",
-  "strike",
-  "pierce",
-  "fire",
-  "ice",
-  "elec",
-  "wind",
-  "light",
-  "dark",
-  "almighty",
-];
+export const ELEMENTS = {
+  slash: { name: "Slash", short: "Sl" },
+  strike: { name: "Strike", short: "Stk" },
+  pierce: { name: "Pierce", short: "Pi" },
+  fire: { name: "Fire", short: "Fi" },
+  ice: { name: "Ice", short: "Ic" },
+  elec: { name: "Elec", short: "El" },
+  wind: { name: "Wind", short: "Wi" },
+  light: { name: "Light", short: "Li" },
+  dark: { name: "Dark", short: "Da" },
+  almighty: { name: "Almighty", short: "Al" },
+};
 
-const AFFINITIES = ["weak", "resist", "null", "repel", "drain"];
+export const AFFINITIES = {
+  normal: { name: "normal", short: "·" },
+  weak: { name: "Weak", short: "Wk" },
+  resist: { name: "Resist", short: "Rs" },
+  null: { name: "Null", short: "Nu" },
+  repel: { name: "Repel", short: "Rp" },
+  drain: { name: "Drain", short: "Dr" },
+};
+
+const Element = z.enum(Object.keys(ELEMENTS));
+const Affinity = z.enum(Object.keys(AFFINITIES)).exclude(["normal"]);
 
 const LearnedSkill = z
   .object({ skill: z.string(), level: z.int() })
@@ -32,7 +42,7 @@ const Schema = z.object({
   origin: z.enum(["normal", "special", "locked"]).optional(),
   dlc: z.string().optional(),
 
-  affinities: z.partialRecord(z.enum(ELEMENTS), z.enum(AFFINITIES)),
+  affinities: z.partialRecord(Element, Affinity),
   skills: z.array(LearnedSkill),
 });
 

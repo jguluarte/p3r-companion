@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { UnknownArcana, arcanaNamed } from "@js/arcana/arcana.js";
 import { Persona } from "@js/persona/persona.js";
 
-import * as raw from "./early_game.js";
+import * as raw from "./personas.js";
 
 describe("a Persona", () => {
   test("has a name, a level and its Arcana", () => {
@@ -73,6 +73,12 @@ describe("a Persona's affinities", () => {
 
   test("throws on an affinity the game doesn't have", () => {
     const pixie = { ...raw.pixie, affinities: { ice: "absorb" } };
+
+    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+  });
+
+  test("throws on normal, which the data leaves unsaid", () => {
+    const pixie = { ...raw.pixie, affinities: { ice: "normal" } };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });

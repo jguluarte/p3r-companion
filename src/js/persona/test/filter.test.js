@@ -4,7 +4,7 @@ import { arcanaNamed } from "@js/arcana/arcana.js";
 import { Persona } from "@js/persona/persona.js";
 import { PersonaFilter } from "@js/persona/filter.svelte.js";
 
-import * as raw from "./early_game.js";
+import * as raw from "./personas.js";
 
 const orpheus = Persona.fromYAML(raw.orpheus);
 const pixie = Persona.fromYAML(raw.pixie);
