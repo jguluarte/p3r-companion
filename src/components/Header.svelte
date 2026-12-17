@@ -13,7 +13,9 @@
         { route: "/fuse", name: "Fuse", disabled: true },
     ];
 
-    const getAriaCurrent = (tab) => (tab.route === page.route.id ? "page" : undefined);
+    const getCurrent = (tab) => {
+        return tab.route === page.route.id ? "page" : undefined;
+    };
 </script>
 
 <h1>Persona 3 Reload companion</h1>
@@ -31,7 +33,7 @@
             {:else}
                 <a
                     href="#{tab.route}"
-                    aria-current={getAriaCurrent(tab)}
+                    aria-current={getCurrent(tab)}
                     >{tab.name}</a
                 >
             {/if}
