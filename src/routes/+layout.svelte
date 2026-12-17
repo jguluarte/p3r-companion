@@ -1,5 +1,5 @@
 <script>
-    import "../css/page.css";
+    import "../css/page.scss";
 
     import { page } from "$app/state";
     import { goto, afterNavigate } from "$app/navigation";
