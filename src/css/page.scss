@@ -390,28 +390,35 @@ table.personas {
     }
 
     tag {
-        display: inline-block;
         margin-left: 6px;
-        padding: 2px 5px;
-        vertical-align: 2px;
-
-        font: $label-font;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: $text-color-alt;
-
-        border: $edge;
-        border-radius: 6px;
-
-        &.dlc {
-            color: $dlc;
-            border-color: color-mix(in oklab, $dlc 45%, transparent);
-        }
     }
 
     small {
         display: block;
         color: $text-color-alt;
+    }
+}
+
+// ===========================
+// Tags
+// ===========================
+
+tag {
+    display: inline-block;
+    padding: 2px 5px;
+    vertical-align: 2px;
+
+    font: $label-font;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $text-color-alt;
+
+    border: $edge;
+    border-radius: 6px;
+
+    &.dlc {
+        color: $dlc;
+        border-color: color-mix(in oklab, $dlc 45%, transparent);
     }
 }
 
