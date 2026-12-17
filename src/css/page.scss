@@ -5,8 +5,6 @@ $body-font:
   cantarell, sans-serif;
 
 :root {
-  color-scheme: dark;
-
   --background: #{$bg-primary};
   --surface: #{$bg-secondary};
   --line: #{$border};
@@ -24,7 +22,6 @@ $body-font:
 }
 
 body {
-  margin: 0;
   background: $bg-primary;
   color: $text-primary;
   font: 16px/1.45 $body-font;
