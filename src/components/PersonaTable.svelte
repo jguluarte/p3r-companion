@@ -1,9 +1,7 @@
 <script>
     import PersonaRow from "@components/PersonaRow.svelte";
 
-    let { personas, filter } = $props();
-
-    const shown = $derived(personas.filter((persona) => filter.shows(persona)));
+    let { personas } = $props();
 </script>
 
 <table class="personas">
@@ -16,10 +14,8 @@
     </thead>
 
     <tbody>
-        {#each shown as persona (persona.name)}
-            <PersonaRow {persona} {filter} />
-        {:else}
-            <tr><td colspan="3">Nothing matches.</td></tr>
+        {#each personas as persona (persona.name)}
+            <PersonaRow {persona} />
         {/each}
     </tbody>
 </table>

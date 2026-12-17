@@ -12,7 +12,6 @@ $narrow-width: 760px;
 $one-row-header-width: 724px;
 
 $touch-target: 44px;
-$control-radius: 10px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
@@ -47,7 +46,7 @@ button {
     font: 600 15px $body-font;
     min-height: $touch-target;
     padding: 0 14px;
-    border-radius: $control-radius;
+    border-radius: 10px;
     border: $edge;
     background: $bg-color-alt;
     color: $text-color;
@@ -268,46 +267,6 @@ main {
 }
 
 // ===========================
-// Persona search
-// ===========================
-
-search {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-
-    input,
-    select {
-        min-height: $touch-target;
-        padding: 0 10px;
-
-        font: 16px $body-font;
-        color: $text-color;
-
-        background: $bg-color-alt;
-        border: 1px solid color-mix(in oklab, $text-color 45%, $bg-color);
-        border-radius: $control-radius;
-    }
-
-    input {
-        flex: 1 1 220px;
-    }
-
-    @media (width <= $narrow-width) {
-        input {
-            order: 1;
-            flex-basis: 100%;
-        }
-
-        select {
-            flex: 1 1 0;
-        }
-    }
-}
-
-// ===========================
 // Persona table
 // ===========================
 
@@ -407,11 +366,6 @@ table.personas {
             color: $dlc;
             border-color: color-mix(in oklab, $dlc 45%, transparent);
         }
-    }
-
-    small {
-        display: block;
-        color: $text-color-alt;
     }
 }
 
