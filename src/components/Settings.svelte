@@ -28,10 +28,10 @@
     }
 
     function closeOnClick({ target }) {
-        const isInside = panel.contains(target) ||
-            settingsButton.contains(target);
+        const inPanel = panel.contains(target);
+        const onButton = settingsButton.contains(target);
 
-        if (isOpen && !isInside) close();
+        if (isOpen && !inPanel && !onButton) close();
     }
 </script>
 

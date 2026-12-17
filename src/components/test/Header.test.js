@@ -44,7 +44,7 @@ describe("the tabs in the header", () => {
     expect(schedule.hasAttribute("aria-current")).toBe(false);
   });
 
-  test("a disabled tab has no address", () => {
+  test("a disabled tab is marked disabled and has no href", () => {
     renderHeader("/");
 
     const social = screen.getByRole("link", { name: "Social" });
