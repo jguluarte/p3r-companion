@@ -5,6 +5,7 @@ const april21 = new Date("2009-04-21");
 export const storyBattle = {
   date: new Date("2009-04-09"),
   time: "Dark Hour",
+  place: 0,
   kind: "tartarus",
   forced: true,
   text: "Story battle",
@@ -13,12 +14,14 @@ export const storyBattle = {
 export const skipWeapons = {
   date: april21,
   time: "After school",
+  place: 0,
   text: "Skip weapons, save money for the arcade",
 };
 
 export const stayAwake = {
   date: april21,
   time: "Afternoon",
+  place: 0,
   kind: "school",
   stat: "Academics",
   text: "Stay awake in class",
@@ -27,6 +30,7 @@ export const stayAwake = {
 export const reachFloor = {
   date: april21,
   time: "Dark Hour",
+  place: 0,
   kind: "tartarus",
   text: "Reach floor 22",
 };
@@ -34,6 +38,7 @@ export const reachFloor = {
 export const haveThese = {
   date: april21,
   time: "Dark Hour",
+  place: 4,
   kind: "persona",
   text: "Have these Personas (cards or fusion)",
   personas: ["Ara Mitama", "Omoikane", "Pixie", "Forneus"],
@@ -42,6 +47,7 @@ export const haveThese = {
 export const fuseThese = {
   date: april21,
   time: "Dark Hour",
+  place: 5,
   kind: "fuse",
   text: "Fuse these Personas",
   personas: ["Jack Frost", "Omoikane"],
@@ -50,6 +56,7 @@ export const fuseThese = {
 export const kazushi = {
   date: new Date("2009-04-24"),
   time: "After school",
+  place: 0,
   kind: "social link",
   arcana: "Chariot",
   text: "Kazushi",
@@ -60,6 +67,7 @@ export const kazushi = {
 export const bookworms = {
   date: new Date("2009-04-25"),
   time: "After school",
+  place: 0,
   kind: "social link",
   arcana: "Hierophant",
   text: "Go into Bookworms, Strip Mall",
@@ -68,6 +76,7 @@ export const bookworms = {
 export const wildDuckBurger = {
   date: new Date("2009-04-28"),
   time: "Evening",
+  place: 0,
   kind: "stat",
   stat: "Courage",
   text: "Wild Duck Burger",

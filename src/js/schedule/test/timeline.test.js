@@ -40,6 +40,13 @@ describe("the Timeline", () => {
 
     expect(wordsOf(before)).toEqual(["Karaoke solo"]);
   });
+
+  test("gives each entry an id by its day, time of day and place in it", () => {
+    const timeline = Timeline.fromYAML([raw.darkHour]);
+    const [, reachLevel] = timeline.schedules;
+
+    expect(reachLevel.id).toBe("4-21-DH-1");
+  });
 });
 
 describe("the Timeline's days", () => {

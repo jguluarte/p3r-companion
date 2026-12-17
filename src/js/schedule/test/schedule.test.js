@@ -136,6 +136,12 @@ describe("a Persona checklist", () => {
     ]);
   });
 
+  test("gives each Persona an id by its place on the list", () => {
+    const haveThese = PersonaChecklist.fromYAML(raw.haveThese);
+
+    expect(haveThese.idOf(personaNamed("Omoikane"))).toBe("4-21-DH-4~1");
+  });
+
   test("throws on a Persona the game doesn't have", () => {
     const fuseThese = { ...raw.fuseThese, personas: ["Jack Frots"] };
 

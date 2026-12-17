@@ -22,15 +22,37 @@ function localDay(date) {
   return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
 }
 
+const ABBREVIATION_OF_TIME = Object.freeze({
+  [TIME_OF_DAY.EARLY_MORNING]: "EM",
+  [TIME_OF_DAY.MORNING]: "M",
+  [TIME_OF_DAY.LUNCH]: "L",
+  [TIME_OF_DAY.AFTERNOON]: "A",
+  [TIME_OF_DAY.DAYTIME]: "D",
+  [TIME_OF_DAY.AFTER_SCHOOL]: "AS",
+  [TIME_OF_DAY.EVENING]: "E",
+  [TIME_OF_DAY.DARK_HOUR]: "DH",
+});
+
+function entryId({ date, time, place }) {
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  const timeOfDay = ABBREVIATION_OF_TIME[time];
+
+  return `${month}-${day}-${timeOfDay}-${place}`;
+}
+
 const ScheduleSchema = z.strictObject({
   date: z.date().transform(localDay),
   time: z.enum(TIME_OF_DAY),
+  place: z.int().min(0),
   forced: z.boolean().default(false),
   text: z.string(),
 });
 
 export class Schedule {
-  constructor({ date, time, kind, forced, text }) {
+  constructor({ date, time, place, kind, forced, text }) {
+    this.id = entryId({ date, time, place });
+
     this.date = date;
     this.timeOfDay = time;
 
@@ -108,6 +130,12 @@ export class PersonaChecklist extends Schedule {
   static fromYAML(yaml) {
     return new PersonaChecklist(PersonaChecklistSchema.parse(yaml));
   }
+
+  idOf = (persona) => {
+    const place = this.personas.indexOf(persona);
+
+    return `${this.id}~${place}`;
+  };
 }
 
 const SCHEDULE_OF_KIND = {

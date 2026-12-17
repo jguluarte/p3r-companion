@@ -26,7 +26,9 @@ export class Timeline {
   }
 
   static #readEntries({ date, time, entries }) {
-    return entries.map((entry) => scheduleFromYAML({ ...entry, date, time }));
+    return entries.map((entry, place) =>
+      scheduleFromYAML({ ...entry, date, time, place }),
+    );
   }
 
   get days() {
