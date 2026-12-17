@@ -1,0 +1,57 @@
+import { describe, expect, test } from "vitest";
+
+import { TIME_OF_DAY } from "@constants";
+import { Timeline } from "@js/schedule/timeline.js";
+
+import * as fixture from "./fixtures.js";
+
+const wordsOf = (schedules) => schedules.map((schedule) => schedule.text);
+
+describe("the Timeline", () => {
+  test("gives each entry the date and time of day it's under", () => {
+    const timeline = Timeline.fromYAML([fixture.afternoon]);
+    const [stayAwake] = timeline.schedules;
+
+    expect(stayAwake.date).toEqual(new Date(2009, 3, 21));
+    expect(stayAwake.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
+  });
+
+  test("orders its Schedules by date, time of day, then as written", () => {
+    const yaml = [fixture.darkHour, fixture.afternoon, fixture.evening];
+    const timeline = Timeline.fromYAML(yaml);
+
+    expect(wordsOf(timeline.schedules)).toEqual([
+      "Karaoke solo",
+      "Stay awake in class",
+      "Reach floor 22",
+      "Reach level 12",
+    ]);
+  });
+});
+
+describe("the Timeline's days", () => {
+  test("are one per date, in order", () => {
+    const yaml = [fixture.darkHour, fixture.afternoon, fixture.evening];
+    const timeline = Timeline.fromYAML(yaml);
+    const [april18, april21] = timeline.days;
+
+    expect(timeline.days).toHaveLength(2);
+    expect(april18.date).toEqual(new Date(2009, 3, 18));
+    expect(april21.date).toEqual(new Date(2009, 3, 21));
+  });
+
+  test("group a day's Schedules by time of day", () => {
+    const timeline = Timeline.fromYAML([fixture.darkHour, fixture.afternoon]);
+    const [april21] = timeline.days;
+    const times = april21.times;
+
+    expect([...times.keys()]).toEqual([
+      TIME_OF_DAY.AFTERNOON,
+      TIME_OF_DAY.DARK_HOUR,
+    ]);
+    expect(wordsOf(times.get(TIME_OF_DAY.DARK_HOUR))).toEqual([
+      "Reach floor 22",
+      "Reach level 12",
+    ]);
+  });
+});
