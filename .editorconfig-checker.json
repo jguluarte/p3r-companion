@@ -2,6 +2,7 @@
   "Exclude": [
     "devbox\\.json$",
     "devbox\\.lock$",
+    "storybook\\.lock$",
     "^legacy/",
     "^src/app\\.html$"
   ]

@@ -1,4 +1,4 @@
-.PHONY: build start unit npm lint lint-css clean
+.PHONY: build start storybook unit npm lint lint-css clean
 
 legacy-%:
 	$(MAKE) -C legacy $*
@@ -8,6 +8,9 @@ build: npm
 
 start: npm
 	npx vite --config .config/vite.config.js --port 8000 --host
+
+storybook: npm
+	npx storybook dev -c .config/storybook -p 6006 --host 0.0.0.0 --no-open
 
 unit: npm
 	npx vitest run --config .config/vitest.config.js
