@@ -394,16 +394,19 @@ main {
             }
         }
 
+        title {
+            @include subheading;
+            display: block;
+            font-size: var(--subheading-size);
+        }
+
         stats {
             display: grid;
             grid-template-columns: var(--stat-columns);
             gap: var(--stat-gap) 24px;
 
             title {
-                @include subheading;
-                display: block;
                 grid-column: 1 / -1;
-                font-size: var(--subheading-size);
             }
 
             attribute {
