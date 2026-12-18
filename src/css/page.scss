@@ -6,6 +6,7 @@ $body-font:
     cantarell, sans-serif;
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
+$title-tracking: 0.01em;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
@@ -22,6 +23,14 @@ $edge: 1px solid $border;
     text-transform: uppercase;
 }
 
+@mixin title {
+    margin: 26px 4px 8px;
+
+    font-size: 26px;
+    letter-spacing: $title-tracking;
+    color: $accent;
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -36,15 +45,12 @@ a {
     color: $accent;
 }
 
-h1,
-h2 {
-    letter-spacing: 0.01em;
+h1 {
+    letter-spacing: $title-tracking;
 }
 
 h2 {
-    font-size: 26px;
-    margin: 26px 4px 8px;
-    color: $accent;
+    @include title;
 }
 
 button {
@@ -279,12 +285,8 @@ main {
 
 section {
     header {
-        margin: 26px 4px 8px;
-
-        font-size: 26px;
+        @include title;
         font-weight: 700;
-        letter-spacing: 0.01em;
-        color: $accent;
     }
 }
 
@@ -305,7 +307,7 @@ persona {
     tag {
         @include label;
 
-        border: 1px solid;
+        border: $edge;
     }
 
     arcana {
@@ -327,7 +329,6 @@ persona {
 
             color: $text-color-alt;
 
-            border-color: $border;
             border-radius: 6px;
 
             &.dlc {
@@ -461,7 +462,8 @@ persona-list {
         }
 
         level {
-            font: 700 13px $mono-font;
+            font: $label-font;
+            font-size: 13px;
             color: $text-color-alt;
         }
     }
