@@ -38,8 +38,8 @@ describe("a Day", () => {
   test("draws a Social Link event with its Arcana", () => {
     renderDay([fixture.afterSchool]);
 
-    const { arcana, text, rank, picks } = fixture.kazushi;
-    const name = `${arcana} ${text} → ${arcana} ${rank} ${picks.join(", ")}`;
+    const { arcana, text, rank, answers } = fixture.kazushi;
+    const name = `${arcana} ${text} → ${arcana} ${rank} ${answers.join(", ")}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });

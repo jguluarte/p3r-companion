@@ -16,7 +16,7 @@ $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
-$round-ends: 999px;
+$half-arcana-height: 10px;
 
 @mixin label($tracking: 0.06em) {
     font: $label-font;
@@ -324,7 +324,7 @@ persona {
 
         background: tint(var(--arcana-color), 16%);
         border-color: tint(var(--arcana-color), $pill-edge);
-        border-radius: $round-ends;
+        border-radius: $half-arcana-height;
     }
 
     tags {
@@ -664,10 +664,10 @@ month {
             arcana {
                 --tag-color: var(--arcana-color);
 
-                border-radius: $round-ends;
+                border-radius: $half-arcana-height;
             }
 
-            picks {
+            answers {
                 display: block;
                 font-size: 13px;
                 color: $text-color-alt;

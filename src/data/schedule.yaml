@@ -125,7 +125,7 @@
     - type: social link
       arcana: Strength
       text: Yuko event
-      picks: [1, 1]
+      answers: [1, 1]
 
 - date: 2009-04-23
   time: Evening
@@ -145,13 +145,13 @@
       arcana: Chariot
       text: Kazushi
       rank: 2
-      picks: [2, Any, Any]
+      answers: [2, Any, Any]
 
     - type: social link
       arcana: Strength
       text: Yuko
       rank: 1
-      picks: [1, 1, Any]
+      answers: [1, 1, Any]
 
 - date: 2009-04-24
   time: Evening
@@ -194,7 +194,7 @@
       arcana: Hierophant
       text: Old couple
       rank: 2
-      picks: [1, 1, Any, Any, Any]
+      answers: [1, 1, Any, Any, Any]
 
 - date: 2009-04-26
   time: Evening
@@ -239,7 +239,7 @@
       arcana: Chariot
       text: Kazushi
       rank: 3
-      picks: [2, 1]
+      answers: [2, 1]
 
 - date: 2009-04-28
   time: Evening
@@ -283,7 +283,7 @@
       arcana: Hierophant
       text: Old couple
       rank: 3
-      picks: [1, 2, Any, Any, Any, Any]
+      answers: [1, 2, Any, Any, Any, Any]
 
 - date: 2009-04-30
   time: Evening

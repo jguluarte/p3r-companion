@@ -6,8 +6,8 @@
     const hasRankUp = $derived(event.rank !== undefined);
     const rankUpText = $derived(`→ ${arcanaName} ${event.rank}`);
 
-    const hasPicks = $derived(event.picks.length > 0);
-    const picksText = $derived(event.picks.join(", "));
+    const hasAnswers = $derived(event.answers.length > 0);
+    const answersText = $derived(event.answers.join(", "));
 </script>
 
 <social-link-event class:forced={event.isForced} data-arcana={arcanaName}>
@@ -33,8 +33,8 @@
                 <rank>{rankUpText}</rank>
             {/if}
 
-            {#if hasPicks}
-                <picks>{picksText}</picks>
+            {#if hasAnswers}
+                <answers>{answersText}</answers>
             {/if}
         </text>
     </label>

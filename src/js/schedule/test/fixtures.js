@@ -114,7 +114,7 @@ export const yukoEvent = {
   type: SCHEDULE_TYPE.SOCIAL_LINK,
   arcana: "Strength",
   text: "Yuko event",
-  picks: [1, 1],
+  answers: [1, 1],
 };
 
 export const goIntoBookworms = {
@@ -133,7 +133,7 @@ export const oldCouple = {
   arcana: "Hierophant",
   text: "Old couple",
   rank: 2,
-  picks: [1, 1, "Any", "Any", "Any"],
+  answers: [1, 1, "Any", "Any", "Any"],
 };
 
 export const joinStudentCouncil = {
@@ -153,7 +153,7 @@ export const kazushi = {
   arcana: "Chariot",
   text: "Kazushi",
   rank: 3,
-  picks: [2, 1],
+  answers: [2, 1],
 };
 
 // A time of day as schedule.yaml writes it, holding its entries

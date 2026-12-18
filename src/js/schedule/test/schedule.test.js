@@ -151,22 +151,22 @@ describe("a Social Link event", () => {
     expect(goIntoBookworms.rank).toBeUndefined();
   });
 
-  test("has its dialogue picks, in order", () => {
+  test("has its dialogue answers, in order", () => {
     const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
 
-    expect(kazushi.picks).toEqual(fixture.kazushi.picks);
+    expect(kazushi.answers).toEqual(fixture.kazushi.answers);
   });
 
-  test("takes Any for a pick any answer will do", () => {
+  test("takes Any where any answer will do", () => {
     const oldCouple = SocialLinkEvent.fromYAML(fixture.oldCouple);
 
-    expect(oldCouple.picks).toEqual(fixture.oldCouple.picks);
+    expect(oldCouple.answers).toEqual(fixture.oldCouple.answers);
   });
 
-  test("has no picks when its entry names none", () => {
+  test("has no answers when its entry names none", () => {
     const goIntoBookworms = SocialLinkEvent.fromYAML(fixture.goIntoBookworms);
 
-    expect(goIntoBookworms.picks).toEqual([]);
+    expect(goIntoBookworms.answers).toEqual([]);
   });
 
   test("throws on an Arcana the game doesn't have", () => {
@@ -175,8 +175,8 @@ describe("a Social Link event", () => {
     expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(UnknownArcana);
   });
 
-  test("throws on a pick that is neither an option number nor Any", () => {
-    const kazushi = { ...fixture.kazushi, picks: [2, "any"] };
+  test("throws on an answer that is neither an option number nor Any", () => {
+    const kazushi = { ...fixture.kazushi, answers: [2, "any"] };
 
     expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
   });

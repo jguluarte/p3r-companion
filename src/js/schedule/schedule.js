@@ -17,13 +17,13 @@ const ScheduleSchema = z.strictObject({
 });
 
 export class Schedule {
-  constructor({ date, time, location, forced, text }) {
-    this.date = date;
-    this.timeOfDay = time;
-    this.location = location;
+  constructor(data) {
+    this.date = data.date;
+    this.timeOfDay = data.time;
+    this.location = data.location;
 
-    this.isForced = forced;
-    this.text = text;
+    this.isForced = data.forced;
+    this.text = data.text;
   }
 }
 
@@ -38,12 +38,12 @@ const ActivitySchema = ScheduleSchema.extend({
 });
 
 export class Activity extends Schedule {
-  constructor({ rank, stat, type, ...schedule }) {
-    super(schedule);
+  constructor(data) {
+    super(data);
 
-    this.rank = rank;
-    this.stat = stat;
-    this.type = type;
+    this.rank = data.rank;
+    this.stat = data.stat;
+    this.type = data.type;
   }
 
   static fromYAML(yaml) {
@@ -51,23 +51,23 @@ export class Activity extends Schedule {
   }
 }
 
-const PickSchema = z.union([z.int().min(1), z.literal("Any")]);
+const AnswerSchema = z.union([z.int().min(1), z.literal("Any")]);
 
 const SocialLinkEventSchema = ScheduleSchema.extend({
   type: z.literal(SCHEDULE_TYPE.SOCIAL_LINK),
   arcana: z.string(),
   rank: z.int().min(1).max(10).optional(),
-  picks: z.array(PickSchema).default([]),
+  answers: z.array(AnswerSchema).default([]),
 });
 
 export class SocialLinkEvent extends Schedule {
-  constructor({ rank, type, picks, arcana, ...schedule }) {
-    super(schedule);
+  constructor(data) {
+    super(data);
 
-    this.rank = rank;
-    this.type = type;
-    this.picks = picks;
-    this.arcana = new Arcana(arcana);
+    this.rank = data.rank;
+    this.type = data.type;
+    this.answers = data.answers;
+    this.arcana = new Arcana(data.arcana);
   }
 
   static fromYAML(yaml) {

@@ -33,20 +33,20 @@ describe("a Social Link event's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("shows its picks after the rank it raises", () => {
+  test("shows its answers after the rank it raises", () => {
     renderEvent(fixture.kazushi);
 
-    const { arcana, text, rank, picks } = fixture.kazushi;
-    const name = `${arcana} ${text} → ${arcana} ${rank} ${picks.join(", ")}`;
+    const { arcana, text, rank, answers } = fixture.kazushi;
+    const name = `${arcana} ${text} → ${arcana} ${rank} ${answers.join(", ")}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("with no rank shows its picks after its words", () => {
+  test("with no rank shows its answers after its words", () => {
     renderEvent(fixture.yukoEvent);
 
-    const { arcana, text, picks } = fixture.yukoEvent;
-    const name = `${arcana} ${text} ${picks.join(", ")}`;
+    const { arcana, text, answers } = fixture.yukoEvent;
+    const name = `${arcana} ${text} ${answers.join(", ")}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
@@ -70,12 +70,12 @@ describe("a Social Link event's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("holds its picks on their own, apart from its words", () => {
+  test("holds its answers on their own, apart from its words", () => {
     renderEvent(fixture.oldCouple);
 
-    const picks = fixture.oldCouple.picks.join(", ");
+    const answers = fixture.oldCouple.answers.join(", ");
 
-    expect(screen.getAllByText(picks)).toHaveLength(1);
+    expect(screen.getAllByText(answers)).toHaveLength(1);
   });
 
   test("carries its Arcana for the stylesheet to colour", () => {
