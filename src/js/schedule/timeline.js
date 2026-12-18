@@ -7,6 +7,7 @@ import {
   Warning,
   Activity,
   StatBoost,
+  PersonaGoal,
   SocialLinkEvent,
 } from "@js/schedule/schedule.js";
 
@@ -14,6 +15,7 @@ import {
 const SCHEDULE_CLASS = Object.freeze({
   [SCHEDULE_TYPE.WARNING]: Warning,
   [SCHEDULE_TYPE.STAT]:    StatBoost,
+  [SCHEDULE_TYPE.PERSONA]: PersonaGoal,
   [SCHEDULE_TYPE.SOCIAL]:  SocialLinkEvent,
 });
 
@@ -43,27 +45,31 @@ export class Timeline {
     this.schedules = schedules.toSorted(byDateTime);
   }
 
-  static fromYAML(yaml) {
-    return new Timeline(yaml.flatMap(Timeline.#parseDay));
+  static fromYAML(yaml, game) {
+    const parseDay = (day) => Timeline.#parseDay(day, game);
+
+    return new Timeline(yaml.flatMap(parseDay));
   }
 
-  static #parseDay(day) {
+  static #parseDay(day, game) {
     const { date, ...times } = DaySchema.parse(day);
     const schedules = [];
 
     for (const [name, time] of Object.entries(TIME_OF_DAY)) {
       for (const activity of times[timeKey(name)]) {
-        schedules.push(Timeline.#parseActivity({ ...activity, date, time }));
+        const entry = { ...activity, date, time };
+
+        schedules.push(Timeline.#parseActivity(entry, game));
       }
     }
 
     return schedules;
   }
 
-  static #parseActivity(activity) {
+  static #parseActivity(activity, game) {
     const Class = SCHEDULE_CLASS[activity.type] ?? Activity;
 
-    return Class.fromYAML(activity);
+    return Class.fromYAML(activity, game);
   }
 
   get days() {

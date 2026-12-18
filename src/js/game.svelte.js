@@ -19,6 +19,12 @@ export class UnknownTimeOfDay extends Error {
   }
 }
 
+export class UnknownPersona extends Error {
+  constructor(name) {
+    super(`"${name}" is not a Persona`);
+  }
+}
+
 export class Game {
   #date = $state(new Date(2009, 3, 18));
   #timeOfDay = $state(TIME_OF_DAY.EVENING);
@@ -55,5 +61,13 @@ export class Game {
     if (!isKnown) throw new UnknownTimeOfDay(timeOfDay);
 
     this.#timeOfDay = timeOfDay;
+  }
+
+  findPersona(name) {
+    const persona = this.personas.find((candidate) => candidate.name === name);
+
+    if (!persona) throw new UnknownPersona(name);
+
+    return persona;
   }
 }

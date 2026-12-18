@@ -48,6 +48,12 @@ $arcana-corner-radius: 10px;
     line-height: 1.3;
 }
 
+@mixin subtext {
+    font-size: 13px;
+    line-height: 1.3;
+    color: $text-color-alt;
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -771,6 +777,10 @@ month {
     }
 
     day {
+        $checkbox-size: calc($touch-target / 2);
+        $checkbox-inset: 10px;
+        $checkbox-gap: 10px;
+
         display: block;
         margin-bottom: 10px;
         padding: 10px 12px;
@@ -829,10 +839,10 @@ month {
 
             label {
                 display: flex;
-                gap: 10px;
+                gap: $checkbox-gap;
                 align-items: flex-start;
                 min-height: $touch-target;
-                padding: 9px 0 9px 10px;
+                padding: 9px 0 9px $checkbox-inset;
                 cursor: pointer;
 
                 &.forced {
@@ -846,14 +856,12 @@ month {
             }
 
             input {
-                $size: calc($touch-target / 2);
-
                 appearance: none;
                 display: grid;
                 flex: none;
                 place-items: center;
-                width: $size;
-                height: $size;
+                width: $checkbox-size;
+                height: $checkbox-size;
                 margin: 1px 0 0;
 
                 border: 2px solid $text-color-alt;
@@ -867,7 +875,7 @@ month {
                     &::after {
                         content: "";
                         width: 6px;
-                        height: calc($size / 2);
+                        height: calc($checkbox-size / 2);
                         border: solid $bg-color;
                         border-width: 0 3px 3px 0;
                         transform: rotate(45deg) translate(-1px, -1px);
@@ -965,9 +973,8 @@ month {
 
             answers {
                 display: block;
-                font-size: 13px;
-                line-height: 1.3;
-                color: $text-color-alt;
+
+                @include subtext;
 
                 header {
                     display: block;
@@ -981,6 +988,36 @@ month {
                         content: "- ";
                     }
                 }
+            }
+        }
+
+        persona-goal {
+            // each list lines up with the row's words
+            $list-inset: calc($checkbox-inset + $checkbox-size + $checkbox-gap);
+
+            --schedule-color: #{$cornflower};
+
+            background: tint(var(--schedule-color), 6%);
+            border-radius: 0 10px 10px 0;
+
+            personas,
+            fusions {
+                display: grid;
+                gap: 4px 10px;
+                padding: 0 10px 6px $list-inset;
+
+                label {
+                    font-size: 14px;
+                    border-left: 3px solid var(--arcana-color);
+                }
+            }
+
+            personas {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+
+            fusions header {
+                @include subtext;
             }
         }
     }

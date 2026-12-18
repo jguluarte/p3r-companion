@@ -3,15 +3,31 @@ import { describe, expect, test } from "vitest";
 import { TIME_OF_DAY } from "@constants";
 import {
   Game,
+  UnknownPersona,
   UnknownTimeOfDay,
   DateOutsideSchedule,
 } from "@js/game.svelte.js";
+
+import * as personaFixture from "@js/persona/test/fixtures.js";
 
 describe("the game's Personas", () => {
   test("are every Persona in personas.yaml", () => {
     const game = Game.load();
 
     expect(game.personas).toHaveLength(194);
+  });
+
+  test("hold each Persona by its name", () => {
+    const { pixie } = personaFixture;
+    const game = new Game([pixie]);
+
+    expect(game.findPersona(pixie.name)).toBe(pixie);
+  });
+
+  test("hold no Persona by a name the game doesn't have", () => {
+    const game = new Game([personaFixture.pixie]);
+
+    expect(() => game.findPersona("Pixy")).toThrow(UnknownPersona);
   });
 });
 

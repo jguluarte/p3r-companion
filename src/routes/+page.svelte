@@ -7,7 +7,14 @@
     import Month from "@components/schedule/Month.svelte";
     import PageTitle from "@components/PageTitle.svelte";
 
-    const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+    let { data } = $props();
+
+    const game = $derived(data.game);
+    const yaml = jsyaml.load(scheduleYaml);
+
+    const timeline = $derived(
+        Timeline.fromYAML(yaml, game)
+    );
 </script>
 
 <PageTitle name="Schedule" />

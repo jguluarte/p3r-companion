@@ -1,3 +1,5 @@
+import { Game } from "@js/game.svelte.js";
+import { jackFrost, pixie } from "@js/persona/test/fixtures.js";
 import { LOCATION, SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 
 // js-yaml reads `date: 2009-04-21` as `new Date("2009-04-21")`: midnight UTC
@@ -156,6 +158,17 @@ export const kazushi = {
   answers: [2, 1],
 };
 
+export const haveThesePersonas = {
+  date: new Date("2009-04-21"),
+  time: TIME_OF_DAY.DARK_HOUR,
+  type: SCHEDULE_TYPE.PERSONA,
+  text: "Have these Personas (cards or fusion)",
+  personas: [pixie.name],
+  fuse: [jackFrost.name],
+};
+
+export const game = new Game([pixie, jackFrost]);
+
 // An entry as schedule.yaml writes it, under its date and time of day
 function entry({ date, time, ...yaml }) {
   return yaml;
@@ -185,6 +198,11 @@ export const may6 = {
 export const buyWeaponsDay = {
   date: new Date("2009-04-21"),
   after_school: [entry(buyWeapons)],
+};
+
+export const personaGoalDay = {
+  date: new Date("2009-04-21"),
+  dark_hour: [entry(haveThesePersonas)],
 };
 
 export const sellMaterialsDay = {

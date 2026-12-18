@@ -7,6 +7,7 @@ import {
   Activity,
   Schedule,
   StatBoost,
+  PersonaGoal,
   SocialLinkEvent,
 } from "@js/schedule/schedule.js";
 
@@ -39,6 +40,13 @@ describe("a Schedule's entry", () => {
     const karaokeSolo = StatBoost.fromYAML(fixture.karaokeSolo);
 
     expect(drawnAs(karaokeSolo)).toBe("stat-boost");
+  });
+
+  test("draws a PersonaGoal as <persona-goal>", () => {
+    const { haveThesePersonas, game } = fixture;
+    const goal = PersonaGoal.fromYAML(haveThesePersonas, game);
+
+    expect(drawnAs(goal)).toBe("persona-goal");
   });
 
   test("draws a SocialLinkEvent as <social-link-event>", () => {

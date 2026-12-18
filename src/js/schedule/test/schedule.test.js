@@ -2,11 +2,14 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { LOCATION } from "@constants";
+import { UnknownPersona } from "@js/game.svelte.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
+import { jackFrost, pixie } from "@js/persona/test/fixtures.js";
 import {
   Warning,
   Activity,
   StatBoost,
+  PersonaGoal,
   SocialLinkEvent,
 } from "@js/schedule/schedule.js";
 
@@ -181,5 +184,28 @@ describe("a Social Link event", () => {
     const kazushi = { ...fixture.kazushi, rank: 11 };
 
     expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
+  });
+});
+
+describe("a Persona goal", () => {
+  test("has each Persona to have, from the Game", () => {
+    const { haveThesePersonas, game } = fixture;
+    const goal = PersonaGoal.fromYAML(haveThesePersonas, game);
+
+    expect(goal.personas).toEqual([pixie]);
+  });
+
+  test("has each Persona to fuse, from the Game", () => {
+    const { haveThesePersonas, game } = fixture;
+    const goal = PersonaGoal.fromYAML(haveThesePersonas, game);
+
+    expect(goal.fuse).toEqual([jackFrost]);
+  });
+
+  test("throws on a Persona the Game doesn't have", () => {
+    const { haveThesePersonas, game } = fixture;
+    const yaml = { ...haveThesePersonas, personas: ["Pixy"] };
+
+    expect(() => PersonaGoal.fromYAML(yaml, game)).toThrow(UnknownPersona);
   });
 });

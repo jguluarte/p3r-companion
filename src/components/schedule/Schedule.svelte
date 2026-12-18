@@ -4,12 +4,14 @@
     import Warning from "./Warning.svelte";
     import Activity from "./Activity.svelte";
     import StatBoost from "./StatBoost.svelte";
+    import PersonaGoal from "./PersonaGoal.svelte";
     import SocialLinkEvent from "./SocialLinkEvent.svelte";
 
     const SCHEDULE_COMPONENT = new Map([
         [ScheduleClass.Warning, Warning],
         [ScheduleClass.Activity, Activity],
         [ScheduleClass.StatBoost, StatBoost],
+        [ScheduleClass.PersonaGoal, PersonaGoal],
         [ScheduleClass.SocialLinkEvent, SocialLinkEvent],
     ]);
 

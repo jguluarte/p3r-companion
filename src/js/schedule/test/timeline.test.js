@@ -7,6 +7,7 @@ import {
   Warning,
   Activity,
   StatBoost,
+  PersonaGoal,
   SocialLinkEvent,
 } from "@js/schedule/schedule.js";
 
@@ -95,6 +96,13 @@ describe("the Timeline", () => {
     const [kazushi] = timeline.schedules;
 
     expect(kazushi).toBeInstanceOf(SocialLinkEvent);
+  });
+
+  test("makes a Persona goal of an activity typed persona", () => {
+    const timeline = Timeline.fromYAML([fixture.personaGoalDay], fixture.game);
+    const [goal] = timeline.schedules;
+
+    expect(goal).toBeInstanceOf(PersonaGoal);
   });
 
   test("refuses an activity of a type the schedule doesn't have", () => {

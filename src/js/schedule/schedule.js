@@ -99,3 +99,22 @@ export class SocialLinkEvent extends Schedule {
     return new SocialLinkEvent(SocialLinkEventSchema.parse(yaml));
   }
 }
+
+const PersonaGoalSchema = ScheduleSchema.extend({
+  type: z.literal(SCHEDULE_TYPE.PERSONA),
+  personas: z.array(z.string()),
+  fuse: z.array(z.string()),
+});
+
+export class PersonaGoal extends Schedule {
+  constructor(data, game) {
+    super(data);
+
+    this.fuse = data.fuse.map((name) => game.findPersona(name));
+    this.personas = data.personas.map((name) => game.findPersona(name));
+  }
+
+  static fromYAML(yaml, game) {
+    return new PersonaGoal(PersonaGoalSchema.parse(yaml), game);
+  }
+}
