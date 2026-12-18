@@ -469,48 +469,6 @@ section {
 }
 
 // ===========================
-// Persona
-// ===========================
-
-persona {
-    elemental-affinities {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(26px, 1fr);
-        gap: 2px;
-
-        font: $label-font;
-        line-height: 1.1;
-        color: $text-color-alt;
-
-        element {
-            display: grid;
-            place-items: center;
-            min-height: 28px;
-            padding: 2px 0;
-
-            background: $bg-color;
-            border-radius: 5px;
-
-            b {
-                font-weight: inherit;
-                color: $text-color-alt;
-            }
-
-            @each $affinity, $colors in $affinity-colors {
-                &[data-affinity="#{$affinity}"] {
-                    color: map.get($colors, text);
-
-                    @if map.has-key($colors, box) {
-                        background: map.get($colors, box);
-                    }
-                }
-            }
-        }
-    }
-}
-
-// ===========================
 // Persona list
 // ===========================
 
@@ -565,6 +523,7 @@ persona-list {
     }
 
     elemental-affinities {
+        display: grid;
         grid-column: affinities;
 
         @media (width < $page-width-tablet) {
@@ -639,6 +598,41 @@ persona-list {
                 &.dlc {
                     color: $dlc;
                     border-color: tint($dlc, $pill-edge);
+                }
+            }
+        }
+
+        elemental-affinities {
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(26px, 1fr);
+            gap: 2px;
+
+            font: $label-font;
+            line-height: 1.1;
+            color: $text-color-alt;
+
+            element {
+                display: grid;
+                place-items: center;
+                min-height: 28px;
+                padding: 2px 0;
+
+                background: $bg-color;
+                border-radius: 5px;
+
+                b {
+                    font-weight: inherit;
+                    color: $text-color-alt;
+                }
+
+                @each $affinity, $colors in $affinity-colors {
+                    &[data-affinity="#{$affinity}"] {
+                        color: map.get($colors, text);
+
+                        @if map.has-key($colors, box) {
+                            background: map.get($colors, box);
+                        }
+                    }
                 }
             }
         }
