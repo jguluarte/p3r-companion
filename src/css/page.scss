@@ -6,6 +6,7 @@ $body-font:
     cantarell, sans-serif;
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
+$title-tracking: 0.01em;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
@@ -22,6 +23,15 @@ $edge: 1px solid $border;
     text-transform: uppercase;
 }
 
+@mixin title {
+    margin: 26px 4px 8px;
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: $title-tracking;
+    color: $accent;
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -36,15 +46,8 @@ a {
     color: $accent;
 }
 
-h1,
 h2 {
-    letter-spacing: 0.01em;
-}
-
-h2 {
-    font-size: 26px;
-    margin: 26px 4px 8px;
-    color: $accent;
+    @include title;
 }
 
 button {
@@ -85,6 +88,7 @@ body {
         padding-block: 20px 8px;
         font-size: 34px;
         line-height: 1.05;
+        letter-spacing: $title-tracking;
     }
 
     app-header {
@@ -274,6 +278,191 @@ main {
 
     &:focus-visible {
         outline: none;
+    }
+}
+
+section {
+    header {
+        @include title;
+    }
+}
+
+// ===========================
+// Persona
+// ===========================
+
+persona {
+    $pill-edge: 45%;
+
+    @each $arcana, $color in $arcana-colors {
+        &[data-arcana="#{$arcana}"] {
+            --arcana-color: #{$color};
+        }
+    }
+
+    arcana,
+    tag {
+        @include label;
+
+        border: $edge;
+    }
+
+    arcana {
+        padding: 4px 7px 3px;
+
+        line-height: 1;
+        color: var(--arcana-color);
+
+        background: tint(var(--arcana-color), 16%);
+        border-color: tint(var(--arcana-color), $pill-edge);
+        border-radius: 999px;
+    }
+
+    tags {
+        display: flex;
+
+        tag {
+            padding: 2px 5px;
+
+            color: $text-color-alt;
+
+            border-radius: 6px;
+
+            &.dlc {
+                color: $dlc;
+                border-color: tint($dlc, $pill-edge);
+            }
+        }
+    }
+
+    elemental-affinities {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(26px, 1fr);
+        gap: 2px;
+
+        font: $label-font;
+        line-height: 1.1;
+        color: $text-color-alt;
+
+        element {
+            display: grid;
+            place-items: center;
+            min-height: 28px;
+            padding: 2px 0;
+
+            background: $bg-color;
+            border-radius: 5px;
+
+            b {
+                font-weight: inherit;
+                color: $text-color-alt;
+            }
+
+            @each $affinity, $colors in $affinity-colors {
+                &[data-affinity="#{$affinity}"] {
+                    color: map.get($colors, text);
+
+                    @if map.has-key($colors, box) {
+                        background: map.get($colors, box);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ===========================
+// Persona list
+// ===========================
+
+persona-list {
+    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
+    $affinities-column: [affinities] minmax(min-content, 1fr);
+
+    --cell-inset: 10px;
+
+    display: grid;
+    grid-template-columns: $columns $affinities-column;
+    column-gap: calc(2 * var(--cell-inset));
+    margin-bottom: 12px;
+    font-size: 14px;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 12px;
+    overflow: clip;
+
+    @media (width < $page-width-tablet) {
+        --cell-inset: 6px;
+
+        grid-template-columns: $columns;
+    }
+
+    columns,
+    persona {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-auto-flow: dense;
+        place-items: center start;
+        padding-inline: var(--cell-inset);
+        border-left: 4px solid transparent;
+    }
+
+    arcana {
+        grid-column: arcana;
+    }
+
+    name {
+        grid-column: name;
+    }
+
+    tags {
+        grid-column: tags;
+    }
+
+    level {
+        grid-column: level;
+    }
+
+    elemental-affinities {
+        grid-column: affinities;
+
+        @media (width < $page-width-tablet) {
+            display: none;
+        }
+    }
+
+    columns {
+        position: sticky;
+        top: var(--header-height);
+        padding-block: 8px;
+
+        @include label;
+        color: $text-color-alt;
+        background: $bg-color-alt;
+
+        heading {
+            grid-column: arcana / level;
+        }
+    }
+
+    persona {
+        padding-block: 2px;
+        border-top: $edge;
+        border-left-color: var(--arcana-color);
+
+        name {
+            padding: 12px 0;
+            font-weight: 600;
+        }
+
+        level {
+            font: $label-font;
+            font-size: 13px;
+            color: $text-color-alt;
+        }
     }
 }
 
