@@ -11,6 +11,7 @@ $title-tracking: 0.01em;
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-desktop: 1400px;
+$page-height-phone: 500px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
@@ -21,6 +22,13 @@ $edge: 1px solid $border;
     font: $label-font;
     letter-spacing: $tracking;
     text-transform: uppercase;
+}
+
+@mixin subheading {
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $text-color-alt;
 }
 
 @mixin title {
@@ -43,7 +51,8 @@ body {
 }
 
 a {
-    color: $accent;
+    color: inherit;
+    text-decoration: none;
 }
 
 h2 {
@@ -147,8 +156,6 @@ body {
                 a {
                     display: grid;
                     place-items: center;
-                    color: inherit;
-                    text-decoration: none;
                 }
             }
         }
@@ -278,6 +285,161 @@ main {
 
     &:focus-visible {
         outline: none;
+    }
+
+    > persona {
+        $arcana-mark: 10px;
+        $segment-gap: 3px;
+
+        --section-gap: 28px;
+        --block-inset: 28px;
+        --header-gap: 14px;
+        --header-wrap: wrap;
+        --rule-gap: 18px;
+        --header-size: 15px;
+        --name-size: 40px;
+        --level-value-size: 18px;
+        --stat-gap: 12px;
+        --stat-columns: 1fr;
+        --subheading-size: 12px;
+        --bar-height: 12px;
+        --stat-value-size: 18px;
+
+        display: grid;
+        gap: var(--section-gap);
+        padding-block: var(--block-inset);
+
+        // Any landscape window taller than a phone's: an iPad on its side
+        @media (orientation: landscape) and (height > $page-height-phone) {
+            --section-gap: 20px;
+            --block-inset: 22px 32px;
+            --name-size: 32px;
+            --stat-columns: 1fr 1fr;
+        }
+
+        @media (width <= $page-width-phone) {
+            --section-gap: 22px;
+            --block-inset: 16px;
+            --name-size: 30px;
+        }
+
+        @media (orientation: landscape) and (height <= $page-height-phone) {
+            --section-gap: 12px;
+            --block-inset: 10px;
+            --header-gap: 10px;
+            --header-wrap: nowrap;
+            --rule-gap: 8px;
+            --header-size: 13px;
+            --name-size: 22px;
+            --level-value-size: 14px;
+            --stat-gap: 6px;
+            --subheading-size: 11px;
+            --bar-height: 10px;
+            --stat-value-size: 15px;
+        }
+
+        value {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: $text-color;
+        }
+
+        > header {
+            display: flex;
+            flex-wrap: var(--header-wrap);
+            align-items: baseline;
+            gap: var(--header-gap);
+            padding-bottom: var(--rule-gap);
+            font-size: var(--header-size);
+            text-wrap-mode: var(--header-wrap);
+            border-bottom: $edge;
+        }
+
+        name {
+            font-size: var(--name-size);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.05;
+        }
+
+        arcana {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 600;
+            color: var(--arcana-color);
+
+            &::before {
+                content: "";
+                width: $arcana-mark;
+                height: $arcana-mark;
+                background: var(--arcana-color);
+                border-radius: 2px;
+                transform: rotate(45deg);
+            }
+        }
+
+        level {
+            color: $text-color-alt;
+
+            value {
+                font-size: var(--level-value-size);
+            }
+        }
+
+        stats {
+            display: grid;
+            grid-template-columns: var(--stat-columns);
+            gap: var(--stat-gap) 24px;
+
+            header {
+                @include subheading;
+                grid-column: 1 / -1;
+                font-size: var(--subheading-size);
+            }
+
+            stat {
+                display: grid;
+                grid-template-columns: 28px 1fr 26px;
+                align-items: center;
+                gap: 10px;
+
+                b {
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: $text-color-alt;
+                }
+
+                bar {
+                    height: var(--bar-height);
+                    background: linear-gradient(
+                        to right,
+                        var(--arcana-color)
+                            calc(var(--share) * 100% - $segment-gap),
+                        $bar-track 0
+                    );
+                    border-radius: 3px;
+                    mask: repeating-linear-gradient(
+                        to right,
+                        $mask-shown 0
+                            calc(100% / var(--segments) - $segment-gap),
+                        transparent 0 calc(100% / var(--segments))
+                    );
+                }
+
+                value {
+                    justify-self: end;
+                    font-size: var(--stat-value-size);
+                }
+
+                &.highest {
+                    b,
+                    value {
+                        color: var(--arcana-color);
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -419,8 +581,12 @@ persona-list {
         border-left-color: var(--arcana-color);
 
         name {
-            padding: 12px 0;
             font-weight: 600;
+
+            a {
+                display: block;
+                padding: 12px 0;
+            }
         }
 
         level {

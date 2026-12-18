@@ -34,6 +34,7 @@ $light-blue:       #6ec6ff;
 $baby-blue:        #9fd3ff;
 $light-cornflower: #92bfff;
 $cornflower:       #7aa2ff;
+$navy:             #13285a;
 $periwinkle:       #abb7ff;
 $lavender:         #c1adff;
 $violet:           #b49bff;
@@ -48,6 +49,10 @@ $salmon-pink:      #ff99a3;
 
 // Tags
 $dlc:              $cornflower;
+
+// Stat bars
+$bar-track:        $navy;
+$mask-shown:       black;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
