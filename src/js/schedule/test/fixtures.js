@@ -47,8 +47,15 @@ export const youreTheAnswer = {
   time: TIME_OF_DAY.EVENING,
   kind: SCHEDULE_KIND.STAT,
   stat: SOCIAL_STAT.ACADEMICS,
-  location: "Arcade",
+  location: ["Arcade"],
   text: "You're the Answer",
+};
+
+export const buyMadBull = {
+  date: new Date("2009-04-23"),
+  time: TIME_OF_DAY.EVENING,
+  location: ["Dorm", "2F vending machine"],
+  text: "Buy Mad Bull",
 };
 
 // Times of day as schedule.yaml writes them, each holding its entries

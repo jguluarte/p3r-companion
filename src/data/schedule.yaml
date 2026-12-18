@@ -50,7 +50,7 @@
 
     - kind: stat
       stat: Courage
-      location: Arcade
+      location: [Arcade]
       text: House of the Deceased
 
 - date: 2009-04-21
@@ -89,12 +89,12 @@
 - date: 2009-04-23
   time: Evening
   entries:
-    - location: Dorm 2F vending machine
+    - location: [Dorm, 2F vending machine]
       text: Buy Mad Bull
 
     - kind: stat
       stat: Charm
-      location: Arcade
+      location: [Arcade]
       text: High School of Youth
 
 - date: 2009-04-24
@@ -102,7 +102,7 @@
   entries:
     - kind: stat
       stat: Courage
-      location: Arcade
+      location: [Arcade]
       text: House of the Deceased
 
 - date: 2009-04-25
@@ -110,7 +110,7 @@
   entries:
     - kind: stat
       stat: Academics
-      location: Arcade
+      location: [Arcade]
       text: You're the Answer
 
 - date: 2009-04-26
@@ -159,7 +159,7 @@
 - date: 2009-04-30
   time: Evening
   entries:
-    - location: Net cafe, Strip Mall
+    - location: [Strip Mall, Net cafe]
       text: Buy all software
 
     - kind: dorm

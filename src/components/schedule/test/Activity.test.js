@@ -49,6 +49,14 @@ describe("an Activity's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
+  test("shows each place of where it's done, widest first", () => {
+    renderActivity(fixture.buyMadBull);
+
+    const name = "Dorm 2F vending machine Buy Mad Bull";
+
+    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+  });
+
   test("for a forced event starts with Story", () => {
     renderActivity(fixture.storyBattle);
 

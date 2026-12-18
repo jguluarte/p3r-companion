@@ -73,13 +73,25 @@ describe("an Activity", () => {
   test("has the place it's done at, when its entry names one", () => {
     const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
 
-    expect(youreTheAnswer.location).toBe("Arcade");
+    expect(youreTheAnswer.location).toEqual(["Arcade"]);
+  });
+
+  test("has each place its location names, widest first", () => {
+    const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
+
+    expect(buyMadBull.location).toEqual(["Dorm", "2F vending machine"]);
   });
 
   test("has no place when its entry names none", () => {
     const stayAwake = Activity.fromYAML(fixture.stayAwake);
 
-    expect(stayAwake.location).toBeUndefined();
+    expect(stayAwake.location).toEqual([]);
+  });
+
+  test("throws on a location written as one string", () => {
+    const buyMadBull = { ...fixture.buyMadBull, location: "Dorm" };
+
+    expect(() => Activity.fromYAML(buyMadBull)).toThrow(ZodError);
   });
 
   test("for a stat throws without the stat", () => {

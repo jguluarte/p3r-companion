@@ -15,7 +15,9 @@
         <text>
             {#if activity.isForced}<story>Story</story>{/if}
             {#if showsKind}<kind>{activity.kind}</kind>{/if}
-            {#if activity.location}<location>{activity.location}</location>{/if}
+            {#each activity.location as place}
+                <location>{place}</location>{" "}
+            {/each}
             {#if activity.stat}<stat>{activity.stat}</stat>{/if}
             {activity.text}
             {#if activity.rank}

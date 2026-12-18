@@ -29,7 +29,7 @@ const ActivitySchema = ScheduleSchema.extend({
   kind: z.enum(SCHEDULE_KIND).optional(),
   stat: z.enum(SOCIAL_STAT).optional(),
   rank: z.int().min(1).optional(),
-  location: z.string().optional(),
+  location: z.array(z.string()).default([]),
 }).refine(({ kind, stat }) => kind !== SCHEDULE_KIND.STAT || stat, {
   error: "A stat entry names its stat",
 });
