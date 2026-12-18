@@ -5,7 +5,7 @@ import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
-import * as fixture from "./fixtures.js";
+import * as fixture from "./fixtures/index.js";
 
 describe("a Persona", () => {
   test("has a name, a level and its Arcana", () => {

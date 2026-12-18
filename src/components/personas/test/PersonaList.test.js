@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT } from "@constants";
-import * as fixture from "@js/persona/test/fixtures.js";
+import * as fixture from "@js/persona/test/fixtures/index.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
