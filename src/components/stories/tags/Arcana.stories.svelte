@@ -4,38 +4,29 @@
     import jsyaml from "js-yaml";
     import arcanaYaml from "@data/arcana.yaml?raw";
 
+    import { SCHEDULE_TYPE } from "@constants";
     import { Arcana } from "@js/arcana/arcana.js";
+    import { Timeline } from "@js/schedule/timeline.js";
 
-    const { Story } = defineMeta({
-        title: "Tags/Arcana",
-        render: inScheduleAndList,
-    });
+    import Day from "../../schedule/Day.svelte";
+
+    const { Story } = defineMeta({ title: "Tags/Arcana", render: inDay });
 
     const arcanas = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const names = arcanas.map(({ name }) => name);
+
+    const date = new Date("2009-04-21");
+    const text = "A Social Link event";
+
+    const entryOf = (arcana) => ({ type: SCHEDULE_TYPE.SOCIAL, arcana, text });
+    const dayOf = (evening) => Timeline.fromYAML([{ date, evening }]).days[0];
 </script>
 
-{#snippet inScheduleAndList(args)}
+{#snippet inDay(args)}
     <main>
         <month>
-            <day>
-                <entries>
-                    {#each args.arcanas as arcana (arcana)}
-                        <social-link-event data-arcana={arcana}>
-                            <tags><arcana>{arcana}</arcana></tags>
-                        </social-link-event>
-                    {/each}
-                </entries>
-            </day>
+            <Day day={dayOf(args.arcanas.map(entryOf))} />
         </month>
-
-        <persona-list>
-            {#each args.arcanas as arcana (arcana)}
-                <persona data-arcana={arcana}>
-                    <arcana>{arcana}</arcana>
-                </persona>
-            {/each}
-        </persona-list>
     </main>
 {/snippet}
 

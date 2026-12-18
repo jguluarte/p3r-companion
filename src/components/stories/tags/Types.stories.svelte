@@ -2,22 +2,22 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { SCHEDULE_TYPE } from "@constants";
+    import { Timeline } from "@js/schedule/timeline.js";
+
+    import Day from "../../schedule/Day.svelte";
 
     const { Story } = defineMeta({ title: "Tags/Types" });
 
-    const { MONEY } = SCHEDULE_TYPE;
+    const date = new Date("2009-04-21");
+    const evening = [{ type: SCHEDULE_TYPE.MONEY, text: "An activity" }];
+
+    const [day] = Timeline.fromYAML([{ date, evening }]).days;
 </script>
 
 <Story name="Money" asChild>
     <main>
         <month>
-            <day>
-                <entries>
-                    <activity data-type={MONEY}>
-                        <tags><type data-name={MONEY}>{MONEY}</type></tags>
-                    </activity>
-                </entries>
-            </day>
+            <Day {day} />
         </month>
     </main>
 </Story>

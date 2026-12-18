@@ -4,29 +4,27 @@
     import jsyaml from "js-yaml";
     import scheduleYaml from "@data/schedule.yaml?raw";
 
-    import { Timeline } from "@js/schedule/timeline.js";
     import { LOCATION } from "@constants";
+    import { Timeline } from "@js/schedule/timeline.js";
+
+    import Day from "../../schedule/Day.svelte";
 
     const { Story } = defineMeta({ title: "Tags/Places", render: inDay });
 
     const schedules = Timeline.fromYAML(jsyaml.load(scheduleYaml)).schedules;
     const places = new Set(schedules.flatMap(({ location }) => location));
+
+    const date = new Date("2009-04-21");
+    const text = "An activity";
+
+    const entryAt = (location) => ({ location, text });
+    const dayOf = (evening) => Timeline.fromYAML([{ date, evening }]).days[0];
 </script>
 
 {#snippet inDay(args)}
     <main>
         <month>
-            <day>
-                <entries>
-                    {#each args.places as place (place)}
-                        <activity>
-                            <tags>
-                                <location data-name={place}>{place}</location>
-                            </tags>
-                        </activity>
-                    {/each}
-                </entries>
-            </day>
+            <Day day={dayOf(args.places.map(entryAt))} />
         </month>
     </main>
 {/snippet}

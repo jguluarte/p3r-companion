@@ -1,23 +1,24 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { Timeline } from "@js/schedule/timeline.js";
     import { SCHEDULE_TYPE, SOCIAL_STAT } from "@constants";
 
+    import Day from "../../schedule/Day.svelte";
+
     const { Story } = defineMeta({ title: "Tags/Stats", render: inDay });
+
+    const date = new Date("2009-04-21");
+    const text = "An activity";
+
+    const entryRaising = (stat) => ({ type: SCHEDULE_TYPE.STAT, stat, text });
+    const dayOf = (evening) => Timeline.fromYAML([{ date, evening }]).days[0];
 </script>
 
 {#snippet inDay(args)}
     <main>
         <month>
-            <day>
-                <entries>
-                    {#each args.stats as stat (stat)}
-                        <activity data-type={SCHEDULE_TYPE.STAT}>
-                            <tags><stat>{stat}</stat></tags>
-                        </activity>
-                    {/each}
-                </entries>
-            </day>
+            <Day day={dayOf(args.stats.map(entryRaising))} />
         </month>
     </main>
 {/snippet}
