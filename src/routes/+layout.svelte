@@ -4,13 +4,11 @@
     import { page } from "$app/state";
     import { goto, afterNavigate } from "$app/navigation";
 
-    import { Game } from "@js/game.svelte.js";
-
     import Header from "@components/Header.svelte";
 
-    let { children } = $props();
+    let { data, children } = $props();
 
-    const game = new Game();
+    const game = $derived(data.game);
 
     let main;
     let headerHeight = $state();

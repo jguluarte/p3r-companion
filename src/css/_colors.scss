@@ -37,6 +37,7 @@ $light-cornflower: #92bfff;
 $light-steel-blue: #a9b8d8;
 $slate:            #4a5f8f;
 $cornflower:       #7aa2ff;
+$navy:             #13285a;
 $periwinkle:       #abb7ff;
 $lavender:         #c1adff;
 $violet:           #b49bff;
@@ -57,6 +58,9 @@ $story:            $lilac;
 
 // Schedule entries with no type
 $plain:            $slate;
+
+// Stat bars
+$bar-track:        $navy;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);

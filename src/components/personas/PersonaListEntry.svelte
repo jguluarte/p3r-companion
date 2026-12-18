@@ -1,4 +1,5 @@
 <script>
+    import PersonaLink from "./PersonaLink.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -20,7 +21,7 @@
 
 <persona data-arcana={persona.arcana.name}>
     <arcana>{persona.arcana.name}</arcana>
-    <name>{persona.name}</name>
+    <name><PersonaLink {persona} /></name>
     <level>{persona.level}</level>
     <ElementalAffinities {persona} />
 

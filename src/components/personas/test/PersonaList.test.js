@@ -57,6 +57,15 @@ describe("a Persona's entry", () => {
     expect(entry.querySelector("level").textContent).toBe("2");
   });
 
+  test("links its name to its page", () => {
+    renderEntry(jackFrost);
+
+    const name = fixture.jackFrost.name;
+    const link = screen.getByRole("link", { name });
+
+    expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
+  });
+
   test("is made of its Arcana, name, level, affinities and tags", () => {
     const entry = renderEntry(pixie);
 

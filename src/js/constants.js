@@ -14,6 +14,15 @@ function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
 }
 
 // prettier-ignore
+export const STAT = Object.freeze({
+  STRENGTH:  __pair("strength"),
+  MAGIC:     __pair("magic"),
+  ENDURANCE: __pair("endurance"),
+  AGILITY:   __pair("agility"),
+  LUCK:      __pair("luck"),
+});
+
+// prettier-ignore
 export const ELEMENT = Object.freeze({
   SLASH:    __pair("slash"),
   STRIKE:   __pair("strike", "Stk"),

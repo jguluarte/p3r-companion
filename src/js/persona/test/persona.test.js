@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { AFFINITY, ELEMENT, FUSION } from "@constants";
+import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
@@ -68,6 +68,36 @@ describe("whether a Persona is DLC", () => {
     const jackFrost = Persona.fromYAML(fixture.jackFrost);
 
     expect(jackFrost.isDLC).toBe(false);
+  });
+});
+
+describe("a Persona's stats", () => {
+  test("hold the data's value for a stat", () => {
+    const jackFrost = Persona.fromYAML(fixture.jackFrost);
+    const magic = fixture.jackFrost.stats[STAT.MAGIC.name];
+
+    expect(jackFrost.stats.get(STAT.MAGIC)).toBe(magic);
+  });
+
+  test("come in the game's order", () => {
+    const jackFrost = Persona.fromYAML(fixture.jackFrost);
+
+    expect([...jackFrost.stats.keys()]).toEqual(Object.values(STAT));
+  });
+
+  test("are refused with one missing", () => {
+    const stats = { ...fixture.pixie.stats };
+    delete stats[STAT.LUCK.name];
+    const pixie = { ...fixture.pixie, stats };
+
+    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+  });
+
+  test("are refused with one over 99", () => {
+    const stats = { ...fixture.pixie.stats, [STAT.LUCK.name]: 100 };
+    const pixie = { ...fixture.pixie, stats };
+
+    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
 });
 

@@ -36,6 +36,22 @@ describe("the tabs in the header", () => {
     expect(personas.getAttribute("aria-current")).toBe("page");
   });
 
+  test("the Schedule tab is marked on the root route", () => {
+    renderHeader("/");
+
+    const schedule = screen.getByRole("link", { name: "Schedule" });
+
+    expect(schedule.getAttribute("aria-current")).toBe("page");
+  });
+
+  test("the tab a page sits under is marked", () => {
+    renderHeader("/personas/[name]");
+
+    const personas = screen.getByRole("link", { name: "Personas" });
+
+    expect(personas.getAttribute("aria-current")).toBe("page");
+  });
+
   test("the other enabled tab is not marked", () => {
     renderHeader("/personas");
 

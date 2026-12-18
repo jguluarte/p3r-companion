@@ -13,9 +13,11 @@
         { route: "/fuse", name: "Fuse", disabled: true },
     ];
 
-    const getCurrent = (tab) => {
-        return tab.route === page.route.id ? "page" : undefined;
-    };
+    const topRoute = $derived(
+        page.route.id?.split("/", 2).join("/")
+    );
+
+    const getCurrent = (tab) => tab.route === topRoute ? "page" : undefined;
 </script>
 
 <h1>Persona 3 Reload companion</h1>
