@@ -292,17 +292,21 @@ section {
 }
 
 // ===========================
+// Arcana
+// ===========================
+
+@each $arcana, $color in $arcana-colors {
+    [data-arcana="#{$arcana}"] {
+        --arcana-color: #{$color};
+    }
+}
+
+// ===========================
 // Persona
 // ===========================
 
 persona {
     $pill-edge: 45%;
-
-    @each $arcana, $color in $arcana-colors {
-        &[data-arcana="#{$arcana}"] {
-            --arcana-color: #{$color};
-        }
-    }
 
     arcana,
     tag {
