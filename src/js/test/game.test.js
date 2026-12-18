@@ -1,11 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
-import {
-  Game,
-  UnknownTimeOfDay,
-  DateOutsideSchedule,
-} from "@js/game.svelte.js";
+import { UnknownTimeOfDay } from "@js/time-of-day.js";
+import { Game, DateOutsideSchedule } from "@js/game.svelte.js";
 
 describe("the game's Personas", () => {
   test("are every Persona in personas.yaml", () => {
