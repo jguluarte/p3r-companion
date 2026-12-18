@@ -3,12 +3,22 @@
 
     import { Game } from "@js/game.svelte.js";
     import { TIME_OF_DAY } from "@constants";
+    import { Activity } from "@js/schedule/schedule.js";
+    import { Timeline } from "@js/schedule/timeline.js";
 
+    import Day from "../schedule/Day.svelte";
     import GameState from "../GameState.svelte";
 
     const { Story } = defineMeta({ title: "Time of day" });
 
     const times = Object.values(TIME_OF_DAY);
+
+    const date = new Date("2009-04-21");
+    const text = "An activity";
+
+    const activityAt = (time) => Activity.fromYAML({ date, time, text });
+
+    const [day] = new Timeline(times.map(activityAt)).days;
 
     function gameAt(timeOfDay) {
         const game = new Game();
@@ -18,16 +28,10 @@
     }
 </script>
 
-<Story name="Day header" asChild>
+<Story name="In a day" asChild>
     <main>
         <month>
-            <day>
-                {#each times as time (time)}
-                    <time-of-day data-time={time}>
-                        <header>{time}</header>
-                    </time-of-day>
-                {/each}
-            </day>
+            <Day {day} />
         </month>
     </main>
 </Story>
