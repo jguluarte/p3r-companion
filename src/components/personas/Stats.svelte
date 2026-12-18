@@ -3,21 +3,24 @@
 
     const segments = 10;
 
-    const highest = $derived(Math.max(...persona.stats.values()));
-    const scale = $derived(Math.ceil(highest / segments) * segments);
+    const bestStat = $derived(Math.max(...persona.stats.values()));
+    const scale = $derived(Math.ceil(bestStat / segments) * segments);
+
+    const isBest = (stat) => bestStat === stat;
+
+    const maxSegment = (v) => Math.ceil( (v / scale) * segments );
+    const hasSegment = (c, v) => c < maxSegment(v);
 </script>
 
 {#snippet attribute(stat, value)}
-    {@const isHighest = value === highest}
     {@const label = `${stat.name}: ${value}`}
-    {@const litSegments = Math.ceil((value / scale) * segments)}
 
-    <attribute class:highest={isHighest} aria-label={label} role="img">
+    <attribute class:highest={ isBest(value) } aria-label={label} role="img">
         <acronym>{stat.acronym}</acronym>
 
         <bar>
-            {#each { length: segments }, segment}
-                <segment class:lit={segment < litSegments}></segment>
+            {#each { length: segments }, i}
+                <segment class:lit={ hasSegment(i, value) }></segment>
             {/each}
         </bar>
 
