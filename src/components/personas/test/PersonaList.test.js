@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
@@ -118,12 +118,13 @@ describe("a Persona's elemental affinities", () => {
     expect(screen.getByRole("img", { name: slashNormal })).toBeTruthy();
   });
 
-  test("show the element's acronym, then the affinity's", () => {
+  test("show the element's acronym and the affinity's", () => {
     renderList([pixie]);
     const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
     const ice = screen.getByRole("img", { name: iceWeak });
 
-    expect(ice.textContent).toBe(ELEMENT.ICE.acronym + AFFINITY.WEAK.acronym);
+    expect(within(ice).getByText(ELEMENT.ICE.acronym)).toBeTruthy();
+    expect(within(ice).getByText(AFFINITY.WEAK.acronym)).toBeTruthy();
   });
 
   test("carry their affinity for the stylesheet to colour", () => {

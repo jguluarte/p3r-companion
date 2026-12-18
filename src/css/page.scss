@@ -472,6 +472,20 @@ section {
 }
 
 // ===========================
+// Affinity
+// ===========================
+
+@each $affinity, $colors in $affinity-colors {
+    [data-affinity="#{$affinity}"] {
+        --affinity-color: #{map.get($colors, text)};
+
+        @if map.has-key($colors, box) {
+            --affinity-box: #{map.get($colors, box)};
+        }
+    }
+}
+
+// ===========================
 // Persona list
 // ===========================
 
@@ -513,10 +527,6 @@ persona-list {
         grid-column: arcana;
     }
 
-    name {
-        grid-column: name;
-    }
-
     tags {
         grid-column: tags;
     }
@@ -555,7 +565,8 @@ persona-list {
         border-top: $edge;
         border-left-color: var(--arcana-color);
 
-        name {
+        > name {
+            grid-column: name;
             font-weight: 600;
 
             a {
@@ -614,28 +625,21 @@ persona-list {
             line-height: 1.1;
             color: $text-color-alt;
 
+            name {
+                display: none;
+            }
+
             element {
                 display: grid;
                 place-items: center;
                 min-height: 28px;
                 padding: 2px 0;
 
-                background: $bg-color;
+                background: var(--affinity-box, $bg-color);
                 border-radius: 5px;
 
-                b {
-                    font-weight: inherit;
-                    color: $text-color-alt;
-                }
-
-                @each $affinity, $colors in $affinity-colors {
-                    &[data-affinity="#{$affinity}"] {
-                        color: map.get($colors, text);
-
-                        @if map.has-key($colors, box) {
-                            background: map.get($colors, box);
-                        }
-                    }
+                value {
+                    color: var(--affinity-color, $text-color-alt);
                 }
             }
         }
