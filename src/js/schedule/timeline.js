@@ -7,7 +7,7 @@ const DAY_ORDER = Object.values(TIME_OF_DAY);
 
 const positionInDay = ({ timeOfDay }) => DAY_ORDER.indexOf(timeOfDay);
 
-function inOrder(first, second) {
+function byDateTime(first, second) {
   const dateOrder = first.date - second.date;
   const timeOrder = positionInDay(first) - positionInDay(second);
 
@@ -16,7 +16,7 @@ function inOrder(first, second) {
 
 export class Timeline {
   constructor(schedules) {
-    this.schedules = schedules.toSorted(inOrder);
+    this.schedules = schedules.toSorted(byDateTime);
   }
 
   static fromYAML(yaml) {

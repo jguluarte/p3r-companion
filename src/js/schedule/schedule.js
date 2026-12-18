@@ -36,12 +36,12 @@ const ActivitySchema = ScheduleSchema.extend({
 });
 
 export class Activity extends Schedule {
-  constructor({ type, stat, rank, location, ...schedule }) {
+  constructor({ rank, stat, type, location, ...schedule }) {
     super(schedule);
 
-    this.type = type;
-    this.stat = stat;
     this.rank = rank;
+    this.stat = stat;
+    this.type = type;
     this.location = location;
   }
 

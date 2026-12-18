@@ -12,7 +12,7 @@
     const rankUpText = $derived(`→ ${activity.stat} ${activity.rank}`);
 </script>
 
-<entry class:forced={activity.isForced} data-type={activity.type}>
+<activity class:forced={activity.isForced} data-type={activity.type}>
     <label>
         <input type="checkbox" />
 
@@ -46,4 +46,4 @@
             {/if}
         </text>
     </label>
-</entry>
+</activity>

@@ -533,7 +533,7 @@ month {
             }
         }
 
-        entry {
+        activity {
             --schedule-color: #{$plain};
 
             display: block;
@@ -606,40 +606,38 @@ month {
                 overflow-wrap: anywhere;
             }
 
-            tags {
-                > * {
-                    --tag-color: #{$text-color-alt};
+            tags > * {
+                --tag-color: #{$text-color-alt};
 
-                    // with the space after each tag in the markup, a 7px gap
-                    margin-right: 3px;
-                    padding: 4px 7px 3px;
+                // with the space after each tag in the markup, a 7px gap
+                margin-right: 3px;
+                padding: 4px 7px 3px;
 
-                    display: inline-block;
-                    vertical-align: 2px;
-                    white-space: nowrap;
+                display: inline-block;
+                vertical-align: 2px;
+                white-space: nowrap;
 
-                    @include label;
-                    line-height: 1;
-                    color: var(--tag-color);
+                @include label;
+                line-height: 1;
+                color: var(--tag-color);
 
-                    background: tint(var(--tag-color), 16%);
-                    border: 1px solid tint(var(--tag-color), 45%);
-                    border-radius: 4px;
+                background: tint(var(--tag-color), 16%);
+                border: 1px solid tint(var(--tag-color), 45%);
+                border-radius: 4px;
 
-                    @each $name, $color in $schedule-color {
-                        &[data-name="#{$name}" i] {
-                            --tag-color: #{$color};
-                        }
+                @each $name, $color in $schedule-color {
+                    &[data-name="#{$name}" i] {
+                        --tag-color: #{$color};
                     }
                 }
+            }
 
-                story {
-                    --tag-color: #{$story};
-                }
+            story {
+                --tag-color: #{$story};
+            }
 
-                stat {
-                    --tag-color: #{map.get($schedule-color, "stat")};
-                }
+            stat {
+                --tag-color: #{map.get($schedule-color, "stat")};
             }
 
             rank {
