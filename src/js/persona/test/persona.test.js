@@ -43,6 +43,20 @@ describe("a Persona's fusion", () => {
   });
 });
 
+describe("whether a Persona is a special fusion", () => {
+  test("it is where its fusion is special", () => {
+    const blackFrost = Persona.fromYAML(fixture.blackFrost);
+
+    expect(blackFrost.isSpecialFusion).toBe(true);
+  });
+
+  test("it isn't where its fusion is normal", () => {
+    const jackFrost = Persona.fromYAML(fixture.jackFrost);
+
+    expect(jackFrost.isSpecialFusion).toBe(false);
+  });
+});
+
 describe("whether a Persona is DLC", () => {
   test("it is where the data names its pack", () => {
     const arsene = Persona.fromYAML(fixture.arsene);

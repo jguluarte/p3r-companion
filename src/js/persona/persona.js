@@ -1,5 +1,4 @@
 import { z } from "zod";
-import jsyaml from "js-yaml";
 
 import { Arcana } from "@js/arcana/arcana.js";
 import { AFFINITY, ELEMENT, FUSION } from "@constants";
@@ -15,12 +14,13 @@ const Schema = z.object({
   fusion: z.enum(FUSION).default(FUSION.NORMAL),
   dlc: z.string().transform(Boolean).default(false),
 
-  affinities: z.partialRecord(z.enum(elementNames), z.enum(affinityNames)),
+  affinities: z.partialRecord(
+    z.enum(elementNames),
+    z.enum(affinityNames).transform((name) => name.toUpperCase()),
+  ),
 });
 
 export class Persona {
-  static #PERSONAS = [];
-
   #affinities = new Map();
 
   constructor({ name, level, arcana, fusion, dlc, affinities }) {
@@ -28,24 +28,20 @@ export class Persona {
     this.level = level;
     this.arcana = new Arcana(arcana);
 
-    this.fusionType = fusion;
     this.isDLC = dlc;
+    this.fusionType = fusion;
 
     for (const [element, affinity] of Object.entries(affinities)) {
-      this.#affinities.set(element, AFFINITY[affinity.toUpperCase()]);
+      this.#affinities.set(element, AFFINITY[affinity]);
     }
-  }
-
-  static get all() {
-    return Persona.#PERSONAS;
-  }
-
-  static loadYAML(yaml) {
-    Persona.#PERSONAS = jsyaml.load(yaml).map(Persona.fromYAML);
   }
 
   static fromYAML(yaml) {
     return new Persona(Schema.parse(yaml));
+  }
+
+  get isSpecialFusion() {
+    return this.fusionType === FUSION.SPECIAL;
   }
 
   affinityTo(element) {
