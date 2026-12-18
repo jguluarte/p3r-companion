@@ -40,9 +40,9 @@ describe("the Persona list", () => {
 
   test("heads the Persona, level and affinity columns", () => {
     const list = renderList([pixie]);
-    const columnNames = list.querySelector("column-names");
+    const columns = list.querySelector("columns");
 
-    expect(piecesOf(columnNames)).toEqual(
+    expect(piecesOf(columns)).toEqual(
       new Set(["heading", "level", "elemental-affinities"]),
     );
   });
@@ -74,13 +74,13 @@ describe("a Persona's entry", () => {
   test("tags a DLC Persona", () => {
     const entry = renderEntry(Persona.fromYAML(fixture.arsene));
 
-    expect(entry.querySelector("tags dlc").textContent).toBe("DLC");
+    expect(entry.querySelector("tag.dlc").textContent).toBe("DLC");
   });
 
   test("tags a special Persona", () => {
     const entry = renderEntry(Persona.fromYAML(fixture.blackFrost));
 
-    expect(entry.querySelector("tags special").textContent).toBe("Special");
+    expect(entry.querySelector("tag.fusion").textContent).toBe("Special");
   });
 
   test("leaves its tags empty for a normal Persona", () => {

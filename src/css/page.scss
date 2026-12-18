@@ -291,8 +291,7 @@ persona {
     }
 
     arcana,
-    dlc,
-    special {
+    tag {
         @include label;
 
         border: 1px solid;
@@ -312,19 +311,18 @@ persona {
     tags {
         display: flex;
 
-        dlc,
-        special {
+        tag {
             padding: 2px 5px;
 
             color: $text-color-alt;
 
             border-color: $border;
             border-radius: 6px;
-        }
 
-        dlc {
-            color: $dlc;
-            border-color: tint($dlc, $pill-edge);
+            &.dlc {
+                color: $dlc;
+                border-color: tint($dlc, $pill-edge);
+            }
         }
     }
 
@@ -392,7 +390,7 @@ persona-list {
         grid-template-columns: $columns;
     }
 
-    column-names,
+    columns,
     persona {
         grid-column: 1 / -1;
         display: grid;
@@ -427,7 +425,7 @@ persona-list {
         }
     }
 
-    column-names {
+    columns {
         position: sticky;
         top: var(--header-height);
         padding-block: 8px;

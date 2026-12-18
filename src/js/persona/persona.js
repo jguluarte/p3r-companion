@@ -13,7 +13,7 @@ const Schema = z.object({
   arcana: z.string(),
 
   fusion: z.enum(FUSION).default(FUSION.NORMAL),
-  dlc: z.string().optional(),
+  dlc: z.string().transform(Boolean).default(false),
 
   affinities: z.partialRecord(z.enum(elementNames), z.enum(affinityNames)),
 });
@@ -21,7 +21,7 @@ const Schema = z.object({
 export class Persona {
   static #PERSONAS = [];
 
-  #affinities;
+  #affinities = new Map();
 
   constructor({ name, level, arcana, fusion, dlc, affinities }) {
     this.name = name;
@@ -29,9 +29,11 @@ export class Persona {
     this.arcana = new Arcana(arcana);
 
     this.fusionType = fusion;
-    this.isDLC = dlc !== undefined;
+    this.isDLC = dlc;
 
-    this.#affinities = affinities;
+    for (const [element, affinity] of Object.entries(affinities)) {
+      this.#affinities.set(element, AFFINITY[affinity.toUpperCase()]);
+    }
   }
 
   static get all() {
@@ -47,9 +49,6 @@ export class Persona {
   }
 
   affinityTo(element) {
-    const name = this.#affinities[element.name];
-    const affinity = Object.values(AFFINITY).find((a) => a.name === name);
-
-    return affinity ?? AFFINITY.NORMAL;
+    return this.#affinities.get(element.name) ?? AFFINITY.NORMAL;
   }
 }
