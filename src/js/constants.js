@@ -67,5 +67,12 @@ export const SCHEDULE_TYPE = Object.freeze({
   WARNING: "warning",
 });
 
+// prettier-ignore
+export const LOCATION = Object.freeze({
+  DORM:     "Dorm",
+  SCHOOL:   "School",
+  TARTARUS: "Tartarus",
+});
+
 export const LOCALE = "en-US";
 export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });

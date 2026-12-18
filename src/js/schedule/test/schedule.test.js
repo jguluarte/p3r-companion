@@ -1,6 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import { LOCATION } from "@constants";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
@@ -56,7 +57,7 @@ describe("a Schedule", () => {
   });
 
   test("throws on a location written as one string", () => {
-    const buyMadBull = { ...fixture.buyMadBull, location: "Dorm" };
+    const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.DORM };
 
     expect(() => Activity.fromYAML(buyMadBull)).toThrow(ZodError);
   });

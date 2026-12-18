@@ -1,11 +1,11 @@
-import { SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
+import { LOCATION, SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 
 // js-yaml reads `date: 2009-04-21` as `new Date("2009-04-21")`: midnight UTC
 
 export const storyBattle = {
   date: new Date("2009-04-09"),
   time: TIME_OF_DAY.DARK_HOUR,
-  location: ["Tartarus"],
+  location: [LOCATION.TARTARUS],
   forced: true,
   text: "Story battle",
 };
@@ -15,7 +15,7 @@ export const stayAwake = {
   time: TIME_OF_DAY.AFTERNOON,
   type: SCHEDULE_TYPE.STAT,
   stat: SOCIAL_STAT.ACADEMICS,
-  location: ["School"],
+  location: [LOCATION.SCHOOL],
   text: "Stay awake in class",
 };
 
@@ -36,14 +36,14 @@ export const buyTakoyaki = {
 export const reachFloor = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.DARK_HOUR,
-  location: ["Tartarus"],
+  location: [LOCATION.TARTARUS],
   text: "Reach floor 22",
 };
 
 export const reachLevel = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.DARK_HOUR,
-  location: ["Tartarus"],
+  location: [LOCATION.TARTARUS],
   text: "Reach level 12",
 };
 
@@ -66,7 +66,7 @@ export const karaokeSolo = {
 export const buyMadBull = {
   date: new Date("2009-04-23"),
   time: TIME_OF_DAY.EVENING,
-  location: ["Dorm", "2F vending machine"],
+  location: [LOCATION.DORM, "2F vending machine"],
   text: "Buy Mad Bull",
 };
 
@@ -92,7 +92,7 @@ export const wildDuckBurger = {
 export const goToTartarus = {
   date: new Date("2009-05-06"),
   time: TIME_OF_DAY.EVENING,
-  location: ["Tartarus"],
+  location: [LOCATION.TARTARUS],
   text: "Go to Tartarus",
 };
 
