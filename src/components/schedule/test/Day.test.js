@@ -16,14 +16,14 @@ function renderDay(yaml) {
 
 describe("a Day", () => {
   test("is headed by its date and weekday", () => {
-    renderDay([fixture.afternoon]);
+    renderDay([fixture.april21]);
 
     expect(screen.getAllByText("4/21")).toHaveLength(1);
     expect(screen.getAllByText("Tue")).toHaveLength(1);
   });
 
   test("draws each entry, in order", () => {
-    renderDay([fixture.darkHour, fixture.afternoon]);
+    renderDay([fixture.april21]);
 
     const { stayAwake, reachFloor, reachLevel } = fixture;
     const checkboxes = [
@@ -36,7 +36,7 @@ describe("a Day", () => {
   });
 
   test("draws a Social Link event with its Arcana", () => {
-    renderDay([fixture.afterSchool]);
+    renderDay([fixture.april28]);
 
     const { arcana, text, rank, answers } = fixture.kazushi;
     const choices = answers.join(" ");

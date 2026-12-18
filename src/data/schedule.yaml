@@ -1,34 +1,25 @@
 - date: 2009-04-08
-  time: Afternoon
-  entries:
+  afternoon:
     - type: school
       stat: Charm
       text: "Class answer: vivid carp streamers"
 
 - date: 2009-04-09
-  time: Morning
-  entries:
+  morning:
     - type: school
       stat: Academics
       text: Stay awake in class
-
-- date: 2009-04-09
-  time: Dark Hour
-  entries:
+  dark_hour:
     - type: tartarus
       forced: true
       text: Story battle
 
 - date: 2009-04-18
-  time: Afternoon
-  entries:
+  afternoon:
     - type: school
       stat: Charm
       text: "Class answer: middens"
-
-- date: 2009-04-18
-  time: Evening
-  entries:
+  evening:
     - type: social
       arcana: Fool
       forced: true
@@ -36,214 +27,157 @@
       rank: 1
 
 - date: 2009-04-20
-  time: Evening
-  entries:
+  evening:
     - type: social
       arcana: Fool
       forced: true
       text: Story event
       rank: 2
-
-- date: 2009-04-20
-  time: Dark Hour
-  entries:
+  dark_hour:
     - type: tartarus
       text: Tartarus tutorial
 
 - date: 2009-04-21
-  time: Afternoon
-  entries:
+  afternoon:
     - type: school
       stat: Academics
       text: Stay awake in class
-
-- date: 2009-04-21
-  time: After school
-  entries:
+  after_school:
     - type: warning
       text: Buy weapons after the arcade
-
     - location: [Strip Mall, Octopia]
       text: Buy Weird Takoyaki (a later day is fine if short on cash)
-
     - type: stat
       stat: Courage
       location: [Arcade]
       text: House of the Deceased
-
-- date: 2009-04-21
-  time: Evening
-  entries:
+  evening:
     - type: tartarus
       text: Go to Tartarus
-
-- date: 2009-04-21
-  time: Dark Hour
-  entries:
+  dark_hour:
     - type: tartarus
       text: Reach floor 22
-
     - type: tartarus
       text: Reach level 12
-
     - type: tartarus
       text: Pick up an Odd Morsel
-
     - type: tartarus
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
         again until they're sold)
 
 - date: 2009-04-22
-  time: After school
-  entries:
+  after_school:
     - type: social
       arcana: Magician
       forced: true
       text: Automatic event
       rank: 1
-
-- date: 2009-04-22
-  time: Evening
-  entries:
+  evening:
     - type: money
       text: Sell all materials (under ¥40,000 total? reload)
-
     - type: stat
       stat: Courage
       location: [Paulownia Mall]
       text: Karaoke solo
 
 - date: 2009-04-23
-  time: After school
-  entries:
+  after_school:
     - type: social
       arcana: Chariot
       text: Join the track team
       rank: 1
-
     - type: social
       arcana: Strength
       text: Yuko event
       answers: [1, 1]
-
-- date: 2009-04-23
-  time: Evening
-  entries:
+  evening:
     - location: [Dorm, 2F vending machine]
       text: Buy Mad Bull
-
     - type: stat
       stat: Charm
       location: [Arcade]
       text: High School of Youth
 
 - date: 2009-04-24
-  time: After school
-  entries:
+  after_school:
     - type: social
       arcana: Chariot
       text: Kazushi
       rank: 2
       answers: [2, Any, Any]
-
     - type: social
       arcana: Strength
       text: Yuko
       rank: 1
       answers: [1, 1, Any]
-
-- date: 2009-04-24
-  time: Evening
-  entries:
+  evening:
     - type: stat
       stat: Courage
       location: [Arcade]
       text: House of the Deceased
 
 - date: 2009-04-25
-  time: After school
-  entries:
+  after_school:
     - type: social
       arcana: Hierophant
       location: [Strip Mall]
       text: Go into Bookworms
-
     - type: social
       arcana: Hierophant
       text: Take a Persimmon Leaf from the young tree in the school corridor
-
     - type: social
       arcana: Hierophant
       location: [Strip Mall]
       text: Go back into Bookworms
       rank: 1
-
-- date: 2009-04-25
-  time: Evening
-  entries:
+  evening:
     - type: stat
       stat: Academics
       location: [Arcade]
       text: You're the Answer
 
 - date: 2009-04-26
-  time: Daytime
-  entries:
+  daytime:
     - type: social
       arcana: Hierophant
       text: Old couple
       rank: 2
       answers: [1, 1, Any, Any, Any]
-
-- date: 2009-04-26
-  time: Evening
-  entries:
+  evening:
     - type: stat
       stat: Courage
       location: [Strip Mall]
       text: Wild Duck Burger
 
 - date: 2009-04-27
-  time: Afternoon
-  entries:
+  afternoon:
     - type: school
       stat: Charm
       text: "Class answer: A"
-
-- date: 2009-04-27
-  time: After school
-  entries:
+  after_school:
     - type: social
       arcana: Emperor
       location: [Faculty office]
       text: Join the student council, then enter the council room
       rank: 1
-
-- date: 2009-04-27
-  time: Evening
-  entries:
+  evening:
     - type: stat
       stat: Academics
       location: [Strip Mall]
       text: Wakatsu Kitchen
 
 - date: 2009-04-28
-  time: After school
-  entries:
+  after_school:
     - type: social
       arcana: Justice
       text: Talk to Chihiro on 2F, pick "just wanted to talk"
-
     - type: social
       arcana: Chariot
       text: Kazushi
       rank: 3
       answers: [2, 1]
-
-- date: 2009-04-28
-  time: Evening
-  entries:
+  evening:
     - type: stat
       stat: Courage
       location: [Strip Mall]
@@ -251,46 +185,33 @@
       rank: 2
 
 - date: 2009-04-29
-  time: Daytime
-  entries:
+  daytime:
     - type: social
       arcana: Hermit
       text: MMORPG
       rank: 1
-
-- date: 2009-04-29
-  time: Evening
-  entries:
+  evening:
     - type: dorm
       stat: Academics
       text: "Dorm computer: Digital Cram School"
 
 - date: 2009-04-30
-  time: Afternoon
-  entries:
+  afternoon:
     - type: school
       stat: Academics
       text: Stay awake in class
-
-- date: 2009-04-30
-  time: After school
-  entries:
+  after_school:
     - type: social
       arcana: Justice
       text: Talk to Chihiro on 2F, pick "I'm a guy"
-
     - type: social
       arcana: Hierophant
       text: Old couple
       rank: 3
       answers: [1, 2, Any, Any, Any, Any]
-
-- date: 2009-04-30
-  time: Evening
-  entries:
+  evening:
     - location: [Strip Mall, Net cafe]
       text: Buy all software
-
     - type: dorm
       stat: Courage
       text: "Dorm computer: Animal Othello"

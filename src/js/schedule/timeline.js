@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
 import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
@@ -14,27 +16,44 @@ function byDateTime(first, second) {
   return dateOrder || timeOrder;
 }
 
+const timeKey = (name) => name.toLowerCase();
+
+const timeKeys = Object.keys(TIME_OF_DAY).map(timeKey);
+const EntriesSchema = z.array(z.looseObject({})).default([]);
+
+const DaySchema = z.strictObject({
+  date: z.date(),
+  ...Object.fromEntries(timeKeys.map((key) => [key, EntriesSchema])),
+});
+
 export class Timeline {
   constructor(schedules) {
     this.schedules = schedules.toSorted(byDateTime);
   }
 
   static fromYAML(yaml) {
-    return new Timeline(yaml.flatMap(Timeline.#readEntries));
+    return new Timeline(yaml.flatMap(Timeline.#parseDay));
   }
 
-  static #readEntries({ date, time, entries }) {
-    // prettier-ignore
-    return entries.map(
-        (entry) => Timeline.#readEntry({ ...entry, date, time }) );
-  }
+  static #parseDay(day) {
+    const { date, ...times } = DaySchema.parse(day);
+    const schedules = [];
 
-  static #readEntry(entry) {
-    if (entry.type === SCHEDULE_TYPE.SOCIAL) {
-      return SocialLinkEvent.fromYAML(entry);
+    for (const [name, time] of Object.entries(TIME_OF_DAY)) {
+      for (const activity of times[timeKey(name)]) {
+        schedules.push(Timeline.#parseActivity({ ...activity, date, time }));
+      }
     }
 
-    return Activity.fromYAML(entry);
+    return schedules;
+  }
+
+  static #parseActivity(activity) {
+    if (activity.type === SCHEDULE_TYPE.SOCIAL) {
+      return SocialLinkEvent.fromYAML(activity);
+    }
+
+    return Activity.fromYAML(activity);
   }
 
   get days() {
