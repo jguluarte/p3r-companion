@@ -25,9 +25,9 @@ describe("an Activity's entry", () => {
   });
 
   test("with no kind shows only its words", () => {
-    renderActivity(fixture.skipWeapons);
+    renderActivity(fixture.buyWeapons);
 
-    const name = "Skip weapons, save money for the arcade";
+    const name = "Buy weapons after the arcade";
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
@@ -37,6 +37,14 @@ describe("an Activity's entry", () => {
 
     const stat = SOCIAL_STAT.COURAGE;
     const name = `${stat} Wild Duck Burger → ${stat} 2`;
+
+    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+  });
+
+  test("shows where it's done before the stat it raises", () => {
+    renderActivity(fixture.youreTheAnswer);
+
+    const name = `Arcade ${SOCIAL_STAT.ACADEMICS} You're the Answer`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });

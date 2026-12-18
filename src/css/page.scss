@@ -331,20 +331,20 @@ day {
         }
 
         &[data-time="Dark Hour"] h4 {
-            color: map.get($kind-colors, "tartarus");
+            color: map.get($schedule-color, "tartarus");
         }
     }
 
     entry {
-        --kind-color: #{$plain};
+        --schedule-color: #{$plain};
 
         display: block;
         margin: 2px 0;
-        border-left: 3px solid var(--kind-color);
+        border-left: 3px solid var(--schedule-color);
 
-        @each $kind, $color in $kind-colors {
+        @each $kind, $color in $schedule-color {
             &[data-kind="#{$kind}"] {
-                --kind-color: #{$color};
+                --schedule-color: #{$color};
             }
         }
 
@@ -404,6 +404,7 @@ day {
 
         story,
         kind,
+        location,
         stat {
             // with the space after each tag in the markup, a 7px gap
             margin-right: 3px;
@@ -427,17 +428,21 @@ day {
         }
 
         kind {
-            --tag-color: var(--kind-color);
+            --tag-color: var(--schedule-color);
+        }
+
+        location {
+            --tag-color: #{$text-color-alt};
         }
 
         stat {
-            --tag-color: #{map.get($kind-colors, "stat")};
+            --tag-color: #{map.get($schedule-color, "stat")};
         }
 
         rank {
             font-weight: 700;
             white-space: nowrap;
-            color: var(--kind-color);
+            color: var(--schedule-color);
         }
     }
 }

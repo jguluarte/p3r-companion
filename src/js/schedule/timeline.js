@@ -1,5 +1,6 @@
 import { TIME_OF_DAY } from "@constants";
 import { Day } from "@js/schedule/day.js";
+import { Month } from "@js/schedule/month.js";
 import { Activity } from "@js/schedule/schedule.js";
 
 const DAY_ORDER = Object.values(TIME_OF_DAY);
@@ -29,5 +30,11 @@ export class Timeline {
     const byDate = Map.groupBy(this.schedules, ({ date }) => date.getTime());
 
     return [...byDate.values()].map((schedules) => new Day(schedules));
+  }
+
+  get months() {
+    const byMonth = Map.groupBy(this.days, ({ date }) => date.getMonth());
+
+    return [...byMonth.values()].map((days) => new Month(days));
   }
 }

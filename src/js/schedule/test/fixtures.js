@@ -12,10 +12,10 @@ export const storyBattle = {
   text: "Story battle",
 };
 
-export const skipWeapons = {
+export const buyWeapons = {
   date: april21,
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  text: "Skip weapons, save money for the arcade",
+  text: "Buy weapons after the arcade",
 };
 
 export const stayAwake = {
@@ -40,6 +40,15 @@ export const wildDuckBurger = {
   stat: SOCIAL_STAT.COURAGE,
   text: "Wild Duck Burger",
   rank: 2,
+};
+
+export const youreTheAnswer = {
+  date: new Date("2009-04-25"),
+  time: TIME_OF_DAY.EVENING,
+  kind: SCHEDULE_KIND.STAT,
+  stat: SOCIAL_STAT.ACADEMICS,
+  location: "Arcade",
+  text: "You're the Answer",
 };
 
 // Times of day as schedule.yaml writes them, each holding its entries
@@ -69,4 +78,10 @@ export const darkHour = {
     { kind: SCHEDULE_KIND.TARTARUS, text: "Reach floor 22" },
     { kind: SCHEDULE_KIND.TARTARUS, text: "Reach level 12" },
   ],
+};
+
+export const mayEvening = {
+  date: new Date("2009-05-06"),
+  time: TIME_OF_DAY.EVENING,
+  entries: [{ kind: SCHEDULE_KIND.TARTARUS, text: "Go to Tartarus" }],
 };

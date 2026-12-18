@@ -30,8 +30,8 @@ $story:            $lilac;
     @return color-mix(in oklab, $color $amount, $base);
 }
 
-// Schedule kinds, keyed as constants.js names them
-$kind-colors: (
+// Schedules, keyed as schedule.yaml names them
+$schedule-color: (
     "stat":      $carnation,
     "dorm":      $light-green,
     "money":     $sunflower,

@@ -56,10 +56,10 @@ describe("an Activity", () => {
   });
 
   test("may have no kind and no stat", () => {
-    const skipWeapons = Activity.fromYAML(fixture.skipWeapons);
+    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(skipWeapons.kind).toBeUndefined();
-    expect(skipWeapons.stat).toBeUndefined();
+    expect(buyWeapons.kind).toBeUndefined();
+    expect(buyWeapons.stat).toBeUndefined();
   });
 
   test("for a stat has the rank it raises the stat to", () => {
@@ -68,6 +68,18 @@ describe("an Activity", () => {
     expect(wildDuckBurger.kind).toBe(SCHEDULE_KIND.STAT);
     expect(wildDuckBurger.stat).toBe(SOCIAL_STAT.COURAGE);
     expect(wildDuckBurger.rank).toBe(2);
+  });
+
+  test("has the place it's done at, when its entry names one", () => {
+    const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
+
+    expect(youreTheAnswer.location).toBe("Arcade");
+  });
+
+  test("has no place when its entry names none", () => {
+    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+
+    expect(stayAwake.location).toBeUndefined();
   });
 
   test("for a stat throws without the stat", () => {

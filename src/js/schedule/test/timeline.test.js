@@ -55,3 +55,16 @@ describe("the Timeline's days", () => {
     ]);
   });
 });
+
+describe("the Timeline's months", () => {
+  test("are one per month, in order, each holding its days", () => {
+    const yaml = [fixture.mayEvening, fixture.darkHour, fixture.evening];
+    const timeline = Timeline.fromYAML(yaml);
+    const [april, may] = timeline.months;
+
+    expect(timeline.months).toHaveLength(2);
+    expect(april.days).toHaveLength(2);
+    expect(may.days).toHaveLength(1);
+    expect(may.date).toEqual(new Date(2009, 4, 6));
+  });
+});

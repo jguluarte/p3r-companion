@@ -29,16 +29,18 @@ const ActivitySchema = ScheduleSchema.extend({
   kind: z.enum(SCHEDULE_KIND).optional(),
   stat: z.enum(SOCIAL_STAT).optional(),
   rank: z.int().min(1).optional(),
+  location: z.string().optional(),
 }).refine(({ kind, stat }) => kind !== SCHEDULE_KIND.STAT || stat, {
   error: "A stat entry names its stat",
 });
 
 export class Activity extends Schedule {
-  constructor({ stat, rank, ...schedule }) {
+  constructor({ stat, rank, location, ...schedule }) {
     super(schedule);
 
     this.stat = stat;
     this.rank = rank;
+    this.location = location;
   }
 
   static fromYAML(yaml) {

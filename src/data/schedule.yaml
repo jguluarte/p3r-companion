@@ -42,7 +42,7 @@
 - date: 2009-04-21
   time: After school
   entries:
-    - text: Skip weapons, save money for the arcade
+    - text: Buy weapons after the arcade
 
     - text: >-
         Buy Weird Takoyaki at Octopia, Strip Mall (a later day is fine if
@@ -50,7 +50,8 @@
 
     - kind: stat
       stat: Courage
-      text: "Arcade: House of the Deceased"
+      location: Arcade
+      text: House of the Deceased
 
 - date: 2009-04-21
   time: Evening
@@ -88,25 +89,29 @@
 - date: 2009-04-23
   time: Evening
   entries:
-    - text: "Dorm 2F vending machine: buy Mad Bull"
+    - location: Dorm 2F vending machine
+      text: Buy Mad Bull
 
     - kind: stat
       stat: Charm
-      text: "Arcade: High School of Youth"
+      location: Arcade
+      text: High School of Youth
 
 - date: 2009-04-24
   time: Evening
   entries:
     - kind: stat
       stat: Courage
-      text: "Arcade: House of the Deceased"
+      location: Arcade
+      text: House of the Deceased
 
 - date: 2009-04-25
   time: Evening
   entries:
     - kind: stat
       stat: Academics
-      text: "Arcade: You're the Answer"
+      location: Arcade
+      text: You're the Answer
 
 - date: 2009-04-26
   time: Evening
@@ -154,7 +159,8 @@
 - date: 2009-04-30
   time: Evening
   entries:
-    - text: "Net cafe, Strip Mall: buy all software"
+    - location: Net cafe, Strip Mall
+      text: Buy all software
 
     - kind: dorm
       stat: Courage
