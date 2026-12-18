@@ -2,16 +2,11 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT, STAT } from "@constants";
-import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
 afterEach(cleanup);
-
-const pixie = Persona.fromYAML(fixture.pixie);
-const jackFrost = Persona.fromYAML(fixture.jackFrost);
-const blackFrost = Persona.fromYAML(fixture.blackFrost);
 
 function renderDetail(persona) {
   const { container } = render(PersonaDetail, { props: { persona } });
@@ -29,62 +24,63 @@ function affinityLabel(element, affinity) {
 
 describe("a Persona's detail", () => {
   test("is headed by the Persona's name", () => {
-    const header = renderDetail(jackFrost).querySelector("header");
+    const header = renderDetail(fixture.jackFrost).querySelector("header");
 
     expect(within(header).getByText(fixture.jackFrost.name)).toBeTruthy();
   });
 
   test("is headed by the Persona's Arcana", () => {
-    const header = renderDetail(jackFrost).querySelector("header");
+    const header = renderDetail(fixture.jackFrost).querySelector("header");
+    const arcana = fixture.jackFrost.arcana.name;
 
-    expect(within(header).getByText(fixture.jackFrost.arcana)).toBeTruthy();
+    expect(within(header).getByText(arcana)).toBeTruthy();
   });
 
   test("is headed by the Persona's level", () => {
-    const header = renderDetail(jackFrost).querySelector("header");
+    const header = renderDetail(fixture.jackFrost).querySelector("header");
 
     expect(within(header).getByText(fixture.jackFrost.level)).toBeTruthy();
   });
 
   test("carries the Persona's Arcana for the stylesheet to colour", () => {
-    const detail = renderDetail(jackFrost);
+    const detail = renderDetail(fixture.jackFrost);
 
-    expect(detail.dataset.arcana).toBe(fixture.jackFrost.arcana);
+    expect(detail.dataset.arcana).toBe(fixture.jackFrost.arcana.name);
   });
 });
 
 describe("a Persona's stats", () => {
   test("name a stat with its value", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
-    const label = statLabel(jackFrost, STAT.MAGIC);
+    const label = statLabel(fixture.jackFrost, STAT.MAGIC);
 
     expect(screen.getByRole("img", { name: label })).toBeTruthy();
   });
 
   test("show a stat's acronym", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
-    const label = statLabel(jackFrost, STAT.MAGIC);
+    const label = statLabel(fixture.jackFrost, STAT.MAGIC);
     const magic = screen.getByRole("img", { name: label });
 
     expect(within(magic).getByText(STAT.MAGIC.acronym)).toBeTruthy();
   });
 
   test("show a stat's value", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
-    const value = jackFrost.stats.get(STAT.MAGIC);
-    const label = statLabel(jackFrost, STAT.MAGIC);
+    const value = fixture.jackFrost.stats.get(STAT.MAGIC);
+    const label = statLabel(fixture.jackFrost, STAT.MAGIC);
     const magic = screen.getByRole("img", { name: label });
 
     expect(within(magic).getByText(value)).toBeTruthy();
   });
 
   test("light a bar for its share of the highest rounded up to ten", () => {
-    renderDetail(blackFrost);
+    renderDetail(fixture.blackFrost);
 
-    const label = statLabel(blackFrost, STAT.LUCK);
+    const label = statLabel(fixture.blackFrost, STAT.LUCK);
     const luck = screen.getByRole("img", { name: label });
 
     expect(luck.querySelectorAll("segment")).toHaveLength(10);
@@ -92,27 +88,27 @@ describe("a Persona's stats", () => {
   });
 
   test("light a segment the stat reaches only part of", () => {
-    renderDetail(blackFrost);
+    renderDetail(fixture.blackFrost);
 
-    const label = statLabel(blackFrost, STAT.AGILITY);
+    const label = statLabel(fixture.blackFrost, STAT.AGILITY);
     const agility = screen.getByRole("img", { name: label });
 
     expect(agility.querySelectorAll("segment.lit")).toHaveLength(7);
   });
 
   test("mark the highest", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
-    const label = statLabel(jackFrost, STAT.MAGIC);
+    const label = statLabel(fixture.jackFrost, STAT.MAGIC);
     const magic = screen.getByRole("img", { name: label });
 
     expect(magic.classList.contains("highest")).toBe(true);
   });
 
   test("leave a lower stat unmarked", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
-    const label = statLabel(jackFrost, STAT.STRENGTH);
+    const label = statLabel(fixture.jackFrost, STAT.STRENGTH);
     const strength = screen.getByRole("img", { name: label });
 
     expect(strength.classList.contains("highest")).toBe(false);
@@ -121,7 +117,7 @@ describe("a Persona's stats", () => {
 
 describe("a Persona's affinities", () => {
   test("name its affinity to each element", () => {
-    const persona = renderDetail(jackFrost);
+    const persona = renderDetail(fixture.jackFrost);
     const affinities = within(persona.querySelector("affinities"));
     const elements = Object.values(ELEMENT);
     const fireWeak = affinityLabel(ELEMENT.FIRE, AFFINITY.WEAK);
@@ -133,7 +129,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("show an element's name", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
     const label = affinityLabel(ELEMENT.FIRE, AFFINITY.WEAK);
     const fire = screen.getByRole("img", { name: label });
@@ -142,7 +138,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("show a weak affinity's name", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
     const label = affinityLabel(ELEMENT.FIRE, AFFINITY.WEAK);
     const fire = screen.getByRole("img", { name: label });
@@ -151,7 +147,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("show a resist affinity's name", () => {
-    renderDetail(pixie);
+    renderDetail(fixture.pixie);
 
     const label = affinityLabel(ELEMENT.ELEC, AFFINITY.RESIST);
     const elec = screen.getByRole("img", { name: label });
@@ -160,7 +156,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("show a null affinity's name", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
     const label = affinityLabel(ELEMENT.ICE, AFFINITY.NULL);
     const ice = screen.getByRole("img", { name: label });
@@ -169,7 +165,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("show a repel affinity's name", () => {
-    renderDetail(blackFrost);
+    renderDetail(fixture.blackFrost);
 
     const label = affinityLabel(ELEMENT.DARK, AFFINITY.REPEL);
     const dark = screen.getByRole("img", { name: label });
@@ -178,7 +174,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("show a drain affinity's name", () => {
-    renderDetail(blackFrost);
+    renderDetail(fixture.blackFrost);
 
     const label = affinityLabel(ELEMENT.ICE, AFFINITY.DRAIN);
     const ice = screen.getByRole("img", { name: label });
@@ -187,7 +183,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("mark an element the data leaves unsaid as normal", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
     const label = affinityLabel(ELEMENT.SLASH, AFFINITY.NORMAL);
     const slash = screen.getByRole("img", { name: label });
@@ -196,7 +192,7 @@ describe("a Persona's affinities", () => {
   });
 
   test("carry their affinity for the stylesheet to mark", () => {
-    renderDetail(jackFrost);
+    renderDetail(fixture.jackFrost);
 
     const label = affinityLabel(ELEMENT.ICE, AFFINITY.NULL);
     const ice = screen.getByRole("img", { name: label });

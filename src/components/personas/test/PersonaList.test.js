@@ -2,16 +2,11 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT } from "@constants";
-import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
 afterEach(cleanup);
-
-const pixie = Persona.fromYAML(fixture.pixie);
-const nekomata = Persona.fromYAML(fixture.nekomata);
-const jackFrost = Persona.fromYAML(fixture.jackFrost);
 
 function renderList(personas) {
   const { container } = render(PersonaList, { props: { personas } });
@@ -33,13 +28,14 @@ function affinityLabel(element, affinity) {
 
 describe("the Persona list", () => {
   test("has an entry for each Persona", () => {
-    const list = renderList([pixie, nekomata, jackFrost]);
+    const personas = [fixture.pixie, fixture.nekomata, fixture.jackFrost];
+    const list = renderList(personas);
 
     expect(list.querySelectorAll("persona")).toHaveLength(3);
   });
 
   test("heads the Persona, level and affinity columns", () => {
-    const list = renderList([pixie]);
+    const list = renderList([fixture.pixie]);
     const columns = list.querySelector("columns");
 
     expect(piecesOf(columns)).toEqual(
@@ -50,7 +46,7 @@ describe("the Persona list", () => {
 
 describe("a Persona's entry", () => {
   test("shows its Arcana, name and level", () => {
-    const entry = renderEntry(pixie);
+    const entry = renderEntry(fixture.pixie);
 
     expect(entry.querySelector("arcana").textContent).toBe("Lovers");
     expect(entry.querySelector("name").textContent).toBe("Pixie");
@@ -58,7 +54,7 @@ describe("a Persona's entry", () => {
   });
 
   test("links its name to its page", () => {
-    renderEntry(jackFrost);
+    renderEntry(fixture.jackFrost);
 
     const name = fixture.jackFrost.name;
     const link = screen.getByRole("link", { name });
@@ -67,7 +63,7 @@ describe("a Persona's entry", () => {
   });
 
   test("is made of its Arcana, name, level, affinities and tags", () => {
-    const entry = renderEntry(pixie);
+    const entry = renderEntry(fixture.pixie);
 
     expect(piecesOf(entry)).toEqual(
       new Set(["arcana", "name", "level", "elemental-affinities", "tags"]),
@@ -75,25 +71,25 @@ describe("a Persona's entry", () => {
   });
 
   test("carries its Arcana for the stylesheet to colour", () => {
-    const entry = renderEntry(pixie);
+    const entry = renderEntry(fixture.pixie);
 
-    expect(entry.dataset.arcana).toBe(pixie.arcana.name);
+    expect(entry.dataset.arcana).toBe(fixture.pixie.arcana.name);
   });
 
   test("tags a DLC Persona", () => {
-    const entry = renderEntry(Persona.fromYAML(fixture.arsene));
+    const entry = renderEntry(fixture.arsene);
 
     expect(entry.querySelector("tag.dlc").textContent).toBe("DLC");
   });
 
   test("tags a special Persona", () => {
-    const entry = renderEntry(Persona.fromYAML(fixture.blackFrost));
+    const entry = renderEntry(fixture.blackFrost);
 
     expect(entry.querySelector("tag.fusion").textContent).toBe("Special");
   });
 
   test("leaves its tags empty for a normal Persona", () => {
-    const entry = renderEntry(jackFrost);
+    const entry = renderEntry(fixture.jackFrost);
 
     expect(entry.querySelector("tags").children).toHaveLength(0);
   });
@@ -101,7 +97,7 @@ describe("a Persona's entry", () => {
 
 describe("a Persona's elemental affinities", () => {
   test("name its affinity to each element", () => {
-    renderList([pixie]);
+    renderList([fixture.pixie]);
     const elements = Object.values(ELEMENT);
     const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
     const elecResist = affinityLabel(ELEMENT.ELEC, AFFINITY.RESIST);
@@ -112,14 +108,14 @@ describe("a Persona's elemental affinities", () => {
   });
 
   test("name an element it's normal to", () => {
-    renderList([pixie]);
+    renderList([fixture.pixie]);
     const slashNormal = affinityLabel(ELEMENT.SLASH, AFFINITY.NORMAL);
 
     expect(screen.getByRole("img", { name: slashNormal })).toBeTruthy();
   });
 
   test("show the element's acronym and the affinity's", () => {
-    renderList([pixie]);
+    renderList([fixture.pixie]);
     const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
     const ice = screen.getByRole("img", { name: iceWeak });
 
@@ -128,7 +124,7 @@ describe("a Persona's elemental affinities", () => {
   });
 
   test("carry their affinity for the stylesheet to colour", () => {
-    renderList([pixie]);
+    renderList([fixture.pixie]);
     const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
     const ice = screen.getByRole("img", { name: iceWeak });
 
