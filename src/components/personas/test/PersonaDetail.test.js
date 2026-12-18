@@ -89,10 +89,10 @@ describe("a Persona's stats", () => {
   test("light a segment the stat reaches only part of", () => {
     renderDetail(blackFrost);
 
-    const label = statLabel(blackFrost, STAT.MAGIC);
-    const magic = screen.getByRole("img", { name: label });
+    const label = statLabel(blackFrost, STAT.AGILITY);
+    const agility = screen.getByRole("img", { name: label });
 
-    expect(magic.querySelectorAll("segment.lit")).toHaveLength(9);
+    expect(agility.querySelectorAll("segment.lit")).toHaveLength(7);
   });
 
   test("mark the highest", () => {
