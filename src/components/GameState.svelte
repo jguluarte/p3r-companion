@@ -1,10 +1,11 @@
 <script>
+    import { LOCALE, MONTH_DAY } from "@constants";
+
     let { game, onclick } = $props();
 
-    const monthAndDay = { month: "numeric", day: "numeric" };
-    const date = $derived(game.date.toLocaleDateString("en-US", monthAndDay));
+    const dateText = $derived(game.date.toLocaleDateString(LOCALE, MONTH_DAY));
 </script>
 
 <button class="game-state" aria-label="Go to your timeline" {onclick}>
-    <b>{date}</b> ~ <time-of-day>{game.timeOfDay}</time-of-day>
+    <b>{dateText}</b> ~ <time-of-day>{game.timeOfDay}</time-of-day>
 </button>
