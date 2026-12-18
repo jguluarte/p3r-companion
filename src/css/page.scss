@@ -311,6 +311,13 @@ main {
         --subheading-size: 12px;
         --bar-height: 12px;
         --stat-value-size: 18px;
+        --title-gap: 10px;
+        --element-columns: 10;
+        --element-min-height: 72px;
+        --element-inset: 10px 4px;
+        --element-gap: 4px;
+        --element-name-size: 12px;
+        --element-value-size: 13px;
 
         display: grid;
         gap: var(--section-gap);
@@ -322,12 +329,15 @@ main {
             --block-inset: 22px 32px;
             --name-size: 32px;
             --stat-columns: 1fr 1fr;
+            --element-min-height: 64px;
         }
 
         @media (width <= $page-width-phone) {
             --section-gap: 22px;
             --block-inset: 16px;
             --name-size: 30px;
+            --element-columns: 5;
+            --element-min-height: 60px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
@@ -343,6 +353,12 @@ main {
             --subheading-size: 11px;
             --bar-height: 10px;
             --stat-value-size: 15px;
+            --title-gap: 6px;
+            --element-min-height: 44px;
+            --element-inset: 5px 2px;
+            --element-gap: 1px;
+            --element-name-size: 11px;
+            --element-value-size: 12px;
         }
 
         value {
@@ -398,6 +414,102 @@ main {
             @include subheading;
             display: block;
             font-size: var(--subheading-size);
+        }
+
+        affinities {
+            display: grid;
+            gap: var(--title-gap);
+        }
+
+        elemental-affinities {
+            display: grid;
+            grid-template-columns: repeat(var(--element-columns), 1fr);
+            border: $edge;
+            border-radius: 10px;
+            overflow: hidden;
+
+            acronym {
+                display: none;
+            }
+
+            element {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: var(--element-gap);
+                min-height: var(--element-min-height);
+                padding: var(--element-inset);
+
+                font-size: var(--element-name-size);
+                text-transform: capitalize;
+                color: $text-color;
+
+                background: var(--affinity-box, transparent);
+                border-right: $edge;
+
+                &:last-child {
+                    border-right: 0;
+                }
+
+                @media (width <= $page-width-phone) {
+                    &:nth-child(5) {
+                        border-right: 0;
+                    }
+
+                    &:nth-child(-n + 5) {
+                        border-bottom: $edge;
+                    }
+                }
+
+                value {
+                    font-size: var(--element-value-size);
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                    color: var(--affinity-color);
+                }
+
+                &[data-affinity="normal"] {
+                    color: $text-color-alt;
+
+                    value {
+                        color: $normal-affinity;
+
+                        name {
+                            display: none;
+                        }
+                    }
+
+                    value::before {
+                        content: "—";
+                    }
+                }
+
+                &[data-affinity="weak"] {
+                    box-shadow: inset 0 -3px 0 var(--affinity-color);
+
+                    value::before {
+                        content: "▼ ";
+                        font-size: 10px;
+                    }
+                }
+
+                &[data-affinity="null"] {
+                    $hatch-width: 6px;
+
+                    background: repeating-linear-gradient(
+                        135deg,
+                        tint(var(--affinity-color), 12%) 0 $hatch-width,
+                        transparent $hatch-width 2 * $hatch-width
+                    );
+                    outline: 2px dashed var(--affinity-color);
+                    outline-offset: -4px;
+
+                    value::before {
+                        content: "⊘ ";
+                    }
+                }
+            }
         }
 
         stats {

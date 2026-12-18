@@ -1,5 +1,6 @@
 <script>
     import Stats from "./Stats.svelte";
+    import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
 </script>
@@ -10,6 +11,11 @@
         <arcana>{persona.arcana.name}</arcana>
         <level>Lvl <value>{persona.level}</value></level>
     </header>
+
+    <affinities>
+        <title>Affinities</title>
+        <ElementalAffinities {persona} />
+    </affinities>
 
     <Stats {persona} />
 </persona>

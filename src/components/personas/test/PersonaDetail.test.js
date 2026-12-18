@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
-import { STAT } from "@constants";
+import { AFFINITY, ELEMENT, STAT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -9,6 +9,7 @@ import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
 afterEach(cleanup);
 
+const pixie = Persona.fromYAML(fixture.pixie);
 const jackFrost = Persona.fromYAML(fixture.jackFrost);
 const blackFrost = Persona.fromYAML(fixture.blackFrost);
 
@@ -20,6 +21,10 @@ function renderDetail(persona) {
 
 function statLabel(persona, stat) {
   return `${stat.name}: ${persona.stats.get(stat)}`;
+}
+
+function affinityLabel(element, affinity) {
+  return `${element.name}: ${affinity.name}`;
 }
 
 describe("a Persona's detail", () => {
@@ -111,5 +116,91 @@ describe("a Persona's stats", () => {
     const strength = screen.getByRole("img", { name: label });
 
     expect(strength.classList.contains("highest")).toBe(false);
+  });
+});
+
+describe("a Persona's affinities", () => {
+  test("name its affinity to each element", () => {
+    const persona = renderDetail(jackFrost);
+    const affinities = within(persona.querySelector("affinities"));
+    const elements = Object.values(ELEMENT);
+    const fireWeak = affinityLabel(ELEMENT.FIRE, AFFINITY.WEAK);
+    const iceNull = affinityLabel(ELEMENT.ICE, AFFINITY.NULL);
+
+    expect(affinities.getAllByRole("img")).toHaveLength(elements.length);
+    expect(affinities.getByRole("img", { name: fireWeak })).toBeTruthy();
+    expect(affinities.getByRole("img", { name: iceNull })).toBeTruthy();
+  });
+
+  test("show an element's name", () => {
+    renderDetail(jackFrost);
+
+    const label = affinityLabel(ELEMENT.FIRE, AFFINITY.WEAK);
+    const fire = screen.getByRole("img", { name: label });
+
+    expect(within(fire).getByText(ELEMENT.FIRE.name)).toBeTruthy();
+  });
+
+  test("show a weak affinity's name", () => {
+    renderDetail(jackFrost);
+
+    const label = affinityLabel(ELEMENT.FIRE, AFFINITY.WEAK);
+    const fire = screen.getByRole("img", { name: label });
+
+    expect(within(fire).getByText(AFFINITY.WEAK.name)).toBeTruthy();
+  });
+
+  test("show a resist affinity's name", () => {
+    renderDetail(pixie);
+
+    const label = affinityLabel(ELEMENT.ELEC, AFFINITY.RESIST);
+    const elec = screen.getByRole("img", { name: label });
+
+    expect(within(elec).getByText(AFFINITY.RESIST.name)).toBeTruthy();
+  });
+
+  test("show a null affinity's name", () => {
+    renderDetail(jackFrost);
+
+    const label = affinityLabel(ELEMENT.ICE, AFFINITY.NULL);
+    const ice = screen.getByRole("img", { name: label });
+
+    expect(within(ice).getByText(AFFINITY.NULL.name)).toBeTruthy();
+  });
+
+  test("show a repel affinity's name", () => {
+    renderDetail(blackFrost);
+
+    const label = affinityLabel(ELEMENT.DARK, AFFINITY.REPEL);
+    const dark = screen.getByRole("img", { name: label });
+
+    expect(within(dark).getByText(AFFINITY.REPEL.name)).toBeTruthy();
+  });
+
+  test("show a drain affinity's name", () => {
+    renderDetail(blackFrost);
+
+    const label = affinityLabel(ELEMENT.ICE, AFFINITY.DRAIN);
+    const ice = screen.getByRole("img", { name: label });
+
+    expect(within(ice).getByText(AFFINITY.DRAIN.name)).toBeTruthy();
+  });
+
+  test("mark an element the data leaves unsaid as normal", () => {
+    renderDetail(jackFrost);
+
+    const label = affinityLabel(ELEMENT.SLASH, AFFINITY.NORMAL);
+    const slash = screen.getByRole("img", { name: label });
+
+    expect(slash.dataset.affinity).toBe(AFFINITY.NORMAL.name);
+  });
+
+  test("carry their affinity for the stylesheet to mark", () => {
+    renderDetail(jackFrost);
+
+    const label = affinityLabel(ELEMENT.ICE, AFFINITY.NULL);
+    const ice = screen.getByRole("img", { name: label });
+
+    expect(ice.dataset.affinity).toBe(AFFINITY.NULL.name);
   });
 });
