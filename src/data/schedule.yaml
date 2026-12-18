@@ -1,23 +1,26 @@
 - date: 2009-04-08
   afternoon:
-    - type: school
+    - type: stat
       stat: Charm
+      location: School
       text: "Class answer: vivid carp streamers"
 
 - date: 2009-04-09
   morning:
-    - type: school
+    - type: stat
       stat: Academics
+      location: School
       text: Stay awake in class
   dark_hour:
-    - type: tartarus
+    - location: Tartarus
       forced: true
       text: Story battle
 
 - date: 2009-04-18
   afternoon:
-    - type: school
+    - type: stat
       stat: Charm
+      location: School
       text: "Class answer: middens"
   evening:
     - type: social
@@ -34,13 +37,14 @@
       text: Story event
       rank: 2
   dark_hour:
-    - type: tartarus
+    - location: Tartarus
       text: Tartarus tutorial
 
 - date: 2009-04-21
   afternoon:
-    - type: school
+    - type: stat
       stat: Academics
+      location: School
       text: Stay awake in class
   after_school:
     - type: warning
@@ -49,19 +53,19 @@
       text: Buy Weird Takoyaki (a later day is fine if short on cash)
     - type: stat
       stat: Courage
-      location: [Arcade]
+      location: Arcade
       text: House of the Deceased
   evening:
-    - type: tartarus
+    - location: Tartarus
       text: Go to Tartarus
   dark_hour:
-    - type: tartarus
+    - location: Tartarus
       text: Reach floor 22
-    - type: tartarus
+    - location: Tartarus
       text: Reach level 12
-    - type: tartarus
+    - location: Tartarus
       text: Pick up an Odd Morsel
-    - type: tartarus
+    - location: Tartarus
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
         again until they're sold)
@@ -78,7 +82,7 @@
       text: Sell all materials (under ¥40,000 total? reload)
     - type: stat
       stat: Courage
-      location: [Paulownia Mall]
+      location: Paulownia Mall
       text: Karaoke solo
 
 - date: 2009-04-23
@@ -96,7 +100,7 @@
       text: Buy Mad Bull
     - type: stat
       stat: Charm
-      location: [Arcade]
+      location: Arcade
       text: High School of Youth
 
 - date: 2009-04-24
@@ -114,27 +118,27 @@
   evening:
     - type: stat
       stat: Courage
-      location: [Arcade]
+      location: Arcade
       text: House of the Deceased
 
 - date: 2009-04-25
   after_school:
     - type: social
       arcana: Hierophant
-      location: [Strip Mall]
+      location: Strip Mall
       text: Go into Bookworms
     - type: social
       arcana: Hierophant
       text: Take a Persimmon Leaf from the young tree in the school corridor
     - type: social
       arcana: Hierophant
-      location: [Strip Mall]
+      location: Strip Mall
       text: Go back into Bookworms
       rank: 1
   evening:
     - type: stat
       stat: Academics
-      location: [Arcade]
+      location: Arcade
       text: You're the Answer
 
 - date: 2009-04-26
@@ -147,24 +151,25 @@
   evening:
     - type: stat
       stat: Courage
-      location: [Strip Mall]
+      location: Strip Mall
       text: Wild Duck Burger
 
 - date: 2009-04-27
   afternoon:
-    - type: school
+    - type: stat
       stat: Charm
+      location: School
       text: "Class answer: A"
   after_school:
     - type: social
       arcana: Emperor
-      location: [Faculty office]
+      location: Faculty office
       text: Join the student council, then enter the council room
       rank: 1
   evening:
     - type: stat
       stat: Academics
-      location: [Strip Mall]
+      location: Strip Mall
       text: Wakatsu Kitchen
 
 - date: 2009-04-28
@@ -180,7 +185,7 @@
   evening:
     - type: stat
       stat: Courage
-      location: [Strip Mall]
+      location: Strip Mall
       text: Wild Duck Burger
       rank: 2
 
@@ -191,14 +196,16 @@
       text: MMORPG
       rank: 1
   evening:
-    - type: dorm
+    - type: stat
       stat: Academics
+      location: Dorm
       text: "Dorm computer: Digital Cram School"
 
 - date: 2009-04-30
   afternoon:
-    - type: school
+    - type: stat
       stat: Academics
+      location: School
       text: Stay awake in class
   after_school:
     - type: social
@@ -212,6 +219,7 @@
   evening:
     - location: [Strip Mall, Net cafe]
       text: Buy all software
-    - type: dorm
+    - type: stat
       stat: Courage
+      location: Dorm
       text: "Dorm computer: Animal Othello"

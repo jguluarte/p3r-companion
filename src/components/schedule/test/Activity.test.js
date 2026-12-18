@@ -13,11 +13,11 @@ function renderActivity(yaml) {
 }
 
 describe("an Activity's entry", () => {
-  test("shows its type, the stat it raises and its words", () => {
-    renderActivity(fixture.stayAwake);
+  test("shows its type, then its words", () => {
+    renderActivity(fixture.sellMaterials);
 
-    const { type, stat, text } = fixture.stayAwake;
-    const name = `${type} ${stat} ${text}`;
+    const { type, text } = fixture.sellMaterials;
+    const name = `${type} ${text}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
@@ -69,8 +69,8 @@ describe("an Activity's entry", () => {
   test("for a forced event starts with Story", () => {
     renderActivity(fixture.storyBattle);
 
-    const { type, text } = fixture.storyBattle;
-    const name = `Story ${type} ${text}`;
+    const { location, text } = fixture.storyBattle;
+    const name = `Story ${location.join(" ")} ${text}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
@@ -78,9 +78,9 @@ describe("an Activity's entry", () => {
 
 describe("an Activity's tags", () => {
   test("carry its type for the stylesheet to colour", () => {
-    renderActivity(fixture.stayAwake);
+    renderActivity(fixture.sellMaterials);
 
-    const { type } = fixture.stayAwake;
+    const { type } = fixture.sellMaterials;
 
     expect(screen.getByText(type).dataset.name).toBe(type);
   });

@@ -1,6 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import { LOCATION } from "@constants";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
@@ -31,6 +32,12 @@ describe("a Schedule", () => {
     expect(youreTheAnswer.location).toEqual(fixture.youreTheAnswer.location);
   });
 
+  test("has the one place its entry writes plainly, as a list", () => {
+    const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.DORM };
+
+    expect(Activity.fromYAML(buyMadBull).location).toEqual([LOCATION.DORM]);
+  });
+
   test("has each place its location names, widest first", () => {
     const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
 
@@ -38,9 +45,9 @@ describe("a Schedule", () => {
   });
 
   test("has no place when its entry names none", () => {
-    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(stayAwake.location).toEqual([]);
+    expect(buyWeapons.location).toEqual([]);
   });
 
   test("throws on a time of day the game doesn't have", () => {
@@ -53,12 +60,6 @@ describe("a Schedule", () => {
     const reachFloor = { ...fixture.reachFloor, floor: 22 };
 
     expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
-  });
-
-  test("throws on a location written as one string", () => {
-    const buyMadBull = { ...fixture.buyMadBull, location: "Dorm" };
-
-    expect(() => Activity.fromYAML(buyMadBull)).toThrow(ZodError);
   });
 });
 
@@ -78,9 +79,9 @@ describe("a forced event", () => {
 
 describe("an Activity", () => {
   test("has its type", () => {
-    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+    const karaokeSolo = Activity.fromYAML(fixture.karaokeSolo);
 
-    expect(reachFloor.type).toBe(fixture.reachFloor.type);
+    expect(karaokeSolo.type).toBe(fixture.karaokeSolo.type);
   });
 
   test("may have no type", () => {
