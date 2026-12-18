@@ -56,6 +56,7 @@ export const SCHEDULE_TYPE = Object.freeze({
   DORM:     "dorm",
   MONEY:    "money",
   SCHOOL:   "school",
+  SOCIAL:   "social",
   TARTARUS: "tartarus",
   WARNING:  "warning",
 });

@@ -17,6 +17,9 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
+// half the Arcana tag's 20px height, so its ends are fully round
+$arcana-corner-radius: 10px;
+
 @mixin label($tracking: 0.06em) {
     font: $label-font;
     letter-spacing: $tracking;
@@ -292,17 +295,21 @@ section {
 }
 
 // ===========================
+// Arcana
+// ===========================
+
+@each $arcana, $color in $arcana-colors {
+    [data-arcana="#{$arcana}"] {
+        --arcana-color: #{$color};
+    }
+}
+
+// ===========================
 // Persona
 // ===========================
 
 persona {
     $pill-edge: 45%;
-
-    @each $arcana, $color in $arcana-colors {
-        &[data-arcana="#{$arcana}"] {
-            --arcana-color: #{$color};
-        }
-    }
 
     arcana,
     tag {
@@ -319,7 +326,7 @@ persona {
 
         background: tint(var(--arcana-color), 16%);
         border-color: tint(var(--arcana-color), $pill-edge);
-        border-radius: 999px;
+        border-radius: $arcana-corner-radius;
     }
 
     tags {
@@ -519,7 +526,7 @@ month {
                 gap: 0;
             }
 
-            header {
+            > header {
                 @include time-of-day;
                 color: $text-color-alt;
 
@@ -528,31 +535,23 @@ month {
                 }
             }
 
-            &[data-time="Dark Hour"] header {
+            &[data-time="Dark Hour"] > header {
                 color: map.get($schedule-color, "tartarus");
             }
         }
 
-        activity {
-            --schedule-color: #{$plain};
-
+        entries > * {
             display: block;
             margin: 2px 0;
             border-left: 3px solid var(--schedule-color);
 
-            @each $type, $color in $schedule-color {
-                &[data-type="#{$type}"] {
-                    --schedule-color: #{$color};
-                }
-            }
-
-            &.forced,
-            &[data-type="warning"] {
-                font-style: italic;
-            }
-
             &.forced {
+                font-style: italic;
                 color: $text-color-alt;
+
+                rank {
+                    font-style: normal;
+                }
             }
 
             label {
@@ -636,14 +635,58 @@ month {
                 --tag-color: #{$story};
             }
 
-            stat {
-                --tag-color: #{map.get($schedule-color, "stat")};
-            }
-
             rank {
                 font-weight: 700;
                 white-space: nowrap;
                 color: var(--schedule-color);
+            }
+        }
+
+        activity {
+            --schedule-color: #{$plain};
+
+            @each $type, $color in $schedule-color {
+                &[data-type="#{$type}"] {
+                    --schedule-color: #{$color};
+                }
+            }
+
+            &[data-type="warning"] {
+                font-style: italic;
+            }
+
+            stat {
+                --tag-color: #{map.get($schedule-color, "stat")};
+            }
+        }
+
+        social-link-event {
+            --schedule-color: var(--arcana-color);
+
+            arcana {
+                --tag-color: var(--arcana-color);
+
+                border-radius: $arcana-corner-radius;
+            }
+
+            answers {
+                display: block;
+                font-size: 13px;
+                line-height: 1.3;
+                color: $text-color-alt;
+
+                header {
+                    display: block;
+                }
+
+                choice {
+                    display: block;
+                    padding-left: 1em;
+
+                    &::before {
+                        content: "- ";
+                    }
+                }
             }
         }
     }

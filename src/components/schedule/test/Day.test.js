@@ -34,4 +34,14 @@ describe("a Day", () => {
 
     expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);
   });
+
+  test("draws a Social Link event with its Arcana", () => {
+    renderDay([fixture.afterSchool]);
+
+    const { arcana, text, rank, answers } = fixture.kazushi;
+    const choices = answers.join(" ");
+    const name = `${arcana} ${text} → ${arcana} ${rank} Answers: ${choices}`;
+
+    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+  });
 });
