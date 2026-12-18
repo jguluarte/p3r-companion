@@ -27,6 +27,7 @@ $edge: 1px solid $border;
     margin: 26px 4px 8px;
 
     font-size: 26px;
+    font-weight: 700;
     letter-spacing: $title-tracking;
     color: $accent;
 }
@@ -43,10 +44,6 @@ body {
 
 a {
     color: $accent;
-}
-
-h1 {
-    letter-spacing: $title-tracking;
 }
 
 h2 {
@@ -91,6 +88,7 @@ body {
         padding-block: 20px 8px;
         font-size: 34px;
         line-height: 1.05;
+        letter-spacing: $title-tracking;
     }
 
     app-header {
@@ -286,7 +284,6 @@ main {
 section {
     header {
         @include title;
-        font-weight: 700;
     }
 }
 
