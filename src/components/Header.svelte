@@ -20,7 +20,7 @@
 
 <h1>Persona 3 Reload companion</h1>
 
-<header bind:offsetHeight={height}>
+<app-header bind:offsetHeight={height}>
     <group>
         <Settings />
         <GameState {game} onclick={showActiveSchedule} />
@@ -39,4 +39,4 @@
             {/if}
         {/each}
     </nav>
-</header>
+</app-header>

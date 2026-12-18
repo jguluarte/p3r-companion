@@ -13,7 +13,7 @@
 <PageTitle name="Personas" />
 
 <section>
-    <h2>Personas</h2>
+    <header>Personas</header>
 
     <PersonaList {personas} />
 </section>

@@ -75,7 +75,7 @@ button {
 
 body {
     h1,
-    header {
+    app-header {
         padding-inline: header-inset(left) header-inset(right);
         background: $bg-color-alt;
     }
@@ -87,7 +87,7 @@ body {
         line-height: 1.05;
     }
 
-    header {
+    app-header {
         position: sticky;
         top: 0;
         z-index: 5;
@@ -274,6 +274,17 @@ main {
 
     &:focus-visible {
         outline: none;
+    }
+}
+
+section {
+    header {
+        margin: 26px 4px 8px;
+
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: $accent;
     }
 }
 
