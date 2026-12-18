@@ -26,6 +26,24 @@
       stat: Charm
       text: "Class answer: middens"
 
+- date: 2009-04-18
+  time: Evening
+  entries:
+    - type: social link
+      arcana: Fool
+      forced: true
+      text: Story event
+      rank: 1
+
+- date: 2009-04-20
+  time: Evening
+  entries:
+    - type: social link
+      arcana: Fool
+      forced: true
+      text: Story event
+      rank: 2
+
 - date: 2009-04-20
   time: Dark Hour
   entries:
@@ -77,6 +95,15 @@
         again until they're sold)
 
 - date: 2009-04-22
+  time: After school
+  entries:
+    - type: social link
+      arcana: Magician
+      forced: true
+      text: Automatic event
+      rank: 1
+
+- date: 2009-04-22
   time: Evening
   entries:
     - type: money
@@ -86,6 +113,19 @@
       stat: Courage
       location: [Paulownia Mall]
       text: Karaoke solo
+
+- date: 2009-04-23
+  time: After school
+  entries:
+    - type: social link
+      arcana: Chariot
+      text: Join the track team
+      rank: 1
+
+    - type: social link
+      arcana: Strength
+      text: Yuko event
+      picks: [1, 1]
 
 - date: 2009-04-23
   time: Evening
@@ -99,6 +139,21 @@
       text: High School of Youth
 
 - date: 2009-04-24
+  time: After school
+  entries:
+    - type: social link
+      arcana: Chariot
+      text: Kazushi
+      rank: 2
+      picks: [2, Any, Any]
+
+    - type: social link
+      arcana: Strength
+      text: Yuko
+      rank: 1
+      picks: [1, 1, Any]
+
+- date: 2009-04-24
   time: Evening
   entries:
     - type: stat
@@ -107,12 +162,39 @@
       text: House of the Deceased
 
 - date: 2009-04-25
+  time: After school
+  entries:
+    - type: social link
+      arcana: Hierophant
+      location: [Strip Mall]
+      text: Go into Bookworms
+
+    - type: social link
+      arcana: Hierophant
+      text: Take a Persimmon Leaf from the young tree in the school corridor
+
+    - type: social link
+      arcana: Hierophant
+      location: [Strip Mall]
+      text: Go back into Bookworms
+      rank: 1
+
+- date: 2009-04-25
   time: Evening
   entries:
     - type: stat
       stat: Academics
       location: [Arcade]
       text: You're the Answer
+
+- date: 2009-04-26
+  time: Daytime
+  entries:
+    - type: social link
+      arcana: Hierophant
+      text: Old couple
+      rank: 2
+      picks: [1, 1, Any, Any, Any]
 
 - date: 2009-04-26
   time: Evening
@@ -130,12 +212,34 @@
       text: "Class answer: A"
 
 - date: 2009-04-27
+  time: After school
+  entries:
+    - type: social link
+      arcana: Emperor
+      location: [Faculty office]
+      text: Join the student council, then enter the council room
+      rank: 1
+
+- date: 2009-04-27
   time: Evening
   entries:
     - type: stat
       stat: Academics
       location: [Strip Mall]
       text: Wakatsu Kitchen
+
+- date: 2009-04-28
+  time: After school
+  entries:
+    - type: social link
+      arcana: Justice
+      text: Talk to Chihiro on 2F, pick "just wanted to talk"
+
+    - type: social link
+      arcana: Chariot
+      text: Kazushi
+      rank: 3
+      picks: [2, 1]
 
 - date: 2009-04-28
   time: Evening
@@ -145,6 +249,14 @@
       location: [Strip Mall]
       text: Wild Duck Burger
       rank: 2
+
+- date: 2009-04-29
+  time: Daytime
+  entries:
+    - type: social link
+      arcana: Hermit
+      text: MMORPG
+      rank: 1
 
 - date: 2009-04-29
   time: Evening
@@ -159,6 +271,19 @@
     - type: school
       stat: Academics
       text: Stay awake in class
+
+- date: 2009-04-30
+  time: After school
+  entries:
+    - type: social link
+      arcana: Justice
+      text: Talk to Chihiro on 2F, pick "I'm a guy"
+
+    - type: social link
+      arcana: Hierophant
+      text: Old couple
+      rank: 3
+      picks: [1, 2, Any, Any, Any, Any]
 
 - date: 2009-04-30
   time: Evening
