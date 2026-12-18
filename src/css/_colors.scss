@@ -52,7 +52,6 @@ $dlc:              $cornflower;
 
 // Stat bars
 $bar-track:        $navy;
-$mask-shown:       black;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);

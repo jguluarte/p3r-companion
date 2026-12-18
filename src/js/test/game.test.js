@@ -7,6 +7,14 @@ import {
   DateOutsideSchedule,
 } from "@js/game.svelte.js";
 
+describe("the game's Personas", () => {
+  test("are every Persona in personas.yaml", () => {
+    const game = Game.load();
+
+    expect(game.personas).toHaveLength(194);
+  });
+});
+
 describe("the game's date", () => {
   test("takes a day in the schedule", () => {
     const game = new Game();

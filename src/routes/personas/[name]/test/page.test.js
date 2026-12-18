@@ -1,6 +1,7 @@
 import { isHttpError } from "@sveltejs/kit";
 import { describe, expect, test } from "vitest";
 
+import { Game } from "@js/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -9,7 +10,7 @@ import { load } from "../+page.js";
 const pixie = Persona.fromYAML(fixture.pixie);
 const jackFrost = Persona.fromYAML(fixture.jackFrost);
 
-const parent = async () => ({ personas: [pixie, jackFrost] });
+const parent = async () => ({ game: new Game([pixie, jackFrost]) });
 
 describe("finding the Persona a page names", () => {
   test("finds it by its name", async () => {

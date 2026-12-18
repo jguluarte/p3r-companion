@@ -21,7 +21,7 @@
 
 <persona data-arcana={persona.arcana.name}>
     <arcana>{persona.arcana.name}</arcana>
-    <name><PersonaLink name={persona.name} /></name>
+    <name><PersonaLink {persona} /></name>
     <level>{persona.level}</level>
     <ElementalAffinities {persona} />
 

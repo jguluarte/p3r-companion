@@ -13,11 +13,10 @@
         { route: "/fuse", name: "Fuse", disabled: true },
     ];
 
-    const getCurrent = (tab) => {
-        const isOnTab = page.route.id === tab.route;
-        const isUnderTab = page.route.id?.startsWith(`${tab.route}/`);
+    const topRoute = $derived(`/${ page.route.id?.split("/")[1] }`);
 
-        return isOnTab || isUnderTab ? "page" : undefined;
+    const getCurrent = (tab) => {
+        return tab.route === topRoute ? "page" : undefined;
     };
 </script>
 

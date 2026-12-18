@@ -1,9 +1,11 @@
 <script>
     import { resolve } from "$app/paths";
 
-    let { name } = $props();
+    let { persona } = $props();
 
-    const href = $derived(resolve("/personas/[name]", { name }));
+    const href = $derived(
+        resolve("/personas/[name]", { name: persona.name })
+    );
 </script>
 
-<a {href}>{name}</a>
+<a {href}>{persona.name}</a>

@@ -344,7 +344,7 @@ main {
             color: $text-color;
         }
 
-        > header {
+        header {
             display: flex;
             flex-wrap: var(--header-wrap);
             align-items: baseline;
@@ -392,39 +392,41 @@ main {
             grid-template-columns: var(--stat-columns);
             gap: var(--stat-gap) 24px;
 
-            header {
+            title {
                 @include subheading;
+                display: block;
                 grid-column: 1 / -1;
                 font-size: var(--subheading-size);
             }
 
-            stat {
+            attribute {
                 display: grid;
                 grid-template-columns: 28px 1fr 26px;
                 align-items: center;
                 gap: 10px;
 
-                b {
+                acronym {
                     font-size: 13px;
                     font-weight: 600;
                     color: $text-color-alt;
                 }
 
                 bar {
+                    display: grid;
+                    grid-auto-columns: 1fr;
+                    grid-auto-flow: column;
+                    gap: $segment-gap;
                     height: var(--bar-height);
-                    background: linear-gradient(
-                        to right,
-                        var(--arcana-color)
-                            calc(var(--share) * 100% - $segment-gap),
-                        $bar-track 0
-                    );
                     border-radius: 3px;
-                    mask: repeating-linear-gradient(
-                        to right,
-                        $mask-shown 0
-                            calc(100% / var(--segments) - $segment-gap),
-                        transparent 0 calc(100% / var(--segments))
-                    );
+                    overflow: hidden;
+
+                    segment {
+                        background: $bar-track;
+
+                        &.lit {
+                            background: var(--arcana-color);
+                        }
+                    }
                 }
 
                 value {
@@ -433,7 +435,7 @@ main {
                 }
 
                 &.highest {
-                    b,
+                    acronym,
                     value {
                         color: var(--arcana-color);
                     }

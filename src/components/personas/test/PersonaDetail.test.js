@@ -76,14 +76,23 @@ describe("a Persona's stats", () => {
     expect(within(magic).getByText(value)).toBeTruthy();
   });
 
-  test("give a bar its share of the highest rounded up to ten", () => {
+  test("light a bar for its share of the highest rounded up to ten", () => {
+    renderDetail(blackFrost);
+
+    const label = statLabel(blackFrost, STAT.LUCK);
+    const luck = screen.getByRole("img", { name: label });
+
+    expect(luck.querySelectorAll("segment")).toHaveLength(10);
+    expect(luck.querySelectorAll("segment.lit")).toHaveLength(5);
+  });
+
+  test("light a segment the stat reaches only part of", () => {
     renderDetail(blackFrost);
 
     const label = statLabel(blackFrost, STAT.MAGIC);
     const magic = screen.getByRole("img", { name: label });
-    const bar = magic.querySelector("bar");
 
-    expect(bar.style.getPropertyValue("--share")).toBe("0.85");
+    expect(magic.querySelectorAll("segment.lit")).toHaveLength(9);
   });
 
   test("mark the highest", () => {

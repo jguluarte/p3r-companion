@@ -28,19 +28,19 @@ export class Persona {
   stats = new Map();
   #affinities = new Map();
 
-  constructor({ name, level, arcana, fusion, dlc, stats, affinities }) {
-    this.name = name;
-    this.level = level;
-    this.arcana = new Arcana(arcana);
+  constructor(data) {
+    this.name = data.name;
+    this.level = data.level;
+    this.arcana = new Arcana(data.arcana);
 
-    this.isDLC = dlc;
-    this.fusionType = fusion;
+    this.isDLC = data.dlc;
+    this.fusionType = data.fusion;
 
     for (const stat of Object.values(STAT)) {
-      this.stats.set(stat, stats[stat.name]);
+      this.stats.set(stat, data.stats[stat.name]);
     }
 
-    for (const [element, affinity] of Object.entries(affinities)) {
+    for (const [element, affinity] of Object.entries(data.affinities)) {
       this.#affinities.set(element, AFFINITY[affinity]);
     }
   }

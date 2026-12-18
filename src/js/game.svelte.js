@@ -1,4 +1,8 @@
+import jsyaml from "js-yaml";
+import personasYaml from "@data/personas.yaml?raw";
+
 import { TIME_OF_DAY } from "@constants";
+import { Persona } from "@js/persona/persona.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -18,6 +22,16 @@ export class UnknownTimeOfDay extends Error {
 export class Game {
   #date = $state(new Date(2009, 3, 18));
   #timeOfDay = $state(TIME_OF_DAY.EVENING);
+
+  constructor(personas) {
+    this.personas = personas;
+  }
+
+  static load() {
+    const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
+
+    return new Game(personas);
+  }
 
   get date() {
     return this.#date;
