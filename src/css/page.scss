@@ -16,7 +16,9 @@ $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
-$half-arcana-height: 10px;
+
+// half the Arcana tag's 20px height, so its ends are fully round
+$arcana-corner-radius: 10px;
 
 @mixin label($tracking: 0.06em) {
     font: $label-font;
@@ -324,7 +326,7 @@ persona {
 
         background: tint(var(--arcana-color), 16%);
         border-color: tint(var(--arcana-color), $pill-edge);
-        border-radius: $half-arcana-height;
+        border-radius: $arcana-corner-radius;
     }
 
     tags {
@@ -664,7 +666,7 @@ month {
             arcana {
                 --tag-color: var(--arcana-color);
 
-                border-radius: $half-arcana-height;
+                border-radius: $arcana-corner-radius;
             }
 
             answers {
