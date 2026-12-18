@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import { Timeline } from "@js/schedule/timeline.js";
+import { UnknownTimeOfDay } from "@js/time-of-day.js";
 import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
@@ -9,17 +10,31 @@ import * as fixture from "./fixtures.js";
 const wordsOf = (schedules) => schedules.map((schedule) => schedule.text);
 
 describe("the Timeline", () => {
-  test("gives each entry the date and time of day it's under", () => {
-    const timeline = Timeline.fromYAML([fixture.afternoon]);
-    const [stayAwake] = timeline.schedules;
+  test("gives each entry the date it's under", () => {
+    const timeline = Timeline.fromYAML([fixture.april21]);
+    const [stayAwake, reachFloor] = timeline.schedules;
 
     expect(stayAwake.date).toEqual(new Date(2009, 3, 21));
-    expect(stayAwake.timeOfDay).toBe(fixture.afternoon.time);
+    expect(reachFloor.date).toEqual(new Date(2009, 3, 21));
+  });
+
+  test("gives each entry the time of day its key names", () => {
+    const timeline = Timeline.fromYAML([fixture.april21]);
+    const [stayAwake, reachFloor] = timeline.schedules;
+
+    expect(stayAwake.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
+    expect(reachFloor.timeOfDay).toBe(TIME_OF_DAY.DARK_HOUR);
+  });
+
+  test("refuses a key that isn't a time of day", () => {
+    const { date, evening } = fixture.april22;
+    const yaml = [{ date, night: evening }];
+
+    expect(() => Timeline.fromYAML(yaml)).toThrow(UnknownTimeOfDay);
   });
 
   test("orders its Schedules by date, time of day, then as written", () => {
-    const yaml = [fixture.evening, fixture.darkHour, fixture.afternoon];
-    const timeline = Timeline.fromYAML(yaml);
+    const timeline = Timeline.fromYAML([fixture.april22, fixture.april21]);
 
     const { stayAwake, reachFloor, reachLevel, karaokeSolo } = fixture;
     const inOrder = [stayAwake, reachFloor, reachLevel, karaokeSolo];
@@ -27,14 +42,29 @@ describe("the Timeline", () => {
     expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
   });
 
+  test("orders a date's times of day as the day runs, not as keyed", () => {
+    const { april21 } = fixture;
+    const darkHourFirst = {
+      date: april21.date,
+      dark_hour: april21.dark_hour,
+      afternoon: april21.afternoon,
+    };
+    const timeline = Timeline.fromYAML([darkHourFirst]);
+
+    const { stayAwake, reachFloor, reachLevel } = fixture;
+    const inOrder = [stayAwake, reachFloor, reachLevel];
+
+    expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
+  });
+
   test("makes a Social Link event of an entry of that type", () => {
-    const [kazushi] = Timeline.fromYAML([fixture.afterSchool]).schedules;
+    const [kazushi] = Timeline.fromYAML([fixture.april28]).schedules;
 
     expect(kazushi).toBeInstanceOf(SocialLinkEvent);
   });
 
   test("makes an Activity of every other entry", () => {
-    const [stayAwake] = Timeline.fromYAML([fixture.afternoon]).schedules;
+    const [stayAwake] = Timeline.fromYAML([fixture.april21]).schedules;
 
     expect(stayAwake).toBeInstanceOf(Activity);
   });
@@ -42,8 +72,7 @@ describe("the Timeline", () => {
 
 describe("the Timeline's days", () => {
   test("are one per date, in order", () => {
-    const yaml = [fixture.evening, fixture.darkHour, fixture.afternoon];
-    const timeline = Timeline.fromYAML(yaml);
+    const timeline = Timeline.fromYAML([fixture.april22, fixture.april21]);
     const [april21, april22] = timeline.days;
 
     expect(timeline.days).toHaveLength(2);
@@ -52,8 +81,7 @@ describe("the Timeline's days", () => {
   });
 
   test("group a day's Schedules by time of day", () => {
-    const timeline = Timeline.fromYAML([fixture.darkHour, fixture.afternoon]);
-    const [april21] = timeline.days;
+    const [april21] = Timeline.fromYAML([fixture.april21]).days;
     const times = april21.times;
 
     const { reachFloor, reachLevel } = fixture;
@@ -70,7 +98,7 @@ describe("the Timeline's days", () => {
 
 describe("the Timeline's months", () => {
   test("are one per month, in order", () => {
-    const yaml = [fixture.mayEvening, fixture.darkHour, fixture.evening];
+    const yaml = [fixture.may6, fixture.april21, fixture.april22];
     const timeline = Timeline.fromYAML(yaml);
     const [april, may] = timeline.months;
 
@@ -80,7 +108,7 @@ describe("the Timeline's months", () => {
   });
 
   test("each hold their days", () => {
-    const yaml = [fixture.mayEvening, fixture.darkHour, fixture.evening];
+    const yaml = [fixture.may6, fixture.april21, fixture.april22];
     const [april, may] = Timeline.fromYAML(yaml).months;
 
     expect(april.days).toHaveLength(2);
@@ -88,7 +116,7 @@ describe("the Timeline's months", () => {
   });
 
   test("are dated by their first day", () => {
-    const yaml = [fixture.mayEvening, fixture.darkHour, fixture.evening];
+    const yaml = [fixture.may6, fixture.april21, fixture.april22];
     const [april] = Timeline.fromYAML(yaml).months;
 
     expect(april.date).toEqual(new Date(2009, 3, 21));

@@ -1,5 +1,6 @@
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
+import { UnknownTimeOfDay } from "@js/time-of-day.js";
 import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
 import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
@@ -20,13 +21,25 @@ export class Timeline {
   }
 
   static fromYAML(yaml) {
-    return new Timeline(yaml.flatMap(Timeline.#readEntries));
+    const entries = yaml.flatMap(Timeline.#entriesOf);
+
+    return new Timeline(entries.map(Timeline.#readEntry));
   }
 
-  static #readEntries({ date, time, entries }) {
-    // prettier-ignore
-    return entries.map(
-        (entry) => Timeline.#readEntry({ ...entry, date, time }) );
+  static #entriesOf({ date, ...times }) {
+    return Object.entries(times).flatMap(([key, entries]) => {
+      const time = Timeline.#timeOfDay(key);
+
+      return entries.map((entry) => ({ ...entry, date, time }));
+    });
+  }
+
+  static #timeOfDay(key) {
+    const time = TIME_OF_DAY[key.toUpperCase()];
+
+    if (!time) throw new UnknownTimeOfDay(key);
+
+    return time;
   }
 
   static #readEntry(entry) {
