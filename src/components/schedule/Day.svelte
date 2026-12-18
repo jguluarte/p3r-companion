@@ -1,14 +1,13 @@
 <script>
-    import { LOCALE } from "@constants";
+    import { LOCALE, MONTH_DAY } from "@constants";
 
     import Activity from "./Activity.svelte";
 
     let { day } = $props();
 
     const weekdayOnly = { weekday: "short" };
-    const monthAndDay = { month: "numeric", day: "numeric" };
 
-    const dateText = $derived(day.date.toLocaleDateString(LOCALE, monthAndDay));
+    const dateText = $derived(day.date.toLocaleDateString(LOCALE, MONTH_DAY));
     const weekday = $derived(day.date.toLocaleDateString(LOCALE, weekdayOnly));
 </script>
 

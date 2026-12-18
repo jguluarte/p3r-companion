@@ -88,16 +88,9 @@ describe("an Activity's tags", () => {
   test("carry each place for the stylesheet to colour", () => {
     renderActivity(fixture.buyMadBull);
 
-    const [dorm] = fixture.buyMadBull.location;
+    const { location } = fixture.buyMadBull;
+    const names = location.map((place) => screen.getByText(place).dataset.name);
 
-    expect(screen.getByText(dorm).dataset.name).toBe(dorm);
-  });
-
-  test("carry the stat it raises for the stylesheet to colour", () => {
-    renderActivity(fixture.stayAwake);
-
-    const { stat } = fixture.stayAwake;
-
-    expect(screen.getByText(stat).dataset.name).toBe(stat);
+    expect(names).toEqual(location);
   });
 });

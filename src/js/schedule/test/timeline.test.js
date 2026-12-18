@@ -56,14 +56,28 @@ describe("the Timeline's days", () => {
 });
 
 describe("the Timeline's months", () => {
-  test("are one per month, in order, each holding its days", () => {
+  test("are one per month, in order", () => {
     const yaml = [fixture.mayEvening, fixture.darkHour, fixture.evening];
     const timeline = Timeline.fromYAML(yaml);
     const [april, may] = timeline.months;
 
     expect(timeline.months).toHaveLength(2);
+    expect(april.date.getMonth()).toBe(3);
+    expect(may.date.getMonth()).toBe(4);
+  });
+
+  test("each hold their days", () => {
+    const yaml = [fixture.mayEvening, fixture.darkHour, fixture.evening];
+    const [april, may] = Timeline.fromYAML(yaml).months;
+
     expect(april.days).toHaveLength(2);
     expect(may.days).toHaveLength(1);
-    expect(may.date).toEqual(new Date(2009, 4, 6));
+  });
+
+  test("are dated by their first day", () => {
+    const yaml = [fixture.mayEvening, fixture.darkHour, fixture.evening];
+    const [april] = Timeline.fromYAML(yaml).months;
+
+    expect(april.date).toEqual(new Date(2009, 3, 21));
   });
 });

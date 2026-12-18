@@ -61,3 +61,4 @@ export const SCHEDULE_TYPE = Object.freeze({
 });
 
 export const LOCALE = "en-US";
+export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });

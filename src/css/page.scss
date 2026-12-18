@@ -607,15 +607,12 @@ month {
             }
 
             tags {
-                * {
+                > * {
                     --tag-color: #{$text-color-alt};
 
-                    // with the space after each tag in the markup, a 7px gap
-                    margin-right: 3px;
+                    float: left;
+                    margin: 1px 7px 0 0;
                     padding: 4px 7px 3px;
-
-                    display: inline-block;
-                    vertical-align: 2px;
                     white-space: nowrap;
 
                     @include label;

@@ -91,10 +91,10 @@ export const goToTartarus = {
 
 // A time of day as schedule.yaml writes it, holding its entries
 function timeOfDay(...schedules) {
-  const [{ date, time }] = schedules;
+  const [first] = schedules;
   const entries = schedules.map(({ date, time, ...entry }) => entry);
 
-  return { date, time, entries };
+  return { date: first.date, time: first.time, entries };
 }
 
 export const afternoon = timeOfDay(stayAwake);

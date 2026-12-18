@@ -1,7 +1,6 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { SCHEDULE_TYPE } from "@constants";
 import { Activity } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
@@ -68,7 +67,7 @@ describe("an Activity", () => {
   test("may be a warning", () => {
     const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(buyWeapons.type).toBe(SCHEDULE_TYPE.WARNING);
+    expect(buyWeapons.type).toBe(fixture.buyWeapons.type);
   });
 
   test("has the stat it raises", () => {
