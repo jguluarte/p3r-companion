@@ -1,6 +1,7 @@
+import { z } from "zod";
+
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
-import { UnknownTimeOfDay } from "@js/time-of-day.js";
 import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
 import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
@@ -15,31 +16,36 @@ function byDateTime(first, second) {
   return dateOrder || timeOrder;
 }
 
+const timeKey = (name) => name.toLowerCase();
+
+const timeKeys = Object.keys(TIME_OF_DAY).map(timeKey);
+const EntriesSchema = z.array(z.looseObject({})).default([]);
+
+const DateSchema = z.strictObject({
+  date: z.date(),
+  ...Object.fromEntries(timeKeys.map((key) => [key, EntriesSchema])),
+});
+
 export class Timeline {
   constructor(schedules) {
     this.schedules = schedules.toSorted(byDateTime);
   }
 
   static fromYAML(yaml) {
-    const entries = yaml.flatMap(Timeline.#entriesOf);
-
-    return new Timeline(entries.map(Timeline.#readEntry));
+    return new Timeline(yaml.flatMap(Timeline.#readDate));
   }
 
-  static #entriesOf({ date, ...times }) {
-    return Object.entries(times).flatMap(([key, entries]) => {
-      const time = Timeline.#timeOfDay(key);
+  static #readDate(yaml) {
+    const { date, ...times } = DateSchema.parse(yaml);
+    const schedules = [];
 
-      return entries.map((entry) => ({ ...entry, date, time }));
-    });
-  }
+    for (const [name, time] of Object.entries(TIME_OF_DAY)) {
+      for (const entry of times[timeKey(name)]) {
+        schedules.push(Timeline.#readEntry({ ...entry, date, time }));
+      }
+    }
 
-  static #timeOfDay(key) {
-    const time = TIME_OF_DAY[key.toUpperCase()];
-
-    if (!time) throw new UnknownTimeOfDay(key);
-
-    return time;
+    return schedules;
   }
 
   static #readEntry(entry) {

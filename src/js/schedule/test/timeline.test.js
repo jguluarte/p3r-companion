@@ -1,8 +1,8 @@
+import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import { Timeline } from "@js/schedule/timeline.js";
-import { UnknownTimeOfDay } from "@js/time-of-day.js";
 import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
@@ -30,7 +30,7 @@ describe("the Timeline", () => {
     const { date, evening } = fixture.april22;
     const yaml = [{ date, night: evening }];
 
-    expect(() => Timeline.fromYAML(yaml)).toThrow(UnknownTimeOfDay);
+    expect(() => Timeline.fromYAML(yaml)).toThrow(ZodError);
   });
 
   test("orders its Schedules by date, time of day, then as written", () => {

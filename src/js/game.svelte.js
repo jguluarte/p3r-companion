@@ -3,7 +3,6 @@ import personasYaml from "@data/personas.yaml?raw";
 
 import { TIME_OF_DAY } from "@constants";
 import { Persona } from "@js/persona/persona.js";
-import { UnknownTimeOfDay } from "@js/time-of-day.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -11,6 +10,12 @@ const LAST_DAY = new Date(2010, 2, 4);
 export class DateOutsideSchedule extends Error {
   constructor(date) {
     super(`${date.toDateString()} is outside the schedule`);
+  }
+}
+
+export class UnknownTimeOfDay extends Error {
+  constructor(timeOfDay) {
+    super(`"${timeOfDay}" is not a time of day`);
   }
 }
 
