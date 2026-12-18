@@ -1,0 +1,171 @@
+- date: 2009-04-08
+  time: Afternoon
+  entries:
+    - type: school
+      stat: Charm
+      text: "Class answer: vivid carp streamers"
+
+- date: 2009-04-09
+  time: Morning
+  entries:
+    - type: school
+      stat: Academics
+      text: Stay awake in class
+
+- date: 2009-04-09
+  time: Dark Hour
+  entries:
+    - type: tartarus
+      forced: true
+      text: Story battle
+
+- date: 2009-04-18
+  time: Afternoon
+  entries:
+    - type: school
+      stat: Charm
+      text: "Class answer: middens"
+
+- date: 2009-04-20
+  time: Dark Hour
+  entries:
+    - type: tartarus
+      text: Tartarus tutorial
+
+- date: 2009-04-21
+  time: Afternoon
+  entries:
+    - type: school
+      stat: Academics
+      text: Stay awake in class
+
+- date: 2009-04-21
+  time: After school
+  entries:
+    - type: warning
+      text: Buy weapons after the arcade
+
+    - location: [Strip Mall, Octopia]
+      text: Buy Weird Takoyaki (a later day is fine if short on cash)
+
+    - type: stat
+      stat: Courage
+      location: [Arcade]
+      text: House of the Deceased
+
+- date: 2009-04-21
+  time: Evening
+  entries:
+    - type: tartarus
+      text: Go to Tartarus
+
+- date: 2009-04-21
+  time: Dark Hour
+  entries:
+    - type: tartarus
+      text: Reach floor 22
+
+    - type: tartarus
+      text: Reach level 12
+
+    - type: tartarus
+      text: Pick up an Odd Morsel
+
+    - type: tartarus
+      text: >-
+        Carry ¥40,000+ of materials out (save before leaving, don't save
+        again until they're sold)
+
+- date: 2009-04-22
+  time: Evening
+  entries:
+    - type: money
+      text: Sell all materials (under ¥40,000 total? reload)
+
+    - type: stat
+      stat: Courage
+      location: [Paulownia Mall]
+      text: Karaoke solo
+
+- date: 2009-04-23
+  time: Evening
+  entries:
+    - location: [Dorm, 2F vending machine]
+      text: Buy Mad Bull
+
+    - type: stat
+      stat: Charm
+      location: [Arcade]
+      text: High School of Youth
+
+- date: 2009-04-24
+  time: Evening
+  entries:
+    - type: stat
+      stat: Courage
+      location: [Arcade]
+      text: House of the Deceased
+
+- date: 2009-04-25
+  time: Evening
+  entries:
+    - type: stat
+      stat: Academics
+      location: [Arcade]
+      text: You're the Answer
+
+- date: 2009-04-26
+  time: Evening
+  entries:
+    - type: stat
+      stat: Courage
+      location: [Strip Mall]
+      text: Wild Duck Burger
+
+- date: 2009-04-27
+  time: Afternoon
+  entries:
+    - type: school
+      stat: Charm
+      text: "Class answer: A"
+
+- date: 2009-04-27
+  time: Evening
+  entries:
+    - type: stat
+      stat: Academics
+      location: [Strip Mall]
+      text: Wakatsu Kitchen
+
+- date: 2009-04-28
+  time: Evening
+  entries:
+    - type: stat
+      stat: Courage
+      location: [Strip Mall]
+      text: Wild Duck Burger
+      rank: 2
+
+- date: 2009-04-29
+  time: Evening
+  entries:
+    - type: dorm
+      stat: Academics
+      text: "Dorm computer: Digital Cram School"
+
+- date: 2009-04-30
+  time: Afternoon
+  entries:
+    - type: school
+      stat: Academics
+      text: Stay awake in class
+
+- date: 2009-04-30
+  time: Evening
+  entries:
+    - location: [Strip Mall, Net cafe]
+      text: Buy all software
+
+    - type: dorm
+      stat: Courage
+      text: "Dorm computer: Animal Othello"

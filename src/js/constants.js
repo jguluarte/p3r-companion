@@ -42,3 +42,23 @@ export const FUSION = Object.freeze({
   NORMAL:  "normal",
   SPECIAL: "special",
 });
+
+// prettier-ignore
+export const SOCIAL_STAT = Object.freeze({
+  CHARM:     "Charm",
+  COURAGE:   "Courage",
+  ACADEMICS: "Academics",
+});
+
+// prettier-ignore
+export const SCHEDULE_TYPE = Object.freeze({
+  STAT:     "stat",
+  DORM:     "dorm",
+  MONEY:    "money",
+  SCHOOL:   "school",
+  TARTARUS: "tartarus",
+  WARNING:  "warning",
+});
+
+export const LOCALE = "en-US";
+export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });

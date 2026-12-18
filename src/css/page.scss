@@ -32,6 +32,11 @@ $edge: 1px solid $border;
     color: $accent;
 }
 
+@mixin time-of-day {
+    @include label(0.05em);
+    line-height: 1.3;
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -257,8 +262,7 @@ settings {
     }
 
     time-of-day {
-        @include label(0.05em);
-        line-height: 1.3;
+        @include time-of-day;
 
         @media (width >= $page-width-tablet) {
             font-size: 13px;
@@ -462,6 +466,185 @@ persona-list {
             font: $label-font;
             font-size: 13px;
             color: $text-color-alt;
+        }
+    }
+}
+
+// ===========================
+// Schedule
+// ===========================
+
+month {
+    display: block;
+
+    > header {
+        @include title;
+    }
+
+    day {
+        display: block;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+
+        background: $bg-color-alt;
+        border: $edge;
+        border-radius: 14px;
+
+        > header {
+            min-height: $touch-target;
+            align-content: center;
+
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: $title-tracking;
+            color: $text-color;
+
+            weekday {
+                font-size: 14px;
+                font-weight: 600;
+                color: $text-color-alt;
+            }
+        }
+
+        time-of-day {
+            display: grid;
+            grid-template-columns: 112px 1fr;
+            align-items: baseline;
+            gap: 8px;
+            padding: 4px 0;
+            border-top: $edge;
+
+            @media (width <= $page-width-phone) {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            header {
+                @include time-of-day;
+                color: $text-color-alt;
+
+                @media (width <= $page-width-phone) {
+                    padding-top: 8px;
+                }
+            }
+
+            &[data-time="Dark Hour"] header {
+                color: map.get($schedule-color, "tartarus");
+            }
+        }
+
+        activity {
+            --schedule-color: #{$plain};
+
+            display: block;
+            margin: 2px 0;
+            border-left: 3px solid var(--schedule-color);
+
+            @each $type, $color in $schedule-color {
+                &[data-type="#{$type}"] {
+                    --schedule-color: #{$color};
+                }
+            }
+
+            &.forced,
+            &[data-type="warning"] {
+                font-style: italic;
+            }
+
+            &.forced {
+                color: $text-color-alt;
+            }
+
+            label {
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                min-height: $touch-target;
+                padding: 9px 0 9px 10px;
+                cursor: pointer;
+            }
+
+            input {
+                $size: calc($touch-target / 2);
+
+                appearance: none;
+                display: grid;
+                flex: none;
+                place-items: center;
+                width: $size;
+                height: $size;
+                margin: 1px 0 0;
+
+                border: 2px solid $text-color-alt;
+                border-radius: 6px;
+                cursor: pointer;
+
+                &:checked {
+                    background: $accent;
+                    border-color: $accent;
+
+                    &::after {
+                        content: "";
+                        width: 6px;
+                        height: calc($size / 2);
+                        border: solid $bg-color;
+                        border-width: 0 3px 3px 0;
+                        transform: rotate(45deg) translate(-1px, -1px);
+                    }
+
+                    + text {
+                        color: $text-color-alt;
+                        text-decoration: line-through;
+                    }
+                }
+            }
+
+            text {
+                // the baseline its time of day's name lines up with
+                align-self: baseline;
+                max-width: 90ch;
+                overflow-wrap: anywhere;
+            }
+
+            tags > * {
+                --tag-color: #{$text-color-alt};
+
+                // with the space after each tag in the markup, a 7px gap
+                margin-right: 3px;
+                padding: 4px 7px 3px;
+
+                display: inline-block;
+                vertical-align: 2px;
+                white-space: nowrap;
+
+                @include label;
+                line-height: 1;
+                color: var(--tag-color);
+
+                background: tint(var(--tag-color), 16%);
+                border: 1px solid tint(var(--tag-color), 45%);
+                border-radius: 4px;
+
+                @each $name, $color in $schedule-color {
+                    &[data-name="#{$name}" i] {
+                        --tag-color: #{$color};
+                    }
+                }
+            }
+
+            story {
+                --tag-color: #{$story};
+            }
+
+            stat {
+                --tag-color: #{map.get($schedule-color, "stat")};
+            }
+
+            rank {
+                font-weight: 700;
+                white-space: nowrap;
+                color: var(--schedule-color);
+            }
         }
     }
 }
