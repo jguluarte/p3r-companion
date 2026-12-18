@@ -8,10 +8,15 @@ function localDay(date) {
   return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
 }
 
+const LocationSchema = z.union([
+  z.string().transform((place) => [place]),
+  z.array(z.string()),
+]);
+
 const ScheduleSchema = z.strictObject({
   date: z.date().transform(localDay),
   time: z.enum(TIME_OF_DAY),
-  location: z.array(z.string()).default([]),
+  location: LocationSchema.default([]),
   forced: z.boolean().default(false),
   text: z.string(),
 });

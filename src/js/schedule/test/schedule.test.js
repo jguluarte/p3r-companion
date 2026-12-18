@@ -32,6 +32,12 @@ describe("a Schedule", () => {
     expect(youreTheAnswer.location).toEqual(fixture.youreTheAnswer.location);
   });
 
+  test("has the one place its entry writes plainly, as a list", () => {
+    const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.DORM };
+
+    expect(Activity.fromYAML(buyMadBull).location).toEqual([LOCATION.DORM]);
+  });
+
   test("has each place its location names, widest first", () => {
     const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
 
@@ -54,12 +60,6 @@ describe("a Schedule", () => {
     const reachFloor = { ...fixture.reachFloor, floor: 22 };
 
     expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
-  });
-
-  test("throws on a location written as one string", () => {
-    const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.DORM };
-
-    expect(() => Activity.fromYAML(buyMadBull)).toThrow(ZodError);
   });
 });
 
