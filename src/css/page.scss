@@ -360,37 +360,37 @@ main {
             font-size: var(--header-size);
             text-wrap-mode: var(--header-wrap);
             border-bottom: $edge;
-        }
 
-        name {
-            font-size: var(--name-size);
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            line-height: 1.05;
-        }
-
-        arcana {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-weight: 600;
-            color: var(--arcana-color);
-
-            &::before {
-                content: "";
-                width: $arcana-mark;
-                height: $arcana-mark;
-                background: var(--arcana-color);
-                border-radius: 2px;
-                transform: rotate(45deg);
+            name {
+                font-size: var(--name-size);
+                font-weight: 700;
+                letter-spacing: -0.01em;
+                line-height: 1.05;
             }
-        }
 
-        level {
-            color: $text-color-alt;
+            arcana {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-weight: 600;
+                color: var(--arcana-color);
 
-            value {
-                font-size: var(--level-value-size);
+                &::before {
+                    content: "";
+                    width: $arcana-mark;
+                    height: $arcana-mark;
+                    background: var(--arcana-color);
+                    border-radius: 2px;
+                    transform: rotate(45deg);
+                }
+            }
+
+            level {
+                color: $text-color-alt;
+
+                value {
+                    font-size: var(--level-value-size);
+                }
             }
         }
 
