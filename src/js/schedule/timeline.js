@@ -1,7 +1,7 @@
-import { TIME_OF_DAY } from "@constants";
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
-import { Activity } from "@js/schedule/schedule.js";
+import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
+import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
 const DAY_ORDER = Object.values(TIME_OF_DAY);
 
@@ -26,7 +26,15 @@ export class Timeline {
   static #readEntries({ date, time, entries }) {
     // prettier-ignore
     return entries.map(
-        (entry) => Activity.fromYAML({ ...entry, date, time }) );
+        (entry) => Timeline.#readEntry({ ...entry, date, time }) );
+  }
+
+  static #readEntry(entry) {
+    if (entry.type === SCHEDULE_TYPE.SOCIAL_LINK) {
+      return SocialLinkEvent.fromYAML(entry);
+    }
+
+    return Activity.fromYAML(entry);
   }
 
   get days() {

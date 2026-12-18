@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { Arcana } from "@js/arcana/arcana.js";
 import { SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -47,5 +48,29 @@ export class Activity extends Schedule {
 
   static fromYAML(yaml) {
     return new Activity(ActivitySchema.parse(yaml));
+  }
+}
+
+const PickSchema = z.union([z.int().min(1), z.literal("Any")]);
+
+const SocialLinkEventSchema = ScheduleSchema.extend({
+  type: z.literal(SCHEDULE_TYPE.SOCIAL_LINK),
+  arcana: z.string(),
+  rank: z.int().min(1).max(10).optional(),
+  picks: z.array(PickSchema).default([]),
+});
+
+export class SocialLinkEvent extends Schedule {
+  constructor({ rank, type, picks, arcana, ...schedule }) {
+    super(schedule);
+
+    this.rank = rank;
+    this.type = type;
+    this.picks = picks;
+    this.arcana = new Arcana(arcana);
+  }
+
+  static fromYAML(yaml) {
+    return new SocialLinkEvent(SocialLinkEventSchema.parse(yaml));
   }
 }

@@ -89,6 +89,45 @@ export const goToTartarus = {
   text: "Go to Tartarus",
 };
 
+export const storyEvent = {
+  date: new Date("2009-04-18"),
+  time: TIME_OF_DAY.EVENING,
+  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  arcana: "Fool",
+  forced: true,
+  text: "Story event",
+  rank: 1,
+};
+
+export const goIntoBookworms = {
+  date: new Date("2009-04-25"),
+  time: TIME_OF_DAY.AFTER_SCHOOL,
+  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  arcana: "Hierophant",
+  location: ["Strip Mall"],
+  text: "Go into Bookworms",
+};
+
+export const oldCouple = {
+  date: new Date("2009-04-26"),
+  time: TIME_OF_DAY.DAYTIME,
+  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  arcana: "Hierophant",
+  text: "Old couple",
+  rank: 2,
+  picks: [1, 1, "Any", "Any", "Any"],
+};
+
+export const kazushi = {
+  date: new Date("2009-04-28"),
+  time: TIME_OF_DAY.AFTER_SCHOOL,
+  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  arcana: "Chariot",
+  text: "Kazushi",
+  rank: 3,
+  picks: [2, 1],
+};
+
 // A time of day as schedule.yaml writes it, holding its entries
 function timeOfDay(...schedules) {
   const [first] = schedules;
@@ -100,4 +139,5 @@ function timeOfDay(...schedules) {
 export const afternoon = timeOfDay(stayAwake);
 export const darkHour = timeOfDay(reachFloor, reachLevel);
 export const evening = timeOfDay(karaokeSolo);
+export const afterSchool = timeOfDay(kazushi);
 export const mayEvening = timeOfDay(goToTartarus);

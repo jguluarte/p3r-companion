@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import { Timeline } from "@js/schedule/timeline.js";
+import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -24,6 +25,18 @@ describe("the Timeline", () => {
     const inOrder = [stayAwake, reachFloor, reachLevel, karaokeSolo];
 
     expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
+  });
+
+  test("makes a Social Link event of an entry of that type", () => {
+    const [kazushi] = Timeline.fromYAML([fixture.afterSchool]).schedules;
+
+    expect(kazushi).toBeInstanceOf(SocialLinkEvent);
+  });
+
+  test("makes an Activity of every other entry", () => {
+    const [stayAwake] = Timeline.fromYAML([fixture.afternoon]).schedules;
+
+    expect(stayAwake).toBeInstanceOf(Activity);
   });
 });
 
