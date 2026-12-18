@@ -291,7 +291,8 @@ persona {
     }
 
     arcana,
-    tag {
+    dlc,
+    special {
         @include label;
 
         border: 1px solid;
@@ -310,17 +311,18 @@ persona {
 
     tags {
         display: flex;
-    }
 
-    tag {
-        padding: 2px 5px;
+        dlc,
+        special {
+            padding: 2px 5px;
 
-        color: $text-color-alt;
+            color: $text-color-alt;
 
-        border-color: $border;
-        border-radius: 6px;
+            border-color: $border;
+            border-radius: 6px;
+        }
 
-        &[data-tag="dlc"] {
+        dlc {
             color: $dlc;
             border-color: tint($dlc, $pill-edge);
         }

@@ -4,15 +4,6 @@
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
-
-    const tags = $derived.by(() => {
-        const tags = [];
-
-        if (persona.isDLC) tags.push("dlc");
-        if (persona.fusionType === FUSION.SPECIAL) tags.push("special");
-
-        return tags;
-    });
 </script>
 
 <persona data-arcana={persona.arcana.name}>
@@ -21,11 +12,8 @@
     <level>{persona.level}</level>
     <ElementalAffinities {persona} />
 
-    {#if tags.length > 0}
-        <tags>
-            {#each tags as tag (tag)}
-                <tag data-tag={tag}>{tag}</tag>
-            {/each}
-        </tags>
-    {/if}
+    <tags>
+        {#if persona.isDLC}<dlc>DLC</dlc>{/if}
+        {#if persona.fusionType === FUSION.SPECIAL}<special>Special</special>{/if}
+    </tags>
 </persona>

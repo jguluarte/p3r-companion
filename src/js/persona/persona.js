@@ -47,8 +47,9 @@ export class Persona {
   }
 
   affinityTo(element) {
-    const name = this.#affinities[element.name] ?? AFFINITY.NORMAL.name;
+    const name = this.#affinities[element.name];
+    const affinity = Object.values(AFFINITY).find((a) => a.name === name);
 
-    return Object.values(AFFINITY).find((affinity) => affinity.name === name);
+    return affinity ?? AFFINITY.NORMAL;
   }
 }

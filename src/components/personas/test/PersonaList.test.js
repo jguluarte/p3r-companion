@@ -57,11 +57,11 @@ describe("a Persona's entry", () => {
     expect(entry.querySelector("level").textContent).toBe("2");
   });
 
-  test("is made of its Arcana, name, level and affinities", () => {
+  test("is made of its Arcana, name, level, affinities and tags", () => {
     const entry = renderEntry(pixie);
 
     expect(piecesOf(entry)).toEqual(
-      new Set(["arcana", "name", "level", "elemental-affinities"]),
+      new Set(["arcana", "name", "level", "elemental-affinities", "tags"]),
     );
   });
 
@@ -73,26 +73,20 @@ describe("a Persona's entry", () => {
 
   test("tags a DLC Persona", () => {
     const entry = renderEntry(Persona.fromYAML(fixture.arsene));
-    const tag = entry.querySelector("tags > tag");
-    const dlc = "dlc";
 
-    expect(tag.textContent).toBe(dlc);
-    expect(tag.dataset.tag).toBe(dlc);
+    expect(entry.querySelector("tags dlc").textContent).toBe("DLC");
   });
 
   test("tags a special Persona", () => {
     const entry = renderEntry(Persona.fromYAML(fixture.blackFrost));
-    const tag = entry.querySelector("tags > tag");
-    const special = "special";
 
-    expect(tag.textContent).toBe(special);
-    expect(tag.dataset.tag).toBe(special);
+    expect(entry.querySelector("tags special").textContent).toBe("Special");
   });
 
-  test("has no tags for a normal fusion", () => {
+  test("leaves its tags empty for a normal Persona", () => {
     const entry = renderEntry(jackFrost);
 
-    expect(entry.querySelector("tags")).toBeNull();
+    expect(entry.querySelector("tags").children).toHaveLength(0);
   });
 });
 
