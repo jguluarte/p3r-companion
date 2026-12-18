@@ -1,6 +1,9 @@
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
+import { Persona } from "@js/persona/persona.js";
 
-export const pixie = {
+export const yaml = {};
+
+yaml.pixie = {
   name: "Pixie",
   arcana: "Lovers",
   level: 2,
@@ -16,8 +19,9 @@ export const pixie = {
     [ELEMENT.ELEC.name]: AFFINITY.RESIST.name,
   },
 };
+export const pixie = Persona.fromYAML(yaml.pixie);
 
-export const nekomata = {
+yaml.nekomata = {
   name: "Nekomata",
   arcana: "Magician",
   level: 3,
@@ -33,8 +37,9 @@ export const nekomata = {
     [ELEMENT.WIND.name]: AFFINITY.RESIST.name,
   },
 };
+export const nekomata = Persona.fromYAML(yaml.nekomata);
 
-export const jackFrost = {
+yaml.jackFrost = {
   name: "Jack Frost",
   arcana: "Magician",
   level: 8,
@@ -50,8 +55,9 @@ export const jackFrost = {
     [ELEMENT.ICE.name]: AFFINITY.NULL.name,
   },
 };
+export const jackFrost = Persona.fromYAML(yaml.jackFrost);
 
-export const blackFrost = {
+yaml.blackFrost = {
   name: "Black Frost",
   arcana: "Fool",
   level: 37,
@@ -70,8 +76,9 @@ export const blackFrost = {
     [ELEMENT.DARK.name]: AFFINITY.REPEL.name,
   },
 };
+export const blackFrost = Persona.fromYAML(yaml.blackFrost);
 
-export const arsene = {
+yaml.arsene = {
   name: "Arsene",
   arcana: "Fool",
   level: 23,
@@ -88,3 +95,4 @@ export const arsene = {
     [ELEMENT.DARK.name]: AFFINITY.RESIST.name,
   },
 };
+export const arsene = Persona.fromYAML(yaml.arsene);
