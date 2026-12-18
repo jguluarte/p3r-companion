@@ -27,7 +27,7 @@
                 {/if}
 
                 {#each activity.location as place}
-                    <location data-name={place}>{place}</location>
+                    <location data-name={place}>{place}</location>{" "}
                 {/each}
 
                 {#if activity.stat}
