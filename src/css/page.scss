@@ -75,7 +75,7 @@ button {
 
 body {
     h1,
-    action-bar {
+    app-header {
         padding-inline: header-inset(left) header-inset(right);
         background: $bg-color-alt;
     }
@@ -87,7 +87,7 @@ body {
         line-height: 1.05;
     }
 
-    action-bar {
+    app-header {
         position: sticky;
         top: 0;
         z-index: 5;
