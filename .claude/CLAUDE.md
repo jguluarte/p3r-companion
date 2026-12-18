@@ -72,6 +72,8 @@ From his reviews of the rebuild:
 - Width variables are named `$page-width-<target>`.
 - "Affinity" is a relationship: the component is `ElementalAffinities`,
   holding `Element`s, while the data keeps `persona.affinities`.
+- The Persona list comes from `Game`, which loads the data files, not from
+  each page: user-specific data is coming, and this keeps loading in one place.
 
 ## Migrated from the Duet handoff
 
