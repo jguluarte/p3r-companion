@@ -38,9 +38,9 @@ describe("a Schedule", () => {
   });
 
   test("has no place when its entry names none", () => {
-    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(stayAwake.location).toEqual([]);
+    expect(buyWeapons.location).toEqual([]);
   });
 
   test("throws on a time of day the game doesn't have", () => {
@@ -78,9 +78,9 @@ describe("a forced event", () => {
 
 describe("an Activity", () => {
   test("has its type", () => {
-    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+    const karaokeSolo = Activity.fromYAML(fixture.karaokeSolo);
 
-    expect(reachFloor.type).toBe(fixture.reachFloor.type);
+    expect(karaokeSolo.type).toBe(fixture.karaokeSolo.type);
   });
 
   test("may have no type", () => {

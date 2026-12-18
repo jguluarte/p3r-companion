@@ -5,7 +5,7 @@ import { SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 export const storyBattle = {
   date: new Date("2009-04-09"),
   time: TIME_OF_DAY.DARK_HOUR,
-  type: SCHEDULE_TYPE.TARTARUS,
+  location: ["Tartarus"],
   forced: true,
   text: "Story battle",
 };
@@ -13,8 +13,9 @@ export const storyBattle = {
 export const stayAwake = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.AFTERNOON,
-  type: SCHEDULE_TYPE.SCHOOL,
+  type: SCHEDULE_TYPE.STAT,
   stat: SOCIAL_STAT.ACADEMICS,
+  location: ["School"],
   text: "Stay awake in class",
 };
 
@@ -35,15 +36,22 @@ export const buyTakoyaki = {
 export const reachFloor = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.DARK_HOUR,
-  type: SCHEDULE_TYPE.TARTARUS,
+  location: ["Tartarus"],
   text: "Reach floor 22",
 };
 
 export const reachLevel = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.DARK_HOUR,
-  type: SCHEDULE_TYPE.TARTARUS,
+  location: ["Tartarus"],
   text: "Reach level 12",
+};
+
+export const sellMaterials = {
+  date: new Date("2009-04-22"),
+  time: TIME_OF_DAY.EVENING,
+  type: SCHEDULE_TYPE.MONEY,
+  text: "Sell all materials (under ¥40,000 total? reload)",
 };
 
 export const karaokeSolo = {
@@ -84,7 +92,7 @@ export const wildDuckBurger = {
 export const goToTartarus = {
   date: new Date("2009-05-06"),
   time: TIME_OF_DAY.EVENING,
-  type: SCHEDULE_TYPE.TARTARUS,
+  location: ["Tartarus"],
   text: "Go to Tartarus",
 };
 

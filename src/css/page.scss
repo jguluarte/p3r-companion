@@ -818,7 +818,7 @@ month {
             }
 
             &[data-time="Dark Hour"] > header {
-                color: map.get($schedule-color, "tartarus");
+                color: map.get($location-color, "Tartarus");
             }
         }
 
@@ -905,16 +905,26 @@ month {
                 background: tint(var(--tag-color), 16%);
                 border: 1px solid tint(var(--tag-color), 45%);
                 border-radius: 4px;
+            }
 
-                @each $name, $color in $schedule-color {
-                    &[data-name="#{$name}" i] {
+            story {
+                --tag-color: #{$story};
+            }
+
+            type {
+                @each $type, $color in $schedule-color {
+                    &[data-name="#{$type}"] {
                         --tag-color: #{$color};
                     }
                 }
             }
 
-            story {
-                --tag-color: #{$story};
+            location {
+                @each $place, $color in $location-color {
+                    &[data-name="#{$place}"] {
+                        --tag-color: #{$color};
+                    }
+                }
             }
 
             rank {

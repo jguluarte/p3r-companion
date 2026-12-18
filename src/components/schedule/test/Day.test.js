@@ -27,9 +27,9 @@ describe("a Day", () => {
 
     const { stayAwake, reachFloor, reachLevel } = fixture;
     const checkboxes = [
-      `${stayAwake.type} ${stayAwake.stat} ${stayAwake.text}`,
-      `${reachFloor.type} ${reachFloor.text}`,
-      `${reachLevel.type} ${reachLevel.text}`,
+      `${stayAwake.location.join(" ")} ${stayAwake.stat} ${stayAwake.text}`,
+      `${reachFloor.location.join(" ")} ${reachFloor.text}`,
+      `${reachLevel.location.join(" ")} ${reachLevel.text}`,
     ].map((name) => screen.getByRole("checkbox", { name }));
 
     expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);

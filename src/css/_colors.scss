@@ -104,12 +104,16 @@ $affinity-colors: (
     "drain":   (text: $mint, box: tint($light-green, 18%, $bg-color)),
 );
 
-// Schedules, keyed as schedule.yaml names them
+// Schedule types, keyed as schedule.yaml names them
 $schedule-color: (
-    "stat":      $carnation,
-    "dorm":      $light-green,
-    "money":     $sunflower,
-    "school":    $light-steel-blue,
-    "tartarus":  $violet,
-    "warning":   $sunflower,
+    "stat":     $carnation,
+    "money":    $sunflower,
+    "warning":  $sunflower,
+);
+
+// Places, keyed as schedule.yaml names them
+$location-color: (
+    "Dorm":      $light-green,
+    "School":    $light-steel-blue,
+    "Tartarus":  $violet,
 );
