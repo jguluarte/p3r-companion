@@ -8,3 +8,37 @@ export const TIME_OF_DAY = Object.freeze({
   EVENING: "Evening",
   DARK_HOUR: "Dark Hour",
 });
+
+function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
+  return { name, acronym };
+}
+
+// prettier-ignore
+export const ELEMENT = Object.freeze({
+  SLASH:    __pair("slash"),
+  STRIKE:   __pair("strike", "Stk"),
+  PIERCE:   __pair("pierce"),
+  FIRE:     __pair("fire"),
+  ICE:      __pair("ice"),
+  ELEC:     __pair("elec"),
+  WIND:     __pair("wind"),
+  LIGHT:    __pair("light"),
+  DARK:     __pair("dark"),
+  ALMIGHTY: __pair("almighty"),
+});
+
+// prettier-ignore
+export const AFFINITY = Object.freeze({
+  NORMAL: __pair("normal", "·"),
+  WEAK:   __pair("weak", "Wk"),
+  RESIST: __pair("resist", "Rs"),
+  NULL:   __pair("null"),
+  REPEL:  __pair("repel", "Rp"),
+  DRAIN:  __pair("drain"),
+});
+
+// prettier-ignore
+export const FUSION = Object.freeze({
+  NORMAL:  "normal",
+  SPECIAL: "special",
+});

@@ -1,0 +1,6714 @@
+- name: Orpheus
+  arcana: Fool
+  level: 1
+  inherit: wind a
+  stats:
+    strength: 2
+    magic: 2
+    endurance: 2
+    agility: 3
+    luck: 2
+  affinities:
+    fire: resist
+    elec: weak
+    dark: weak
+  skills:
+    - skill: Agi
+      level: 1
+    - skill: Dia
+      level: 3
+    - skill: Bash
+      level: 4
+    - skill: Tarunda
+      level: 5
+  sources:
+    - https://megatenwiki.com/wiki/Gameplay:Orpheus
+    - https://samurai-gamers.com/persona-3-reload/p3re-orpheus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442710
+  unsure: >-
+    Game8 has Bash at Lv3 (SG and megatenwiki: Lv4); inheritance as megatenwiki
+    writes it ('Wind A')
+- name: Slime
+  arcana: Fool
+  level: 12
+  stats:
+    strength: 10
+    magic: 6
+    endurance: 14
+    agility: 6
+    luck: 7
+  affinities:
+    slash: resist
+    strike: resist
+    fire: weak
+    wind: weak
+    dark: resist
+  skills:
+    - skill: Bash
+      level: 12
+    - skill: Evil Touch
+      level: 12
+    - skill: Raging Tiger
+      level: 12
+    - skill: Mudo
+      level: 13
+    - skill: Fire Break
+      level: 15
+    - skill: Survive Light
+      level: 16
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-slime-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442711
+  unsure: >-
+    inheritance type not found (megatenwiki P3R section unreachable)
+- name: Arsene
+  arcana: Fool
+  level: 23
+  dlc: p5r-1
+  inherit: dark a
+  stats:
+    strength: 17
+    magic: 17
+    endurance: 14
+    agility: 18
+    luck: 11
+  affinities:
+    light: weak
+    dark: resist
+  skills:
+    - skill: Eiga
+      level: 23
+    - skill: Fatal End
+      level: 23
+    - skill: Dark Driver
+      level: 23
+    - skill: Evil Smile
+      level: 24
+    - skill: Vacuum Slash
+      level: 25
+    - skill: Maeiga
+      level: 27
+    - skill: Survival Trick
+      level: 29
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Legion
+  arcana: Fool
+  level: 26
+  heart_item: Unbreakable Cage
+  stats:
+    strength: 16
+    magic: 14
+    endurance: 26
+    agility: 9
+    luck: 20
+  affinities:
+    slash: resist
+    strike: resist
+    pierce: weak
+    fire: resist
+    light: weak
+  skills:
+    - skill: Assault Dive
+      level: 26
+    - skill: Pulinpa
+      level: 26
+    - skill: Rebellion
+      level: 26
+    - skill: Null Distress
+      level: 27
+    - skill: Sexy Dance
+      level: 28
+    - skill: Confuse Boost
+      level: 30
+    - skill: Resist Pierce
+      level: 31
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-legion-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442712
+    - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
+  unsure: >-
+    heart item from SG heart-item list only; inheritance type not found
+    (megatenwiki P3R section unreachable)
+- name: Black Frost
+  arcana: Fool
+  level: 37
+  fusion: special
+  heart_item: Black Frostbite
+  stats:
+    strength: 22
+    magic: 34
+    endurance: 23
+    agility: 25
+    luck: 20
+  affinities:
+    fire: "null"
+    ice: drain
+    light: weak
+    dark: repel
+  skills:
+    - skill: Maeiga
+      level: 37
+    - skill: Bufula
+      level: 37
+    - skill: Matarukaja
+      level: 37
+    - skill: Agidyne
+      level: 38
+    - skill: Dark Boost
+      level: 39
+    - skill: Bufudyne
+      level: 40
+    - skill: Fast Heal
+      level: 42
+    - skill: Resist Light
+      level: 43
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-black-frost-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442713
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    affinities from SG only (Game8 table garbled, Light weak agrees); special
+    recipe per Game8: Jack Frost + Jack-o'-Lantern + King Frost; heart item from
+    dotesports only; inheritance type not found (megatenwiki P3R section
+    unreachable)
+- name: Ose
+  arcana: Fool
+  level: 41
+  stats:
+    strength: 32
+    magic: 23
+    endurance: 28
+    agility: 25
+    luck: 22
+  affinities:
+    strike: resist
+    fire: resist
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Blade of Fury
+      level: 41
+    - skill: Matarunda
+      level: 41
+    - skill: Multi-Target Boost
+      level: 41
+    - skill: Deathbound
+      level: 42
+    - skill: Null Rage
+      level: 43
+    - skill: Life Aid
+      level: 45
+    - skill: Tempest Slash
+      level: 47
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-ose-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442714
+  unsure: >-
+    Ma 23 per Game8 and SG compendium; SG Ose guide says 22; Dark null from SG
+    only; inheritance type not found (megatenwiki P3R section unreachable)
+- name: Izanagi
+  arcana: Fool
+  level: 46
+  dlc: p4g
+  inherit: elec a
+  stats:
+    strength: 31
+    magic: 30
+    endurance: 25
+    agility: 31
+    luck: 28
+  affinities:
+    elec: resist
+    wind: weak
+    dark: "null"
+  skills:
+    - skill: Cross Slash
+      level: 46
+    - skill: Ziodyne
+      level: 46
+    - skill: Marakukaja
+      level: 46
+    - skill: Matarukaja
+      level: 47
+    - skill: Blade of Fury
+      level: 48
+    - skill: Evade Slash
+      level: 50
+    - skill: Soul Shift
+      level: 52
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Decarabia
+  arcana: Fool
+  level: 54
+  unlock: Pentagram Stone (Tartarus floor 143, Isolated Castle)
+  stats:
+    strength: 35
+    magic: 35
+    endurance: 35
+    agility: 35
+    luck: 35
+  affinities:
+    slash: weak
+  skills:
+    - skill: Megido
+      level: 54
+    - skill: Tetrakarn
+      level: 54
+    - skill: Invigorate 2
+      level: 54
+    - skill: Agidyne
+      level: 55
+    - skill: Fast Heal
+      level: 56
+    - skill: Megidola
+      level: 58
+    - skill: Null Slash
+      level: 60
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-decarabia-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442715
+  unsure: >-
+    unlock item from Game8 only; affinities from SG only (Game8 table garbled);
+    inheritance type not found (megatenwiki P3R section unreachable)
+- name: Loki
+  arcana: Fool
+  level: 69
+  stats:
+    strength: 48
+    magic: 60
+    endurance: 45
+    agility: 42
+    luck: 28
+  affinities:
+    fire: weak
+    ice: "null"
+    wind: drain
+    dark: resist
+  skills:
+    - skill: Agidyne
+      level: 69
+    - skill: Bufudyne
+      level: 69
+    - skill: Ziodyne
+      level: 69
+    - skill: Garudyne
+      level: 69
+    - skill: Megidola
+      level: 72
+    - skill: Single-Target Boost
+      level: 73
+    - skill: Soul Shift
+      level: 74
+    - skill: Spell Master
+      level: 75
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-loki-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442716
+  unsure: >-
+    Spell Master Lv75 per SG, Lv76 per Game8; affinities from SG only (Game8
+    table garbled); inheritance type not found (megatenwiki P3R section
+    unreachable)
+- name: Susano-o
+  arcana: Fool
+  level: 77
+  fusion: special
+  unlock: Fool Social Link (S.E.E.S.) max rank
+  heart_item: Susano-o's Cloth
+  stats:
+    strength: 71
+    magic: 35
+    endurance: 43
+    agility: 49
+    luck: 55
+  affinities:
+    pierce: repel
+    elec: weak
+    wind: "null"
+    light: weak
+  skills:
+    - skill: Brave Blade
+      level: 77
+    - skill: Vorpal Blade
+      level: 77
+    - skill: Charge
+      level: 77
+    - skill: Auto-Mataru
+      level: 78
+    - skill: High Counter
+      level: 79
+    - skill: Slash Amp
+      level: 81
+    - skill: Repel Light
+      level: 84
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-susano-o-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442717
+    - https://game8.co/games/Persona-3-Reload/archives/435602
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    special fusion and also needs max Fool S.Link (Game8 S.Link table, no item);
+    Pierce repel/Wind null from SG only; heart item from dotesports only;
+    inheritance type not found (megatenwiki P3R section unreachable)
+- name: Satanael
+  arcana: Fool
+  level: 89
+  dlc: p5r-2
+  inherit: almighty
+  stats:
+    strength: 63
+    magic: 60
+    endurance: 57
+    agility: 56
+    luck: 56
+  affinities:
+    fire: resist
+    ice: resist
+    elec: resist
+    wind: resist
+    light: "null"
+    dark: drain
+  skills:
+    - skill: Sinful Shell
+      level: 89
+    - skill: Maeigaon
+      level: 89
+    - skill: Survival Trick
+      level: 89
+    - skill: Primal Force
+      level: 90
+    - skill: Life Aid
+      level: 91
+    - skill: Heat Riser
+      level: 93
+    - skill: Almighty Boost
+      level: 95
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Orpheus Telos
+  arcana: Fool
+  level: 91
+  fusion: special
+  unlock: Colorless Mask (all Social Links maxed)
+  stats:
+    strength: 63
+    magic: 63
+    endurance: 63
+    agility: 63
+    luck: 63
+  affinities:
+    slash: resist
+    strike: resist
+    pierce: resist
+    fire: resist
+    ice: resist
+    elec: resist
+    wind: resist
+    light: resist
+    dark: resist
+  skills:
+    - skill: Victory Cry
+      level: 91
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-orpheus-telos-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442718
+    - https://game8.co/games/Persona-3-Reload/archives/435602
+  unsure: >-
+    both sources list only Victory Cry; learned skills may be missing;
+    inheritance type not found (megatenwiki P3R section unreachable)
+- name: Nekomata
+  arcana: Magician
+  level: 3
+  stats:
+    strength: 4
+    magic: 4
+    endurance: 2
+    agility: 5
+    luck: 2
+  affinities:
+    elec: weak
+    wind: resist
+  skills:
+    - skill: Agi
+      level: 3
+    - skill: Rakunda
+      level: 3
+    - skill: Power Slash
+      level: 4
+    - skill: Resist Distress
+      level: 5
+    - skill: Marin Karin
+      level: 6
+    - skill: Maragi
+      level: 8
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-nekomata-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442719
+  unsure: >-
+    Game8 also lists Dia as innate (SG does not); affinities from SG only (Game8
+    table garbled); inheritance type not found (megatenwiki P3R section
+    unreachable)
+- name: Jack Frost
+  arcana: Magician
+  level: 8
+  heart_item: Frost Cap
+  stats:
+    strength: 5
+    magic: 9
+    endurance: 8
+    agility: 6
+    luck: 4
+  affinities:
+    fire: weak
+    ice: "null"
+  skills:
+    - skill: Bufu
+      level: 8
+    - skill: Pulinpa
+      level: 8
+    - skill: Mabufu
+      level: 10
+    - skill: Sonic Punch
+      level: 11
+    - skill: Freeze Boost
+      level: 12
+    - skill: Ice Boost
+      level: 13
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-jack-frost-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442720
+    - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    heart item: SG list says Frost Cap, dotesports says Jacktite; inheritance
+    type not found (megatenwiki P3R section unreachable)
+- name: Jack-o'-Lantern
+  arcana: Magician
+  level: 15
+  heart_item: Jacktite
+  stats:
+    strength: 8
+    magic: 15
+    endurance: 9
+    agility: 9
+    luck: 11
+  affinities:
+    fire: "null"
+    ice: weak
+  skills:
+    - skill: Agi
+      level: 15
+    - skill: Maragi
+      level: 15
+    - skill: Provoke
+      level: 15
+    - skill: Rage Boost
+      level: 17
+    - skill: Dodge Ice
+      level: 19
+    - skill: Agilao
+      level: 21
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442721
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    heart item from dotesports only; Fire null from SG only; inheritance type
+    not found (megatenwiki P3R section unreachable)
+- name: Hua Po
+  arcana: Magician
+  level: 19
+  unlock: Small Cheongsam (Elizabeth's request)
+  inherit: fire a
+  heart_item: Soul Sea Driblet
+  stats:
+    strength: 8
+    magic: 21
+    endurance: 13
+    agility: 17
+    luck: 11
+  affinities:
+    fire: "null"
+    ice: weak
+    dark: "null"
+  skills:
+    - skill: Maragi
+      level: 19
+    - skill: Baisudi
+      level: 19
+    - skill: Rakunda
+      level: 19
+    - skill: Agilao
+      level: 20
+    - skill: Resist Freeze
+      level: 21
+    - skill: Fire Boost
+      level: 23
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-hua-po-persona-guide/
+    - https://megatenwiki.com/wiki/Gameplay:Hua_Po
+    - https://game8.co/games/Persona-3-Reload/archives/442722
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    request number differs (Game8 #56, megatenwiki #77); inheritance as
+    megatenwiki writes it ('Fire A'); heart item = megatenwiki 'Persona
+    Conception' item, dotesports agrees
+- name: Zorro
+  arcana: Magician
+  level: 22
+  dlc: p5r-1
+  inherit: wind a
+  stats:
+    strength: 13
+    magic: 17
+    endurance: 13
+    agility: 15
+    luck: 15
+  affinities:
+    elec: weak
+    wind: resist
+  skills:
+    - skill: Magaru
+      level: 22
+    - skill: Media
+      level: 22
+    - skill: Wind Driver
+      level: 22
+    - skill: Garula
+      level: 23
+    - skill: Recarm
+      level: 24
+    - skill: Divine Grace
+      level: 25
+    - skill: Magarula
+      level: 27
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Sati
+  arcana: Magician
+  level: 29
+  heart_item: Soul Sea Driblet
+  stats:
+    strength: 13
+    magic: 27
+    endurance: 13
+    agility: 21
+    luck: 20
+  affinities:
+    fire: "null"
+    ice: weak
+  skills:
+    - skill: Agilao
+      level: 29
+    - skill: Maragi
+      level: 29
+    - skill: Media
+      level: 29
+    - skill: Baisudi
+      level: 30
+    - skill: Maragion
+      level: 32
+    - skill: Anti-Fire Master
+      level: 33
+    - skill: Evade Ice
+      level: 35
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-sati-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442723
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    heart item from dotesports only; Fire null from SG only; inheritance type
+    not found (megatenwiki P3R section unreachable)
+- name: Orobas
+  arcana: Magician
+  level: 39
+  stats:
+    strength: 22
+    magic: 33
+    endurance: 22
+    agility: 28
+    luck: 19
+  affinities:
+    ice: weak
+    wind: "null"
+    dark: resist
+  skills:
+    - skill: Magarula
+      level: 39
+    - skill: Torrent Shot
+      level: 39
+    - skill: Wind Break
+      level: 39
+    - skill: Wind Boost
+      level: 40
+    - skill: Masukukaja
+      level: 42
+    - skill: Resist Ice
+      level: 44
+    - skill: Survival Trick
+      level: 45
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-orobas-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442724
+  unsure: >-
+    affinities from SG only (Game8 table garbled; SG page flags its data as
+    possibly from older P3 titles); inheritance type not found (megatenwiki P3R
+    section unreachable)
+- name: Mercurius
+  arcana: Magician
+  level: 43
+  dlc: p5r-2
+  inherit: wind a
+  stats:
+    strength: 23
+    magic: 31
+    endurance: 22
+    agility: 33
+    luck: 27
+  affinities:
+    elec: weak
+    wind: "null"
+    light: resist
+  skills:
+    - skill: Vacuum Wave
+      level: 43
+    - skill: Mediarama
+      level: 43
+    - skill: Masukunda
+      level: 43
+    - skill: Samarecarm
+      level: 44
+    - skill: Garudyne
+      level: 45
+    - skill: Anti-Electric Master
+      level: 47
+    - skill: Salvation
+      level: 49
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Rangda
+  arcana: Magician
+  level: 50
+  heart_item: Soul Sea Droplet
+  stats:
+    strength: 33
+    magic: 39
+    endurance: 28
+    agility: 30
+    luck: 30
+  affinities:
+    slash: repel
+    fire: resist
+    ice: weak
+    elec: weak
+  skills:
+    - skill: Myriad Arrows
+      level: 50
+    - skill: Matarunda
+      level: 50
+    - skill: Counterstrike
+      level: 50
+    - skill: Agidyne
+      level: 51
+    - skill: High Counter
+      level: 53
+    - skill: Maeiga
+      level: 54
+    - skill: Evade Ice
+      level: 56
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-rangda-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442725
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    SG says Slash repel, Game8's garbled table reads as Strike repel; heart item
+    from dotesports only; inheritance type not found (megatenwiki P3R section
+    unreachable)
+- name: Surt
+  arcana: Magician
+  level: 60
+  unlock: Junpei's Linked Episodes (Baseball Glove)
+  heart_item: Blazing Flame
+  stats:
+    strength: 43
+    magic: 51
+    endurance: 40
+    agility: 28
+    luck: 34
+  affinities:
+    fire: drain
+    ice: weak
+  skills:
+    - skill: Agidyne
+      level: 60
+    - skill: Deathbound
+      level: 60
+    - skill: Auto-Tarukaja
+      level: 60
+    - skill: Maragidyne
+      level: 61
+    - skill: Marakunda
+      level: 62
+    - skill: Inferno
+      level: 64
+    - skill: Fire Amp
+      level: 66
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-surt-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442726
+    - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    unlock from Game8 only; affinities from SG only (Game8 table garbled); heart
+    item: SG list says Blazing Flame, dotesports says Muspell Rock; inheritance
+    type not found (megatenwiki P3R section unreachable)
+- name: Futsunushi
+  arcana: Magician
+  level: 74
+  unlock: Magician rank 10 (Handmade Choker)
+  heart_item: Sword God Steel
+  stats:
+    strength: 62
+    magic: 49
+    endurance: 50
+    agility: 42
+    luck: 35
+  affinities:
+    slash: "null"
+    strike: resist
+    elec: resist
+    dark: weak
+  skills:
+    - skill: Vorpal Blade
+      level: 74
+    - skill: Bloody Charge
+      level: 74
+    - skill: Apt Pupil
+      level: 74
+    - skill: Matarukaja
+      level: 75
+    - skill: Sharp Student
+      level: 76
+    - skill: Brave Blade
+      level: 78
+    - skill: Unshaken Will
+      level: 81
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-futsunushi-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442939
+    - https://game8.co/games/Persona-3-Reload/archives/435602
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    Slash null from SG only; heart item from dotesports only; inheritance type
+    not found (megatenwiki P3R section unreachable)
+- name: Apsaras
+  arcana: Priestess
+  level: 2
+  stats:
+    strength: 2
+    magic: 4
+    endurance: 2
+    agility: 3
+    luck: 2
+  affinities:
+    fire: weak
+    ice: resist
+  skills:
+    - skill: Bufu
+      level: 2
+    - skill: Baisudi
+      level: 3
+    - skill: Sukunda
+      level: 4
+    - skill: Patra
+      level: 5
+    - skill: Resist Freeze
+      level: 7
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-apsaras-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442727
+  unsure: >-
+    affinities from SG only (Game8 table garbled); inheritance type not found
+    (megatenwiki P3R section unreachable)
+- name: Unicorn
+  arcana: Priestess
+  level: 11
+  heart_item: Alicorn
+  stats:
+    strength: 5
+    magic: 10
+    endurance: 12
+    agility: 8
+    luck: 7
+  affinities:
+    ice: "null"
+    wind: weak
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Kouha
+      level: 11
+    - skill: Dia
+      level: 11
+    - skill: Hama
+      level: 12
+    - skill: Patra
+      level: 13
+    - skill: Auto-Rakukaja
+      level: 15
+    - skill: Resist Rage
+      level: 16
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-unicorn-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442728
+    - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    heart item: SG list says Alicorn, dotesports says Soul Sea Driblet;
+    inheritance type not found (megatenwiki P3R section unreachable)
+- name: High Pixie
+  arcana: Priestess
+  level: 20
+  stats:
+    strength: 11
+    magic: 20
+    endurance: 10
+    agility: 13
+    luck: 13
+  affinities:
+    ice: "null"
+    wind: weak
+  skills:
+    - skill: Arrow Rain
+      level: 20
+    - skill: Mabufu
+      level: 20
+    - skill: Media
+      level: 20
+    - skill: Bufula
+      level: 22
+    - skill: Tarukaja
+      level: 23
+    - skill: Dodge Wind
+      level: 25
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-high-pixie-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442729
+  unsure: >-
+    affinities from SG only (Game8 table garbled; SG page flags its data as
+    possibly from older P3 titles); inheritance type not found (megatenwiki P3R
+    section unreachable)
+- name: Johanna
+  arcana: Priestess
+  level: 28
+  dlc: p5r-1
+  inherit: wind a
+  stats:
+    strength: 19
+    magic: 19
+    endurance: 17
+    agility: 21
+    luck: 15
+  affinities:
+    strike: resist
+    elec: weak
+  skills:
+    - skill: Herculean Strike
+      level: 28
+    - skill: Diarama
+      level: 28
+    - skill: Strike Driver
+      level: 28
+    - skill: Marakukaja
+      level: 29
+    - skill: Dekunda
+      level: 30
+    - skill: Megido
+      level: 32
+    - skill: Gigantic Fist
+      level: 33
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Sarasvati
+  arcana: Priestess
+  level: 32
+  heart_item: Soul Sea Driblet
+  stats:
+    strength: 17
+    magic: 26
+    endurance: 16
+    agility: 24
+    luck: 22
+  affinities:
+    ice: "null"
+    elec: weak
+    light: resist
+  skills:
+    - skill: Diarama
+      level: 32
+    - skill: Mabaisudi
+      level: 32
+    - skill: Bufula
+      level: 32
+    - skill: Dodge Elec
+      level: 33
+    - skill: Anti-Wind Master
+      level: 34
+    - skill: Mediarama
+      level: 35
+    - skill: Masukukaja
+      level: 36
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-sarasvati-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442730
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    affinities from SG only (Game8 table garbled; SG page flags its data as
+    possibly from older P3 titles); heart item from dotesports only; inheritance
+    type not found (megatenwiki P3R section unreachable)
+- name: Ganga
+  arcana: Priestess
+  level: 41
+  stats:
+    strength: 24
+    magic: 30
+    endurance: 26
+    agility: 22
+    luck: 28
+  affinities:
+    pierce: resist
+    fire: weak
+    ice: resist
+    light: resist
+    dark: weak
+  skills:
+    - skill: Tentarafoo
+      level: 41
+    - skill: Confuse Boost
+      level: 41
+    - skill: Media
+      level: 41
+    - skill: Neuro Slash
+      level: 42
+    - skill: Bufula
+      level: 43
+    - skill: Diarama
+      level: 44
+    - skill: Endure Dark
+      level: 46
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-ganga-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442731
+  unsure: >-
+    inheritance type not found (megatenwiki P3R section unreachable)
+- name: Parvati
+  arcana: Priestess
+  level: 48
+  fusion: special
+  heart_item: Soul Sea Droplet
+  stats:
+    strength: 26
+    magic: 40
+    endurance: 26
+    agility: 31
+    luck: 31
+  affinities:
+    fire: weak
+    ice: "null"
+  skills:
+    - skill: Mabufula
+      level: 48
+    - skill: Diarama
+      level: 48
+    - skill: Mabaisudi
+      level: 48
+    - skill: Amrita Drop
+      level: 49
+    - skill: Mediarama
+      level: 50
+    - skill: Divine Grace
+      level: 52
+    - skill: Bufudyne
+      level: 53
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-parvati-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442732
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    special fusion per Game8 only (Sati + Sarasvati + Dakini); affinities and
+    Lv50+ skills from SG only (Game8 garbled/cut off); heart item from
+    dotesports only; inheritance type not found (megatenwiki P3R section
+    unreachable)
+- name: Anat
+  arcana: Priestess
+  level: 53
+  dlc: p5r-2
+  inherit: wind a
+  stats:
+    strength: 36
+    magic: 39
+    endurance: 33
+    agility: 37
+    luck: 23
+  affinities:
+    strike: "null"
+    ice: resist
+    elec: weak
+  skills:
+    - skill: Cosmic Flare
+      level: 53
+    - skill: Neuro Slash
+      level: 53
+    - skill: Diarahan
+      level: 53
+    - skill: Auto Maraku
+      level: 54
+    - skill: Samarecarm
+      level: 55
+    - skill: Mediarahan
+      level: 57
+    - skill: Enduring Soul
+      level: 59
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Kikuri-Hime
+  arcana: Priestess
+  level: 61
+  heart_item: Soul Sea Drop
+  stats:
+    strength: 29
+    magic: 50
+    endurance: 34
+    agility: 41
+    luck: 39
+  affinities:
+    fire: weak
+    ice: "null"
+    wind: resist
+    light: resist
+  skills:
+    - skill: Bufudyne
+      level: 61
+    - skill: Mabufula
+      level: 61
+    - skill: Mediarama
+      level: 61
+    - skill: Amrita Shower
+      level: 62
+    - skill: Marakukaja
+      level: 63
+    - skill: Samarecarm
+      level: 65
+    - skill: Mediarahan
+      level: 67
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-kikuri-hime-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442733
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    Game8 page shows level 53 (given level 61 kept); heart item from dotesports
+    only; inheritance type not found (megatenwiki P3R section unreachable)
+- name: Scathach
+  arcana: Priestess
+  level: 75
+  unlock: Priestess rank 10 (Headphones)
+  heart_item: Preceptress Silk
+  stats:
+    strength: 55
+    magic: 58
+    endurance: 40
+    agility: 49
+    luck: 42
+  affinities:
+    pierce: "null"
+    fire: weak
+    ice: "null"
+    wind: resist
+    light: resist
+  skills:
+    - skill: Mabufudyne
+      level: 75
+    - skill: Magarudyne
+      level: 75
+    - skill: Myriad Arrows
+      level: 75
+    - skill: Auto-Masuku
+      level: 76
+    - skill: Freeze Boost
+      level: 77
+    - skill: Invigorate 3
+      level: 79
+    - skill: Auto-Mataru
+      level: 81
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-scathach-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442734
+    - https://game8.co/games/Persona-3-Reload/archives/435602
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    Pierce/Ice null from SG only (Game8 garbled table reads them differently; SG
+    page flags data as possibly from older P3 titles); heart item from
+    dotesports only; inheritance type not found (megatenwiki P3R section
+    unreachable)
+- name: Leanan Sidhe
+  arcana: Empress
+  level: 21
+  inherit: recovery
+  stats:
+    strength: 12
+    magic: 22
+    endurance: 13
+    agility: 15
+    luck: 14
+  affinities:
+    fire: weak
+    wind: resist
+  skills:
+    - skill: Media
+      level: 21
+    - skill: Diarama
+      level: 21
+    - skill: Patra
+      level: 21
+    - skill: Spirit Drain
+      level: 22
+    - skill: Me Patra
+      level: 24
+    - skill: Marin Karin
+      level: 25
+    - skill: Null Charm
+      level: 26
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-leanan-sidhe-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439592
+    - https://game8.co/games/Persona-3-Reload/archives/442736
+    - https://megamitensei.fandom.com/wiki/Leanan_Sidhe
+- name: Yakshini
+  arcana: Empress
+  level: 32
+  stats:
+    strength: 33
+    magic: 16
+    endurance: 13
+    agility: 25
+    luck: 18
+  affinities:
+    pierce: resist
+    fire: weak
+    ice: "null"
+  skills:
+    - skill: Sexy Dance
+      level: 32
+    - skill: Fatal End
+      level: 32
+    - skill: Blade of Fury
+      level: 33
+    - skill: Charm Boost
+      level: 35
+    - skill: Multi-Target Boost
+      level: 36
+    - skill: Deathbound
+      level: 37
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-yaksini-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439592
+    - https://game8.co/games/Persona-3-Reload/archives/442737
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+  unsure: >-
+    inheritance type not found in any source fetched; Reload spells it Yakshini
+    (megatenwiki, Game8); brief said Yaksini
+- name: Milady
+  arcana: Empress
+  level: 36
+  dlc: p5r-1
+  inherit: ice a
+  stats:
+    strength: 27
+    magic: 24
+    endurance: 22
+    agility: 22
+    luck: 20
+  affinities:
+    pierce: resist
+    fire: weak
+  skills:
+    - skill: Torrent Shot
+      level: 36
+    - skill: Amrita Drop
+      level: 36
+    - skill: Pierce Driver
+      level: 36
+    - skill: Fast Heal
+      level: 37
+    - skill: Tentarafoo
+      level: 38
+    - skill: Tetrakarn
+      level: 40
+    - skill: Makarakarn
+      level: 41
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Hariti
+  arcana: Empress
+  level: 48
+  stats:
+    strength: 24
+    magic: 42
+    endurance: 31
+    agility: 28
+    luck: 33
+  affinities:
+    ice: drain
+    elec: weak
+    light: drain
+  skills:
+    - skill: Mediarama
+      level: 48
+    - skill: Samarecarm
+      level: 48
+    - skill: Me Patra
+      level: 48
+    - skill: Diarahan
+      level: 50
+    - skill: Amrita Shower
+      level: 52
+    - skill: Invigorate 3
+      level: 54
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-hariti-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439592
+    - https://game8.co/games/Persona-3-Reload/archives/442739
+  unsure: inheritance type not found in any source fetched
+- name: Astarte
+  arcana: Empress
+  level: 54
+  dlc: p5r-2
+  inherit: ice a
+  stats:
+    strength: 42
+    magic: 36
+    endurance: 33
+    agility: 33
+    luck: 31
+  affinities:
+    pierce: "null"
+    fire: weak
+    dark: resist
+  skills:
+    - skill: One-shot Kill
+      level: 54
+    - skill: Tetrakarn
+      level: 54
+    - skill: Makarakarn
+      level: 54
+    - skill: Insta-Heal
+      level: 55
+    - skill: Amrita Shower
+      level: 56
+    - skill: Single-Target Boost
+      level: 58
+    - skill: Myriad Arrows
+      level: 60
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Gabriel
+  arcana: Empress
+  level: 62
+  heart_item: Soul Sea Drop
+  stats:
+    strength: 40
+    magic: 52
+    endurance: 35
+    agility: 41
+    luck: 37
+  affinities:
+    ice: drain
+    wind: weak
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Mabufudyne
+      level: 62
+    - skill: Ziodyne
+      level: 62
+    - skill: Diarahan
+      level: 62
+    - skill: Divine Judgement
+      level: 64
+    - skill: Evade Wind
+      level: 65
+    - skill: Ice Amp
+      level: 66
+    - skill: Diamond Dust
+      level: 68
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-gabriel-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439592
+    - https://game8.co/games/Persona-3-Reload/archives/442740
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not found in any source fetched; Game8 spells Divine
+    Judgment
+- name: Skadi
+  arcana: Empress
+  level: 68
+  heart_item: Shadow Lipstick
+  stats:
+    strength: 52
+    magic: 58
+    endurance: 33
+    agility: 40
+    luck: 40
+  affinities:
+    fire: weak
+    ice: drain
+    wind: resist
+  skills:
+    - skill: Mabufudyne
+      level: 68
+    - skill: Tetrakarn
+      level: 68
+    - skill: Vorpal Blade
+      level: 68
+    - skill: Diamond Dust
+      level: 69
+    - skill: Maeigaon
+      level: 70
+    - skill: Ice Amp
+      level: 72
+    - skill: Drain Fire
+      level: 75
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-skadi-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439592
+    - https://game8.co/games/Persona-3-Reload/archives/442742
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not found in any source fetched; skill levels from Game8:
+    Samurai Gamers gives 78/80/82/83 (copied from Mother Harlot, clearly wrong)
+- name: Mother Harlot
+  arcana: Empress
+  level: 77
+  heart_item: Soul Sea Drop
+  stats:
+    strength: 44
+    magic: 65
+    endurance: 60
+    agility: 36
+    luck: 42
+  affinities:
+    slash: "null"
+    fire: weak
+    elec: repel
+    wind: weak
+    dark: "null"
+  skills:
+    - skill: Mamudoon
+      level: 77
+    - skill: Ziodyne
+      level: 77
+    - skill: Sexy Dance
+      level: 77
+    - skill: Mudo Boost
+      level: 78
+    - skill: Maziodyne
+      level: 80
+    - skill: Debilitate
+      level: 82
+    - skill: Diamond Dust
+      level: 83
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-mother-harlot-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439592
+    - https://game8.co/games/Persona-3-Reload/archives/442741
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not found in any source fetched; null Slash per Samurai
+    Gamers; Game8 shows null Strike instead
+- name: Alilat
+  arcana: Empress
+  level: 84
+  unlock: Empress rank 10 (Motorcycle Key)
+  heart_item: Black Pillar Shard
+  stats:
+    strength: 51
+    magic: 70
+    endurance: 60
+    agility: 51
+    luck: 51
+  affinities:
+    slash: repel
+    strike: repel
+    fire: weak
+    ice: "null"
+    wind: resist
+    dark: weak
+  skills:
+    - skill: Mabufudyne
+      level: 84
+    - skill: Maziodyne
+      level: 84
+    - skill: Makarakarn
+      level: 84
+    - skill: Repel Fire
+      level: 86
+    - skill: Diamond Dust
+      level: 87
+    - skill: Inferno
+      level: 89
+    - skill: Repel Pierce
+      level: 91
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-alilat-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439592
+    - https://game8.co/games/Persona-3-Reload/archives/442743
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://samurai-gamers.com/?p=303026
+  unsure: inheritance type not found in any source fetched
+- name: Forneus
+  arcana: Emperor
+  level: 7
+  stats:
+    strength: 5
+    magic: 6
+    endurance: 7
+    agility: 6
+    luck: 4
+  affinities:
+    ice: resist
+    elec: weak
+  skills:
+    - skill: Bufu
+      level: 7
+    - skill: Bash
+      level: 7
+    - skill: Tarukaja
+      level: 7
+    - skill: Single Shot
+      level: 9
+    - skill: Sharp Student
+      level: 10
+    - skill: Dodge Ice
+      level: 12
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-forneus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://game8.co/games/Persona-3-Reload/archives/442745
+  unsure: inheritance type not found in any source fetched
+- name: Oberon
+  arcana: Emperor
+  level: 16
+  heart_item: Soul Sea Driblet
+  stats:
+    strength: 11
+    magic: 15
+    endurance: 9
+    agility: 12
+    luck: 8
+  affinities:
+    ice: weak
+    elec: "null"
+    light: resist
+    dark: resist
+  skills:
+    - skill: Zio
+      level: 16
+    - skill: Media
+      level: 16
+    - skill: Mazio
+      level: 17
+    - skill: Zan-ei
+      level: 18
+    - skill: Survive Dark
+      level: 19
+    - skill: Zionga
+      level: 21
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-oberon-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://game8.co/games/Persona-3-Reload/archives/442746
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not found in any source fetched; Game8 also lists Light as
+    a weakness (and a resistance); Samurai Gamers resist only
+- name: Take-Mikazuchi
+  arcana: Emperor
+  level: 23
+  stats:
+    strength: 18
+    magic: 17
+    endurance: 13
+    agility: 15
+    luck: 14
+  affinities:
+    slash: resist
+    elec: "null"
+    wind: weak
+  skills:
+    - skill: Mazio
+      level: 23
+    - skill: Fatal End
+      level: 23
+    - skill: Elec Break
+      level: 23
+    - skill: Zionga
+      level: 24
+    - skill: Auto-Tarukaja
+      level: 26
+    - skill: Getsu-ei
+      level: 27
+    - skill: Mazionga
+      level: 28
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-take-mikazuchi-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://game8.co/games/Persona-3-Reload/archives/442747
+  unsure: >-
+    inheritance type not found in any source fetched; Samurai Gamers lists heart
+    item Lightning Armlet; the Reload heart-item lists (Prima, Dot Esports) list
+    none
+- name: Goemon
+  arcana: Emperor
+  level: 27
+  dlc: p5r-1
+  inherit: ice a
+  stats:
+    strength: 24
+    magic: 16
+    endurance: 18
+    agility: 17
+    luck: 13
+  affinities:
+    fire: weak
+    ice: resist
+  skills:
+    - skill: Bufula
+      level: 27
+    - skill: Getsu-ei
+      level: 27
+    - skill: Ice Driver
+      level: 27
+    - skill: Shift Boost
+      level: 28
+    - skill: Counterstrike
+      level: 29
+    - skill: Blade of Fury
+      level: 31
+    - skill: Mabufula
+      level: 32
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: King Frost
+  arcana: Emperor
+  level: 34
+  stats:
+    strength: 18
+    magic: 31
+    endurance: 26
+    agility: 14
+    luck: 20
+  affinities:
+    fire: weak
+    ice: drain
+  skills:
+    - skill: Bufula
+      level: 34
+    - skill: Freeze Boost
+      level: 34
+    - skill: Rakukaja
+      level: 34
+    - skill: Mabufula
+      level: 35
+    - skill: Ice Break
+      level: 36
+    - skill: Marakukaja
+      level: 37
+    - skill: Null Ice
+      level: 39
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-king-frost-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Naga Raja
+  arcana: Emperor
+  level: 43
+  stats:
+    strength: 33
+    magic: 31
+    endurance: 22
+    agility: 27
+    luck: 23
+  affinities:
+    pierce: resist
+    fire: weak
+    elec: "null"
+  skills:
+    - skill: Mazionga
+      level: 43
+    - skill: Cruel Attack
+      level: 43
+    - skill: Tentarafoo
+      level: 43
+    - skill: Revolution
+      level: 44
+    - skill: Elec Break
+      level: 45
+    - skill: Confuse Boost
+      level: 46
+    - skill: Null Pierce
+      level: 48
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-raja-naga-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://game8.co/games/Persona-3-Reload/archives/442749
+  unsure: inheritance type not found in any source fetched
+- name: Kamu Susano-o
+  arcana: Emperor
+  level: 47
+  dlc: p5r-2
+  inherit: ice a
+  stats:
+    strength: 40
+    magic: 25
+    endurance: 30
+    agility: 30
+    luck: 23
+  affinities:
+    fire: weak
+    ice: "null"
+    wind: resist
+  skills:
+    - skill: Ice Age
+      level: 47
+    - skill: Tempest Slash
+      level: 47
+    - skill: Masukukaja
+      level: 47
+    - skill: Bufudyne
+      level: 48
+    - skill: High Counter
+      level: 49
+    - skill: Shift Amp
+      level: 51
+    - skill: Vorpal Blade
+      level: 53
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Belphegor
+  arcana: Emperor
+  level: 53
+  stats:
+    strength: 34
+    magic: 43
+    endurance: 38
+    agility: 28
+    luck: 29
+  affinities:
+    fire: weak
+    ice: resist
+    elec: resist
+    light: weak
+    dark: drain
+  skills:
+    - skill: Mabufula
+      level: 53
+    - skill: Maeiga
+      level: 53
+    - skill: Dodge Light
+      level: 53
+    - skill: Mudoon
+      level: 54
+    - skill: Stagnant Air
+      level: 55
+    - skill: Endure Light
+      level: 57
+    - skill: Maeigaon
+      level: 59
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-belphegor-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Barong
+  arcana: Emperor
+  level: 63
+  stats:
+    strength: 43
+    magic: 55
+    endurance: 41
+    agility: 31
+    luck: 32
+  affinities:
+    elec: "null"
+    wind: weak
+    light: "null"
+  skills:
+    - skill: Ziodyne
+      level: 63
+    - skill: Elec Boost
+      level: 63
+    - skill: Elec Break
+      level: 63
+    - skill: Maziodyne
+      level: 64
+    - skill: Eerie Sound
+      level: 65
+    - skill: Auto-Masuku
+      level: 67
+    - skill: Drain Elec
+      level: 69
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-barong-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://game8.co/games/Persona-3-Reload/archives/442751
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+  unsure: >-
+    inheritance type not found in any source fetched; Samurai Gamers Arcana list
+    shows Lv 68; its guide, Game8 and megatenwiki give 63
+- name: Odin
+  arcana: Emperor
+  level: 74
+  unlock: Emperor rank 10
+  heart_item: Eyepatch of Wisdom
+  stats:
+    strength: 44
+    magic: 63
+    endurance: 42
+    agility: 46
+    luck: 49
+  affinities:
+    elec: drain
+    wind: weak
+  skills:
+    - skill: Maziodyne
+      level: 74
+    - skill: Primal Force
+      level: 74
+    - skill: Marakunda
+      level: 74
+    - skill: Thunder Reign
+      level: 75
+    - skill: Elec Amp
+      level: 76
+    - skill: Concentrate
+      level: 78
+    - skill: Spell Master
+      level: 80
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-odin-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://game8.co/games/Persona-3-Reload/archives/442752
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://samurai-gamers.com/?p=303026
+  unsure: >-
+    inheritance type not found in any source fetched; max-rank item name not
+    found
+- name: Omoikane
+  arcana: Hierophant
+  level: 7
+  stats:
+    strength: 4
+    magic: 8
+    endurance: 6
+    agility: 4
+    luck: 6
+  affinities:
+    elec: resist
+    dark: weak
+  skills:
+    - skill: Zio
+      level: 7
+    - skill: Dia
+      level: 7
+    - skill: Rebellion
+      level: 8
+    - skill: Resist Shock
+      level: 10
+    - skill: Auto-Rakukaja
+      level: 12
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Berith
+  arcana: Hierophant
+  level: 13
+  stats:
+    strength: 12
+    magic: 7
+    endurance: 10
+    agility: 11
+    luck: 6
+  affinities:
+    fire: resist
+    elec: weak
+    wind: resist
+  skills:
+    - skill: Single Shot
+      level: 13
+    - skill: Agi
+      level: 13
+    - skill: Rakukaja
+      level: 13
+    - skill: Power Slash
+      level: 14
+    - skill: Dodge Fire
+      level: 16
+    - skill: Assault Dive
+      level: 18
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-berith-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Shiisaa
+  arcana: Hierophant
+  level: 23
+  stats:
+    strength: 15
+    magic: 15
+    endurance: 19
+    agility: 16
+    luck: 11
+  affinities:
+    slash: resist
+    fire: weak
+    ice: "null"
+    light: resist
+  skills:
+    - skill: Mabufu
+      level: 23
+    - skill: Assault Dive
+      level: 23
+    - skill: Rakukaja
+      level: 24
+    - skill: Ice Boost
+      level: 26
+    - skill: Dodge Fire
+      level: 27
+    - skill: Herculean Strike
+      level: 29
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-shiisaa-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Flauros
+  arcana: Hierophant
+  level: 33
+  fusion: special
+  unlock: Forneus + Berith + Eligor
+  heart_item: Soul Sea Droplet
+  stats:
+    strength: 27
+    magic: 25
+    endurance: 20
+    agility: 18
+    luck: 16
+  affinities:
+    fire: "null"
+    ice: weak
+    wind: resist
+  skills:
+    - skill: Agilao
+      level: 33
+    - skill: Swift Strike
+      level: 33
+    - skill: Auto-Sukukaja
+      level: 33
+    - skill: Crit Rate Boost
+      level: 34
+    - skill: Apt Pupil
+      level: 35
+    - skill: Herculean Strike
+      level: 36
+    - skill: Evade Wind
+      level: 38
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-flauros-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
+  unsure: >-
+    inheritance type not found in any source fetched; special recipe from
+    PowerPyx only; affinities from Samurai Gamers only
+- name: Thoth
+  arcana: Hierophant
+  level: 40
+  stats:
+    strength: 20
+    magic: 40
+    endurance: 20
+    agility: 25
+    luck: 25
+  affinities:
+    slash: weak
+    elec: "null"
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Zionga
+      level: 40
+    - skill: Mahama
+      level: 40
+    - skill: Diarama
+      level: 40
+    - skill: Mazionga
+      level: 41
+    - skill: Soul Shift
+      level: 43
+    - skill: Megido
+      level: 44
+    - skill: Concentrate
+      level: 45
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-thoth-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Mishaguji
+  arcana: Hierophant
+  level: 48
+  stats:
+    strength: 36
+    magic: 35
+    endurance: 30
+    agility: 24
+    luck: 26
+  affinities:
+    ice: weak
+    elec: "null"
+    dark: "null"
+  skills:
+    - skill: Mazionga
+      level: 48
+    - skill: Deathbound
+      level: 48
+    - skill: Marin Karin
+      level: 48
+    - skill: Ziodyne
+      level: 49
+    - skill: Matarukaja
+      level: 50
+    - skill: Vile Assault
+      level: 52
+    - skill: Null Strike
+      level: 54
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-mishaguji-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Daisoujou
+  arcana: Hierophant
+  level: 59
+  stats:
+    strength: 33
+    magic: 49
+    endurance: 38
+    agility: 31
+    luck: 42
+  affinities:
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Hamaon
+      level: 59
+    - skill: Diarahan
+      level: 59
+    - skill: Growth 3
+      level: 59
+    - skill: Samsara
+      level: 60
+    - skill: Invigorate 3
+      level: 61
+    - skill: Hama Boost
+      level: 63
+    - skill: Null Dark
+      level: 65
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-daisoujou-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only; Game8 lists Hamaon twice
+- name: Kohryu
+  arcana: Hierophant
+  level: 71
+  fusion: special
+  unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
+  heart_item: God Dragon Whiskers
+  stats:
+    strength: 44
+    magic: 53
+    endurance: 58
+    agility: 31
+    luck: 40
+  affinities:
+    elec: repel
+    light: "null"
+  skills:
+    - skill: Makougaon
+      level: 71
+    - skill: Mediarahan
+      level: 71
+    - skill: Invigorate 3
+      level: 71
+    - skill: Concentrate
+      level: 73
+    - skill: Makarakarn
+      level: 74
+    - skill: Tetrakarn
+      level: 75
+    - skill: Spell Master
+      level: 77
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-kohryu-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439594
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
+    - https://samurai-gamers.com/?p=303026
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Pixie
+  arcana: Lovers
+  level: 2
+  stats:
+    strength: 2
+    magic: 2
+    endurance: 2
+    agility: 4
+    luck: 3
+  affinities:
+    ice: weak
+    elec: resist
+  skills:
+    - skill: Dia
+      level: 2
+    - skill: Pulinpa
+      level: 2
+    - skill: Zio
+      level: 4
+    - skill: Tarukaja
+      level: 5
+    - skill: Resist Confuse
+      level: 6
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Silky
+  arcana: Lovers
+  level: 5
+  stats:
+    strength: 3
+    magic: 7
+    endurance: 3
+    agility: 4
+    luck: 5
+  affinities:
+    fire: weak
+    ice: resist
+    elec: weak
+  skills:
+    - skill: Bewilder
+      level: 5
+    - skill: Bufu
+      level: 5
+    - skill: Dia
+      level: 6
+    - skill: Baisudi
+      level: 7
+    - skill: Sharp Student
+      level: 9
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-silky-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Tam Lin
+  arcana: Lovers
+  level: 13
+  stats:
+    strength: 12
+    magic: 11
+    endurance: 8
+    agility: 10
+    luck: 5
+  affinities:
+    slash: resist
+    elec: "null"
+    light: resist
+    dark: weak
+  skills:
+    - skill: Power Slash
+      level: 13
+    - skill: Zio
+      level: 13
+    - skill: Sukukaja
+      level: 13
+    - skill: Fatal End
+      level: 15
+    - skill: Mazio
+      level: 17
+    - skill: Survive Dark
+      level: 18
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-tam-lin-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Carmen
+  arcana: Lovers
+  level: 19
+  dlc: p5r-1
+  inherit: fire a
+  stats:
+    strength: 8
+    magic: 18
+    endurance: 12
+    agility: 14
+    luck: 12
+  affinities:
+    fire: resist
+    ice: weak
+  skills:
+    - skill: Agilao
+      level: 19
+    - skill: Tarunda
+      level: 19
+    - skill: Fire Driver
+      level: 19
+    - skill: Sexy Dance
+      level: 20
+    - skill: Diarama
+      level: 21
+    - skill: Charm Boost
+      level: 22
+    - skill: Maragion
+      level: 24
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Narcissus
+  arcana: Lovers
+  level: 23
+  heart_item: Soul Sea Driblet
+  stats:
+    strength: 12
+    magic: 18
+    endurance: 10
+    agility: 17
+    luck: 20
+  affinities:
+    slash: weak
+    ice: resist
+    elec: resist
+    wind: resist
+  skills:
+    - skill: Marin Karin
+      level: 23
+    - skill: Charm Boost
+      level: 23
+    - skill: Magaru
+      level: 23
+    - skill: Sexy Dance
+      level: 24
+    - skill: Sharp Student
+      level: 25
+    - skill: Growth 1
+      level: 27
+    - skill: Dodge Slash
+      level: 28
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-narcissus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only; Samurai Gamers gives heart item Narcissus Flower
+- name: Queen Medb
+  arcana: Lovers
+  level: 28
+  stats:
+    strength: 14
+    magic: 26
+    endurance: 15
+    agility: 19
+    luck: 17
+  affinities:
+    fire: resist
+    elec: "null"
+    wind: weak
+  skills:
+    - skill: Me Patra
+      level: 28
+    - skill: Mazio
+      level: 28
+    - skill: Maragi
+      level: 28
+    - skill: Multi-Target Boost
+      level: 29
+    - skill: Dodge Strike
+      level: 30
+    - skill: Dodge Pierce
+      level: 31
+    - skill: Matarunda
+      level: 33
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-queen-mab-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+    - https://game8.co/games/Persona-3-Reload/archives/442767
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+  unsure: inheritance type not found in any source fetched
+- name: Saki Mitama
+  arcana: Lovers
+  level: 36
+  stats:
+    strength: 16
+    magic: 30
+    endurance: 20
+    agility: 22
+    luck: 28
+  affinities:
+    strike: weak
+    fire: resist
+    ice: resist
+    elec: resist
+    wind: resist
+  skills:
+    - skill: Diarama
+      level: 36
+    - skill: Mabufu
+      level: 36
+    - skill: Ice Break
+      level: 36
+    - skill: Mediarama
+      level: 37
+    - skill: Dekunda
+      level: 38
+    - skill: Null Shock
+      level: 39
+    - skill: Divine Grace
+      level: 41
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-saki-mitama-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Hecate
+  arcana: Lovers
+  level: 42
+  dlc: p5r-2
+  inherit: fire a
+  stats:
+    strength: 22
+    magic: 35
+    endurance: 24
+    agility: 26
+    luck: 26
+  affinities:
+    fire: "null"
+    ice: weak
+    elec: resist
+  skills:
+    - skill: Blazing Hell
+      level: 42
+    - skill: Sexy Dance
+      level: 42
+    - skill: Matarunda
+      level: 42
+    - skill: Stagnant Air
+      level: 43
+    - skill: Agidyne
+      level: 44
+    - skill: Concentrate
+      level: 46
+    - skill: Drain Fire
+      level: 48
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Titania
+  arcana: Lovers
+  level: 49
+  heart_item: Soul Sea Droplet
+  stats:
+    strength: 19
+    magic: 45
+    endurance: 23
+    agility: 34
+    luck: 36
+  affinities:
+    fire: weak
+    ice: "null"
+    light: resist
+  skills:
+    - skill: Bufudyne
+      level: 49
+    - skill: Mabufula
+      level: 49
+    - skill: Magarula
+      level: 50
+    - skill: Freeze Boost
+      level: 51
+    - skill: Concentrate
+      level: 53
+    - skill: Mabufudyne
+      level: 55
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-titania-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Raphael
+  arcana: Lovers
+  level: 60
+  stats:
+    strength: 46
+    magic: 42
+    endurance: 37
+    agility: 31
+    luck: 40
+  affinities:
+    fire: resist
+    elec: weak
+    wind: "null"
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Tempest Slash
+      level: 60
+    - skill: Mediarama
+      level: 60
+    - skill: Dekaja
+      level: 60
+    - skill: Auto-Maraku
+      level: 61
+    - skill: Magarudyne
+      level: 62
+    - skill: Angelic Grace
+      level: 64
+    - skill: Heat Riser
+      level: 66
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-raphael-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+  unsure: >-
+    inheritance type not found in any source fetched; affinities from Samurai
+    Gamers only, second-source check not done
+- name: Cybele
+  arcana: Lovers
+  level: 67
+  unlock: Lovers rank 10
+  heart_item: Earth Goddess Ring
+  stats:
+    strength: 39
+    magic: 54
+    endurance: 40
+    agility: 42
+    luck: 45
+  affinities:
+    fire: resist
+    ice: "null"
+    elec: weak
+    light: resist
+  skills:
+    - skill: Makougaon
+      level: 67
+    - skill: Garudyne
+      level: 67
+    - skill: Diarahan
+      level: 67
+    - skill: Mediarahan
+      level: 68
+    - skill: Auto-Maraku
+      level: 69
+    - skill: Light Amp
+      level: 71
+    - skill: Spell Master
+      level: 73
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-cybele-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439595
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+    - https://samurai-gamers.com/?p=303026
+  unsure: >-
+    inheritance type not found in any source fetched; Game8 lists only Garudyne
+    and Diarahan as innate (no Makougaon); max-rank item name not found;
+    affinities from Samurai Gamers only
+- name: Ara Mitama
+  arcana: Chariot
+  level: 6
+  stats:
+    strength: 8
+    magic: 3
+    endurance: 4
+    agility: 5
+    luck: 5
+  affinities:
+    strike: resist
+    fire: resist
+    wind: weak
+  skills:
+    - skill: Bash
+      level: 6
+    - skill: Rakukaja
+      level: 6
+    - skill: Provoke
+      level: 6
+    - skill: Agi
+      level: 7
+    - skill: Rakunda
+      level: 8
+    - skill: Rage Boost
+      level: 10
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442773
+    - https://samurai-gamers.com/persona-3-reload/p3re-ara-mitama-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Chimera
+  arcana: Chariot
+  level: 9
+  stats:
+    strength: 8
+    magic: 4
+    endurance: 12
+    agility: 4
+    luck: 6
+  affinities:
+    strike: resist
+    fire: resist
+    dark: weak
+  skills:
+    - skill: Bewilder
+      level: 9
+    - skill: Bash
+      level: 9
+    - skill: Power Slash
+      level: 9
+    - skill: Agi
+      level: 10
+    - skill: Sonic Punch
+      level: 11
+    - skill: Sukunda
+      level: 12
+    - skill: Auto-Tarukaja
+      level: 14
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442774
+    - https://samurai-gamers.com/persona-3-reload/p3re-chimera-persona-guide/
+  unsure: >-
+    Game8 lists Bash as innate, SG omits it (SG page says its data may be
+    incomplete); kept Game8; inheritance type not given by any Reload source
+    found
+- name: Zouchouten
+  arcana: Chariot
+  level: 14
+  stats:
+    strength: 14
+    magic: 7
+    endurance: 13
+    agility: 6
+    luck: 10
+  affinities:
+    strike: resist
+    wind: weak
+  skills:
+    - skill: Bash
+      level: 14
+    - skill: Zio
+      level: 14
+    - skill: Crit Rate Boost
+      level: 14
+    - skill: Auto-Tarukaja
+      level: 15
+    - skill: Assault Dive
+      level: 16
+    - skill: Rebellion
+      level: 18
+    - skill: Swift Strike
+      level: 19
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442775
+    - https://samurai-gamers.com/persona-3-reload/p3re-zouchouten-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Captain Kidd
+  arcana: Chariot
+  level: 18
+  dlc: p5r-1
+  inherit: elec a
+  stats:
+    strength: 14
+    magic: 8
+    endurance: 16
+    agility: 12
+    luck: 11
+  affinities:
+    elec: resist
+    wind: weak
+  skills:
+    - skill: Mazio
+      level: 18
+    - skill: Assault Dive
+      level: 18
+    - skill: Elec Driver
+      level: 18
+    - skill: Tarukaja
+      level: 19
+    - skill: Shock Boost
+      level: 20
+    - skill: Zionga
+      level: 21
+    - skill: Swift Strike
+      level: 23
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Mithras
+  arcana: Chariot
+  level: 24
+  stats:
+    strength: 16
+    magic: 19
+    endurance: 15
+    agility: 14
+    luck: 15
+  affinities:
+    slash: resist
+    fire: drain
+    elec: weak
+  skills:
+    - skill: Makouha
+      level: 24
+    - skill: Zan-ei
+      level: 24
+    - skill: Rakunda
+      level: 24
+    - skill: Agilao
+      level: 25
+    - skill: Hama
+      level: 26
+    - skill: Tentarafoo
+      level: 27
+    - skill: Swift Strike
+      level: 29
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442781
+    - https://samurai-gamers.com/persona-3-reload/p3re-mithras-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Oni
+  arcana: Chariot
+  level: 31
+  stats:
+    strength: 30
+    magic: 13
+    endurance: 26
+    agility: 21
+    luck: 19
+  affinities:
+    strike: resist
+  skills:
+    - skill: Bash
+      level: 31
+    - skill: Counter
+      level: 31
+    - skill: Regenerate 1
+      level: 31
+    - skill: Swift Strike
+      level: 32
+    - skill: Anti-Electric Master
+      level: 33
+    - skill: Counterstrike
+      level: 34
+    - skill: Dizzy Boost
+      level: 36
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442782
+    - https://samurai-gamers.com/persona-3-reload/p3re-oni-persona-guide/
+  unsure: >-
+    SG lists Vorpal Blade innate instead of Bash and learn levels 25-29 (below
+    base level); kept Game8; inheritance type not given by any Reload source
+    found
+- name: Seiten Taisei
+  arcana: Chariot
+  level: 40
+  dlc: p5r-2
+  inherit: elec a
+  stats:
+    strength: 30
+    magic: 20
+    endurance: 33
+    agility: 24
+    luck: 20
+  affinities:
+    fire: resist
+    elec: "null"
+    wind: weak
+  skills:
+    - skill: Wild Thunder
+      level: 40
+    - skill: Deathbound
+      level: 40
+    - skill: Auto Tarukaja
+      level: 40
+    - skill: Auto Rebellion
+      level: 41
+    - skill: Charge
+      level: 43
+    - skill: Gigantic Fist
+      level: 44
+    - skill: Auto Mataru
+      level: 46
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Shiki-Ouji
+  arcana: Chariot
+  level: 45
+  stats:
+    strength: 33
+    magic: 28
+    endurance: 28
+    agility: 25
+    luck: 28
+  affinities:
+    strike: repel
+    pierce: "null"
+    fire: weak
+    wind: weak
+    light: resist
+    dark: resist
+  skills:
+    - skill: Torrent Shot
+      level: 45
+    - skill: Dekaja
+      level: 45
+    - skill: Kouga
+      level: 45
+    - skill: Tetrakarn
+      level: 46
+    - skill: Matarukaja
+      level: 47
+    - skill: Evade Wind
+      level: 49
+    - skill: Null Fire
+      level: 51
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442783
+    - https://samurai-gamers.com/persona-3-reload/p3re-shiki-ouji-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Koumokuten
+  arcana: Chariot
+  level: 52
+  stats:
+    strength: 40
+    magic: 35
+    endurance: 40
+    agility: 25
+    luck: 29
+  affinities:
+    strike: resist
+    pierce: resist
+    elec: weak
+    wind: "null"
+  skills:
+    - skill: Herculean Strike
+      level: 52
+    - skill: Magarula
+      level: 52
+    - skill: Masukukaja
+      level: 52
+    - skill: Gigantic Fist
+      level: 53
+    - skill: Auto-Tarukaja
+      level: 54
+    - skill: Vile Assault
+      level: 56
+    - skill: Enduring Soul
+      level: 57
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442779
+    - https://samurai-gamers.com/persona-3-reload/p3re-koumokuten-persona-guide/
+  unsure: >-
+    Game8 says resist Strike+Pierce, SG says resist Slash+Pierce; kept Game8;
+    inheritance type not given by any Reload source found
+- name: Thor
+  arcana: Chariot
+  level: 64
+  unlock: Chariot Social Link max rank (Kazushi)
+  stats:
+    strength: 54
+    magic: 50
+    endurance: 42
+    agility: 30
+    luck: 35
+  affinities:
+    strike: "null"
+    elec: "null"
+    wind: weak
+  skills:
+    - skill: Ziodyne
+      level: 64
+    - skill: Maziodyne
+      level: 64
+    - skill: Gigantic Fist
+      level: 64
+    - skill: High Counter
+      level: 66
+    - skill: Elec Amp
+      level: 68
+    - skill: God's Hand
+      level: 71
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442780
+    - https://samurai-gamers.com/persona-3-reload/p3re-thor-persona-guide/
+  unsure: >-
+    lock from Game8 only (megatenwiki list and SG give no note); max-rank item
+    name not found; inheritance type not given by any Reload source found
+- name: Angel
+  arcana: Justice
+  level: 4
+  stats:
+    strength: 4
+    magic: 5
+    endurance: 3
+    agility: 4
+    luck: 3
+  affinities:
+    elec: resist
+    light: resist
+    dark: weak
+  skills:
+    - skill: Garu
+      level: 4
+    - skill: Sukukaja
+      level: 4
+    - skill: Single Shot
+      level: 5
+    - skill: Patra
+      level: 6
+    - skill: Resist Charm
+      level: 8
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442784
+    - https://samurai-gamers.com/persona-3-reload/p3re-angel-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Archangel
+  arcana: Justice
+  level: 10
+  stats:
+    strength: 8
+    magic: 8
+    endurance: 8
+    agility: 7
+    luck: 6
+  affinities:
+    slash: resist
+    elec: weak
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Kouha
+      level: 10
+    - skill: Single Shot
+      level: 10
+    - skill: Baisudi
+      level: 10
+    - skill: Sukukaja
+      level: 11
+    - skill: Holy Arrow
+      level: 13
+    - skill: Apt Pupil
+      level: 15
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442785
+    - https://samurai-gamers.com/persona-3-reload/p3re-archangel-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Principality
+  arcana: Justice
+  level: 16
+  stats:
+    strength: 11
+    magic: 13
+    endurance: 7
+    agility: 12
+    luck: 12
+  affinities:
+    fire: resist
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Hama
+      level: 16
+    - skill: Kouha
+      level: 16
+    - skill: Holy Arrow
+      level: 16
+    - skill: Recarm
+      level: 18
+    - skill: Dodge Elec
+      level: 19
+    - skill: Mahama
+      level: 21
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442786
+    - https://samurai-gamers.com/persona-3-reload/p3re-principality-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Power
+  arcana: Justice
+  level: 25
+  stats:
+    strength: 20
+    magic: 16
+    endurance: 15
+    agility: 16
+    luck: 15
+  affinities:
+    pierce: resist
+    wind: resist
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Hama
+      level: 25
+    - skill: Magaru
+      level: 25
+    - skill: Arrow Rain
+      level: 25
+    - skill: Mahama
+      level: 26
+    - skill: Torrent Shot
+      level: 27
+    - skill: Dodge Dark
+      level: 29
+    - skill: Revolution
+      level: 30
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442787
+    - https://samurai-gamers.com/persona-3-reload/p3re-power-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Virtue
+  arcana: Justice
+  level: 32
+  stats:
+    strength: 21
+    magic: 24
+    endurance: 15
+    agility: 22
+    luck: 22
+  affinities:
+    wind: resist
+    light: repel
+    dark: weak
+  skills:
+    - skill: Magaru
+      level: 32
+    - skill: Kouga
+      level: 32
+    - skill: Null Poison
+      level: 33
+    - skill: Mahama
+      level: 34
+    - skill: Light Boost
+      level: 35
+    - skill: Makouga
+      level: 37
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442788
+    - https://samurai-gamers.com/persona-3-reload/p3re-virtue-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Robin Hood
+  arcana: Justice
+  level: 37
+  dlc: p5r-1
+  inherit: light a
+  stats:
+    strength: 25
+    magic: 27
+    endurance: 22
+    agility: 24
+    luck: 20
+  affinities:
+    light: resist
+    dark: weak
+  skills:
+    - skill: Kouga
+      level: 37
+    - skill: Eiga
+      level: 37
+    - skill: Light Driver
+      level: 37
+    - skill: Megido
+      level: 38
+    - skill: Resist Ailments
+      level: 40
+    - skill: Kougaon
+      level: 41
+    - skill: Eigaon
+      level: 42
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Dominion
+  arcana: Justice
+  level: 42
+  stats:
+    strength: 25
+    magic: 32
+    endurance: 24
+    agility: 26
+    luck: 26
+  affinities:
+    elec: weak
+    wind: resist
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Hamaon
+      level: 42
+    - skill: Infuriate
+      level: 42
+    - skill: Makouga
+      level: 42
+    - skill: Hama Boost
+      level: 43
+    - skill: Samarecarm
+      level: 44
+    - skill: Light Boost
+      level: 46
+    - skill: Kougaon
+      level: 47
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442789
+    - https://samurai-gamers.com/persona-3-reload/p3re-dominion-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Throne
+  arcana: Justice
+  level: 52
+  stats:
+    strength: 39
+    magic: 35
+    endurance: 30
+    agility: 30
+    luck: 33
+  affinities:
+    strike: weak
+    fire: "null"
+    light: repel
+    dark: weak
+  skills:
+    - skill: Mahama
+      level: 52
+    - skill: Maragion
+      level: 52
+    - skill: Recarmdra
+      level: 52
+    - skill: Samarecarm
+      level: 53
+    - skill: Kougaon
+      level: 54
+    - skill: Hama Boost
+      level: 55
+    - skill: Mahamaon
+      level: 57
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442790
+    - https://samurai-gamers.com/persona-3-reload/p3re-throne-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Loki (DLC)
+  arcana: Justice
+  level: 60
+  dlc: p5r-2
+  inherit: dark a
+  stats:
+    strength: 44
+    magic: 42
+    endurance: 33
+    agility: 38
+    luck: 33
+  affinities:
+    fire: resist
+    ice: resist
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Rebellion Blade
+      level: 60
+    - skill: Eigaon
+      level: 60
+    - skill: Resist Ailments
+      level: 60
+    - skill: Debilitate
+      level: 61
+    - skill: Evade Light
+      level: 62
+    - skill: Akasha Arts
+      level: 64
+    - skill: Megidolaon
+      level: 66
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Melchizedek
+  arcana: Justice
+  level: 66
+  unlock: Justice Social Link max rank (Chihiro)
+  stats:
+    strength: 54
+    magic: 47
+    endurance: 47
+    agility: 35
+    luck: 31
+  affinities:
+    strike: repel
+    wind: weak
+    light: repel
+  skills:
+    - skill: Gigantic Fist
+      level: 66
+    - skill: Hamaon
+      level: 66
+    - skill: Revolution
+      level: 66
+    - skill: Mahamaon
+      level: 67
+    - skill: Hama Boost
+      level: 69
+    - skill: God's Hand
+      level: 71
+    - skill: Akasha Arts
+      level: 73
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442791
+    - https://samurai-gamers.com/persona-3-reload/p3re-melchizedek-persona-guide/
+  unsure: >-
+    lock from Game8 only (megatenwiki list and SG give no note); max-rank item
+    name not found; inheritance type not given by any Reload source found
+- name: Onmoraki
+  arcana: Hermit
+  level: 8
+  stats:
+    strength: 4
+    magic: 7
+    endurance: 6
+    agility: 10
+    luck: 4
+  affinities:
+    slash: weak
+    fire: resist
+    wind: resist
+    light: weak
+  skills:
+    - skill: Evil Touch
+      level: 8
+    - skill: Tarunda
+      level: 8
+    - skill: Garu
+      level: 8
+    - skill: Eiha
+      level: 10
+    - skill: Growth 1
+      level: 11
+    - skill: Magaru
+      level: 13
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442801
+    - https://samurai-gamers.com/persona-3-reload/p3re-onmoraki-persona-guide/
+  unsure: >-
+    weaknesses differ: Game8 Slash+Light, SG Strike+Dark; kept Game8;
+    inheritance type not given by any Reload source found
+- name: Naga
+  arcana: Hermit
+  level: 17
+  stats:
+    strength: 14
+    magic: 10
+    endurance: 11
+    agility: 14
+    luck: 9
+  affinities:
+    strike: weak
+    elec: resist
+    dark: resist
+  skills:
+    - skill: Bewilder
+      level: 17
+    - skill: Single Shot
+      level: 17
+    - skill: Distress Boost
+      level: 18
+    - skill: Torrent Shot
+      level: 19
+    - skill: Eerie Sound
+      level: 21
+    - skill: Invigorate 1
+      level: 22
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442793
+    - https://samurai-gamers.com/persona-3-reload/p3re-naga-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Lamia
+  arcana: Hermit
+  level: 25
+  stats:
+    strength: 15
+    magic: 20
+    endurance: 16
+    agility: 14
+    luck: 17
+  affinities:
+    strike: weak
+    fire: "null"
+    elec: resist
+    dark: resist
+  skills:
+    - skill: Agilao
+      level: 25
+    - skill: Poisma
+      level: 25
+    - skill: Resist Charm
+      level: 25
+    - skill: Poison Boost
+      level: 27
+    - skill: Poison Mist
+      level: 28
+    - skill: Stagnant Air
+      level: 30
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442794
+    - https://samurai-gamers.com/persona-3-reload/p3re-lamia-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Mothman
+  arcana: Hermit
+  level: 31
+  unlock: Vibrant Feather (from defeating Arcanist Decapitator)
+  stats:
+    strength: 15
+    magic: 25
+    endurance: 18
+    agility: 27
+    luck: 22
+  affinities:
+    pierce: weak
+    fire: resist
+    ice: weak
+    elec: repel
+    wind: "null"
+    dark: resist
+  skills:
+    - skill: Eerie Sound
+      level: 31
+    - skill: Stagnant Air
+      level: 31
+    - skill: Zionga
+      level: 32
+    - skill: Distress Boost
+      level: 33
+    - skill: Elec Boost
+      level: 34
+    - skill: Megido
+      level: 36
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442795
+    - https://samurai-gamers.com/persona-3-reload/p3re-mothman-persona-guide/
+  unsure: >-
+    lock and item from Game8 only; SG gives no item requirement; inheritance
+    type not given by any Reload source found
+- name: Dakini
+  arcana: Hermit
+  level: 38
+  stats:
+    strength: 36
+    magic: 22
+    endurance: 16
+    agility: 29
+    luck: 18
+  affinities:
+    strike: resist
+    fire: resist
+    ice: weak
+  skills:
+    - skill: Herculean Strike
+      level: 38
+    - skill: Counterstrike
+      level: 38
+    - skill: Auto-Tarukaja
+      level: 39
+    - skill: Getsu-ei
+      level: 40
+    - skill: Strike Boost
+      level: 41
+    - skill: High Counter
+      level: 43
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442802
+    - https://samurai-gamers.com/persona-3-reload/p3re-dakini-persona-guide/
+  unsure: >-
+    SG says resist Slash (not Strike) and lists High Boost at 43 (not High
+    Counter); kept Game8; inheritance type not given by any Reload source found
+- name: Kurama Tengu
+  arcana: Hermit
+  level: 46
+  stats:
+    strength: 26
+    magic: 32
+    endurance: 25
+    agility: 37
+    luck: 25
+  affinities:
+    elec: weak
+    wind: drain
+    dark: resist
+  skills:
+    - skill: Magarula
+      level: 46
+    - skill: Masukunda
+      level: 46
+    - skill: Dodge Pierce
+      level: 46
+    - skill: Tentarafoo
+      level: 47
+    - skill: Garudyne
+      level: 49
+    - skill: Null Dizzy
+      level: 51
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442797
+    - https://samurai-gamers.com/persona-3-reload/p3re-kurama-tengu-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Nebiros
+  arcana: Hermit
+  level: 52
+  unlock: Marionette (Elizabeth's Request 42)
+  stats:
+    strength: 28
+    magic: 42
+    endurance: 31
+    agility: 31
+    luck: 37
+  affinities:
+    ice: repel
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Evil Touch
+      level: 52
+    - skill: Eigaon
+      level: 52
+    - skill: Ghastly Wail
+      level: 52
+    - skill: Resist Ailments
+      level: 53
+    - skill: Evil Smile
+      level: 54
+    - skill: Fear Boost
+      level: 55
+    - skill: Mamudoon
+      level: 57
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442798
+    - https://samurai-gamers.com/persona-3-reload/p3re-nebiros-persona-guide/
+  unsure: >-
+    lock from Game8 only; SG gives no item requirement; inheritance type not
+    given by any Reload source found
+- name: Kumbhanda
+  arcana: Hermit
+  level: 61
+  stats:
+    strength: 48
+    magic: 44
+    endurance: 39
+    agility: 45
+    luck: 20
+  affinities:
+    fire: drain
+    wind: "null"
+    light: weak
+    dark: resist
+  skills:
+    - skill: Garudyne
+      level: 61
+    - skill: Poison Arrow
+      level: 61
+    - skill: Poison Boost
+      level: 61
+    - skill: Dekunda
+      level: 62
+    - skill: Myriad Arrows
+      level: 64
+    - skill: Magarudyne
+      level: 65
+    - skill: Insta-Heal
+      level: 67
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442799
+    - https://samurai-gamers.com/persona-3-reload/p3re-kumbhanda-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Arahabaki
+  arcana: Hermit
+  level: 68
+  unlock: Hermit Social Link max rank (Maya); Screenshot Data
+  stats:
+    strength: 47
+    magic: 52
+    endurance: 53
+    agility: 32
+    luck: 36
+  affinities:
+    strike: weak
+    slash: repel
+    pierce: repel
+    ice: weak
+    light: resist
+    dark: weak
+  skills:
+    - skill: Herculean Strike
+      level: 68
+    - skill: Makarakarn
+      level: 68
+    - skill: Null Charm
+      level: 68
+    - skill: Repel Dark
+      level: 70
+    - skill: Auto-Maraku
+      level: 71
+    - skill: Virus Breath
+      level: 72
+    - skill: Repel Strike
+      level: 76
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442800
+    - https://samurai-gamers.com/persona-3-reload/p3re-arahabaki-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Fortuna
+  arcana: Fortune
+  level: 15
+  fusion: special
+  unlock: "Special fusion: Angel + Silky + Unicorn"
+  stats:
+    strength: 7
+    magic: 17
+    endurance: 10
+    agility: 13
+    luck: 11
+  affinities:
+    fire: "null"
+    elec: weak
+    wind: "null"
+  skills:
+    - skill: Garu
+      level: 15
+    - skill: Bufu
+      level: 15
+    - skill: Patra
+      level: 15
+    - skill: Magaru
+      level: 16
+    - skill: Dodge Wind
+      level: 17
+    - skill: Rakukaja
+      level: 18
+    - skill: Wind Boost
+      level: 20
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442803
+    - https://samurai-gamers.com/persona-3-reload/p3re-fortuna-persona-guide/
+  unsure: >-
+    special recipe from Game8 only; inheritance type not given by any Reload
+    source found
+- name: Sandman
+  arcana: Fortune
+  level: 20
+  stats:
+    strength: 13
+    magic: 13
+    endurance: 15
+    agility: 15
+    luck: 20
+  affinities:
+    fire: "null"
+    ice: weak
+    elec: weak
+    wind: "null"
+  skills:
+    - skill: Garula
+      level: 20
+    - skill: Tentarafoo
+      level: 20
+    - skill: Null Confuse
+      level: 21
+    - skill: Agilao
+      level: 22
+    - skill: Confuse Boost
+      level: 24
+    - skill: Resist Elec
+      level: 26
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442810
+    - https://samurai-gamers.com/persona-3-reload/p3re-sandman-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Kushi Mitama
+  arcana: Fortune
+  level: 28
+  stats:
+    strength: 16
+    magic: 22
+    endurance: 18
+    agility: 13
+    luck: 22
+  affinities:
+    fire: weak
+    elec: resist
+    wind: "null"
+  skills:
+    - skill: Recarm
+      level: 28
+    - skill: Garula
+      level: 28
+    - skill: Magaru
+      level: 28
+    - skill: Wind Break
+      level: 29
+    - skill: Regenerate 2
+      level: 30
+    - skill: Magarula
+      level: 32
+    - skill: Marakunda
+      level: 33
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442811
+    - https://samurai-gamers.com/persona-3-reload/p3re-fortune-arcana-compendium/
+  unsure: >-
+    SG Persona page would not load: only stats and Fire weakness spot-checked
+    (SG compendium); skills and other affinities from Game8 only; inheritance
+    type not given by any Reload source found
+- name: Clotho
+  arcana: Fortune
+  level: 37
+  stats:
+    strength: 20
+    magic: 29
+    endurance: 22
+    agility: 24
+    luck: 26
+  affinities:
+    fire: weak
+    wind: "null"
+  skills:
+    - skill: Garula
+      level: 37
+    - skill: Wind Break
+      level: 37
+    - skill: Rakunda
+      level: 37
+    - skill: Masukunda
+      level: 38
+    - skill: Me Patra
+      level: 39
+    - skill: Soul Chain
+      level: 40
+    - skill: Samarecarm
+      level: 42
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442806
+    - https://samurai-gamers.com/persona-3-reload/p3re-clotho-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Lachesis
+  arcana: Fortune
+  level: 44
+  stats:
+    strength: 22
+    magic: 37
+    endurance: 23
+    agility: 30
+    luck: 29
+  affinities:
+    ice: resist
+    elec: weak
+    wind: "null"
+  skills:
+    - skill: Magarula
+      level: 44
+    - skill: Masukukaja
+      level: 44
+    - skill: Makarakarn
+      level: 44
+    - skill: Soul Chain
+      level: 45
+    - skill: Mediarama
+      level: 46
+    - skill: Marakunda
+      level: 47
+    - skill: Evade Elec
+      level: 49
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442807
+    - https://samurai-gamers.com/persona-3-reload/p3re-lachesis-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Atropos
+  arcana: Fortune
+  level: 56
+  stats:
+    strength: 26
+    magic: 45
+    endurance: 32
+    agility: 36
+    luck: 40
+  affinities:
+    fire: weak
+    wind: "null"
+    light: resist
+    dark: resist
+  skills:
+    - skill: Magarula
+      level: 56
+    - skill: Marakunda
+      level: 56
+    - skill: Dekunda
+      level: 56
+    - skill: Ziodyne
+      level: 57
+    - skill: Garudyne
+      level: 59
+    - skill: Wind Amp
+      level: 61
+    - skill: Soul Link
+      level: 62
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442808
+    - https://samurai-gamers.com/persona-3-reload/p3re-atropos-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Norn
+  arcana: Fortune
+  level: 65
+  fusion: special
+  unlock: "Special fusion: Clotho + Lachesis + Atropos"
+  stats:
+    strength: 37
+    magic: 60
+    endurance: 40
+    agility: 37
+    luck: 40
+  affinities:
+    fire: "null"
+    ice: repel
+    elec: weak
+    wind: drain
+  skills:
+    - skill: Magarudyne
+      level: 65
+    - skill: Panta Rhei
+      level: 65
+    - skill: Wind Amp
+      level: 65
+    - skill: Invigorate 3
+      level: 66
+    - skill: Mediarahan
+      level: 68
+    - skill: Soul Link
+      level: 70
+    - skill: Salvation
+      level: 72
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442809
+    - https://samurai-gamers.com/persona-3-reload/p3re-norn-persona-guide/
+  unsure: inheritance type not given by any Reload source found
+- name: Lakshmi
+  arcana: Fortune
+  level: 73
+  unlock: Fortune Social Link max rank (Keisuke)
+  stats:
+    strength: 39
+    magic: 61
+    endurance: 38
+    agility: 45
+    luck: 52
+  affinities:
+    fire: weak
+    ice: "null"
+    light: "null"
+  skills:
+    - skill: Diarahan
+      level: 73
+    - skill: Amrita Shower
+      level: 73
+    - skill: Bufudyne
+      level: 73
+    - skill: Soul Link
+      level: 74
+    - skill: Sexy Dance
+      level: 75
+    - skill: Mabufudyne
+      level: 77
+    - skill: Salvation
+      level: 80
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/442738
+    - https://samurai-gamers.com/persona-3-reload/p3re-lakshmi-persona-guide/
+  unsure: >-
+    max-rank item name not found; inheritance type not given by any Reload
+    source found
+- name: Valkyrie
+  arcana: Strength
+  level: 10
+  stats:
+    strength: 11
+    magic: 7
+    endurance: 6
+    agility: 8
+    luck: 5
+  affinities:
+    pierce: resist
+    fire: weak
+    ice: resist
+  skills:
+    - skill: Power Slash
+      level: 10
+    - skill: Bufu
+      level: 10
+    - skill: Dodge Slash
+      level: 10
+    - skill: Auto-Sukukaja
+      level: 12
+    - skill: Vacuum Slash
+      level: 13
+    - skill: Fatal End
+      level: 15
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-valkyrie-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442812
+    - https://samurai-gamers.com/persona-3-reload/p3re-strength-arcana-compendium/
+  unsure: >-
+    Dodge Slash innate per SG only (Game8 omits it); inherit type not found in
+    Reload sources
+- name: Rakshasa
+  arcana: Strength
+  level: 15
+  stats:
+    strength: 17
+    magic: 8
+    endurance: 13
+    agility: 11
+    luck: 6
+  affinities:
+    slash: resist
+    pierce: resist
+    wind: weak
+    light: weak
+  skills:
+    - skill: Vacuum Slash
+      level: 15
+    - skill: Dodge Slash
+      level: 15
+    - skill: Regenerate 1
+      level: 15
+    - skill: Fatal End
+      level: 16
+    - skill: Counter
+      level: 18
+    - skill: Getsu-ei
+      level: 20
+  sources:
+    - https://samurai-gamers.com/?p=304237
+    - https://game8.co/games/Persona-3-Reload/archives/442813
+    - https://samurai-gamers.com/persona-3-reload/p3re-strength-arcana-compendium/
+  unsure: >-
+    slash vs strike resist: Game8 says slash, SG says strike (used Game8);
+    inherit type not found in Reload sources
+- name: Matador
+  arcana: Strength
+  level: 22
+  stats:
+    strength: 17
+    magic: 14
+    endurance: 12
+    agility: 23
+    luck: 10
+  affinities:
+    fire: weak
+    wind: "null"
+    dark: repel
+  skills:
+    - skill: Torrent Shot
+      level: 22
+    - skill: Vacuum Slash
+      level: 22
+    - skill: Dodge Pierce
+      level: 22
+    - skill: Auto-Sukukaja
+      level: 23
+    - skill: Dodge Fire
+      level: 25
+    - skill: Dekunda
+      level: 26
+    - skill: Blade of Fury
+      level: 28
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-matador-persona-guide/
+    - https://gameludens.com/tool/p3r/en/personas/Matador
+    - https://game8.co/games/Persona-3-Reload/archives/442820
+  unsure: inherit type not found in Reload sources
+- name: Jikokuten
+  arcana: Strength
+  level: 29
+  stats:
+    strength: 27
+    magic: 13
+    endurance: 25
+    agility: 12
+    luck: 17
+  affinities:
+    slash: resist
+    fire: weak
+    ice: repel
+    light: resist
+  skills:
+    - skill: Zan-ei
+      level: 29
+    - skill: Auto-Sukukaja
+      level: 29
+    - skill: Crit Rate Boost
+      level: 29
+    - skill: Getsu-ei
+      level: 31
+    - skill: Revolution
+      level: 32
+    - skill: Slash Boost
+      level: 34
+    - skill: Endure Dark
+      level: 35
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-jikokuten-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442815
+  unsure: inherit type not found in Reload sources
+- name: Hanuman
+  arcana: Strength
+  level: 36
+  stats:
+    strength: 30
+    magic: 17
+    endurance: 24
+    agility: 22
+    luck: 22
+  affinities:
+    slash: resist
+    fire: resist
+    wind: weak
+  skills:
+    - skill: Getsu-ei
+      level: 36
+    - skill: Blade of Fury
+      level: 36
+    - skill: Shift Boost
+      level: 36
+    - skill: Recarm
+      level: 37
+    - skill: Fatal End
+      level: 38
+    - skill: Evade Slash
+      level: 40
+    - skill: Endure
+      level: 41
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-hanuman-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442816
+  unsure: >-
+    Lv37 skill: SG says Recarm, Game8 says Recarmdra (a Game8 commenter says
+    Recarm); used Recarm; inherit type not found in Reload sources
+- name: White Rider
+  arcana: Strength
+  level: 46
+  stats:
+    strength: 36
+    magic: 27
+    endurance: 30
+    agility: 27
+    luck: 25
+  affinities:
+    fire: resist
+    ice: weak
+    light: "null"
+    dark: repel
+  skills:
+    - skill: Maeiga
+      level: 46
+    - skill: Arrow Rain
+      level: 46
+    - skill: Mudoon
+      level: 46
+    - skill: Poison Arrow
+      level: 47
+    - skill: Pierce Boost
+      level: 48
+    - skill: Null Fear
+      level: 49
+    - skill: Evade Dark
+      level: 51
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-white-rider-persona-guide/
+    - https://gameludens.com/tool/p3r/en/personas/WhiteRider
+    - https://game8.co/games/Persona-3-Reload/archives/442821
+  unsure: inherit type not found in Reload sources
+- name: Siegfried
+  arcana: Strength
+  level: 54
+  stats:
+    strength: 44
+    magic: 29
+    endurance: 38
+    agility: 36
+    luck: 25
+  affinities:
+    slash: "null"
+    strike: resist
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Deathbound
+      level: 54
+    - skill: Charge
+      level: 54
+    - skill: Auto Rebellion
+      level: 54
+    - skill: Auto-Masuku
+      level: 55
+    - skill: Crit Rate Amp
+      level: 57
+    - skill: Brave Blade
+      level: 59
+    - skill: Slash Amp
+      level: 61
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-siegfried-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442819
+    - https://samurai-gamers.com/persona-3-reload/p3re-strength-arcana-compendium/
+  unsure: >-
+    affinities from SG only (Game8 table garbled); slash/strike could be
+    swapped; inherit type not found in Reload sources
+- name: Kali
+  arcana: Strength
+  level: 63
+  stats:
+    strength: 53
+    magic: 30
+    endurance: 34
+    agility: 48
+    luck: 34
+  affinities:
+    slash: repel
+    fire: resist
+    wind: weak
+  skills:
+    - skill: Heat Wave
+      level: 63
+    - skill: Deathbound
+      level: 63
+    - skill: Marakunda
+      level: 63
+    - skill: Brave Blade
+      level: 64
+    - skill: Charge
+      level: 66
+    - skill: High Counter
+      level: 67
+    - skill: Vorpal Blade
+      level: 70
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-kali-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442818
+  unsure: inherit type not found in Reload sources
+- name: Atavaka
+  arcana: Strength
+  level: 72
+  unlock: Strength rank 10 (max Strength Social Link)
+  stats:
+    strength: 63
+    magic: 37
+    endurance: 64
+    agility: 39
+    luck: 35
+  affinities:
+    pierce: "null"
+    ice: weak
+    light: "null"
+  skills:
+    - skill: Brave Blade
+      level: 72
+    - skill: Maragidyne
+      level: 72
+    - skill: Null Dizzy
+      level: 72
+    - skill: God's Hand
+      level: 74
+    - skill: Auto-Mataru
+      level: 75
+    - skill: Mediarahan
+      level: 77
+    - skill: Firm Stance
+      level: 79
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-atavaka-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442900
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+  unsure: >-
+    pierce/light null from SG only (Game8 table garbled); inherit type not found
+    in Reload sources
+- name: Inugami
+  arcana: Hanged Man
+  level: 10
+  stats:
+    strength: 4
+    magic: 8
+    endurance: 7
+    agility: 7
+    luck: 11
+  affinities:
+    fire: "null"
+    wind: weak
+    dark: resist
+  skills:
+    - skill: Poisma
+      level: 10
+    - skill: Foul Breath
+      level: 10
+    - skill: Poison Boost
+      level: 11
+    - skill: Maragi
+      level: 12
+    - skill: Media
+      level: 14
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-inugami-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442822
+    - https://samurai-gamers.com/persona-3-reload/p3re-hanged-man-arcana-compendium/
+  unsure: inherit type not found in Reload sources
+- name: Take-Minakata
+  arcana: Hanged Man
+  level: 20
+  stats:
+    strength: 14
+    magic: 14
+    endurance: 21
+    agility: 10
+    luck: 10
+  affinities:
+    pierce: resist
+    fire: resist
+    elec: resist
+    light: weak
+    dark: weak
+  skills:
+    - skill: Zio
+      level: 20
+    - skill: Auto-Rakukaja
+      level: 20
+    - skill: Dekaja
+      level: 20
+    - skill: Survive Dark
+      level: 21
+    - skill: Zionga
+      level: 22
+    - skill: Dodge Strike
+      level: 24
+    - skill: Elec Boost
+      level: 25
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-take-minakata-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442823
+  unsure: inherit type not found in Reload sources
+- name: Orthrus
+  arcana: Hanged Man
+  level: 27
+  stats:
+    strength: 22
+    magic: 14
+    endurance: 20
+    agility: 18
+    luck: 15
+  affinities:
+    fire: drain
+    ice: weak
+    dark: resist
+  skills:
+    - skill: Fatal End
+      level: 27
+    - skill: Agilao
+      level: 27
+    - skill: Raging Tiger
+      level: 27
+    - skill: Counter
+      level: 28
+    - skill: Resist Poison
+      level: 29
+    - skill: Eerie Sound
+      level: 31
+    - skill: Matarukaja
+      level: 32
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-orthrus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442824
+  unsure: >-
+    fire drain from SG only (Game8 table garbled); inherit type not found in
+    Reload sources
+- name: Vasuki
+  arcana: Hanged Man
+  level: 38
+  stats:
+    strength: 27
+    magic: 27
+    endurance: 35
+    agility: 15
+    luck: 17
+  affinities:
+    ice: resist
+    elec: resist
+    wind: weak
+    light: repel
+  skills:
+    - skill: Mahama
+      level: 38
+    - skill: Neuro Slash
+      level: 38
+    - skill: Poison Mist
+      level: 38
+    - skill: Recarmdra
+      level: 39
+    - skill: Hama Boost
+      level: 40
+    - skill: Counterstrike
+      level: 42
+    - skill: Mahamaon
+      level: 44
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-vasuki-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442825
+  unsure: inherit type not found in Reload sources
+- name: Hecatoncheires
+  arcana: Hanged Man
+  level: 47
+  stats:
+    strength: 37
+    magic: 24
+    endurance: 48
+    agility: 20
+    luck: 25
+  affinities:
+    strike: resist
+    pierce: resist
+    ice: resist
+    elec: resist
+    light: weak
+    dark: resist
+  skills:
+    - skill: Vile Assault
+      level: 47
+    - skill: Evade Strike
+      level: 47
+    - skill: Regenerate 2
+      level: 47
+    - skill: Endure
+      level: 48
+    - skill: Recarmdra
+      level: 49
+    - skill: Heat Wave
+      level: 51
+    - skill: Auto-Maraku
+      level: 53
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-hecatoncheires-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442827
+    - https://gameludens.com/tool/p3r/en/personas/Hecatoncheires
+  unsure: >-
+    affinities from Game8 and gameludens (SG page did not give them); inherit
+    type not found in Reload sources
+- name: Mada
+  arcana: Hanged Man
+  level: 57
+  fusion: special
+  inherit: fire a
+  stats:
+    strength: 42
+    magic: 48
+    endurance: 45
+    agility: 33
+    luck: 28
+  affinities:
+    strike: resist
+    fire: drain
+    ice: weak
+    elec: resist
+    wind: weak
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Gigantic Fist
+      level: 57
+    - skill: Agidyne
+      level: 57
+    - skill: Endure
+      level: 57
+    - skill: Maragidyne
+      level: 58
+    - skill: Vile Assault
+      level: 59
+    - skill: Null Wind
+      level: 61
+    - skill: Amrita Shower
+      level: 62
+    - skill: Strike Amp
+      level: 64
+  sources:
+    - https://megatenwiki.com/wiki/Gameplay:Mada
+    - https://samurai-gamers.com/persona-3-reload/p3re-mada-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/443257
+    - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
+  unsure: >-
+    SG gives slash resist; megatenwiki and Game8 give strike resist (used
+    strike). Special fusion: Hanuman + Vasuki + Naga Raja + Ganesha
+- name: Hell Biker
+  arcana: Hanged Man
+  level: 65
+  unlock: Shinjiro's Linked Episodes (Incomplete Form)
+  inherit: dark a
+  stats:
+    strength: 48
+    magic: 51
+    endurance: 50
+    agility: 40
+    luck: 22
+  affinities:
+    fire: repel
+    wind: repel
+    light: weak
+  skills:
+    - skill: Maragidyne
+      level: 65
+    - skill: Eigaon
+      level: 65
+    - skill: Life Aid
+      level: 65
+    - skill: Bloody Charge
+      level: 66
+    - skill: Maeigaon
+      level: 68
+    - skill: Evade Light
+      level: 70
+    - skill: Enduring Soul
+      level: 71
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-hell-biker-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442828
+    - https://megatenwiki.com/wiki/Gameplay:Hell_Biker
+  unsure: >-
+    fire/wind repel per SG; Game8 lists them as resist (table garbled)
+- name: Attis
+  arcana: Hanged Man
+  level: 73
+  unlock: Hanged Man rank 10 (max Hanged Man Social Link)
+  stats:
+    strength: 45
+    magic: 53
+    endurance: 51
+    agility: 57
+    luck: 32
+  affinities:
+    slash: resist
+    strike: resist
+    pierce: resist
+    fire: "null"
+    wind: repel
+    light: weak
+    dark: weak
+  skills:
+    - skill: Mahamaon
+      level: 73
+    - skill: Recarmdra
+      level: 73
+    - skill: Samarecarm
+      level: 73
+    - skill: Survival Trick
+      level: 74
+    - skill: Endure
+      level: 75
+    - skill: Megidolaon
+      level: 77
+    - skill: Enduring Soul
+      level: 79
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-attis-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442829
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+  unsure: >-
+    fire null/wind repel from SG only (Game8 table garbled); Enduring Soul 79
+    per SG only (Game8 omits it); inherit type not found in Reload sources
+- name: Pisaca
+  arcana: Death
+  level: 15
+  stats:
+    strength: 10
+    magic: 13
+    endurance: 16
+    agility: 9
+    luck: 7
+  affinities:
+    strike: resist
+    pierce: weak
+    fire: weak
+    elec: resist
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Mudo
+      level: 15
+    - skill: Eiha
+      level: 15
+    - skill: Dekaja
+      level: 16
+    - skill: Foul Breath
+      level: 17
+    - skill: Maeiha
+      level: 18
+    - skill: Mamudo
+      level: 19
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-pisaca-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442837
+  unsure: inherit type not found in Reload sources
+- name: Pale Rider
+  arcana: Death
+  level: 23
+  fusion: special
+  stats:
+    strength: 20
+    magic: 18
+    endurance: 13
+    agility: 17
+    luck: 11
+  affinities:
+    wind: resist
+    light: weak
+    dark: repel
+  skills:
+    - skill: Maeiha
+      level: 23
+    - skill: Fatal End
+      level: 23
+    - skill: Resist Fear
+      level: 23
+    - skill: Mamudo
+      level: 24
+    - skill: Eiga
+      level: 25
+    - skill: Survive Light
+      level: 26
+    - skill: Null Fear
+      level: 28
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-pale-rider-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442831
+    - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
+  unsure: "dark repel from SG only (Game8 table garbled). Special
+    fusion: Berith + Gurulu + Matador; inherit type not found
+    in Reload sources"
+- name: Loa
+  arcana: Death
+  level: 33
+  stats:
+    strength: 21
+    magic: 26
+    endurance: 24
+    agility: 19
+    luck: 18
+  affinities:
+    elec: resist
+    light: weak
+    dark: resist
+  skills:
+    - skill: Mamudo
+      level: 33
+    - skill: Life Drain
+      level: 33
+    - skill: Maeiha
+      level: 33
+    - skill: Survive Light
+      level: 34
+    - skill: Zionga
+      level: 36
+    - skill: Marakunda
+      level: 37
+    - skill: Mudo Boost
+      level: 38
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-loa-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442832
+  unsure: inherit type not found in Reload sources
+- name: Samael
+  arcana: Death
+  level: 41
+  stats:
+    strength: 26
+    magic: 31
+    endurance: 27
+    agility: 21
+    luck: 25
+  affinities:
+    ice: resist
+    elec: "null"
+    wind: weak
+    dark: "null"
+  skills:
+    - skill: Maeiga
+      level: 41
+    - skill: Masukunda
+      level: 41
+    - skill: Poison Mist
+      level: 41
+    - skill: Dekunda
+      level: 42
+    - skill: Mudoon
+      level: 43
+    - skill: Megido
+      level: 44
+    - skill: Ghastly Wail
+      level: 46
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-samael-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442833
+    - https://samurai-gamers.com/persona-3-reload/p3re-death-arcana-compendium/
+  unsure: >-
+    Game8 table garbled and disagrees (weak elec/dark, resist wind/ice); used
+    SG, whose compendium also gives wind weak; inherit type not found in Reload
+    sources
+- name: Mot
+  arcana: Death
+  level: 58
+  stats:
+    strength: 37
+    magic: 42
+    endurance: 44
+    agility: 29
+    luck: 33
+  affinities:
+    elec: "null"
+    wind: weak
+    dark: repel
+  skills:
+    - skill: Mamudoon
+      level: 58
+    - skill: Evil Smile
+      level: 58
+    - skill: Null Fear
+      level: 58
+    - skill: Ghastly Wail
+      level: 59
+    - skill: Mazionga
+      level: 60
+    - skill: Mudo Boost
+      level: 61
+    - skill: Megidola
+      level: 63
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-mot-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442834
+    - https://samurai-gamers.com/persona-3-reload/p3re-death-arcana-compendium/
+  unsure: >-
+    affinities from SG only (Game8 table garbled); inherit type not found in
+    Reload sources
+- name: Alice
+  arcana: Death
+  level: 68
+  fusion: special
+  stats:
+    strength: 35
+    magic: 62
+    endurance: 31
+    agility: 51
+    luck: 44
+  affinities:
+    light: weak
+    dark: repel
+  skills:
+    - skill: Mudoon
+      level: 68
+    - skill: Maeigaon
+      level: 68
+    - skill: Spirit Drain
+      level: 68
+    - skill: Die for Me!
+      level: 69
+    - skill: Mudo Boost
+      level: 70
+    - skill: Endure Light
+      level: 72
+    - skill: Megidolaon
+      level: 74
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-alice-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442835
+    - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
+  unsure: >-
+    Special fusion: Pixie + Lilim + Narcissus + Titania; inherit type not found
+    in Reload sources
+- name: Thanatos
+  arcana: Death
+  level: 78
+  fusion: special
+  unlock: Death rank 10 (max Death Social Link)
+  stats:
+    strength: 52
+    magic: 66
+    endurance: 53
+    agility: 45
+    luck: 40
+  affinities:
+    fire: resist
+    ice: resist
+    elec: resist
+    wind: resist
+    light: weak
+    dark: repel
+  skills:
+    - skill: Maeigaon
+      level: 78
+    - skill: Mamudoon
+      level: 78
+    - skill: Ghastly Wail
+      level: 78
+    - skill: Dark Amp
+      level: 79
+    - skill: Enduring Soul
+      level: 80
+    - skill: Brave Blade
+      level: 82
+    - skill: Megidolaon
+      level: 84
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-thanatos-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442836
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+    - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
+  unsure: >-
+    dark repel per SG; Game8 table garbled (possibly null). Special fusion:
+    Pisaca + Pale Rider + Loa + Samael + Mot + Alice; inherit type not found in
+    Reload sources
+- name: Nigi Mitama
+  arcana: Temperance
+  level: 12
+  stats:
+    strength: 6
+    magic: 10
+    endurance: 9
+    agility: 10
+    luck: 8
+  affinities:
+    elec: weak
+    wind: "null"
+    light: resist
+    dark: resist
+  skills:
+    - skill: Media
+      level: 12
+    - skill: Garu
+      level: 12
+    - skill: Baisudi
+      level: 12
+    - skill: Magaru
+      level: 14
+    - skill: Sharp Student
+      level: 15
+    - skill: Recarm
+      level: 17
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-nigi-mitama-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442838
+  unsure: inherit type not found in Reload sources
+- name: Mitra
+  arcana: Temperance
+  level: 22
+  stats:
+    strength: 13
+    magic: 19
+    endurance: 16
+    agility: 10
+    luck: 15
+  affinities:
+    ice: "null"
+    elec: weak
+    light: "null"
+  skills:
+    - skill: Bufu
+      level: 22
+    - skill: Makouha
+      level: 22
+    - skill: Counter
+      level: 23
+    - skill: Diarama
+      level: 24
+    - skill: Kouga
+      level: 26
+    - skill: Dodge Elec
+      level: 27
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-mithra-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442846
+    - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
+  unsure: >-
+    ice/light null per SG; Game8 table garbled (reads as resist); inherit type
+    not found in Reload sources
+- name: Genbu
+  arcana: Temperance
+  level: 30
+  stats:
+    strength: 18
+    magic: 17
+    endurance: 30
+    agility: 12
+    luck: 20
+  affinities:
+    ice: "null"
+    elec: weak
+  skills:
+    - skill: Dekunda
+      level: 30
+    - skill: Auto-Rakukaja
+      level: 30
+    - skill: Null Confuse
+      level: 30
+    - skill: Resist Strike
+      level: 31
+    - skill: Null Rage
+      level: 32
+    - skill: Anti-Ice Master
+      level: 33
+    - skill: Resist Wind
+      level: 35
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-genbu-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442840
+    - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
+  unsure: >-
+    ice null from SG only (Game8 table garbled); Lv33 skill named Anti-Ice by
+    Game8; inherit type not found in Reload sources
+- name: Seiryu
+  arcana: Temperance
+  level: 38
+  stats:
+    strength: 24
+    magic: 31
+    endurance: 27
+    agility: 21
+    luck: 18
+  affinities:
+    ice: "null"
+    elec: weak
+  skills:
+    - skill: Mabufula
+      level: 38
+    - skill: Mediarama
+      level: 38
+    - skill: Matarunda
+      level: 39
+    - skill: Tetrakarn
+      level: 40
+    - skill: Amrita Drop
+      level: 41
+    - skill: Bufudyne
+      level: 43
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-seiryu-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442841
+    - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
+  unsure: >-
+    ice null from SG only (Game8 table garbled); inherit type not found in
+    Reload sources
+- name: Okuninushi
+  arcana: Temperance
+  level: 44
+  stats:
+    strength: 35
+    magic: 32
+    endurance: 29
+    agility: 24
+    luck: 19
+  affinities:
+    fire: "null"
+    elec: repel
+    wind: weak
+    light: resist
+  skills:
+    - skill: Getsu-ei
+      level: 44
+    - skill: Deathbound
+      level: 44
+    - skill: Maragion
+      level: 44
+    - skill: Marakukaja
+      level: 45
+    - skill: Fire Break
+      level: 46
+    - skill: Agidyne
+      level: 47
+    - skill: Evade Fire
+      level: 49
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-okuninushi-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442842
+  unsure: >-
+    fire null/elec repel from SG only (Game8 table garbled); inherit type not
+    found in Reload sources
+- name: Suzaku
+  arcana: Temperance
+  level: 55
+  stats:
+    strength: 31
+    magic: 40
+    endurance: 32
+    agility: 42
+    luck: 31
+  affinities:
+    fire: repel
+    ice: weak
+    light: resist
+  skills:
+    - skill: Maragion
+      level: 55
+    - skill: Diarahan
+      level: 55
+    - skill: Samarecarm
+      level: 55
+    - skill: Regenerate 3
+      level: 56
+    - skill: Agidyne
+      level: 57
+    - skill: Fast Heal
+      level: 59
+    - skill: Fire Amp
+      level: 61
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-suzaku-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442843
+  unsure: inherit type not found in Reload sources
+- name: Byakko
+  arcana: Temperance
+  level: 63
+  unlock: Koromaru's Linked Episodes (Koromaru's Collar)
+  stats:
+    strength: 45
+    magic: 44
+    endurance: 50
+    agility: 39
+    luck: 30
+  affinities:
+    fire: weak
+    ice: "null"
+    elec: repel
+  skills:
+    - skill: Mabufula
+      level: 63
+    - skill: Freeze Boost
+      level: 63
+    - skill: Heat Wave
+      level: 63
+    - skill: Soul Shift
+      level: 64
+    - skill: Evade Fire
+      level: 66
+    - skill: Mabufudyne
+      level: 67
+    - skill: Enduring Soul
+      level: 69
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-byakko-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442844
+    - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
+  unsure: >-
+    affinities per SG; Game8 table garbled and disagrees; inherit type not found
+    in Reload sources
+- name: Yurlungur
+  arcana: Temperance
+  level: 71
+  unlock: Temperance rank 10 (max Temperance Social Link)
+  stats:
+    strength: 41
+    magic: 45
+    endurance: 63
+    agility: 42
+    luck: 38
+  affinities:
+    fire: resist
+    elec: resist
+    light: resist
+    dark: weak
+  skills:
+    - skill: Kougaon
+      level: 71
+    - skill: Evade Elec
+      level: 71
+    - skill: Evade Fire
+      level: 71
+    - skill: Maziodyne
+      level: 72
+    - skill: Revolution
+      level: 74
+    - skill: Makougaon
+      level: 75
+    - skill: Evade Dark
+      level: 77
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-yurlungur-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442845
+    - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
+  unsure: inherit type not found in Reload sources
+- name: Lilim
+  arcana: Devil
+  level: 8
+  stats:
+    strength: 4
+    magic: 10
+    endurance: 4
+    agility: 6
+    luck: 7
+  affinities:
+    elec: resist
+    light: weak
+    dark: resist
+  skills:
+    - skill: Agi
+      level: 8
+    - skill: Zio
+      level: 8
+    - skill: Marin Karin
+      level: 9
+    - skill: Life Drain
+      level: 11
+    - skill: Mazio
+      level: 13
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-lilim-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442847
+  unsure: inheritance type not given by any source reached
+- name: Mokoi
+  arcana: Devil
+  level: 18
+  stats:
+    strength: 7
+    magic: 7
+    endurance: 12
+    agility: 16
+    luck: 22
+  affinities:
+    fire: weak
+    ice: "null"
+    dark: "null"
+  skills:
+    - skill: Evil Touch
+      level: 18
+    - skill: Marin Karin
+      level: 18
+    - skill: Sonic Punch
+      level: 18
+    - skill: Fear Boost
+      level: 19
+    - skill: Charm Boost
+      level: 21
+    - skill: Evil Smile
+      level: 23
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-mokoi-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442848
+  unsure: inheritance type not given by any source reached
+- name: Baphomet
+  arcana: Devil
+  level: 30
+  stats:
+    strength: 20
+    magic: 25
+    endurance: 22
+    agility: 16
+    luck: 19
+  affinities:
+    fire: resist
+    wind: weak
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Maragi
+      level: 30
+    - skill: Eiga
+      level: 30
+    - skill: Dodge Fire
+      level: 30
+    - skill: Fire Boost
+      level: 31
+    - skill: Maeiga
+      level: 33
+    - skill: Dark Boost
+      level: 34
+    - skill: Endure Light
+      level: 36
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-baphomet-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442856
+  unsure: inheritance type not given by any source reached
+- name: Incubus
+  arcana: Devil
+  level: 37
+  stats:
+    strength: 22
+    magic: 30
+    endurance: 20
+    agility: 21
+    luck: 28
+  affinities:
+    slash: weak
+    fire: "null"
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Life Drain
+      level: 37
+    - skill: Evil Touch
+      level: 37
+    - skill: Eiga
+      level: 37
+    - skill: Stagnant Air
+      level: 38
+    - skill: Spirit Drain
+      level: 39
+    - skill: Maragion
+      level: 40
+    - skill: Drain Ability
+      level: 42
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-incubus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442850
+  unsure: >-
+    inheritance type not given by any source reached; En 20 per Samurai Gamers,
+    30 per Game8
+- name: Succubus
+  arcana: Devil
+  level: 47
+  heart_item: Soul Sea Droplet
+  stats:
+    strength: 26
+    magic: 41
+    endurance: 28
+    agility: 33
+    luck: 27
+  affinities:
+    pierce: weak
+    fire: repel
+    light: weak
+    dark: drain
+  skills:
+    - skill: Maeiga
+      level: 47
+    - skill: Sexy Dance
+      level: 47
+    - skill: Spirit Drain
+      level: 47
+    - skill: Drain Ability
+      level: 48
+    - skill: Maragion
+      level: 49
+    - skill: Eigaon
+      level: 51
+    - skill: Evade Light
+      level: 53
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-succubus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442851
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Pazuzu
+  arcana: Devil
+  level: 56
+  stats:
+    strength: 34
+    magic: 42
+    endurance: 35
+    agility: 32
+    luck: 34
+  affinities:
+    ice: repel
+    elec: weak
+    wind: "null"
+    light: weak
+    dark: resist
+  skills:
+    - skill: Eigaon
+      level: 56
+    - skill: Poison Arrow
+      level: 56
+    - skill: Poison Mist
+      level: 56
+    - skill: Infuriate
+      level: 57
+    - skill: Neuro Slash
+      level: 58
+    - skill: Masukunda
+      level: 59
+    - skill: Ailment Boost
+      level: 61
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-pazuzu-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442852
+  unsure: inheritance type not given by any source reached
+- name: Lilith
+  arcana: Devil
+  level: 65
+  heart_item: Soul Sea Drop
+  stats:
+    strength: 35
+    magic: 56
+    endurance: 38
+    agility: 44
+    luck: 35
+  affinities:
+    fire: weak
+    ice: resist
+    elec: drain
+    dark: "null"
+  skills:
+    - skill: Mabufudyne
+      level: 65
+    - skill: Maziodyne
+      level: 65
+    - skill: Sexy Dance
+      level: 65
+    - skill: Megidola
+      level: 66
+    - skill: Makarakarn
+      level: 68
+    - skill: Demonic Decree
+      level: 70
+    - skill: Drain Wind
+      level: 72
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-lilith-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442853
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Abaddon
+  arcana: Devil
+  level: 76
+  heart_item: Abyssal King Tooth
+  stats:
+    strength: 53
+    magic: 61
+    endurance: 48
+    agility: 33
+    luck: 46
+  affinities:
+    slash: drain
+    strike: drain
+    fire: "null"
+    ice: weak
+    light: weak
+    dark: drain
+  skills:
+    - skill: Virus Breath
+      level: 76
+    - skill: Evil Smile
+      level: 76
+    - skill: Deathbound
+      level: 76
+    - skill: Ailment Boost
+      level: 78
+    - skill: Vile Assault
+      level: 79
+    - skill: Maragidyne
+      level: 81
+    - skill: Drain Ice
+      level: 83
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-abaddon-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442854
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not given by any source reached; Ailment Boost at 78 per
+    Samurai Gamers, 81 per Game8
+- name: Beelzebub
+  arcana: Devil
+  level: 81
+  fusion: special
+  unlock: Devil Social Link rank 10
+  heart_item: Lord of Flies Wings
+  stats:
+    strength: 50
+    magic: 62
+    endurance: 50
+    agility: 60
+    luck: 52
+  affinities:
+    strike: "null"
+    fire: weak
+    elec: "null"
+    wind: "null"
+    light: weak
+    dark: repel
+  skills:
+    - skill: Mamudoon
+      level: 81
+    - skill: Maeigaon
+      level: 81
+    - skill: Evil Smile
+      level: 81
+    - skill: Demonic Decree
+      level: 82
+    - skill: Megidolaon
+      level: 84
+    - skill: Concentrate
+      level: 85
+    - skill: Dark Amp
+      level: 87
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-beelzebub-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442855
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not given by any source reached; both special (Incubus,
+    Succubus, Pazuzu, Lilith, Baal Zebul, Abaddon) and locked by max Devil
+    Social Link; unlock item name not found; Demonic Decree 82 only in Samurai
+    Gamers
+- name: Eligor
+  arcana: Tower
+  level: 31
+  stats:
+    strength: 26
+    magic: 21
+    endurance: 24
+    agility: 20
+    luck: 15
+  affinities:
+    pierce: resist
+    fire: "null"
+    elec: weak
+    dark: resist
+  skills:
+    - skill: Revolution
+      level: 31
+    - skill: Torrent Shot
+      level: 31
+    - skill: Cruel Attack
+      level: 32
+    - skill: Pierce Boost
+      level: 33
+    - skill: Maragion
+      level: 35
+    - skill: Life Aid
+      level: 36
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-eligor-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442857
+  unsure: inheritance type not given by any source reached
+- name: Cu Chulainn
+  arcana: Tower
+  level: 40
+  heart_item: Fetching Hero's Comb
+  stats:
+    strength: 33
+    magic: 29
+    endurance: 24
+    agility: 26
+    luck: 21
+  affinities:
+    pierce: resist
+    ice: weak
+    elec: resist
+    wind: repel
+  skills:
+    - skill: Torrent Shot
+      level: 40
+    - skill: Matarukaja
+      level: 40
+    - skill: Dekaja
+      level: 40
+    - skill: Charge
+      level: 41
+    - skill: Fast Heal
+      level: 42
+    - skill: Magarula
+      level: 44
+    - skill: Myriad Arrows
+      level: 45
+    - skill: Shift Amp
+      level: 46
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-cu-chulainn-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442858
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Magatsu-Izanagi
+  arcana: Tower
+  level: 50
+  dlc: p4g
+  inherit: fire a
+  stats:
+    strength: 42
+    magic: 39
+    endurance: 36
+    agility: 28
+    luck: 17
+  affinities:
+    pierce: resist
+    ice: weak
+    light: "null"
+    dark: "null"
+  skills:
+    - skill: Magatsu Mandala
+      level: 50
+    - skill: Auto Tarukaja
+      level: 50
+    - skill: Ghastly Wail
+      level: 50
+    - skill: Megidola
+      level: 51
+    - skill: Ailment Boost
+      level: 52
+    - skill: Maziodyne
+      level: 54
+    - skill: Heat Riser
+      level: 56
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Bishamonten
+  arcana: Tower
+  level: 60
+  stats:
+    strength: 50
+    magic: 38
+    endurance: 45
+    agility: 36
+    luck: 30
+  affinities:
+    strike: "null"
+    fire: "null"
+    ice: weak
+    light: resist
+  skills:
+    - skill: Maragidyne
+      level: 60
+    - skill: Vile Assault
+      level: 60
+    - skill: Pierce Boost
+      level: 60
+    - skill: Myriad Arrows
+      level: 61
+    - skill: Crit Rate Amp
+      level: 62
+    - skill: Primal Force
+      level: 64
+    - skill: Pierce Amp
+      level: 66
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-bishamonten-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442859
+  unsure: inheritance type not given by any source reached
+- name: Qitian Dasheng
+  arcana: Tower
+  level: 67
+  stats:
+    strength: 52
+    magic: 38
+    endurance: 39
+    agility: 50
+    luck: 41
+  affinities:
+    strike: "null"
+    fire: weak
+    wind: resist
+  skills:
+    - skill: Myriad Arrows
+      level: 67
+    - skill: Apt Pupil
+      level: 67
+    - skill: Regenerate 3
+      level: 67
+    - skill: Primal Force
+      level: 68
+    - skill: Revolution
+      level: 70
+    - skill: Akasha Arts
+      level: 72
+    - skill: Evade Strike
+      level: 73
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-qitian-dasheng-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/443642
+  unsure: >-
+    inheritance type not given by any source reached; null Strike per Samurai
+    Gamers, null Pierce per Game8; Samurai Gamers' Light cell is blank
+- name: Mara
+  arcana: Tower
+  level: 75
+  fusion: special
+  heart_item: Mara's Head
+  stats:
+    strength: 60
+    magic: 50
+    endurance: 50
+    agility: 48
+    luck: 39
+  affinities:
+    strike: drain
+    fire: drain
+    ice: weak
+    light: weak
+    dark: drain
+  skills:
+    - skill: Maralagidyne
+      level: 75
+    - skill: Myriad Arrows
+      level: 75
+    - skill: Spirit Drain
+      level: 75
+    - skill: Primal Force
+      level: 76
+    - skill: Charge
+      level: 78
+    - skill: Pierce Amp
+      level: 80
+    - skill: Drain Light
+      level: 82
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-mara-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442862
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Masakado
+  arcana: Tower
+  level: 79
+  fusion: special
+  heart_item: Emperor's Sake Cup
+  stats:
+    strength: 67
+    magic: 46
+    endurance: 55
+    agility: 43
+    luck: 48
+  affinities:
+    slash: resist
+    strike: resist
+    pierce: resist
+    elec: weak
+    light: repel
+    dark: resist
+  skills:
+    - skill: Tempest Slash
+      level: 79
+    - skill: Myriad Arrows
+      level: 79
+    - skill: Magarudyne
+      level: 79
+    - skill: Debilitate
+      level: 81
+    - skill: Crit Rate Amp
+      level: 83
+    - skill: Arms Master
+      level: 84
+    - skill: Unshaken Will
+      level: 86
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-masakado-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442861
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Shiva
+  arcana: Tower
+  level: 82
+  fusion: special
+  heart_item: Destroyer's Drums
+  stats:
+    strength: 63
+    magic: 57
+    endurance: 48
+    agility: 57
+    luck: 55
+  affinities:
+    pierce: "null"
+    ice: weak
+    elec: drain
+    light: "null"
+  skills:
+    - skill: Maziodyne
+      level: 82
+    - skill: Enduring Soul
+      level: 82
+    - skill: Invigorate 3
+      level: 82
+    - skill: Pralaya
+      level: 83
+    - skill: Life Aid
+      level: 84
+    - skill: God's Hand
+      level: 86
+    - skill: Ali Dance
+      level: 88
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-shiva-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442863
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not given by any source reached; PowerPyx lists Barong +
+    Rangda as a special fusion; Game8 does not label it special
+- name: Chi You
+  arcana: Tower
+  level: 86
+  unlock: Tower Social Link rank 10 (Reserve Tag)
+  heart_item: Bull Warrior Horns
+  stats:
+    strength: 69
+    magic: 50
+    endurance: 63
+    agility: 53
+    luck: 60
+  affinities:
+    slash: resist
+    pierce: resist
+    elec: weak
+  skills:
+    - skill: Primal Force
+      level: 86
+    - skill: Vorpal Blade
+      level: 86
+    - skill: Shift Amp
+      level: 86
+    - skill: Akasha Arts
+      level: 88
+    - skill: Charge
+      level: 89
+    - skill: Arms Master
+      level: 91
+    - skill: Drain Strike
+      level: 93
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-chi-you-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442864
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not given by any source reached; St 69 per Samurai Gamers,
+    65 per Game8; not on PowerPyx special fusion list
+- name: Neko Shogun
+  arcana: Star
+  level: 17
+  stats:
+    strength: 15
+    magic: 12
+    endurance: 10
+    agility: 14
+    luck: 8
+  affinities:
+    elec: resist
+    wind: weak
+    light: "null"
+    dark: "null"
+  skills:
+    - skill: Regenerate 1
+      level: 17
+    - skill: Assault Dive
+      level: 17
+    - skill: Rebellion
+      level: 17
+    - skill: Sharp Student
+      level: 18
+    - skill: Swift Strike
+      level: 20
+    - skill: Resist Dizzy
+      level: 22
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-neko-shogun-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442865
+  unsure: inheritance type not given by any source reached
+- name: Setanta
+  arcana: Star
+  level: 29
+  stats:
+    strength: 26
+    magic: 19
+    endurance: 17
+    agility: 21
+    luck: 15
+  affinities:
+    pierce: resist
+    fire: weak
+    elec: "null"
+    dark: weak
+  skills:
+    - skill: Torrent Shot
+      level: 29
+    - skill: Auto-Tarukaja
+      level: 29
+    - skill: Sharp Student
+      level: 29
+    - skill: Zionga
+      level: 30
+    - skill: Charge
+      level: 31
+    - skill: Shift Boost
+      level: 33
+    - skill: Resist Fire
+      level: 34
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-setanta-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442866
+  unsure: inheritance type not given by any source reached
+- name: Cendrillon
+  arcana: Star
+  level: 36
+  dlc: p5r-1
+  inherit: light a
+  stats:
+    strength: 25
+    magic: 22
+    endurance: 20
+    agility: 28
+    luck: 20
+  affinities:
+    light: resist
+    dark: weak
+  skills:
+    - skill: Neuro Slash
+      level: 36
+    - skill: Makouga
+      level: 36
+    - skill: Slash Driver
+      level: 36
+    - skill: Revolution
+      level: 37
+    - skill: Null Dizzy
+      level: 38
+    - skill: Vidyaraja's Blessing
+      level: 40
+    - skill: Tempest Slash
+      level: 42
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Kaiwan
+  arcana: Star
+  level: 42
+  stats:
+    strength: 23
+    magic: 28
+    endurance: 25
+    agility: 25
+    luck: 32
+  affinities:
+    pierce: weak
+    fire: resist
+    ice: resist
+    dark: resist
+  skills:
+    - skill: Virus Breath
+      level: 42
+    - skill: Eerie Sound
+      level: 42
+    - skill: Spirit Drain
+      level: 42
+    - skill: Vile Assault
+      level: 43
+    - skill: Evil Smile
+      level: 44
+    - skill: Invigorate 2
+      level: 46
+    - skill: Evade Pierce
+      level: 47
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-kaiwan-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442868
+  unsure: >-
+    inheritance type not given by any source reached; Game8 lists different
+    learned skills (Brave Blade 64, Charge 66, High Counter 67, Vorpal Blade
+    70), looks like a copy error; used Samurai Gamers
+- name: Ganesha
+  arcana: Star
+  level: 51
+  stats:
+    strength: 39
+    magic: 31
+    endurance: 34
+    agility: 20
+    luck: 40
+  affinities:
+    pierce: "null"
+    wind: drain
+    dark: weak
+  skills:
+    - skill: Deathbound
+      level: 51
+    - skill: Garudyne
+      level: 51
+    - skill: Revolution
+      level: 51
+    - skill: Gigantic Fist
+      level: 52
+    - skill: Charge
+      level: 54
+    - skill: Endure
+      level: 55
+    - skill: Repel Pierce
+      level: 57
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-ganesha-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442869
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
+  unsure: >-
+    inheritance type not given by any source reached; not on PowerPyx special
+    fusion list, so normal
+- name: Vanadis
+  arcana: Star
+  level: 58
+  dlc: p5r-2
+  inherit: light a
+  stats:
+    strength: 43
+    magic: 38
+    endurance: 30
+    agility: 42
+    luck: 33
+  affinities:
+    slash: resist
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Masquerade
+      level: 58
+    - skill: Kougaon
+      level: 58
+    - skill: Revolution
+      level: 58
+    - skill: Soul Chain
+      level: 59
+    - skill: Makougaon
+      level: 61
+    - skill: Brave Blade
+      level: 62
+    - skill: Ali Dance
+      level: 64
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Garuda
+  arcana: Star
+  level: 64
+  stats:
+    strength: 45
+    magic: 41
+    endurance: 35
+    agility: 51
+    luck: 36
+  affinities:
+    slash: resist
+    strike: resist
+    fire: resist
+    ice: weak
+    elec: weak
+    wind: resist
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Garudyne
+      level: 64
+    - skill: Tentarafoo
+      level: 64
+    - skill: Masukukaja
+      level: 64
+    - skill: Amrita Shower
+      level: 65
+    - skill: Magarudyne
+      level: 67
+    - skill: Panta Rhei
+      level: 70
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-garuda-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442870
+  unsure: >-
+    inheritance type not given by any source reached; both sources list only 6
+    skills
+- name: Houou
+  arcana: Star
+  level: 70
+  heart_item: Soul Sea Drop
+  stats:
+    strength: 35
+    magic: 57
+    endurance: 39
+    agility: 54
+    luck: 41
+  affinities:
+    pierce: weak
+    fire: drain
+    ice: resist
+    elec: weak
+    wind: "null"
+    light: drain
+  skills:
+    - skill: Maragidyne
+      level: 70
+    - skill: Samarecarm
+      level: 70
+    - skill: Mediarama
+      level: 70
+    - skill: Divine Grace
+      level: 71
+    - skill: Regenerate 3
+      level: 72
+    - skill: Null Pierce
+      level: 74
+    - skill: Salvation
+      level: 77
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-houou-feng-huang-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/443643
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Saturnus
+  arcana: Star
+  level: 76
+  unlock: Ryoji's Music Box (all Ryoji Linked Episodes)
+  heart_item: Black Sun Candle
+  stats:
+    strength: 43
+    magic: 70
+    endurance: 45
+    agility: 51
+    luck: 41
+  affinities:
+    fire: drain
+    ice: weak
+    wind: "null"
+  skills:
+    - skill: Inferno
+      level: 76
+    - skill: Maragidyne
+      level: 76
+    - skill: Concentrate
+      level: 76
+    - skill: Fire Amp
+      level: 77
+    - skill: Primal Force
+      level: 78
+    - skill: Heat Riser
+      level: 80
+    - skill: Repel Ice
+      level: 82
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-saturnus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442872
+    - https://n4g.com/articles/persona-3-reload-how-to-fuse-saturnus
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Helel
+  arcana: Star
+  level: 88
+  unlock: Star Social Link rank 10
+  stats:
+    strength: 63
+    magic: 63
+    endurance: 62
+    agility: 58
+    luck: 58
+  affinities:
+    slash: resist
+    strike: resist
+    pierce: resist
+    ice: weak
+    light: drain
+    dark: drain
+  skills:
+    - skill: Makougaon
+      level: 88
+    - skill: Heat Riser
+      level: 88
+    - skill: Salvation
+      level: 88
+    - skill: Morning Star
+      level: 90
+    - skill: Life Aid
+      level: 92
+    - skill: Spell Master
+      level: 94
+    - skill: Almighty Boost
+      level: 95
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-helel-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442873
+  unsure: >-
+    inheritance type not given by any source reached; unlock item name not found
+- name: Gurulu
+  arcana: Moon
+  level: 14
+  stats:
+    strength: 13
+    magic: 8
+    endurance: 10
+    agility: 12
+    luck: 6
+  affinities:
+    fire: weak
+    wind: resist
+    light: weak
+    dark: "null"
+  skills:
+    - skill: Eiha
+      level: 14
+    - skill: Power Slash
+      level: 14
+    - skill: Growth 1
+      level: 14
+    - skill: Raging Tiger
+      level: 15
+    - skill: Auto-Sukukaja
+      level: 16
+    - skill: Poison Mist
+      level: 18
+    - skill: Poison Boost
+      level: 19
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-gurr-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442874
+  unsure: >-
+    inheritance type not given by any source reached; Samurai Gamers spells it
+    Gurr
+- name: Yamata-no-Orochi
+  arcana: Moon
+  level: 25
+  heart_item: Soul Sea Driblet
+  stats:
+    strength: 19
+    magic: 19
+    endurance: 17
+    agility: 13
+    luck: 14
+  affinities:
+    slash: weak
+    ice: "null"
+    elec: "null"
+  skills:
+    - skill: Bufula
+      level: 25
+    - skill: Zio
+      level: 25
+    - skill: Single Shot
+      level: 25
+    - skill: Single-Target Boost
+      level: 26
+    - skill: Null Freeze
+      level: 27
+    - skill: Marakukaja
+      level: 29
+    - skill: Cruel Attack
+      level: 30
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-yamata-no-orochi-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442882
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not given by any source reached; Cruel Attack 30 only in
+    Samurai Gamers
+- name: Kaguya
+  arcana: Moon
+  level: 34
+  dlc: p4g
+  inherit: ice a
+  stats:
+    strength: 19
+    magic: 32
+    endurance: 28
+    agility: 19
+    luck: 11
+  affinities:
+    fire: weak
+    wind: resist
+    light: "null"
+    dark: "null"
+  skills:
+    - skill: Shining Arrows
+      level: 34
+    - skill: Mediarama
+      level: 34
+    - skill: Divine Grace
+      level: 34
+    - skill: Multi-Target Boost
+      level: 35
+    - skill: High Counter
+      level: 37
+    - skill: Amrita Shower
+      level: 38
+    - skill: Diarahan
+      level: 39
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+- name: Girimekhala
+  arcana: Moon
+  level: 39
+  stats:
+    strength: 36
+    magic: 26
+    endurance: 28
+    agility: 20
+    luck: 20
+  affinities:
+    slash: repel
+    pierce: repel
+    wind: weak
+    light: weak
+  skills:
+    - skill: Cruel Attack
+      level: 39
+    - skill: Mudoon
+      level: 39
+    - skill: Marakunda
+      level: 39
+    - skill: Virus Breath
+      level: 40
+    - skill: Heat Wave
+      level: 42
+    - skill: Mamudoon
+      level: 44
+    - skill: Repel Slash
+      level: 46
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-girimehkala-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442876
+  unsure: >-
+    inheritance type not given by any source reached; Samurai Gamers spells it
+    Girimehkala
+- name: Dionysus
+  arcana: Moon
+  level: 49
+  stats:
+    strength: 30
+    magic: 38
+    endurance: 26
+    agility: 30
+    luck: 33
+  affinities:
+    strike: resist
+    elec: repel
+    wind: weak
+  skills:
+    - skill: Ziodyne
+      level: 49
+    - skill: Marakukaja
+      level: 49
+    - skill: Makarakarn
+      level: 49
+    - skill: Resist Slash
+      level: 50
+    - skill: Mazionga
+      level: 51
+    - skill: Heat Wave
+      level: 52
+    - skill: Regenerate 3
+      level: 54
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-dionysus-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442877
+  unsure: >-
+    inheritance type not given by any source reached; resist Strike per Samurai
+    Gamers, resist Slash per Game8
+- name: Chernobog
+  arcana: Moon
+  level: 56
+  heart_item: Soul Sea Drop
+  stats:
+    strength: 48
+    magic: 41
+    endurance: 31
+    agility: 35
+    luck: 32
+  affinities:
+    slash: "null"
+    pierce: resist
+    fire: weak
+    dark: drain
+  skills:
+    - skill: Tempest Slash
+      level: 56
+    - skill: Maeiga
+      level: 56
+    - skill: Apt Pupil
+      level: 56
+    - skill: Eigaon
+      level: 57
+    - skill: Poison Mist
+      level: 58
+    - skill: Shift Amp
+      level: 60
+    - skill: Brave Blade
+      level: 61
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-chernobog-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442878
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: inheritance type not given by any source reached
+- name: Seth
+  arcana: Moon
+  level: 62
+  stats:
+    strength: 47
+    magic: 49
+    endurance: 42
+    agility: 29
+    luck: 35
+  affinities:
+    fire: repel
+    ice: weak
+    light: weak
+    dark: resist
+  skills:
+    - skill: Agidyne
+      level: 62
+    - skill: Garudyne
+      level: 62
+    - skill: Tetrakarn
+      level: 62
+    - skill: Makarakarn
+      level: 63
+    - skill: Fire Break
+      level: 64
+    - skill: Maragidyne
+      level: 66
+    - skill: Repel Ice
+      level: 68
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-seth-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442879
+  unsure: inheritance type not given by any source reached
+- name: Baal Zebul
+  arcana: Moon
+  level: 72
+  stats:
+    strength: 51
+    magic: 56
+    endurance: 45
+    agility: 42
+    luck: 41
+  affinities:
+    fire: weak
+    ice: resist
+    elec: resist
+    wind: resist
+    light: weak
+    dark: repel
+  skills:
+    - skill: Magarudyne
+      level: 72
+    - skill: Eigaon
+      level: 72
+    - skill: Megidola
+      level: 72
+    - skill: Matarukaja
+      level: 73
+    - skill: Ziodyne
+      level: 74
+    - skill: Maeigaon
+      level: 76
+    - skill: Panta Rhei
+      level: 78
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-baal-zebul-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442880
+  unsure: inheritance type not given by any source reached
+- name: Sandalphon
+  arcana: Moon
+  level: 80
+  unlock: Moon Social Link rank 10
+  heart_item: Prayer Angel Garland
+  stats:
+    strength: 53
+    magic: 53
+    endurance: 67
+    agility: 46
+    luck: 49
+  affinities:
+    strike: "null"
+    elec: resist
+    light: repel
+    dark: weak
+  skills:
+    - skill: Divine Judgement
+      level: 80
+    - skill: Mediarahan
+      level: 80
+    - skill: Akasha Arts
+      level: 80
+    - skill: Angelic Grace
+      level: 81
+    - skill: Makougaon
+      level: 83
+    - skill: Salvation
+      level: 84
+    - skill: Drain Dark
+      level: 87
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-sandalphon-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442881
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+  unsure: >-
+    inheritance type not given by any source reached; null Strike per Samurai
+    Gamers, null Slash per Game8; Game8 spells Divine Judgment; unlock item name
+    not found
+- name: Yatagarasu
+  arcana: Sun
+  level: 24
+  stats:
+    strength: 16
+    magic: 16
+    endurance: 14
+    agility: 24
+    luck: 13
+  affinities:
+    ice: weak
+    wind: resist
+    light: "null"
+  skills:
+    - skill: Growth 1
+      level: 24
+    - skill: Sukunda
+      level: 24
+    - skill: Zan-ei
+      level: 24
+    - skill: Sukukaja
+      level: 25
+    - skill: Diarama
+      level: 26
+    - skill: Infuriate
+      level: 28
+    - skill: Masukunda
+      level: 30
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-yatagarasu-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442883
+  unsure: inheritance type not found in sources
+- name: Thunderbird
+  arcana: Sun
+  level: 35
+  inherit: magic a
+  stats:
+    strength: 18
+    magic: 28
+    endurance: 18
+    agility: 32
+    luck: 21
+  affinities:
+    pierce: weak
+    elec: drain
+    light: "null"
+  skills:
+    - skill: Mazionga
+      level: 35
+    - skill: Shock Boost
+      level: 35
+    - skill: Counterstrike
+      level: 36
+    - skill: Rebellion
+      level: 37
+    - skill: Ziodyne
+      level: 39
+    - skill: Null Elec
+      level: 41
+  sources:
+    - https://megatenwiki.com/wiki/Gameplay:Thunderbird
+    - https://samurai-gamers.com/persona-3-reload/p3re-thunderbird-persona-guide/
+- name: Quetzalcoatl
+  arcana: Sun
+  level: 45
+  stats:
+    strength: 25
+    magic: 35
+    endurance: 33
+    agility: 30
+    luck: 25
+  affinities:
+    ice: "null"
+    wind: resist
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Bufula
+      level: 45
+    - skill: Garudyne
+      level: 45
+    - skill: Growth 3
+      level: 45
+    - skill: Single-Target Boost
+      level: 46
+    - skill: Bufudyne
+      level: 48
+    - skill: Resist Ailments
+      level: 50
+    - skill: Ice Amp
+      level: 51
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-quetzalcoatl-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442884
+  unsure: inheritance type not found in sources
+- name: Jatayu
+  arcana: Sun
+  level: 55
+  inherit: slash a
+  heart_item: Soul Sea Drop
+  stats:
+    strength: 33
+    magic: 40
+    endurance: 30
+    agility: 50
+    luck: 28
+  affinities:
+    pierce: weak
+    fire: resist
+    ice: resist
+    elec: weak
+    wind: drain
+    light: resist
+  skills:
+    - skill: Garudyne
+      level: 55
+    - skill: Magarula
+      level: 55
+    - skill: Growth 3
+      level: 55
+    - skill: Masukunda
+      level: 56
+    - skill: Evade Pierce
+      level: 58
+    - skill: Amrita Shower
+      level: 59
+    - skill: Magarudyne
+      level: 61
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-jatayu-persona-guide/
+    - https://megatenwiki.com/wiki/Gameplay:Jatayu
+    - https://fusionhelper.com/p3r/personas/jatayu/
+  unsure: >-
+    heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 60)
+- name: Horus
+  arcana: Sun
+  level: 67
+  unlock: Akihiko's Linked Episode complete (Akihiko's Hand Wraps)
+  inherit: light a
+  heart_item: Eye of Wadjet
+  stats:
+    strength: 42
+    magic: 53
+    endurance: 34
+    agility: 48
+    luck: 40
+  affinities:
+    ice: resist
+    elec: "null"
+    light: repel
+    dark: weak
+  skills:
+    - skill: Mahamaon
+      level: 67
+    - skill: Growth 3
+      level: 67
+    - skill: Auto Masuku
+      level: 67
+    - skill: Samarecarm
+      level: 68
+    - skill: Kougaon
+      level: 70
+    - skill: Amrita Shower
+      level: 71
+    - skill: Evade Dark
+      level: 73
+  sources:
+    - https://megatenwiki.com/wiki/Gameplay:Horus
+    - https://samurai-gamers.com/persona-3-reload/p3re-horus-persona-guide/
+    - https://fusionhelper.com/p3r/personas/horus/
+  unsure: >-
+    heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 72)
+- name: Vishnu
+  arcana: Sun
+  level: 78
+  stats:
+    strength: 65
+    magic: 55
+    endurance: 50
+    agility: 53
+    luck: 42
+  affinities:
+    ice: "null"
+    elec: "null"
+    light: drain
+    dark: weak
+  skills:
+    - skill: Akasha Arts
+      level: 78
+    - skill: Bufudyne
+      level: 78
+    - skill: Ziodyne
+      level: 78
+    - skill: Panta Rhei
+      level: 79
+    - skill: Concentrate
+      level: 80
+    - skill: Ali Dance
+      level: 82
+    - skill: Salvation
+      level: 84
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-vishnu-persona-guide/
+    - https://fusionhelper.com/p3r/personas/vishnu/
+    - https://game8.co/games/Persona-3-Reload/archives/442888
+  unsure: inheritance type not found in sources
+- name: Asura
+  arcana: Sun
+  level: 85
+  fusion: special
+  unlock: >-
+    Sun rank 10; Rakshasa + Girimekhala + Bishamonten + Qitian Dasheng + Atavaka
+    + Vishnu
+  stats:
+    strength: 75
+    magic: 55
+    endurance: 58
+    agility: 50
+    luck: 54
+  affinities:
+    strike: "null"
+    fire: drain
+    wind: weak
+    light: "null"
+  skills:
+    - skill: Agidyne
+      level: 85
+    - skill: Akasha Arts
+      level: 85
+    - skill: Unshaken Will
+      level: 85
+    - skill: Heat Riser
+      level: 86
+    - skill: Strike Amp
+      level: 88
+    - skill: God's Hand
+      level: 90
+    - skill: Firm Stance
+      level: 91
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-asura-persona-guide/
+    - https://fusionhelper.com/p3r/personas/asura/
+    - https://game8.co/games/Persona-3-Reload/archives/442889
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
+  unsure: >-
+    inheritance type not found in sources; Game8 skill list omits Heat Riser (SG
+    and fusionhelper have it at 86)
+- name: Anubis
+  arcana: Judgement
+  level: 40
+  stats:
+    strength: 27
+    magic: 35
+    endurance: 30
+    agility: 21
+    luck: 26
+  affinities:
+    light: "null"
+    dark: "null"
+  skills:
+    - skill: Hamaon
+      level: 40
+    - skill: Mudoon
+      level: 40
+    - skill: Maeiga
+      level: 40
+    - skill: Makouga
+      level: 41
+    - skill: Makarakarn
+      level: 43
+    - skill: Growth 2
+      level: 44
+    - skill: Resist Dark
+      level: 45
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-anubis-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442891
+  unsure: inheritance type not found in sources
+- name: Trumpeter
+  arcana: Judgement
+  level: 59
+  inherit: almighty
+  stats:
+    strength: 44
+    magic: 44
+    endurance: 37
+    agility: 35
+    luck: 33
+  affinities:
+    ice: "null"
+    wind: weak
+    light: repel
+    dark: "null"
+  skills:
+    - skill: Hamaon
+      level: 59
+    - skill: Mudoon
+      level: 59
+    - skill: High Counter
+      level: 59
+    - skill: Makougaon
+      level: 60
+    - skill: Resist Ailments
+      level: 62
+    - skill: Mediarahan
+      level: 63
+    - skill: Debilitate
+      level: 65
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-trumpeter-persona-guide/
+    - https://fusionhelper.com/p3r/personas/trumpeter/
+    - https://megatenwiki.com/wiki/Gameplay:Trumpeter
+  unsure: >-
+    megatenwiki Episode Aigis table gives learn levels 60/61/62/63; used SG and
+    fusionhelper
+- name: Michael
+  arcana: Judgement
+  level: 70
+  unlock: Ken's Social Link max (Ken's Silver Key)
+  stats:
+    strength: 56
+    magic: 48
+    endurance: 46
+    agility: 37
+    luck: 42
+  affinities:
+    slash: resist
+    pierce: resist
+    wind: weak
+    light: repel
+    dark: resist
+  skills:
+    - skill: Heaven's Blade
+      level: 70
+    - skill: Divine Judgment
+      level: 70
+    - skill: Angelic Grace
+      level: 70
+    - skill: Makougaon
+      level: 72
+    - skill: Maziodyne
+      level: 73
+    - skill: Heat Riser
+      level: 75
+    - skill: Drain Pierce
+      level: 77
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-michael-persona-guide/
+    - https://fusionhelper.com/p3r/personas/michael/
+    - https://game8.co/games/Persona-3-Reload/archives/442893
+  unsure: >-
+    inheritance type not found in sources; SG spells it Divine Judgement
+- name: Satan
+  arcana: Judgement
+  level: 82
+  stats:
+    strength: 55
+    magic: 68
+    endurance: 52
+    agility: 43
+    luck: 53
+  affinities:
+    fire: resist
+    ice: repel
+    wind: weak
+    dark: drain
+  skills:
+    - skill: Diamond Dust
+      level: 82
+    - skill: Maeigaon
+      level: 82
+    - skill: Resist Ailments
+      level: 82
+    - skill: Megidolaon
+      level: 83
+    - skill: Concentrate
+      level: 84
+    - skill: Debilitate
+      level: 86
+    - skill: Repel Wind
+      level: 88
+    - skill: Black Viper
+      level: 89
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-satan-persona-guide/
+    - https://fusionhelper.com/p3r/personas/satan/
+    - https://game8.co/games/Persona-3-Reload/archives/442894
+  unsure: inheritance type not found in sources
+- name: Lucifer
+  arcana: Judgement
+  level: 89
+  fusion: special
+  unlock: >-
+    Elizabeth's Request #81; Samael + Abaddon + Beelzebub + Satan + Helel
+  stats:
+    strength: 70
+    magic: 70
+    endurance: 61
+    agility: 51
+    luck: 55
+  affinities:
+    fire: drain
+    elec: drain
+    dark: repel
+  skills:
+    - skill: Megidolaon
+      level: 89
+    - skill: Debilitate
+      level: 89
+    - skill: Brave Blade
+      level: 89
+    - skill: Inferno
+      level: 90
+    - skill: Panta Rhei
+      level: 92
+    - skill: Diamond Dust
+      level: 94
+    - skill: Resist Phys
+      level: 96
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-lucifer-persona-guide/
+    - https://fusionhelper.com/p3r/personas/lucifer/
+    - https://game8.co/games/Persona-3-Reload/archives/442895
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
+  unsure: inheritance type not found in sources
+- name: Messiah
+  arcana: Judgement
+  level: 91
+  fusion: special
+  unlock: Judgement rank 10; Orpheus + Thanatos
+  inherit: light a
+  heart_item: Savior's Augite
+  stats:
+    strength: 65
+    magic: 70
+    endurance: 62
+    agility: 59
+    luck: 59
+  affinities:
+    fire: resist
+    ice: resist
+    elec: resist
+    wind: resist
+    light: repel
+    dark: repel
+  skills:
+    - skill: Megidolaon
+      level: 91
+    - skill: God's Hand
+      level: 91
+    - skill: Salvation
+      level: 91
+    - skill: Enduring Soul
+      level: 92
+    - skill: Regenerate 3
+      level: 93
+    - skill: Invigorate 3
+      level: 94
+    - skill: Null Phys
+      level: 96
+    - skill: Magic Ability
+      level: 98
+  sources:
+    - https://megatenwiki.com/wiki/Gameplay:Messiah
+    - https://samurai-gamers.com/persona-3-reload/p3re-messiah-persona-guide/
+    - https://fusionhelper.com/p3r/personas/messiah/
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
+  unsure: >-
+    heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 99); Episode
+    Aigis table has Null Phys 95, Magic Ability 96
+- name: Nidhoggr
+  arcana: Aeon
+  level: 47
+  inherit: elec d
+  stats:
+    strength: 36
+    magic: 29
+    endurance: 43
+    agility: 21
+    luck: 28
+  affinities:
+    pierce: resist
+    ice: "null"
+    elec: "null"
+    wind: weak
+    light: weak
+    dark: resist
+  skills:
+    - skill: Matarunda
+      level: 47
+    - skill: Mudoon
+      level: 47
+    - skill: Heat Wave
+      level: 47
+    - skill: Virus Breath
+      level: 48
+    - skill: Stagnant Air
+      level: 49
+    - skill: Ailment Boost
+      level: 51
+    - skill: Null Light
+      level: 53
+  sources:
+    - https://megatenwiki.com/wiki/Gameplay:Nidhoggr
+    - https://samurai-gamers.com/persona-3-reload/p3re-nidhoggr-persona-guide/
+  unsure: >-
+    Null Light level: megatenwiki Reload 53 (Episode Aigis 51, Ailment Boost
+    50); SG says 33; used megatenwiki Reload table
+- name: Uriel
+  arcana: Aeon
+  level: 57
+  stats:
+    strength: 47
+    magic: 42
+    endurance: 35
+    agility: 36
+    luck: 30
+  affinities:
+    slash: resist
+    fire: drain
+    ice: weak
+    elec: "null"
+    light: "null"
+    dark: weak
+  skills:
+    - skill: Vorpal Blade
+      level: 57
+    - skill: Kougaon
+      level: 57
+    - skill: Sharp Student
+      level: 57
+    - skill: Agidyne
+      level: 58
+    - skill: Angelic Grace
+      level: 60
+    - skill: Mahamaon
+      level: 61
+    - skill: Heaven's Blade
+      level: 63
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-uriel-persona-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/442897
+  unsure: >-
+    inheritance type not found in sources; Game8 also lists Dark under Repel;
+    used SG (Dark weak, also on Game8)
+- name: Ananta
+  arcana: Aeon
+  level: 73
+  stats:
+    strength: 51
+    magic: 51
+    endurance: 68
+    agility: 35
+    luck: 42
+  affinities:
+    slash: weak
+    pierce: resist
+    ice: drain
+    elec: weak
+    light: "null"
+  skills:
+    - skill: Vile Assault
+      level: 73
+    - skill: Dekunda
+      level: 73
+    - skill: Auto Maraku
+      level: 73
+    - skill: Evade Slash
+      level: 74
+    - skill: Resist Ailments
+      level: 75
+    - skill: Growth 3
+      level: 77
+    - skill: Drain Slash
+      level: 80
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-ananta-persona-guide/
+    - https://fusionhelper.com/p3r/personas/ananta/
+    - https://game8.co/games/Persona-3-Reload/archives/442899
+  unsure: inheritance type not found in sources
+- name: Metatron
+  arcana: Aeon
+  level: 87
+  fusion: special
+  unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
+  stats:
+    strength: 60
+    magic: 65
+    endurance: 65
+    agility: 55
+    luck: 53
+  affinities:
+    fire: repel
+    ice: resist
+    elec: weak
+    wind: repel
+    light: repel
+    dark: weak
+  skills:
+    - skill: Makougaon
+      level: 87
+    - skill: Divine Judgment
+      level: 87
+    - skill: God's Hand
+      level: 87
+    - skill: Megidolaon
+      level: 89
+    - skill: Salvation
+      level: 90
+    - skill: Light Amp
+      level: 92
+    - skill: Repel Elec
+      level: 94
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-metatron-persona-guide/
+    - https://fusionhelper.com/p3r/personas/metatron/
+    - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
+  unsure: >-
+    inheritance type not found in sources; SG spells it Divine Judgement

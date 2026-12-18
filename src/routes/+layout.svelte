@@ -13,6 +13,7 @@
     const game = new Game();
 
     let main;
+    let headerHeight = $state();
 
     const showActiveSchedule = () => {
         if (page.route.id !== "/") goto("#/", { replaceState: true });
@@ -23,8 +24,8 @@
     });
 </script>
 
-<Header {game} {showActiveSchedule} />
+<Header {game} {showActiveSchedule} bind:height={headerHeight} />
 
-<main bind:this={main} tabindex="-1">
+<main bind:this={main} tabindex="-1" style:--header-height="{headerHeight}px">
     {@render children()}
 </main>

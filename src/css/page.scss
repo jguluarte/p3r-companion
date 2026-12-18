@@ -1,18 +1,36 @@
+@use "sass:map";
 @use "colors" as *;
 
 $body-font:
     -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
     cantarell, sans-serif;
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
+$label-font: 700 11px $mono-font;
+$title-tracking: 0.01em;
 
-$page-width: 1400px;
-$phone-width: 520px;
-$one-row-header-width: 724px;
+$page-width-phone: 520px;
+$page-width-tablet: 724px;
+$page-width-desktop: 1400px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
+
+@mixin label($tracking: 0.06em) {
+    font: $label-font;
+    letter-spacing: $tracking;
+    text-transform: uppercase;
+}
+
+@mixin title {
+    margin: 26px 4px 8px;
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: $title-tracking;
+    color: $accent;
+}
 
 * {
     box-sizing: border-box;
@@ -28,16 +46,8 @@ a {
     color: $accent;
 }
 
-h1,
 h2 {
-    font-weight: 700;
-    letter-spacing: 0.01em;
-}
-
-h2 {
-    font-size: 26px;
-    margin: 26px 4px 8px;
-    color: $accent;
+    @include title;
 }
 
 button {
@@ -61,77 +71,85 @@ button {
 // ===========================
 
 @function header-inset($side) {
-    @return max(16px, env(safe-area-inset-#{$side}), (100% - $page-width) / 2);
+    $page-inset: calc((100% - $page-width-desktop) / 2);
+
+    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
 }
 
-h1 {
-    margin: 0;
-    padding: 20px header-inset(right) 8px header-inset(left);
-    background: $bg-color-alt;
-    font-size: 34px;
-    line-height: 1.05;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 12px;
-    padding: 4px header-inset(right) 0 header-inset(left);
-    background: $bg-color-alt;
-    border-bottom: $edge;
-
-    @media (width < $one-row-header-width) {
-        row-gap: 6px;
+body {
+    h1,
+    app-header {
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
     }
 
-    group {
+    h1 {
+        margin: 0;
+        padding-block: 20px 8px;
+        font-size: 34px;
+        line-height: 1.05;
+        letter-spacing: $title-tracking;
+    }
+
+    app-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
         display: flex;
-        flex: 2 1 280px;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-    }
+        gap: 0 12px;
+        padding-top: 4px;
+        border-bottom: $edge;
 
-    nav {
-        display: flex;
-        gap: 2px;
-        flex: 1 1 400px;
-
-        @media (width < $one-row-header-width) {
-            border-top: $edge;
+        @media (width < $page-width-tablet) {
+            row-gap: 6px;
         }
 
-        tab {
-            flex: 1;
-            display: grid;
-            min-height: $touch-target;
+        group {
+            display: flex;
+            flex: 2 1 280px;
+            align-items: center;
+            gap: 8px;
+        }
 
-            font: 700 12px $mono-font;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: $text-color-alt;
+        nav {
+            display: flex;
+            gap: 2px;
+            flex: 1 1 400px;
 
-            border-bottom: 3px solid transparent;
-
-            &:has([aria-current="page"]) {
-                color: $text-color;
-                border-bottom-color: $accent;
+            @media (width < $page-width-tablet) {
+                border-top: $edge;
             }
 
-            &[aria-disabled="true"] {
-                place-items: center;
-                opacity: 0.4;
-                cursor: default;
-            }
-
-            a {
+            tab {
+                flex: 1;
                 display: grid;
-                place-items: center;
-                color: inherit;
-                text-decoration: none;
+                min-height: $touch-target;
+
+                @include label(0.08em);
+                font-size: 12px;
+                color: $text-color-alt;
+
+                border-bottom: 3px solid transparent;
+
+                &:has([aria-current="page"]) {
+                    color: $text-color;
+                    border-bottom-color: $accent;
+                }
+
+                &[aria-disabled="true"] {
+                    place-items: center;
+                    opacity: 0.4;
+                    cursor: default;
+                }
+
+                a {
+                    display: grid;
+                    place-items: center;
+                    color: inherit;
+                    text-decoration: none;
+                }
             }
         }
     }
@@ -173,7 +191,7 @@ settings {
     border-radius: 14px;
     box-shadow: 0 16px 40px $shadow;
 
-    @media (width <= $phone-width) {
+    @media (width <= $page-width-phone) {
         position: fixed;
         inset: auto 0 0;
         width: auto;
@@ -224,11 +242,11 @@ settings {
         border-color: $border;
     }
 
-    @media (width >= $one-row-header-width) {
+    @media (width >= $page-width-tablet) {
         font-size: 15px;
     }
 
-    @media (width < $one-row-header-width) {
+    @media (width < $page-width-tablet) {
         min-height: $bar-button-size;
         border-color: $border;
     }
@@ -239,11 +257,10 @@ settings {
     }
 
     time-of-day {
-        font: 700 11px/1.3 $mono-font;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        @include label(0.05em);
+        line-height: 1.3;
 
-        @media (width >= $one-row-header-width) {
+        @media (width >= $page-width-tablet) {
             font-size: 13px;
         }
     }
@@ -254,12 +271,197 @@ settings {
 // ===========================
 
 main {
-    max-width: $page-width;
+    max-width: $page-width-desktop;
     margin: auto;
     padding: 0 max(12px, env(safe-area-inset-right)) 0
         max(12px, env(safe-area-inset-left));
 
     &:focus-visible {
         outline: none;
+    }
+}
+
+section {
+    header {
+        @include title;
+    }
+}
+
+// ===========================
+// Persona
+// ===========================
+
+persona {
+    $pill-edge: 45%;
+
+    @each $arcana, $color in $arcana-colors {
+        &[data-arcana="#{$arcana}"] {
+            --arcana-color: #{$color};
+        }
+    }
+
+    arcana,
+    tag {
+        @include label;
+
+        border: $edge;
+    }
+
+    arcana {
+        padding: 4px 7px 3px;
+
+        line-height: 1;
+        color: var(--arcana-color);
+
+        background: tint(var(--arcana-color), 16%);
+        border-color: tint(var(--arcana-color), $pill-edge);
+        border-radius: 999px;
+    }
+
+    tags {
+        display: flex;
+
+        tag {
+            padding: 2px 5px;
+
+            color: $text-color-alt;
+
+            border-radius: 6px;
+
+            &.dlc {
+                color: $dlc;
+                border-color: tint($dlc, $pill-edge);
+            }
+        }
+    }
+
+    elemental-affinities {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(26px, 1fr);
+        gap: 2px;
+
+        font: $label-font;
+        line-height: 1.1;
+        color: $text-color-alt;
+
+        element {
+            display: grid;
+            place-items: center;
+            min-height: 28px;
+            padding: 2px 0;
+
+            background: $bg-color;
+            border-radius: 5px;
+
+            b {
+                font-weight: inherit;
+                color: $text-color-alt;
+            }
+
+            @each $affinity, $colors in $affinity-colors {
+                &[data-affinity="#{$affinity}"] {
+                    color: map.get($colors, text);
+
+                    @if map.has-key($colors, box) {
+                        background: map.get($colors, box);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ===========================
+// Persona list
+// ===========================
+
+persona-list {
+    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
+    $affinities-column: [affinities] minmax(min-content, 1fr);
+
+    --cell-inset: 10px;
+
+    display: grid;
+    grid-template-columns: $columns $affinities-column;
+    column-gap: calc(2 * var(--cell-inset));
+    margin-bottom: 12px;
+    font-size: 14px;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 12px;
+    overflow: clip;
+
+    @media (width < $page-width-tablet) {
+        --cell-inset: 6px;
+
+        grid-template-columns: $columns;
+    }
+
+    columns,
+    persona {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-auto-flow: dense;
+        place-items: center start;
+        padding-inline: var(--cell-inset);
+        border-left: 4px solid transparent;
+    }
+
+    arcana {
+        grid-column: arcana;
+    }
+
+    name {
+        grid-column: name;
+    }
+
+    tags {
+        grid-column: tags;
+    }
+
+    level {
+        grid-column: level;
+    }
+
+    elemental-affinities {
+        grid-column: affinities;
+
+        @media (width < $page-width-tablet) {
+            display: none;
+        }
+    }
+
+    columns {
+        position: sticky;
+        top: var(--header-height);
+        padding-block: 8px;
+
+        @include label;
+        color: $text-color-alt;
+        background: $bg-color-alt;
+
+        heading {
+            grid-column: arcana / level;
+        }
+    }
+
+    persona {
+        padding-block: 2px;
+        border-top: $edge;
+        border-left-color: var(--arcana-color);
+
+        name {
+            padding: 12px 0;
+            font-weight: 600;
+        }
+
+        level {
+            font: $label-font;
+            font-size: 13px;
+            color: $text-color-alt;
+        }
     }
 }

@@ -1,0 +1,127 @@
+import { afterEach, describe, expect, test } from "vitest";
+import { cleanup, render, screen } from "@testing-library/svelte";
+
+import { AFFINITY, ELEMENT } from "@constants";
+import { Persona } from "@js/persona/persona.js";
+import * as fixture from "@js/persona/test/fixtures.js";
+
+import PersonaList from "@components/personas/PersonaList.svelte";
+
+afterEach(cleanup);
+
+const pixie = Persona.fromYAML(fixture.pixie);
+const nekomata = Persona.fromYAML(fixture.nekomata);
+const jackFrost = Persona.fromYAML(fixture.jackFrost);
+
+function renderList(personas) {
+  const { container } = render(PersonaList, { props: { personas } });
+
+  return container.querySelector("persona-list");
+}
+
+function renderEntry(persona) {
+  return renderList([persona]).querySelector("persona");
+}
+
+function piecesOf(element) {
+  return new Set([...element.children].map((piece) => piece.localName));
+}
+
+function affinityLabel(element, affinity) {
+  return `${element.name}: ${affinity.name}`;
+}
+
+describe("the Persona list", () => {
+  test("has an entry for each Persona", () => {
+    const list = renderList([pixie, nekomata, jackFrost]);
+
+    expect(list.querySelectorAll("persona")).toHaveLength(3);
+  });
+
+  test("heads the Persona, level and affinity columns", () => {
+    const list = renderList([pixie]);
+    const columns = list.querySelector("columns");
+
+    expect(piecesOf(columns)).toEqual(
+      new Set(["heading", "level", "elemental-affinities"]),
+    );
+  });
+});
+
+describe("a Persona's entry", () => {
+  test("shows its Arcana, name and level", () => {
+    const entry = renderEntry(pixie);
+
+    expect(entry.querySelector("arcana").textContent).toBe("Lovers");
+    expect(entry.querySelector("name").textContent).toBe("Pixie");
+    expect(entry.querySelector("level").textContent).toBe("2");
+  });
+
+  test("is made of its Arcana, name, level, affinities and tags", () => {
+    const entry = renderEntry(pixie);
+
+    expect(piecesOf(entry)).toEqual(
+      new Set(["arcana", "name", "level", "elemental-affinities", "tags"]),
+    );
+  });
+
+  test("carries its Arcana for the stylesheet to colour", () => {
+    const entry = renderEntry(pixie);
+
+    expect(entry.dataset.arcana).toBe(pixie.arcana.name);
+  });
+
+  test("tags a DLC Persona", () => {
+    const entry = renderEntry(Persona.fromYAML(fixture.arsene));
+
+    expect(entry.querySelector("tag.dlc").textContent).toBe("DLC");
+  });
+
+  test("tags a special Persona", () => {
+    const entry = renderEntry(Persona.fromYAML(fixture.blackFrost));
+
+    expect(entry.querySelector("tag.fusion").textContent).toBe("Special");
+  });
+
+  test("leaves its tags empty for a normal Persona", () => {
+    const entry = renderEntry(jackFrost);
+
+    expect(entry.querySelector("tags").children).toHaveLength(0);
+  });
+});
+
+describe("a Persona's elemental affinities", () => {
+  test("name its affinity to each element", () => {
+    renderList([pixie]);
+    const elements = Object.values(ELEMENT);
+    const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
+    const elecResist = affinityLabel(ELEMENT.ELEC, AFFINITY.RESIST);
+
+    expect(screen.getAllByRole("img")).toHaveLength(elements.length);
+    expect(screen.getByRole("img", { name: iceWeak })).toBeTruthy();
+    expect(screen.getByRole("img", { name: elecResist })).toBeTruthy();
+  });
+
+  test("name an element it's normal to", () => {
+    renderList([pixie]);
+    const slashNormal = affinityLabel(ELEMENT.SLASH, AFFINITY.NORMAL);
+
+    expect(screen.getByRole("img", { name: slashNormal })).toBeTruthy();
+  });
+
+  test("show the element's acronym, then the affinity's", () => {
+    renderList([pixie]);
+    const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
+    const ice = screen.getByRole("img", { name: iceWeak });
+
+    expect(ice.textContent).toBe(ELEMENT.ICE.acronym + AFFINITY.WEAK.acronym);
+  });
+
+  test("carry their affinity for the stylesheet to colour", () => {
+    renderList([pixie]);
+    const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
+    const ice = screen.getByRole("img", { name: iceWeak });
+
+    expect(ice.dataset.affinity).toBe(AFFINITY.WEAK.name);
+  });
+});

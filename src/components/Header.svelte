@@ -4,7 +4,7 @@
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
 
-    let { game, showActiveSchedule } = $props();
+    let { game, showActiveSchedule, height = $bindable() } = $props();
 
     const tabs = [
         { route: "/", name: "Schedule" },
@@ -20,7 +20,7 @@
 
 <h1>Persona 3 Reload companion</h1>
 
-<header>
+<app-header bind:offsetHeight={height}>
     <group>
         <Settings />
         <GameState {game} onclick={showActiveSchedule} />
@@ -39,4 +39,4 @@
             {/if}
         {/each}
     </nav>
-</header>
+</app-header>
