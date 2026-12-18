@@ -32,28 +32,28 @@ export class Timeline {
   }
 
   static fromYAML(yaml) {
-    return new Timeline(yaml.flatMap(Timeline.#readDay));
+    return new Timeline(yaml.flatMap(Timeline.#parseDay));
   }
 
-  static #readDay(day) {
+  static #parseDay(day) {
     const { date, ...times } = DaySchema.parse(day);
     const schedules = [];
 
     for (const [name, time] of Object.entries(TIME_OF_DAY)) {
-      for (const entry of times[timeKey(name)]) {
-        schedules.push(Timeline.#readEntry({ ...entry, date, time }));
+      for (const activity of times[timeKey(name)]) {
+        schedules.push(Timeline.#parseActivity({ ...activity, date, time }));
       }
     }
 
     return schedules;
   }
 
-  static #readEntry(entry) {
-    if (entry.type === SCHEDULE_TYPE.SOCIAL) {
-      return SocialLinkEvent.fromYAML(entry);
+  static #parseActivity(activity) {
+    if (activity.type === SCHEDULE_TYPE.SOCIAL) {
+      return SocialLinkEvent.fromYAML(activity);
     }
 
-    return Activity.fromYAML(entry);
+    return Activity.fromYAML(activity);
   }
 
   get days() {
