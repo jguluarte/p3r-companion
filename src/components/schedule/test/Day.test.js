@@ -39,7 +39,8 @@ describe("a Day", () => {
     renderDay([fixture.afterSchool]);
 
     const { arcana, text, rank, answers } = fixture.kazushi;
-    const name = `${arcana} ${text} → ${arcana} ${rank} ${answers.join(", ")}`;
+    const choices = answers.join(" ");
+    const name = `${arcana} ${text} → ${arcana} ${rank} Answers: ${choices}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });

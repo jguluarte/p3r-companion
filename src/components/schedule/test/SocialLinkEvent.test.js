@@ -37,7 +37,8 @@ describe("a Social Link event's entry", () => {
     renderEvent(fixture.kazushi);
 
     const { arcana, text, rank, answers } = fixture.kazushi;
-    const name = `${arcana} ${text} → ${arcana} ${rank} ${answers.join(", ")}`;
+    const choices = answers.join(" ");
+    const name = `${arcana} ${text} → ${arcana} ${rank} Answers: ${choices}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
@@ -46,7 +47,8 @@ describe("a Social Link event's entry", () => {
     renderEvent(fixture.yukoEvent);
 
     const { arcana, text, answers } = fixture.yukoEvent;
-    const name = `${arcana} ${text} ${answers.join(", ")}`;
+    const choices = answers.join(" ");
+    const name = `${arcana} ${text} Answers: ${choices}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
@@ -70,12 +72,12 @@ describe("a Social Link event's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("holds its answers on their own, apart from its words", () => {
+  test("holds each answer on its own, apart from its words", () => {
     renderEvent(fixture.oldCouple);
 
-    const answers = fixture.oldCouple.answers.join(", ");
-
-    expect(screen.getAllByText(answers)).toHaveLength(1);
+    expect(screen.getAllByText("Answers:")).toHaveLength(1);
+    expect(screen.getAllByText("1")).toHaveLength(2);
+    expect(screen.getAllByText("Any")).toHaveLength(3);
   });
 
   test("carries its Arcana for the stylesheet to colour", () => {
