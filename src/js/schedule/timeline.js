@@ -21,7 +21,7 @@ const timeKey = (name) => name.toLowerCase();
 const timeKeys = Object.keys(TIME_OF_DAY).map(timeKey);
 const EntriesSchema = z.array(z.looseObject({})).default([]);
 
-const DateSchema = z.strictObject({
+const DaySchema = z.strictObject({
   date: z.date(),
   ...Object.fromEntries(timeKeys.map((key) => [key, EntriesSchema])),
 });
@@ -32,11 +32,11 @@ export class Timeline {
   }
 
   static fromYAML(yaml) {
-    return new Timeline(yaml.flatMap(Timeline.#readDate));
+    return new Timeline(yaml.flatMap(Timeline.#readDay));
   }
 
-  static #readDate(yaml) {
-    const { date, ...times } = DateSchema.parse(yaml);
+  static #readDay(day) {
+    const { date, ...times } = DaySchema.parse(day);
     const schedules = [];
 
     for (const [name, time] of Object.entries(TIME_OF_DAY)) {

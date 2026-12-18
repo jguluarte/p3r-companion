@@ -42,7 +42,7 @@ describe("the Timeline", () => {
     expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
   });
 
-  test("orders a date's times of day as the day runs, not as keyed", () => {
+  test("orders a day's times of day as it runs, not as keyed", () => {
     const { april21 } = fixture;
     const darkHourFirst = {
       date: april21.date,
