@@ -30,7 +30,7 @@ export class Timeline {
   }
 
   static #readEntry(entry) {
-    if (entry.type === SCHEDULE_TYPE.SOCIAL_LINK) {
+    if (entry.type === SCHEDULE_TYPE.SOCIAL) {
       return SocialLinkEvent.fromYAML(entry);
     }
 

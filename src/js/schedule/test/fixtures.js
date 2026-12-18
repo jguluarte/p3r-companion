@@ -92,7 +92,7 @@ export const goToTartarus = {
 export const storyEvent = {
   date: new Date("2009-04-18"),
   time: TIME_OF_DAY.EVENING,
-  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Fool",
   forced: true,
   text: "Story event",
@@ -102,7 +102,7 @@ export const storyEvent = {
 export const joinTrackTeam = {
   date: new Date("2009-04-23"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Chariot",
   text: "Join the track team",
   rank: 1,
@@ -111,7 +111,7 @@ export const joinTrackTeam = {
 export const yukoEvent = {
   date: new Date("2009-04-23"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Strength",
   text: "Yuko event",
   answers: [1, 1],
@@ -120,7 +120,7 @@ export const yukoEvent = {
 export const goIntoBookworms = {
   date: new Date("2009-04-25"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Hierophant",
   location: ["Strip Mall"],
   text: "Go into Bookworms",
@@ -129,7 +129,7 @@ export const goIntoBookworms = {
 export const oldCouple = {
   date: new Date("2009-04-26"),
   time: TIME_OF_DAY.DAYTIME,
-  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Hierophant",
   text: "Old couple",
   rank: 2,
@@ -139,7 +139,7 @@ export const oldCouple = {
 export const joinStudentCouncil = {
   date: new Date("2009-04-27"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Emperor",
   location: ["Faculty office"],
   text: "Join the student council, then enter the council room",
@@ -149,7 +149,7 @@ export const joinStudentCouncil = {
 export const kazushi = {
   date: new Date("2009-04-28"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Chariot",
   text: "Kazushi",
   rank: 3,

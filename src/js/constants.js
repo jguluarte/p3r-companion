@@ -52,13 +52,13 @@ export const SOCIAL_STAT = Object.freeze({
 
 // prettier-ignore
 export const SCHEDULE_TYPE = Object.freeze({
-  STAT:        "stat",
-  DORM:        "dorm",
-  MONEY:       "money",
-  SCHOOL:      "school",
-  TARTARUS:    "tartarus",
-  WARNING:     "warning",
-  SOCIAL_LINK: "social link",
+  STAT:     "stat",
+  DORM:     "dorm",
+  MONEY:    "money",
+  SCHOOL:   "school",
+  SOCIAL:   "social",
+  TARTARUS: "tartarus",
+  WARNING:  "warning",
 });
 
 export const LOCALE = "en-US";

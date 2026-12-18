@@ -54,7 +54,7 @@ export class Activity extends Schedule {
 const AnswerSchema = z.union([z.int().min(1), z.literal("Any")]);
 
 const SocialLinkEventSchema = ScheduleSchema.extend({
-  type: z.literal(SCHEDULE_TYPE.SOCIAL_LINK),
+  type: z.literal(SCHEDULE_TYPE.SOCIAL),
   arcana: z.string(),
   rank: z.int().min(1).max(10).optional(),
   answers: z.array(AnswerSchema).default([]),

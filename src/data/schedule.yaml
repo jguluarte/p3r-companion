@@ -29,7 +29,7 @@
 - date: 2009-04-18
   time: Evening
   entries:
-    - type: social link
+    - type: social
       arcana: Fool
       forced: true
       text: Story event
@@ -38,7 +38,7 @@
 - date: 2009-04-20
   time: Evening
   entries:
-    - type: social link
+    - type: social
       arcana: Fool
       forced: true
       text: Story event
@@ -97,7 +97,7 @@
 - date: 2009-04-22
   time: After school
   entries:
-    - type: social link
+    - type: social
       arcana: Magician
       forced: true
       text: Automatic event
@@ -117,12 +117,12 @@
 - date: 2009-04-23
   time: After school
   entries:
-    - type: social link
+    - type: social
       arcana: Chariot
       text: Join the track team
       rank: 1
 
-    - type: social link
+    - type: social
       arcana: Strength
       text: Yuko event
       answers: [1, 1]
@@ -141,13 +141,13 @@
 - date: 2009-04-24
   time: After school
   entries:
-    - type: social link
+    - type: social
       arcana: Chariot
       text: Kazushi
       rank: 2
       answers: [2, Any, Any]
 
-    - type: social link
+    - type: social
       arcana: Strength
       text: Yuko
       rank: 1
@@ -164,16 +164,16 @@
 - date: 2009-04-25
   time: After school
   entries:
-    - type: social link
+    - type: social
       arcana: Hierophant
       location: [Strip Mall]
       text: Go into Bookworms
 
-    - type: social link
+    - type: social
       arcana: Hierophant
       text: Take a Persimmon Leaf from the young tree in the school corridor
 
-    - type: social link
+    - type: social
       arcana: Hierophant
       location: [Strip Mall]
       text: Go back into Bookworms
@@ -190,7 +190,7 @@
 - date: 2009-04-26
   time: Daytime
   entries:
-    - type: social link
+    - type: social
       arcana: Hierophant
       text: Old couple
       rank: 2
@@ -214,7 +214,7 @@
 - date: 2009-04-27
   time: After school
   entries:
-    - type: social link
+    - type: social
       arcana: Emperor
       location: [Faculty office]
       text: Join the student council, then enter the council room
@@ -231,11 +231,11 @@
 - date: 2009-04-28
   time: After school
   entries:
-    - type: social link
+    - type: social
       arcana: Justice
       text: Talk to Chihiro on 2F, pick "just wanted to talk"
 
-    - type: social link
+    - type: social
       arcana: Chariot
       text: Kazushi
       rank: 3
@@ -253,7 +253,7 @@
 - date: 2009-04-29
   time: Daytime
   entries:
-    - type: social link
+    - type: social
       arcana: Hermit
       text: MMORPG
       rank: 1
@@ -275,11 +275,11 @@
 - date: 2009-04-30
   time: After school
   entries:
-    - type: social link
+    - type: social
       arcana: Justice
       text: Talk to Chihiro on 2F, pick "I'm a guy"
 
-    - type: social link
+    - type: social
       arcana: Hierophant
       text: Old couple
       rank: 3
