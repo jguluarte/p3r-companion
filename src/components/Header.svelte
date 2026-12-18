@@ -20,7 +20,7 @@
 
 <h1>Persona 3 Reload companion</h1>
 
-<header>
+<action-bar>
     <group>
         <Settings />
         <GameState {game} onclick={showActiveSchedule} />
@@ -39,4 +39,4 @@
             {/if}
         {/each}
     </nav>
-</header>
+</action-bar>
