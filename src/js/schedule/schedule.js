@@ -10,14 +10,16 @@ function localDay(date) {
 const ScheduleSchema = z.strictObject({
   date: z.date().transform(localDay),
   time: z.enum(TIME_OF_DAY),
+  location: z.array(z.string()).default([]),
   forced: z.boolean().default(false),
   text: z.string(),
 });
 
 export class Schedule {
-  constructor({ date, time, forced, text }) {
+  constructor({ date, time, location, forced, text }) {
     this.date = date;
     this.timeOfDay = time;
+    this.location = location;
 
     this.isForced = forced;
     this.text = text;
@@ -29,20 +31,18 @@ const ActivitySchema = ScheduleSchema.extend({
   type: z.enum(SCHEDULE_TYPE).optional(),
   stat: z.enum(SOCIAL_STAT).optional(),
   rank: z.int().min(1).optional(),
-  location: z.array(z.string()).default([]),
 
 }).refine(({ type, stat }) => type !== SCHEDULE_TYPE.STAT || stat, {
   error: "A stat entry names its stat",
 });
 
 export class Activity extends Schedule {
-  constructor({ rank, stat, type, location, ...schedule }) {
+  constructor({ rank, stat, type, ...schedule }) {
     super(schedule);
 
     this.rank = rank;
     this.stat = stat;
     this.type = type;
-    this.location = location;
   }
 
   static fromYAML(yaml) {

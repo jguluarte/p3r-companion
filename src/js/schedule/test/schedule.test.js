@@ -24,6 +24,24 @@ describe("a Schedule", () => {
     expect(reachFloor.text).toBe(fixture.reachFloor.text);
   });
 
+  test("has the place it's done at, when its entry names one", () => {
+    const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
+
+    expect(youreTheAnswer.location).toEqual(fixture.youreTheAnswer.location);
+  });
+
+  test("has each place its location names, widest first", () => {
+    const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
+
+    expect(buyMadBull.location).toEqual(fixture.buyMadBull.location);
+  });
+
+  test("has no place when its entry names none", () => {
+    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+
+    expect(stayAwake.location).toEqual([]);
+  });
+
   test("throws on a time of day the game doesn't have", () => {
     const reachFloor = { ...fixture.reachFloor, time: "Brunch" };
 
@@ -34,6 +52,12 @@ describe("a Schedule", () => {
     const reachFloor = { ...fixture.reachFloor, floor: 22 };
 
     expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+  });
+
+  test("throws on a location written as one string", () => {
+    const buyMadBull = { ...fixture.buyMadBull, location: "Dorm" };
+
+    expect(() => Activity.fromYAML(buyMadBull)).toThrow(ZodError);
   });
 });
 
@@ -86,30 +110,6 @@ describe("an Activity", () => {
     const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
 
     expect(wildDuckBurger.rank).toBe(fixture.wildDuckBurger.rank);
-  });
-
-  test("has the place it's done at, when its entry names one", () => {
-    const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
-
-    expect(youreTheAnswer.location).toEqual(fixture.youreTheAnswer.location);
-  });
-
-  test("has each place its location names, widest first", () => {
-    const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
-
-    expect(buyMadBull.location).toEqual(fixture.buyMadBull.location);
-  });
-
-  test("has no place when its entry names none", () => {
-    const stayAwake = Activity.fromYAML(fixture.stayAwake);
-
-    expect(stayAwake.location).toEqual([]);
-  });
-
-  test("throws on a location written as one string", () => {
-    const buyMadBull = { ...fixture.buyMadBull, location: "Dorm" };
-
-    expect(() => Activity.fromYAML(buyMadBull)).toThrow(ZodError);
   });
 
   test("for a stat throws without the stat", () => {
