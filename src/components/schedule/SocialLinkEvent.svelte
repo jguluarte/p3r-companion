@@ -1,46 +1,31 @@
 <script>
-    let { event } = $props();
+    import RankUp from "./RankUp.svelte";
+    import Location from "./Location.svelte";
+    import CheckOff from "./_checkOff.svelte";
 
-    const arcanaName = $derived(event.arcana.name);
+    let { schedule } = $props();
 
-    const hasRankUp = $derived(event.rank !== undefined);
-    const rankUpText = $derived(`→ ${arcanaName} ${event.rank}`);
-
-    const hasAnswers = $derived(event.answers.length > 0);
+    const arcanaName = $derived(schedule.arcana.name);
+    const hasAnswers = $derived(schedule.answers.length > 0);
 </script>
 
-<social-link-event class:forced={event.isForced} data-arcana={arcanaName}>
-    <label>
-        <input type="checkbox" />
+<social-link-event data-arcana={arcanaName}>
+    <CheckOff {schedule}>
+        {#snippet tags()}
+            <arcana>{arcanaName}</arcana>
+            <Location {schedule} />
+        {/snippet}
 
-        <text>
-            <tags>
-                {#if event.isForced}
-                    <story>Story</story>
-                {/if}
+        <RankUp name={arcanaName} rank={schedule.rank} />
 
-                <arcana>{arcanaName}</arcana>
+        {#if hasAnswers}
+            <answers>
+                <header>Answers:</header>
 
-                {#each event.location as place}
-                    <location data-name={place}>{place}</location>{" "}
+                {#each schedule.answers as choice}
+                    <choice>{choice}</choice>
                 {/each}
-            </tags>
-
-            {event.text}
-
-            {#if hasRankUp}
-                <rank>{rankUpText}</rank>
-            {/if}
-
-            {#if hasAnswers}
-                <answers>
-                    <header>Answers:</header>
-
-                    {#each event.answers as choice}
-                        <choice>{choice}</choice>
-                    {/each}
-                </answers>
-            {/if}
-        </text>
-    </label>
+            </answers>
+        {/if}
+    </CheckOff>
 </social-link-event>

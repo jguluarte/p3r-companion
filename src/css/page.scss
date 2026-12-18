@@ -827,15 +827,6 @@ month {
             margin: 2px 0;
             border-left: 3px solid var(--schedule-color);
 
-            &.forced {
-                font-style: italic;
-                color: $text-color-alt;
-
-                rank {
-                    font-style: normal;
-                }
-            }
-
             label {
                 display: flex;
                 gap: 10px;
@@ -843,6 +834,15 @@ month {
                 min-height: $touch-target;
                 padding: 9px 0 9px 10px;
                 cursor: pointer;
+
+                &.forced {
+                    font-style: italic;
+                    color: $text-color-alt;
+
+                    rank {
+                        font-style: normal;
+                    }
+                }
             }
 
             input {
@@ -911,14 +911,6 @@ month {
                 --tag-color: #{$story};
             }
 
-            type {
-                @each $type, $color in $schedule-color {
-                    &[data-name="#{$type}"] {
-                        --tag-color: #{$color};
-                    }
-                }
-            }
-
             location {
                 @each $place, $color in $location-color {
                     &[data-name="#{$place}"] {
@@ -937,18 +929,28 @@ month {
         activity {
             --schedule-color: #{$plain};
 
-            @each $type, $color in $schedule-color {
+            @each $type, $color in $activity-type-color {
                 &[data-type="#{$type}"] {
                     --schedule-color: #{$color};
                 }
             }
 
-            &[data-type="warning"] {
-                font-style: italic;
+            type {
+                --tag-color: var(--schedule-color);
             }
+        }
+
+        warning {
+            --schedule-color: #{$sunflower};
+
+            font-style: italic;
+        }
+
+        stat-boost {
+            --schedule-color: #{$carnation};
 
             stat {
-                --tag-color: #{map.get($schedule-color, "stat")};
+                --tag-color: var(--schedule-color);
             }
         }
 

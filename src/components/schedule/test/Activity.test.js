@@ -9,7 +9,7 @@ import ActivityEntry from "@components/schedule/Activity.svelte";
 afterEach(cleanup);
 
 function renderActivity(yaml) {
-  render(ActivityEntry, { props: { activity: Activity.fromYAML(yaml) } });
+  render(ActivityEntry, { props: { schedule: Activity.fromYAML(yaml) } });
 }
 
 describe("an Activity's entry", () => {
@@ -22,37 +22,11 @@ describe("an Activity's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("with no type shows where it's done, then its words", () => {
-    renderActivity(fixture.buyTakoyaki);
+  test("shows where it's done, then its words", () => {
+    renderActivity(fixture.reachFloor);
 
-    const { location, text } = fixture.buyTakoyaki;
+    const { location, text } = fixture.reachFloor;
     const name = `${location.join(" ")} ${text}`;
-
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
-
-  test("for a warning shows ⚠️ in place of the type", () => {
-    renderActivity(fixture.buyWeapons);
-
-    const name = `⚠️ ${fixture.buyWeapons.text}`;
-
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
-
-  test("for a stat shows the stat in place of the type, with its rank", () => {
-    renderActivity(fixture.wildDuckBurger);
-
-    const { location, stat, text, rank } = fixture.wildDuckBurger;
-    const name = `${location.join(" ")} ${stat} ${text} → ${stat} ${rank}`;
-
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
-
-  test("shows where it's done before the stat it raises", () => {
-    renderActivity(fixture.youreTheAnswer);
-
-    const { location, stat, text } = fixture.youreTheAnswer;
-    const name = `${location.join(" ")} ${stat} ${text}`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
@@ -77,14 +51,6 @@ describe("an Activity's entry", () => {
 });
 
 describe("an Activity's tags", () => {
-  test("carry its type for the stylesheet to colour", () => {
-    renderActivity(fixture.sellMaterials);
-
-    const { type } = fixture.sellMaterials;
-
-    expect(screen.getByText(type).dataset.name).toBe(type);
-  });
-
   test("carry each place for the stylesheet to colour", () => {
     renderActivity(fixture.buyMadBull);
 

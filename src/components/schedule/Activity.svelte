@@ -1,49 +1,20 @@
 <script>
-    import { SCHEDULE_TYPE } from "@constants";
+    import Location from "./Location.svelte";
+    import CheckOff from "./_checkOff.svelte";
 
-    let { activity } = $props();
+    let { schedule } = $props();
 
-    const isStat = $derived(activity.type === SCHEDULE_TYPE.STAT);
-    const isWarning = $derived(activity.type === SCHEDULE_TYPE.WARNING);
-
-    const shouldShowType = $derived(activity.type && !isStat && !isWarning);
-
-    const hasRankUp = $derived(activity.rank !== undefined);
-    const rankUpText = $derived(`→ ${activity.stat} ${activity.rank}`);
+    const hasType = $derived(schedule.type !== undefined);
 </script>
 
-<activity class:forced={activity.isForced} data-type={activity.type}>
-    <label>
-        <input type="checkbox" />
-
-        <text>
-            <tags>
-                {#if activity.isForced}
-                    <story>Story</story>
-                {/if}
-
-                {#if shouldShowType}
-                    <type data-name={activity.type}>{activity.type}</type>
-                {/if}
-
-                {#each activity.location as place}
-                    <location data-name={place}>{place}</location>{" "}
-                {/each}
-
-                {#if activity.stat}
-                    <stat>{activity.stat}</stat>
-                {/if}
-            </tags>
-
-            {#if isWarning}
-                ⚠️
+<activity data-type={schedule.type}>
+    <CheckOff {schedule}>
+        {#snippet tags()}
+            {#if hasType}
+                <type>{schedule.type}</type>
             {/if}
 
-            {activity.text}
-
-            {#if hasRankUp}
-                <rank>{rankUpText}</rank>
-            {/if}
-        </text>
-    </label>
+            <Location {schedule} />
+        {/snippet}
+    </CheckOff>
 </activity>

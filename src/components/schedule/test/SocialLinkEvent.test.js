@@ -9,9 +9,9 @@ import SocialLinkEventEntry from "@components/schedule/SocialLinkEvent.svelte";
 afterEach(cleanup);
 
 function renderEvent(yaml) {
-  const event = SocialLinkEvent.fromYAML(yaml);
+  const schedule = SocialLinkEvent.fromYAML(yaml);
 
-  render(SocialLinkEventEntry, { props: { event } });
+  render(SocialLinkEventEntry, { props: { schedule } });
 }
 
 describe("a Social Link event's entry", () => {

@@ -104,11 +104,9 @@ $affinity-colors: (
     "drain":   (text: $mint, box: tint($light-green, 18%, $bg-color)),
 );
 
-// Schedule types, keyed as schedule.yaml names them
-$schedule-color: (
-    "stat":     $carnation,
-    "money":    $sunflower,
-    "warning":  $sunflower,
+// Types an Activity draws as a tag, keyed as schedule.yaml names them
+$activity-type-color: (
+    "money":  $sunflower,
 );
 
 // Places, keyed as schedule.yaml names them

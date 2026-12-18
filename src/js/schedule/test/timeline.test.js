@@ -3,7 +3,12 @@ import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import { Timeline } from "@js/schedule/timeline.js";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import {
+  Warning,
+  Activity,
+  StatBoost,
+  SocialLinkEvent,
+} from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -57,16 +62,47 @@ describe("the Timeline", () => {
     expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
   });
 
-  test("makes a Social Link event of an entry of that type", () => {
-    const [kazushi] = Timeline.fromYAML([fixture.april28]).schedules;
+  test("makes an Activity of an activity with no type", () => {
+    const timeline = Timeline.fromYAML([fixture.may6]);
+    const [goToTartarus] = timeline.schedules;
+
+    expect(goToTartarus).toBeInstanceOf(Activity);
+  });
+
+  test("makes an Activity of an activity typed money", () => {
+    const timeline = Timeline.fromYAML([fixture.sellMaterialsDay]);
+    const [sellMaterials] = timeline.schedules;
+
+    expect(sellMaterials).toBeInstanceOf(Activity);
+  });
+
+  test("makes a Warning of an activity typed warning", () => {
+    const timeline = Timeline.fromYAML([fixture.buyWeaponsDay]);
+    const [buyWeapons] = timeline.schedules;
+
+    expect(buyWeapons).toBeInstanceOf(Warning);
+  });
+
+  test("makes a stat boost of an activity typed stat", () => {
+    const timeline = Timeline.fromYAML([fixture.april22]);
+    const [karaokeSolo] = timeline.schedules;
+
+    expect(karaokeSolo).toBeInstanceOf(StatBoost);
+  });
+
+  test("makes a Social Link event of an activity typed social", () => {
+    const timeline = Timeline.fromYAML([fixture.april28]);
+    const [kazushi] = timeline.schedules;
 
     expect(kazushi).toBeInstanceOf(SocialLinkEvent);
   });
 
-  test("makes an Activity of every other entry", () => {
-    const [stayAwake] = Timeline.fromYAML([fixture.april21]).schedules;
+  test("refuses an activity of a type the schedule doesn't have", () => {
+    const [goToTartarus] = fixture.may6.evening;
+    const evening = [{ ...goToTartarus, type: "dungeon" }];
+    const may6 = { ...fixture.may6, evening };
 
-    expect(stayAwake).toBeInstanceOf(Activity);
+    expect(() => Timeline.fromYAML([may6])).toThrow(ZodError);
   });
 });
 

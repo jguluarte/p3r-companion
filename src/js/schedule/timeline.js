@@ -3,7 +3,19 @@ import { z } from "zod";
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
 import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import {
+  Warning,
+  Activity,
+  StatBoost,
+  SocialLinkEvent,
+} from "@js/schedule/schedule.js";
+
+// prettier-ignore
+const SCHEDULE_CLASS = Object.freeze({
+  [SCHEDULE_TYPE.WARNING]: Warning,
+  [SCHEDULE_TYPE.STAT]:    StatBoost,
+  [SCHEDULE_TYPE.SOCIAL]:  SocialLinkEvent,
+});
 
 const DAY_ORDER = Object.values(TIME_OF_DAY);
 
@@ -49,11 +61,9 @@ export class Timeline {
   }
 
   static #parseActivity(activity) {
-    if (activity.type === SCHEDULE_TYPE.SOCIAL) {
-      return SocialLinkEvent.fromYAML(activity);
-    }
+    const Class = SCHEDULE_CLASS[activity.type] ?? Activity;
 
-    return Activity.fromYAML(activity);
+    return Class.fromYAML(activity);
   }
 
   get days() {

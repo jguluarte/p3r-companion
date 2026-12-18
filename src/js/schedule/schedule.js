@@ -32,27 +32,48 @@ export class Schedule {
   }
 }
 
-// prettier-ignore
 const ActivitySchema = ScheduleSchema.extend({
   type: z.enum(SCHEDULE_TYPE).optional(),
-  stat: z.enum(SOCIAL_STAT).optional(),
-  rank: z.int().min(1).optional(),
-
-}).refine(({ type, stat }) => type !== SCHEDULE_TYPE.STAT || stat, {
-  error: "A stat entry names its stat",
 });
 
 export class Activity extends Schedule {
   constructor(data) {
     super(data);
 
-    this.rank = data.rank;
-    this.stat = data.stat;
     this.type = data.type;
   }
 
   static fromYAML(yaml) {
     return new Activity(ActivitySchema.parse(yaml));
+  }
+}
+
+const WarningSchema = ScheduleSchema.extend({
+  type: z.literal(SCHEDULE_TYPE.WARNING),
+});
+
+export class Warning extends Schedule {
+  static fromYAML(yaml) {
+    return new Warning(WarningSchema.parse(yaml));
+  }
+}
+
+const StatBoostSchema = ScheduleSchema.extend({
+  type: z.literal(SCHEDULE_TYPE.STAT),
+  stat: z.enum(SOCIAL_STAT),
+  rank: z.int().min(1).optional(),
+});
+
+export class StatBoost extends Schedule {
+  constructor(data) {
+    super(data);
+
+    this.rank = data.rank;
+    this.stat = data.stat;
+  }
+
+  static fromYAML(yaml) {
+    return new StatBoost(StatBoostSchema.parse(yaml));
   }
 }
 
@@ -70,7 +91,6 @@ export class SocialLinkEvent extends Schedule {
     super(data);
 
     this.rank = data.rank;
-    this.type = data.type;
     this.answers = data.answers;
     this.arcana = new Arcana(data.arcana);
   }

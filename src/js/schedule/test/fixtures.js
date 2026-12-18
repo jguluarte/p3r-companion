@@ -26,13 +26,6 @@ export const buyWeapons = {
   text: "Buy weapons after the arcade",
 };
 
-export const buyTakoyaki = {
-  date: new Date("2009-04-21"),
-  time: TIME_OF_DAY.AFTER_SCHOOL,
-  location: ["Strip Mall", "Octopia"],
-  text: "Buy Weird Takoyaki",
-};
-
 export const reachFloor = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.DARK_HOUR,
@@ -187,4 +180,14 @@ export const april28 = {
 export const may6 = {
   date: new Date("2009-05-06"),
   evening: [entry(goToTartarus)],
+};
+
+export const buyWeaponsDay = {
+  date: new Date("2009-04-21"),
+  after_school: [entry(buyWeapons)],
+};
+
+export const sellMaterialsDay = {
+  date: new Date("2009-04-22"),
+  evening: [entry(sellMaterials)],
 };

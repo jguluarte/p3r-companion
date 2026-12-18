@@ -3,7 +3,12 @@ import { describe, expect, test } from "vitest";
 
 import { LOCATION } from "@constants";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import {
+  Warning,
+  Activity,
+  StatBoost,
+  SocialLinkEvent,
+} from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -27,9 +32,9 @@ describe("a Schedule", () => {
   });
 
   test("has the place it's done at, when its entry names one", () => {
-    const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
+    const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(youreTheAnswer.location).toEqual(fixture.youreTheAnswer.location);
+    expect(reachFloor.location).toEqual(fixture.reachFloor.location);
   });
 
   test("has the one place its entry writes plainly, as a list", () => {
@@ -45,7 +50,7 @@ describe("a Schedule", () => {
   });
 
   test("has no place when its entry names none", () => {
-    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
+    const buyWeapons = Warning.fromYAML(fixture.buyWeapons);
 
     expect(buyWeapons.location).toEqual([]);
   });
@@ -79,57 +84,47 @@ describe("a forced event", () => {
 
 describe("an Activity", () => {
   test("has its type", () => {
-    const karaokeSolo = Activity.fromYAML(fixture.karaokeSolo);
+    const sellMaterials = Activity.fromYAML(fixture.sellMaterials);
 
-    expect(karaokeSolo.type).toBe(fixture.karaokeSolo.type);
+    expect(sellMaterials.type).toBe(fixture.sellMaterials.type);
   });
 
   test("may have no type", () => {
-    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
+    const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(buyTakoyaki.type).toBeUndefined();
+    expect(reachFloor.type).toBeUndefined();
   });
+});
 
-  test("may be a warning", () => {
-    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
-
-    expect(buyWeapons.type).toBe(fixture.buyWeapons.type);
-  });
-
+describe("a stat boost", () => {
   test("has the stat it raises", () => {
-    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+    const stayAwake = StatBoost.fromYAML(fixture.stayAwake);
 
     expect(stayAwake.stat).toBe(fixture.stayAwake.stat);
   });
 
-  test("may raise no stat", () => {
-    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
-
-    expect(buyTakoyaki.stat).toBeUndefined();
-  });
-
-  test("for a stat has the rank it raises the stat to", () => {
-    const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
+  test("has the rank it raises the stat to", () => {
+    const wildDuckBurger = StatBoost.fromYAML(fixture.wildDuckBurger);
 
     expect(wildDuckBurger.rank).toBe(fixture.wildDuckBurger.rank);
   });
 
-  test("for a stat throws without the stat", () => {
+  test("may raise no rank", () => {
+    const karaokeSolo = StatBoost.fromYAML(fixture.karaokeSolo);
+
+    expect(karaokeSolo.rank).toBeUndefined();
+  });
+
+  test("throws without the stat", () => {
     const { stat, ...wildDuckBurger } = fixture.wildDuckBurger;
 
-    expect(() => Activity.fromYAML(wildDuckBurger)).toThrow(ZodError);
+    expect(() => StatBoost.fromYAML(wildDuckBurger)).toThrow(ZodError);
   });
 
   test("throws on a stat the game doesn't have", () => {
     const stayAwake = { ...fixture.stayAwake, stat: "Luck" };
 
-    expect(() => Activity.fromYAML(stayAwake)).toThrow(ZodError);
-  });
-
-  test("throws on a type the schedule doesn't have", () => {
-    const reachFloor = { ...fixture.reachFloor, type: "dungeon" };
-
-    expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+    expect(() => StatBoost.fromYAML(stayAwake)).toThrow(ZodError);
   });
 });
 
