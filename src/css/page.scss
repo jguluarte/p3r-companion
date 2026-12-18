@@ -73,74 +73,79 @@ button {
     @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
 }
 
-h1 {
-    margin: 0;
-    padding: 20px header-inset(right) 8px header-inset(left);
-    background: $bg-color-alt;
-    font-size: 34px;
-    line-height: 1.05;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 12px;
-    padding: 4px header-inset(right) 0 header-inset(left);
-    background: $bg-color-alt;
-    border-bottom: $edge;
-
-    @media (width < $page-width-tablet) {
-        row-gap: 6px;
+body {
+    h1,
+    header {
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
     }
 
-    group {
+    h1 {
+        margin: 0;
+        padding-block: 20px 8px;
+        font-size: 34px;
+        line-height: 1.05;
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
         display: flex;
-        flex: 2 1 280px;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-    }
-
-    nav {
-        display: flex;
-        gap: 2px;
-        flex: 1 1 400px;
+        gap: 0 12px;
+        padding-top: 4px;
+        border-bottom: $edge;
 
         @media (width < $page-width-tablet) {
-            border-top: $edge;
+            row-gap: 6px;
         }
 
-        tab {
-            flex: 1;
-            display: grid;
-            min-height: $touch-target;
+        group {
+            display: flex;
+            flex: 2 1 280px;
+            align-items: center;
+            gap: 8px;
+        }
 
-            font: 700 12px $mono-font;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: $text-color-alt;
+        nav {
+            display: flex;
+            gap: 2px;
+            flex: 1 1 400px;
 
-            border-bottom: 3px solid transparent;
-
-            &:has([aria-current="page"]) {
-                color: $text-color;
-                border-bottom-color: $accent;
+            @media (width < $page-width-tablet) {
+                border-top: $edge;
             }
 
-            &[aria-disabled="true"] {
-                place-items: center;
-                opacity: 0.4;
-                cursor: default;
-            }
-
-            a {
+            tab {
+                flex: 1;
                 display: grid;
-                place-items: center;
-                color: inherit;
-                text-decoration: none;
+                min-height: $touch-target;
+
+                @include label(0.08em);
+                font-size: 12px;
+                color: $text-color-alt;
+
+                border-bottom: 3px solid transparent;
+
+                &:has([aria-current="page"]) {
+                    color: $text-color;
+                    border-bottom-color: $accent;
+                }
+
+                &[aria-disabled="true"] {
+                    place-items: center;
+                    opacity: 0.4;
+                    cursor: default;
+                }
+
+                a {
+                    display: grid;
+                    place-items: center;
+                    color: inherit;
+                    text-decoration: none;
+                }
             }
         }
     }
