@@ -292,46 +292,9 @@ section {
 // ===========================
 
 persona {
-    $pill-edge: 45%;
-
     @each $arcana, $color in $arcana-colors {
         &[data-arcana="#{$arcana}"] {
             --arcana-color: #{$color};
-        }
-    }
-
-    arcana,
-    tag {
-        @include label;
-
-        border: $edge;
-    }
-
-    arcana {
-        padding: 4px 7px 3px;
-
-        line-height: 1;
-        color: var(--arcana-color);
-
-        background: tint(var(--arcana-color), 16%);
-        border-color: tint(var(--arcana-color), $pill-edge);
-        border-radius: 999px;
-    }
-
-    tags {
-        display: flex;
-
-        tag {
-            padding: 2px 5px;
-
-            color: $text-color-alt;
-
-            border-radius: 6px;
-
-            &.dlc {
-                color: $dlc;
-                border-color: tint($dlc, $pill-edge);
-            }
         }
     }
 
@@ -449,6 +412,8 @@ persona-list {
     }
 
     persona {
+        $pill-edge: 45%;
+
         padding-block: 2px;
         border-top: $edge;
         border-left-color: var(--arcana-color);
@@ -462,6 +427,41 @@ persona-list {
             font: $label-font;
             font-size: 13px;
             color: $text-color-alt;
+        }
+
+        arcana,
+        tag {
+            @include label;
+
+            border: $edge;
+        }
+
+        arcana {
+            padding: 4px 7px 3px;
+
+            line-height: 1;
+            color: var(--arcana-color);
+
+            background: tint(var(--arcana-color), 16%);
+            border-color: tint(var(--arcana-color), $pill-edge);
+            border-radius: 999px;
+        }
+
+        tags {
+            display: flex;
+
+            tag {
+                padding: 2px 5px;
+
+                color: $text-color-alt;
+
+                border-radius: 6px;
+
+                &.dlc {
+                    color: $dlc;
+                    border-color: tint($dlc, $pill-edge);
+                }
+            }
         }
     }
 }
