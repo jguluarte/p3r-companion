@@ -99,6 +99,24 @@ export const storyEvent = {
   rank: 1,
 };
 
+export const joinTrackTeam = {
+  date: new Date("2009-04-23"),
+  time: TIME_OF_DAY.AFTER_SCHOOL,
+  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  arcana: "Chariot",
+  text: "Join the track team",
+  rank: 1,
+};
+
+export const yukoEvent = {
+  date: new Date("2009-04-23"),
+  time: TIME_OF_DAY.AFTER_SCHOOL,
+  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  arcana: "Strength",
+  text: "Yuko event",
+  picks: [1, 1],
+};
+
 export const goIntoBookworms = {
   date: new Date("2009-04-25"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
@@ -116,6 +134,16 @@ export const oldCouple = {
   text: "Old couple",
   rank: 2,
   picks: [1, 1, "Any", "Any", "Any"],
+};
+
+export const joinStudentCouncil = {
+  date: new Date("2009-04-27"),
+  time: TIME_OF_DAY.AFTER_SCHOOL,
+  type: SCHEDULE_TYPE.SOCIAL_LINK,
+  arcana: "Emperor",
+  location: ["Faculty office"],
+  text: "Join the student council, then enter the council room",
+  rank: 1,
 };
 
 export const kazushi = {

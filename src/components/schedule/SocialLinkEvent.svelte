@@ -1,0 +1,41 @@
+<script>
+    let { event } = $props();
+
+    const arcanaName = $derived(event.arcana.name);
+
+    const hasRankUp = $derived(event.rank !== undefined);
+    const rankUpText = $derived(`→ ${arcanaName} ${event.rank}`);
+
+    const hasPicks = $derived(event.picks.length > 0);
+    const picksText = $derived(event.picks.join(", "));
+</script>
+
+<social-link-event class:forced={event.isForced} data-arcana={arcanaName}>
+    <label>
+        <input type="checkbox" />
+
+        <text>
+            <tags>
+                {#if event.isForced}
+                    <story>Story</story>
+                {/if}
+
+                <arcana>{arcanaName}</arcana>
+
+                {#each event.location as place}
+                    <location data-name={place}>{place}</location>{" "}
+                {/each}
+            </tags>
+
+            {event.text}
+
+            {#if hasRankUp}
+                <rank>{rankUpText}</rank>
+            {/if}
+
+            {#if hasPicks}
+                <picks>{picksText}</picks>
+            {/if}
+        </text>
+    </label>
+</social-link-event>

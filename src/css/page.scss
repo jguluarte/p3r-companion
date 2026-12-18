@@ -16,6 +16,7 @@ $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
+$round-ends: 999px;
 
 @mixin label($tracking: 0.06em) {
     font: $label-font;
@@ -323,7 +324,7 @@ persona {
 
         background: tint(var(--arcana-color), 16%);
         border-color: tint(var(--arcana-color), $pill-edge);
-        border-radius: 999px;
+        border-radius: $round-ends;
     }
 
     tags {
@@ -537,26 +538,18 @@ month {
             }
         }
 
-        activity {
-            --schedule-color: #{$plain};
-
+        entries > * {
             display: block;
             margin: 2px 0;
             border-left: 3px solid var(--schedule-color);
 
-            @each $type, $color in $schedule-color {
-                &[data-type="#{$type}"] {
-                    --schedule-color: #{$color};
-                }
-            }
-
-            &.forced,
-            &[data-type="warning"] {
-                font-style: italic;
-            }
-
             &.forced {
+                font-style: italic;
                 color: $text-color-alt;
+
+                rank {
+                    font-style: normal;
+                }
             }
 
             label {
@@ -640,14 +633,44 @@ month {
                 --tag-color: #{$story};
             }
 
-            stat {
-                --tag-color: #{map.get($schedule-color, "stat")};
-            }
-
             rank {
                 font-weight: 700;
                 white-space: nowrap;
                 color: var(--schedule-color);
+            }
+        }
+
+        activity {
+            --schedule-color: #{$plain};
+
+            @each $type, $color in $schedule-color {
+                &[data-type="#{$type}"] {
+                    --schedule-color: #{$color};
+                }
+            }
+
+            &[data-type="warning"] {
+                font-style: italic;
+            }
+
+            stat {
+                --tag-color: #{map.get($schedule-color, "stat")};
+            }
+        }
+
+        social-link-event {
+            --schedule-color: var(--arcana-color);
+
+            arcana {
+                --tag-color: var(--arcana-color);
+
+                border-radius: $round-ends;
+            }
+
+            picks {
+                display: block;
+                font-size: 13px;
+                color: $text-color-alt;
             }
         }
     }
