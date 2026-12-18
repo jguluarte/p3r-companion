@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { SCHEDULE_KIND, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
+import { SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 import { Activity } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
@@ -13,11 +13,11 @@ describe("a Schedule", () => {
     expect(reachFloor.date).toEqual(new Date(2009, 3, 21));
   });
 
-  test("has its time of day, kind and words", () => {
+  test("has its time of day, type and words", () => {
     const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
     expect(reachFloor.timeOfDay).toBe(TIME_OF_DAY.DARK_HOUR);
-    expect(reachFloor.kind).toBe(SCHEDULE_KIND.TARTARUS);
+    expect(reachFloor.type).toBe(SCHEDULE_TYPE.TARTARUS);
     expect(reachFloor.text).toBe("Reach floor 22");
   });
 
@@ -55,17 +55,17 @@ describe("an Activity", () => {
     expect(stayAwake.stat).toBe(SOCIAL_STAT.ACADEMICS);
   });
 
-  test("may have no kind and no stat", () => {
+  test("may have no type and no stat", () => {
     const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(buyWeapons.kind).toBeUndefined();
+    expect(buyWeapons.type).toBeUndefined();
     expect(buyWeapons.stat).toBeUndefined();
   });
 
   test("for a stat has the rank it raises the stat to", () => {
     const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
 
-    expect(wildDuckBurger.kind).toBe(SCHEDULE_KIND.STAT);
+    expect(wildDuckBurger.type).toBe(SCHEDULE_TYPE.STAT);
     expect(wildDuckBurger.stat).toBe(SOCIAL_STAT.COURAGE);
     expect(wildDuckBurger.rank).toBe(2);
   });
@@ -106,8 +106,8 @@ describe("an Activity", () => {
     expect(() => Activity.fromYAML(stayAwake)).toThrow(ZodError);
   });
 
-  test("throws on a kind the schedule doesn't have", () => {
-    const reachFloor = { ...fixture.reachFloor, kind: "dungeon" };
+  test("throws on a type the schedule doesn't have", () => {
+    const reachFloor = { ...fixture.reachFloor, type: "dungeon" };
 
     expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
   });

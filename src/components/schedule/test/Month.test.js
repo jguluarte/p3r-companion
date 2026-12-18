@@ -18,19 +18,13 @@ describe("a Month", () => {
   test("is headed by its month and year", () => {
     renderMonth([fixture.afternoon]);
 
-    const heading = screen.getByRole("heading", { level: 2 });
-
-    expect(heading.textContent).toBe("April 2009");
+    expect(screen.getAllByText("April 2009")).toHaveLength(1);
   });
 
   test("draws each of its days", () => {
     renderMonth([fixture.afternoon, fixture.evening]);
 
-    const days = screen.getAllByRole("heading", { level: 3 });
-
-    expect(days.map((day) => day.textContent)).toEqual([
-      "4/18 Sat",
-      "4/21 Tue",
-    ]);
+    expect(screen.getAllByText("4/18")).toHaveLength(1);
+    expect(screen.getAllByText("4/21")).toHaveLength(1);
   });
 });

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Activity } from "@js/schedule/schedule.js";
-import { SCHEDULE_KIND, SOCIAL_STAT } from "@constants";
+import { SCHEDULE_TYPE, SOCIAL_STAT } from "@constants";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import ActivityEntry from "@components/schedule/Activity.svelte";
@@ -14,17 +14,17 @@ function renderActivity(yaml) {
 }
 
 describe("an Activity's entry", () => {
-  test("shows its kind, the stat it raises and its words", () => {
+  test("shows its type, the stat it raises and its words", () => {
     renderActivity(fixture.stayAwake);
 
-    const kind = SCHEDULE_KIND.SCHOOL;
+    const type = SCHEDULE_TYPE.SCHOOL;
     const stat = SOCIAL_STAT.ACADEMICS;
-    const name = `${kind} ${stat} Stay awake in class`;
+    const name = `${type} ${stat} Stay awake in class`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("with no kind shows only its words", () => {
+  test("with no type shows only its words", () => {
     renderActivity(fixture.buyWeapons);
 
     const name = "Buy weapons after the arcade";
@@ -32,7 +32,7 @@ describe("an Activity's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("for a stat shows the stat in place of the kind, with its rank", () => {
+  test("for a stat shows the stat in place of the type, with its rank", () => {
     renderActivity(fixture.wildDuckBurger);
 
     const stat = SOCIAL_STAT.COURAGE;
@@ -60,7 +60,7 @@ describe("an Activity's entry", () => {
   test("for a forced event starts with Story", () => {
     renderActivity(fixture.storyBattle);
 
-    const name = `Story ${SCHEDULE_KIND.TARTARUS} Story battle`;
+    const name = `Story ${SCHEDULE_TYPE.TARTARUS} Story battle`;
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });

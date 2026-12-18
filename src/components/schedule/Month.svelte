@@ -8,10 +8,10 @@
     const name = $derived(month.date.toLocaleDateString("en-US", monthAndYear));
 </script>
 
-<section>
-    <h2>{name}</h2>
+<month>
+    <header>{name}</header>
 
     {#each month.days as day}
         <Day {day} />
     {/each}
-</section>
+</month>

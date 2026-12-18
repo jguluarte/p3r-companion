@@ -11,7 +11,7 @@
 </script>
 
 <day>
-    <h3>{date} <weekday>{weekday}</weekday></h3>
+    <header>{date} <weekday>{weekday}</weekday></header>
 
     {#each day.times as [timeOfDay, activities]}
         <time-of-day data-time={timeOfDay}>

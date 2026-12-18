@@ -15,7 +15,7 @@ export const SOCIAL_STAT = Object.freeze({
   ACADEMICS: "Academics",
 });
 
-export const SCHEDULE_KIND = Object.freeze({
+export const SCHEDULE_TYPE = Object.freeze({
   STAT: "stat",
   DORM: "dorm",
   MONEY: "money",

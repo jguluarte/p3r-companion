@@ -23,7 +23,9 @@ export class Timeline {
   }
 
   static #readEntries({ date, time, entries }) {
-    return entries.map((entry) => Activity.fromYAML({ ...entry, date, time }));
+    // prettier-ignore
+    return entries.map(
+        (entry) => Activity.fromYAML({ ...entry, date, time }) );
   }
 
   get days() {

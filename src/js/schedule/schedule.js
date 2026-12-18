@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { SCHEDULE_KIND, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
+import { SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
 function localDay(date) {
@@ -15,22 +15,24 @@ const ScheduleSchema = z.strictObject({
 });
 
 export class Schedule {
-  constructor({ date, time, kind, forced, text }) {
+  constructor({ date, time, type, forced, text }) {
     this.date = date;
     this.timeOfDay = time;
 
-    this.kind = kind;
+    this.type = type;
     this.isForced = forced;
     this.text = text;
   }
 }
 
+// prettier-ignore
 const ActivitySchema = ScheduleSchema.extend({
-  kind: z.enum(SCHEDULE_KIND).optional(),
+  type: z.enum(SCHEDULE_TYPE).optional(),
   stat: z.enum(SOCIAL_STAT).optional(),
   rank: z.int().min(1).optional(),
   location: z.array(z.string()).default([]),
-}).refine(({ kind, stat }) => kind !== SCHEDULE_KIND.STAT || stat, {
+
+}).refine(({ type, stat }) => type !== SCHEDULE_TYPE.STAT || stat, {
   error: "A stat entry names its stat",
 });
 

@@ -1,27 +1,42 @@
 <script>
-    import { SCHEDULE_KIND } from "@constants";
+    import { SCHEDULE_TYPE } from "@constants";
 
     let { activity } = $props();
 
-    const showsKind = $derived(
-        activity.kind && activity.kind !== SCHEDULE_KIND.STAT,
+    const showsType = $derived(
+        activity.type && activity.type !== SCHEDULE_TYPE.STAT,
+    );
+
+    const raisesTo = $derived(
+        activity.rank && `→ ${activity.stat} ${activity.rank}`,
     );
 </script>
 
-<entry class:forced={activity.isForced} data-kind={activity.kind}>
+<entry class:forced={activity.isForced} data-type={activity.type}>
     <label>
         <input type="checkbox" />
 
         <text>
-            {#if activity.isForced}<story>Story</story>{/if}
-            {#if showsKind}<kind>{activity.kind}</kind>{/if}
+            {#if activity.isForced}
+                <story>Story</story>
+            {/if}
+
+            {#if showsType}
+                <type>{activity.type}</type>
+            {/if}
+
             {#each activity.location as place}
                 <location>{place}</location>{" "}
             {/each}
-            {#if activity.stat}<stat>{activity.stat}</stat>{/if}
+
+            {#if activity.stat}
+                <stat>{activity.stat}</stat>
+            {/if}
+
             {activity.text}
-            {#if activity.rank}
-                <rank>→ {activity.stat} {activity.rank}</rank>
+
+            {#if raisesTo}
+                <rank>{raisesTo}</rank>
             {/if}
         </text>
     </label>

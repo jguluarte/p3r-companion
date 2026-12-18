@@ -281,6 +281,19 @@ main {
 // Schedule
 // ===========================
 
+month {
+    display: block;
+
+    header {
+        margin: 26px 4px 8px;
+
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: $accent;
+    }
+}
+
 day {
     display: block;
     margin-bottom: 10px;
@@ -290,13 +303,15 @@ day {
     border: $edge;
     border-radius: 14px;
 
-    h3 {
+    header {
         min-height: $touch-target;
         align-content: center;
         margin: 0;
 
         font-size: 24px;
+        font-weight: 700;
         letter-spacing: 0.01em;
+        color: $text-color;
 
         weekday {
             font-size: 14px;
@@ -342,8 +357,8 @@ day {
         margin: 2px 0;
         border-left: 3px solid var(--schedule-color);
 
-        @each $kind, $color in $schedule-color {
-            &[data-kind="#{$kind}"] {
+        @each $type, $color in $schedule-color {
+            &[data-type="#{$type}"] {
                 --schedule-color: #{$color};
             }
         }
@@ -403,7 +418,7 @@ day {
         }
 
         story,
-        kind,
+        type,
         location,
         stat {
             // with the space after each tag in the markup, a 7px gap
@@ -427,7 +442,7 @@ day {
             --tag-color: #{$story};
         }
 
-        kind {
+        type {
             --tag-color: var(--schedule-color);
         }
 
