@@ -2,7 +2,7 @@ import { isHttpError } from "@sveltejs/kit";
 import { describe, expect, test } from "vitest";
 
 import { Game } from "@js/game.svelte.js";
-import * as fixture from "@js/persona/test/fixtures/index.js";
+import * as fixture from "@js/persona/test/fixtures.js";
 
 import { load } from "../+page.js";
 
@@ -11,7 +11,7 @@ const parent = async () => ({ game: new Game(personas) });
 
 describe("finding the Persona a page names", () => {
   test("finds it by its name", async () => {
-    const params = { name: fixture.yaml.jackFrost.name };
+    const params = { name: fixture.raw.jackFrost.name };
     const { persona } = await load({ params, parent });
 
     expect(persona).toBe(fixture.jackFrost);

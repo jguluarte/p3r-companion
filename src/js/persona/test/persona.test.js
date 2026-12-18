@@ -5,7 +5,7 @@ import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
-import * as fixture from "./fixtures/index.js";
+import * as fixture from "./fixtures.js";
 
 describe("a Persona", () => {
   test("has a name, a level and its Arcana", () => {
@@ -15,13 +15,13 @@ describe("a Persona", () => {
   });
 
   test("throws on an Arcana the game doesn't have", () => {
-    const pixie = { ...fixture.yaml.pixie, arcana: "Joker" };
+    const pixie = { ...fixture.raw.pixie, arcana: "Joker" };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(UnknownArcana);
   });
 
   test("throws without a level", () => {
-    const { level, ...pixie } = fixture.yaml.pixie;
+    const { level, ...pixie } = fixture.raw.pixie;
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
@@ -59,7 +59,7 @@ describe("whether a Persona is DLC", () => {
 
 describe("a Persona's stats", () => {
   test("hold the data's value for a stat", () => {
-    const magic = fixture.yaml.jackFrost.stats[STAT.MAGIC.name];
+    const magic = fixture.raw.jackFrost.stats[STAT.MAGIC.name];
 
     expect(fixture.jackFrost.stats.get(STAT.MAGIC)).toBe(magic);
   });
@@ -69,16 +69,16 @@ describe("a Persona's stats", () => {
   });
 
   test("are refused with one missing", () => {
-    const stats = { ...fixture.yaml.pixie.stats };
+    const stats = { ...fixture.raw.pixie.stats };
     delete stats[STAT.LUCK.name];
-    const pixie = { ...fixture.yaml.pixie, stats };
+    const pixie = { ...fixture.raw.pixie, stats };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
 
   test("are refused with one over 99", () => {
-    const stats = { ...fixture.yaml.pixie.stats, [STAT.LUCK.name]: 100 };
-    const pixie = { ...fixture.yaml.pixie, stats };
+    const stats = { ...fixture.raw.pixie.stats, [STAT.LUCK.name]: 100 };
+    const pixie = { ...fixture.raw.pixie, stats };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
@@ -96,14 +96,14 @@ describe("a Persona's affinities", () => {
 
   test("throws on an element the game doesn't have", () => {
     const affinities = { sound: AFFINITY.WEAK.name };
-    const pixie = { ...fixture.yaml.pixie, affinities };
+    const pixie = { ...fixture.raw.pixie, affinities };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
 
   test("throws on an affinity the game doesn't have", () => {
     const affinities = { [ELEMENT.ICE.name]: "absorb" };
-    const pixie = { ...fixture.yaml.pixie, affinities };
+    const pixie = { ...fixture.raw.pixie, affinities };
 
     expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
   });
