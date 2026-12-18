@@ -8,8 +8,8 @@
     <name>{element.name}</name>
     <acronym>{element.acronym}</acronym>
 
-    <value>
+    <affinity>
         <name>{affinity.name}</name>
         <acronym>{affinity.acronym}</acronym>
-    </value>
+    </affinity>
 </element>

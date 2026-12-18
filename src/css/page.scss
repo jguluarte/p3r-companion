@@ -317,7 +317,7 @@ main {
         --element-inset: 10px 4px;
         --element-gap: 4px;
         --element-name-size: 12px;
-        --element-value-size: 13px;
+        --element-affinity-size: 13px;
 
         display: grid;
         gap: var(--section-gap);
@@ -358,7 +358,7 @@ main {
             --element-inset: 5px 2px;
             --element-gap: 1px;
             --element-name-size: 11px;
-            --element-value-size: 12px;
+            --element-affinity-size: 12px;
         }
 
         value {
@@ -462,8 +462,9 @@ main {
                     }
                 }
 
-                value {
-                    font-size: var(--element-value-size);
+                affinity {
+                    font-size: var(--element-affinity-size);
+                    font-weight: 700;
                     letter-spacing: 0.04em;
                     text-transform: uppercase;
                     color: var(--affinity-color);
@@ -472,15 +473,15 @@ main {
                 &[data-affinity="normal"] {
                     color: $text-color-alt;
 
-                    value {
-                        color: $normal-affinity;
+                    affinity {
+                        color: $affinity-normal;
 
                         name {
                             display: none;
                         }
                     }
 
-                    value::before {
+                    affinity::before {
                         content: "—";
                     }
                 }
@@ -488,7 +489,7 @@ main {
                 &[data-affinity="weak"] {
                     box-shadow: inset 0 -3px 0 var(--affinity-color);
 
-                    value::before {
+                    affinity::before {
                         content: "▼ ";
                         font-size: 10px;
                     }
@@ -505,7 +506,7 @@ main {
                     outline: 2px dashed var(--affinity-color);
                     outline-offset: -4px;
 
-                    value::before {
+                    affinity::before {
                         content: "⊘ ";
                     }
                 }
@@ -750,7 +751,7 @@ persona-list {
                 background: var(--affinity-box, $bg-color);
                 border-radius: 5px;
 
-                value {
+                affinity {
                     color: var(--affinity-color, $text-color-alt);
                 }
             }
