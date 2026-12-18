@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
+import { SCHEDULE_TYPE } from "@constants";
 import { Activity } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
@@ -13,12 +13,16 @@ describe("a Schedule", () => {
     expect(reachFloor.date).toEqual(new Date(2009, 3, 21));
   });
 
-  test("has its time of day, type and words", () => {
+  test("has its time of day", () => {
     const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(reachFloor.timeOfDay).toBe(TIME_OF_DAY.DARK_HOUR);
-    expect(reachFloor.type).toBe(SCHEDULE_TYPE.TARTARUS);
-    expect(reachFloor.text).toBe("Reach floor 22");
+    expect(reachFloor.timeOfDay).toBe(fixture.reachFloor.time);
+  });
+
+  test("has its words", () => {
+    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+
+    expect(reachFloor.text).toBe(fixture.reachFloor.text);
   });
 
   test("throws on a time of day the game doesn't have", () => {
@@ -49,17 +53,16 @@ describe("a forced event", () => {
 });
 
 describe("an Activity", () => {
-  test("has the stat it raises", () => {
-    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+  test("has its type", () => {
+    const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(stayAwake.stat).toBe(SOCIAL_STAT.ACADEMICS);
+    expect(reachFloor.type).toBe(fixture.reachFloor.type);
   });
 
-  test("may have no type and no stat", () => {
+  test("may have no type", () => {
     const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
 
     expect(buyTakoyaki.type).toBeUndefined();
-    expect(buyTakoyaki.stat).toBeUndefined();
   });
 
   test("may be a warning", () => {
@@ -68,24 +71,34 @@ describe("an Activity", () => {
     expect(buyWeapons.type).toBe(SCHEDULE_TYPE.WARNING);
   });
 
+  test("has the stat it raises", () => {
+    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+
+    expect(stayAwake.stat).toBe(fixture.stayAwake.stat);
+  });
+
+  test("may raise no stat", () => {
+    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
+
+    expect(buyTakoyaki.stat).toBeUndefined();
+  });
+
   test("for a stat has the rank it raises the stat to", () => {
     const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
 
-    expect(wildDuckBurger.type).toBe(SCHEDULE_TYPE.STAT);
-    expect(wildDuckBurger.stat).toBe(SOCIAL_STAT.COURAGE);
-    expect(wildDuckBurger.rank).toBe(2);
+    expect(wildDuckBurger.rank).toBe(fixture.wildDuckBurger.rank);
   });
 
   test("has the place it's done at, when its entry names one", () => {
     const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
 
-    expect(youreTheAnswer.location).toEqual(["Arcade"]);
+    expect(youreTheAnswer.location).toEqual(fixture.youreTheAnswer.location);
   });
 
   test("has each place its location names, widest first", () => {
     const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
 
-    expect(buyMadBull.location).toEqual(["Dorm", "2F vending machine"]);
+    expect(buyMadBull.location).toEqual(fixture.buyMadBull.location);
   });
 
   test("has no place when its entry names none", () => {

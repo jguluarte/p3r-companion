@@ -15,11 +15,10 @@ const ScheduleSchema = z.strictObject({
 });
 
 export class Schedule {
-  constructor({ date, time, type, forced, text }) {
+  constructor({ date, time, forced, text }) {
     this.date = date;
     this.timeOfDay = time;
 
-    this.type = type;
     this.isForced = forced;
     this.text = text;
   }
@@ -37,9 +36,10 @@ const ActivitySchema = ScheduleSchema.extend({
 });
 
 export class Activity extends Schedule {
-  constructor({ stat, rank, location, ...schedule }) {
+  constructor({ type, stat, rank, location, ...schedule }) {
     super(schedule);
 
+    this.type = type;
     this.stat = stat;
     this.rank = rank;
     this.location = location;

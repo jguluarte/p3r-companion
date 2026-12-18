@@ -59,3 +59,5 @@ export const SCHEDULE_TYPE = Object.freeze({
   TARTARUS: "tartarus",
   WARNING:  "warning",
 });
+
+export const LOCALE = "en-US";

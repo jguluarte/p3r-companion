@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
-import { SCHEDULE_TYPE } from "@constants";
 import { Timeline } from "@js/schedule/timeline.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
@@ -26,11 +25,11 @@ describe("a Day", () => {
   test("draws each entry, in order", () => {
     renderDay([fixture.darkHour, fixture.afternoon]);
 
-    const { SCHOOL, TARTARUS } = SCHEDULE_TYPE;
+    const { stayAwake, reachFloor, reachLevel } = fixture;
     const checkboxes = [
-      `${SCHOOL} Stay awake in class`,
-      `${TARTARUS} Reach floor 22`,
-      `${TARTARUS} Reach level 12`,
+      `${stayAwake.type} ${stayAwake.stat} ${stayAwake.text}`,
+      `${reachFloor.type} ${reachFloor.text}`,
+      `${reachLevel.type} ${reachLevel.text}`,
     ].map((name) => screen.getByRole("checkbox", { name }));
 
     expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);

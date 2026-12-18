@@ -13,31 +13,29 @@ describe("the Timeline", () => {
     const [stayAwake] = timeline.schedules;
 
     expect(stayAwake.date).toEqual(new Date(2009, 3, 21));
-    expect(stayAwake.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
+    expect(stayAwake.timeOfDay).toBe(fixture.afternoon.time);
   });
 
   test("orders its Schedules by date, time of day, then as written", () => {
-    const yaml = [fixture.darkHour, fixture.afternoon, fixture.evening];
+    const yaml = [fixture.evening, fixture.darkHour, fixture.afternoon];
     const timeline = Timeline.fromYAML(yaml);
 
-    expect(wordsOf(timeline.schedules)).toEqual([
-      "Karaoke solo",
-      "Stay awake in class",
-      "Reach floor 22",
-      "Reach level 12",
-    ]);
+    const { stayAwake, reachFloor, reachLevel, karaokeSolo } = fixture;
+    const inOrder = [stayAwake, reachFloor, reachLevel, karaokeSolo];
+
+    expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
   });
 });
 
 describe("the Timeline's days", () => {
   test("are one per date, in order", () => {
-    const yaml = [fixture.darkHour, fixture.afternoon, fixture.evening];
+    const yaml = [fixture.evening, fixture.darkHour, fixture.afternoon];
     const timeline = Timeline.fromYAML(yaml);
-    const [april18, april21] = timeline.days;
+    const [april21, april22] = timeline.days;
 
     expect(timeline.days).toHaveLength(2);
-    expect(april18.date).toEqual(new Date(2009, 3, 18));
     expect(april21.date).toEqual(new Date(2009, 3, 21));
+    expect(april22.date).toEqual(new Date(2009, 3, 22));
   });
 
   test("group a day's Schedules by time of day", () => {
@@ -45,14 +43,15 @@ describe("the Timeline's days", () => {
     const [april21] = timeline.days;
     const times = april21.times;
 
+    const { reachFloor, reachLevel } = fixture;
+
     expect([...times.keys()]).toEqual([
       TIME_OF_DAY.AFTERNOON,
       TIME_OF_DAY.DARK_HOUR,
     ]);
-    expect(wordsOf(times.get(TIME_OF_DAY.DARK_HOUR))).toEqual([
-      "Reach floor 22",
-      "Reach level 12",
-    ]);
+    expect(wordsOf(times.get(TIME_OF_DAY.DARK_HOUR))).toEqual(
+      wordsOf([reachFloor, reachLevel]),
+    );
   });
 });
 

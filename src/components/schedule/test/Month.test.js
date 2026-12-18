@@ -24,7 +24,7 @@ describe("a Month", () => {
   test("draws each of its days", () => {
     renderMonth([fixture.afternoon, fixture.evening]);
 
-    expect(screen.getAllByText("4/18")).toHaveLength(1);
     expect(screen.getAllByText("4/21")).toHaveLength(1);
+    expect(screen.getAllByText("4/22")).toHaveLength(1);
   });
 });

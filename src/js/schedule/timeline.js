@@ -8,9 +8,10 @@ const DAY_ORDER = Object.values(TIME_OF_DAY);
 const positionInDay = ({ timeOfDay }) => DAY_ORDER.indexOf(timeOfDay);
 
 function inOrder(first, second) {
-  const byDate = first.date - second.date;
+  const dateOrder = first.date - second.date;
+  const timeOrder = positionInDay(first) - positionInDay(second);
 
-  return byDate || positionInDay(first) - positionInDay(second);
+  return dateOrder || timeOrder;
 }
 
 export class Timeline {
