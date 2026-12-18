@@ -17,24 +17,26 @@
         <input type="checkbox" />
 
         <text>
-            {#if activity.isForced}
-                <story>Story</story>
-            {/if}
+            <tags>
+                {#if activity.isForced}
+                    <story>Story</story>
+                {/if}
 
-            {#if shouldShowType}
-                <type>{activity.type}</type>
-            {/if}
+                {#if shouldShowType}
+                    <type data-name={activity.type}>{activity.type}</type>
+                {/if}
+
+                {#each activity.location as place}
+                    <location data-name={place}>{place}</location>{" "}
+                {/each}
+
+                {#if activity.stat}
+                    <stat data-name={activity.stat}>{activity.stat}</stat>
+                {/if}
+            </tags>
 
             {#if isWarning}
                 ⚠️
-            {/if}
-
-            {#each activity.location as place}
-                <location>{place}</location>{" "}
-            {/each}
-
-            {#if activity.stat}
-                <stat>{activity.stat}</stat>
             {/if}
 
             {activity.text}
