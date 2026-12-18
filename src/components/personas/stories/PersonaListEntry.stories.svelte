@@ -3,6 +3,7 @@
 
     import * as fixture from "@js/persona/test/fixtures.js";
 
+    import PersonaList from "../PersonaList.svelte";
     import PersonaListEntry from "../PersonaListEntry.svelte";
 
     const { Story } = defineMeta({
@@ -14,9 +15,7 @@
 
 {#snippet inList(args)}
     <main>
-        <persona-list>
-            <PersonaListEntry {...args} />
-        </persona-list>
+        <PersonaList personas={[args.persona]} />
     </main>
 {/snippet}
 

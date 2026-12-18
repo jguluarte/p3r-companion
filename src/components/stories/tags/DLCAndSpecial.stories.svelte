@@ -1,34 +1,23 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import jsyaml from "js-yaml";
-    import arcanaYaml from "@data/arcana.yaml?raw";
+    import { arsene, blackFrost } from "@js/persona/test/fixtures.js";
 
-    import { Arcana } from "@js/arcana/arcana.js";
+    import PersonaList from "../../personas/PersonaList.svelte";
 
     const { Story } = defineMeta({
         title: "Tags/DLC and Special",
-        render: inList,
+        component: PersonaList,
+        render: inMain,
     });
-
-    const [firstArcana] = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
-
-    const dlc = { class: "dlc", text: "DLC" };
-    const special = { class: "fusion", text: "Special" };
 </script>
 
-{#snippet inList(args)}
+{#snippet inMain(args)}
     <main>
-        <persona-list>
-            {#each args.tags as tag (tag.class)}
-                <persona data-arcana={firstArcana.name}>
-                    <tags><tag class={tag.class}>{tag.text}</tag></tags>
-                </persona>
-            {/each}
-        </persona-list>
+        <PersonaList {...args} />
     </main>
 {/snippet}
 
-<Story name="All" args={{ tags: [dlc, special] }} />
-<Story name="DLC" args={{ tags: [dlc] }} />
-<Story name="Special" args={{ tags: [special] }} />
+<Story name="All" args={{ personas: [arsene, blackFrost] }} />
+<Story name="DLC" args={{ personas: [arsene] }} />
+<Story name="Special" args={{ personas: [blackFrost] }} />
