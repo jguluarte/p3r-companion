@@ -37,8 +37,7 @@ a {
 }
 
 h1,
-h2,
-h3 {
+h2 {
     letter-spacing: 0.01em;
 }
 
@@ -75,20 +74,20 @@ button {
 }
 
 body {
-    > h1,
-    > header {
+    h1,
+    header {
         padding-inline: header-inset(left) header-inset(right);
         background: $bg-color-alt;
     }
 
-    > h1 {
+    h1 {
         margin: 0;
         padding-block: 20px 8px;
         font-size: 34px;
         line-height: 1.05;
     }
 
-    > header {
+    header {
         position: sticky;
         top: 0;
         z-index: 5;
@@ -297,6 +296,7 @@ day {
         margin: 0;
 
         font-size: 24px;
+        letter-spacing: 0.01em;
 
         weekday {
             font-size: 14px;
