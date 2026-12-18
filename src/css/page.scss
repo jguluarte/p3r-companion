@@ -311,6 +311,13 @@ main {
         --subheading-size: 12px;
         --bar-height: 12px;
         --stat-value-size: 18px;
+        --title-gap: 10px;
+        --element-columns: 10;
+        --element-min-height: 72px;
+        --element-inset: 10px 4px;
+        --element-gap: 4px;
+        --element-name-size: 12px;
+        --element-affinity-size: 13px;
 
         display: grid;
         gap: var(--section-gap);
@@ -322,12 +329,15 @@ main {
             --block-inset: 22px 32px;
             --name-size: 32px;
             --stat-columns: 1fr 1fr;
+            --element-min-height: 64px;
         }
 
         @media (width <= $page-width-phone) {
             --section-gap: 22px;
             --block-inset: 16px;
             --name-size: 30px;
+            --element-columns: 5;
+            --element-min-height: 60px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
@@ -343,6 +353,12 @@ main {
             --subheading-size: 11px;
             --bar-height: 10px;
             --stat-value-size: 15px;
+            --title-gap: 6px;
+            --element-min-height: 44px;
+            --element-inset: 5px 2px;
+            --element-gap: 1px;
+            --element-name-size: 11px;
+            --element-affinity-size: 12px;
         }
 
         value {
@@ -360,37 +376,140 @@ main {
             font-size: var(--header-size);
             text-wrap-mode: var(--header-wrap);
             border-bottom: $edge;
-        }
 
-        name {
-            font-size: var(--name-size);
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            line-height: 1.05;
-        }
+            name {
+                font-size: var(--name-size);
+                font-weight: 700;
+                letter-spacing: -0.01em;
+                line-height: 1.05;
+            }
 
-        arcana {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-weight: 600;
-            color: var(--arcana-color);
+            arcana {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-weight: 600;
+                color: var(--arcana-color);
 
-            &::before {
-                content: "";
-                width: $arcana-mark;
-                height: $arcana-mark;
-                background: var(--arcana-color);
-                border-radius: 2px;
-                transform: rotate(45deg);
+                &::before {
+                    content: "";
+                    width: $arcana-mark;
+                    height: $arcana-mark;
+                    background: var(--arcana-color);
+                    border-radius: 2px;
+                    transform: rotate(45deg);
+                }
+            }
+
+            level {
+                color: $text-color-alt;
+
+                value {
+                    font-size: var(--level-value-size);
+                }
             }
         }
 
-        level {
-            color: $text-color-alt;
+        title {
+            @include subheading;
+            display: block;
+            font-size: var(--subheading-size);
+        }
 
-            value {
-                font-size: var(--level-value-size);
+        affinities {
+            display: grid;
+            gap: var(--title-gap);
+        }
+
+        elemental-affinities {
+            display: grid;
+            grid-template-columns: repeat(var(--element-columns), 1fr);
+            border: $edge;
+            border-radius: 10px;
+            overflow: hidden;
+
+            acronym {
+                display: none;
+            }
+
+            element {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: var(--element-gap);
+                min-height: var(--element-min-height);
+                padding: var(--element-inset);
+
+                font-size: var(--element-name-size);
+                text-transform: capitalize;
+                color: $text-color;
+
+                background: var(--affinity-box, transparent);
+                border-right: $edge;
+
+                &:last-child {
+                    border-right: 0;
+                }
+
+                @media (width <= $page-width-phone) {
+                    &:nth-child(5) {
+                        border-right: 0;
+                    }
+
+                    &:nth-child(-n + 5) {
+                        border-bottom: $edge;
+                    }
+                }
+
+                affinity {
+                    font-size: var(--element-affinity-size);
+                    font-weight: 700;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                    color: var(--affinity-color);
+                }
+
+                &[data-affinity="normal"] {
+                    color: $text-color-alt;
+
+                    affinity {
+                        color: $affinity-normal;
+
+                        name {
+                            display: none;
+                        }
+                    }
+
+                    affinity::before {
+                        content: "—";
+                    }
+                }
+
+                &[data-affinity="weak"] {
+                    box-shadow: inset 0 -3px 0 var(--affinity-color);
+
+                    affinity::before {
+                        content: "▼ ";
+                        font-size: 10px;
+                    }
+                }
+
+                &[data-affinity="null"] {
+                    $hatch-width: 6px;
+
+                    background: repeating-linear-gradient(
+                        135deg,
+                        tint(var(--affinity-color), 12%) 0 $hatch-width,
+                        transparent $hatch-width 2 * $hatch-width
+                    );
+                    outline: 2px dashed var(--affinity-color);
+                    outline-offset: -4px;
+
+                    affinity::before {
+                        content: "⊘ ";
+                    }
+                }
             }
         }
 
@@ -400,10 +519,7 @@ main {
             gap: var(--stat-gap) 24px;
 
             title {
-                @include subheading;
-                display: block;
                 grid-column: 1 / -1;
-                font-size: var(--subheading-size);
             }
 
             attribute {
@@ -469,43 +585,15 @@ section {
 }
 
 // ===========================
-// Persona
+// Affinity
 // ===========================
 
-persona {
-    elemental-affinities {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(26px, 1fr);
-        gap: 2px;
+@each $affinity, $colors in $affinity-colors {
+    [data-affinity="#{$affinity}"] {
+        --affinity-color: #{map.get($colors, text)};
 
-        font: $label-font;
-        line-height: 1.1;
-        color: $text-color-alt;
-
-        element {
-            display: grid;
-            place-items: center;
-            min-height: 28px;
-            padding: 2px 0;
-
-            background: $bg-color;
-            border-radius: 5px;
-
-            b {
-                font-weight: inherit;
-                color: $text-color-alt;
-            }
-
-            @each $affinity, $colors in $affinity-colors {
-                &[data-affinity="#{$affinity}"] {
-                    color: map.get($colors, text);
-
-                    @if map.has-key($colors, box) {
-                        background: map.get($colors, box);
-                    }
-                }
-            }
+        @if map.has-key($colors, box) {
+            --affinity-box: #{map.get($colors, box)};
         }
     }
 }
@@ -552,10 +640,6 @@ persona-list {
         grid-column: arcana;
     }
 
-    name {
-        grid-column: name;
-    }
-
     tags {
         grid-column: tags;
     }
@@ -565,6 +649,7 @@ persona-list {
     }
 
     elemental-affinities {
+        display: grid;
         grid-column: affinities;
 
         @media (width < $page-width-tablet) {
@@ -593,7 +678,8 @@ persona-list {
         border-top: $edge;
         border-left-color: var(--arcana-color);
 
-        name {
+        > name {
+            grid-column: name;
             font-weight: 600;
 
             a {
@@ -639,6 +725,34 @@ persona-list {
                 &.dlc {
                     color: $dlc;
                     border-color: tint($dlc, $pill-edge);
+                }
+            }
+        }
+
+        elemental-affinities {
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(26px, 1fr);
+            gap: 2px;
+
+            font: $label-font;
+            line-height: 1.1;
+            color: $text-color-alt;
+
+            name {
+                display: none;
+            }
+
+            element {
+                display: grid;
+                place-items: center;
+                min-height: 28px;
+                padding: 2px 0;
+
+                background: var(--affinity-box, $bg-color);
+                border-radius: 5px;
+
+                affinity {
+                    color: var(--affinity-color, $text-color-alt);
                 }
             }
         }

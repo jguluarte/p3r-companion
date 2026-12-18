@@ -5,5 +5,11 @@
 </script>
 
 <element data-affinity={affinity.name} aria-label={label} role="img">
-    <b>{element.acronym}</b>{affinity.acronym}
+    <name>{element.name}</name>
+    <acronym>{element.acronym}</acronym>
+
+    <affinity>
+        <name>{affinity.name}</name>
+        <acronym>{affinity.acronym}</acronym>
+    </affinity>
 </element>

@@ -62,6 +62,9 @@ $plain:            $slate;
 // Stat bars
 $bar-track:        $navy;
 
+// A normal affinity's dash, dim beside the others
+$affinity-normal:  $slate;
+
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
 }
