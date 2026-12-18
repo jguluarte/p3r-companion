@@ -21,4 +21,5 @@ export const SCHEDULE_TYPE = Object.freeze({
   MONEY: "money",
   SCHOOL: "school",
   TARTARUS: "tartarus",
+  WARNING: "warning",
 });

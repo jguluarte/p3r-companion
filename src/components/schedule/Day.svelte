@@ -15,12 +15,10 @@
 
     {#each day.times as [timeOfDay, activities]}
         <time-of-day data-time={timeOfDay}>
-            <h4>{timeOfDay}</h4>
+            <header>{timeOfDay}</header>
 
             <entries>
-                {#each activities as activity}
-                    <Activity {activity} />
-                {/each}
+                {#each activities as activity} <Activity {activity} /> {/each}
             </entries>
         </time-of-day>
     {/each}

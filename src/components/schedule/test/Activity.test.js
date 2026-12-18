@@ -25,9 +25,17 @@ describe("an Activity's entry", () => {
   });
 
   test("with no type shows only its words", () => {
+    renderActivity(fixture.buyTakoyaki);
+
+    const name = "Buy Weird Takoyaki at Octopia, Strip Mall";
+
+    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+  });
+
+  test("for a warning shows ⚠️ in place of the type", () => {
     renderActivity(fixture.buyWeapons);
 
-    const name = "Buy weapons after the arcade";
+    const name = "⚠️ Buy weapons after the arcade";
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });

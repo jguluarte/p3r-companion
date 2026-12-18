@@ -56,10 +56,16 @@ describe("an Activity", () => {
   });
 
   test("may have no type and no stat", () => {
+    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
+
+    expect(buyTakoyaki.type).toBeUndefined();
+    expect(buyTakoyaki.stat).toBeUndefined();
+  });
+
+  test("may be a warning", () => {
     const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(buyWeapons.type).toBeUndefined();
-    expect(buyWeapons.stat).toBeUndefined();
+    expect(buyWeapons.type).toBe(SCHEDULE_TYPE.WARNING);
   });
 
   test("for a stat has the rank it raises the stat to", () => {

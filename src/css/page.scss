@@ -292,172 +292,175 @@ month {
         letter-spacing: 0.01em;
         color: $accent;
     }
-}
 
-day {
-    display: block;
-    margin-bottom: 10px;
-    padding: 10px 12px;
+    day {
+        display: block;
+        margin-bottom: 10px;
+        padding: 10px 12px;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 14px;
+        background: $bg-color-alt;
+        border: $edge;
+        border-radius: 14px;
 
-    header {
-        min-height: $touch-target;
-        align-content: center;
-        margin: 0;
-
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        color: $text-color;
-
-        weekday {
-            font-size: 14px;
-            font-weight: 600;
-            color: $text-color-alt;
-        }
-    }
-
-    time-of-day {
-        display: grid;
-        grid-template-columns: 112px 1fr;
-        gap: 8px;
-        padding: 4px 0;
-        border-top: $edge;
-
-        @media (width <= $page-width-phone) {
-            grid-template-columns: 1fr;
-            gap: 0;
-        }
-
-        h4 {
+        header {
+            min-height: $touch-target;
+            align-content: center;
             margin: 0;
-            padding-top: 13px;
 
-            @include label(0.05em);
-            line-height: 1.3;
-            color: $text-color-alt;
+            font-size: 24px;
+            color: $text-color;
+
+            weekday {
+                font-size: 14px;
+                font-weight: 600;
+                color: $text-color-alt;
+            }
+        }
+
+        time-of-day {
+            display: grid;
+            grid-template-columns: 112px 1fr;
+            gap: 8px;
+            padding: 4px 0;
+            border-top: $edge;
 
             @media (width <= $page-width-phone) {
-                padding-top: 8px;
+                grid-template-columns: 1fr;
+                gap: 0;
             }
-        }
 
-        &[data-time="Dark Hour"] h4 {
-            color: map.get($schedule-color, "tartarus");
-        }
-    }
+            header {
+                min-height: auto;
+                align-content: normal;
+                padding-top: 13px;
 
-    entry {
-        --schedule-color: #{$plain};
+                @include label(0.05em);
+                line-height: 1.3;
+                color: $text-color-alt;
 
-        display: block;
-        margin: 2px 0;
-        border-left: 3px solid var(--schedule-color);
-
-        @each $type, $color in $schedule-color {
-            &[data-type="#{$type}"] {
-                --schedule-color: #{$color};
-            }
-        }
-
-        &.forced text {
-            font-style: italic;
-            color: $text-color-alt;
-        }
-
-        label {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            min-height: $touch-target;
-            padding: 9px 0 9px 10px;
-            cursor: pointer;
-        }
-
-        input {
-            $size: calc($touch-target / 2);
-
-            appearance: none;
-            display: grid;
-            flex: none;
-            place-items: center;
-            width: $size;
-            height: $size;
-            margin: 1px 0 0;
-
-            border: 2px solid $text-color-alt;
-            border-radius: 6px;
-            cursor: pointer;
-
-            &:checked {
-                background: $accent;
-                border-color: $accent;
-
-                &::after {
-                    content: "";
-                    width: 6px;
-                    height: calc($size / 2);
-                    border: solid $bg-color;
-                    border-width: 0 3px 3px 0;
-                    transform: rotate(45deg) translate(-1px, -1px);
-                }
-
-                + text {
-                    color: $text-color-alt;
-                    text-decoration: line-through;
+                @media (width <= $page-width-phone) {
+                    padding-top: 8px;
                 }
             }
+
+            &[data-time="Dark Hour"] header {
+                color: map.get($schedule-color, "tartarus");
+            }
         }
 
-        text {
-            max-width: 90ch;
-            overflow-wrap: anywhere;
-        }
+        entry {
+            --schedule-color: #{$plain};
 
-        story,
-        type,
-        location,
-        stat {
-            // with the space after each tag in the markup, a 7px gap
-            margin-right: 3px;
-            padding: 4px 7px 3px;
+            display: block;
+            margin: 2px 0;
+            border-left: 3px solid var(--schedule-color);
 
-            display: inline-block;
-            vertical-align: 2px;
-            white-space: nowrap;
+            @each $type, $color in $schedule-color {
+                &[data-type="#{$type}"] {
+                    --schedule-color: #{$color};
+                }
+            }
 
-            @include label;
-            line-height: 1;
-            color: var(--tag-color);
+            &.forced text {
+                font-style: italic;
+                color: $text-color-alt;
+            }
 
-            background: tint(var(--tag-color), 16%);
-            border: 1px solid tint(var(--tag-color), 45%);
-            border-radius: 4px;
-        }
+            &[data-type="warning"] text {
+                font-style: italic;
+            }
 
-        story {
-            --tag-color: #{$story};
-        }
+            label {
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                min-height: $touch-target;
+                padding: 9px 0 9px 10px;
+                cursor: pointer;
+            }
 
-        type {
-            --tag-color: var(--schedule-color);
-        }
+            input {
+                $size: calc($touch-target / 2);
 
-        location {
-            --tag-color: #{$text-color-alt};
-        }
+                appearance: none;
+                display: grid;
+                flex: none;
+                place-items: center;
+                width: $size;
+                height: $size;
+                margin: 1px 0 0;
 
-        stat {
-            --tag-color: #{map.get($schedule-color, "stat")};
-        }
+                border: 2px solid $text-color-alt;
+                border-radius: 6px;
+                cursor: pointer;
 
-        rank {
-            font-weight: 700;
-            white-space: nowrap;
-            color: var(--schedule-color);
+                &:checked {
+                    background: $accent;
+                    border-color: $accent;
+
+                    &::after {
+                        content: "";
+                        width: 6px;
+                        height: calc($size / 2);
+                        border: solid $bg-color;
+                        border-width: 0 3px 3px 0;
+                        transform: rotate(45deg) translate(-1px, -1px);
+                    }
+
+                    + text {
+                        color: $text-color-alt;
+                        text-decoration: line-through;
+                    }
+                }
+            }
+
+            text {
+                max-width: 90ch;
+                overflow-wrap: anywhere;
+            }
+
+            story,
+            type,
+            location,
+            stat {
+                // with the space after each tag in the markup, a 7px gap
+                margin-right: 3px;
+                padding: 4px 7px 3px;
+
+                display: inline-block;
+                vertical-align: 2px;
+                white-space: nowrap;
+
+                @include label;
+                line-height: 1;
+                color: var(--tag-color);
+
+                background: tint(var(--tag-color), 16%);
+                border: 1px solid tint(var(--tag-color), 45%);
+                border-radius: 4px;
+            }
+
+            story {
+                --tag-color: #{$story};
+            }
+
+            type {
+                --tag-color: var(--schedule-color);
+            }
+
+            location {
+                --tag-color: #{$text-color-alt};
+            }
+
+            stat {
+                --tag-color: #{map.get($schedule-color, "stat")};
+            }
+
+            rank {
+                font-weight: 700;
+                white-space: nowrap;
+                color: var(--schedule-color);
+            }
         }
     }
 }

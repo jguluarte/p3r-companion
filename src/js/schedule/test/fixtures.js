@@ -15,7 +15,14 @@ export const storyBattle = {
 export const buyWeapons = {
   date: april21,
   time: TIME_OF_DAY.AFTER_SCHOOL,
+  type: SCHEDULE_TYPE.WARNING,
   text: "Buy weapons after the arcade",
+};
+
+export const buyTakoyaki = {
+  date: april21,
+  time: TIME_OF_DAY.AFTER_SCHOOL,
+  text: "Buy Weird Takoyaki at Octopia, Strip Mall",
 };
 
 export const stayAwake = {

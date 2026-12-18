@@ -3,13 +3,13 @@
 
     let { activity } = $props();
 
-    const showsType = $derived(
-        activity.type && activity.type !== SCHEDULE_TYPE.STAT,
-    );
+    const isStat = $derived(activity.type === SCHEDULE_TYPE.STAT);
+    const isWarning = $derived(activity.type === SCHEDULE_TYPE.WARNING);
 
-    const raisesTo = $derived(
-        activity.rank && `→ ${activity.stat} ${activity.rank}`,
-    );
+    const shouldShowType = $derived(activity.type && !isStat && !isWarning);
+
+    const hasRankUp = $derived(activity.rank !== undefined);
+    const rankUpText = $derived(`→ ${activity.stat} ${activity.rank}`);
 </script>
 
 <entry class:forced={activity.isForced} data-type={activity.type}>
@@ -21,8 +21,12 @@
                 <story>Story</story>
             {/if}
 
-            {#if showsType}
+            {#if shouldShowType}
                 <type>{activity.type}</type>
+            {/if}
+
+            {#if isWarning}
+                ⚠️
             {/if}
 
             {#each activity.location as place}
@@ -35,8 +39,8 @@
 
             {activity.text}
 
-            {#if raisesTo}
-                <rank>{raisesTo}</rank>
+            {#if hasRankUp}
+                <rank>{rankUpText}</rank>
             {/if}
         </text>
     </label>

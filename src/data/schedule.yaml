@@ -42,7 +42,8 @@
 - date: 2009-04-21
   time: After school
   entries:
-    - text: Buy weapons after the arcade
+    - type: warning
+      text: Buy weapons after the arcade
 
     - text: >-
         Buy Weird Takoyaki at Octopia, Strip Mall (a later day is fine if
