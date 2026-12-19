@@ -31,3 +31,8 @@
 <Story name="Warning" args={argsOf(fixture.buyWeapons)} />
 <Story name="Stat, no rank" args={argsOf(fixture.stayAwake)} />
 <Story name="Stat, with a rank" args={argsOf(fixture.wildDuckBurger)} />
+
+<Story name="Social Link, forced" args={argsOf(fixture.storyEvent)} />
+<Story name="Social Link, no rank" args={argsOf(fixture.goIntoBookworms)} />
+<Story name="Social Link, with a rank" args={argsOf(fixture.joinTrackTeam)} />
+<Story name="Social Link, with answers" args={argsOf(fixture.kazushi)} />
