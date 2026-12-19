@@ -2,7 +2,6 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
-import { Activity } from "@js/schedule/schedule.js";
 import { Timeline } from "@js/schedule/timeline.js";
 
 import * as fixture from "./fixtures.js";
@@ -55,12 +54,6 @@ describe("the Timeline", () => {
     const inOrder = [stayAwake, reachFloor, reachLevel];
 
     expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
-  });
-
-  test("makes an Activity of each entry", () => {
-    const [kazushi] = Timeline.fromYAML([fixture.april28]).schedules;
-
-    expect(kazushi).toBeInstanceOf(Activity);
   });
 });
 

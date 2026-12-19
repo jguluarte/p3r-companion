@@ -3,13 +3,13 @@
 
     const arcanaName = $derived(activity.arcana?.name);
 
-    function _tag(text, className = text.toLowerCase()) {
+    function _tag(text, className) {
         return { class: className, text };
     }
 
     // prettier-ignore
     function* tagsInOrder() {
-        if (activity.isForced) yield _tag("Story");
+        if (activity.isForced) yield _tag("Story", "story");
 
         for (const place of activity.location) yield _tag(place, "location");
 

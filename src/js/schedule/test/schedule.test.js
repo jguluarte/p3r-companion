@@ -7,7 +7,7 @@ import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
 import * as fixture from "./fixtures.js";
 
-describe("a Schedule", () => {
+describe("an Activity", () => {
   test("is on its day in the game, wherever the player is", () => {
     const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
@@ -48,6 +48,12 @@ describe("a Schedule", () => {
     const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
     expect(buyWeapons.location).toEqual([]);
+  });
+
+  test("may have no Arcana", () => {
+    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
+
+    expect(buyTakoyaki.arcana).toBeUndefined();
   });
 
   test("throws on a time of day the game doesn't have", () => {
@@ -91,7 +97,7 @@ describe("a warning", () => {
   });
 });
 
-describe("an Activity", () => {
+describe("an Activity's type and stat", () => {
   test("has its type", () => {
     const sellMaterials = Activity.fromYAML(fixture.sellMaterials);
 
@@ -102,12 +108,6 @@ describe("an Activity", () => {
     const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
 
     expect(buyTakoyaki.type).toBeUndefined();
-  });
-
-  test("may have no Arcana", () => {
-    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
-
-    expect(buyTakoyaki.arcana).toBeUndefined();
   });
 
   test("has the stat it raises", () => {

@@ -2,7 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { Timeline } from "@js/schedule/timeline.js";
-    import { april21, april28 } from "@js/schedule/test/fixtures.js";
+    import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Day from "../Day.svelte";
 
@@ -24,4 +24,3 @@
 {/snippet}
 
 <Story name="Activities" args={{ day: dayOf(april21) }} />
-<Story name="Social Link event" args={{ day: dayOf(april28) }} />

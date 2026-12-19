@@ -16,7 +16,7 @@ const LocationSchema = z.union([
 const ArcanaSchema = z.string().transform((name) => new Arcana(name));
 const AnswerSchema = z.union([z.int().min(1), z.literal("Any")]);
 
-const Schema = z.strictObject({
+const ActivitySchema = z.strictObject({
   date: z.date().transform(localDay),
   time: z.enum(TIME_OF_DAY),
 
@@ -50,6 +50,6 @@ export class Activity {
   }
 
   static fromYAML(yaml) {
-    return new Activity(Schema.parse(yaml));
+    return new Activity(ActivitySchema.parse(yaml));
   }
 }
