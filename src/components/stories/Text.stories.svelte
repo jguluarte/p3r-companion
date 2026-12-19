@@ -1,8 +1,8 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { pixie } from "@js/persona/test/fixtures.js";
     import { Timeline } from "@js/schedule/timeline.js";
+    import { pixie } from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Month from "../schedule/Month.svelte";

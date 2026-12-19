@@ -10,7 +10,9 @@
     const date = new Date("2009-04-21");
     const evening = [{ forced: true, text: "A story event" }];
 
-    const [day] = Timeline.fromYAML([{ date, evening }]).days;
+    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
+
+    const day = dayOf({ date, evening });
 </script>
 
 <Story name="Story" asChild>

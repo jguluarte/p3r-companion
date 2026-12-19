@@ -14,8 +14,8 @@
         render: inDay,
     });
 
-    const activity = (yaml) => ({ activity: Activity.fromYAML(yaml) });
-    const dayWith = (schedule) => new Timeline([schedule]).days[0];
+    const argsOf = (yaml) => ({ activity: Activity.fromYAML(yaml) });
+    const dayWith = (...schedules) => new Timeline(schedules).days[0];
 </script>
 
 {#snippet inDay(args)}
@@ -26,9 +26,9 @@
     </main>
 {/snippet}
 
-<Story name="Plain" args={activity(fixture.buyTakoyaki)} />
-<Story name="Forced" args={activity(fixture.storyBattle)} />
-<Story name="Money" args={activity(fixture.sellMaterials)} />
-<Story name="Warning" args={activity(fixture.buyWeapons)} />
-<Story name="Stat, no rank" args={activity(fixture.stayAwake)} />
-<Story name="Stat, with a rank" args={activity(fixture.wildDuckBurger)} />
+<Story name="Plain" args={argsOf(fixture.buyTakoyaki)} />
+<Story name="Forced" args={argsOf(fixture.storyBattle)} />
+<Story name="Money" args={argsOf(fixture.sellMaterials)} />
+<Story name="Warning" args={argsOf(fixture.buyWeapons)} />
+<Story name="Stat, no rank" args={argsOf(fixture.stayAwake)} />
+<Story name="Stat, with a rank" args={argsOf(fixture.wildDuckBurger)} />

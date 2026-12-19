@@ -2,19 +2,19 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { Timeline } from "@js/schedule/timeline.js";
-    import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
     import * as fixture from "@js/schedule/test/fixtures.js";
+    import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
     import Month from "../schedule/Month.svelte";
 
     const { Story } = defineMeta({ title: "Schedule lines" });
 
     const activities = [
+        fixture.stayAwake,
+        fixture.buyWeapons,
         fixture.buyTakoyaki,
         fixture.storyBattle,
-        fixture.stayAwake,
         fixture.sellMaterials,
-        fixture.buyWeapons,
     ].map(Activity.fromYAML);
 
     const reachFloor = Activity.fromYAML(fixture.reachFloor);

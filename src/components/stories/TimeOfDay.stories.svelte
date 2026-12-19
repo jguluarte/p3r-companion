@@ -15,8 +15,9 @@
     const text = "An activity";
 
     const activityAt = (time) => Activity.fromYAML({ date, time, text });
+    const dayWith = (...schedules) => new Timeline(schedules).days[0];
 
-    const [day] = new Timeline(times.map(activityAt)).days;
+    const day = dayWith(...times.map(activityAt));
 </script>
 
 <Story name="In a day" asChild>

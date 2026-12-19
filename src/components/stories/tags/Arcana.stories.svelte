@@ -19,13 +19,15 @@
     const text = "A Social Link event";
 
     const entryOf = (arcana) => ({ type: SCHEDULE_TYPE.SOCIAL, arcana, text });
-    const dayOf = (evening) => Timeline.fromYAML([{ date, evening }]).days[0];
+    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 </script>
 
 {#snippet inDay(args)}
+    {@const evening = args.arcanas.map(entryOf)}
+
     <main>
         <month>
-            <Day day={dayOf(args.arcanas.map(entryOf))} />
+            <Day day={dayOf({ date, evening })} />
         </month>
     </main>
 {/snippet}

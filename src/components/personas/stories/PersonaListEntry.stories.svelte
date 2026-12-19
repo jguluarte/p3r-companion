@@ -20,5 +20,3 @@
 {/snippet}
 
 <Story name="Normal" args={{ persona: fixture.jackFrost }} />
-<Story name="DLC" args={{ persona: fixture.arsene }} />
-<Story name="Special" args={{ persona: fixture.blackFrost }} />

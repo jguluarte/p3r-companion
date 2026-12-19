@@ -11,7 +11,9 @@
     const date = new Date("2009-04-21");
     const evening = [{ type: SCHEDULE_TYPE.MONEY, text: "An activity" }];
 
-    const [day] = Timeline.fromYAML([{ date, evening }]).days;
+    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
+
+    const day = dayOf({ date, evening });
 </script>
 
 <Story name="Money" asChild>

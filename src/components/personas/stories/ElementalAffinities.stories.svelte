@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import * as fixture from "@js/persona/test/fixtures.js";
+    import { pixie, blackFrost } from "@js/persona/test/fixtures.js";
 
     import ElementalAffinities from "../ElementalAffinities.svelte";
 
@@ -20,5 +20,5 @@
     </main>
 {/snippet}
 
-<Story name="Weak and resist" args={{ persona: fixture.pixie }} />
-<Story name="Weak and null" args={{ persona: fixture.jackFrost }} />
+<Story name="Weak and resist" args={{ persona: pixie }} />
+<Story name="Null, drain, weak and repel" args={{ persona: blackFrost }} />

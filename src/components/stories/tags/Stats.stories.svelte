@@ -12,13 +12,15 @@
     const text = "An activity";
 
     const entryRaising = (stat) => ({ type: SCHEDULE_TYPE.STAT, stat, text });
-    const dayOf = (evening) => Timeline.fromYAML([{ date, evening }]).days[0];
+    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 </script>
 
 {#snippet inDay(args)}
+    {@const evening = args.stats.map(entryRaising)}
+
     <main>
         <month>
-            <Day day={dayOf(args.stats.map(entryRaising))} />
+            <Day day={dayOf({ date, evening })} />
         </month>
     </main>
 {/snippet}
