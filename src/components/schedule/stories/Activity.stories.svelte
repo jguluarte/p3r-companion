@@ -2,26 +2,25 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { Activity } from "@js/schedule/schedule.js";
-    import { Timeline } from "@js/schedule/timeline.js";
     import * as fixture from "@js/schedule/test/fixtures.js";
 
-    import Day from "../Day.svelte";
     import ActivityEntry from "../Activity.svelte";
 
     const { Story } = defineMeta({
         title: "Schedule/Activity",
         component: ActivityEntry,
-        render: inDay,
+        render: onItsOwn,
     });
 
     const argsOf = (yaml) => ({ activity: Activity.fromYAML(yaml) });
-    const dayWith = (...schedules) => new Timeline(schedules).days[0];
 </script>
 
-{#snippet inDay(args)}
+{#snippet onItsOwn(args)}
     <main>
         <month>
-            <Day day={dayWith(args.activity)} />
+            <day>
+                <ActivityEntry {...args} />
+            </day>
         </month>
     </main>
 {/snippet}
