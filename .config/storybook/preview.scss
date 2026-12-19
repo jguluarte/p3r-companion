@@ -1,0 +1,6 @@
+@use "../../src/css/colors" as *;
+
+body {
+    color-scheme: dark;
+    background: $bg-color;
+}

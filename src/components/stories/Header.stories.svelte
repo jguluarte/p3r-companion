@@ -1,0 +1,20 @@
+<script module>
+    import { defineMeta } from "@storybook/addon-svelte-csf";
+
+    import { Game } from "@js/game.svelte.js";
+
+    import Header from "../Header.svelte";
+
+    const { Story } = defineMeta({
+        title: "Header",
+        component: Header,
+        args: { game: new Game(), showActiveSchedule() {} },
+    });
+
+    const onRoute = (id) => ({
+        sveltekit_experimental: { state: { page: { route: { id } } } },
+    });
+</script>
+
+<Story name="On the Schedule" parameters={onRoute("/")} />
+<Story name="On Personas" parameters={onRoute("/personas")} />
