@@ -1,8 +1,7 @@
 <script>
-    import { LOCALE, MONTH_DAY, SCHEDULE_TYPE } from "@constants";
+    import { LOCALE, MONTH_DAY } from "@constants";
 
     import Activity from "./Activity.svelte";
-    import SocialLinkEvent from "./SocialLinkEvent.svelte";
 
     let { day } = $props();
 
@@ -15,18 +14,12 @@
 <day>
     <header>{dateText} <weekday>{weekday}</weekday></header>
 
-    {#each day.times as [timeOfDay, schedules]}
+    {#each day.times as [timeOfDay, activities]}
         <time-of-day data-time={timeOfDay}>
             <header>{timeOfDay}</header>
 
             <entries>
-                {#each schedules as schedule}
-                    {#if schedule.type === SCHEDULE_TYPE.SOCIAL}
-                        <SocialLinkEvent event={schedule} />
-                    {:else}
-                        <Activity activity={schedule} />
-                    {/if}
-                {/each}
+                {#each activities as activity} <Activity {activity} /> {/each}
             </entries>
         </time-of-day>
     {/each}

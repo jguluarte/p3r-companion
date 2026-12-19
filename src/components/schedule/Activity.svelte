@@ -1,41 +1,52 @@
 <script>
-    import { SCHEDULE_TYPE } from "@constants";
-
     let { activity } = $props();
 
-    const isStat = $derived(activity.type === SCHEDULE_TYPE.STAT);
-    const isWarning = $derived(activity.type === SCHEDULE_TYPE.WARNING);
+    const arcanaName = $derived(activity.arcana?.name);
 
-    const shouldShowType = $derived(activity.type && !isStat && !isWarning);
+    function _tag(text, className = text.toLowerCase()) {
+        return { class: className, text };
+    }
+
+    // prettier-ignore
+    function* tagsInOrder() {
+        if (activity.isForced) yield _tag("Story");
+
+        for (const place of activity.location) yield _tag(place, "location");
+
+        if (arcanaName)    yield _tag(arcanaName, "arcana");
+        if (activity.stat) yield _tag(activity.stat, "stat");
+        if (activity.type) yield _tag(activity.type, "type");
+    }
+
+    const tags = $derived([...tagsInOrder()]);
 
     const hasRankUp = $derived(activity.rank !== undefined);
-    const rankUpText = $derived(`→ ${activity.stat} ${activity.rank}`);
+    const rankUpName = $derived(arcanaName ?? activity.stat);
+    const rankUpText = $derived(`→ ${rankUpName} ${activity.rank}`);
+
+    const hasAnswers = $derived(activity.answers.length > 0);
 </script>
 
-<activity class:forced={activity.isForced} data-type={activity.type}>
+<activity
+    class:forced={activity.isForced}
+    class:warning={activity.isWarning}
+    data-arcana={arcanaName}
+    data-stat={activity.stat}
+    data-type={activity.type}
+>
     <label>
         <input type="checkbox" />
 
         <text>
             <tags>
-                {#if activity.isForced}
-                    <story>Story</story>
-                {/if}
-
-                {#if shouldShowType}
-                    <type data-name={activity.type}>{activity.type}</type>
-                {/if}
-
-                {#each activity.location as place}
-                    <location data-name={place}>{place}</location>{" "}
+                {#each tags as tag}
+                    <tag class={tag.class} data-name={tag.text}>
+                        {tag.text}
+                    </tag>{" "}
                 {/each}
-
-                {#if activity.stat}
-                    <stat>{activity.stat}</stat>
-                {/if}
             </tags>
 
-            {#if isWarning}
+            {#if activity.isWarning}
                 ⚠️
             {/if}
 
@@ -43,6 +54,16 @@
 
             {#if hasRankUp}
                 <rank>{rankUpText}</rank>
+            {/if}
+
+            {#if hasAnswers}
+                <answers>
+                    <header>Answers:</header>
+
+                    {#each activity.answers as choice}
+                        <choice>{choice}</choice>
+                    {/each}
+                </answers>
             {/if}
         </text>
     </label>

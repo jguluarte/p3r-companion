@@ -1,14 +1,12 @@
 - date: 2009-04-08
   afternoon:
-    - type: stat
-      stat: Charm
+    - stat: Charm
       location: School
       text: "Class answer: vivid carp streamers"
 
 - date: 2009-04-09
   morning:
-    - type: stat
-      stat: Academics
+    - stat: Academics
       location: School
       text: Stay awake in class
   dark_hour:
@@ -18,21 +16,18 @@
 
 - date: 2009-04-18
   afternoon:
-    - type: stat
-      stat: Charm
+    - stat: Charm
       location: School
       text: "Class answer: middens"
   evening:
-    - type: social
-      arcana: Fool
+    - arcana: Fool
       forced: true
       text: Story event
       rank: 1
 
 - date: 2009-04-20
   evening:
-    - type: social
-      arcana: Fool
+    - arcana: Fool
       forced: true
       text: Story event
       rank: 2
@@ -42,17 +37,15 @@
 
 - date: 2009-04-21
   afternoon:
-    - type: stat
-      stat: Academics
+    - stat: Academics
       location: School
       text: Stay awake in class
   after_school:
-    - type: warning
+    - warning: true
       text: Buy weapons after the arcade
     - location: [Strip Mall, Octopia]
       text: Buy Weird Takoyaki (a later day is fine if short on cash)
-    - type: stat
-      stat: Courage
+    - stat: Courage
       location: Arcade
       text: House of the Deceased
   evening:
@@ -72,154 +65,128 @@
 
 - date: 2009-04-22
   after_school:
-    - type: social
-      arcana: Magician
+    - arcana: Magician
       forced: true
       text: Automatic event
       rank: 1
   evening:
     - type: money
       text: Sell all materials (under ¥40,000 total? reload)
-    - type: stat
-      stat: Courage
+    - stat: Courage
       location: Paulownia Mall
       text: Karaoke solo
 
 - date: 2009-04-23
   after_school:
-    - type: social
-      arcana: Chariot
+    - arcana: Chariot
       text: Join the track team
       rank: 1
-    - type: social
-      arcana: Strength
+    - arcana: Strength
       text: Yuko event
       answers: [1, 1]
   evening:
     - location: [Dorm, 2F vending machine]
       text: Buy Mad Bull
-    - type: stat
-      stat: Charm
+    - stat: Charm
       location: Arcade
       text: High School of Youth
 
 - date: 2009-04-24
   after_school:
-    - type: social
-      arcana: Chariot
+    - arcana: Chariot
       text: Kazushi
       rank: 2
       answers: [2, Any, Any]
-    - type: social
-      arcana: Strength
+    - arcana: Strength
       text: Yuko
       rank: 1
       answers: [1, 1, Any]
   evening:
-    - type: stat
-      stat: Courage
+    - stat: Courage
       location: Arcade
       text: House of the Deceased
 
 - date: 2009-04-25
   after_school:
-    - type: social
-      arcana: Hierophant
+    - arcana: Hierophant
       location: Strip Mall
       text: Go into Bookworms
-    - type: social
-      arcana: Hierophant
+    - arcana: Hierophant
       text: Take a Persimmon Leaf from the young tree in the school corridor
-    - type: social
-      arcana: Hierophant
+    - arcana: Hierophant
       location: Strip Mall
       text: Go back into Bookworms
       rank: 1
   evening:
-    - type: stat
-      stat: Academics
+    - stat: Academics
       location: Arcade
       text: You're the Answer
 
 - date: 2009-04-26
   daytime:
-    - type: social
-      arcana: Hierophant
+    - arcana: Hierophant
       text: Old couple
       rank: 2
       answers: [1, 1, Any, Any, Any]
   evening:
-    - type: stat
-      stat: Courage
+    - stat: Courage
       location: Strip Mall
       text: Wild Duck Burger
 
 - date: 2009-04-27
   afternoon:
-    - type: stat
-      stat: Charm
+    - stat: Charm
       location: School
       text: "Class answer: A"
   after_school:
-    - type: social
-      arcana: Emperor
+    - arcana: Emperor
       location: Faculty office
       text: Join the student council, then enter the council room
       rank: 1
   evening:
-    - type: stat
-      stat: Academics
+    - stat: Academics
       location: Strip Mall
       text: Wakatsu Kitchen
 
 - date: 2009-04-28
   after_school:
-    - type: social
-      arcana: Justice
+    - arcana: Justice
       text: Talk to Chihiro on 2F, pick "just wanted to talk"
-    - type: social
-      arcana: Chariot
+    - arcana: Chariot
       text: Kazushi
       rank: 3
       answers: [2, 1]
   evening:
-    - type: stat
-      stat: Courage
+    - stat: Courage
       location: Strip Mall
       text: Wild Duck Burger
       rank: 2
 
 - date: 2009-04-29
   daytime:
-    - type: social
-      arcana: Hermit
+    - arcana: Hermit
       text: MMORPG
       rank: 1
   evening:
-    - type: stat
-      stat: Academics
+    - stat: Academics
       location: Dorm
       text: "Dorm computer: Digital Cram School"
 
 - date: 2009-04-30
   afternoon:
-    - type: stat
-      stat: Academics
+    - stat: Academics
       location: School
       text: Stay awake in class
   after_school:
-    - type: social
-      arcana: Justice
+    - arcana: Justice
       text: Talk to Chihiro on 2F, pick "I'm a guy"
-    - type: social
-      arcana: Hierophant
+    - arcana: Hierophant
       text: Old couple
       rank: 3
       answers: [1, 2, Any, Any, Any, Any]
   evening:
     - location: [Strip Mall, Net cafe]
       text: Buy all software
-    - type: stat
-      stat: Courage
+    - stat: Courage
       location: Dorm
       text: "Dorm computer: Animal Othello"

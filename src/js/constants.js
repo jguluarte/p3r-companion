@@ -59,12 +59,8 @@ export const SOCIAL_STAT = Object.freeze({
   ACADEMICS: "Academics",
 });
 
-// prettier-ignore
 export const SCHEDULE_TYPE = Object.freeze({
-  STAT:    "stat",
-  MONEY:   "money",
-  SOCIAL:  "social",
-  WARNING: "warning",
+  MONEY: "money",
 });
 
 // prettier-ignore

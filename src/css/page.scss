@@ -822,10 +822,32 @@ month {
             }
         }
 
-        entries > * {
+        activity {
+            --schedule-color: #{$plain};
+
             display: block;
             margin: 2px 0;
             border-left: 3px solid var(--schedule-color);
+
+            &[data-arcana] {
+                --schedule-color: var(--arcana-color);
+            }
+
+            &[data-stat] {
+                --schedule-color: #{$social-stat};
+            }
+
+            @each $type, $color in $schedule-color {
+                &[data-type="#{$type}"] {
+                    --schedule-color: #{$color};
+                }
+            }
+
+            &.warning {
+                --schedule-color: #{$warning};
+
+                font-style: italic;
+            }
 
             &.forced {
                 font-style: italic;
@@ -887,7 +909,7 @@ month {
                 overflow-wrap: anywhere;
             }
 
-            tags > * {
+            tag {
                 --tag-color: #{$text-color-alt};
 
                 // with the space after each tag in the markup, a 7px gap
@@ -905,25 +927,27 @@ month {
                 background: tint(var(--tag-color), 16%);
                 border: 1px solid tint(var(--tag-color), 45%);
                 border-radius: 4px;
-            }
 
-            story {
-                --tag-color: #{$story};
-            }
+                &.story {
+                    --tag-color: #{$story};
+                }
 
-            type {
-                @each $type, $color in $schedule-color {
-                    &[data-name="#{$type}"] {
-                        --tag-color: #{$color};
+                &.location {
+                    @each $place, $color in $location-color {
+                        &[data-name="#{$place}"] {
+                            --tag-color: #{$color};
+                        }
                     }
                 }
-            }
 
-            location {
-                @each $place, $color in $location-color {
-                    &[data-name="#{$place}"] {
-                        --tag-color: #{$color};
-                    }
+                &.arcana,
+                &.stat,
+                &.type {
+                    --tag-color: var(--schedule-color);
+                }
+
+                &.arcana {
+                    border-radius: $arcana-corner-radius;
                 }
             }
 
@@ -931,34 +955,6 @@ month {
                 font-weight: 700;
                 white-space: nowrap;
                 color: var(--schedule-color);
-            }
-        }
-
-        activity {
-            --schedule-color: #{$plain};
-
-            @each $type, $color in $schedule-color {
-                &[data-type="#{$type}"] {
-                    --schedule-color: #{$color};
-                }
-            }
-
-            &[data-type="warning"] {
-                font-style: italic;
-            }
-
-            stat {
-                --tag-color: #{map.get($schedule-color, "stat")};
-            }
-        }
-
-        social-link-event {
-            --schedule-color: var(--arcana-color);
-
-            arcana {
-                --tag-color: var(--arcana-color);
-
-                border-radius: $arcana-corner-radius;
             }
 
             answers {

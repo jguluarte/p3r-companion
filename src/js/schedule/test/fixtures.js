@@ -13,7 +13,6 @@ export const storyBattle = {
 export const stayAwake = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.AFTERNOON,
-  type: SCHEDULE_TYPE.STAT,
   stat: SOCIAL_STAT.ACADEMICS,
   location: [LOCATION.SCHOOL],
   text: "Stay awake in class",
@@ -22,7 +21,7 @@ export const stayAwake = {
 export const buyWeapons = {
   date: new Date("2009-04-21"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.WARNING,
+  warning: true,
   text: "Buy weapons after the arcade",
 };
 
@@ -57,7 +56,6 @@ export const sellMaterials = {
 export const karaokeSolo = {
   date: new Date("2009-04-22"),
   time: TIME_OF_DAY.EVENING,
-  type: SCHEDULE_TYPE.STAT,
   stat: SOCIAL_STAT.COURAGE,
   location: ["Paulownia Mall"],
   text: "Karaoke solo",
@@ -73,7 +71,6 @@ export const buyMadBull = {
 export const youreTheAnswer = {
   date: new Date("2009-04-25"),
   time: TIME_OF_DAY.EVENING,
-  type: SCHEDULE_TYPE.STAT,
   stat: SOCIAL_STAT.ACADEMICS,
   location: ["Arcade"],
   text: "You're the Answer",
@@ -82,7 +79,6 @@ export const youreTheAnswer = {
 export const wildDuckBurger = {
   date: new Date("2009-04-28"),
   time: TIME_OF_DAY.EVENING,
-  type: SCHEDULE_TYPE.STAT,
   stat: SOCIAL_STAT.COURAGE,
   location: ["Strip Mall"],
   text: "Wild Duck Burger",
@@ -99,7 +95,6 @@ export const goToTartarus = {
 export const storyEvent = {
   date: new Date("2009-04-18"),
   time: TIME_OF_DAY.EVENING,
-  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Fool",
   forced: true,
   text: "Story event",
@@ -109,7 +104,6 @@ export const storyEvent = {
 export const joinTrackTeam = {
   date: new Date("2009-04-23"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Chariot",
   text: "Join the track team",
   rank: 1,
@@ -118,7 +112,6 @@ export const joinTrackTeam = {
 export const yukoEvent = {
   date: new Date("2009-04-23"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Strength",
   text: "Yuko event",
   answers: [1, 1],
@@ -127,7 +120,6 @@ export const yukoEvent = {
 export const goIntoBookworms = {
   date: new Date("2009-04-25"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Hierophant",
   location: ["Strip Mall"],
   text: "Go into Bookworms",
@@ -136,7 +128,6 @@ export const goIntoBookworms = {
 export const oldCouple = {
   date: new Date("2009-04-26"),
   time: TIME_OF_DAY.DAYTIME,
-  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Hierophant",
   text: "Old couple",
   rank: 2,
@@ -146,7 +137,6 @@ export const oldCouple = {
 export const joinStudentCouncil = {
   date: new Date("2009-04-27"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Emperor",
   location: ["Faculty office"],
   text: "Join the student council, then enter the council room",
@@ -156,7 +146,6 @@ export const joinStudentCouncil = {
 export const kazushi = {
   date: new Date("2009-04-28"),
   time: TIME_OF_DAY.AFTER_SCHOOL,
-  type: SCHEDULE_TYPE.SOCIAL,
   arcana: "Chariot",
   text: "Kazushi",
   rank: 3,

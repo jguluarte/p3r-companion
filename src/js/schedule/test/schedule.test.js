@@ -2,8 +2,8 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { LOCATION } from "@constants";
+import { Activity } from "@js/schedule/schedule.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -77,11 +77,25 @@ describe("a forced event", () => {
   });
 });
 
+describe("a warning", () => {
+  test("is a warning when its entry says so", () => {
+    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
+
+    expect(buyWeapons.isWarning).toBe(true);
+  });
+
+  test("is not a warning when its entry doesn't say", () => {
+    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+
+    expect(reachFloor.isWarning).toBe(false);
+  });
+});
+
 describe("an Activity", () => {
   test("has its type", () => {
-    const karaokeSolo = Activity.fromYAML(fixture.karaokeSolo);
+    const sellMaterials = Activity.fromYAML(fixture.sellMaterials);
 
-    expect(karaokeSolo.type).toBe(fixture.karaokeSolo.type);
+    expect(sellMaterials.type).toBe(fixture.sellMaterials.type);
   });
 
   test("may have no type", () => {
@@ -90,10 +104,10 @@ describe("an Activity", () => {
     expect(buyTakoyaki.type).toBeUndefined();
   });
 
-  test("may be a warning", () => {
-    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
+  test("may have no Arcana", () => {
+    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
 
-    expect(buyWeapons.type).toBe(fixture.buyWeapons.type);
+    expect(buyTakoyaki.arcana).toBeUndefined();
   });
 
   test("has the stat it raises", () => {
@@ -114,12 +128,6 @@ describe("an Activity", () => {
     expect(wildDuckBurger.rank).toBe(fixture.wildDuckBurger.rank);
   });
 
-  test("for a stat throws without the stat", () => {
-    const { stat, ...wildDuckBurger } = fixture.wildDuckBurger;
-
-    expect(() => Activity.fromYAML(wildDuckBurger)).toThrow(ZodError);
-  });
-
   test("throws on a stat the game doesn't have", () => {
     const stayAwake = { ...fixture.stayAwake, stat: "Luck" };
 
@@ -135,37 +143,37 @@ describe("an Activity", () => {
 
 describe("a Social Link event", () => {
   test("has the one Arcana its entry names", () => {
-    const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
+    const kazushi = Activity.fromYAML(fixture.kazushi);
 
     expect(kazushi.arcana).toBe(new Arcana(fixture.kazushi.arcana));
   });
 
   test("has the rank it raises its Social Link to", () => {
-    const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
+    const kazushi = Activity.fromYAML(fixture.kazushi);
 
     expect(kazushi.rank).toBe(fixture.kazushi.rank);
   });
 
   test("may raise no rank", () => {
-    const goIntoBookworms = SocialLinkEvent.fromYAML(fixture.goIntoBookworms);
+    const goIntoBookworms = Activity.fromYAML(fixture.goIntoBookworms);
 
     expect(goIntoBookworms.rank).toBeUndefined();
   });
 
   test("has its dialogue answers, in order", () => {
-    const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
+    const kazushi = Activity.fromYAML(fixture.kazushi);
 
     expect(kazushi.answers).toEqual(fixture.kazushi.answers);
   });
 
   test("takes Any where any answer will do", () => {
-    const oldCouple = SocialLinkEvent.fromYAML(fixture.oldCouple);
+    const oldCouple = Activity.fromYAML(fixture.oldCouple);
 
     expect(oldCouple.answers).toEqual(fixture.oldCouple.answers);
   });
 
   test("has no answers when its entry names none", () => {
-    const goIntoBookworms = SocialLinkEvent.fromYAML(fixture.goIntoBookworms);
+    const goIntoBookworms = Activity.fromYAML(fixture.goIntoBookworms);
 
     expect(goIntoBookworms.answers).toEqual([]);
   });
@@ -173,18 +181,18 @@ describe("a Social Link event", () => {
   test("throws on an Arcana the game doesn't have", () => {
     const kazushi = { ...fixture.kazushi, arcana: "Jester" };
 
-    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(UnknownArcana);
+    expect(() => Activity.fromYAML(kazushi)).toThrow(UnknownArcana);
   });
 
   test("throws on an answer that is neither an option number nor Any", () => {
     const kazushi = { ...fixture.kazushi, answers: [2, "any"] };
 
-    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
+    expect(() => Activity.fromYAML(kazushi)).toThrow(ZodError);
   });
 
   test("throws on a rank a Social Link doesn't have", () => {
     const kazushi = { ...fixture.kazushi, rank: 11 };
 
-    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
+    expect(() => Activity.fromYAML(kazushi)).toThrow(ZodError);
   });
 });

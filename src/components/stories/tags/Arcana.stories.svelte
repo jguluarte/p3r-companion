@@ -4,7 +4,6 @@
     import jsyaml from "js-yaml";
     import arcanaYaml from "@data/arcana.yaml?raw";
 
-    import { SCHEDULE_TYPE } from "@constants";
     import { Arcana } from "@js/arcana/arcana.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
@@ -18,7 +17,7 @@
     const date = new Date("2009-04-21");
     const text = "A Social Link event";
 
-    const entryOf = (arcana) => ({ type: SCHEDULE_TYPE.SOCIAL, arcana, text });
+    const entryOf = (arcana) => ({ arcana, text });
     const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 </script>
 

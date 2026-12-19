@@ -56,8 +56,10 @@ $salmon-pink:      #ff99a3;
 $dlc:              $cornflower;
 $story:            $lilac;
 
-// Schedule entries with no type
+// Schedule entries: plain is one with no Arcana, stat or type
 $plain:            $slate;
+$warning:          $sunflower;
+$social-stat:      $carnation;
 
 // Stat bars
 $bar-track:        $navy;
@@ -106,9 +108,7 @@ $affinity-colors: (
 
 // Schedule types, keyed as schedule.yaml names them
 $schedule-color: (
-    "stat":     $carnation,
-    "money":    $sunflower,
-    "warning":  $sunflower,
+    "money":  $sunflower,
 );
 
 // Places, keyed as schedule.yaml names them

@@ -31,7 +31,7 @@ describe("an Activity's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("for a warning shows ⚠️ in place of the type", () => {
+  test("for a warning shows ⚠️ before its words", () => {
     renderActivity(fixture.buyWeapons);
 
     const name = `⚠️ ${fixture.buyWeapons.text}`;
@@ -39,7 +39,7 @@ describe("an Activity's entry", () => {
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
 
-  test("for a stat shows the stat in place of the type, with its rank", () => {
+  test("for a stat shows the stat, and the rank it raises it to", () => {
     renderActivity(fixture.wildDuckBurger);
 
     const { location, stat, text, rank } = fixture.wildDuckBurger;
@@ -74,17 +74,25 @@ describe("an Activity's entry", () => {
 
     expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
   });
+
+  test("carries its stat for the stylesheet to colour", () => {
+    renderActivity(fixture.stayAwake);
+
+    const entry = screen.getByRole("checkbox").closest("activity");
+
+    expect(entry.dataset.stat).toBe(fixture.stayAwake.stat);
+  });
+
+  test("carries its type for the stylesheet to colour", () => {
+    renderActivity(fixture.sellMaterials);
+
+    const entry = screen.getByRole("checkbox").closest("activity");
+
+    expect(entry.dataset.type).toBe(fixture.sellMaterials.type);
+  });
 });
 
 describe("an Activity's tags", () => {
-  test("carry its type for the stylesheet to colour", () => {
-    renderActivity(fixture.sellMaterials);
-
-    const { type } = fixture.sellMaterials;
-
-    expect(screen.getByText(type).dataset.name).toBe(type);
-  });
-
   test("carry each place for the stylesheet to colour", () => {
     renderActivity(fixture.buyMadBull);
 

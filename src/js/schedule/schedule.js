@@ -13,69 +13,43 @@ const LocationSchema = z.union([
   z.array(z.string()),
 ]);
 
-const ScheduleSchema = z.strictObject({
-  date: z.date().transform(localDay),
-  time: z.enum(TIME_OF_DAY),
-  location: LocationSchema.default([]),
-  forced: z.boolean().default(false),
-  text: z.string(),
-});
-
-export class Schedule {
-  constructor(data) {
-    this.date = data.date;
-    this.timeOfDay = data.time;
-    this.location = data.location;
-
-    this.isForced = data.forced;
-    this.text = data.text;
-  }
-}
-
-// prettier-ignore
-const ActivitySchema = ScheduleSchema.extend({
-  type: z.enum(SCHEDULE_TYPE).optional(),
-  stat: z.enum(SOCIAL_STAT).optional(),
-  rank: z.int().min(1).optional(),
-
-}).refine(({ type, stat }) => type !== SCHEDULE_TYPE.STAT || stat, {
-  error: "A stat entry names its stat",
-});
-
-export class Activity extends Schedule {
-  constructor(data) {
-    super(data);
-
-    this.rank = data.rank;
-    this.stat = data.stat;
-    this.type = data.type;
-  }
-
-  static fromYAML(yaml) {
-    return new Activity(ActivitySchema.parse(yaml));
-  }
-}
-
+const ArcanaSchema = z.string().transform((name) => new Arcana(name));
 const AnswerSchema = z.union([z.int().min(1), z.literal("Any")]);
 
-const SocialLinkEventSchema = ScheduleSchema.extend({
-  type: z.literal(SCHEDULE_TYPE.SOCIAL),
-  arcana: z.string(),
+const Schema = z.strictObject({
+  date: z.date().transform(localDay),
+  time: z.enum(TIME_OF_DAY),
+
+  text: z.string(),
+  forced: z.boolean().default(false),
+  warning: z.boolean().default(false),
+  location: LocationSchema.default([]),
+
+  arcana: ArcanaSchema.optional(),
+  stat: z.enum(SOCIAL_STAT).optional(),
+  type: z.enum(SCHEDULE_TYPE).optional(),
   rank: z.int().min(1).max(10).optional(),
   answers: z.array(AnswerSchema).default([]),
 });
 
-export class SocialLinkEvent extends Schedule {
+export class Activity {
   constructor(data) {
-    super(data);
+    this.date = data.date;
+    this.timeOfDay = data.time;
+
+    this.text = data.text;
+    this.isForced = data.forced;
+    this.isWarning = data.warning;
+    this.location = data.location;
 
     this.rank = data.rank;
+    this.stat = data.stat;
     this.type = data.type;
+    this.arcana = data.arcana;
     this.answers = data.answers;
-    this.arcana = new Arcana(data.arcana);
   }
 
   static fromYAML(yaml) {
-    return new SocialLinkEvent(SocialLinkEventSchema.parse(yaml));
+    return new Activity(Schema.parse(yaml));
   }
 }

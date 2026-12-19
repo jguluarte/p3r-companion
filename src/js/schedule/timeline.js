@@ -1,9 +1,9 @@
 import { z } from "zod";
 
+import { TIME_OF_DAY } from "@constants";
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
-import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import { Activity } from "@js/schedule/schedule.js";
 
 const DAY_ORDER = Object.values(TIME_OF_DAY);
 
@@ -41,19 +41,11 @@ export class Timeline {
 
     for (const [name, time] of Object.entries(TIME_OF_DAY)) {
       for (const activity of times[timeKey(name)]) {
-        schedules.push(Timeline.#parseActivity({ ...activity, date, time }));
+        schedules.push(Activity.fromYAML({ ...activity, date, time }));
       }
     }
 
     return schedules;
-  }
-
-  static #parseActivity(activity) {
-    if (activity.type === SCHEDULE_TYPE.SOCIAL) {
-      return SocialLinkEvent.fromYAML(activity);
-    }
-
-    return Activity.fromYAML(activity);
   }
 
   get days() {

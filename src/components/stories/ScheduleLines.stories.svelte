@@ -1,9 +1,9 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { Activity } from "@js/schedule/schedule.js";
     import { Timeline } from "@js/schedule/timeline.js";
     import * as fixture from "@js/schedule/test/fixtures.js";
-    import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
     import Month from "../schedule/Month.svelte";
 
@@ -20,7 +20,7 @@
     const reachFloor = Activity.fromYAML(fixture.reachFloor);
     const reachLevel = Activity.fromYAML(fixture.reachLevel);
     const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
-    const joinTrackTeam = SocialLinkEvent.fromYAML(fixture.joinTrackTeam);
+    const joinTrackTeam = Activity.fromYAML(fixture.joinTrackTeam);
 
     const monthOf = (...schedules) => new Timeline(schedules).months[0];
 

@@ -2,8 +2,8 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
+import { Activity } from "@js/schedule/schedule.js";
 import { Timeline } from "@js/schedule/timeline.js";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -57,16 +57,10 @@ describe("the Timeline", () => {
     expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
   });
 
-  test("makes a Social Link event of an entry of that type", () => {
+  test("makes an Activity of each entry", () => {
     const [kazushi] = Timeline.fromYAML([fixture.april28]).schedules;
 
-    expect(kazushi).toBeInstanceOf(SocialLinkEvent);
-  });
-
-  test("makes an Activity of every other entry", () => {
-    const [stayAwake] = Timeline.fromYAML([fixture.april21]).schedules;
-
-    expect(stayAwake).toBeInstanceOf(Activity);
+    expect(kazushi).toBeInstanceOf(Activity);
   });
 });
 
