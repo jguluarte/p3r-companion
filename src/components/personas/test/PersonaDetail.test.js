@@ -199,4 +199,13 @@ describe("a Persona's affinities", () => {
 
     expect(ice.dataset.affinity).toBe(AFFINITY.NULL.name);
   });
+
+  test("carry their element for the stylesheet to colour", () => {
+    renderDetail(fixture.jackFrost);
+
+    const label = affinityLabel(ELEMENT.ICE, AFFINITY.NULL);
+    const ice = screen.getByRole("img", { name: label });
+
+    expect(ice.dataset.element).toBe(ELEMENT.ICE.name);
+  });
 });

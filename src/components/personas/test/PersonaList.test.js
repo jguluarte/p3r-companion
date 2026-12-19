@@ -123,11 +123,19 @@ describe("a Persona's elemental affinities", () => {
     expect(within(ice).getByText(AFFINITY.WEAK.acronym)).toBeTruthy();
   });
 
-  test("carry their affinity for the stylesheet to colour", () => {
+  test("carry their affinity for the stylesheet to mark", () => {
     renderList([fixture.pixie]);
     const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
     const ice = screen.getByRole("img", { name: iceWeak });
 
     expect(ice.dataset.affinity).toBe(AFFINITY.WEAK.name);
+  });
+
+  test("carry their element for the stylesheet to colour", () => {
+    renderList([fixture.pixie]);
+    const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
+    const ice = screen.getByRole("img", { name: iceWeak });
+
+    expect(ice.dataset.element).toBe(ELEMENT.ICE.name);
   });
 });

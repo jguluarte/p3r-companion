@@ -443,9 +443,7 @@ main {
 
                 font-size: var(--element-name-size);
                 text-transform: capitalize;
-                color: $text-color;
 
-                background: var(--affinity-box, transparent);
                 border-right: $edge;
 
                 &:last-child {
@@ -467,48 +465,6 @@ main {
                     font-weight: 700;
                     letter-spacing: 0.04em;
                     text-transform: uppercase;
-                    color: var(--affinity-color);
-                }
-
-                &[data-affinity="normal"] {
-                    color: $text-color-alt;
-
-                    affinity {
-                        color: $affinity-normal;
-
-                        name {
-                            display: none;
-                        }
-                    }
-
-                    affinity::before {
-                        content: "—";
-                    }
-                }
-
-                &[data-affinity="weak"] {
-                    box-shadow: inset 0 -3px 0 var(--affinity-color);
-
-                    affinity::before {
-                        content: "▼ ";
-                        font-size: 10px;
-                    }
-                }
-
-                &[data-affinity="null"] {
-                    $hatch-width: 6px;
-
-                    background: repeating-linear-gradient(
-                        135deg,
-                        tint(var(--affinity-color), 12%) 0 $hatch-width,
-                        transparent $hatch-width 2 * $hatch-width
-                    );
-                    outline: 2px dashed var(--affinity-color);
-                    outline-offset: -4px;
-
-                    affinity::before {
-                        content: "⊘ ";
-                    }
                 }
             }
         }
@@ -585,15 +541,77 @@ section {
 }
 
 // ===========================
-// Affinity
+// Elemental affinities
 // ===========================
 
-@each $affinity, $colors in $affinity-colors {
-    [data-affinity="#{$affinity}"] {
-        --affinity-color: #{map.get($colors, text)};
+@each $element, $color in $element-colors {
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+    }
+}
 
-        @if map.has-key($colors, box) {
-            --affinity-box: #{map.get($colors, box)};
+elemental-affinities {
+    element {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+
+        color: $text-color;
+        text-shadow: 0 0 4px $bg-color;
+
+        background: tint(var(--element-color), 14%, $bg-color);
+
+        // The affinity's stamp, cut from the element's colour
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+
+            background: var(--element-color);
+            opacity: 0.8;
+            mask: center / contain no-repeat;
+        }
+
+        affinity {
+            padding: 1px 5px;
+
+            background: tint($bg-color, 70%);
+            border-radius: 4px;
+        }
+
+        &[data-affinity="normal"] {
+            color: $text-color-alt;
+            background: tint(var(--element-color), 12%, $affinity-normal);
+
+            &::before {
+                content: none;
+            }
+        }
+
+        &[data-affinity="weak"]::before {
+            mask-image: url("../stamps/torn-x.svg");
+            mask-size: 100% 100%;
+        }
+
+        &[data-affinity="resist"] {
+            background: tint(var(--element-color), 6%, $bg-color);
+
+            &::before {
+                mask: url("../stamps/bricks.svg") 0 0 / auto 100%;
+            }
+        }
+
+        &[data-affinity="null"]::before {
+            mask-image: url("../stamps/shield.svg");
+        }
+
+        &[data-affinity="repel"]::before {
+            mask-image: url("../stamps/sword.svg");
+        }
+
+        &[data-affinity="drain"]::before {
+            mask-image: url("../stamps/inward-arrows.svg");
         }
     }
 }
@@ -736,7 +754,6 @@ persona-list {
 
             font: $label-font;
             line-height: 1.1;
-            color: $text-color-alt;
 
             name {
                 display: none;
@@ -748,11 +765,10 @@ persona-list {
                 min-height: 28px;
                 padding: 2px 0;
 
-                background: var(--affinity-box, $bg-color);
                 border-radius: 5px;
 
                 affinity {
-                    color: var(--affinity-color, $text-color-alt);
+                    padding: 0 2px;
                 }
             }
         }
