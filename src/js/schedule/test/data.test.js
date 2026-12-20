@@ -6,9 +6,9 @@ import scheduleYaml from "@data/schedule.yaml?raw";
 import { Timeline } from "@js/schedule/timeline.js";
 
 describe("schedule.yaml", () => {
-  test("loads into a Timeline", () => {
-    const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+    test("loads into a Timeline", () => {
+        const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
 
-    expect(timeline.schedules).not.toHaveLength(0);
-  });
+        expect(timeline.schedules).not.toHaveLength(0);
+    });
 });
