@@ -38,12 +38,12 @@ export class Schedule {
 
 // prettier-ignore
 const ActivitySchema = ScheduleSchema.extend({
-  type: z.enum(SCHEDULE_TYPE).optional(),
-  stat: z.enum(SOCIAL_STAT).optional(),
-  rank: z.int().min(1).optional(),
+    type: z.enum(SCHEDULE_TYPE).optional(),
+    stat: z.enum(SOCIAL_STAT).optional(),
+    rank: z.int().min(1).optional(),
 
 }).refine(({ type, stat }) => type !== SCHEDULE_TYPE.STAT || stat, {
-  error: "A stat entry names its stat",
+    error: "A stat entry names its stat",
 });
 
 export class Activity extends Schedule {
