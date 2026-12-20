@@ -1,16 +1,16 @@
 export const TIME_OF_DAY = Object.freeze({
-  EARLY_MORNING: "Early morning",
-  MORNING: "Morning",
-  LUNCH: "Lunch",
-  AFTERNOON: "Afternoon",
-  DAYTIME: "Daytime",
-  AFTER_SCHOOL: "After school",
-  EVENING: "Evening",
-  DARK_HOUR: "Dark Hour",
+    EARLY_MORNING: "Early morning",
+    MORNING: "Morning",
+    LUNCH: "Lunch",
+    AFTERNOON: "Afternoon",
+    DAYTIME: "Daytime",
+    AFTER_SCHOOL: "After school",
+    EVENING: "Evening",
+    DARK_HOUR: "Dark Hour",
 });
 
 function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
-  return { name, acronym };
+    return { name, acronym };
 }
 
 // prettier-ignore

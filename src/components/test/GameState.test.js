@@ -10,26 +10,26 @@ import GameState from "@components/GameState.svelte";
 afterEach(cleanup);
 
 function renderGameState(game) {
-  render(GameState, { props: { game, onclick() {} } });
+    render(GameState, { props: { game, onclick() {} } });
 
-  return screen.getByRole("button", { name: "Go to your timeline" });
+    return screen.getByRole("button", { name: "Go to your timeline" });
 }
 
 describe("the game state button", () => {
-  test("shows the game's date and time of day", () => {
-    const button = renderGameState(new Game());
+    test("shows the game's date and time of day", () => {
+        const button = renderGameState(new Game());
 
-    expect(button.textContent).toBe("4/18 ~ Evening");
-  });
+        expect(button.textContent).toBe("4/18 ~ Evening");
+    });
 
-  test("follows the game as its day moves on", () => {
-    const game = new Game();
-    const button = renderGameState(game);
+    test("follows the game as its day moves on", () => {
+        const game = new Game();
+        const button = renderGameState(game);
 
-    game.date = new Date(2009, 3, 19);
-    game.timeOfDay = TIME_OF_DAY.AFTERNOON;
-    flushSync();
+        game.date = new Date(2009, 3, 19);
+        game.timeOfDay = TIME_OF_DAY.AFTERNOON;
+        flushSync();
 
-    expect(button.textContent).toBe("4/19 ~ Afternoon");
-  });
+        expect(button.textContent).toBe("4/19 ~ Afternoon");
+    });
 });

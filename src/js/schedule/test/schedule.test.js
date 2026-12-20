@@ -8,183 +8,189 @@ import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
 import * as fixture from "./fixtures.js";
 
 describe("a Schedule", () => {
-  test("is on its day in the game, wherever the player is", () => {
-    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+    test("is on its day in the game, wherever the player is", () => {
+        const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(reachFloor.date).toEqual(new Date(2009, 3, 21));
-  });
+        expect(reachFloor.date).toEqual(new Date(2009, 3, 21));
+    });
 
-  test("has its time of day", () => {
-    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+    test("has its time of day", () => {
+        const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(reachFloor.timeOfDay).toBe(fixture.reachFloor.time);
-  });
+        expect(reachFloor.timeOfDay).toBe(fixture.reachFloor.time);
+    });
 
-  test("has its words", () => {
-    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+    test("has its words", () => {
+        const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(reachFloor.text).toBe(fixture.reachFloor.text);
-  });
+        expect(reachFloor.text).toBe(fixture.reachFloor.text);
+    });
 
-  test("has the place it's done at, when its entry names one", () => {
-    const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
+    test("has the place it's done at, when its entry names one", () => {
+        const youreTheAnswer = Activity.fromYAML(fixture.youreTheAnswer);
 
-    expect(youreTheAnswer.location).toEqual(fixture.youreTheAnswer.location);
-  });
+        expect(youreTheAnswer.location).toEqual(
+            fixture.youreTheAnswer.location,
+        );
+    });
 
-  test("has the one place its entry writes plainly, as a list", () => {
-    const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.DORM };
+    test("has the one place its entry writes plainly, as a list", () => {
+        const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.DORM };
 
-    expect(Activity.fromYAML(buyMadBull).location).toEqual([LOCATION.DORM]);
-  });
+        expect(Activity.fromYAML(buyMadBull).location).toEqual([LOCATION.DORM]);
+    });
 
-  test("has each place its location names, widest first", () => {
-    const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
+    test("has each place its location names, widest first", () => {
+        const buyMadBull = Activity.fromYAML(fixture.buyMadBull);
 
-    expect(buyMadBull.location).toEqual(fixture.buyMadBull.location);
-  });
+        expect(buyMadBull.location).toEqual(fixture.buyMadBull.location);
+    });
 
-  test("has no place when its entry names none", () => {
-    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
+    test("has no place when its entry names none", () => {
+        const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(buyWeapons.location).toEqual([]);
-  });
+        expect(buyWeapons.location).toEqual([]);
+    });
 
-  test("throws on a time of day the game doesn't have", () => {
-    const reachFloor = { ...fixture.reachFloor, time: "Brunch" };
+    test("throws on a time of day the game doesn't have", () => {
+        const reachFloor = { ...fixture.reachFloor, time: "Brunch" };
 
-    expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
-  });
+        expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+    });
 
-  test("throws on a field it doesn't have", () => {
-    const reachFloor = { ...fixture.reachFloor, floor: 22 };
+    test("throws on a field it doesn't have", () => {
+        const reachFloor = { ...fixture.reachFloor, floor: 22 };
 
-    expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
-  });
+        expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+    });
 });
 
 describe("a forced event", () => {
-  test("is forced when its entry says so", () => {
-    const storyBattle = Activity.fromYAML(fixture.storyBattle);
+    test("is forced when its entry says so", () => {
+        const storyBattle = Activity.fromYAML(fixture.storyBattle);
 
-    expect(storyBattle.isForced).toBe(true);
-  });
+        expect(storyBattle.isForced).toBe(true);
+    });
 
-  test("is not forced when its entry doesn't say", () => {
-    const reachFloor = Activity.fromYAML(fixture.reachFloor);
+    test("is not forced when its entry doesn't say", () => {
+        const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-    expect(reachFloor.isForced).toBe(false);
-  });
+        expect(reachFloor.isForced).toBe(false);
+    });
 });
 
 describe("an Activity", () => {
-  test("has its type", () => {
-    const karaokeSolo = Activity.fromYAML(fixture.karaokeSolo);
+    test("has its type", () => {
+        const karaokeSolo = Activity.fromYAML(fixture.karaokeSolo);
 
-    expect(karaokeSolo.type).toBe(fixture.karaokeSolo.type);
-  });
+        expect(karaokeSolo.type).toBe(fixture.karaokeSolo.type);
+    });
 
-  test("may have no type", () => {
-    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
+    test("may have no type", () => {
+        const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
 
-    expect(buyTakoyaki.type).toBeUndefined();
-  });
+        expect(buyTakoyaki.type).toBeUndefined();
+    });
 
-  test("may be a warning", () => {
-    const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
+    test("may be a warning", () => {
+        const buyWeapons = Activity.fromYAML(fixture.buyWeapons);
 
-    expect(buyWeapons.type).toBe(fixture.buyWeapons.type);
-  });
+        expect(buyWeapons.type).toBe(fixture.buyWeapons.type);
+    });
 
-  test("has the stat it raises", () => {
-    const stayAwake = Activity.fromYAML(fixture.stayAwake);
+    test("has the stat it raises", () => {
+        const stayAwake = Activity.fromYAML(fixture.stayAwake);
 
-    expect(stayAwake.stat).toBe(fixture.stayAwake.stat);
-  });
+        expect(stayAwake.stat).toBe(fixture.stayAwake.stat);
+    });
 
-  test("may raise no stat", () => {
-    const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
+    test("may raise no stat", () => {
+        const buyTakoyaki = Activity.fromYAML(fixture.buyTakoyaki);
 
-    expect(buyTakoyaki.stat).toBeUndefined();
-  });
+        expect(buyTakoyaki.stat).toBeUndefined();
+    });
 
-  test("for a stat has the rank it raises the stat to", () => {
-    const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
+    test("for a stat has the rank it raises the stat to", () => {
+        const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
 
-    expect(wildDuckBurger.rank).toBe(fixture.wildDuckBurger.rank);
-  });
+        expect(wildDuckBurger.rank).toBe(fixture.wildDuckBurger.rank);
+    });
 
-  test("for a stat throws without the stat", () => {
-    const { stat, ...wildDuckBurger } = fixture.wildDuckBurger;
+    test("for a stat throws without the stat", () => {
+        const { stat, ...wildDuckBurger } = fixture.wildDuckBurger;
 
-    expect(() => Activity.fromYAML(wildDuckBurger)).toThrow(ZodError);
-  });
+        expect(() => Activity.fromYAML(wildDuckBurger)).toThrow(ZodError);
+    });
 
-  test("throws on a stat the game doesn't have", () => {
-    const stayAwake = { ...fixture.stayAwake, stat: "Luck" };
+    test("throws on a stat the game doesn't have", () => {
+        const stayAwake = { ...fixture.stayAwake, stat: "Luck" };
 
-    expect(() => Activity.fromYAML(stayAwake)).toThrow(ZodError);
-  });
+        expect(() => Activity.fromYAML(stayAwake)).toThrow(ZodError);
+    });
 
-  test("throws on a type the schedule doesn't have", () => {
-    const reachFloor = { ...fixture.reachFloor, type: "dungeon" };
+    test("throws on a type the schedule doesn't have", () => {
+        const reachFloor = { ...fixture.reachFloor, type: "dungeon" };
 
-    expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
-  });
+        expect(() => Activity.fromYAML(reachFloor)).toThrow(ZodError);
+    });
 });
 
 describe("a Social Link event", () => {
-  test("has the one Arcana its entry names", () => {
-    const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
+    test("has the one Arcana its entry names", () => {
+        const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
 
-    expect(kazushi.arcana).toBe(new Arcana(fixture.kazushi.arcana));
-  });
+        expect(kazushi.arcana).toBe(new Arcana(fixture.kazushi.arcana));
+    });
 
-  test("has the rank it raises its Social Link to", () => {
-    const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
+    test("has the rank it raises its Social Link to", () => {
+        const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
 
-    expect(kazushi.rank).toBe(fixture.kazushi.rank);
-  });
+        expect(kazushi.rank).toBe(fixture.kazushi.rank);
+    });
 
-  test("may raise no rank", () => {
-    const goIntoBookworms = SocialLinkEvent.fromYAML(fixture.goIntoBookworms);
+    test("may raise no rank", () => {
+        const goIntoBookworms = SocialLinkEvent.fromYAML(
+            fixture.goIntoBookworms,
+        );
 
-    expect(goIntoBookworms.rank).toBeUndefined();
-  });
+        expect(goIntoBookworms.rank).toBeUndefined();
+    });
 
-  test("has its dialogue answers, in order", () => {
-    const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
+    test("has its dialogue answers, in order", () => {
+        const kazushi = SocialLinkEvent.fromYAML(fixture.kazushi);
 
-    expect(kazushi.answers).toEqual(fixture.kazushi.answers);
-  });
+        expect(kazushi.answers).toEqual(fixture.kazushi.answers);
+    });
 
-  test("takes Any where any answer will do", () => {
-    const oldCouple = SocialLinkEvent.fromYAML(fixture.oldCouple);
+    test("takes Any where any answer will do", () => {
+        const oldCouple = SocialLinkEvent.fromYAML(fixture.oldCouple);
 
-    expect(oldCouple.answers).toEqual(fixture.oldCouple.answers);
-  });
+        expect(oldCouple.answers).toEqual(fixture.oldCouple.answers);
+    });
 
-  test("has no answers when its entry names none", () => {
-    const goIntoBookworms = SocialLinkEvent.fromYAML(fixture.goIntoBookworms);
+    test("has no answers when its entry names none", () => {
+        const goIntoBookworms = SocialLinkEvent.fromYAML(
+            fixture.goIntoBookworms,
+        );
 
-    expect(goIntoBookworms.answers).toEqual([]);
-  });
+        expect(goIntoBookworms.answers).toEqual([]);
+    });
 
-  test("throws on an Arcana the game doesn't have", () => {
-    const kazushi = { ...fixture.kazushi, arcana: "Jester" };
+    test("throws on an Arcana the game doesn't have", () => {
+        const kazushi = { ...fixture.kazushi, arcana: "Jester" };
 
-    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(UnknownArcana);
-  });
+        expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(UnknownArcana);
+    });
 
-  test("throws on an answer that is neither an option number nor Any", () => {
-    const kazushi = { ...fixture.kazushi, answers: [2, "any"] };
+    test("throws on an answer that is neither an option number nor Any", () => {
+        const kazushi = { ...fixture.kazushi, answers: [2, "any"] };
 
-    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
-  });
+        expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
+    });
 
-  test("throws on a rank a Social Link doesn't have", () => {
-    const kazushi = { ...fixture.kazushi, rank: 11 };
+    test("throws on a rank a Social Link doesn't have", () => {
+        const kazushi = { ...fixture.kazushi, rank: 11 };
 
-    expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
-  });
+        expect(() => SocialLinkEvent.fromYAML(kazushi)).toThrow(ZodError);
+    });
 });

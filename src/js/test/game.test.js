@@ -2,57 +2,57 @@ import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import {
-  Game,
-  UnknownTimeOfDay,
-  DateOutsideSchedule,
+    Game,
+    UnknownTimeOfDay,
+    DateOutsideSchedule,
 } from "@js/game.svelte.js";
 
 describe("the game's Personas", () => {
-  test("are every Persona in personas.yaml", () => {
-    const game = Game.load();
+    test("are every Persona in personas.yaml", () => {
+        const game = Game.load();
 
-    expect(game.personas).toHaveLength(194);
-  });
+        expect(game.personas).toHaveLength(194);
+    });
 });
 
 describe("the game's date", () => {
-  test("takes a day in the schedule", () => {
-    const game = new Game();
-    const date = new Date(2009, 3, 21);
+    test("takes a day in the schedule", () => {
+        const game = new Game();
+        const date = new Date(2009, 3, 21);
 
-    game.date = date;
+        game.date = date;
 
-    expect(game.date).toBe(date);
-  });
+        expect(game.date).toBe(date);
+    });
 
-  test("refuses the day before the schedule starts", () => {
-    const game = new Game();
-    const date = new Date(2009, 3, 7);
+    test("refuses the day before the schedule starts", () => {
+        const game = new Game();
+        const date = new Date(2009, 3, 7);
 
-    expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
-  });
+        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
+    });
 
-  test("refuses the day after the schedule ends", () => {
-    const game = new Game();
-    const date = new Date(2010, 2, 5);
+    test("refuses the day after the schedule ends", () => {
+        const game = new Game();
+        const date = new Date(2010, 2, 5);
 
-    expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
-  });
+        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
+    });
 });
 
 describe("the game's time of day", () => {
-  test("takes a time of day", () => {
-    const game = new Game();
-    const timeOfDay = TIME_OF_DAY.AFTER_SCHOOL;
+    test("takes a time of day", () => {
+        const game = new Game();
+        const timeOfDay = TIME_OF_DAY.AFTER_SCHOOL;
 
-    game.timeOfDay = timeOfDay;
+        game.timeOfDay = timeOfDay;
 
-    expect(game.timeOfDay).toBe(timeOfDay);
-  });
+        expect(game.timeOfDay).toBe(timeOfDay);
+    });
 
-  test("refuses one it doesn't know", () => {
-    const game = new Game();
+    test("refuses one it doesn't know", () => {
+        const game = new Game();
 
-    expect(() => (game.timeOfDay = "Brunch")).toThrow(UnknownTimeOfDay);
-  });
+        expect(() => (game.timeOfDay = "Brunch")).toThrow(UnknownTimeOfDay);
+    });
 });

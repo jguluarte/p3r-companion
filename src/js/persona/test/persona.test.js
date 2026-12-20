@@ -8,103 +8,107 @@ import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 import * as fixture from "./fixtures.js";
 
 describe("a Persona", () => {
-  test("has a name, a level and its Arcana", () => {
-    expect(fixture.pixie.name).toBe("Pixie");
-    expect(fixture.pixie.level).toBe(2);
-    expect(fixture.pixie.arcana).toBe(new Arcana("Lovers"));
-  });
+    test("has a name, a level and its Arcana", () => {
+        expect(fixture.pixie.name).toBe("Pixie");
+        expect(fixture.pixie.level).toBe(2);
+        expect(fixture.pixie.arcana).toBe(new Arcana("Lovers"));
+    });
 
-  test("throws on an Arcana the game doesn't have", () => {
-    const pixie = { ...fixture.raw.pixie, arcana: "Joker" };
+    test("throws on an Arcana the game doesn't have", () => {
+        const pixie = { ...fixture.raw.pixie, arcana: "Joker" };
 
-    expect(() => Persona.fromYAML(pixie)).toThrow(UnknownArcana);
-  });
+        expect(() => Persona.fromYAML(pixie)).toThrow(UnknownArcana);
+    });
 
-  test("throws without a level", () => {
-    const { level, ...pixie } = fixture.raw.pixie;
+    test("throws without a level", () => {
+        const { level, ...pixie } = fixture.raw.pixie;
 
-    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
-  });
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
 });
 
 describe("a Persona's fusion", () => {
-  test("is normal where the data leaves it unsaid", () => {
-    expect(fixture.jackFrost.fusionType).toBe(FUSION.NORMAL);
-  });
+    test("is normal where the data leaves it unsaid", () => {
+        expect(fixture.jackFrost.fusionType).toBe(FUSION.NORMAL);
+    });
 
-  test("is special where the data says so", () => {
-    expect(fixture.blackFrost.fusionType).toBe(FUSION.SPECIAL);
-  });
+    test("is special where the data says so", () => {
+        expect(fixture.blackFrost.fusionType).toBe(FUSION.SPECIAL);
+    });
 });
 
 describe("whether a Persona is a special fusion", () => {
-  test("it is where its fusion is special", () => {
-    expect(fixture.blackFrost.isSpecialFusion).toBe(true);
-  });
+    test("it is where its fusion is special", () => {
+        expect(fixture.blackFrost.isSpecialFusion).toBe(true);
+    });
 
-  test("it isn't where its fusion is normal", () => {
-    expect(fixture.jackFrost.isSpecialFusion).toBe(false);
-  });
+    test("it isn't where its fusion is normal", () => {
+        expect(fixture.jackFrost.isSpecialFusion).toBe(false);
+    });
 });
 
 describe("whether a Persona is DLC", () => {
-  test("it is where the data names its pack", () => {
-    expect(fixture.arsene.isDLC).toBe(true);
-  });
+    test("it is where the data names its pack", () => {
+        expect(fixture.arsene.isDLC).toBe(true);
+    });
 
-  test("it isn't where the data leaves the pack unsaid", () => {
-    expect(fixture.jackFrost.isDLC).toBe(false);
-  });
+    test("it isn't where the data leaves the pack unsaid", () => {
+        expect(fixture.jackFrost.isDLC).toBe(false);
+    });
 });
 
 describe("a Persona's stats", () => {
-  test("hold the data's value for a stat", () => {
-    const magic = fixture.raw.jackFrost.stats[STAT.MAGIC.name];
+    test("hold the data's value for a stat", () => {
+        const magic = fixture.raw.jackFrost.stats[STAT.MAGIC.name];
 
-    expect(fixture.jackFrost.stats.get(STAT.MAGIC)).toBe(magic);
-  });
+        expect(fixture.jackFrost.stats.get(STAT.MAGIC)).toBe(magic);
+    });
 
-  test("come in the game's order", () => {
-    expect([...fixture.jackFrost.stats.keys()]).toEqual(Object.values(STAT));
-  });
+    test("come in the game's order", () => {
+        expect([...fixture.jackFrost.stats.keys()]).toEqual(
+            Object.values(STAT),
+        );
+    });
 
-  test("are refused with one missing", () => {
-    const stats = { ...fixture.raw.pixie.stats };
-    delete stats[STAT.LUCK.name];
-    const pixie = { ...fixture.raw.pixie, stats };
+    test("are refused with one missing", () => {
+        const stats = { ...fixture.raw.pixie.stats };
+        delete stats[STAT.LUCK.name];
+        const pixie = { ...fixture.raw.pixie, stats };
 
-    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
-  });
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
 
-  test("are refused with one over 99", () => {
-    const stats = { ...fixture.raw.pixie.stats, [STAT.LUCK.name]: 100 };
-    const pixie = { ...fixture.raw.pixie, stats };
+    test("are refused with one over 99", () => {
+        const stats = { ...fixture.raw.pixie.stats, [STAT.LUCK.name]: 100 };
+        const pixie = { ...fixture.raw.pixie, stats };
 
-    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
-  });
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
 });
 
 describe("a Persona's affinities", () => {
-  test("names its affinity to an element", () => {
-    expect(fixture.jackFrost.affinityTo(ELEMENT.FIRE)).toBe(AFFINITY.WEAK);
-    expect(fixture.jackFrost.affinityTo(ELEMENT.ICE)).toBe(AFFINITY.NULL);
-  });
+    test("names its affinity to an element", () => {
+        expect(fixture.jackFrost.affinityTo(ELEMENT.FIRE)).toBe(AFFINITY.WEAK);
+        expect(fixture.jackFrost.affinityTo(ELEMENT.ICE)).toBe(AFFINITY.NULL);
+    });
 
-  test("is normal to an element it has no affinity to", () => {
-    expect(fixture.jackFrost.affinityTo(ELEMENT.SLASH)).toBe(AFFINITY.NORMAL);
-  });
+    test("is normal to an element it has no affinity to", () => {
+        expect(fixture.jackFrost.affinityTo(ELEMENT.SLASH)).toBe(
+            AFFINITY.NORMAL,
+        );
+    });
 
-  test("throws on an element the game doesn't have", () => {
-    const affinities = { sound: AFFINITY.WEAK.name };
-    const pixie = { ...fixture.raw.pixie, affinities };
+    test("throws on an element the game doesn't have", () => {
+        const affinities = { sound: AFFINITY.WEAK.name };
+        const pixie = { ...fixture.raw.pixie, affinities };
 
-    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
-  });
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
 
-  test("throws on an affinity the game doesn't have", () => {
-    const affinities = { [ELEMENT.ICE.name]: "absorb" };
-    const pixie = { ...fixture.raw.pixie, affinities };
+    test("throws on an affinity the game doesn't have", () => {
+        const affinities = { [ELEMENT.ICE.name]: "absorb" };
+        const pixie = { ...fixture.raw.pixie, affinities };
 
-    expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
-  });
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
 });
