@@ -3,9 +3,9 @@ import { z } from "zod";
 import { Arcana } from "@js/arcana/arcana.js";
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 
-const statNames = Object.values(STAT).map((stat) => stat.name);
-const elementNames = Object.values(ELEMENT).map((element) => element.name);
-const affinityNames = Object.values(AFFINITY).map((affinity) => affinity.name);
+const statNames = Object.values(STAT).map(String);
+const elementNames = Object.values(ELEMENT).map(String);
+const affinityNames = Object.values(AFFINITY).map(String);
 
 const OneTo99 = z.int().min(1).max(99);
 
@@ -34,7 +34,7 @@ export class Persona {
         this.fusionType = data.fusion;
 
         for (const stat of Object.values(STAT)) {
-            this.stats.set(stat, data.stats[stat.name]);
+            this.stats.set(stat, data.stats[stat]);
         }
 
         for (const [element, affinity] of Object.entries(data.defenses)) {
@@ -51,6 +51,6 @@ export class Persona {
     }
 
     affinityTo(element) {
-        return this.defenses[element.name] ?? AFFINITY.normal;
+        return this.defenses[element] ?? AFFINITY.normal;
     }
 }

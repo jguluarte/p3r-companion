@@ -13,7 +13,7 @@
 </script>
 
 {#snippet attribute(stat, value)}
-    {@const label = `${stat.name}: ${value}`}
+    {@const label = `${stat}: ${value}`}
 
     <attribute class:highest={ isBest(value) } aria-label={label} role="img">
         <acronym>{stat.acronym}</acronym>

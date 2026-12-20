@@ -15,11 +15,11 @@ function renderDetail(persona) {
 }
 
 function statLabel(persona, stat) {
-    return `${stat.name}: ${persona.stats.get(stat)}`;
+    return `${stat}: ${persona.stats.get(stat)}`;
 }
 
 function affinityLabel(element, affinity) {
-    return `${element.name}: ${affinity.name}`;
+    return `${element}: ${affinity}`;
 }
 
 describe("a Persona's detail", () => {

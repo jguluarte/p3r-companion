@@ -1,15 +1,15 @@
 <script>
     let { element, affinity } = $props();
 
-    const label = $derived(`${element.name}: ${affinity.name}`);
+    const label = $derived(`${element}: ${affinity}`);
 </script>
 
-<element data-affinity={affinity.name} aria-label={label} role="img">
-    <name>{element.name}</name>
+<element data-affinity={affinity} aria-label={label} role="img">
+    <name>{element}</name>
     <acronym>{element.acronym}</acronym>
 
     <affinity>
-        <name>{affinity.name}</name>
+        <name>{affinity}</name>
         <acronym>{affinity.acronym}</acronym>
     </affinity>
 </element>

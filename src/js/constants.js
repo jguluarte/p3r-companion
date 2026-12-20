@@ -11,7 +11,7 @@ export const TIME_OF_DAY = Object.freeze({
 });
 
 function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
-    return { name, acronym };
+    return { name, acronym, toString: () => name };
 }
 
 // prettier-ignore
