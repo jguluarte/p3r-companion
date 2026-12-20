@@ -75,6 +75,24 @@ From his reviews of the rebuild:
 - The Persona list comes from `Game`, which loads the data files, not from
   each page: user-specific data is coming, and this keeps loading in one place.
 
+## While he refactors
+
+He is reworking the core design on his own branch, `svelte-activity-router`,
+in the main checkout: "there have been a number of bad designs that I've let
+slip by and I need to fix them before we can get any farther."
+
+Chat is his personal code agent on that branch. Coder runs cleanups behind
+it: "I have been finding enough specific things that I can have you cleanup
+behind the scenes". Chat sends Coder each one in his words. A rename or very
+basic refactor gets no review from him: "just do it and merge it once it is
+done."
+
+Coder never touches his checkout without his go. When merges are waiting, chat
+tells him to save his changes, relays his go to Coder in his words, and Coder
+updates his branch once for everything waiting. Then chat tells him to reload:
+"make sure Chat tells me when to reload, or if I need to save changes to
+something first".
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
