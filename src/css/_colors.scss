@@ -71,28 +71,28 @@ $affinity-normal:  $slate;
 
 // Arcana, keyed as arcana.yaml names them
 $arcana-colors: (
-    "Fool":        $salmon-pink,
-    "Magician":    $mustard,
-    "Priestess":   $teal,
-    "Empress":     $light-cornflower,
-    "Emperor":     $orchid,
-    "Hierophant":  $orange,
-    "Lovers":      $fern,
-    "Chariot":     $sky-blue,
-    "Justice":     $mauve,
-    "Hermit":      $salmon,
-    "Fortune":     $olive,
-    "Strength":    $turquoise,
-    "Hanged Man":  $periwinkle,
-    "Death":       $bubblegum,
-    "Temperance":  $amber,
-    "Devil":       $emerald,
-    "Tower":       $light-blue,
-    "Star":        $plum,
-    "Moon":        $peach,
-    "Sun":         $pistachio,
-    "Judgement":   $cyan,
-    "Aeon":        $lavender,
+    "fool":        $salmon-pink,
+    "magician":    $mustard,
+    "priestess":   $teal,
+    "empress":     $light-cornflower,
+    "emperor":     $orchid,
+    "hierophant":  $orange,
+    "lovers":      $fern,
+    "chariot":     $sky-blue,
+    "justice":     $mauve,
+    "hermit":      $salmon,
+    "fortune":     $olive,
+    "strength":    $turquoise,
+    "hanged man":  $periwinkle,
+    "death":       $bubblegum,
+    "temperance":  $amber,
+    "devil":       $emerald,
+    "tower":       $light-blue,
+    "star":        $plum,
+    "moon":        $peach,
+    "sun":         $pistachio,
+    "judgement":   $cyan,
+    "aeon":        $lavender,
 );
 
 // Affinities, keyed as constants.js names them
@@ -113,7 +113,7 @@ $schedule-color: (
 
 // Places, keyed as schedule.yaml names them
 $location-color: (
-    "Dorm":      $light-green,
-    "School":    $light-steel-blue,
-    "Tartarus":  $violet,
+    "dorm":      $light-green,
+    "school":    $light-steel-blue,
+    "tartarus":  $violet,
 );

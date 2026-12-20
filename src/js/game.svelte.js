@@ -21,7 +21,7 @@ export class UnknownTimeOfDay extends Error {
 
 export class Game {
     #date = $state(new Date(2009, 3, 18));
-    #timeOfDay = $state(TIME_OF_DAY.EVENING);
+    #timeOfDay = $state(TIME_OF_DAY.evening);
 
     constructor(personas) {
         this.personas = personas;

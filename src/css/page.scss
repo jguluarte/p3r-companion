@@ -389,6 +389,7 @@ main {
                 align-items: center;
                 gap: 7px;
                 font-weight: 600;
+                text-transform: capitalize;
                 color: var(--arcana-color);
 
                 &::before {
@@ -818,7 +819,7 @@ month {
             }
 
             &[data-time="Dark Hour"] > header {
-                color: map.get($location-color, "Tartarus");
+                color: map.get($location-color, "tartarus");
             }
         }
 
@@ -930,6 +931,7 @@ month {
             rank {
                 font-weight: 700;
                 white-space: nowrap;
+                text-transform: capitalize;
                 color: var(--schedule-color);
             }
         }

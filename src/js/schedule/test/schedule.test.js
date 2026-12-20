@@ -35,9 +35,9 @@ describe("a Schedule", () => {
     });
 
     test("has the one place its entry writes plainly, as a list", () => {
-        const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.DORM };
+        const buyMadBull = { ...fixture.buyMadBull, location: LOCATION.dorm };
 
-        expect(Activity.fromYAML(buyMadBull).location).toEqual([LOCATION.DORM]);
+        expect(Activity.fromYAML(buyMadBull).location).toEqual([LOCATION.dorm]);
     });
 
     test("has each place its location names, widest first", () => {

@@ -5,15 +5,15 @@ import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
 describe("an Arcana", () => {
     test("has its name", () => {
-        expect(new Arcana("Magician").name).toBe("Magician");
+        expect(new Arcana("magician").name).toBe("magician");
     });
 
     test("is the one Arcana of its name", () => {
-        expect(new Arcana("Magician")).toBe(new Arcana("Magician"));
+        expect(new Arcana("magician")).toBe(new Arcana("magician"));
     });
 
     test("throws on a name the game doesn't have", () => {
-        expect(() => new Arcana("Joker")).toThrow(UnknownArcana);
+        expect(() => new Arcana("joker")).toThrow(UnknownArcana);
     });
 });
 

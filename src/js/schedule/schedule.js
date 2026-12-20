@@ -42,7 +42,7 @@ const ActivitySchema = ScheduleSchema.extend({
     stat: z.enum(SOCIAL_STAT).optional(),
     rank: z.int().min(1).optional(),
 
-}).refine(({ type, stat }) => type !== SCHEDULE_TYPE.STAT || stat, {
+}).refine(({ type, stat }) => type !== SCHEDULE_TYPE.stat || stat, {
     error: "A stat entry names its stat",
 });
 
@@ -63,7 +63,7 @@ export class Activity extends Schedule {
 const AnswerSchema = z.union([z.int().min(1), z.literal("Any")]);
 
 const SocialLinkEventSchema = ScheduleSchema.extend({
-    type: z.literal(SCHEDULE_TYPE.SOCIAL),
+    type: z.literal(SCHEDULE_TYPE.social),
     arcana: z.string(),
     rank: z.int().min(1).max(10).optional(),
     answers: z.array(AnswerSchema).default([]),

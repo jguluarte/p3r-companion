@@ -16,9 +16,7 @@ function byDateTime(first, second) {
     return dateOrder || timeOrder;
 }
 
-const timeKey = (name) => name.toLowerCase();
-
-const timeKeys = Object.keys(TIME_OF_DAY).map(timeKey);
+const timeKeys = Object.keys(TIME_OF_DAY);
 const EntriesSchema = z.array(z.looseObject({})).default([]);
 
 const DaySchema = z.strictObject({
@@ -39,8 +37,8 @@ export class Timeline {
         const { date, ...times } = DaySchema.parse(day);
         const schedules = [];
 
-        for (const [name, time] of Object.entries(TIME_OF_DAY)) {
-            for (const activity of times[timeKey(name)]) {
+        for (const [key, time] of Object.entries(TIME_OF_DAY)) {
+            for (const activity of times[key]) {
                 schedules.push(
                     Timeline.#parseActivity({ ...activity, date, time }),
                 );
@@ -51,7 +49,7 @@ export class Timeline {
     }
 
     static #parseActivity(activity) {
-        if (activity.type === SCHEDULE_TYPE.SOCIAL) {
+        if (activity.type === SCHEDULE_TYPE.social) {
             return SocialLinkEvent.fromYAML(activity);
         }
 

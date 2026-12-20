@@ -43,7 +43,7 @@ describe("the game's date", () => {
 describe("the game's time of day", () => {
     test("takes a time of day", () => {
         const game = new Game();
-        const timeOfDay = TIME_OF_DAY.AFTER_SCHOOL;
+        const timeOfDay = TIME_OF_DAY.after_school;
 
         game.timeOfDay = timeOfDay;
 

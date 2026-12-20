@@ -3,8 +3,8 @@
 
     let { activity } = $props();
 
-    const isStat = $derived(activity.type === SCHEDULE_TYPE.STAT);
-    const isWarning = $derived(activity.type === SCHEDULE_TYPE.WARNING);
+    const isStat = $derived(activity.type === SCHEDULE_TYPE.stat);
+    const isWarning = $derived(activity.type === SCHEDULE_TYPE.warning);
 
     const shouldShowType = $derived(activity.type && !isStat && !isWarning);
 
