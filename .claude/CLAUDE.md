@@ -93,6 +93,17 @@ updates his branch once for everything waiting. Then chat tells him to reload:
 "make sure Chat tells me when to reload, or if I need to save changes to
 something first".
 
+How he works on it: he walks the chain up from zod, the YAML's way into the
+app, one layer at a time. He changes the shape at an early layer to see what it
+means: what breaks, how many things, and whether the next layer adapts with a
+simple fix. "I expect some things to be the responsibility of an earlier layer
+- many things in fact." He judges each shape where it sits, "rinse repeat until
+I feel like something is ready."
+
+A break he follows is information, not a reason the change won't work. Show
+where it breaks and what each break says about the layers; don't argue for
+keeping things working, and don't read an experiment as his chosen approach.
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
