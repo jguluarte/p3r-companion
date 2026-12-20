@@ -105,8 +105,8 @@ describe("a Persona's elemental affinities", () => {
     test("name its affinity to each element", () => {
         renderList([fixture.pixie]);
         const elements = Object.values(ELEMENT);
-        const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
-        const elecResist = affinityLabel(ELEMENT.ELEC, AFFINITY.RESIST);
+        const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
+        const elecResist = affinityLabel(ELEMENT.elec, AFFINITY.resist);
 
         expect(screen.getAllByRole("img")).toHaveLength(elements.length);
         expect(screen.getByRole("img", { name: iceWeak })).toBeTruthy();
@@ -115,25 +115,25 @@ describe("a Persona's elemental affinities", () => {
 
     test("name an element it's normal to", () => {
         renderList([fixture.pixie]);
-        const slashNormal = affinityLabel(ELEMENT.SLASH, AFFINITY.NORMAL);
+        const slashNormal = affinityLabel(ELEMENT.slash, AFFINITY.normal);
 
         expect(screen.getByRole("img", { name: slashNormal })).toBeTruthy();
     });
 
     test("show the element's acronym and the affinity's", () => {
         renderList([fixture.pixie]);
-        const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
+        const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const ice = screen.getByRole("img", { name: iceWeak });
 
-        expect(within(ice).getByText(ELEMENT.ICE.acronym)).toBeTruthy();
-        expect(within(ice).getByText(AFFINITY.WEAK.acronym)).toBeTruthy();
+        expect(within(ice).getByText(ELEMENT.ice.acronym)).toBeTruthy();
+        expect(within(ice).getByText(AFFINITY.weak.acronym)).toBeTruthy();
     });
 
     test("carry their affinity for the stylesheet to colour", () => {
         renderList([fixture.pixie]);
-        const iceWeak = affinityLabel(ELEMENT.ICE, AFFINITY.WEAK);
+        const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const ice = screen.getByRole("img", { name: iceWeak });
 
-        expect(ice.dataset.affinity).toBe(AFFINITY.WEAK.name);
+        expect(ice.dataset.affinity).toBe(AFFINITY.weak.name);
     });
 });

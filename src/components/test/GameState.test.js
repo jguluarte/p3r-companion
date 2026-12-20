@@ -27,7 +27,7 @@ describe("the game state button", () => {
         const button = renderGameState(game);
 
         game.date = new Date(2009, 3, 19);
-        game.timeOfDay = TIME_OF_DAY.AFTERNOON;
+        game.timeOfDay = TIME_OF_DAY.afternoon;
         flushSync();
 
         expect(button.textContent).toBe("4/19 ~ Afternoon");

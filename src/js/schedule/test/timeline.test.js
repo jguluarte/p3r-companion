@@ -22,8 +22,8 @@ describe("the Timeline", () => {
         const timeline = Timeline.fromYAML([fixture.april21]);
         const [stayAwake, reachFloor] = timeline.schedules;
 
-        expect(stayAwake.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
-        expect(reachFloor.timeOfDay).toBe(TIME_OF_DAY.DARK_HOUR);
+        expect(stayAwake.timeOfDay).toBe(TIME_OF_DAY.afternoon);
+        expect(reachFloor.timeOfDay).toBe(TIME_OF_DAY.dark_hour);
     });
 
     test("refuses a key that isn't a time of day", () => {
@@ -87,10 +87,10 @@ describe("the Timeline's days", () => {
         const { reachFloor, reachLevel } = fixture;
 
         expect([...times.keys()]).toEqual([
-            TIME_OF_DAY.AFTERNOON,
-            TIME_OF_DAY.DARK_HOUR,
+            TIME_OF_DAY.afternoon,
+            TIME_OF_DAY.dark_hour,
         ]);
-        expect(wordsOf(times.get(TIME_OF_DAY.DARK_HOUR))).toEqual(
+        expect(wordsOf(times.get(TIME_OF_DAY.dark_hour))).toEqual(
             wordsOf([reachFloor, reachLevel]),
         );
     });

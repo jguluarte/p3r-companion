@@ -1,12 +1,12 @@
 export const TIME_OF_DAY = Object.freeze({
-    EARLY_MORNING: "Early morning",
-    MORNING: "Morning",
-    LUNCH: "Lunch",
-    AFTERNOON: "Afternoon",
-    DAYTIME: "Daytime",
-    AFTER_SCHOOL: "After school",
-    EVENING: "Evening",
-    DARK_HOUR: "Dark Hour",
+    early_morning: "Early morning",
+    morning: "Morning",
+    lunch: "Lunch",
+    afternoon: "Afternoon",
+    daytime: "Daytime",
+    after_school: "After school",
+    evening: "Evening",
+    dark_hour: "Dark Hour",
 });
 
 function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
@@ -15,63 +15,63 @@ function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
 
 // prettier-ignore
 export const STAT = Object.freeze({
-    STRENGTH:  __pair("strength"),
-    MAGIC:     __pair("magic"),
-    ENDURANCE: __pair("endurance"),
-    AGILITY:   __pair("agility"),
-    LUCK:      __pair("luck"),
+    strength:  __pair("strength"),
+    magic:     __pair("magic"),
+    endurance: __pair("endurance"),
+    agility:   __pair("agility"),
+    luck:      __pair("luck"),
 });
 
 // prettier-ignore
 export const ELEMENT = Object.freeze({
-    SLASH:    __pair("slash"),
-    STRIKE:   __pair("strike", "Stk"),
-    PIERCE:   __pair("pierce"),
-    FIRE:     __pair("fire"),
-    ICE:      __pair("ice"),
-    ELEC:     __pair("elec"),
-    WIND:     __pair("wind"),
-    LIGHT:    __pair("light"),
-    DARK:     __pair("dark"),
-    ALMIGHTY: __pair("almighty"),
+    slash:    __pair("slash"),
+    strike:   __pair("strike", "Stk"),
+    pierce:   __pair("pierce"),
+    fire:     __pair("fire"),
+    ice:      __pair("ice"),
+    elec:     __pair("elec"),
+    wind:     __pair("wind"),
+    light:    __pair("light"),
+    dark:     __pair("dark"),
+    almighty: __pair("almighty"),
 });
 
 // prettier-ignore
 export const AFFINITY = Object.freeze({
-    NORMAL: __pair("normal", "·"),
-    WEAK:   __pair("weak", "Wk"),
-    RESIST: __pair("resist", "Rs"),
-    NULL:   __pair("null"),
-    REPEL:  __pair("repel", "Rp"),
-    DRAIN:  __pair("drain"),
+    normal: __pair("normal", "·"),
+    weak:   __pair("weak", "Wk"),
+    resist: __pair("resist", "Rs"),
+    null:   __pair("null"),
+    repel:  __pair("repel", "Rp"),
+    drain:  __pair("drain"),
 });
 
 // prettier-ignore
 export const FUSION = Object.freeze({
-    NORMAL:  "normal",
-    SPECIAL: "special",
+    normal:  "normal",
+    special: "special",
 });
 
 // prettier-ignore
 export const SOCIAL_STAT = Object.freeze({
-    CHARM:     "Charm",
-    COURAGE:   "Courage",
-    ACADEMICS: "Academics",
+    charm:     "Charm",
+    courage:   "Courage",
+    academics: "Academics",
 });
 
 // prettier-ignore
 export const SCHEDULE_TYPE = Object.freeze({
-    STAT:    "stat",
-    MONEY:   "money",
-    SOCIAL:  "social",
-    WARNING: "warning",
+    stat:    "stat",
+    money:   "money",
+    social:  "social",
+    warning: "warning",
 });
 
 // prettier-ignore
 export const LOCATION = Object.freeze({
-    DORM:     "Dorm",
-    SCHOOL:   "School",
-    TARTARUS: "Tartarus",
+    dorm:     "Dorm",
+    school:   "School",
+    tartarus: "Tartarus",
 });
 
 export const LOCALE = "en-US";

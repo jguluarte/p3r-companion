@@ -14,14 +14,11 @@ const Schema = z.object({
     level: OneTo99,
     arcana: z.string(),
 
-    fusion: z.enum(FUSION).default(FUSION.NORMAL),
+    fusion: z.enum(FUSION).default(FUSION.normal),
     dlc: z.string().transform(Boolean).default(false),
 
     stats: z.record(z.enum(statNames), OneTo99),
-    affinities: z.partialRecord(
-        z.enum(elementNames),
-        z.enum(affinityNames).transform((name) => name.toUpperCase()),
-    ),
+    affinities: z.partialRecord(z.enum(elementNames), z.enum(affinityNames)),
 });
 
 export class Persona {
@@ -50,10 +47,10 @@ export class Persona {
     }
 
     get isSpecialFusion() {
-        return this.fusionType === FUSION.SPECIAL;
+        return this.fusionType === FUSION.special;
     }
 
     affinityTo(element) {
-        return this.#affinities.get(element.name) ?? AFFINITY.NORMAL;
+        return this.#affinities.get(element.name) ?? AFFINITY.normal;
     }
 }

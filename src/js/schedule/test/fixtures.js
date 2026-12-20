@@ -4,86 +4,86 @@ import { LOCATION, SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY } from "@constants";
 
 export const storyBattle = {
     date: new Date("2009-04-09"),
-    time: TIME_OF_DAY.DARK_HOUR,
-    location: [LOCATION.TARTARUS],
+    time: TIME_OF_DAY.dark_hour,
+    location: [LOCATION.tartarus],
     forced: true,
     text: "Story battle",
 };
 
 export const stayAwake = {
     date: new Date("2009-04-21"),
-    time: TIME_OF_DAY.AFTERNOON,
-    type: SCHEDULE_TYPE.STAT,
-    stat: SOCIAL_STAT.ACADEMICS,
-    location: [LOCATION.SCHOOL],
+    time: TIME_OF_DAY.afternoon,
+    type: SCHEDULE_TYPE.stat,
+    stat: SOCIAL_STAT.academics,
+    location: [LOCATION.school],
     text: "Stay awake in class",
 };
 
 export const buyWeapons = {
     date: new Date("2009-04-21"),
-    time: TIME_OF_DAY.AFTER_SCHOOL,
-    type: SCHEDULE_TYPE.WARNING,
+    time: TIME_OF_DAY.after_school,
+    type: SCHEDULE_TYPE.warning,
     text: "Buy weapons after the arcade",
 };
 
 export const buyTakoyaki = {
     date: new Date("2009-04-21"),
-    time: TIME_OF_DAY.AFTER_SCHOOL,
+    time: TIME_OF_DAY.after_school,
     location: ["Strip Mall", "Octopia"],
     text: "Buy Weird Takoyaki",
 };
 
 export const reachFloor = {
     date: new Date("2009-04-21"),
-    time: TIME_OF_DAY.DARK_HOUR,
-    location: [LOCATION.TARTARUS],
+    time: TIME_OF_DAY.dark_hour,
+    location: [LOCATION.tartarus],
     text: "Reach floor 22",
 };
 
 export const reachLevel = {
     date: new Date("2009-04-21"),
-    time: TIME_OF_DAY.DARK_HOUR,
-    location: [LOCATION.TARTARUS],
+    time: TIME_OF_DAY.dark_hour,
+    location: [LOCATION.tartarus],
     text: "Reach level 12",
 };
 
 export const sellMaterials = {
     date: new Date("2009-04-22"),
-    time: TIME_OF_DAY.EVENING,
-    type: SCHEDULE_TYPE.MONEY,
+    time: TIME_OF_DAY.evening,
+    type: SCHEDULE_TYPE.money,
     text: "Sell all materials (under ¥40,000 total? reload)",
 };
 
 export const karaokeSolo = {
     date: new Date("2009-04-22"),
-    time: TIME_OF_DAY.EVENING,
-    type: SCHEDULE_TYPE.STAT,
-    stat: SOCIAL_STAT.COURAGE,
+    time: TIME_OF_DAY.evening,
+    type: SCHEDULE_TYPE.stat,
+    stat: SOCIAL_STAT.courage,
     location: ["Paulownia Mall"],
     text: "Karaoke solo",
 };
 
 export const buyMadBull = {
     date: new Date("2009-04-23"),
-    time: TIME_OF_DAY.EVENING,
-    location: [LOCATION.DORM, "2F vending machine"],
+    time: TIME_OF_DAY.evening,
+    location: [LOCATION.dorm, "2F vending machine"],
     text: "Buy Mad Bull",
 };
 
 export const youreTheAnswer = {
     date: new Date("2009-04-25"),
-    time: TIME_OF_DAY.EVENING,
-    type: SCHEDULE_TYPE.STAT,
-    stat: SOCIAL_STAT.ACADEMICS,
+    time: TIME_OF_DAY.evening,
+    type: SCHEDULE_TYPE.stat,
+    stat: SOCIAL_STAT.academics,
     location: ["Arcade"],
     text: "You're the Answer",
 };
 
 export const wildDuckBurger = {
     date: new Date("2009-04-28"),
-    time: TIME_OF_DAY.EVENING,
-    type: SCHEDULE_TYPE.STAT,
-    stat: SOCIAL_STAT.COURAGE,
+    time: TIME_OF_DAY.evening,
+    type: SCHEDULE_TYPE.stat,
+    stat: SOCIAL_STAT.courage,
     location: ["Strip Mall"],
     text: "Wild Duck Burger",
     rank: 2,
@@ -91,15 +91,15 @@ export const wildDuckBurger = {
 
 export const goToTartarus = {
     date: new Date("2009-05-06"),
-    time: TIME_OF_DAY.EVENING,
-    location: [LOCATION.TARTARUS],
+    time: TIME_OF_DAY.evening,
+    location: [LOCATION.tartarus],
     text: "Go to Tartarus",
 };
 
 export const storyEvent = {
     date: new Date("2009-04-18"),
-    time: TIME_OF_DAY.EVENING,
-    type: SCHEDULE_TYPE.SOCIAL,
+    time: TIME_OF_DAY.evening,
+    type: SCHEDULE_TYPE.social,
     arcana: "Fool",
     forced: true,
     text: "Story event",
@@ -108,8 +108,8 @@ export const storyEvent = {
 
 export const joinTrackTeam = {
     date: new Date("2009-04-23"),
-    time: TIME_OF_DAY.AFTER_SCHOOL,
-    type: SCHEDULE_TYPE.SOCIAL,
+    time: TIME_OF_DAY.after_school,
+    type: SCHEDULE_TYPE.social,
     arcana: "Chariot",
     text: "Join the track team",
     rank: 1,
@@ -117,8 +117,8 @@ export const joinTrackTeam = {
 
 export const yukoEvent = {
     date: new Date("2009-04-23"),
-    time: TIME_OF_DAY.AFTER_SCHOOL,
-    type: SCHEDULE_TYPE.SOCIAL,
+    time: TIME_OF_DAY.after_school,
+    type: SCHEDULE_TYPE.social,
     arcana: "Strength",
     text: "Yuko event",
     answers: [1, 1],
@@ -126,8 +126,8 @@ export const yukoEvent = {
 
 export const goIntoBookworms = {
     date: new Date("2009-04-25"),
-    time: TIME_OF_DAY.AFTER_SCHOOL,
-    type: SCHEDULE_TYPE.SOCIAL,
+    time: TIME_OF_DAY.after_school,
+    type: SCHEDULE_TYPE.social,
     arcana: "Hierophant",
     location: ["Strip Mall"],
     text: "Go into Bookworms",
@@ -135,8 +135,8 @@ export const goIntoBookworms = {
 
 export const oldCouple = {
     date: new Date("2009-04-26"),
-    time: TIME_OF_DAY.DAYTIME,
-    type: SCHEDULE_TYPE.SOCIAL,
+    time: TIME_OF_DAY.daytime,
+    type: SCHEDULE_TYPE.social,
     arcana: "Hierophant",
     text: "Old couple",
     rank: 2,
@@ -145,8 +145,8 @@ export const oldCouple = {
 
 export const joinStudentCouncil = {
     date: new Date("2009-04-27"),
-    time: TIME_OF_DAY.AFTER_SCHOOL,
-    type: SCHEDULE_TYPE.SOCIAL,
+    time: TIME_OF_DAY.after_school,
+    type: SCHEDULE_TYPE.social,
     arcana: "Emperor",
     location: ["Faculty office"],
     text: "Join the student council, then enter the council room",
@@ -155,8 +155,8 @@ export const joinStudentCouncil = {
 
 export const kazushi = {
     date: new Date("2009-04-28"),
-    time: TIME_OF_DAY.AFTER_SCHOOL,
-    type: SCHEDULE_TYPE.SOCIAL,
+    time: TIME_OF_DAY.after_school,
+    type: SCHEDULE_TYPE.social,
     arcana: "Chariot",
     text: "Kazushi",
     rank: 3,

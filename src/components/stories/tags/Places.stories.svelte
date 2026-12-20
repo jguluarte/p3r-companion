@@ -29,6 +29,6 @@
 {/snippet}
 
 <Story name="All" args={{ places }} />
-<Story name="Dorm" args={{ places: [LOCATION.DORM] }} />
-<Story name="School" args={{ places: [LOCATION.SCHOOL] }} />
-<Story name="Tartarus" args={{ places: [LOCATION.TARTARUS] }} />
+<Story name="Dorm" args={{ places: [LOCATION.dorm] }} />
+<Story name="School" args={{ places: [LOCATION.school] }} />
+<Story name="Tartarus" args={{ places: [LOCATION.tartarus] }} />

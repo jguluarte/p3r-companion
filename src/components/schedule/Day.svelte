@@ -21,7 +21,7 @@
 
             <entries>
                 {#each schedules as schedule}
-                    {#if schedule.type === SCHEDULE_TYPE.SOCIAL}
+                    {#if schedule.type === SCHEDULE_TYPE.social}
                         <SocialLinkEvent event={schedule} />
                     {:else}
                         <Activity activity={schedule} />
