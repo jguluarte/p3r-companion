@@ -22,6 +22,13 @@ describe("a Day", () => {
         expect(screen.getAllByText("Tue")).toHaveLength(1);
     });
 
+    test("heads each time of day with its words", () => {
+        renderDay([fixture.april21]);
+
+        expect(screen.getAllByText("Afternoon")).toHaveLength(1);
+        expect(screen.getAllByText("Dark Hour")).toHaveLength(1);
+    });
+
     test("draws each entry, in order", () => {
         renderDay([fixture.april21]);
 

@@ -1,5 +1,6 @@
 <script>
     import { LOCALE, MONTH_DAY, SCHEDULE_TYPE } from "@constants";
+    import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
 
     import Activity from "./Activity.svelte";
     import SocialLinkEvent from "./SocialLinkEvent.svelte";
@@ -17,7 +18,7 @@
 
     {#each day.times as [timeOfDay, schedules]}
         <time-of-day data-time={timeOfDay}>
-            <header>{timeOfDay}</header>
+            <header>{TIME_OF_DAY_TEXT[timeOfDay]}</header>
 
             <entries>
                 {#each schedules as schedule}
