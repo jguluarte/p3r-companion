@@ -48,7 +48,7 @@ describe("a Persona's entry", () => {
     test("shows its Arcana, name and level", () => {
         const entry = renderEntry(fixture.pixie);
 
-        expect(entry.querySelector("arcana").textContent).toBe("Lovers");
+        expect(entry.querySelector("arcana").textContent).toBe("lovers");
         expect(entry.querySelector("name").textContent).toBe("Pixie");
         expect(entry.querySelector("level").textContent).toBe("2");
     });

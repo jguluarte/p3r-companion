@@ -2,7 +2,7 @@ import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 
 export const pixie = {
     name: "Pixie",
-    arcana: "Lovers",
+    arcana: "lovers",
     level: 2,
     stats: {
         [STAT.strength.name]: 2,
@@ -19,7 +19,7 @@ export const pixie = {
 
 export const nekomata = {
     name: "Nekomata",
-    arcana: "Magician",
+    arcana: "magician",
     level: 3,
     stats: {
         [STAT.strength.name]: 4,
@@ -36,7 +36,7 @@ export const nekomata = {
 
 export const jackFrost = {
     name: "Jack Frost",
-    arcana: "Magician",
+    arcana: "magician",
     level: 8,
     stats: {
         [STAT.strength.name]: 5,
@@ -53,7 +53,7 @@ export const jackFrost = {
 
 export const blackFrost = {
     name: "Black Frost",
-    arcana: "Fool",
+    arcana: "fool",
     level: 37,
     fusion: FUSION.special,
     stats: {
@@ -73,7 +73,7 @@ export const blackFrost = {
 
 export const arsene = {
     name: "Arsene",
-    arcana: "Fool",
+    arcana: "fool",
     level: 23,
     dlc: "p5r-1",
     stats: {

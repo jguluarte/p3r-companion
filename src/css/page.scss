@@ -818,7 +818,7 @@ month {
             }
 
             &[data-time="Dark Hour"] > header {
-                color: map.get($location-color, "Tartarus");
+                color: map.get($location-color, "tartarus");
             }
         }
 

@@ -54,9 +54,9 @@ export const FUSION = Object.freeze({
 
 // prettier-ignore
 export const SOCIAL_STAT = Object.freeze({
-    charm:     "Charm",
-    courage:   "Courage",
-    academics: "Academics",
+    charm:     "charm",
+    courage:   "courage",
+    academics: "academics",
 });
 
 // prettier-ignore
@@ -69,9 +69,9 @@ export const SCHEDULE_TYPE = Object.freeze({
 
 // prettier-ignore
 export const LOCATION = Object.freeze({
-    dorm:     "Dorm",
-    school:   "School",
-    tartarus: "Tartarus",
+    dorm:     "dorm",
+    school:   "school",
+    tartarus: "tartarus",
 });
 
 export const LOCALE = "en-US";
