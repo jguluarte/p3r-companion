@@ -16,12 +16,11 @@ function byDateTime(first, second) {
     return dateOrder || timeOrder;
 }
 
-const timeKeys = Object.keys(TIME_OF_DAY);
 const EntriesSchema = z.array(z.looseObject({})).default([]);
 
 const DaySchema = z.strictObject({
     date: z.date(),
-    ...Object.fromEntries(timeKeys.map((key) => [key, EntriesSchema])),
+    ...Object.fromEntries(DAY_ORDER.map((time) => [time, EntriesSchema])),
 });
 
 export class Timeline {
@@ -37,8 +36,8 @@ export class Timeline {
         const { date, ...times } = DaySchema.parse(day);
         const schedules = [];
 
-        for (const [key, time] of Object.entries(TIME_OF_DAY)) {
-            for (const activity of times[key]) {
+        for (const time of DAY_ORDER) {
+            for (const activity of times[time]) {
                 schedules.push(
                     Timeline.#parseActivity({ ...activity, date, time }),
                 );

@@ -1,12 +1,13 @@
+// prettier-ignore
 export const TIME_OF_DAY = Object.freeze({
-    early_morning: "Early morning",
-    morning: "Morning",
-    lunch: "Lunch",
-    afternoon: "Afternoon",
-    daytime: "Daytime",
-    after_school: "After school",
-    evening: "Evening",
-    dark_hour: "Dark Hour",
+    early_morning: "early_morning",
+    morning:       "morning",
+    lunch:         "lunch",
+    afternoon:     "afternoon",
+    daytime:       "daytime",
+    after_school:  "after_school",
+    evening:       "evening",
+    dark_hour:     "dark_hour",
 });
 
 function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
