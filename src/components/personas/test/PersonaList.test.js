@@ -23,7 +23,7 @@ function piecesOf(element) {
 }
 
 function affinityLabel(element, affinity) {
-    return `${element.name}: ${affinity.name}`;
+    return `${element}: ${affinity}`;
 }
 
 describe("the Persona list", () => {
