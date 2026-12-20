@@ -1,5 +1,6 @@
 *.lock
 legacy/
+.venv/
 devbox.json
 src/app.html
 src/css/_colors.scss
