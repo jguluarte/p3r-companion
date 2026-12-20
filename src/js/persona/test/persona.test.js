@@ -86,29 +86,38 @@ describe("a Persona's stats", () => {
     });
 });
 
-describe("a Persona's affinities", () => {
-    test("names its affinity to an element", () => {
+describe("a Persona's defenses", () => {
+    test("hold only the elements the data names", () => {
+        expect(fixture.jackFrost.defenses).toEqual({
+            [ELEMENT.fire.name]: AFFINITY.weak,
+            [ELEMENT.ice.name]: AFFINITY.null,
+        });
+    });
+
+    test("are refused with an element the game doesn't have", () => {
+        const defenses = { sound: AFFINITY.weak.name };
+        const pixie = { ...fixture.raw.pixie, defenses };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
+    test("are refused with an affinity the game doesn't have", () => {
+        const defenses = { [ELEMENT.ice.name]: "absorb" };
+        const pixie = { ...fixture.raw.pixie, defenses };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+});
+
+describe("a Persona's affinity to an element", () => {
+    test("is what its defenses say", () => {
         expect(fixture.jackFrost.affinityTo(ELEMENT.fire)).toBe(AFFINITY.weak);
         expect(fixture.jackFrost.affinityTo(ELEMENT.ice)).toBe(AFFINITY.null);
     });
 
-    test("is normal to an element it has no affinity to", () => {
+    test("is normal where its defenses leave the element out", () => {
         expect(fixture.jackFrost.affinityTo(ELEMENT.slash)).toBe(
             AFFINITY.normal,
         );
-    });
-
-    test("throws on an element the game doesn't have", () => {
-        const affinities = { sound: AFFINITY.weak.name };
-        const pixie = { ...fixture.raw.pixie, affinities };
-
-        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
-    });
-
-    test("throws on an affinity the game doesn't have", () => {
-        const affinities = { [ELEMENT.ice.name]: "absorb" };
-        const pixie = { ...fixture.raw.pixie, affinities };
-
-        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
 });

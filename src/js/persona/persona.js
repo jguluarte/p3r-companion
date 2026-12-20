@@ -18,12 +18,12 @@ const Schema = z.object({
     dlc: z.string().transform(Boolean).default(false),
 
     stats: z.record(z.enum(statNames), OneTo99),
-    affinities: z.partialRecord(z.enum(elementNames), z.enum(affinityNames)),
+    defenses: z.partialRecord(z.enum(elementNames), z.enum(affinityNames)),
 });
 
 export class Persona {
     stats = new Map();
-    #affinities = new Map();
+    defenses = {};
 
     constructor(data) {
         this.name = data.name;
@@ -37,8 +37,8 @@ export class Persona {
             this.stats.set(stat, data.stats[stat.name]);
         }
 
-        for (const [element, affinity] of Object.entries(data.affinities)) {
-            this.#affinities.set(element, AFFINITY[affinity]);
+        for (const [element, affinity] of Object.entries(data.defenses)) {
+            this.defenses[element] = AFFINITY[affinity];
         }
     }
 
@@ -51,6 +51,6 @@ export class Persona {
     }
 
     affinityTo(element) {
-        return this.#affinities.get(element.name) ?? AFFINITY.normal;
+        return this.defenses[element.name] ?? AFFINITY.normal;
     }
 }

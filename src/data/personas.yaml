@@ -8,7 +8,7 @@
     endurance: 2
     agility: 3
     luck: 2
-  affinities:
+  defenses:
     fire: resist
     elec: weak
     dark: weak
@@ -37,7 +37,7 @@
     endurance: 14
     agility: 6
     luck: 7
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     fire: weak
@@ -72,7 +72,7 @@
     endurance: 14
     agility: 18
     luck: 11
-  affinities:
+  defenses:
     light: weak
     dark: resist
   skills:
@@ -102,7 +102,7 @@
     endurance: 26
     agility: 9
     luck: 20
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: weak
@@ -141,7 +141,7 @@
     endurance: 23
     agility: 25
     luck: 20
-  affinities:
+  defenses:
     fire: "null"
     ice: drain
     light: weak
@@ -181,7 +181,7 @@
     endurance: 28
     agility: 25
     luck: 22
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     light: weak
@@ -218,7 +218,7 @@
     endurance: 25
     agility: 31
     luck: 28
-  affinities:
+  defenses:
     elec: resist
     wind: weak
     dark: "null"
@@ -249,7 +249,7 @@
     endurance: 35
     agility: 35
     luck: 35
-  affinities:
+  defenses:
     slash: weak
   skills:
     - skill: Megido
@@ -281,7 +281,7 @@
     endurance: 45
     agility: 42
     luck: 28
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     wind: drain
@@ -322,7 +322,7 @@
     endurance: 43
     agility: 49
     luck: 55
-  affinities:
+  defenses:
     pierce: repel
     elec: weak
     wind: "null"
@@ -362,7 +362,7 @@
     endurance: 57
     agility: 56
     luck: 56
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     elec: resist
@@ -397,7 +397,7 @@
     endurance: 63
     agility: 63
     luck: 63
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -426,7 +426,7 @@
     endurance: 2
     agility: 5
     luck: 2
-  affinities:
+  defenses:
     elec: weak
     wind: resist
   skills:
@@ -459,7 +459,7 @@
     endurance: 8
     agility: 6
     luck: 4
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
   skills:
@@ -493,7 +493,7 @@
     endurance: 9
     agility: 9
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
   skills:
@@ -528,7 +528,7 @@
     endurance: 13
     agility: 17
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     dark: "null"
@@ -565,7 +565,7 @@
     endurance: 13
     agility: 15
     luck: 15
-  affinities:
+  defenses:
     elec: weak
     wind: resist
   skills:
@@ -595,7 +595,7 @@
     endurance: 13
     agility: 21
     luck: 20
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
   skills:
@@ -629,7 +629,7 @@
     endurance: 22
     agility: 28
     luck: 19
-  affinities:
+  defenses:
     ice: weak
     wind: "null"
     dark: resist
@@ -666,7 +666,7 @@
     endurance: 22
     agility: 33
     luck: 27
-  affinities:
+  defenses:
     elec: weak
     wind: "null"
     light: resist
@@ -697,7 +697,7 @@
     endurance: 28
     agility: 30
     luck: 30
-  affinities:
+  defenses:
     slash: repel
     fire: resist
     ice: weak
@@ -736,7 +736,7 @@
     endurance: 40
     agility: 28
     luck: 34
-  affinities:
+  defenses:
     fire: drain
     ice: weak
   skills:
@@ -774,7 +774,7 @@
     endurance: 50
     agility: 42
     luck: 35
-  affinities:
+  defenses:
     slash: "null"
     strike: resist
     elec: resist
@@ -811,7 +811,7 @@
     endurance: 2
     agility: 3
     luck: 2
-  affinities:
+  defenses:
     fire: weak
     ice: resist
   skills:
@@ -841,7 +841,7 @@
     endurance: 12
     agility: 8
     luck: 7
-  affinities:
+  defenses:
     ice: "null"
     wind: weak
     light: "null"
@@ -876,7 +876,7 @@
     endurance: 10
     agility: 13
     luck: 13
-  affinities:
+  defenses:
     ice: "null"
     wind: weak
   skills:
@@ -910,7 +910,7 @@
     endurance: 17
     agility: 21
     luck: 15
-  affinities:
+  defenses:
     strike: resist
     elec: weak
   skills:
@@ -940,7 +940,7 @@
     endurance: 16
     agility: 24
     luck: 22
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
     light: resist
@@ -976,7 +976,7 @@
     endurance: 26
     agility: 22
     luck: 28
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     ice: resist
@@ -1013,7 +1013,7 @@
     endurance: 26
     agility: 31
     luck: 31
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
   skills:
@@ -1051,7 +1051,7 @@
     endurance: 33
     agility: 37
     luck: 23
-  affinities:
+  defenses:
     strike: "null"
     ice: resist
     elec: weak
@@ -1082,7 +1082,7 @@
     endurance: 34
     agility: 41
     luck: 39
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     wind: resist
@@ -1120,7 +1120,7 @@
     endurance: 40
     agility: 49
     luck: 42
-  affinities:
+  defenses:
     pierce: "null"
     fire: weak
     ice: "null"
@@ -1161,7 +1161,7 @@
     endurance: 13
     agility: 15
     luck: 14
-  affinities:
+  defenses:
     fire: weak
     wind: resist
   skills:
@@ -1193,7 +1193,7 @@
     endurance: 13
     agility: 25
     luck: 18
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     ice: "null"
@@ -1229,7 +1229,7 @@
     endurance: 22
     agility: 22
     luck: 20
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
   skills:
@@ -1258,7 +1258,7 @@
     endurance: 31
     agility: 28
     luck: 33
-  affinities:
+  defenses:
     ice: drain
     elec: weak
     light: drain
@@ -1291,7 +1291,7 @@
     endurance: 33
     agility: 33
     luck: 31
-  affinities:
+  defenses:
     pierce: "null"
     fire: weak
     dark: resist
@@ -1322,7 +1322,7 @@
     endurance: 35
     agility: 41
     luck: 37
-  affinities:
+  defenses:
     ice: drain
     wind: weak
     light: "null"
@@ -1361,7 +1361,7 @@
     endurance: 33
     agility: 40
     luck: 40
-  affinities:
+  defenses:
     fire: weak
     ice: drain
     wind: resist
@@ -1399,7 +1399,7 @@
     endurance: 60
     agility: 36
     luck: 42
-  affinities:
+  defenses:
     slash: "null"
     fire: weak
     elec: repel
@@ -1440,7 +1440,7 @@
     endurance: 60
     agility: 51
     luck: 51
-  affinities:
+  defenses:
     slash: repel
     strike: repel
     fire: weak
@@ -1479,7 +1479,7 @@
     endurance: 7
     agility: 6
     luck: 4
-  affinities:
+  defenses:
     ice: resist
     elec: weak
   skills:
@@ -1510,7 +1510,7 @@
     endurance: 9
     agility: 12
     luck: 8
-  affinities:
+  defenses:
     ice: weak
     elec: "null"
     light: resist
@@ -1546,7 +1546,7 @@
     endurance: 13
     agility: 15
     luck: 14
-  affinities:
+  defenses:
     slash: resist
     elec: "null"
     wind: weak
@@ -1584,7 +1584,7 @@
     endurance: 18
     agility: 17
     luck: 13
-  affinities:
+  defenses:
     fire: weak
     ice: resist
   skills:
@@ -1613,7 +1613,7 @@
     endurance: 26
     agility: 14
     luck: 20
-  affinities:
+  defenses:
     fire: weak
     ice: drain
   skills:
@@ -1646,7 +1646,7 @@
     endurance: 22
     agility: 27
     luck: 23
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     elec: "null"
@@ -1681,7 +1681,7 @@
     endurance: 30
     agility: 30
     luck: 23
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     wind: resist
@@ -1711,7 +1711,7 @@
     endurance: 38
     agility: 28
     luck: 29
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: resist
@@ -1747,7 +1747,7 @@
     endurance: 41
     agility: 31
     luck: 32
-  affinities:
+  defenses:
     elec: "null"
     wind: weak
     light: "null"
@@ -1785,7 +1785,7 @@
     endurance: 42
     agility: 46
     luck: 49
-  affinities:
+  defenses:
     elec: drain
     wind: weak
   skills:
@@ -1822,7 +1822,7 @@
     endurance: 6
     agility: 4
     luck: 6
-  affinities:
+  defenses:
     elec: resist
     dark: weak
   skills:
@@ -1851,7 +1851,7 @@
     endurance: 10
     agility: 11
     luck: 6
-  affinities:
+  defenses:
     fire: resist
     elec: weak
     wind: resist
@@ -1883,7 +1883,7 @@
     endurance: 19
     agility: 16
     luck: 11
-  affinities:
+  defenses:
     slash: resist
     fire: weak
     ice: "null"
@@ -1919,7 +1919,7 @@
     endurance: 20
     agility: 18
     luck: 16
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     wind: resist
@@ -1956,7 +1956,7 @@
     endurance: 20
     agility: 25
     luck: 25
-  affinities:
+  defenses:
     slash: weak
     elec: "null"
     light: "null"
@@ -1991,7 +1991,7 @@
     endurance: 30
     agility: 24
     luck: 26
-  affinities:
+  defenses:
     ice: weak
     elec: "null"
     dark: "null"
@@ -2025,7 +2025,7 @@
     endurance: 38
     agility: 31
     luck: 42
-  affinities:
+  defenses:
     light: "null"
     dark: weak
   skills:
@@ -2061,7 +2061,7 @@
     endurance: 58
     agility: 31
     luck: 40
-  affinities:
+  defenses:
     elec: repel
     light: "null"
   skills:
@@ -2098,7 +2098,7 @@
     endurance: 2
     agility: 4
     luck: 3
-  affinities:
+  defenses:
     ice: weak
     elec: resist
   skills:
@@ -2127,7 +2127,7 @@
     endurance: 3
     agility: 4
     luck: 5
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: weak
@@ -2157,7 +2157,7 @@
     endurance: 8
     agility: 10
     luck: 5
-  affinities:
+  defenses:
     slash: resist
     elec: "null"
     light: resist
@@ -2192,7 +2192,7 @@
     endurance: 12
     agility: 14
     luck: 12
-  affinities:
+  defenses:
     fire: resist
     ice: weak
   skills:
@@ -2222,7 +2222,7 @@
     endurance: 10
     agility: 17
     luck: 20
-  affinities:
+  defenses:
     slash: weak
     ice: resist
     elec: resist
@@ -2259,7 +2259,7 @@
     endurance: 15
     agility: 19
     luck: 17
-  affinities:
+  defenses:
     fire: resist
     elec: "null"
     wind: weak
@@ -2293,7 +2293,7 @@
     endurance: 20
     agility: 22
     luck: 28
-  affinities:
+  defenses:
     strike: weak
     fire: resist
     ice: resist
@@ -2331,7 +2331,7 @@
     endurance: 24
     agility: 26
     luck: 26
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     elec: resist
@@ -2362,7 +2362,7 @@
     endurance: 23
     agility: 34
     luck: 36
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     light: resist
@@ -2396,7 +2396,7 @@
     endurance: 37
     agility: 31
     luck: 40
-  affinities:
+  defenses:
     fire: resist
     elec: weak
     wind: "null"
@@ -2434,7 +2434,7 @@
     endurance: 40
     agility: 42
     luck: 45
-  affinities:
+  defenses:
     fire: resist
     ice: "null"
     elec: weak
@@ -2474,7 +2474,7 @@
     endurance: 4
     agility: 5
     luck: 5
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     wind: weak
@@ -2504,7 +2504,7 @@
     endurance: 12
     agility: 4
     luck: 6
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     dark: weak
@@ -2539,7 +2539,7 @@
     endurance: 13
     agility: 6
     luck: 10
-  affinities:
+  defenses:
     strike: resist
     wind: weak
   skills:
@@ -2572,7 +2572,7 @@
     endurance: 16
     agility: 12
     luck: 11
-  affinities:
+  defenses:
     elec: resist
     wind: weak
   skills:
@@ -2601,7 +2601,7 @@
     endurance: 15
     agility: 14
     luck: 15
-  affinities:
+  defenses:
     slash: resist
     fire: drain
     elec: weak
@@ -2633,7 +2633,7 @@
     endurance: 26
     agility: 21
     luck: 19
-  affinities:
+  defenses:
     strike: resist
   skills:
     - skill: Bash
@@ -2668,7 +2668,7 @@
     endurance: 33
     agility: 24
     luck: 20
-  affinities:
+  defenses:
     fire: resist
     elec: "null"
     wind: weak
@@ -2698,7 +2698,7 @@
     endurance: 28
     agility: 25
     luck: 28
-  affinities:
+  defenses:
     strike: repel
     pierce: "null"
     fire: weak
@@ -2733,7 +2733,7 @@
     endurance: 40
     agility: 25
     luck: 29
-  affinities:
+  defenses:
     strike: resist
     pierce: resist
     elec: weak
@@ -2769,7 +2769,7 @@
     endurance: 42
     agility: 30
     luck: 35
-  affinities:
+  defenses:
     strike: "null"
     elec: "null"
     wind: weak
@@ -2801,7 +2801,7 @@
     endurance: 3
     agility: 4
     luck: 3
-  affinities:
+  defenses:
     elec: resist
     light: resist
     dark: weak
@@ -2829,7 +2829,7 @@
     endurance: 8
     agility: 7
     luck: 6
-  affinities:
+  defenses:
     slash: resist
     elec: weak
     light: "null"
@@ -2860,7 +2860,7 @@
     endurance: 7
     agility: 12
     luck: 12
-  affinities:
+  defenses:
     fire: resist
     light: "null"
     dark: weak
@@ -2890,7 +2890,7 @@
     endurance: 15
     agility: 16
     luck: 15
-  affinities:
+  defenses:
     pierce: resist
     wind: resist
     light: "null"
@@ -2923,7 +2923,7 @@
     endurance: 15
     agility: 22
     luck: 22
-  affinities:
+  defenses:
     wind: resist
     light: repel
     dark: weak
@@ -2955,7 +2955,7 @@
     endurance: 22
     agility: 24
     luck: 20
-  affinities:
+  defenses:
     light: resist
     dark: weak
   skills:
@@ -2984,7 +2984,7 @@
     endurance: 24
     agility: 26
     luck: 26
-  affinities:
+  defenses:
     elec: weak
     wind: resist
     light: "null"
@@ -3017,7 +3017,7 @@
     endurance: 30
     agility: 30
     luck: 33
-  affinities:
+  defenses:
     strike: weak
     fire: "null"
     light: repel
@@ -3052,7 +3052,7 @@
     endurance: 33
     agility: 38
     luck: 33
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     light: weak
@@ -3084,7 +3084,7 @@
     endurance: 47
     agility: 35
     luck: 31
-  affinities:
+  defenses:
     strike: repel
     wind: weak
     light: repel
@@ -3118,7 +3118,7 @@
     endurance: 6
     agility: 10
     luck: 4
-  affinities:
+  defenses:
     slash: weak
     fire: resist
     wind: resist
@@ -3151,7 +3151,7 @@
     endurance: 11
     agility: 14
     luck: 9
-  affinities:
+  defenses:
     strike: weak
     elec: resist
     dark: resist
@@ -3181,7 +3181,7 @@
     endurance: 16
     agility: 14
     luck: 17
-  affinities:
+  defenses:
     strike: weak
     fire: "null"
     elec: resist
@@ -3213,7 +3213,7 @@
     endurance: 18
     agility: 27
     luck: 22
-  affinities:
+  defenses:
     pierce: weak
     fire: resist
     ice: weak
@@ -3248,7 +3248,7 @@
     endurance: 16
     agility: 29
     luck: 18
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     ice: weak
@@ -3280,7 +3280,7 @@
     endurance: 25
     agility: 37
     luck: 25
-  affinities:
+  defenses:
     elec: weak
     wind: drain
     dark: resist
@@ -3311,7 +3311,7 @@
     endurance: 31
     agility: 31
     luck: 37
-  affinities:
+  defenses:
     ice: repel
     light: weak
     dark: "null"
@@ -3345,7 +3345,7 @@
     endurance: 39
     agility: 45
     luck: 20
-  affinities:
+  defenses:
     fire: drain
     wind: "null"
     light: weak
@@ -3379,7 +3379,7 @@
     endurance: 53
     agility: 32
     luck: 36
-  affinities:
+  defenses:
     strike: weak
     slash: repel
     pierce: repel
@@ -3416,7 +3416,7 @@
     endurance: 10
     agility: 13
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     elec: weak
     wind: "null"
@@ -3450,7 +3450,7 @@
     endurance: 15
     agility: 15
     luck: 20
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     elec: weak
@@ -3481,7 +3481,7 @@
     endurance: 18
     agility: 13
     luck: 22
-  affinities:
+  defenses:
     fire: weak
     elec: resist
     wind: "null"
@@ -3516,7 +3516,7 @@
     endurance: 22
     agility: 24
     luck: 26
-  affinities:
+  defenses:
     fire: weak
     wind: "null"
   skills:
@@ -3547,7 +3547,7 @@
     endurance: 23
     agility: 30
     luck: 29
-  affinities:
+  defenses:
     ice: resist
     elec: weak
     wind: "null"
@@ -3579,7 +3579,7 @@
     endurance: 32
     agility: 36
     luck: 40
-  affinities:
+  defenses:
     fire: weak
     wind: "null"
     light: resist
@@ -3614,7 +3614,7 @@
     endurance: 40
     agility: 37
     luck: 40
-  affinities:
+  defenses:
     fire: "null"
     ice: repel
     elec: weak
@@ -3648,7 +3648,7 @@
     endurance: 38
     agility: 45
     luck: 52
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     light: "null"
@@ -3682,7 +3682,7 @@
     endurance: 6
     agility: 8
     luck: 5
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     ice: resist
@@ -3715,7 +3715,7 @@
     endurance: 13
     agility: 11
     luck: 6
-  affinities:
+  defenses:
     slash: resist
     pierce: resist
     wind: weak
@@ -3749,7 +3749,7 @@
     endurance: 12
     agility: 23
     luck: 10
-  affinities:
+  defenses:
     fire: weak
     wind: "null"
     dark: repel
@@ -3782,7 +3782,7 @@
     endurance: 25
     agility: 12
     luck: 17
-  affinities:
+  defenses:
     slash: resist
     fire: weak
     ice: repel
@@ -3815,7 +3815,7 @@
     endurance: 24
     agility: 22
     luck: 22
-  affinities:
+  defenses:
     slash: resist
     fire: resist
     wind: weak
@@ -3849,7 +3849,7 @@
     endurance: 30
     agility: 27
     luck: 25
-  affinities:
+  defenses:
     fire: resist
     ice: weak
     light: "null"
@@ -3883,7 +3883,7 @@
     endurance: 38
     agility: 36
     luck: 25
-  affinities:
+  defenses:
     slash: "null"
     strike: resist
     light: "null"
@@ -3919,7 +3919,7 @@
     endurance: 34
     agility: 48
     luck: 34
-  affinities:
+  defenses:
     slash: repel
     fire: resist
     wind: weak
@@ -3952,7 +3952,7 @@
     endurance: 64
     agility: 39
     luck: 35
-  affinities:
+  defenses:
     pierce: "null"
     ice: weak
     light: "null"
@@ -3987,7 +3987,7 @@
     endurance: 7
     agility: 7
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     wind: weak
     dark: resist
@@ -4016,7 +4016,7 @@
     endurance: 21
     agility: 10
     luck: 10
-  affinities:
+  defenses:
     pierce: resist
     fire: resist
     elec: resist
@@ -4050,7 +4050,7 @@
     endurance: 20
     agility: 18
     luck: 15
-  affinities:
+  defenses:
     fire: drain
     ice: weak
     dark: resist
@@ -4084,7 +4084,7 @@
     endurance: 35
     agility: 15
     luck: 17
-  affinities:
+  defenses:
     ice: resist
     elec: resist
     wind: weak
@@ -4117,7 +4117,7 @@
     endurance: 48
     agility: 20
     luck: 25
-  affinities:
+  defenses:
     strike: resist
     pierce: resist
     ice: resist
@@ -4157,7 +4157,7 @@
     endurance: 45
     agility: 33
     luck: 28
-  affinities:
+  defenses:
     strike: resist
     fire: drain
     ice: weak
@@ -4201,7 +4201,7 @@
     endurance: 50
     agility: 40
     luck: 22
-  affinities:
+  defenses:
     fire: repel
     wind: repel
     light: weak
@@ -4236,7 +4236,7 @@
     endurance: 51
     agility: 57
     luck: 32
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -4275,7 +4275,7 @@
     endurance: 16
     agility: 9
     luck: 7
-  affinities:
+  defenses:
     strike: resist
     pierce: weak
     fire: weak
@@ -4309,7 +4309,7 @@
     endurance: 13
     agility: 17
     luck: 11
-  affinities:
+  defenses:
     wind: resist
     light: weak
     dark: repel
@@ -4344,7 +4344,7 @@
     endurance: 24
     agility: 19
     luck: 18
-  affinities:
+  defenses:
     elec: resist
     light: weak
     dark: resist
@@ -4376,7 +4376,7 @@
     endurance: 27
     agility: 21
     luck: 25
-  affinities:
+  defenses:
     ice: resist
     elec: "null"
     wind: weak
@@ -4413,7 +4413,7 @@
     endurance: 44
     agility: 29
     luck: 33
-  affinities:
+  defenses:
     elec: "null"
     wind: weak
     dark: repel
@@ -4449,7 +4449,7 @@
     endurance: 31
     agility: 51
     luck: 44
-  affinities:
+  defenses:
     light: weak
     dark: repel
   skills:
@@ -4485,7 +4485,7 @@
     endurance: 53
     agility: 45
     luck: 40
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     elec: resist
@@ -4525,7 +4525,7 @@
     endurance: 9
     agility: 10
     luck: 8
-  affinities:
+  defenses:
     elec: weak
     wind: "null"
     light: resist
@@ -4556,7 +4556,7 @@
     endurance: 16
     agility: 10
     luck: 15
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
     light: "null"
@@ -4589,7 +4589,7 @@
     endurance: 30
     agility: 12
     luck: 20
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
   skills:
@@ -4623,7 +4623,7 @@
     endurance: 27
     agility: 21
     luck: 18
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
   skills:
@@ -4655,7 +4655,7 @@
     endurance: 29
     agility: 24
     luck: 19
-  affinities:
+  defenses:
     fire: "null"
     elec: repel
     wind: weak
@@ -4690,7 +4690,7 @@
     endurance: 32
     agility: 42
     luck: 31
-  affinities:
+  defenses:
     fire: repel
     ice: weak
     light: resist
@@ -4723,7 +4723,7 @@
     endurance: 50
     agility: 39
     luck: 30
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     elec: repel
@@ -4759,7 +4759,7 @@
     endurance: 63
     agility: 42
     luck: 38
-  affinities:
+  defenses:
     fire: resist
     elec: resist
     light: resist
@@ -4793,7 +4793,7 @@
     endurance: 4
     agility: 6
     luck: 7
-  affinities:
+  defenses:
     elec: resist
     light: weak
     dark: resist
@@ -4821,7 +4821,7 @@
     endurance: 12
     agility: 16
     luck: 22
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     dark: "null"
@@ -4851,7 +4851,7 @@
     endurance: 22
     agility: 16
     luck: 19
-  affinities:
+  defenses:
     fire: resist
     wind: weak
     light: weak
@@ -4884,7 +4884,7 @@
     endurance: 20
     agility: 21
     luck: 28
-  affinities:
+  defenses:
     slash: weak
     fire: "null"
     light: weak
@@ -4920,7 +4920,7 @@
     endurance: 28
     agility: 33
     luck: 27
-  affinities:
+  defenses:
     pierce: weak
     fire: repel
     light: weak
@@ -4955,7 +4955,7 @@
     endurance: 35
     agility: 32
     luck: 34
-  affinities:
+  defenses:
     ice: repel
     elec: weak
     wind: "null"
@@ -4990,7 +4990,7 @@
     endurance: 38
     agility: 44
     luck: 35
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: drain
@@ -5026,7 +5026,7 @@
     endurance: 48
     agility: 33
     luck: 46
-  affinities:
+  defenses:
     slash: drain
     strike: drain
     fire: "null"
@@ -5068,7 +5068,7 @@
     endurance: 50
     agility: 60
     luck: 52
-  affinities:
+  defenses:
     strike: "null"
     fire: weak
     elec: "null"
@@ -5110,7 +5110,7 @@
     endurance: 24
     agility: 20
     luck: 15
-  affinities:
+  defenses:
     pierce: resist
     fire: "null"
     elec: weak
@@ -5142,7 +5142,7 @@
     endurance: 24
     agility: 26
     luck: 21
-  affinities:
+  defenses:
     pierce: resist
     ice: weak
     elec: resist
@@ -5181,7 +5181,7 @@
     endurance: 36
     agility: 28
     luck: 17
-  affinities:
+  defenses:
     pierce: resist
     ice: weak
     light: "null"
@@ -5212,7 +5212,7 @@
     endurance: 45
     agility: 36
     luck: 30
-  affinities:
+  defenses:
     strike: "null"
     fire: "null"
     ice: weak
@@ -5245,7 +5245,7 @@
     endurance: 39
     agility: 50
     luck: 41
-  affinities:
+  defenses:
     strike: "null"
     fire: weak
     wind: resist
@@ -5281,7 +5281,7 @@
     endurance: 50
     agility: 48
     luck: 39
-  affinities:
+  defenses:
     strike: drain
     fire: drain
     ice: weak
@@ -5320,7 +5320,7 @@
     endurance: 55
     agility: 43
     luck: 48
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -5360,7 +5360,7 @@
     endurance: 48
     agility: 57
     luck: 55
-  affinities:
+  defenses:
     pierce: "null"
     ice: weak
     elec: drain
@@ -5400,7 +5400,7 @@
     endurance: 63
     agility: 53
     luck: 60
-  affinities:
+  defenses:
     slash: resist
     pierce: resist
     elec: weak
@@ -5437,7 +5437,7 @@
     endurance: 10
     agility: 14
     luck: 8
-  affinities:
+  defenses:
     elec: resist
     wind: weak
     light: "null"
@@ -5468,7 +5468,7 @@
     endurance: 17
     agility: 21
     luck: 15
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     elec: "null"
@@ -5503,7 +5503,7 @@
     endurance: 20
     agility: 28
     luck: 20
-  affinities:
+  defenses:
     light: resist
     dark: weak
   skills:
@@ -5532,7 +5532,7 @@
     endurance: 25
     agility: 25
     luck: 32
-  affinities:
+  defenses:
     pierce: weak
     fire: resist
     ice: resist
@@ -5568,7 +5568,7 @@
     endurance: 34
     agility: 20
     luck: 40
-  affinities:
+  defenses:
     pierce: "null"
     wind: drain
     dark: weak
@@ -5605,7 +5605,7 @@
     endurance: 30
     agility: 42
     luck: 33
-  affinities:
+  defenses:
     slash: resist
     light: "null"
     dark: weak
@@ -5635,7 +5635,7 @@
     endurance: 35
     agility: 51
     luck: 36
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     fire: resist
@@ -5673,7 +5673,7 @@
     endurance: 39
     agility: 54
     luck: 41
-  affinities:
+  defenses:
     pierce: weak
     fire: drain
     ice: resist
@@ -5712,7 +5712,7 @@
     endurance: 45
     agility: 51
     luck: 41
-  affinities:
+  defenses:
     fire: drain
     ice: weak
     wind: "null"
@@ -5748,7 +5748,7 @@
     endurance: 62
     agility: 58
     luck: 58
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -5784,7 +5784,7 @@
     endurance: 10
     agility: 12
     luck: 6
-  affinities:
+  defenses:
     fire: weak
     wind: resist
     light: weak
@@ -5820,7 +5820,7 @@
     endurance: 17
     agility: 13
     luck: 14
-  affinities:
+  defenses:
     slash: weak
     ice: "null"
     elec: "null"
@@ -5858,7 +5858,7 @@
     endurance: 28
     agility: 19
     luck: 11
-  affinities:
+  defenses:
     fire: weak
     wind: resist
     light: "null"
@@ -5889,7 +5889,7 @@
     endurance: 28
     agility: 20
     luck: 20
-  affinities:
+  defenses:
     slash: repel
     pierce: repel
     wind: weak
@@ -5924,7 +5924,7 @@
     endurance: 26
     agility: 30
     luck: 33
-  affinities:
+  defenses:
     strike: resist
     elec: repel
     wind: weak
@@ -5959,7 +5959,7 @@
     endurance: 31
     agility: 35
     luck: 32
-  affinities:
+  defenses:
     slash: "null"
     pierce: resist
     fire: weak
@@ -5994,7 +5994,7 @@
     endurance: 42
     agility: 29
     luck: 35
-  affinities:
+  defenses:
     fire: repel
     ice: weak
     light: weak
@@ -6027,7 +6027,7 @@
     endurance: 45
     agility: 42
     luck: 41
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: resist
@@ -6064,7 +6064,7 @@
     endurance: 67
     agility: 46
     luck: 49
-  affinities:
+  defenses:
     strike: "null"
     elec: resist
     light: repel
@@ -6102,7 +6102,7 @@
     endurance: 14
     agility: 24
     luck: 13
-  affinities:
+  defenses:
     ice: weak
     wind: resist
     light: "null"
@@ -6135,7 +6135,7 @@
     endurance: 18
     agility: 32
     luck: 21
-  affinities:
+  defenses:
     pierce: weak
     elec: drain
     light: "null"
@@ -6164,7 +6164,7 @@
     endurance: 33
     agility: 30
     luck: 25
-  affinities:
+  defenses:
     ice: "null"
     wind: resist
     light: "null"
@@ -6199,7 +6199,7 @@
     endurance: 30
     agility: 50
     luck: 28
-  affinities:
+  defenses:
     pierce: weak
     fire: resist
     ice: resist
@@ -6239,7 +6239,7 @@
     endurance: 34
     agility: 48
     luck: 40
-  affinities:
+  defenses:
     ice: resist
     elec: "null"
     light: repel
@@ -6274,7 +6274,7 @@
     endurance: 50
     agility: 53
     luck: 42
-  affinities:
+  defenses:
     ice: "null"
     elec: "null"
     light: drain
@@ -6312,7 +6312,7 @@
     endurance: 58
     agility: 50
     luck: 54
-  affinities:
+  defenses:
     strike: "null"
     fire: drain
     wind: weak
@@ -6349,7 +6349,7 @@
     endurance: 30
     agility: 21
     luck: 26
-  affinities:
+  defenses:
     light: "null"
     dark: "null"
   skills:
@@ -6381,7 +6381,7 @@
     endurance: 37
     agility: 35
     luck: 33
-  affinities:
+  defenses:
     ice: "null"
     wind: weak
     light: repel
@@ -6418,7 +6418,7 @@
     endurance: 46
     agility: 37
     luck: 42
-  affinities:
+  defenses:
     slash: resist
     pierce: resist
     wind: weak
@@ -6454,7 +6454,7 @@
     endurance: 52
     agility: 43
     luck: 53
-  affinities:
+  defenses:
     fire: resist
     ice: repel
     wind: weak
@@ -6493,7 +6493,7 @@
     endurance: 61
     agility: 51
     luck: 55
-  affinities:
+  defenses:
     fire: drain
     elec: drain
     dark: repel
@@ -6531,7 +6531,7 @@
     endurance: 62
     agility: 59
     luck: 59
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     elec: resist
@@ -6573,7 +6573,7 @@
     endurance: 43
     agility: 21
     luck: 28
-  affinities:
+  defenses:
     pierce: resist
     ice: "null"
     elec: "null"
@@ -6610,7 +6610,7 @@
     endurance: 35
     agility: 36
     luck: 30
-  affinities:
+  defenses:
     slash: resist
     fire: drain
     ice: weak
@@ -6647,7 +6647,7 @@
     endurance: 68
     agility: 35
     luck: 42
-  affinities:
+  defenses:
     slash: weak
     pierce: resist
     ice: drain
@@ -6684,7 +6684,7 @@
     endurance: 65
     agility: 55
     luck: 53
-  affinities:
+  defenses:
     fire: repel
     ice: resist
     elec: weak
