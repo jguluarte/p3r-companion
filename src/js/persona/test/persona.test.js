@@ -59,7 +59,7 @@ describe("whether a Persona is DLC", () => {
 
 describe("a Persona's stats", () => {
     test("hold the data's value for a stat", () => {
-        const magic = fixture.raw.jackFrost.stats[STAT.magic.name];
+        const magic = fixture.raw.jackFrost.stats[STAT.magic];
 
         expect(fixture.jackFrost.stats.get(STAT.magic)).toBe(magic);
     });
@@ -72,14 +72,14 @@ describe("a Persona's stats", () => {
 
     test("are refused with one missing", () => {
         const stats = { ...fixture.raw.pixie.stats };
-        delete stats[STAT.luck.name];
+        delete stats[STAT.luck];
         const pixie = { ...fixture.raw.pixie, stats };
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
 
     test("are refused with one over 99", () => {
-        const stats = { ...fixture.raw.pixie.stats, [STAT.luck.name]: 100 };
+        const stats = { ...fixture.raw.pixie.stats, [STAT.luck]: 100 };
         const pixie = { ...fixture.raw.pixie, stats };
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
@@ -89,20 +89,20 @@ describe("a Persona's stats", () => {
 describe("a Persona's defenses", () => {
     test("hold only the elements the data names", () => {
         expect(fixture.jackFrost.defenses).toEqual({
-            [ELEMENT.fire.name]: AFFINITY.weak,
-            [ELEMENT.ice.name]: AFFINITY.null,
+            [ELEMENT.fire]: AFFINITY.weak,
+            [ELEMENT.ice]: AFFINITY.null,
         });
     });
 
     test("are refused with an element the game doesn't have", () => {
-        const defenses = { sound: AFFINITY.weak.name };
+        const defenses = { sound: AFFINITY.weak };
         const pixie = { ...fixture.raw.pixie, defenses };
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
 
     test("are refused with an affinity the game doesn't have", () => {
-        const defenses = { [ELEMENT.ice.name]: "absorb" };
+        const defenses = { [ELEMENT.ice]: "absorb" };
         const pixie = { ...fixture.raw.pixie, defenses };
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);

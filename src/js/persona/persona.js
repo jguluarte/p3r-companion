@@ -15,7 +15,7 @@ export class Persona {
         this.fusionType = data.fusion;
 
         for (const stat of Object.values(STAT)) {
-            this.stats.set(stat, data.stats[stat.name]);
+            this.stats.set(stat, data.stats[stat]);
         }
 
         for (const [element, affinity] of Object.entries(data.defenses)) {
@@ -32,6 +32,6 @@ export class Persona {
     }
 
     affinityTo(element) {
-        return this.defenses[element.name] ?? AFFINITY.normal;
+        return this.defenses[element] ?? AFFINITY.normal;
     }
 }

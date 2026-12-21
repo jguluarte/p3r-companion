@@ -1,8 +1,7 @@
 import { z } from "zod";
 
 import {
-    SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY,
-    TIME_OF_DAY_KEYS, STATS
+    SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY, STAT
 } from "@constants";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -30,7 +29,7 @@ function enumOf(...lists) {
 // prettier-ignore
 export const ActivitySchema = z.strictObject({
     text: z.string(),
-    type: z.enum(STATS),
+    type: z.enum(STAT),
     location: LocationSchema,
 });
 
@@ -39,7 +38,7 @@ export const ActivitySchema = z.strictObject({
 export const DaySchema = z.strictObject({
     date: z.date(),
     ...Object.fromEntries(
-        TIME_OF_DAY_KEYS.map( (t) => [t, z.array(ActivitySchema)] )
+        Object.keys(TIME_OF_DAY).map( (t) => [t, z.array(ActivitySchema)] )
     ),
 });
 

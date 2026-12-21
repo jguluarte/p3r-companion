@@ -1,9 +1,13 @@
 // Utilities
-function asConstant(names) {
+function constantFromList(names) {
     return Object.freeze(Object.fromEntries(names.map((name) => [name, name])));
 }
 
-function constantFromList(...names)
+function constantWithAcronyms(names, overrides = {}) {
+    const constant = constantFromList(names);
+
+    return [constant, withAcronyms(constant, overrides)];
+}
 
 function withAcronyms(constant, overrides = {}) {
     const acronymOf = (name) => overrides[name] ?? name.slice(0, 2);
@@ -19,7 +23,7 @@ export const LOCALE = "en-US";
 export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
 
 // Time of day
-export const TIME_OF_DAY = asConstant(...strList(`
+export const TIME_OF_DAY = constantFromList(strList(`
     early_morning
     morning lunch
     afternoon daytime
@@ -29,21 +33,20 @@ export const TIME_OF_DAY = asConstant(...strList(`
 `));
 
 
-export const STAT, STAT_ACRONYM = constantWithAcronyms(
+export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
     strList("strength magic endurance agility luck")
 );
 
 
-export const ELEMENT = constantFromList(strList(`
-    slash strike pierce fire ice elec wind light dark almighty
-`));
-export const ELEMENT_ACRONYM = withAcronyms(ELEMENT, { strike: "stk" });
-
-export const AFFINITY = constantFromList(
-    strList("normal weak resist null repel drain")
+export const [ELEMENT, ELEMENT_ACRONYM] = constantWithAcronyms(
+    strList("slash strike pierce fire ice elec wind light dark almighty"),
+    { strike: "stk" },
 );
-export const AFFINITY_ACRONYM = withAcronyms(AFFINITY, {
-    normal: "·", weak: "wk", resist: "rs", repel: "rp" });
+
+export const [AFFINITY, AFFINITY_ACRONYM] = constantWithAcronyms(
+    strList("normal weak resist null repel drain"),
+    { normal: "·", weak: "wk", resist: "rs", repel: "rp" },
+);
 
 export const FUSION = constantFromList(strList("normal special"));
 
