@@ -1,0 +1,21 @@
+import { z } from "zod";
+
+import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
+
+const statNames = Object.values(STAT).map((stat) => stat.name);
+const elementNames = Object.values(ELEMENT).map((element) => element.name);
+const affinityNames = Object.values(AFFINITY).map((affinity) => affinity.name);
+
+const OneTo99 = z.int().min(1).max(99);
+
+export const Schema = z.object({
+    name: z.string(),
+    level: OneTo99,
+    arcana: z.string(),
+
+    fusion: z.enum(FUSION).default(FUSION.normal),
+    dlc: z.string().transform(Boolean).default(false),
+
+    stats: z.record(z.enum(statNames), OneTo99),
+    defenses: z.partialRecord(z.enum(elementNames), z.enum(affinityNames)),
+});

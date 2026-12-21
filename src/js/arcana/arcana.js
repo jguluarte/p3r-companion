@@ -1,9 +1,6 @@
-import { z } from "zod";
 import jsyaml from "js-yaml";
 
-const Schema = z.object({
-    name: z.string(),
-});
+import { Schema } from "@js/arcana/schema.js";
 
 export class Arcana {
     static #loaded = false;

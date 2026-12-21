@@ -1,9 +1,8 @@
-import { z } from "zod";
-
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
 import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
 import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import { DaySchema } from "@js/schedule/schema.js";
 
 const DAY_ORDER = Object.values(TIME_OF_DAY);
 
@@ -16,13 +15,6 @@ function byDateTime(first, second) {
     return dateOrder || timeOrder;
 }
 
-const EntriesSchema = z.array(z.looseObject({})).default([]);
-
-const DaySchema = z.strictObject({
-    date: z.date(),
-    ...Object.fromEntries(DAY_ORDER.map((time) => [time, EntriesSchema])),
-});
-
 export class Timeline {
     constructor(schedules) {
         this.schedules = schedules.toSorted(byDateTime);
@@ -33,11 +25,11 @@ export class Timeline {
     }
 
     static #parseDay(day) {
-        const { date, ...times } = DaySchema.parse(day);
+        const { date, times } = DaySchema.parse(day);
         const schedules = [];
 
-        for (const time of DAY_ORDER) {
-            for (const activity of times[time]) {
+        for (const [time, activities] of times) {
+            for (const activity of activities) {
                 schedules.push(
                     Timeline.#parseActivity({ ...activity, date, time }),
                 );
