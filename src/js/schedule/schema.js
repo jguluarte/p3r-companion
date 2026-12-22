@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import {
-    SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY, STAT
+    SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY, STAT, ARCANA
 } from "@constants";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -16,29 +16,74 @@ function localDay(date) {
 
 // *****************************
 // Fields
-const LocationSchema = z.union([
-    z.string().transform((place) => [place]),
-    z.array(z.string()),
-]).default([]);
+
+const listify = (t) => z.union([
+    t.transform((v) => [v]),
+    z.array(t)
+]);
 
 function enumOf(...lists) {
-    return z.enum( lists.flatMap(l => Object.keys(l)) );
+    return z.enum( Object.assign({}, ...lists) );
 }
 
+const LocationSchema = listify( z.string() );
+const RankSchema = z.union([ z.string(), z.int() ]);
 
-// prettier-ignore
-export const ActivitySchema = z.strictObject({
+const autoLit    = (v) => z.literal(v).default(v);
+const StringList = listify( z.string() );
+
+
+export const Activity = z.strictObject({
+    type: z.string(),
     text: z.string(),
-    type: z.enum(STAT),
-    location: LocationSchema,
+    story: z.boolean().default(false),
+    answers: z.array(z.any()),
+    location: z.string(),
+    sub_location: z.string(),
+
+    get activities() {
+        return z.array(ActivityTypes);
+    }
+
+}).partial().refine(({ location, sub_location }) => !sub_location || location);
+
+const SocialStat = Activity.safeExtend({
+    type: autoLit("stat"),
+    stat: listify( z.enum(SOCIAL_STAT) ),
+    rank: RankSchema.optional(),
+}).refine(({ stat, rank }) => !rank || stat?.length === 1);
+
+const Arcana = Activity.safeExtend({
+    type: autoLit("social"),
+    arcana: z.enum(ARCANA),
+    rank: RankSchema.optional(),
 });
 
+const Persona = Activity.safeExtend({
+    type: autoLit("persona"),
+    personas: StringList.optional(),
+    fusions: StringList.optional(),
+}).refine(
+    ({ personas, fusions }) => personas || fusions,
+    {error: "need personas or fusions"},
+);
 
 // prettier-ignore
-export const DaySchema = z.strictObject({
+export const ActivityTypes = z.union([
+    Arcana,
+    Persona,
+    SocialStat,
+
+    // the default
+    Activity,
+]);
+
+
+// prettier-ignore
+export const Day = z.strictObject({
     date: z.date(),
     ...Object.fromEntries(
-        Object.keys(TIME_OF_DAY).map( (t) => [t, z.array(ActivitySchema)] )
+        Object.keys(TIME_OF_DAY).map( (t) => [t, z.array(ActivityTypes)] )
     ),
 });
 

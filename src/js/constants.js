@@ -1,7 +1,9 @@
 // Utilities
-function constantFromList(names) {
-    return Object.freeze(Object.fromEntries(names.map((name) => [name, name])));
-}
+const strList = (s) => s.trim().split(/\s+/);
+
+const constantFromList = (names) => Object.freeze(Object.fromEntries(
+    names.map((name) => [name, name])
+));
 
 function constantWithAcronyms(names, overrides = {}) {
     const constant = constantFromList(names);
@@ -11,13 +13,12 @@ function constantWithAcronyms(names, overrides = {}) {
 
 function withAcronyms(constant, overrides = {}) {
     const acronymOf = (name) => overrides[name] ?? name.slice(0, 2);
-    const acronyms = Object.keys(constant)
-        .map((name) => [name, acronymOf(name)]);
+
+    const acronyms = Object.keys(constant).map(
+        (name) => [name, acronymOf(name)] );
 
     return Object.freeze(Object.fromEntries(acronyms));
 }
-
-const strList = (s) => s.trim().split(/\s+/);
 
 export const LOCALE = "en-US";
 export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
@@ -63,6 +64,7 @@ export const SOCIAL_STAT = constantFromList(strList(`
     charm courage academics
 `));
 
+// Not sure if this is appropriate anymore.
 export const SCHEDULE_TYPE = constantFromList(strList(`
     stat money social warning
 `));
@@ -70,3 +72,7 @@ export const SCHEDULE_TYPE = constantFromList(strList(`
 export const LOCATION = constantFromList(
     strList("dorm school tartarus")
 );
+
+// export const ACTIVITY_TYPES = Object.freeze({
+//     ...STAT, ...SOCIAL_STAT, ...ARCANA,
+// })
