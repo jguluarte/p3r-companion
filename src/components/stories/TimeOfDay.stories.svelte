@@ -2,7 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { TIME_OF_DAY } from "@constants";
-    import { Activity } from "@js/schedule/schedule.js";
+    import { Activity } from "@js/schedule/activity.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Day from "../schedule/Day.svelte";

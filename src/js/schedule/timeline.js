@@ -1,7 +1,7 @@
 import { Day } from "@js/schedule/day.js";
 import { Month } from "@js/schedule/month.js";
 import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import { Activity, SocialLinkEvent } from "@js/schedule/activity.js";
 import { DaySchema } from "@js/schedule/schema.js";
 
 const DAY_ORDER = Object.values(TIME_OF_DAY);

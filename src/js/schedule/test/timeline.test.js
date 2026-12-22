@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import { Timeline } from "@js/schedule/timeline.js";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import { Activity, SocialLinkEvent } from "@js/schedule/activity.js";
 
 import * as fixture from "./fixtures.js";
 

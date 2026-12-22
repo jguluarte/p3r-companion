@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { LOCATION } from "@constants";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import { Activity, SocialLinkEvent } from "@js/schedule/activity.js";
 
 import * as fixture from "./fixtures.js";
 

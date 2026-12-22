@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
-import { Activity } from "@js/schedule/schedule.js";
+import { Activity } from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import ActivityEntry from "@components/schedule/Activity.svelte";

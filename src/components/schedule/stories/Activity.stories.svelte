@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { Activity } from "@js/schedule/schedule.js";
+    import { Activity } from "@js/schedule/activity.js";
     import { Timeline } from "@js/schedule/timeline.js";
     import * as fixture from "@js/schedule/test/fixtures.js";
 

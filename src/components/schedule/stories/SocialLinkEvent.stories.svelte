@@ -3,7 +3,7 @@
 
     import { Timeline } from "@js/schedule/timeline.js";
     import * as fixture from "@js/schedule/test/fixtures.js";
-    import { SocialLinkEvent } from "@js/schedule/schedule.js";
+    import { SocialLinkEvent } from "@js/schedule/activity.js";
 
     import Day from "../Day.svelte";
     import SocialLinkEventEntry from "../SocialLinkEvent.svelte";
