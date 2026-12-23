@@ -1874,3 +1874,388 @@
       rank: 10
   evening:
     - text: Watch TV with Koromaru
+
+- date: 2009-09-01
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Resistance"
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 6
+      activities:
+        - answers: [1, 2]
+
+- date: 2009-09-02
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-09-03
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari in the classroom
+      rank: 1
+  evening:
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      text: Reach floor 118
+    - type: optional
+      location: tartarus
+      text: Open the deepest Monad Passage chest on 117F
+    - location: tartarus
+      text: >-
+        Use a Theurgy with Ken, Koromaru and Shinjiro (The Strength of
+        Our Hearts)
+    - location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - type: optional
+      location: tartarus
+      text: Rescue 3 missing persons
+
+- date: 2009-09-04
+  daytime:
+    - type: money
+      text: Sell materials (under ¥100,000? reload)
+    - type: optional
+      location: police station
+      text: Reward
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-09-05
+  dark_hour:
+    - story: true
+      text: Story battle
+
+- date: 2009-09-06
+  daytime:
+    - type: optional
+      text: "Shopping channel: Brand Purse set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 3
+      activities:
+        - answers: [2, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course (Peak Performance)"
+      rank: maxed
+
+- date: 2009-09-07
+  after_school:
+    - location: station
+      sub_location: flower shop
+      text: Buy 10+ sprouts for garden nights
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 2
+      activities:
+        - answers: [1, 1]
+  evening:
+    - text: "Shinjiro: garden with him"
+
+- date: 2009-09-09
+  after_school:
+    - type: request
+      location: station
+      sub_location: vending machine
+      text: If request 9 is open, buy every drink
+    - type: warning
+      text: Ask Yuko about the monk at the club, don't spend time with her
+  evening:
+    - type: request
+      text: Turn in request 9, accept request 11
+    - type: stat
+      stat: [academics, charm, courage]
+      location: strip mall
+      text: Wild Duck Burger Big Eater Challenge
+      activities:
+        - answers: [2, 1, 2]
+
+- date: 2009-09-10
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: to reveal a secret"
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 3
+      activities:
+        - answers: [Any]
+  evening:
+    - type: social
+      arcana: tower
+      location: club escapade
+      text: >-
+        Monk upstairs, bartender downstairs, both dancers, the two by the
+        fortune teller, then the bartender
+    - type: social
+      arcana: tower
+      text: Drinks in order
+      activities:
+        - answers: [Margarita, Bloody Mary, Screwdriver, Oolong Tea]
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 1
+
+- date: 2009-09-11
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Hermetica"
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 5
+      activities:
+        - answers: [2, 1, 3]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 2
+      activities:
+        - answers: [2, 1]
+
+- date: 2009-09-12
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 6
+      activities:
+        - answers: [1, 1]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 3
+      activities:
+        - answers: [2]
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 6
+
+- date: 2009-09-13
+  daytime:
+    - type: optional
+      text: "Shopping channel: Emergency Vest set"
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 4
+      activities:
+        - answers: [1]
+
+- date: 2009-09-14
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: their soulmate"
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 7
+      activities:
+        - answers: [Any, Any, 3, 1]
+  evening:
+    - text: "Shinjiro: garden with him"
+
+- date: 2009-09-15
+  evening:
+    - text: Watch a DVD with Yukari
+
+- date: 2009-09-16
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 5
+      activities:
+        - answers: [3, 3]
+
+- date: 2009-09-17
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 7
+      activities:
+        - answers: [1]
+  evening:
+    - text: Read with Fuuka
+
+- date: 2009-09-18
+  evening:
+    - text: Go to bed early
+
+- date: 2009-09-22
+  daytime:
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 9
+      activities:
+        - answers: [2, Any, 1]
+  evening:
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      text: Reach floor 144
+    - type: optional
+      location: tartarus
+      text: Open the 143F chest
+    - location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - type: optional
+      location: tartarus
+      text: Rescue the other 2
+
+- date: 2009-09-23
+  daytime:
+    - type: money
+      text: Sell materials (under ¥100,000? reload)
+    - type: optional
+      location: police station
+      text: Reward
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 10
+  evening:
+    - type: optional
+      text: Walk Koromaru with Shinjiro
+
+- date: 2009-09-24
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 7
+      activities:
+        - answers: [2, 2]
+  evening:
+    - text: Read with Fuuka
+
+- date: 2009-09-25
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 7
+      activities:
+        - answers: [1, 3, 1]
+  evening:
+    - text: Cook with Yukari
+
+- date: 2009-09-26
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Tetractys"
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 6
+      activities:
+        - answers: [1, 2]
+  evening:
+    - text: Cook with Shinjiro
+
+- date: 2009-09-27
+  daytime:
+    - type: optional
+      text: "Shopping channel: R/C Geta set"
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 5
+      activities:
+        - answers: [1, 1]
+
+- date: 2009-09-28
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: emperor
+      location: council room
+      text: Hidetoshi
+      rank: 8
+      activities:
+        - answers: [Any, 1]
+  evening:
+    - type: request
+      text: "Shinjiro: get Fruit Knife, finish request 68 (missable)"
+    - type: request
+      text: "Aigis: get Oil, finish request 69 (missable)"
+    - text: "Shinjiro: garden with him"
+
+- date: 2009-09-29
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 7
+      activities:
+        - answers: [2]
+  evening:
+    - type: optional
+      text: Command room videos
+    - text: "Fuuka: garden with her"
+
+- date: 2009-09-30
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 7
+      activities:
+        - answers: [Any, 2, 1]
+  evening:
+    - text: Cook with Akihiko
