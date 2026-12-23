@@ -1734,10 +1734,14 @@
   daytime:
     - type: request
       text: Request 58 chain (missable)
-    - text: Station alley man
-    - text: Man outside
-    - text: Strip Mall kid
-    - text: Report back
+    - type: request
+      text: Station alley man
+    - type: request
+      text: Man outside
+    - type: request
+      text: Strip Mall kid
+    - type: request
+      text: Report back
     - type: social
       arcana: hierophant
       text: Old couple
@@ -3058,7 +3062,8 @@
   evening:
     - type: request
       text: Accept Elizabeth's request 97 (missable)
-    - location: strip mall
+    - type: request
+      location: strip mall
       sub_location: 2f
       text: Talk to the man
     - type: request
