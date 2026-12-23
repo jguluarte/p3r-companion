@@ -417,6 +417,10 @@
       location: arcade
       text: High School of Youth
 
+- date: 2009-05-12
+  after_school:
+    - text: "Junpei: Linked Episode 1"
+
 - date: 2009-05-13
   afternoon:
     - type: stat
@@ -614,6 +618,8 @@
       text: Kenji
       rank: 4
       answers: [Any, 1]
+  evening:
+    - text: "Akihiko: Linked Episode 1"
 
 - date: 2009-05-30
   after_school:
@@ -1368,6 +1374,8 @@
       text: Fuuka
       rank: 4
       answers: [Any, 3, 1]
+  evening:
+    - text: "Akihiko: Linked Episode 2"
 
 - date: 2009-07-25
   morning:
@@ -1558,6 +1566,7 @@
   daytime:
     - type: optional
       text: "Shopping channel: Isotope Soda set"
+    - text: "Junpei: Linked Episode 2"
   evening:
     - type: stat
       stat: academics
@@ -1658,6 +1667,8 @@
       text: "Wakatsu Kitchen: Seafood Full Course"
 
 - date: 2009-08-22
+  daytime:
+    - text: "Koromaru outside the dorm: Linked Episode 1"
   evening:
     - type: stat
       stat: academics
@@ -1844,6 +1855,9 @@
     - type: optional
       location: police station
       text: Reward
+    - text: >-
+        Mitsuru: take the envelope to Shinjiro in the station alley, spend time
+        (Linked Episode 1)
   evening:
     - type: stat
       stat: academics
@@ -1884,6 +1898,12 @@
   evening:
     - text: "Shinjiro: garden with him"
 
+- date: 2009-09-08
+  after_school:
+    - text: "Koromaru: Linked Episode 2"
+  evening:
+    - text: "Ken: Linked Episode 1"
+
 - date: 2009-09-09
   after_school:
     - type: request
@@ -1892,6 +1912,7 @@
       text: If request 9 is open, buy every drink
     - type: warning
       text: Ask Yuko about the monk at the club, don't spend time with her
+    - text: "Koromaru: Linked Episode 3"
   evening:
     - type: request
       text: Turn in request 9, accept request 11
@@ -1975,6 +1996,7 @@
   daytime:
     - type: optional
       text: "Shopping channel: Emergency Vest set"
+    - text: "Shinjiro: Linked Episode 2"
   evening:
     - type: social
       arcana: tower
@@ -1998,6 +2020,8 @@
     - text: "Shinjiro: garden with him"
 
 - date: 2009-09-15
+  after_school:
+    - text: "Koromaru: Linked Episode 4"
   evening:
     - text: Watch a DVD with Yukari
 
@@ -2008,6 +2032,8 @@
       text: Yuko
       rank: 5
       answers: [3, 3]
+  evening:
+    - text: "Ken: Linked Episode 2"
 
 - date: 2009-09-17
   after_school:
@@ -2022,6 +2048,10 @@
 - date: 2009-09-18
   evening:
     - text: Go to bed early
+
+- date: 2009-09-21
+  daytime:
+    - text: "Shinjiro: Linked Episode 3"
 
 - date: 2009-09-22
   daytime:
@@ -2068,6 +2098,9 @@
     - location: school
       text: "Class question: any answer"
   after_school:
+    - text: >-
+        Talk to Mitsuru, pick "Wait a minute" (sets up Shinjiro's next Linked
+        Episode)
     - type: social
       arcana: justice
       text: Chihiro
@@ -2105,6 +2138,7 @@
   daytime:
     - type: optional
       text: "Shopping channel: R/C Geta set"
+    - text: "Shinjiro: Linked Episode 4"
   evening:
     - type: social
       arcana: tower
@@ -2195,6 +2229,7 @@
 
 - date: 2009-10-05
   evening:
+    - text: Check Shinjiro's drawer (his Linked Episode ending)
     - type: optional
       text: Walk Koromaru with Aigis
 
@@ -2249,6 +2284,8 @@
       text: Mamoru
       rank: 8
       answers: [1, 2]
+  evening:
+    - text: "Akihiko: Linked Episode 3"
 
 - date: 2009-10-10
   morning:
@@ -2589,6 +2626,8 @@
       stat: charm
       location: school
       text: "Class answer: the Upanishads"
+  after_school:
+    - text: "Junpei: Linked Episode 3"
   evening:
     - text: Walk Koromaru with Mamoru
 
@@ -2624,6 +2663,8 @@
       text: Keisuke
       rank: 9
       answers: [1, Any, Any, Any, Any]
+  evening:
+    - text: "Ken: Linked Episode 3"
 
 - date: 2009-11-11
   after_school:
@@ -2640,6 +2681,8 @@
       stat: charm
       location: school
       text: "Class answer: her favorite time in winter"
+  after_school:
+    - text: "Ryoji: Linked Episode 1"
   evening:
     - text: Read with Fuuka
 
@@ -2684,6 +2727,10 @@
       text: Kyoto souvenir shop items
     - type: request
       text: Kyoto vending machine items (needed for a missable request)
+
+- date: 2009-11-18
+  evening:
+    - text: Agree to hang out with Ryoji tomorrow (Linked Episode 2)
 
 - date: 2009-11-19
   evening:
@@ -2816,6 +2863,8 @@
     - text: Tea with Mitsuru
 
 - date: 2009-12-01
+  after_school:
+    - text: "Ryoji: Linked Episode 3"
   evening:
     - text: "Fuuka: garden with her"
 
@@ -2943,6 +2992,8 @@
       arcana: hierophant
       text: Old couple
       rank: 10
+  evening:
+    - text: "Akihiko: Linked Episode 4"
 
 - date: 2009-12-13
   daytime:
@@ -2983,6 +3034,8 @@
       text: "Exam answer: Geeses"
 
 - date: 2009-12-19
+  after_school:
+    - text: "Junpei: Linked Episode 4"
   evening:
     - type: optional
       text: Walk Koromaru with Kenji
@@ -3035,6 +3088,8 @@
       arcana: temperance
       text: Bebe
       rank: 10
+  evening:
+    - text: "Ken: Linked Episode 4"
 
 - date: 2009-12-23
   daytime:
@@ -3130,6 +3185,7 @@
 - date: 2009-12-31
   evening:
     - text: In your room pick 1, 1 for the good ending path
+    - text: Ryoji's Linked Episode ending plays if you saw all of them
     - type: social
       arcana: fool
       story: true
@@ -3165,6 +3221,8 @@
     - text: Tea with Mitsuru
 
 - date: 2010-01-05
+  daytime:
+    - text: "Koromaru: Linked Episode ending"
   evening:
     - type: stat
       stat: academics
@@ -3199,6 +3257,8 @@
       arcana: aeon
       text: Aigis in the classroom (People Person)
       rank: 1
+  evening:
+    - text: "Akihiko: Linked Episode ending"
 
 - date: 2010-01-09
   after_school:
@@ -3253,6 +3313,8 @@
   afternoon:
     - location: school
       text: "Class question: any answer"
+  after_school:
+    - text: "Junpei: Linked Episode ending"
   evening:
     - text: Watch TV with Ken
 
@@ -3293,6 +3355,8 @@
       text: Aigis
       rank: 7
       answers: [Any, Any, Any]
+  evening:
+    - text: "Ken: Linked Episode ending"
 
 - date: 2010-01-20
   after_school:
