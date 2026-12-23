@@ -16,9 +16,9 @@
 <day>
     <header>{date} <weekday>{weekday}</weekday></header>
 
-    {#each day.times as [timeOfDay, schedules]}
-        <DaySlice {timeOfDay}>
-            {#each schedules as activity}
+    {#each day.times as section}
+        <DaySlice timeOfDay={section.time}>
+            {#each section.activities as activity}
                 <Activity {activity} />
             {/each}
         </DaySlice>

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import {
     cleanup,
     fireEvent,
@@ -79,17 +79,17 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("holds registered, Arcana, name, level, affinities and tags", () => {
+    test("is made of its box, Arcana, name, level, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
             new Set([
+                "registered",
                 "arcana",
                 "name",
                 "level",
                 "elemental-affinities",
                 "tags",
-                "registered",
             ]),
         );
     });
@@ -120,9 +120,13 @@ describe("a Persona's entry", () => {
 });
 
 describe("a Persona's registered box", () => {
-    test("is checked once the Persona is registered", () => {
-        const pixie = new Game([fixture.raw.pixie]).persona("Pixie");
+    let pixie;
 
+    beforeEach(() => {
+        pixie = new Game([fixture.raw.pixie]).persona("Pixie");
+    });
+
+    test("is checked once the Persona is registered", () => {
         pixie.isRegistered = true;
         renderEntry(pixie);
 
@@ -132,8 +136,6 @@ describe("a Persona's registered box", () => {
     });
 
     test("is clear while the Persona isn't registered", () => {
-        const pixie = new Game([fixture.raw.pixie]).persona("Pixie");
-
         renderEntry(pixie);
 
         const name = registeredLabel(pixie);
@@ -142,8 +144,6 @@ describe("a Persona's registered box", () => {
     });
 
     test("registers the Persona when checked", async () => {
-        const pixie = new Game([fixture.raw.pixie]).persona("Pixie");
-
         renderEntry(pixie);
 
         const name = registeredLabel(pixie);

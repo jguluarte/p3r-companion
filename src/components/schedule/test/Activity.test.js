@@ -180,16 +180,15 @@ describe("a Persona's box", () => {
         expect(registered.checked).toBe(true);
     });
 
-    test("for a Persona on both lines checks off the other", async () => {
-        const activity = fixture.omoikaneOnBothLines;
+    test("for a Persona named on another line checks off there too", async () => {
+        render(Activity, { props: { activity: fixture.pixieEarlier } });
+        render(Activity, { props: { activity: fixture.pixieLater } });
 
-        render(Activity, { props: { activity } });
+        const name = "Pixie Lv 2";
+        const [earlier, later] = screen.getAllByRole("checkbox", { name });
 
-        const name = "Omoikane Lv 7";
-        const [toHave, toFuse] = screen.getAllByRole("checkbox", { name });
+        await fireEvent.click(earlier);
 
-        await fireEvent.click(toHave);
-
-        expect(toFuse.checked).toBe(true);
+        expect(later.checked).toBe(true);
     });
 });

@@ -1043,18 +1043,6 @@ month {
             }
         }
 
-        activity[data-type="fuse"] {
-            input {
-                border-color: $text-color-alt;
-                border-style: dashed;
-            }
-
-            a {
-                color: $text-color-alt;
-                text-decoration-style: dashed;
-            }
-        }
-
         check-off {
             font-size: 14px;
             border-left: 3px solid var(--arcana-color);

@@ -20,18 +20,21 @@ export class Day {
     constructor(data) {
         this.date = data.date;
 
-        // I think this should probably be a list, and sorted into the
-        // appropriate order.
-        const times = Object.keys(TIME_OF_DAY)
+        this.times = Object.keys(TIME_OF_DAY)
             .filter((time) => data[time])
-            .map((time) => [time, data[time].map(activityFactory)]);
-
-        this.times = new Map(times);
+            .map((time) => new DaySlice(time, data[time]));
     }
 
     static fromYAML(yaml) {
         return new Day(
             schema.Day.parse(yaml)
         );
+    }
+}
+
+class DaySlice {
+    constructor(time, activities) {
+        this.time = time;
+        this.activities = activities.map(activityFactory);
     }
 }

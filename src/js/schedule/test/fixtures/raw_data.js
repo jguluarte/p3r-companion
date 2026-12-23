@@ -97,10 +97,14 @@ export const velvetRoomPrep = {
     fusions: ["Jack Frost", "Omoikane"],
 };
 
-export const omoikaneOnBothLines = {
+export const pixieEarlier = {
+    id: "2009-04-20_dark_hour_persona",
+    personas: ["Pixie"],
+};
+
+export const pixieLater = {
     id: "2009-05-06_dark_hour_persona",
-    personas: ["Omoikane"],
-    fusions: ["Jack Frost", "Omoikane"],
+    personas: ["Pixie"],
 };
 
 export const april21 = {
