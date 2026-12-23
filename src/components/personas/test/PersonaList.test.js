@@ -1,5 +1,11 @@
-import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import {
     AFFINITY,
@@ -7,6 +13,7 @@ import {
     AFFINITY_ACRONYM,
     ELEMENT_ACRONYM,
 } from "@constants";
+import { Game } from "@js/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
@@ -67,11 +74,12 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("is made of its Arcana, name, level, affinities and tags", () => {
+    test("is made of its box, Arcana, name, level, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
             new Set([
+                "registered",
                 "arcana",
                 "name",
                 "level",
@@ -103,6 +111,43 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+});
+
+describe("a Persona's registered box in the Persona list", () => {
+    let pixie;
+
+    beforeEach(() => {
+        pixie = new Game([fixture.raw.pixie]).persona("Pixie");
+    });
+
+    afterEach(() => localStorage.clear());
+
+    test("is checked once the Persona is registered", () => {
+        pixie.isRegistered = true;
+        renderEntry(pixie);
+
+        const box = screen.getByRole("checkbox", { name: "Pixie registered" });
+
+        expect(box.checked).toBe(true);
+    });
+
+    test("is clear while the Persona isn't registered", () => {
+        renderEntry(pixie);
+
+        const box = screen.getByRole("checkbox", { name: "Pixie registered" });
+
+        expect(box.checked).toBe(false);
+    });
+
+    test("registers the Persona when checked", async () => {
+        renderEntry(pixie);
+
+        const box = screen.getByRole("checkbox", { name: "Pixie registered" });
+
+        await fireEvent.click(box);
+
+        expect(pixie.isRegistered).toBe(true);
     });
 });
 

@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { Game } from "@js/game.svelte.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
+import PersonaList from "@components/personas/PersonaList.svelte";
 import Activity from "@components/schedule/activities/Activity.svelte";
 
 const page = vi.hoisted(() => ({ data: {} }));
@@ -148,6 +149,21 @@ describe("a Persona's box", () => {
         await fireEvent.click(pixie);
 
         expect(page.data.game.persona("Pixie").isRegistered).toBe(true);
+    });
+
+    test("shows the Persona as registered in the Persona list", async () => {
+        const personas = [page.data.game.persona("Pixie")];
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+        render(PersonaList, { props: { personas } });
+
+        const pixie = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const name = "Pixie registered";
+        const registered = screen.getByRole("checkbox", { name });
+
+        await fireEvent.click(pixie);
+
+        expect(registered.checked).toBe(true);
     });
 
     test("is checked off on every line that names its Persona", async () => {

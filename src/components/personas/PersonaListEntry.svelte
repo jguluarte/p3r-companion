@@ -20,6 +20,16 @@
 </script>
 
 <persona data-arcana={persona.arcana.name}>
+    <registered>
+        <label>
+            <input
+                type="checkbox"
+                aria-label="{persona.name} registered"
+                bind:checked={persona.isRegistered}
+            />
+        </label>
+    </registered>
+
     <arcana>{persona.arcana.name}</arcana>
     <name><PersonaLink {persona} /></name>
     <level>{persona.level}</level>
