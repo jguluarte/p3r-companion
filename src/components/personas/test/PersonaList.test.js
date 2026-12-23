@@ -79,7 +79,7 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("is made of its Arcana, name, level, affinities, tags and mark", () => {
+    test("holds registered, Arcana, name, level, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
@@ -119,7 +119,7 @@ describe("a Persona's entry", () => {
     });
 });
 
-describe("a Persona's registered mark", () => {
+describe("a Persona's registered box", () => {
     test("is checked once the Persona is registered", () => {
         const pixie = new Game([fixture.raw.pixie]).persona("Pixie");
 

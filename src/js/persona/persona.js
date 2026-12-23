@@ -40,9 +40,8 @@ export class Persona {
     }
 
     set isRegistered(isRegistered) {
-        if (isRegistered) return this.#game.register(this);
-
-        this.#game.unregister(this);
+        if (isRegistered) this.#game.register(this);
+        else this.#game.unregister(this);
     }
 
     affinityTo(element) {

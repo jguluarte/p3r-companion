@@ -28,7 +28,7 @@ describe("the game's Personas", () => {
     });
 });
 
-describe("a Persona's registration", () => {
+describe("a Persona's registered state", () => {
     afterEach(() => localStorage.clear());
 
     test("is off on a device that has saved nothing", () => {

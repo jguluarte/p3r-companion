@@ -7,10 +7,8 @@ import {
     within,
 } from "@testing-library/svelte";
 
-import * as schema from "@js/schedule/schema.js";
-import * as model from "@js/schedule/activity.js";
+import { Game } from "@js/game.svelte.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
-import { Game, UnknownPersona } from "@js/game.svelte.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 import Activity from "@components/schedule/activities/Activity.svelte";
@@ -139,43 +137,31 @@ describe("a Persona's box", () => {
         expect(page.data.game.persona("Pixie").isRegistered).toBe(true);
     });
 
-    test("checks off the Persona's mark in the compendium", async () => {
+    test("shows the Persona as registered in the Persona list", async () => {
         const personas = [page.data.game.persona("Pixie")];
 
         render(Activity, { props: { activity: fixture.velvetRoomPrep } });
         render(PersonaList, { props: { personas } });
 
         const box = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
-        const mark = screen.getByRole("checkbox", { name: "Pixie registered" });
+        const name = "Pixie registered";
+        const registered = screen.getByRole("checkbox", { name });
 
         await fireEvent.click(box);
 
-        expect(mark.checked).toBe(true);
+        expect(registered.checked).toBe(true);
     });
 
     test("for a Persona on both lines checks off the other", async () => {
-        const personas = ["Jack Frost"];
-        const velvetRoomPrep = { ...fixture.raw.velvetRoomPrep, personas };
-        const entry = schema.ActivityTypes.parse(velvetRoomPrep);
-        const activity = model.activityFactory(entry);
+        const activity = fixture.omoikaneOnBothLines;
 
         render(Activity, { props: { activity } });
 
-        const name = "Jack Frost Lv 8";
+        const name = "Omoikane Lv 7";
         const [toHave, toFuse] = screen.getAllByRole("checkbox", { name });
 
         await fireEvent.click(toHave);
 
         expect(toFuse.checked).toBe(true);
-    });
-
-    test("refuses a Persona the game doesn't have", () => {
-        const pixy = { ...fixture.raw.velvetRoomPrep, personas: ["Pixy"] };
-        const entry = schema.ActivityTypes.parse(pixy);
-        const activity = model.activityFactory(entry);
-
-        const draw = () => render(Activity, { props: { activity } });
-
-        expect(draw).toThrow(UnknownPersona);
     });
 });

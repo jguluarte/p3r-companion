@@ -23,11 +23,13 @@
 
 <persona data-arcana={persona.arcana.name}>
     <registered>
-        <input
-            type="checkbox"
-            aria-label={registeredLabel}
-            bind:checked={persona.isRegistered}
-        />
+        <label>
+            <input
+                type="checkbox"
+                aria-label={registeredLabel}
+                bind:checked={persona.isRegistered}
+            />
+        </label>
     </registered>
 
     <arcana>{persona.arcana.name}</arcana>

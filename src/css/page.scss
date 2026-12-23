@@ -799,6 +799,14 @@ persona-list {
         registered {
             grid-column: registered;
 
+            label {
+                display: grid;
+                place-items: center;
+                min-width: $touch-target;
+                min-height: $touch-target;
+                cursor: pointer;
+            }
+
             input {
                 @include check-box;
 
