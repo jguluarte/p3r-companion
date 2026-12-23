@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { Game } from "@js/core/game.svelte.js";
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
 
@@ -26,6 +27,16 @@
     const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
+
+    const showAcquired = (main) =>
+        main.querySelector("activity > button").click();
+
+    const acquired = (...names) => {
+        const game = new Game(Game.new().personas, names);
+        const page = { data: { game } };
+
+        return { sveltekit_experimental: { state: { page } } };
+    };
 </script>
 
 <Story name="Edges" asChild>
@@ -55,5 +66,17 @@
 <Story name="Answers" asChild>
     <main>
         <Month days={[answers]} />
+    </main>
+</Story>
+
+<Story name="Acquired Personas shown" parameters={acquired("Pixie")} asChild>
+    <main {@attach showAcquired}>
+        <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story name="Acquired Personas hidden" parameters={acquired("Pixie")} asChild>
+    <main>
+        <Month days={[personas]} />
     </main>
 </Story>

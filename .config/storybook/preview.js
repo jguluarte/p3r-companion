@@ -16,7 +16,7 @@ export default {
         layout: "fullscreen",
 
         sveltekit_experimental: {
-            state: { page: { data: { game: Game.load() } } },
+            state: { page: { data: { game: Game.new() } } },
         },
 
         viewport: {
