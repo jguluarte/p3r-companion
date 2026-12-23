@@ -1,63 +1,44 @@
-import { Day } from "@js/schedule/day.js";
-import { Month } from "@js/schedule/month.js";
-import { SCHEDULE_TYPE, TIME_OF_DAY } from "@constants";
-import { Activity, SocialLinkEvent } from "@js/schedule/activity.js";
-import { DaySchema } from "@js/schedule/schema.js";
+import { TIME_OF_DAY } from "@constants";
+import * as schema from "@js/schedule/schema.js";
+import { Activity } from "@js/schedule/activity.js";
 
-const DAY_ORDER = Object.values(TIME_OF_DAY);
-
-const positionInDay = ({ timeOfDay }) => DAY_ORDER.indexOf(timeOfDay);
-
-function byDateTime(first, second) {
-    const dateOrder = first.date - second.date;
-    const timeOrder = positionInDay(first) - positionInDay(second);
-
-    return dateOrder || timeOrder;
-}
+const byDate = (first, second) => first.date - second.date;
 
 export class Timeline {
-    constructor(schedules) {
-        this.schedules = schedules.toSorted(byDateTime);
+    constructor(days) {
+        this.days = days.toSorted(byDate);
     }
 
     static fromYAML(yaml) {
-        return new Timeline(yaml.flatMap(Timeline.#parseDay));
-    }
-
-    static #parseDay(day) {
-        const { date, times } = DaySchema.parse(day);
-        const schedules = [];
-
-        for (const [time, activities] of times) {
-            for (const activity of activities) {
-                schedules.push(
-                    Timeline.#parseActivity({ ...activity, date, time }),
-                );
-            }
-        }
-
-        return schedules;
-    }
-
-    static #parseActivity(activity) {
-        if (activity.type === SCHEDULE_TYPE.social) {
-            return SocialLinkEvent.fromYAML(activity);
-        }
-
-        return Activity.fromYAML(activity);
-    }
-
-    get days() {
-        const byDate = Map.groupBy(this.schedules, ({ date }) =>
-            date.getTime(),
-        );
-
-        return [...byDate.values()].map((schedules) => new Day(schedules));
+        return new Timeline(yaml.map((day) => Day.fromYAML(day)));
     }
 
     get months() {
         const byMonth = Map.groupBy(this.days, ({ date }) => date.getMonth());
 
         return [...byMonth.values()].map((days) => new Month(days));
+    }
+}
+
+export class Month {
+    constructor(days) {
+        this.date = days[0].date;
+        this.days = days;
+    }
+}
+
+export class Day {
+    constructor(data) {
+        this.date = data.date;
+
+        const times = Object.keys(TIME_OF_DAY)
+            .filter((time) => data[time])
+            .map((time) => [time, data[time].map(Activity.load)]);
+
+        this.times = new Map(times);
+    }
+
+    static fromYAML(yaml) {
+        return new Day(schema.Day.parse(yaml));
     }
 }

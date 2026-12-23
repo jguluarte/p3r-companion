@@ -1,42 +1,28 @@
+import { SCHEDULE_TYPE } from "@constants";
 import { Arcana } from "@js/arcana/arcana.js";
-import { ActivitySchema, SocialLinkEventSchema } from "@js/schedule/schema.js";
 
-export class Schedule {
+export class Activity {
     constructor(data) {
-        this.date = data.date;
-        this.timeOfDay = data.time;
-        this.location = data.location;
+        Object.assign(this, data);
 
-        this.isForced = data.forced;
-        this.text = data.text;
+        this.activities = (data.activities ?? []).map(Activity.load);
+    }
+
+    static load(data) {
+        const ActivityClass = ACTIVITY_CLASS[data.type] ?? Activity;
+
+        return new ActivityClass(data);
     }
 }
 
-export class Activity extends Schedule {
+export class SocialLinkEvent extends Activity {
     constructor(data) {
         super(data);
 
-        this.rank = data.rank;
-        this.stat = data.stat;
-        this.type = data.type;
-    }
-
-    static fromYAML(yaml) {
-        return new Activity(ActivitySchema.parse(yaml));
-    }
-}
-
-export class SocialLinkEvent extends Schedule {
-    constructor(data) {
-        super(data);
-
-        this.rank = data.rank;
-        this.type = data.type;
-        this.answers = data.answers;
         this.arcana = new Arcana(data.arcana);
     }
-
-    static fromYAML(yaml) {
-        return new SocialLinkEvent(SocialLinkEventSchema.parse(yaml));
-    }
 }
+
+const ACTIVITY_CLASS = {
+    [SCHEDULE_TYPE.social]: SocialLinkEvent,
+};

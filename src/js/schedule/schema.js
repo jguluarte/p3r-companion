@@ -81,9 +81,11 @@ export const ActivityTypes = z.union([
 
 // prettier-ignore
 export const Day = z.strictObject({
-    date: z.date(),
+    date: z.date().transform(localDay),
     ...Object.fromEntries(
-        Object.keys(TIME_OF_DAY).map( (t) => [t, z.array(ActivityTypes)] )
+        Object.keys(TIME_OF_DAY).map(
+            (t) => [t, z.array(ActivityTypes).optional()]
+        )
     ),
 });
 
