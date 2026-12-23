@@ -2648,3 +2648,310 @@
       arcana: tower
       text: Monk
       rank: 10
+
+- date: 2009-11-01
+  daytime:
+    - type: optional
+      text: "Shopping channel: Myohou Muramasa set"
+    - location: naganaki shrine
+      text: Fortune for Kazushi
+  evening:
+    - type: optional
+      text: Walk Koromaru with Yukari
+
+- date: 2009-11-02
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 9
+      activities:
+        - answers: [1]
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 6
+    - location: dorm
+      text: "Dorm computer: Iwatodai Forum Note"
+
+- date: 2009-11-03
+  dark_hour:
+    - story: true
+      text: Story battle
+
+- date: 2009-11-04
+  early_morning:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 10
+  after_school:
+    - location: school
+      text: Leave the classroom
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 7
+
+- date: 2009-11-05
+  evening:
+    - location: dorm
+      text: "Dorm computer: Muscle Boot Camp"
+
+- date: 2009-11-06
+  after_school:
+    - type: missable
+      text: Talk to the friendly student by the persimmon tree
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 9
+      activities:
+        - answers: [2]
+  evening:
+    - location: dorm
+      text: "Dorm computer: Mindful Boot Camp"
+
+- date: 2009-11-07
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: the Upanishads"
+  evening:
+    - text: Walk Koromaru with Mamoru
+
+- date: 2009-11-08
+  daytime:
+    - type: optional
+      text: "Shopping channel: Japanese Doll set"
+    - location: flower shop
+      text: Buy a White Flower
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 6
+      activities:
+        - answers: [1, 1]
+  evening:
+    - text: Give the White Flower to Junpei
+    - text: Walk Koromaru with Yuko
+
+- date: 2009-11-09
+  evening:
+    - location: club escapade
+      text: Buy all notes from the suspicious man
+    - location: strip mall
+      sub_location: net cafe
+      text: Buy all software
+    - location: dorm
+      text: "Dorm computer: Veggie Blog Note"
+
+- date: 2009-11-10
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 9
+      activities:
+        - answers: [1, Any, Any, Any, Any]
+
+- date: 2009-11-11
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 10
+  evening:
+    - text: Read with Aigis
+
+- date: 2009-11-12
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: her favorite time in winter"
+  evening:
+    - text: Read with Fuuka
+
+- date: 2009-11-13
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 10
+  evening:
+    - text: Cook with Yukari
+
+- date: 2009-11-14
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  evening:
+    - text: Walk Koromaru with Chihiro
+
+- date: 2009-11-15
+  daytime:
+    - type: optional
+      text: "Shopping channel: Sid's Jacket set"
+    - type: social
+      arcana: priestess
+      text: Accept Fuuka's phone invite
+      activities:
+        - answers: [1]
+  evening:
+    - text: "Aigis: garden with her"
+
+- date: 2009-11-16
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  evening:
+    - location: dorm
+      text: "Dorm computer: Security Site Note"
+
+- date: 2009-11-17
+  evening:
+    - type: optional
+      text: Kyoto souvenir shop items
+    - type: request
+      text: Kyoto vending machine items (needed for a missable request)
+
+- date: 2009-11-19
+  evening:
+    - type: optional
+      text: Hot springs escape
+      activities:
+        - answers: [1, 1, 2]
+
+- date: 2009-11-20
+  evening:
+    - type: optional
+      text: Give Ken a souvenir
+    - type: optional
+      text: Walk Koromaru with Ken
+
+- date: 2009-11-21
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: empress
+      location: faculty office hallway
+      text: Mitsuru
+      rank: 1
+  evening:
+    - text: "Fuuka: garden with her"
+
+- date: 2009-11-22
+  daytime:
+    - type: optional
+      text: "Shopping channel: Garnet set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 7
+      activities:
+        - answers: [2]
+  evening:
+    - text: Make coffee with Ken
+
+- date: 2009-11-23
+  daytime:
+    - location: naganaki shrine
+      text: Fortune for Hidetoshi
+  evening:
+    - location: dorm
+      text: "Dorm computer: Mental Instructor"
+
+- date: 2009-11-24
+  afternoon:
+    - text: Career experience
+
+- date: 2009-11-25
+  afternoon:
+    - text: Career experience
+
+- date: 2009-11-26
+  afternoon:
+    - text: Career experience
+
+- date: 2009-11-27
+  afternoon:
+    - text: Career experience
+  evening:
+    - text: Brush Koromaru
+    - type: request
+      text: "Koromaru: get Dog Food, finish request 94 (missable)"
+
+- date: 2009-11-28
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 2
+      activities:
+        - answers: [2]
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 9
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      text: Reach floor 198
+    - type: optional
+      location: tartarus
+      text: Open the deepest Monad Passage chest on 197F
+    - location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - type: optional
+      location: tartarus
+      text: Rescue 2 missing persons
+
+- date: 2009-11-29
+  daytime:
+    - type: optional
+      text: "Shopping channel: Shoes of Bane set"
+    - type: money
+      text: Sell materials (under ¥100,000? reload)
+    - type: optional
+      location: police station
+      text: Reward
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 8
+      activities:
+        - answers: [1, 2]
+  evening:
+    - type: request
+      text: "Ken: get Featherman R figure, finish request 95 (missable)"
+    - text: Make coffee with Ken
+
+- date: 2009-11-30
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: the cherry blossom"
+  after_school:
+    - type: social
+      arcana: emperor
+      location: council room
+      text: Hidetoshi
+      rank: 10
+  evening:
+    - text: Tea with Mitsuru
