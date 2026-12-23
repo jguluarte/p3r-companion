@@ -2361,9 +2361,7 @@
       arcana: strength
       text: Yuko
       rank: 9
-      answers:
-        - [Any, 2, Any, 2, 1]
-        - [Any, 2, Any, 1, 1]
+      answers: [Any, 2, Any, "1 or 2", 1]
   evening:
     - type: social
       arcana: tower
@@ -2507,9 +2505,7 @@
       arcana: lovers
       text: Yukari
       rank: 9
-      answers:
-        - [2, 2]
-        - [2, 1]
+      answers: [2, "1 or 2"]
   evening:
     - text: Cook with Akihiko
 
@@ -2727,9 +2723,7 @@
       arcana: justice
       text: Chihiro
       rank: 9
-      answers:
-        - [1, 2, Any, 1, 2, Any]
-        - [1, 2, Any, 1, 1, Any]
+      answers: [1, 2, Any, 1, "1 or 2", Any]
   evening:
     - text: Walk Koromaru with Chihiro
 
@@ -2749,11 +2743,10 @@
     - location: school
       text: "Class question: any answer"
   after_school:
-    - type: social
-      arcana: priestess
+    - arcana: priestess
       text: Fuuka
       rank: 9
-      answers:
+      answer_branches:
         - [Any, Any, 2, 1]
         - [Any, Any, 1, Any]
   evening:
@@ -3002,11 +2995,10 @@
 
 - date: 2009-12-10
   after_school:
-    - type: social
-      arcana: empress
+    - arcana: empress
       text: Mitsuru
       rank: 9
-      answers:
+      answer_branches:
         - [3, Any, 2]
         - [3, Any, 1, Any]
   evening:
@@ -3547,9 +3539,7 @@
       arcana: aeon
       text: Aigis
       rank: 9
-      answers:
-        - [1, 2]
-        - [1, 1]
+      answers: [1, "1 or 2"]
   evening:
     - text: "Junpei: garden with him"
 

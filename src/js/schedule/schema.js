@@ -30,7 +30,6 @@ const auto    = (v) => z.literal(v).default(v);
 const StringList = listify( z.string() );
 
 const RankSchema = z.union([ z.string(), z.int() ]);
-const AnswerList = z.array( z.union([ z.int(), z.string() ]) );
 
 
 export const Activity = z.strictObject({
@@ -39,7 +38,7 @@ export const Activity = z.strictObject({
     story: z.boolean().default(false),
     location: z.string(),
     sub_location: z.string(),
-    answers: listify(AnswerList),
+    answers: z.array(z.any()),
 
     get activities() {
         return z.array(ActivityTypes);
@@ -58,6 +57,11 @@ export const Arcana = Activity.safeExtend({
     rank: RankSchema.optional(),
 });
 
+export const Branched = Arcana.omit({ answers: true }).safeExtend({
+    type: auto(ACTIVITY_TYPES.BRANCHED),
+    answer_branches: z.array( z.array(z.any()) ),
+});
+
 export const Compendium = z.strictObject({
     type: auto(ACTIVITY_TYPES.PERSONA),
     text: auto("Personas"),
@@ -72,7 +76,7 @@ export const Fusion = z.strictObject({
 
 // prettier-ignore
 const _activityUnion = z.union([
-    Arcana, Compendium, Fusion, Stat,
+    Arcana, Branched, Compendium, Fusion, Stat,
 
     // the default goes last
     Activity,

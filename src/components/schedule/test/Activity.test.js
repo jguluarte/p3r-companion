@@ -44,32 +44,36 @@ describe("an activity's line", () => {
 
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
     });
+
+    test("whose answers branch shows the rank it raises its Arcana to", () => {
+        const activity = fixture.practiceWithTeammate;
+        render(Activity, { props: { activity } });
+
+        expect(screen.getAllByText("→ strength 2")).toHaveLength(1);
+    });
 });
 
 describe("an activity's answers", () => {
-    const textsOf = (elements) => [...elements].map((e) => e.textContent);
+    test("show under their own heading, one per line, in order", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
 
-    test("from one answer list show under their heading, in order", () => {
-        const activity = fixture.kazushi;
-        const { container } = render(Activity, { props: { activity } });
+        const answers = screen.getByText("Answers").parentElement;
+        const texts = [...answers.children].map((e) => e.textContent);
 
-        const answers = container.querySelectorAll("answer");
-
-        expect(screen.getAllByText("Answers")).toHaveLength(1);
-        expect(textsOf(answers)).toEqual(["2", "1"]);
+        expect(texts).toEqual(["Answers", "2", "1"]);
     });
 
-    test("from two answer lists show each list as an alternative", () => {
+    test("in branches show each branch's answers under one heading", () => {
         const activity = fixture.practiceWithTeammate;
-        const { container } = render(Activity, { props: { activity } });
+        render(Activity, { props: { activity } });
 
-        const alternatives = [...container.querySelectorAll("alternative")];
-        const answersOf = (a) => textsOf(a.querySelectorAll("answer"));
+        const answers = screen.getByText("Answers").parentElement;
+        const branches = [...answers.querySelectorAll("branch")];
+        const textsOf = (b) => [...b.children].map((e) => e.textContent);
 
-        expect(screen.getAllByText("Answers")).toHaveLength(1);
-        expect(alternatives.map(answersOf)).toEqual([
+        expect(branches.map(textsOf)).toEqual([
             ["1", "Any"],
-            ["2", "1"],
+            ["2", "1", "Any"],
         ]);
     });
 

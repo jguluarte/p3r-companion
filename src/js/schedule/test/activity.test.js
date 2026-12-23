@@ -27,17 +27,21 @@ describe("an activity", () => {
         expect(fixture.fuseOmoikane).toBeInstanceOf(model.Fusion);
     });
 
-    test("holds its answers as one answer list, in order", () => {
-        expect(fixture.kazushi.answers).toEqual([[2, 1]]);
+    test("for a Social Link whose answers branch is a Branched", () => {
+        expect(fixture.practiceWithTeammate).toBeInstanceOf(model.Branched);
     });
 
-    test("holds each of its answer lists, in order", () => {
-        const answers = [
+    test("holds its answers, in order", () => {
+        expect(fixture.kazushi.answers).toEqual([2, 1]);
+    });
+
+    test("holds each of its answer branches, in order", () => {
+        const branches = [
             [1, "Any"],
-            [2, 1],
+            [2, 1, "Any"],
         ];
 
-        expect(fixture.practiceWithTeammate.answers).toEqual(answers);
+        expect(fixture.practiceWithTeammate.answer_branches).toEqual(branches);
     });
 });
 
@@ -114,6 +118,13 @@ describe("an activity's entry", () => {
         const haveAndFuse = { ...havePixie, ...fuseOmoikane };
 
         expect(() => schema.ActivityTypes.parse(haveAndFuse)).toThrow(ZodError);
+    });
+
+    test("refuses answers and answer branches in one entry", () => {
+        const answers = [2, 1];
+        const practice = { ...fixture.raw.practiceWithTeammate, answers };
+
+        expect(() => schema.ActivityTypes.parse(practice)).toThrow(ZodError);
     });
 
     test("refuses a spot without the place it's in", () => {

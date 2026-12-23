@@ -73,13 +73,12 @@ export const kazushi = {
 };
 
 export const practiceWithTeammate = {
-    type: ACTIVITY_TYPES.SOCIAL,
     arcana: "strength",
     text: "Practice with a teammate",
     rank: 2,
-    answers: [
+    answer_branches: [
         [1, "Any"],
-        [2, 1],
+        [2, 1, "Any"],
     ],
 };
 
