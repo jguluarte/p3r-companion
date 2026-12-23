@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import { jackFrost, pixie } from "@js/persona/test/fixtures.js";
+import { nekomata, pixie } from "@js/persona/test/fixtures.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
@@ -251,14 +251,14 @@ describe("a line's Show done", () => {
     });
 
     test("counts the Personas folded away", () => {
-        const pixieAndJackFrost = new model.Compendium({
-            personas: ["Pixie", "Jack Frost"],
+        const pixieAndNekomata = new model.Compendium({
+            personas: ["Pixie", "Nekomata"],
         });
 
         page.data.game.compendium.register(pixie);
-        page.data.game.compendium.register(jackFrost);
+        page.data.game.compendium.register(nekomata);
 
-        render(Activity, { props: { activity: pixieAndJackFrost } });
+        render(Activity, { props: { activity: pixieAndNekomata } });
 
         const name = "Show done: 2 Personas";
 
