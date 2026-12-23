@@ -236,7 +236,7 @@ describe("a line's checked-off state", () => {
     test("stays when its line is reworded", () => {
         const stayAwake = { ...raw.stayAwake, text: "Don't doze off" };
         const day = Day.fromYAML({ ...raw.april21, afternoon: [stayAwake] });
-        const [reworded] = day.times.get(TIME_OF_DAY.afternoon);
+        const [reworded] = day.times[0].activities;
 
         Game.load().checkOff(fixture.stayAwake);
 
@@ -245,7 +245,7 @@ describe("a line's checked-off state", () => {
 
     test("stays when its line moves to another day", () => {
         const day = Day.fromYAML({ ...raw.may6, evening: [raw.stayAwake] });
-        const [moved] = day.times.get(TIME_OF_DAY.evening);
+        const [moved] = day.times[0].activities;
 
         Game.load().checkOff(fixture.stayAwake);
 
