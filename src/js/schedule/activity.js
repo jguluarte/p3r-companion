@@ -1,6 +1,8 @@
 import { ACTIVITY_TYPES, JOB, SOCIAL_STAT } from "@constants";
 import { Arcana } from "@js/arcana/arcana.js";
 
+import * as schema from "./schema.js";
+
 export const activityFactory = (data) => {
     const klass = _MAP.get(data.type) ?? Activity;
     return new klass(data);
