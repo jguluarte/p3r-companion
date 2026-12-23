@@ -96,8 +96,8 @@ something first".
 How he works on it: he walks the chain up from zod, the YAML's way into the
 app, one layer at a time. He changes the shape at an early layer to see what it
 means: what breaks, how many things, and whether the next layer adapts with a
-simple fix. "I expect some things to be the responsibility of an earlier layer
-- many things in fact." He judges each shape where it sits, "rinse repeat until
+simple fix. "I expect some things to be the responsibility of an earlier
+layer - many things in fact." He judges each shape where it sits, "rinse repeat until
 I feel like something is ready."
 
 A break he follows is information, not a reason the change won't work. Show
