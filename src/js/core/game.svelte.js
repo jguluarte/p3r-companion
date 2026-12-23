@@ -27,6 +27,18 @@ export class UnknownTimeOfDay extends Error {
     }
 }
 
+const isSameSave = (save, other) => {
+    if (!save || !other) return false;
+
+    const registered = new Set(save.registered);
+
+    return registered.symmetricDifference(new Set(other.registered)).size === 0;
+};
+
+const isConflict = (deviceSave, accountSave) => {
+    return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
+};
+
 export class Game {
     #date = $state(new Date(2009, 3, 18));
     #timeOfDay = $state(TIME_OF_DAY.evening);
@@ -43,19 +55,30 @@ export class Game {
         const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
         const deviceSave = Device.read();
         const account = await Account.connect();
+        const accountSave = account?.saved;
 
-        if (!account) return new Game(personas, deviceSave.registered);
+        if (isConflict(deviceSave, accountSave)) {
+            return new Game(personas, deviceSave.registered);
+        }
 
-        const save = account.saved ?? deviceSave;
+        const save = deviceSave ?? accountSave;
+        const game = new Game(personas, save?.registered, account);
 
-        if (account.saved) Device.write(save);
-        else account.write(save);
+        if (save) game.#keep(save);
 
-        return new Game(personas, save.registered, account);
+        return game;
+    }
+
+    #keep(save) {
+        if (!isSameSave(Device.read(), save)) Device.write(save);
+        if (!isSameSave(this.#account?.saved, save)) this.#account?.write(save);
     }
 
     #save = () => {
-        const save = { registered: this.compendium.registered };
+        const save = {
+            registered: this.compendium.registered,
+            savedAt: new Date().toISOString(),
+        };
 
         Device.write(save);
         this.#account?.write(save);

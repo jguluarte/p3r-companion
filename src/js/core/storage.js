@@ -6,7 +6,7 @@ export class Device {
     static read() {
         const saved = JSON.parse(localStorage.getItem(Device.#key));
 
-        return schema.Save.parse(saved ?? {});
+        return saved ? schema.Save.parse(saved) : null;
     }
 
     static write(save) {

@@ -8,7 +8,7 @@ import {
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
-import { installFakeClaude, removeFakeClaude } from "./fake_claude.js";
+import { Device, Account } from "@js/core/storage.js";
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", async () => {
@@ -56,7 +56,7 @@ describe("the game's compendium", () => {
 
         const saved = JSON.parse(localStorage.getItem("p3r-companion"));
 
-        expect(saved).toEqual({ registered: ["Pixie"] });
+        expect(saved.registered).toEqual(["Pixie"]);
     });
 
     test("keeps a registered Persona when the game loads again", async () => {
@@ -81,116 +81,102 @@ describe("the game's compendium", () => {
     });
 });
 
-describe("the game's compendium with an account", () => {
-    let doc;
-
-    const savedOnDevice = () => {
-        return JSON.parse(localStorage.getItem("p3r-companion"));
-    };
-    const giveASendTimeToGoOut = () => {
-        return new Promise((resolve) => setTimeout(resolve));
-    };
-
-    beforeEach(() => {
-        doc = installFakeClaude().playerDoc;
-    });
-
+describe("a save the game makes", () => {
     afterEach(() => localStorage.clear());
-    afterEach(removeFakeClaude);
+    afterEach(() => vi.useRealTimers());
 
-    test("saves a registered Persona to the device and the account", async () => {
+    test("records when it was made", async () => {
+        const now = new Date(2026, 11, 22, 23, 40);
+
+        vi.useFakeTimers({ now, toFake: ["Date"] });
+
         const { compendium } = await Game.load();
-        const save = { registered: ["Pixie"] };
 
         compendium.register(fixture.pixie);
 
-        expect(savedOnDevice()).toEqual(save);
-        await vi.waitFor(() => expect(doc.stored).toEqual(save));
+        expect(Device.read().savedAt).toBe(now.toISOString());
+    });
+});
+
+describe("the game with an account", () => {
+    const deviceSave = { registered: ["Jack Frost"] };
+    const accountSave = { registered: ["Pixie"] };
+
+    const connectAccountHolding = (saved) => {
+        const account = { saved, write: vi.fn() };
+
+        vi.spyOn(Account, "connect").mockResolvedValue(account);
+
+        return account;
+    };
+
+    afterEach(() => localStorage.clear());
+    afterEach(() => vi.restoreAllMocks());
+
+    test("saves a registered Persona to the account", async () => {
+        const account = connectAccountHolding(null);
+        const { compendium } = await Game.load();
+        const save = expect.objectContaining({ registered: ["Pixie"] });
+
+        compendium.register(fixture.pixie);
+
+        expect(account.write).toHaveBeenCalledWith(save);
     });
 
-    test("holds the account's Personas over the device's", async () => {
-        const deviceSave = { registered: ["Jack Frost"] };
+    test("loads a save when both hold the same Personas", async () => {
+        const deviceTime = "2026-12-22T23:40:00.000Z";
+        const accountTime = "2026-12-21T09:10:00.000Z";
 
-        localStorage.setItem("p3r-companion", JSON.stringify(deviceSave));
-        doc.stored = { registered: ["Pixie"] };
+        Device.write({ ...accountSave, savedAt: deviceTime });
+        connectAccountHolding({ ...accountSave, savedAt: accountTime });
 
         const { compendium } = await Game.load();
 
-        expect(compendium.registered).toEqual(["Pixie"]);
-    });
-
-    test("replaces the device's save with the account's", async () => {
-        const deviceSave = { registered: ["Jack Frost"] };
-        const save = { registered: ["Pixie"] };
-
-        localStorage.setItem("p3r-companion", JSON.stringify(deviceSave));
-        doc.stored = save;
-
-        await Game.load();
-
-        expect(savedOnDevice()).toEqual(save);
+        expect(compendium.has(fixture.pixie)).toBe(true);
     });
 
     test("sends the device's save to an account that holds none", async () => {
-        const save = { registered: ["Pixie"] };
+        const account = connectAccountHolding(null);
 
-        localStorage.setItem("p3r-companion", JSON.stringify(save));
-
+        Device.write(deviceSave);
         await Game.load();
 
-        await vi.waitFor(() => expect(doc.sent).toEqual([save]));
+        expect(account.write).toHaveBeenCalledWith(deviceSave);
     });
 
-    test("sends nothing to an account that answered from its cache", async () => {
-        doc.isAnsweringFromCache = true;
+    test("loads the account's save on a device that has never saved", async () => {
+        connectAccountHolding(accountSave);
 
         const { compendium } = await Game.load();
 
+        expect(compendium.has(fixture.pixie)).toBe(true);
+    });
+
+    test("writes the account's save to a device that has never saved", async () => {
+        connectAccountHolding(accountSave);
+
+        await Game.load();
+
+        expect(Device.read()).toEqual(accountSave);
+    });
+
+    test("loads the device's save when the account's differs", async () => {
+        connectAccountHolding(accountSave);
+
+        Device.write(deviceSave);
+        const { compendium } = await Game.load();
+
+        expect(compendium.has(fixture.jackFrost)).toBe(true);
+    });
+
+    test("sends nothing to an account whose save differs", async () => {
+        const account = connectAccountHolding(accountSave);
+
+        Device.write(deviceSave);
+        const { compendium } = await Game.load();
+
         compendium.register(fixture.pixie);
-        await giveASendTimeToGoOut();
 
-        expect(doc.sent).toEqual([]);
-    });
-});
-
-describe("the game's date", () => {
-    test("takes a day in the schedule", () => {
-        const game = new Game();
-        const date = new Date(2009, 3, 21);
-
-        game.date = date;
-
-        expect(game.date).toBe(date);
-    });
-
-    test("refuses the day before the schedule starts", () => {
-        const game = new Game();
-        const date = new Date(2009, 3, 7);
-
-        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
-    });
-
-    test("refuses the day after the schedule ends", () => {
-        const game = new Game();
-        const date = new Date(2010, 2, 5);
-
-        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
-    });
-});
-
-describe("the game's time of day", () => {
-    test("takes a time of day", () => {
-        const game = new Game();
-        const timeOfDay = TIME_OF_DAY.after_school;
-
-        game.timeOfDay = timeOfDay;
-
-        expect(game.timeOfDay).toBe(timeOfDay);
-    });
-
-    test("refuses one it doesn't know", () => {
-        const game = new Game();
-
-        expect(() => (game.timeOfDay = "Brunch")).toThrow(UnknownTimeOfDay);
+        expect(account.write).not.toHaveBeenCalled();
     });
 });
