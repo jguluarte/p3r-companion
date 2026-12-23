@@ -1,5 +1,6 @@
 import {
     ACTIVITY_TYPES,
+    JOB,
     LOCATION,
     SCHEDULE_TYPE,
     SOCIAL_STAT,
@@ -57,6 +58,11 @@ export const wildDuckBurger = {
     location: "strip mall",
     text: "Wild Duck Burger",
     rank: 2,
+};
+
+export const washDishes = {
+    job: JOB.cafe,
+    location: "strip mall",
 };
 
 export const goToTartarus = {

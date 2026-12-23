@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import {
-    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES
+    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES, JOB
 } from "@constants";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -51,6 +51,12 @@ export const Stat = Activity.safeExtend({
     rank: RankSchema.optional(),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
+export const Job = Activity.safeExtend({
+    type: auto(ACTIVITY_TYPES.JOB),
+    job: z.enum(JOB),
+    text: auto("Part-time job"),
+});
+
 export const Arcana = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.SOCIAL),
     arcana: z.enum(ARCANA),
@@ -75,7 +81,7 @@ export const Fusion = z.strictObject({
 });
 
 const _activityUnion = z.union([
-    Arcana, Branched, Compendium, Fusion, Stat,
+    Arcana, Branched, Compendium, Fusion, Stat, Job,
 
     // the default goes last
     Activity,

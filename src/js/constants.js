@@ -65,6 +65,8 @@ export const SOCIAL_STAT = constantFromList(strList(`
     charm courage academics
 `));
 
+export const JOB = constantFromList(strList("cafe"));
+
 // FIXME: not sure if we need this anymore...
 export const SCHEDULE_TYPE = constantFromList(strList(`
     stat money social warning
@@ -80,4 +82,5 @@ export const ACTIVITY_TYPES = Object.freeze({
     PERSONA: "persona",
     FUSION: "fusion",
     BRANCHED: "branched",
+    JOB: "job",
 })

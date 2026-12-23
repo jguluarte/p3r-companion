@@ -15,6 +15,14 @@ describe("an activity", () => {
         expect(fixture.stayAwake).toBeInstanceOf(model.Stat);
     });
 
+    test("for a part-time job is a Job", () => {
+        expect(fixture.washDishes).toBeInstanceOf(model.Job);
+    });
+
+    test("for a part-time job raises the stats its job raises", () => {
+        expect(fixture.washDishes.stat).toEqual(["charm", "courage"]);
+    });
+
     test("for a Social Link is a Social", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
@@ -62,6 +70,15 @@ describe("an activity's tags", () => {
         expect(fixture.stayAwake.tags).toEqual(["academics", "school"]);
     });
 
+    test("for a job name the job, then the stats it raises", () => {
+        expect(fixture.washDishes.tags).toEqual([
+            "cafe",
+            "charm",
+            "courage",
+            "strip mall",
+        ]);
+    });
+
     test("for a Social Link name its Arcana in place of the type", () => {
         expect(fixture.goIntoBookworms.tags).toEqual([
             "hierophant",
@@ -99,6 +116,31 @@ describe("an activity's entry", () => {
         const { stat, ...stayAwake } = fixture.raw.stayAwake;
 
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
+    });
+
+    test("for a job reads as a Part-time job", () => {
+        const washDishes = schema.ActivityTypes.parse(fixture.raw.washDishes);
+
+        expect(washDishes.type).toBe("job");
+        expect(washDishes.text).toBe("Part-time job");
+    });
+
+    test("refuses a job the game doesn't have", () => {
+        const washDishes = { ...fixture.raw.washDishes, job: "lifeguard" };
+
+        expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
+    });
+
+    test("refuses a job that writes its own stats", () => {
+        const washDishes = { ...fixture.raw.washDishes, stat: "academics" };
+
+        expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
+    });
+
+    test("refuses a job with a rank", () => {
+        const washDishes = { ...fixture.raw.washDishes, rank: 2 };
+
+        expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
     });
 
     test("refuses an Arcana the game doesn't have", () => {

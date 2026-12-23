@@ -59,6 +59,14 @@ describe("an activity's line", () => {
 
         expect(screen.getAllByText("→ strength 2")).toHaveLength(1);
     });
+
+    test("for a job reads Part-time job with its tags", () => {
+        render(Activity, { props: { activity: fixture.washDishes } });
+
+        const name = "cafe charm courage strip mall Part-time job";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
 });
 
 describe("an activity's answers", () => {
