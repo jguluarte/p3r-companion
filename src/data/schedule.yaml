@@ -2955,3 +2955,337 @@
       rank: 10
   evening:
     - text: Tea with Mitsuru
+
+- date: 2009-12-01
+  evening:
+    - text: "Fuuka: garden with her"
+
+- date: 2009-12-02
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 3
+      activities:
+        - answers: [2, 2, 2, 2]
+  evening:
+    - text: "Junpei: garden with him"
+
+- date: 2009-12-03
+  evening:
+    - location: club escapade
+      text: Buy all notes from the suspicious man
+    - location: dorm
+      text: "Dorm computer: Ninja Fansite Note"
+
+- date: 2009-12-04
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 4
+      activities:
+        - answers: [2, 1, Any]
+  evening:
+    - text: Brush Koromaru
+
+- date: 2009-12-05
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 5
+      activities:
+        - answers: [2, 1, 2]
+  evening:
+    - location: dorm
+      text: "Dorm computer: History Website Note"
+
+- date: 2009-12-06
+  daytime:
+    - type: optional
+      text: "Shopping channel: Hogyoku Apple set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 9
+      activities:
+        - answers: [2]
+  evening:
+    - text: Brush Koromaru
+
+- date: 2009-12-07
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: the ozone layer"
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 6
+      activities:
+        - answers: [1, Any, 2, 3]
+  evening:
+    - location: dorm
+      text: "Dorm computer: Assassin Site Note"
+
+- date: 2009-12-08
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 7
+      activities:
+        - answers: [1]
+  evening:
+    - text: Walk Koromaru with Chihiro
+
+- date: 2009-12-09
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Kido"
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 8
+      activities:
+        - answers: [Any, 1, 1, 2, 1]
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with Ken and Koromaru (optional)
+
+- date: 2009-12-10
+  evening:
+    - location: dorm
+      text: "Dorm computer: Dating Site Note, pick Yukari"
+
+- date: 2009-12-11
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: lives"
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 10
+  evening:
+    - location: club escapade
+      text: Buy another Dating Site Note
+    - location: dorm
+      text: "Dorm computer: Dating Site Note, pick the old couple"
+
+- date: 2009-12-12
+  afternoon:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 10
+
+- date: 2009-12-13
+  daytime:
+    - type: optional
+      text: "Shopping channel: Victory Headband set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 10
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with everyone (optional)
+
+- date: 2009-12-14
+  morning:
+    - location: school
+      text: "Exam answer: the number zero"
+
+- date: 2009-12-15
+  morning:
+    - location: school
+      text: "Exam answer: maltose"
+
+- date: 2009-12-16
+  morning:
+    - location: school
+      text: "Exam answer: Venus"
+
+- date: 2009-12-17
+  morning:
+    - location: school
+      text: "Exam answer: Murasaki-no-Ue"
+
+- date: 2009-12-18
+  morning:
+    - location: school
+      text: "Exam answer: Geeses"
+
+- date: 2009-12-19
+  evening:
+    - type: optional
+      text: Walk Koromaru with Kenji
+
+- date: 2009-12-20
+  daytime:
+    - type: optional
+      text: "Shopping channel: Pink Duffle Coat set"
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 9
+      activities:
+        - answers: [1, 2, 1, 1]
+  evening:
+    - type: request
+      text: Accept Elizabeth's request 97 (missable)
+      activities:
+        - location: strip mall
+          sub_location: 2f
+          text: Talk to the man
+    - location: dorm
+      text: "Dorm computer: Image Muscle Trainer"
+
+- date: 2009-12-21
+  lunch:
+    - location: school
+      text: "Exam results: top score"
+  afternoon:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: optional
+      text: Mitsuru's exam reward
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 10
+  evening:
+    - type: optional
+      text: Walk Koromaru with Fuuka
+
+- date: 2009-12-22
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: euphoria"
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 10
+
+- date: 2009-12-23
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 10
+  evening:
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      text: Reach floor 226
+    - location: tartarus
+      text: Reach level 47
+    - type: optional
+      location: tartarus
+      text: Open the deepest Monad Passage chest on 225F
+    - location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - type: optional
+      location: tartarus
+      text: Rescue 2 missing persons
+
+- date: 2009-12-24
+  after_school:
+    - type: optional
+      text: Christmas Eve date
+  evening:
+    - type: money
+      text: Sell materials (under ¥100,000? reload)
+    - type: optional
+      location: police station
+      text: Reward
+    - location: dorm
+      text: "Dorm computer: Veggie Farmer Sim"
+
+- date: 2009-12-25
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 10
+  evening:
+    - text: Watch TV with Ken
+
+- date: 2009-12-26
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 10
+  evening:
+    - text: Watch TV with Akihiko
+
+- date: 2009-12-27
+  daytime:
+    - type: optional
+      text: "Shopping channel: Ruby set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 10
+  evening:
+    - text: Make coffee with Ken
+
+- date: 2009-12-28
+  daytime:
+    - type: optional
+      location: station
+      sub_location: screen shot
+      text: Watch a movie
+  evening:
+    - text: Tea with Mitsuru
+
+- date: 2009-12-29
+  evening:
+    - text: Watch TV with Yukari
+
+- date: 2009-12-30
+  evening:
+    - story: true
+      text: Story event (A Newfound Strength)
+    - location: dorm
+      text: "Dorm computer: Part-Time Master"
+
+- date: 2009-12-31
+  evening:
+    - text: In your room pick 1, 1 for the good ending path
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 10
+    - type: social
+      arcana: judgement
+      story: true
+      text: Story event
+      rank: 1
