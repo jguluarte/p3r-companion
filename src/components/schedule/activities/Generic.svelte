@@ -3,7 +3,7 @@
     import Tags from "./Tags.svelte";
     import Activity from "./Activity.svelte";
 
-    let   { activity, withTitle, children, ...rest } = $props();
+    let   { activity, withTitle, ...rest } = $props();
 
     const { story, tags, activities } = $derived(activity);
 </script>
@@ -28,7 +28,4 @@
             {/each}
         </nested>
     {/if}
-
-    <!-- Do we need this? -->
-    {@render children?.()}
 </activity>
