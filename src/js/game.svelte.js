@@ -27,17 +27,17 @@ export class UnknownTimeOfDay extends Error {
     }
 }
 
-class Save {
+class Device {
     static #key = "p3r-companion";
 
     static read() {
-        const saved = JSON.parse(localStorage.getItem(Save.#key));
+        const saved = JSON.parse(localStorage.getItem(Device.#key));
 
         return schema.Save.parse(saved ?? {});
     }
 
     static write(save) {
-        localStorage.setItem(Save.#key, JSON.stringify(save));
+        localStorage.setItem(Device.#key, JSON.stringify(save));
     }
 }
 
@@ -52,7 +52,7 @@ export class Game {
     }
 
     static load() {
-        const { registered } = Save.read();
+        const { registered } = Device.read();
 
         return new Game(jsyaml.load(personasYaml), registered);
     }
@@ -80,7 +80,7 @@ export class Game {
     }
 
     #save() {
-        Save.write({ registered: [...this.#registered] });
+        Device.write({ registered: [...this.#registered] });
     }
 
     get date() {
