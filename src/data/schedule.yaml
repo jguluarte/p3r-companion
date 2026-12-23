@@ -3289,3 +3289,328 @@
       story: true
       text: Story event
       rank: 1
+
+- date: 2010-01-01
+  daytime:
+    - text: Talk to Mitsuru when you're ready to leave the shrine
+  evening:
+    - text: Watch TV with Ken
+
+- date: 2010-01-02
+  evening:
+    - type: optional
+      text: Command room videos
+    - text: Watch TV with Akihiko
+
+- date: 2010-01-03
+  evening:
+    - type: stat
+      stat: charm
+      location: dorm
+      text: "Dorm computer: Pickup Line Master (optional)"
+
+- date: 2010-01-04
+  evening:
+    - text: Tea with Mitsuru
+
+- date: 2010-01-05
+  evening:
+    - type: stat
+      stat: academics
+      location: dorm
+      text: "Dorm computer: Sage Brain Training (optional)"
+
+- date: 2010-01-06
+  daytime:
+    - type: social
+      arcana: justice
+      text: Accept Chihiro's phone invite (optional)
+  evening:
+    - text: Read with Aigis
+
+- date: 2010-01-07
+  daytime:
+    - type: social
+      arcana: lovers
+      text: Accept Yukari's phone invite (optional)
+  evening:
+    - type: optional
+      text: Walk Koromaru with Aigis
+
+- date: 2010-01-08
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: the underworld"
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis in the classroom (People Person)
+      rank: 1
+
+- date: 2010-01-09
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 10
+  evening:
+    - text: "Aigis: garden with her"
+
+- date: 2010-01-10
+  evening:
+    - text: "Aigis: garden with her"
+
+- date: 2010-01-11
+  evening:
+    - type: stat
+      stat: courage
+      location: dorm
+      text: "Dorm computer: Sengoku Chronicles"
+
+- date: 2010-01-12
+  afternoon:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 2
+      activities:
+        - answers: [1]
+
+- date: 2010-01-13
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 3
+      activities:
+        - answers: [Any, 2]
+  evening:
+    - text: Read with Aigis
+
+- date: 2010-01-14
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 4
+      activities:
+        - answers: [2, 1, Any]
+
+- date: 2010-01-15
+  afternoon:
+    - location: school
+      text: "Class question: any answer"
+  evening:
+    - text: Watch TV with Ken
+
+- date: 2010-01-16
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 5
+      activities:
+        - answers: [1]
+  evening:
+    - text: "Junpei: garden with him"
+
+- date: 2010-01-17
+  evening:
+    - location: club escapade
+      text: Talk to the suspicious-looking man, agree to meet the Messiah
+
+- date: 2010-01-18
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Circe"
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 6
+      activities:
+        - answers: [2]
+  evening:
+    - text: Read with Junpei
+
+- date: 2010-01-19
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 7
+      activities:
+        - answers: [Any, Any, Any]
+
+- date: 2010-01-20
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 10
+  evening:
+    - location: club escapade
+      text: Buy Believer's Blog Note
+    - location: dorm
+      text: "Dorm computer: Believer's Blog Note"
+
+- date: 2010-01-21
+  evening:
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Reach floor 227
+      rank: 2
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Clear floor 230
+      rank: 3
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Clear floor 236
+      rank: 4
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Clear floor 241
+      rank: 5
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Clear floor 246
+      rank: 6
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Clear floor 247
+      rank: 7
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Clear floor 253
+      rank: 8
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Clear floor 254
+      rank: 9
+    - type: social
+      arcana: judgement
+      location: tartarus
+      text: Reach floor 256
+      rank: 10
+    - type: optional
+      location: tartarus
+      text: Open the deepest Monad Passage chest on 255F
+    - location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - type: optional
+      location: tartarus
+      text: Rescue 2 missing persons
+    - location: tartarus
+      text: Defeat the Reaper (Reaper Reaped)
+    - text: Reach level 91, fuse Messiah (Path to Salvation)
+
+- date: 2010-01-22
+  afternoon:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: money
+      text: Sell materials (under ¥100,000? reload)
+    - type: optional
+      location: police station
+      text: Reward
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 8
+      activities:
+        - answers: [2, Any, 1]
+
+- date: 2010-01-23
+  evening:
+    - text: "Junpei: garden with him"
+
+- date: 2010-01-25
+  afternoon:
+    - location: school
+      text: "Class question: any answer"
+
+- date: 2010-01-26
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 10
+  evening:
+    - location: velvet room
+      text: Receive the Colorless Mask
+
+- date: 2010-01-27
+  evening:
+    - text: Free time
+
+- date: 2010-01-28
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - text: Free time
+  evening:
+    - text: Free time
+
+- date: 2010-01-29
+  after_school:
+    - text: Free time
+  evening:
+    - type: optional
+      text: Walk Koromaru with everyone
+
+- date: 2010-01-30
+  after_school:
+    - text: Free time
+  evening:
+    - type: deadline
+      text: >-
+        Tomorrow is the last day to trade gems at the antique shop: farm
+        gems in Tartarus tonight if needed
+
+- date: 2010-01-31
+  daytime:
+    - type: optional
+      text: Command room video
+    - text: Free time
+  evening:
+    - type: deadline
+      text: "Point of no return: buy what you need"
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - type: request
+      location: tartarus
+      text: >-
+        Accept request 101 and beat Elizabeth at the deepest Monad Passage
+        spot on 255F (optional)
+    - type: request
+      text: Finish any other Elizabeth requests (optional)
+    - location: tartarus
+      text: Reach the top floor and beat Nyx
