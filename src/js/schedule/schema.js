@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import {
-    SCHEDULE_TYPE, SOCIAL_STAT, TIME_OF_DAY, STAT, ARCANA
+    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES
 } from "@constants";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -26,41 +26,38 @@ function enumOf(...lists) {
     return z.enum( Object.assign({}, ...lists) );
 }
 
-const LocationSchema = listify( z.string() );
-const RankSchema = z.union([ z.string(), z.int() ]);
-
-const autoLit    = (v) => z.literal(v).default(v);
+const auto    = (v) => z.literal(v).default(v);
 const StringList = listify( z.string() );
+
+const RankSchema = z.union([ z.string(), z.int() ]);
 
 
 export const Activity = z.strictObject({
     type: z.string(),
     text: z.string(),
     story: z.boolean().default(false),
-    answers: z.array(z.any()),
     location: z.string(),
     sub_location: z.string(),
 
     get activities() {
         return z.array(ActivityTypes);
     }
+}).partial();
 
-}).partial().refine(({ location, sub_location }) => !sub_location || location);
-
-const SocialStat = Activity.safeExtend({
-    type: autoLit("stat"),
+export const Stat = Activity.safeExtend({
+    type: auto(ACTIVITY_TYPES.STAT),
     stat: listify( z.enum(SOCIAL_STAT) ),
     rank: RankSchema.optional(),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
-const Arcana = Activity.safeExtend({
-    type: autoLit("social"),
+export const Arcana = Activity.safeExtend({
+    type: auto(ACTIVITY_TYPES.SOCIAL),
     arcana: z.enum(ARCANA),
     rank: RankSchema.optional(),
 });
 
-const Persona = Activity.safeExtend({
-    type: autoLit("persona"),
+export const Persona = z.strictObject({
+    type: auto(ACTIVITY_TYPES.PERSONA),
     personas: StringList.optional(),
     fusions: StringList.optional(),
 }).refine(
@@ -68,15 +65,29 @@ const Persona = Activity.safeExtend({
     {error: "need personas or fusions"},
 );
 
+export const Answers = z.strictObject({
+    type: auto(ACTIVITY_TYPES.ANSWERS),
+    text: auto("Answers"),
+    answers: z.array(z.any()),
+});
+
+export const Steps = z.strictObject({
+    type: auto(ACTIVITY_TYPES.STEPS),
+    text: z.string().optional(),
+    steps: z.array(z.any()),
+});
+
 // prettier-ignore
 export const ActivityTypes = z.union([
     Arcana,
     Persona,
-    SocialStat,
+    Stat,
+    Answers,
+    Steps,
 
-    // the default
+    // the default goes last
     Activity,
-]);
+]).refine(({ location, sub_location }) => !sub_location || location);
 
 
 // prettier-ignore
@@ -88,30 +99,3 @@ export const Day = z.strictObject({
         )
     ),
 });
-
-// const ScheduleSchema = z.strictObject({
-//     date: z.date().transform(localDay),
-//     time: z.enum(TIME_OF_DAY),
-//     location: LocationSchema.default([]),
-//     forced: z.boolean().default(false),
-//     text: z.string(),
-// });
-
-// // prettier-ignore
-// export const ActivitySchema = ScheduleSchema.extend({
-//     type: z.enum(SCHEDULE_TYPE).optional(),
-//     stat: z.enum(SOCIAL_STAT).optional(),
-//     rank: z.int().min(1).optional(),
-
-// }).refine(({ type, stat }) => type !== SCHEDULE_TYPE.stat || stat, {
-//     error: "A stat entry names its stat",
-// });
-
-// const AnswerSchema = z.union([z.int().min(1), z.literal("Any")]);
-
-// export const SocialLinkEventSchema = ScheduleSchema.extend({
-//     type: z.literal(SCHEDULE_TYPE.social),
-//     arcana: z.string(),
-//     rank: z.int().min(1).max(10).optional(),
-//     answers: z.array(AnswerSchema).default([]),
-// });

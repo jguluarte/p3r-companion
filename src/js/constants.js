@@ -1,3 +1,6 @@
+export const LOCALE = "en-US";
+export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
+
 // Utilities
 const strList = (s) => s.trim().split(/\s+/);
 
@@ -20,8 +23,6 @@ function withAcronyms(constant, overrides = {}) {
     return Object.freeze(Object.fromEntries(acronyms));
 }
 
-export const LOCALE = "en-US";
-export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
 
 // Time of day
 export const TIME_OF_DAY = constantFromList(strList(`
@@ -64,7 +65,7 @@ export const SOCIAL_STAT = constantFromList(strList(`
     charm courage academics
 `));
 
-// Not sure if this is appropriate anymore.
+// FIXME: not sure if we need this anymore...
 export const SCHEDULE_TYPE = constantFromList(strList(`
     stat money social warning
 `));
@@ -73,6 +74,10 @@ export const LOCATION = constantFromList(
     strList("dorm school tartarus")
 );
 
-// export const ACTIVITY_TYPES = Object.freeze({
-//     ...STAT, ...SOCIAL_STAT, ...ARCANA,
-// })
+export const ACTIVITY_TYPES = Object.freeze({
+    STAT: "stat",
+    SOCIAL: "social",
+    PERSONA: "persona",
+    ANSWERS: "answers",
+    STEPS: "steps",
+})

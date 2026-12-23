@@ -1,28 +1,82 @@
-import { SCHEDULE_TYPE } from "@constants";
+import { ACTIVITY_TYPES } from "@constants";
 import { Arcana } from "@js/arcana/arcana.js";
 
-export class Activity {
+import * as schema from "./schema.js";
+
+export const activityFactory = (data) => {
+    const klass = _MAP.get(data.type) ?? Activity;
+    return new klass(data);
+};
+
+class BaseActivity {
     constructor(data) {
         Object.assign(this, data);
-
-        this.activities = (data.activities ?? []).map(Activity.load);
     }
 
-    static load(data) {
-        const ActivityClass = ACTIVITY_CLASS[data.type] ?? Activity;
+    get tags() {
+        return this._tags.filter(Boolean);
+    }
 
-        return new ActivityClass(data);
+    get _tags() {
+        return [
+            this.story && "story",
+            this.type,
+            this.location,
+            this.sub_location,
+        ]
     }
 }
 
-export class SocialLinkEvent extends Activity {
+export class Activity extends BaseActivity {
     constructor(data) {
         super(data);
-
-        this.arcana = new Arcana(data.arcana);
+        this.activities = (data.activities ?? []).map(activityFactory);
     }
 }
 
-const ACTIVITY_CLASS = {
-    [SCHEDULE_TYPE.social]: SocialLinkEvent,
-};
+class RankedActivity extends Activity {
+    constructor(data) {
+        super(data);
+        this.type = this.stat
+    }
+
+    get _tags() {
+        return super._tags.flat()
+    }
+
+    get hasRankUp() {
+        return !!this.rank;
+    }
+}
+
+export class Stat extends RankedActivity { }
+
+export class Social extends RankedActivity {
+    get stat() {
+        return [this.arcana]
+    }
+}
+
+export class Persona extends BaseActivity {
+    _tags = [];
+}
+
+export class Steps extends BaseActivity {
+    _tags = [];
+}
+
+export class Answers extends BaseActivity {
+    _tags = [];
+
+    get steps() {
+        return this.answers;
+    }
+}
+
+const _MAP = new Map([
+    [ACTIVITY_TYPES.STAT, Stat],
+    [ACTIVITY_TYPES.SOCIAL, Social],
+    [ACTIVITY_TYPES.PERSONA, Persona],
+    [ACTIVITY_TYPES.ANSWERS, Answers],
+    [ACTIVITY_TYPES.STEPS, Steps],
+]);

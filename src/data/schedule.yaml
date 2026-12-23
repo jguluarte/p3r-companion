@@ -95,7 +95,11 @@
     - type: social
       arcana: strength
       text: Yuko event
-      answers: [1, 1]
+      activities:
+        - type: steps
+          text: Answers
+          steps: [1, 1]
+
   evening:
     - location: dorm
       sub_location: 2f vending machine
