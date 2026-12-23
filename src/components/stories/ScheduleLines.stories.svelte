@@ -1,46 +1,45 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { Timeline } from "@js/schedule/timeline.js";
-    import * as fixture from "@js/schedule/test/fixtures.js";
-    import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+    import { Day } from "@js/schedule/timeline.js";
+    import { raw } from "@js/schedule/test/fixtures.js";
 
     import Month from "../schedule/Month.svelte";
 
     const { Story } = defineMeta({ title: "Schedule lines" });
 
-    const activities = [
-        fixture.stayAwake,
-        fixture.buyWeapons,
-        fixture.buyTakoyaki,
-        fixture.storyBattle,
-        fixture.sellMaterials,
-    ].map(Activity.fromYAML);
+    const date = new Date("2009-04-21");
 
-    const reachFloor = Activity.fromYAML(fixture.reachFloor);
-    const reachLevel = Activity.fromYAML(fixture.reachLevel);
-    const wildDuckBurger = Activity.fromYAML(fixture.wildDuckBurger);
-    const joinTrackTeam = SocialLinkEvent.fromYAML(fixture.joinTrackTeam);
+    const dayWith = (...evening) => Day.fromYAML({ date, evening });
 
-    const monthOf = (...schedules) => new Timeline(schedules).months[0];
+    const edges = dayWith(
+        raw.stayAwake,
+        raw.buyWeapons,
+        raw.buyTakoyaki,
+        raw.storyBattle,
+        raw.sellMaterials,
+        raw.goIntoBookworms,
+    );
+    const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
+    const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 </script>
 
 <Story name="Edges" asChild>
     <main>
-        <Month month={monthOf(...activities, joinTrackTeam)} />
+        <Month days={[edges]} />
     </main>
 </Story>
 
 <Story name="Checked off" asChild>
     <main {@attach checkOffFirst}>
-        <Month month={monthOf(reachFloor, reachLevel)} />
+        <Month days={[darkHour]} />
     </main>
 </Story>
 
 <Story name="Rank up" asChild>
     <main>
-        <Month month={monthOf(wildDuckBurger, joinTrackTeam)} />
+        <Month days={[rankUps]} />
     </main>
 </Story>
