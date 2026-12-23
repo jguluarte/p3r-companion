@@ -13,3 +13,65 @@ export class Device {
         localStorage.setItem(Device.#key, JSON.stringify(save));
     }
 }
+
+export class Account {
+    static #name = "p3r-companion";
+    static #timeLimit = 10_000;
+
+    #document;
+    #lastWrite = Promise.resolve();
+
+    constructor(document, saved) {
+        this.#document = document;
+        this.saved = saved;
+    }
+
+    static connect() {
+        const reached = Account.#reach().catch(() => null);
+
+        const timeUp = new Promise((resolve) => {
+            setTimeout(() => resolve(null), Account.#timeLimit);
+        });
+
+        return Promise.race([reached, timeUp]);
+    }
+
+    static async #reach() {
+        const document = await Account.#playerDocument();
+
+        if (!document) return null;
+
+        const snapshot = await document.get();
+
+        if (snapshot.metadata.fromCache) return null;
+
+        const saved = snapshot.exists
+            ? schema.Save.parse(snapshot.data())
+            : null;
+
+        return new Account(document, saved);
+    }
+
+    static async #playerDocument() {
+        if (!window.claude) return null;
+
+        const [db, user] = await Promise.all([
+            window.claude.use("db"),
+            window.claude.use("user"),
+        ]);
+
+        if (!db || !user) return null;
+
+        const id = await user.id();
+
+        return db.doc(`data/users/${id}/${Account.#name}`);
+    }
+
+    write(save) {
+        const send = () => this.#document.set(save);
+
+        this.#lastWrite = this.#lastWrite.then(send).catch(console.error);
+
+        return this.#lastWrite;
+    }
+}
