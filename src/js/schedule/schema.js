@@ -57,6 +57,11 @@ export const Arcana = Activity.safeExtend({
     rank: RankSchema.optional(),
 });
 
+export const Branched = Arcana.omit({ answers: true }).safeExtend({
+    type: auto(ACTIVITY_TYPES.BRANCHED),
+    answer_branches: z.array( z.array(z.any()) ),
+});
+
 export const Compendium = z.strictObject({
     type: auto(ACTIVITY_TYPES.PERSONA),
     text: auto("Personas"),
@@ -71,7 +76,7 @@ export const Fusion = z.strictObject({
 
 // prettier-ignore
 const _activityUnion = z.union([
-    Arcana, Compendium, Fusion, Stat,
+    Arcana, Branched, Compendium, Fusion, Stat,
 
     // the default goes last
     Activity,

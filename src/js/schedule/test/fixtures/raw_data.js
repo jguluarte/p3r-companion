@@ -72,6 +72,16 @@ export const kazushi = {
     answers: [2, 1],
 };
 
+export const practiceWithTeammate = {
+    arcana: "strength",
+    text: "Practice with a teammate",
+    rank: 2,
+    answer_branches: [
+        [1, "Any"],
+        [2, 1, "Any"],
+    ],
+};
+
 export const goIntoBookworms = {
     type: ACTIVITY_TYPES.SOCIAL,
     arcana: "hierophant",

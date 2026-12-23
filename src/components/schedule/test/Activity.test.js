@@ -44,6 +44,13 @@ describe("an activity's line", () => {
 
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
     });
+
+    test("whose answers branch shows the rank it raises its Arcana to", () => {
+        const activity = fixture.practiceWithTeammate;
+        render(Activity, { props: { activity } });
+
+        expect(screen.getAllByText("→ strength 2")).toHaveLength(1);
+    });
 });
 
 describe("an activity's answers", () => {
@@ -54,6 +61,20 @@ describe("an activity's answers", () => {
         const texts = [...answers.children].map((e) => e.textContent);
 
         expect(texts).toEqual(["Answers", "2", "1"]);
+    });
+
+    test("in branches show each branch's answers under one heading", () => {
+        const activity = fixture.practiceWithTeammate;
+        render(Activity, { props: { activity } });
+
+        const answers = screen.getByText("Answers").parentElement;
+        const branches = [...answers.querySelectorAll("branch")];
+        const textsOf = (b) => [...b.children].map((e) => e.textContent);
+
+        expect(branches.map(textsOf)).toEqual([
+            ["1", "Any"],
+            ["2", "1", "Any"],
+        ]);
     });
 
     test("have no checkbox of their own", () => {

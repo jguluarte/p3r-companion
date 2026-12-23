@@ -1066,8 +1066,13 @@ month {
             color: $text-color-alt;
 
             header,
+            branch,
             answer {
                 display: block;
+            }
+
+            branch + branch::before {
+                content: "or";
             }
 
             answer {
