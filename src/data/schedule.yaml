@@ -1507,3 +1507,370 @@
       stat: academics
       location: strip mall
       text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-01
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 7
+      activities:
+        - answers: [2, 1]
+
+- date: 2009-08-02
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-03
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 7
+      activities:
+        - answers: [Any, Any]
+  evening:
+    - type: request
+      text: "Fuuka: get Christmas Star, finish request 43 (missable)"
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      text: Reach floor 92
+    - location: tartarus
+      text: Reach level 31
+    - location: tartarus
+      text: >-
+        Open the deepest Monad Passage chest on 91F (Beyond the
+        Darkness)
+    - location: tartarus
+      text: Use a Theurgy with Aigis
+    - location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - type: optional
+      location: tartarus
+      text: Rescue 2 missing persons
+
+- date: 2009-08-04
+  daytime:
+    - type: money
+      text: Sell materials (under ¥100,000? reload)
+    - type: optional
+      location: police station
+      text: Reward
+    - type: social
+      arcana: strength
+      text: Accept Yuko's phone invite
+      activities:
+        - answers: [3]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 8
+      activities:
+        - answers: [2]
+
+- date: 2009-08-05
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-08-06
+  dark_hour:
+    - story: true
+      text: Story battle
+    - type: optional
+      location: tartarus
+      text: "Twilight Fragments: 21M dead end and 33M opening"
+
+- date: 2009-08-07
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 2
+      activities:
+        - answers: [2, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 5
+
+- date: 2009-08-08
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 9
+      activities:
+        - answers: [1]
+
+- date: 2009-08-09
+  daytime:
+    - type: optional
+      text: "Shopping channel: Isotope Soda set"
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-11
+  daytime:
+    - location: school
+      text: Summer school
+
+- date: 2009-08-12
+  daytime:
+    - location: school
+      text: Summer school
+
+- date: 2009-08-13
+  daytime:
+    - location: school
+      text: Summer school
+
+- date: 2009-08-14
+  daytime:
+    - location: school
+      text: Summer school
+
+- date: 2009-08-15
+  daytime:
+    - location: school
+      text: Summer school
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka (Unbreakable Link)
+      rank: 10
+
+- date: 2009-08-16
+  daytime:
+    - text: Shrine visit, pick anyone
+
+- date: 2009-08-17
+  daytime:
+    - type: optional
+      text: "Shopping channel: Curse Paper set"
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 8
+      activities:
+        - answers: [1, 1, 1]
+  evening:
+    - text: Watch TV with Koromaru
+
+- date: 2009-08-18
+  daytime:
+    - type: social
+      arcana: moon
+      text: Nozomi
+  evening:
+    - type: stat
+      stat: academics
+      text: Study in your room
+
+- date: 2009-08-19
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 3
+      activities:
+        - answers: [1, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-08-20
+  daytime:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-21
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 4
+      activities:
+        - answers: [1, 1, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-22
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-08-23
+  daytime:
+    - type: optional
+      text: "Shopping channel: Soul Spinach Sprout set"
+    - type: social
+      arcana: sun
+      location: naganaki shrine
+      text: Agree to find the thin young man's pen
+    - type: social
+      arcana: sun
+      location: dorm
+      text: Get the Red Fountain Pen from Koromaru's paw
+    - type: social
+      arcana: sun
+      text: Return the pen
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-24
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 9
+      activities:
+        - answers: [1]
+  evening:
+    - text: Watch TV with Koromaru
+
+- date: 2009-08-25
+  daytime:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 6
+      activities:
+        - answers: [2, Any]
+  evening:
+    - text: Read with Fuuka (Through Thick and Thin)
+
+- date: 2009-08-26
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 5
+      activities:
+        - answers: [2, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-08-27
+  daytime:
+    - type: request
+      text: Request 58 chain (missable)
+      activities:
+        - text: Station alley man
+        - text: Man outside
+        - text: Strip Mall kid
+        - text: Report back
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 7
+      activities:
+        - answers: [1, 2, 3]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-28
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 6
+      activities:
+        - answers: [Any, Any, Any, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-29
+  daytime:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 8
+      activities:
+        - answers: [2, Any, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-08-30
+  daytime:
+    - type: optional
+      text: "Shopping channel: Fierce Sutra set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 2
+      activities:
+        - answers: [2, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-31
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 10
+  evening:
+    - text: Watch TV with Koromaru
