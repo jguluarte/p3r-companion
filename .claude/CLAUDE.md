@@ -139,7 +139,8 @@ can uncheck it in that time. There is no Undo popup, and the item he's
 looking at stays where it is on screen as items fold away.
 
 Fuse inputs autocomplete Persona names. Anywhere he'll see it, the page says
-"checked off", never the past tense of "tick".
+"checked off", never the past tense of "tick". The control that shows what's
+done says "Show completed" and "Hide completed", his words on #113.
 
 ### Game data
 
