@@ -37,16 +37,32 @@ const isConflict = (deviceSave, accountSave) => {
     return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
 };
 
+export class Conflict {
+    #account;
+
+    constructor(deviceSave, account) {
+        this.deviceSave = deviceSave;
+        this.accountSave = account.saved;
+        this.#account = account;
+    }
+
+    async resolve(save) {
+        Device.write(save);
+        await this.#account.write(save);
+    }
+}
+
 export class Game {
     #date = $state(new Date(2009, 3, 18));
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
     #account;
 
-    constructor(personas, registered, account) {
+    constructor(personas, registered, account, conflict = null) {
         this.personas = personas;
         this.compendium = new Compendium(registered, this.#save);
         this.#account = account;
+        this.conflict = conflict;
     }
 
     static new() {
@@ -60,7 +76,9 @@ export class Game {
         const accountSave = account?.saved;
 
         if (isConflict(deviceSave, accountSave)) {
-            return new Game(personas, deviceSave.registered);
+            const conflict = new Conflict(deviceSave, account);
+
+            return new Game(personas, deviceSave.registered, null, conflict);
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
