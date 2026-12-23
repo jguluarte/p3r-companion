@@ -7,7 +7,7 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
-$line-spacing: 1.45;
+$body-line-height: 1.45;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
@@ -86,7 +86,7 @@ $arcana-corner-radius: 10px;
 
 body {
     color: $text-color;
-    font: 16px/#{$line-spacing} $body-font;
+    font: 16px/#{$body-line-height} $body-font;
 }
 
 a {
@@ -1050,7 +1050,7 @@ month {
             border-left: 3px solid var(--arcana-color);
 
             // in em, so its text keeps this height as it shrinks
-            line-height: $line-spacing * 1em;
+            line-height: $body-line-height * 1em;
 
             label {
                 gap: 8px;

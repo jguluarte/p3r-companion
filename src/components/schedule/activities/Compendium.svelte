@@ -1,13 +1,11 @@
-<script module>
-    export const HOLD_MS = 2000;
-</script>
-
 <script>
     import { page } from "$app/state";
     import { SvelteMap } from "svelte/reactivity";
 
     import Persona from "./Persona.svelte";
     import GenericActivity from "./Generic.svelte";
+
+    const HOLD_MS = 2000;
 
     let { activity } = $props();
 
@@ -25,9 +23,6 @@
     const shown = $derived(
         isShowingDone ? personas : personas.filter((p) => !isFolded(p)) );
 
-    const foldedCount = $derived(
-        `${folded.length} ${folded.length === 1 ? "Persona" : "Personas"}` );
-
     function isFolded(persona) {
         return game.compendium.has(persona) && !holds.has(persona);
     }
@@ -37,14 +32,20 @@
 
         holds.set(persona, setTimeout(() => holds.delete(persona), HOLD_MS));
     }
-
-    const toggleDone = () => isShowingDone = !isShowingDone;
 </script>
 
 <GenericActivity {activity}>
-    {#if folded.length}
-        <button aria-expanded={isShowingDone} onclick={toggleDone}>
-            {isShowingDone ? "Hide done" : `Show done: ${foldedCount}`}
+    {#if folded.length || isShowingDone}
+        <button
+            aria-expanded={isShowingDone}
+            onclick={() => isShowingDone = !isShowingDone}
+        >
+            {#if isShowingDone}
+                Hide done
+            {:else}
+                Show done: {folded.length}
+                {folded.length === 1 ? "Persona" : "Personas"}
+            {/if}
         </button>
     {/if}
 

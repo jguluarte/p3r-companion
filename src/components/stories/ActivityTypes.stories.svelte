@@ -27,6 +27,10 @@
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 
+    const checkOffFirstPersona = (main) => {
+        main.querySelector("persona input").checked = true;
+    };
+
     const withRegistered = (...names) => {
         const game = new Game(Game.load().personas, names);
         const page = { data: { game } };
@@ -55,6 +59,12 @@
 
 <Story name="Personas" asChild>
     <main>
+        <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story name="Persona checked off" asChild>
+    <main {@attach checkOffFirstPersona}>
         <Month days={[personas]} />
     </main>
 </Story>
