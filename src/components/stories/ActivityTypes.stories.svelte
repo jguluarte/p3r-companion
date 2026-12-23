@@ -30,7 +30,7 @@
     const showAcquired = (main) =>
         main.querySelector("activity > button").click();
 
-    const withRegistered = (...names) => {
+    const acquired = (...names) => {
         const game = new Game(Game.load().personas, names);
         const page = { data: { game } };
 
@@ -62,13 +62,13 @@
     </main>
 </Story>
 
-<Story name="Persona checked off" parameters={withRegistered("Pixie")} asChild>
+<Story name="Acquired Personas shown" parameters={acquired("Pixie")} asChild>
     <main {@attach showAcquired}>
         <Month days={[personas]} />
     </main>
 </Story>
 
-<Story name="Personas acquired" parameters={withRegistered("Pixie")} asChild>
+<Story name="Acquired Personas hidden" parameters={acquired("Pixie")} asChild>
     <main>
         <Month days={[personas]} />
     </main>
