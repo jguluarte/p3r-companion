@@ -31,7 +31,7 @@
         main.querySelector("activity > button").click();
 
     const acquired = (...names) => {
-        const game = new Game(Game.load().personas, names);
+        const game = new Game(Game.new().personas, names);
         const page = { data: { game } };
 
         return { sveltekit_experimental: { state: { page } } };
