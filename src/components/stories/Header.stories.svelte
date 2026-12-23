@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { Game } from "@js/game.svelte.js";
+    import { Game } from "@js/core/game.svelte.js";
 
     import Header from "../Header.svelte";
 

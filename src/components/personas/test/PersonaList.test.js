@@ -1,5 +1,11 @@
-import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import {
     AFFINITY,
@@ -7,11 +13,19 @@ import {
     AFFINITY_ACRONYM,
     ELEMENT_ACRONYM,
 } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = new Game()));
+
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderList(personas) {
     const { container } = render(PersonaList, { props: { personas } });
@@ -67,11 +81,12 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("is made of its Arcana, name, level, affinities and tags", () => {
+    test("has registered, Arcana, name, level, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
             new Set([
+                "registered",
                 "arcana",
                 "name",
                 "level",
@@ -103,6 +118,56 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+});
+
+describe("registering a Persona from the Persona list", () => {
+    test("is checked off once the Persona is registered", () => {
+        page.data.game.compendium.register(fixture.pixie);
+
+        renderEntry(fixture.pixie);
+
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
+
+        expect(registered.checked).toBe(true);
+    });
+
+    test("is cleared while the Persona isn't registered", () => {
+        renderEntry(fixture.pixie);
+
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
+
+        expect(registered.checked).toBe(false);
+    });
+
+    test("registers the Persona when it's checked off", async () => {
+        renderEntry(fixture.pixie);
+
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
+
+        await fireEvent.click(registered);
+
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(true);
+    });
+
+    test("unregisters the Persona when it's cleared", async () => {
+        page.data.game.compendium.register(fixture.pixie);
+
+        renderEntry(fixture.pixie);
+
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
+
+        await fireEvent.click(registered);
+
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
     });
 });
 
