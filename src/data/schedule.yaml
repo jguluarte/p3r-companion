@@ -245,7 +245,7 @@
       arcana: justice
       text: 'Chihiro on 2F: "Hello.", then "Let''s hang out."'
     - personas: [Forneus, Omoikane]
-      fusions: [Valkyrie]
+    - fusions: [Valkyrie]
     - type: social
       arcana: strength
       text: Yuko
@@ -262,7 +262,7 @@
     - type: optional
       text: "Shopping channel: Rose Bouquet set"
     - personas: [Valkyrie, Pixie]
-      fusions: [Onmoraki]
+    - fusions: [Onmoraki]
     - type: social
       arcana: hermit
       text: MMORPG
