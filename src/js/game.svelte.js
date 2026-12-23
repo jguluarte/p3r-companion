@@ -13,6 +13,12 @@ export class DateOutsideSchedule extends Error {
     }
 }
 
+export class UnknownPersona extends Error {
+    constructor(name) {
+        super(`No Persona is named ${name}`);
+    }
+}
+
 export class UnknownTimeOfDay extends Error {
     constructor(timeOfDay) {
         super(`"${timeOfDay}" is not a time of day`);
@@ -31,6 +37,14 @@ export class Game {
         const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
 
         return new Game(personas);
+    }
+
+    persona(name) {
+        const persona = this.personas.find((p) => p.name === name);
+
+        if (!persona) throw new UnknownPersona(name);
+
+        return persona;
     }
 
     get date() {
