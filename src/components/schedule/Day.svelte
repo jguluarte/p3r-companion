@@ -1,7 +1,7 @@
 <script>
     import { LOCALE, MONTH_DAY, SCHEDULE_TYPE } from "@constants";
-    import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
 
+    import DaySlice from "./DaySlice.svelte";
     import Activity from "./Activity.svelte";
     import SocialLinkEvent from "./SocialLinkEvent.svelte";
 
@@ -17,18 +17,14 @@
     <header>{dateText} <weekday>{weekday}</weekday></header>
 
     {#each day.times as [timeOfDay, schedules]}
-        <time-of-day data-time={timeOfDay}>
-            <header>{TIME_OF_DAY_TEXT[timeOfDay]}</header>
-
-            <entries>
-                {#each schedules as schedule}
-                    {#if schedule.type === SCHEDULE_TYPE.social}
-                        <SocialLinkEvent event={schedule} />
-                    {:else}
-                        <Activity activity={schedule} />
-                    {/if}
-                {/each}
-            </entries>
-        </time-of-day>
+        <DaySlice {timeOfDay}>
+            {#each schedules as schedule}
+                {#if schedule.type === SCHEDULE_TYPE.social}
+                    <SocialLinkEvent event={schedule} />
+                {:else}
+                    <Activity activity={schedule} />
+                {/if}
+            {/each}
+        </DaySlice>
     {/each}
 </day>
