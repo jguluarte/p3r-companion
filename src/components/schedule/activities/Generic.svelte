@@ -7,10 +7,12 @@
 
     const { story, tags, activities } = $derived(activity);
 
-    if (activity.answers && children)
-        throw new Error(`"${activity.text}" has answers and children`);
+    const details = $derived.by(() => {
+        if (activity.answers && children)
+            throw new Error(`"${activity.text}" has answers and children`);
 
-    const details = $derived(activity.answers ? answers : children);
+        return activity.answers ? answers : children;
+    });
 </script>
 
 {#snippet answers()}
