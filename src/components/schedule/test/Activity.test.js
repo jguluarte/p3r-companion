@@ -47,13 +47,30 @@ describe("an activity's line", () => {
 });
 
 describe("an activity's answers", () => {
-    test("show under their own heading, one per line, in order", () => {
-        render(Activity, { props: { activity: fixture.kazushi } });
+    const textsOf = (elements) => [...elements].map((e) => e.textContent);
 
-        const answers = screen.getByText("Answers").parentElement;
-        const texts = [...answers.children].map((e) => e.textContent);
+    test("from one answer list show under their heading, in order", () => {
+        const activity = fixture.kazushi;
+        const { container } = render(Activity, { props: { activity } });
 
-        expect(texts).toEqual(["Answers", "2", "1"]);
+        const answers = container.querySelectorAll("answer");
+
+        expect(screen.getAllByText("Answers")).toHaveLength(1);
+        expect(textsOf(answers)).toEqual(["2", "1"]);
+    });
+
+    test("from two answer lists show each list as an alternative", () => {
+        const activity = fixture.practiceWithTeammate;
+        const { container } = render(Activity, { props: { activity } });
+
+        const alternatives = [...container.querySelectorAll("alternative")];
+        const answersOf = (a) => textsOf(a.querySelectorAll("answer"));
+
+        expect(screen.getAllByText("Answers")).toHaveLength(1);
+        expect(alternatives.map(answersOf)).toEqual([
+            ["1", "Any"],
+            ["2", "1"],
+        ]);
     });
 
     test("have no checkbox of their own", () => {

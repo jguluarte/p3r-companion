@@ -27,8 +27,17 @@ describe("an activity", () => {
         expect(fixture.fuseOmoikane).toBeInstanceOf(model.Fusion);
     });
 
-    test("holds its answers, in order", () => {
-        expect(fixture.kazushi.answers).toEqual([2, 1]);
+    test("holds its answers as one answer list, in order", () => {
+        expect(fixture.kazushi.answers).toEqual([[2, 1]]);
+    });
+
+    test("holds each of its answer lists, in order", () => {
+        const answers = [
+            [1, "Any"],
+            [2, 1],
+        ];
+
+        expect(fixture.practiceWithTeammate.answers).toEqual(answers);
     });
 });
 

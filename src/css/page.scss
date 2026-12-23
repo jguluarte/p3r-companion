@@ -1066,8 +1066,13 @@ month {
             color: $text-color-alt;
 
             header,
-            answer {
+            answer,
+            alternative {
                 display: block;
+            }
+
+            alternative + alternative::before {
+                content: "or";
             }
 
             answer {

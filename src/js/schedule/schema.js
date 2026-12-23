@@ -30,6 +30,7 @@ const auto    = (v) => z.literal(v).default(v);
 const StringList = listify( z.string() );
 
 const RankSchema = z.union([ z.string(), z.int() ]);
+const AnswerList = z.array( z.union([ z.int(), z.string() ]) );
 
 
 export const Activity = z.strictObject({
@@ -38,7 +39,7 @@ export const Activity = z.strictObject({
     story: z.boolean().default(false),
     location: z.string(),
     sub_location: z.string(),
-    answers: z.array(z.any()),
+    answers: listify(AnswerList),
 
     get activities() {
         return z.array(ActivityTypes);
