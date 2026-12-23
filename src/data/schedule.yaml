@@ -394,6 +394,10 @@
       text: Reach level 15
     - location: tartarus
       text: "Grind money: ¥100,000+ after selling"
+    - type: warning
+      text: >-
+        From now on, carry a Persona of the matching Arcana for every Social
+        Link
 
 - date: 2009-05-11
   afternoon:
@@ -1610,6 +1614,14 @@
       stat: academics
       location: strip mall
       text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-10
+  daytime:
+    - type: stat
+      stat: academics
+      location: school
+      text: Summer school, 8/10 to 8/14
+      rank: 5
 
 - date: 2009-08-11
   daytime:
