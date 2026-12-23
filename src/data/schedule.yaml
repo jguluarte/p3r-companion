@@ -3614,3 +3614,13 @@
       text: Finish any other Elizabeth requests (optional)
     - location: tartarus
       text: Reach the top floor and beat Nyx
+
+- date: 2010-03-04
+  after_school:
+    - type: optional
+      text: Ending scenes for every Social Link and Linked Episode
+  evening:
+    - type: optional
+      text: Talk to Yukari and check the photo
+    - type: optional
+      text: Harvest the garden
