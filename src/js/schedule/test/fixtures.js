@@ -17,8 +17,8 @@ export const wildDuckBurger = activityOf(raw.wildDuckBurger);
 export const kazushi = activityOf(raw.kazushi);
 export const goIntoBookworms = activityOf(raw.goIntoBookworms);
 export const velvetRoomPrep = activityOf(raw.velvetRoomPrep);
-export const omoikaneEarlier = activityOf(raw.omoikaneEarlier);
-export const omoikaneLater = activityOf(raw.omoikaneLater);
+export const pixieEarlier = activityOf(raw.pixieEarlier);
+export const pixieLater = activityOf(raw.pixieLater);
 
 export const april21 = Day.fromYAML(raw.april21);
 export const april22 = Day.fromYAML(raw.april22);

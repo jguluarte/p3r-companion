@@ -153,10 +153,10 @@ describe("a Persona's box", () => {
     });
 
     test("for a Persona named on another line checks off there too", async () => {
-        render(Activity, { props: { activity: fixture.omoikaneEarlier } });
-        render(Activity, { props: { activity: fixture.omoikaneLater } });
+        render(Activity, { props: { activity: fixture.pixieEarlier } });
+        render(Activity, { props: { activity: fixture.pixieLater } });
 
-        const name = "Omoikane Lv 7";
+        const name = "Pixie Lv 2";
         const [earlier, later] = screen.getAllByRole("checkbox", { name });
 
         await fireEvent.click(earlier);
