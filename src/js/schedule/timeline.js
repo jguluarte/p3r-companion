@@ -10,7 +10,9 @@ export class Timeline {
     }
 
     static fromYAML(yaml) {
-        return new Timeline(yaml.map( (day) => Day.fromYAML(day) ));
+        const days = schema.Timeline.parse(yaml);
+
+        return new Timeline(days.map( (day) => new Day(day) ));
     }
 }
 

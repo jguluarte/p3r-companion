@@ -54,15 +54,25 @@ describe("a Persona activity's lines", () => {
     });
 
     test("count one Persona to have", () => {
-        const toHave = new model.PersonasToHave(["Pixie"]);
+        const id = "2009-04-21_dark_hour_persona_have";
+        const toHave = new model.PersonasToHave(id, ["Pixie"]);
 
         expect(toHave.text).toBe("Have 1 Persona (cards or fusion)");
     });
 
     test("count one Persona to fuse", () => {
-        const toFuse = new model.PersonasToFuse(["Jack Frost"]);
+        const id = "2009-04-21_dark_hour_persona_fuse";
+        const toFuse = new model.PersonasToFuse(id, ["Jack Frost"]);
 
         expect(toFuse.text).toBe("Fuse 1 Persona");
+    });
+
+    test("are saved under their entry's id, to have and to fuse", () => {
+        const { id } = fixture.raw.velvetRoomPrep;
+        const [toHave, toFuse] = fixture.velvetRoomPrep.lines;
+
+        expect(toHave.id).toBe(`${id}_have`);
+        expect(toFuse.id).toBe(`${id}_fuse`);
     });
 
     test("hold a check-off for each Persona, by name", () => {
@@ -164,6 +174,20 @@ describe("an activity's entry", () => {
         const persona = { type: ACTIVITY_TYPES.PERSONA };
 
         expect(() => schema.ActivityTypes.parse(persona)).toThrow(ZodError);
+    });
+
+    test("refuses a line to check off without its id", () => {
+        const { id, ...buyTakoyaki } = fixture.raw.buyTakoyaki;
+        const parse = () => schema.ActivityTypes.parse(buyTakoyaki);
+
+        expect(parse).toThrow("a line that's checked off needs its id");
+    });
+
+    test("refuses Personas to check off without their id", () => {
+        const { id, ...velvetRoomPrep } = fixture.raw.velvetRoomPrep;
+        const parse = () => schema.ActivityTypes.parse(velvetRoomPrep);
+
+        expect(parse).toThrow("a line that's checked off needs its id");
     });
 
     test("refuses an Arcana the game doesn't have", () => {

@@ -27,7 +27,14 @@ class BaseActivity {
     }
 }
 
-export class Activity extends BaseActivity {
+class Saveable extends BaseActivity {
+    constructor(data) {
+        super(data);
+        this.id = data.id;
+    }
+}
+
+export class Activity extends Saveable {
     constructor(data) {
         super(data);
         this.activities = (data.activities ?? []).map(activityFactory);
@@ -61,20 +68,22 @@ export class Persona extends BaseActivity {
     _tags = [];
 
     get lines() {
+        const { id, personas, fusions } = this;
+
         const lines = [
-            this.personas && new PersonasToHave(this.personas),
-            this.fusions && new PersonasToFuse(this.fusions),
+            personas && new PersonasToHave(`${id}_have`, personas),
+            fusions && new PersonasToFuse(`${id}_fuse`, fusions),
         ];
 
         return lines.filter(Boolean);
     }
 }
 
-class PersonaLine extends BaseActivity {
-    constructor(names) {
+class PersonaLine extends Saveable {
+    constructor(id, names) {
         const checkOffs = names.map((name) => new PersonaCheckOff({ name }));
 
-        super({ activities: checkOffs });
+        super({ id, activities: checkOffs });
     }
 
     get count() {

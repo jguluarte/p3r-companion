@@ -15,6 +15,13 @@ describe("the Timeline", () => {
 
         expect(dates).toEqual([new Date(2009, 3, 21), new Date(2009, 4, 6)]);
     });
+
+    test("refuses two lines with one id, on any days", () => {
+        const may6 = { ...raw.may6, evening: [raw.stayAwake] };
+        const timeline = () => Timeline.fromYAML([raw.april21, may6]);
+
+        expect(timeline).toThrow(`two lines have the id ${raw.stayAwake.id}`);
+    });
 });
 
 describe("a Day", () => {

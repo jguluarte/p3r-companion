@@ -33,6 +33,7 @@ const RankSchema = z.union([ z.string(), z.int() ]);
 
 
 export const Activity = z.strictObject({
+    id: z.string(),
     type: z.string(),
     text: z.string(),
     story: z.boolean().default(false),
@@ -57,6 +58,7 @@ export const Arcana = Activity.safeExtend({
 });
 
 export const Persona = z.strictObject({
+    id: z.string().optional(),
     type: auto(ACTIVITY_TYPES.PERSONA),
     personas: StringList.optional(),
     fusions: StringList.optional(),
@@ -96,6 +98,11 @@ export const ActivityTypes = _activityUnion.refine(
         type !== ACTIVITY_TYPES.PERSONA || personas || fusions
     ),
     {error: "a Persona line needs its Personas"},
+).refine(
+    ({ type, id }) => (
+        id || type === ACTIVITY_TYPES.ANSWERS || type === ACTIVITY_TYPES.STEPS
+    ),
+    {error: "a line that's checked off needs its id"},
 );
 
 
@@ -108,3 +115,24 @@ export const Day = z.strictObject({
         )
     ),
 });
+
+
+const activitiesIn = (activities = []) => activities.flatMap(
+    (activity) => [activity, ...activitiesIn(activity.activities)]
+);
+
+const idsOn = (day) => Object.keys(TIME_OF_DAY).flatMap(
+    (time) => activitiesIn(day[time]).map(({ id }) => id)
+);
+
+function repeatedId(days) {
+    const ids = days.flatMap(idsOn).filter(Boolean);
+
+    return ids.find((id, index) => ids.indexOf(id) !== index);
+}
+
+// prettier-ignore
+export const Timeline = z.array(Day).refine(
+    (days) => !repeatedId(days),
+    {error: ({ input }) => `two lines have the id ${repeatedId(input)}`},
+);
