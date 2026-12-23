@@ -1,25 +1,24 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Account } from "@js/core/storage.js";
-import { FakeDb, FakeUser, FakeClaude } from "./fake_claude.js";
+import {
+    FakeClaude,
+    installFakeClaude,
+    removeFakeClaude,
+} from "./fake_claude.js";
 
 let doc;
 
 beforeEach(() => {
-    const db = new FakeDb();
-    const player = "player-1";
-    const user = new FakeUser(player);
-
-    doc = db.doc(`data/users/${player}/p3r-companion`);
-    vi.stubGlobal("claude", new FakeClaude({ db, user }));
+    doc = installFakeClaude().playerDoc;
 });
 
 afterEach(() => vi.useRealTimers());
 afterEach(() => vi.restoreAllMocks());
-afterEach(() => vi.unstubAllGlobals());
+afterEach(removeFakeClaude);
 
 describe("the account", () => {
-    test("is reached with the save it holds", async () => {
+    test("connects with the save it holds", async () => {
         const save = { registered: ["Pixie"] };
 
         doc.stored = save;
@@ -29,37 +28,37 @@ describe("the account", () => {
         expect(account.saved).toEqual(save);
     });
 
-    test("is reached with no save when it holds none", async () => {
+    test("connects with no save when it holds none", async () => {
         const account = await Account.connect();
 
         expect(account.saved).toBeNull();
     });
 
-    test("isn't reached off the artifact", async () => {
+    test("doesn't connect off the artifact", async () => {
         vi.stubGlobal("claude", undefined);
 
         expect(await Account.connect()).toBeNull();
     });
 
-    test("isn't reached when the page may not use it", async () => {
+    test("doesn't connect when the page may not use it", async () => {
         vi.stubGlobal("claude", new FakeClaude({}));
 
         expect(await Account.connect()).toBeNull();
     });
 
-    test("isn't reached when it answers from its cache", async () => {
-        doc.isOffline = true;
+    test("doesn't connect when it answers from its cache", async () => {
+        doc.isAnsweringFromCache = true;
 
         expect(await Account.connect()).toBeNull();
     });
 
-    test("isn't reached when it refuses the read", async () => {
+    test("doesn't connect when it refuses the read", async () => {
         doc.isRefusingReads = true;
 
         expect(await Account.connect()).toBeNull();
     });
 
-    test("isn't reached when it takes 10 seconds to answer", async () => {
+    test("doesn't connect when it takes 10 seconds to answer", async () => {
         vi.useFakeTimers();
         doc.isSlow = true;
 

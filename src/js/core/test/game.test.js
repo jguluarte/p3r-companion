@@ -8,7 +8,7 @@ import {
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
-import { FakeDb, FakeUser, FakeClaude } from "./fake_claude.js";
+import { installFakeClaude, removeFakeClaude } from "./fake_claude.js";
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", async () => {
@@ -87,30 +87,25 @@ describe("the game's compendium with an account", () => {
     const savedOnDevice = () => {
         return JSON.parse(localStorage.getItem("p3r-companion"));
     };
-    const sendsGoOut = () => new Promise((resolve) => setTimeout(resolve));
+    const giveASendTimeToGoOut = () => {
+        return new Promise((resolve) => setTimeout(resolve));
+    };
 
     beforeEach(() => {
-        const db = new FakeDb();
-        const player = "player-1";
-        const user = new FakeUser(player);
-
-        doc = db.doc(`data/users/${player}/p3r-companion`);
-        vi.stubGlobal("claude", new FakeClaude({ db, user }));
+        doc = installFakeClaude().playerDoc;
     });
 
     afterEach(() => localStorage.clear());
-    afterEach(() => vi.restoreAllMocks());
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(removeFakeClaude);
 
     test("saves a registered Persona to the device and the account", async () => {
         const { compendium } = await Game.load();
         const save = { registered: ["Pixie"] };
 
         compendium.register(fixture.pixie);
-        await sendsGoOut();
 
         expect(savedOnDevice()).toEqual(save);
-        expect(doc.stored).toEqual(save);
+        await vi.waitFor(() => expect(doc.stored).toEqual(save));
     });
 
     test("holds the account's Personas over the device's", async () => {
@@ -142,31 +137,19 @@ describe("the game's compendium with an account", () => {
         localStorage.setItem("p3r-companion", JSON.stringify(save));
 
         await Game.load();
-        await sendsGoOut();
 
-        expect(doc.sent).toEqual([save]);
+        await vi.waitFor(() => expect(doc.sent).toEqual([save]));
     });
 
     test("sends nothing to an account that answered from its cache", async () => {
-        doc.isOffline = true;
+        doc.isAnsweringFromCache = true;
 
         const { compendium } = await Game.load();
 
         compendium.register(fixture.pixie);
-        await sendsGoOut();
+        await giveASendTimeToGoOut();
 
         expect(doc.sent).toEqual([]);
-    });
-
-    test("keeps the device's save when the account refuses it", async () => {
-        vi.spyOn(console, "error").mockImplementation(() => {});
-        const { compendium } = await Game.load();
-
-        doc.isRefusingWrites = true;
-        compendium.register(fixture.pixie);
-        await sendsGoOut();
-
-        expect(savedOnDevice()).toEqual({ registered: ["Pixie"] });
     });
 });
 

@@ -41,12 +41,12 @@ export class Game {
 
     static async load() {
         const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
-        const device = Device.read();
+        const deviceSave = Device.read();
         const account = await Account.connect();
 
-        if (!account) return new Game(personas, device.registered);
+        if (!account) return new Game(personas, deviceSave.registered);
 
-        const save = account.saved ?? device;
+        const save = account.saved ?? deviceSave;
 
         if (account.saved) Device.write(save);
         else account.write(save);

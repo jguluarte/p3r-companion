@@ -26,17 +26,23 @@ export class Account {
         this.saved = saved;
     }
 
-    static connect() {
-        const reached = Account.#reach().catch(() => null);
+    static async connect() {
+        let timer;
+
+        const answered = Account.#read().catch(() => null);
 
         const timeUp = new Promise((resolve) => {
-            setTimeout(() => resolve(null), Account.#timeLimit);
+            timer = setTimeout(() => resolve(null), Account.#timeLimit);
         });
 
-        return Promise.race([reached, timeUp]);
+        try {
+            return await Promise.race([answered, timeUp]);
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
-    static async #reach() {
+    static async #read() {
         const document = await Account.#playerDocument();
 
         if (!document) return null;
