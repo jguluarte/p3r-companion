@@ -250,8 +250,7 @@
       arcana: strength
       text: Yuko
       rank: 2
-      activities:
-        - answers: [1, 2, 1]
+      answers: [1, 2, 1]
   evening:
     - type: stat
       stat: charm
@@ -268,8 +267,7 @@
       arcana: hermit
       text: MMORPG
       rank: 2
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
   evening:
     - type: stat
       stat: academics
@@ -283,8 +281,7 @@
       arcana: hermit
       text: MMORPG
       rank: 3
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: stat
       stat: charm
@@ -298,8 +295,7 @@
       arcana: hermit
       text: MMORPG
       rank: 4
-      activities:
-        - answers: [3]
+      answers: [3]
   evening:
     - type: deadline
       location: dorm
@@ -327,8 +323,7 @@
       arcana: strength
       text: Yuko
       rank: 3
-      activities:
-        - answers: [Any, 2, 1]
+      answers: [Any, 2, 1]
   evening:
     - type: stat
       stat: courage
@@ -377,8 +372,7 @@
       arcana: hermit
       text: MMORPG
       rank: 5
-      activities:
-        - answers: [3, 3]
+      answers: [3, 3]
   evening:
     - type: request
       text: Elizabeth requests open up (82 done needed for the room visit)
@@ -435,8 +429,7 @@
       arcana: hanged man
       text: Maiko
       rank: 2
-      activities:
-        - answers: [1, Any, Any]
+      answers: [1, Any, Any]
 
 - date: 2009-05-14
   after_school:
@@ -444,8 +437,7 @@
       arcana: hierophant
       text: Old couple
       rank: 4
-      activities:
-        - answers: [1, Any, 2]
+      answers: [1, Any, 2]
   evening:
     - type: stat
       stat: academics
@@ -463,8 +455,7 @@
       arcana: hierophant
       text: Old couple
       rank: 5
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: stat
       stat: academics
@@ -481,8 +472,7 @@
       arcana: hanged man
       text: Maiko
       rank: 3
-      activities:
-        - answers: [Any, 3]
+      answers: [Any, 3]
   evening:
     - type: stat
       stat: academics
@@ -526,8 +516,7 @@
       arcana: justice
       text: Chihiro
       rank: 2
-      activities:
-        - answers: [1, 2, 1, Any, Any]
+      answers: [1, 2, 1, Any, Any]
   evening:
     - type: stat
       stat: academics
@@ -542,8 +531,7 @@
       arcana: hermit
       text: MMORPG
       rank: 6
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: stat
       stat: academics
@@ -568,8 +556,7 @@
       location: council room
       text: Hidetoshi
       rank: 2
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: optional
       location: dorm
@@ -587,8 +574,7 @@
       arcana: magician
       text: Kenji
       rank: 2
-      activities:
-        - answers: [3, 1]
+      answers: [3, 1]
 
 - date: 2009-05-27
   after_school:
@@ -596,8 +582,7 @@
       arcana: emperor
       text: Hidetoshi
       rank: 3
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-05-28
   afternoon:
@@ -610,8 +595,7 @@
       arcana: magician
       text: Kenji
       rank: 3
-      activities:
-        - answers: [3, 2]
+      answers: [3, 2]
   evening:
     - type: stat
       stat: academics
@@ -629,8 +613,7 @@
       arcana: magician
       text: Kenji
       rank: 4
-      activities:
-        - answers: [Any, 1]
+      answers: [Any, 1]
 
 - date: 2009-05-30
   after_school:
@@ -638,8 +621,7 @@
       arcana: moon
       location: paulownia mall
       text: Chubby student's quiz
-      activities:
-        - answers: [Pheromone Coffee, Red, Hagakure Bowl]
+      answers: [Pheromone Coffee, Red, Hagakure Bowl]
     - type: social
       arcana: moon
       text: Give him the Odd Morsel, choose to spend time
@@ -658,8 +640,7 @@
       arcana: moon
       text: Nozomi
       rank: 2
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - type: stat
       stat: academics
@@ -672,8 +653,7 @@
       arcana: emperor
       text: Hidetoshi
       rank: 4
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
 
 - date: 2009-06-02
   afternoon:
@@ -686,8 +666,7 @@
       arcana: temperance
       text: Bebe
       rank: 2
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
 
 - date: 2009-06-03
   after_school:
@@ -695,8 +674,7 @@
       arcana: temperance
       text: Bebe
       rank: 3
-      activities:
-        - answers: [1, 3]
+      answers: [1, 3]
 
 - date: 2009-06-04
   after_school:
@@ -704,8 +682,7 @@
       arcana: justice
       text: Chihiro
       rank: 3
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: optional
       location: dorm
@@ -720,8 +697,7 @@
       arcana: temperance
       text: Bebe
       rank: 4
-      activities:
-        - answers: [3, Any]
+      answers: [3, Any]
   evening:
     - location: dorm
       sub_location: rooftop
@@ -737,8 +713,7 @@
       arcana: hanged man
       text: Maiko
       rank: 4
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - type: money
       location: paulownia mall
@@ -755,8 +730,7 @@
     - type: social
       arcana: chariot
       text: Accept Kazushi's phone invite
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: stat
       stat: academics
@@ -779,8 +753,7 @@
       arcana: chariot
       text: Kazushi
       rank: 4
-      activities:
-        - answers: [Any, 2]
+      answers: [Any, 2]
 
 - date: 2009-06-10
   morning:
@@ -793,8 +766,7 @@
       arcana: emperor
       text: Hidetoshi
       rank: 5
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - type: stat
       stat: academics
@@ -807,8 +779,7 @@
       arcana: magician
       text: Kenji
       rank: 5
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: stat
       stat: charm
@@ -821,8 +792,7 @@
       arcana: chariot
       text: Kazushi
       rank: 5
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: stat
       stat: courage
@@ -841,8 +811,7 @@
       arcana: moon
       text: Nozomi
       rank: 3
-      activities:
-        - answers: [2]
+      answers: [2]
   dark_hour:
     - location: tartarus
       text: Theurgy tutorial
@@ -855,8 +824,7 @@
       arcana: hermit
       text: MMORPG
       rank: 7
-      activities:
-        - answers: [3, 1]
+      answers: [3, 1]
   evening:
     - type: request
       text: "Mitsuru: get Triangular Sword, finish request 27 (missable)"
@@ -894,8 +862,7 @@
       arcana: chariot
       text: Kazushi
       rank: 6
-      activities:
-        - answers: [2, 2, 2]
+      answers: [2, 2, 2]
 
 - date: 2009-06-16
   after_school:
@@ -903,8 +870,7 @@
       arcana: magician
       text: Kenji
       rank: 6
-      activities:
-        - answers: [Any, 1]
+      answers: [Any, 1]
   evening:
     - type: money
       location: paulownia mall
@@ -938,8 +904,7 @@
       arcana: fortune
       text: Keisuke
       rank: 2
-      activities:
-        - answers: [Any, Any]
+      answers: [Any, Any]
   evening:
     - text: Read with Fuuka
 
@@ -949,8 +914,7 @@
       arcana: emperor
       text: Hidetoshi
       rank: 6
-      activities:
-        - answers: [Any, 1]
+      answers: [Any, 1]
   evening:
     - type: stat
       stat: courage
@@ -972,8 +936,7 @@
     - type: social
       arcana: justice
       text: Accept Chihiro's phone invite
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: stat
       stat: courage
@@ -992,8 +955,7 @@
       arcana: chariot
       text: Kazushi
       rank: 7
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: optional
       text: Command room video
@@ -1005,8 +967,7 @@
       arcana: fortune
       text: Keisuke
       rank: 3
-      activities:
-        - answers: [1, Any]
+      answers: [1, Any]
 
 - date: 2009-06-24
   after_school:
@@ -1014,8 +975,7 @@
       arcana: fortune
       text: Keisuke
       rank: 4
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
 
 - date: 2009-06-25
   afternoon:
@@ -1028,8 +988,7 @@
       arcana: justice
       text: Chihiro
       rank: 4
-      activities:
-        - answers: [Any, 2]
+      answers: [Any, 2]
   evening:
     - type: stat
       stat: charm
@@ -1042,8 +1001,7 @@
       arcana: temperance
       text: Bebe
       rank: 5
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
   evening:
     - type: stat
       stat: courage
@@ -1056,8 +1014,7 @@
       arcana: justice
       text: Chihiro
       rank: 5
-      activities:
-        - answers: [1, 1, 1, 1]
+      answers: [1, 1, 1, 1]
   evening:
     - text: Watch a DVD with Akihiko
 
@@ -1069,8 +1026,7 @@
       arcana: moon
       text: Nozomi
       rank: 4
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: stat
       stat: courage
@@ -1088,8 +1044,7 @@
       arcana: emperor
       text: Hidetoshi
       rank: 7
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - location: tartarus
       text: Go to Tartarus
@@ -1122,8 +1077,7 @@
       arcana: temperance
       text: Bebe
       rank: 6
-      activities:
-        - answers: [2, 1, 1]
+      answers: [2, 1, 1]
   evening:
     - type: missable
       location: club escapade
@@ -1136,8 +1090,7 @@
       arcana: fortune
       text: Keisuke
       rank: 5
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-07-02
   after_school:
@@ -1145,8 +1098,7 @@
       arcana: fortune
       text: Keisuke
       rank: 6
-      activities:
-        - answers: [Any, 2]
+      answers: [Any, 2]
   evening:
     - location: club escapade
       text: Buy Revenge Site Note
@@ -1180,15 +1132,13 @@
       arcana: priestess
       text: Fuuka
       rank: 2
-      activities:
-        - answers: [1, Any, 1]
+      answers: [1, Any, 1]
   evening:
     - type: social
       arcana: devil
       text: Tanaka
       rank: 2
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
 
 - date: 2009-07-05
   daytime:
@@ -1197,8 +1147,7 @@
     - type: social
       arcana: strength
       text: Accept Yuko's phone invite
-      activities:
-        - answers: [3]
+      answers: [3]
   evening:
     - type: stat
       stat: academics
@@ -1211,8 +1160,7 @@
       arcana: priestess
       text: Fuuka
       rank: 3
-      activities:
-        - answers: [1, 1, Any]
+      answers: [1, 1, Any]
   evening:
     - type: stat
       stat: charm
@@ -1238,8 +1186,7 @@
       arcana: moon
       text: Nozomi
       rank: 5
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-07-09
   morning:
@@ -1259,8 +1206,7 @@
       arcana: moon
       text: Nozomi
       rank: 6
-      activities:
-        - answers: [3]
+      answers: [3]
   evening:
     - type: stat
       stat: academics
@@ -1278,8 +1224,7 @@
       arcana: moon
       text: Nozomi
       rank: 7
-      activities:
-        - answers: [3, Any]
+      answers: [3, Any]
   evening:
     - type: stat
       stat: academics
@@ -1297,15 +1242,13 @@
       arcana: hanged man
       text: Maiko
       rank: 5
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
   evening:
     - type: social
       arcana: devil
       text: Tanaka
       rank: 3
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-07-12
   daytime:
@@ -1316,8 +1259,7 @@
       arcana: hermit
       text: MMORPG
       rank: 8
-      activities:
-        - answers: [2, 1]
+      answers: [2, 1]
   evening:
     - type: stat
       stat: academics
@@ -1341,8 +1283,7 @@
       arcana: hanged man
       text: Maiko
       rank: 6
-      activities:
-        - answers: [2, 1]
+      answers: [2, 1]
   evening:
     - text: Talk to Ikutsuki, study with everyone
 
@@ -1372,8 +1313,7 @@
       arcana: devil
       text: Tanaka
       rank: 4
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-07-19
   daytime:
@@ -1383,8 +1323,7 @@
       arcana: moon
       text: Nozomi
       rank: 8
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: stat
       stat: academics
@@ -1428,8 +1367,7 @@
       arcana: priestess
       text: Fuuka
       rank: 4
-      activities:
-        - answers: [Any, 3, 1]
+      answers: [Any, 3, 1]
 
 - date: 2009-07-25
   morning:
@@ -1442,15 +1380,13 @@
       arcana: strength
       text: Yuko
       rank: 4
-      activities:
-        - answers: [Any, 1]
+      answers: [Any, 1]
   evening:
     - type: social
       arcana: devil
       text: Tanaka
       rank: 5
-      activities:
-        - answers: [2, Any, 1]
+      answers: [2, Any, 1]
 
 - date: 2009-07-26
   daytime:
@@ -1460,8 +1396,7 @@
       arcana: moon
       text: Nozomi
       rank: 9
-      activities:
-        - answers: [Any]
+      answers: [Any]
   evening:
     - type: optional
       text: Mitsuru's exam reward
@@ -1483,8 +1418,7 @@
       arcana: devil
       text: Tanaka
       rank: 6
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-07-29
   evening:
@@ -1510,8 +1444,7 @@
       arcana: devil
       text: Tanaka
       rank: 7
-      activities:
-        - answers: [2, 1]
+      answers: [2, 1]
 
 - date: 2009-08-02
   evening:
@@ -1526,8 +1459,7 @@
       arcana: hanged man
       text: Maiko
       rank: 7
-      activities:
-        - answers: [Any, Any]
+      answers: [Any, Any]
   evening:
     - type: request
       text: "Fuuka: get Christmas Star, finish request 43 (missable)"
@@ -1563,15 +1495,13 @@
     - type: social
       arcana: strength
       text: Accept Yuko's phone invite
-      activities:
-        - answers: [3]
+      answers: [3]
   evening:
     - type: social
       arcana: devil
       text: Tanaka
       rank: 8
-      activities:
-        - answers: [2]
+      answers: [2]
 
 - date: 2009-08-05
   daytime:
@@ -1599,8 +1529,7 @@
       arcana: star
       text: Mamoru
       rank: 2
-      activities:
-        - answers: [2, 2]
+      answers: [2, 2]
   evening:
     - type: stat
       stat: academics
@@ -1623,8 +1552,7 @@
       arcana: devil
       text: Tanaka
       rank: 9
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-08-09
   daytime:
@@ -1678,8 +1606,7 @@
       arcana: hanged man
       text: Maiko
       rank: 8
-      activities:
-        - answers: [1, 1, 1]
+      answers: [1, 1, 1]
   evening:
     - text: Watch TV with Koromaru
 
@@ -1699,8 +1626,7 @@
       arcana: star
       text: Mamoru
       rank: 3
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: stat
       stat: academics
@@ -1724,8 +1650,7 @@
       arcana: star
       text: Mamoru
       rank: 4
-      activities:
-        - answers: [1, 1, 2]
+      answers: [1, 1, 2]
   evening:
     - type: stat
       stat: academics
@@ -1767,8 +1692,7 @@
       arcana: hanged man
       text: Maiko
       rank: 9
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - text: Watch TV with Koromaru
 
@@ -1778,8 +1702,7 @@
       arcana: hierophant
       text: Old couple
       rank: 6
-      activities:
-        - answers: [2, Any]
+      answers: [2, Any]
   evening:
     - text: Read with Fuuka (Through Thick and Thin)
 
@@ -1789,8 +1712,7 @@
       arcana: star
       text: Mamoru
       rank: 5
-      activities:
-        - answers: [2, 2]
+      answers: [2, 2]
   evening:
     - type: stat
       stat: academics
@@ -1810,8 +1732,7 @@
       arcana: hierophant
       text: Old couple
       rank: 7
-      activities:
-        - answers: [1, 2, 3]
+      answers: [1, 2, 3]
   evening:
     - type: stat
       stat: academics
@@ -1824,8 +1745,7 @@
       arcana: star
       text: Mamoru
       rank: 6
-      activities:
-        - answers: [Any, Any, Any, 2]
+      answers: [Any, Any, Any, 2]
   evening:
     - type: stat
       stat: academics
@@ -1838,8 +1758,7 @@
       arcana: hierophant
       text: Old couple
       rank: 8
-      activities:
-        - answers: [2, Any, 1]
+      answers: [2, Any, 1]
   evening:
     - type: stat
       stat: academics
@@ -1854,8 +1773,7 @@
       arcana: sun
       text: Akinari
       rank: 2
-      activities:
-        - answers: [2, 1]
+      answers: [2, 1]
   evening:
     - type: stat
       stat: academics
@@ -1882,8 +1800,7 @@
       arcana: justice
       text: Chihiro
       rank: 6
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
 
 - date: 2009-09-02
   evening:
@@ -1946,8 +1863,7 @@
       arcana: sun
       text: Akinari
       rank: 3
-      activities:
-        - answers: [2, 2]
+      answers: [2, 2]
   evening:
     - type: stat
       stat: academics
@@ -1964,8 +1880,7 @@
       arcana: lovers
       text: Yukari
       rank: 2
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - text: "Shinjiro: garden with him"
 
@@ -1984,8 +1899,7 @@
       stat: [academics, charm, courage]
       location: strip mall
       text: Wild Duck Burger Big Eater Challenge
-      activities:
-        - answers: [2, 1, 2]
+      answers: [2, 1, 2]
 
 - date: 2009-09-10
   morning:
@@ -1998,8 +1912,7 @@
       arcana: lovers
       text: Yukari
       rank: 3
-      activities:
-        - answers: [Any]
+      answers: [Any]
   evening:
     - type: social
       arcana: tower
@@ -2010,8 +1923,7 @@
     - type: social
       arcana: tower
       text: Drinks in order
-      activities:
-        - answers: [Margarita, Bloody Mary, Screwdriver, Oolong Tea]
+      answers: [Margarita, Bloody Mary, Screwdriver, Oolong Tea]
     - type: social
       arcana: tower
       text: Monk
@@ -2028,15 +1940,13 @@
       arcana: priestess
       text: Fuuka
       rank: 5
-      activities:
-        - answers: [2, 1, 3]
+      answers: [2, 1, 3]
   evening:
     - type: social
       arcana: tower
       text: Monk
       rank: 2
-      activities:
-        - answers: [2, 1]
+      answers: [2, 1]
 
 - date: 2009-09-12
   morning:
@@ -2047,15 +1957,13 @@
       arcana: priestess
       text: Fuuka
       rank: 6
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: social
       arcana: tower
       text: Monk
       rank: 3
-      activities:
-        - answers: [2]
+      answers: [2]
   dark_hour:
     - type: social
       arcana: death
@@ -2072,8 +1980,7 @@
       arcana: tower
       text: Monk
       rank: 4
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2009-09-14
   morning:
@@ -2086,8 +1993,7 @@
       arcana: priestess
       text: Fuuka
       rank: 7
-      activities:
-        - answers: [Any, Any, 3, 1]
+      answers: [Any, Any, 3, 1]
   evening:
     - text: "Shinjiro: garden with him"
 
@@ -2101,8 +2007,7 @@
       arcana: strength
       text: Yuko
       rank: 5
-      activities:
-        - answers: [3, 3]
+      answers: [3, 3]
 
 - date: 2009-09-17
   after_school:
@@ -2110,8 +2015,7 @@
       arcana: fortune
       text: Keisuke
       rank: 7
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - text: Read with Fuuka
 
@@ -2125,8 +2029,7 @@
       arcana: hermit
       text: MMORPG
       rank: 9
-      activities:
-        - answers: [2, Any, 1]
+      answers: [2, Any, 1]
   evening:
     - type: optional
       location: club escapade
@@ -2169,8 +2072,7 @@
       arcana: justice
       text: Chihiro
       rank: 7
-      activities:
-        - answers: [2, 2]
+      answers: [2, 2]
   evening:
     - text: Read with Fuuka
 
@@ -2180,8 +2082,7 @@
       arcana: magician
       text: Kenji
       rank: 7
-      activities:
-        - answers: [1, 3, 1]
+      answers: [1, 3, 1]
   evening:
     - text: Cook with Yukari
 
@@ -2196,8 +2097,7 @@
       arcana: strength
       text: Yuko
       rank: 6
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
   evening:
     - text: Cook with Shinjiro
 
@@ -2210,8 +2110,7 @@
       arcana: tower
       text: Monk
       rank: 5
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
 
 - date: 2009-09-28
   morning:
@@ -2223,8 +2122,7 @@
       location: council room
       text: Hidetoshi
       rank: 8
-      activities:
-        - answers: [Any, 1]
+      answers: [Any, 1]
   evening:
     - type: request
       text: "Shinjiro: get Fruit Knife, finish request 68 (missable)"
@@ -2238,8 +2136,7 @@
       arcana: temperance
       text: Bebe
       rank: 7
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: optional
       text: Command room videos
@@ -2251,8 +2148,7 @@
       arcana: strength
       text: Yuko
       rank: 7
-      activities:
-        - answers: [Any, 2, 1]
+      answers: [Any, 2, 1]
   evening:
     - text: Cook with Akihiko
 
@@ -2265,8 +2161,7 @@
       arcana: magician
       text: Kenji
       rank: 8
-      activities:
-        - answers: [2, 2]
+      answers: [2, 2]
   evening:
     - text: Read with Fuuka
 
@@ -2276,8 +2171,7 @@
       arcana: temperance
       text: Bebe
       rank: 8
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - text: Cook with Yukari
 
@@ -2290,8 +2184,7 @@
       arcana: strength
       text: Yuko
       rank: 8
-      activities:
-        - answers: [Any, Any, 2]
+      answers: [Any, Any, 2]
   evening:
     - text: Cook with Shinjiro
 
@@ -2330,8 +2223,7 @@
       arcana: star
       text: Mamoru
       rank: 7
-      activities:
-        - answers: [2, 1, Any, 2]
+      answers: [2, 1, Any, 2]
   evening:
     - location: dorm
       text: "Dorm computer: School X Site Note"
@@ -2345,8 +2237,7 @@
       arcana: tower
       text: Monk
       rank: 6
-      activities:
-        - answers: [2, 2]
+      answers: [2, 2]
 
 - date: 2009-10-09
   morning:
@@ -2357,8 +2248,7 @@
       arcana: star
       text: Mamoru
       rank: 8
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
 
 - date: 2009-10-10
   morning:
@@ -2371,15 +2261,13 @@
       arcana: hierophant
       text: Old couple
       rank: 9
-      activities:
-        - answers: [1, Any]
+      answers: [1, Any]
   evening:
     - type: social
       arcana: tower
       text: Monk
       rank: 7
-      activities:
-        - answers: [2]
+      answers: [2]
 
 - date: 2009-10-11
   daytime:
@@ -2389,15 +2277,13 @@
       arcana: sun
       text: Akinari
       rank: 4
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
   evening:
     - type: social
       arcana: tower
       text: Monk
       rank: 8
-      activities:
-        - answers: [1, 3, Any, 2]
+      answers: [1, 3, Any, 2]
 
 - date: 2009-10-12
   daytime:
@@ -2434,8 +2320,7 @@
       arcana: tower
       text: Monk
       rank: 9
-      activities:
-        - answers: [2, 2, 1]
+      answers: [2, 2, 1]
 
 - date: 2009-10-18
   daytime:
@@ -2445,8 +2330,7 @@
       arcana: sun
       text: Akinari
       rank: 5
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - text: Walk Koromaru with Yuko
 
@@ -2466,8 +2350,7 @@
       arcana: lovers
       text: Yukari
       rank: 4
-      activities:
-        - answers: [3]
+      answers: [3]
   evening:
     - type: stat
       stat: academics
@@ -2479,8 +2362,7 @@
       arcana: justice
       text: Chihiro
       rank: 8
-      activities:
-        - answers: [Any, 2]
+      answers: [Any, 2]
   evening:
     - text: Watch a DVD with Yukari
 
@@ -2490,8 +2372,7 @@
       arcana: lovers
       text: Yukari
       rank: 5
-      activities:
-        - answers: [Any, Any, Any, Any, 1]
+      answers: [Any, Any, Any, Any, 1]
   evening:
     - text: Cook with Akihiko
 
@@ -2506,8 +2387,7 @@
       arcana: lovers
       text: Yukari
       rank: 6
-      activities:
-        - answers: [2, 1]
+      answers: [2, 1]
   evening:
     - type: request
       text: "Ikutsuki: get Glasses Wipe, finish request 76 (missable)"
@@ -2522,8 +2402,7 @@
       arcana: chariot
       text: Kazushi
       rank: 8
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - text: Cook with Yukari
 
@@ -2533,8 +2412,7 @@
       arcana: lovers
       text: Yukari
       rank: 7
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - text: Walk Koromaru with Keisuke
 
@@ -2545,8 +2423,7 @@
     - type: social
       arcana: justice
       text: Accept Chihiro's phone invite (In High Demand)
-      activities:
-        - answers: [3]
+      answers: [3]
   evening:
     - text: Walk Koromaru with Mamoru
 
@@ -2561,8 +2438,7 @@
       arcana: lovers
       text: Yukari
       rank: 8
-      activities:
-        - answers: [1, Any]
+      answers: [1, Any]
   evening:
     - text: Read with Junpei
 
@@ -2572,8 +2448,7 @@
       arcana: fortune
       text: Keisuke
       rank: 8
-      activities:
-        - answers: [1, Any, Any]
+      answers: [1, Any, Any]
   evening:
     - text: "Fuuka: garden with her"
 
@@ -2590,8 +2465,7 @@
       arcana: magician
       text: Kenji
       rank: 9
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - text: Read with Fuuka
 
@@ -2607,8 +2481,7 @@
       location: council room
       text: Hidetoshi
       rank: 9
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - type: optional
       location: club escapade
@@ -2637,8 +2510,7 @@
       arcana: priestess
       text: Fuuka
       rank: 8
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - type: social
       arcana: tower
@@ -2661,8 +2533,7 @@
       arcana: chariot
       text: Kazushi
       rank: 9
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - type: social
       arcana: fool
@@ -2707,8 +2578,7 @@
       arcana: temperance
       text: Bebe
       rank: 9
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - location: dorm
       text: "Dorm computer: Mindful Boot Camp"
@@ -2732,8 +2602,7 @@
       arcana: sun
       text: Akinari
       rank: 6
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
   evening:
     - text: Give the White Flower to Junpei
     - text: Walk Koromaru with Yuko
@@ -2754,8 +2623,7 @@
       arcana: fortune
       text: Keisuke
       rank: 9
-      activities:
-        - answers: [1, Any, Any, Any, Any]
+      answers: [1, Any, Any, Any, Any]
 
 - date: 2009-11-11
   after_school:
@@ -2798,8 +2666,7 @@
     - type: social
       arcana: priestess
       text: Accept Fuuka's phone invite
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - text: "Aigis: garden with her"
 
@@ -2822,8 +2689,7 @@
   evening:
     - type: optional
       text: Hot springs escape
-      activities:
-        - answers: [1, 1, 2]
+      answers: [1, 1, 2]
 
 - date: 2009-11-20
   evening:
@@ -2853,8 +2719,7 @@
       arcana: sun
       text: Akinari
       rank: 7
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - text: Make coffee with Ken
 
@@ -2892,8 +2757,7 @@
       arcana: empress
       text: Mitsuru
       rank: 2
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - type: social
       arcana: fool
@@ -2930,8 +2794,7 @@
       arcana: sun
       text: Akinari
       rank: 8
-      activities:
-        - answers: [1, 2]
+      answers: [1, 2]
   evening:
     - type: request
       text: "Ken: get Featherman R figure, finish request 95 (missable)"
@@ -2962,8 +2825,7 @@
       arcana: empress
       text: Mitsuru
       rank: 3
-      activities:
-        - answers: [2, 2, 2, 2]
+      answers: [2, 2, 2, 2]
   evening:
     - text: "Junpei: garden with him"
 
@@ -2980,8 +2842,7 @@
       arcana: empress
       text: Mitsuru
       rank: 4
-      activities:
-        - answers: [2, 1, Any]
+      answers: [2, 1, Any]
   evening:
     - text: Brush Koromaru
 
@@ -2991,8 +2852,7 @@
       arcana: empress
       text: Mitsuru
       rank: 5
-      activities:
-        - answers: [2, 1, 2]
+      answers: [2, 1, 2]
   evening:
     - location: dorm
       text: "Dorm computer: History Website Note"
@@ -3005,8 +2865,7 @@
       arcana: sun
       text: Akinari
       rank: 9
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - text: Brush Koromaru
 
@@ -3021,8 +2880,7 @@
       arcana: empress
       text: Mitsuru
       rank: 6
-      activities:
-        - answers: [1, Any, 2, 3]
+      answers: [1, Any, 2, 3]
   evening:
     - location: dorm
       text: "Dorm computer: Assassin Site Note"
@@ -3033,8 +2891,7 @@
       arcana: empress
       text: Mitsuru
       rank: 7
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - text: Walk Koromaru with Chihiro
 
@@ -3049,8 +2906,7 @@
       arcana: empress
       text: Mitsuru
       rank: 8
-      activities:
-        - answers: [Any, 1, 1, 2, 1]
+      answers: [Any, 1, 1, 2, 1]
   evening:
     - type: stat
       stat: academics
@@ -3139,8 +2995,7 @@
       arcana: star
       text: Mamoru
       rank: 9
-      activities:
-        - answers: [1, 2, 1, 1]
+      answers: [1, 2, 1, 1]
   evening:
     - type: request
       text: Accept Elizabeth's request 97 (missable)
@@ -3374,8 +3229,7 @@
       arcana: aeon
       text: Aigis
       rank: 2
-      activities:
-        - answers: [1]
+      answers: [1]
 
 - date: 2010-01-13
   after_school:
@@ -3383,8 +3237,7 @@
       arcana: aeon
       text: Aigis
       rank: 3
-      activities:
-        - answers: [Any, 2]
+      answers: [Any, 2]
   evening:
     - text: Read with Aigis
 
@@ -3394,8 +3247,7 @@
       arcana: aeon
       text: Aigis
       rank: 4
-      activities:
-        - answers: [2, 1, Any]
+      answers: [2, 1, Any]
 
 - date: 2010-01-15
   afternoon:
@@ -3410,8 +3262,7 @@
       arcana: aeon
       text: Aigis
       rank: 5
-      activities:
-        - answers: [1]
+      answers: [1]
   evening:
     - text: "Junpei: garden with him"
 
@@ -3431,8 +3282,7 @@
       arcana: aeon
       text: Aigis
       rank: 6
-      activities:
-        - answers: [2]
+      answers: [2]
   evening:
     - text: Read with Junpei
 
@@ -3442,8 +3292,7 @@
       arcana: aeon
       text: Aigis
       rank: 7
-      activities:
-        - answers: [Any, Any, Any]
+      answers: [Any, Any, Any]
 
 - date: 2010-01-20
   after_school:
@@ -3536,8 +3385,7 @@
       arcana: aeon
       text: Aigis
       rank: 8
-      activities:
-        - answers: [2, Any, 1]
+      answers: [2, Any, 1]
 
 - date: 2010-01-23
   evening:
