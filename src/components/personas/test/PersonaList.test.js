@@ -131,25 +131,31 @@ describe("registering a Persona from the Persona list", () => {
 
         renderEntry(fixture.pixie);
 
-        const box = screen.getByRole("checkbox", { name: "Pixie registered" });
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
 
-        expect(box.checked).toBe(true);
+        expect(registered.checked).toBe(true);
     });
 
     test("is cleared while the Persona isn't registered", () => {
         renderEntry(fixture.pixie);
 
-        const box = screen.getByRole("checkbox", { name: "Pixie registered" });
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
 
-        expect(box.checked).toBe(false);
+        expect(registered.checked).toBe(false);
     });
 
     test("registers the Persona when it's checked off", async () => {
         renderEntry(fixture.pixie);
 
-        const box = screen.getByRole("checkbox", { name: "Pixie registered" });
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
 
-        await fireEvent.click(box);
+        await fireEvent.click(registered);
 
         expect(page.data.game.compendium.has(fixture.pixie)).toBe(true);
     });
@@ -159,9 +165,11 @@ describe("registering a Persona from the Persona list", () => {
 
         renderEntry(fixture.pixie);
 
-        const box = screen.getByRole("checkbox", { name: "Pixie registered" });
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie registered",
+        });
 
-        await fireEvent.click(box);
+        await fireEvent.click(registered);
 
         expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
     });
