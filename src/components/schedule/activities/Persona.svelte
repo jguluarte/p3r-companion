@@ -1,12 +1,13 @@
 <script>
     import PersonaLink from "@components/personas/PersonaLink.svelte";
+    import Compendium from "@components/personas/Compendium.svelte";
 
     let { persona } = $props();
 </script>
 
 <persona data-arcana={persona.arcana.name}>
     <label>
-        <input type="checkbox" />
+        <Compendium {persona} />
 
         <text>
             <PersonaLink {persona} />

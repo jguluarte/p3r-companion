@@ -1,18 +1,21 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
+import { pixie } from "@js/persona/test/fixtures.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
+import PersonaList from "@components/personas/PersonaList.svelte";
 import Activity from "@components/schedule/activities/Activity.svelte";
 
 const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-page.data.game = Game.load();
+beforeEach(() => (page.data.game = Game.load()));
 
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 describe("an activity's line", () => {
     test("is checked off by its tags and words", () => {
@@ -103,5 +106,69 @@ describe("a Persona on a line", () => {
         const pixie = screen.getByRole("link", { name: "Pixie" });
 
         expect(pixie.getAttribute("href")).toBe("#/personas/Pixie");
+    });
+});
+
+describe("registering a Persona from its line", () => {
+    test("is checked off once the Persona is registered", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        expect(registered.checked).toBe(true);
+    });
+
+    test("registers the Persona when it's checked off", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        await fireEvent.click(registered);
+
+        expect(page.data.game.compendium.has(pixie)).toBe(true);
+    });
+
+    test("unregisters the Persona when it's cleared", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        await fireEvent.click(registered);
+
+        expect(page.data.game.compendium.has(pixie)).toBe(false);
+    });
+
+    test("shows the Persona as registered in the Persona list", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+        render(PersonaList, { props: { personas: [pixie] } });
+
+        const registeredOnLine = screen.getByRole("checkbox", {
+            name: "Pixie Lv 2",
+        });
+        const name = "Pixie registered";
+        const registeredInList = screen.getByRole("checkbox", { name });
+
+        await fireEvent.click(registeredOnLine);
+
+        expect(registeredInList.checked).toBe(true);
+    });
+
+    test("is checked off on every line that names its Persona", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registeredOnLines = screen.getAllByRole("checkbox", {
+            name: "Pixie Lv 2",
+        });
+
+        expect(registeredOnLines).toHaveLength(2);
+
+        await fireEvent.click(registeredOnLines[0]);
+
+        expect(registeredOnLines[1].checked).toBe(true);
     });
 });
