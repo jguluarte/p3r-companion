@@ -69,7 +69,7 @@ export const kazushi = {
     arcana: "chariot",
     text: "Kazushi",
     rank: 3,
-    activities: [{ answers: [2, 1] }],
+    answers: [2, 1],
 };
 
 export const goIntoBookworms = {

@@ -27,11 +27,8 @@ describe("an activity", () => {
         expect(fixture.fuseOmoikane).toBeInstanceOf(model.Fusion);
     });
 
-    test("holds its answers as an Answers activity", () => {
-        const [answers] = fixture.kazushi.activities;
-
-        expect(answers).toBeInstanceOf(model.Answers);
-        expect(answers.steps).toEqual([2, 1]);
+    test("holds its answers, in order", () => {
+        expect(fixture.kazushi.answers).toEqual([2, 1]);
     });
 });
 
@@ -65,12 +62,6 @@ describe("an activity's tags", () => {
 
     test("for Personas to fuse name the fusion type", () => {
         expect(fixture.fuseOmoikane.tags).toEqual(["fusion"]);
-    });
-
-    test("for answers are none", () => {
-        const [answers] = fixture.kazushi.activities;
-
-        expect(answers.tags).toEqual([]);
     });
 });
 

@@ -1082,7 +1082,7 @@ month {
             }
         }
 
-        sequence {
+        answers {
             display: block;
             padding: 0 0 6px $line-text-inset;
 
@@ -1091,11 +1091,11 @@ month {
             color: $text-color-alt;
 
             header,
-            step {
+            answer {
                 display: block;
             }
 
-            step {
+            answer {
                 padding-left: 1em;
 
                 &::before {
