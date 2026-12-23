@@ -69,15 +69,9 @@ export const Fusion = z.strictObject({
     fusions: StringList,
 });
 
-export const Steps = z.strictObject({
-    type: auto(ACTIVITY_TYPES.STEPS),
-    text: z.string().optional(),
-    steps: z.array(z.any()),
-});
-
 // prettier-ignore
 const _activityUnion = z.union([
-    Arcana, Compendium, Fusion, Stat, Steps,
+    Arcana, Compendium, Fusion, Stat,
 
     // the default goes last
     Activity,

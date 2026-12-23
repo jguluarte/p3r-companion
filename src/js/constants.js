@@ -79,5 +79,4 @@ export const ACTIVITY_TYPES = Object.freeze({
     SOCIAL: "social",
     PERSONA: "persona",
     FUSION: "fusion",
-    STEPS: "steps",
 })

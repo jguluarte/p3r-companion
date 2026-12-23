@@ -1,7 +1,7 @@
 <script>
     import Tags from "./Tags.svelte";
     import Activity from "./Activity.svelte";
-    import { sequence } from "./Steps.svelte";
+    import Answers from "./Answers.svelte";
 
     let   { activity, withTitle, children, ...rest } = $props();
 
@@ -16,7 +16,7 @@
 </script>
 
 {#snippet answers()}
-    {@render sequence("Answers", activity.answers)}
+    <Answers answers={activity.answers} />
 {/snippet}
 
 <activity class:story data-type={activity.type} {...rest}>

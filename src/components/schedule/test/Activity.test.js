@@ -50,8 +50,8 @@ describe("an activity's answers", () => {
     test("show under their own heading, one per line, in order", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
-        const sequence = screen.getByText("Answers").parentElement;
-        const texts = [...sequence.children].map((e) => e.textContent);
+        const answers = screen.getByText("Answers").parentElement;
+        const texts = [...answers.children].map((e) => e.textContent);
 
         expect(texts).toEqual(["Answers", "2", "1"]);
     });

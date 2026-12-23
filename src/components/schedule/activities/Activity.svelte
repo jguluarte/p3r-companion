@@ -9,7 +9,6 @@
         [model.Social,     view.Stat],
         [model.Compendium, view.Compendium],
         [model.Fusion,     view.Compendium],
-        [model.Steps,      view.Steps],
     ]);
 
     const View = $derived(
