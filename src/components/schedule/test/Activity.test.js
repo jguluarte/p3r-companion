@@ -15,15 +15,15 @@ vi.mock("$app/state", () => ({ page }));
 
 beforeEach(() => (page.data.game = Game.load()));
 
-beforeEach(() => vi.useFakeTimers());
-
 afterEach(cleanup);
-afterEach(() => vi.useRealTimers());
 afterEach(() => localStorage.clear());
 
-const pixieLv2 = { name: "Pixie Lv 2" };
+const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-const pixieOnLine = () => screen.queryByRole("checkbox", pixieLv2);
+const isFolded = (checkbox) => checkbox.closest("persona").matches(".folded");
+
+const isShowingDone = (checkbox) =>
+    checkbox.closest("personas").matches(".showing-done");
 
 describe("an activity's line", () => {
     test("is checked off by its tags and words", () => {
@@ -138,6 +138,16 @@ describe("a Persona on a line", () => {
 });
 
 describe("registering a Persona from its line", () => {
+    test("is checked off once the Persona is registered", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        expect(registered.checked).toBe(true);
+    });
+
     test("registers the Persona when it's checked off", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
@@ -153,10 +163,9 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const name = "Show done: 1 Persona";
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-        await fireEvent.click(screen.getByRole("button", { name }));
-        await fireEvent.click(pixieOnLine());
+        await fireEvent.click(registered);
 
         expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
@@ -175,72 +184,61 @@ describe("registering a Persona from its line", () => {
 
         expect(registeredInList.checked).toBe(true);
     });
+
+    test("is checked off on every line that names its Persona", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registeredOnLines = screen.getAllByRole("checkbox", {
+            name: "Pixie Lv 2",
+        });
+
+        expect(registeredOnLines).toHaveLength(2);
+
+        await fireEvent.click(registeredOnLines[0]);
+
+        expect(registeredOnLines[1].checked).toBe(true);
+    });
 });
 
-describe("a registered Persona on its line", () => {
-    test("is folded away when the page loads", () => {
+describe("a Persona checked off on its line", () => {
+    test("is folded from the start when it's registered", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        expect(pixieOnLine()).toBeNull();
+        expect(isFolded(pixieOnLine())).toBe(true);
     });
 
-    test("stays checked off for 2 seconds", async () => {
+    test("stays on its line until its row has closed", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         await fireEvent.click(pixieOnLine());
-        await vi.advanceTimersByTimeAsync(1999);
 
-        expect(pixieOnLine().checked).toBe(true);
+        expect(isFolded(pixieOnLine())).toBe(false);
     });
 
-    test("folds away after 2 seconds", async () => {
+    test("is folded once its row has closed", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         await fireEvent.click(pixieOnLine());
-        await vi.advanceTimersByTimeAsync(2000);
+        await fireEvent.transitionEnd(pixieOnLine().closest("persona"));
 
-        expect(pixieOnLine()).toBeNull();
+        expect(isFolded(pixieOnLine())).toBe(true);
     });
 
-    test("stays one to have when it's cleared during its hold", async () => {
+    test("is not folded when only its label has shrunk", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         await fireEvent.click(pixieOnLine());
-        await fireEvent.click(pixieOnLine());
-        await vi.advanceTimersByTimeAsync(2000);
+        await fireEvent.transitionEnd(pixieOnLine().closest("label"));
 
-        expect(pixieOnLine().checked).toBe(false);
-    });
-
-    test("folds away when it's registered in the Persona list", async () => {
-        render(Activity, { props: { activity: fixture.havePixie } });
-        render(PersonaList, { props: { personas: [pixie] } });
-
-        const name = "Pixie registered";
-
-        await fireEvent.click(screen.getByRole("checkbox", { name }));
-
-        expect(pixieOnLine()).toBeNull();
-    });
-
-    test("folds away on the other lines that name it", async () => {
-        render(Activity, { props: { activity: fixture.havePixie } });
-        render(Activity, { props: { activity: fixture.havePixie } });
-
-        const pixieOnLines = screen.getAllByRole("checkbox", pixieLv2);
-
-        await fireEvent.click(pixieOnLines[0]);
-
-        expect(screen.getAllByRole("checkbox", pixieLv2)).toEqual([
-            pixieOnLines[0],
-        ]);
+        expect(isFolded(pixieOnLine())).toBe(false);
     });
 });
 
 describe("a line's Show done", () => {
-    test("counts the one Persona folded away", () => {
+    test("counts the one Persona checked off", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
@@ -250,7 +248,7 @@ describe("a line's Show done", () => {
         expect(screen.getAllByRole("button", { name })).toHaveLength(1);
     });
 
-    test("counts the Personas folded away", () => {
+    test("counts the Personas checked off", () => {
         const pixieAndNekomata = new model.Compendium({
             personas: ["Pixie", "Nekomata"],
         });
@@ -265,16 +263,8 @@ describe("a line's Show done", () => {
         expect(screen.getAllByRole("button", { name })).toHaveLength(1);
     });
 
-    test("is absent while no Persona is folded away", () => {
+    test("is absent while no Persona is checked off", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
-
-        expect(screen.queryByRole("button")).toBeNull();
-    });
-
-    test("is absent while a Persona holds", async () => {
-        render(Activity, { props: { activity: fixture.havePixie } });
-
-        await fireEvent.click(pixieOnLine());
 
         expect(screen.queryByRole("button")).toBeNull();
     });
@@ -288,7 +278,21 @@ describe("a line's Show done", () => {
 
         await fireEvent.click(screen.getByRole("button", { name }));
 
+        expect(isShowingDone(pixieOnLine())).toBe(true);
         expect(pixieOnLine().checked).toBe(true);
+    });
+
+    test("makes a Persona cleared there one to have again", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show done: 1 Persona";
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+        await fireEvent.click(pixieOnLine());
+
+        expect(isFolded(pixieOnLine())).toBe(false);
     });
 
     test("reads Hide done while it shows them", async () => {

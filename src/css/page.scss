@@ -22,6 +22,9 @@ $edge: 1px solid $border;
 // half the Arcana tag's 20px height, so its ends are fully round
 $arcana-corner-radius: 10px;
 
+$persona-hold: 2s;
+$persona-fold: 0.3s;
+
 @mixin label($tracking: 0.06em) {
     font: $label-font;
     letter-spacing: $tracking;
@@ -1046,6 +1049,9 @@ month {
         }
 
         persona {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
+
             font-size: 14px;
             border-left: 3px solid var(--arcana-color);
 
@@ -1055,6 +1061,7 @@ month {
             label {
                 gap: 8px;
                 padding: 12px 0 12px 8px;
+                transform-origin: top left;
             }
 
             input {
@@ -1079,6 +1086,29 @@ month {
                 font-size: 13px;
                 white-space: nowrap;
                 color: $text-color-alt;
+            }
+        }
+
+        personas:not(.showing-done) persona {
+            &.folded {
+                display: none;
+            }
+
+            &:not(.folded):has(input:checked) {
+                grid-template-rows: minmax(0, 0fr);
+                transition-property: grid-template-rows;
+
+                &,
+                label {
+                    transition-duration: $persona-fold;
+                    transition-delay: $persona-hold;
+                }
+
+                label {
+                    opacity: 0;
+                    scale: 0;
+                    transition-property: opacity, scale;
+                }
             }
         }
 
