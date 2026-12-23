@@ -78,21 +78,20 @@ export const Steps = z.strictObject({
 });
 
 // prettier-ignore
-export const ActivityTypes = z.union([
-    Arcana,
-    Persona,
-    Stat,
-    Answers,
-    Steps,
+const _activityUnion = z.union([
+    Arcana, Persona, Stat, Answers, Steps,
 
     // the default goes last
     Activity,
-])
-    .refine(({ location, sub_location }) => !sub_location || location)
-    .refine(
-        ({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat,
-        {error: "a stat line needs its stat"},
-    );
+]);
+
+// prettier-ignore
+export const ActivityTypes = _activityUnion.refine(
+    ({ location, sub_location }) => !sub_location || location
+).refine(
+    ({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat,
+    {error: "a stat line needs its stat"},
+);
 
 
 // prettier-ignore
