@@ -91,6 +91,21 @@ describe("a Persona's registered state, on the account", () => {
         expect(account.written[0].registered).toEqual(["Pixie"]);
     });
 
+    test("is sent when this device changed after they agreed", async () => {
+        account.saveFromAnotherDevice({
+            registered: ["Jack Frost"],
+            savedAt: 1,
+        });
+        await Game.load(claude).connected;
+
+        Game.load().persona("Pixie").isRegistered = true;
+        await Game.load(claude).connected;
+        await settled();
+
+        expect(account.written).toHaveLength(1);
+        expect(account.written[0].registered).toEqual(["Jack Frost", "Pixie"]);
+    });
+
     test("is taken from the account when only it changed", async () => {
         account.saveFromAnotherDevice(savedLater("Pixie"));
 
@@ -161,17 +176,14 @@ describe("a Persona's registered state, on the account", () => {
         expect(game.persona("Pixie").isRegistered).toBe(true);
     });
 
-    test("isn't undone by its own earlier write coming back", async () => {
+    test("isn't undone by an older save arriving", async () => {
         const game = Game.load(claude);
-        const pixie = game.persona("Pixie");
         await game.connected;
 
-        pixie.isRegistered = true;
-        pixie.isRegistered = false;
-        await settled();
+        game.persona("Pixie").isRegistered = true;
+        account.saveFromAnotherDevice({ registered: [], savedAt: 1 });
 
-        expect(account.written).toHaveLength(2);
-        expect(pixie.isRegistered).toBe(false);
+        expect(game.persona("Pixie").isRegistered).toBe(true);
     });
 });
 

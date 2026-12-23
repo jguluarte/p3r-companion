@@ -24,6 +24,8 @@ export class FakeDocument {
     }
 
     async set(data) {
+        if (this.isOffline) return new Promise(() => {});
+
         this.written.push(data);
         this.#store(data);
     }
