@@ -226,11 +226,11 @@ loads, and its rank is a `$derived` over those entries alone:
 ```js
 export class SocialLink {
   rank = $derived.by(() => {
-    const reached = this.rankUps.filter((entry) =>
+    const reached = this.rankUps.filter(entry =>
       this.progress.isCheckedOff(entry),
     );
 
-    return Math.max(0, ...reached.map((entry) => entry.rank));
+    return Math.max(0, ...reached.map(entry => entry.rank));
   });
 
   constructor(arcana, rankUps, progress) {

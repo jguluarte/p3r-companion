@@ -87,7 +87,7 @@ GATES[p] = { it, why: `${a} rank 10` /* ... */ };
 and the lock was open when its item wasn't found:
 
 ```js
-const gateOpen = (g) =>
+const gateOpen = g =>
   !g ||
   !g.it ||
   ((state.done.has(g.it.id) || (PT.dateK || 0) >= g.it.day.key) &&
