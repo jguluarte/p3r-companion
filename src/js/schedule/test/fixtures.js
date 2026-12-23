@@ -16,9 +16,8 @@ export const sellMaterials = activityOf(raw.sellMaterials);
 export const wildDuckBurger = activityOf(raw.wildDuckBurger);
 export const kazushi = activityOf(raw.kazushi);
 export const goIntoBookworms = activityOf(raw.goIntoBookworms);
-export const fuseOmoikane = activityOf(raw.fuseOmoikane);
 export const havePixie = activityOf(raw.havePixie);
-export const fuseJackFrost = activityOf(raw.fuseJackFrost);
+export const fuseOmoikane = activityOf(raw.fuseOmoikane);
 
 export const april21 = Day.fromYAML(raw.april21);
 export const april22 = Day.fromYAML(raw.april22);

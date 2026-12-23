@@ -7,7 +7,7 @@
 
     import Month from "../schedule/Month.svelte";
 
-    const { Story } = defineMeta({ title: "Schedule lines" });
+    const { Story } = defineMeta({ title: "Activity types" });
 
     const date = new Date("2009-04-21");
 
@@ -23,9 +23,13 @@
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
-    const personas = dayWith(raw.fuseOmoikane);
+    const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
 
-    const pageData = { game: Game.load() };
+    const game = Game.load();
+
+    const withGame = {
+        sveltekit_experimental: { state: { page: { data: { game } } } },
+    };
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 </script>
@@ -48,11 +52,7 @@
     </main>
 </Story>
 
-<Story
-    name="Personas"
-    asChild
-    parameters={{ sveltekit_experimental: { state: { page: { data: pageData } } } }}
->
+<Story name="Personas" asChild parameters={withGame}>
     <main>
         <Month days={[personas]} />
     </main>

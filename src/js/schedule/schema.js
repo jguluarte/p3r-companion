@@ -56,15 +56,17 @@ export const Arcana = Activity.safeExtend({
     rank: RankSchema.optional(),
 });
 
-export const Persona = z.strictObject({
+export const Compendium = z.strictObject({
     type: auto(ACTIVITY_TYPES.PERSONA),
     text: auto("Personas"),
-    personas: StringList.optional(),
-    fusions: StringList.optional(),
-}).refine(
-    ({ personas, fusions }) => personas || fusions,
-    {error: "need personas or fusions"},
-);
+    personas: StringList,
+});
+
+export const Fusion = z.strictObject({
+    type: auto(ACTIVITY_TYPES.FUSION),
+    text: auto("Personas to Fuse"),
+    fusions: StringList,
+});
 
 export const Answers = z.strictObject({
     type: auto(ACTIVITY_TYPES.ANSWERS),
@@ -80,7 +82,7 @@ export const Steps = z.strictObject({
 
 // prettier-ignore
 const _activityUnion = z.union([
-    Arcana, Persona, Stat, Answers, Steps,
+    Arcana, Compendium, Fusion, Stat, Answers, Steps,
 
     // the default goes last
     Activity,
