@@ -87,7 +87,12 @@ export const ActivityTypes = z.union([
 
     // the default goes last
     Activity,
-]).refine(({ location, sub_location }) => !sub_location || location);
+])
+    .refine(({ location, sub_location }) => !sub_location || location)
+    .refine(
+        ({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat,
+        {error: "a stat line needs its stat"},
+    );
 
 
 // prettier-ignore

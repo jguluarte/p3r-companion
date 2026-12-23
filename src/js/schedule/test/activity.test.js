@@ -75,6 +75,12 @@ describe("an activity's entry", () => {
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
     });
 
+    test("refuses a stat line without its stat", () => {
+        const { stat, ...stayAwake } = fixture.raw.stayAwake;
+
+        expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
+    });
+
     test("refuses an Arcana the game doesn't have", () => {
         const kazushi = { ...fixture.raw.kazushi, arcana: "jester" };
 
