@@ -118,6 +118,19 @@ describe("an activity's entry", () => {
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
     });
 
+    test("for a job reads as a Part-time job", () => {
+        const washDishes = schema.ActivityTypes.parse(fixture.raw.washDishes);
+
+        expect(washDishes.type).toBe("job");
+        expect(washDishes.text).toBe("Part-time job");
+    });
+
+    test("refuses a job the game doesn't have", () => {
+        const washDishes = { ...fixture.raw.washDishes, job: "lifeguard" };
+
+        expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
+    });
+
     test("refuses a job that writes its own stats", () => {
         const washDishes = { ...fixture.raw.washDishes, stat: "academics" };
 

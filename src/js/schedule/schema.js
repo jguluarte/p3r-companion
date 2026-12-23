@@ -52,7 +52,8 @@ export const Stat = Activity.safeExtend({
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
 export const Job = Activity.safeExtend({
-    type: z.enum(JOB),
+    type: auto(ACTIVITY_TYPES.JOB),
+    job: z.enum(JOB),
     text: auto("Part-time job"),
 });
 

@@ -52,16 +52,16 @@ class RankedActivity extends Activity {
 export class Stat extends RankedActivity { }
 
 export class Job extends Activity {
-    static STATS = Object.freeze({
+    static #STATS = Object.freeze({
         [JOB.cafe]: [SOCIAL_STAT.charm, SOCIAL_STAT.courage],
     });
 
     get stat() {
-        return Job.STATS[this.type]
+        return Job.#STATS[this.job]
     }
 
     get _tags() {
-        return [this.type, ...this.stat, this.location]
+        return [this.job, ...this.stat, this.location]
     }
 }
 
@@ -87,5 +87,5 @@ const _MAP = new Map([
     [ACTIVITY_TYPES.BRANCHED, Branched],
     [ACTIVITY_TYPES.PERSONA, Compendium],
     [ACTIVITY_TYPES.FUSION, Fusion],
-    ...Object.values(JOB).map((job) => [job, Job]),
+    [ACTIVITY_TYPES.JOB, Job],
 ]);

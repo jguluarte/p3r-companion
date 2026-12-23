@@ -421,7 +421,7 @@
   after_school:
     - text: "Junpei: Linked Episode 1"
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-05-13
@@ -438,7 +438,7 @@
       rank: 2
       answers: [1, Any, Any]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-05-14
@@ -586,7 +586,7 @@
       rank: 2
       answers: [3, 1]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-05-27
@@ -597,7 +597,7 @@
       rank: 3
       answers: [1]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-05-28
@@ -673,7 +673,7 @@
       rank: 4
       answers: [1, 2]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-06-02
@@ -689,7 +689,7 @@
       rank: 2
       answers: [1, 1]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-06-03
@@ -700,7 +700,7 @@
       rank: 3
       answers: [1, 3]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-06-04
@@ -782,7 +782,7 @@
       rank: 4
       answers: [Any, 2]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-06-10
@@ -894,7 +894,7 @@
       rank: 6
       answers: [2, 2, 2]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-06-16
@@ -1002,7 +1002,7 @@
       rank: 3
       answers: [1, Any]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-06-24
@@ -1013,7 +1013,7 @@
       rank: 4
       answers: [1, 1]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-06-25
@@ -1122,7 +1122,7 @@
       location: club escapade
       sub_location: bartender
       text: Buy the Fashionable item (Black Quartz cuts the price)
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-07-01
@@ -1133,7 +1133,7 @@
       rank: 5
       answers: [1]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-07-02
@@ -1854,7 +1854,7 @@
       rank: 6
       answers: [1, 2]
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-09-02
@@ -2097,7 +2097,7 @@
   daytime:
     - text: "Shinjiro: Linked Episode 3"
   evening:
-    - type: cafe
+    - job: cafe
       location: paulownia mall
 
 - date: 2009-09-22

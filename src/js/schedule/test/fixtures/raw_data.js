@@ -61,7 +61,7 @@ export const wildDuckBurger = {
 };
 
 export const washDishes = {
-    type: JOB.cafe,
+    job: JOB.cafe,
     location: "strip mall",
 };
 
