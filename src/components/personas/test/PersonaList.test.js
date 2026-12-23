@@ -2,7 +2,10 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import {
-    AFFINITY, ELEMENT, AFFINITY_ACRONYM, ELEMENT_ACRONYM,
+    AFFINITY,
+    ELEMENT,
+    AFFINITY_ACRONYM,
+    ELEMENT_ACRONYM,
 } from "@constants";
 import * as fixture from "@js/persona/test/fixtures.js";
 
