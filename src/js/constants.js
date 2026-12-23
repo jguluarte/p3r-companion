@@ -1,79 +1,83 @@
-// prettier-ignore
-export const TIME_OF_DAY = Object.freeze({
-    early_morning: "early_morning",
-    morning:       "morning",
-    lunch:         "lunch",
-    afternoon:     "afternoon",
-    daytime:       "daytime",
-    after_school:  "after_school",
-    evening:       "evening",
-    dark_hour:     "dark_hour",
-});
-
-function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
-    return { name, acronym, toString: () => name };
-}
-
-// prettier-ignore
-export const STAT = Object.freeze({
-    strength:  __pair("strength"),
-    magic:     __pair("magic"),
-    endurance: __pair("endurance"),
-    agility:   __pair("agility"),
-    luck:      __pair("luck"),
-});
-
-// prettier-ignore
-export const ELEMENT = Object.freeze({
-    slash:    __pair("slash"),
-    strike:   __pair("strike", "Stk"),
-    pierce:   __pair("pierce"),
-    fire:     __pair("fire"),
-    ice:      __pair("ice"),
-    elec:     __pair("elec"),
-    wind:     __pair("wind"),
-    light:    __pair("light"),
-    dark:     __pair("dark"),
-    almighty: __pair("almighty"),
-});
-
-// prettier-ignore
-export const AFFINITY = Object.freeze({
-    normal: __pair("normal", "·"),
-    weak:   __pair("weak", "Wk"),
-    resist: __pair("resist", "Rs"),
-    null:   __pair("null"),
-    repel:  __pair("repel", "Rp"),
-    drain:  __pair("drain"),
-});
-
-// prettier-ignore
-export const FUSION = Object.freeze({
-    normal:  "normal",
-    special: "special",
-});
-
-// prettier-ignore
-export const SOCIAL_STAT = Object.freeze({
-    charm:     "charm",
-    courage:   "courage",
-    academics: "academics",
-});
-
-// prettier-ignore
-export const SCHEDULE_TYPE = Object.freeze({
-    stat:    "stat",
-    money:   "money",
-    social:  "social",
-    warning: "warning",
-});
-
-// prettier-ignore
-export const LOCATION = Object.freeze({
-    dorm:     "dorm",
-    school:   "school",
-    tartarus: "tartarus",
-});
-
 export const LOCALE = "en-US";
 export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
+
+// Utilities
+const strList = (s) => s.trim().split(/\s+/);
+
+const constantFromList = (names) => Object.freeze(Object.fromEntries(
+    names.map((name) => [name, name])
+));
+
+function constantWithAcronyms(names, overrides = {}) {
+    const constant = constantFromList(names);
+
+    return [constant, withAcronyms(constant, overrides)];
+}
+
+function withAcronyms(constant, overrides = {}) {
+    const acronymOf = (name) => overrides[name] ?? name.slice(0, 2);
+
+    const acronyms = Object.keys(constant).map(
+        (name) => [name, acronymOf(name)] );
+
+    return Object.freeze(Object.fromEntries(acronyms));
+}
+
+
+// Time of day
+export const TIME_OF_DAY = constantFromList(strList(`
+    early_morning
+    morning lunch
+    afternoon daytime
+    after_school
+    evening
+    dark_hour
+`));
+
+
+export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
+    strList("strength magic endurance agility luck")
+);
+
+
+export const [ELEMENT, ELEMENT_ACRONYM] = constantWithAcronyms(
+    strList("slash strike pierce fire ice elec wind light dark almighty"),
+    { strike: "stk" },
+);
+
+export const [AFFINITY, AFFINITY_ACRONYM] = constantWithAcronyms(
+    strList("normal weak resist null repel drain"),
+    { normal: "·", weak: "wk", resist: "rs", repel: "rp" },
+);
+
+export const FUSION = constantFromList(strList("normal special"));
+
+
+const _arcana = ["hanged man", ...strList(`
+    aeon chariot death devil emperor empress fool fortune hermit hierophant
+    judgement justice lovers magician moon priestess star strength sun
+    temperance tower
+`)];
+export const ARCANA = constantFromList(_arcana);
+
+
+export const SOCIAL_STAT = constantFromList(strList(`
+    charm courage academics
+`));
+
+// FIXME: not sure if we need this anymore...
+export const SCHEDULE_TYPE = constantFromList(strList(`
+    stat money social warning
+`));
+
+export const LOCATION = constantFromList(
+    strList("dorm school tartarus")
+);
+
+export const ACTIVITY_TYPES = Object.freeze({
+    STAT: "stat",
+    SOCIAL: "social",
+    PERSONA: "persona",
+    ANSWERS: "answers",
+    STEPS: "steps",
+})

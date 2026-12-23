@@ -63,6 +63,10 @@ a {
     text-decoration: none;
 }
 
+acronym {
+    text-transform: capitalize;
+}
+
 h2 {
     @include title;
 }

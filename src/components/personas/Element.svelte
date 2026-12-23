@@ -1,4 +1,6 @@
 <script>
+    import { AFFINITY_ACRONYM, ELEMENT_ACRONYM } from "@constants";
+
     let { element, affinity } = $props();
 
     const label = $derived(`${element}: ${affinity}`);
@@ -6,10 +8,10 @@
 
 <element data-affinity={affinity} aria-label={label} role="img">
     <name>{element}</name>
-    <acronym>{element.acronym}</acronym>
+    <acronym>{ELEMENT_ACRONYM[element]}</acronym>
 
     <affinity>
         <name>{affinity}</name>
-        <acronym>{affinity.acronym}</acronym>
+        <acronym>{AFFINITY_ACRONYM[affinity]}</acronym>
     </affinity>
 </element>

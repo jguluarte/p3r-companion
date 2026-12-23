@@ -1,9 +1,9 @@
-import { z } from "zod";
 import jsyaml from "js-yaml";
 
-const Schema = z.object({
-    name: z.string(),
-});
+import { Schema } from "@js/arcana/schema.js";
+
+// FIXME: If we need Arcana objects for some other reason...we can make
+//        another place where we can map to the shared instances
 
 export class Arcana {
     static #loaded = false;
