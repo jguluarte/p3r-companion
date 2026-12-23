@@ -2,7 +2,7 @@ import jsyaml from "js-yaml";
 import { SvelteSet } from "svelte/reactivity";
 import personasYaml from "@data/personas.yaml?raw";
 
-import * as schema from "@js/schema.js";
+import * as schema from "./schema.js";
 import { TIME_OF_DAY } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 

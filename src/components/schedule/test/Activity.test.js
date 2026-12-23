@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";

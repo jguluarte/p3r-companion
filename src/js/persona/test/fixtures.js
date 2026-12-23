@@ -1,4 +1,4 @@
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
 
 import * as raw from "./fixtures/raw_data.js";
 

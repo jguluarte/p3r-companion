@@ -6,7 +6,7 @@ import {
     UnknownPersona,
     UnknownTimeOfDay,
     DateOutsideSchedule,
-} from "@js/game.svelte.js";
+} from "@js/core/game.svelte.js";
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", () => {

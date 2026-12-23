@@ -13,7 +13,7 @@ import {
     AFFINITY_ACRONYM,
     ELEMENT_ACRONYM,
 } from "@constants";
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
