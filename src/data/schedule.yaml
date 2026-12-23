@@ -3204,12 +3204,20 @@
     - text: Watch TV with Ken
 
 - date: 2010-01-02
+  daytime:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
   evening:
     - type: optional
       text: Command room videos
     - text: Watch TV with Akihiko
 
 - date: 2010-01-03
+  daytime:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
   evening:
     - type: stat
       stat: charm
@@ -3217,6 +3225,10 @@
       text: "Dorm computer: Pickup Line Master (optional)"
 
 - date: 2010-01-04
+  daytime:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
   evening:
     - text: Tea with Mitsuru
 
@@ -3270,10 +3282,18 @@
     - text: "Aigis: garden with her"
 
 - date: 2010-01-10
+  daytime:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
   evening:
     - text: "Aigis: garden with her"
 
 - date: 2010-01-11
+  daytime:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
   evening:
     - type: stat
       stat: courage
@@ -3290,6 +3310,10 @@
       text: Aigis
       rank: 2
       answers: [1]
+  evening:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
 
 - date: 2010-01-13
   after_school:
@@ -3308,6 +3332,10 @@
       text: Aigis
       rank: 4
       answers: [2, 1, Any]
+  evening:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
 
 - date: 2010-01-15
   afternoon:
@@ -3329,6 +3357,10 @@
     - text: "Junpei: garden with him"
 
 - date: 2010-01-17
+  daytime:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
   evening:
     - location: club escapade
       text: Talk to the suspicious-looking man, agree to meet the Messiah
@@ -3450,15 +3482,33 @@
       text: Aigis
       rank: 8
       answers: [2, Any, 1]
+  evening:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
 
 - date: 2010-01-23
   evening:
     - text: "Junpei: garden with him"
 
+- date: 2010-01-24
+  daytime:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
+  evening:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
+
 - date: 2010-01-25
   afternoon:
     - location: school
       text: "Class question: any answer"
+  evening:
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
 
 - date: 2010-01-26
   after_school:
@@ -3469,6 +3519,9 @@
   evening:
     - location: velvet room
       text: Receive the Colorless Mask
+    - type: optional
+      location: arcade
+      text: Raise Persona stats
 
 - date: 2010-01-27
   evening:
