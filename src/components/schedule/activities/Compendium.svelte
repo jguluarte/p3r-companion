@@ -8,9 +8,9 @@
 </script>
 
 <GenericActivity {activity}>
-    <roster>
+    <personas>
         {#each activity.personas as name}
             <Persona persona={page.data.game.persona(name)} />
         {/each}
-    </roster>
+    </personas>
 </GenericActivity>
