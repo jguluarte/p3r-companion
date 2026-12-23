@@ -20,10 +20,11 @@ afterEach(() => localStorage.clear());
 
 const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-const isFolded = (checkbox) => checkbox.closest("persona").matches(".folded");
+const isAcquired = (checkbox) =>
+    checkbox.closest("persona").matches(".acquired");
 
-const isShowingDone = (checkbox) =>
-    checkbox.closest("personas").matches(".showing-done");
+const isShowingAcquired = (checkbox) =>
+    checkbox.closest("personas").matches(".showAcquired");
 
 describe("an activity's line", () => {
     test("is checked off by its tags and words", () => {
@@ -96,7 +97,7 @@ describe("a compendium's line", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("stays when all its Personas are folded away", () => {
+    test("stays when all its Personas are acquired", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
@@ -202,12 +203,12 @@ describe("registering a Persona from its line", () => {
 });
 
 describe("a Persona checked off on its line", () => {
-    test("is folded from the start when it's registered", () => {
+    test("is acquired from the start when it's registered", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        expect(isFolded(pixieOnLine())).toBe(true);
+        expect(isAcquired(pixieOnLine())).toBe(true);
     });
 
     test("stays on its line until its row has closed", async () => {
@@ -215,40 +216,30 @@ describe("a Persona checked off on its line", () => {
 
         await fireEvent.click(pixieOnLine());
 
-        expect(isFolded(pixieOnLine())).toBe(false);
+        expect(isAcquired(pixieOnLine())).toBe(false);
     });
 
-    test("is folded once its row has closed", async () => {
+    test("is acquired once its row has closed", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         await fireEvent.click(pixieOnLine());
         await fireEvent.transitionEnd(pixieOnLine().closest("persona"));
 
-        expect(isFolded(pixieOnLine())).toBe(true);
+        expect(isAcquired(pixieOnLine())).toBe(true);
     });
 
-    test("is not folded when only its label has shrunk", async () => {
+    test("is not acquired when only its label has shrunk", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         await fireEvent.click(pixieOnLine());
         await fireEvent.transitionEnd(pixieOnLine().closest("label"));
 
-        expect(isFolded(pixieOnLine())).toBe(false);
+        expect(isAcquired(pixieOnLine())).toBe(false);
     });
 });
 
-describe("a line's Show done", () => {
-    test("counts the one Persona checked off", () => {
-        page.data.game.compendium.register(pixie);
-
-        render(Activity, { props: { activity: fixture.havePixie } });
-
-        const name = "Show done: 1 Persona";
-
-        expect(screen.getAllByRole("button", { name })).toHaveLength(1);
-    });
-
-    test("counts the Personas checked off", () => {
+describe("a line's Show completed", () => {
+    test("counts its acquired Personas", () => {
         const pixieAndNekomata = new model.Compendium({
             personas: ["Pixie", "Nekomata"],
         });
@@ -258,27 +249,27 @@ describe("a line's Show done", () => {
 
         render(Activity, { props: { activity: pixieAndNekomata } });
 
-        const name = "Show done: 2 Personas";
+        const name = "Show completed (2)";
 
         expect(screen.getAllByRole("button", { name })).toHaveLength(1);
     });
 
-    test("is absent while no Persona is checked off", () => {
+    test("is absent while no Persona is acquired", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         expect(screen.queryByRole("button")).toBeNull();
     });
 
-    test("shows the folded Personas again, checked off", async () => {
+    test("shows the acquired Personas again, checked off", async () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const name = "Show done: 1 Persona";
+        const name = "Show completed (1)";
 
         await fireEvent.click(screen.getByRole("button", { name }));
 
-        expect(isShowingDone(pixieOnLine())).toBe(true);
+        expect(isShowingAcquired(pixieOnLine())).toBe(true);
         expect(pixieOnLine().checked).toBe(true);
     });
 
@@ -287,38 +278,37 @@ describe("a line's Show done", () => {
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const name = "Show done: 1 Persona";
+        const name = "Show completed (1)";
 
         await fireEvent.click(screen.getByRole("button", { name }));
         await fireEvent.click(pixieOnLine());
 
-        expect(isFolded(pixieOnLine())).toBe(false);
+        expect(isAcquired(pixieOnLine())).toBe(false);
     });
 
-    test("reads Hide done while it shows them", async () => {
+    test("reads Hide completed while it shows them", async () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const showDone = "Show done: 1 Persona";
-        const hideDone = { name: "Hide done" };
+        const name = "Show completed (1)";
+        const hideCompleted = { name: "Hide completed" };
 
-        await fireEvent.click(screen.getByRole("button", { name: showDone }));
+        await fireEvent.click(screen.getByRole("button", { name }));
 
-        expect(screen.getAllByRole("button", hideDone)).toHaveLength(1);
+        expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
     });
 
-    test("stays to hide them once the last one is cleared", async () => {
+    test("goes once the last acquired Persona is cleared", async () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const showDone = "Show done: 1 Persona";
-        const hideDone = { name: "Hide done" };
+        const name = "Show completed (1)";
 
-        await fireEvent.click(screen.getByRole("button", { name: showDone }));
+        await fireEvent.click(screen.getByRole("button", { name }));
         await fireEvent.click(pixieOnLine());
 
-        expect(screen.getAllByRole("button", hideDone)).toHaveLength(1);
+        expect(screen.queryByRole("button")).toBeNull();
     });
 });

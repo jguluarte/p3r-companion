@@ -9,20 +9,20 @@
     const { compendium } = page.data.game;
 
     // svelte-ignore state_referenced_locally
-    let isFolded = $state(compendium.has(persona));
+    let isAcquired = $state(compendium.has(persona));
 
-    const unfold = () => isFolded = false;
+    const onchange = () => isAcquired = false;
 
-    function fold(event) {
-        if (event.target === event.currentTarget) isFolded = true;
+    function acquire(event) {
+        if (event.target === event.currentTarget) isAcquired = true;
     }
 </script>
 
 <persona
     data-arcana={persona.arcana.name}
-    class:folded={isFolded}
-    onchange={unfold}
-    ontransitionend={fold}
+    class:acquired={isAcquired}
+    {onchange}
+    ontransitionend={acquire}
 >
     <label>
         <Compendium {persona} />

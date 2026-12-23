@@ -8,30 +8,30 @@
 
     const { game } = page.data;
 
-    let isShowingDone = $state(false);
+    let showAcquired = $state(false);
+    const onclick = () => showAcquired = !showAcquired;
 
-    const personas = $derived(
-        activity.personas.map((name) => game.persona(name)) );
+    // Objects here really need to be backed by the compendium
+    const fromGame = (p) => game.persona(p);
+    const inCompendium = (p) => game.compendium.has(p);
 
-    const done = $derived(personas.filter((p) => game.compendium.has(p)));
+    const personas = $derived(activity.personas.map( fromGame ));
+    const count    = $derived(personas.filter( inCompendium ).length);
+
+    const buttonText = $derived(
+        showAcquired ? "Hide completed"
+                     : `Show completed (${count})`
+    );
 </script>
 
+
 <GenericActivity {activity}>
-    {#if done.length || isShowingDone}
-        <button
-            aria-expanded={isShowingDone}
-            onclick={() => isShowingDone = !isShowingDone}
-        >
-            {#if isShowingDone}
-                Hide done
-            {:else}
-                Show done: {done.length}
-                {done.length === 1 ? "Persona" : "Personas"}
-            {/if}
-        </button>
+
+    {#if count}
+        <button aria-expanded={showAcquired} {onclick}>{buttonText}</button>
     {/if}
 
-    <personas class:showing-done={isShowingDone}>
+    <personas class={{ showAcquired }}>
         {#each personas as persona (persona.name)}
             <Persona {persona} />
         {/each}
