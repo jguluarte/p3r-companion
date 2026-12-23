@@ -12,10 +12,11 @@
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const thisMorning = new Date(2026, 11, 23, 8, 5).toISOString();
 
+    const load = () => {};
+
     const conflict = {
         deviceSave: { savedAt: lastNight },
         accountSave: { savedAt: thisMorning },
-        resolve() {},
     };
 
     const untimed = { ...conflict, deviceSave: {} };
@@ -27,5 +28,5 @@
     </main>
 {/snippet}
 
-<Story name="Two saves" args={{ conflict }} />
-<Story name="A save with no time" args={{ conflict: untimed }} />
+<Story name="Two saves" args={{ conflict, load }} />
+<Story name="A save with no time" args={{ conflict: untimed, load }} />

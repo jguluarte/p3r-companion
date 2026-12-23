@@ -1,19 +1,12 @@
 <script>
-    import { invalidateAll } from "$app/navigation";
-
     import { LOCALE } from "@constants";
 
-    let { conflict } = $props();
+    let { conflict, load } = $props();
 
     const dateAndTime = { dateStyle: "medium", timeStyle: "short" };
 
     const timeText = (save) => {
         return new Date(save.savedAt).toLocaleString(LOCALE, dateAndTime);
-    };
-
-    const load = async (save) => {
-        await conflict.resolve(save);
-        await invalidateAll();
     };
 </script>
 

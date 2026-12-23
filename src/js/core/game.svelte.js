@@ -56,14 +56,13 @@ export class Game {
     #date = $state(new Date(2009, 3, 18));
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
-    conflict = null;
-
     #account;
 
-    constructor(personas, registered, account) {
+    constructor(personas, registered, account, conflict = null) {
         this.personas = personas;
         this.compendium = new Compendium(registered, this.#save);
         this.#account = account;
+        this.conflict = conflict;
     }
 
     static new() {
@@ -77,11 +76,9 @@ export class Game {
         const accountSave = account?.saved;
 
         if (isConflict(deviceSave, accountSave)) {
-            const game = new Game(personas, deviceSave.registered);
+            const conflict = new Conflict(deviceSave, account);
 
-            game.conflict = new Conflict(deviceSave, account);
-
-            return game;
+            return new Game(personas, deviceSave.registered, null, conflict);
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
