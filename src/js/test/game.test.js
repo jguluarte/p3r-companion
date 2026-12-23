@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { TIME_OF_DAY } from "@constants";
 import {
     Game,
+    UnknownPersona,
     UnknownTimeOfDay,
     DateOutsideSchedule,
 } from "@js/game.svelte.js";
@@ -12,6 +13,18 @@ describe("the game's Personas", () => {
         const game = Game.load();
 
         expect(game.personas).toHaveLength(194);
+    });
+
+    test("are found by name", () => {
+        const game = Game.load();
+
+        expect(game.persona("Pixie").name).toBe("Pixie");
+    });
+
+    test("refuse a name that isn't a Persona", () => {
+        const game = Game.load();
+
+        expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
     });
 });
 
