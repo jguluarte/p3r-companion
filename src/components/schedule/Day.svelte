@@ -1,8 +1,5 @@
 <script>
     import { LOCALE, MONTH_DAY, SCHEDULE_TYPE } from "@constants";
-    import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
-
-    import * as model from "@js/schedule/activity.js";
 
     import DaySlice from "./DaySlice.svelte";
     import Activity from "./activities/Activity.svelte";

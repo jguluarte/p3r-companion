@@ -9,7 +9,6 @@
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
 
-
     const months = Map.groupBy(
         timeline.days,
         ({ date }) => `${date.getYear()}-${date.getMonth()}`

@@ -1,5 +1,4 @@
 <script>
-    import { SCHEDULE_TYPE } from "@constants";
     import Tags from "./Tags.svelte";
     import Activity from "./Activity.svelte";
 
