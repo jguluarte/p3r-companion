@@ -58,72 +58,50 @@ describe("an activity's answers", () => {
     });
 });
 
-describe("a Persona activity", () => {
-    test("is one line, checked off by its words", () => {
-        render(Activity, { props: { activity: fixture.fuseOmoikane } });
+describe("a compendium's line", () => {
+    test("is checked off by its tag and words", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
 
-        const name = "Personas";
+        const name = "persona Personas";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("has a box for each Persona to have and to fuse", () => {
+    test("checks off each Persona to have by its name and level", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Pixie Lv 2";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+});
+
+describe("a fusion's line", () => {
+    test("is checked off by its tag and words", () => {
         render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
-        expect(screen.getAllByRole("checkbox")).toHaveLength(5);
+        const name = "fusion Personas to Fuse";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("checks off each Persona by its name and level", () => {
+    test("checks off each Persona to fuse by its name and level", () => {
         render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
-        const pixie = { name: "Pixie Lv 2" };
         const jackFrost = { name: "Jack Frost Lv 8" };
+        const omoikane = { name: "Omoikane Lv 7" };
 
-        expect(screen.getAllByRole("checkbox", pixie)).toHaveLength(1);
         expect(screen.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
+        expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
     });
+});
 
-    test("links each Persona to its page", () => {
-        render(Activity, { props: { activity: fixture.fuseOmoikane } });
+describe("a Persona on a line", () => {
+    test("links to its page", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
 
         const pixie = screen.getByRole("link", { name: "Pixie" });
 
         expect(pixie.getAttribute("href")).toBe("#/personas/Pixie");
-    });
-});
-
-describe("a Persona activity's lists", () => {
-    test("count the Personas to have", () => {
-        render(Activity, { props: { activity: fixture.fuseOmoikane } });
-
-        const header = "Have these 2 Personas (cards or fusion)";
-
-        expect(screen.getAllByText(header)).toHaveLength(1);
-    });
-
-    test("count the Personas to fuse", () => {
-        render(Activity, { props: { activity: fixture.fuseOmoikane } });
-
-        expect(screen.getAllByText("Fuse 2 Personas")).toHaveLength(1);
-    });
-
-    test("say so when there's one Persona to have", () => {
-        render(Activity, { props: { activity: fixture.havePixie } });
-
-        const header = "Have 1 Persona (cards or fusion)";
-
-        expect(screen.getAllByText(header)).toHaveLength(1);
-    });
-
-    test("say so when there's one Persona to fuse", () => {
-        render(Activity, { props: { activity: fixture.fuseJackFrost } });
-
-        expect(screen.getAllByText("Fuse 1 Persona")).toHaveLength(1);
-    });
-
-    test("are drawn only when they name a Persona", () => {
-        render(Activity, { props: { activity: fixture.havePixie } });
-
-        expect(screen.getAllByRole("checkbox")).toHaveLength(2);
     });
 });
