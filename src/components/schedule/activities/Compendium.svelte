@@ -31,7 +31,7 @@
         <button aria-expanded={showAcquired} {onclick}>{buttonText}</button>
     {/if}
 
-    <personas class={{ showAcquired }}>
+    <personas class:show-acquired={showAcquired}>
         {#each personas as persona (persona.name)}
             <Persona {persona} />
         {/each}

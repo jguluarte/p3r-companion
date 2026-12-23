@@ -24,7 +24,7 @@ const isAcquired = (checkbox) =>
     checkbox.closest("persona").matches(".acquired");
 
 const isShowingAcquired = (checkbox) =>
-    checkbox.closest("personas").matches(".showAcquired");
+    checkbox.closest("personas").matches(".show-acquired");
 
 describe("an activity's line", () => {
     test("is checked off by its tags and words", () => {

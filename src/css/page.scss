@@ -1088,7 +1088,7 @@ month {
             }
         }
 
-        personas:not(.showAcquired) persona {
+        personas:not(.show-acquired) persona {
             &.acquired:has(input:checked) {
                 display: none;
             }
