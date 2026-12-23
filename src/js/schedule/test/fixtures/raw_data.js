@@ -59,6 +59,13 @@ export const wildDuckBurger = {
     rank: 2,
 };
 
+export const washDishes = {
+    type: ACTIVITY_TYPES.JOB,
+    stat: [SOCIAL_STAT.charm, SOCIAL_STAT.courage],
+    location: "strip mall",
+    text: "Wash dishes",
+};
+
 export const goToTartarus = {
     location: LOCATION.tartarus,
     text: "Go to Tartarus",

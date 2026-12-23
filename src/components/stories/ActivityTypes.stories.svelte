@@ -23,6 +23,7 @@
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
     const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
+    const job = dayWith(raw.washDishes);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 </script>
@@ -48,5 +49,11 @@
 <Story name="Personas" asChild>
     <main>
         <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story name="Part-time job" asChild>
+    <main>
+        <Month days={[job]} />
     </main>
 </Story>

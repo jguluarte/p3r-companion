@@ -15,6 +15,10 @@ describe("an activity", () => {
         expect(fixture.stayAwake).toBeInstanceOf(model.Stat);
     });
 
+    test("for a part-time job is a Job", () => {
+        expect(fixture.washDishes).toBeInstanceOf(model.Job);
+    });
+
     test("for a Social Link is a Social", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
@@ -47,6 +51,15 @@ describe("an activity's tags", () => {
 
     test("for a stat name the stat in place of the type", () => {
         expect(fixture.stayAwake.tags).toEqual(["academics", "school"]);
+    });
+
+    test("for a job name the job type, then the stats it raises", () => {
+        expect(fixture.washDishes.tags).toEqual([
+            "job",
+            "charm",
+            "courage",
+            "strip mall",
+        ]);
     });
 
     test("for a Social Link name its Arcana in place of the type", () => {
@@ -86,6 +99,12 @@ describe("an activity's entry", () => {
         const { stat, ...stayAwake } = fixture.raw.stayAwake;
 
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
+    });
+
+    test("refuses a job without the stats it raises", () => {
+        const { stat, ...washDishes } = fixture.raw.washDishes;
+
+        expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
     });
 
     test("refuses an Arcana the game doesn't have", () => {

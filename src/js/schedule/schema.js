@@ -51,6 +51,10 @@ export const Stat = Activity.safeExtend({
     rank: RankSchema.optional(),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
+export const Job = Stat.safeExtend({
+    type: auto(ACTIVITY_TYPES.JOB),
+});
+
 export const Arcana = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.SOCIAL),
     arcana: z.enum(ARCANA),
@@ -71,7 +75,7 @@ export const Fusion = z.strictObject({
 
 // prettier-ignore
 const _activityUnion = z.union([
-    Arcana, Compendium, Fusion, Stat,
+    Arcana, Compendium, Fusion, Stat, Job,
 
     // the default goes last
     Activity,
@@ -83,6 +87,9 @@ export const ActivityTypes = _activityUnion.refine(
 ).refine(
     ({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat,
     {error: "a stat line needs its stat"},
+).refine(
+    ({ type, stat }) => type !== ACTIVITY_TYPES.JOB || stat,
+    {error: "a job needs its stats"},
 );
 
 

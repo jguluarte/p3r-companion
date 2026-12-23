@@ -51,6 +51,12 @@ class RankedActivity extends Activity {
 
 export class Stat extends RankedActivity { }
 
+export class Job extends Stat {
+    get _tags() {
+        return [ACTIVITY_TYPES.JOB, ...super._tags]
+    }
+}
+
 export class Social extends RankedActivity {
     get stat() {
         return [this.arcana]
@@ -70,4 +76,5 @@ const _MAP = new Map([
     [ACTIVITY_TYPES.SOCIAL, Social],
     [ACTIVITY_TYPES.PERSONA, Compendium],
     [ACTIVITY_TYPES.FUSION, Fusion],
+    [ACTIVITY_TYPES.JOB, Job],
 ]);
