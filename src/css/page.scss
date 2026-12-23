@@ -20,7 +20,9 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
-// the header stays over the page as it scrolls, and the overlay covers both
+// the header stays over the page as it scrolls, and the overlay covers both.
+// The settings and the save pick are drawn on the overlay's layer, after the
+// overlay they sit on, so each stacks over the one drawn before it
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
 
@@ -58,6 +60,15 @@ $persona-leave: 0.3s;
     border: $edge;
     border-radius: 14px;
     box-shadow: 0 16px 40px $shadow;
+}
+
+// a box centered over the overlay, a page side margin from the screen's edges
+@mixin centered-box {
+    position: fixed;
+    inset: 0 $page-side-margin;
+    height: fit-content;
+    max-width: $page-width-phone;
+    margin: auto;
 }
 
 @mixin time-of-day {
@@ -104,8 +115,15 @@ body {
     color: $text-color;
     font: 16px/#{$body-line-height} $body-font;
 
-    &:has(overlay) {
+    &:has(save-conflict) {
         overflow: hidden;
+    }
+
+    // the settings' overlay shows only at phone width
+    @media (width <= $page-width-phone) {
+        &:has(overlay) {
+            overflow: hidden;
+        }
     }
 }
 
@@ -243,28 +261,31 @@ button.settings {
     }
 }
 
+// wider than a phone the settings hang under the header, with no overlay
+overlay:has(+ settings) {
+    @media (width > $page-width-phone) {
+        display: none;
+    }
+}
+
 settings {
     $screen-margin: 8px;
-    $bottom-padding: 14px;
 
     position: absolute;
-    z-index: 1;
+    z-index: $overlay-layer;
     top: calc(100% + 6px);
     left: $screen-margin;
     width: min(440px, 100vw - 2 * $screen-margin);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0 16px $bottom-padding;
+    padding: 0 16px 14px;
 
     @include raised-surface;
 
     @media (width <= $page-width-phone) {
-        position: fixed;
-        inset: auto 0 0;
+        @include centered-box;
         width: auto;
         max-height: 85dvh;
-        padding-bottom: calc($bottom-padding + env(safe-area-inset-bottom));
-        border-radius: 16px 16px 0 0;
     }
 
     heading {
@@ -1202,12 +1223,8 @@ overlay {
 }
 
 save-conflict {
-    position: fixed;
+    @include centered-box;
     z-index: $overlay-layer;
-    inset: 0 $page-side-margin;
-    height: fit-content;
-    max-width: $page-width-phone;
-    margin: auto;
     padding: 20px;
 
     display: flex;
