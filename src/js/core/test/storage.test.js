@@ -1,27 +1,32 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Account } from "@js/core/storage.js";
-import {
-    FakeClaude,
-    installFakeClaude,
-    removeFakeClaude,
-} from "./fake_claude.js";
 
-let doc;
+const snapshot = (data, metadata = { fromCache: false }) => {
+    return { exists: data !== null, data: () => data, metadata };
+};
+
+let db, doc;
 
 beforeEach(() => {
-    doc = installFakeClaude().playerDoc;
+    doc = { get: vi.fn(async () => snapshot(null)), set: vi.fn() };
+    db = { doc: vi.fn(() => doc) };
+
+    const user = { id: async () => "player-1" };
+    const use = async (name) => ({ db, user })[name];
+
+    vi.stubGlobal("claude", { use });
 });
 
 afterEach(() => vi.useRealTimers());
 afterEach(() => vi.restoreAllMocks());
-afterEach(removeFakeClaude);
+afterEach(() => vi.unstubAllGlobals());
 
 describe("the account", () => {
     test("connects with the save it holds", async () => {
         const save = { registered: ["Pixie"] };
 
-        doc.stored = save;
+        doc.get.mockResolvedValue(snapshot(save));
 
         const account = await Account.connect();
 
@@ -41,26 +46,26 @@ describe("the account", () => {
     });
 
     test("doesn't connect when the page may not use it", async () => {
-        vi.stubGlobal("claude", new FakeClaude({}));
+        vi.stubGlobal("claude", { use: async () => null });
 
         expect(await Account.connect()).toBeNull();
     });
 
     test("doesn't connect when it answers from its cache", async () => {
-        doc.isAnsweringFromCache = true;
+        doc.get.mockResolvedValue(snapshot(null, { fromCache: true }));
 
         expect(await Account.connect()).toBeNull();
     });
 
     test("doesn't connect when it refuses the read", async () => {
-        doc.isRefusingReads = true;
+        doc.get.mockRejectedValue(new Error("The read was refused"));
 
         expect(await Account.connect()).toBeNull();
     });
 
     test("doesn't connect when it takes 10 seconds to answer", async () => {
         vi.useFakeTimers();
-        doc.isSlow = true;
+        doc.get.mockReturnValue(new Promise(() => {}));
 
         const connecting = Account.connect();
 
@@ -74,28 +79,30 @@ describe("a save sent to the account", () => {
     const save = { registered: ["Pixie"] };
 
     test("is kept in the player's document", async () => {
+        const path = "data/users/player-1/p3r-companion";
         const account = await Account.connect();
 
         await account.write(save);
 
-        expect(doc.stored).toEqual(save);
+        expect(db.doc).toHaveBeenCalledWith(path);
+        expect(doc.set).toHaveBeenCalledWith(save);
     });
 
     test("waits for the one before it", async () => {
         const account = await Account.connect();
 
-        doc.isSlow = true;
+        doc.set.mockReturnValue(new Promise(() => {}));
         account.write(save);
         account.write(save);
 
-        await vi.waitFor(() => expect(doc.sent).toHaveLength(1));
+        await vi.waitFor(() => expect(doc.set).toHaveBeenCalledOnce());
     });
 
     test("is reported on the console when it's refused", async () => {
         const report = vi.spyOn(console, "error").mockImplementation(() => {});
         const account = await Account.connect();
 
-        doc.isRefusingWrites = true;
+        doc.set.mockRejectedValue(new Error("The write was refused"));
         await account.write(save);
 
         expect(report).toHaveBeenCalledOnce();
@@ -105,12 +112,10 @@ describe("a save sent to the account", () => {
         vi.spyOn(console, "error").mockImplementation(() => {});
         const account = await Account.connect();
 
-        doc.isRefusingWrites = true;
+        doc.set.mockRejectedValueOnce(new Error("The write was refused"));
+        await account.write(save);
         await account.write(save);
 
-        doc.isRefusingWrites = false;
-        await account.write(save);
-
-        expect(doc.stored).toEqual(save);
+        expect(doc.set).toHaveBeenCalledTimes(2);
     });
 });
