@@ -1,19 +1,20 @@
 <script>
     import { LOCALE } from "@constants";
-
     import Day from "./Day.svelte";
 
-    let { month } = $props();
+    let { days }    = $props();
 
-    const monthAndYear = { month: "long", year: "numeric" };
+    const monthYear = (d) => d.toLocaleDateString(LOCALE, {
+        month: "long", year: "numeric"
+    });
 
-    const name = $derived(month.date.toLocaleDateString(LOCALE, monthAndYear));
+    const header = $derived( monthYear(days[0].date) );
 </script>
 
 <month>
-    <header>{name}</header>
+    <header>{header}</header>
 
-    {#each month.days as day}
+    {#each days as day}
         <Day {day} />
     {/each}
 </month>

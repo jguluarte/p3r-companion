@@ -105,6 +105,9 @@ $affinity-colors: (
 );
 
 // Schedule types, keyed as schedule.yaml names them
+// The stats a stat activity raises, all coloured as "stat"
+$social-stats: academics, charm, courage;
+
 $schedule-color: (
     "stat":     $carnation,
     "money":    $sunflower,
