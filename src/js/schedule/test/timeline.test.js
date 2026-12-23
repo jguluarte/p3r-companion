@@ -27,15 +27,13 @@ describe("a Day", () => {
         const day = Day.fromYAML({ date, dark_hour, afternoon });
         const times = day.times.map(({ time }) => time);
 
-        expect(times).toEqual([
-            TIME_OF_DAY.afternoon,
-            TIME_OF_DAY.dark_hour,
-        ]);
+        expect(times).toEqual([TIME_OF_DAY.afternoon, TIME_OF_DAY.dark_hour]);
     });
 
     test("keeps a time of day's activities as written", () => {
-        const darkHour = fixture.april21.times
-            .find(({ time }) => time === TIME_OF_DAY.dark_hour);
+        const darkHour = fixture.april21.times.find(
+            ({ time }) => time === TIME_OF_DAY.dark_hour,
+        );
         const words = darkHour.activities.map(({ text }) => text);
 
         expect(words).toEqual([raw.reachFloor.text, raw.reachLevel.text]);
