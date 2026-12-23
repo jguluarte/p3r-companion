@@ -79,7 +79,7 @@ export const goIntoBookworms = {
     text: "Go into Bookworms",
 };
 
-export const haveAndFuse = {
+export const fuseOmoikane = {
     personas: ["Pixie", "Angel"],
     fusions: ["Jack Frost", "Omoikane"],
 };

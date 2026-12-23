@@ -20,7 +20,7 @@ describe("an activity", () => {
     });
 
     test("for Personas is a Persona", () => {
-        expect(fixture.haveAndFuse).toBeInstanceOf(model.Persona);
+        expect(fixture.fuseOmoikane).toBeInstanceOf(model.Persona);
     });
 
     test("holds its answers as an Answers activity", () => {

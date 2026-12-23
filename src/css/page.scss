@@ -980,8 +980,6 @@ month {
             }
 
             &[data-type="persona"] {
-                --schedule-color: #{$velvet};
-
                 margin: 4px 0;
 
                 background: tint(var(--schedule-color), 6%);

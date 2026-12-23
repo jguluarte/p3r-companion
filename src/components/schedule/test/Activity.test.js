@@ -60,7 +60,7 @@ describe("an activity's answers", () => {
 
 describe("a Persona activity", () => {
     test("is one line, checked off by its words", () => {
-        render(Activity, { props: { activity: fixture.haveAndFuse } });
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
         const name = "Personas";
 
@@ -68,13 +68,13 @@ describe("a Persona activity", () => {
     });
 
     test("has a box for each Persona to have and to fuse", () => {
-        render(Activity, { props: { activity: fixture.haveAndFuse } });
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
         expect(screen.getAllByRole("checkbox")).toHaveLength(5);
     });
 
     test("checks off each Persona by its name and level", () => {
-        render(Activity, { props: { activity: fixture.haveAndFuse } });
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
         const pixie = { name: "Pixie Lv 2" };
         const jackFrost = { name: "Jack Frost Lv 8" };
@@ -84,7 +84,7 @@ describe("a Persona activity", () => {
     });
 
     test("links each Persona to its page", () => {
-        render(Activity, { props: { activity: fixture.haveAndFuse } });
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
         const pixie = screen.getByRole("link", { name: "Pixie" });
 
@@ -94,7 +94,7 @@ describe("a Persona activity", () => {
 
 describe("a Persona activity's lists", () => {
     test("count the Personas to have", () => {
-        render(Activity, { props: { activity: fixture.haveAndFuse } });
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
         const header = "Have these 2 Personas (cards or fusion)";
 
@@ -102,7 +102,7 @@ describe("a Persona activity's lists", () => {
     });
 
     test("count the Personas to fuse", () => {
-        render(Activity, { props: { activity: fixture.haveAndFuse } });
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
         expect(screen.getAllByText("Fuse 2 Personas")).toHaveLength(1);
     });

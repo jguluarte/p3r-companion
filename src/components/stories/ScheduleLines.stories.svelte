@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { Game } from "@js/game.svelte.js";
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
 
@@ -22,6 +23,9 @@
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
+    const personas = dayWith(raw.fuseOmoikane);
+
+    const pageData = { game: Game.load() };
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 </script>
@@ -41,5 +45,15 @@
 <Story name="Rank up" asChild>
     <main>
         <Month days={[rankUps]} />
+    </main>
+</Story>
+
+<Story
+    name="Personas"
+    asChild
+    parameters={{ sveltekit_experimental: { state: { page: { data: pageData } } } }}
+>
+    <main>
+        <Month days={[personas]} />
     </main>
 </Story>
