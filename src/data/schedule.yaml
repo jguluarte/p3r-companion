@@ -2259,3 +2259,392 @@
         - answers: [Any, 2, 1]
   evening:
     - text: Cook with Akihiko
+
+- date: 2009-10-01
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 8
+      activities:
+        - answers: [2, 2]
+  evening:
+    - text: Read with Fuuka
+
+- date: 2009-10-02
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 8
+      activities:
+        - answers: [2]
+  evening:
+    - text: Cook with Yukari
+
+- date: 2009-10-03
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 8
+      activities:
+        - answers: [Any, Any, 2]
+  evening:
+    - text: Cook with Shinjiro
+
+- date: 2009-10-04
+  dark_hour:
+    - story: true
+      text: Story battle
+
+- date: 2009-10-05
+  evening:
+    - type: optional
+      text: Walk Koromaru with Aigis
+
+- date: 2009-10-06
+  after_school:
+    - location: naganaki shrine
+      text: Fortune for Yuko
+  evening:
+    - location: dorm
+      text: "Dorm computer: Umiushi Fan Book"
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 8
+
+- date: 2009-10-07
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: dopamine"
+  after_school:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 7
+      activities:
+        - answers: [2, 1, Any, 2]
+  evening:
+    - location: dorm
+      text: "Dorm computer: School X Site Note"
+
+- date: 2009-10-08
+  after_school:
+    - location: naganaki shrine
+      text: Fortune for Fuuka
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 6
+      activities:
+        - answers: [2, 2]
+
+- date: 2009-10-09
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 8
+      activities:
+        - answers: [1, 2]
+
+- date: 2009-10-10
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Helena Blavatsky"
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 9
+      activities:
+        - answers: [1, Any]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 7
+      activities:
+        - answers: [2]
+
+- date: 2009-10-11
+  daytime:
+    - type: optional
+      text: "Shopping channel: Paring Knife set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 4
+      activities:
+        - answers: [1, 2]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 8
+      activities:
+        - answers: [1, 3, Any, 2]
+
+- date: 2009-10-12
+  daytime:
+    - location: naganaki shrine
+      text: Fortune for Yukari
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with everyone (optional)
+
+- date: 2009-10-13
+  morning:
+    - location: school
+      text: "Exam answer: addiction"
+
+- date: 2009-10-14
+  morning:
+    - location: school
+      text: "Exam answer: Pythagoras"
+
+- date: 2009-10-15
+  morning:
+    - location: school
+      text: "Exam answer: superconductivity"
+
+- date: 2009-10-16
+  morning:
+    - location: school
+      text: "Exam answer: to reveal a secret"
+
+- date: 2009-10-17
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 9
+      activities:
+        - answers: [2, 2, 1]
+
+- date: 2009-10-18
+  daytime:
+    - type: optional
+      text: "Shopping channel: Instant Curry set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 5
+      activities:
+        - answers: [1]
+  evening:
+    - text: Walk Koromaru with Yuko
+
+- date: 2009-10-19
+  lunch:
+    - location: school
+      text: "Exam results: top score"
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: India"
+  after_school:
+    - type: optional
+      text: Mitsuru's exam reward
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 4
+      activities:
+        - answers: [3]
+  evening:
+    - type: stat
+      stat: academics
+      text: Read with Mitsuru
+
+- date: 2009-10-20
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 8
+      activities:
+        - answers: [Any, 2]
+  evening:
+    - text: Watch a DVD with Yukari
+
+- date: 2009-10-21
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 5
+      activities:
+        - answers: [Any, Any, Any, Any, 1]
+  evening:
+    - text: Cook with Akihiko
+
+- date: 2009-10-22
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Venus"
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 6
+      activities:
+        - answers: [2, 1]
+  evening:
+    - type: request
+      text: "Ikutsuki: get Glasses Wipe, finish request 76 (missable)"
+    - text: Read with Fuuka
+
+- date: 2009-10-23
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 8
+      activities:
+        - answers: [2]
+  evening:
+    - text: Cook with Yukari
+
+- date: 2009-10-24
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 7
+      activities:
+        - answers: [1]
+  evening:
+    - text: Walk Koromaru with Keisuke
+
+- date: 2009-10-25
+  daytime:
+    - type: optional
+      text: "Shopping channel: Pumpkin Mask set"
+    - type: social
+      arcana: justice
+      text: Accept Chihiro's phone invite (In High Demand)
+      activities:
+        - answers: [3]
+  evening:
+    - text: Walk Koromaru with Mamoru
+
+- date: 2009-10-26
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Izumo"
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 8
+      activities:
+        - answers: [1, Any]
+  evening:
+    - text: Read with Junpei
+
+- date: 2009-10-27
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 8
+      activities:
+        - answers: [1, Any, Any]
+  evening:
+    - text: "Fuuka: garden with her"
+
+- date: 2009-10-28
+  evening:
+    - text: Cook with Akihiko
+
+- date: 2009-10-29
+  morning:
+    - location: school
+      text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 9
+      activities:
+        - answers: [2]
+  evening:
+    - text: Read with Fuuka
+
+- date: 2009-10-30
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: beta-amylase"
+  after_school:
+    - type: social
+      arcana: emperor
+      location: council room
+      text: Hidetoshi
+      rank: 9
+      activities:
+        - answers: [1]
+  evening:
+    - type: optional
+      location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      text: Reach floor 172
+    - location: tartarus
+      text: Open the deepest Monad Passage chest on 171F
+    - location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - type: optional
+      location: tartarus
+      text: Rescue the other 2
+
+- date: 2009-10-31
+  after_school:
+    - type: money
+      text: Sell materials (under ¥100,000? reload)
+    - type: optional
+      location: police station
+      text: Reward
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 8
+      activities:
+        - answers: [1, 1]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 10
