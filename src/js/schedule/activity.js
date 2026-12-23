@@ -59,7 +59,46 @@ export class Social extends RankedActivity {
 
 export class Persona extends BaseActivity {
     _tags = [];
+
+    get lines() {
+        const lines = [
+            this.personas && new PersonasToHave(this.personas),
+            this.fusions && new PersonasToFuse(this.fusions),
+        ];
+
+        return lines.filter(Boolean);
+    }
 }
+
+class PersonaLine extends BaseActivity {
+    constructor(names) {
+        const checkOffs = names.map((name) => new PersonaCheckOff({ name }));
+
+        super({ activities: checkOffs });
+    }
+
+    get count() {
+        return this.activities.length;
+    }
+}
+
+export class PersonasToHave extends PersonaLine {
+    type = ACTIVITY_TYPES.PERSONA;
+
+    get text() {
+        return `Have these ${this.count} Personas (cards or fusion)`;
+    }
+}
+
+export class PersonasToFuse extends PersonaLine {
+    type = ACTIVITY_TYPES.FUSE;
+
+    get text() {
+        return `Fuse ${this.count} Personas`;
+    }
+}
+
+export class PersonaCheckOff extends BaseActivity {}
 
 export class Steps extends BaseActivity {
     _tags = [];

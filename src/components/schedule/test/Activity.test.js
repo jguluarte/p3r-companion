@@ -1,9 +1,16 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
+import { Game } from "@js/game.svelte.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import Activity from "@components/schedule/activities/Activity.svelte";
+
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+page.data.game = Game.load();
 
 afterEach(cleanup);
 
@@ -51,27 +58,52 @@ describe("an activity's answers", () => {
     });
 });
 
-describe("an activity's Personas", () => {
-    test("show each by name", () => {
-        render(Activity, { props: { activity: fixture.havePersonas } });
+describe("a Persona activity", () => {
+    test("draws a line for the Personas to have, counted", () => {
+        render(Activity, { props: { activity: fixture.velvetRoomPrep } });
 
-        expect(screen.getAllByText("Pixie")).toHaveLength(1);
-        expect(screen.getAllByText("Angel")).toHaveLength(1);
-        expect(screen.getAllByText("Jack Frost")).toHaveLength(1);
+        const name = "persona Have these 2 Personas (cards or fusion)";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("to fuse show under their own heading", () => {
-        render(Activity, { props: { activity: fixture.havePersonas } });
+    test("draws a line for the Personas to fuse, counted", () => {
+        render(Activity, { props: { activity: fixture.velvetRoomPrep } });
 
-        const fusions = screen.getByText("Fuse:").parentElement;
+        const name = "fuse Fuse 2 Personas";
 
-        expect(within(fusions).getAllByText("Jack Frost")).toHaveLength(1);
-        expect(within(fusions).queryByText("Pixie")).toBeNull();
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("have no checkbox of their own", () => {
-        render(Activity, { props: { activity: fixture.havePersonas } });
+    test("checks off each Persona by its name and level", () => {
+        render(Activity, { props: { activity: fixture.velvetRoomPrep } });
 
-        expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+        const pixie = screen.getAllByRole("checkbox", { name: "Pixie Lv 2" });
+        const angel = screen.getAllByRole("checkbox", { name: "Angel Lv 4" });
+
+        expect(pixie).toHaveLength(1);
+        expect(angel).toHaveLength(1);
+    });
+
+    test("links each Persona to its page", () => {
+        render(Activity, { props: { activity: fixture.velvetRoomPrep } });
+
+        const pixie = screen.getByRole("link", { name: "Pixie" });
+
+        expect(pixie.getAttribute("href")).toBe("#/personas/Pixie");
+    });
+
+    test("puts the Personas to fuse on the fuse line", () => {
+        render(Activity, { props: { activity: fixture.velvetRoomPrep } });
+
+        const name = "fuse Fuse 2 Personas";
+        const fuseBox = screen.getByRole("checkbox", { name });
+        const fuseLine = within(fuseBox.closest("activity"));
+
+        const jackFrost = { name: "Jack Frost Lv 8" };
+        const pixie = { name: "Pixie Lv 2" };
+
+        expect(fuseLine.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
+        expect(fuseLine.queryByRole("checkbox", pixie)).toBeNull();
     });
 });

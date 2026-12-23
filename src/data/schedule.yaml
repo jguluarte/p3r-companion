@@ -70,10 +70,8 @@
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
         again until they're sold)
-    - text: Have these Personas (cards or fusion)
-      activities:
-        - personas: [Ara Mitama, Pixie, Forneus, Silky, Apsaras, Angel]
-          fusions: [Jack Frost, Omoikane]
+    - personas: [Ara Mitama, Omoikane, Pixie, Forneus, Silky, Apsaras, Angel]
+      fusions: [Jack Frost, Omoikane]
 
 - date: 2009-04-22
   after_school:

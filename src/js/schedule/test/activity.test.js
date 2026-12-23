@@ -28,24 +28,57 @@ describe("an activity", () => {
         expect(answers.steps).toEqual([2, 1]);
     });
 
-    test("holds the Personas it needs as a Persona activity", () => {
-        const [persona] = fixture.havePersonas.activities;
+    test("for Personas is a Persona", () => {
+        expect(fixture.velvetRoomPrep).toBeInstanceOf(model.Persona);
+    });
+});
 
-        expect(persona).toBeInstanceOf(model.Persona);
+describe("a Persona activity's lines", () => {
+    test("are the Personas to have, then the ones to fuse", () => {
+        const [toHave, toFuse] = fixture.velvetRoomPrep.lines;
+
+        expect(toHave).toBeInstanceOf(model.PersonasToHave);
+        expect(toFuse).toBeInstanceOf(model.PersonasToFuse);
     });
 
-    test("for only Personas to have is a Persona", () => {
-        const [{ fusions, ...persona }] = fixture.raw.havePersonas.activities;
-        const entry = schema.ActivityTypes.parse(persona);
+    test("count the Personas to have", () => {
+        const [toHave] = fixture.velvetRoomPrep.lines;
 
-        expect(model.activityFactory(entry)).toBeInstanceOf(model.Persona);
+        expect(toHave.text).toBe("Have these 2 Personas (cards or fusion)");
     });
 
-    test("for only Personas to fuse is a Persona", () => {
-        const [{ personas, ...persona }] = fixture.raw.havePersonas.activities;
-        const entry = schema.ActivityTypes.parse(persona);
+    test("count the Personas to fuse", () => {
+        const [, toFuse] = fixture.velvetRoomPrep.lines;
 
-        expect(model.activityFactory(entry)).toBeInstanceOf(model.Persona);
+        expect(toFuse.text).toBe("Fuse 2 Personas");
+    });
+
+    test("hold a check-off for each Persona, by name", () => {
+        const [toHave] = fixture.velvetRoomPrep.lines;
+        const [pixie, angel] = toHave.activities;
+
+        expect(toHave.activities).toHaveLength(2);
+        expect(pixie).toBeInstanceOf(model.PersonaCheckOff);
+        expect(pixie.name).toBe("Pixie");
+        expect(angel.name).toBe("Angel");
+    });
+
+    test("are only the Personas to have when there's none to fuse", () => {
+        const { fusions, ...velvetRoomPrep } = fixture.raw.velvetRoomPrep;
+        const entry = schema.ActivityTypes.parse(velvetRoomPrep);
+        const { lines } = model.activityFactory(entry);
+
+        expect(lines).toHaveLength(1);
+        expect(lines[0]).toBeInstanceOf(model.PersonasToHave);
+    });
+
+    test("are only the Personas to fuse when there's none to have", () => {
+        const { personas, ...velvetRoomPrep } = fixture.raw.velvetRoomPrep;
+        const entry = schema.ActivityTypes.parse(velvetRoomPrep);
+        const { lines } = model.activityFactory(entry);
+
+        expect(lines).toHaveLength(1);
+        expect(lines[0]).toBeInstanceOf(model.PersonasToFuse);
     });
 });
 
@@ -77,6 +110,18 @@ describe("an activity's tags", () => {
         const [answers] = fixture.kazushi.activities;
 
         expect(answers.tags).toEqual([]);
+    });
+
+    test("for Personas to have name the Persona type", () => {
+        const [toHave] = fixture.velvetRoomPrep.lines;
+
+        expect(toHave.tags).toEqual(["persona"]);
+    });
+
+    test("for Personas to fuse name the fuse type", () => {
+        const [, toFuse] = fixture.velvetRoomPrep.lines;
+
+        expect(toFuse.tags).toEqual(["fuse"]);
     });
 });
 

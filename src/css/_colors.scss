@@ -56,6 +56,9 @@ $salmon-pink:      #ff99a3;
 $dlc:              $cornflower;
 $story:            $lilac;
 
+// The Velvet Room, where Personas are fused
+$velvet:           $cornflower;
+
 // Schedule entries with no type
 $plain:            $slate;
 
@@ -112,6 +115,8 @@ $schedule-color: (
     "stat":     $carnation,
     "money":    $sunflower,
     "warning":  $sunflower,
+    "persona":  $velvet,
+    "fuse":     $velvet,
 );
 
 // Places, keyed as schedule.yaml names them

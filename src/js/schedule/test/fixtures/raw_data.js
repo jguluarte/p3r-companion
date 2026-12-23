@@ -79,9 +79,9 @@ export const goIntoBookworms = {
     text: "Go into Bookworms",
 };
 
-export const havePersonas = {
-    text: "Have these Personas (cards or fusion)",
-    activities: [{ personas: ["Pixie", "Angel"], fusions: ["Jack Frost"] }],
+export const velvetRoomPrep = {
+    personas: ["Pixie", "Angel"],
+    fusions: ["Jack Frost", "Omoikane"],
 };
 
 export const april21 = {

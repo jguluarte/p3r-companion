@@ -10,6 +10,8 @@
         [model.Persona, view.Persona],
         [model.Answers, view.Steps],
         [model.Steps,   view.Steps],
+
+        [model.PersonaCheckOff, view.PersonaCheckOff],
     ]);
 
     const View = $derived(
