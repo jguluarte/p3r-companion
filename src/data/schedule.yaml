@@ -2356,6 +2356,14 @@
       text: "Exam answer: to reveal a secret"
 
 - date: 2009-10-17
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 9
+      answers:
+        - [Any, 2, Any, 2, 1]
+        - [Any, 2, Any, 1, 1]
   evening:
     - type: social
       arcana: tower
@@ -2494,6 +2502,14 @@
     - text: "Fuuka: garden with her"
 
 - date: 2009-10-28
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 9
+      answers:
+        - [2, 2]
+        - [2, 1]
   evening:
     - text: Cook with Akihiko
 
@@ -2706,6 +2722,14 @@
   morning:
     - location: school
       text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 9
+      answers:
+        - [1, 2, Any, 1, 2, Any]
+        - [1, 2, Any, 1, 1, Any]
   evening:
     - text: Walk Koromaru with Chihiro
 
@@ -2724,6 +2748,14 @@
   morning:
     - location: school
       text: "Class question: any answer"
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 9
+      answers:
+        - [Any, Any, 2, 1]
+        - [Any, Any, 1, Any]
   evening:
     - location: dorm
       text: "Dorm computer: Security Site Note"
@@ -2969,6 +3001,14 @@
       text: Study with Ken and Koromaru (optional)
 
 - date: 2009-12-10
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 9
+      answers:
+        - [3, Any, 2]
+        - [3, Any, 1, Any]
   evening:
     - location: dorm
       text: "Dorm computer: Dating Site Note, pick Yukari"
@@ -3502,6 +3542,14 @@
       text: Raise Persona stats
 
 - date: 2010-01-23
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 9
+      answers:
+        - [1, 2]
+        - [1, 1]
   evening:
     - text: "Junpei: garden with him"
 
