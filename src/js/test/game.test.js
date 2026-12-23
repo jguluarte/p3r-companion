@@ -106,6 +106,25 @@ describe("a Persona's registered state, on the account", () => {
         expect(account.written[0].registered).toEqual(["Jack Frost", "Pixie"]);
     });
 
+    test("is taken from the account after this device sent", async () => {
+        const firstPage = Game.load(claude);
+        await firstPage.connected;
+
+        firstPage.persona("Pixie").isRegistered = true;
+        await settled();
+
+        account.closePage();
+        account.saveFromAnotherDevice(savedLater("Jack Frost"));
+
+        const game = Game.load(claude);
+        await game.connected;
+        await settled();
+
+        expect(game.persona("Jack Frost").isRegistered).toBe(true);
+        expect(game.persona("Pixie").isRegistered).toBe(false);
+        expect(account.written).toHaveLength(1);
+    });
+
     test("is taken from the account when only it changed", async () => {
         account.saveFromAnotherDevice(savedLater("Pixie"));
 

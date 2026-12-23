@@ -35,6 +35,10 @@ export class FakeDocument {
         listener(this.#snapshot());
     }
 
+    closePage() {
+        this.#listeners = [];
+    }
+
     saveFromAnotherDevice(data) {
         this.#store(data);
     }
