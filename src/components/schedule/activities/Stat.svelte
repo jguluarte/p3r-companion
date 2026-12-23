@@ -8,8 +8,10 @@
 
 <GenericActivity {activity}>
 
-    {#if activity.hasRankUp}
-        <rank>{rankUpText}</rank>
-    {/if}
+    {#snippet withTitle()}
+        {#if activity.hasRankUp}
+            <rank>{rankUpText}</rank>
+        {/if}
+    {/snippet}
 
 </GenericActivity>
