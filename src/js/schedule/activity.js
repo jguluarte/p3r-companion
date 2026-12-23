@@ -69,6 +69,8 @@ export class Social extends RankedActivity {
     }
 }
 
+export class Branched extends Social { }
+
 export class Compendium extends BaseActivity { }
 
 export class Fusion extends Compendium {
@@ -80,6 +82,7 @@ export class Fusion extends Compendium {
 const _MAP = new Map([
     [ACTIVITY_TYPES.STAT, Stat],
     [ACTIVITY_TYPES.SOCIAL, Social],
+    [ACTIVITY_TYPES.BRANCHED, Branched],
     [ACTIVITY_TYPES.PERSONA, Compendium],
     [ACTIVITY_TYPES.FUSION, Fusion],
     ...Object.keys(Job.STATS).map((job) => [job, Job]),
