@@ -69,7 +69,6 @@ export const Fusion = z.strictObject({
     fusions: StringList,
 });
 
-// prettier-ignore
 const _activityUnion = z.union([
     Arcana, Compendium, Fusion, Stat,
 
@@ -77,7 +76,6 @@ const _activityUnion = z.union([
     Activity,
 ]);
 
-// prettier-ignore
 export const ActivityTypes = _activityUnion.refine(
     ({ location, sub_location }) => !sub_location || location
 ).refine(
@@ -86,7 +84,6 @@ export const ActivityTypes = _activityUnion.refine(
 );
 
 
-// prettier-ignore
 export const Day = z.strictObject({
     date: z.date().transform(localDay),
     ...Object.fromEntries(
