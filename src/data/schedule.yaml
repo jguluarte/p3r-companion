@@ -2074,6 +2074,9 @@
       text: Open the 143F chest
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
+    - type: required
+      location: tartarus
+      text: Rescue the missing person on floor 120 (a Social Link locks otherwise)
     - type: optional
       location: tartarus
       text: Rescue the other 2
@@ -2532,6 +2535,9 @@
       text: Open the deepest Monad Passage chest on 171F
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
+    - type: required
+      location: tartarus
+      text: Rescue the missing person on floor 146 (a Social Link needs it)
     - type: optional
       location: tartarus
       text: Rescue the other 2
@@ -3056,6 +3062,10 @@
         - location: strip mall
           sub_location: 2f
           text: Talk to the man
+    - type: request
+      text: >-
+        If you saved the floor 50 person in June, trade the Thank You Note for
+        the Christmas Present and give it to Elizabeth (missable)
     - location: dorm
       text: "Dorm computer: Image Muscle Trainer"
 
@@ -3403,6 +3413,9 @@
       text: "Dorm computer: Believer's Blog Note"
 
 - date: 2010-01-21
+  after_school:
+    - story: true
+      text: Story event (only if you gave Junpei the White Flower in November)
   evening:
     - type: optional
       location: club escapade
@@ -3505,6 +3518,9 @@
   afternoon:
     - location: school
       text: "Class question: any answer"
+  after_school:
+    - type: optional
+      text: Catch up any Social Link that's behind, else arcade
   evening:
     - type: optional
       location: arcade
@@ -3524,6 +3540,10 @@
       text: Raise Persona stats
 
 - date: 2010-01-27
+  after_school:
+    - text: >-
+        Everything should be done: catch up missed links, else arcade, requests
+        or Tartarus
   evening:
     - text: Free time
 
@@ -3542,10 +3562,19 @@
   evening:
     - type: optional
       text: Walk Koromaru with everyone
+    - type: request
+      location: tartarus
+      text: >-
+        Under 82 Elizabeth requests? Go to Tartarus tonight, since tomorrow is
+        the last chance to show her your room
 
 - date: 2010-01-30
   after_school:
     - text: Free time
+    - type: request
+      text: >-
+        Last chance: Elizabeth request 81, if it's open (82 requests done):
+        accept it and show her your room today (its reward opens Lucifer)
   evening:
     - type: deadline
       text: >-
