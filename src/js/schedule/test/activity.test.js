@@ -53,6 +53,18 @@ describe("a Persona activity's lines", () => {
         expect(toFuse.text).toBe("Fuse 2 Personas");
     });
 
+    test("count one Persona to have", () => {
+        const toHave = new model.PersonasToHave(["Pixie"]);
+
+        expect(toHave.text).toBe("Have 1 Persona (cards or fusion)");
+    });
+
+    test("count one Persona to fuse", () => {
+        const toFuse = new model.PersonasToFuse(["Jack Frost"]);
+
+        expect(toFuse.text).toBe("Fuse 1 Persona");
+    });
+
     test("hold a check-off for each Persona, by name", () => {
         const [toHave] = fixture.velvetRoomPrep.lines;
         const [pixie, angel] = toHave.activities;

@@ -86,6 +86,8 @@ export class PersonasToHave extends PersonaLine {
     type = ACTIVITY_TYPES.PERSONA;
 
     get text() {
+        if (this.count === 1) return "Have 1 Persona (cards or fusion)";
+
         return `Have these ${this.count} Personas (cards or fusion)`;
     }
 }
@@ -94,6 +96,8 @@ export class PersonasToFuse extends PersonaLine {
     type = ACTIVITY_TYPES.FUSE;
 
     get text() {
+        if (this.count === 1) return "Fuse 1 Persona";
+
         return `Fuse ${this.count} Personas`;
     }
 }
