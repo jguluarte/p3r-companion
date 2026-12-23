@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
+import { Day } from "@js/schedule/timeline.js";
 import { FakeDb, FakeUser, FakeClaude } from "@js/test/fake_claude.js";
+import * as fixture from "@js/schedule/test/fixtures.js";
 import {
     Game,
     UnknownPersona,
@@ -9,6 +11,8 @@ import {
     AccountUnreachable,
     DateOutsideSchedule,
 } from "@js/game.svelte.js";
+
+const { raw } = fixture;
 
 const settled = () => new Promise((resolve) => setTimeout(resolve));
 
@@ -182,6 +186,7 @@ describe("a Persona's registered state, on the account", () => {
         expect(account.written).toHaveLength(1);
         expect(account.written[0]).toEqual({
             registered: ["Pixie"],
+            checkedOff: [],
             savedAt: expect.any(Number),
         });
     });
@@ -203,6 +208,85 @@ describe("a Persona's registered state, on the account", () => {
         account.saveFromAnotherDevice({ registered: [], savedAt: 1 });
 
         expect(game.persona("Pixie").isRegistered).toBe(true);
+    });
+});
+
+describe("a line's checked-off state", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is off on a device that has saved nothing", () => {
+        expect(Game.load().isCheckedOff(fixture.stayAwake)).toBe(false);
+    });
+
+    test("comes back when the game loads again", () => {
+        Game.load().checkOff(fixture.stayAwake);
+
+        expect(Game.load().isCheckedOff(fixture.stayAwake)).toBe(true);
+    });
+
+    test("stays off when the game loads again after it's undone", () => {
+        const game = Game.load();
+
+        game.checkOff(fixture.stayAwake);
+        game.uncheck(fixture.stayAwake);
+
+        expect(Game.load().isCheckedOff(fixture.stayAwake)).toBe(false);
+    });
+
+    test("stays when its line is reworded", () => {
+        const stayAwake = { ...raw.stayAwake, text: "Don't doze off" };
+        const day = Day.fromYAML({ ...raw.april21, afternoon: [stayAwake] });
+        const [reworded] = day.times.get(TIME_OF_DAY.afternoon);
+
+        Game.load().checkOff(fixture.stayAwake);
+
+        expect(Game.load().isCheckedOff(reworded)).toBe(true);
+    });
+
+    test("stays when its line moves to another day", () => {
+        const day = Day.fromYAML({ ...raw.may6, evening: [raw.stayAwake] });
+        const [moved] = day.times.get(TIME_OF_DAY.evening);
+
+        Game.load().checkOff(fixture.stayAwake);
+
+        expect(Game.load().isCheckedOff(moved)).toBe(true);
+    });
+});
+
+describe("a line's checked-off state, on the account", () => {
+    let account;
+    let claude;
+
+    beforeEach(() => {
+        const db = new FakeDb();
+
+        account = db.doc("data/users/player/p3r-companion");
+        claude = new FakeClaude({ db, user: new FakeUser("player") });
+    });
+
+    afterEach(() => localStorage.clear());
+
+    test("reaches the account when it changes here", async () => {
+        const game = Game.load(claude);
+        await game.connected;
+
+        game.checkOff(fixture.stayAwake);
+        await settled();
+
+        expect(account.written).toHaveLength(1);
+        expect(account.written[0].checkedOff).toEqual([raw.stayAwake.id]);
+    });
+
+    test("changes when another device's save arrives", async () => {
+        const game = Game.load(claude);
+        await game.connected;
+
+        account.saveFromAnotherDevice({
+            checkedOff: [raw.stayAwake.id],
+            savedAt: Date.now() + 1,
+        });
+
+        expect(game.isCheckedOff(fixture.stayAwake)).toBe(true);
     });
 });
 

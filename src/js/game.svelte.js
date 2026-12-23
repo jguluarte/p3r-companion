@@ -102,6 +102,7 @@ export class Game {
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
     #registered;
+    #checkedOff;
     #savedAt;
     #agreedAt;
     #account = null;
@@ -110,6 +111,7 @@ export class Game {
         this.personas = personas.map((yaml) => Persona.fromYAML(yaml, this));
 
         this.#registered = new SvelteSet(save.registered);
+        this.#checkedOff = new SvelteSet(save.checkedOff);
         this.#savedAt = save.savedAt;
         this.#agreedAt = save.agreedAt;
     }
@@ -175,6 +177,20 @@ export class Game {
         this.#save();
     }
 
+    isCheckedOff(line) {
+        return this.#checkedOff.has(line.id);
+    }
+
+    checkOff(line) {
+        this.#checkedOff.add(line.id);
+        this.#save();
+    }
+
+    uncheck(line) {
+        this.#checkedOff.delete(line.id);
+        this.#save();
+    }
+
     #save() {
         this.#savedAt = Date.now();
         this.#store();
@@ -193,6 +209,9 @@ export class Game {
         this.#registered.clear();
         for (const name of save.registered) this.#registered.add(name);
 
+        this.#checkedOff.clear();
+        for (const id of save.checkedOff) this.#checkedOff.add(id);
+
         this.#savedAt = save.savedAt;
         this.#agree(save.savedAt);
     }
@@ -207,7 +226,11 @@ export class Game {
     }
 
     get #progress() {
-        return { registered: [...this.#registered], savedAt: this.#savedAt };
+        return {
+            registered: [...this.#registered],
+            checkedOff: [...this.#checkedOff],
+            savedAt: this.#savedAt,
+        };
     }
 
     get date() {

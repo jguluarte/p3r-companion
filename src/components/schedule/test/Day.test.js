@@ -1,9 +1,16 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
+import { Game } from "@js/game.svelte.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import Day from "@components/schedule/Day.svelte";
+
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = Game.load()));
 
 afterEach(cleanup);
 

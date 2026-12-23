@@ -50,6 +50,34 @@ describe("an activity's line", () => {
     });
 });
 
+describe("an activity's box", () => {
+    test("is checked off once the game has the line checked off", () => {
+        page.data.game.checkOff(fixture.buyTakoyaki);
+
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        expect(screen.getByRole("checkbox").checked).toBe(true);
+    });
+
+    test("checks the line off in the game", async () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        await fireEvent.click(screen.getByRole("checkbox"));
+
+        expect(page.data.game.isCheckedOff(fixture.buyTakoyaki)).toBe(true);
+    });
+
+    test("unchecks the line in the game", async () => {
+        page.data.game.checkOff(fixture.buyTakoyaki);
+
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        await fireEvent.click(screen.getByRole("checkbox"));
+
+        expect(page.data.game.isCheckedOff(fixture.buyTakoyaki)).toBe(false);
+    });
+});
+
 describe("an activity's answers", () => {
     test("show under their own heading, one per line", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
