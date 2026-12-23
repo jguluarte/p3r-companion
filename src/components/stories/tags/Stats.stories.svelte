@@ -11,8 +11,8 @@
     const date = new Date("2009-04-21");
     const text = "An activity";
 
-    const entryRaising = (stat) => ({ type: SCHEDULE_TYPE.stat, stat, text });
-    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
+    const entryRaising = stat => ({ type: SCHEDULE_TYPE.stat, stat, text });
+    const dayOf = yaml => Timeline.fromYAML([yaml]).days[0];
 </script>
 
 {#snippet inDay(args)}

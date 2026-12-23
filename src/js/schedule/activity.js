@@ -3,7 +3,7 @@ import { Arcana } from "@js/arcana/arcana.js";
 
 import * as schema from "./schema.js";
 
-export const activityFactory = (data) => {
+export const activityFactory = data => {
     const klass = _MAP.get(data.type) ?? Activity;
     return new klass(data);
 };

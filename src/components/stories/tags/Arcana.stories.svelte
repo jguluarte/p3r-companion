@@ -18,8 +18,8 @@
     const date = new Date("2009-04-21");
     const text = "A Social Link event";
 
-    const entryOf = (arcana) => ({ type: SCHEDULE_TYPE.social, arcana, text });
-    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
+    const entryOf = arcana => ({ type: SCHEDULE_TYPE.social, arcana, text });
+    const dayOf = yaml => Timeline.fromYAML([yaml]).days[0];
 </script>
 
 {#snippet inDay(args)}

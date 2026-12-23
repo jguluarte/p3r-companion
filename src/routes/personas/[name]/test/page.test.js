@@ -19,7 +19,7 @@ describe("finding the Persona a page names", () => {
 
     test("is not found for a name that isn't a Persona", async () => {
         const params = { name: "Joker" };
-        const isNotFound = (error) => isHttpError(error, 404);
+        const isNotFound = error => isHttpError(error, 404);
 
         await expect(load({ params, parent })).rejects.toSatisfy(isNotFound);
     });

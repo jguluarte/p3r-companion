@@ -38,7 +38,7 @@ function renderEntry(persona) {
 }
 
 function piecesOf(element) {
-    return new Set([...element.children].map((piece) => piece.localName));
+    return new Set([...element.children].map(piece => piece.localName));
 }
 
 function affinityLabel(element, affinity) {

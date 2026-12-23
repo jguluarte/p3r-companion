@@ -60,7 +60,7 @@ export class Game {
     #save = () => Device.write({ registered: this.compendium.registered });
 
     persona(name) {
-        const persona = this.personas.find((p) => p.name === name);
+        const persona = this.personas.find(p => p.name === name);
 
         if (!persona) throw new UnknownPersona(name);
 

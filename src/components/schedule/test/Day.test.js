@@ -29,7 +29,7 @@ describe("a Day", () => {
             "academics school Stay awake in class",
             "tartarus Reach floor 22",
             "tartarus Reach level 12",
-        ].map((name) => screen.getByRole("checkbox", { name }));
+        ].map(name => screen.getByRole("checkbox", { name }));
 
         expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);
     });

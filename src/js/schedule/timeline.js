@@ -10,7 +10,7 @@ export class Timeline {
     }
 
     static fromYAML(yaml) {
-        return new Timeline(yaml.map( (day) => Day.fromYAML(day) ));
+        return new Timeline(yaml.map( day => Day.fromYAML(day) ));
     }
 }
 
@@ -19,8 +19,8 @@ export class Day {
         this.date = data.date;
 
         this.times = Object.keys(TIME_OF_DAY)
-            .filter((time) => data[time])
-            .map((time) => new DaySlice(time, data[time]));
+            .filter(time => data[time])
+            .map(time => new DaySlice(time, data[time]));
     }
 
     static fromYAML(yaml) {

@@ -4,7 +4,7 @@
 
     let { days }    = $props();
 
-    const monthYear = (d) => d.toLocaleDateString(LOCALE, {
+    const monthYear = d => d.toLocaleDateString(LOCALE, {
         month: "long", year: "numeric"
     });
 

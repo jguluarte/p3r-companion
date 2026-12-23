@@ -51,7 +51,7 @@ describe("an activity's answers", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
         const answers = screen.getByText("Answers").parentElement;
-        const texts = [...answers.children].map((e) => e.textContent);
+        const texts = [...answers.children].map(e => e.textContent);
 
         expect(texts).toEqual(["Answers", "2", "1"]);
     });

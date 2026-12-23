@@ -14,8 +14,8 @@
     const date = new Date("2009-04-21");
     const text = "An activity";
 
-    const entryAt = (location) => ({ location, text });
-    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
+    const entryAt = location => ({ location, text });
+    const dayOf = yaml => Timeline.fromYAML([yaml]).days[0];
 </script>
 
 {#snippet inDay(args)}

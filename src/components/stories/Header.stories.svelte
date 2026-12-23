@@ -11,7 +11,7 @@
         args: { game: new Game(), showActiveSchedule() {} },
     });
 
-    const onRoute = (id) => ({
+    const onRoute = id => ({
         sveltekit_experimental: { state: { page: { route: { id } } } },
     });
 </script>

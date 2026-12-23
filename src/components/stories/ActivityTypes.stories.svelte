@@ -24,7 +24,7 @@
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
     const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
 
-    const checkOffFirst = (main) => main.querySelector("input").checked = true;
+    const checkOffFirst = main => main.querySelector("input").checked = true;
 </script>
 
 <Story name="Edges" asChild>

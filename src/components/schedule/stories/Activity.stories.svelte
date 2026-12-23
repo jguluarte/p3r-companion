@@ -15,7 +15,7 @@
 
     const date = new Date("2009-04-21");
 
-    const dayWith = (activity) => Day.fromYAML({ date, evening: [activity] });
+    const dayWith = activity => Day.fromYAML({ date, evening: [activity] });
 </script>
 
 {#snippet inDay(args)}

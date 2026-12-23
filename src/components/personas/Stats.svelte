@@ -8,9 +8,9 @@
     const bestStat = $derived(Math.max(...persona.stats.values()));
     const scale = $derived(Math.ceil(bestStat / segments) * segments);
 
-    const isBest = (stat) => bestStat === stat;
+    const isBest = stat => bestStat === stat;
 
-    const maxSegment = (v) => Math.ceil( (v / scale) * segments );
+    const maxSegment = v => Math.ceil( (v / scale) * segments );
     const hasSegment = (c, v) => c < maxSegment(v);
 </script>
 

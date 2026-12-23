@@ -17,8 +17,8 @@ function localDay(date) {
 // *****************************
 // Fields
 
-const listify = (t) => z.union([
-    t.transform((v) => [v]),
+const listify = t => z.union([
+    t.transform(v => [v]),
     z.array(t)
 ]);
 
@@ -26,7 +26,7 @@ function enumOf(...lists) {
     return z.enum( Object.assign({}, ...lists) );
 }
 
-const auto    = (v) => z.literal(v).default(v);
+const auto    = v => z.literal(v).default(v);
 const StringList = listify( z.string() );
 
 const RankSchema = z.union([ z.string(), z.int() ]);
@@ -91,7 +91,7 @@ export const Day = z.strictObject({
     date: z.date().transform(localDay),
     ...Object.fromEntries(
         Object.keys(TIME_OF_DAY).map(
-            (t) => [t, z.array(ActivityTypes).optional()]
+            t => [t, z.array(ActivityTypes).optional()]
         )
     ),
 });

@@ -6,7 +6,7 @@ import * as raw from "./fixtures/raw_data.js";
 
 export { raw };
 
-const activityOf = (yaml) => activityFactory(schema.ActivityTypes.parse(yaml));
+const activityOf = yaml => activityFactory(schema.ActivityTypes.parse(yaml));
 
 export const storyBattle = activityOf(raw.storyBattle);
 export const stayAwake = activityOf(raw.stayAwake);

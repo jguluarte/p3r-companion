@@ -11,7 +11,7 @@
     const date = new Date("2009-04-21");
     const activities = [{ text: "An activity" }];
 
-    const times = Object.keys(TIME_OF_DAY).map((time) => [time, activities]);
+    const times = Object.keys(TIME_OF_DAY).map(time => [time, activities]);
 
     const day = model.Day.fromYAML({ date, ...Object.fromEntries(times) });
 </script>

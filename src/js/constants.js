@@ -2,10 +2,10 @@ export const LOCALE = "en-US";
 export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
 
 // Utilities
-const strList = (s) => s.trim().split(/\s+/);
+const strList = s => s.trim().split(/\s+/);
 
-const constantFromList = (names) => Object.freeze(Object.fromEntries(
-    names.map((name) => [name, name])
+const constantFromList = names => Object.freeze(Object.fromEntries(
+    names.map(name => [name, name])
 ));
 
 function constantWithAcronyms(names, overrides = {}) {
@@ -15,10 +15,10 @@ function constantWithAcronyms(names, overrides = {}) {
 }
 
 function withAcronyms(constant, overrides = {}) {
-    const acronymOf = (name) => overrides[name] ?? name.slice(0, 2);
+    const acronymOf = name => overrides[name] ?? name.slice(0, 2);
 
     const acronyms = Object.keys(constant).map(
-        (name) => [name, acronymOf(name)] );
+        name => [name, acronymOf(name)] );
 
     return Object.freeze(Object.fromEntries(acronyms));
 }
