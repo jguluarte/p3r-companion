@@ -233,3 +233,439 @@
       stat: courage
       location: dorm
       text: "Dorm computer: Animal Othello"
+
+- date: 2009-05-01
+  evening:
+    - location: club escapade
+      text: Buy both notes from the suspicious man
+    - type: stat
+      stat: courage
+      location: dorm
+      text: "Dorm computer: TypinGhoul"
+
+- date: 2009-05-02
+  after_school:
+    - type: social
+      arcana: justice
+      text: 'Chihiro on 2F: "Hello.", then "Let''s hang out."'
+    - personas: [Forneus, Omoikane]
+      fusions: [Valkyrie]
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 2
+      activities:
+        - answers: [1, 2, 1]
+  evening:
+    - type: stat
+      stat: charm
+      location: dorm
+      text: "Dorm computer: Lessons in Etiquette"
+
+- date: 2009-05-03
+  daytime:
+    - type: optional
+      text: "Shopping channel: Rose Bouquet set"
+    - personas: [Valkyrie, Pixie]
+      fusions: [Onmoraki]
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 2
+      activities:
+        - answers: [1, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: dorm
+      text: "Dorm computer: Language Made Easy"
+      rank: 2
+
+- date: 2009-05-04
+  daytime:
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 3
+      activities:
+        - answers: [1, 1]
+  evening:
+    - type: stat
+      stat: charm
+      location: dorm
+      text: "Dorm computer: Virtual Diet"
+      rank: 2
+
+- date: 2009-05-05
+  daytime:
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 4
+      activities:
+        - answers: [3]
+  evening:
+    - type: deadline
+      location: dorm
+      sub_location: 2f vending machine
+      text: Last chance for Mad Bull
+    - type: stat
+      stat: courage
+      location: strip mall
+      text: Wild Duck Burger
+
+- date: 2009-05-06
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: a pantograph"
+  after_school:
+    - type: social
+      arcana: hanged man
+      location: naganaki shrine
+      text: Give Maiko the Weird Takoyaki and Mad Bull, pick "Of course."
+    - location: velvet room
+      text: Summon Valkyrie from the compendium
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 3
+      activities:
+        - answers: [Any, 2, 1]
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      text: Wild Duck Burger
+      rank: 3
+
+- date: 2009-05-07
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 1
+  evening:
+    - type: stat
+      stat: charm
+      location: arcade
+      text: High School of Youth
+
+- date: 2009-05-08
+  after_school:
+    - type: social
+      arcana: temperance
+      location: home economics room
+      text: Greet Bebe, join the fashion club
+      rank: 1
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      text: Wild Duck Burger
+
+- date: 2009-05-09
+  dark_hour:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story battle
+      rank: 3
+
+- date: 2009-05-10
+  daytime:
+    - type: optional
+      text: "Shopping channel: Antibiotic Gel set"
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 5
+      activities:
+        - answers: [3, 3]
+  evening:
+    - type: request
+      text: Elizabeth requests open up (82 done needed for the room visit)
+    - type: request
+      text: "Yukari: get Pine Resin, finish request 12 (missable)"
+    - type: request
+      text: >-
+        Junpei: get the handheld game console, finish request 13
+        (missable)
+    - type: money
+      location: club escapade
+      text: Rarity fortune reading for more money tonight (optional)
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      text: Reach floor 43
+    - location: tartarus
+      text: Reach level 15
+    - location: tartarus
+      text: "Grind money: ¥100,000+ after selling"
+
+- date: 2009-05-11
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: money
+      text: Sell all materials (under ¥100,000? reload)
+    - type: social
+      arcana: hanged man
+      location: naganaki shrine
+      text: Maiko
+      rank: 1
+  evening:
+    - type: optional
+      text: Command room video
+    - type: stat
+      stat: charm
+      location: arcade
+      text: High School of Youth
+
+- date: 2009-05-13
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: The Pendulum"
+      rank: 3
+  after_school:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 2
+      activities:
+        - answers: [1, Any, Any]
+
+- date: 2009-05-14
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 4
+      activities:
+        - answers: [1, Any, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course (Gourmand trophy)"
+
+- date: 2009-05-15
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: May Blues"
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 5
+      activities:
+        - answers: [1, 1]
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with Mitsuru and Akihiko
+
+- date: 2009-05-16
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 3
+      activities:
+        - answers: [Any, 3]
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with Yukari and Junpei
+
+- date: 2009-05-17
+  daytime:
+    - type: optional
+      text: "Shopping channel: Blinding Flashlight set"
+    - type: social
+      arcana: hermit
+      text: MMORPG
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with the team
+
+- date: 2009-05-19
+  morning:
+    - location: school
+      text: "Exam answer: May Blues"
+
+- date: 2009-05-20
+  morning:
+    - location: school
+      text: "Exam answer: a pendulum"
+
+- date: 2009-05-21
+  morning:
+    - location: school
+      text: "Exam answer: electricity"
+
+- date: 2009-05-22
+  morning:
+    - location: school
+      text: "Exam answer: Jomon"
+
+- date: 2009-05-23
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 2
+      activities:
+        - answers: [1, 2, 1, Any, Any]
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-05-24
+  daytime:
+    - type: optional
+      text: "Shopping channel: All-Purpose Apron set"
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 6
+      activities:
+        - answers: [2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-05-25
+  lunch:
+    - location: school
+      text: "Exam results: top 10"
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: optional
+      location: faculty office hallway
+      text: Mitsuru's exam reward
+    - type: social
+      arcana: emperor
+      location: council room
+      text: Hidetoshi
+      rank: 2
+      activities:
+        - answers: [2]
+  evening:
+    - type: optional
+      location: dorm
+      sub_location: rooftop
+      text: Plant Healthy Tomato Sprout
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+      rank: 3
+
+- date: 2009-05-26
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 2
+      activities:
+        - answers: [3, 1]
+
+- date: 2009-05-27
+  after_school:
+    - type: social
+      arcana: emperor
+      text: Hidetoshi
+      rank: 3
+      activities:
+        - answers: [1]
+
+- date: 2009-05-28
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 3
+      activities:
+        - answers: [3, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-05-29
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 4
+      activities:
+        - answers: [Any, 1]
+
+- date: 2009-05-30
+  after_school:
+    - type: social
+      arcana: moon
+      location: paulownia mall
+      text: Chubby student's quiz
+      activities:
+        - answers: [Pheromone Coffee, Red, Hagakure Bowl]
+    - type: social
+      arcana: moon
+      text: Give him the Odd Morsel, choose to spend time
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-05-31
+  daytime:
+    - type: optional
+      text: "Shopping channel: Health Sandals set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 2
+      activities:
+        - answers: [1]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
