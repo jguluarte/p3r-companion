@@ -9,7 +9,6 @@
         [model.Social,     view.Stat],
         [model.Compendium, view.Compendium],
         [model.Fusion,     view.Compendium],
-        [model.Answers,    view.Steps],
         [model.Steps,      view.Steps],
     ]);
 

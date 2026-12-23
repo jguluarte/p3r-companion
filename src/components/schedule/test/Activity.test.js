@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/game.svelte.js";
+import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import Activity from "@components/schedule/activities/Activity.svelte";
@@ -43,18 +44,28 @@ describe("an activity's line", () => {
 });
 
 describe("an activity's answers", () => {
-    test("show under their own heading, one per line", () => {
+    test("show under their own heading, one per line, in order", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
-        expect(screen.getAllByText("Answers")).toHaveLength(1);
-        expect(screen.getAllByText("2")).toHaveLength(1);
-        expect(screen.getAllByText("1")).toHaveLength(1);
+        const sequence = screen.getByText("Answers").parentElement;
+        const texts = [...sequence.children].map((e) => e.textContent);
+
+        expect(texts).toEqual(["Answers", "2", "1"]);
     });
 
     test("have no checkbox of their own", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
         expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    });
+
+    test("can't share a line with the Personas its view draws", () => {
+        const havePixie = { ...fixture.havePixie, answers: [2, 1] };
+        const activity = new model.Compendium(havePixie);
+
+        const renderLine = () => render(Activity, { props: { activity } });
+
+        expect(renderLine).toThrow('"Personas" has answers and children');
     });
 });
 

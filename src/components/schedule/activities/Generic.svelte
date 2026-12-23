@@ -1,11 +1,21 @@
 <script>
     import Tags from "./Tags.svelte";
     import Activity from "./Activity.svelte";
+    import { sequence } from "./Steps.svelte";
 
     let   { activity, withTitle, children, ...rest } = $props();
 
     const { story, tags, activities } = $derived(activity);
+
+    if (activity.answers && children)
+        throw new Error(`"${activity.text}" has answers and children`);
+
+    const details = $derived(activity.answers ? answers : children);
 </script>
+
+{#snippet answers()}
+    {@render sequence("Answers", activity.answers)}
+{/snippet}
 
 <activity class:story data-type={activity.type} {...rest}>
     <label>
@@ -20,7 +30,7 @@
         </text>
     </label>
 
-    {@render children?.()}
+    {@render details?.()}
 
     {#if activities?.length}
         <nested>

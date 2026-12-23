@@ -1,13 +1,21 @@
+<script module>
+    export { sequence };
+</script>
+
 <script>
     let { activity } = $props();
 </script>
 
-<sequence>
-    {#if activity.text}
-        <header>{activity.text}</header>
-    {/if}
+{#snippet sequence(text, steps)}
+    <sequence>
+        {#if text}
+            <header>{text}</header>
+        {/if}
 
-    {#each activity.steps as step}
-        <step>{step}</step>
-    {/each}
-</sequence>
+        {#each steps as step}
+            <step>{step}</step>
+        {/each}
+    </sequence>
+{/snippet}
+
+{@render sequence(activity.text, activity.steps)}

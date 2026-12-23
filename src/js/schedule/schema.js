@@ -38,6 +38,7 @@ export const Activity = z.strictObject({
     story: z.boolean().default(false),
     location: z.string(),
     sub_location: z.string(),
+    answers: z.array(z.any()),
 
     get activities() {
         return z.array(ActivityTypes);
@@ -68,12 +69,6 @@ export const Fusion = z.strictObject({
     fusions: StringList,
 });
 
-export const Answers = z.strictObject({
-    type: auto(ACTIVITY_TYPES.ANSWERS),
-    text: auto("Answers"),
-    answers: z.array(z.any()),
-});
-
 export const Steps = z.strictObject({
     type: auto(ACTIVITY_TYPES.STEPS),
     text: z.string().optional(),
@@ -82,7 +77,7 @@ export const Steps = z.strictObject({
 
 // prettier-ignore
 const _activityUnion = z.union([
-    Arcana, Compendium, Fusion, Stat, Answers, Steps,
+    Arcana, Compendium, Fusion, Stat, Steps,
 
     // the default goes last
     Activity,
