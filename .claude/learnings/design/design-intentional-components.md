@@ -147,7 +147,7 @@ class Timeline {
     return {
       date,
       slot,
-      items: items.split(";").map(item => item.trim()),
+      items: items.split(";").map((item) => item.trim()),
     };
   }
 }
