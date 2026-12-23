@@ -1,6 +1,8 @@
 import jsyaml from "js-yaml";
 import personasYaml from "@data/personas.yaml?raw";
+import { SvelteSet } from "svelte/reactivity";
 
+import * as schema from "@js/schema.js";
 import { TIME_OF_DAY } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 
@@ -25,18 +27,34 @@ export class UnknownTimeOfDay extends Error {
     }
 }
 
+class Save {
+    static #key = "p3r-companion";
+
+    static read() {
+        const saved = JSON.parse(localStorage.getItem(Save.#key));
+
+        return schema.Save.parse(saved ?? {});
+    }
+
+    static write(save) {
+        localStorage.setItem(Save.#key, JSON.stringify(save));
+    }
+}
+
 export class Game {
     #date = $state(new Date(2009, 3, 18));
     #timeOfDay = $state(TIME_OF_DAY.evening);
+    #registered;
 
-    constructor(personas) {
-        this.personas = personas;
+    constructor(personas = [], registered = []) {
+        this.personas = personas.map((yaml) => Persona.fromYAML(yaml, this));
+        this.#registered = new SvelteSet(registered);
     }
 
     static load() {
-        const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
+        const { registered } = Save.read();
 
-        return new Game(personas);
+        return new Game(jsyaml.load(personasYaml), registered);
     }
 
     persona(name) {
@@ -45,6 +63,24 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
+    }
+
+    isRegistered(persona) {
+        return this.#registered.has(persona.name);
+    }
+
+    register(persona) {
+        this.#registered.add(persona.name);
+        this.#save();
+    }
+
+    unregister(persona) {
+        this.#registered.delete(persona.name);
+        this.#save();
+    }
+
+    #save() {
+        Save.write({ registered: [...this.#registered] });
     }
 
     get date() {

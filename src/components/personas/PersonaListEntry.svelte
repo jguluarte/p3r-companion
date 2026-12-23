@@ -17,9 +17,19 @@
 
         return tags;
     });
+
+    const registeredLabel = $derived(`${persona.name} registered`);
 </script>
 
 <persona data-arcana={persona.arcana.name}>
+    <registered>
+        <input
+            type="checkbox"
+            aria-label={registeredLabel}
+            bind:checked={persona.isRegistered}
+        />
+    </registered>
+
     <arcana>{persona.arcana.name}</arcana>
     <name><PersonaLink {persona} /></name>
     <level>{persona.level}</level>

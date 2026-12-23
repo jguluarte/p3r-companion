@@ -10,7 +10,7 @@
 
 <check-off data-arcana={persona.arcana.name}>
     <label>
-        <input type="checkbox" />
+        <input type="checkbox" bind:checked={persona.isRegistered} />
 
         <text>
             <PersonaLink {persona} />

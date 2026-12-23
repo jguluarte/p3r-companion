@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import {
     AFFINITY,
@@ -7,11 +13,13 @@ import {
     AFFINITY_ACRONYM,
     ELEMENT_ACRONYM,
 } from "@constants";
+import { Game } from "@js/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderList(personas) {
     const { container } = render(PersonaList, { props: { personas } });
@@ -29,6 +37,10 @@ function piecesOf(element) {
 
 function affinityLabel(element, affinity) {
     return `${element}: ${affinity}`;
+}
+
+function registeredLabel(persona) {
+    return `${persona.name} registered`;
 }
 
 describe("the Persona list", () => {
@@ -67,7 +79,7 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("is made of its Arcana, name, level, affinities and tags", () => {
+    test("is made of its Arcana, name, level, affinities, tags and mark", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
@@ -77,6 +89,7 @@ describe("a Persona's entry", () => {
                 "level",
                 "elemental-affinities",
                 "tags",
+                "registered",
             ]),
         );
     });
@@ -103,6 +116,41 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+});
+
+describe("a Persona's registered mark", () => {
+    test("is checked once the Persona is registered", () => {
+        const pixie = new Game([fixture.raw.pixie]).persona("Pixie");
+
+        pixie.isRegistered = true;
+        renderEntry(pixie);
+
+        const name = registeredLabel(pixie);
+
+        expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
+    });
+
+    test("is clear while the Persona isn't registered", () => {
+        const pixie = new Game([fixture.raw.pixie]).persona("Pixie");
+
+        renderEntry(pixie);
+
+        const name = registeredLabel(pixie);
+
+        expect(screen.getByRole("checkbox", { name }).checked).toBe(false);
+    });
+
+    test("registers the Persona when checked", async () => {
+        const pixie = new Game([fixture.raw.pixie]).persona("Pixie");
+
+        renderEntry(pixie);
+
+        const name = registeredLabel(pixie);
+
+        await fireEvent.click(screen.getByRole("checkbox", { name }));
+
+        expect(pixie.isRegistered).toBe(true);
     });
 });
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import {
@@ -25,6 +25,31 @@ describe("the game's Personas", () => {
         const game = Game.load();
 
         expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
+    });
+});
+
+describe("a Persona's registration", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is off on a device that has saved nothing", () => {
+        const pixie = Game.load().persona("Pixie");
+
+        expect(pixie.isRegistered).toBe(false);
+    });
+
+    test("comes back when the game loads again", () => {
+        Game.load().persona("Pixie").isRegistered = true;
+
+        expect(Game.load().persona("Pixie").isRegistered).toBe(true);
+    });
+
+    test("stays off when the game loads again after it's undone", () => {
+        const pixie = Game.load().persona("Pixie");
+
+        pixie.isRegistered = true;
+        pixie.isRegistered = false;
+
+        expect(Game.load().persona("Pixie").isRegistered).toBe(false);
     });
 });
 
