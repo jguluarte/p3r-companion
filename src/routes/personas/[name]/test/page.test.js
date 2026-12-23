@@ -1,11 +1,13 @@
 import { isHttpError } from "@sveltejs/kit";
 import { describe, expect, test } from "vitest";
 
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import { load } from "../+page.js";
 
-const parent = async () => ({ game: fixture.game });
+const personas = [fixture.pixie, fixture.jackFrost];
+const parent = async () => ({ game: new Game(personas) });
 
 describe("finding the Persona a page names", () => {
     test("finds it by its name", async () => {

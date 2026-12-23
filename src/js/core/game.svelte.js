@@ -1,9 +1,9 @@
 import jsyaml from "js-yaml";
-import { SvelteSet } from "svelte/reactivity";
 import personasYaml from "@data/personas.yaml?raw";
 
 import * as schema from "./schema.js";
 import { TIME_OF_DAY } from "@constants";
+import { Compendium } from "./compendium.js";
 import { Persona } from "@js/persona/persona.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
@@ -44,18 +44,20 @@ class Device {
 export class Game {
     #date = $state(new Date(2009, 3, 18));
     #timeOfDay = $state(TIME_OF_DAY.evening);
-    #registered;
 
-    constructor(personas = [], registered = []) {
-        this.personas = personas.map((yaml) => Persona.fromYAML(yaml, this));
-        this.#registered = new SvelteSet(registered);
+    constructor(personas, registered) {
+        this.personas = personas;
+        this.compendium = new Compendium(registered, this.#save);
     }
 
     static load() {
+        const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
         const { registered } = Device.read();
 
-        return new Game(jsyaml.load(personasYaml), registered);
+        return new Game(personas, registered);
     }
+
+    #save = () => Device.write({ registered: this.compendium.registered });
 
     persona(name) {
         const persona = this.personas.find((p) => p.name === name);
@@ -63,24 +65,6 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
-    }
-
-    isRegistered(persona) {
-        return this.#registered.has(persona.name);
-    }
-
-    register(persona) {
-        this.#registered.add(persona.name);
-        this.#save();
-    }
-
-    unregister(persona) {
-        this.#registered.delete(persona.name);
-        this.#save();
-    }
-
-    #save() {
-        Device.write({ registered: [...this.#registered] });
     }
 
     get date() {

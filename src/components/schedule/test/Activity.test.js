@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { pixie } from "@js/persona/test/fixtures.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
@@ -110,36 +111,46 @@ describe("a Persona on a line", () => {
 
 describe("a Persona's box", () => {
     test("is checked off once the Persona is registered", () => {
-        page.data.game.persona("Pixie").isRegistered = true;
+        page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const pixie = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const box = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-        expect(pixie.checked).toBe(true);
+        expect(box.checked).toBe(true);
     });
 
     test("registers the Persona when it's checked off", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const pixie = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const box = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-        await fireEvent.click(pixie);
+        await fireEvent.click(box);
 
-        expect(page.data.game.persona("Pixie").isRegistered).toBe(true);
+        expect(page.data.game.compendium.has(pixie)).toBe(true);
+    });
+
+    test("unregisters the Persona when it's cleared", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const box = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        await fireEvent.click(box);
+
+        expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
 
     test("shows the Persona as registered in the Persona list", async () => {
-        const personas = [page.data.game.persona("Pixie")];
-
         render(Activity, { props: { activity: fixture.havePixie } });
-        render(PersonaList, { props: { personas } });
+        render(PersonaList, { props: { personas: [pixie] } });
 
-        const pixie = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const box = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
         const name = "Pixie registered";
         const registered = screen.getByRole("checkbox", { name });
 
-        await fireEvent.click(pixie);
+        await fireEvent.click(box);
 
         expect(registered.checked).toBe(true);
     });

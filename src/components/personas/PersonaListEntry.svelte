@@ -1,8 +1,18 @@
 <script>
+    import { page } from "$app/state";
+
     import PersonaLink from "./PersonaLink.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
+
+    const { compendium } = page.data.game;
+
+    function onchange(event) {
+        const { checked } = event.currentTarget;
+
+        checked ? compendium.register(persona) : compendium.unregister(persona);
+    }
 
     function _tag(text, className = text.toLowerCase()) {
         return { class: className, text };
@@ -25,7 +35,8 @@
             <input
                 type="checkbox"
                 aria-label="{persona.name} registered"
-                bind:checked={persona.isRegistered}
+                checked={compendium.has(persona)}
+                {onchange}
             />
         </label>
     </registered>

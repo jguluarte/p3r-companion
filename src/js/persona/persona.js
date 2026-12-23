@@ -3,14 +3,10 @@ import { Schema } from "@js/persona/schema.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 
 export class Persona {
-    #game;
-
     stats = new Map();
     defenses = {};
 
-    constructor(data, game) {
-        this.#game = game;
-
+    constructor(data) {
         this.name = data.name;
         this.level = data.level;
         this.arcana = new Arcana(data.arcana);
@@ -27,21 +23,12 @@ export class Persona {
         }
     }
 
-    static fromYAML(yaml, game) {
-        return new Persona(Schema.parse(yaml), game);
+    static fromYAML(yaml) {
+        return new Persona(Schema.parse(yaml));
     }
 
     get isSpecialFusion() {
         return this.fusionType === FUSION.special;
-    }
-
-    get isRegistered() {
-        return this.#game.isRegistered(this);
-    }
-
-    set isRegistered(isRegistered) {
-        if (isRegistered) this.#game.register(this);
-        else this.#game.unregister(this);
     }
 
     affinityTo(element) {

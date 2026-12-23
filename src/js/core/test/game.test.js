@@ -7,6 +7,7 @@ import {
     UnknownTimeOfDay,
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
+import * as fixture from "@js/persona/test/fixtures.js";
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", () => {
@@ -28,29 +29,45 @@ describe("the game's Personas", () => {
     });
 });
 
-describe("a Persona's registered state", () => {
+describe("the game's compendium", () => {
     afterEach(() => localStorage.clear());
     afterEach(() => vi.restoreAllMocks());
 
-    test("is off on a device that has saved nothing", () => {
-        const pixie = Game.load().persona("Pixie");
+    test("is empty on a device that has saved nothing", () => {
+        const { compendium } = Game.load();
 
-        expect(pixie.isRegistered).toBe(false);
+        expect(compendium.registered).toEqual([]);
     });
 
-    test("comes back when the game loads again", () => {
-        Game.load().persona("Pixie").isRegistered = true;
+    test("holds the Personas the device saved", () => {
+        const save = { registered: ["Pixie"] };
 
-        expect(Game.load().persona("Pixie").isRegistered).toBe(true);
+        localStorage.setItem("p3r-companion", JSON.stringify(save));
+
+        expect(Game.load().compendium.has(fixture.pixie)).toBe(true);
     });
 
-    test("stays off when the game loads again after it's undone", () => {
-        const pixie = Game.load().persona("Pixie");
+    test("saves a registered Persona to the device", () => {
+        Game.load().compendium.register(fixture.pixie);
 
-        pixie.isRegistered = true;
-        pixie.isRegistered = false;
+        const saved = JSON.parse(localStorage.getItem("p3r-companion"));
 
-        expect(Game.load().persona("Pixie").isRegistered).toBe(false);
+        expect(saved).toEqual({ registered: ["Pixie"] });
+    });
+
+    test("keeps a registered Persona when the game loads again", () => {
+        Game.load().compendium.register(fixture.pixie);
+
+        expect(Game.load().compendium.has(fixture.pixie)).toBe(true);
+    });
+
+    test("leaves out an unregistered Persona when the game loads again", () => {
+        const { compendium } = Game.load();
+
+        compendium.register(fixture.pixie);
+        compendium.unregister(fixture.pixie);
+
+        expect(Game.load().compendium.has(fixture.pixie)).toBe(false);
     });
 
     test("is read from the companion's own key on the device", () => {
@@ -62,7 +79,7 @@ describe("a Persona's registered state", () => {
     });
 
     test("is written to the companion's own key on the device", () => {
-        Game.load().persona("Pixie").isRegistered = true;
+        Game.load().compendium.register(fixture.pixie);
 
         expect(Object.keys(localStorage)).toEqual(["p3r-companion"]);
     });
