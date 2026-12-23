@@ -66,7 +66,7 @@ describe("an Activity's entry", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("for a forced event starts with Story", () => {
+    test("for a story event starts with Story", () => {
         renderActivity(fixture.storyBattle);
 
         const { location, text } = fixture.storyBattle;

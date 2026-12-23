@@ -9,13 +9,13 @@
     const hasAnswers = $derived(event.answers.length > 0);
 </script>
 
-<social-link-event class:forced={event.isForced} data-arcana={arcanaName}>
+<social-link-event class:story={event.story} data-arcana={arcanaName}>
     <label>
         <input type="checkbox" />
 
         <text>
             <tags>
-                {#if event.isForced}
+                {#if event.story}
                     <story>Story</story>
                 {/if}
 

@@ -65,17 +65,17 @@ describe("a Schedule", () => {
     });
 });
 
-describe("a forced event", () => {
-    test("is forced when its entry says so", () => {
+describe("a story event", () => {
+    test("is a story when its entry says so", () => {
         const storyBattle = Activity.fromYAML(fixture.storyBattle);
 
-        expect(storyBattle.isForced).toBe(true);
+        expect(storyBattle.story).toBe(true);
     });
 
-    test("is not forced when its entry doesn't say", () => {
+    test("is not a story when its entry doesn't say", () => {
         const reachFloor = Activity.fromYAML(fixture.reachFloor);
 
-        expect(reachFloor.isForced).toBe(false);
+        expect(reachFloor.story).toBe(false);
     });
 });
 
