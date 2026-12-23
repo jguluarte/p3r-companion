@@ -12,8 +12,8 @@ export const pixie = {
         [STAT.luck]: 3,
     },
     defenses: {
-        [ELEMENT.ice]: AFFINITY.weak.name,
-        [ELEMENT.elec]: AFFINITY.resist.name,
+        [ELEMENT.ice]: AFFINITY.weak,
+        [ELEMENT.elec]: AFFINITY.resist,
     },
 };
 
@@ -29,8 +29,8 @@ export const nekomata = {
         [STAT.luck]: 2,
     },
     defenses: {
-        [ELEMENT.elec]: AFFINITY.weak.name,
-        [ELEMENT.wind]: AFFINITY.resist.name,
+        [ELEMENT.elec]: AFFINITY.weak,
+        [ELEMENT.wind]: AFFINITY.resist,
     },
 };
 
@@ -46,8 +46,8 @@ export const jackFrost = {
         [STAT.luck]: 4,
     },
     defenses: {
-        [ELEMENT.fire]: AFFINITY.weak.name,
-        [ELEMENT.ice]: AFFINITY.null.name,
+        [ELEMENT.fire]: AFFINITY.weak,
+        [ELEMENT.ice]: AFFINITY.null,
     },
 };
 
@@ -64,10 +64,10 @@ export const blackFrost = {
         [STAT.luck]: 20,
     },
     defenses: {
-        [ELEMENT.fire]: AFFINITY.null.name,
-        [ELEMENT.ice]: AFFINITY.drain.name,
-        [ELEMENT.light]: AFFINITY.weak.name,
-        [ELEMENT.dark]: AFFINITY.repel.name,
+        [ELEMENT.fire]: AFFINITY.null,
+        [ELEMENT.ice]: AFFINITY.drain,
+        [ELEMENT.light]: AFFINITY.weak,
+        [ELEMENT.dark]: AFFINITY.repel,
     },
 };
 
@@ -84,7 +84,7 @@ export const arsene = {
         [STAT.luck]: 11,
     },
     defenses: {
-        [ELEMENT.light]: AFFINITY.weak.name,
-        [ELEMENT.dark]: AFFINITY.resist.name,
+        [ELEMENT.light]: AFFINITY.weak,
+        [ELEMENT.dark]: AFFINITY.resist,
     },
 };

@@ -95,7 +95,7 @@ describe("a Persona's defenses", () => {
     });
 
     test("are refused with an element the game doesn't have", () => {
-        const defenses = { sound: AFFINITY.weak.name };
+        const defenses = { sound: AFFINITY.weak };
         const pixie = { ...fixture.raw.pixie, defenses };
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
@@ -119,14 +119,5 @@ describe("a Persona's affinity to an element", () => {
         expect(fixture.jackFrost.affinityTo(ELEMENT.slash)).toBe(
             AFFINITY.normal,
         );
-    });
-});
-
-describe("a stat, element or affinity", () => {
-    test("gives its name as a key and in text", () => {
-        const defenses = { [ELEMENT.ice]: AFFINITY.weak };
-
-        expect(Object.keys(defenses)).toEqual(["ice"]);
-        expect(`${AFFINITY.weak}`).toBe("weak");
     });
 });

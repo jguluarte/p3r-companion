@@ -8,10 +8,16 @@
     import PageTitle from "@components/PageTitle.svelte";
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+
+    const months = Map.groupBy(
+        timeline.days,
+        ({ date }) => `${date.getYear()}-${date.getMonth()}`
+    ).values();
+
 </script>
 
 <PageTitle name="Schedule" />
 
-{#each timeline.months as month}
-    <Month {month} />
+{#each months as days}
+    <Month {days} />
 {/each}

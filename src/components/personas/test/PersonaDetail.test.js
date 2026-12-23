@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT, STAT } from "@constants";
+import { AFFINITY, ELEMENT, STAT, STAT_ACRONYM } from "@constants";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
@@ -64,7 +64,7 @@ describe("a Persona's stats", () => {
         const label = statLabel(fixture.jackFrost, STAT.magic);
         const magic = screen.getByRole("img", { name: label });
 
-        expect(within(magic).getByText(STAT.magic.acronym)).toBeTruthy();
+        expect(within(magic).getByText(STAT_ACRONYM[STAT.magic])).toBeTruthy();
     });
 
     test("show a stat's value", () => {
@@ -134,7 +134,7 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.fire, AFFINITY.weak);
         const fire = screen.getByRole("img", { name: label });
 
-        expect(within(fire).getByText(ELEMENT.fire.name)).toBeTruthy();
+        expect(within(fire).getByText(ELEMENT.fire)).toBeTruthy();
     });
 
     test("show a weak affinity's name", () => {
@@ -143,7 +143,7 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.fire, AFFINITY.weak);
         const fire = screen.getByRole("img", { name: label });
 
-        expect(within(fire).getByText(AFFINITY.weak.name)).toBeTruthy();
+        expect(within(fire).getByText(AFFINITY.weak)).toBeTruthy();
     });
 
     test("show a resist affinity's name", () => {
@@ -152,7 +152,7 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.elec, AFFINITY.resist);
         const elec = screen.getByRole("img", { name: label });
 
-        expect(within(elec).getByText(AFFINITY.resist.name)).toBeTruthy();
+        expect(within(elec).getByText(AFFINITY.resist)).toBeTruthy();
     });
 
     test("show a null affinity's name", () => {
@@ -161,7 +161,7 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.ice, AFFINITY.null);
         const ice = screen.getByRole("img", { name: label });
 
-        expect(within(ice).getByText(AFFINITY.null.name)).toBeTruthy();
+        expect(within(ice).getByText(AFFINITY.null)).toBeTruthy();
     });
 
     test("show a repel affinity's name", () => {
@@ -170,7 +170,7 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.dark, AFFINITY.repel);
         const dark = screen.getByRole("img", { name: label });
 
-        expect(within(dark).getByText(AFFINITY.repel.name)).toBeTruthy();
+        expect(within(dark).getByText(AFFINITY.repel)).toBeTruthy();
     });
 
     test("show a drain affinity's name", () => {
@@ -179,7 +179,7 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.ice, AFFINITY.drain);
         const ice = screen.getByRole("img", { name: label });
 
-        expect(within(ice).getByText(AFFINITY.drain.name)).toBeTruthy();
+        expect(within(ice).getByText(AFFINITY.drain)).toBeTruthy();
     });
 
     test("mark an element the data leaves unsaid as normal", () => {
@@ -188,7 +188,7 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.slash, AFFINITY.normal);
         const slash = screen.getByRole("img", { name: label });
 
-        expect(slash.dataset.affinity).toBe(AFFINITY.normal.name);
+        expect(slash.dataset.affinity).toBe(AFFINITY.normal);
     });
 
     test("carry their affinity for the stylesheet to mark", () => {
@@ -197,6 +197,6 @@ describe("a Persona's affinities", () => {
         const label = affinityLabel(ELEMENT.ice, AFFINITY.null);
         const ice = screen.getByRole("img", { name: label });
 
-        expect(ice.dataset.affinity).toBe(AFFINITY.null.name);
+        expect(ice.dataset.affinity).toBe(AFFINITY.null);
     });
 });
