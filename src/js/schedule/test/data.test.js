@@ -9,6 +9,6 @@ describe("schedule.yaml", () => {
     test("loads into a Timeline", () => {
         const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
 
-        expect(timeline.schedules).not.toHaveLength(0);
+        expect(timeline.days).not.toHaveLength(0);
     });
 });

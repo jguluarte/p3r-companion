@@ -49,7 +49,8 @@
   after_school:
     - type: warning
       text: Buy weapons after the arcade
-    - location: [strip mall, octopia]
+    - location: strip mall
+      sub_location: octopia
       text: Buy Weird Takoyaki (a later day is fine if short on cash)
     - type: stat
       stat: courage
@@ -94,9 +95,12 @@
     - type: social
       arcana: strength
       text: Yuko event
-      answers: [1, 1]
+      activities:
+        - answers: [1, 1]
+
   evening:
-    - location: [dorm, 2f vending machine]
+    - location: dorm
+      sub_location: 2f vending machine
       text: Buy Mad Bull
     - type: stat
       stat: charm
@@ -109,12 +113,14 @@
       arcana: chariot
       text: Kazushi
       rank: 2
-      answers: [2, Any, Any]
+      activities:
+        - answers: [2, Any, Any]
     - type: social
       arcana: strength
       text: Yuko
       rank: 1
-      answers: [1, 1, Any]
+      activities:
+        - answers: [1, 1, Any]
   evening:
     - type: stat
       stat: courage
@@ -147,7 +153,8 @@
       arcana: hierophant
       text: Old couple
       rank: 2
-      answers: [1, 1, Any, Any, Any]
+      activities:
+        - answers: [1, 1, Any, Any, Any]
   evening:
     - type: stat
       stat: courage
@@ -181,7 +188,8 @@
       arcana: chariot
       text: Kazushi
       rank: 3
-      answers: [2, 1]
+      activities:
+        - answers: [2, 1]
   evening:
     - type: stat
       stat: courage
@@ -215,9 +223,11 @@
       arcana: hierophant
       text: Old couple
       rank: 3
-      answers: [1, 2, Any, Any, Any, Any]
+      activities:
+        - answers: [1, 2, Any, Any, Any, Any]
   evening:
-    - location: [strip mall, net cafe]
+    - location: strip mall
+      sub_location: net cafe
       text: Buy all software
     - type: stat
       stat: courage
