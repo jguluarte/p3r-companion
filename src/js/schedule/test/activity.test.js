@@ -19,6 +19,14 @@ describe("an activity", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
 
+    test("for Personas to have is a Compendium", () => {
+        expect(fixture.havePixie).toBeInstanceOf(model.Compendium);
+    });
+
+    test("for Personas to fuse is a Fusion", () => {
+        expect(fixture.fuseOmoikane).toBeInstanceOf(model.Fusion);
+    });
+
     test("holds its answers as an Answers activity", () => {
         const [answers] = fixture.kazushi.activities;
 
@@ -49,6 +57,14 @@ describe("an activity's tags", () => {
             "hierophant",
             "strip mall",
         ]);
+    });
+
+    test("for Personas to have name the persona type", () => {
+        expect(fixture.havePixie.tags).toEqual(["persona"]);
+    });
+
+    test("for Personas to fuse name the fusion type", () => {
+        expect(fixture.fuseOmoikane.tags).toEqual(["fusion"]);
     });
 
     test("for answers are none", () => {
@@ -91,6 +107,13 @@ describe("an activity's entry", () => {
         const reachFloor = { ...fixture.raw.reachFloor, floor: 22 };
 
         expect(() => schema.ActivityTypes.parse(reachFloor)).toThrow(ZodError);
+    });
+
+    test("refuses Personas to have and to fuse in one entry", () => {
+        const { havePixie, fuseOmoikane } = fixture.raw;
+        const haveAndFuse = { ...havePixie, ...fuseOmoikane };
+
+        expect(() => schema.ActivityTypes.parse(haveAndFuse)).toThrow(ZodError);
     });
 
     test("refuses a spot without the place it's in", () => {

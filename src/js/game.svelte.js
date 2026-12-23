@@ -7,6 +7,12 @@ import { Persona } from "@js/persona/persona.js";
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
 
+export class UnknownPersona extends Error {
+    constructor(name) {
+        super(`"${name}" is not a Persona`);
+    }
+}
+
 export class DateOutsideSchedule extends Error {
     constructor(date) {
         super(`${date.toDateString()} is outside the schedule`);
@@ -31,6 +37,14 @@ export class Game {
         const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
 
         return new Game(personas);
+    }
+
+    persona(name) {
+        const persona = this.personas.find((p) => p.name === name);
+
+        if (!persona) throw new UnknownPersona(name);
+
+        return persona;
     }
 
     get date() {

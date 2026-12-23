@@ -79,6 +79,14 @@ export const goIntoBookworms = {
     text: "Go into Bookworms",
 };
 
+export const havePixie = {
+    personas: ["Pixie"],
+};
+
+export const fuseOmoikane = {
+    fusions: ["Jack Frost", "Omoikane"],
+};
+
 export const april21 = {
     date: new Date("2009-04-21"),
     afternoon: [stayAwake],
