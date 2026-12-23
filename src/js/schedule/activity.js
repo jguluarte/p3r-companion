@@ -65,23 +65,9 @@ export class Fusion extends Compendium {
     }
 }
 
-export class Steps extends BaseActivity {
-    _tags = [];
-}
-
-export class Answers extends BaseActivity {
-    _tags = [];
-
-    get steps() {
-        return this.answers;
-    }
-}
-
 const _MAP = new Map([
     [ACTIVITY_TYPES.STAT, Stat],
     [ACTIVITY_TYPES.SOCIAL, Social],
     [ACTIVITY_TYPES.PERSONA, Compendium],
     [ACTIVITY_TYPES.FUSION, Fusion],
-    [ACTIVITY_TYPES.ANSWERS, Answers],
-    [ACTIVITY_TYPES.STEPS, Steps],
 ]);
