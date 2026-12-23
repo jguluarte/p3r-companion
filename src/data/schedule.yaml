@@ -2076,7 +2076,8 @@
       text: ¥100,000+ after selling tomorrow
     - type: required
       location: tartarus
-      text: Rescue the missing person on floor 120 (a Social Link locks otherwise)
+      text: >-
+        Rescue the missing person on floor 120 (a Social Link locks otherwise)
     - type: optional
       location: tartarus
       text: Rescue the other 2
