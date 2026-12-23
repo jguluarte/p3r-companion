@@ -1,7 +1,7 @@
 <script>
     import PersonaLink from "./PersonaLink.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
-    import Registered from "./Registered.svelte";
+    import Compendium from "./Compendium.svelte";
 
     let { persona } = $props();
 
@@ -23,7 +23,7 @@
 <persona data-arcana={persona.arcana.name}>
     <registered>
         <label>
-            <Registered {persona} aria-label="{persona.name} registered" />
+            <Compendium {persona} aria-label="{persona.name} registered" />
         </label>
     </registered>
 

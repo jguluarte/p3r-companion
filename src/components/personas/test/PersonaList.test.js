@@ -81,24 +81,20 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test(
-        "is made of whether it's registered, its Arcana, name, level, " +
-            "affinities and tags",
-        () => {
-            const entry = renderEntry(fixture.pixie);
+    test("has registered, Arcana, name, level, affinities and tags", () => {
+        const entry = renderEntry(fixture.pixie);
 
-            expect(piecesOf(entry)).toEqual(
-                new Set([
-                    "registered",
-                    "arcana",
-                    "name",
-                    "level",
-                    "elemental-affinities",
-                    "tags",
-                ]),
-            );
-        },
-    );
+        expect(piecesOf(entry)).toEqual(
+            new Set([
+                "registered",
+                "arcana",
+                "name",
+                "level",
+                "elemental-affinities",
+                "tags",
+            ]),
+        );
+    });
 
     test("carries its Arcana for the stylesheet to colour", () => {
         const entry = renderEntry(fixture.pixie);
