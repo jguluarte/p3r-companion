@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/game.svelte.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
@@ -10,9 +10,10 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-page.data.game = Game.load();
+beforeEach(() => (page.data.game = Game.load()));
 
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 describe("an activity's line", () => {
     test("is checked off by its tags and words", () => {
@@ -125,5 +126,39 @@ describe("a Persona activity's lists", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+    });
+});
+
+describe("a Persona's box", () => {
+    test("is checked off once the Persona is registered", () => {
+        page.data.game.persona("Pixie").isRegistered = true;
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const pixie = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        expect(pixie.checked).toBe(true);
+    });
+
+    test("registers the Persona when it's checked off", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const pixie = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        await fireEvent.click(pixie);
+
+        expect(page.data.game.persona("Pixie").isRegistered).toBe(true);
+    });
+
+    test("is checked off on every line that names its Persona", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
+
+        const boxes = screen.getAllByRole("checkbox", { name: "Pixie Lv 2" });
+
+        await fireEvent.click(boxes[0]);
+
+        expect(boxes).toHaveLength(2);
+        expect(boxes[1].checked).toBe(true);
     });
 });
