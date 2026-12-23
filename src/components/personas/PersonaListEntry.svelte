@@ -17,8 +17,6 @@
 
         return tags;
     });
-
-    const registeredLabel = $derived(`${persona.name} registered`);
 </script>
 
 <persona data-arcana={persona.arcana.name}>
@@ -26,7 +24,7 @@
         <label>
             <input
                 type="checkbox"
-                aria-label={registeredLabel}
+                aria-label="{persona.name} registered"
                 bind:checked={persona.isRegistered}
             />
         </label>
