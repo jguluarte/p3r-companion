@@ -4,6 +4,7 @@ legacy/
 devbox.json
 src/app.html
 src/css/_colors.scss
+
 # Aligned by hand
 src/js/constants.js
 src/js/schedule/activity.js
