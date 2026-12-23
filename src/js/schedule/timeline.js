@@ -18,13 +18,9 @@ export class Day {
     constructor(data) {
         this.date = data.date;
 
-        // I think this should probably be a list, and sorted into the
-        // appropriate order.
-        const times = Object.keys(TIME_OF_DAY)
+        this.times = Object.keys(TIME_OF_DAY)
             .filter((time) => data[time])
             .map((time) => [time, data[time].map(activityFactory)]);
-
-        this.times = new Map(times);
     }
 
     static fromYAML(yaml) {
