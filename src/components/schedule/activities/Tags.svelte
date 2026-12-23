@@ -4,6 +4,6 @@
 
 <tags>
     {#each tags as tag}
-        <tag data-type={tag}>{tag}</tag>
+        <tag data-type={tag}>{tag}</tag>{" "}
     {/each}
 </tags>

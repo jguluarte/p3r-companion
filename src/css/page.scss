@@ -827,12 +827,12 @@ month {
             }
         }
 
-        entries > * {
+        activities > * {
             display: block;
             margin: 2px 0;
             border-left: 3px solid var(--schedule-color);
 
-            &.forced {
+            &.story {
                 font-style: italic;
                 color: $text-color-alt;
 
@@ -912,22 +912,34 @@ month {
                 border-radius: 4px;
             }
 
-            story {
-                --tag-color: #{$story};
-            }
+            tag {
+                &[data-type="story"] {
+                    --tag-color: #{$story};
+                }
 
-            type {
                 @each $type, $color in $schedule-color {
-                    &[data-name="#{$type}"] {
+                    &[data-type="#{$type}"] {
                         --tag-color: #{$color};
                     }
                 }
-            }
 
-            location {
+                @each $stat in $social-stats {
+                    &[data-type="#{$stat}"] {
+                        --tag-color: #{map.get($schedule-color, "stat")};
+                    }
+                }
+
                 @each $place, $color in $location-color {
-                    &[data-name="#{$place}"] {
+                    &[data-type="#{$place}"] {
                         --tag-color: #{$color};
+                    }
+                }
+
+                @each $arcana, $color in $arcana-colors {
+                    &[data-type="#{$arcana}"] {
+                        --tag-color: #{$color};
+
+                        border-radius: $arcana-corner-radius;
                     }
                 }
             }
@@ -949,12 +961,42 @@ month {
                 }
             }
 
+            @each $stat in $social-stats {
+                &[data-type="#{$stat}"] {
+                    --schedule-color: #{map.get($schedule-color, "stat")};
+                }
+            }
+
+            @each $arcana, $color in $arcana-colors {
+                &[data-type="#{$arcana}"] {
+                    --schedule-color: #{$color};
+                }
+            }
+
             &[data-type="warning"] {
                 font-style: italic;
             }
+        }
 
-            stat {
-                --tag-color: #{map.get($schedule-color, "stat")};
+        sequence {
+            display: block;
+            padding: 0 0 6px 42px;
+
+            font-size: 13px;
+            line-height: 1.3;
+            color: $text-color-alt;
+
+            header,
+            step {
+                display: block;
+            }
+
+            step {
+                padding-left: 1em;
+
+                &::before {
+                    content: "- ";
+                }
             }
         }
 
