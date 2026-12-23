@@ -28,8 +28,6 @@ export class UnknownTimeOfDay extends Error {
 }
 
 const isSameSave = (save, other) => {
-    if (!save || !other) return false;
-
     const registered = new Set(save.registered);
 
     return registered.symmetricDifference(new Set(other.registered)).size === 0;
@@ -65,21 +63,16 @@ export class Game {
             return new Game(personas, deviceSave.registered);
         }
 
+        if (!deviceSave && accountSave) Device.write(accountSave);
+        if (deviceSave && !accountSave) account?.write(deviceSave);
+
         const save = deviceSave ?? accountSave;
-        const game = new Game(personas, save?.registered, account);
 
-        if (save) game.#keep(save);
-
-        return game;
+        return new Game(personas, save?.registered, account);
     }
 
     static #everyPersona() {
         return jsyaml.load(personasYaml).map(Persona.fromYAML);
-    }
-
-    #keep(save) {
-        if (!isSameSave(Device.read(), save)) Device.write(save);
-        if (!isSameSave(this.#account?.saved, save)) this.#account?.write(save);
     }
 
     #save = () => {

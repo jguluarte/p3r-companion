@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import {
@@ -11,20 +11,20 @@ import * as fixture from "@js/persona/test/fixtures.js";
 import { Device, Account } from "@js/core/storage.js";
 
 describe("the game's Personas", () => {
-    test("are every Persona in personas.yaml", async () => {
-        const game = await Game.load();
+    test("are every Persona in personas.yaml", () => {
+        const game = Game.new();
 
         expect(game.personas).toHaveLength(194);
     });
 
-    test("are found by name", async () => {
-        const game = await Game.load();
+    test("are found by name", () => {
+        const game = Game.new();
 
         expect(game.persona("Pixie").name).toBe("Pixie");
     });
 
-    test("refuse a name that isn't a Persona", async () => {
-        const game = await Game.load();
+    test("refuse a name that isn't a Persona", () => {
+        const game = Game.new();
 
         expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
     });
@@ -32,10 +32,6 @@ describe("the game's Personas", () => {
 
 describe("a new game", () => {
     afterEach(() => localStorage.clear());
-
-    test("has every Persona in personas.yaml", () => {
-        expect(Game.new().personas).toHaveLength(194);
-    });
 
     test("has nothing registered, whatever the device saved", () => {
         Device.write({ registered: ["Pixie"] });
@@ -95,6 +91,48 @@ describe("the game's compendium", () => {
     });
 });
 
+describe("the game's date", () => {
+    test("takes a day in the schedule", () => {
+        const game = Game.new();
+        const date = new Date(2009, 3, 21);
+
+        game.date = date;
+
+        expect(game.date).toBe(date);
+    });
+
+    test("refuses the day before the schedule starts", () => {
+        const game = Game.new();
+        const date = new Date(2009, 3, 7);
+
+        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
+    });
+
+    test("refuses the day after the schedule ends", () => {
+        const game = Game.new();
+        const date = new Date(2010, 2, 5);
+
+        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
+    });
+});
+
+describe("the game's time of day", () => {
+    test("takes a time of day", () => {
+        const game = Game.new();
+        const timeOfDay = TIME_OF_DAY.after_school;
+
+        game.timeOfDay = timeOfDay;
+
+        expect(game.timeOfDay).toBe(timeOfDay);
+    });
+
+    test("refuses one it doesn't know", () => {
+        const game = Game.new();
+
+        expect(() => (game.timeOfDay = "Brunch")).toThrow(UnknownTimeOfDay);
+    });
+});
+
 describe("a save the game makes", () => {
     afterEach(() => localStorage.clear());
     afterEach(() => vi.useRealTimers());
@@ -137,16 +175,20 @@ describe("the game with an account", () => {
         expect(account.write).toHaveBeenCalledWith(save);
     });
 
-    test("loads a save when both hold the same Personas", async () => {
+    test("loads saves that differ only in when they were made", async () => {
         const deviceTime = "2026-12-22T23:40:00.000Z";
         const accountTime = "2026-12-21T09:10:00.000Z";
+        const savedOnDevice = { ...accountSave, savedAt: deviceTime };
+        const savedOnAccount = { ...accountSave, savedAt: accountTime };
 
-        Device.write({ ...accountSave, savedAt: deviceTime });
-        connectAccountHolding({ ...accountSave, savedAt: accountTime });
+        Device.write(savedOnDevice);
 
+        const account = connectAccountHolding(savedOnAccount);
         const { compendium } = await Game.load();
 
         expect(compendium.has(fixture.pixie)).toBe(true);
+        expect(account.write).not.toHaveBeenCalled();
+        expect(Device.read()).toEqual(savedOnDevice);
     });
 
     test("sends the device's save to an account that holds none", async () => {
