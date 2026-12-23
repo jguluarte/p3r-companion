@@ -1090,7 +1090,7 @@ month {
         }
 
         personas:not(.showing-done) persona {
-            &.folded {
+            &.folded:has(input:checked) {
                 display: none;
             }
 
