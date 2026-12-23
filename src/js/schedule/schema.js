@@ -91,6 +91,11 @@ export const ActivityTypes = _activityUnion.refine(
 ).refine(
     ({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat,
     {error: "a stat line needs its stat"},
+).refine(
+    ({ type, personas, fusions }) => (
+        type !== ACTIVITY_TYPES.PERSONA || personas || fusions
+    ),
+    {error: "a Persona line needs its Personas"},
 );
 
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import * as fixture from "@js/schedule/test/fixtures.js";
 
@@ -46,6 +46,31 @@ describe("an activity's answers", () => {
 
     test("have no checkbox of their own", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
+
+        expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    });
+});
+
+describe("an activity's Personas", () => {
+    test("show each by name", () => {
+        render(Activity, { props: { activity: fixture.havePersonas } });
+
+        expect(screen.getAllByText("Pixie")).toHaveLength(1);
+        expect(screen.getAllByText("Angel")).toHaveLength(1);
+        expect(screen.getAllByText("Jack Frost")).toHaveLength(1);
+    });
+
+    test("to fuse show under their own heading", () => {
+        render(Activity, { props: { activity: fixture.havePersonas } });
+
+        const fusions = screen.getByText("Fuse:").parentElement;
+
+        expect(within(fusions).getAllByText("Jack Frost")).toHaveLength(1);
+        expect(within(fusions).queryByText("Pixie")).toBeNull();
+    });
+
+    test("have no checkbox of their own", () => {
+        render(Activity, { props: { activity: fixture.havePersonas } });
 
         expect(screen.getAllByRole("checkbox")).toHaveLength(1);
     });

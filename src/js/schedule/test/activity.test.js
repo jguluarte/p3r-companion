@@ -1,6 +1,8 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import { ACTIVITY_TYPES } from "@constants";
+
 import * as model from "@js/schedule/activity.js";
 import * as schema from "@js/schedule/schema.js";
 
@@ -24,6 +26,26 @@ describe("an activity", () => {
 
         expect(answers).toBeInstanceOf(model.Answers);
         expect(answers.steps).toEqual([2, 1]);
+    });
+
+    test("holds the Personas it needs as a Persona activity", () => {
+        const [persona] = fixture.havePersonas.activities;
+
+        expect(persona).toBeInstanceOf(model.Persona);
+    });
+
+    test("for only Personas to have is a Persona", () => {
+        const [{ fusions, ...persona }] = fixture.raw.havePersonas.activities;
+        const entry = schema.ActivityTypes.parse(persona);
+
+        expect(model.activityFactory(entry)).toBeInstanceOf(model.Persona);
+    });
+
+    test("for only Personas to fuse is a Persona", () => {
+        const [{ personas, ...persona }] = fixture.raw.havePersonas.activities;
+        const entry = schema.ActivityTypes.parse(persona);
+
+        expect(model.activityFactory(entry)).toBeInstanceOf(model.Persona);
     });
 });
 
@@ -79,6 +101,12 @@ describe("an activity's entry", () => {
         const { stat, ...stayAwake } = fixture.raw.stayAwake;
 
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
+    });
+
+    test("refuses a Persona line without its Personas", () => {
+        const persona = { type: ACTIVITY_TYPES.PERSONA };
+
+        expect(() => schema.ActivityTypes.parse(persona)).toThrow(ZodError);
     });
 
     test("refuses an Arcana the game doesn't have", () => {

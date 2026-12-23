@@ -978,7 +978,9 @@ month {
             }
         }
 
-        sequence {
+        sequence,
+        personas,
+        fusions {
             display: block;
             padding: 0 0 6px 42px;
 
@@ -987,11 +989,13 @@ month {
             color: $text-color-alt;
 
             header,
-            step {
+            step,
+            name {
                 display: block;
             }
 
-            step {
+            step,
+            name {
                 padding-left: 1em;
 
                 &::before {
