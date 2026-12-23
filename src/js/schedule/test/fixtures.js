@@ -6,7 +6,7 @@ export const storyBattle = {
     date: new Date("2009-04-09"),
     time: TIME_OF_DAY.dark_hour,
     location: [LOCATION.tartarus],
-    forced: true,
+    story: true,
     text: "Story battle",
 };
 
@@ -101,7 +101,7 @@ export const storyEvent = {
     time: TIME_OF_DAY.evening,
     type: SCHEDULE_TYPE.social,
     arcana: "fool",
-    forced: true,
+    story: true,
     text: "Story event",
     rank: 1,
 };

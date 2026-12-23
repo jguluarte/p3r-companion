@@ -13,7 +13,7 @@
       text: Stay awake in class
   dark_hour:
     - location: tartarus
-      forced: true
+      story: true
       text: Story battle
 
 - date: 2009-04-18
@@ -25,7 +25,7 @@
   evening:
     - type: social
       arcana: fool
-      forced: true
+      story: true
       text: Story event
       rank: 1
 
@@ -33,7 +33,7 @@
   evening:
     - type: social
       arcana: fool
-      forced: true
+      story: true
       text: Story event
       rank: 2
   dark_hour:
@@ -74,7 +74,7 @@
   after_school:
     - type: social
       arcana: magician
-      forced: true
+      story: true
       text: Automatic event
       rank: 1
   evening:

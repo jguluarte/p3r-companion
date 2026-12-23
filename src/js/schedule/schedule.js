@@ -21,7 +21,7 @@ const ScheduleSchema = z.strictObject({
     date: z.date().transform(localDay),
     time: z.enum(TIME_OF_DAY),
     location: LocationSchema.default([]),
-    forced: z.boolean().default(false),
+    story: z.boolean().default(false),
     text: z.string(),
 });
 
@@ -31,7 +31,7 @@ export class Schedule {
         this.timeOfDay = data.time;
         this.location = data.location;
 
-        this.isForced = data.forced;
+        this.story = data.story;
         this.text = data.text;
     }
 }

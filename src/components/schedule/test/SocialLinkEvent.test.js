@@ -63,7 +63,7 @@ describe("a Social Link event's entry", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("for a forced event starts with Story", () => {
+    test("for a story event starts with Story", () => {
         renderEvent(fixture.storyEvent);
 
         const { arcana, text, rank } = fixture.storyEvent;
