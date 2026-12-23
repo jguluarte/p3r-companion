@@ -25,7 +25,7 @@ describe("a Day", () => {
     test("groups its activities by time of day, as the day runs", () => {
         const { date, afternoon, dark_hour } = raw.april21;
         const day = Day.fromYAML({ date, dark_hour, afternoon });
-        const times = day.times.map(([time]) => time);
+        const times = day.times.map(({ time }) => time);
 
         expect(times).toEqual([
             TIME_OF_DAY.afternoon,
@@ -34,8 +34,9 @@ describe("a Day", () => {
     });
 
     test("keeps a time of day's activities as written", () => {
-        const [, darkHour] = fixture.april21.times[1];
-        const words = darkHour.map(({ text }) => text);
+        const darkHour = fixture.april21.times
+            .find(({ time }) => time === TIME_OF_DAY.dark_hour);
+        const words = darkHour.activities.map(({ text }) => text);
 
         expect(words).toEqual([raw.reachFloor.text, raw.reachLevel.text]);
     });

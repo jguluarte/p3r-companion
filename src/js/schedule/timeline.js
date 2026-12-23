@@ -20,12 +20,19 @@ export class Day {
 
         this.times = Object.keys(TIME_OF_DAY)
             .filter((time) => data[time])
-            .map((time) => [time, data[time].map(activityFactory)]);
+            .map((time) => new DaySlice(time, data[time]));
     }
 
     static fromYAML(yaml) {
         return new Day(
             schema.Day.parse(yaml)
         );
+    }
+}
+
+class DaySlice {
+    constructor(time, activities) {
+        this.time = time;
+        this.activities = activities.map(activityFactory);
     }
 }
