@@ -59,7 +59,7 @@ export class Social extends RankedActivity {
 
 export class Compendium extends BaseActivity { }
 
-export class Fusion extends BaseActivity {
+export class Fusion extends Compendium {
     get personas() {
         return this.fusions;
     }
