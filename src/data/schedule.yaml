@@ -1133,3 +1133,377 @@
       location: club escapade
       sub_location: bartender
       text: Buy the Fashionable item (Black Quartz cuts the price)
+
+- date: 2009-07-01
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 5
+      activities:
+        - answers: [1]
+
+- date: 2009-07-02
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 6
+      activities:
+        - answers: [Any, 2]
+  evening:
+    - location: club escapade
+      text: Buy Revenge Site Note
+    - type: stat
+      stat: courage
+      location: dorm
+      text: "Dorm computer: Revenge Site Note"
+      rank: maxed
+
+- date: 2009-07-03
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: the one about romance"
+      rank: 5
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Tell Fuuka you're free, agree to taste her cooking
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-07-04
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 2
+      activities:
+        - answers: [1, Any, 1]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 2
+      activities:
+        - answers: [1, 1]
+
+- date: 2009-07-05
+  daytime:
+    - type: optional
+      text: "Shopping channel: YABA Chocolate set"
+    - type: social
+      arcana: strength
+      text: Accept Yuko's phone invite
+      activities:
+        - answers: [3]
+  evening:
+    - type: stat
+      stat: academics
+      text: Read with Mitsuru
+      rank: 4
+
+- date: 2009-07-06
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 3
+      activities:
+        - answers: [1, 1, Any]
+  evening:
+    - type: stat
+      stat: charm
+      location: arcade
+      text: High School of Youth
+
+- date: 2009-07-07
+  dark_hour:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story battle
+      rank: 4
+
+- date: 2009-07-08
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: 'Class answer: "time" vs "it''s"'
+  after_school:
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 5
+      activities:
+        - answers: [1]
+
+- date: 2009-07-09
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: social disparity"
+  after_school:
+    - type: request
+      text: Accept Elizabeth request 42
+    - location: pharmacy
+      text: Buy 4 Super Cat Food
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 6
+      activities:
+        - answers: [3]
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with Mitsuru and Akihiko
+
+- date: 2009-07-10
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: Kabbalah"
+  after_school:
+    - text: Feed the weak cat
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 7
+      activities:
+        - answers: [3, Any]
+  evening:
+    - type: stat
+      stat: academics
+      text: Study with Yukari and Fuuka
+
+- date: 2009-07-11
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: "Class answer: the katana"
+  after_school:
+    - text: Feed the weak cat
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 5
+      activities:
+        - answers: [1, 2]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 3
+      activities:
+        - answers: [1]
+
+- date: 2009-07-12
+  daytime:
+    - type: request
+      text: "Shopping channel: Max Safety Shoes set (needed for request 40)"
+    - text: Feed the weak cat (Benevolent Purr-tector)
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 8
+      activities:
+        - answers: [2, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 3
+
+- date: 2009-07-13
+  morning:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 6
+      activities:
+        - answers: [2, 1]
+  evening:
+    - text: Talk to Ikutsuki, study with everyone
+
+- date: 2009-07-14
+  morning:
+    - location: school
+      text: "Exam answer: Dowsing"
+
+- date: 2009-07-15
+  morning:
+    - location: school
+      text: "Exam answer: an error in translation"
+
+- date: 2009-07-16
+  morning:
+    - location: school
+      text: "Exam answer: Taira no Masakado"
+
+- date: 2009-07-17
+  morning:
+    - location: school
+      text: "Exam answer: comma splice"
+
+- date: 2009-07-18
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 4
+      activities:
+        - answers: [1]
+
+- date: 2009-07-19
+  daytime:
+    - type: optional
+      text: "Shopping channel: Tetracone set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 8
+      activities:
+        - answers: [2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-07-20
+  daytime:
+    - type: request
+      location: beach
+      text: Pick up the Seashell by the bridge for Elizabeth (missable)
+    - type: optional
+      location: beach
+      text: Strange Seaweed (water by the bridge)
+    - type: optional
+      location: beach
+      text: Driftwood (beach near Fuuka)
+    - type: optional
+      location: beach
+      text: Small crab (rocks)
+
+- date: 2009-07-23
+  daytime:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 5
+  evening:
+    - type: stat
+      stat: charm
+      location: arcade
+      text: High School of Youth
+
+- date: 2009-07-24
+  lunch:
+    - location: school
+      text: "Exam results: top score (Top of the Class)"
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 4
+      activities:
+        - answers: [Any, 3, 1]
+
+- date: 2009-07-25
+  morning:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 4
+      activities:
+        - answers: [Any, 1]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 5
+      activities:
+        - answers: [2, Any, 1]
+
+- date: 2009-07-26
+  daytime:
+    - type: optional
+      text: "Shopping channel: Brand Wallet set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 9
+      activities:
+        - answers: [Any]
+  evening:
+    - type: optional
+      text: Mitsuru's exam reward
+    - type: stat
+      stat: academics
+      text: Read with Mitsuru
+
+- date: 2009-07-27
+  evening:
+    - type: stat
+      stat: charm
+      location: arcade
+      text: High School of Youth
+      rank: maxed
+
+- date: 2009-07-28
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 6
+      activities:
+        - answers: [1]
+
+- date: 2009-07-29
+  evening:
+    - type: stat
+      stat: academics
+      location: arcade
+      text: You're the Answer
+
+- date: 2009-07-30
+  evening:
+    - text: Read with Fuuka
+
+- date: 2009-07-31
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      text: "Wakatsu Kitchen: Seafood Full Course"
