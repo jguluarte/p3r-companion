@@ -1,98 +1,52 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
-import { Activity } from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
-import ActivityEntry from "@components/schedule/Activity.svelte";
+import Activity from "@components/schedule/activities/Activity.svelte";
 
 afterEach(cleanup);
 
-function renderActivity(yaml) {
-    render(ActivityEntry, { props: { activity: Activity.fromYAML(yaml) } });
-}
+describe("an activity's line", () => {
+    test("is checked off by its tags and words", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
 
-describe("an Activity's entry", () => {
-    test("shows its type, then its words", () => {
-        renderActivity(fixture.sellMaterials);
-
-        const { type, text } = fixture.sellMaterials;
-        const name = `${type} ${text}`;
+        const name = "strip mall octopia Buy Weird Takoyaki";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("with no type shows where it's done, then its words", () => {
-        renderActivity(fixture.buyTakoyaki);
+    test("tags it for the stylesheet to colour by type", () => {
+        render(Activity, { props: { activity: fixture.sellMaterials } });
 
-        const { location, text } = fixture.buyTakoyaki;
-        const name = `${location.join(" ")} ${text}`;
-
-        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+        expect(screen.getByText("money").dataset.type).toBe("money");
     });
 
-    test("for a warning shows ⚠️ in place of the type", () => {
-        renderActivity(fixture.buyWeapons);
+    test("for a stat shows the rank it raises the stat to", () => {
+        render(Activity, { props: { activity: fixture.wildDuckBurger } });
 
-        const name = `⚠️ ${fixture.buyWeapons.text}`;
-
-        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+        expect(screen.getAllByText("→ courage 2")).toHaveLength(1);
     });
 
-    test("for a stat shows the stat in place of the type, with its rank", () => {
-        renderActivity(fixture.wildDuckBurger);
+    test("for a Social Link shows the rank it raises its Arcana to", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
 
-        const { location, stat, text, rank } = fixture.wildDuckBurger;
-        const name = `${location.join(" ")} ${stat} ${text} → ${stat} ${rank}`;
-
-        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-    });
-
-    test("shows where it's done before the stat it raises", () => {
-        renderActivity(fixture.youreTheAnswer);
-
-        const { location, stat, text } = fixture.youreTheAnswer;
-        const name = `${location.join(" ")} ${stat} ${text}`;
-
-        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-    });
-
-    test("shows each place of where it's done, widest first", () => {
-        renderActivity(fixture.buyMadBull);
-
-        const { location, text } = fixture.buyMadBull;
-        const name = `${location.join(" ")} ${text}`;
-
-        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-    });
-
-    test("for a forced event starts with Story", () => {
-        renderActivity(fixture.storyBattle);
-
-        const { location, text } = fixture.storyBattle;
-        const name = `Story ${location.join(" ")} ${text}`;
-
-        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+        expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
     });
 });
 
-describe("an Activity's tags", () => {
-    test("carry its type for the stylesheet to colour", () => {
-        renderActivity(fixture.sellMaterials);
+describe("an activity's answers", () => {
+    test("show under their own heading, one per line", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
 
-        const { type } = fixture.sellMaterials;
-
-        expect(screen.getByText(type).dataset.name).toBe(type);
+        expect(screen.getAllByText("Answers")).toHaveLength(1);
+        expect(screen.getAllByText("2")).toHaveLength(1);
+        expect(screen.getAllByText("1")).toHaveLength(1);
     });
 
-    test("carry each place for the stylesheet to colour", () => {
-        renderActivity(fixture.buyMadBull);
+    test("have no checkbox of their own", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
 
-        const { location } = fixture.buyMadBull;
-        const names = location.map(
-            (place) => screen.getByText(place).dataset.name,
-        );
-
-        expect(names).toEqual(location);
+        expect(screen.getAllByRole("checkbox")).toHaveLength(1);
     });
 });

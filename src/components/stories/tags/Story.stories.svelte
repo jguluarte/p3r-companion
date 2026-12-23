@@ -8,7 +8,7 @@
     const { Story } = defineMeta({ title: "Tags/Story" });
 
     const date = new Date("2009-04-21");
-    const evening = [{ forced: true, text: "A story event" }];
+    const evening = [{ story: true, text: "A story event" }];
 
     const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 

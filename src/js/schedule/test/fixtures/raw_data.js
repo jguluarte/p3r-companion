@@ -1,0 +1,101 @@
+import {
+    ACTIVITY_TYPES,
+    LOCATION,
+    SCHEDULE_TYPE,
+    SOCIAL_STAT,
+} from "@constants";
+
+export const storyBattle = {
+    story: true,
+    location: LOCATION.tartarus,
+    text: "Story battle",
+};
+
+export const stayAwake = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.academics,
+    location: LOCATION.school,
+    text: "Stay awake in class",
+};
+
+export const buyWeapons = {
+    type: SCHEDULE_TYPE.warning,
+    text: "Buy weapons after the arcade",
+};
+
+export const buyTakoyaki = {
+    location: "strip mall",
+    sub_location: "octopia",
+    text: "Buy Weird Takoyaki",
+};
+
+export const reachFloor = {
+    location: LOCATION.tartarus,
+    text: "Reach floor 22",
+};
+
+export const reachLevel = {
+    location: LOCATION.tartarus,
+    text: "Reach level 12",
+};
+
+export const sellMaterials = {
+    type: SCHEDULE_TYPE.money,
+    text: "Sell all materials (under ¥40,000 total? reload)",
+};
+
+export const karaokeSolo = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.courage,
+    location: "paulownia mall",
+    text: "Karaoke solo",
+};
+
+export const wildDuckBurger = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.courage,
+    location: "strip mall",
+    text: "Wild Duck Burger",
+    rank: 2,
+};
+
+export const goToTartarus = {
+    location: LOCATION.tartarus,
+    text: "Go to Tartarus",
+};
+
+export const kazushi = {
+    type: ACTIVITY_TYPES.SOCIAL,
+    arcana: "chariot",
+    text: "Kazushi",
+    rank: 3,
+    activities: [{ answers: [2, 1] }],
+};
+
+export const goIntoBookworms = {
+    type: ACTIVITY_TYPES.SOCIAL,
+    arcana: "hierophant",
+    location: "strip mall",
+    text: "Go into Bookworms",
+};
+
+export const april21 = {
+    date: new Date("2009-04-21"),
+    afternoon: [stayAwake],
+    dark_hour: [reachFloor, reachLevel],
+};
+
+export const april22 = {
+    date: new Date("2009-04-22"),
+    evening: [karaokeSolo],
+};
+
+export const april28 = {
+    date: new Date("2009-04-28"),
+    after_school: [kazushi],
+};
+
+export const may6 = {
+    date: new Date("2009-05-06"),
+    evening: [goToTartarus],
+};
