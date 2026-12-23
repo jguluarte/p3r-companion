@@ -1,7 +1,7 @@
 import jsyaml from "js-yaml";
 import personasYaml from "@data/personas.yaml?raw";
 
-import * as schema from "./schema.js";
+import { Device } from "./storage.js";
 import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
 import { Persona } from "@js/persona/persona.js";
@@ -24,20 +24,6 @@ export class DateOutsideSchedule extends Error {
 export class UnknownTimeOfDay extends Error {
     constructor(timeOfDay) {
         super(`"${timeOfDay}" is not a time of day`);
-    }
-}
-
-class Device {
-    static #key = "p3r-companion";
-
-    static read() {
-        const saved = JSON.parse(localStorage.getItem(Device.#key));
-
-        return schema.Save.parse(saved ?? {});
-    }
-
-    static write(save) {
-        localStorage.setItem(Device.#key, JSON.stringify(save));
     }
 }
 
