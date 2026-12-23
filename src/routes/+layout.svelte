@@ -5,6 +5,7 @@
     import { goto, afterNavigate } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
+    import SaveConflict from "@components/SaveConflict.svelte";
 
     let { data, children } = $props();
 
@@ -25,5 +26,9 @@
 <Header {game} {showActiveSchedule} bind:height={headerHeight} />
 
 <main bind:this={main} tabindex="-1" style:--header-height="{headerHeight}px">
-    {@render children()}
+    {#if game.conflict}
+        <SaveConflict conflict={game.conflict} />
+    {:else}
+        {@render children()}
+    {/if}
 </main>

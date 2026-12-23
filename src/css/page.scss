@@ -1164,3 +1164,35 @@ month {
         }
     }
 }
+
+// ===========================
+// Save conflict
+// ===========================
+
+save-conflict {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: $page-width-phone;
+
+    header,
+    save {
+        flex-basis: 100%;
+    }
+
+    header {
+        @include title;
+    }
+
+    save {
+        color: $text-color-alt;
+    }
+
+    time {
+        color: $text-color;
+    }
+
+    button {
+        flex: 1;
+    }
+}
