@@ -2,10 +2,10 @@
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import Compendium from "@components/personas/Compendium.svelte";
 
-    let { persona } = $props();
+    let { persona, onchange } = $props();
 </script>
 
-<persona data-arcana={persona.arcana.name}>
+<persona data-arcana={persona.arcana.name} {onchange}>
     <label>
         <Compendium {persona} />
 

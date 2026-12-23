@@ -7,6 +7,7 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
+$line-spacing: 1.45;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
@@ -85,7 +86,7 @@ $arcana-corner-radius: 10px;
 
 body {
     color: $text-color;
-    font: 16px/1.45 $body-font;
+    font: 16px/#{$line-spacing} $body-font;
 }
 
 a {
@@ -1007,16 +1008,33 @@ month {
 
             &[data-type="persona"],
             &[data-type="fusion"] {
+                // the line's Show done sits at the right of its top row
+                display: grid;
+                grid-template-columns: 1fr auto;
                 margin: 4px 0;
 
                 background: tint(var(--schedule-color), 6%);
                 border: 1px solid tint(var(--schedule-color), 45%);
                 border-left: 3px solid var(--schedule-color);
                 border-radius: 0 10px 10px 0;
+
+                button {
+                    align-self: start;
+                    margin-right: 10px;
+                    padding: 0 10px;
+
+                    font-size: 13px;
+                    color: $text-color-alt;
+                    white-space: nowrap;
+
+                    background: transparent;
+                    border-style: dashed;
+                }
             }
         }
 
         personas {
+            grid-column: 1 / -1;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 2px 10px;
@@ -1031,6 +1049,9 @@ month {
             font-size: 14px;
             border-left: 3px solid var(--arcana-color);
 
+            // in em, so its text keeps this height as it shrinks
+            line-height: $line-spacing * 1em;
+
             label {
                 gap: 8px;
                 padding: 12px 0 12px 8px;
@@ -1041,6 +1062,10 @@ month {
                 height: 18px;
                 border-color: var(--arcana-color);
                 border-radius: 5px;
+
+                &:checked + text {
+                    font-size: 13px;
+                }
             }
 
             a {
