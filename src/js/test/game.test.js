@@ -1,12 +1,18 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
+import { FakeDb, FakeUser, FakeClaude } from "@js/test/fake_claude.js";
 import {
     Game,
     UnknownPersona,
     UnknownTimeOfDay,
+    AccountUnreachable,
     DateOutsideSchedule,
 } from "@js/game.svelte.js";
+
+const settled = () => new Promise((resolve) => setTimeout(resolve));
+
+const savedLater = (...registered) => ({ registered, savedAt: Date.now() + 1 });
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", () => {
@@ -50,6 +56,122 @@ describe("a Persona's registered state", () => {
         pixie.isRegistered = false;
 
         expect(Game.load().persona("Pixie").isRegistered).toBe(false);
+    });
+
+    test("stays on this device when the page has no account", async () => {
+        const game = Game.load(new FakeClaude());
+
+        game.persona("Pixie").isRegistered = true;
+        await game.connected;
+
+        expect(Game.load().persona("Pixie").isRegistered).toBe(true);
+    });
+});
+
+describe("a Persona's registered state, on the account", () => {
+    let account;
+    let claude;
+
+    beforeEach(() => {
+        const db = new FakeDb();
+
+        account = db.doc("data/users/player/p3r-companion");
+        claude = new FakeClaude({ db, user: new FakeUser("player") });
+    });
+
+    afterEach(() => localStorage.clear());
+
+    test("is sent when only this device changed", async () => {
+        Game.load().persona("Pixie").isRegistered = true;
+
+        await Game.load(claude).connected;
+        await settled();
+
+        expect(account.written).toHaveLength(1);
+        expect(account.written[0].registered).toEqual(["Pixie"]);
+    });
+
+    test("is taken from the account when only it changed", async () => {
+        account.saveFromAnotherDevice(savedLater("Pixie"));
+
+        const game = Game.load(claude);
+        await game.connected;
+        await settled();
+
+        expect(game.persona("Pixie").isRegistered).toBe(true);
+        expect(account.written).toHaveLength(0);
+    });
+
+    test("stays as each side has it when both changed apart", async () => {
+        Game.load().persona("Pixie").isRegistered = true;
+        account.saveFromAnotherDevice(savedLater("Jack Frost"));
+
+        const game = Game.load(claude);
+        await game.connected;
+        await settled();
+
+        expect(game.persona("Pixie").isRegistered).toBe(true);
+        expect(game.persona("Jack Frost").isRegistered).toBe(false);
+        expect(account.written).toHaveLength(0);
+    });
+
+    test("stays on this device after both changed apart", async () => {
+        Game.load().persona("Pixie").isRegistered = true;
+        account.saveFromAnotherDevice(savedLater("Jack Frost"));
+
+        const game = Game.load(claude);
+        await game.connected;
+
+        game.persona("Pixie").isRegistered = false;
+        await settled();
+
+        expect(account.written).toHaveLength(0);
+    });
+
+    test("isn't written while the account answers from cache", async () => {
+        account.isOffline = true;
+
+        const game = Game.load(claude);
+        game.persona("Pixie").isRegistered = true;
+
+        await expect(game.connected).rejects.toThrow(AccountUnreachable);
+        expect(account.written).toHaveLength(0);
+    });
+
+    test("reaches the account when it changes here", async () => {
+        const game = Game.load(claude);
+        await game.connected;
+
+        game.persona("Pixie").isRegistered = true;
+        await settled();
+
+        expect(account.written).toHaveLength(1);
+        expect(account.written[0]).toEqual({
+            registered: ["Pixie"],
+            savedAt: expect.any(Number),
+        });
+    });
+
+    test("changes when another device's save arrives", async () => {
+        const game = Game.load(claude);
+        await game.connected;
+
+        account.saveFromAnotherDevice(savedLater("Pixie"));
+
+        expect(game.persona("Pixie").isRegistered).toBe(true);
+    });
+
+    test("isn't undone by its own earlier write coming back", async () => {
+        const game = Game.load(claude);
+        const pixie = game.persona("Pixie");
+        await game.connected;
+
+        pixie.isRegistered = true;
+        pixie.isRegistered = false;
+        await settled();
+
+        expect(account.written).toHaveLength(2);
+        expect(pixie.isRegistered).toBe(false);
     });
 });
 
