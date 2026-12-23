@@ -31,9 +31,9 @@
 <Header {game} {showActiveSchedule} bind:height={headerHeight} />
 
 <main bind:this={main} tabindex="-1" style:--header-height="{headerHeight}px">
-    {#if game.conflict}
-        <SaveConflict conflict={game.conflict} {load} />
-    {:else}
-        {@render children()}
-    {/if}
+    {@render children()}
 </main>
+
+{#if game.conflict}
+    <SaveConflict conflict={game.conflict} {load} />
+{/if}

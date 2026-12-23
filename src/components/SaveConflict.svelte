@@ -18,6 +18,8 @@
     {/if}
 {/snippet}
 
+<overlay></overlay>
+
 <save-conflict>
     <header>Pick which save to load</header>
 

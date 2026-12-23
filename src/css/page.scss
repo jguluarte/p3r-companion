@@ -13,11 +13,16 @@ $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-desktop: 1400px;
 $page-height-phone: 500px;
+$page-side-margin: 12px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
+
+// the header stays over the page as it scrolls, and the overlay covers both
+$header-layer: 5;
+$overlay-layer: $header-layer + 1;
 
 // half the Arcana tag's 20px height, so its ends are fully round
 $arcana-corner-radius: 10px;
@@ -45,6 +50,14 @@ $persona-leave: 0.3s;
     font-weight: 700;
     letter-spacing: $title-tracking;
     color: $accent;
+}
+
+// a surface drawn above the page, such as the settings
+@mixin raised-surface {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px $shadow;
 }
 
 @mixin time-of-day {
@@ -90,6 +103,10 @@ $persona-leave: 0.3s;
 body {
     color: $text-color;
     font: 16px/#{$body-line-height} $body-font;
+
+    &:has(overlay) {
+        overflow: hidden;
+    }
 }
 
 a {
@@ -149,7 +166,7 @@ body {
     app-header {
         position: sticky;
         top: 0;
-        z-index: 5;
+        z-index: $header-layer;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -239,10 +256,7 @@ settings {
     overscroll-behavior: contain;
     padding: 0 16px $bottom-padding;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 14px;
-    box-shadow: 0 16px 40px $shadow;
+    @include raised-surface;
 
     @media (width <= $page-width-phone) {
         position: fixed;
@@ -325,8 +339,8 @@ settings {
 main {
     max-width: $page-width-desktop;
     margin: auto;
-    padding: 0 max(12px, env(safe-area-inset-right)) 0
-        max(12px, env(safe-area-inset-left));
+    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
+        max($page-side-margin, env(safe-area-inset-left));
 
     &:focus-visible {
         outline: none;
@@ -1169,11 +1183,38 @@ month {
 // Save conflict
 // ===========================
 
+overlay {
+    position: fixed;
+    z-index: $overlay-layer;
+    inset: 0;
+
+    background: tint($bg-color, 50%);
+    backdrop-filter: blur(4px);
+
+    // fixed doesn't cover the page while iOS scrolls it, so on touch
+    // screens it reaches far past the bottom instead
+    @media (hover: none) and (pointer: coarse) {
+        position: absolute;
+        min-height: 1000px;
+        min-height: -webkit-fill-available;
+        bottom: -5000vh;
+    }
+}
+
 save-conflict {
+    position: fixed;
+    z-index: $overlay-layer;
+    inset: 0 $page-side-margin;
+    height: fit-content;
+    max-width: $page-width-phone;
+    margin: auto;
+    padding: 20px;
+
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    max-width: $page-width-phone;
+
+    @include raised-surface;
 
     header,
     save {
@@ -1182,6 +1223,7 @@ save-conflict {
 
     header {
         @include title;
+        margin: 0;
     }
 
     save {

@@ -22,6 +22,12 @@ afterEach(cleanup);
 afterEach(() => vi.clearAllMocks());
 
 describe("a save conflict", () => {
+    test("asks which save to load", () => {
+        render(SaveConflict, { props: { conflict, load } });
+
+        expect(screen.getAllByText("Pick which save to load")).toHaveLength(1);
+    });
+
     test("shows when the local save was made", () => {
         const line = "Last local save: Dec 22, 2026, 11:40 PM";
 
