@@ -19,6 +19,10 @@ describe("an activity", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
 
+    test("for Personas is a Persona", () => {
+        expect(fixture.haveAndFuse).toBeInstanceOf(model.Persona);
+    });
+
     test("holds its answers as an Answers activity", () => {
         const [answers] = fixture.kazushi.activities;
 

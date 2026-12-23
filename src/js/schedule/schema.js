@@ -58,6 +58,7 @@ export const Arcana = Activity.safeExtend({
 
 export const Persona = z.strictObject({
     type: auto(ACTIVITY_TYPES.PERSONA),
+    text: auto("Personas"),
     personas: StringList.optional(),
     fusions: StringList.optional(),
 }).refine(
