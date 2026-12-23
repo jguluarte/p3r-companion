@@ -70,6 +70,10 @@
     </svg>
 </button>
 
+{#if isOpen}
+    <overlay></overlay>
+{/if}
+
 <settings
     bind:this={panel}
     role="dialog"
