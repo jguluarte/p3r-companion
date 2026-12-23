@@ -1,22 +1,13 @@
 <script>
-    import { page } from "$app/state";
-
     import PersonaLink from "@components/personas/PersonaLink.svelte";
+    import Registered from "@components/personas/Registered.svelte";
 
     let { persona } = $props();
-
-    const { compendium } = page.data.game;
-
-    function onchange(event) {
-        const { checked } = event.currentTarget;
-
-        checked ? compendium.register(persona) : compendium.unregister(persona);
-    }
 </script>
 
 <persona data-arcana={persona.arcana.name}>
     <label>
-        <input type="checkbox" checked={compendium.has(persona)} {onchange} />
+        <Registered {persona} />
 
         <text>
             <PersonaLink {persona} />

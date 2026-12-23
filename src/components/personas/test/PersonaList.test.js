@@ -81,20 +81,24 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("is made of its box, Arcana, name, level, affinities and tags", () => {
-        const entry = renderEntry(fixture.pixie);
+    test(
+        "is made of whether it's registered, its Arcana, name, level, " +
+            "affinities and tags",
+        () => {
+            const entry = renderEntry(fixture.pixie);
 
-        expect(piecesOf(entry)).toEqual(
-            new Set([
-                "registered",
-                "arcana",
-                "name",
-                "level",
-                "elemental-affinities",
-                "tags",
-            ]),
-        );
-    });
+            expect(piecesOf(entry)).toEqual(
+                new Set([
+                    "registered",
+                    "arcana",
+                    "name",
+                    "level",
+                    "elemental-affinities",
+                    "tags",
+                ]),
+            );
+        },
+    );
 
     test("carries its Arcana for the stylesheet to colour", () => {
         const entry = renderEntry(fixture.pixie);
@@ -121,8 +125,8 @@ describe("a Persona's entry", () => {
     });
 });
 
-describe("a Persona's registered box in the Persona list", () => {
-    test("is checked once the Persona is registered", () => {
+describe("registering a Persona from the Persona list", () => {
+    test("is checked off once the Persona is registered", () => {
         page.data.game.compendium.register(fixture.pixie);
 
         renderEntry(fixture.pixie);
@@ -132,7 +136,7 @@ describe("a Persona's registered box in the Persona list", () => {
         expect(box.checked).toBe(true);
     });
 
-    test("is clear while the Persona isn't registered", () => {
+    test("is cleared while the Persona isn't registered", () => {
         renderEntry(fixture.pixie);
 
         const box = screen.getByRole("checkbox", { name: "Pixie registered" });
@@ -140,7 +144,7 @@ describe("a Persona's registered box in the Persona list", () => {
         expect(box.checked).toBe(false);
     });
 
-    test("registers the Persona when checked", async () => {
+    test("registers the Persona when it's checked off", async () => {
         renderEntry(fixture.pixie);
 
         const box = screen.getByRole("checkbox", { name: "Pixie registered" });
@@ -150,7 +154,7 @@ describe("a Persona's registered box in the Persona list", () => {
         expect(page.data.game.compendium.has(fixture.pixie)).toBe(true);
     });
 
-    test("unregisters the Persona when cleared", async () => {
+    test("unregisters the Persona when it's cleared", async () => {
         page.data.game.compendium.register(fixture.pixie);
 
         renderEntry(fixture.pixie);

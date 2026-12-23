@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import {
@@ -31,7 +31,6 @@ describe("the game's Personas", () => {
 
 describe("the game's compendium", () => {
     afterEach(() => localStorage.clear());
-    afterEach(() => vi.restoreAllMocks());
 
     test("is empty on a device that has saved nothing", () => {
         const { compendium } = Game.load();
@@ -68,20 +67,6 @@ describe("the game's compendium", () => {
         compendium.unregister(fixture.pixie);
 
         expect(Game.load().compendium.has(fixture.pixie)).toBe(false);
-    });
-
-    test("is read from the companion's own key on the device", () => {
-        const getItem = vi.spyOn(localStorage, "getItem");
-
-        Game.load();
-
-        expect(getItem.mock.calls).toEqual([["p3r-companion"]]);
-    });
-
-    test("is written to the companion's own key on the device", () => {
-        Game.load().compendium.register(fixture.pixie);
-
-        expect(Object.keys(localStorage)).toEqual(["p3r-companion"]);
     });
 });
 

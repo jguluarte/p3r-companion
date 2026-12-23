@@ -109,7 +109,7 @@ describe("a Persona on a line", () => {
     });
 });
 
-describe("a Persona's box", () => {
+describe("registering a Persona from its line", () => {
     test("is checked off once the Persona is registered", () => {
         page.data.game.compendium.register(pixie);
 
@@ -159,11 +159,14 @@ describe("a Persona's box", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const boxes = screen.getAllByRole("checkbox", { name: "Pixie Lv 2" });
+        const registeredOnLines = screen.getAllByRole("checkbox", {
+            name: "Pixie Lv 2",
+        });
 
-        await fireEvent.click(boxes[0]);
+        expect(registeredOnLines).toHaveLength(2);
 
-        expect(boxes).toHaveLength(2);
-        expect(boxes[1].checked).toBe(true);
+        await fireEvent.click(registeredOnLines[0]);
+
+        expect(registeredOnLines[1].checked).toBe(true);
     });
 });
