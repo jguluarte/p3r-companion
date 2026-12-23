@@ -7,6 +7,7 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
+$body-line-height: 1.45;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
@@ -20,6 +21,9 @@ $edge: 1px solid $border;
 
 // half the Arcana tag's 20px height, so its ends are fully round
 $arcana-corner-radius: 10px;
+
+$persona-hold: 2s;
+$persona-leave: 0.3s;
 
 @mixin label($tracking: 0.06em) {
     font: $label-font;
@@ -85,7 +89,7 @@ $arcana-corner-radius: 10px;
 
 body {
     color: $text-color;
-    font: 16px/1.45 $body-font;
+    font: 16px/#{$body-line-height} $body-font;
 }
 
 a {
@@ -1007,16 +1011,32 @@ month {
 
             &[data-type="persona"],
             &[data-type="fusion"] {
+                display: grid;
+                grid-template-columns: 1fr auto;
                 margin: 4px 0;
 
                 background: tint(var(--schedule-color), 6%);
                 border: 1px solid tint(var(--schedule-color), 45%);
                 border-left: 3px solid var(--schedule-color);
                 border-radius: 0 10px 10px 0;
+
+                button {
+                    align-self: start;
+                    margin-right: 10px;
+                    padding: 0 10px;
+
+                    font-size: 13px;
+                    color: $text-color-alt;
+                    white-space: nowrap;
+
+                    background: transparent;
+                    border-style: dashed;
+                }
             }
         }
 
         personas {
+            grid-column: 1 / -1;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 2px 10px;
@@ -1028,12 +1048,19 @@ month {
         }
 
         persona {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
+
             font-size: 14px;
             border-left: 3px solid var(--arcana-color);
+
+            // in em, so its text keeps this height as it shrinks
+            line-height: $body-line-height * 1em;
 
             label {
                 gap: 8px;
                 padding: 12px 0 12px 8px;
+                transform-origin: top left;
             }
 
             input {
@@ -1041,6 +1068,10 @@ month {
                 height: 18px;
                 border-color: var(--arcana-color);
                 border-radius: 5px;
+
+                &:checked + text {
+                    font-size: 13px;
+                }
             }
 
             a {
@@ -1054,6 +1085,29 @@ month {
                 font-size: 13px;
                 white-space: nowrap;
                 color: $text-color-alt;
+            }
+        }
+
+        personas:not(.show-acquired) persona {
+            &.acquired:has(input:checked) {
+                display: none;
+            }
+
+            &:not(.acquired):has(input:checked) {
+                grid-template-rows: minmax(0, 0fr);
+                transition-property: grid-template-rows;
+
+                &,
+                label {
+                    transition-duration: $persona-leave;
+                    transition-delay: $persona-hold;
+                }
+
+                label {
+                    opacity: 0;
+                    scale: 0;
+                    transition-property: opacity, scale;
+                }
             }
         }
 

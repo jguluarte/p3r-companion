@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import { pixie } from "@js/persona/test/fixtures.js";
+import { nekomata, pixie } from "@js/persona/test/fixtures.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
@@ -17,6 +17,14 @@ beforeEach(() => (page.data.game = Game.new()));
 
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
+
+const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+const isAcquired = (checkbox) =>
+    checkbox.closest("persona").matches(".acquired");
+
+const isShowingAcquired = (checkbox) =>
+    checkbox.closest("personas").matches(".show-acquired");
 
 describe("an activity's line", () => {
     test("is checked off by its tags and words", () => {
@@ -85,6 +93,16 @@ describe("a compendium's line", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         const name = "Pixie Lv 2";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("stays when all its Personas are acquired", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "persona Personas";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -181,5 +199,116 @@ describe("registering a Persona from its line", () => {
         await fireEvent.click(registeredOnLines[0]);
 
         expect(registeredOnLines[1].checked).toBe(true);
+    });
+});
+
+describe("a Persona checked off on its line", () => {
+    test("is acquired from the start when it's registered", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        expect(isAcquired(pixieOnLine())).toBe(true);
+    });
+
+    test("stays on its line until its row has closed", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        await fireEvent.click(pixieOnLine());
+
+        expect(isAcquired(pixieOnLine())).toBe(false);
+    });
+
+    test("is acquired once its row has closed", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        await fireEvent.click(pixieOnLine());
+        await fireEvent.transitionEnd(pixieOnLine().closest("persona"));
+
+        expect(isAcquired(pixieOnLine())).toBe(true);
+    });
+
+    test("is not acquired when only its label has shrunk", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        await fireEvent.click(pixieOnLine());
+        await fireEvent.transitionEnd(pixieOnLine().closest("label"));
+
+        expect(isAcquired(pixieOnLine())).toBe(false);
+    });
+});
+
+describe("a line's Show completed", () => {
+    test("counts its acquired Personas", () => {
+        const pixieAndNekomata = new model.Compendium({
+            personas: ["Pixie", "Nekomata"],
+        });
+
+        page.data.game.compendium.register(pixie);
+        page.data.game.compendium.register(nekomata);
+
+        render(Activity, { props: { activity: pixieAndNekomata } });
+
+        const name = "Show completed (2)";
+
+        expect(screen.getAllByRole("button", { name })).toHaveLength(1);
+    });
+
+    test("is absent while no Persona is acquired", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    test("shows the acquired Personas again, checked off", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+
+        expect(isShowingAcquired(pixieOnLine())).toBe(true);
+        expect(pixieOnLine().checked).toBe(true);
+    });
+
+    test("makes a Persona cleared there one to have again", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+        await fireEvent.click(pixieOnLine());
+
+        expect(isAcquired(pixieOnLine())).toBe(false);
+    });
+
+    test("reads Hide completed while it shows them", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+        const hideCompleted = { name: "Hide completed" };
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+
+        expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
+    });
+
+    test("goes once the last acquired Persona is cleared", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+        await fireEvent.click(pixieOnLine());
+
+        expect(screen.queryByRole("button")).toBeNull();
     });
 });
