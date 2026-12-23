@@ -115,17 +115,17 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const onLine = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-        expect(onLine.checked).toBe(true);
+        expect(registered.checked).toBe(true);
     });
 
     test("registers the Persona when it's checked off", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const onLine = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-        await fireEvent.click(onLine);
+        await fireEvent.click(registered);
 
         expect(page.data.game.compendium.has(pixie)).toBe(true);
     });
@@ -135,9 +135,9 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const onLine = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-        await fireEvent.click(onLine);
+        await fireEvent.click(registered);
 
         expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
@@ -146,13 +146,15 @@ describe("registering a Persona from its line", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
         render(PersonaList, { props: { personas: [pixie] } });
 
-        const onLine = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const registeredOnLine = screen.getByRole("checkbox", {
+            name: "Pixie Lv 2",
+        });
         const name = "Pixie registered";
-        const registered = screen.getByRole("checkbox", { name });
+        const registeredInList = screen.getByRole("checkbox", { name });
 
-        await fireEvent.click(onLine);
+        await fireEvent.click(registeredOnLine);
 
-        expect(registered.checked).toBe(true);
+        expect(registeredInList.checked).toBe(true);
     });
 
     test("is checked off on every line that names its Persona", async () => {
