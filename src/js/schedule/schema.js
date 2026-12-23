@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
     SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES
 } from "@constants";
+import * as model from "./activity.js";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
 function localDay(date) {
@@ -31,9 +32,15 @@ const StringList = listify( z.string() );
 
 const RankSchema = z.union([ z.string(), z.int() ]);
 
+const JOBS = Object.keys(model.Job.STATS);
+const MEMBER_TYPES = [...Object.values(ACTIVITY_TYPES), ...JOBS];
+
 
 export const Activity = z.strictObject({
-    type: z.string(),
+    type: z.string().refine(
+        (type) => !MEMBER_TYPES.includes(type),
+        {error: "a typed line needs its type's fields"},
+    ),
     text: z.string(),
     story: z.boolean().default(false),
     location: z.string(),
@@ -51,8 +58,9 @@ export const Stat = Activity.safeExtend({
     rank: RankSchema.optional(),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
-export const Job = Stat.safeExtend({
-    type: auto(ACTIVITY_TYPES.JOB),
+export const Job = Activity.safeExtend({
+    type: z.enum(JOBS),
+    text: auto("Part-time job"),
 });
 
 export const Arcana = Activity.safeExtend({
@@ -84,12 +92,6 @@ const _activityUnion = z.union([
 // prettier-ignore
 export const ActivityTypes = _activityUnion.refine(
     ({ location, sub_location }) => !sub_location || location
-).refine(
-    ({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat,
-    {error: "a stat line needs its stat"},
-).refine(
-    ({ type, stat }) => type !== ACTIVITY_TYPES.JOB || stat,
-    {error: "a job needs its stats"},
 );
 
 

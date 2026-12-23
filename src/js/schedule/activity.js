@@ -1,7 +1,5 @@
-import { ACTIVITY_TYPES } from "@constants";
+import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
 import { Arcana } from "@js/arcana/arcana.js";
-
-import * as schema from "./schema.js";
 
 export const activityFactory = (data) => {
     const klass = _MAP.get(data.type) ?? Activity;
@@ -51,9 +49,17 @@ class RankedActivity extends Activity {
 
 export class Stat extends RankedActivity { }
 
-export class Job extends Stat {
+export class Job extends Activity {
+    static STATS = Object.freeze({
+        cafe: [SOCIAL_STAT.charm, SOCIAL_STAT.courage],
+    });
+
+    get stat() {
+        return Job.STATS[this.type]
+    }
+
     get _tags() {
-        return [ACTIVITY_TYPES.JOB, ...super._tags]
+        return [this.type, ...this.stat, this.location]
     }
 }
 
@@ -76,5 +82,5 @@ const _MAP = new Map([
     [ACTIVITY_TYPES.SOCIAL, Social],
     [ACTIVITY_TYPES.PERSONA, Compendium],
     [ACTIVITY_TYPES.FUSION, Fusion],
-    [ACTIVITY_TYPES.JOB, Job],
+    ...Object.keys(Job.STATS).map((job) => [job, Job]),
 ]);

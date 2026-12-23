@@ -60,10 +60,8 @@ export const wildDuckBurger = {
 };
 
 export const washDishes = {
-    type: ACTIVITY_TYPES.JOB,
-    stat: [SOCIAL_STAT.charm, SOCIAL_STAT.courage],
+    type: "cafe",
     location: "strip mall",
-    text: "Wash dishes",
 };
 
 export const goToTartarus = {

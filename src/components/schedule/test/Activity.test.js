@@ -45,10 +45,10 @@ describe("an activity's line", () => {
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
     });
 
-    test("for a job is checked off by its type, stats, place and words", () => {
+    test("for a job is checked off by its job, stats, place and words", () => {
         render(Activity, { props: { activity: fixture.washDishes } });
 
-        const name = "job charm courage strip mall Wash dishes";
+        const name = "cafe charm courage strip mall Part-time job";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });

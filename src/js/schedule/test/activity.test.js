@@ -19,6 +19,10 @@ describe("an activity", () => {
         expect(fixture.washDishes).toBeInstanceOf(model.Job);
     });
 
+    test("for a part-time job raises the stats its job raises", () => {
+        expect(fixture.washDishes.stat).toEqual(["charm", "courage"]);
+    });
+
     test("for a Social Link is a Social", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
@@ -53,9 +57,9 @@ describe("an activity's tags", () => {
         expect(fixture.stayAwake.tags).toEqual(["academics", "school"]);
     });
 
-    test("for a job name the job type, then the stats it raises", () => {
+    test("for a job name the job, then the stats it raises", () => {
         expect(fixture.washDishes.tags).toEqual([
-            "job",
+            "cafe",
             "charm",
             "courage",
             "strip mall",
@@ -101,8 +105,14 @@ describe("an activity's entry", () => {
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
     });
 
-    test("refuses a job without the stats it raises", () => {
-        const { stat, ...washDishes } = fixture.raw.washDishes;
+    test("refuses a job that writes its own stats", () => {
+        const washDishes = { ...fixture.raw.washDishes, stat: "academics" };
+
+        expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
+    });
+
+    test("refuses a job with a rank", () => {
+        const washDishes = { ...fixture.raw.washDishes, rank: 2 };
 
         expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
     });

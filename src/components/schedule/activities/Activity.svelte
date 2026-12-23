@@ -7,7 +7,6 @@
     const _map = new Map([
         [model.Stat,       view.Stat],
         [model.Social,     view.Stat],
-        [model.Job,        view.Stat],
         [model.Compendium, view.Compendium],
         [model.Fusion,     view.Compendium],
     ]);
