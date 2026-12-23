@@ -38,6 +38,7 @@ export const Activity = z.strictObject({
     story: z.boolean().default(false),
     location: z.string(),
     sub_location: z.string(),
+    answers: z.array(z.any()),
 
     get activities() {
         return z.array(ActivityTypes);
@@ -56,30 +57,21 @@ export const Arcana = Activity.safeExtend({
     rank: RankSchema.optional(),
 });
 
-export const Persona = z.strictObject({
+export const Compendium = z.strictObject({
     type: auto(ACTIVITY_TYPES.PERSONA),
-    personas: StringList.optional(),
-    fusions: StringList.optional(),
-}).refine(
-    ({ personas, fusions }) => personas || fusions,
-    {error: "need personas or fusions"},
-);
-
-export const Answers = z.strictObject({
-    type: auto(ACTIVITY_TYPES.ANSWERS),
-    text: auto("Answers"),
-    answers: z.array(z.any()),
+    text: auto("Personas"),
+    personas: StringList,
 });
 
-export const Steps = z.strictObject({
-    type: auto(ACTIVITY_TYPES.STEPS),
-    text: z.string().optional(),
-    steps: z.array(z.any()),
+export const Fusion = z.strictObject({
+    type: auto(ACTIVITY_TYPES.FUSION),
+    text: auto("Personas to Fuse"),
+    fusions: StringList,
 });
 
 // prettier-ignore
 const _activityUnion = z.union([
-    Arcana, Persona, Stat, Answers, Steps,
+    Arcana, Compendium, Fusion, Stat,
 
     // the default goes last
     Activity,

@@ -5,10 +5,10 @@
     let { activity } = $props();
 
     const _map = new Map([
-        [model.Stat,    view.Stat],
-        [model.Social,  view.Stat],
-        [model.Answers, view.Steps],
-        [model.Steps,   view.Steps],
+        [model.Stat,       view.Stat],
+        [model.Social,     view.Stat],
+        [model.Compendium, view.Compendium],
+        [model.Fusion,     view.Compendium],
     ]);
 
     const View = $derived(

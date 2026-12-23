@@ -6,7 +6,7 @@
 
     import Month from "../schedule/Month.svelte";
 
-    const { Story } = defineMeta({ title: "Schedule lines" });
+    const { Story } = defineMeta({ title: "Activity types" });
 
     const date = new Date("2009-04-21");
 
@@ -22,6 +22,7 @@
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
+    const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 </script>
@@ -41,5 +42,11 @@
 <Story name="Rank up" asChild>
     <main>
         <Month days={[rankUps]} />
+    </main>
+</Story>
+
+<Story name="Personas" asChild>
+    <main>
+        <Month days={[personas]} />
     </main>
 </Story>

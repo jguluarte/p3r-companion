@@ -48,6 +48,36 @@ $arcana-corner-radius: 10px;
     line-height: 1.3;
 }
 
+@mixin check-box {
+    $size: calc($touch-target / 2);
+
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: $size;
+    height: $size;
+    margin: 1px 0 0;
+
+    border: 2px solid $text-color-alt;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:checked {
+        background: $accent;
+        border-color: $accent;
+
+        &::after {
+            content: "";
+            width: 6px;
+            height: calc($size / 2);
+            border: solid $bg-color;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg) translate(-1px, -1px);
+        }
+    }
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -608,13 +638,14 @@ section {
 // ===========================
 
 persona-list {
+    $registered-column: [registered] auto;
     $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
     $affinities-column: [affinities] minmax(min-content, 1fr);
 
     --cell-inset: 10px;
 
     display: grid;
-    grid-template-columns: $columns $affinities-column;
+    grid-template-columns: $registered-column $columns $affinities-column;
     column-gap: calc(2 * var(--cell-inset));
     margin-bottom: 12px;
     font-size: 14px;
@@ -627,7 +658,7 @@ persona-list {
     @media (width < $page-width-tablet) {
         --cell-inset: 6px;
 
-        grid-template-columns: $columns;
+        grid-template-columns: $registered-column $columns;
     }
 
     columns,
@@ -647,6 +678,9 @@ persona-list {
 
     tags {
         grid-column: tags;
+
+        // on a phone a long name wraps, so a tag never runs under the level
+        min-width: min-content;
     }
 
     level {
@@ -761,6 +795,24 @@ persona-list {
                 }
             }
         }
+
+        registered {
+            grid-column: registered;
+
+            label {
+                display: grid;
+                place-items: center;
+                min-width: $touch-target;
+                min-height: $touch-target;
+                cursor: pointer;
+            }
+
+            input {
+                @include check-box;
+
+                border-color: var(--arcana-color);
+            }
+        }
     }
 }
 
@@ -776,6 +828,8 @@ month {
     }
 
     day {
+        $line-text-inset: 42px;
+
         display: block;
         margin-bottom: 10px;
         padding: 10px 12px;
@@ -851,37 +905,11 @@ month {
             }
 
             input {
-                $size: calc($touch-target / 2);
+                @include check-box;
 
-                appearance: none;
-                display: grid;
-                flex: none;
-                place-items: center;
-                width: $size;
-                height: $size;
-                margin: 1px 0 0;
-
-                border: 2px solid $text-color-alt;
-                border-radius: 6px;
-                cursor: pointer;
-
-                &:checked {
-                    background: $accent;
-                    border-color: $accent;
-
-                    &::after {
-                        content: "";
-                        width: 6px;
-                        height: calc($size / 2);
-                        border: solid $bg-color;
-                        border-width: 0 3px 3px 0;
-                        transform: rotate(45deg) translate(-1px, -1px);
-                    }
-
-                    + text {
-                        color: $text-color-alt;
-                        text-decoration: line-through;
-                    }
+                &:checked + text {
+                    color: $text-color-alt;
+                    text-decoration: line-through;
                 }
             }
 
@@ -976,22 +1004,73 @@ month {
             &[data-type="warning"] {
                 font-style: italic;
             }
+
+            &[data-type="persona"],
+            &[data-type="fusion"] {
+                margin: 4px 0;
+
+                background: tint(var(--schedule-color), 6%);
+                border: 1px solid tint(var(--schedule-color), 45%);
+                border-left: 3px solid var(--schedule-color);
+                border-radius: 0 10px 10px 0;
+            }
         }
 
-        sequence {
+        personas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 2px 10px;
+            padding: 0 10px 6px $line-text-inset;
+
+            @media (width <= $page-width-phone) {
+                padding-left: 10px;
+            }
+        }
+
+        persona {
+            font-size: 14px;
+            border-left: 3px solid var(--arcana-color);
+
+            label {
+                gap: 8px;
+                padding: 12px 0 12px 8px;
+            }
+
+            input {
+                width: 18px;
+                height: 18px;
+                border-color: var(--arcana-color);
+                border-radius: 5px;
+            }
+
+            a {
+                font-weight: 600;
+                text-decoration: underline;
+                text-decoration-color: tint(var(--arcana-color), 70%);
+                text-underline-offset: 3px;
+            }
+
+            level {
+                font-size: 13px;
+                white-space: nowrap;
+                color: $text-color-alt;
+            }
+        }
+
+        answers {
             display: block;
-            padding: 0 0 6px 42px;
+            padding: 0 0 6px $line-text-inset;
 
             font-size: 13px;
             line-height: 1.3;
             color: $text-color-alt;
 
             header,
-            step {
+            answer {
                 display: block;
             }
 
-            step {
+            answer {
                 padding-left: 1em;
 
                 &::before {

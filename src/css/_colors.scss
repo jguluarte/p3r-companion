@@ -59,6 +59,9 @@ $story:            $lilac;
 // Schedule entries with no type
 $plain:            $slate;
 
+// Persona lines, in the Velvet Room's blue
+$velvet:           $cornflower;
+
 // Stat bars
 $bar-track:        $navy;
 
@@ -112,6 +115,8 @@ $schedule-color: (
     "stat":     $carnation,
     "money":    $sunflower,
     "warning":  $sunflower,
+    "persona":  $velvet,
+    "fusion":   $velvet,
 );
 
 // Places, keyed as schedule.yaml names them

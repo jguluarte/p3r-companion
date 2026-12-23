@@ -57,26 +57,17 @@ export class Social extends RankedActivity {
     }
 }
 
-export class Persona extends BaseActivity {
-    _tags = [];
-}
+export class Compendium extends BaseActivity { }
 
-export class Steps extends BaseActivity {
-    _tags = [];
-}
-
-export class Answers extends BaseActivity {
-    _tags = [];
-
-    get steps() {
-        return this.answers;
+export class Fusion extends Compendium {
+    get personas() {
+        return this.fusions;
     }
 }
 
 const _MAP = new Map([
     [ACTIVITY_TYPES.STAT, Stat],
     [ACTIVITY_TYPES.SOCIAL, Social],
-    [ACTIVITY_TYPES.PERSONA, Persona],
-    [ACTIVITY_TYPES.ANSWERS, Answers],
-    [ACTIVITY_TYPES.STEPS, Steps],
+    [ACTIVITY_TYPES.PERSONA, Compendium],
+    [ACTIVITY_TYPES.FUSION, Fusion],
 ]);

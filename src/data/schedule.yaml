@@ -70,6 +70,8 @@
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
         again until they're sold)
+    - personas: [Ara Mitama, Pixie, Forneus, Silky, Apsaras, Angel]
+    - fusions: [Jack Frost, Omoikane]
 
 - date: 2009-04-22
   after_school:
@@ -95,8 +97,7 @@
     - type: social
       arcana: strength
       text: Yuko event
-      activities:
-        - answers: [1, 1]
+      answers: [1, 1]
 
   evening:
     - location: dorm
@@ -113,14 +114,12 @@
       arcana: chariot
       text: Kazushi
       rank: 2
-      activities:
-        - answers: [2, Any, Any]
+      answers: [2, Any, Any]
     - type: social
       arcana: strength
       text: Yuko
       rank: 1
-      activities:
-        - answers: [1, 1, Any]
+      answers: [1, 1, Any]
   evening:
     - type: stat
       stat: courage
@@ -153,8 +152,7 @@
       arcana: hierophant
       text: Old couple
       rank: 2
-      activities:
-        - answers: [1, 1, Any, Any, Any]
+      answers: [1, 1, Any, Any, Any]
   evening:
     - type: stat
       stat: courage
@@ -188,8 +186,7 @@
       arcana: chariot
       text: Kazushi
       rank: 3
-      activities:
-        - answers: [2, 1]
+      answers: [2, 1]
   evening:
     - type: stat
       stat: courage
@@ -223,8 +220,7 @@
       arcana: hierophant
       text: Old couple
       rank: 3
-      activities:
-        - answers: [1, 2, Any, Any, Any, Any]
+      answers: [1, 2, Any, Any, Any, Any]
   evening:
     - location: strip mall
       sub_location: net cafe

@@ -69,7 +69,7 @@ export const kazushi = {
     arcana: "chariot",
     text: "Kazushi",
     rank: 3,
-    activities: [{ answers: [2, 1] }],
+    answers: [2, 1],
 };
 
 export const goIntoBookworms = {
@@ -77,6 +77,14 @@ export const goIntoBookworms = {
     arcana: "hierophant",
     location: "strip mall",
     text: "Go into Bookworms",
+};
+
+export const havePixie = {
+    personas: ["Pixie"],
+};
+
+export const fuseOmoikane = {
+    fusions: ["Jack Frost", "Omoikane"],
 };
 
 export const april21 = {

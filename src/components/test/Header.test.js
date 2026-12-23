@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
 
 import Header from "@components/Header.svelte";
 

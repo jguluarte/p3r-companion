@@ -19,11 +19,16 @@ describe("an activity", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
 
-    test("holds its answers as an Answers activity", () => {
-        const [answers] = fixture.kazushi.activities;
+    test("for Personas to have is a Compendium", () => {
+        expect(fixture.havePixie).toBeInstanceOf(model.Compendium);
+    });
 
-        expect(answers).toBeInstanceOf(model.Answers);
-        expect(answers.steps).toEqual([2, 1]);
+    test("for Personas to fuse is a Fusion", () => {
+        expect(fixture.fuseOmoikane).toBeInstanceOf(model.Fusion);
+    });
+
+    test("holds its answers, in order", () => {
+        expect(fixture.kazushi.answers).toEqual([2, 1]);
     });
 });
 
@@ -51,10 +56,12 @@ describe("an activity's tags", () => {
         ]);
     });
 
-    test("for answers are none", () => {
-        const [answers] = fixture.kazushi.activities;
+    test("for Personas to have name the persona type", () => {
+        expect(fixture.havePixie.tags).toEqual(["persona"]);
+    });
 
-        expect(answers.tags).toEqual([]);
+    test("for Personas to fuse name the fusion type", () => {
+        expect(fixture.fuseOmoikane.tags).toEqual(["fusion"]);
     });
 });
 
@@ -91,6 +98,13 @@ describe("an activity's entry", () => {
         const reachFloor = { ...fixture.raw.reachFloor, floor: 22 };
 
         expect(() => schema.ActivityTypes.parse(reachFloor)).toThrow(ZodError);
+    });
+
+    test("refuses Personas to have and to fuse in one entry", () => {
+        const { havePixie, fuseOmoikane } = fixture.raw;
+        const haveAndFuse = { ...havePixie, ...fuseOmoikane };
+
+        expect(() => schema.ActivityTypes.parse(haveAndFuse)).toThrow(ZodError);
     });
 
     test("refuses a spot without the place it's in", () => {

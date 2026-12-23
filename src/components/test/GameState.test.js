@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { TIME_OF_DAY } from "@constants";
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
 
 import GameState from "@components/GameState.svelte";
 

@@ -1,7 +1,7 @@
 import { isHttpError } from "@sveltejs/kit";
 import { describe, expect, test } from "vitest";
 
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import { load } from "../+page.js";
