@@ -715,6 +715,8 @@
       location: dorm
       sub_location: rooftop
       text: Harvest the tomato
+    - location: strip mall
+      text: Hagakure Ramen
 
 - date: 2009-06-05
   after_school:
@@ -1231,6 +1233,9 @@
       text: Nozomi
       rank: 5
       answers: [1]
+  evening:
+    - location: strip mall
+      text: Hagakure Ramen
 
 - date: 2009-07-09
   morning:
@@ -3262,10 +3267,20 @@
     - text: Tea with Mitsuru
 
 - date: 2009-12-29
+  daytime:
+    - type: money
+      location: station
+      sub_location: screen shot
+      text: Part-time job (The Grindset Mindset)
   evening:
     - text: Watch TV with Yukari
 
 - date: 2009-12-30
+  daytime:
+    - type: money
+      location: paulownia mall
+      sub_location: be blue v
+      text: Part-time job or treatment (optional)
   evening:
     - story: true
       text: Story event (A Newfound Strength)
@@ -3273,6 +3288,11 @@
       text: "Dorm computer: Part-Time Master"
 
 - date: 2009-12-31
+  daytime:
+    - type: money
+      location: paulownia mall
+      sub_location: be blue v
+      text: Part-time job or treatment (optional)
   evening:
     - text: In your room pick 1, 1 for the good ending path
     - text: Ryoji's Linked Episode ending plays if you saw all of them
