@@ -30,6 +30,20 @@ describe("the game's Personas", () => {
     });
 });
 
+describe("a new game", () => {
+    afterEach(() => localStorage.clear());
+
+    test("has every Persona in personas.yaml", () => {
+        expect(Game.new().personas).toHaveLength(194);
+    });
+
+    test("has nothing registered, whatever the device saved", () => {
+        Device.write({ registered: ["Pixie"] });
+
+        expect(Game.new().compendium.registered).toEqual([]);
+    });
+});
+
 describe("the game's compendium", () => {
     afterEach(() => localStorage.clear());
 

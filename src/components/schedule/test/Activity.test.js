@@ -12,7 +12,7 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-beforeEach(async () => (page.data.game = await Game.load()));
+beforeEach(() => (page.data.game = Game.new()));
 
 afterEach(cleanup);
 afterEach(() => localStorage.clear());

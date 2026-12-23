@@ -51,8 +51,12 @@ export class Game {
         this.#account = account;
     }
 
+    static new() {
+        return new Game(Game.#everyPersona());
+    }
+
     static async load() {
-        const personas = jsyaml.load(personasYaml).map(Persona.fromYAML);
+        const personas = Game.#everyPersona();
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -67,6 +71,10 @@ export class Game {
         if (save) game.#keep(save);
 
         return game;
+    }
+
+    static #everyPersona() {
+        return jsyaml.load(personasYaml).map(Persona.fromYAML);
     }
 
     #keep(save) {
