@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { Account } from "@js/core/storage.js";
+import { Device, Account } from "@js/core/storage.js";
+import { stayAwake } from "@js/schedule/test/fixtures.js";
 
 const snapshot = (data, metadata = { fromCache: false }) => {
     return { exists: data !== null, data: () => data, metadata };
@@ -22,9 +23,33 @@ afterEach(() => vi.useRealTimers());
 afterEach(() => vi.restoreAllMocks());
 afterEach(() => vi.unstubAllGlobals());
 
+describe("a save stored under its earlier field names", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is read as persona, log and last_modified", () => {
+        const lastNight = "2026-12-22T23:40:00.000Z";
+
+        Device.write({
+            registered: ["Pixie"],
+            completed: [stayAwake.id],
+            savedAt: lastNight,
+        });
+
+        expect(Device.read()).toEqual({
+            persona: ["Pixie"],
+            log: [stayAwake.id],
+            last_modified: lastNight,
+        });
+    });
+});
+
 describe("the account", () => {
     test("connects with the save it holds", async () => {
-        const save = { registered: ["Pixie"], completed: [] };
+        const save = {
+            persona: ["Pixie"],
+            log: [],
+            last_modified: "2026-12-22T23:40:00.000Z",
+        };
 
         doc.get.mockResolvedValue(snapshot(save));
 
@@ -76,7 +101,7 @@ describe("the account", () => {
 });
 
 describe("a save sent to the account", () => {
-    const save = { registered: ["Pixie"] };
+    const save = { persona: ["Pixie"] };
 
     test("is kept in the player's document", async () => {
         const path = "data/users/player-1/p3r-companion";

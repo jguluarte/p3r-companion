@@ -8,6 +8,7 @@ src/css/_colors.scss
 # Aligned by hand
 src/js/utils.js
 src/js/constants.js
+src/js/core/schema.js
 src/js/skill/schema.js
 src/js/schedule/activity.js
 src/js/schedule/schema.js

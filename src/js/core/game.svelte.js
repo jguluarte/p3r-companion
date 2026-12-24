@@ -1,6 +1,7 @@
 import jsyaml from "js-yaml";
 import personasYaml from "@data/personas.yaml?raw";
 
+import { now } from "@js/utils.js";
 import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
@@ -34,8 +35,8 @@ const isSameSet = (list, other) => {
 };
 
 const isSameSave = (save, other) => {
-    const isSameCompendium = isSameSet(save.registered, other.registered);
-    const isSameCompleted = isSameSet(save.completed, other.completed);
+    const isSameCompendium = isSameSet(save.persona, other.persona);
+    const isSameCompleted = isSameSet(save.log, other.log);
 
     return isSameCompendium && isSameCompleted;
 };
@@ -70,8 +71,8 @@ export class Game {
         const fusable = personas.filter((persona) => !persona.isDLC);
 
         this.personas = personas;
-        this.compendium = new Compendium(save?.registered, this.#save);
-        this.activities = new Activities(save?.completed, this.#save);
+        this.compendium = new Compendium(save?.persona, this.#save);
+        this.activities = new Activities(save?.log, this.#save);
         this.normalFusion = new NormalFusion(fusable);
         this.#account = account;
         this.conflict = conflict;
@@ -107,9 +108,9 @@ export class Game {
 
     #save = () => {
         const save = {
-            registered: this.compendium.registered,
-            completed: this.activities.ids,
-            savedAt: new Date().toISOString(),
+            persona: this.compendium.registered,
+            log: this.activities.ids,
+            last_modified: now(),
         };
 
         Device.write(save);

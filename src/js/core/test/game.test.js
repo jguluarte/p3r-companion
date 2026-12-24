@@ -36,7 +36,7 @@ describe("a new game", () => {
     afterEach(() => localStorage.clear());
 
     test("has nothing registered, whatever the device saved", () => {
-        Device.write({ registered: ["Pixie"] });
+        Device.write({ persona: ["Pixie"] });
 
         expect(Game.new().compendium.registered).toEqual([]);
     });
@@ -52,7 +52,7 @@ describe("the game's compendium", () => {
     });
 
     test("holds the Personas the device saved", async () => {
-        const save = { registered: ["Pixie"] };
+        const save = { persona: ["Pixie"] };
 
         localStorage.setItem("p3r-companion", JSON.stringify(save));
 
@@ -68,7 +68,7 @@ describe("the game's compendium", () => {
 
         const saved = JSON.parse(localStorage.getItem("p3r-companion"));
 
-        expect(saved.registered).toEqual(["Pixie"]);
+        expect(saved.persona).toEqual(["Pixie"]);
     });
 
     test("keeps a registered Persona when the game loads again", async () => {
@@ -97,7 +97,7 @@ describe("the game's activities", () => {
     afterEach(() => localStorage.clear());
 
     test("are none in a save holding only registered Personas", async () => {
-        Device.write({ registered: ["Pixie"] });
+        Device.write({ persona: ["Pixie"] });
 
         const { activities } = await Game.load();
 
@@ -109,7 +109,7 @@ describe("the game's activities", () => {
 
         activities.complete(stayAwake);
 
-        expect(Device.read().completed).toEqual([stayAwake.id]);
+        expect(Device.read().log).toEqual([stayAwake.id]);
     });
 
     test("keep a completed activity when the game loads again", async () => {
@@ -189,13 +189,17 @@ describe("a save the game makes", () => {
 
         compendium.register(fixture.pixie);
 
-        expect(Device.read().savedAt).toBe(now.toISOString());
+        expect(Device.read().last_modified).toBe(now.toISOString());
     });
 });
 
 describe("the game with an account", () => {
-    const deviceSave = { registered: ["Jack Frost"], completed: [] };
-    const accountSave = { registered: ["Pixie"], completed: [] };
+    const deviceSave = {
+        persona: ["Jack Frost"],
+        log: [],
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
+    const accountSave = { ...deviceSave, persona: ["Pixie"] };
 
     const connectAccountHolding = (saved) => {
         const account = { saved, write: vi.fn() };
@@ -211,7 +215,7 @@ describe("the game with an account", () => {
     test("saves a registered Persona to the account", async () => {
         const account = connectAccountHolding(null);
         const { compendium } = await Game.load();
-        const save = expect.objectContaining({ registered: ["Pixie"] });
+        const save = expect.objectContaining({ persona: ["Pixie"] });
 
         compendium.register(fixture.pixie);
 
@@ -221,7 +225,7 @@ describe("the game with an account", () => {
     test("saves a completed activity to the account", async () => {
         const account = connectAccountHolding(null);
         const { activities } = await Game.load();
-        const save = expect.objectContaining({ completed: [buyTakoyaki.id] });
+        const save = expect.objectContaining({ log: [buyTakoyaki.id] });
 
         activities.complete(buyTakoyaki);
 
@@ -231,8 +235,8 @@ describe("the game with an account", () => {
     test("loads saves that differ only in when they were made", async () => {
         const deviceTime = "2026-12-22T23:40:00.000Z";
         const accountTime = "2026-12-21T09:10:00.000Z";
-        const savedOnDevice = { ...accountSave, savedAt: deviceTime };
-        const savedOnAccount = { ...accountSave, savedAt: accountTime };
+        const savedOnDevice = { ...accountSave, last_modified: deviceTime };
+        const savedOnAccount = { ...accountSave, last_modified: accountTime };
 
         Device.write(savedOnDevice);
 
@@ -281,7 +285,7 @@ describe("the game with an account", () => {
     });
 
     test("holds both saves when completed activities differ", async () => {
-        const savedOnDevice = { ...accountSave, completed: [buyTakoyaki.id] };
+        const savedOnDevice = { ...accountSave, log: [buyTakoyaki.id] };
 
         connectAccountHolding(accountSave);
 
@@ -316,7 +320,7 @@ describe("the game with an account", () => {
     test("sends nothing when only completed activities differ", async () => {
         const account = connectAccountHolding(accountSave);
 
-        Device.write({ ...accountSave, completed: [buyTakoyaki.id] });
+        Device.write({ ...accountSave, log: [buyTakoyaki.id] });
         const { activities } = await Game.load();
 
         activities.complete(stayAwake);
@@ -326,8 +330,12 @@ describe("the game with an account", () => {
 });
 
 describe("a conflict between saves", () => {
-    const deviceSave = { registered: ["Jack Frost"], completed: [] };
-    const accountSave = { registered: ["Pixie"], completed: [] };
+    const deviceSave = {
+        persona: ["Jack Frost"],
+        log: [],
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
+    const accountSave = { ...deviceSave, persona: ["Pixie"] };
 
     let account;
 
