@@ -31,6 +31,15 @@ overlaps a lesson already there, add to that file instead.
 A lesson that points at code here names it by its commit sha on main, since
 the files it describes will be deleted once the tool is done.
 
+A design decision or lesson from this repo stays in this file or in
+`.claude/learnings/` while the tool is being built, and never goes up to the
+user layer (`~/.claude/`); here that takes precedence over the user layer's
+"When unsure, choose the user layer". The learnings get abstracted once this
+tool is finished, before the next game's companion. His words: "don't escalate
+up to user layer so quickly -- this is why we have lessons about building out
+this repo that way we can abstract learnings after this finishes before I do
+the next game companion."
+
 ## Changes to `.claude/`
 
 Changes to `.claude/` are committed straight to main, with no PR, and never
