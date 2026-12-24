@@ -818,15 +818,13 @@ main {
                     }
                 }
 
-                resulting-in,
-                starting-from {
+                group {
                     @include box;
                 }
             }
 
             // Each list scrolls inside its row, its lines packed at the top
-            resulting-in,
-            starting-from {
+            group {
                 grid-column: 1 / -1;
                 display: grid;
                 align-content: start;
@@ -864,8 +862,7 @@ main {
                     display: none;
                 }
 
-                resulting-in,
-                starting-from {
+                group {
                     grid-row: 1 / -1;
                     grid-column: auto;
 

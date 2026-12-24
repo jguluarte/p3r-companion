@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import PersonaLink from "./PersonaLink.svelte";
+    import PersonaLink from "../PersonaLink.svelte";
 
     let { persona } = $props();
 

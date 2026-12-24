@@ -1,7 +1,7 @@
 <script>
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
-    import FusionRecipes from "./FusionRecipes.svelte";
+    import Fusions from "./fusions/Fusions.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -60,7 +60,7 @@
     {/key}
 
     {#if isFusable}
-        <FusionRecipes
+        <Fusions
             {persona}
             role="tabpanel"
             aria-labelledby="{id}-fusion"
