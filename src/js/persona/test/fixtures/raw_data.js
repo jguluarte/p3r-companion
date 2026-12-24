@@ -1,4 +1,4 @@
-import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
+import { AFFINITY, ELEMENT, STAT } from "@constants";
 
 export const pixie = {
     name: "Pixie",
@@ -126,7 +126,7 @@ export const blackFrost = {
     name: "Black Frost",
     arcana: "fool",
     level: 37,
-    fusion: FUSION.special,
+    recipe: ["Jack Frost", "Jack-o'-Lantern", "King Frost"],
     stats: {
         [STAT.strength]: 22,
         [STAT.magic]: 34,
@@ -139,6 +139,40 @@ export const blackFrost = {
         [ELEMENT.ice]: AFFINITY.drain,
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.repel,
+    },
+};
+
+export const jackOLantern = {
+    name: "Jack-o'-Lantern",
+    arcana: "magician",
+    level: 15,
+    stats: {
+        [STAT.strength]: 8,
+        [STAT.magic]: 15,
+        [STAT.endurance]: 9,
+        [STAT.agility]: 9,
+        [STAT.luck]: 11,
+    },
+    defenses: {
+        [ELEMENT.fire]: AFFINITY.null,
+        [ELEMENT.ice]: AFFINITY.weak,
+    },
+};
+
+export const kingFrost = {
+    name: "King Frost",
+    arcana: "emperor",
+    level: 34,
+    stats: {
+        [STAT.strength]: 18,
+        [STAT.magic]: 31,
+        [STAT.endurance]: 26,
+        [STAT.agility]: 14,
+        [STAT.luck]: 20,
+    },
+    defenses: {
+        [ELEMENT.fire]: AFFINITY.weak,
+        [ELEMENT.ice]: AFFINITY.drain,
     },
 };
 

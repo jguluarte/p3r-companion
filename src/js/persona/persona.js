@@ -12,7 +12,7 @@ export class Persona {
         this.arcana = new Arcana(data.arcana);
 
         this.isDLC = data.dlc;
-        this.fusionType = data.fusion;
+        this.recipe = data.recipe;
 
         for (const stat of Object.values(STAT)) {
             this.stats.set(stat, data.stats[stat]);
@@ -25,6 +25,10 @@ export class Persona {
 
     static fromYAML(yaml) {
         return new Persona(Schema.parse(yaml));
+    }
+
+    get fusionType() {
+        return this.recipe ? FUSION.special : FUSION.normal;
     }
 
     get isSpecialFusion() {

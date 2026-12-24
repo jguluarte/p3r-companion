@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 
-import { FUSION } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
@@ -45,7 +44,8 @@ describe("a pair of Personas", () => {
 
     test("never makes a special fusion", () => {
         const { pixie, omoikane } = fixture;
-        const raw = { ...fixture.raw.jackFrost, fusion: FUSION.special };
+        const recipe = [fixture.silky.name, fixture.forneus.name];
+        const raw = { ...fixture.raw.jackFrost, recipe };
         const jackFrost = Persona.fromYAML(raw);
         const fusion = new NormalFusion([pixie, omoikane, jackFrost]);
 
@@ -64,5 +64,20 @@ describe("the base game's recipes", () => {
         expect(countFor(fixture.omoikane)).toBe(7);
         expect(countFor(fixture.forneus)).toBe(8);
         expect(countFor(fixture.jackFrost)).toBe(14);
+    });
+});
+
+describe("the base game's special recipes", () => {
+    const game = Game.new();
+
+    const specials = game.personas.filter((persona) => persona.isSpecialFusion);
+    const ingredients = specials.flatMap((persona) =>
+        persona.recipe.map((name) => game.persona(name)),
+    );
+
+    test("use no DLC Persona", () => {
+        expect(specials).toHaveLength(20);
+        expect(ingredients).toHaveLength(81);
+        expect(ingredients.filter((persona) => persona.isDLC)).toEqual([]);
     });
 });

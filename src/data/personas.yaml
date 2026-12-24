@@ -133,7 +133,10 @@
 - name: Black Frost
   arcana: fool
   level: 37
-  fusion: special
+  recipe:
+    - Jack Frost
+    - Jack-o'-Lantern
+    - King Frost
   heart_item: Black Frostbite
   stats:
     strength: 22
@@ -313,7 +316,12 @@
 - name: Susano-o
   arcana: fool
   level: 77
-  fusion: special
+  recipe:
+    - Take-Minakata
+    - Take-Mikazuchi
+    - Okuninushi
+    - Shiki-Ouji
+    - Kikuri-Hime
   unlock: Fool Social Link (S.E.E.S.) max rank
   heart_item: Susano-o's Cloth
   stats:
@@ -389,7 +397,13 @@
 - name: Orpheus Telos
   arcana: fool
   level: 91
-  fusion: special
+  recipe:
+    - Thanatos
+    - Asura
+    - Chi You
+    - Metatron
+    - Helel
+    - Messiah
   unlock: Colorless Mask (all Social Links maxed)
   stats:
     strength: 63
@@ -1005,7 +1019,10 @@
 - name: Parvati
   arcana: priestess
   level: 48
-  fusion: special
+  recipe:
+    - Sati
+    - Sarasvati
+    - Dakini
   heart_item: Soul Sea Droplet
   stats:
     strength: 26
@@ -1910,7 +1927,10 @@
 - name: Flauros
   arcana: hierophant
   level: 33
-  fusion: special
+  recipe:
+    - Forneus
+    - Berith
+    - Eligor
   unlock: Forneus + Berith + Eligor
   heart_item: Soul Sea Droplet
   stats:
@@ -2052,7 +2072,11 @@
 - name: Kohryu
   arcana: hierophant
   level: 71
-  fusion: special
+  recipe:
+    - Genbu
+    - Seiryu
+    - Suzaku
+    - Byakko
   unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
   heart_item: God Dragon Whiskers
   stats:
@@ -3408,7 +3432,10 @@
 - name: Fortuna
   arcana: fortune
   level: 15
-  fusion: special
+  recipe:
+    - Angel
+    - Silky
+    - Unicorn
   unlock: "Special fusion: Angel + Silky + Unicorn"
   stats:
     strength: 7
@@ -3606,7 +3633,10 @@
 - name: Norn
   arcana: fortune
   level: 65
-  fusion: special
+  recipe:
+    - Clotho
+    - Lachesis
+    - Atropos
   unlock: "Special fusion: Clotho + Lachesis + Atropos"
   stats:
     strength: 37
@@ -4149,7 +4179,11 @@
 - name: Mada
   arcana: hanged man
   level: 57
-  fusion: special
+  recipe:
+    - Hanuman
+    - Vasuki
+    - Naga Raja
+    - Ganesha
   inherit: fire a
   stats:
     strength: 42
@@ -4302,7 +4336,10 @@
 - name: Pale Rider
   arcana: death
   level: 23
-  fusion: special
+  recipe:
+    - Berith
+    - Gurulu
+    - Matador
   stats:
     strength: 20
     magic: 18
@@ -4442,7 +4479,11 @@
 - name: Alice
   arcana: death
   level: 68
-  fusion: special
+  recipe:
+    - Pixie
+    - Lilim
+    - Narcissus
+    - Titania
   stats:
     strength: 35
     magic: 62
@@ -4477,7 +4518,13 @@
 - name: Thanatos
   arcana: death
   level: 78
-  fusion: special
+  recipe:
+    - Pisaca
+    - Pale Rider
+    - Loa
+    - Samael
+    - Mot
+    - Alice
   unlock: Death rank 10 (max Death Social Link)
   stats:
     strength: 52
@@ -5059,7 +5106,13 @@
 - name: Beelzebub
   arcana: devil
   level: 81
-  fusion: special
+  recipe:
+    - Incubus
+    - Succubus
+    - Pazuzu
+    - Lilith
+    - Baal Zebul
+    - Abaddon
   unlock: Devil Social Link rank 10
   heart_item: Lord of Flies Wings
   stats:
@@ -5273,7 +5326,12 @@
 - name: Mara
   arcana: tower
   level: 75
-  fusion: special
+  recipe:
+    - Incubus
+    - Pazuzu
+    - Mot
+    - Kumbhanda
+    - Attis
   heart_item: Mara's Head
   stats:
     strength: 60
@@ -5312,7 +5370,11 @@
 - name: Masakado
   arcana: tower
   level: 79
-  fusion: special
+  recipe:
+    - Zouchouten
+    - Jikokuten
+    - Koumokuten
+    - Bishamonten
   heart_item: Emperor's Sake Cup
   stats:
     strength: 67
@@ -5352,7 +5414,9 @@
 - name: Shiva
   arcana: tower
   level: 82
-  fusion: special
+  recipe:
+    - Rangda
+    - Barong
   heart_item: Destroyer's Drums
   stats:
     strength: 63
@@ -6302,7 +6366,13 @@
 - name: Asura
   arcana: sun
   level: 85
-  fusion: special
+  recipe:
+    - Rakshasa
+    - Girimekhala
+    - Bishamonten
+    - Qitian Dasheng
+    - Atavaka
+    - Vishnu
   unlock: >-
     Sun rank 10; Rakshasa + Girimekhala + Bishamonten + Qitian Dasheng + Atavaka
     + Vishnu
@@ -6484,7 +6554,12 @@
 - name: Lucifer
   arcana: judgement
   level: 89
-  fusion: special
+  recipe:
+    - Samael
+    - Abaddon
+    - Beelzebub
+    - Satan
+    - Helel
   unlock: >-
     Elizabeth's Request #81; Samael + Abaddon + Beelzebub + Satan + Helel
   stats:
@@ -6521,7 +6596,9 @@
 - name: Messiah
   arcana: judgement
   level: 91
-  fusion: special
+  recipe:
+    - Orpheus
+    - Thanatos
   unlock: Judgement rank 10; Orpheus + Thanatos
   inherit: light a
   heart_item: Savior's Augite
@@ -6676,7 +6753,11 @@
 - name: Metatron
   arcana: aeon
   level: 87
-  fusion: special
+  recipe:
+    - Uriel
+    - Raphael
+    - Gabriel
+    - Michael
   unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
   stats:
     strength: 60
