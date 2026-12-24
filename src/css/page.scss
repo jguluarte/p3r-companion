@@ -581,9 +581,7 @@ main {
                 }
             }
 
-            // what follows the level sits at the row's right end
             level {
-                margin-right: auto;
                 color: $text-color-alt;
 
                 value {
@@ -591,12 +589,22 @@ main {
                 }
             }
 
-            // at the right end too when a long name pushes it onto a row of
-            // its own
+            // after the level, leaving the row's right end to the tabs
             heart-item {
                 display: grid;
-                justify-items: end;
-                margin-left: auto;
+
+                // at the right end where the tabs aren't in its row: a phone
+                // gives them a row of their own, and with room for both
+                // panels there are none
+                @media (width <= $page-width-phone) {
+                    justify-items: end;
+                    margin-left: auto;
+                }
+
+                @include room-for-both-panels {
+                    justify-items: end;
+                    margin-left: auto;
+                }
 
                 // the label's last letter ends at the name's right edge, not
                 // its tracking
@@ -607,6 +615,7 @@ main {
 
             tablist {
                 display: flex;
+                margin-left: auto;
 
                 @media (width <= $page-width-phone) {
                     flex-basis: 100%;
