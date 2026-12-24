@@ -1,21 +1,29 @@
 <script module>
-    import jsyaml from "js-yaml";
-    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { AFFINITY, ELEMENT } from "@constants";
     import { Game } from "@js/core/game.svelte.js";
-    import { Persona } from "@js/persona/persona.js";
 
     import Header from "../../Header.svelte";
     import PersonaOneScreen from "../PersonaOneScreen.svelte";
 
-    import "./StampSets.scss";
+    // a few Personas registered by April, so both looks of a row show
+    const registered = [
+        "Pixie",
+        "Angel",
+        "Silky",
+        "Orpheus",
+        "Apsaras",
+        "Jack Frost",
+    ];
 
-    // a few Personas registered by April, so both looks of a recipe show
-    const registered = ["Orpheus", "Pixie", "Apsaras", "Jack Frost", "Silky"];
     const game = new Game(Game.new().personas, registered);
     const page = { route: { id: "/personas/[name]" }, data: { game } };
+
+    // Fortuna's recipe as svelte-special-recipes records it, with two of its
+    // three ingredients registered, as that branch's story shows it
+    const fortuna = game.persona("Fortuna");
+
+    fortuna.recipe = ["Angel", "Silky", "Unicorn"];
 
     const { Story } = defineMeta({
         title: "Personas/PersonaDetail",
@@ -27,32 +35,9 @@
 
     const on = (screen) => ({ viewport: { value: screen } });
 
-    const showFusions = (main) =>
-        main.querySelector("input[value='fusions']").click();
-
-    // each stamp twice, so it shows on two of the elements' colours
-    const { weak, resist, repel, drain } = AFFINITY;
-    const stamped = [weak, resist, AFFINITY.null, repel, drain];
-    const twiceStamped = [...stamped, ...stamped.toReversed()];
-
-    const defenses = Object.values(ELEMENT).map(
-        (element, at) => [element, twiceStamped[at]],
-    );
-
-    // the same game, but its Persona carries every stamp
-    const withEveryStamp = (raw) => raw.name === "Archangel"
-        ? { ...raw, defenses: Object.fromEntries(defenses) }
-        : raw;
-
-    const stampedPersonas = jsyaml.load(personasYaml)
-        .map(withEveryStamp)
-        .map(Persona.fromYAML);
-
-    const stampedGame = new Game(stampedPersonas, registered);
-    const stampedPage = { ...page, data: { game: stampedGame } };
-    const onStampedPage = {
-        sveltekit_experimental: { state: { page: stampedPage } },
-    };
+    function selectFusion({ canvas }) {
+        canvas.getByRole("tab", { name: "Fusion" }).click();
+    }
 </script>
 
 {#snippet onItsPage(args)}
@@ -63,38 +48,24 @@
     </main>
 {/snippet}
 
-<Story name="Sketch B, computer" globals={on("computer")} />
-<Story name="Sketch B, any size" />
-<Story name="Sketch B, iPad landscape" globals={on("iPadLandscape")} />
-<Story name="Sketch B, iPad portrait" globals={on("iPadPortrait")} />
-<Story name="Sketch B, iPhone" globals={on("iPhone")} />
+<Story name="Sketch D, computer" globals={on("computer")} />
+<Story name="Sketch D, iPad landscape" globals={on("iPadLandscape")} />
+<Story name="Sketch D, iPad portrait, Battle" globals={on("iPadPortrait")} />
 
-<Story name="Sketch B, iPhone, fusions" globals={on("iPhone")}>
-    {#snippet template(args)}
-        <Header {game} showActiveSchedule={() => {}} />
+<Story
+    name="Sketch D, iPad portrait, Fusion"
+    globals={on("iPadPortrait")}
+    play={selectFusion}
+/>
 
-        <main {@attach showFusions}>
-            <PersonaOneScreen {...args} />
-        </main>
-    {/snippet}
-</Story>
+<Story name="Sketch D, iPhone landscape" globals={on("iPhoneLandscape")} />
+<Story name="Sketch D, iPhone, Battle" globals={on("iPhone")} />
 
-{#snippet withStamps(set)}
-    <Header game={stampedGame} showActiveSchedule={() => {}} />
+<Story
+    name="Sketch D, iPhone, Fusion"
+    globals={on("iPhone")}
+    play={selectFusion}
+/>
 
-    <main data-stamps={set}>
-        <PersonaOneScreen persona={stampedGame.persona("Archangel")} />
-    </main>
-{/snippet}
-
-<Story name="Sketch B, stamps 1 (from his)" parameters={onStampedPage}>
-    {#snippet template()}
-        {@render withStamps(1)}
-    {/snippet}
-</Story>
-
-<Story name="Sketch B, stamps 2 (fresh)" parameters={onStampedPage}>
-    {#snippet template()}
-        {@render withStamps(2)}
-    {/snippet}
-</Story>
+<Story name="Sketch D, any size" />
+<Story name="Sketch D, special fusion" args={{ persona: fortuna }} />

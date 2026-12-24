@@ -3,7 +3,7 @@
 </script>
 
 <skills>
-    <title>Skills</title>
+    <title>Moves</title>
 
     <learned role="list">
         {#each persona.moveset.innate as skill (skill)}

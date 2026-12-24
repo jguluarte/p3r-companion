@@ -504,12 +504,14 @@ main {
             gap: var(--title-gap);
         }
 
-        pair {
+        pair,
+        fusion {
             display: grid;
             grid-template-columns: 1fr 1fr;
         }
 
-        ingredient {
+        ingredient,
+        result {
             a {
                 @include persona-link;
             }
@@ -737,23 +739,30 @@ elemental-affinities {
 $panel-gap: 12px;
 $panel-corner-radius: 10px;
 
-// the least width with room for the fusions beside the battle panels
+// the least width with room for the fusions beside the battle panel
 $page-width-landscape: 1100px;
 
-@mixin roomy-screen {
-    @media (width >= $page-width-tablet) and (height > $page-height-phone) {
-        @content;
-    }
-}
-
-@mixin tight-screen {
-    @media (width < $page-width-tablet), (height <= $page-height-phone) {
-        @content;
-    }
-}
-
-@mixin landscape-screen {
+// A computer or an iPad on its side shows the battle and fusion panels side
+// by side, so neither needs its tab
+@mixin room-for-both-panels {
     @media (width >= $page-width-landscape) and (height > $page-height-phone) {
+        @content;
+    }
+}
+
+// An iPad upright or a phone on its side shows one panel at a time, with the
+// width for the two fusion lists side by side
+@mixin room-for-both-fusion-lists {
+    @media (width >= $page-width-tablet) and (width < $page-width-landscape),
+        (width >= $page-width-tablet) and (height <= $page-height-phone) {
+        @content;
+    }
+}
+
+// Taller than a phone on its side: the header and the Persona's name row
+// stay in place, and what is under them scrolls
+@mixin tall-screen {
+    @media (height > $page-height-phone) {
         @content;
     }
 }
@@ -766,134 +775,112 @@ $page-width-landscape: 1100px;
     border-radius: $panel-corner-radius;
 }
 
-// two bars at their own height, and the last row takes the rest
-@mixin rows-under-two-bars {
-    display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr);
+@mixin tab {
+    min-height: $bar-button-size;
+    padding: 0 14px;
+
+    @include label(0.08em);
+    font-size: 12px;
+    color: $text-color-alt;
+
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+
+    &[aria-selected="true"] {
+        color: $text-color;
+        border-bottom-color: $accent;
+    }
 }
 
 // Whatever holds the page, the app's body or a story's root: the header
 // takes its own height and the Persona gets the rest of the screen
 :has(> main > persona.one-screen) {
-    @include roomy-screen {
-        @include rows-under-two-bars;
+    @include tall-screen {
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
         height: 100dvh;
     }
 }
 
 main:has(> persona.one-screen) {
-    @include roomy-screen {
+    @include tall-screen {
         width: 100%;
         margin-block: 0;
-    }
-}
-
-// An upright phone holds to the screen too, under the Persona's name and
-// tabs: the fusions tab's recipes scroll inside their panel, and on the
-// battle tab the skills give up their room and scroll inside theirs
-@media (width < $page-width-tablet) {
-    :has(> main > persona.one-screen) {
-        @include rows-under-two-bars;
-        height: 100dvh;
-    }
-
-    main:has(> persona.one-screen) {
-        margin-block: 0;
-    }
-
-    main > persona.one-screen {
-        @include rows-under-two-bars;
-        height: 100%;
-
-        &:has(nav [value="battle"]:checked) {
-            grid-template-rows: auto auto auto minmax(0, 1fr) auto;
-        }
     }
 }
 
 main > persona.one-screen {
     $skill-level-width: 46px;
     $stat-row-most-height: 48px;
-    $recipe-row-height: 40px;
-    $fusions-least-height: 140px;
+    $fusion-row-height: 40px;
     $fusions-text-size: 14px;
 
-    --name-size: 24px;
-    --header-gap: 10px;
+    --name-size: 30px;
+    --header-gap: 14px;
     --subheading-size: 11px;
-    --skill-row-height: 40px;
+    --skill-row-height: 44px;
     --stat-columns: 1fr;
-    --stat-gap: 6px;
-    --bar-height: 10px;
-    --element-columns: 5;
-    --element-stamp-size: 30px;
-    --element-inset: 8px 2px;
-    --element-gap: 2px;
+    --stat-gap: 10px;
+    --bar-height: 14px;
+    --element-columns: 10;
+    --element-stamp-size: 48px;
+    --element-inset: 12px 4px 10px;
+    --element-gap: 4px;
+    --element-name-size: 13px;
+    --element-affinity-size: 14px;
 
     gap: $panel-gap;
     padding-block: $panel-gap;
 
-    @include roomy-screen {
-        --name-size: 30px;
-        --header-gap: 14px;
-        --skill-row-height: 44px;
-        --bar-height: 14px;
-        --element-gap: 4px;
+    @media (width < $page-width-tablet) {
+        --name-size: 24px;
+        --header-gap: 10px;
+        --skill-row-height: 40px;
+        --stat-gap: 6px;
+        --bar-height: 10px;
+        --element-columns: 5;
+        --element-stamp-size: 30px;
+        --element-inset: 8px 2px;
+        --element-gap: 2px;
+        --element-name-size: 12px;
+        --element-affinity-size: 13px;
+    }
 
-        // The stamps and the stat rows take their size from the screen's
-        // height, so a short one tightens them before anything clips: a
-        // stamp is 60px at an iPad's 834 and shrinks to 20px by 500
-        --stat-gap: clamp(4px, 1.2dvh, 10px);
-        --element-stamp-size: clamp(20px, 12dvh - 40px, 60px);
-        --element-inset: clamp(4px, 2dvh - 3px, 14px) 4px
-            clamp(4px, 2dvh - 5px, 12px);
-        --element-name-size: 13px;
-        --element-affinity-size: 14px;
+    @media (height <= $page-height-phone) {
+        --name-size: 22px;
+        --skill-row-height: 36px;
+        --stat-gap: 6px;
+        --bar-height: 10px;
+        --element-stamp-size: 24px;
+        --element-inset: 5px 2px;
+        --element-gap: 1px;
+        --element-name-size: 11px;
+        --element-affinity-size: 12px;
+    }
 
-        grid-template:
-            "header     header" auto
-            "affinities skills" auto
-            "stats      skills" auto
-            "fusions    fusions" minmax($fusions-least-height, 1fr);
-        grid-template-columns: 5fr 3fr;
+    @include tall-screen {
+        grid-template-rows: auto minmax(0, 1fr);
         height: 100%;
+    }
+
+    @include room-for-both-panels {
+        grid-template:
+            "header fusions" auto
+            "battle fusions" minmax(0, 1fr);
+        grid-template-columns: 2fr 1fr;
 
         > header {
             grid-area: header;
         }
 
-        elemental-affinities {
-            grid-area: affinities;
-        }
-
-        skills {
-            grid-area: skills;
-        }
-
-        stats {
-            grid-area: stats;
+        battle {
+            grid-area: battle;
         }
 
         fusions {
             grid-area: fusions;
-        }
-    }
-
-    @include landscape-screen {
-        grid-template:
-            "header     header fusions" auto
-            "affinities skills fusions" auto
-            "stats      skills fusions" minmax(0, 1fr);
-        grid-template-columns: 5fr 3fr 4fr;
-    }
-
-    // A phone shows the battle panels or the fusions, as its tab says
-    @include tight-screen {
-        &:has(nav [value="battle"]:checked) fusions,
-        &:has(nav [value="fusions"]:checked) elemental-affinities,
-        &:has(nav [value="fusions"]:checked) skills,
-        &:has(nav [value="fusions"]:checked) stats {
-            display: none;
         }
     }
 
@@ -902,6 +889,28 @@ main > persona.one-screen {
         align-items: center;
         padding-bottom: 0;
         border-bottom: 0;
+    }
+
+    // The tabs sit in the name row's open space, and on a phone take a line
+    // of their own under it
+    > header tabs {
+        display: flex;
+        margin-left: auto;
+
+        @media (width < $page-width-tablet) {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex-basis: 100%;
+            order: 1;
+        }
+
+        @include room-for-both-panels {
+            display: none;
+        }
+    }
+
+    [role="tab"] {
+        @include tab;
     }
 
     registered {
@@ -926,49 +935,63 @@ main > persona.one-screen {
         }
     }
 
-    nav {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+    // One panel at a time, as its tab says, unless both have room
+    battle[hidden],
+    fusions[hidden] {
+        display: none;
 
-        border: $edge;
-        border-radius: $panel-corner-radius;
-        overflow: hidden;
-
-        @include roomy-screen {
-            display: none;
-        }
-
-        label {
+        @include room-for-both-panels {
             display: grid;
-            place-items: center;
-            min-height: $bar-button-size;
-
-            @include label(0.08em);
-            font-size: 12px;
-            color: $text-color-alt;
-            cursor: pointer;
-
-            &:has(:checked) {
-                color: $text-color;
-                background: $bg-color-alt;
-            }
-        }
-
-        input {
-            position: absolute;
-            appearance: none;
         }
     }
 
-    // Five across at every width, ruled by the gaps between the cells
+    // The affinities in one long row, with the stats and the moves side by
+    // side under it. On a tall screen the panel scrolls under the name row,
+    // and with the fusions beside it the moves scroll inside their own. Each
+    // row is as tall as what it holds, however little room the panel has
+    battle {
+        display: grid;
+        grid-template:
+            "affinities affinities" max-content
+            "stats      skills" max-content;
+        grid-template-columns: 1fr 1fr;
+        align-content: start;
+        gap: $panel-gap;
+
+        @include tall-screen {
+            overflow: auto;
+        }
+
+        @include room-for-both-panels {
+            grid-template-rows: max-content minmax(0, 1fr);
+        }
+
+        @media (width < $page-width-tablet) {
+            grid-template:
+                "affinities" max-content
+                "stats" max-content
+                "skills" max-content;
+            grid-template-columns: 1fr;
+        }
+
+        elemental-affinities {
+            grid-area: affinities;
+        }
+
+        stats {
+            grid-area: stats;
+        }
+
+        skills {
+            grid-area: skills;
+        }
+    }
+
+    // Ruled by the gaps between the cells, however many sit in a row
     elemental-affinities {
+        grid-auto-rows: 1fr;
         gap: 1px;
         background: $border;
-
-        // both rows one height, whichever cells carry a stamp
-        @include roomy-screen {
-            grid-auto-rows: 1fr;
-        }
 
         element {
             grid-template-areas:
@@ -988,14 +1011,8 @@ main > persona.one-screen {
 
         learned {
             display: grid;
-            grid-template-columns: 1fr 1fr;
             align-content: start;
-            column-gap: 14px;
             overflow: auto;
-
-            @include roomy-screen {
-                grid-template-columns: 1fr;
-            }
         }
 
         move {
@@ -1026,14 +1043,15 @@ main > persona.one-screen {
 
     // The best stat alone takes the Arcana's colour
     stats {
+        align-content: start;
+
         @include panel;
 
         // a row opens up as the panel grows, to a height that keeps
         // the five reading as one spread
-        @include landscape-screen {
+        @include room-for-both-panels {
             grid-template-rows: auto;
             grid-auto-rows: minmax(auto, $stat-row-most-height);
-            align-content: start;
         }
 
         segment.lit {
@@ -1045,6 +1063,8 @@ main > persona.one-screen {
         }
     }
 
+    // The fuse tabs over one list at a time, or the two lists side by side
+    // where they have the width
     fusions {
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
@@ -1052,82 +1072,97 @@ main > persona.one-screen {
 
         @include panel;
 
-        header {
-            flex-wrap: nowrap;
-            gap: 10px;
+        @include room-for-both-fusion-lists {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: minmax(0, 1fr);
+            column-gap: 20px;
         }
 
-        button {
-            flex: 1;
+        tabs {
             display: grid;
-            grid-template-columns: 1fr auto;
-            align-items: center;
-            gap: 8px;
-            min-height: $bar-button-size;
-            padding: 0 10px;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: $edge;
 
-            font-size: $fusions-text-size;
-            text-align: left;
-
-            // both phrases share a cell, so the button keeps one size
-            creating,
-            using {
-                grid-area: 1 / 1;
-            }
-
-            using {
-                visibility: hidden;
-            }
-
-            svg {
-                width: 16px;
-                height: 16px;
-
-                fill: none;
-                stroke: currentcolor;
-                stroke-width: 1.6;
-                stroke-linecap: round;
-                stroke-linejoin: round;
+            @include room-for-both-fusion-lists {
+                display: none;
             }
         }
 
-        &.using button {
-            creating {
-                visibility: hidden;
-            }
-
-            using {
-                visibility: visible;
-            }
+        [role="tab"] {
+            line-height: 1.3;
         }
 
-        // ruled a recipe apart, so the frame shows how many fit
-        recipes {
-            grid-auto-rows: $recipe-row-height;
+        recipes,
+        special,
+        uses {
+            display: grid;
+            grid-auto-rows: max-content;
             align-content: start;
             gap: 0;
-            min-height: 3 * $recipe-row-height;
+            min-height: 3 * $fusion-row-height;
             overflow: auto;
 
             font-size: $fusions-text-size;
 
-            background: repeating-linear-gradient(
-                transparent 0 calc($recipe-row-height - 1px),
-                $border calc($recipe-row-height - 1px) $recipe-row-height
-            );
-            background-attachment: local;
+            &[hidden] {
+                display: none;
+
+                @include room-for-both-fusion-lists {
+                    display: grid;
+                }
+            }
+
+            > * {
+                min-height: $fusion-row-height;
+                border-bottom: $edge;
+            }
         }
 
-        pair {
+        // The list's name and its filter stay at the top as its rows scroll,
+        // over the greyed rows, which their opacity lifts to its own layer
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            display: grid;
+            gap: 8px;
+            padding-bottom: 8px;
+
+            background: $bg-color-alt;
+        }
+
+        // the tab names the list, until the lists sit side by side
+        title {
+            display: none;
+
+            @include room-for-both-fusion-lists {
+                display: block;
+            }
+        }
+
+        input {
+            min-height: $bar-button-size;
+            padding: 0 12px;
+
+            font: inherit;
+            color: $text-color;
+
+            background: $bg-color;
+            border: $edge;
+            border-radius: 8px;
+        }
+
+        pair,
+        fusion {
             align-items: center;
             column-gap: 10px;
         }
 
-        ingredient {
+        ingredient,
+        result {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             gap: 6px;
-            min-width: 0;
 
             a {
                 overflow: hidden;
@@ -1141,12 +1176,14 @@ main > persona.one-screen {
             }
         }
 
-        note {
+        result::before {
+            content: "→";
+            color: $text-color-alt;
+        }
+
+        none {
             display: grid;
             align-items: center;
-            height: $recipe-row-height;
-
-            font-size: $fusions-text-size;
             color: $text-color-alt;
         }
     }
