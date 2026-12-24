@@ -543,6 +543,19 @@ main {
             border-radius: $box-corner-radius;
         }
 
+        // each tab outlined on the box's edge, and the chosen one filled as
+        // the box is
+        @mixin page-tab {
+            border-top: $edge;
+            border-inline: $edge;
+            border-start-start-radius: $box-corner-radius;
+            border-start-end-radius: $box-corner-radius;
+
+            &[aria-selected="true"] {
+                background: $bg-color-alt;
+            }
+        }
+
         --header-gap: 14px;
         --header-size: #{$header-size};
         --level-value-size: #{$level-value-size};
@@ -901,17 +914,8 @@ main {
                     border-bottom: 0;
                 }
 
-                // each tab outlined on the box's edge, and the chosen one
-                // filled as the box is
                 [role="tab"] {
-                    border-top: $edge;
-                    border-inline: $edge;
-                    border-start-start-radius: $box-corner-radius;
-                    border-start-end-radius: $box-corner-radius;
-
-                    &[aria-selected="true"] {
-                        background: $bg-color-alt;
-                    }
+                    @include page-tab;
                 }
 
                 group {
