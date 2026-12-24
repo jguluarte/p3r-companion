@@ -116,7 +116,7 @@ describe("a Persona's prerequisites", () => {
         expect(fixture.jackFrost.prerequisites).toEqual([]);
     });
 
-    test("are refused in a form the game doesn't have", () => {
+    test("are refused in a type the game doesn't have", () => {
         const prerequisite = [{ dlc_pack: "p5r-1" }];
         const arsene = { ...fixture.raw.arsene, prerequisite };
 

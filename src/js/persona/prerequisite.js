@@ -1,12 +1,5 @@
 import { dlcPackWithId } from "@js/dlc/pack.js";
 
-export function prerequisiteFrom(entry) {
-    const [form] = Object.keys(entry);
-    const Prerequisite = FORMS[form];
-
-    return new Prerequisite(entry);
-}
-
 export class DLCPrerequisite {
     #pack;
 
@@ -19,4 +12,11 @@ export class DLCPrerequisite {
     }
 }
 
-const FORMS = { dlc: DLCPrerequisite };
+const TYPES = { dlc: DLCPrerequisite };
+
+export function prerequisiteFrom(entry) {
+    const [type] = Object.keys(entry);
+    const Prerequisite = TYPES[type];
+
+    return new Prerequisite(entry);
+}
