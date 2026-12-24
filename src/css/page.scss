@@ -816,6 +816,7 @@ main > persona.one-screen {
     $stat-row-most-height: 48px;
     $fusion-row-height: 40px;
     $fusions-text-size: 14px;
+    $stamped-affinities: "weak", "resist", "null", "repel", "drain";
 
     --name-size: 30px;
     --header-gap: 14px;
@@ -999,6 +1000,13 @@ main > persona.one-screen {
                 "element"
                 "affinity";
             border: 0;
+
+            // the stamps picked from the three sketches, a file each
+            @each $affinity in $stamped-affinities {
+                &[data-affinity="#{$affinity}"]::before {
+                    mask-image: url("../stamps/sketch-d/#{$affinity}.svg");
+                }
+            }
         }
     }
 
