@@ -13,10 +13,18 @@
         fixture.omoikane,
         fixture.forneus,
         fixture.jackFrost,
+        fixture.jackOLantern,
+        fixture.kingFrost,
         fixture.blackFrost,
     ];
 
-    const registered = [fixture.pixie.name, fixture.omoikane.name];
+    const registered = [
+        fixture.pixie.name,
+        fixture.omoikane.name,
+        fixture.jackFrost.name,
+    ];
+
+    const specialFusion = { persona: fixture.blackFrost };
 
     const game = new Game(personas, { persona: registered });
     const page = { data: { game } };
@@ -44,4 +52,14 @@
 
 <Story name="Side by side, on an iPad upright" globals={on("iPadPortrait")} />
 
-<Story name="A special fusion" args={{ persona: fixture.blackFrost }} />
+<Story
+    name="A special fusion, on an iPhone"
+    args={specialFusion}
+    globals={on("iPhone")}
+/>
+
+<Story
+    name="A special fusion, on an iPad upright"
+    args={specialFusion}
+    globals={on("iPadPortrait")}
+/>

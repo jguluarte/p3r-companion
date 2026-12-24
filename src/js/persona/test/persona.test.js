@@ -2,7 +2,9 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
+import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
+import { EveryPersona } from "@js/persona/schema.js";
 import { skillNamed, UnknownSkill } from "@js/skill/skill.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
@@ -33,8 +35,59 @@ describe("a Persona's fusion", () => {
         expect(fixture.jackFrost.fusionType).toBe(FUSION.normal);
     });
 
-    test("is special where the data says so", () => {
+    test("is special where the data gives its recipe", () => {
         expect(fixture.blackFrost.fusionType).toBe(FUSION.special);
+    });
+});
+
+describe("a Persona's recipe", () => {
+    test("is the Personas its data names", () => {
+        const names = fixture.raw.blackFrost.recipe;
+        const ingredients = names.map((name) => roster.persona(name));
+
+        expect(fixture.blackFrost.recipe).toEqual(ingredients);
+    });
+
+    test("finds its Personas once", () => {
+        const { recipe } = fixture.blackFrost;
+
+        expect(fixture.blackFrost.recipe).toBe(recipe);
+    });
+
+    test("is refused with one ingredient", () => {
+        const recipe = [fixture.jackFrost.name];
+        const blackFrost = { ...fixture.raw.blackFrost, recipe };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("is refused with an ingredient written twice", () => {
+        const recipe = [fixture.jackFrost.name, fixture.jackFrost.name];
+        const blackFrost = { ...fixture.raw.blackFrost, recipe };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("is refused with its own Persona as an ingredient", () => {
+        const recipe = [fixture.jackFrost.name, fixture.blackFrost.name];
+        const blackFrost = { ...fixture.raw.blackFrost, recipe };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+});
+
+describe("the Personas' YAML", () => {
+    test("is accepted with every ingredient among them", () => {
+        const { jackFrost, jackOLantern, kingFrost, blackFrost } = fixture.raw;
+        const personas = [jackFrost, jackOLantern, kingFrost, blackFrost];
+
+        expect(() => EveryPersona.parse(personas)).not.toThrow();
+    });
+
+    test("is refused with an ingredient that isn't among them", () => {
+        const personas = [fixture.raw.jackFrost, fixture.raw.blackFrost];
+
+        expect(() => EveryPersona.parse(personas)).toThrow(ZodError);
     });
 });
 

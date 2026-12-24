@@ -546,7 +546,8 @@ main {
         affinities,
         moveset,
         recipes,
-        recipes-using {
+        recipes-using,
+        special-recipe {
             display: grid;
             gap: var(--title-gap);
         }
@@ -624,10 +625,6 @@ main {
 
                     &[hidden] {
                         display: block;
-                    }
-
-                    &:has(recipes-using) {
-                        grid-column: 2;
                     }
                 }
 

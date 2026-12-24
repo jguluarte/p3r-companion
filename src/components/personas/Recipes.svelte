@@ -3,11 +3,11 @@
 
     import { NameFilter } from "@components/personas/name-filter.svelte.js";
 
-    import PersonaLink from "./PersonaLink.svelte";
+    import Ingredient from "./Ingredient.svelte";
 
     let { persona } = $props();
 
-    const { normalFusion, compendium } = page.data.game;
+    const { normalFusion } = page.data.game;
     const filter = new NameFilter();
 
     const recipes = $derived(
@@ -17,7 +17,7 @@
 </script>
 
 <recipes>
-    <title>Recipes for {persona.name}</title>
+    <title>Fuse me</title>
 
     <input
         type="search"
@@ -28,14 +28,7 @@
     {#each recipes as pair}
         <pair>
             {#each pair as ingredient (ingredient.name)}
-                <ingredient
-                    data-arcana={ingredient.arcana.name}
-                    data-registered={compendium.has(ingredient)}
-                >
-                    <name><PersonaLink persona={ingredient} /></name>
-                    <arcana>{ingredient.arcana.name}</arcana>
-                    <level>Lvl {ingredient.level}</level>
-                </ingredient>
+                <Ingredient persona={ingredient} />
             {/each}
         </pair>
     {/each}

@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 
-import { FUSION } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
@@ -43,13 +42,37 @@ describe("a pair of Personas", () => {
         expect(fusion.recipesFor(pixie)).toEqual([[silky, tamLin]]);
     });
 
-    test("never makes a special fusion", () => {
+    test("makes a special fusion only from its recipe", () => {
         const { pixie, omoikane } = fixture;
-        const raw = { ...fixture.raw.jackFrost, fusion: FUSION.special };
+        const recipe = [fixture.silky.name, fixture.forneus.name];
+        const raw = { ...fixture.raw.jackFrost, recipe };
         const jackFrost = Persona.fromYAML(raw);
         const fusion = new NormalFusion([pixie, omoikane, jackFrost]);
 
         expect(fusion.recipesFor(jackFrost)).toEqual([]);
+    });
+
+    test("makes its special fusion where it is a special recipe", () => {
+        const { pixie, omoikane, jackFrost } = fixture;
+        const recipe = [pixie.name, omoikane.name];
+        const raw = { ...fixture.raw.blackFrost, recipe };
+        const blackFrost = Persona.fromYAML(raw);
+        const personas = [pixie, omoikane, jackFrost, blackFrost];
+        const fusion = new NormalFusion(personas);
+
+        expect(fusion.recipesFor(blackFrost)).toEqual([[pixie, omoikane]]);
+        expect(fusion.recipesFor(jackFrost)).toEqual([]);
+    });
+
+    test("still fuses where it is only part of a special recipe", () => {
+        const { pixie, silky, omoikane, jackFrost } = fixture;
+        const recipe = [pixie.name, silky.name, omoikane.name];
+        const raw = { ...fixture.raw.blackFrost, recipe };
+        const blackFrost = Persona.fromYAML(raw);
+        const personas = [pixie, omoikane, jackFrost, blackFrost];
+        const fusion = new NormalFusion(personas);
+
+        expect(fusion.recipesFor(jackFrost)).toEqual([[pixie, omoikane]]);
     });
 });
 
@@ -75,6 +98,19 @@ describe("the recipes using a Persona", () => {
         expect(fusion.recipesUsing(nekomata)).toEqual([]);
     });
 
+    test("include the special fusion two ingredients make", () => {
+        const { pixie, omoikane, jackFrost } = fixture;
+        const recipe = [pixie.name, omoikane.name];
+        const raw = { ...fixture.raw.blackFrost, recipe };
+        const blackFrost = Persona.fromYAML(raw);
+        const personas = [pixie, omoikane, jackFrost, blackFrost];
+        const fusion = new NormalFusion(personas);
+
+        expect(fusion.recipesUsing(pixie)).toEqual([
+            { partner: omoikane, result: blackFrost },
+        ]);
+    });
+
     test("include a special fusion's", () => {
         const { omoikane, jackFrost, blackFrost } = fixture;
         const fusion = new NormalFusion([omoikane, jackFrost, blackFrost]);
@@ -96,5 +132,18 @@ describe("the base game's recipes", () => {
         expect(countFor(fixture.omoikane)).toBe(7);
         expect(countFor(fixture.forneus)).toBe(8);
         expect(countFor(fixture.jackFrost)).toBe(14);
+    });
+});
+
+describe("the base game's special recipes", () => {
+    const game = Game.new();
+
+    const specials = game.personas.filter((persona) => persona.isSpecialFusion);
+    const ingredients = specials.flatMap((persona) => persona.recipe);
+
+    test("use no DLC Persona", () => {
+        expect(specials).toHaveLength(20);
+        expect(ingredients).toHaveLength(81);
+        expect(ingredients.filter((persona) => persona.isDLC)).toEqual([]);
     });
 });

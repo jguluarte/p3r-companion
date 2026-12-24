@@ -3,6 +3,7 @@
 
     import { NameFilter } from "@components/personas/name-filter.svelte.js";
 
+    import Ingredient from "./Ingredient.svelte";
     import PersonaLink from "./PersonaLink.svelte";
 
     let { persona } = $props();
@@ -16,14 +17,8 @@
     );
 </script>
 
-{#snippet details(persona)}
-    <name><PersonaLink {persona} /></name>
-    <arcana>{persona.arcana.name}</arcana>
-    <level>Lvl {persona.level}</level>
-{/snippet}
-
 <recipes-using>
-    <title>Recipes using {persona.name}</title>
+    <title>As a component</title>
 
     <input
         type="search"
@@ -33,18 +28,15 @@
 
     {#each recipes as { partner, result } (partner.name)}
         <fusion>
-            <ingredient
-                data-arcana={partner.arcana.name}
-                data-registered={compendium.has(partner)}
-            >
-                {@render details(partner)}
-            </ingredient>
+            <Ingredient persona={partner} />
 
             <result
                 data-arcana={result.arcana.name}
                 data-registered={compendium.has(result)}
             >
-                {@render details(result)}
+                <name><PersonaLink persona={result} /></name>
+                <arcana>{result.arcana.name}</arcana>
+                <level>Lvl {result.level}</level>
             </result>
         </fusion>
     {/each}

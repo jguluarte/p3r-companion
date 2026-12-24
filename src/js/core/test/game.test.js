@@ -4,11 +4,11 @@ import { TIME_OF_DAY } from "@constants";
 import {
     Game,
     Conflict,
-    UnknownPersona,
     UnknownTimeOfDay,
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
+import { UnknownPersona } from "@js/core/roster.js";
 import { Device, Account } from "@js/core/storage.js";
 import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
