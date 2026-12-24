@@ -166,10 +166,9 @@ $unregistered-opacity: 0.7;
     @return min($size, math.div($size, $width) * 100vw);
 }
 
-// A phone, upright or on its side
-@mixin phone {
-    @media (width <= $page-width-phone),
-        (orientation: landscape) and (height <= $page-height-phone) {
+// A phone on its side
+@mixin phone-on-its-side {
+    @media (orientation: landscape) and (height <= $page-height-phone) {
         @content;
     }
 }
@@ -507,7 +506,7 @@ main {
             --element-stamp-size: 30px;
         }
 
-        @media (orientation: landscape) and (height <= $page-height-phone) {
+        @include phone-on-its-side {
             --header-gap: 10px;
             --header-size: 13px;
             --level-value-size: 14px;
@@ -586,10 +585,10 @@ main {
             gap: var(--header-gap);
             font-size: var(--header-size);
 
-            // a phone keeps the name, Arcana, level and heart item in one
-            // row, the name wrapping in its own column when it must, with the
-            // tabs in a row under them
-            @include phone {
+            // an upright phone keeps the name, Arcana, level and heart item
+            // in one row, the name wrapping in its own column when it must,
+            // with the tabs in a row under them
+            @media (width <= $page-width-phone) {
                 display: grid;
                 grid-template-columns:
                     auto max-content max-content
@@ -642,22 +641,34 @@ main {
             level {
                 color: $text-color-alt;
 
+                // a phone on its side leaves the row's free space after the
+                // level, so the heart item sits just before the tabs
+                @include phone-on-its-side {
+                    margin-right: auto;
+                }
+
                 value {
                     font-size: var(--level-value-size);
                 }
             }
 
-            // after the level, leaving the row's right end to the tabs
+            // after the level on an iPad upright, with the tabs at the row's
+            // right end
             heart-item {
                 display: grid;
                 row-gap: $heart-item-gap * 1cap;
 
-                // at the right end where the tabs aren't in its row: a phone
-                // gives them a row of their own, and with room for both
-                // panels there are none
-                @include phone {
+                // at the right end where the tabs aren't in its row: an
+                // upright phone gives them a row of their own, and with room
+                // for both panels there are none
+                @media (width <= $page-width-phone) {
                     justify-items: end;
                     margin-left: auto;
+                }
+
+                // and just before the tabs on a phone on its side
+                @include phone-on-its-side {
+                    justify-items: end;
                 }
 
                 @include room-for-both-panels {
@@ -676,8 +687,13 @@ main {
                 display: flex;
                 margin-left: auto;
 
-                @include phone {
+                @media (width <= $page-width-phone) {
                     grid-column: 1 / -1;
+                    margin-left: 0;
+                }
+
+                // the level's margin holds the free space before them
+                @include phone-on-its-side {
                     margin-left: 0;
                 }
 
