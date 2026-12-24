@@ -1292,7 +1292,9 @@
       location: school
       text: "Class answer: Kabbalah"
   after_school:
-    - text: Feed the weak cat
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat
     - type: social
       arcana: moon
       text: Nozomi
@@ -1310,7 +1312,9 @@
       location: school
       text: "Class answer: the katana"
   after_school:
-    - text: Feed the weak cat
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat
     - type: social
       arcana: hanged man
       text: Maiko
@@ -1327,7 +1331,9 @@
   daytime:
     - request: 40
       text: "Shopping channel: Max Safety Shoes set (needed for the request)"
-    - text: Feed the weak cat (Benevolent Purr-tector)
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat (Benevolent Purr-tector)
     - type: social
       arcana: hermit
       text: MMORPG
@@ -2451,7 +2457,7 @@
   evening:
     - type: stat
       stat: academics
-      text: "Optional: study with everyone"
+      text: "Optional: Study with everyone"
 
 - date: 2009-10-13
   morning:
@@ -3124,7 +3130,7 @@
   evening:
     - type: stat
       stat: academics
-      text: "Optional: study with Ken and Koromaru"
+      text: "Optional: Study with Ken and Koromaru"
 
 - date: 2009-12-10
   after_school:
@@ -3179,7 +3185,7 @@
   evening:
     - type: stat
       stat: academics
-      text: "Optional: study with everyone"
+      text: "Optional: Study with everyone"
 
 - date: 2009-12-14
   morning:
@@ -3418,7 +3424,7 @@
     - type: stat
       stat: charm
       location: dorm
-      text: "Dorm computer: Pickup Line Master (optional)"
+      text: "Optional: Dorm computer: Pickup Line Master"
 
 - date: 2010-01-04
   daytime:
@@ -3435,13 +3441,13 @@
     - type: stat
       stat: academics
       location: dorm
-      text: "Dorm computer: Sage Brain Training (optional)"
+      text: "Optional: Dorm computer: Sage Brain Training"
 
 - date: 2010-01-06
   daytime:
     - type: social
       arcana: justice
-      text: Accept Chihiro's phone invite (optional)
+      text: "Optional: Accept Chihiro's phone invite"
   evening:
     - text: Read with Aigis
 
@@ -3449,7 +3455,7 @@
   daytime:
     - type: social
       arcana: lovers
-      text: Accept Yukari's phone invite (optional)
+      text: "Optional: Accept Yukari's phone invite"
   evening:
     - type: optional
       text: Walk Koromaru with Aigis
