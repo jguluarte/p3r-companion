@@ -1253,6 +1253,10 @@ social-bond {
     reward a {
         @include persona-link;
     }
+
+    item {
+        display: block;
+    }
 }
 
 // ===========================

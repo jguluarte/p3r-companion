@@ -20,6 +20,10 @@ describe("a Social Bond", () => {
         expect(fixture.fool.reward).toEqual({ persona: "Black Frost" });
     });
 
+    test("may have an item its rank 10 reward also gives", () => {
+        expect(fixture.magician.reward.item).toBe("Made-up Item");
+    });
+
     test("throws on an Arcana the game doesn't have", () => {
         const fool = { ...fixture.raw.fool, arcana: "joker" };
 

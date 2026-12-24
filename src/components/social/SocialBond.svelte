@@ -31,6 +31,10 @@
     {#if isRewardShown}
         <reward>
             You can fuse <PersonaLink persona={rewardPersona} />
+
+            {#if bond.reward.item}
+                <item>You also get the item {bond.reward.item}</item>
+            {/if}
         </reward>
     {/if}
 </social-bond>
