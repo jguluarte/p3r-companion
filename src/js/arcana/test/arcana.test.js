@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 import arcanaYaml from "@data/arcana.yaml?raw";
 
 import { Arcana } from "@js/arcana/arcana.js";
-import { MajorArcana } from "@js/arcana/arcana.svelte.js";
+import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 
 describe("an Arcana", () => {
     test("has its name", () => {
@@ -31,12 +31,20 @@ describe("an Arcana's YAML", () => {
     });
 });
 
-describe("the Major Arcana", () => {
-    test("are every Arcana in arcana.yaml, in its order", () => {
+describe("the Arcana loaded from arcana.yaml", () => {
+    test("are every Arcana in it, by name, in its order", async () => {
         const names = jsyaml.load(arcanaYaml).map(({ name }) => name);
 
-        const majorArcana = MajorArcana.load();
+        const arcana = await loadArcanaFromYAML();
 
-        expect([...majorArcana].map(({ name }) => name)).toEqual(names);
+        expect([...arcana.keys()]).toEqual(names);
+    });
+
+    test("hold each Arcana under its name", async () => {
+        const magician = new Arcana({ name: "magician" });
+
+        const arcana = await loadArcanaFromYAML();
+
+        expect(arcana.get("magician")).toEqual(magician);
     });
 });

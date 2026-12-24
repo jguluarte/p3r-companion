@@ -13,7 +13,7 @@
 
 <Story name="Arcana colours" asChild>
     <main>
-        {#each page.data.majorArcana as arcana (arcana)}
+        {#each page.data.arcana.values() as arcana (arcana)}
             <persona data-arcana={arcana.name}>
                 <header>
                     <arcana>{arcana.name}</arcana>
