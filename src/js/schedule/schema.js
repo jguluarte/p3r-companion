@@ -4,6 +4,7 @@ import {
     SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES, JOB, LINKED_EPISODE,
     FLAG, LOCATION
 } from "@constants";
+import { listify } from "@js/utils.js";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
 function localDay(date) {
@@ -17,11 +18,6 @@ function localDay(date) {
 
 // *****************************
 // Fields
-
-const listify = (t) => z.union([
-    t.transform((v) => [v]),
-    z.array(t)
-]);
 
 function enumOf(...lists) {
     return z.enum( Object.assign({}, ...lists) );
