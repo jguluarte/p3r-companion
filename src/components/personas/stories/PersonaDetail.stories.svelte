@@ -15,14 +15,14 @@
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
 
-    const game = new Game(personas, { registered });
+    const game = new Game(personas, { persona: registered });
     const page = { data: { game } };
 
     const everyPersona = Game.new().personas;
     const fortuna = everyPersona.find(({ name }) => name === "Fortuna");
 
     function registering(...names) {
-        const game = new Game(everyPersona, { registered: names });
+        const game = new Game(everyPersona, { persona: names });
         const page = { data: { game } };
 
         return { sveltekit_experimental: { state: { page } } };

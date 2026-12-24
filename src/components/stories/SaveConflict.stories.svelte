@@ -29,11 +29,9 @@
     const load = () => {};
 
     const conflict = {
-        deviceSave: { savedAt: lastNight },
-        accountSave: { savedAt: thisMorning },
+        deviceSave: { last_modified: lastNight },
+        accountSave: { last_modified: thisMorning },
     };
-
-    const untimed = { ...conflict, deviceSave: {} };
 </script>
 
 {#snippet overSchedule(args)}
@@ -47,4 +45,3 @@
 {/snippet}
 
 <Story name="Two saves" args={{ conflict, load }} />
-<Story name="A save with no time" args={{ conflict: untimed, load }} />

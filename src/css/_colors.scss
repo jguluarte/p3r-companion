@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // Backgrounds
 $bg-color:         #071330;
 $bg-color-alt:     #0c1d45;
@@ -20,30 +22,30 @@ $peach:            #ffa371;
 $orange:           #f8ab5e;
 $amber:            #e9b452;
 $sunflower:        #ffd166;
-$cream:            #fff2b8;
 $mustard:          #d5be51;
+$lemon:            #f3e657;
+$almond:           #faeecd;
 $olive:            #bec65d;
 $pistachio:        #a2ce72;
 $light-green:      #8fdc7a;
 $fern:             #84d48a;
-$mint:             #a8f0c4;
 $emerald:          #64d8a4;
 $teal:             #42d9bf;
 $turquoise:        #2ad7d7;
 $cyan:             #31d4ed;
-$ice-blue:         #c8f0ff;
 $sky-blue:         #4fceff;
 $light-blue:       #6ec6ff;
 $baby-blue:        #9fd3ff;
 $light-cornflower: #92bfff;
 $light-steel-blue: #a9b8d8;
 $slate:            #4a5f8f;
+$charcoal:         #2e333d;
 $cornflower:       #7aa2ff;
 $navy:             #13285a;
 $periwinkle:       #abb7ff;
 $lavender:         #c1adff;
 $violet:           #b49bff;
-$pale-violet:      #d5c2ff;
+$purple:           #ae6dee;
 $mauve:            #d7a6fc;
 $lilac:            #e7a8ff;
 $plum:             #e9a0eb;
@@ -51,7 +53,6 @@ $orchid:           #f79bd5;
 $carnation:        #ff9ad5;
 $bubblegum:        #ff99bc;
 $rose:             #ff6b8b;
-$pink:             #ff8fa6;
 $salmon-pink:      #ff99a3;
 
 // Tags
@@ -70,8 +71,8 @@ $velvet:           $cornflower;
 // Stat bars
 $bar-track:        $navy;
 
-// A normal affinity's dash, dim beside the others
-$affinity-normal:  $slate;
+// The grey a normal affinity fades its element into
+$affinity-normal:  $charcoal;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
@@ -103,32 +104,28 @@ $arcana-colors: (
     "aeon":        $lavender,
 );
 
-// Affinities, keyed as constants.js names them
-$affinity-colors: (
-    "weak":    (text: $pink, box: tint($rose, 18%, $bg-color)),
-    "resist":  (text: $baby-blue),
-    "null":    (text: $ice-blue, box: tint($accent, 14%, $bg-color)),
-    "repel":   (text: $pale-violet, box: tint($violet, 20%, $bg-color)),
-    "drain":   (text: $mint, box: tint($light-green, 18%, $bg-color)),
+// Elements, keyed as constants.js names them
+$element-colors: (
+    "slash":     $cornflower,
+    "strike":    $orange,
+    "pierce":    $teal,
+    "fire":      $scarlet,
+    "ice":       $baby-blue,
+    "elec":      $lemon,
+    "wind":      $light-green,
+    "light":     $almond,
+    "dark":      $purple,
+    "almighty":  $orchid,
 );
 
-// Skill types, keyed as constants.js names them
-$skill-type-colors: (
-    "slash":     $peach,
-    "strike":    $peach,
-    "pierce":    $peach,
-    "fire":      $scarlet,
-    "ice":       $sky-blue,
-    "elec":      $sunflower,
-    "wind":      $light-green,
-    "light":     $cream,
-    "dark":      $violet,
-    "almighty":  $carnation,
+// Skill types, keyed as constants.js names them. A skill of an element
+// takes its element's colour.
+$skill-type-colors: map.merge($element-colors, (
     "ailment":   $olive,
-    "recovery":  $teal,
-    "support":   $cornflower,
+    "recovery":  $salmon-pink,
+    "support":   $lavender,
     "passive":   $light-steel-blue,
-);
+));
 
 // Schedule types, keyed as schedule.yaml names them
 // The stats a stat activity raises, all coloured as "stat"

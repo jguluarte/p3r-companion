@@ -1,23 +1,39 @@
 <script>
-    import { FUSION } from "@constants";
+    import { page } from "$app/state";
 
-    import NormalRecipes from "./NormalRecipes.svelte";
-    import SpecialRecipe from "./SpecialRecipe.svelte";
+    import { NameFilter } from "@components/personas/name-filter.svelte.js";
+
+    import Ingredient from "./Ingredient.svelte";
 
     let { persona } = $props();
 
-    const _map = new Map([
-        [FUSION.normal,  NormalRecipes],
-        [FUSION.special, SpecialRecipe],
-    ]);
+    const { normalFusion } = page.data.game;
+    const filter = new NameFilter();
 
-    const View = $derived(
-        _map.get(persona.fusionType)
+    const recipes = $derived(
+        normalFusion.recipesFor(persona)
+            .filter((pair) => filter.matchesAny(...pair))
     );
 </script>
 
 <recipes>
-    <title>Recipes</title>
+    <title>Recipes for {persona.name}</title>
 
-    <View {persona} />
+    <input
+        type="search"
+        placeholder="Filter by name"
+        bind:value={filter.text}
+    />
+
+    {#each recipes as pair}
+        <pair>
+            {#each pair as ingredient (ingredient.name)}
+                <Ingredient persona={ingredient} />
+            {/each}
+        </pair>
+    {/each}
+
+    {#if !recipes.length}
+        <none>None</none>
+    {/if}
 </recipes>

@@ -43,6 +43,18 @@ export class NormalFusion {
         );
     }
 
+    recipesUsing(persona) {
+        const partnerIn = (pair) => pair.find((other) => other !== persona);
+
+        return this.#pairs()
+            .filter((pair) => pair.includes(persona))
+            .map((pair) => ({
+                partner: partnerIn(pair),
+                result: this.#fuse(...pair),
+            }))
+            .filter(({ result }) => result);
+    }
+
     #pairs() {
         return this.#personas.flatMap((first, i) =>
             this.#personas.slice(i + 1).map((second) => [first, second]),

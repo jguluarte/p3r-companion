@@ -20,6 +20,8 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
+$underline-offset: 3px;
+
 // the header stays over the page as it scrolls, and the overlay covers both.
 // The settings and the save pick are drawn on the overlay's layer, after the
 // overlay they sit on, so each stacks over the one drawn before it
@@ -97,7 +99,7 @@ $unregistered-opacity: 0.7;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: tint(var(--arcana-color), 70%);
-    text-underline-offset: 3px;
+    text-underline-offset: $underline-offset;
 }
 
 @mixin check-box {
@@ -128,6 +130,23 @@ $unregistered-opacity: 0.7;
             transform: rotate(45deg) translate(-1px, -1px);
         }
     }
+}
+
+// one of a row of tabs, such as the app header's sections
+@mixin tab {
+    min-height: $touch-target;
+
+    @include label(0.08em);
+    font-size: 12px;
+    color: $text-color-alt;
+    text-wrap-mode: nowrap;
+
+    border-bottom: 3px solid transparent;
+}
+
+@mixin selected-tab {
+    color: $text-color;
+    border-bottom-color: $accent;
 }
 
 * {
@@ -239,17 +258,11 @@ body {
             tab {
                 flex: 1;
                 display: grid;
-                min-height: $touch-target;
 
-                @include label(0.08em);
-                font-size: 12px;
-                color: $text-color-alt;
-
-                border-bottom: 3px solid transparent;
+                @include tab;
 
                 &:has([aria-current="page"]) {
-                    color: $text-color;
-                    border-bottom-color: $accent;
+                    @include selected-tab;
                 }
 
                 &[aria-disabled="true"] {
@@ -264,6 +277,23 @@ body {
                 }
             }
         }
+    }
+}
+
+// ===========================
+// Tabs
+// ===========================
+
+// a tab that shows its panel, in the look of the header's sections
+[role="tab"] {
+    background: none;
+    border: 0;
+    border-radius: 0;
+
+    @include tab;
+
+    &[aria-selected="true"] {
+        @include selected-tab;
     }
 }
 
@@ -410,9 +440,9 @@ main {
         --stat-value-size: 18px;
         --title-gap: 10px;
         --element-columns: 10;
-        --element-min-height: 72px;
         --element-inset: 10px 4px;
         --element-gap: 4px;
+        --element-stamp-size: 40px;
         --element-name-size: 12px;
         --element-affinity-size: 13px;
 
@@ -426,7 +456,6 @@ main {
             --block-inset: 22px 32px;
             --name-size: 32px;
             --stat-columns: 1fr 1fr;
-            --element-min-height: 64px;
         }
 
         @media (width <= $page-width-phone) {
@@ -434,7 +463,6 @@ main {
             --block-inset: 16px;
             --name-size: 30px;
             --element-columns: 5;
-            --element-min-height: 60px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
@@ -451,9 +479,9 @@ main {
             --bar-height: 10px;
             --stat-value-size: 15px;
             --title-gap: 6px;
-            --element-min-height: 44px;
             --element-inset: 5px 2px;
             --element-gap: 1px;
+            --element-stamp-size: 24px;
             --element-name-size: 11px;
             --element-affinity-size: 12px;
         }
@@ -517,17 +545,20 @@ main {
 
         affinities,
         moveset,
-        recipes {
+        recipes,
+        recipes-using {
             display: grid;
             gap: var(--title-gap);
         }
 
-        pair {
+        pair,
+        fusion {
             display: grid;
             grid-template-columns: 1fr 1fr;
         }
 
-        ingredient {
+        ingredient,
+        result {
             a {
                 @include persona-link;
             }
@@ -535,6 +566,74 @@ main {
             &[data-registered="false"] {
                 color: $text-color-alt;
                 opacity: $unregistered-opacity;
+            }
+        }
+
+        fusion-recipes {
+            $list-least-width: 320px;
+            $list-gap: 20px;
+            $both-lists-least-width: 2 * $list-least-width + $list-gap;
+
+            container: fusion-recipes / inline-size;
+            display: grid;
+            grid-template: auto minmax(0, 1fr) / 1fr 1fr;
+            gap: var(--title-gap) $list-gap;
+
+            tablist {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-auto-columns: 1fr;
+                grid-auto-flow: column;
+                border-bottom: $edge;
+            }
+
+            tabpanel {
+                grid-column: 1 / -1;
+                overflow: auto;
+            }
+
+            title {
+                display: none;
+            }
+
+            // over the greyed rows, which their opacity lifts to a layer
+            input {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                min-height: $touch-target;
+                padding: 0 12px;
+
+                font: inherit;
+                color: $text-color;
+
+                appearance: none;
+                background: $bg-color;
+                border: $edge;
+                border-radius: 8px;
+            }
+
+            @container fusion-recipes (width >= #{$both-lists-least-width}) {
+                tablist {
+                    display: none;
+                }
+
+                tabpanel {
+                    grid-row: 1 / -1;
+                    grid-column: auto;
+
+                    &[hidden] {
+                        display: block;
+                    }
+
+                    &:has(recipes-using) {
+                        grid-column: 2;
+                    }
+                }
+
+                title {
+                    display: block;
+                }
             }
         }
 
@@ -550,23 +649,25 @@ main {
             }
 
             element {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
                 gap: var(--element-gap);
-                min-height: var(--element-min-height);
                 padding: var(--element-inset);
 
                 font-size: var(--element-name-size);
                 text-transform: capitalize;
-                color: $text-color;
 
-                background: var(--affinity-box, transparent);
                 border-right: $edge;
 
                 &:last-child {
                     border-right: 0;
+                }
+
+                // An iPad on its side is short on height and has the width
+                // for the stamp beside its words
+                @media (orientation: landscape) and (height > $page-height-phone) {
+                    grid-template-areas:
+                        "stamp element"
+                        "stamp affinity";
+                    column-gap: 8px;
                 }
 
                 @media (width <= $page-width-phone) {
@@ -584,48 +685,6 @@ main {
                     font-weight: 700;
                     letter-spacing: 0.04em;
                     text-transform: uppercase;
-                    color: var(--affinity-color);
-                }
-
-                &[data-affinity="normal"] {
-                    color: $text-color-alt;
-
-                    affinity {
-                        color: $affinity-normal;
-
-                        name {
-                            display: none;
-                        }
-                    }
-
-                    affinity::before {
-                        content: "—";
-                    }
-                }
-
-                &[data-affinity="weak"] {
-                    box-shadow: inset 0 -3px 0 var(--affinity-color);
-
-                    affinity::before {
-                        content: "▼ ";
-                        font-size: 10px;
-                    }
-                }
-
-                &[data-affinity="null"] {
-                    $hatch-width: 6px;
-
-                    background: repeating-linear-gradient(
-                        135deg,
-                        tint(var(--affinity-color), 12%) 0 $hatch-width,
-                        transparent $hatch-width 2 * $hatch-width
-                    );
-                    outline: 2px dashed var(--affinity-color);
-                    outline-offset: -4px;
-
-                    affinity::before {
-                        content: "⊘ ";
-                    }
                 }
             }
         }
@@ -690,6 +749,12 @@ main {
                 grid-template-columns: subgrid;
                 align-items: baseline;
                 row-gap: 2px;
+
+                @each $type, $color in $skill-type-colors {
+                    &[data-type="#{$type}"] {
+                        --type-color: #{$color};
+                    }
+                }
             }
 
             innate,
@@ -704,16 +769,12 @@ main {
 
             name {
                 font-weight: 600;
+                color: var(--type-color);
             }
 
             type {
                 @include label;
-
-                @each $type, $color in $skill-type-colors {
-                    &[data-type="#{$type}"] {
-                        color: $color;
-                    }
-                }
+                color: var(--type-color);
             }
 
             cost {
@@ -748,15 +809,78 @@ section {
 }
 
 // ===========================
-// Affinity
+// Elemental affinities
 // ===========================
 
-@each $affinity, $colors in $affinity-colors {
-    [data-affinity="#{$affinity}"] {
-        --affinity-color: #{map.get($colors, text)};
+@each $element, $color in $element-colors {
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+    }
+}
 
-        @if map.has-key($colors, box) {
-            --affinity-box: #{map.get($colors, box)};
+elemental-affinities {
+    element {
+        display: grid;
+        grid-template-areas:
+            "stamp"
+            "element"
+            "affinity";
+        place-items: center;
+
+        // at the foot of the cell, so the words line up across a row
+        // whether or not a stamp sits above them
+        place-content: end center;
+
+        color: $text-color;
+        background: tint(var(--element-color), 14%, $bg-color);
+
+        // The affinity's stamp, cut from the element's colour
+        &::before {
+            content: "";
+            grid-area: stamp;
+            width: var(--element-stamp-size);
+            aspect-ratio: 1;
+
+            background: var(--element-color);
+            mask: center / contain no-repeat;
+        }
+
+        > name,
+        > acronym {
+            grid-area: element;
+        }
+
+        affinity {
+            grid-area: affinity;
+        }
+
+        &[data-affinity="normal"] {
+            color: $text-color-alt;
+            background: tint(var(--element-color), 12%, $affinity-normal);
+
+            &::before {
+                content: none;
+            }
+        }
+
+        &[data-affinity="weak"]::before {
+            mask-image: url("../stamps/broken-star.svg");
+        }
+
+        &[data-affinity="resist"]::before {
+            mask-image: url("../stamps/shield.svg");
+        }
+
+        &[data-affinity="null"]::before {
+            mask-image: url("../stamps/no-sign.svg");
+        }
+
+        &[data-affinity="repel"]::before {
+            mask-image: url("../stamps/rebound.svg");
+        }
+
+        &[data-affinity="drain"]::before {
+            mask-image: url("../stamps/heart.svg");
         }
     }
 }
@@ -897,30 +1021,23 @@ persona-list {
         }
 
         elemental-affinities {
+            --element-stamp-size: 16px;
+
             grid-auto-flow: column;
             grid-auto-columns: minmax(26px, 1fr);
             gap: 2px;
 
             font: $label-font;
             line-height: 1.1;
-            color: $text-color-alt;
 
             name {
                 display: none;
             }
 
             element {
-                display: grid;
-                place-items: center;
-                min-height: 28px;
                 padding: 2px 0;
 
-                background: var(--affinity-box, $bg-color);
                 border-radius: 5px;
-
-                affinity {
-                    color: var(--affinity-color, $text-color-alt);
-                }
             }
         }
 
