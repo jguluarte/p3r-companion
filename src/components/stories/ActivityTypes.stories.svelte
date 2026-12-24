@@ -27,6 +27,7 @@
     const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
     const job = dayWith(raw.washDishes);
     const requests = dayWith(raw.findKey, raw.readRequests);
+    const linkedEpisode = dayWith(raw.junpei);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 
@@ -80,6 +81,12 @@
 <Story name="Requests" asChild>
     <main>
         <Month days={[requests]} />
+    </main>
+</Story>
+
+<Story name="Linked Episode" asChild>
+    <main>
+        <Month days={[linkedEpisode]} />
     </main>
 </Story>
 
