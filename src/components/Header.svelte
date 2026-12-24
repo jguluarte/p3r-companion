@@ -20,8 +20,6 @@
     const getCurrent = (tab) => tab.route === topRoute ? "page" : undefined;
 </script>
 
-<h1>Persona 3 Reload companion</h1>
-
 <app-header bind:offsetHeight={height}>
     <group>
         <Settings {game} />
