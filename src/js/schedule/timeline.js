@@ -34,11 +34,14 @@ export class Timeline {
     }
 
     #refuseDuplicateIds() {
-        const activities = this.days.flatMap((day) => day.activities);
-        const groups = Map.groupBy(activities, ({ id }) => id).values();
+        const groups = Map.groupBy(this.activities, ({ id }) => id).values();
         const duplicates = [...groups].filter((group) => group.length > 1);
 
         if (duplicates.length) throw new DuplicateIds(duplicates);
+    }
+
+    get activities() {
+        return this.days.flatMap((day) => day.activities);
     }
 }
 

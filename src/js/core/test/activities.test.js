@@ -1,7 +1,13 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { Activities } from "@js/core/activities.js";
-import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
+import { fool } from "@js/social_bond/test/fixtures.js";
+import {
+    foolRank1,
+    foolRank2,
+    stayAwake,
+    buyTakoyaki,
+} from "@js/schedule/test/fixtures.js";
 
 describe("the activities", () => {
     test("hold an activity they're given as completed", () => {
@@ -48,5 +54,37 @@ describe("the activities", () => {
         activities.uncomplete(buyTakoyaki);
 
         expect(save).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("a Social Bond's rank", () => {
+    test("is 0 before any of its rank-ups is completed", () => {
+        const activities = new Activities([], vi.fn());
+
+        expect(activities.rankOf(fool)).toBe(0);
+    });
+
+    test("is the highest rank completed", () => {
+        const activities = new Activities([], vi.fn());
+
+        activities.complete(foolRank1);
+        activities.complete(foolRank2);
+
+        expect(activities.rankOf(fool)).toBe(2);
+    });
+
+    test("reaches past a rank-up that isn't completed", () => {
+        const activities = new Activities([foolRank2.id], vi.fn());
+
+        expect(activities.rankOf(fool)).toBe(2);
+    });
+
+    test("drops when its highest rank-up is uncompleted", () => {
+        const completed = [foolRank1.id, foolRank2.id];
+        const activities = new Activities(completed, vi.fn());
+
+        activities.uncomplete(foolRank2);
+
+        expect(activities.rankOf(fool)).toBe(1);
     });
 });

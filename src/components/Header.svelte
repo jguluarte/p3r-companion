@@ -8,7 +8,7 @@
 
     const tabs = [
         { route: "/", name: "Schedule" },
-        { route: "/social", name: "Social", disabled: true },
+        { route: "/social", name: "Social" },
         { route: "/personas", name: "Personas" },
         { route: "/fuse", name: "Fuse", disabled: true },
     ];

@@ -1,5 +1,6 @@
 import jsyaml from "js-yaml";
 import scheduleYaml from "@data/schedule.yaml?raw";
+import socialBondsYaml from "@data/social_bonds.yaml?raw";
 
 import { now } from "@js/utils.js";
 import { TIME_OF_DAY } from "@constants";
@@ -9,6 +10,7 @@ import { Device, Account } from "./storage.js";
 import { roster, UnknownPersona } from "./roster.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import { Timeline } from "@js/schedule/timeline.js";
+import { SocialBond } from "@js/social_bond/social_bond.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -67,12 +69,14 @@ export class Game {
         account,
         conflict = null,
         timeline = new Timeline([]),
+        socialBonds = [],
     ) {
         // The save doesn't record which DLC packs the player owns
         const fusable = personas.filter((persona) => !persona.isDLC);
 
         this.personas = personas;
         this.timeline = timeline;
+        this.socialBonds = socialBonds;
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
         this.normalFusion = new NormalFusion(fusable);
@@ -106,8 +110,19 @@ export class Game {
     static #fromData(save, account, conflict) {
         const personas = roster.personas;
         const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+        const socialBonds = SocialBond.everyFromYAML(
+            socialBondsYaml,
+            timeline.activities,
+        );
 
-        return new Game(personas, save, account, conflict, timeline);
+        return new Game(
+            personas,
+            save,
+            account,
+            conflict,
+            timeline,
+            socialBonds,
+        );
     }
 
     #save = () => {
@@ -127,6 +142,12 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
+    }
+
+    get formedSocialBonds() {
+        const isFormed = (bond) => this.activities.rankOf(bond) >= 1;
+
+        return this.socialBonds.filter(isFormed);
     }
 
     get date() {
