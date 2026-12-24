@@ -3,6 +3,7 @@ import jsyaml from "js-yaml";
 import { roster } from "@js/core/roster.js";
 import { Arcana } from "@js/arcana/arcana.js";
 import { skillNamed } from "@js/skill/skill.js";
+import { dlcPackWithId } from "@js/dlc/pack.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 import { Schema, EveryPersona } from "@js/persona/schema.js";
 
@@ -18,7 +19,7 @@ export class Persona {
         this.level = data.level;
         this.arcana = new Arcana(data.arcana);
 
-        this.isDLC = data.dlc;
+        this.dlcPack = data.dlc ? dlcPackWithId(data.dlc) : null;
         this.#recipeNames = data.recipe;
 
         for (const stat of Object.values(STAT)) {
@@ -50,6 +51,10 @@ export class Persona {
 
     get fusionType() {
         return this.#recipeNames ? FUSION.special : FUSION.normal;
+    }
+
+    get isDLC() {
+        return this.dlcPack !== null;
     }
 
     get isSpecialFusion() {

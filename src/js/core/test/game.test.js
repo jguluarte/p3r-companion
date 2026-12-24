@@ -8,6 +8,7 @@ import {
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
+import { dlcPackWithId } from "@js/dlc/pack.js";
 import { UnknownPersona } from "@js/core/roster.js";
 import { Device, Account } from "@js/core/storage.js";
 import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
@@ -29,6 +30,26 @@ describe("the game's Personas", () => {
         const game = Game.new();
 
         expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
+    });
+});
+
+describe("the game's available Personas", () => {
+    const personas = [fixture.jackFrost, fixture.arsene, fixture.izanagi];
+
+    test("leave out every DLC Persona while no pack is owned", () => {
+        const game = new Game(personas);
+
+        expect(game.availablePersonas).toEqual([fixture.jackFrost]);
+    });
+
+    test("hold the Personas of a pack the save names", () => {
+        const save = { owned_packs: ["p5r-1"] };
+        const game = new Game(personas, save);
+
+        expect(game.availablePersonas).toEqual([
+            fixture.jackFrost,
+            fixture.arsene,
+        ]);
     });
 });
 
@@ -134,6 +155,20 @@ describe("the game's activities", () => {
     });
 });
 
+describe("the game's owned packs", () => {
+    afterEach(() => localStorage.clear());
+
+    test("hold the packs the device saved", async () => {
+        const pack = dlcPackWithId("p5r-1");
+
+        Device.write({ owned_packs: [pack.id] });
+
+        const { ownedPacks } = await Game.load();
+
+        expect(ownedPacks.has(pack)).toBe(true);
+    });
+});
+
 describe("the game's date", () => {
     test("takes a day in the schedule", () => {
         const game = Game.new();
@@ -197,6 +232,7 @@ describe("the game with an account", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
+        owned_packs: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
     const accountSave = { ...deviceSave, persona: ["Pixie"] };
@@ -296,6 +332,18 @@ describe("the game with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
+    test("holds both saves when owned packs differ", async () => {
+        const savedOnDevice = { ...accountSave, owned_packs: ["p5r-1"] };
+
+        connectAccountHolding(accountSave);
+
+        Device.write(savedOnDevice);
+        const { conflict } = await Game.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
     test("writes neither save while they differ", async () => {
         const account = connectAccountHolding(accountSave);
 
@@ -333,6 +381,7 @@ describe("a conflict between saves", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
+        owned_packs: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
     const accountSave = { ...deviceSave, persona: ["Pixie"] };

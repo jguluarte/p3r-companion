@@ -38,8 +38,25 @@ describe("a save stored under its earlier field names", () => {
         expect(Device.read()).toEqual({
             persona: ["Pixie"],
             log: [stayAwake.id],
+            owned_packs: [],
             last_modified: lastNight,
         });
+    });
+});
+
+describe("a save stored before it named owned packs", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is read with none", () => {
+        const save = {
+            persona: ["Pixie"],
+            log: [stayAwake.id],
+            last_modified: "2026-12-22T23:40:00.000Z",
+        };
+
+        Device.write(save);
+
+        expect(Device.read()).toEqual({ ...save, owned_packs: [] });
     });
 });
 
@@ -48,6 +65,7 @@ describe("the account", () => {
         const save = {
             persona: ["Pixie"],
             log: [],
+            owned_packs: [],
             last_modified: "2026-12-22T23:40:00.000Z",
         };
 

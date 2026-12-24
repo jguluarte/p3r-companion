@@ -221,3 +221,23 @@ export const arsene = {
     },
     moveset: { innate: "Eiga" },
 };
+
+export const izanagi = {
+    name: "Izanagi",
+    arcana: "fool",
+    level: 46,
+    dlc: "p4g",
+    stats: {
+        [STAT.strength]: 31,
+        [STAT.magic]: 30,
+        [STAT.endurance]: 25,
+        [STAT.agility]: 31,
+        [STAT.luck]: 28,
+    },
+    defenses: {
+        [ELEMENT.elec]: AFFINITY.resist,
+        [ELEMENT.wind]: AFFINITY.weak,
+        [ELEMENT.dark]: AFFINITY.null,
+    },
+    moveset: { innate: ["Cross Slash", "Ziodyne", "Marakukaja"] },
+};

@@ -40,7 +40,7 @@ export const Schema = z
         arcana: z.string(),
 
         recipe: Recipe.optional(),
-        dlc: z.string().transform(Boolean).default(false),
+        dlc: z.string().optional(),
 
         stats: z.record(z.enum(STAT), OneTo99),
         defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),

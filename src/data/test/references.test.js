@@ -3,7 +3,6 @@ import { describe, expect, test } from "vitest";
 
 import arcanaYaml from "@data/arcana.yaml?raw";
 import skillsYaml from "@data/skills.yaml?raw";
-import dlcYaml from "@data/dlc_packs.yaml?raw";
 import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
 
@@ -11,7 +10,6 @@ import { ARCANA } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 
-const dlc = jsyaml.load(dlcYaml);
 const arcana = jsyaml.load(arcanaYaml);
 const skills = jsyaml.load(skillsYaml);
 const personas = jsyaml.load(personasYaml);
@@ -48,7 +46,7 @@ describe("skills.yaml", () => {
 });
 
 describe("personas.yaml", () => {
-    test("names only skills and Arcana their files have", () => {
+    test("names only skills, Arcana and DLC packs their files have", () => {
         expect(() => personas.map(Persona.fromYAML)).not.toThrow();
     });
 
@@ -57,15 +55,6 @@ describe("personas.yaml", () => {
         const repeated = names.filter((name, i) => names.indexOf(name) !== i);
 
         expect(repeated, "names more than one Persona has").toEqual([]);
-    });
-
-    test("names only DLC packs dlc_packs.yaml has", () => {
-        const named = personas.map((persona) => persona.dlc).filter(Boolean);
-        const known = dlc.map(({ id }) => id);
-
-        const unknown = missing(named, known);
-
-        expect(unknown, "packs dlc_packs.yaml doesn't have").toEqual([]);
     });
 });
 

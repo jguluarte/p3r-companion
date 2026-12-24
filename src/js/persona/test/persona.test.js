@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
+import { UnknownDLCPack } from "@js/dlc/pack.js";
 import { EveryPersona } from "@js/persona/schema.js";
 import { skillNamed, UnknownSkill } from "@js/skill/skill.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
@@ -108,6 +109,24 @@ describe("whether a Persona is DLC", () => {
 
     test("it isn't where the data leaves the pack unsaid", () => {
         expect(fixture.jackFrost.isDLC).toBe(false);
+    });
+});
+
+describe("a Persona's DLC pack", () => {
+    test("is the pack the data names", () => {
+        const name = "Persona 5 Royal Persona Set 1";
+
+        expect(fixture.arsene.dlcPack.name).toBe(name);
+    });
+
+    test("is none where the data leaves it unsaid", () => {
+        expect(fixture.jackFrost.dlcPack).toBeNull();
+    });
+
+    test("throws on a pack dlc_packs.yaml doesn't have", () => {
+        const arsene = { ...fixture.raw.arsene, dlc: "p5r-3" };
+
+        expect(() => Persona.fromYAML(arsene)).toThrow(UnknownDLCPack);
     });
 });
 

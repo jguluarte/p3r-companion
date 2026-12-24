@@ -7,5 +7,6 @@ const EmptyArray = z.array(z.string()).default([]);
 export const Save = z.object({
     persona: EmptyArray,
     log: EmptyArray,
+    owned_packs: EmptyArray,
     last_modified: z.iso.datetime().default(now),
 });

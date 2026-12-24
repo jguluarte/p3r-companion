@@ -15,3 +15,4 @@ export const blackFrost = Persona.fromYAML(raw.blackFrost);
 export const jackOLantern = Persona.fromYAML(raw.jackOLantern);
 export const kingFrost = Persona.fromYAML(raw.kingFrost);
 export const arsene = Persona.fromYAML(raw.arsene);
+export const izanagi = Persona.fromYAML(raw.izanagi);
