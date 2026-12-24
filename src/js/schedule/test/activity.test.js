@@ -193,7 +193,7 @@ describe("an activity's entry", () => {
     });
 
     test("refuses a Linked Episode the game doesn't have", () => {
-        const junpei = { ...fixture.raw.junpei, linked_episode: "taro" };
+        const junpei = { ...fixture.raw.junpei, character: "taro" };
 
         expect(() => schema.ActivityTypes.parse(junpei)).toThrow(ZodError);
     });

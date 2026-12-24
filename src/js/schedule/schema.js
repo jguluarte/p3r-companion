@@ -64,7 +64,7 @@ export const Request = Activity.safeExtend({
 
 export const LinkedEpisode = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.LINKED_EPISODE),
-    linked_episode: z.enum(LINKED_EPISODE),
+    character: z.enum(LINKED_EPISODE),
     episode: z.int().positive(),
     text: auto("Linked Episode"),
 });
