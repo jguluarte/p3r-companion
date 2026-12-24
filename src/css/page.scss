@@ -502,6 +502,7 @@ main {
         title {
             @include subheading;
             display: block;
+            grid-column: 1 / -1;
             font-size: var(--subheading-size);
         }
 
@@ -607,10 +608,6 @@ main {
             display: grid;
             grid-template-columns: var(--stat-columns);
             gap: var(--stat-gap) 24px;
-
-            title {
-                grid-column: 1 / -1;
-            }
 
             attribute {
                 display: grid;
