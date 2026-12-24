@@ -80,6 +80,10 @@ describe("an activity", () => {
 
         expect(fixture.streetMusician.steps).toEqual(steps);
     });
+
+    test("holds the trophy it earns", () => {
+        expect(fixture.clearMenu.trophy).toBe("Clean Plate");
+    });
 });
 
 describe("an activity's tags", () => {
@@ -340,6 +344,12 @@ describe("an activity's entry", () => {
         const musician = { ...fixture.raw.streetMusician, steps };
 
         expect(() => schema.ActivityTypes.parse(musician)).toThrow(ZodError);
+    });
+
+    test("refuses a trophy that isn't a name", () => {
+        const clearMenu = { ...fixture.raw.clearMenu, trophy: true };
+
+        expect(() => schema.ActivityTypes.parse(clearMenu)).toThrow(ZodError);
     });
 
     test("refuses a spot without the place it's in", () => {

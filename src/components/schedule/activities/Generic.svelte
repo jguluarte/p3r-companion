@@ -8,7 +8,7 @@
     let   { activity, withTitle, children, ...rest } = $props();
 
     const { game } = page.data;
-    const { story, tags, steps } = $derived(activity);
+    const { story, tags, steps, trophy } = $derived(activity);
 
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
@@ -17,9 +17,7 @@
     const isCompleted = $derived(game.activities.isCompleted(activity));
 
     function onchange(event) {
-        const { checked } = event.currentTarget;
-
-        checked
+        event.currentTarget?.checked
             ? game.activities.complete(activity)
             : game.activities.uncomplete(activity);
     }
@@ -39,6 +37,8 @@
             {activity.text}
 
             {@render withTitle?.()}
+
+            {#if trophy} <trophy>{trophy}</trophy> {/if}
         </text>
     </label>
 

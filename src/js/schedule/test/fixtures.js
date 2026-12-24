@@ -21,6 +21,7 @@ export const sellMaterials = activityOf(raw.sellMaterials);
 export const wildDuckBurger = activityOf(raw.wildDuckBurger);
 export const studyTogether = activityOf(raw.studyTogether);
 export const watchMovie = activityOf(raw.watchMovie);
+export const clearMenu = activityOf(raw.clearMenu);
 export const washDishes = activityOf(raw.washDishes);
 export const findKey = activityOf(raw.findKey);
 export const returnNotebook = activityOf(raw.returnNotebook);

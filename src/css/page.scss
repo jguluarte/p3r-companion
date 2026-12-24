@@ -929,7 +929,8 @@ month {
                 font-style: italic;
                 color: $text-color-alt;
 
-                rank {
+                rank,
+                trophy {
                     font-style: normal;
                 }
             }
@@ -1016,6 +1017,11 @@ month {
                 white-space: nowrap;
                 text-transform: capitalize;
                 color: var(--schedule-color);
+            }
+
+            trophy {
+                font-weight: 700;
+                color: $trophy;
             }
         }
 
