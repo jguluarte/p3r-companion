@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <!-- Drawn on a 24-unit grid: one unit is one pixel at 24px. -->
+    <g transform="scale(4.16667)">
+        <path fill-rule="evenodd" d="
+            M12 1 L22 3.75 V11 C22 17.4 17.5 21 12 23
+            C6.5 21 2 17.4 2 11 V3.75 Z
+            M12 4.1 L19 6 V11 C19 15.6 15.7 18.2 12 19.7
+            C8.3 18.2 5 15.6 5 11 V6 Z
+        "/>
+        <path opacity="0.4" d="
+            M12 4.1 L19 6 V11 C19 15.6 15.7 18.2 12 19.7
+            C8.3 18.2 5 15.6 5 11 V6 Z
+        "/>
+    </g>
+</svg>
