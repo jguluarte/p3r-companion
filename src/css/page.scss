@@ -763,8 +763,8 @@ main {
                 display: none;
             }
 
-            // A cell sizes its stamp and words from its own width, so ten fit
-            // in a row on an iPad upright. The longest names, "Almighty" and
+            // A cell's stamp and words shrink to fit its width when it is too
+            // narrow for their set sizes. The longest names, "Almighty" and
             // "Normal", are 3.8 and 4.3 times their font size wide
             element {
                 $element-name-fit: calc(100cqi / 3.8);
