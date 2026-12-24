@@ -159,6 +159,14 @@ $unregistered-opacity: 0.7;
     }
 }
 
+// A phone, upright or on its side
+@mixin phone {
+    @media (width <= $page-width-phone),
+        (orientation: landscape) and (height <= $page-height-phone) {
+        @content;
+    }
+}
+
 // A computer or an iPad on its side, the narrowest 1080px wide, with room
 // for a Persona's battle and fusion panels side by side. It goes by width,
 // since Storybook fits a tall canvas to the space it has
@@ -466,7 +474,6 @@ main {
         $box-corner-radius: 10px;
 
         --header-gap: 14px;
-        --header-wrap: wrap;
         --header-size: 15px;
         --level-value-size: 18px;
         --stat-gap: 12px;
@@ -502,7 +509,6 @@ main {
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
             --header-gap: 10px;
-            --header-wrap: nowrap;
             --header-size: 13px;
             --level-value-size: 14px;
             --stat-gap: 6px;
@@ -557,11 +563,10 @@ main {
 
         header {
             display: flex;
-            flex-wrap: var(--header-wrap);
+            flex-wrap: wrap;
             align-items: last baseline;
             gap: var(--header-gap);
             font-size: var(--header-size);
-            text-wrap-mode: var(--header-wrap);
 
             // the name and the heart item's two lines each run from the top
             // of their capitals to their baseline
@@ -610,7 +615,7 @@ main {
                 // at the right end where the tabs aren't in its row: a phone
                 // gives them a row of their own, and with room for both
                 // panels there are none
-                @media (width <= $page-width-phone) {
+                @include phone {
                     justify-items: end;
                     margin-left: auto;
                 }
@@ -631,7 +636,7 @@ main {
                 display: flex;
                 margin-left: auto;
 
-                @media (width <= $page-width-phone) {
+                @include phone {
                     flex-basis: 100%;
                 }
 
