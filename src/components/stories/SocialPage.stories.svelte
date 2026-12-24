@@ -14,8 +14,8 @@
         timelineOf,
     } from "@js/schedule/test/fixtures.js";
 
-    import Header from "../../Header.svelte";
-    import SocialPage from "../../../routes/social/+page.svelte";
+    import Header from "../Header.svelte";
+    import SocialPage from "../../routes/social/+page.svelte";
 
     const timeline = timelineOf(raw.foolRank1, raw.foolRank2);
     const majorArcana = new MajorArcana([arcana.fool]);
@@ -36,7 +36,7 @@
     const foolFormed = dataHaving([foolRank1, foolRank2]);
 
     const { Story } = defineMeta({
-        title: "Social/SocialBondList",
+        title: "Social page",
         render: onItsPage,
         ...defaultView(),
     });
