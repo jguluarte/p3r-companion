@@ -9,6 +9,7 @@ export class SocialBond {
     constructor(data, activities) {
         this.arcana = new Arcana(data.arcana);
         this.character = data.character;
+        this.reward = data.reward;
 
         this.rankUps = activities.filter(this.#isRaisedBy);
     }

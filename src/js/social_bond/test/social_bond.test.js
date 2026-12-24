@@ -14,9 +14,10 @@ import {
 import * as fixture from "./fixtures.js";
 
 describe("a Social Bond", () => {
-    test("has its Arcana and its character", () => {
+    test("has its Arcana, its character and its rank 10 reward", () => {
         expect(fixture.fool.arcana.name).toBe("fool");
         expect(fixture.fool.character).toBe("S.E.E.S.");
+        expect(fixture.fool.reward).toEqual({ persona: "Black Frost" });
     });
 
     test("throws on an Arcana the game doesn't have", () => {

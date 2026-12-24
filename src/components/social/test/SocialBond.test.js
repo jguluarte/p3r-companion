@@ -1,8 +1,9 @@
-import { cleanup, render } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
 import { fool } from "@js/social_bond/test/fixtures.js";
+import { blackFrost } from "@js/persona/test/fixtures.js";
 import { foolRank1, foolRank2 } from "@js/schedule/test/fixtures.js";
 
 import SocialBond from "@components/social/SocialBond.svelte";
@@ -17,7 +18,7 @@ afterEach(() => localStorage.clear());
 function renderCard(bond, completed) {
     const log = completed.map(({ id }) => id);
 
-    page.data.game = new Game([], { log });
+    page.data.game = new Game([blackFrost], { log });
 
     const { container } = render(SocialBond, { props: { bond } });
 
@@ -37,5 +38,37 @@ describe("a Social Bond's card", () => {
         const card = renderCard(fool, [foolRank1]);
 
         expect(card.dataset.arcana).toBe(fool.arcana.name);
+    });
+
+    test("hides its rank 10 reward until asked", () => {
+        renderCard(fool, [foolRank1]);
+
+        const button = screen.getByRole("button");
+        const persona = screen.queryByRole("link", { name: "Black Frost" });
+
+        expect(button.textContent).toBe("Show rank 10 reward");
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        expect(persona).toBe(null);
+    });
+
+    test("offers to hide its rank 10 reward once shown", async () => {
+        renderCard(fool, [foolRank1]);
+
+        const button = screen.getByRole("button");
+
+        await fireEvent.click(button);
+
+        expect(button.textContent).toBe("Hide rank 10 reward");
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+    });
+
+    test("links the Persona its rank 10 reward lets you fuse", async () => {
+        renderCard(fool, [foolRank1]);
+
+        await fireEvent.click(screen.getByRole("button"));
+
+        const persona = screen.getByRole("link", { name: "Black Frost" });
+
+        expect(persona.getAttribute("href")).toBe("#/personas/Black Frost");
     });
 });

@@ -6,6 +6,7 @@ import skillsYaml from "@data/skills.yaml?raw";
 import dlcYaml from "@data/dlc_packs.yaml?raw";
 import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
+import socialBondsYaml from "@data/social_bonds.yaml?raw";
 
 import { ARCANA } from "@constants";
 import { Persona } from "@js/persona/persona.js";
@@ -16,6 +17,7 @@ const arcana = jsyaml.load(arcanaYaml);
 const skills = jsyaml.load(skillsYaml);
 const personas = jsyaml.load(personasYaml);
 const schedule = jsyaml.load(scheduleYaml);
+const socialBonds = jsyaml.load(socialBondsYaml);
 
 const missing = (named, known) => [
     ...new Set(named).difference(new Set(known)),
@@ -75,6 +77,17 @@ describe("schedule.yaml", () => {
         const activities = days.flatMap((day) => day.activities);
 
         const named = activities.flatMap((activity) => activity.personas ?? []);
+        const known = personas.map(({ name }) => name);
+
+        const unknown = missing(named, known);
+
+        expect(unknown, "Personas personas.yaml doesn't have").toEqual([]);
+    });
+});
+
+describe("social_bonds.yaml", () => {
+    test("rewards only Personas personas.yaml has", () => {
+        const named = socialBonds.map(({ reward }) => reward.persona);
         const known = personas.map(({ name }) => name);
 
         const unknown = missing(named, known);
