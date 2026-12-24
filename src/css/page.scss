@@ -386,9 +386,9 @@ main {
         --stat-value-size: 18px;
         --title-gap: 10px;
         --element-columns: 10;
-        --element-min-height: 72px;
         --element-inset: 10px 4px;
         --element-gap: 4px;
+        --element-stamp-size: 40px;
         --element-name-size: 12px;
         --element-affinity-size: 13px;
 
@@ -402,7 +402,6 @@ main {
             --block-inset: 22px 32px;
             --name-size: 32px;
             --stat-columns: 1fr 1fr;
-            --element-min-height: 64px;
         }
 
         @media (width <= $page-width-phone) {
@@ -410,7 +409,6 @@ main {
             --block-inset: 16px;
             --name-size: 30px;
             --element-columns: 5;
-            --element-min-height: 60px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
@@ -427,9 +425,9 @@ main {
             --bar-height: 10px;
             --stat-value-size: 15px;
             --title-gap: 6px;
-            --element-min-height: 44px;
             --element-inset: 5px 2px;
             --element-gap: 1px;
+            --element-stamp-size: 24px;
             --element-name-size: 11px;
             --element-affinity-size: 12px;
         }
@@ -507,12 +505,7 @@ main {
             }
 
             element {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
                 gap: var(--element-gap);
-                min-height: var(--element-min-height);
                 padding: var(--element-inset);
 
                 font-size: var(--element-name-size);
@@ -522,6 +515,15 @@ main {
 
                 &:last-child {
                     border-right: 0;
+                }
+
+                // An iPad on its side is short on height and has the width
+                // for the stamp beside its words
+                @media (orientation: landscape) and (height > $page-height-phone) {
+                    grid-template-areas:
+                        "stamp element"
+                        "stamp affinity";
+                    column-gap: 8px;
                 }
 
                 @media (width <= $page-width-phone) {
@@ -626,34 +628,38 @@ section {
 
 elemental-affinities {
     element {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
+        display: grid;
+        grid-template-areas:
+            "stamp"
+            "element"
+            "affinity";
+        place-items: center;
+
+        // at the foot of the cell, so the words line up across a row
+        // whether or not a stamp sits above them
+        place-content: end center;
 
         color: $text-color;
-        text-shadow: 0 0 4px $bg-color;
-
         background: tint(var(--element-color), 14%, $bg-color);
 
         // The affinity's stamp, cut from the element's colour
         &::before {
             content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
+            grid-area: stamp;
+            width: var(--element-stamp-size);
+            aspect-ratio: 1;
 
             background: var(--element-color);
-            opacity: 0.8;
             mask: center / contain no-repeat;
         }
 
-        // The element's own name, not its affinity's
         > name,
         > acronym {
-            padding: 1px 5px;
+            grid-area: element;
+        }
 
-            background: $element-nameplate;
-            border-radius: 4px;
+        affinity {
+            grid-area: affinity;
         }
 
         &[data-affinity="normal"] {
@@ -667,15 +673,10 @@ elemental-affinities {
 
         &[data-affinity="weak"]::before {
             mask-image: url("../stamps/torn-x.svg");
-            mask-size: 100% 100%;
         }
 
-        &[data-affinity="resist"] {
-            background: tint(var(--element-color), 6%, $bg-color);
-
-            &::before {
-                mask: url("../stamps/bricks.svg") 0 0 / auto 100%;
-            }
+        &[data-affinity="resist"]::before {
+            mask-image: url("../stamps/bricks.svg");
         }
 
         &[data-affinity="null"]::before {
@@ -828,6 +829,8 @@ persona-list {
         }
 
         elemental-affinities {
+            --element-stamp-size: 16px;
+
             grid-auto-flow: column;
             grid-auto-columns: minmax(26px, 1fr);
             gap: 2px;
@@ -840,16 +843,9 @@ persona-list {
             }
 
             element {
-                display: grid;
-                place-items: center;
-                min-height: 28px;
                 padding: 2px 0;
 
                 border-radius: 5px;
-
-                > acronym {
-                    padding: 0 2px;
-                }
             }
         }
 

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <g transform="translate(-10 10) rotate(45 50 50)">
-        <path d="M50 -16 L60 -4 V66 H40 V-4 Z"/>
-        <rect x="26" y="66" width="48" height="10" rx="3"/>
+    <g transform="rotate(45 50 50)">
+        <path d="M50 -12 L58 0 V64 H42 V0 Z"/>
+        <rect x="26" y="64" width="48" height="12" rx="3"/>
         <rect x="44" y="76" width="12" height="20"/>
-        <circle cx="50" cy="101" r="8"/>
+        <circle cx="50" cy="103" r="9"/>
     </g>
 </svg>
