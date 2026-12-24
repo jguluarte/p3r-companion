@@ -1,9 +1,9 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { screens } from "@screens";
     import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
-    import { iPadLandscape, computer, onOfferedScreen } from "@screens";
 
     import Header from "../../Header.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
@@ -28,10 +28,9 @@
         component: PersonaDetail,
         render: onItsPage,
         args: { persona: fixture.jackFrost },
-        decorators: [onOfferedScreen],
         parameters: {
             sveltekit_experimental: { state: { page } },
-            viewport: { options: { iPadLandscape, computer } },
+            viewport: { options: screens },
         },
     });
 </script>
@@ -44,4 +43,4 @@
     </main>
 {/snippet}
 
-<Story name="Wide" />
+<Story name="Default" />
