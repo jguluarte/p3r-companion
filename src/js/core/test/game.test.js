@@ -10,6 +10,7 @@ import {
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { Device, Account } from "@js/core/storage.js";
+import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", () => {
@@ -35,7 +36,7 @@ describe("a new game", () => {
     afterEach(() => localStorage.clear());
 
     test("has nothing registered, whatever the device saved", () => {
-        Device.write({ registered: ["Pixie"] });
+        Device.write({ persona: ["Pixie"] });
 
         expect(Game.new().compendium.registered).toEqual([]);
     });
@@ -51,7 +52,7 @@ describe("the game's compendium", () => {
     });
 
     test("holds the Personas the device saved", async () => {
-        const save = { registered: ["Pixie"] };
+        const save = { persona: ["Pixie"] };
 
         localStorage.setItem("p3r-companion", JSON.stringify(save));
 
@@ -67,7 +68,7 @@ describe("the game's compendium", () => {
 
         const saved = JSON.parse(localStorage.getItem("p3r-companion"));
 
-        expect(saved.registered).toEqual(["Pixie"]);
+        expect(saved.persona).toEqual(["Pixie"]);
     });
 
     test("keeps a registered Persona when the game loads again", async () => {
@@ -89,6 +90,47 @@ describe("the game's compendium", () => {
         const reloaded = await Game.load();
 
         expect(reloaded.compendium.has(fixture.pixie)).toBe(false);
+    });
+});
+
+describe("the game's activities", () => {
+    afterEach(() => localStorage.clear());
+
+    test("are none in a save holding only registered Personas", async () => {
+        Device.write({ persona: ["Pixie"] });
+
+        const { activities } = await Game.load();
+
+        expect(activities.ids).toEqual([]);
+    });
+
+    test("save a completed activity to the device", async () => {
+        const { activities } = await Game.load();
+
+        activities.complete(stayAwake);
+
+        expect(Device.read().log).toEqual([stayAwake.id]);
+    });
+
+    test("keep a completed activity when the game loads again", async () => {
+        const { activities } = await Game.load();
+
+        activities.complete(stayAwake);
+
+        const reloaded = await Game.load();
+
+        expect(reloaded.activities.isCompleted(stayAwake)).toBe(true);
+    });
+
+    test("leave out an uncompleted activity on the next load", async () => {
+        const { activities } = await Game.load();
+
+        activities.complete(stayAwake);
+        activities.uncomplete(stayAwake);
+
+        const reloaded = await Game.load();
+
+        expect(reloaded.activities.isCompleted(stayAwake)).toBe(false);
     });
 });
 
@@ -147,13 +189,17 @@ describe("a save the game makes", () => {
 
         compendium.register(fixture.pixie);
 
-        expect(Device.read().savedAt).toBe(now.toISOString());
+        expect(Device.read().last_modified).toBe(now.toISOString());
     });
 });
 
 describe("the game with an account", () => {
-    const deviceSave = { registered: ["Jack Frost"] };
-    const accountSave = { registered: ["Pixie"] };
+    const deviceSave = {
+        persona: ["Jack Frost"],
+        log: [],
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
+    const accountSave = { ...deviceSave, persona: ["Pixie"] };
 
     const connectAccountHolding = (saved) => {
         const account = { saved, write: vi.fn() };
@@ -169,9 +215,19 @@ describe("the game with an account", () => {
     test("saves a registered Persona to the account", async () => {
         const account = connectAccountHolding(null);
         const { compendium } = await Game.load();
-        const save = expect.objectContaining({ registered: ["Pixie"] });
+        const save = expect.objectContaining({ persona: ["Pixie"] });
 
         compendium.register(fixture.pixie);
+
+        expect(account.write).toHaveBeenCalledWith(save);
+    });
+
+    test("saves a completed activity to the account", async () => {
+        const account = connectAccountHolding(null);
+        const { activities } = await Game.load();
+        const save = expect.objectContaining({ log: [buyTakoyaki.id] });
+
+        activities.complete(buyTakoyaki);
 
         expect(account.write).toHaveBeenCalledWith(save);
     });
@@ -179,8 +235,8 @@ describe("the game with an account", () => {
     test("loads saves that differ only in when they were made", async () => {
         const deviceTime = "2026-12-22T23:40:00.000Z";
         const accountTime = "2026-12-21T09:10:00.000Z";
-        const savedOnDevice = { ...accountSave, savedAt: deviceTime };
-        const savedOnAccount = { ...accountSave, savedAt: accountTime };
+        const savedOnDevice = { ...accountSave, last_modified: deviceTime };
+        const savedOnAccount = { ...accountSave, last_modified: accountTime };
 
         Device.write(savedOnDevice);
 
@@ -228,6 +284,18 @@ describe("the game with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
+    test("holds both saves when completed activities differ", async () => {
+        const savedOnDevice = { ...accountSave, log: [buyTakoyaki.id] };
+
+        connectAccountHolding(accountSave);
+
+        Device.write(savedOnDevice);
+        const { conflict } = await Game.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
     test("writes neither save while they differ", async () => {
         const account = connectAccountHolding(accountSave);
 
@@ -248,11 +316,26 @@ describe("the game with an account", () => {
 
         expect(account.write).not.toHaveBeenCalled();
     });
+
+    test("sends nothing when only completed activities differ", async () => {
+        const account = connectAccountHolding(accountSave);
+
+        Device.write({ ...accountSave, log: [buyTakoyaki.id] });
+        const { activities } = await Game.load();
+
+        activities.complete(stayAwake);
+
+        expect(account.write).not.toHaveBeenCalled();
+    });
 });
 
 describe("a conflict between saves", () => {
-    const deviceSave = { registered: ["Jack Frost"] };
-    const accountSave = { registered: ["Pixie"] };
+    const deviceSave = {
+        persona: ["Jack Frost"],
+        log: [],
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
+    const accountSave = { ...deviceSave, persona: ["Pixie"] };
 
     let account;
 

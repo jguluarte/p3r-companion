@@ -11,8 +11,8 @@ let load;
 
 beforeEach(() => {
     conflict = {
-        deviceSave: { savedAt: lastNight },
-        accountSave: { savedAt: thisMorning },
+        deviceSave: { last_modified: lastNight },
+        accountSave: { last_modified: thisMorning },
     };
 
     load = vi.fn();
@@ -46,15 +46,6 @@ describe("a save conflict", () => {
         const time = screen.getByText("Dec 23, 2026, 8:05 AM");
 
         expect(time.parentElement.textContent).toBe(line);
-    });
-
-    test("says when a save's time wasn't recorded", () => {
-        const line = "Last local save: time not recorded";
-
-        conflict.deviceSave = {};
-        render(SaveConflict, { props: { conflict, load } });
-
-        expect(screen.getAllByText(line)).toHaveLength(1);
     });
 
     test("loads the local save when it's picked", async () => {

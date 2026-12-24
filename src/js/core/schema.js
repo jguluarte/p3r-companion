@@ -1,6 +1,11 @@
 import { z } from "zod";
 
+import { now } from "@js/utils.js";
+
+const EmptyArray = z.array( z.string() ).default( [] );
+
 export const Save = z.object({
-    registered: z.array(z.string()).default([]),
-    savedAt: z.iso.datetime().optional(),
+    persona: EmptyArray,
+    log: EmptyArray,
+    last_modified: z.iso.datetime().default( now ),
 });

@@ -70,18 +70,28 @@ export const SOCIAL_STAT = constantFromList(strList(`
     charm courage academics
 `));
 
-// FIXME: not sure if we need this anymore...
-export const SCHEDULE_TYPE = constantFromList(strList(`
-    stat money social warning
+export const JOB = constantFromList(["cafe", "be blue v", "screen shot"]);
+
+export const LINKED_EPISODE = constantFromList(strList(`
+    akihiko junpei ken koromaru ryoji shinjiro
 `));
 
-export const LOCATION = constantFromList(
-    strList("dorm school tartarus")
-);
+export const LOCATION = constantFromList([
+    "dorm", "school", "tartarus", "beach", "station",
+    "strip mall", "paulownia mall", "naganaki shrine",
+]);
 
 export const ACTIVITY_TYPES = Object.freeze({
     STAT: "stat",
     SOCIAL: "social",
     PERSONA: "persona",
     FUSION: "fusion",
+    BRANCHED: "branched",
+    JOB: "job",
+    REQUEST: "request",
+    LINKED_EPISODE: "linked episode",
 })
+
+export const FLAG = constantFromList(
+    strList("hangout optional missable money warning deadline")
+);

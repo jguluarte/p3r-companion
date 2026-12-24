@@ -1032,7 +1032,8 @@ month {
                 font-style: italic;
                 color: $text-color-alt;
 
-                rank {
+                rank,
+                trophy {
                     font-style: normal;
                 }
             }
@@ -1103,6 +1104,12 @@ month {
                         border-radius: $arcana-corner-radius;
                     }
                 }
+
+                @each $flag, $color in $flag-color {
+                    &[data-type="#{$flag}"] {
+                        --tag-color: #{$color};
+                    }
+                }
             }
 
             rank {
@@ -1110,6 +1117,11 @@ month {
                 white-space: nowrap;
                 text-transform: capitalize;
                 color: var(--schedule-color);
+            }
+
+            trophy {
+                font-weight: 700;
+                color: $trophy;
             }
         }
 
@@ -1134,7 +1146,13 @@ month {
                 }
             }
 
-            &[data-type="warning"] {
+            @each $flag, $color in $flag-color {
+                &.#{$flag} {
+                    --schedule-color: #{$color};
+                }
+            }
+
+            &.warning {
                 font-style: italic;
             }
 
@@ -1246,8 +1264,13 @@ month {
             color: $text-color-alt;
 
             header,
+            branch,
             answer {
                 display: block;
+            }
+
+            branch + branch::before {
+                content: "or";
             }
 
             answer {
@@ -1257,6 +1280,11 @@ month {
                     content: "- ";
                 }
             }
+        }
+
+        steps {
+            display: grid;
+            padding-left: $line-text-inset;
         }
 
         social-link-event {

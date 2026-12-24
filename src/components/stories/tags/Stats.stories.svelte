@@ -2,7 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { Timeline } from "@js/schedule/timeline.js";
-    import { SCHEDULE_TYPE, SOCIAL_STAT } from "@constants";
+    import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
 
     import Day from "../../schedule/Day.svelte";
 
@@ -11,7 +11,7 @@
     const date = new Date("2009-04-21");
     const text = "An activity";
 
-    const entryRaising = (stat) => ({ type: SCHEDULE_TYPE.stat, stat, text });
+    const entryRaising = (stat) => ({ type: ACTIVITY_TYPES.STAT, stat, text });
     const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 </script>
 

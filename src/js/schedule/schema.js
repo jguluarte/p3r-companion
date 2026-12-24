@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 import {
-    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES
+    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES, JOB, LINKED_EPISODE,
+    FLAG, LOCATION
 } from "@constants";
 import { listify } from "@js/utils.js";
 
@@ -26,19 +27,20 @@ const auto    = (v) => z.literal(v).default(v);
 const StringList = listify( z.string() );
 
 const RankSchema = z.union([ z.string(), z.int() ]);
+const EpisodeSchema = z.union([ z.literal("ending"), z.int().positive() ]);
 
 
 export const Activity = z.strictObject({
+    id: z.string(),
     type: z.string(),
     text: z.string(),
     story: z.boolean().default(false),
-    location: z.string(),
+    flags: z.array( z.enum(FLAG) ),
+    location: z.enum(LOCATION),
     sub_location: z.string(),
     answers: z.array(z.any()),
-
-    get activities() {
-        return z.array(ActivityTypes);
-    }
+    steps: z.array(z.string()),
+    trophy: z.string(),
 }).partial();
 
 export const Stat = Activity.safeExtend({
@@ -47,26 +49,51 @@ export const Stat = Activity.safeExtend({
     rank: RankSchema.optional(),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
+export const Job = Activity.safeExtend({
+    type: auto(ACTIVITY_TYPES.JOB),
+    job: z.enum(JOB),
+    text: z.string().default("Part-time job"),
+});
+
+export const Request = Activity.safeExtend({
+    type: auto(ACTIVITY_TYPES.REQUEST),
+    request: z.int().positive(),
+});
+
+export const LinkedEpisode = Activity.safeExtend({
+    type: auto(ACTIVITY_TYPES.LINKED_EPISODE),
+    character: z.enum(LINKED_EPISODE),
+    episode: EpisodeSchema,
+    text: auto("Linked Episode"),
+});
+
 export const Arcana = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.SOCIAL),
     arcana: z.enum(ARCANA),
     rank: RankSchema.optional(),
 });
 
+export const Branched = Arcana.omit({ answers: true }).safeExtend({
+    type: auto(ACTIVITY_TYPES.BRANCHED),
+    answer_branches: z.array( z.array(z.any()) ),
+});
+
 export const Compendium = z.strictObject({
+    id: z.string().optional(),
     type: auto(ACTIVITY_TYPES.PERSONA),
     text: auto("Personas"),
     personas: StringList,
 });
 
 export const Fusion = z.strictObject({
+    id: z.string().optional(),
     type: auto(ACTIVITY_TYPES.FUSION),
     text: auto("Personas to Fuse"),
     fusions: StringList,
 });
 
 const _activityUnion = z.union([
-    Arcana, Compendium, Fusion, Stat,
+    Arcana, Branched, Compendium, Fusion, Stat, Job, Request, LinkedEpisode,
 
     // the default goes last
     Activity,

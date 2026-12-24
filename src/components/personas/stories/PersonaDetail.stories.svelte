@@ -15,7 +15,7 @@
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
 
-    const game = new Game(personas, registered);
+    const game = new Game(personas, { persona: registered });
     const page = { data: { game } };
 
     const { Story } = defineMeta({

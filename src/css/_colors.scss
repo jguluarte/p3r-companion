@@ -61,6 +61,9 @@ $story:            $lilac;
 // Schedule entries with no type
 $plain:            $slate;
 
+// A trophy's name on the line that earns it
+$trophy:           $sunflower;
+
 // Persona lines, in the Velvet Room's blue
 $velvet:           $cornflower;
 
@@ -129,10 +132,17 @@ $social-stats: academics, charm, courage;
 
 $schedule-color: (
     "stat":     $carnation,
-    "money":    $sunflower,
-    "warning":  $sunflower,
+    "job":      $sunflower,
     "persona":  $velvet,
     "fusion":   $velvet,
+    "request":  $teal,
+    "linked episode": $rose,
+);
+
+// Flags that colour their line, keyed as constants.js names them
+$flag-color: (
+    "money":    $sunflower,
+    "warning":  $sunflower,
 );
 
 // Places, keyed as schedule.yaml names them

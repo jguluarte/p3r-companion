@@ -1,12 +1,23 @@
 import * as schema from "./schema.js";
 
+// A save stored by an earlier version of the page names its fields
+// registered, completed and savedAt
+const parseSave = ({ registered, completed, savedAt, ...save }) => {
+    return schema.Save.parse({
+        persona: registered,
+        log: completed,
+        last_modified: savedAt,
+        ...save,
+    });
+};
+
 export class Device {
     static #key = "p3r-companion";
 
     static read() {
         const saved = JSON.parse(localStorage.getItem(Device.#key));
 
-        return saved ? schema.Save.parse(saved) : null;
+        return saved ? parseSave(saved) : null;
     }
 
     static write(save) {
@@ -51,9 +62,7 @@ export class Account {
 
         if (snapshot.metadata.fromCache) return null;
 
-        const saved = snapshot.exists
-            ? schema.Save.parse(snapshot.data())
-            : null;
+        const saved = snapshot.exists ? parseSave(snapshot.data()) : null;
 
         return new Account(document, saved);
     }
