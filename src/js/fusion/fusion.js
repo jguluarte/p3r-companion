@@ -9,7 +9,7 @@ const ARCANA_CHART = Chart.parse(jsyaml.load(chartYaml));
 function mixArcana(first, second) {
     const result = ARCANA_CHART[first.name][second.name];
 
-    return result ? new Arcana(result) : null;
+    return result ? new Arcana({ name: result }) : null;
 }
 
 const fusionLevel = (first, second) =>

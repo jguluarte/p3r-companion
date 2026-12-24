@@ -5,13 +5,13 @@ export class SocialBond {
 
     constructor(arcana, activities) {
         this.arcana = arcana;
-        this.character = arcana.socialBond.character;
+        this.character = arcana.character;
 
         this.rankUps = activities.filter(this.#isRaisedBy);
     }
 
     static every(activities) {
-        const withBond = Arcana.every().filter((arcana) => arcana.socialBond);
+        const withBond = Arcana.every().filter((arcana) => arcana.character);
 
         return withBond.map((arcana) => new SocialBond(arcana, activities));
     }

@@ -25,7 +25,7 @@ describe("a Social Bond", () => {
 
 describe("a Social Bond's rank-ups", () => {
     test("are the Schedule's lines of its Arcana that carry a rank", () => {
-        const arcana = new Arcana("fool");
+        const arcana = new Arcana({ name: "fool" });
         const schedule = [
             foolRank1,
             foolStory,
@@ -43,7 +43,7 @@ describe("a Social Bond's rank-ups", () => {
 
 describe("every Social Bond", () => {
     test("comes from an Arcana's entry, in arcana.yaml's order", () => {
-        const entries = jsyaml.load(arcanaYaml).filter((e) => e.social_bond);
+        const entries = jsyaml.load(arcanaYaml).filter((e) => e.character);
         const names = entries.map(({ name }) => name);
 
         const bonds = SocialBond.every([]);

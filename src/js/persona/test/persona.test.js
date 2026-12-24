@@ -14,7 +14,7 @@ describe("a Persona", () => {
     test("has a name, a level and its Arcana", () => {
         expect(fixture.pixie.name).toBe("Pixie");
         expect(fixture.pixie.level).toBe(2);
-        expect(fixture.pixie.arcana).toBe(new Arcana("lovers"));
+        expect(fixture.pixie.arcana).toBe(new Arcana({ name: "lovers" }));
     });
 
     test("throws on an Arcana the game doesn't have", () => {

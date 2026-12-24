@@ -1,8 +1,6 @@
 import { z } from "zod";
 
-const SocialBond = z.strictObject({ character: z.string() });
-
-export const Schema = z.strictObject({
+export const Arcana = z.strictObject({
     name: z.string(),
-    social_bond: SocialBond.optional(),
+    character: z.string().optional(),
 });

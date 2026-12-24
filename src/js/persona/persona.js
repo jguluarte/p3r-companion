@@ -17,7 +17,7 @@ export class Persona {
     constructor(data) {
         this.name = data.name;
         this.level = data.level;
-        this.arcana = new Arcana(data.arcana);
+        this.arcana = new Arcana({ name: data.arcana });
 
         this.prerequisites = data.prerequisite.map(prerequisiteFrom);
         this.#recipeNames = data.recipe;
