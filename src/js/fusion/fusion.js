@@ -17,17 +17,24 @@ const fusionLevel = (first, second) =>
 
 const byLevel = (first, second) => first.level - second.level;
 
+const isPair = (recipe) => recipe.length === 2;
+
 export class NormalFusion {
     #personas;
     #results;
+    #specialPairs;
 
     constructor(personas) {
         const results = personas
             .filter((persona) => !persona.isSpecialFusion)
             .toSorted(byLevel);
+        const specialRecipes = personas
+            .filter((persona) => persona.isSpecialFusion)
+            .map((persona) => persona.recipe);
 
         this.#personas = personas;
         this.#results = Map.groupBy(results, (persona) => persona.arcana);
+        this.#specialPairs = specialRecipes.filter(isPair);
     }
 
     recipesFor(persona) {
@@ -43,6 +50,8 @@ export class NormalFusion {
     }
 
     #fuse(first, second) {
+        if (this.#isSpecialPair(first, second)) return null;
+
         const arcana = mixArcana(first.arcana, second.arcana);
 
         if (!arcana) return null;
@@ -61,5 +70,11 @@ export class NormalFusion {
         const highest = candidates.at(-1);
 
         return reached ?? highest;
+    }
+
+    #isSpecialPair(first, second) {
+        return this.#specialPairs.some(
+            (pair) => pair.includes(first.name) && pair.includes(second.name),
+        );
     }
 }

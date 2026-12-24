@@ -51,6 +51,28 @@ describe("a pair of Personas", () => {
 
         expect(fusion.recipesFor(jackFrost)).toEqual([]);
     });
+
+    test("makes nothing where it is a special recipe", () => {
+        const { pixie, omoikane, jackFrost } = fixture;
+        const recipe = [pixie.name, omoikane.name];
+        const raw = { ...fixture.raw.blackFrost, recipe };
+        const blackFrost = Persona.fromYAML(raw);
+        const personas = [pixie, omoikane, jackFrost, blackFrost];
+        const fusion = new NormalFusion(personas);
+
+        expect(fusion.recipesFor(jackFrost)).toEqual([]);
+    });
+
+    test("still fuses where it is only part of a special recipe", () => {
+        const { pixie, silky, omoikane, jackFrost } = fixture;
+        const recipe = [pixie.name, silky.name, omoikane.name];
+        const raw = { ...fixture.raw.blackFrost, recipe };
+        const blackFrost = Persona.fromYAML(raw);
+        const personas = [pixie, omoikane, jackFrost, blackFrost];
+        const fusion = new NormalFusion(personas);
+
+        expect(fusion.recipesFor(jackFrost)).toEqual([[pixie, omoikane]]);
+    });
 });
 
 describe("the base game's recipes", () => {
