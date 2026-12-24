@@ -103,6 +103,11 @@ $unregistered-opacity: 0.7;
     text-underline-offset: $underline-offset;
 }
 
+@mixin checked-input {
+    background: $accent;
+    border-color: $accent;
+}
+
 @mixin check-box {
     $size: calc($touch-target / 2);
 
@@ -119,8 +124,7 @@ $unregistered-opacity: 0.7;
     cursor: pointer;
 
     &:checked {
-        background: $accent;
-        border-color: $accent;
+        @include checked-input;
 
         &::after {
             content: "";
@@ -376,6 +380,66 @@ settings {
     h2 {
         margin: 0;
         font-size: 20px;
+    }
+
+    dlc-packs {
+        display: block;
+
+        header {
+            padding-block: 12px 4px;
+
+            @include subheading;
+            font-size: 12px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: $touch-target;
+
+            border-top: $edge;
+            cursor: pointer;
+        }
+    }
+
+    [role="switch"] {
+        $track-width: $touch-target;
+        $track-height: 26px;
+        $thumb-inset: 3px;
+
+        appearance: none;
+        flex: none;
+        position: relative;
+        width: $track-width;
+        height: $track-height;
+        margin: 0;
+
+        background: $bg-color;
+        border: $edge;
+        border-radius: calc($track-height / 2);
+        cursor: pointer;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: $thumb-inset auto $thumb-inset $thumb-inset;
+            aspect-ratio: 1;
+
+            background: $text-color-alt;
+            border-radius: 50%;
+            transition: translate 0.15s;
+        }
+
+        &:checked {
+            @include checked-input;
+
+            &::after {
+                translate: $track-width - $track-height;
+                background: $bg-color;
+            }
+        }
     }
 }
 

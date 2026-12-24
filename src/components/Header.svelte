@@ -24,7 +24,7 @@
 
 <app-header bind:offsetHeight={height}>
     <group>
-        <Settings />
+        <Settings {game} />
         <GameState {game} onclick={showActiveSchedule} />
     </group>
 
