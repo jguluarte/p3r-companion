@@ -243,7 +243,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F, pick "Hello.", then "Let's hang out."
+      location: school
+      text: Talk to Chihiro on 2F
+      answers: ["Hello.", "Let's hang out."]
     - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
     - type: social
