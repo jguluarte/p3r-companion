@@ -2140,7 +2140,7 @@
       text: Open the 143F chest
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: required
+    - type: missable
       location: tartarus
       text: >-
         Rescue the missing person on floor 120 (a Social Link locks otherwise)
@@ -2614,7 +2614,7 @@
       text: Open the deepest Monad Passage chest on 171F
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: required
+    - type: missable
       location: tartarus
       text: Rescue the missing person on floor 146 (a Social Link needs it)
     - type: optional
