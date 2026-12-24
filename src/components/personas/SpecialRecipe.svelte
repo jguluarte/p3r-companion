@@ -12,6 +12,10 @@
     );
 </script>
 
-{#each recipe as ingredient (ingredient.name)}
-    <Ingredient persona={ingredient} />
-{/each}
+<special-recipe>
+    <title>Recipe for {persona.name}</title>
+
+    {#each recipe as ingredient (ingredient.name)}
+        <Ingredient persona={ingredient} />
+    {/each}
+</special-recipe>

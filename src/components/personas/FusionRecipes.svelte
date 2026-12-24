@@ -1,14 +1,24 @@
 <script>
+    import { FUSION } from "@constants";
+
     import Recipes from "./Recipes.svelte";
     import RecipesUsing from "./RecipesUsing.svelte";
+    import SpecialRecipe from "./SpecialRecipe.svelte";
 
     let { persona } = $props();
 
     const id = $props.id();
 
-    let isUsingChosen = $state(false);
+    const _map = new Map([
+        [FUSION.normal,  Recipes],
+        [FUSION.special, SpecialRecipe],
+    ]);
 
-    const isUsingShown = $derived(isUsingChosen || persona.isSpecialFusion);
+    const RecipesFor = $derived(
+        _map.get(persona.fusionType)
+    );
+
+    let isUsingChosen = $state(false);
 
     const showRecipesFor = () => isUsingChosen = false;
     const showRecipesUsing = () => isUsingChosen = true;
@@ -16,21 +26,19 @@
 
 <fusion-recipes>
     <tablist role="tablist">
-        {#if !persona.isSpecialFusion}
-            <button
-                id="{id}-for"
-                role="tab"
-                aria-selected={!isUsingShown}
-                onclick={showRecipesFor}
-            >
-                Recipes for
-            </button>
-        {/if}
+        <button
+            id="{id}-for"
+            role="tab"
+            aria-selected={!isUsingChosen}
+            onclick={showRecipesFor}
+        >
+            Recipes for
+        </button>
 
         <button
             id="{id}-using"
             role="tab"
-            aria-selected={isUsingShown}
+            aria-selected={isUsingChosen}
             onclick={showRecipesUsing}
         >
             Recipes using
@@ -38,20 +46,18 @@
     </tablist>
 
     {#key persona}
-        {#if !persona.isSpecialFusion}
-            <tabpanel
-                role="tabpanel"
-                aria-labelledby="{id}-for"
-                hidden={isUsingShown}
-            >
-                <Recipes {persona} />
-            </tabpanel>
-        {/if}
+        <tabpanel
+            role="tabpanel"
+            aria-labelledby="{id}-for"
+            hidden={isUsingChosen}
+        >
+            <RecipesFor {persona} />
+        </tabpanel>
 
         <tabpanel
             role="tabpanel"
             aria-labelledby="{id}-using"
-            hidden={!isUsingShown}
+            hidden={!isUsingChosen}
         >
             <RecipesUsing {persona} />
         </tabpanel>

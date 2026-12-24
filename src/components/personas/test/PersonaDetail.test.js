@@ -43,15 +43,17 @@ function renderDetail(persona) {
 }
 
 function renderRecipes(persona) {
-    return renderDetail(persona).querySelector("recipes");
+    renderDetail(persona);
+
+    return screen.getByRole("tabpanel", recipesFor);
 }
 
 async function renderRecipesUsing(persona) {
-    const detail = renderDetail(persona);
+    renderDetail(persona);
 
     await chooseTab(recipesUsing);
 
-    return detail.querySelector("recipes-using");
+    return screen.getByRole("tabpanel", recipesUsing);
 }
 
 function chooseTab(tab) {
@@ -390,10 +392,6 @@ describe("a Persona's recipes", () => {
 
         expect(recipes.getByText("None")).toBeTruthy();
     });
-
-    test("are left off for a special fusion", () => {
-        expect(renderRecipes(fixture.blackFrost)).toBeNull();
-    });
 });
 
 describe("a Persona's recipes using it", () => {
@@ -477,6 +475,7 @@ describe("a Persona's recipes using it", () => {
 
         expect(fusions.map(namesIn)).toEqual([
             [fixture.jackFrost.name, fixture.omoikane.name],
+            [fixture.jackOLantern.name, fixture.omoikane.name],
         ]);
     });
 });
@@ -508,13 +507,16 @@ describe("a Persona's fusion recipes", () => {
         expect(recipes).toBeNull();
     });
 
-    test("show a special fusion's recipes using it, its only list", () => {
+    test("show a special fusion's recipe first", () => {
         renderDetail(fixture.blackFrost);
 
-        const using = screen.getByRole("tabpanel", recipesUsing);
+        const tab = screen.getByRole("tab", recipesFor);
+        const recipe = screen.getByRole("tabpanel", recipesFor);
+        const using = screen.queryByRole("tabpanel", recipesUsing);
 
-        expect(screen.getAllByRole("tab")).toHaveLength(1);
-        expect(using).toBeTruthy();
+        expect(tab.getAttribute("aria-selected")).toBe("true");
+        expect(recipe).toBeTruthy();
+        expect(using).toBeNull();
     });
 
     test("are left off for a DLC Persona", () => {
@@ -547,6 +549,7 @@ describe("a Persona's fusion recipes", () => {
             const using = screen.getByRole("tabpanel", recipesUsing);
 
             expect(rowsIn(using)).toEqual([
+                [fixture.kingFrost.name, fixture.silky.name],
                 [fixture.blackFrost.name, fixture.omoikane.name],
             ]);
         });
@@ -602,6 +605,12 @@ describe("a special fusion's recipe", () => {
             fixture.jackOLantern.name,
             fixture.kingFrost.name,
         ]);
+    });
+
+    test("has no filter", () => {
+        const recipe = within(renderRecipes(fixture.blackFrost));
+
+        expect(recipe.queryByRole("searchbox")).toBeNull();
     });
 
     test("links an ingredient not registered to its page", () => {
