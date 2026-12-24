@@ -31,11 +31,11 @@
             <Ingredient persona={partner} />
 
             <result
-                data-arcana={result.arcana.name}
+                data-arcana={result.arcana}
                 data-registered={compendium.has(result)}
             >
                 <name><PersonaLink persona={result} /></name>
-                <arcana>{result.arcana.name}</arcana>
+                <arcana>{result.arcana}</arcana>
                 <level>Lvl {result.level}</level>
             </result>
         </fusion>

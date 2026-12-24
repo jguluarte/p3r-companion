@@ -16,7 +16,7 @@
 
 {#snippet inPersona(args)}
     <main>
-        <persona data-arcana={args.persona.arcana.name}>
+        <persona data-arcana={args.persona.arcana}>
             <Stats {...args} />
         </persona>
     </main>
