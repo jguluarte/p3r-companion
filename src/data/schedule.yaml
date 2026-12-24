@@ -1979,18 +1979,29 @@
       rank: 3
       answers: [Any]
   evening:
-    - type: social
-      arcana: tower
-      location: club escapade
-      text: >-
-        Monk upstairs, bartender downstairs, both dancers, the two by the
-        fortune teller, then the bartender
-    - type: social
-      arcana: tower
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Monk upstairs
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Bartender downstairs
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Both dancers
+    - location: paulownia mall
+      sub_location: club escapade
+      text: The two by the fortune teller
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Bartender again
+    - location: paulownia mall
+      sub_location: club escapade
       text: Drinks in order
       answers: [Margarita, Bloody Mary, Screwdriver, Oolong Tea]
     - type: social
       arcana: tower
+      location: paulownia mall
+      sub_location: club escapade
       text: Monk
       rank: 1
 
