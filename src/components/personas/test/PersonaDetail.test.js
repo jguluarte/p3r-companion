@@ -1,17 +1,48 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT, STAT, STAT_ACRONYM } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+const personas = [
+    fixture.pixie,
+    fixture.silky,
+    fixture.omoikane,
+    fixture.jackFrost,
+];
+
+beforeEach(() => (page.data.game = new Game(personas)));
+
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderDetail(persona) {
     const { container } = render(PersonaDetail, { props: { persona } });
 
     return container.querySelector("persona");
+}
+
+function renderRecipes(persona) {
+    return renderDetail(persona).querySelector("recipes");
+}
+
+function register(...registered) {
+    const { compendium } = page.data.game;
+
+    registered.forEach((persona) => compendium.register(persona));
+}
+
+function namesIn(pair) {
+    const links = within(pair).getAllByRole("link");
+
+    return links.map((link) => link.textContent);
 }
 
 function statLabel(persona, stat) {
@@ -198,5 +229,55 @@ describe("a Persona's affinities", () => {
         const ice = screen.getByRole("img", { name: label });
 
         expect(ice.dataset.affinity).toBe(AFFINITY.null);
+    });
+});
+
+describe("a Persona's recipes", () => {
+    test("name both Personas of each pair registered", () => {
+        register(fixture.pixie, fixture.silky, fixture.omoikane);
+
+        const recipes = renderRecipes(fixture.jackFrost);
+        const pairs = [...recipes.querySelectorAll("pair")].map(namesIn);
+
+        expect(pairs).toEqual([
+            [fixture.pixie.name, fixture.omoikane.name],
+            [fixture.silky.name, fixture.omoikane.name],
+        ]);
+    });
+
+    test("show an ingredient's Arcana and level", () => {
+        register(fixture.pixie, fixture.omoikane);
+        renderRecipes(fixture.jackFrost);
+
+        const link = screen.getByRole("link", { name: fixture.omoikane.name });
+        const omoikane = within(link.closest("ingredient"));
+        const arcana = fixture.omoikane.arcana.name;
+        const level = `Lv ${fixture.omoikane.level}`;
+
+        expect(omoikane.getByText(arcana)).toBeTruthy();
+        expect(omoikane.getByText(level)).toBeTruthy();
+    });
+
+    test("leave out a pair with a Persona not registered", () => {
+        register(fixture.pixie, fixture.omoikane);
+
+        const recipes = renderRecipes(fixture.jackFrost);
+        const pairs = [...recipes.querySelectorAll("pair")].map(namesIn);
+
+        expect(pairs).toEqual([[fixture.pixie.name, fixture.omoikane.name]]);
+    });
+
+    test("count the pairs left out", () => {
+        register(fixture.pixie, fixture.omoikane);
+
+        const recipes = within(renderRecipes(fixture.jackFrost));
+
+        expect(recipes.getByText("Hidden until registered: 1")).toBeTruthy();
+    });
+
+    test("are None for a special fusion", () => {
+        const recipes = within(renderRecipes(fixture.blackFrost));
+
+        expect(recipes.getByText("None")).toBeTruthy();
     });
 });

@@ -1,5 +1,6 @@
 <script>
     import Stats from "./Stats.svelte";
+    import Recipes from "./Recipes.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -18,4 +19,6 @@
     </affinities>
 
     <Stats {persona} />
+
+    <Recipes {persona} />
 </persona>

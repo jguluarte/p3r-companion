@@ -1,14 +1,28 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import * as fixture from "@js/persona/test/fixtures.js";
+    import { Game } from "@js/core/game.svelte.js";
 
     import PersonaDetail from "../PersonaDetail.svelte";
+
+    const registeredInApril = [
+        "Pixie",
+        "Silky",
+        "Angel",
+        "Orpheus",
+        "Forneus",
+        "Apsaras",
+        "Ara Mitama",
+    ];
+
+    const game = new Game(Game.new().personas, registeredInApril);
+    const page = { data: { game } };
 
     const { Story } = defineMeta({
         title: "Personas/PersonaDetail",
         component: PersonaDetail,
         render: inMain,
+        parameters: { sveltekit_experimental: { state: { page } } },
     });
 </script>
 
@@ -18,4 +32,4 @@
     </main>
 {/snippet}
 
-<Story name="PersonaDetail" args={{ persona: fixture.jackFrost }} />
+<Story name="PersonaDetail" args={{ persona: game.persona("Jack Frost") }} />

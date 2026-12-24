@@ -490,9 +490,15 @@ main {
             font-size: var(--subheading-size);
         }
 
-        affinities {
+        affinities,
+        recipes {
             display: grid;
             gap: var(--title-gap);
+        }
+
+        pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
         }
 
         elemental-affinities {
