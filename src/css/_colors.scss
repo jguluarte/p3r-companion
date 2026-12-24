@@ -112,6 +112,9 @@ $element-colors: (
     "almighty":  $orchid,
 );
 
+// The plate behind an element's name, dense so its stamp can't fight the name
+$element-nameplate: tint($bg-color, 92%);
+
 // Schedule types, keyed as schedule.yaml names them
 // The stats a stat activity raises, all coloured as "stat"
 $social-stats: academics, charm, courage;

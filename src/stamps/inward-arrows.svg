@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <path d="M50 34 L28 12 H41 V0 H59 V12 H72 Z" transform="rotate(0 50 50)"/>
-    <path d="M50 34 L28 12 H41 V0 H59 V12 H72 Z" transform="rotate(90 50 50)"/>
-    <path d="M50 34 L28 12 H41 V0 H59 V12 H72 Z" transform="rotate(180 50 50)"/>
-    <path d="M50 34 L28 12 H41 V0 H59 V12 H72 Z" transform="rotate(270 50 50)"/>
-</svg>

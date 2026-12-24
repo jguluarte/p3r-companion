@@ -647,10 +647,12 @@ elemental-affinities {
             mask: center / contain no-repeat;
         }
 
-        affinity {
+        // The element's own name, not its affinity's
+        > name,
+        > acronym {
             padding: 1px 5px;
 
-            background: tint($bg-color, 70%);
+            background: $element-nameplate;
             border-radius: 4px;
         }
 
@@ -685,7 +687,7 @@ elemental-affinities {
         }
 
         &[data-affinity="drain"]::before {
-            mask-image: url("../stamps/inward-arrows.svg");
+            mask-image: url("../stamps/plus.svg");
         }
     }
 }
@@ -845,7 +847,7 @@ persona-list {
 
                 border-radius: 5px;
 
-                affinity {
+                > acronym {
                     padding: 0 2px;
                 }
             }
