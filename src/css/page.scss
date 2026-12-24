@@ -166,13 +166,6 @@ $unregistered-opacity: 0.7;
     @return min($size, math.div($size, $width) * 100vw);
 }
 
-// A phone on its side
-@mixin phone-on-its-side {
-    @media (orientation: landscape) and (height <= $page-height-phone) {
-        @content;
-    }
-}
-
 // A computer or an iPad on its side, the narrowest 1080px wide, with room
 // for a Persona's battle and fusion panels side by side. It goes by width,
 // since Storybook fits a tall canvas to the space it has
@@ -506,7 +499,7 @@ main {
             --element-stamp-size: 30px;
         }
 
-        @include phone-on-its-side {
+        @media (orientation: landscape) and (height <= $page-height-phone) {
             --header-gap: 10px;
             --header-size: 13px;
             --level-value-size: 14px;
@@ -619,14 +612,16 @@ main {
                 --item-size: #{shrinks-below($full-size-width, $item-size)};
             }
 
-            @include phone-on-its-side {
+            @media (orientation: landscape) and (height <= $page-height-phone) {
                 --heart-label-size: 10px;
                 --item-size: 14px;
             }
 
-            // the name and the heart item's two lines each run from the top
-            // of their capitals to their baseline
+            // the row's type each runs from the top of its capitals to its
+            // baseline, so the row ends on the baseline
             name,
+            arcana,
+            level,
             heart-item > * {
                 text-box: trim-both cap alphabetic;
             }
@@ -638,15 +633,16 @@ main {
             }
 
             arcana {
-                display: inline-flex;
-                align-items: center;
-                gap: 7px;
                 font-weight: 600;
                 text-transform: capitalize;
                 color: var(--arcana-color);
 
+                // centred on the capitals
                 &::before {
                     content: "";
+                    display: inline-block;
+                    margin-right: 7px;
+                    vertical-align: calc(0.5cap - $arcana-mark / 2);
                     width: $arcana-mark;
                     height: $arcana-mark;
                     background: var(--arcana-color);
@@ -655,44 +651,23 @@ main {
                 }
             }
 
+            // the row's free space comes after the level, so the heart item
+            // sits just before the tabs, or at the row's right end where they
+            // aren't in it
             level {
+                margin-right: auto;
                 color: $text-color-alt;
-
-                // a phone on its side leaves the row's free space after the
-                // level, so the heart item sits just before the tabs
-                @include phone-on-its-side {
-                    margin-right: auto;
-                }
 
                 value {
                     font-size: var(--level-value-size);
                 }
             }
 
-            // after the level on an iPad upright, with the tabs at the row's
-            // right end
             heart-item {
                 display: grid;
+                justify-items: end;
                 row-gap: $heart-item-gap * 1cap;
                 font-size: var(--item-size);
-
-                // at the right end where the tabs aren't in its row: an
-                // upright phone gives them a row of their own, and with room
-                // for both panels there are none
-                @media (width <= $page-width-phone) {
-                    justify-items: end;
-                    margin-left: auto;
-                }
-
-                // and just before the tabs on a phone on its side
-                @include phone-on-its-side {
-                    justify-items: end;
-                }
-
-                @include room-for-both-panels {
-                    justify-items: end;
-                    margin-left: auto;
-                }
 
                 // the label's last letter ends at the name's right edge, not
                 // its tracking
@@ -704,24 +679,33 @@ main {
 
             tablist {
                 display: flex;
-                margin-left: auto;
+                align-self: stretch;
 
                 @media (width <= $page-width-phone) {
                     grid-column: 1 / -1;
-                    margin-left: 0;
-                }
-
-                // the level's margin holds the free space before them
-                @include phone-on-its-side {
-                    margin-left: 0;
                 }
 
                 @include room-for-both-panels {
                     display: none;
                 }
 
+                // as tall as the row, the chosen one's underline on the
+                // name's baseline, as the app header's tabs fill theirs;
+                // their touch target reaches past the row's top and foot
                 [role="tab"] {
                     flex: 1;
+                    position: relative;
+                    min-height: 0;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: calc((100% - $touch-target) / 2) 0;
+                    }
+
+                    @media (width <= $page-width-phone) {
+                        min-height: $touch-target;
+                    }
                 }
             }
         }
