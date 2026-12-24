@@ -71,9 +71,10 @@ export const LINKED_EPISODE = constantFromList(strList(`
     akihiko junpei ken koromaru ryoji shinjiro
 `));
 
-export const LOCATION = constantFromList(
-    strList("dorm school tartarus")
-);
+export const LOCATION = constantFromList([
+    "dorm", "school", "tartarus", "beach", "station",
+    "strip mall", "paulownia mall", "naganaki shrine",
+]);
 
 export const ACTIVITY_TYPES = Object.freeze({
     STAT: "stat",

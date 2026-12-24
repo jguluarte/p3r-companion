@@ -54,7 +54,8 @@
       text: Buy Weird Takoyaki (a later day is fine if short on cash)
     - type: stat
       stat: courage
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: House of the Deceased
   evening:
     - location: tartarus
@@ -109,7 +110,8 @@
       text: Buy Mad Bull
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
 
 - date: 2009-04-24
@@ -127,7 +129,8 @@
   evening:
     - type: stat
       stat: courage
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: House of the Deceased
 
 - date: 2009-04-25
@@ -147,7 +150,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-04-26
@@ -161,7 +165,8 @@
     - type: stat
       stat: courage
       location: strip mall
-      text: Wild Duck Burger
+      sub_location: wild duck burger
+      text: Eat a burger
 
 - date: 2009-04-27
   afternoon:
@@ -172,14 +177,16 @@
   after_school:
     - type: social
       arcana: emperor
-      location: faculty office
+      location: school
+      sub_location: faculty office
       text: Join the student council, then enter the council room
       rank: 1
   evening:
     - type: stat
       stat: academics
       location: strip mall
-      text: Wakatsu Kitchen
+      sub_location: wakatsu kitchen
+      text: Eat a meal
 
 - date: 2009-04-28
   after_school:
@@ -195,7 +202,8 @@
     - type: stat
       stat: courage
       location: strip mall
-      text: Wild Duck Burger
+      sub_location: wild duck burger
+      text: Eat a burger
       rank: 2
 
 - date: 2009-04-29
@@ -236,7 +244,8 @@
 
 - date: 2009-05-01
   evening:
-    - location: club escapade
+    - location: paulownia mall
+      sub_location: club escapade
       text: Buy both notes from the suspicious man
     - type: stat
       stat: courage
@@ -310,7 +319,8 @@
     - type: stat
       stat: courage
       location: strip mall
-      text: Wild Duck Burger
+      sub_location: wild duck burger
+      text: Eat a burger
 
 - date: 2009-05-06
   afternoon:
@@ -323,7 +333,8 @@
       arcana: hanged man
       location: naganaki shrine
       text: Give Maiko the Weird Takoyaki and Mad Bull, pick "Of course."
-    - location: velvet room
+    - location: paulownia mall
+      sub_location: velvet room
       text: Summon Valkyrie from the compendium
     - type: social
       arcana: strength
@@ -334,7 +345,8 @@
     - type: stat
       stat: courage
       location: strip mall
-      text: Wild Duck Burger
+      sub_location: wild duck burger
+      text: Eat a burger
       rank: 3
 
 - date: 2009-05-07
@@ -346,21 +358,24 @@
   evening:
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
 
 - date: 2009-05-08
   after_school:
     - type: social
       arcana: temperance
-      location: home economics room
+      location: school
+      sub_location: home economics room
       text: Greet Bebe, join the fashion club
       rank: 1
   evening:
     - type: stat
       stat: courage
       location: strip mall
-      text: Wild Duck Burger
+      sub_location: wild duck burger
+      text: Eat a burger
 
 - date: 2009-05-09
   dark_hour:
@@ -388,7 +403,8 @@
       text: >-
         Missable: Junpei: get the handheld game console, finish the request
     - type: money
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: "Optional: Rarity fortune reading for more money tonight"
     - location: tartarus
       text: Go to Tartarus
@@ -425,7 +441,8 @@
       text: Command room video
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
 
 - date: 2009-05-12
@@ -464,7 +481,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course (Gourmand trophy)"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course (Gourmand trophy)
 
 - date: 2009-05-15
   afternoon:
@@ -542,7 +560,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-05-24
@@ -558,7 +577,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-05-25
   lunch:
@@ -571,11 +591,13 @@
       text: Stay awake in class
   after_school:
     - type: optional
-      location: faculty office hallway
+      location: school
+      sub_location: faculty office hallway
       text: Mitsuru's exam reward
     - type: social
       arcana: emperor
-      location: council room
+      location: school
+      sub_location: council room
       text: Hidetoshi
       rank: 2
       answers: [2]
@@ -587,7 +609,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
       rank: 3
 
 - date: 2009-05-26
@@ -628,7 +651,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-05-29
   afternoon:
@@ -660,7 +684,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-05-31
@@ -676,7 +701,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-06-01
   after_school:
@@ -737,7 +763,8 @@
 
 - date: 2009-06-05
   after_school:
-    - location: flower shop
+    - location: station
+      sub_location: flower shop
       text: Buy Buff Potato Sprout
     - type: social
       arcana: temperance
@@ -750,7 +777,8 @@
       text: Plant Buff Potato Sprout
     - type: stat
       stat: courage
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: House of the Deceased
 
 - date: 2009-06-06
@@ -766,7 +794,8 @@
       text: Pay the man in a suit ¥20,000
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-06-07
@@ -781,7 +810,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-06-08
   dark_hour:
@@ -792,7 +822,8 @@
   after_school:
     - type: stat
       stat: courage
-      location: nurse's office
+      location: school
+      sub_location: nurse's office
       text: Drink the medicine
       rank: 4
     - type: social
@@ -819,7 +850,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-06-11
@@ -832,7 +864,8 @@
   evening:
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
 
 - date: 2009-06-12
@@ -845,7 +878,8 @@
   evening:
     - type: stat
       stat: courage
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: House of the Deceased
   dark_hour:
     - type: social
@@ -880,7 +914,8 @@
     - request: 28
       text: "Missable: Akihiko: get Protein, finish the request"
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -905,7 +940,8 @@
       text: Sell materials (under ¥100,000? reload)
     - type: stat
       stat: courage
-      location: nurse's office
+      location: school
+      sub_location: nurse's office
       text: >-
         Drink the medicine (go in twice if you took Elizabeth's medicine
         request)
@@ -940,7 +976,8 @@
   after_school:
     - type: social
       arcana: fortune
-      location: art room 1f
+      location: school
+      sub_location: art room 1f
       text: Join the art club
       rank: 1
   evening:
@@ -949,7 +986,8 @@
       text: Harvest the potato (Eat Your Veggies, Peas!)
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-06-18
@@ -972,7 +1010,8 @@
   evening:
     - type: stat
       stat: courage
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: House of the Deceased
 
 - date: 2009-06-20
@@ -995,7 +1034,8 @@
     - type: stat
       stat: courage
       location: strip mall
-      text: Wild Duck Burger
+      sub_location: wild duck burger
+      text: Eat a burger
       rank: 5
 
 - date: 2009-06-22
@@ -1052,7 +1092,8 @@
   evening:
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
 
 - date: 2009-06-26
@@ -1065,7 +1106,8 @@
   evening:
     - type: stat
       stat: courage
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: House of the Deceased
 
 - date: 2009-06-27
@@ -1091,7 +1133,8 @@
     - type: stat
       stat: courage
       location: strip mall
-      text: Wild Duck Burger
+      sub_location: wild duck burger
+      text: Eat a burger
 
 - date: 2009-06-29
   afternoon:
@@ -1129,11 +1172,13 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - type: stat
       stat: courage
-      location: nurse's office
+      location: school
+      sub_location: nurse's office
       text: Drink the medicine
     - type: social
       arcana: temperance
@@ -1142,9 +1187,11 @@
       answers: [2, 1, 1]
   evening:
     - type: missable
-      location: club escapade
-      sub_location: bartender
-      text: Buy the Fashionable item (Black Quartz cuts the price)
+      location: paulownia mall
+      sub_location: club escapade
+      text: >-
+        Buy the Fashionable item from the bartender (Black Quartz cuts the
+        price)
     - job: cafe
       location: paulownia mall
 
@@ -1167,7 +1214,8 @@
       rank: 6
       answers: [Any, 2]
   evening:
-    - location: club escapade
+    - location: paulownia mall
+      sub_location: club escapade
       text: Buy Revenge Site Note
     - type: stat
       stat: courage
@@ -1191,7 +1239,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-07-04
   after_school:
@@ -1231,7 +1280,8 @@
   evening:
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
 
 - date: 2009-07-07
@@ -1270,7 +1320,8 @@
   after_school:
     - request: 42
       text: Accept the Elizabeth request
-    - location: pharmacy
+    - location: strip mall
+      sub_location: pharmacy
       text: Buy 4 Super Cat Food
     - location: station
       sub_location: outskirts
@@ -1343,7 +1394,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
   dark_hour:
     - type: social
       arcana: death
@@ -1407,7 +1459,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-07-20
   daytime:
@@ -1437,7 +1490,8 @@
   evening:
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
 
 - date: 2009-07-24
@@ -1493,7 +1547,8 @@
   evening:
     - type: stat
       stat: charm
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: High School of Youth
       rank: maxed
 
@@ -1509,7 +1564,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-07-30
@@ -1521,7 +1577,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-01
   evening:
@@ -1536,7 +1593,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-03
   daytime:
@@ -1549,7 +1607,8 @@
     - request: 43
       text: "Missable: Fuuka: get Christmas Star, finish the request"
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -1580,7 +1639,8 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - type: social
       arcana: strength
@@ -1602,7 +1662,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-08-06
@@ -1627,7 +1688,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
   dark_hour:
     - type: social
       arcana: death
@@ -1657,7 +1719,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-10
   daytime:
@@ -1730,7 +1793,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-08-20
@@ -1742,7 +1806,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-21
   daytime:
@@ -1755,7 +1820,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-22
   daytime:
@@ -1763,7 +1829,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-08-23
@@ -1786,7 +1853,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-24
   daytime:
@@ -1818,7 +1886,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-08-27
@@ -1847,7 +1916,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-28
   daytime:
@@ -1860,7 +1930,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-29
   daytime:
@@ -1872,7 +1943,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-08-30
@@ -1888,7 +1960,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-08-31
   daytime:
@@ -1919,7 +1992,8 @@
   evening:
     - type: stat
       stat: academics
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: You're the Answer
 
 - date: 2009-09-03
@@ -1930,7 +2004,8 @@
       rank: 1
   evening:
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -1958,7 +2033,8 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - text: >-
         Mitsuru: take the envelope to Shinjiro in the station alley, spend time
@@ -1967,7 +2043,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
 
 - date: 2009-09-05
   dark_hour:
@@ -1987,7 +2064,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course (Peak Performance)"
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course (Peak Performance)
       rank: maxed
 
 - date: 2009-09-07
@@ -2029,7 +2107,8 @@
     - type: stat
       stat: [academics, charm, courage]
       location: strip mall
-      text: Wild Duck Burger Big Eater Challenge
+      sub_location: wild duck burger
+      text: Big Eater Challenge
       answers: [2, 1, 2]
 
 - date: 2009-09-10
@@ -2180,7 +2259,8 @@
       answers: [2, Any, 1]
   evening:
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -2209,7 +2289,8 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - type: social
       arcana: hermit
@@ -2280,7 +2361,8 @@
   after_school:
     - type: social
       arcana: emperor
-      location: council room
+      location: school
+      sub_location: council room
       text: Hidetoshi
       rank: 8
       answers: [Any, 1]
@@ -2655,13 +2737,15 @@
   after_school:
     - type: social
       arcana: emperor
-      location: council room
+      location: school
+      sub_location: council room
       text: Hidetoshi
       rank: 9
       answers: [1]
   evening:
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -2688,7 +2772,8 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - type: social
       arcana: priestess
@@ -2783,7 +2868,8 @@
   daytime:
     - type: optional
       text: "Shopping channel: Japanese Doll set"
-    - location: flower shop
+    - location: station
+      sub_location: flower shop
       text: Buy a White Flower
     - type: social
       arcana: sun
@@ -2798,7 +2884,8 @@
 
 - date: 2009-11-09
   evening:
-    - location: club escapade
+    - location: paulownia mall
+      sub_location: club escapade
       text: Buy all notes from the suspicious man
     - location: strip mall
       sub_location: net cafe
@@ -2919,7 +3006,8 @@
   after_school:
     - type: social
       arcana: empress
-      location: faculty office hallway
+      location: school
+      sub_location: faculty office hallway
       text: Mitsuru
       rank: 1
   evening:
@@ -2979,7 +3067,8 @@
       text: Story event
       rank: 9
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -3005,7 +3094,8 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - type: social
       arcana: sun
@@ -3026,7 +3116,8 @@
   after_school:
     - type: social
       arcana: emperor
-      location: council room
+      location: school
+      sub_location: council room
       text: Hidetoshi
       rank: 10
   evening:
@@ -3051,7 +3142,8 @@
 
 - date: 2009-12-03
   evening:
-    - location: club escapade
+    - location: paulownia mall
+      sub_location: club escapade
       text: Buy all notes from the suspicious man
     - location: dorm
       text: "Dorm computer: Ninja Fansite Note"
@@ -3156,7 +3248,8 @@
       text: Mitsuru
       rank: 10
   evening:
-    - location: club escapade
+    - location: paulownia mall
+      sub_location: club escapade
       text: Buy another Dating Site Note
     - location: dorm
       text: "Dorm computer: Dating Site Note, pick the old couple"
@@ -3284,7 +3377,8 @@
       rank: 10
   evening:
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -3313,7 +3407,8 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - location: dorm
       text: "Dorm computer: Veggie Farmer Sim"
@@ -3408,7 +3503,8 @@
 - date: 2010-01-02
   daytime:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
   evening:
     - type: optional
@@ -3418,7 +3514,8 @@
 - date: 2010-01-03
   daytime:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
   evening:
     - type: stat
@@ -3429,7 +3526,8 @@
 - date: 2010-01-04
   daytime:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
   evening:
     - text: Tea with Mitsuru
@@ -3486,7 +3584,8 @@
 - date: 2010-01-10
   daytime:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
   evening:
     - text: "Aigis: garden with her"
@@ -3494,7 +3593,8 @@
 - date: 2010-01-11
   daytime:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
   evening:
     - type: stat
@@ -3514,7 +3614,8 @@
       answers: [1]
   evening:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
 
 - date: 2010-01-13
@@ -3536,7 +3637,8 @@
       answers: [2, 1, Any]
   evening:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
 
 - date: 2010-01-15
@@ -3561,10 +3663,12 @@
 - date: 2010-01-17
   daytime:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
   evening:
-    - location: club escapade
+    - location: paulownia mall
+      sub_location: club escapade
       text: Talk to the suspicious-looking man, agree to meet the Messiah
 
 - date: 2010-01-18
@@ -3599,7 +3703,8 @@
       text: Yukari
       rank: 10
   evening:
-    - location: club escapade
+    - location: paulownia mall
+      sub_location: club escapade
       text: Buy Believer's Blog Note
     - location: dorm
       text: "Dorm computer: Believer's Blog Note"
@@ -3610,7 +3715,8 @@
       text: Story event (only if you gave Junpei the White Flower in November)
   evening:
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
@@ -3691,7 +3797,8 @@
     - type: money
       text: Sell materials (under ¥100,000? reload)
     - type: optional
-      location: police station
+      location: paulownia mall
+      sub_location: police station
       text: Reward
     - type: social
       arcana: aeon
@@ -3700,7 +3807,8 @@
       answers: [2, Any, 1]
   evening:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
 
 - date: 2010-01-23
@@ -3716,11 +3824,13 @@
 - date: 2010-01-24
   daytime:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
   evening:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
 
 - date: 2010-01-25
@@ -3732,7 +3842,8 @@
       text: Catch up any Social Link that's behind, else arcade
   evening:
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
 
 - date: 2010-01-26
@@ -3742,10 +3853,12 @@
       text: Aigis
       rank: 10
   evening:
-    - location: velvet room
+    - location: paulownia mall
+      sub_location: velvet room
       text: Receive the Colorless Mask
     - type: optional
-      location: arcade
+      location: paulownia mall
+      sub_location: arcade
       text: Raise Persona stats
 
 - date: 2010-01-27
@@ -3799,7 +3912,8 @@
     - type: deadline
       text: "Point of no return: buy what you need"
     - type: optional
-      location: club escapade
+      location: paulownia mall
+      sub_location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
