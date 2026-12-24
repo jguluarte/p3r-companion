@@ -132,6 +132,10 @@ describe("an activity's tags", () => {
         expect(fixture.junpei.tags).toEqual(["junpei", "#1"]);
     });
 
+    test("for a Linked Episode's ending name it in place of a number", () => {
+        expect(fixture.junpeiEnding.tags).toEqual(["junpei", "#ending"]);
+    });
+
     test("for a Social Link name its Arcana in place of the type", () => {
         expect(fixture.goIntoBookworms.tags).toEqual([
             "hierophant",
@@ -181,6 +185,12 @@ describe("an activity's id", () => {
 
     test("for a Linked Episode names its type, character and number", () => {
         expect(fixture.junpei.id).toBe("4-21_evening_linked-episode_junpei_1");
+    });
+
+    test("for a Linked Episode's ending names it in place of a number", () => {
+        const id = "4-21_evening_linked-episode_junpei_ending";
+
+        expect(fixture.junpeiEnding.id).toBe(id);
     });
 
     test("for a Social Link names its Arcana in place of the type", () => {
@@ -292,6 +302,18 @@ describe("an activity's entry", () => {
 
     test("refuses a Linked Episode the game doesn't have", () => {
         const junpei = { ...fixture.raw.junpei, character: "taro" };
+
+        expect(() => schema.ActivityTypes.parse(junpei)).toThrow(ZodError);
+    });
+
+    test("for a Linked Episode's ending reads as its ending", () => {
+        const raw = fixture.raw.junpeiEnding;
+
+        expect(schema.ActivityTypes.parse(raw).episode).toBe("ending");
+    });
+
+    test("refuses a Linked Episode named by any other word", () => {
+        const junpei = { ...fixture.raw.junpei, episode: "finale" };
 
         expect(() => schema.ActivityTypes.parse(junpei)).toThrow(ZodError);
     });

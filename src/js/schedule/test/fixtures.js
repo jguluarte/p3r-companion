@@ -27,6 +27,7 @@ export const findKey = activityOf(raw.findKey);
 export const returnNotebook = activityOf(raw.returnNotebook);
 export const readRequests = activityOf(raw.readRequests);
 export const junpei = activityOf(raw.junpei);
+export const junpeiEnding = activityOf(raw.junpeiEnding);
 export const kazushi = activityOf(raw.kazushi);
 export const practiceWithTeammate = activityOf(raw.practiceWithTeammate);
 export const streetMusician = activityOf(raw.streetMusician);

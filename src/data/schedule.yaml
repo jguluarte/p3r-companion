@@ -3,7 +3,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: vivid carp streamers"
+      text: Class answer
+      answers: ["vivid carp streamers"]
 
 - date: 2009-04-09
   morning:
@@ -21,7 +22,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: middens"
+      text: Class answer
+      answers: ["middens"]
   evening:
     - type: social
       arcana: fool
@@ -138,13 +140,17 @@
     - type: social
       arcana: hierophant
       location: strip mall
+      sub_location: bookworms
       text: Go into Bookworms
     - type: social
       arcana: hierophant
-      text: Take a Persimmon Leaf from the young tree in the school corridor
+      location: school
+      sub_location: corridor
+      text: Take a Persimmon Leaf from the young tree
     - type: social
       arcana: hierophant
       location: strip mall
+      sub_location: bookworms
       text: Go back into Bookworms
       rank: 1
   evening:
@@ -173,7 +179,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: A"
+      text: Class answer
+      answers: ["A"]
   after_school:
     - type: social
       arcana: emperor
@@ -192,7 +199,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["just wanted to talk"]
     - type: social
       arcana: chariot
@@ -228,7 +237,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["I'm a guy"]
     - type: social
       arcana: hierophant
@@ -259,7 +270,8 @@
     - type: social
       arcana: justice
       location: school
-      text: Talk to Chihiro on 2F
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["Hello.", "Let's hang out."]
     - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
@@ -329,7 +341,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: a pantograph"
+      text: Class answer
+      answers: ["a pantograph"]
   after_school:
     - type: social
       arcana: hanged man
@@ -463,7 +476,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: The Pendulum"
+      text: Class answer
+      answers: ["The Pendulum"]
       rank: 3
   after_school:
     - type: social
@@ -495,7 +509,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: May Blues"
+      text: Class answer
+      answers: ["May Blues"]
   after_school:
     - type: social
       arcana: hierophant
@@ -542,22 +557,26 @@
 - date: 2009-05-19
   morning:
     - location: school
-      text: "Exam answer: May Blues"
+      text: Exam answer
+      answers: ["May Blues"]
 
 - date: 2009-05-20
   morning:
     - location: school
-      text: "Exam answer: a pendulum"
+      text: Exam answer
+      answers: ["a pendulum"]
 
 - date: 2009-05-21
   morning:
     - location: school
-      text: "Exam answer: electricity"
+      text: Exam answer
+      answers: ["electricity"]
 
 - date: 2009-05-22
   morning:
     - location: school
-      text: "Exam answer: Jomon"
+      text: Exam answer
+      answers: ["Jomon"]
 
 - date: 2009-05-23
   after_school:
@@ -947,7 +966,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Keen Eye"
+      text: Class answer
+      answers: ["Keen Eye"]
   after_school:
     - flags: [money]
       text: Sell materials (under ¥100,000? reload)
@@ -988,7 +1008,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Shamanism"
+      text: Class answer
+      answers: ["Shamanism"]
   after_school:
     - type: social
       arcana: fortune
@@ -1061,7 +1082,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Witch of Agnesi"
+      text: Class answer
+      answers: ["Witch of Agnesi"]
   after_school:
     - type: social
       arcana: chariot
@@ -1102,7 +1124,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: the flutter effect"
+      text: Class answer
+      answers: ["the flutter effect"]
   after_school:
     - type: social
       arcana: justice
@@ -1162,7 +1185,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Dowsing"
+      text: Class answer
+      answers: ["Dowsing"]
   after_school:
     - type: social
       arcana: emperor
@@ -1252,7 +1276,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: the one about romance"
+      text: Class answer
+      answers: ["the one about romance"]
       rank: 5
   after_school:
     - type: social
@@ -1322,7 +1347,8 @@
     - type: stat
       stat: charm
       location: school
-      text: 'Class answer: "time" vs "it''s"'
+      text: Class answer
+      answers: ['"time" vs "it''s"']
   after_school:
     - type: social
       arcana: moon
@@ -1341,7 +1367,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: social disparity"
+      text: Class answer
+      answers: ["social disparity"]
   after_school:
     - request: 42
       text: Accept the Elizabeth request
@@ -1367,7 +1394,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Kabbalah"
+      text: Class answer
+      answers: ["Kabbalah"]
   after_school:
     - location: station
       sub_location: outskirts
@@ -1388,7 +1416,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: the katana"
+      text: Class answer
+      answers: ["the katana"]
   after_school:
     - location: station
       sub_location: outskirts
@@ -1449,22 +1478,26 @@
 - date: 2009-07-14
   morning:
     - location: school
-      text: "Exam answer: Dowsing"
+      text: Exam answer
+      answers: ["Dowsing"]
 
 - date: 2009-07-15
   morning:
     - location: school
-      text: "Exam answer: an error in translation"
+      text: Exam answer
+      answers: ["an error in translation"]
 
 - date: 2009-07-16
   morning:
     - location: school
-      text: "Exam answer: Taira no Masakado"
+      text: Exam answer
+      answers: ["Taira no Masakado"]
 
 - date: 2009-07-17
   morning:
     - location: school
-      text: "Exam answer: comma splice"
+      text: Exam answer
+      answers: ["comma splice"]
 
 - date: 2009-07-18
   evening:
@@ -1860,7 +1893,10 @@
 
 - date: 2009-08-22
   daytime:
-    - text: "Koromaru outside the dorm: Linked Episode 1"
+    - character: koromaru
+      episode: 1
+      location: dorm
+      sub_location: outside
   evening:
     - type: stat
       stat: academics
@@ -2017,7 +2053,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Resistance"
+      text: Class answer
+      answers: ["Resistance"]
   after_school:
     - type: social
       arcana: justice
@@ -2040,7 +2077,9 @@
   after_school:
     - type: social
       arcana: lovers
-      text: Yukari in the classroom
+      location: school
+      sub_location: classroom
+      text: Yukari
       rank: 1
   evening:
     - flags: [optional]
@@ -2056,7 +2095,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 117F
-      text: Open the deepest Monad Passage chest on 117F
+      text: Open the deepest Monad Passage chest
     - location: tartarus
       text: Use a Theurgy with Ken, Koromaru and Shinjiro
       trophy: The Strength of Our Hearts
@@ -2078,9 +2117,13 @@
       location: paulownia mall
       sub_location: police station
       text: Reward
-    - text: >-
-        Mitsuru: take the envelope to Shinjiro in the station alley, spend time
-        (Linked Episode 1)
+    - character: shinjiro
+      episode: 1
+      location: station
+      sub_location: alley
+      steps:
+        - Take Mitsuru's envelope to Shinjiro
+        - Spend time with him
   evening:
     - type: stat
       stat: academics
@@ -2161,7 +2204,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: to reveal a secret"
+      text: Class answer
+      answers: ["to reveal a secret"]
   after_school:
     - type: social
       arcana: lovers
@@ -2190,7 +2234,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Hermetica"
+      text: Class answer
+      answers: ["Hermetica"]
   after_school:
     - type: social
       arcana: priestess
@@ -2207,7 +2252,8 @@
 - date: 2009-09-12
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: priestess
@@ -2245,7 +2291,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: their soulmate"
+      text: Class answer
+      answers: ["their soulmate"]
   after_school:
     - type: social
       arcana: priestess
@@ -2319,7 +2366,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 143F
-      text: Open the 143F chest
+      text: Open the chest
     - id: 9-22_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -2352,7 +2399,8 @@
 - date: 2009-09-24
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - text: Talk to Mitsuru (sets up Shinjiro's next Linked Episode)
       answers: ["Wait a minute"]
@@ -2381,7 +2429,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Tetractys"
+      text: Class answer
+      answers: ["Tetractys"]
   after_school:
     - type: social
       arcana: strength
@@ -2408,7 +2457,8 @@
 - date: 2009-09-28
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: emperor
@@ -2455,7 +2505,8 @@
 - date: 2009-10-01
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: magician
@@ -2480,7 +2531,8 @@
 - date: 2009-10-03
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: strength
@@ -2498,7 +2550,10 @@
 
 - date: 2009-10-05
   evening:
-    - text: Check Shinjiro's drawer (his Linked Episode ending)
+    - character: shinjiro
+      episode: ending
+      steps:
+        - Check his drawer
     - id: 10-5_walk-koromaru
       flags: [optional, hangout]
       text: Walk Koromaru with Aigis
@@ -2522,7 +2577,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: dopamine"
+      text: Class answer
+      answers: ["dopamine"]
   after_school:
     - type: social
       arcana: star
@@ -2547,7 +2603,8 @@
 - date: 2009-10-09
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: star
@@ -2563,7 +2620,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Helena Blavatsky"
+      text: Class answer
+      answers: ["Helena Blavatsky"]
   after_school:
     - type: social
       arcana: hierophant
@@ -2606,22 +2664,26 @@
 - date: 2009-10-13
   morning:
     - location: school
-      text: "Exam answer: addiction"
+      text: Exam answer
+      answers: ["addiction"]
 
 - date: 2009-10-14
   morning:
     - location: school
-      text: "Exam answer: Pythagoras"
+      text: Exam answer
+      answers: ["Pythagoras"]
 
 - date: 2009-10-15
   morning:
     - location: school
-      text: "Exam answer: superconductivity"
+      text: Exam answer
+      answers: ["superconductivity"]
 
 - date: 2009-10-16
   morning:
     - location: school
-      text: "Exam answer: to reveal a secret"
+      text: Exam answer
+      answers: ["to reveal a secret"]
 
 - date: 2009-10-17
   after_school:
@@ -2658,7 +2720,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: India"
+      text: Class answer
+      answers: ["India"]
   after_school:
     - flags: [optional]
       text: Mitsuru's exam reward
@@ -2700,7 +2763,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Venus"
+      text: Class answer
+      answers: ["Venus"]
   after_school:
     - type: social
       arcana: lovers
@@ -2717,7 +2781,8 @@
 - date: 2009-10-23
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: chariot
@@ -2757,7 +2822,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Izumo"
+      text: Class answer
+      answers: ["Izumo"]
   after_school:
     - type: social
       arcana: lovers
@@ -2793,7 +2859,8 @@
 - date: 2009-10-29
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: magician
@@ -2809,7 +2876,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: beta-amylase"
+      text: Class answer
+      answers: ["beta-amylase"]
   after_school:
     - type: social
       arcana: emperor
@@ -2831,7 +2899,7 @@
       text: Reach floor 172
     - location: tartarus
       sub_location: 171F
-      text: Open the deepest Monad Passage chest on 171F
+      text: Open the deepest Monad Passage chest
     - id: 10-30_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -2839,7 +2907,7 @@
     - flags: [missable]
       location: tartarus
       sub_location: 146F
-      text: Rescue the missing person on floor 146 (a Social Link needs it)
+      text: Rescue the missing person (a Social Link needs it)
     - flags: [optional]
       location: tartarus
       text: Rescue the other 2
@@ -2903,6 +2971,7 @@
       rank: 10
   after_school:
     - location: school
+      sub_location: classroom
       text: Leave the classroom
   evening:
     - type: social
@@ -2934,7 +3003,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: the Upanishads"
+      text: Class answer
+      answers: ["the Upanishads"]
   after_school:
     - character: junpei
       episode: 3
@@ -2998,7 +3068,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: her favorite time in winter"
+      text: Class answer
+      answers: ["her favorite time in winter"]
   after_school:
     - character: ryoji
       episode: 1
@@ -3019,7 +3090,8 @@
 - date: 2009-11-14
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: justice
@@ -3045,7 +3117,8 @@
 - date: 2009-11-16
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - arcana: priestess
       text: Fuuka
@@ -3086,7 +3159,8 @@
 - date: 2009-11-21
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: empress
@@ -3167,7 +3241,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 197F
-      text: Open the deepest Monad Passage chest on 197F
+      text: Open the deepest Monad Passage chest
     - id: 11-28_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -3204,7 +3278,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: the cherry blossom"
+      text: Class answer
+      answers: ["the cherry blossom"]
   after_school:
     - type: social
       arcana: emperor
@@ -3283,7 +3358,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: the ozone layer"
+      text: Class answer
+      answers: ["the ozone layer"]
   after_school:
     - type: social
       arcana: empress
@@ -3310,7 +3386,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Kido"
+      text: Class answer
+      answers: ["Kido"]
   after_school:
     - type: social
       arcana: empress
@@ -3340,7 +3417,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: lives"
+      text: Class answer
+      answers: ["lives"]
   after_school:
     - type: social
       arcana: empress
@@ -3356,7 +3434,8 @@
 - date: 2009-12-12
   afternoon:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: hierophant
@@ -3383,27 +3462,32 @@
 - date: 2009-12-14
   morning:
     - location: school
-      text: "Exam answer: the number zero"
+      text: Exam answer
+      answers: ["the number zero"]
 
 - date: 2009-12-15
   morning:
     - location: school
-      text: "Exam answer: maltose"
+      text: Exam answer
+      answers: ["maltose"]
 
 - date: 2009-12-16
   morning:
     - location: school
-      text: "Exam answer: Venus"
+      text: Exam answer
+      answers: ["Venus"]
 
 - date: 2009-12-17
   morning:
     - location: school
-      text: "Exam answer: Murasaki-no-Ue"
+      text: Exam answer
+      answers: ["Murasaki-no-Ue"]
 
 - date: 2009-12-18
   morning:
     - location: school
-      text: "Exam answer: Geeses"
+      text: Exam answer
+      answers: ["Geeses"]
 
 - date: 2009-12-19
   after_school:
@@ -3444,7 +3528,8 @@
       text: "Exam results: top score"
   afternoon:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - flags: [optional]
       text: Mitsuru's exam reward
@@ -3461,7 +3546,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: euphoria"
+      text: Class answer
+      answers: ["euphoria"]
   after_school:
     - type: social
       arcana: temperance
@@ -3493,7 +3579,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 225F
-      text: Open the deepest Monad Passage chest on 225F
+      text: Open the deepest Monad Passage chest
     - id: 12-23_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -3530,7 +3616,8 @@
 - date: 2009-12-26
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: strength
@@ -3650,7 +3737,8 @@
 
 - date: 2010-01-05
   daytime:
-    - text: "Koromaru: Linked Episode ending"
+    - character: koromaru
+      episode: ending
   evening:
     - type: stat
       stat: academics
@@ -3683,15 +3771,19 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: the underworld"
+      text: Class answer
+      answers: ["the underworld"]
   after_school:
     - type: social
       arcana: aeon
-      text: Aigis in the classroom
+      location: school
+      sub_location: classroom
+      text: Aigis
       trophy: People Person
       rank: 1
   evening:
-    - text: "Akihiko: Linked Episode ending"
+    - character: akihiko
+      episode: ending
 
 - date: 2010-01-09
   after_school:
@@ -3728,7 +3820,8 @@
 - date: 2010-01-12
   afternoon:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - type: social
       arcana: aeon
@@ -3768,9 +3861,11 @@
 - date: 2010-01-15
   afternoon:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
-    - text: "Junpei: Linked Episode ending"
+    - character: junpei
+      episode: ending
   evening:
     - flags: [hangout]
       text: Watch TV with Ken
@@ -3802,7 +3897,8 @@
     - type: stat
       stat: charm
       location: school
-      text: "Class answer: Circe"
+      text: Class answer
+      answers: ["Circe"]
   after_school:
     - type: social
       arcana: aeon
@@ -3821,7 +3917,8 @@
       rank: 7
       answers: [Any, Any, Any]
   evening:
-    - text: "Ken: Linked Episode ending"
+    - character: ken
+      episode: ending
 
 - date: 2010-01-20
   after_school:
@@ -3905,7 +4002,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 255F
-      text: Open the deepest Monad Passage chest on 255F
+      text: Open the deepest Monad Passage chest
     - id: 1-21_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -3923,7 +4020,8 @@
 - date: 2010-01-22
   afternoon:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - flags: [money]
       text: Sell materials (under ¥100,000? reload)
@@ -3968,7 +4066,8 @@
 - date: 2010-01-25
   afternoon:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - flags: [optional]
       text: Catch up any Social Link that's behind, else arcade
@@ -4004,7 +4103,8 @@
 - date: 2010-01-28
   morning:
     - location: school
-      text: "Class question: any answer"
+      text: Class question
+      answers: [Any]
   after_school:
     - text: Free time
   evening:
@@ -4058,7 +4158,7 @@
       sub_location: 255F
       text: >-
         Accept the request and beat Elizabeth at the deepest Monad
-        Passage spot on 255F
+        Passage spot
     - type: request
       flags: [optional]
       text: Finish any other Elizabeth requests

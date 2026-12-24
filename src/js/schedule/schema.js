@@ -31,6 +31,7 @@ const auto    = (v) => z.literal(v).default(v);
 const StringList = listify( z.string() );
 
 const RankSchema = z.union([ z.string(), z.int() ]);
+const EpisodeSchema = z.union([ z.literal("ending"), z.int().positive() ]);
 
 
 export const Activity = z.strictObject({
@@ -66,7 +67,7 @@ export const Request = Activity.safeExtend({
 export const LinkedEpisode = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.LINKED_EPISODE),
     character: z.enum(LINKED_EPISODE),
-    episode: z.int().positive(),
+    episode: EpisodeSchema,
     text: auto("Linked Episode"),
 });
 
