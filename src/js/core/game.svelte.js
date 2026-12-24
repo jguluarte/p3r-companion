@@ -160,7 +160,7 @@ export class Game {
     }
 
     get formedSocialBonds() {
-        const isFormed = (bond) => this.activities.rankOf(bond) >= 1;
+        const isFormed = (bond) => this.activities.bondRank(bond) >= 1;
 
         return this.socialBonds.filter(isFormed);
     }

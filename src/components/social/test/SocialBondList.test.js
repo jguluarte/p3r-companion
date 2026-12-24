@@ -31,12 +31,11 @@ describe("the Social Bond list", () => {
         expect(list.querySelectorAll("social-bond")).toHaveLength(1);
     });
 
-    test("says when a Social Bond shows, while it's handed none", () => {
+    test("says to keep playing, while it's handed none", () => {
         const list = renderList([], []);
 
         expect(list.querySelector("p").textContent).toBe(
-            "A Social Bond shows here once you complete its rank 1 " +
-                "on the Schedule.",
+            "Keep playing to unlock your first social bond!",
         );
     });
 });

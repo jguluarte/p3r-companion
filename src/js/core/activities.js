@@ -23,7 +23,7 @@ export class Activities {
         this.#save();
     }
 
-    rankOf(bond) {
+    bondRank(bond) {
         const completed = bond.rankUps.filter((line) => this.isCompleted(line));
 
         return Math.max(0, ...completed.map(({ rank }) => rank));

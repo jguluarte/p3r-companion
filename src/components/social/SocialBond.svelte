@@ -7,7 +7,7 @@
 
     const { game } = page.data;
 
-    const rank = $derived(game.activities.rankOf(bond));
+    const rank = $derived(game.activities.bondRank(bond));
 </script>
 
 <social-bond data-arcana={bond.arcana.name}>

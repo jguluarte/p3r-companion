@@ -1,7 +1,7 @@
 import jsyaml from "js-yaml";
 
 import { Arcana } from "@js/arcana/arcana.js";
-import { Schema, EverySocialBond } from "@js/social_bond/schema.js";
+import * as schema from "@js/social_bond/schema.js";
 
 export class SocialBond {
     static MAX_RANK = 10;
@@ -14,13 +14,13 @@ export class SocialBond {
     }
 
     static fromYAML(yaml, activities) {
-        return new SocialBond(Schema.parse(yaml), activities);
+        return new SocialBond(schema.SocialBond.parse(yaml), activities);
     }
 
     static everyFromYAML(text, activities) {
-        const entries = EverySocialBond.parse(jsyaml.load(text));
-
-        return entries.map((entry) => new SocialBond(entry, activities));
+        return jsyaml
+            .load(text)
+            .map((entry) => SocialBond.fromYAML(entry, activities));
     }
 
     #isRaisedBy = (activity) => {

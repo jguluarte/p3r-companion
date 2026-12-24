@@ -12,6 +12,6 @@
     </social-bond-list>
 {:else}
     <p>
-        A Social Bond shows here once you complete its rank 1 on the Schedule.
+        Keep playing to unlock your first social bond!
     </p>
 {/if}
