@@ -1,10 +1,11 @@
 <script module>
+    import jsyaml from "js-yaml";
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { AFFINITY, ELEMENT } from "@constants";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
-    import { raw } from "@js/persona/test/fixtures.js";
 
     import Header from "../../Header.svelte";
     import PersonaOneScreen from "../PersonaOneScreen.svelte";
@@ -38,11 +39,20 @@
         (element, at) => [element, twiceStamped[at]],
     );
 
-    const pixieWithEveryStamp = Persona.fromYAML({
-        ...raw.pixie,
-        name: "Pixie, with every stamp",
-        defenses: Object.fromEntries(defenses),
-    });
+    // the same game, but its Persona carries every stamp
+    const withEveryStamp = (raw) => raw.name === "Archangel"
+        ? { ...raw, defenses: Object.fromEntries(defenses) }
+        : raw;
+
+    const stampedPersonas = jsyaml.load(personasYaml)
+        .map(withEveryStamp)
+        .map(Persona.fromYAML);
+
+    const stampedGame = new Game(stampedPersonas, registered);
+    const stampedPage = { ...page, data: { game: stampedGame } };
+    const onStampedPage = {
+        sveltekit_experimental: { state: { page: stampedPage } },
+    };
 </script>
 
 {#snippet onItsPage(args)}
@@ -70,20 +80,20 @@
 </Story>
 
 {#snippet withStamps(set)}
-    <Header {game} showActiveSchedule={() => {}} />
+    <Header game={stampedGame} showActiveSchedule={() => {}} />
 
     <main data-stamps={set}>
-        <PersonaOneScreen persona={pixieWithEveryStamp} />
+        <PersonaOneScreen persona={stampedGame.persona("Archangel")} />
     </main>
 {/snippet}
 
-<Story name="Sketch B, stamps 1 (from his)">
+<Story name="Sketch B, stamps 1 (from his)" parameters={onStampedPage}>
     {#snippet template()}
         {@render withStamps(1)}
     {/snippet}
 </Story>
 
-<Story name="Sketch B, stamps 2 (fresh)">
+<Story name="Sketch B, stamps 2 (fresh)" parameters={onStampedPage}>
     {#snippet template()}
         {@render withStamps(2)}
     {/snippet}
