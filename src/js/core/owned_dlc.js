@@ -7,6 +7,10 @@ export class OwnedDLC {
         this.#ids = new SvelteSet(ids);
     }
 
+    has(pack) {
+        return this.#ids.has(pack.id);
+    }
+
     get ids() {
         return [...this.#ids];
     }
