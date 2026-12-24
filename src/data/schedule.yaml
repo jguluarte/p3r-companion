@@ -327,7 +327,7 @@
     - flags: [deadline]
       location: dorm
       sub_location: 2f vending machine
-      text: Last chance for Mad Bull
+      text: Buy Mad Bull
     - type: stat
       stat: courage
       location: strip mall
@@ -429,10 +429,10 @@
       text: Reach floor 43
     - location: tartarus
       text: Reach level 15
-    - id: 5-10_grind-money
+    - id: 5-10_selling-tomorrow
       flags: [money]
       location: tartarus
-      text: "Grind money: ¥100,000+ after selling"
+      text: ¥100,000+ after selling tomorrow
     - flags: [warning]
       text: >-
         From now on, carry a Persona of the matching Arcana for every Social
@@ -968,7 +968,7 @@
       answers: ["Keen Eye"]
   after_school:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - type: stat
       stat: courage
       location: school
@@ -1216,7 +1216,7 @@
 - date: 2009-06-30
   after_school:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -1358,7 +1358,7 @@
       stat: charm
       location: strip mall
       sub_location: hagakure ramen
-      text: Eat ramen
+      text: Eat a meal
 
 - date: 2009-07-09
   morning:
@@ -1526,19 +1526,20 @@
     - type: request
       flags: [missable]
       location: beach
-      text: Pick up the Seashell by the bridge for Elizabeth
-    - id: 7-20_seaweed
-      flags: [optional]
+      sub_location: bridge
+      text: Pick up the Seashell for Elizabeth
+    - flags: [optional]
       location: beach
-      text: Strange Seaweed (water by the bridge)
-    - id: 7-20_driftwood
-      flags: [optional]
+      sub_location: water by the bridge
+      text: Strange Seaweed
+    - flags: [optional]
       location: beach
-      text: Driftwood (beach near Fuuka)
-    - id: 7-20_crab
-      flags: [optional]
+      sub_location: near Fuuka
+      text: Driftwood
+    - flags: [optional]
       location: beach
-      text: Small crab (rocks)
+      sub_location: rocks
+      text: Small crab
 
 - date: 2009-07-23
   daytime:
@@ -1701,7 +1702,7 @@
 - date: 2009-08-04
   daytime:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -1824,7 +1825,8 @@
 
 - date: 2009-08-16
   daytime:
-    - text: Shrine visit, pick anyone
+    - location: naganaki shrine
+      text: Shrine visit, pick anyone
 
 - date: 2009-08-17
   daytime:
@@ -1964,8 +1966,7 @@
 
 - date: 2009-08-27
   daytime:
-    - id: 8-27_request-chain
-      request: 58
+    - request: 58
       flags: [missable]
       text: The request chain
     - id: 8-27_station-alley
@@ -2109,7 +2110,7 @@
 - date: 2009-09-04
   daytime:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -2371,8 +2372,7 @@
     - flags: [missable]
       location: tartarus
       sub_location: 120F
-      text: >-
-        Rescue the missing person on floor 120 (a Social Link locks otherwise)
+      text: Rescue the missing person
     - flags: [optional]
       location: tartarus
       text: Rescue the other 2
@@ -2380,7 +2380,7 @@
 - date: 2009-09-23
   daytime:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -2551,8 +2551,7 @@
       episode: ending
       steps:
         - Check his drawer
-    - id: 10-5_walk-koromaru
-      flags: [optional, hangout]
+    - flags: [optional, hangout]
       text: Walk Koromaru with Aigis
 
 - date: 2009-10-06
@@ -2904,7 +2903,7 @@
     - flags: [missable]
       location: tartarus
       sub_location: 146F
-      text: Rescue the missing person (a Social Link needs it)
+      text: Rescue the missing person
     - flags: [optional]
       location: tartarus
       text: Rescue the other 2
@@ -2912,7 +2911,7 @@
 - date: 2009-10-31
   after_school:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -3022,8 +3021,7 @@
       rank: 6
       answers: [1, 1]
   evening:
-    - id: 11-8_flower
-      text: Give the White Flower to Junpei
+    - text: Give the White Flower to Junpei
     - id: 11-8_walk
       flags: [hangout]
       text: Walk Koromaru with Yuko
@@ -3146,8 +3144,7 @@
 
 - date: 2009-11-20
   evening:
-    - id: 11-20_souvenir
-      flags: [optional]
+    - flags: [optional]
       text: Give Ken a souvenir
     - id: 11-20_walk
       flags: [optional, hangout]
@@ -3253,7 +3250,7 @@
       text: "Shopping channel: Shoes of Bane set"
     - id: 11-29_sell-materials
       flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -3506,7 +3503,7 @@
   evening:
     - request: 97
       flags: [missable]
-      text: Accept Elizabeth's request
+      text: Accept the Elizabeth request
     - request: 97
       location: strip mall
       sub_location: 2f
@@ -3592,7 +3589,7 @@
       text: Christmas Eve date
   evening:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -3673,8 +3670,7 @@
   daytime:
     - *be-blue-job-or-treatment
   evening:
-    - id: 12-31_your-room
-      text: In your room, pick the good ending path
+    - text: In your room, pick the good ending path
       answers: [1, 1]
     - id: 12-31_linked-episodes
       text: Ryoji's Linked Episode ending plays if you saw all of them
@@ -3691,7 +3687,8 @@
 
 - date: 2010-01-01
   daytime:
-    - text: Talk to Mitsuru when you're ready to leave the shrine
+    - location: naganaki shrine
+      text: Talk to Mitsuru when you're ready to leave
   evening:
     - flags: [hangout]
       text: Watch TV with Ken
@@ -4021,7 +4018,7 @@
       answers: [Any]
   after_school:
     - flags: [money]
-      text: Sell materials (under ¥100,000? reload)
+      text: Sell all materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
       sub_location: police station
@@ -4167,8 +4164,7 @@
     - flags: [optional]
       text: Ending scenes for every Social Link and Linked Episode
   evening:
-    - id: 3-4_photo
-      flags: [optional]
+    - flags: [optional]
       text: Talk to Yukari and check the photo
     - id: 3-4_garden
       flags: [optional]
