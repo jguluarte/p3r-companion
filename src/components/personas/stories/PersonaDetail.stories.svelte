@@ -27,10 +27,8 @@
         parameters: { sveltekit_experimental: { state: { page } } },
     });
 
-    const on = (screen) => ({ viewport: { value: screen } });
-
     function chooseFusion({ canvas }) {
-        canvas.getByRole("tab", { name: "Fusion" }).click();
+        canvas.getByRole("tab", { name: "Fusion", hidden: true }).click();
     }
 </script>
 
@@ -42,24 +40,5 @@
     </main>
 {/snippet}
 
-<Story name="Computer" globals={on("computer")} />
-<Story name="iPad landscape" globals={on("iPadLandscape")} />
-<Story name="iPad portrait" globals={on("iPadPortrait")} />
-
-<Story
-    name="iPad portrait, Fusion"
-    globals={on("iPadPortrait")}
-    play={chooseFusion}
-/>
-
-<Story name="iPhone landscape" globals={on("iPhoneLandscape")} />
-
-<Story
-    name="iPhone landscape, Fusion"
-    globals={on("iPhoneLandscape")}
-    play={chooseFusion}
-/>
-
-<Story name="iPhone" globals={on("iPhone")} />
-<Story name="iPhone, Fusion" globals={on("iPhone")} play={chooseFusion} />
-<Story name="Any size" />
+<Story name="Battle" />
+<Story name="Fusion" play={chooseFusion} />
