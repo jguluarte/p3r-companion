@@ -95,6 +95,14 @@ describe("the game's compendium", () => {
 describe("the game's completed activities", () => {
     afterEach(() => localStorage.clear());
 
+    test("are none for a save that holds only registered Personas", async () => {
+        Device.write({ registered: ["Pixie"] });
+
+        const { completedActivities } = await Game.load();
+
+        expect(completedActivities.ids).toEqual([]);
+    });
+
     test("save a completed activity to the device", async () => {
         const { completedActivities } = await Game.load();
 
