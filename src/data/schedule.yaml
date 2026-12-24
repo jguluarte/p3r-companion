@@ -3281,7 +3281,7 @@
   daytime:
     - type: money
       location: paulownia mall
-      text: Part-time job or treatment at Be Blue V (optional)
+      text: "Optional: Part-time job or treatment at Be Blue V"
   evening:
     - story: true
       text: Story event (A Newfound Strength)
@@ -3292,7 +3292,7 @@
   daytime:
     - type: money
       location: paulownia mall
-      text: Part-time job or treatment at Be Blue V (optional)
+      text: "Optional: Part-time job or treatment at Be Blue V"
   evening:
     - text: In your room pick 1, 1 for the good ending path
     - text: Ryoji's Linked Episode ending plays if you saw all of them
