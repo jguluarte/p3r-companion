@@ -25,6 +25,7 @@ export default {
                 iPadPortrait: screen("iPad portrait", 834, 1194),
                 iPadLandscape: screen("iPad landscape", 1194, 834),
                 iPhoneLandscape: screen("iPhone landscape", 844, 390),
+                computer: screen("Computer", 1440, 900),
             },
         },
     },
