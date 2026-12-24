@@ -140,13 +140,17 @@
     - type: social
       arcana: hierophant
       location: strip mall
+      sub_location: bookworms
       text: Go into Bookworms
     - type: social
       arcana: hierophant
-      text: Take a Persimmon Leaf from the young tree in the school corridor
+      location: school
+      sub_location: corridor
+      text: Take a Persimmon Leaf from the young tree
     - type: social
       arcana: hierophant
       location: strip mall
+      sub_location: bookworms
       text: Go back into Bookworms
       rank: 1
   evening:
@@ -195,7 +199,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["just wanted to talk"]
     - type: social
       arcana: chariot
@@ -231,7 +237,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["I'm a guy"]
     - type: social
       arcana: hierophant
@@ -262,7 +270,8 @@
     - type: social
       arcana: justice
       location: school
-      text: Talk to Chihiro on 2F
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["Hello.", "Let's hang out."]
     - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
@@ -2065,7 +2074,9 @@
   after_school:
     - type: social
       arcana: lovers
-      text: Yukari in the classroom
+      location: school
+      sub_location: classroom
+      text: Yukari
       rank: 1
   evening:
     - flags: [optional]
@@ -2081,7 +2092,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 117F
-      text: Open the deepest Monad Passage chest on 117F
+      text: Open the deepest Monad Passage chest
     - location: tartarus
       text: Use a Theurgy with Ken, Koromaru and Shinjiro
       trophy: The Strength of Our Hearts
@@ -2350,7 +2361,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 143F
-      text: Open the 143F chest
+      text: Open the chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -2882,14 +2893,14 @@
       text: Reach floor 172
     - location: tartarus
       sub_location: 171F
-      text: Open the deepest Monad Passage chest on 171F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - flags: [missable]
       location: tartarus
       sub_location: 146F
-      text: Rescue the missing person on floor 146 (a Social Link needs it)
+      text: Rescue the missing person (a Social Link needs it)
     - flags: [optional]
       location: tartarus
       text: Rescue the other 2
@@ -2953,6 +2964,7 @@
       rank: 10
   after_school:
     - location: school
+      sub_location: classroom
       text: Leave the classroom
   evening:
     - type: social
@@ -3222,7 +3234,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 197F
-      text: Open the deepest Monad Passage chest on 197F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -3558,7 +3570,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 225F
-      text: Open the deepest Monad Passage chest on 225F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -3754,7 +3766,9 @@
   after_school:
     - type: social
       arcana: aeon
-      text: Aigis in the classroom
+      location: school
+      sub_location: classroom
+      text: Aigis
       trophy: People Person
       rank: 1
   evening:
@@ -3978,7 +3992,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 255F
-      text: Open the deepest Monad Passage chest on 255F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -4132,7 +4146,7 @@
       sub_location: 255F
       text: >-
         Accept the request and beat Elizabeth at the deepest Monad
-        Passage spot on 255F
+        Passage spot
     - type: request
       flags: [optional]
       text: Finish any other Elizabeth requests
