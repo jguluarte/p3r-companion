@@ -2,6 +2,8 @@
     import { tick } from "svelte";
     import { afterNavigate } from "$app/navigation";
 
+    import SaveConflict from "@components/SaveConflict.svelte";
+
     let isOpen = $state(false);
 
     let panel, dismissButton, settingsButton;
@@ -33,6 +35,18 @@
 
         if (isOpen && !inPanel && !onButton) close();
     }
+
+    // Temporary, until the published page can reach a real save conflict
+    let previewConflict = $state(null);
+
+    function previewSavePick() {
+        const anHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+
+        previewConflict = {
+            deviceSave: { savedAt: new Date().toISOString() },
+            accountSave: { savedAt: anHourAgo.toISOString() },
+        };
+    }
 </script>
 
 <svelte:document
@@ -56,6 +70,10 @@
     </svg>
 </button>
 
+{#if isOpen}
+    <overlay></overlay>
+{/if}
+
 <settings
     bind:this={panel}
     role="dialog"
@@ -66,4 +84,13 @@
         <h2>Settings</h2>
         <button bind:this={dismissButton} onclick={closeButton}>Close</button>
     </heading>
+
+    <button onclick={previewSavePick}>Preview the save pick</button>
 </settings>
+
+{#if previewConflict}
+    <SaveConflict
+        conflict={previewConflict}
+        load={() => previewConflict = null}
+    />
+{/if}

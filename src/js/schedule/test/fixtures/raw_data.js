@@ -3,7 +3,6 @@ import {
     JOB,
     LINKED_EPISODE,
     LOCATION,
-    SCHEDULE_TYPE,
     SOCIAL_STAT,
 } from "@constants";
 
@@ -21,7 +20,7 @@ export const stayAwake = {
 };
 
 export const buyWeapons = {
-    type: SCHEDULE_TYPE.warning,
+    type: "warning",
     text: "Buy weapons after the arcade",
 };
 
@@ -43,7 +42,7 @@ export const reachLevel = {
 };
 
 export const sellMaterials = {
-    type: SCHEDULE_TYPE.money,
+    type: "money",
     text: "Sell all materials (under ¥40,000 total? reload)",
 };
 

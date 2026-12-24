@@ -2,9 +2,10 @@
     import "../css/page.scss";
 
     import { page } from "$app/state";
-    import { goto, afterNavigate } from "$app/navigation";
+    import { goto, afterNavigate, invalidateAll } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
+    import SaveConflict from "@components/SaveConflict.svelte";
 
     let { data, children } = $props();
 
@@ -17,6 +18,11 @@
         if (page.route.id !== "/") goto("#/", { replaceState: true });
     };
 
+    const load = async (save) => {
+        await game.conflict.resolve(save);
+        await invalidateAll();
+    };
+
     afterNavigate(({ type }) => {
         if (type !== "enter") main.focus({ preventScroll: true });
     });
@@ -27,3 +33,7 @@
 <main bind:this={main} tabindex="-1" style:--header-height="{headerHeight}px">
     {@render children()}
 </main>
+
+{#if game.conflict}
+    <SaveConflict conflict={game.conflict} {load} />
+{/if}

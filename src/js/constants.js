@@ -65,15 +65,10 @@ export const SOCIAL_STAT = constantFromList(strList(`
     charm courage academics
 `));
 
-export const JOB = constantFromList(strList("cafe"));
+export const JOB = constantFromList(["cafe", "be blue v", "screen shot"]);
 
 export const LINKED_EPISODE = constantFromList(strList(`
     akihiko junpei ken koromaru ryoji shinjiro
-`));
-
-// FIXME: not sure if we need this anymore...
-export const SCHEDULE_TYPE = constantFromList(strList(`
-    stat money social warning
 `));
 
 export const LOCATION = constantFromList(

@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import {
     Game,
+    Conflict,
     UnknownPersona,
     UnknownTimeOfDay,
     DateOutsideSchedule,
@@ -236,8 +237,9 @@ describe("the game with an account", () => {
         Device.write(savedOnDevice);
 
         const account = connectAccountHolding(savedOnAccount);
-        const { compendium } = await Game.load();
+        const { compendium, conflict } = await Game.load();
 
+        expect(conflict).toBeNull();
         expect(compendium.has(fixture.pixie)).toBe(true);
         expect(account.write).not.toHaveBeenCalled();
         expect(Device.read()).toEqual(savedOnDevice);
@@ -268,13 +270,24 @@ describe("the game with an account", () => {
         expect(Device.read()).toEqual(accountSave);
     });
 
-    test("loads the device's save when the account's differs", async () => {
+    test("holds both saves in a conflict when they differ", async () => {
         connectAccountHolding(accountSave);
 
         Device.write(deviceSave);
-        const { compendium } = await Game.load();
+        const { conflict } = await Game.load();
 
-        expect(compendium.has(fixture.jackFrost)).toBe(true);
+        expect(conflict.deviceSave).toEqual(deviceSave);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("writes neither save while they differ", async () => {
+        const account = connectAccountHolding(accountSave);
+
+        Device.write(deviceSave);
+        await Game.load();
+
+        expect(Device.read()).toEqual(deviceSave);
+        expect(account.write).not.toHaveBeenCalled();
     });
 
     test("sends nothing to an account whose save differs", async () => {
@@ -297,5 +310,32 @@ describe("the game with an account", () => {
         completedActivities.complete(stayAwake);
 
         expect(account.write).not.toHaveBeenCalled();
+    });
+});
+
+describe("a conflict between saves", () => {
+    const deviceSave = { registered: ["Jack Frost"], completed: [] };
+    const accountSave = { registered: ["Pixie"], completed: [] };
+
+    let account;
+
+    beforeEach(() => (account = { saved: accountSave, write: vi.fn() }));
+
+    afterEach(() => localStorage.clear());
+
+    test("writes the picked save to the device", async () => {
+        const conflict = new Conflict(deviceSave, account);
+
+        await conflict.resolve(accountSave);
+
+        expect(Device.read()).toEqual(accountSave);
+    });
+
+    test("sends the picked save to the account", async () => {
+        const conflict = new Conflict(deviceSave, account);
+
+        await conflict.resolve(deviceSave);
+
+        expect(account.write).toHaveBeenCalledWith(deviceSave);
     });
 });

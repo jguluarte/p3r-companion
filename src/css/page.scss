@@ -13,11 +13,18 @@ $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-desktop: 1400px;
 $page-height-phone: 500px;
+$page-side-margin: 12px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
+
+// the header stays over the page as it scrolls, and the overlay covers both.
+// The settings and the save pick are drawn on the overlay's layer, after the
+// overlay they sit on, so each stacks over the one drawn before it
+$header-layer: 5;
+$overlay-layer: $header-layer + 1;
 
 // half the Arcana tag's 20px height, so its ends are fully round
 $arcana-corner-radius: 10px;
@@ -45,6 +52,23 @@ $persona-leave: 0.3s;
     font-weight: 700;
     letter-spacing: $title-tracking;
     color: $accent;
+}
+
+// a surface drawn above the page, such as the settings
+@mixin raised-surface {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px $shadow;
+}
+
+// a box centered over the overlay, a page side margin from the screen's edges
+@mixin centered-box {
+    position: fixed;
+    inset: 0 $page-side-margin;
+    height: fit-content;
+    max-width: $page-width-phone;
+    margin: auto;
 }
 
 @mixin time-of-day {
@@ -90,6 +114,17 @@ $persona-leave: 0.3s;
 body {
     color: $text-color;
     font: 16px/#{$body-line-height} $body-font;
+
+    &:has(save-conflict) {
+        overflow: hidden;
+    }
+
+    // the settings' overlay shows only at phone width
+    @media (width <= $page-width-phone) {
+        &:has(overlay) {
+            overflow: hidden;
+        }
+    }
 }
 
 a {
@@ -149,7 +184,7 @@ body {
     app-header {
         position: sticky;
         top: 0;
-        z-index: 5;
+        z-index: $header-layer;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -226,31 +261,31 @@ button.settings {
     }
 }
 
+// wider than a phone the settings hang under the header, with no overlay
+overlay:has(+ settings) {
+    @media (width > $page-width-phone) {
+        display: none;
+    }
+}
+
 settings {
     $screen-margin: 8px;
-    $bottom-padding: 14px;
 
     position: absolute;
-    z-index: 1;
+    z-index: $overlay-layer;
     top: calc(100% + 6px);
     left: $screen-margin;
     width: min(440px, 100vw - 2 * $screen-margin);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0 16px $bottom-padding;
+    padding: 0 16px 14px;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 14px;
-    box-shadow: 0 16px 40px $shadow;
+    @include raised-surface;
 
     @media (width <= $page-width-phone) {
-        position: fixed;
-        inset: auto 0 0;
+        @include centered-box;
         width: auto;
         max-height: 85dvh;
-        padding-bottom: calc($bottom-padding + env(safe-area-inset-bottom));
-        border-radius: 16px 16px 0 0;
     }
 
     heading {
@@ -325,8 +360,8 @@ settings {
 main {
     max-width: $page-width-desktop;
     margin: auto;
-    padding: 0 max(12px, env(safe-area-inset-right)) 0
-        max(12px, env(safe-area-inset-left));
+    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
+        max($page-side-margin, env(safe-area-inset-left));
 
     &:focus-visible {
         outline: none;
@@ -1172,5 +1207,61 @@ month {
                 }
             }
         }
+    }
+}
+
+// ===========================
+// Save conflict
+// ===========================
+
+overlay {
+    position: fixed;
+    z-index: $overlay-layer;
+    inset: 0;
+
+    background: tint($bg-color, 50%);
+    backdrop-filter: blur(4px);
+
+    // fixed doesn't cover the page while iOS scrolls it, so on touch
+    // screens it reaches far past the bottom instead
+    @media (hover: none) and (pointer: coarse) {
+        position: absolute;
+        min-height: 1000px;
+        min-height: -webkit-fill-available;
+        bottom: -5000vh;
+    }
+}
+
+save-conflict {
+    @include centered-box;
+    z-index: $overlay-layer;
+    padding: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    @include raised-surface;
+
+    header,
+    save {
+        flex-basis: 100%;
+    }
+
+    header {
+        @include title;
+        margin: 0;
+    }
+
+    save {
+        color: $text-color-alt;
+    }
+
+    time {
+        color: $text-color;
+    }
+
+    button {
+        flex: 1;
     }
 }
