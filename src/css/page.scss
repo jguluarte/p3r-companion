@@ -62,13 +62,6 @@ $unregistered-opacity: 0.7;
     border-radius: 4px;
 }
 
-// a tag in its Arcana's colour, its ends fully round
-@mixin arcana-tag($color: var(--arcana-color)) {
-    --tag-color: #{$color};
-
-    border-radius: $arcana-corner-radius;
-}
-
 @mixin subheading {
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -1244,15 +1237,22 @@ persona-list {
             color: $text-color-alt;
         }
 
-        arcana {
-            @include tag;
-            @include arcana-tag;
-        }
-
+        arcana,
         tag {
             @include label;
 
             border: $edge;
+        }
+
+        arcana {
+            padding: 4px 7px 3px;
+
+            line-height: 1;
+            color: var(--arcana-color);
+
+            background: tint(var(--arcana-color), 16%);
+            border-color: tint(var(--arcana-color), $pill-edge);
+            border-radius: $arcana-corner-radius;
         }
 
         tags {
@@ -1349,9 +1349,11 @@ social-bond {
 
     arcana {
         @include tag;
-        @include arcana-tag;
+
+        --tag-color: var(--arcana-color);
 
         justify-self: start;
+        border-radius: $arcana-corner-radius;
     }
 
     rank {
@@ -1508,7 +1510,9 @@ month {
 
                 @each $arcana, $color in $arcana-colors {
                     &[data-type="#{$arcana}"] {
-                        @include arcana-tag($color);
+                        --tag-color: #{$color};
+
+                        border-radius: $arcana-corner-radius;
                     }
                 }
 
@@ -1698,7 +1702,9 @@ month {
             --schedule-color: var(--arcana-color);
 
             arcana {
-                @include arcana-tag;
+                --tag-color: var(--arcana-color);
+
+                border-radius: $arcana-corner-radius;
             }
 
             answers {
