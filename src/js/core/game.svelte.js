@@ -5,6 +5,7 @@ import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
 import { Device, Account } from "./storage.js";
 import { Persona } from "@js/persona/persona.js";
+import { NormalFusion } from "@js/fusion/fusion.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -58,9 +59,13 @@ export class Game {
 
     #account;
 
-    constructor(personas, registered, account, conflict = null) {
+    constructor(personas = [], registered, account, conflict = null) {
+        // The save doesn't record which DLC packs the player owns
+        const fusable = personas.filter((persona) => !persona.isDLC);
+
         this.personas = personas;
         this.compendium = new Compendium(registered, this.#save);
+        this.normalFusion = new NormalFusion(fusable);
         this.#account = account;
         this.conflict = conflict;
     }
