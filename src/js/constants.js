@@ -4,8 +4,9 @@ export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
 // Utilities
 const strList = (s) => s.trim().split(/\s+/);
 
-const constantFromList = (names) =>
-    Object.freeze(Object.fromEntries(names.map((name) => [name, name])));
+const asSelf = (x) => [x, x];
+const frozenMap = (map) => Object.freeze(Object.fromEntries(map));
+const constantFromList = (names) => frozenMap(names.map(asSelf));
 
 function constantWithAcronyms(names, overrides = {}) {
     const constant = constantFromList(names);
@@ -14,27 +15,20 @@ function constantWithAcronyms(names, overrides = {}) {
 }
 
 function withAcronyms(constant, overrides = {}) {
-    const acronymOf = (name) => overrides[name] ?? name.slice(0, 2);
-
-    const acronyms = Object.keys(constant).map((name) => [
-        name,
-        acronymOf(name),
-    ]);
-
-    return Object.freeze(Object.fromEntries(acronyms));
+    const acronymOf = (name) => [name, overrides[name] ?? name.slice(0, 2)];
+    return frozenMap(Object.keys(constant).map(acronymOf));
 }
 
 // Time of day
-export const TIME_OF_DAY = constantFromList(
-    strList(`
+// prettier-ignore
+export const TIME_OF_DAY = constantFromList(strList(`
     early_morning
     morning lunch
     afternoon daytime
     after_school
     evening
     dark_hour
-`),
-);
+`));
 
 export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
     strList("strength magic endurance agility luck"),
@@ -57,29 +51,25 @@ export const SKILL_TYPE = constantFromList([
 
 export const FUSION = constantFromList(strList("normal special"));
 
-const _arcana = [
-    "hanged man",
-    ...strList(`
+// prettier-ignore
+const _arcana = ["hanged man", ...strList(`
     aeon chariot death devil emperor empress fool fortune hermit hierophant
     judgement justice lovers magician moon priestess star strength sun
     temperance tower
-`),
-];
+`)];
 export const ARCANA = constantFromList(_arcana);
 
-export const SOCIAL_STAT = constantFromList(
-    strList(`
+// prettier-ignore
+export const SOCIAL_STAT = constantFromList(strList(`
     charm courage academics
-`),
-);
+`));
 
 export const JOB = constantFromList(["cafe", "be blue v", "screen shot"]);
 
-export const LINKED_EPISODE = constantFromList(
-    strList(`
+// prettier-ignore
+export const LINKED_EPISODE = constantFromList(strList(`
     akihiko junpei ken koromaru ryoji shinjiro
-`),
-);
+`));
 
 export const LOCATION = constantFromList([
     "dorm",

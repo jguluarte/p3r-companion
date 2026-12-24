@@ -1,14 +1,14 @@
 import { z } from "zod";
 
 import {
+    JOB,
+    FLAG,
+    ARCANA,
+    LOCATION,
     SOCIAL_STAT,
     TIME_OF_DAY,
-    ARCANA,
     ACTIVITY_TYPES,
-    JOB,
     LINKED_EPISODE,
-    FLAG,
-    LOCATION,
 } from "@constants";
 import { listify } from "@js/utils.js";
 
@@ -34,20 +34,19 @@ const StringList = listify(z.string());
 const RankSchema = z.union([z.string(), z.int()]);
 const EpisodeSchema = z.union([z.literal("ending"), z.int().positive()]);
 
-export const Activity = z
-    .strictObject({
-        id: z.string(),
-        type: z.string(),
-        text: z.string(),
-        story: z.boolean().default(false),
-        flags: z.array(z.enum(FLAG)),
-        location: z.enum(LOCATION),
-        sub_location: z.string(),
-        answers: z.array(z.any()),
-        steps: z.array(z.string()),
-        trophy: z.string(),
-    })
-    .partial();
+// prettier-ignore
+export const Activity = z.strictObject({
+    id: z.string(),
+    type: z.string(),
+    text: z.string(),
+    story: z.boolean().default(false),
+    flags: z.array( z.enum(FLAG) ),
+    location: z.enum(LOCATION),
+    sub_location: z.string(),
+    answers: z.array(z.any()),
+    steps: z.array(z.string()),
+    trophy: z.string(),
+}).partial();
 
 export const Stat = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.STAT),
