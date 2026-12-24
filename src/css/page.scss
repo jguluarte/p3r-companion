@@ -412,9 +412,9 @@ main {
         --stat-value-size: 18px;
         --title-gap: 10px;
         --element-columns: 10;
-        --element-min-height: 72px;
         --element-inset: 10px 4px;
         --element-gap: 4px;
+        --element-stamp-size: 40px;
         --element-name-size: 12px;
         --element-affinity-size: 13px;
 
@@ -428,7 +428,6 @@ main {
             --block-inset: 22px 32px;
             --name-size: 32px;
             --stat-columns: 1fr 1fr;
-            --element-min-height: 64px;
         }
 
         @media (width <= $page-width-phone) {
@@ -436,7 +435,6 @@ main {
             --block-inset: 16px;
             --name-size: 30px;
             --element-columns: 5;
-            --element-min-height: 60px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
@@ -453,9 +451,9 @@ main {
             --bar-height: 10px;
             --stat-value-size: 15px;
             --title-gap: 6px;
-            --element-min-height: 44px;
             --element-inset: 5px 2px;
             --element-gap: 1px;
+            --element-stamp-size: 24px;
             --element-name-size: 11px;
             --element-affinity-size: 12px;
         }
@@ -555,23 +553,25 @@ main {
             }
 
             element {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
                 gap: var(--element-gap);
-                min-height: var(--element-min-height);
                 padding: var(--element-inset);
 
                 font-size: var(--element-name-size);
                 text-transform: capitalize;
-                color: $text-color;
 
-                background: var(--affinity-box, transparent);
                 border-right: $edge;
 
                 &:last-child {
                     border-right: 0;
+                }
+
+                // An iPad on its side is short on height and has the width
+                // for the stamp beside its words
+                @media (orientation: landscape) and (height > $page-height-phone) {
+                    grid-template-areas:
+                        "stamp element"
+                        "stamp affinity";
+                    column-gap: 8px;
                 }
 
                 @media (width <= $page-width-phone) {
@@ -589,48 +589,6 @@ main {
                     font-weight: 700;
                     letter-spacing: 0.04em;
                     text-transform: uppercase;
-                    color: var(--affinity-color);
-                }
-
-                &[data-affinity="normal"] {
-                    color: $text-color-alt;
-
-                    affinity {
-                        color: $affinity-normal;
-
-                        name {
-                            display: none;
-                        }
-                    }
-
-                    affinity::before {
-                        content: "—";
-                    }
-                }
-
-                &[data-affinity="weak"] {
-                    box-shadow: inset 0 -3px 0 var(--affinity-color);
-
-                    affinity::before {
-                        content: "▼ ";
-                        font-size: 10px;
-                    }
-                }
-
-                &[data-affinity="null"] {
-                    $hatch-width: 6px;
-
-                    background: repeating-linear-gradient(
-                        135deg,
-                        tint(var(--affinity-color), 12%) 0 $hatch-width,
-                        transparent $hatch-width 2 * $hatch-width
-                    );
-                    outline: 2px dashed var(--affinity-color);
-                    outline-offset: -4px;
-
-                    affinity::before {
-                        content: "⊘ ";
-                    }
                 }
             }
         }
@@ -755,15 +713,78 @@ section {
 }
 
 // ===========================
-// Affinity
+// Elemental affinities
 // ===========================
 
-@each $affinity, $colors in $affinity-colors {
-    [data-affinity="#{$affinity}"] {
-        --affinity-color: #{map.get($colors, text)};
+@each $element, $color in $element-colors {
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+    }
+}
 
-        @if map.has-key($colors, box) {
-            --affinity-box: #{map.get($colors, box)};
+elemental-affinities {
+    element {
+        display: grid;
+        grid-template-areas:
+            "stamp"
+            "element"
+            "affinity";
+        place-items: center;
+
+        // at the foot of the cell, so the words line up across a row
+        // whether or not a stamp sits above them
+        place-content: end center;
+
+        color: $text-color;
+        background: tint(var(--element-color), 14%, $bg-color);
+
+        // The affinity's stamp, cut from the element's colour
+        &::before {
+            content: "";
+            grid-area: stamp;
+            width: var(--element-stamp-size);
+            aspect-ratio: 1;
+
+            background: var(--element-color);
+            mask: center / contain no-repeat;
+        }
+
+        > name,
+        > acronym {
+            grid-area: element;
+        }
+
+        affinity {
+            grid-area: affinity;
+        }
+
+        &[data-affinity="normal"] {
+            color: $text-color-alt;
+            background: tint(var(--element-color), 12%, $affinity-normal);
+
+            &::before {
+                content: none;
+            }
+        }
+
+        &[data-affinity="weak"]::before {
+            mask-image: url("../stamps/broken-star.svg");
+        }
+
+        &[data-affinity="resist"]::before {
+            mask-image: url("../stamps/shield.svg");
+        }
+
+        &[data-affinity="null"]::before {
+            mask-image: url("../stamps/no-sign.svg");
+        }
+
+        &[data-affinity="repel"]::before {
+            mask-image: url("../stamps/rebound.svg");
+        }
+
+        &[data-affinity="drain"]::before {
+            mask-image: url("../stamps/heart.svg");
         }
     }
 }
@@ -904,30 +925,23 @@ persona-list {
         }
 
         elemental-affinities {
+            --element-stamp-size: 16px;
+
             grid-auto-flow: column;
             grid-auto-columns: minmax(26px, 1fr);
             gap: 2px;
 
             font: $label-font;
             line-height: 1.1;
-            color: $text-color-alt;
 
             name {
                 display: none;
             }
 
             element {
-                display: grid;
-                place-items: center;
-                min-height: 28px;
                 padding: 2px 0;
 
-                background: var(--affinity-box, $bg-color);
                 border-radius: 5px;
-
-                affinity {
-                    color: var(--affinity-color, $text-color-alt);
-                }
             }
         }
 

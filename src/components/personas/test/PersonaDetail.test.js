@@ -244,6 +244,15 @@ describe("a Persona's affinities", () => {
 
         expect(ice.dataset.affinity).toBe(AFFINITY.null);
     });
+
+    test("carry their element for the stylesheet to colour", () => {
+        renderDetail(fixture.jackFrost);
+
+        const label = affinityLabel(ELEMENT.ice, AFFINITY.null);
+        const ice = screen.getByRole("img", { name: label });
+
+        expect(ice.dataset.element).toBe(ELEMENT.ice);
+    });
 });
 
 describe("a Persona's moves", () => {
