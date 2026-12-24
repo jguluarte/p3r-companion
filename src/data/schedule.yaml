@@ -483,6 +483,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Mitsuru and Akihiko
 
 - date: 2009-05-16
@@ -500,6 +501,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Yukari and Junpei
 
 - date: 2009-05-17
@@ -512,6 +514,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with the team
 
 - date: 2009-05-19
@@ -933,7 +936,8 @@
     - type: money
       location: paulownia mall
       text: Pay the man in a suit ¥10,000
-    - text: Talk to Fuuka, garden with her (Dorm Life)
+    - flags: [hangout]
+      text: Talk to Fuuka, garden with her (Dorm Life)
 
 - date: 2009-06-17
   afternoon:
@@ -964,7 +968,8 @@
       rank: 2
       answers: [Any, Any]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-06-19
   after_school:
@@ -1018,7 +1023,8 @@
     - id: 6-22_command-room-video
       flags: [optional]
       text: Command room video
-    - text: Read with Junpei
+    - flags: [hangout]
+      text: Read with Junpei
 
 - date: 2009-06-23
   after_school:
@@ -1081,7 +1087,8 @@
       rank: 5
       answers: [1, 1, 1, 1]
   evening:
-    - text: Watch a DVD with Akihiko
+    - flags: [hangout]
+      text: Watch a DVD with Akihiko
 
 - date: 2009-06-28
   daytime:
@@ -1224,6 +1231,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Read with Mitsuru
       rank: 4
 
@@ -1289,6 +1297,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Mitsuru and Akihiko
 
 - date: 2009-07-10
@@ -1309,6 +1318,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Yukari and Fuuka
 
 - date: 2009-07-11
@@ -1494,6 +1504,7 @@
       text: Mitsuru's exam reward
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Read with Mitsuru
 
 - date: 2009-07-27
@@ -1521,7 +1532,8 @@
 
 - date: 2009-07-30
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-07-31
   evening:
@@ -1716,7 +1728,8 @@
       rank: 8
       answers: [1, 1, 1]
   evening:
-    - text: Watch TV with Koromaru
+    - flags: [hangout]
+      text: Watch TV with Koromaru
 
 - date: 2009-08-18
   daytime:
@@ -1804,7 +1817,8 @@
       rank: 9
       answers: [1]
   evening:
-    - text: Watch TV with Koromaru
+    - flags: [hangout]
+      text: Watch TV with Koromaru
 
 - date: 2009-08-25
   daytime:
@@ -1814,7 +1828,8 @@
       rank: 6
       answers: [2, Any]
   evening:
-    - text: Read with Fuuka (Through Thick and Thin)
+    - flags: [hangout]
+      text: Read with Fuuka (Through Thick and Thin)
 
 - date: 2009-08-26
   daytime:
@@ -1906,7 +1921,8 @@
       text: Maiko
       rank: 10
   evening:
-    - text: Watch TV with Koromaru
+    - flags: [hangout]
+      text: Watch TV with Koromaru
 
 - date: 2009-09-01
   morning:
@@ -2011,7 +2027,8 @@
       rank: 2
       answers: [1, 1]
   evening:
-    - text: "Shinjiro: garden with him"
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
 
 - date: 2009-09-08
   after_school:
@@ -2139,14 +2156,16 @@
       rank: 7
       answers: [Any, Any, 3, 1]
   evening:
-    - text: "Shinjiro: garden with him"
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
 
 - date: 2009-09-15
   after_school:
     - character: koromaru
       episode: 4
   evening:
-    - text: Watch a DVD with Yukari
+    - flags: [hangout]
+      text: Watch a DVD with Yukari
 
 - date: 2009-09-16
   after_school:
@@ -2167,7 +2186,8 @@
       rank: 7
       answers: [1]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-09-18
   evening:
@@ -2226,7 +2246,7 @@
       text: MMORPG
       rank: 10
   evening:
-    - flags: [optional]
+    - flags: [optional, hangout]
       text: Walk Koromaru with Shinjiro
 
 - date: 2009-09-24
@@ -2243,7 +2263,8 @@
       rank: 7
       answers: [2, 2]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-09-25
   after_school:
@@ -2253,7 +2274,8 @@
       rank: 7
       answers: [1, 3, 1]
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-09-26
   morning:
@@ -2268,7 +2290,8 @@
       rank: 6
       answers: [1, 2]
   evening:
-    - text: Cook with Shinjiro
+    - flags: [hangout]
+      text: Cook with Shinjiro
 
 - date: 2009-09-27
   daytime:
@@ -2301,7 +2324,8 @@
     - request: 69
       flags: [missable]
       text: "Aigis: get Oil, finish the request"
-    - text: "Shinjiro: garden with him"
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
 
 - date: 2009-09-29
   after_school:
@@ -2314,7 +2338,8 @@
     - id: 9-29_command-room-videos
       flags: [optional]
       text: Command room videos
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-09-30
   after_school:
@@ -2324,7 +2349,8 @@
       rank: 7
       answers: [Any, 2, 1]
   evening:
-    - text: Cook with Akihiko
+    - flags: [hangout]
+      text: Cook with Akihiko
 
 - date: 2009-10-01
   morning:
@@ -2337,7 +2363,8 @@
       rank: 8
       answers: [2, 2]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-10-02
   after_school:
@@ -2347,7 +2374,8 @@
       rank: 8
       answers: [2]
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-10-03
   morning:
@@ -2360,7 +2388,8 @@
       rank: 8
       answers: [Any, Any, 2]
   evening:
-    - text: Cook with Shinjiro
+    - flags: [hangout]
+      text: Cook with Shinjiro
 
 - date: 2009-10-04
   dark_hour:
@@ -2371,7 +2400,7 @@
   evening:
     - text: Check Shinjiro's drawer (his Linked Episode ending)
     - id: 10-5_walk-koromaru
-      flags: [optional]
+      flags: [optional, hangout]
       text: Walk Koromaru with Aigis
 
 - date: 2009-10-06
@@ -2471,7 +2500,7 @@
   evening:
     - type: stat
       stat: academics
-      flags: [optional]
+      flags: [optional, hangout]
       text: Study with everyone
 
 - date: 2009-10-13
@@ -2518,7 +2547,8 @@
       rank: 5
       answers: [1]
   evening:
-    - text: Walk Koromaru with Yuko
+    - flags: [hangout]
+      text: Walk Koromaru with Yuko
 
 - date: 2009-10-19
   lunch:
@@ -2540,6 +2570,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Read with Mitsuru
 
 - date: 2009-10-20
@@ -2550,7 +2581,8 @@
       rank: 8
       answers: [Any, 2]
   evening:
-    - text: Watch a DVD with Yukari
+    - flags: [hangout]
+      text: Watch a DVD with Yukari
 
 - date: 2009-10-21
   after_school:
@@ -2560,7 +2592,8 @@
       rank: 5
       answers: [Any, Any, Any, Any, 1]
   evening:
-    - text: Cook with Akihiko
+    - flags: [hangout]
+      text: Cook with Akihiko
 
 - date: 2009-10-22
   morning:
@@ -2578,7 +2611,8 @@
     - request: 76
       flags: [missable]
       text: "Ikutsuki: get Glasses Wipe, finish the request"
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-10-23
   morning:
@@ -2591,7 +2625,8 @@
       rank: 8
       answers: [2]
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-10-24
   after_school:
@@ -2601,7 +2636,8 @@
       rank: 7
       answers: [1]
   evening:
-    - text: Walk Koromaru with Keisuke
+    - flags: [hangout]
+      text: Walk Koromaru with Keisuke
 
 - date: 2009-10-25
   daytime:
@@ -2612,7 +2648,8 @@
       text: Accept Chihiro's phone invite (In High Demand)
       answers: [3]
   evening:
-    - text: Walk Koromaru with Mamoru
+    - flags: [hangout]
+      text: Walk Koromaru with Mamoru
 
 - date: 2009-10-26
   morning:
@@ -2627,7 +2664,8 @@
       rank: 8
       answers: [1, Any]
   evening:
-    - text: Read with Junpei
+    - flags: [hangout]
+      text: Read with Junpei
 
 - date: 2009-10-27
   after_school:
@@ -2637,7 +2675,8 @@
       rank: 8
       answers: [1, Any, Any]
   evening:
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-10-28
   after_school:
@@ -2647,7 +2686,8 @@
       rank: 9
       answers: [2, "1 or 2"]
   evening:
-    - text: Cook with Akihiko
+    - flags: [hangout]
+      text: Cook with Akihiko
 
 - date: 2009-10-29
   morning:
@@ -2660,7 +2700,8 @@
       rank: 9
       answers: [2]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-10-30
   morning:
@@ -2724,7 +2765,7 @@
     - location: naganaki shrine
       text: Fortune for Kazushi
   evening:
-    - flags: [optional]
+    - flags: [optional, hangout]
       text: Walk Koromaru with Yukari
 
 - date: 2009-11-02
@@ -2793,7 +2834,8 @@
     - character: junpei
       episode: 3
   evening:
-    - text: Walk Koromaru with Mamoru
+    - flags: [hangout]
+      text: Walk Koromaru with Mamoru
 
 - date: 2009-11-08
   daytime:
@@ -2810,6 +2852,7 @@
     - id: 11-8_flower
       text: Give the White Flower to Junpei
     - id: 11-8_walk
+      flags: [hangout]
       text: Walk Koromaru with Yuko
 
 - date: 2009-11-09
@@ -2840,7 +2883,8 @@
       text: Keisuke
       rank: 10
   evening:
-    - text: Read with Aigis
+    - flags: [hangout]
+      text: Read with Aigis
 
 - date: 2009-11-12
   afternoon:
@@ -2852,7 +2896,8 @@
     - character: ryoji
       episode: 1
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-11-13
   after_school:
@@ -2861,7 +2906,8 @@
       text: Kenji
       rank: 10
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-11-14
   morning:
@@ -2874,7 +2920,8 @@
       rank: 9
       answers: [1, 2, Any, 1, "1 or 2", Any]
   evening:
-    - text: Walk Koromaru with Chihiro
+    - flags: [hangout]
+      text: Walk Koromaru with Chihiro
 
 - date: 2009-11-15
   daytime:
@@ -2885,7 +2932,8 @@
       text: Accept Fuuka's phone invite
       answers: [1]
   evening:
-    - text: "Aigis: garden with her"
+    - flags: [hangout]
+      text: "Aigis: garden with her"
 
 - date: 2009-11-16
   morning:
@@ -2925,7 +2973,7 @@
       flags: [optional]
       text: Give Ken a souvenir
     - id: 11-20_walk
-      flags: [optional]
+      flags: [optional, hangout]
       text: Walk Koromaru with Ken
 
 - date: 2009-11-21
@@ -2939,7 +2987,8 @@
       text: Mitsuru
       rank: 1
   evening:
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-11-22
   daytime:
@@ -2951,7 +3000,8 @@
       rank: 7
       answers: [2]
   evening:
-    - text: Make coffee with Ken
+    - flags: [hangout]
+      text: Make coffee with Ken
 
 - date: 2009-11-23
   daytime:
@@ -2977,7 +3027,8 @@
   afternoon:
     - text: Career experience
   evening:
-    - text: Brush Koromaru
+    - flags: [hangout]
+      text: Brush Koromaru
     - request: 94
       flags: [missable]
       text: "Koromaru: get Dog Food, finish the request"
@@ -3033,7 +3084,8 @@
     - request: 95
       flags: [missable]
       text: "Ken: get Featherman R figure, finish the request"
-    - text: Make coffee with Ken
+    - flags: [hangout]
+      text: Make coffee with Ken
 
 - date: 2009-11-30
   afternoon:
@@ -3048,14 +3100,16 @@
       text: Hidetoshi
       rank: 10
   evening:
-    - text: Tea with Mitsuru
+    - flags: [hangout]
+      text: Tea with Mitsuru
 
 - date: 2009-12-01
   after_school:
     - character: ryoji
       episode: 3
   evening:
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-12-02
   after_school:
@@ -3065,7 +3119,8 @@
       rank: 3
       answers: [2, 2, 2, 2]
   evening:
-    - text: "Junpei: garden with him"
+    - flags: [hangout]
+      text: "Junpei: garden with him"
 
 - date: 2009-12-03
   evening:
@@ -3082,7 +3137,8 @@
       rank: 4
       answers: [2, 1, Any]
   evening:
-    - text: Brush Koromaru
+    - flags: [hangout]
+      text: Brush Koromaru
 
 - date: 2009-12-05
   after_school:
@@ -3105,7 +3161,8 @@
       rank: 9
       answers: [2]
   evening:
-    - text: Brush Koromaru
+    - flags: [hangout]
+      text: Brush Koromaru
 
 - date: 2009-12-07
   afternoon:
@@ -3131,7 +3188,8 @@
       rank: 7
       answers: [1]
   evening:
-    - text: Walk Koromaru with Chihiro
+    - flags: [hangout]
+      text: Walk Koromaru with Chihiro
 
 - date: 2009-12-09
   morning:
@@ -3148,7 +3206,7 @@
   evening:
     - type: stat
       stat: academics
-      flags: [optional]
+      flags: [optional, hangout]
       text: Study with Ken and Koromaru
 
 - date: 2009-12-10
@@ -3204,7 +3262,7 @@
   evening:
     - type: stat
       stat: academics
-      flags: [optional]
+      flags: [optional, hangout]
       text: Study with everyone
 
 - date: 2009-12-14
@@ -3237,7 +3295,7 @@
     - character: junpei
       episode: 4
   evening:
-    - flags: [optional]
+    - flags: [optional, hangout]
       text: Walk Koromaru with Kenji
 
 - date: 2009-12-20
@@ -3280,7 +3338,7 @@
       text: Fuuka
       rank: 10
   evening:
-    - flags: [optional]
+    - flags: [optional, hangout]
       text: Walk Koromaru with Fuuka
 
 - date: 2009-12-22
@@ -3348,7 +3406,8 @@
       text: Kazushi
       rank: 10
   evening:
-    - text: Watch TV with Ken
+    - flags: [hangout]
+      text: Watch TV with Ken
 
 - date: 2009-12-26
   morning:
@@ -3360,7 +3419,8 @@
       text: Yuko
       rank: 10
   evening:
-    - text: Watch TV with Akihiko
+    - flags: [hangout]
+      text: Watch TV with Akihiko
 
 - date: 2009-12-27
   daytime:
@@ -3371,7 +3431,8 @@
       text: Nozomi
       rank: 10
   evening:
-    - text: Make coffee with Ken
+    - flags: [hangout]
+      text: Make coffee with Ken
 
 - date: 2009-12-28
   daytime:
@@ -3380,7 +3441,8 @@
       sub_location: screen shot
       text: Watch a movie
   evening:
-    - text: Tea with Mitsuru
+    - flags: [hangout]
+      text: Tea with Mitsuru
 
 - date: 2009-12-29
   daytime:
@@ -3388,7 +3450,8 @@
       location: station
       text: Part-time job (The Grindset Mindset)
   evening:
-    - text: Watch TV with Yukari
+    - flags: [hangout]
+      text: Watch TV with Yukari
 
 - date: 2009-12-30
   daytime:
@@ -3427,7 +3490,8 @@
   daytime:
     - text: Talk to Mitsuru when you're ready to leave the shrine
   evening:
-    - text: Watch TV with Ken
+    - flags: [hangout]
+      text: Watch TV with Ken
 
 - date: 2010-01-02
   daytime:
@@ -3438,7 +3502,8 @@
     - id: 1-2_command-room-videos
       flags: [optional]
       text: Command room videos
-    - text: Watch TV with Akihiko
+    - flags: [hangout]
+      text: Watch TV with Akihiko
 
 - date: 2010-01-03
   daytime:
@@ -3458,7 +3523,8 @@
       location: arcade
       text: Raise Persona stats
   evening:
-    - text: Tea with Mitsuru
+    - flags: [hangout]
+      text: Tea with Mitsuru
 
 - date: 2010-01-05
   daytime:
@@ -3477,7 +3543,8 @@
       flags: [optional]
       text: Accept Chihiro's phone invite
   evening:
-    - text: Read with Aigis
+    - flags: [hangout]
+      text: Read with Aigis
 
 - date: 2010-01-07
   daytime:
@@ -3486,7 +3553,7 @@
       flags: [optional]
       text: Accept Yukari's phone invite
   evening:
-    - flags: [optional]
+    - flags: [optional, hangout]
       text: Walk Koromaru with Aigis
 
 - date: 2010-01-08
@@ -3510,7 +3577,8 @@
       text: Chihiro
       rank: 10
   evening:
-    - text: "Aigis: garden with her"
+    - flags: [hangout]
+      text: "Aigis: garden with her"
 
 - date: 2010-01-10
   daytime:
@@ -3518,7 +3586,8 @@
       location: arcade
       text: Raise Persona stats
   evening:
-    - text: "Aigis: garden with her"
+    - flags: [hangout]
+      text: "Aigis: garden with her"
 
 - date: 2010-01-11
   daytime:
@@ -3554,7 +3623,8 @@
       rank: 3
       answers: [Any, 2]
   evening:
-    - text: Read with Aigis
+    - flags: [hangout]
+      text: Read with Aigis
 
 - date: 2010-01-14
   after_school:
@@ -3575,7 +3645,8 @@
   after_school:
     - text: "Junpei: Linked Episode ending"
   evening:
-    - text: Watch TV with Ken
+    - flags: [hangout]
+      text: Watch TV with Ken
 
 - date: 2010-01-16
   after_school:
@@ -3585,7 +3656,8 @@
       rank: 5
       answers: [1]
   evening:
-    - text: "Junpei: garden with him"
+    - flags: [hangout]
+      text: "Junpei: garden with him"
 
 - date: 2010-01-17
   daytime:
@@ -3609,7 +3681,8 @@
       rank: 6
       answers: [2]
   evening:
-    - text: Read with Junpei
+    - flags: [hangout]
+      text: Read with Junpei
 
 - date: 2010-01-19
   after_school:
@@ -3741,7 +3814,8 @@
       rank: 9
       answers: [1, "1 or 2"]
   evening:
-    - text: "Junpei: garden with him"
+    - flags: [hangout]
+      text: "Junpei: garden with him"
 
 - date: 2010-01-24
   daytime:
@@ -3799,7 +3873,7 @@
   after_school:
     - text: Free time
   evening:
-    - flags: [optional]
+    - flags: [optional, hangout]
       text: Walk Koromaru with everyone
     - type: request
       location: tartarus
