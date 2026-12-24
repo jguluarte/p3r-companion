@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { SKILL_TYPE } from "@constants";
 import { Schema } from "@js/skill/schema.js";
-import { Skill, UnknownSkill } from "@js/skill/skill.js";
+import { Skill, skillNamed, UnknownSkill } from "@js/skill/skill.js";
 
 const agi = {
     type: SKILL_TYPE.fire,
@@ -13,7 +13,7 @@ const agi = {
 
 describe("a skill", () => {
     test("has its name, type, cost and description", () => {
-        const skill = new Skill("Agi");
+        const skill = skillNamed("Agi");
 
         expect(skill.name).toBe("Agi");
         expect(skill.type).toBe(SKILL_TYPE.fire);
@@ -22,11 +22,11 @@ describe("a skill", () => {
     });
 
     test("is the one skill of its name", () => {
-        expect(new Skill("Agi")).toBe(new Skill("Agi"));
+        expect(skillNamed("Agi")).toBe(skillNamed("Agi"));
     });
 
     test("throws on a name skills.yaml doesn't have", () => {
-        expect(() => new Skill("Agilaodyne")).toThrow(UnknownSkill);
+        expect(() => skillNamed("Agilaodyne")).toThrow(UnknownSkill);
     });
 
     test("is refused with a type the game doesn't have", () => {
@@ -44,7 +44,7 @@ describe("a skill", () => {
 
 describe("a skill's cost", () => {
     test("is left out for a passive", () => {
-        expect(new Skill("Fire Boost").cost).toBeUndefined();
+        expect(skillNamed("Fire Boost").cost).toBeUndefined();
     });
 
     test("is refused missing from a skill that isn't passive", () => {
@@ -70,7 +70,7 @@ describe("a skill's description", () => {
 
 describe("a skill's unsure note", () => {
     test("is kept where the sources disagree", () => {
-        const garula = new Skill("Garula");
+        const garula = skillNamed("Garula");
 
         expect(garula.unsure).toBe("aqiu384 gives 6 SP, megatenwiki 8 SP");
     });

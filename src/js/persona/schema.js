@@ -4,6 +4,13 @@ import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 
 const OneTo99 = z.int().min(1).max(99);
 
+const InnateOrLevel = z.union([z.literal("innate"), OneTo99]);
+
+const SkillNames = z.union([
+    z.array(z.string()),
+    z.string().transform((name) => [name]),
+]);
+
 export const Schema = z.object({
     name: z.string(),
     level: OneTo99,
@@ -15,5 +22,5 @@ export const Schema = z.object({
     stats: z.record(z.enum(STAT), OneTo99),
     defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
 
-    skills: z.array(z.object({ skill: z.string(), level: OneTo99 })),
+    moveset: z.record(InnateOrLevel, SkillNames),
 });

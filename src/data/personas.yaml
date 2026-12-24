@@ -12,15 +12,11 @@
     fire: resist
     elec: weak
     dark: weak
-  skills:
-    - skill: Agi
-      level: 1
-    - skill: Dia
-      level: 3
-    - skill: Bash
-      level: 4
-    - skill: Tarunda
-      level: 5
+  moveset:
+    innate: Agi
+    3: Dia
+    4: Bash
+    5: Tarunda
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Orpheus
     - https://samurai-gamers.com/persona-3-reload/p3re-orpheus-persona-guide/
@@ -43,19 +39,11 @@
     fire: weak
     wind: weak
     dark: resist
-  skills:
-    - skill: Bash
-      level: 12
-    - skill: Evil Touch
-      level: 12
-    - skill: Raging Tiger
-      level: 12
-    - skill: Mudo
-      level: 13
-    - skill: Fire Break
-      level: 15
-    - skill: Survive Light
-      level: 16
+  moveset:
+    innate: [Bash, Evil Touch, Raging Tiger]
+    13: Mudo
+    15: Fire Break
+    16: Survive Light
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-slime-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442711
@@ -75,21 +63,12 @@
   defenses:
     light: weak
     dark: resist
-  skills:
-    - skill: Eiga
-      level: 23
-    - skill: Fatal End
-      level: 23
-    - skill: Dark Driver
-      level: 23
-    - skill: Evil Smile
-      level: 24
-    - skill: Vacuum Slash
-      level: 25
-    - skill: Maeiga
-      level: 27
-    - skill: Survival Trick
-      level: 29
+  moveset:
+    innate: [Eiga, Fatal End, Dark Driver]
+    24: Evil Smile
+    25: Vacuum Slash
+    27: Maeiga
+    29: Survival Trick
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Legion
@@ -108,21 +87,12 @@
     pierce: weak
     fire: resist
     light: weak
-  skills:
-    - skill: Assault Dive
-      level: 26
-    - skill: Pulinpa
-      level: 26
-    - skill: Rebellion
-      level: 26
-    - skill: Null Distress
-      level: 27
-    - skill: Sexy Dance
-      level: 28
-    - skill: Confuse Boost
-      level: 30
-    - skill: Resist Pierce
-      level: 31
+  moveset:
+    innate: [Assault Dive, Pulinpa, Rebellion]
+    27: Null Distress
+    28: Sexy Dance
+    30: Confuse Boost
+    31: Resist Pierce
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-legion-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442712
@@ -146,23 +116,13 @@
     ice: drain
     light: weak
     dark: repel
-  skills:
-    - skill: Maeiga
-      level: 37
-    - skill: Bufula
-      level: 37
-    - skill: Matarukaja
-      level: 37
-    - skill: Agidyne
-      level: 38
-    - skill: Dark Boost
-      level: 39
-    - skill: Bufudyne
-      level: 40
-    - skill: Fast Heal
-      level: 42
-    - skill: Resist Light
-      level: 43
+  moveset:
+    innate: [Maeiga, Bufula, Matarukaja]
+    38: Agidyne
+    39: Dark Boost
+    40: Bufudyne
+    42: Fast Heal
+    43: Resist Light
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-black-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442713
@@ -186,21 +146,12 @@
     fire: resist
     light: weak
     dark: "null"
-  skills:
-    - skill: Blade of Fury
-      level: 41
-    - skill: Matarunda
-      level: 41
-    - skill: Multi-Target Boost
-      level: 41
-    - skill: Deathbound
-      level: 42
-    - skill: Null Rage
-      level: 43
-    - skill: Life Aid
-      level: 45
-    - skill: Tempest Slash
-      level: 47
+  moveset:
+    innate: [Blade of Fury, Matarunda, Multi-Target Boost]
+    42: Deathbound
+    43: Null Rage
+    45: Life Aid
+    47: Tempest Slash
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-ose-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442714
@@ -222,21 +173,12 @@
     elec: resist
     wind: weak
     dark: "null"
-  skills:
-    - skill: Cross Slash
-      level: 46
-    - skill: Ziodyne
-      level: 46
-    - skill: Marakukaja
-      level: 46
-    - skill: Matarukaja
-      level: 47
-    - skill: Blade of Fury
-      level: 48
-    - skill: Evade Slash
-      level: 50
-    - skill: Soul Shift
-      level: 52
+  moveset:
+    innate: [Cross Slash, Ziodyne, Marakukaja]
+    47: Matarukaja
+    48: Blade of Fury
+    50: Evade Slash
+    52: Soul Shift
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Decarabia
@@ -251,21 +193,12 @@
     luck: 35
   defenses:
     slash: weak
-  skills:
-    - skill: Megido
-      level: 54
-    - skill: Tetrakarn
-      level: 54
-    - skill: Invigorate 2
-      level: 54
-    - skill: Agidyne
-      level: 55
-    - skill: Fast Heal
-      level: 56
-    - skill: Megidola
-      level: 58
-    - skill: Null Slash
-      level: 60
+  moveset:
+    innate: [Megido, Tetrakarn, Invigorate 2]
+    55: Agidyne
+    56: Fast Heal
+    58: Megidola
+    60: Null Slash
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-decarabia-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442715
@@ -286,23 +219,12 @@
     ice: "null"
     wind: drain
     dark: resist
-  skills:
-    - skill: Agidyne
-      level: 69
-    - skill: Bufudyne
-      level: 69
-    - skill: Ziodyne
-      level: 69
-    - skill: Garudyne
-      level: 69
-    - skill: Megidola
-      level: 72
-    - skill: Single-Target Boost
-      level: 73
-    - skill: Soul Shift
-      level: 74
-    - skill: Spell Master
-      level: 75
+  moveset:
+    innate: [Agidyne, Bufudyne, Ziodyne, Garudyne]
+    72: Megidola
+    73: Single-Target Boost
+    74: Soul Shift
+    75: Spell Master
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-loki-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442716
@@ -327,21 +249,12 @@
     elec: weak
     wind: "null"
     light: weak
-  skills:
-    - skill: Brave Blade
-      level: 77
-    - skill: Vorpal Blade
-      level: 77
-    - skill: Charge
-      level: 77
-    - skill: Auto Mataru
-      level: 78
-    - skill: High Counter
-      level: 79
-    - skill: Slash Amp
-      level: 81
-    - skill: Repel Light
-      level: 84
+  moveset:
+    innate: [Brave Blade, Vorpal Blade, Charge]
+    78: Auto Mataru
+    79: High Counter
+    81: Slash Amp
+    84: Repel Light
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-susano-o-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442717
@@ -369,21 +282,12 @@
     wind: resist
     light: "null"
     dark: drain
-  skills:
-    - skill: Sinful Shell
-      level: 89
-    - skill: Maeigaon
-      level: 89
-    - skill: Survival Trick
-      level: 89
-    - skill: Primal Force
-      level: 90
-    - skill: Life Aid
-      level: 91
-    - skill: Heat Riser
-      level: 93
-    - skill: Almighty Boost
-      level: 95
+  moveset:
+    innate: [Sinful Shell, Maeigaon, Survival Trick]
+    90: Primal Force
+    91: Life Aid
+    93: Heat Riser
+    95: Almighty Boost
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Orpheus Telos
@@ -407,9 +311,8 @@
     wind: resist
     light: resist
     dark: resist
-  skills:
-    - skill: Victory Cry
-      level: 91
+  moveset:
+    innate: Victory Cry
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-orpheus-telos-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442718
@@ -429,19 +332,12 @@
   defenses:
     elec: weak
     wind: resist
-  skills:
-    - skill: Agi
-      level: 3
-    - skill: Rakunda
-      level: 3
-    - skill: Power Slash
-      level: 4
-    - skill: Resist Distress
-      level: 5
-    - skill: Marin Karin
-      level: 6
-    - skill: Maragi
-      level: 8
+  moveset:
+    innate: [Agi, Rakunda]
+    4: Power Slash
+    5: Resist Distress
+    6: Marin Karin
+    8: Maragi
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-nekomata-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442719
@@ -462,19 +358,12 @@
   defenses:
     fire: weak
     ice: "null"
-  skills:
-    - skill: Bufu
-      level: 8
-    - skill: Pulinpa
-      level: 8
-    - skill: Mabufu
-      level: 10
-    - skill: Sonic Punch
-      level: 11
-    - skill: Freeze Boost
-      level: 12
-    - skill: Ice Boost
-      level: 13
+  moveset:
+    innate: [Bufu, Pulinpa]
+    10: Mabufu
+    11: Sonic Punch
+    12: Freeze Boost
+    13: Ice Boost
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-jack-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442720
@@ -496,19 +385,11 @@
   defenses:
     fire: "null"
     ice: weak
-  skills:
-    - skill: Agi
-      level: 15
-    - skill: Maragi
-      level: 15
-    - skill: Provoke
-      level: 15
-    - skill: Rage Boost
-      level: 17
-    - skill: Dodge Ice
-      level: 19
-    - skill: Agilao
-      level: 21
+  moveset:
+    innate: [Agi, Maragi, Provoke]
+    17: Rage Boost
+    19: Dodge Ice
+    21: Agilao
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442721
@@ -532,19 +413,11 @@
     fire: "null"
     ice: weak
     dark: "null"
-  skills:
-    - skill: Maragi
-      level: 19
-    - skill: Baisudi
-      level: 19
-    - skill: Rakunda
-      level: 19
-    - skill: Agilao
-      level: 20
-    - skill: Resist Freeze
-      level: 21
-    - skill: Fire Boost
-      level: 23
+  moveset:
+    innate: [Maragi, Baisudi, Rakunda]
+    20: Agilao
+    21: Resist Freeze
+    23: Fire Boost
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-hua-po-persona-guide/
     - https://megatenwiki.com/wiki/Gameplay:Hua_Po
@@ -568,21 +441,12 @@
   defenses:
     elec: weak
     wind: resist
-  skills:
-    - skill: Magaru
-      level: 22
-    - skill: Media
-      level: 22
-    - skill: Wind Driver
-      level: 22
-    - skill: Garula
-      level: 23
-    - skill: Recarm
-      level: 24
-    - skill: Divine Grace
-      level: 25
-    - skill: Magarula
-      level: 27
+  moveset:
+    innate: [Magaru, Media, Wind Driver]
+    23: Garula
+    24: Recarm
+    25: Divine Grace
+    27: Magarula
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Sati
@@ -598,21 +462,12 @@
   defenses:
     fire: "null"
     ice: weak
-  skills:
-    - skill: Agilao
-      level: 29
-    - skill: Maragi
-      level: 29
-    - skill: Media
-      level: 29
-    - skill: Baisudi
-      level: 30
-    - skill: Maragion
-      level: 32
-    - skill: Anti-Fire Master
-      level: 33
-    - skill: Evade Ice
-      level: 35
+  moveset:
+    innate: [Agilao, Maragi, Media]
+    30: Baisudi
+    32: Maragion
+    33: Anti-Fire Master
+    35: Evade Ice
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-sati-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442723
@@ -633,21 +488,12 @@
     ice: weak
     wind: "null"
     dark: resist
-  skills:
-    - skill: Magarula
-      level: 39
-    - skill: Torrent Shot
-      level: 39
-    - skill: Wind Break
-      level: 39
-    - skill: Wind Boost
-      level: 40
-    - skill: Masukukaja
-      level: 42
-    - skill: Resist Ice
-      level: 44
-    - skill: Survival Trick
-      level: 45
+  moveset:
+    innate: [Magarula, Torrent Shot, Wind Break]
+    40: Wind Boost
+    42: Masukukaja
+    44: Resist Ice
+    45: Survival Trick
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-orobas-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442724
@@ -670,21 +516,12 @@
     elec: weak
     wind: "null"
     light: resist
-  skills:
-    - skill: Vacuum Wave
-      level: 43
-    - skill: Mediarama
-      level: 43
-    - skill: Masukunda
-      level: 43
-    - skill: Samarecarm
-      level: 44
-    - skill: Garudyne
-      level: 45
-    - skill: Anti-Electric Master
-      level: 47
-    - skill: Salvation
-      level: 49
+  moveset:
+    innate: [Vacuum Wave, Mediarama, Masukunda]
+    44: Samarecarm
+    45: Garudyne
+    47: Anti-Electric Master
+    49: Salvation
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Rangda
@@ -702,21 +539,12 @@
     fire: resist
     ice: weak
     elec: weak
-  skills:
-    - skill: Myriad Arrows
-      level: 50
-    - skill: Matarunda
-      level: 50
-    - skill: Counterstrike
-      level: 50
-    - skill: Agidyne
-      level: 51
-    - skill: High Counter
-      level: 53
-    - skill: Maeiga
-      level: 54
-    - skill: Evade Ice
-      level: 56
+  moveset:
+    innate: [Myriad Arrows, Matarunda, Counterstrike]
+    51: Agidyne
+    53: High Counter
+    54: Maeiga
+    56: Evade Ice
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-rangda-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442725
@@ -739,21 +567,12 @@
   defenses:
     fire: drain
     ice: weak
-  skills:
-    - skill: Agidyne
-      level: 60
-    - skill: Deathbound
-      level: 60
-    - skill: Auto Tarukaja
-      level: 60
-    - skill: Maragidyne
-      level: 61
-    - skill: Marakunda
-      level: 62
-    - skill: Inferno
-      level: 64
-    - skill: Fire Amp
-      level: 66
+  moveset:
+    innate: [Agidyne, Deathbound, Auto Tarukaja]
+    61: Maragidyne
+    62: Marakunda
+    64: Inferno
+    66: Fire Amp
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-surt-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442726
@@ -779,21 +598,12 @@
     strike: resist
     elec: resist
     dark: weak
-  skills:
-    - skill: Vorpal Blade
-      level: 74
-    - skill: Bloody Charge
-      level: 74
-    - skill: Apt Pupil
-      level: 74
-    - skill: Matarukaja
-      level: 75
-    - skill: Sharp Student
-      level: 76
-    - skill: Brave Blade
-      level: 78
-    - skill: Unshaken Will
-      level: 81
+  moveset:
+    innate: [Vorpal Blade, Bloody Charge, Apt Pupil]
+    75: Matarukaja
+    76: Sharp Student
+    78: Brave Blade
+    81: Unshaken Will
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-futsunushi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442939
@@ -814,17 +624,12 @@
   defenses:
     fire: weak
     ice: resist
-  skills:
-    - skill: Bufu
-      level: 2
-    - skill: Baisudi
-      level: 3
-    - skill: Sukunda
-      level: 4
-    - skill: Patra
-      level: 5
-    - skill: Resist Freeze
-      level: 7
+  moveset:
+    innate: Bufu
+    3: Baisudi
+    4: Sukunda
+    5: Patra
+    7: Resist Freeze
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-apsaras-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442727
@@ -846,19 +651,12 @@
     wind: weak
     light: "null"
     dark: weak
-  skills:
-    - skill: Kouha
-      level: 11
-    - skill: Dia
-      level: 11
-    - skill: Hama
-      level: 12
-    - skill: Patra
-      level: 13
-    - skill: Auto Rakukaja
-      level: 15
-    - skill: Resist Rage
-      level: 16
+  moveset:
+    innate: [Kouha, Dia]
+    12: Hama
+    13: Patra
+    15: Auto Rakukaja
+    16: Resist Rage
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-unicorn-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442728
@@ -879,19 +677,11 @@
   defenses:
     ice: "null"
     wind: weak
-  skills:
-    - skill: Arrow Rain
-      level: 20
-    - skill: Mabufu
-      level: 20
-    - skill: Media
-      level: 20
-    - skill: Bufula
-      level: 22
-    - skill: Tarukaja
-      level: 23
-    - skill: Dodge Wind
-      level: 25
+  moveset:
+    innate: [Arrow Rain, Mabufu, Media]
+    22: Bufula
+    23: Tarukaja
+    25: Dodge Wind
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-high-pixie-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442729
@@ -913,21 +703,12 @@
   defenses:
     strike: resist
     elec: weak
-  skills:
-    - skill: Herculean Strike
-      level: 28
-    - skill: Diarama
-      level: 28
-    - skill: Strike Driver
-      level: 28
-    - skill: Marakukaja
-      level: 29
-    - skill: Dekunda
-      level: 30
-    - skill: Megido
-      level: 32
-    - skill: Gigantic Fist
-      level: 33
+  moveset:
+    innate: [Herculean Strike, Diarama, Strike Driver]
+    29: Marakukaja
+    30: Dekunda
+    32: Megido
+    33: Gigantic Fist
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Sarasvati
@@ -944,21 +725,12 @@
     ice: "null"
     elec: weak
     light: resist
-  skills:
-    - skill: Diarama
-      level: 32
-    - skill: Mabaisudi
-      level: 32
-    - skill: Bufula
-      level: 32
-    - skill: Dodge Elec
-      level: 33
-    - skill: Anti-Wind Master
-      level: 34
-    - skill: Mediarama
-      level: 35
-    - skill: Masukukaja
-      level: 36
+  moveset:
+    innate: [Diarama, Mabaisudi, Bufula]
+    33: Dodge Elec
+    34: Anti-Wind Master
+    35: Mediarama
+    36: Masukukaja
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-sarasvati-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442730
@@ -982,21 +754,12 @@
     ice: resist
     light: resist
     dark: weak
-  skills:
-    - skill: Tentarafoo
-      level: 41
-    - skill: Confuse Boost
-      level: 41
-    - skill: Media
-      level: 41
-    - skill: Neuro Slash
-      level: 42
-    - skill: Bufula
-      level: 43
-    - skill: Diarama
-      level: 44
-    - skill: Endure Dark
-      level: 46
+  moveset:
+    innate: [Tentarafoo, Confuse Boost, Media]
+    42: Neuro Slash
+    43: Bufula
+    44: Diarama
+    46: Endure Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-ganga-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442731
@@ -1016,21 +779,12 @@
   defenses:
     fire: weak
     ice: "null"
-  skills:
-    - skill: Mabufula
-      level: 48
-    - skill: Diarama
-      level: 48
-    - skill: Mabaisudi
-      level: 48
-    - skill: Amrita Drop
-      level: 49
-    - skill: Mediarama
-      level: 50
-    - skill: Divine Grace
-      level: 52
-    - skill: Bufudyne
-      level: 53
+  moveset:
+    innate: [Mabufula, Diarama, Mabaisudi]
+    49: Amrita Drop
+    50: Mediarama
+    52: Divine Grace
+    53: Bufudyne
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-parvati-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442732
@@ -1055,21 +809,12 @@
     strike: "null"
     ice: resist
     elec: weak
-  skills:
-    - skill: Cosmic Flare
-      level: 53
-    - skill: Neuro Slash
-      level: 53
-    - skill: Diarahan
-      level: 53
-    - skill: Auto Maraku
-      level: 54
-    - skill: Samarecarm
-      level: 55
-    - skill: Mediarahan
-      level: 57
-    - skill: Enduring Soul
-      level: 59
+  moveset:
+    innate: [Cosmic Flare, Neuro Slash, Diarahan]
+    54: Auto Maraku
+    55: Samarecarm
+    57: Mediarahan
+    59: Enduring Soul
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Kikuri-Hime
@@ -1087,21 +832,12 @@
     ice: "null"
     wind: resist
     light: resist
-  skills:
-    - skill: Bufudyne
-      level: 61
-    - skill: Mabufula
-      level: 61
-    - skill: Mediarama
-      level: 61
-    - skill: Amrita Shower
-      level: 62
-    - skill: Marakukaja
-      level: 63
-    - skill: Samarecarm
-      level: 65
-    - skill: Mediarahan
-      level: 67
+  moveset:
+    innate: [Bufudyne, Mabufula, Mediarama]
+    62: Amrita Shower
+    63: Marakukaja
+    65: Samarecarm
+    67: Mediarahan
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-kikuri-hime-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442733
@@ -1126,21 +862,12 @@
     ice: "null"
     wind: resist
     light: resist
-  skills:
-    - skill: Mabufudyne
-      level: 75
-    - skill: Magarudyne
-      level: 75
-    - skill: Myriad Arrows
-      level: 75
-    - skill: Auto Masuku
-      level: 76
-    - skill: Freeze Boost
-      level: 77
-    - skill: Invigorate 3
-      level: 79
-    - skill: Auto Mataru
-      level: 81
+  moveset:
+    innate: [Mabufudyne, Magarudyne, Myriad Arrows]
+    76: Auto Masuku
+    77: Freeze Boost
+    79: Invigorate 3
+    81: Auto Mataru
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-scathach-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442734
@@ -1164,21 +891,12 @@
   defenses:
     fire: weak
     wind: resist
-  skills:
-    - skill: Media
-      level: 21
-    - skill: Diarama
-      level: 21
-    - skill: Patra
-      level: 21
-    - skill: Spirit Drain
-      level: 22
-    - skill: Me Patra
-      level: 24
-    - skill: Marin Karin
-      level: 25
-    - skill: Null Charm
-      level: 26
+  moveset:
+    innate: [Media, Diarama, Patra]
+    22: Spirit Drain
+    24: Me Patra
+    25: Marin Karin
+    26: Null Charm
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-leanan-sidhe-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439592
@@ -1197,19 +915,12 @@
     pierce: resist
     fire: weak
     ice: "null"
-  skills:
-    - skill: Sexy Dance
-      level: 32
-    - skill: Fatal End
-      level: 32
-    - skill: Blade of Fury
-      level: 33
-    - skill: Charm Boost
-      level: 35
-    - skill: Multi-Target Boost
-      level: 36
-    - skill: Deathbound
-      level: 37
+  moveset:
+    innate: [Sexy Dance, Fatal End]
+    33: Blade of Fury
+    35: Charm Boost
+    36: Multi-Target Boost
+    37: Deathbound
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-yaksini-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439592
@@ -1232,21 +943,12 @@
   defenses:
     pierce: resist
     fire: weak
-  skills:
-    - skill: Torrent Shot
-      level: 36
-    - skill: Amrita Drop
-      level: 36
-    - skill: Pierce Driver
-      level: 36
-    - skill: Fast Heal
-      level: 37
-    - skill: Tentarafoo
-      level: 38
-    - skill: Tetrakarn
-      level: 40
-    - skill: Makarakarn
-      level: 41
+  moveset:
+    innate: [Torrent Shot, Amrita Drop, Pierce Driver]
+    37: Fast Heal
+    38: Tentarafoo
+    40: Tetrakarn
+    41: Makarakarn
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Hariti
@@ -1262,19 +964,11 @@
     ice: drain
     elec: weak
     light: drain
-  skills:
-    - skill: Mediarama
-      level: 48
-    - skill: Samarecarm
-      level: 48
-    - skill: Me Patra
-      level: 48
-    - skill: Diarahan
-      level: 50
-    - skill: Amrita Shower
-      level: 52
-    - skill: Invigorate 3
-      level: 54
+  moveset:
+    innate: [Mediarama, Samarecarm, Me Patra]
+    50: Diarahan
+    52: Amrita Shower
+    54: Invigorate 3
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-hariti-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439592
@@ -1295,21 +989,12 @@
     pierce: "null"
     fire: weak
     dark: resist
-  skills:
-    - skill: One-shot Kill
-      level: 54
-    - skill: Tetrakarn
-      level: 54
-    - skill: Makarakarn
-      level: 54
-    - skill: Insta-Heal
-      level: 55
-    - skill: Amrita Shower
-      level: 56
-    - skill: Single-Target Boost
-      level: 58
-    - skill: Myriad Arrows
-      level: 60
+  moveset:
+    innate: [One-shot Kill, Tetrakarn, Makarakarn]
+    55: Insta-Heal
+    56: Amrita Shower
+    58: Single-Target Boost
+    60: Myriad Arrows
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Gabriel
@@ -1327,21 +1012,12 @@
     wind: weak
     light: "null"
     dark: weak
-  skills:
-    - skill: Mabufudyne
-      level: 62
-    - skill: Ziodyne
-      level: 62
-    - skill: Diarahan
-      level: 62
-    - skill: Divine Judgment
-      level: 64
-    - skill: Evade Wind
-      level: 65
-    - skill: Ice Amp
-      level: 66
-    - skill: Diamond Dust
-      level: 68
+  moveset:
+    innate: [Mabufudyne, Ziodyne, Diarahan]
+    64: Divine Judgment
+    65: Evade Wind
+    66: Ice Amp
+    68: Diamond Dust
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-gabriel-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439592
@@ -1365,21 +1041,12 @@
     fire: weak
     ice: drain
     wind: resist
-  skills:
-    - skill: Mabufudyne
-      level: 68
-    - skill: Tetrakarn
-      level: 68
-    - skill: Vorpal Blade
-      level: 68
-    - skill: Diamond Dust
-      level: 69
-    - skill: Maeigaon
-      level: 70
-    - skill: Ice Amp
-      level: 72
-    - skill: Drain Fire
-      level: 75
+  moveset:
+    innate: [Mabufudyne, Tetrakarn, Vorpal Blade]
+    69: Diamond Dust
+    70: Maeigaon
+    72: Ice Amp
+    75: Drain Fire
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-skadi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439592
@@ -1405,21 +1072,12 @@
     elec: repel
     wind: weak
     dark: "null"
-  skills:
-    - skill: Mamudoon
-      level: 77
-    - skill: Ziodyne
-      level: 77
-    - skill: Sexy Dance
-      level: 77
-    - skill: Mudo Boost
-      level: 78
-    - skill: Maziodyne
-      level: 80
-    - skill: Debilitate
-      level: 82
-    - skill: Diamond Dust
-      level: 83
+  moveset:
+    innate: [Mamudoon, Ziodyne, Sexy Dance]
+    78: Mudo Boost
+    80: Maziodyne
+    82: Debilitate
+    83: Diamond Dust
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-mother-harlot-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439592
@@ -1447,21 +1105,12 @@
     ice: "null"
     wind: resist
     dark: weak
-  skills:
-    - skill: Mabufudyne
-      level: 84
-    - skill: Maziodyne
-      level: 84
-    - skill: Makarakarn
-      level: 84
-    - skill: Repel Fire
-      level: 86
-    - skill: Diamond Dust
-      level: 87
-    - skill: Inferno
-      level: 89
-    - skill: Repel Pierce
-      level: 91
+  moveset:
+    innate: [Mabufudyne, Maziodyne, Makarakarn]
+    86: Repel Fire
+    87: Diamond Dust
+    89: Inferno
+    91: Repel Pierce
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-alilat-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439592
@@ -1482,19 +1131,11 @@
   defenses:
     ice: resist
     elec: weak
-  skills:
-    - skill: Bufu
-      level: 7
-    - skill: Bash
-      level: 7
-    - skill: Tarukaja
-      level: 7
-    - skill: Single Shot
-      level: 9
-    - skill: Sharp Student
-      level: 10
-    - skill: Dodge Ice
-      level: 12
+  moveset:
+    innate: [Bufu, Bash, Tarukaja]
+    9: Single Shot
+    10: Sharp Student
+    12: Dodge Ice
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-forneus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1515,19 +1156,12 @@
     elec: "null"
     light: resist
     dark: resist
-  skills:
-    - skill: Zio
-      level: 16
-    - skill: Media
-      level: 16
-    - skill: Mazio
-      level: 17
-    - skill: Zan-ei
-      level: 18
-    - skill: Survive Dark
-      level: 19
-    - skill: Zionga
-      level: 21
+  moveset:
+    innate: [Zio, Media]
+    17: Mazio
+    18: Zan-ei
+    19: Survive Dark
+    21: Zionga
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-oberon-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1550,21 +1184,12 @@
     slash: resist
     elec: "null"
     wind: weak
-  skills:
-    - skill: Mazio
-      level: 23
-    - skill: Fatal End
-      level: 23
-    - skill: Elec Break
-      level: 23
-    - skill: Zionga
-      level: 24
-    - skill: Auto Tarukaja
-      level: 26
-    - skill: Getsu-ei
-      level: 27
-    - skill: Mazionga
-      level: 28
+  moveset:
+    innate: [Mazio, Fatal End, Elec Break]
+    24: Zionga
+    26: Auto Tarukaja
+    27: Getsu-ei
+    28: Mazionga
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-take-mikazuchi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1587,21 +1212,12 @@
   defenses:
     fire: weak
     ice: resist
-  skills:
-    - skill: Bufula
-      level: 27
-    - skill: Getsu-ei
-      level: 27
-    - skill: Ice Driver
-      level: 27
-    - skill: Shift Boost
-      level: 28
-    - skill: Counterstrike
-      level: 29
-    - skill: Blade of Fury
-      level: 31
-    - skill: Mabufula
-      level: 32
+  moveset:
+    innate: [Bufula, Getsu-ei, Ice Driver]
+    28: Shift Boost
+    29: Counterstrike
+    31: Blade of Fury
+    32: Mabufula
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: King Frost
@@ -1616,21 +1232,12 @@
   defenses:
     fire: weak
     ice: drain
-  skills:
-    - skill: Bufula
-      level: 34
-    - skill: Freeze Boost
-      level: 34
-    - skill: Rakukaja
-      level: 34
-    - skill: Mabufula
-      level: 35
-    - skill: Ice Break
-      level: 36
-    - skill: Marakukaja
-      level: 37
-    - skill: Null Ice
-      level: 39
+  moveset:
+    innate: [Bufula, Freeze Boost, Rakukaja]
+    35: Mabufula
+    36: Ice Break
+    37: Marakukaja
+    39: Null Ice
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-king-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1650,21 +1257,12 @@
     pierce: resist
     fire: weak
     elec: "null"
-  skills:
-    - skill: Mazionga
-      level: 43
-    - skill: Cruel Attack
-      level: 43
-    - skill: Tentarafoo
-      level: 43
-    - skill: Revolution
-      level: 44
-    - skill: Elec Break
-      level: 45
-    - skill: Confuse Boost
-      level: 46
-    - skill: Null Pierce
-      level: 48
+  moveset:
+    innate: [Mazionga, Cruel Attack, Tentarafoo]
+    44: Revolution
+    45: Elec Break
+    46: Confuse Boost
+    48: Null Pierce
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-raja-naga-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1685,21 +1283,12 @@
     fire: weak
     ice: "null"
     wind: resist
-  skills:
-    - skill: Ice Age
-      level: 47
-    - skill: Tempest Slash
-      level: 47
-    - skill: Masukukaja
-      level: 47
-    - skill: Bufudyne
-      level: 48
-    - skill: High Counter
-      level: 49
-    - skill: Shift Amp
-      level: 51
-    - skill: Vorpal Blade
-      level: 53
+  moveset:
+    innate: [Ice Age, Tempest Slash, Masukukaja]
+    48: Bufudyne
+    49: High Counter
+    51: Shift Amp
+    53: Vorpal Blade
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Belphegor
@@ -1717,21 +1306,12 @@
     elec: resist
     light: weak
     dark: drain
-  skills:
-    - skill: Mabufula
-      level: 53
-    - skill: Maeiga
-      level: 53
-    - skill: Dodge Light
-      level: 53
-    - skill: Mudoon
-      level: 54
-    - skill: Stagnant Air
-      level: 55
-    - skill: Endure Light
-      level: 57
-    - skill: Maeigaon
-      level: 59
+  moveset:
+    innate: [Mabufula, Maeiga, Dodge Light]
+    54: Mudoon
+    55: Stagnant Air
+    57: Endure Light
+    59: Maeigaon
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-belphegor-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1751,21 +1331,12 @@
     elec: "null"
     wind: weak
     light: "null"
-  skills:
-    - skill: Ziodyne
-      level: 63
-    - skill: Elec Boost
-      level: 63
-    - skill: Elec Break
-      level: 63
-    - skill: Maziodyne
-      level: 64
-    - skill: Eerie Sound
-      level: 65
-    - skill: Auto Masuku
-      level: 67
-    - skill: Drain Elec
-      level: 69
+  moveset:
+    innate: [Ziodyne, Elec Boost, Elec Break]
+    64: Maziodyne
+    65: Eerie Sound
+    67: Auto Masuku
+    69: Drain Elec
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-barong-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1788,21 +1359,12 @@
   defenses:
     elec: drain
     wind: weak
-  skills:
-    - skill: Maziodyne
-      level: 74
-    - skill: Primal Force
-      level: 74
-    - skill: Marakunda
-      level: 74
-    - skill: Thunder Reign
-      level: 75
-    - skill: Elec Amp
-      level: 76
-    - skill: Concentrate
-      level: 78
-    - skill: Spell Master
-      level: 80
+  moveset:
+    innate: [Maziodyne, Primal Force, Marakunda]
+    75: Thunder Reign
+    76: Elec Amp
+    78: Concentrate
+    80: Spell Master
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-odin-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
@@ -1825,17 +1387,11 @@
   defenses:
     elec: resist
     dark: weak
-  skills:
-    - skill: Zio
-      level: 7
-    - skill: Dia
-      level: 7
-    - skill: Rebellion
-      level: 8
-    - skill: Resist Shock
-      level: 10
-    - skill: Auto Rakukaja
-      level: 12
+  moveset:
+    innate: [Zio, Dia]
+    8: Rebellion
+    10: Resist Shock
+    12: Auto Rakukaja
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -1855,19 +1411,11 @@
     fire: resist
     elec: weak
     wind: resist
-  skills:
-    - skill: Single Shot
-      level: 13
-    - skill: Agi
-      level: 13
-    - skill: Rakukaja
-      level: 13
-    - skill: Power Slash
-      level: 14
-    - skill: Dodge Fire
-      level: 16
-    - skill: Assault Dive
-      level: 18
+  moveset:
+    innate: [Single Shot, Agi, Rakukaja]
+    14: Power Slash
+    16: Dodge Fire
+    18: Assault Dive
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-berith-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -1888,19 +1436,12 @@
     fire: weak
     ice: "null"
     light: resist
-  skills:
-    - skill: Mabufu
-      level: 23
-    - skill: Assault Dive
-      level: 23
-    - skill: Rakukaja
-      level: 24
-    - skill: Ice Boost
-      level: 26
-    - skill: Dodge Fire
-      level: 27
-    - skill: Herculean Strike
-      level: 29
+  moveset:
+    innate: [Mabufu, Assault Dive]
+    24: Rakukaja
+    26: Ice Boost
+    27: Dodge Fire
+    29: Herculean Strike
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-shiisaa-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -1923,21 +1464,12 @@
     fire: "null"
     ice: weak
     wind: resist
-  skills:
-    - skill: Agilao
-      level: 33
-    - skill: Swift Strike
-      level: 33
-    - skill: Auto Sukukaja
-      level: 33
-    - skill: Crit Rate Boost
-      level: 34
-    - skill: Apt Pupil
-      level: 35
-    - skill: Herculean Strike
-      level: 36
-    - skill: Evade Wind
-      level: 38
+  moveset:
+    innate: [Agilao, Swift Strike, Auto Sukukaja]
+    34: Crit Rate Boost
+    35: Apt Pupil
+    36: Herculean Strike
+    38: Evade Wind
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-flauros-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -1961,21 +1493,12 @@
     elec: "null"
     light: "null"
     dark: weak
-  skills:
-    - skill: Zionga
-      level: 40
-    - skill: Mahama
-      level: 40
-    - skill: Diarama
-      level: 40
-    - skill: Mazionga
-      level: 41
-    - skill: Soul Shift
-      level: 43
-    - skill: Megido
-      level: 44
-    - skill: Concentrate
-      level: 45
+  moveset:
+    innate: [Zionga, Mahama, Diarama]
+    41: Mazionga
+    43: Soul Shift
+    44: Megido
+    45: Concentrate
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-thoth-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -1995,21 +1518,12 @@
     ice: weak
     elec: "null"
     dark: "null"
-  skills:
-    - skill: Mazionga
-      level: 48
-    - skill: Deathbound
-      level: 48
-    - skill: Marin Karin
-      level: 48
-    - skill: Ziodyne
-      level: 49
-    - skill: Matarukaja
-      level: 50
-    - skill: Vile Assault
-      level: 52
-    - skill: Null Strike
-      level: 54
+  moveset:
+    innate: [Mazionga, Deathbound, Marin Karin]
+    49: Ziodyne
+    50: Matarukaja
+    52: Vile Assault
+    54: Null Strike
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-mishaguji-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -2028,21 +1542,12 @@
   defenses:
     light: "null"
     dark: weak
-  skills:
-    - skill: Hamaon
-      level: 59
-    - skill: Diarahan
-      level: 59
-    - skill: Growth 3
-      level: 59
-    - skill: Samsara
-      level: 60
-    - skill: Invigorate 3
-      level: 61
-    - skill: Hama Boost
-      level: 63
-    - skill: Null Dark
-      level: 65
+  moveset:
+    innate: [Hamaon, Diarahan, Growth 3]
+    60: Samsara
+    61: Invigorate 3
+    63: Hama Boost
+    65: Null Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-daisoujou-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -2064,21 +1569,12 @@
   defenses:
     elec: repel
     light: "null"
-  skills:
-    - skill: Makougaon
-      level: 71
-    - skill: Mediarahan
-      level: 71
-    - skill: Invigorate 3
-      level: 71
-    - skill: Concentrate
-      level: 73
-    - skill: Makarakarn
-      level: 74
-    - skill: Tetrakarn
-      level: 75
-    - skill: Spell Master
-      level: 77
+  moveset:
+    innate: [Makougaon, Mediarahan, Invigorate 3]
+    73: Concentrate
+    74: Makarakarn
+    75: Tetrakarn
+    77: Spell Master
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-kohryu-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
@@ -2101,17 +1597,11 @@
   defenses:
     ice: weak
     elec: resist
-  skills:
-    - skill: Dia
-      level: 2
-    - skill: Pulinpa
-      level: 2
-    - skill: Zio
-      level: 4
-    - skill: Tarukaja
-      level: 5
-    - skill: Resist Confuse
-      level: 6
+  moveset:
+    innate: [Dia, Pulinpa]
+    4: Zio
+    5: Tarukaja
+    6: Resist Confuse
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2131,17 +1621,11 @@
     fire: weak
     ice: resist
     elec: weak
-  skills:
-    - skill: Bewilder
-      level: 5
-    - skill: Bufu
-      level: 5
-    - skill: Dia
-      level: 6
-    - skill: Baisudi
-      level: 7
-    - skill: Sharp Student
-      level: 9
+  moveset:
+    innate: [Bewilder, Bufu]
+    6: Dia
+    7: Baisudi
+    9: Sharp Student
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-silky-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2162,19 +1646,11 @@
     elec: "null"
     light: resist
     dark: weak
-  skills:
-    - skill: Power Slash
-      level: 13
-    - skill: Zio
-      level: 13
-    - skill: Sukukaja
-      level: 13
-    - skill: Fatal End
-      level: 15
-    - skill: Mazio
-      level: 17
-    - skill: Survive Dark
-      level: 18
+  moveset:
+    innate: [Power Slash, Zio, Sukukaja]
+    15: Fatal End
+    17: Mazio
+    18: Survive Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-tam-lin-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2195,21 +1671,12 @@
   defenses:
     fire: resist
     ice: weak
-  skills:
-    - skill: Agilao
-      level: 19
-    - skill: Tarunda
-      level: 19
-    - skill: Fire Driver
-      level: 19
-    - skill: Sexy Dance
-      level: 20
-    - skill: Diarama
-      level: 21
-    - skill: Charm Boost
-      level: 22
-    - skill: Maragion
-      level: 24
+  moveset:
+    innate: [Agilao, Tarunda, Fire Driver]
+    20: Sexy Dance
+    21: Diarama
+    22: Charm Boost
+    24: Maragion
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Narcissus
@@ -2227,21 +1694,12 @@
     ice: resist
     elec: resist
     wind: resist
-  skills:
-    - skill: Marin Karin
-      level: 23
-    - skill: Charm Boost
-      level: 23
-    - skill: Magaru
-      level: 23
-    - skill: Sexy Dance
-      level: 24
-    - skill: Sharp Student
-      level: 25
-    - skill: Growth 1
-      level: 27
-    - skill: Dodge Slash
-      level: 28
+  moveset:
+    innate: [Marin Karin, Charm Boost, Magaru]
+    24: Sexy Dance
+    25: Sharp Student
+    27: Growth 1
+    28: Dodge Slash
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-narcissus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2263,21 +1721,12 @@
     fire: resist
     elec: "null"
     wind: weak
-  skills:
-    - skill: Me Patra
-      level: 28
-    - skill: Mazio
-      level: 28
-    - skill: Maragi
-      level: 28
-    - skill: Multi-Target Boost
-      level: 29
-    - skill: Dodge Strike
-      level: 30
-    - skill: Dodge Pierce
-      level: 31
-    - skill: Matarunda
-      level: 33
+  moveset:
+    innate: [Me Patra, Mazio, Maragi]
+    29: Multi-Target Boost
+    30: Dodge Strike
+    31: Dodge Pierce
+    33: Matarunda
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-queen-mab-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2299,21 +1748,12 @@
     ice: resist
     elec: resist
     wind: resist
-  skills:
-    - skill: Diarama
-      level: 36
-    - skill: Mabufu
-      level: 36
-    - skill: Ice Break
-      level: 36
-    - skill: Mediarama
-      level: 37
-    - skill: Dekunda
-      level: 38
-    - skill: Null Shock
-      level: 39
-    - skill: Divine Grace
-      level: 41
+  moveset:
+    innate: [Diarama, Mabufu, Ice Break]
+    37: Mediarama
+    38: Dekunda
+    39: Null Shock
+    41: Divine Grace
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-saki-mitama-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2335,21 +1775,12 @@
     fire: "null"
     ice: weak
     elec: resist
-  skills:
-    - skill: Blazing Hell
-      level: 42
-    - skill: Sexy Dance
-      level: 42
-    - skill: Matarunda
-      level: 42
-    - skill: Stagnant Air
-      level: 43
-    - skill: Agidyne
-      level: 44
-    - skill: Concentrate
-      level: 46
-    - skill: Drain Fire
-      level: 48
+  moveset:
+    innate: [Blazing Hell, Sexy Dance, Matarunda]
+    43: Stagnant Air
+    44: Agidyne
+    46: Concentrate
+    48: Drain Fire
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Titania
@@ -2366,19 +1797,12 @@
     fire: weak
     ice: "null"
     light: resist
-  skills:
-    - skill: Bufudyne
-      level: 49
-    - skill: Mabufula
-      level: 49
-    - skill: Magarula
-      level: 50
-    - skill: Freeze Boost
-      level: 51
-    - skill: Concentrate
-      level: 53
-    - skill: Mabufudyne
-      level: 55
+  moveset:
+    innate: [Bufudyne, Mabufula]
+    50: Magarula
+    51: Freeze Boost
+    53: Concentrate
+    55: Mabufudyne
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-titania-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2402,21 +1826,12 @@
     wind: "null"
     light: "null"
     dark: weak
-  skills:
-    - skill: Tempest Slash
-      level: 60
-    - skill: Mediarama
-      level: 60
-    - skill: Dekaja
-      level: 60
-    - skill: Auto Maraku
-      level: 61
-    - skill: Magarudyne
-      level: 62
-    - skill: Angelic Grace
-      level: 64
-    - skill: Heat Riser
-      level: 66
+  moveset:
+    innate: [Tempest Slash, Mediarama, Dekaja]
+    61: Auto Maraku
+    62: Magarudyne
+    64: Angelic Grace
+    66: Heat Riser
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-raphael-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2439,21 +1854,12 @@
     ice: "null"
     elec: weak
     light: resist
-  skills:
-    - skill: Makougaon
-      level: 67
-    - skill: Garudyne
-      level: 67
-    - skill: Diarahan
-      level: 67
-    - skill: Mediarahan
-      level: 68
-    - skill: Auto Maraku
-      level: 69
-    - skill: Light Amp
-      level: 71
-    - skill: Spell Master
-      level: 73
+  moveset:
+    innate: [Makougaon, Garudyne, Diarahan]
+    68: Mediarahan
+    69: Auto Maraku
+    71: Light Amp
+    73: Spell Master
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-cybele-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
@@ -2478,19 +1884,11 @@
     strike: resist
     fire: resist
     wind: weak
-  skills:
-    - skill: Bash
-      level: 6
-    - skill: Rakukaja
-      level: 6
-    - skill: Provoke
-      level: 6
-    - skill: Agi
-      level: 7
-    - skill: Rakunda
-      level: 8
-    - skill: Rage Boost
-      level: 10
+  moveset:
+    innate: [Bash, Rakukaja, Provoke]
+    7: Agi
+    8: Rakunda
+    10: Rage Boost
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442773
     - https://samurai-gamers.com/persona-3-reload/p3re-ara-mitama-persona-guide/
@@ -2508,21 +1906,12 @@
     strike: resist
     fire: resist
     dark: weak
-  skills:
-    - skill: Bewilder
-      level: 9
-    - skill: Bash
-      level: 9
-    - skill: Power Slash
-      level: 9
-    - skill: Agi
-      level: 10
-    - skill: Sonic Punch
-      level: 11
-    - skill: Sukunda
-      level: 12
-    - skill: Auto Tarukaja
-      level: 14
+  moveset:
+    innate: [Bewilder, Bash, Power Slash]
+    10: Agi
+    11: Sonic Punch
+    12: Sukunda
+    14: Auto Tarukaja
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442774
     - https://samurai-gamers.com/persona-3-reload/p3re-chimera-persona-guide/
@@ -2542,21 +1931,12 @@
   defenses:
     strike: resist
     wind: weak
-  skills:
-    - skill: Bash
-      level: 14
-    - skill: Zio
-      level: 14
-    - skill: Crit Rate Boost
-      level: 14
-    - skill: Auto Tarukaja
-      level: 15
-    - skill: Assault Dive
-      level: 16
-    - skill: Rebellion
-      level: 18
-    - skill: Swift Strike
-      level: 19
+  moveset:
+    innate: [Bash, Zio, Crit Rate Boost]
+    15: Auto Tarukaja
+    16: Assault Dive
+    18: Rebellion
+    19: Swift Strike
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442775
     - https://samurai-gamers.com/persona-3-reload/p3re-zouchouten-persona-guide/
@@ -2575,21 +1955,12 @@
   defenses:
     elec: resist
     wind: weak
-  skills:
-    - skill: Mazio
-      level: 18
-    - skill: Assault Dive
-      level: 18
-    - skill: Elec Driver
-      level: 18
-    - skill: Tarukaja
-      level: 19
-    - skill: Shock Boost
-      level: 20
-    - skill: Zionga
-      level: 21
-    - skill: Swift Strike
-      level: 23
+  moveset:
+    innate: [Mazio, Assault Dive, Elec Driver]
+    19: Tarukaja
+    20: Shock Boost
+    21: Zionga
+    23: Swift Strike
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Mithras
@@ -2605,21 +1976,12 @@
     slash: resist
     fire: drain
     elec: weak
-  skills:
-    - skill: Makouha
-      level: 24
-    - skill: Zan-ei
-      level: 24
-    - skill: Rakunda
-      level: 24
-    - skill: Agilao
-      level: 25
-    - skill: Hama
-      level: 26
-    - skill: Tentarafoo
-      level: 27
-    - skill: Swift Strike
-      level: 29
+  moveset:
+    innate: [Makouha, Zan-ei, Rakunda]
+    25: Agilao
+    26: Hama
+    27: Tentarafoo
+    29: Swift Strike
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442781
     - https://samurai-gamers.com/persona-3-reload/p3re-mithras-persona-guide/
@@ -2635,21 +1997,12 @@
     luck: 19
   defenses:
     strike: resist
-  skills:
-    - skill: Bash
-      level: 31
-    - skill: Counter
-      level: 31
-    - skill: Regenerate 1
-      level: 31
-    - skill: Swift Strike
-      level: 32
-    - skill: Anti-Electric Master
-      level: 33
-    - skill: Counterstrike
-      level: 34
-    - skill: Dizzy Boost
-      level: 36
+  moveset:
+    innate: [Bash, Counter, Regenerate 1]
+    32: Swift Strike
+    33: Anti-Electric Master
+    34: Counterstrike
+    36: Dizzy Boost
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442782
     - https://samurai-gamers.com/persona-3-reload/p3re-oni-persona-guide/
@@ -2672,21 +2025,12 @@
     fire: resist
     elec: "null"
     wind: weak
-  skills:
-    - skill: Wild Thunder
-      level: 40
-    - skill: Deathbound
-      level: 40
-    - skill: Auto Tarukaja
-      level: 40
-    - skill: Auto Rebellion
-      level: 41
-    - skill: Charge
-      level: 43
-    - skill: Gigantic Fist
-      level: 44
-    - skill: Auto Mataru
-      level: 46
+  moveset:
+    innate: [Wild Thunder, Deathbound, Auto Tarukaja]
+    41: Auto Rebellion
+    43: Charge
+    44: Gigantic Fist
+    46: Auto Mataru
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Shiki-Ouji
@@ -2705,21 +2049,12 @@
     wind: weak
     light: resist
     dark: resist
-  skills:
-    - skill: Torrent Shot
-      level: 45
-    - skill: Dekaja
-      level: 45
-    - skill: Kouga
-      level: 45
-    - skill: Tetrakarn
-      level: 46
-    - skill: Matarukaja
-      level: 47
-    - skill: Evade Wind
-      level: 49
-    - skill: Null Fire
-      level: 51
+  moveset:
+    innate: [Torrent Shot, Dekaja, Kouga]
+    46: Tetrakarn
+    47: Matarukaja
+    49: Evade Wind
+    51: Null Fire
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442783
     - https://samurai-gamers.com/persona-3-reload/p3re-shiki-ouji-persona-guide/
@@ -2738,21 +2073,12 @@
     pierce: resist
     elec: weak
     wind: "null"
-  skills:
-    - skill: Herculean Strike
-      level: 52
-    - skill: Magarula
-      level: 52
-    - skill: Masukukaja
-      level: 52
-    - skill: Gigantic Fist
-      level: 53
-    - skill: Auto Tarukaja
-      level: 54
-    - skill: Vile Assault
-      level: 56
-    - skill: Enduring Soul
-      level: 57
+  moveset:
+    innate: [Herculean Strike, Magarula, Masukukaja]
+    53: Gigantic Fist
+    54: Auto Tarukaja
+    56: Vile Assault
+    57: Enduring Soul
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442779
     - https://samurai-gamers.com/persona-3-reload/p3re-koumokuten-persona-guide/
@@ -2773,19 +2099,11 @@
     strike: "null"
     elec: "null"
     wind: weak
-  skills:
-    - skill: Ziodyne
-      level: 64
-    - skill: Maziodyne
-      level: 64
-    - skill: Gigantic Fist
-      level: 64
-    - skill: High Counter
-      level: 66
-    - skill: Elec Amp
-      level: 68
-    - skill: God's Hand
-      level: 71
+  moveset:
+    innate: [Ziodyne, Maziodyne, Gigantic Fist]
+    66: High Counter
+    68: Elec Amp
+    71: God's Hand
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442780
     - https://samurai-gamers.com/persona-3-reload/p3re-thor-persona-guide/
@@ -2805,17 +2123,11 @@
     elec: resist
     light: resist
     dark: weak
-  skills:
-    - skill: Garu
-      level: 4
-    - skill: Sukukaja
-      level: 4
-    - skill: Single Shot
-      level: 5
-    - skill: Patra
-      level: 6
-    - skill: Resist Charm
-      level: 8
+  moveset:
+    innate: [Garu, Sukukaja]
+    5: Single Shot
+    6: Patra
+    8: Resist Charm
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442784
     - https://samurai-gamers.com/persona-3-reload/p3re-angel-persona-guide/
@@ -2834,19 +2146,11 @@
     elec: weak
     light: "null"
     dark: weak
-  skills:
-    - skill: Kouha
-      level: 10
-    - skill: Single Shot
-      level: 10
-    - skill: Baisudi
-      level: 10
-    - skill: Sukukaja
-      level: 11
-    - skill: Holy Arrow
-      level: 13
-    - skill: Apt Pupil
-      level: 15
+  moveset:
+    innate: [Kouha, Single Shot, Baisudi]
+    11: Sukukaja
+    13: Holy Arrow
+    15: Apt Pupil
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442785
     - https://samurai-gamers.com/persona-3-reload/p3re-archangel-persona-guide/
@@ -2864,19 +2168,11 @@
     fire: resist
     light: "null"
     dark: weak
-  skills:
-    - skill: Hama
-      level: 16
-    - skill: Kouha
-      level: 16
-    - skill: Holy Arrow
-      level: 16
-    - skill: Recarm
-      level: 18
-    - skill: Dodge Elec
-      level: 19
-    - skill: Mahama
-      level: 21
+  moveset:
+    innate: [Hama, Kouha, Holy Arrow]
+    18: Recarm
+    19: Dodge Elec
+    21: Mahama
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442786
     - https://samurai-gamers.com/persona-3-reload/p3re-principality-persona-guide/
@@ -2895,21 +2191,12 @@
     wind: resist
     light: "null"
     dark: weak
-  skills:
-    - skill: Hama
-      level: 25
-    - skill: Magaru
-      level: 25
-    - skill: Arrow Rain
-      level: 25
-    - skill: Mahama
-      level: 26
-    - skill: Torrent Shot
-      level: 27
-    - skill: Dodge Dark
-      level: 29
-    - skill: Revolution
-      level: 30
+  moveset:
+    innate: [Hama, Magaru, Arrow Rain]
+    26: Mahama
+    27: Torrent Shot
+    29: Dodge Dark
+    30: Revolution
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442787
     - https://samurai-gamers.com/persona-3-reload/p3re-power-persona-guide/
@@ -2927,19 +2214,12 @@
     wind: resist
     light: repel
     dark: weak
-  skills:
-    - skill: Magaru
-      level: 32
-    - skill: Kouga
-      level: 32
-    - skill: Null Poison
-      level: 33
-    - skill: Mahama
-      level: 34
-    - skill: Light Boost
-      level: 35
-    - skill: Makouga
-      level: 37
+  moveset:
+    innate: [Magaru, Kouga]
+    33: Null Poison
+    34: Mahama
+    35: Light Boost
+    37: Makouga
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442788
     - https://samurai-gamers.com/persona-3-reload/p3re-virtue-persona-guide/
@@ -2958,21 +2238,12 @@
   defenses:
     light: resist
     dark: weak
-  skills:
-    - skill: Kouga
-      level: 37
-    - skill: Eiga
-      level: 37
-    - skill: Light Driver
-      level: 37
-    - skill: Megido
-      level: 38
-    - skill: Resist Ailments
-      level: 40
-    - skill: Kougaon
-      level: 41
-    - skill: Eigaon
-      level: 42
+  moveset:
+    innate: [Kouga, Eiga, Light Driver]
+    38: Megido
+    40: Resist Ailments
+    41: Kougaon
+    42: Eigaon
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Dominion
@@ -2989,21 +2260,12 @@
     wind: resist
     light: "null"
     dark: weak
-  skills:
-    - skill: Hamaon
-      level: 42
-    - skill: Infuriate
-      level: 42
-    - skill: Makouga
-      level: 42
-    - skill: Hama Boost
-      level: 43
-    - skill: Samarecarm
-      level: 44
-    - skill: Light Boost
-      level: 46
-    - skill: Kougaon
-      level: 47
+  moveset:
+    innate: [Hamaon, Infuriate, Makouga]
+    43: Hama Boost
+    44: Samarecarm
+    46: Light Boost
+    47: Kougaon
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442789
     - https://samurai-gamers.com/persona-3-reload/p3re-dominion-persona-guide/
@@ -3022,21 +2284,12 @@
     fire: "null"
     light: repel
     dark: weak
-  skills:
-    - skill: Mahama
-      level: 52
-    - skill: Maragion
-      level: 52
-    - skill: Recarmdra
-      level: 52
-    - skill: Samarecarm
-      level: 53
-    - skill: Kougaon
-      level: 54
-    - skill: Hama Boost
-      level: 55
-    - skill: Mahamaon
-      level: 57
+  moveset:
+    innate: [Mahama, Maragion, Recarmdra]
+    53: Samarecarm
+    54: Kougaon
+    55: Hama Boost
+    57: Mahamaon
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442790
     - https://samurai-gamers.com/persona-3-reload/p3re-throne-persona-guide/
@@ -3057,21 +2310,12 @@
     ice: resist
     light: weak
     dark: "null"
-  skills:
-    - skill: Rebellion Blade
-      level: 60
-    - skill: Eigaon
-      level: 60
-    - skill: Resist Ailments
-      level: 60
-    - skill: Debilitate
-      level: 61
-    - skill: Evade Light
-      level: 62
-    - skill: Akasha Arts
-      level: 64
-    - skill: Megidolaon
-      level: 66
+  moveset:
+    innate: [Rebellion Blade, Eigaon, Resist Ailments]
+    61: Debilitate
+    62: Evade Light
+    64: Akasha Arts
+    66: Megidolaon
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Melchizedek
@@ -3088,21 +2332,12 @@
     strike: repel
     wind: weak
     light: repel
-  skills:
-    - skill: Gigantic Fist
-      level: 66
-    - skill: Hamaon
-      level: 66
-    - skill: Revolution
-      level: 66
-    - skill: Mahamaon
-      level: 67
-    - skill: Hama Boost
-      level: 69
-    - skill: God's Hand
-      level: 71
-    - skill: Akasha Arts
-      level: 73
+  moveset:
+    innate: [Gigantic Fist, Hamaon, Revolution]
+    67: Mahamaon
+    69: Hama Boost
+    71: God's Hand
+    73: Akasha Arts
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442791
     - https://samurai-gamers.com/persona-3-reload/p3re-melchizedek-persona-guide/
@@ -3123,19 +2358,11 @@
     fire: resist
     wind: resist
     light: weak
-  skills:
-    - skill: Evil Touch
-      level: 8
-    - skill: Tarunda
-      level: 8
-    - skill: Garu
-      level: 8
-    - skill: Eiha
-      level: 10
-    - skill: Growth 1
-      level: 11
-    - skill: Magaru
-      level: 13
+  moveset:
+    innate: [Evil Touch, Tarunda, Garu]
+    10: Eiha
+    11: Growth 1
+    13: Magaru
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442801
     - https://samurai-gamers.com/persona-3-reload/p3re-onmoraki-persona-guide/
@@ -3155,19 +2382,12 @@
     strike: weak
     elec: resist
     dark: resist
-  skills:
-    - skill: Bewilder
-      level: 17
-    - skill: Single Shot
-      level: 17
-    - skill: Distress Boost
-      level: 18
-    - skill: Torrent Shot
-      level: 19
-    - skill: Eerie Sound
-      level: 21
-    - skill: Invigorate 1
-      level: 22
+  moveset:
+    innate: [Bewilder, Single Shot]
+    18: Distress Boost
+    19: Torrent Shot
+    21: Eerie Sound
+    22: Invigorate 1
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442793
     - https://samurai-gamers.com/persona-3-reload/p3re-naga-persona-guide/
@@ -3186,19 +2406,11 @@
     fire: "null"
     elec: resist
     dark: resist
-  skills:
-    - skill: Agilao
-      level: 25
-    - skill: Poisma
-      level: 25
-    - skill: Resist Charm
-      level: 25
-    - skill: Poison Boost
-      level: 27
-    - skill: Poison Mist
-      level: 28
-    - skill: Stagnant Air
-      level: 30
+  moveset:
+    innate: [Agilao, Poisma, Resist Charm]
+    27: Poison Boost
+    28: Poison Mist
+    30: Stagnant Air
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442794
     - https://samurai-gamers.com/persona-3-reload/p3re-lamia-persona-guide/
@@ -3220,19 +2432,12 @@
     elec: repel
     wind: "null"
     dark: resist
-  skills:
-    - skill: Eerie Sound
-      level: 31
-    - skill: Stagnant Air
-      level: 31
-    - skill: Zionga
-      level: 32
-    - skill: Distress Boost
-      level: 33
-    - skill: Elec Boost
-      level: 34
-    - skill: Megido
-      level: 36
+  moveset:
+    innate: [Eerie Sound, Stagnant Air]
+    32: Zionga
+    33: Distress Boost
+    34: Elec Boost
+    36: Megido
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442795
     - https://samurai-gamers.com/persona-3-reload/p3re-mothman-persona-guide/
@@ -3252,19 +2457,12 @@
     strike: resist
     fire: resist
     ice: weak
-  skills:
-    - skill: Herculean Strike
-      level: 38
-    - skill: Counterstrike
-      level: 38
-    - skill: Auto Tarukaja
-      level: 39
-    - skill: Getsu-ei
-      level: 40
-    - skill: Strike Boost
-      level: 41
-    - skill: High Counter
-      level: 43
+  moveset:
+    innate: [Herculean Strike, Counterstrike]
+    39: Auto Tarukaja
+    40: Getsu-ei
+    41: Strike Boost
+    43: High Counter
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442802
     - https://samurai-gamers.com/persona-3-reload/p3re-dakini-persona-guide/
@@ -3284,19 +2482,11 @@
     elec: weak
     wind: drain
     dark: resist
-  skills:
-    - skill: Magarula
-      level: 46
-    - skill: Masukunda
-      level: 46
-    - skill: Dodge Pierce
-      level: 46
-    - skill: Tentarafoo
-      level: 47
-    - skill: Garudyne
-      level: 49
-    - skill: Null Dizzy
-      level: 51
+  moveset:
+    innate: [Magarula, Masukunda, Dodge Pierce]
+    47: Tentarafoo
+    49: Garudyne
+    51: Null Dizzy
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442797
     - https://samurai-gamers.com/persona-3-reload/p3re-kurama-tengu-persona-guide/
@@ -3315,21 +2505,12 @@
     ice: repel
     light: weak
     dark: "null"
-  skills:
-    - skill: Evil Touch
-      level: 52
-    - skill: Eigaon
-      level: 52
-    - skill: Ghastly Wail
-      level: 52
-    - skill: Resist Ailments
-      level: 53
-    - skill: Evil Smile
-      level: 54
-    - skill: Fear Boost
-      level: 55
-    - skill: Mamudoon
-      level: 57
+  moveset:
+    innate: [Evil Touch, Eigaon, Ghastly Wail]
+    53: Resist Ailments
+    54: Evil Smile
+    55: Fear Boost
+    57: Mamudoon
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442798
     - https://samurai-gamers.com/persona-3-reload/p3re-nebiros-persona-guide/
@@ -3350,21 +2531,12 @@
     wind: "null"
     light: weak
     dark: resist
-  skills:
-    - skill: Garudyne
-      level: 61
-    - skill: Poison Arrow
-      level: 61
-    - skill: Poison Boost
-      level: 61
-    - skill: Dekunda
-      level: 62
-    - skill: Myriad Arrows
-      level: 64
-    - skill: Magarudyne
-      level: 65
-    - skill: Insta-Heal
-      level: 67
+  moveset:
+    innate: [Garudyne, Poison Arrow, Poison Boost]
+    62: Dekunda
+    64: Myriad Arrows
+    65: Magarudyne
+    67: Insta-Heal
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442799
     - https://samurai-gamers.com/persona-3-reload/p3re-kumbhanda-persona-guide/
@@ -3386,21 +2558,12 @@
     ice: weak
     light: resist
     dark: weak
-  skills:
-    - skill: Herculean Strike
-      level: 68
-    - skill: Makarakarn
-      level: 68
-    - skill: Null Charm
-      level: 68
-    - skill: Repel Dark
-      level: 70
-    - skill: Auto Maraku
-      level: 71
-    - skill: Virus Breath
-      level: 72
-    - skill: Repel Strike
-      level: 76
+  moveset:
+    innate: [Herculean Strike, Makarakarn, Null Charm]
+    70: Repel Dark
+    71: Auto Maraku
+    72: Virus Breath
+    76: Repel Strike
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442800
     - https://samurai-gamers.com/persona-3-reload/p3re-arahabaki-persona-guide/
@@ -3420,21 +2583,12 @@
     fire: "null"
     elec: weak
     wind: "null"
-  skills:
-    - skill: Garu
-      level: 15
-    - skill: Bufu
-      level: 15
-    - skill: Patra
-      level: 15
-    - skill: Magaru
-      level: 16
-    - skill: Dodge Wind
-      level: 17
-    - skill: Rakukaja
-      level: 18
-    - skill: Wind Boost
-      level: 20
+  moveset:
+    innate: [Garu, Bufu, Patra]
+    16: Magaru
+    17: Dodge Wind
+    18: Rakukaja
+    20: Wind Boost
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442803
     - https://samurai-gamers.com/persona-3-reload/p3re-fortuna-persona-guide/
@@ -3455,19 +2609,12 @@
     ice: weak
     elec: weak
     wind: "null"
-  skills:
-    - skill: Garula
-      level: 20
-    - skill: Tentarafoo
-      level: 20
-    - skill: Null Confuse
-      level: 21
-    - skill: Agilao
-      level: 22
-    - skill: Confuse Boost
-      level: 24
-    - skill: Resist Elec
-      level: 26
+  moveset:
+    innate: [Garula, Tentarafoo]
+    21: Null Confuse
+    22: Agilao
+    24: Confuse Boost
+    26: Resist Elec
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442810
     - https://samurai-gamers.com/persona-3-reload/p3re-sandman-persona-guide/
@@ -3485,21 +2632,12 @@
     fire: weak
     elec: resist
     wind: "null"
-  skills:
-    - skill: Recarm
-      level: 28
-    - skill: Garula
-      level: 28
-    - skill: Magaru
-      level: 28
-    - skill: Wind Break
-      level: 29
-    - skill: Regenerate 2
-      level: 30
-    - skill: Magarula
-      level: 32
-    - skill: Marakunda
-      level: 33
+  moveset:
+    innate: [Recarm, Garula, Magaru]
+    29: Wind Break
+    30: Regenerate 2
+    32: Magarula
+    33: Marakunda
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442811
     - https://samurai-gamers.com/persona-3-reload/p3re-fortune-arcana-compendium/
@@ -3519,21 +2657,12 @@
   defenses:
     fire: weak
     wind: "null"
-  skills:
-    - skill: Garula
-      level: 37
-    - skill: Wind Break
-      level: 37
-    - skill: Rakunda
-      level: 37
-    - skill: Masukunda
-      level: 38
-    - skill: Me Patra
-      level: 39
-    - skill: Soul Chain
-      level: 40
-    - skill: Samarecarm
-      level: 42
+  moveset:
+    innate: [Garula, Wind Break, Rakunda]
+    38: Masukunda
+    39: Me Patra
+    40: Soul Chain
+    42: Samarecarm
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442806
     - https://samurai-gamers.com/persona-3-reload/p3re-clotho-persona-guide/
@@ -3551,21 +2680,12 @@
     ice: resist
     elec: weak
     wind: "null"
-  skills:
-    - skill: Magarula
-      level: 44
-    - skill: Masukukaja
-      level: 44
-    - skill: Makarakarn
-      level: 44
-    - skill: Soul Chain
-      level: 45
-    - skill: Mediarama
-      level: 46
-    - skill: Marakunda
-      level: 47
-    - skill: Evade Elec
-      level: 49
+  moveset:
+    innate: [Magarula, Masukukaja, Makarakarn]
+    45: Soul Chain
+    46: Mediarama
+    47: Marakunda
+    49: Evade Elec
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442807
     - https://samurai-gamers.com/persona-3-reload/p3re-lachesis-persona-guide/
@@ -3584,21 +2704,12 @@
     wind: "null"
     light: resist
     dark: resist
-  skills:
-    - skill: Magarula
-      level: 56
-    - skill: Marakunda
-      level: 56
-    - skill: Dekunda
-      level: 56
-    - skill: Ziodyne
-      level: 57
-    - skill: Garudyne
-      level: 59
-    - skill: Wind Amp
-      level: 61
-    - skill: Soul Link
-      level: 62
+  moveset:
+    innate: [Magarula, Marakunda, Dekunda]
+    57: Ziodyne
+    59: Garudyne
+    61: Wind Amp
+    62: Soul Link
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442808
     - https://samurai-gamers.com/persona-3-reload/p3re-atropos-persona-guide/
@@ -3619,21 +2730,12 @@
     ice: repel
     elec: weak
     wind: drain
-  skills:
-    - skill: Magarudyne
-      level: 65
-    - skill: Panta Rhei
-      level: 65
-    - skill: Wind Amp
-      level: 65
-    - skill: Invigorate 3
-      level: 66
-    - skill: Mediarahan
-      level: 68
-    - skill: Soul Link
-      level: 70
-    - skill: Salvation
-      level: 72
+  moveset:
+    innate: [Magarudyne, Panta Rhei, Wind Amp]
+    66: Invigorate 3
+    68: Mediarahan
+    70: Soul Link
+    72: Salvation
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442809
     - https://samurai-gamers.com/persona-3-reload/p3re-norn-persona-guide/
@@ -3652,21 +2754,12 @@
     fire: weak
     ice: "null"
     light: "null"
-  skills:
-    - skill: Diarahan
-      level: 73
-    - skill: Amrita Shower
-      level: 73
-    - skill: Bufudyne
-      level: 73
-    - skill: Soul Link
-      level: 74
-    - skill: Sexy Dance
-      level: 75
-    - skill: Mabufudyne
-      level: 77
-    - skill: Salvation
-      level: 80
+  moveset:
+    innate: [Diarahan, Amrita Shower, Bufudyne]
+    74: Soul Link
+    75: Sexy Dance
+    77: Mabufudyne
+    80: Salvation
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442738
     - https://samurai-gamers.com/persona-3-reload/p3re-lakshmi-persona-guide/
@@ -3686,19 +2779,11 @@
     pierce: resist
     fire: weak
     ice: resist
-  skills:
-    - skill: Power Slash
-      level: 10
-    - skill: Bufu
-      level: 10
-    - skill: Dodge Slash
-      level: 10
-    - skill: Auto Sukukaja
-      level: 12
-    - skill: Vacuum Slash
-      level: 13
-    - skill: Fatal End
-      level: 15
+  moveset:
+    innate: [Power Slash, Bufu, Dodge Slash]
+    12: Auto Sukukaja
+    13: Vacuum Slash
+    15: Fatal End
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-valkyrie-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442812
@@ -3720,19 +2805,11 @@
     pierce: resist
     wind: weak
     light: weak
-  skills:
-    - skill: Vacuum Slash
-      level: 15
-    - skill: Dodge Slash
-      level: 15
-    - skill: Regenerate 1
-      level: 15
-    - skill: Fatal End
-      level: 16
-    - skill: Counter
-      level: 18
-    - skill: Getsu-ei
-      level: 20
+  moveset:
+    innate: [Vacuum Slash, Dodge Slash, Regenerate 1]
+    16: Fatal End
+    18: Counter
+    20: Getsu-ei
   sources:
     - https://samurai-gamers.com/?p=304237
     - https://game8.co/games/Persona-3-Reload/archives/442813
@@ -3753,21 +2830,12 @@
     fire: weak
     wind: "null"
     dark: repel
-  skills:
-    - skill: Torrent Shot
-      level: 22
-    - skill: Vacuum Slash
-      level: 22
-    - skill: Dodge Pierce
-      level: 22
-    - skill: Auto Sukukaja
-      level: 23
-    - skill: Dodge Fire
-      level: 25
-    - skill: Dekunda
-      level: 26
-    - skill: Blade of Fury
-      level: 28
+  moveset:
+    innate: [Torrent Shot, Vacuum Slash, Dodge Pierce]
+    23: Auto Sukukaja
+    25: Dodge Fire
+    26: Dekunda
+    28: Blade of Fury
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-matador-persona-guide/
     - https://gameludens.com/tool/p3r/en/personas/Matador
@@ -3787,21 +2855,12 @@
     fire: weak
     ice: repel
     light: resist
-  skills:
-    - skill: Zan-ei
-      level: 29
-    - skill: Auto Sukukaja
-      level: 29
-    - skill: Crit Rate Boost
-      level: 29
-    - skill: Getsu-ei
-      level: 31
-    - skill: Revolution
-      level: 32
-    - skill: Slash Boost
-      level: 34
-    - skill: Endure Dark
-      level: 35
+  moveset:
+    innate: [Zan-ei, Auto Sukukaja, Crit Rate Boost]
+    31: Getsu-ei
+    32: Revolution
+    34: Slash Boost
+    35: Endure Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-jikokuten-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442815
@@ -3819,21 +2878,12 @@
     slash: resist
     fire: resist
     wind: weak
-  skills:
-    - skill: Getsu-ei
-      level: 36
-    - skill: Blade of Fury
-      level: 36
-    - skill: Shift Boost
-      level: 36
-    - skill: Recarm
-      level: 37
-    - skill: Fatal End
-      level: 38
-    - skill: Evade Slash
-      level: 40
-    - skill: Endure
-      level: 41
+  moveset:
+    innate: [Getsu-ei, Blade of Fury, Shift Boost]
+    37: Recarm
+    38: Fatal End
+    40: Evade Slash
+    41: Endure
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-hanuman-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442816
@@ -3854,21 +2904,12 @@
     ice: weak
     light: "null"
     dark: repel
-  skills:
-    - skill: Maeiga
-      level: 46
-    - skill: Arrow Rain
-      level: 46
-    - skill: Mudoon
-      level: 46
-    - skill: Poison Arrow
-      level: 47
-    - skill: Pierce Boost
-      level: 48
-    - skill: Null Fear
-      level: 49
-    - skill: Evade Dark
-      level: 51
+  moveset:
+    innate: [Maeiga, Arrow Rain, Mudoon]
+    47: Poison Arrow
+    48: Pierce Boost
+    49: Null Fear
+    51: Evade Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-white-rider-persona-guide/
     - https://gameludens.com/tool/p3r/en/personas/WhiteRider
@@ -3888,21 +2929,12 @@
     strike: resist
     light: "null"
     dark: weak
-  skills:
-    - skill: Deathbound
-      level: 54
-    - skill: Charge
-      level: 54
-    - skill: Auto Rebellion
-      level: 54
-    - skill: Auto Masuku
-      level: 55
-    - skill: Crit Rate Amp
-      level: 57
-    - skill: Brave Blade
-      level: 59
-    - skill: Slash Amp
-      level: 61
+  moveset:
+    innate: [Deathbound, Charge, Auto Rebellion]
+    55: Auto Masuku
+    57: Crit Rate Amp
+    59: Brave Blade
+    61: Slash Amp
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-siegfried-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442819
@@ -3923,21 +2955,12 @@
     slash: repel
     fire: resist
     wind: weak
-  skills:
-    - skill: Heat Wave
-      level: 63
-    - skill: Deathbound
-      level: 63
-    - skill: Marakunda
-      level: 63
-    - skill: Brave Blade
-      level: 64
-    - skill: Charge
-      level: 66
-    - skill: High Counter
-      level: 67
-    - skill: Vorpal Blade
-      level: 70
+  moveset:
+    innate: [Heat Wave, Deathbound, Marakunda]
+    64: Brave Blade
+    66: Charge
+    67: High Counter
+    70: Vorpal Blade
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-kali-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442818
@@ -3956,21 +2979,12 @@
     pierce: "null"
     ice: weak
     light: "null"
-  skills:
-    - skill: Brave Blade
-      level: 72
-    - skill: Maragidyne
-      level: 72
-    - skill: Null Dizzy
-      level: 72
-    - skill: God's Hand
-      level: 74
-    - skill: Auto Mataru
-      level: 75
-    - skill: Mediarahan
-      level: 77
-    - skill: Firm Stance
-      level: 79
+  moveset:
+    innate: [Brave Blade, Maragidyne, Null Dizzy]
+    74: God's Hand
+    75: Auto Mataru
+    77: Mediarahan
+    79: Firm Stance
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-atavaka-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442900
@@ -3991,17 +3005,11 @@
     fire: "null"
     wind: weak
     dark: resist
-  skills:
-    - skill: Poisma
-      level: 10
-    - skill: Foul Breath
-      level: 10
-    - skill: Poison Boost
-      level: 11
-    - skill: Maragi
-      level: 12
-    - skill: Media
-      level: 14
+  moveset:
+    innate: [Poisma, Foul Breath]
+    11: Poison Boost
+    12: Maragi
+    14: Media
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-inugami-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442822
@@ -4022,21 +3030,12 @@
     elec: resist
     light: weak
     dark: weak
-  skills:
-    - skill: Zio
-      level: 20
-    - skill: Auto Rakukaja
-      level: 20
-    - skill: Dekaja
-      level: 20
-    - skill: Survive Dark
-      level: 21
-    - skill: Zionga
-      level: 22
-    - skill: Dodge Strike
-      level: 24
-    - skill: Elec Boost
-      level: 25
+  moveset:
+    innate: [Zio, Auto Rakukaja, Dekaja]
+    21: Survive Dark
+    22: Zionga
+    24: Dodge Strike
+    25: Elec Boost
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-take-minakata-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442823
@@ -4054,21 +3053,12 @@
     fire: drain
     ice: weak
     dark: resist
-  skills:
-    - skill: Fatal End
-      level: 27
-    - skill: Agilao
-      level: 27
-    - skill: Raging Tiger
-      level: 27
-    - skill: Counter
-      level: 28
-    - skill: Resist Poison
-      level: 29
-    - skill: Eerie Sound
-      level: 31
-    - skill: Matarukaja
-      level: 32
+  moveset:
+    innate: [Fatal End, Agilao, Raging Tiger]
+    28: Counter
+    29: Resist Poison
+    31: Eerie Sound
+    32: Matarukaja
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-orthrus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442824
@@ -4089,21 +3079,12 @@
     elec: resist
     wind: weak
     light: repel
-  skills:
-    - skill: Mahama
-      level: 38
-    - skill: Neuro Slash
-      level: 38
-    - skill: Poison Mist
-      level: 38
-    - skill: Recarmdra
-      level: 39
-    - skill: Hama Boost
-      level: 40
-    - skill: Counterstrike
-      level: 42
-    - skill: Mahamaon
-      level: 44
+  moveset:
+    innate: [Mahama, Neuro Slash, Poison Mist]
+    39: Recarmdra
+    40: Hama Boost
+    42: Counterstrike
+    44: Mahamaon
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-vasuki-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442825
@@ -4124,21 +3105,12 @@
     elec: resist
     light: weak
     dark: resist
-  skills:
-    - skill: Vile Assault
-      level: 47
-    - skill: Evade Strike
-      level: 47
-    - skill: Regenerate 2
-      level: 47
-    - skill: Endure
-      level: 48
-    - skill: Recarmdra
-      level: 49
-    - skill: Heat Wave
-      level: 51
-    - skill: Auto Maraku
-      level: 53
+  moveset:
+    innate: [Vile Assault, Evade Strike, Regenerate 2]
+    48: Endure
+    49: Recarmdra
+    51: Heat Wave
+    53: Auto Maraku
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-hecatoncheires-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442827
@@ -4165,23 +3137,13 @@
     wind: weak
     light: weak
     dark: "null"
-  skills:
-    - skill: Gigantic Fist
-      level: 57
-    - skill: Agidyne
-      level: 57
-    - skill: Endure
-      level: 57
-    - skill: Maragidyne
-      level: 58
-    - skill: Vile Assault
-      level: 59
-    - skill: Null Wind
-      level: 61
-    - skill: Amrita Shower
-      level: 62
-    - skill: Strike Amp
-      level: 64
+  moveset:
+    innate: [Gigantic Fist, Agidyne, Endure]
+    58: Maragidyne
+    59: Vile Assault
+    61: Null Wind
+    62: Amrita Shower
+    64: Strike Amp
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Mada
     - https://samurai-gamers.com/persona-3-reload/p3re-mada-persona-guide/
@@ -4205,21 +3167,12 @@
     fire: repel
     wind: repel
     light: weak
-  skills:
-    - skill: Maragidyne
-      level: 65
-    - skill: Eigaon
-      level: 65
-    - skill: Life Aid
-      level: 65
-    - skill: Bloody Charge
-      level: 66
-    - skill: Maeigaon
-      level: 68
-    - skill: Evade Light
-      level: 70
-    - skill: Enduring Soul
-      level: 71
+  moveset:
+    innate: [Maragidyne, Eigaon, Life Aid]
+    66: Bloody Charge
+    68: Maeigaon
+    70: Evade Light
+    71: Enduring Soul
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-hell-biker-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442828
@@ -4244,21 +3197,12 @@
     wind: repel
     light: weak
     dark: weak
-  skills:
-    - skill: Mahamaon
-      level: 73
-    - skill: Recarmdra
-      level: 73
-    - skill: Samarecarm
-      level: 73
-    - skill: Survival Trick
-      level: 74
-    - skill: Endure
-      level: 75
-    - skill: Megidolaon
-      level: 77
-    - skill: Enduring Soul
-      level: 79
+  moveset:
+    innate: [Mahamaon, Recarmdra, Samarecarm]
+    74: Survival Trick
+    75: Endure
+    77: Megidolaon
+    79: Enduring Soul
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-attis-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442829
@@ -4282,19 +3226,12 @@
     elec: resist
     light: weak
     dark: "null"
-  skills:
-    - skill: Mudo
-      level: 15
-    - skill: Eiha
-      level: 15
-    - skill: Dekaja
-      level: 16
-    - skill: Foul Breath
-      level: 17
-    - skill: Maeiha
-      level: 18
-    - skill: Mamudo
-      level: 19
+  moveset:
+    innate: [Mudo, Eiha]
+    16: Dekaja
+    17: Foul Breath
+    18: Maeiha
+    19: Mamudo
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-pisaca-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442837
@@ -4313,21 +3250,12 @@
     wind: resist
     light: weak
     dark: repel
-  skills:
-    - skill: Maeiha
-      level: 23
-    - skill: Fatal End
-      level: 23
-    - skill: Resist Fear
-      level: 23
-    - skill: Mamudo
-      level: 24
-    - skill: Eiga
-      level: 25
-    - skill: Survive Light
-      level: 26
-    - skill: Null Fear
-      level: 28
+  moveset:
+    innate: [Maeiha, Fatal End, Resist Fear]
+    24: Mamudo
+    25: Eiga
+    26: Survive Light
+    28: Null Fear
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-pale-rider-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442831
@@ -4348,21 +3276,12 @@
     elec: resist
     light: weak
     dark: resist
-  skills:
-    - skill: Mamudo
-      level: 33
-    - skill: Life Drain
-      level: 33
-    - skill: Maeiha
-      level: 33
-    - skill: Survive Light
-      level: 34
-    - skill: Zionga
-      level: 36
-    - skill: Marakunda
-      level: 37
-    - skill: Mudo Boost
-      level: 38
+  moveset:
+    innate: [Mamudo, Life Drain, Maeiha]
+    34: Survive Light
+    36: Zionga
+    37: Marakunda
+    38: Mudo Boost
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-loa-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442832
@@ -4381,21 +3300,12 @@
     elec: "null"
     wind: weak
     dark: "null"
-  skills:
-    - skill: Maeiga
-      level: 41
-    - skill: Masukunda
-      level: 41
-    - skill: Poison Mist
-      level: 41
-    - skill: Dekunda
-      level: 42
-    - skill: Mudoon
-      level: 43
-    - skill: Megido
-      level: 44
-    - skill: Ghastly Wail
-      level: 46
+  moveset:
+    innate: [Maeiga, Masukunda, Poison Mist]
+    42: Dekunda
+    43: Mudoon
+    44: Megido
+    46: Ghastly Wail
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-samael-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442833
@@ -4417,21 +3327,12 @@
     elec: "null"
     wind: weak
     dark: repel
-  skills:
-    - skill: Mamudoon
-      level: 58
-    - skill: Evil Smile
-      level: 58
-    - skill: Null Fear
-      level: 58
-    - skill: Ghastly Wail
-      level: 59
-    - skill: Mazionga
-      level: 60
-    - skill: Mudo Boost
-      level: 61
-    - skill: Megidola
-      level: 63
+  moveset:
+    innate: [Mamudoon, Evil Smile, Null Fear]
+    59: Ghastly Wail
+    60: Mazionga
+    61: Mudo Boost
+    63: Megidola
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-mot-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442834
@@ -4452,21 +3353,12 @@
   defenses:
     light: weak
     dark: repel
-  skills:
-    - skill: Mudoon
-      level: 68
-    - skill: Maeigaon
-      level: 68
-    - skill: Spirit Drain
-      level: 68
-    - skill: Die For Me!
-      level: 69
-    - skill: Mudo Boost
-      level: 70
-    - skill: Endure Light
-      level: 72
-    - skill: Megidolaon
-      level: 74
+  moveset:
+    innate: [Mudoon, Maeigaon, Spirit Drain]
+    69: Die For Me!
+    70: Mudo Boost
+    72: Endure Light
+    74: Megidolaon
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-alice-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442835
@@ -4492,21 +3384,12 @@
     wind: resist
     light: weak
     dark: repel
-  skills:
-    - skill: Maeigaon
-      level: 78
-    - skill: Mamudoon
-      level: 78
-    - skill: Ghastly Wail
-      level: 78
-    - skill: Dark Amp
-      level: 79
-    - skill: Enduring Soul
-      level: 80
-    - skill: Brave Blade
-      level: 82
-    - skill: Megidolaon
-      level: 84
+  moveset:
+    innate: [Maeigaon, Mamudoon, Ghastly Wail]
+    79: Dark Amp
+    80: Enduring Soul
+    82: Brave Blade
+    84: Megidolaon
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-thanatos-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442836
@@ -4530,19 +3413,11 @@
     wind: "null"
     light: resist
     dark: resist
-  skills:
-    - skill: Media
-      level: 12
-    - skill: Garu
-      level: 12
-    - skill: Baisudi
-      level: 12
-    - skill: Magaru
-      level: 14
-    - skill: Sharp Student
-      level: 15
-    - skill: Recarm
-      level: 17
+  moveset:
+    innate: [Media, Garu, Baisudi]
+    14: Magaru
+    15: Sharp Student
+    17: Recarm
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-nigi-mitama-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442838
@@ -4560,19 +3435,12 @@
     ice: "null"
     elec: weak
     light: "null"
-  skills:
-    - skill: Bufu
-      level: 22
-    - skill: Makouha
-      level: 22
-    - skill: Counter
-      level: 23
-    - skill: Diarama
-      level: 24
-    - skill: Kouga
-      level: 26
-    - skill: Dodge Elec
-      level: 27
+  moveset:
+    innate: [Bufu, Makouha]
+    23: Counter
+    24: Diarama
+    26: Kouga
+    27: Dodge Elec
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-mithra-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442846
@@ -4592,21 +3460,12 @@
   defenses:
     ice: "null"
     elec: weak
-  skills:
-    - skill: Dekunda
-      level: 30
-    - skill: Auto Rakukaja
-      level: 30
-    - skill: Null Confuse
-      level: 30
-    - skill: Resist Strike
-      level: 31
-    - skill: Null Rage
-      level: 32
-    - skill: Anti-Ice Master
-      level: 33
-    - skill: Resist Wind
-      level: 35
+  moveset:
+    innate: [Dekunda, Auto Rakukaja, Null Confuse]
+    31: Resist Strike
+    32: Null Rage
+    33: Anti-Ice Master
+    35: Resist Wind
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-genbu-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442840
@@ -4626,19 +3485,12 @@
   defenses:
     ice: "null"
     elec: weak
-  skills:
-    - skill: Mabufula
-      level: 38
-    - skill: Mediarama
-      level: 38
-    - skill: Matarunda
-      level: 39
-    - skill: Tetrakarn
-      level: 40
-    - skill: Amrita Drop
-      level: 41
-    - skill: Bufudyne
-      level: 43
+  moveset:
+    innate: [Mabufula, Mediarama]
+    39: Matarunda
+    40: Tetrakarn
+    41: Amrita Drop
+    43: Bufudyne
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-seiryu-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442841
@@ -4660,21 +3512,12 @@
     elec: repel
     wind: weak
     light: resist
-  skills:
-    - skill: Getsu-ei
-      level: 44
-    - skill: Deathbound
-      level: 44
-    - skill: Maragion
-      level: 44
-    - skill: Marakukaja
-      level: 45
-    - skill: Fire Break
-      level: 46
-    - skill: Agidyne
-      level: 47
-    - skill: Evade Fire
-      level: 49
+  moveset:
+    innate: [Getsu-ei, Deathbound, Maragion]
+    45: Marakukaja
+    46: Fire Break
+    47: Agidyne
+    49: Evade Fire
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-okuninushi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442842
@@ -4694,21 +3537,12 @@
     fire: repel
     ice: weak
     light: resist
-  skills:
-    - skill: Maragion
-      level: 55
-    - skill: Diarahan
-      level: 55
-    - skill: Samarecarm
-      level: 55
-    - skill: Regenerate 3
-      level: 56
-    - skill: Agidyne
-      level: 57
-    - skill: Fast Heal
-      level: 59
-    - skill: Fire Amp
-      level: 61
+  moveset:
+    innate: [Maragion, Diarahan, Samarecarm]
+    56: Regenerate 3
+    57: Agidyne
+    59: Fast Heal
+    61: Fire Amp
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-suzaku-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442843
@@ -4727,21 +3561,12 @@
     fire: weak
     ice: "null"
     elec: repel
-  skills:
-    - skill: Mabufula
-      level: 63
-    - skill: Freeze Boost
-      level: 63
-    - skill: Heat Wave
-      level: 63
-    - skill: Soul Shift
-      level: 64
-    - skill: Evade Fire
-      level: 66
-    - skill: Mabufudyne
-      level: 67
-    - skill: Enduring Soul
-      level: 69
+  moveset:
+    innate: [Mabufula, Freeze Boost, Heat Wave]
+    64: Soul Shift
+    66: Evade Fire
+    67: Mabufudyne
+    69: Enduring Soul
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-byakko-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442844
@@ -4764,21 +3589,12 @@
     elec: resist
     light: resist
     dark: weak
-  skills:
-    - skill: Kougaon
-      level: 71
-    - skill: Evade Elec
-      level: 71
-    - skill: Evade Fire
-      level: 71
-    - skill: Maziodyne
-      level: 72
-    - skill: Revolution
-      level: 74
-    - skill: Makougaon
-      level: 75
-    - skill: Evade Dark
-      level: 77
+  moveset:
+    innate: [Kougaon, Evade Elec, Evade Fire]
+    72: Maziodyne
+    74: Revolution
+    75: Makougaon
+    77: Evade Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-yurlungur-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442845
@@ -4797,17 +3613,11 @@
     elec: resist
     light: weak
     dark: resist
-  skills:
-    - skill: Agi
-      level: 8
-    - skill: Zio
-      level: 8
-    - skill: Marin Karin
-      level: 9
-    - skill: Life Drain
-      level: 11
-    - skill: Mazio
-      level: 13
+  moveset:
+    innate: [Agi, Zio]
+    9: Marin Karin
+    11: Life Drain
+    13: Mazio
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-lilim-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442847
@@ -4825,19 +3635,11 @@
     fire: weak
     ice: "null"
     dark: "null"
-  skills:
-    - skill: Evil Touch
-      level: 18
-    - skill: Marin Karin
-      level: 18
-    - skill: Sonic Punch
-      level: 18
-    - skill: Fear Boost
-      level: 19
-    - skill: Charm Boost
-      level: 21
-    - skill: Evil Smile
-      level: 23
+  moveset:
+    innate: [Evil Touch, Marin Karin, Sonic Punch]
+    19: Fear Boost
+    21: Charm Boost
+    23: Evil Smile
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-mokoi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442848
@@ -4856,21 +3658,12 @@
     wind: weak
     light: weak
     dark: "null"
-  skills:
-    - skill: Maragi
-      level: 30
-    - skill: Eiga
-      level: 30
-    - skill: Dodge Fire
-      level: 30
-    - skill: Fire Boost
-      level: 31
-    - skill: Maeiga
-      level: 33
-    - skill: Dark Boost
-      level: 34
-    - skill: Endure Light
-      level: 36
+  moveset:
+    innate: [Maragi, Eiga, Dodge Fire]
+    31: Fire Boost
+    33: Maeiga
+    34: Dark Boost
+    36: Endure Light
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-baphomet-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442856
@@ -4889,21 +3682,12 @@
     fire: "null"
     light: weak
     dark: "null"
-  skills:
-    - skill: Life Drain
-      level: 37
-    - skill: Evil Touch
-      level: 37
-    - skill: Eiga
-      level: 37
-    - skill: Stagnant Air
-      level: 38
-    - skill: Spirit Drain
-      level: 39
-    - skill: Maragion
-      level: 40
-    - skill: Drain Ability
-      level: 42
+  moveset:
+    innate: [Life Drain, Evil Touch, Eiga]
+    38: Stagnant Air
+    39: Spirit Drain
+    40: Maragion
+    42: Drain Ability
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-incubus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442850
@@ -4925,21 +3709,12 @@
     fire: repel
     light: weak
     dark: drain
-  skills:
-    - skill: Maeiga
-      level: 47
-    - skill: Sexy Dance
-      level: 47
-    - skill: Spirit Drain
-      level: 47
-    - skill: Drain Ability
-      level: 48
-    - skill: Maragion
-      level: 49
-    - skill: Eigaon
-      level: 51
-    - skill: Evade Light
-      level: 53
+  moveset:
+    innate: [Maeiga, Sexy Dance, Spirit Drain]
+    48: Drain Ability
+    49: Maragion
+    51: Eigaon
+    53: Evade Light
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-succubus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442851
@@ -4961,21 +3736,12 @@
     wind: "null"
     light: weak
     dark: resist
-  skills:
-    - skill: Eigaon
-      level: 56
-    - skill: Poison Arrow
-      level: 56
-    - skill: Poison Mist
-      level: 56
-    - skill: Infuriate
-      level: 57
-    - skill: Neuro Slash
-      level: 58
-    - skill: Masukunda
-      level: 59
-    - skill: Ailment Boost
-      level: 61
+  moveset:
+    innate: [Eigaon, Poison Arrow, Poison Mist]
+    57: Infuriate
+    58: Neuro Slash
+    59: Masukunda
+    61: Ailment Boost
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-pazuzu-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442852
@@ -4995,21 +3761,12 @@
     ice: resist
     elec: drain
     dark: "null"
-  skills:
-    - skill: Mabufudyne
-      level: 65
-    - skill: Maziodyne
-      level: 65
-    - skill: Sexy Dance
-      level: 65
-    - skill: Megidola
-      level: 66
-    - skill: Makarakarn
-      level: 68
-    - skill: Demonic Decree
-      level: 70
-    - skill: Drain Wind
-      level: 72
+  moveset:
+    innate: [Mabufudyne, Maziodyne, Sexy Dance]
+    66: Megidola
+    68: Makarakarn
+    70: Demonic Decree
+    72: Drain Wind
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-lilith-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442853
@@ -5033,21 +3790,12 @@
     ice: weak
     light: weak
     dark: drain
-  skills:
-    - skill: Virus Breath
-      level: 76
-    - skill: Evil Smile
-      level: 76
-    - skill: Deathbound
-      level: 76
-    - skill: Ailment Boost
-      level: 78
-    - skill: Vile Assault
-      level: 79
-    - skill: Maragidyne
-      level: 81
-    - skill: Drain Ice
-      level: 83
+  moveset:
+    innate: [Virus Breath, Evil Smile, Deathbound]
+    78: Ailment Boost
+    79: Vile Assault
+    81: Maragidyne
+    83: Drain Ice
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-abaddon-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442854
@@ -5075,21 +3823,12 @@
     wind: "null"
     light: weak
     dark: repel
-  skills:
-    - skill: Mamudoon
-      level: 81
-    - skill: Maeigaon
-      level: 81
-    - skill: Evil Smile
-      level: 81
-    - skill: Demonic Decree
-      level: 82
-    - skill: Megidolaon
-      level: 84
-    - skill: Concentrate
-      level: 85
-    - skill: Dark Amp
-      level: 87
+  moveset:
+    innate: [Mamudoon, Maeigaon, Evil Smile]
+    82: Demonic Decree
+    84: Megidolaon
+    85: Concentrate
+    87: Dark Amp
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-beelzebub-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442855
@@ -5115,19 +3854,12 @@
     fire: "null"
     elec: weak
     dark: resist
-  skills:
-    - skill: Revolution
-      level: 31
-    - skill: Torrent Shot
-      level: 31
-    - skill: Cruel Attack
-      level: 32
-    - skill: Pierce Boost
-      level: 33
-    - skill: Maragion
-      level: 35
-    - skill: Life Aid
-      level: 36
+  moveset:
+    innate: [Revolution, Torrent Shot]
+    32: Cruel Attack
+    33: Pierce Boost
+    35: Maragion
+    36: Life Aid
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-eligor-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442857
@@ -5147,23 +3879,13 @@
     ice: weak
     elec: resist
     wind: repel
-  skills:
-    - skill: Torrent Shot
-      level: 40
-    - skill: Matarukaja
-      level: 40
-    - skill: Dekaja
-      level: 40
-    - skill: Charge
-      level: 41
-    - skill: Fast Heal
-      level: 42
-    - skill: Magarula
-      level: 44
-    - skill: Myriad Arrows
-      level: 45
-    - skill: Shift Amp
-      level: 46
+  moveset:
+    innate: [Torrent Shot, Matarukaja, Dekaja]
+    41: Charge
+    42: Fast Heal
+    44: Magarula
+    45: Myriad Arrows
+    46: Shift Amp
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-cu-chulainn-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442858
@@ -5186,21 +3908,12 @@
     ice: weak
     light: "null"
     dark: "null"
-  skills:
-    - skill: Magatsu Mandala
-      level: 50
-    - skill: Auto Tarukaja
-      level: 50
-    - skill: Ghastly Wail
-      level: 50
-    - skill: Megidola
-      level: 51
-    - skill: Ailment Boost
-      level: 52
-    - skill: Maziodyne
-      level: 54
-    - skill: Heat Riser
-      level: 56
+  moveset:
+    innate: [Magatsu Mandala, Auto Tarukaja, Ghastly Wail]
+    51: Megidola
+    52: Ailment Boost
+    54: Maziodyne
+    56: Heat Riser
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Bishamonten
@@ -5217,21 +3930,12 @@
     fire: "null"
     ice: weak
     light: resist
-  skills:
-    - skill: Maragidyne
-      level: 60
-    - skill: Vile Assault
-      level: 60
-    - skill: Pierce Boost
-      level: 60
-    - skill: Myriad Arrows
-      level: 61
-    - skill: Crit Rate Amp
-      level: 62
-    - skill: Primal Force
-      level: 64
-    - skill: Pierce Amp
-      level: 66
+  moveset:
+    innate: [Maragidyne, Vile Assault, Pierce Boost]
+    61: Myriad Arrows
+    62: Crit Rate Amp
+    64: Primal Force
+    66: Pierce Amp
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-bishamonten-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442859
@@ -5249,21 +3953,12 @@
     strike: "null"
     fire: weak
     wind: resist
-  skills:
-    - skill: Myriad Arrows
-      level: 67
-    - skill: Apt Pupil
-      level: 67
-    - skill: Regenerate 3
-      level: 67
-    - skill: Primal Force
-      level: 68
-    - skill: Revolution
-      level: 70
-    - skill: Akasha Arts
-      level: 72
-    - skill: Evade Strike
-      level: 73
+  moveset:
+    innate: [Myriad Arrows, Apt Pupil, Regenerate 3]
+    68: Primal Force
+    70: Revolution
+    72: Akasha Arts
+    73: Evade Strike
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-qitian-dasheng-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/443642
@@ -5287,21 +3982,12 @@
     ice: weak
     light: weak
     dark: drain
-  skills:
-    - skill: Maralagidyne
-      level: 75
-    - skill: Myriad Arrows
-      level: 75
-    - skill: Spirit Drain
-      level: 75
-    - skill: Primal Force
-      level: 76
-    - skill: Charge
-      level: 78
-    - skill: Pierce Amp
-      level: 80
-    - skill: Drain Light
-      level: 82
+  moveset:
+    innate: [Maralagidyne, Myriad Arrows, Spirit Drain]
+    76: Primal Force
+    78: Charge
+    80: Pierce Amp
+    82: Drain Light
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-mara-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442862
@@ -5327,21 +4013,12 @@
     elec: weak
     light: repel
     dark: resist
-  skills:
-    - skill: Tempest Slash
-      level: 79
-    - skill: Myriad Arrows
-      level: 79
-    - skill: Magarudyne
-      level: 79
-    - skill: Debilitate
-      level: 81
-    - skill: Crit Rate Amp
-      level: 83
-    - skill: Arms Master
-      level: 84
-    - skill: Unshaken Will
-      level: 86
+  moveset:
+    innate: [Tempest Slash, Myriad Arrows, Magarudyne]
+    81: Debilitate
+    83: Crit Rate Amp
+    84: Arms Master
+    86: Unshaken Will
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-masakado-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442861
@@ -5365,21 +4042,12 @@
     ice: weak
     elec: drain
     light: "null"
-  skills:
-    - skill: Maziodyne
-      level: 82
-    - skill: Enduring Soul
-      level: 82
-    - skill: Invigorate 3
-      level: 82
-    - skill: Pralaya
-      level: 83
-    - skill: Life Aid
-      level: 84
-    - skill: God's Hand
-      level: 86
-    - skill: Ali Dance
-      level: 88
+  moveset:
+    innate: [Maziodyne, Enduring Soul, Invigorate 3]
+    83: Pralaya
+    84: Life Aid
+    86: God's Hand
+    88: Ali Dance
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-shiva-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442863
@@ -5404,21 +4072,12 @@
     slash: resist
     pierce: resist
     elec: weak
-  skills:
-    - skill: Primal Force
-      level: 86
-    - skill: Vorpal Blade
-      level: 86
-    - skill: Shift Amp
-      level: 86
-    - skill: Akasha Arts
-      level: 88
-    - skill: Charge
-      level: 89
-    - skill: Arms Master
-      level: 91
-    - skill: Drain Strike
-      level: 93
+  moveset:
+    innate: [Primal Force, Vorpal Blade, Shift Amp]
+    88: Akasha Arts
+    89: Charge
+    91: Arms Master
+    93: Drain Strike
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-chi-you-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442864
@@ -5442,19 +4101,11 @@
     wind: weak
     light: "null"
     dark: "null"
-  skills:
-    - skill: Regenerate 1
-      level: 17
-    - skill: Assault Dive
-      level: 17
-    - skill: Rebellion
-      level: 17
-    - skill: Sharp Student
-      level: 18
-    - skill: Swift Strike
-      level: 20
-    - skill: Resist Dizzy
-      level: 22
+  moveset:
+    innate: [Regenerate 1, Assault Dive, Rebellion]
+    18: Sharp Student
+    20: Swift Strike
+    22: Resist Dizzy
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-neko-shogun-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442865
@@ -5473,21 +4124,12 @@
     fire: weak
     elec: "null"
     dark: weak
-  skills:
-    - skill: Torrent Shot
-      level: 29
-    - skill: Auto Tarukaja
-      level: 29
-    - skill: Sharp Student
-      level: 29
-    - skill: Zionga
-      level: 30
-    - skill: Charge
-      level: 31
-    - skill: Shift Boost
-      level: 33
-    - skill: Resist Fire
-      level: 34
+  moveset:
+    innate: [Torrent Shot, Auto Tarukaja, Sharp Student]
+    30: Zionga
+    31: Charge
+    33: Shift Boost
+    34: Resist Fire
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-setanta-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442866
@@ -5506,21 +4148,12 @@
   defenses:
     light: resist
     dark: weak
-  skills:
-    - skill: Neuro Slash
-      level: 36
-    - skill: Makouga
-      level: 36
-    - skill: Slash Driver
-      level: 36
-    - skill: Revolution
-      level: 37
-    - skill: Null Dizzy
-      level: 38
-    - skill: Vidyaraja's Blessing
-      level: 40
-    - skill: Tempest Slash
-      level: 42
+  moveset:
+    innate: [Neuro Slash, Makouga, Slash Driver]
+    37: Revolution
+    38: Null Dizzy
+    40: Vidyaraja's Blessing
+    42: Tempest Slash
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Kaiwan
@@ -5537,21 +4170,12 @@
     fire: resist
     ice: resist
     dark: resist
-  skills:
-    - skill: Virus Breath
-      level: 42
-    - skill: Eerie Sound
-      level: 42
-    - skill: Spirit Drain
-      level: 42
-    - skill: Vile Assault
-      level: 43
-    - skill: Evil Smile
-      level: 44
-    - skill: Invigorate 2
-      level: 46
-    - skill: Evade Pierce
-      level: 47
+  moveset:
+    innate: [Virus Breath, Eerie Sound, Spirit Drain]
+    43: Vile Assault
+    44: Evil Smile
+    46: Invigorate 2
+    47: Evade Pierce
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-kaiwan-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442868
@@ -5572,21 +4196,12 @@
     pierce: "null"
     wind: drain
     dark: weak
-  skills:
-    - skill: Deathbound
-      level: 51
-    - skill: Garudyne
-      level: 51
-    - skill: Revolution
-      level: 51
-    - skill: Gigantic Fist
-      level: 52
-    - skill: Charge
-      level: 54
-    - skill: Endure
-      level: 55
-    - skill: Repel Pierce
-      level: 57
+  moveset:
+    innate: [Deathbound, Garudyne, Revolution]
+    52: Gigantic Fist
+    54: Charge
+    55: Endure
+    57: Repel Pierce
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-ganesha-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442869
@@ -5609,21 +4224,12 @@
     slash: resist
     light: "null"
     dark: weak
-  skills:
-    - skill: Masquerade
-      level: 58
-    - skill: Kougaon
-      level: 58
-    - skill: Revolution
-      level: 58
-    - skill: Soul Chain
-      level: 59
-    - skill: Makougaon
-      level: 61
-    - skill: Brave Blade
-      level: 62
-    - skill: Ali Dance
-      level: 64
+  moveset:
+    innate: [Masquerade, Kougaon, Revolution]
+    59: Soul Chain
+    61: Makougaon
+    62: Brave Blade
+    64: Ali Dance
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Garuda
@@ -5644,19 +4250,11 @@
     wind: resist
     light: "null"
     dark: weak
-  skills:
-    - skill: Garudyne
-      level: 64
-    - skill: Tentarafoo
-      level: 64
-    - skill: Masukukaja
-      level: 64
-    - skill: Amrita Shower
-      level: 65
-    - skill: Magarudyne
-      level: 67
-    - skill: Panta Rhei
-      level: 70
+  moveset:
+    innate: [Garudyne, Tentarafoo, Masukukaja]
+    65: Amrita Shower
+    67: Magarudyne
+    70: Panta Rhei
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-garuda-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442870
@@ -5680,21 +4278,12 @@
     elec: weak
     wind: "null"
     light: drain
-  skills:
-    - skill: Maragidyne
-      level: 70
-    - skill: Samarecarm
-      level: 70
-    - skill: Mediarama
-      level: 70
-    - skill: Divine Grace
-      level: 71
-    - skill: Regenerate 3
-      level: 72
-    - skill: Null Pierce
-      level: 74
-    - skill: Salvation
-      level: 77
+  moveset:
+    innate: [Maragidyne, Samarecarm, Mediarama]
+    71: Divine Grace
+    72: Regenerate 3
+    74: Null Pierce
+    77: Salvation
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-houou-feng-huang-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/443643
@@ -5716,21 +4305,12 @@
     fire: drain
     ice: weak
     wind: "null"
-  skills:
-    - skill: Inferno
-      level: 76
-    - skill: Maragidyne
-      level: 76
-    - skill: Concentrate
-      level: 76
-    - skill: Fire Amp
-      level: 77
-    - skill: Primal Force
-      level: 78
-    - skill: Heat Riser
-      level: 80
-    - skill: Repel Ice
-      level: 82
+  moveset:
+    innate: [Inferno, Maragidyne, Concentrate]
+    77: Fire Amp
+    78: Primal Force
+    80: Heat Riser
+    82: Repel Ice
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-saturnus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442872
@@ -5755,21 +4335,12 @@
     ice: weak
     light: drain
     dark: drain
-  skills:
-    - skill: Makougaon
-      level: 88
-    - skill: Heat Riser
-      level: 88
-    - skill: Salvation
-      level: 88
-    - skill: Morning Star
-      level: 90
-    - skill: Life Aid
-      level: 92
-    - skill: Spell Master
-      level: 94
-    - skill: Almighty Boost
-      level: 95
+  moveset:
+    innate: [Makougaon, Heat Riser, Salvation]
+    90: Morning Star
+    92: Life Aid
+    94: Spell Master
+    95: Almighty Boost
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-helel-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442873
@@ -5789,21 +4360,12 @@
     wind: resist
     light: weak
     dark: "null"
-  skills:
-    - skill: Eiha
-      level: 14
-    - skill: Power Slash
-      level: 14
-    - skill: Growth 1
-      level: 14
-    - skill: Raging Tiger
-      level: 15
-    - skill: Auto Sukukaja
-      level: 16
-    - skill: Poison Mist
-      level: 18
-    - skill: Poison Boost
-      level: 19
+  moveset:
+    innate: [Eiha, Power Slash, Growth 1]
+    15: Raging Tiger
+    16: Auto Sukukaja
+    18: Poison Mist
+    19: Poison Boost
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-gurr-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442874
@@ -5824,21 +4386,12 @@
     slash: weak
     ice: "null"
     elec: "null"
-  skills:
-    - skill: Bufula
-      level: 25
-    - skill: Zio
-      level: 25
-    - skill: Single Shot
-      level: 25
-    - skill: Single-Target Boost
-      level: 26
-    - skill: Null Freeze
-      level: 27
-    - skill: Marakukaja
-      level: 29
-    - skill: Cruel Attack
-      level: 30
+  moveset:
+    innate: [Bufula, Zio, Single Shot]
+    26: Single-Target Boost
+    27: Null Freeze
+    29: Marakukaja
+    30: Cruel Attack
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-yamata-no-orochi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442882
@@ -5863,21 +4416,12 @@
     wind: resist
     light: "null"
     dark: "null"
-  skills:
-    - skill: Shining Arrows
-      level: 34
-    - skill: Mediarama
-      level: 34
-    - skill: Divine Grace
-      level: 34
-    - skill: Multi-Target Boost
-      level: 35
-    - skill: High Counter
-      level: 37
-    - skill: Amrita Shower
-      level: 38
-    - skill: Diarahan
-      level: 39
+  moveset:
+    innate: [Shining Arrows, Mediarama, Divine Grace]
+    35: Multi-Target Boost
+    37: High Counter
+    38: Amrita Shower
+    39: Diarahan
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Girimekhala
@@ -5894,21 +4438,12 @@
     pierce: repel
     wind: weak
     light: weak
-  skills:
-    - skill: Cruel Attack
-      level: 39
-    - skill: Mudoon
-      level: 39
-    - skill: Marakunda
-      level: 39
-    - skill: Virus Breath
-      level: 40
-    - skill: Heat Wave
-      level: 42
-    - skill: Mamudoon
-      level: 44
-    - skill: Repel Slash
-      level: 46
+  moveset:
+    innate: [Cruel Attack, Mudoon, Marakunda]
+    40: Virus Breath
+    42: Heat Wave
+    44: Mamudoon
+    46: Repel Slash
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-girimehkala-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442876
@@ -5928,21 +4463,12 @@
     strike: resist
     elec: repel
     wind: weak
-  skills:
-    - skill: Ziodyne
-      level: 49
-    - skill: Marakukaja
-      level: 49
-    - skill: Makarakarn
-      level: 49
-    - skill: Resist Slash
-      level: 50
-    - skill: Mazionga
-      level: 51
-    - skill: Heat Wave
-      level: 52
-    - skill: Regenerate 3
-      level: 54
+  moveset:
+    innate: [Ziodyne, Marakukaja, Makarakarn]
+    50: Resist Slash
+    51: Mazionga
+    52: Heat Wave
+    54: Regenerate 3
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-dionysus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442877
@@ -5964,21 +4490,12 @@
     pierce: resist
     fire: weak
     dark: drain
-  skills:
-    - skill: Tempest Slash
-      level: 56
-    - skill: Maeiga
-      level: 56
-    - skill: Apt Pupil
-      level: 56
-    - skill: Eigaon
-      level: 57
-    - skill: Poison Mist
-      level: 58
-    - skill: Shift Amp
-      level: 60
-    - skill: Brave Blade
-      level: 61
+  moveset:
+    innate: [Tempest Slash, Maeiga, Apt Pupil]
+    57: Eigaon
+    58: Poison Mist
+    60: Shift Amp
+    61: Brave Blade
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-chernobog-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442878
@@ -5999,21 +4516,12 @@
     ice: weak
     light: weak
     dark: resist
-  skills:
-    - skill: Agidyne
-      level: 62
-    - skill: Garudyne
-      level: 62
-    - skill: Tetrakarn
-      level: 62
-    - skill: Makarakarn
-      level: 63
-    - skill: Fire Break
-      level: 64
-    - skill: Maragidyne
-      level: 66
-    - skill: Repel Ice
-      level: 68
+  moveset:
+    innate: [Agidyne, Garudyne, Tetrakarn]
+    63: Makarakarn
+    64: Fire Break
+    66: Maragidyne
+    68: Repel Ice
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-seth-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442879
@@ -6034,21 +4542,12 @@
     wind: resist
     light: weak
     dark: repel
-  skills:
-    - skill: Magarudyne
-      level: 72
-    - skill: Eigaon
-      level: 72
-    - skill: Megidola
-      level: 72
-    - skill: Matarukaja
-      level: 73
-    - skill: Ziodyne
-      level: 74
-    - skill: Maeigaon
-      level: 76
-    - skill: Panta Rhei
-      level: 78
+  moveset:
+    innate: [Magarudyne, Eigaon, Megidola]
+    73: Matarukaja
+    74: Ziodyne
+    76: Maeigaon
+    78: Panta Rhei
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-baal-zebul-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442880
@@ -6069,21 +4568,12 @@
     elec: resist
     light: repel
     dark: weak
-  skills:
-    - skill: Divine Judgment
-      level: 80
-    - skill: Mediarahan
-      level: 80
-    - skill: Akasha Arts
-      level: 80
-    - skill: Angelic Grace
-      level: 81
-    - skill: Makougaon
-      level: 83
-    - skill: Salvation
-      level: 84
-    - skill: Drain Dark
-      level: 87
+  moveset:
+    innate: [Divine Judgment, Mediarahan, Akasha Arts]
+    81: Angelic Grace
+    83: Makougaon
+    84: Salvation
+    87: Drain Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-sandalphon-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442881
@@ -6106,21 +4596,12 @@
     ice: weak
     wind: resist
     light: "null"
-  skills:
-    - skill: Growth 1
-      level: 24
-    - skill: Sukunda
-      level: 24
-    - skill: Zan-ei
-      level: 24
-    - skill: Sukukaja
-      level: 25
-    - skill: Diarama
-      level: 26
-    - skill: Infuriate
-      level: 28
-    - skill: Masukunda
-      level: 30
+  moveset:
+    innate: [Growth 1, Sukunda, Zan-ei]
+    25: Sukukaja
+    26: Diarama
+    28: Infuriate
+    30: Masukunda
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-yatagarasu-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442883
@@ -6139,19 +4620,12 @@
     pierce: weak
     elec: drain
     light: "null"
-  skills:
-    - skill: Mazionga
-      level: 35
-    - skill: Shock Boost
-      level: 35
-    - skill: Counterstrike
-      level: 36
-    - skill: Rebellion
-      level: 37
-    - skill: Ziodyne
-      level: 39
-    - skill: Null Elec
-      level: 41
+  moveset:
+    innate: [Mazionga, Shock Boost]
+    36: Counterstrike
+    37: Rebellion
+    39: Ziodyne
+    41: Null Elec
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Thunderbird
     - https://samurai-gamers.com/persona-3-reload/p3re-thunderbird-persona-guide/
@@ -6169,21 +4643,12 @@
     wind: resist
     light: "null"
     dark: weak
-  skills:
-    - skill: Bufula
-      level: 45
-    - skill: Garudyne
-      level: 45
-    - skill: Growth 3
-      level: 45
-    - skill: Single-Target Boost
-      level: 46
-    - skill: Bufudyne
-      level: 48
-    - skill: Resist Ailments
-      level: 50
-    - skill: Ice Amp
-      level: 51
+  moveset:
+    innate: [Bufula, Garudyne, Growth 3]
+    46: Single-Target Boost
+    48: Bufudyne
+    50: Resist Ailments
+    51: Ice Amp
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-quetzalcoatl-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442884
@@ -6206,21 +4671,12 @@
     elec: weak
     wind: drain
     light: resist
-  skills:
-    - skill: Garudyne
-      level: 55
-    - skill: Magarula
-      level: 55
-    - skill: Growth 3
-      level: 55
-    - skill: Masukunda
-      level: 56
-    - skill: Evade Pierce
-      level: 58
-    - skill: Amrita Shower
-      level: 59
-    - skill: Magarudyne
-      level: 61
+  moveset:
+    innate: [Garudyne, Magarula, Growth 3]
+    56: Masukunda
+    58: Evade Pierce
+    59: Amrita Shower
+    61: Magarudyne
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-jatayu-persona-guide/
     - https://megatenwiki.com/wiki/Gameplay:Jatayu
@@ -6244,21 +4700,12 @@
     elec: "null"
     light: repel
     dark: weak
-  skills:
-    - skill: Mahamaon
-      level: 67
-    - skill: Growth 3
-      level: 67
-    - skill: Auto Masuku
-      level: 67
-    - skill: Samarecarm
-      level: 68
-    - skill: Kougaon
-      level: 70
-    - skill: Amrita Shower
-      level: 71
-    - skill: Evade Dark
-      level: 73
+  moveset:
+    innate: [Mahamaon, Growth 3, Auto Masuku]
+    68: Samarecarm
+    70: Kougaon
+    71: Amrita Shower
+    73: Evade Dark
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Horus
     - https://samurai-gamers.com/persona-3-reload/p3re-horus-persona-guide/
@@ -6279,21 +4726,12 @@
     elec: "null"
     light: drain
     dark: weak
-  skills:
-    - skill: Akasha Arts
-      level: 78
-    - skill: Bufudyne
-      level: 78
-    - skill: Ziodyne
-      level: 78
-    - skill: Panta Rhei
-      level: 79
-    - skill: Concentrate
-      level: 80
-    - skill: Ali Dance
-      level: 82
-    - skill: Salvation
-      level: 84
+  moveset:
+    innate: [Akasha Arts, Bufudyne, Ziodyne]
+    79: Panta Rhei
+    80: Concentrate
+    82: Ali Dance
+    84: Salvation
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-vishnu-persona-guide/
     - https://fusionhelper.com/p3r/personas/vishnu/
@@ -6317,21 +4755,12 @@
     fire: drain
     wind: weak
     light: "null"
-  skills:
-    - skill: Agidyne
-      level: 85
-    - skill: Akasha Arts
-      level: 85
-    - skill: Unshaken Will
-      level: 85
-    - skill: Heat Riser
-      level: 86
-    - skill: Strike Amp
-      level: 88
-    - skill: God's Hand
-      level: 90
-    - skill: Firm Stance
-      level: 91
+  moveset:
+    innate: [Agidyne, Akasha Arts, Unshaken Will]
+    86: Heat Riser
+    88: Strike Amp
+    90: God's Hand
+    91: Firm Stance
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-asura-persona-guide/
     - https://fusionhelper.com/p3r/personas/asura/
@@ -6352,21 +4781,12 @@
   defenses:
     light: "null"
     dark: "null"
-  skills:
-    - skill: Hamaon
-      level: 40
-    - skill: Mudoon
-      level: 40
-    - skill: Maeiga
-      level: 40
-    - skill: Makouga
-      level: 41
-    - skill: Makarakarn
-      level: 43
-    - skill: Growth 2
-      level: 44
-    - skill: Resist Dark
-      level: 45
+  moveset:
+    innate: [Hamaon, Mudoon, Maeiga]
+    41: Makouga
+    43: Makarakarn
+    44: Growth 2
+    45: Resist Dark
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-anubis-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442891
@@ -6386,21 +4806,12 @@
     wind: weak
     light: repel
     dark: "null"
-  skills:
-    - skill: Hamaon
-      level: 59
-    - skill: Mudoon
-      level: 59
-    - skill: High Counter
-      level: 59
-    - skill: Makougaon
-      level: 60
-    - skill: Resist Ailments
-      level: 62
-    - skill: Mediarahan
-      level: 63
-    - skill: Debilitate
-      level: 65
+  moveset:
+    innate: [Hamaon, Mudoon, High Counter]
+    60: Makougaon
+    62: Resist Ailments
+    63: Mediarahan
+    65: Debilitate
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-trumpeter-persona-guide/
     - https://fusionhelper.com/p3r/personas/trumpeter/
@@ -6424,21 +4835,12 @@
     wind: weak
     light: repel
     dark: resist
-  skills:
-    - skill: Heaven's Blade
-      level: 70
-    - skill: Divine Judgment
-      level: 70
-    - skill: Angelic Grace
-      level: 70
-    - skill: Makougaon
-      level: 72
-    - skill: Maziodyne
-      level: 73
-    - skill: Heat Riser
-      level: 75
-    - skill: Drain Pierce
-      level: 77
+  moveset:
+    innate: [Heaven's Blade, Divine Judgment, Angelic Grace]
+    72: Makougaon
+    73: Maziodyne
+    75: Heat Riser
+    77: Drain Pierce
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-michael-persona-guide/
     - https://fusionhelper.com/p3r/personas/michael/
@@ -6459,23 +4861,13 @@
     ice: repel
     wind: weak
     dark: drain
-  skills:
-    - skill: Diamond Dust
-      level: 82
-    - skill: Maeigaon
-      level: 82
-    - skill: Resist Ailments
-      level: 82
-    - skill: Megidolaon
-      level: 83
-    - skill: Concentrate
-      level: 84
-    - skill: Debilitate
-      level: 86
-    - skill: Repel Wind
-      level: 88
-    - skill: Black Viper
-      level: 89
+  moveset:
+    innate: [Diamond Dust, Maeigaon, Resist Ailments]
+    83: Megidolaon
+    84: Concentrate
+    86: Debilitate
+    88: Repel Wind
+    89: Black Viper
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-satan-persona-guide/
     - https://fusionhelper.com/p3r/personas/satan/
@@ -6497,21 +4889,12 @@
     fire: drain
     elec: drain
     dark: repel
-  skills:
-    - skill: Megidolaon
-      level: 89
-    - skill: Debilitate
-      level: 89
-    - skill: Brave Blade
-      level: 89
-    - skill: Inferno
-      level: 90
-    - skill: Panta Rhei
-      level: 92
-    - skill: Diamond Dust
-      level: 94
-    - skill: Resist Phys
-      level: 96
+  moveset:
+    innate: [Megidolaon, Debilitate, Brave Blade]
+    90: Inferno
+    92: Panta Rhei
+    94: Diamond Dust
+    96: Resist Phys
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-lucifer-persona-guide/
     - https://fusionhelper.com/p3r/personas/lucifer/
@@ -6538,23 +4921,13 @@
     wind: resist
     light: repel
     dark: repel
-  skills:
-    - skill: Megidolaon
-      level: 91
-    - skill: God's Hand
-      level: 91
-    - skill: Salvation
-      level: 91
-    - skill: Enduring Soul
-      level: 92
-    - skill: Regenerate 3
-      level: 93
-    - skill: Invigorate 3
-      level: 94
-    - skill: Null Phys
-      level: 96
-    - skill: Magic Ability
-      level: 98
+  moveset:
+    innate: [Megidolaon, God's Hand, Salvation]
+    92: Enduring Soul
+    93: Regenerate 3
+    94: Invigorate 3
+    96: Null Phys
+    98: Magic Ability
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Messiah
     - https://samurai-gamers.com/persona-3-reload/p3re-messiah-persona-guide/
@@ -6580,21 +4953,12 @@
     wind: weak
     light: weak
     dark: resist
-  skills:
-    - skill: Matarunda
-      level: 47
-    - skill: Mudoon
-      level: 47
-    - skill: Heat Wave
-      level: 47
-    - skill: Virus Breath
-      level: 48
-    - skill: Stagnant Air
-      level: 49
-    - skill: Ailment Boost
-      level: 51
-    - skill: Null Light
-      level: 53
+  moveset:
+    innate: [Matarunda, Mudoon, Heat Wave]
+    48: Virus Breath
+    49: Stagnant Air
+    51: Ailment Boost
+    53: Null Light
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Nidhoggr
     - https://samurai-gamers.com/persona-3-reload/p3re-nidhoggr-persona-guide/
@@ -6617,21 +4981,12 @@
     elec: "null"
     light: "null"
     dark: weak
-  skills:
-    - skill: Vorpal Blade
-      level: 57
-    - skill: Kougaon
-      level: 57
-    - skill: Sharp Student
-      level: 57
-    - skill: Agidyne
-      level: 58
-    - skill: Angelic Grace
-      level: 60
-    - skill: Mahamaon
-      level: 61
-    - skill: Heaven's Blade
-      level: 63
+  moveset:
+    innate: [Vorpal Blade, Kougaon, Sharp Student]
+    58: Agidyne
+    60: Angelic Grace
+    61: Mahamaon
+    63: Heaven's Blade
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-uriel-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442897
@@ -6653,21 +5008,12 @@
     ice: drain
     elec: weak
     light: "null"
-  skills:
-    - skill: Vile Assault
-      level: 73
-    - skill: Dekunda
-      level: 73
-    - skill: Auto Maraku
-      level: 73
-    - skill: Evade Slash
-      level: 74
-    - skill: Resist Ailments
-      level: 75
-    - skill: Growth 3
-      level: 77
-    - skill: Drain Slash
-      level: 80
+  moveset:
+    innate: [Vile Assault, Dekunda, Auto Maraku]
+    74: Evade Slash
+    75: Resist Ailments
+    77: Growth 3
+    80: Drain Slash
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-ananta-persona-guide/
     - https://fusionhelper.com/p3r/personas/ananta/
@@ -6691,21 +5037,12 @@
     wind: repel
     light: repel
     dark: weak
-  skills:
-    - skill: Makougaon
-      level: 87
-    - skill: Divine Judgment
-      level: 87
-    - skill: God's Hand
-      level: 87
-    - skill: Megidolaon
-      level: 89
-    - skill: Salvation
-      level: 90
-    - skill: Light Amp
-      level: 92
-    - skill: Repel Elec
-      level: 94
+  moveset:
+    innate: [Makougaon, Divine Judgment, God's Hand]
+    89: Megidolaon
+    90: Salvation
+    92: Light Amp
+    94: Repel Elec
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-metatron-persona-guide/
     - https://fusionhelper.com/p3r/personas/metatron/
