@@ -774,6 +774,14 @@ main {
             grid-template: auto minmax(0, 1fr) / 1fr 1fr;
             gap: var(--title-gap) $list-gap;
 
+            tablist {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-auto-columns: 1fr;
+                grid-auto-flow: column;
+                border-bottom: $edge;
+            }
+
             @include one-panel-at-a-time {
                 @include box;
             }
@@ -789,26 +797,31 @@ main {
                 grid-template-rows: subgrid;
                 row-gap: normal;
 
-                // the box's square top edge is the rule under the tabs
+                // on the straight part of the box's top edge, clear of its
+                // rounded corners
                 tablist {
                     align-self: end;
+                    padding-inline: $box-corner-radius;
                     border-bottom: 0;
+                }
+
+                // each tab outlined on the box's edge, and the chosen one
+                // filled as the box is
+                [role="tab"] {
+                    border-top: $edge;
+                    border-inline: $edge;
+                    border-start-start-radius: $box-corner-radius;
+                    border-start-end-radius: $box-corner-radius;
+
+                    &[aria-selected="true"] {
+                        background: $bg-color-alt;
+                    }
                 }
 
                 resulting-in,
                 starting-from {
                     @include box;
-                    border-start-start-radius: 0;
-                    border-start-end-radius: 0;
                 }
-            }
-
-            tablist {
-                grid-column: 1 / -1;
-                display: grid;
-                grid-auto-columns: 1fr;
-                grid-auto-flow: column;
-                border-bottom: $edge;
             }
 
             // Each list scrolls inside its row, its lines packed at the top
