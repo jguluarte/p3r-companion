@@ -16,6 +16,8 @@ const personas = [
     fixture.silky,
     fixture.omoikane,
     fixture.jackFrost,
+    fixture.jackOLantern,
+    fixture.kingFrost,
     fixture.blackFrost,
     fixture.arsene,
 ];
@@ -41,8 +43,8 @@ function register(...registered) {
     registered.forEach((persona) => compendium.register(persona));
 }
 
-function namesIn(pair) {
-    const links = within(pair).getAllByRole("link");
+function namesIn(element) {
+    const links = within(element).queryAllByRole("link");
 
     return links.map((link) => link.textContent);
 }
@@ -287,11 +289,47 @@ describe("a Persona's recipes", () => {
         expect(recipes.getByText("None")).toBeTruthy();
     });
 
-    test("are left off for a special fusion", () => {
-        expect(renderRecipes(fixture.blackFrost)).toBeNull();
-    });
-
     test("are left off for a DLC Persona", () => {
         expect(renderRecipes(fixture.arsene)).toBeNull();
+    });
+});
+
+describe("a special fusion's recipe", () => {
+    test("names each ingredient registered", () => {
+        register(fixture.jackFrost, fixture.jackOLantern, fixture.kingFrost);
+
+        const recipes = renderRecipes(fixture.blackFrost);
+
+        expect(namesIn(recipes)).toEqual([
+            fixture.jackFrost.name,
+            fixture.jackOLantern.name,
+            fixture.kingFrost.name,
+        ]);
+    });
+
+    describe("with Jack Frost registered", () => {
+        beforeEach(() => register(fixture.jackFrost));
+
+        test("leaves out an ingredient not registered", () => {
+            const recipes = renderRecipes(fixture.blackFrost);
+
+            expect(namesIn(recipes)).toEqual([fixture.jackFrost.name]);
+        });
+
+        test("counts the ingredients left out", () => {
+            const recipes = within(renderRecipes(fixture.blackFrost));
+
+            expect(
+                recipes.getByText("Hidden until registered: 2"),
+            ).toBeTruthy();
+        });
+    });
+
+    test("counts every ingredient with none registered", () => {
+        const recipes = renderRecipes(fixture.blackFrost);
+        const hidden = "Hidden until registered: 3";
+
+        expect(namesIn(recipes)).toEqual([]);
+        expect(within(recipes).getByText(hidden)).toBeTruthy();
     });
 });

@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import PersonaLink from "./PersonaLink.svelte";
+    import Ingredient from "./Ingredient.svelte";
 
     let { persona } = $props();
 
@@ -23,28 +23,20 @@
     );
 </script>
 
-<recipes>
-    <title>Recipes</title>
+{#each fromRegistered as pair}
+    <pair>
+        {#each pair as ingredient (ingredient.name)}
+            <Ingredient persona={ingredient} />
+        {/each}
+    </pair>
+{/each}
 
-    {#each fromRegistered as pair}
-        <pair>
-            {#each pair as ingredient (ingredient.name)}
-                <ingredient data-arcana={ingredient.arcana.name}>
-                    <name><PersonaLink persona={ingredient} /></name>
-                    <arcana>{ingredient.arcana.name}</arcana>
-                    <level>Lvl {ingredient.level}</level>
-                </ingredient>
-            {/each}
-        </pair>
-    {/each}
+{#if withUnregistered.length}
+    <hidden-pairs>
+        Hidden until registered: {withUnregistered.length}
+    </hidden-pairs>
+{/if}
 
-    {#if withUnregistered.length}
-        <hidden-pairs>
-            Hidden until registered: {withUnregistered.length}
-        </hidden-pairs>
-    {/if}
-
-    {#if !recipes.length}
-        <none>None</none>
-    {/if}
-</recipes>
+{#if !recipes.length}
+    <none>None</none>
+{/if}
