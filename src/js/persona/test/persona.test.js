@@ -111,6 +111,16 @@ describe("whether a Persona is DLC", () => {
     });
 });
 
+describe("a Persona's heart item", () => {
+    test("is the item the data names", () => {
+        expect(fixture.jackFrost.heartItem).toBe("Jacktite");
+    });
+
+    test("is unset where the data leaves it unsaid", () => {
+        expect(fixture.omoikane.heartItem).toBeUndefined();
+    });
+});
+
 describe("a Persona's stats", () => {
     test("hold the data's value for a stat", () => {
         const magic = fixture.raw.jackFrost.stats[STAT.magic];

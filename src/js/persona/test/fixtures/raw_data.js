@@ -51,6 +51,7 @@ export const jackFrost = {
     name: "Jack Frost",
     arcana: "magician",
     level: 8,
+    heart_item: "Jacktite",
     stats: {
         [STAT.strength]: 5,
         [STAT.magic]: 9,

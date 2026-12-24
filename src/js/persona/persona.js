@@ -20,6 +20,7 @@ export class Persona {
 
         this.isDLC = data.dlc;
         this.#recipeNames = data.recipe;
+        this.heartItem = data.heart_item;
 
         for (const stat of Object.values(STAT)) {
             this.stats.set(stat, data.stats[stat]);

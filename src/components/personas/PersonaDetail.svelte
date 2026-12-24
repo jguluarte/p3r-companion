@@ -22,6 +22,12 @@
         <arcana>{persona.arcana.name}</arcana>
         <level>Lvl <value>{persona.level}</value></level>
 
+        {#if persona.heartItem}
+            <heart-item>
+                Heart item <value>{persona.heartItem}</value>
+            </heart-item>
+        {/if}
+
         {#if isFusable}
             <tablist role="tablist">
                 <button

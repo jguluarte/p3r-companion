@@ -41,6 +41,7 @@ export const Schema = z
 
         recipe: Recipe.optional(),
         dlc: z.string().transform(Boolean).default(false),
+        heart_item: z.string().optional(),
 
         stats: z.record(z.enum(STAT), OneTo99),
         defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
