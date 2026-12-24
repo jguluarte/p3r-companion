@@ -425,7 +425,8 @@
 
 - date: 2009-05-12
   after_school:
-    - text: "Junpei: Linked Episode 1"
+    - character: junpei
+      episode: 1
   evening:
     - job: cafe
       location: paulownia mall
