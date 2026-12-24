@@ -607,6 +607,234 @@ section {
 }
 
 // ===========================
+// Persona detail, sketch A
+// ===========================
+
+main > persona.sketch {
+    // the narrowest page with room for the fusions beside the rest
+    $page-width-side-column: 1180px;
+
+    $column-gap: 32px;
+    $skill-inset: 9px;
+
+    // room for about four recipes, so the frame reads as a list to come
+    $recipes-frame-height: 200px;
+
+    --stat-columns: 1fr;
+    --element-columns: 5;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "header"
+        "affinities"
+        "stats"
+        "skills"
+        "fusions";
+    column-gap: $column-gap;
+
+    @media (width >= $page-width-tablet) {
+        --element-columns: 10;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "header     header"
+            "affinities affinities"
+            "stats      skills"
+            "fusions    fusions";
+    }
+
+    @media (width >= $page-width-side-column) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr);
+        grid-template-areas:
+            "header     header     header"
+            "affinities affinities fusions"
+            "stats      skills     fusions";
+    }
+
+    // in a row of its own the stamp has room to grow, on any screen taller
+    // than a phone on its side
+    @media (width >= $page-width-tablet) and (height > $page-height-phone) {
+        --element-stamp-size: 48px;
+    }
+
+    > header {
+        grid-area: header;
+
+        // on a phone the name has a line to itself, and the rest share the next
+        @media (width <= $page-width-phone) {
+            name {
+                flex-basis: 100%;
+            }
+        }
+    }
+
+    registered {
+        align-self: center;
+        margin-left: auto;
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            // a full touch target, a quarter of it past each side of the line
+            min-height: $touch-target;
+            margin-block: calc($touch-target / -4);
+
+            @include label;
+            color: $text-color-alt;
+            cursor: pointer;
+
+            &:has(:checked) {
+                color: $text-color;
+            }
+        }
+
+        input {
+            @include check-box;
+
+            border-color: var(--arcana-color);
+        }
+    }
+
+    affinities {
+        grid-area: affinities;
+    }
+
+    elemental-affinities {
+        // every element's cell is the same size, with or without a stamp
+        grid-auto-rows: 1fr;
+
+        // the edge shows between the cells, however many sit in a row
+        gap: 1px;
+        background: $border;
+
+        // the stamp sits above its words at every width
+        element {
+            grid-template-areas:
+                "stamp"
+                "element"
+                "affinity";
+            border: 0;
+        }
+    }
+
+    stats {
+        grid-area: stats;
+        align-content: start;
+    }
+
+    skills {
+        grid-area: skills;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-content: start;
+        column-gap: 16px;
+
+        title {
+            grid-column: 1 / -1;
+            margin-bottom: var(--title-gap);
+        }
+
+        skill {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: subgrid;
+            align-items: baseline;
+            padding-block: $skill-inset;
+            border-top: $edge;
+
+            &:last-child {
+                border-bottom: $edge;
+            }
+
+            level {
+                font-size: 13px;
+                white-space: nowrap;
+                color: $text-color-alt;
+            }
+
+            name {
+                font-size: 15px;
+                font-weight: 600;
+            }
+
+            &.innate level {
+                @include label;
+                color: var(--arcana-color);
+            }
+
+            // one "Innate" heads the skills it knows from the start
+            &.innate + .innate level {
+                visibility: hidden;
+            }
+        }
+    }
+
+    fusions {
+        grid-area: fusions;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        gap: var(--title-gap);
+
+        > button {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 6px;
+            justify-self: start;
+
+            // both share a cell, so the button is as wide as the longer one
+            direction {
+                grid-area: 1 / 1;
+                text-align: left;
+
+                &[aria-hidden="true"] {
+                    visibility: hidden;
+                }
+            }
+
+            verb {
+                color: $accent;
+            }
+
+            svg {
+                fill: none;
+                stroke: $accent;
+                stroke-width: 1.6;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+        }
+
+        recipes {
+            display: grid;
+            align-content: space-between;
+            gap: 16px;
+            min-height: $recipes-frame-height;
+            padding: 16px;
+
+            font-size: 14px;
+            color: $text-color-alt;
+
+            border: 1px dashed $border;
+            border-radius: 10px;
+
+            button {
+                justify-self: start;
+                padding: 0 10px;
+
+                font-size: 13px;
+                color: $text-color-alt;
+
+                background: transparent;
+                border-style: dashed;
+            }
+        }
+    }
+}
+
+// ===========================
 // Arcana
 // ===========================
 
