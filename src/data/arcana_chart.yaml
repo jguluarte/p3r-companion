@@ -1,0 +1,252 @@
+fool:
+  magician: hierophant
+  priestess: magician
+  empress: star
+  emperor: temperance
+  hierophant: hanged man
+  lovers: justice
+  chariot: emperor
+  justice: lovers
+  hermit: priestess
+  fortune: strength
+  strength: death
+  hanged man: devil
+  death: fortune
+  temperance: chariot
+  devil: hermit
+  tower: moon
+  star: devil
+  moon: empress
+  sun: judgement
+  judgement: aeon
+  aeon: death
+magician:
+  priestess: justice
+  empress: hanged man
+  emperor: lovers
+  hierophant: hermit
+  lovers: chariot
+  chariot: devil
+  justice: hierophant
+  hermit: moon
+  fortune: lovers
+  strength: emperor
+  hanged man: fool
+  death: priestess
+  temperance: justice
+  devil: temperance
+  tower: chariot
+  star: strength
+  moon: strength
+  sun: empress
+  judgement: star
+  aeon: sun
+priestess:
+  empress: temperance
+  emperor: justice
+  hierophant: lovers
+  lovers: magician
+  chariot: fool
+  justice: lovers
+  hermit: strength
+  fortune: hanged man
+  strength: moon
+  hanged man: hierophant
+  death: justice
+  temperance: fortune
+  devil: emperor
+  tower: empress
+  star: emperor
+  moon: star
+  sun: hierophant
+  judgement: hanged man
+  aeon: empress
+empress:
+  emperor: chariot
+  hierophant: tower
+  lovers: moon
+  chariot: hermit
+  justice: emperor
+  hermit: sun
+  fortune: strength
+  strength: fool
+  hanged man: star
+  death: lovers
+  temperance: hierophant
+  devil: tower
+  tower: devil
+  star: priestess
+  moon: aeon
+  sun: emperor
+  judgement: lovers
+  aeon: priestess
+emperor:
+  hierophant: strength
+  lovers: chariot
+  chariot: devil
+  justice: hanged man
+  hermit: hierophant
+  fortune: star
+  strength: magician
+  hanged man: death
+  death: hermit
+  temperance: star
+  devil: moon
+  tower: strength
+  star: hierophant
+  moon: lovers
+  sun: temperance
+  judgement: sun
+  aeon: fortune
+hierophant:
+  lovers: magician
+  chariot: justice
+  justice: fool
+  hermit: chariot
+  fortune: moon
+  strength: fortune
+  hanged man: strength
+  death: fortune
+  temperance: hermit
+  devil: priestess
+  tower: temperance
+  star: moon
+  moon: magician
+  sun: tower
+  judgement: emperor
+  aeon: sun
+lovers:
+  chariot: priestess
+  justice: emperor
+  hermit: fool
+  fortune: temperance
+  strength: hermit
+  hanged man: justice
+  death: hanged man
+  temperance: death
+  devil: star
+  tower: sun
+  star: death
+  moon: empress
+  sun: devil
+  judgement: moon
+  aeon: tower
+chariot:
+  justice: magician
+  hermit: lovers
+  fortune: priestess
+  strength: temperance
+  hanged man: strength
+  death: hierophant
+  temperance: hermit
+  devil: hanged man
+  tower: star
+  star: fortune
+  moon: temperance
+  sun: strength
+  judgement: empress
+  aeon: hermit
+justice:
+  hermit: magician
+  fortune: hanged man
+  strength: star
+  hanged man: priestess
+  death: hermit
+  temperance: moon
+  devil: temperance
+  tower: sun
+  star: hermit
+  moon: temperance
+  sun: magician
+  judgement: fool
+  aeon: judgement
+hermit:
+  fortune: justice
+  strength: emperor
+  hanged man: temperance
+  death: chariot
+  temperance: magician
+  devil: strength
+  tower: emperor
+  star: fool
+  moon: hierophant
+  sun: star
+  judgement: temperance
+  aeon: devil
+fortune:
+  strength: sun
+  hanged man: magician
+  death: star
+  temperance: tower
+  devil: empress
+  tower: aeon
+  star: magician
+  moon: death
+  sun: judgement
+  judgement: sun
+  aeon: moon
+strength:
+  hanged man: chariot
+  death: empress
+  temperance: moon
+  devil: lovers
+  tower: hanged man
+  star: priestess
+  moon: devil
+  sun: lovers
+  judgement: devil
+  aeon: fool
+hanged man:
+  death: strength
+  temperance: hierophant
+  devil: priestess
+  tower: death
+  star: empress
+  moon: chariot
+  sun: aeon
+  judgement: tower
+  aeon: death
+death:
+  temperance: devil
+  devil: tower
+  tower: aeon
+  star: sun
+  moon: hanged man
+  sun: justice
+  judgement: devil
+  aeon: null
+temperance:
+  devil: fool
+  tower: devil
+  star: fortune
+  moon: priestess
+  sun: chariot
+  judgement: empress
+  aeon: justice
+devil:
+  tower: judgement
+  star: justice
+  moon: fool
+  sun: death
+  judgement: death
+  aeon: star
+tower:
+  star: judgement
+  moon: fortune
+  sun: hierophant
+  judgement: aeon
+  aeon: sun
+star:
+  moon: sun
+  sun: justice
+  judgement: tower
+  aeon: judgement
+moon:
+  sun: tower
+  judgement: fortune
+  aeon: judgement
+sun:
+  judgement: aeon
+  aeon: empress
+judgement:
+  aeon: fool

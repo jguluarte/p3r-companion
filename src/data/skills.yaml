@@ -1,0 +1,1596 @@
+# type and cost, from aqiu384's megaten-fusion-tool, src/app/p3r/data/:
+# https://github.com/aqiu384/megaten-fusion-tool
+# description, from the skill lists of the Megami Tensei Wiki, Samurai Gamers
+# and Game8, and Prima Games' list of theurgies:
+# https://megatenwiki.com/wiki/Skills_in_Persona_3_Reload
+# https://samurai-gamers.com/persona-3-reload/p3re-passive-skill-list/
+# https://game8.co/games/Persona-3-Reload/archives/444510
+# https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r
+
+Agi:
+  type: fire
+  cost: 3 SP
+  description: Weak Fire damage to one foe
+
+Agidyne:
+  type: fire
+  cost: 12 SP
+  description: Heavy Fire damage to one foe
+
+Agilao:
+  type: fire
+  cost: 6 SP
+  description: Medium Fire damage to one foe
+
+Ailment Boost:
+  type: passive
+  description: Raises the chance of inflicting ailments by 50%
+
+Akasha Arts:
+  type: strike
+  cost: 22% HP
+  description: Heavy Strike damage to all foes, hitting 1–2 times
+
+Ali Dance:
+  type: passive
+  description: Greatly reduces the hit rate of incoming attacks
+
+Almighty Boost:
+  type: passive
+  description: Strengthens Almighty skills by 25%
+
+Amrita Drop:
+  type: recovery
+  cost: 14 SP
+  description: Cures all ailments except KO on one ally
+
+Amrita Shower:
+  type: recovery
+  cost: 25 SP
+  description: Cures all ailments except KO on all allies
+
+Angelic Grace:
+  type: passive
+  description: >-
+    Raises evasion against Fire, Ice, Wind, Elec, Light, and Dark skills
+
+Anti-Electric Master:
+  type: passive
+  description: Resists Elec damage for 3 turns at battle start
+
+Anti-Fire Master:
+  type: passive
+  description: Resists Fire damage for 3 turns at battle start
+
+Anti-Ice Master:
+  type: passive
+  description: Resists Ice damage for 3 turns at battle start
+
+Anti-Wind Master:
+  type: passive
+  description: Resists Wind damage for 3 turns at battle start
+
+Apt Pupil:
+  type: passive
+  description: Doubles critical hit chance
+
+Armageddon:
+  type: almighty
+  cost: Theurgy gauge
+  description: >-
+    Ultimate Almighty damage to all foes, but reduces the user's HP and SP to 1
+  inheritable: false
+
+Arms Master:
+  type: passive
+  description: Halves the HP cost of Physical skills
+
+Arrow Rain:
+  type: pierce
+  cost: 16% HP
+  description: Weak Pierce damage to all foes, hitting 1–4 times
+
+Assault Dive:
+  type: strike
+  cost: 11% HP
+  description: Medium Strike damage to one foe
+
+Auto Maraku:
+  type: passive
+  description: Temporarily raises party Defense at battle start
+
+Auto Masuku:
+  type: passive
+  description: Temporarily raises party Accuracy and Evasion at battle start
+
+Auto Mataru:
+  type: passive
+  description: Temporarily raises party Attack at battle start
+
+Auto Rakukaja:
+  type: passive
+  description: Temporarily raises user's Defense at battle start
+
+Auto Rebellion:
+  type: passive
+  description: Temporarily raises user's critical rate at battle start
+
+Auto Sukukaja:
+  type: passive
+  description: Temporarily raises user's Accuracy and Evasion at battle start
+
+Auto Tarukaja:
+  type: passive
+  description: Temporarily raises user's Attack at battle start
+
+Baisudi:
+  type: recovery
+  cost: 4 SP
+  description: Cures Freeze, Shock, Poison, Down, or Dizzy on one ally
+
+Bash:
+  type: strike
+  cost: 7% HP
+  description: Weak Strike damage to one foe
+
+Best Friends:
+  type: support
+  cost: Theurgy gauge
+  description: Greatly boosts the next physical or magic attack from one ally
+  inheritable: false
+
+Bewilder:
+  type: ailment
+  cost: 5 SP
+  description: High chance of Distress on one foe
+
+Black Viper:
+  type: almighty
+  cost: 70 SP
+  description: Massive Almighty damage to one foe
+  inheritable: false
+
+Blade of Fury:
+  type: slash
+  cost: 17% HP
+  description: Weak Slash damage to all foes, hitting 2–4 times
+
+Blazing Hell:
+  type: fire
+  cost: 44 SP
+  description: Severe Fire damage to all foes
+  inheritable: false
+
+Bloody Charge:
+  type: support
+  cost: 40% HP
+  description: >-
+    +7% crit rate and next physical attack deals x2.3 damage (x2 for Theurgy)
+
+Brave Blade:
+  type: slash
+  cost: 20% HP
+  description: Severe Slash damage to one foe
+
+Bufu:
+  type: ice
+  cost: 4 SP
+  description: Weak Ice damage to one foe, 15% chance of Freeze
+
+Bufudyne:
+  type: ice
+  cost: 14 SP
+  description: Heavy Ice damage to one foe, 15% chance of Freeze
+
+Bufula:
+  type: ice
+  cost: 8 SP
+  description: Medium Ice damage to one foe, 15% chance of Freeze
+
+Cadenza:
+  type: recovery
+  cost: Theurgy gauge
+  description: Restores 50% HP and boosts Accuracy and Evasion for all allies
+  inheritable: false
+
+Charge:
+  type: support
+  cost: 30 SP
+  description: >-
+    Next physical attack deals over double damage (x2.3, or x2 for Theurgy)
+
+Charm Boost:
+  type: passive
+  description: Raises the chance of inflicting Charm by 50%
+
+Concentrate:
+  type: support
+  cost: 30 SP
+  description: >-
+    Next magic attack deals over double damage (x2.3, or x2 for Theurgy)
+
+Confuse Boost:
+  type: passive
+  description: Raises the chance of inflicting Confuse by 50%
+
+Cosmic Flare:
+  type: almighty
+  cost: 40 SP
+  description: Severe Almighty damage to all foes
+  inheritable: false
+
+Counter:
+  type: passive
+  description: Has a 10% chance to reflect Physical skills
+
+Counterstrike:
+  type: passive
+  description: Has a 15% chance to reflect Physical skills
+
+Crit Rate Amp:
+  type: passive
+  description: Raises critical hit rate by 15%
+
+Crit Rate Boost:
+  type: passive
+  description: Raises critical hit rate by 5%
+
+Cross Slash:
+  type: slash
+  cost: 18% HP
+  description: Medium Slash damage to one foe, hitting twice
+  inheritable: false
+
+Cruel Attack:
+  type: pierce
+  cost: 13% HP
+  description: >-
+    Medium Pierce damage to one foe, doing extra damage to a downed foe
+
+Dark Amp:
+  type: passive
+  description: Strengthens Dark skills by 50%
+
+Dark Boost:
+  type: passive
+  description: Strengthens Dark skills by 25%
+
+Dark Driver:
+  type: passive
+  description: Strengthens Dark skills by 75%
+  inheritable: false
+
+Deathbound:
+  type: slash
+  cost: 19% HP
+  description: Heavy Slash damage to all foes
+
+Debilitate:
+  type: support
+  cost: 36 SP
+  description: One foe's Attack, Defense, and Accuracy/Evasion down for 3 turns
+
+Dekaja:
+  type: support
+  cost: 10 SP
+  description: Nullifies stat buffs on all foes
+
+Dekunda:
+  type: support
+  cost: 10 SP
+  description: Nullifies stat debuffs on all allies
+
+Demonic Decree:
+  type: dark
+  cost: 38 SP
+  description: Cuts one foe's HP by 50%
+
+Dia:
+  type: recovery
+  cost: 3 SP
+  description: Slightly restores one ally's HP
+
+Diamond Dust:
+  type: ice
+  cost: 46 SP
+  description: Severe Ice damage to one foe, 60% chance of Freeze
+
+Diarahan:
+  type: recovery
+  cost: 20 SP
+  description: Fully restores one ally's HP
+
+Diarama:
+  type: recovery
+  cost: 8 SP
+  description: Moderately restores one ally's HP
+
+Die For Me!:
+  type: dark
+  cost: 40 SP
+  description: High chance of instant kill on all foes
+  inheritable: false
+
+Distress Boost:
+  type: passive
+  description: Raises the chance of inflicting Distress by 50%
+
+Divine Grace:
+  type: passive
+  description: Greatly increases the effect of Recovery skills
+
+Divine Judgment:
+  type: light
+  cost: 38 SP
+  description: Cuts one foe's HP by 50%
+
+Dizzy Boost:
+  type: passive
+  description: Raises the chance of inflicting Dizzy by 50%
+
+Dodge Dark:
+  type: passive
+  description: Raises evasion against Dark attacks
+
+Dodge Elec:
+  type: passive
+  description: Raises evasion against Elec attacks
+
+Dodge Fire:
+  type: passive
+  description: Raises evasion against Fire attacks
+
+Dodge Ice:
+  type: passive
+  description: Raises evasion against Ice attacks
+
+Dodge Light:
+  type: passive
+  description: Raises evasion against Light attacks
+
+Dodge Pierce:
+  type: passive
+  description: Raises evasion against Pierce attacks
+
+Dodge Slash:
+  type: passive
+  description: Raises evasion against Slash attacks
+
+Dodge Strike:
+  type: passive
+  description: Raises evasion against Strike attacks
+
+Dodge Wind:
+  type: passive
+  description: Raises evasion against Wind attacks
+
+Drain Ability:
+  type: passive
+  description: Doubles the effectiveness of Life Drain and Spirit Drain
+
+Drain Dark:
+  type: passive
+  description: Absorbs Dark damage
+
+Drain Elec:
+  type: passive
+  description: Absorbs Elec damage
+
+Drain Fire:
+  type: passive
+  description: Absorbs Fire damage
+
+Drain Ice:
+  type: passive
+  description: Absorbs Ice damage
+
+Drain Light:
+  type: passive
+  description: Absorbs Light damage
+
+Drain Pierce:
+  type: passive
+  description: Absorbs Pierce damage
+
+Drain Slash:
+  type: passive
+  description: Absorbs Slash damage
+
+Drain Strike:
+  type: passive
+  description: Absorbs Strike damage
+
+Drain Wind:
+  type: passive
+  description: Absorbs Wind damage
+
+Eerie Sound:
+  type: ailment
+  cost: 10 SP
+  description: Medium chance of Distress on all foes
+
+Eiga:
+  type: dark
+  cost: 8 SP
+  description: Medium Dark damage to one foe
+
+Eigaon:
+  type: dark
+  cost: 15 SP
+  description: Heavy Dark damage to one foe
+
+Eiha:
+  type: dark
+  cost: 4 SP
+  description: Weak Dark damage to one foe
+
+Elec Amp:
+  type: passive
+  description: Strengthens Elec skills by 50%
+
+Elec Boost:
+  type: passive
+  description: Strengthens Elec skills by 25%
+
+Elec Break:
+  type: support
+  cost: 12 SP
+  description: Negates Elec resistance of all foes for 3 turns
+
+Elec Driver:
+  type: passive
+  description: Strengthens Elec skills by 75%
+  inheritable: false
+
+Endure:
+  type: passive
+  description: Survives a deadly strike with 1 HP
+
+Endure Dark:
+  type: passive
+  description: Survives a Dark strike with 1 HP remaining
+
+Endure Light:
+  type: passive
+  description: Survives a Light strike with 1 HP remaining
+
+Enduring Soul:
+  type: passive
+  description: Survives a deadly strike with HP fully restored
+
+Evade Dark:
+  type: passive
+  description: Raises evasion against Dark damage by 40%
+
+Evade Elec:
+  type: passive
+  description: Raises evasion against Elec damage by 40%
+
+Evade Fire:
+  type: passive
+  description: Raises evasion against Fire damage by 40%
+
+Evade Ice:
+  type: passive
+  description: Raises evasion against Ice damage by 40%
+
+Evade Light:
+  type: passive
+  description: Raises evasion against Light damage by 40%
+
+Evade Pierce:
+  type: passive
+  description: Raises evasion against Pierce damage by 40%
+
+Evade Slash:
+  type: passive
+  description: Raises evasion against Slash damage by 40%
+
+Evade Strike:
+  type: passive
+  description: Raises evasion against Strike damage by 40%
+
+Evade Wind:
+  type: passive
+  description: Raises evasion against Wind damage by 40%
+
+Evil Smile:
+  type: ailment
+  cost: 10 SP
+  description: Medium chance of Fear on all foes
+
+Evil Touch:
+  type: ailment
+  cost: 5 SP
+  description: High chance of Fear on one foe
+
+Fast Heal:
+  type: passive
+  description: Halves the time needed to recover from status ailments
+
+Fatal End:
+  type: slash
+  cost: 10% HP
+  description: >-
+    Medium Slash damage to one foe, with a small chance to inflict Fear
+
+Fear Boost:
+  type: passive
+  description: Raises the chance of inflicting Fear by 50%
+
+Fire Amp:
+  type: passive
+  description: Strengthens Fire skills by 50%
+
+Fire Boost:
+  type: passive
+  description: Strengthens Fire skills by 25%
+
+Fire Break:
+  type: support
+  cost: 12 SP
+  description: Negates Fire resistance of all foes for 3 turns
+
+Fire Driver:
+  type: passive
+  description: Strengthens Fire skills by 75%
+  inheritable: false
+
+Firm Stance:
+  type: passive
+  description: Halves incoming damage but prevents dodging attacks
+
+Foul Breath:
+  type: almighty
+  cost: 8 SP
+  description: Boosts ailment success against one foe for 3 turns
+
+Freeze Boost:
+  type: passive
+  description: Raises the chance of inflicting Freeze by 50%
+
+Garu:
+  type: wind
+  cost: 3 SP
+  description: Weak Wind damage to one foe
+
+Garudyne:
+  type: wind
+  cost: 12 SP
+  description: Heavy Wind damage to one foe
+
+Garula:
+  type: wind
+  cost: 6 SP
+  description: Medium Wind damage to one foe
+  unsure: aqiu384 gives 6 SP, megatenwiki 8 SP
+
+Getsu-ei:
+  type: slash
+  cost: 13% HP
+  description: >-
+    Medium Slash damage to one foe, stronger nearer a full moon (1.75x on a full
+    moon)
+
+Ghastly Wail:
+  type: almighty
+  cost: 28 SP
+  description: Instantly kills all foes afflicted with Fear
+
+Gigantic Fist:
+  type: strike
+  cost: 14% HP
+  description: Heavy Strike damage to one foe
+
+God's Hand:
+  type: strike
+  cost: 25% HP
+  description: Massive Strike damage to one foe
+
+Growth 1:
+  type: passive
+  description: Gains 25% more EXP
+
+Growth 2:
+  type: passive
+  description: Gains 50% more EXP
+
+Growth 3:
+  type: passive
+  description: Gains 100% more EXP
+
+Hama:
+  type: light
+  cost: 6 SP
+  description: Low chance of instant kill on one foe
+
+Hama Boost:
+  type: passive
+  description: Raises the chance of instant kill with Hama skills
+
+Hamaon:
+  type: light
+  cost: 14 SP
+  description: Medium chance of instant kill on one foe
+
+Heat Riser:
+  type: support
+  cost: 36 SP
+  description: One ally's Attack, Defense, and Accuracy/Evasion up for 3 turns
+
+Heat Wave:
+  type: strike
+  cost: 20% HP
+  description: Heavy Strike damage to all foes
+
+Heaven's Blade:
+  type: slash
+  cost: 18% HP
+  description: Severe Slash damage to one foe, with a high critical hit chance
+  inheritable: false
+
+Herculean Strike:
+  type: strike
+  cost: 17% HP
+  description: Heavy Strike damage to all foes
+
+High Counter:
+  type: passive
+  description: Has a 20% chance to reflect Physical skills
+
+Holy Arrow:
+  type: pierce
+  cost: 8% HP
+  description: Weak Pierce damage to one foe, 35% chance of Charm
+
+Ice Age:
+  type: ice
+  cost: 48 SP
+  description: Severe Ice damage to all foes, 35% chance of Freeze
+  inheritable: false
+
+Ice Amp:
+  type: passive
+  description: Strengthens Ice skills by 50%
+
+Ice Boost:
+  type: passive
+  description: Strengthens Ice skills by 25%
+
+Ice Break:
+  type: support
+  cost: 12 SP
+  description: Negates Ice resistance of all foes for 3 turns
+
+Ice Driver:
+  type: passive
+  description: Strengthens Ice skills by 75%
+  inheritable: false
+
+Inferno:
+  type: fire
+  cost: 40 SP
+  description: Severe Fire damage to one foe
+
+Infuriate:
+  type: ailment
+  cost: 10 SP
+  description: Medium chance of Rage on all foes
+
+Insta-Heal:
+  type: passive
+  description: Recovers from any ailment in one turn
+
+Invigorate 1:
+  type: passive
+  description: Recovers 3 SP per turn in battle
+
+Invigorate 2:
+  type: passive
+  description: Recovers 5 SP per turn in battle
+
+Invigorate 3:
+  type: passive
+  description: Recovers 7 SP per turn in battle
+
+Jack Brothers:
+  type: almighty
+  cost: Theurgy gauge
+  description: >-
+    Medium Almighty damage to all foes, with a high chance to inflict Down
+  inheritable: false
+
+King and I:
+  type: ice
+  cost: Theurgy gauge
+  description: >-
+    Heavy Ice damage to all foes, ignoring resistances, with a medium chance to
+    Freeze
+  inheritable: false
+
+Kouga:
+  type: light
+  cost: 8 SP
+  description: Medium Light damage to one foe
+
+Kougaon:
+  type: light
+  cost: 15 SP
+  description: Heavy Light damage to one foe
+
+Kouha:
+  type: light
+  cost: 4 SP
+  description: Weak Light damage to one foe
+
+Life Aid:
+  type: passive
+  description: Recovers 8% of max HP and SP after winning a battle
+
+Life Drain:
+  type: almighty
+  cost: 3 SP
+  description: Drains some HP from one foe to heal the user
+
+Light Amp:
+  type: passive
+  description: Strengthens Light skills by 50%
+
+Light Boost:
+  type: passive
+  description: Strengthens Light skills by 25%
+
+Light Driver:
+  type: passive
+  description: Strengthens Light skills by 75%
+  inheritable: false
+
+Mabaisudi:
+  type: recovery
+  cost: 10 SP
+  description: Cures Freeze, Shock, Poison, Down, or Dizzy on all allies
+
+Mabufu:
+  type: ice
+  cost: 10 SP
+  description: Weak Ice damage to all foes, 10% chance of Freeze
+
+Mabufudyne:
+  type: ice
+  cost: 24 SP
+  description: Heavy Ice damage to all foes, 10% chance of Freeze
+
+Mabufula:
+  type: ice
+  cost: 16 SP
+  description: Medium Ice damage to all foes, 10% chance of Freeze
+
+Maeiga:
+  type: dark
+  cost: 16 SP
+  description: Medium Dark damage to all foes
+
+Maeigaon:
+  type: dark
+  cost: 25 SP
+  description: Heavy Dark damage to all foes
+
+Maeiha:
+  type: dark
+  cost: 10 SP
+  description: Weak Dark damage to all foes
+
+Magaru:
+  type: wind
+  cost: 8 SP
+  description: Weak Wind damage to all foes
+
+Magarudyne:
+  type: wind
+  cost: 24 SP
+  description: Heavy Wind damage to all foes
+
+Magarula:
+  type: wind
+  cost: 14 SP
+  description: Medium Wind damage to all foes
+
+Magatsu Mandala:
+  type: dark
+  cost: 38 SP
+  description: Heavy Dark damage to all foes, 50% chance of Fear or Confuse
+  inheritable: false
+
+Magic Ability:
+  type: passive
+  description: Strengthens non-Almighty magic skills by 25%
+
+Mahama:
+  type: light
+  cost: 12 SP
+  description: Low chance of instant kill on all foes
+
+Mahamaon:
+  type: light
+  cost: 26 SP
+  description: Medium chance of instant kill on all foes
+
+Makarakarn:
+  type: support
+  cost: 24 SP
+  description: Barrier on one ally that repels one non-Almighty magic attack
+
+Makouga:
+  type: light
+  cost: 16 SP
+  description: Medium Light damage to all foes
+
+Makougaon:
+  type: light
+  cost: 25 SP
+  description: Heavy Light damage to all foes
+
+Makouha:
+  type: light
+  cost: 10 SP
+  description: Weak Light damage to all foes
+
+Mamudo:
+  type: dark
+  cost: 12 SP
+  description: Low chance of instant kill on all foes
+
+Mamudoon:
+  type: dark
+  cost: 26 SP
+  description: Medium chance of instant kill on all foes
+
+Maragi:
+  type: fire
+  cost: 8 SP
+  description: Weak Fire damage to all foes
+
+Maragidyne:
+  type: fire
+  cost: 24 SP
+  description: Heavy Fire damage to all foes
+
+Maragion:
+  type: fire
+  cost: 14 SP
+  description: Medium Fire damage to all foes
+
+Marakukaja:
+  type: support
+  cost: 24 SP
+  description: All allies' Defense x1.40 for 3 turns
+
+Marakunda:
+  type: support
+  cost: 24 SP
+  description: All foes' Defense x0.60 for 3 turns
+
+Maralagidyne:
+  type: fire
+  cost: 24 SP
+  description: Heavy Fire damage to all foes, 35% chance of Charm
+  inheritable: false
+
+Marin Karin:
+  type: ailment
+  cost: 5 SP
+  description: High chance of Charm on one foe
+
+Masquerade:
+  type: slash
+  cost: 24% HP
+  description: >-
+    Medium Slash damage to all foes, hitting twice, with a high critical hit
+    chance
+  inheritable: false
+
+Masukukaja:
+  type: support
+  cost: 24 SP
+  description: All allies' Accuracy/Evasion x1.40 for 3 turns
+
+Masukunda:
+  type: support
+  cost: 24 SP
+  description: All foes' Accuracy/Evasion x0.60 for 3 turns
+
+Matarukaja:
+  type: support
+  cost: 24 SP
+  description: All allies' Attack x1.40 for 3 turns
+
+Matarunda:
+  type: support
+  cost: 24 SP
+  description: All foes' Attack x0.60 for 3 turns
+
+Mazio:
+  type: elec
+  cost: 10 SP
+  description: Weak Elec damage to all foes, 10% chance of Shock
+
+Maziodyne:
+  type: elec
+  cost: 24 SP
+  description: Heavy Elec damage to all foes, 10% chance of Shock
+
+Mazionga:
+  type: elec
+  cost: 16 SP
+  description: Medium Elec damage to all foes, 10% chance of Shock
+
+Me Patra:
+  type: recovery
+  cost: 10 SP
+  description: Cures Distress, Confuse, Charm, Rage, or Fear on all allies
+
+Media:
+  type: recovery
+  cost: 7 SP
+  description: Slightly restores all allies' HP
+
+Mediarahan:
+  type: recovery
+  cost: 44 SP
+  description: Fully restores all allies' HP
+
+Mediarama:
+  type: recovery
+  cost: 16 SP
+  description: Moderately restores all allies' HP
+
+Megido:
+  type: almighty
+  cost: 20 SP
+  description: Medium Almighty damage to all foes
+
+Megidola:
+  type: almighty
+  cost: 32 SP
+  description: Heavy Almighty damage to all foes
+
+Megidolaon:
+  type: almighty
+  cost: 50 SP
+  description: Severe Almighty damage to all foes
+
+Morning Star:
+  type: almighty
+  cost: 64 SP
+  description: Massive Almighty damage to all foes
+
+Mudo:
+  type: dark
+  cost: 6 SP
+  description: Low chance of instant kill on one foe
+
+Mudo Boost:
+  type: passive
+  description: Raises the chance of instant kill with Mudo skills
+
+Mudoon:
+  type: dark
+  cost: 14 SP
+  description: Medium chance of instant kill on one foe
+
+Multi-Target Boost:
+  type: passive
+  description: Increases power of all-foe attacks by 15%
+
+Myriad Arrows:
+  type: pierce
+  cost: 19% HP
+  description: Weak Pierce damage to all foes, hitting 2–5 times
+
+Neuro Slash:
+  type: slash
+  cost: 16% HP
+  description: Medium Slash damage to all foes, 50% chance of Confuse
+
+Null Charm:
+  type: passive
+  description: Blocks the Charm ailment
+
+Null Confuse:
+  type: passive
+  description: Blocks the Confuse ailment
+
+Null Dark:
+  type: passive
+  description: Nullifies Dark damage
+
+Null Distress:
+  type: passive
+  description: Blocks the Distress ailment
+
+Null Dizzy:
+  type: passive
+  description: Blocks the Dizzy ailment
+
+Null Elec:
+  type: passive
+  description: Nullifies Elec damage
+
+Null Fear:
+  type: passive
+  description: Blocks the Fear ailment
+
+Null Fire:
+  type: passive
+  description: Nullifies Fire damage
+
+Null Freeze:
+  type: passive
+  description: Blocks the Freeze ailment
+
+Null Ice:
+  type: passive
+  description: Nullifies Ice damage
+
+Null Light:
+  type: passive
+  description: Nullifies Light damage
+
+Null Phys:
+  type: passive
+  description: Nullifies physical damage
+
+Null Pierce:
+  type: passive
+  description: Nullifies Pierce damage
+
+Null Poison:
+  type: passive
+  description: Blocks the Poison ailment
+
+Null Rage:
+  type: passive
+  description: Blocks the Rage ailment
+
+Null Shock:
+  type: passive
+  description: Blocks the Shock ailment
+
+Null Slash:
+  type: passive
+  description: Nullifies Slash damage
+
+Null Strike:
+  type: passive
+  description: Nullifies Strike damage
+
+Null Wind:
+  type: passive
+  description: Nullifies Wind damage
+
+One-shot Kill:
+  type: pierce
+  cost: 17% HP
+  description: Severe Pierce damage to one foe, with a high critical hit chance
+  inheritable: false
+
+Panta Rhei:
+  type: wind
+  cost: 40 SP
+  description: Severe Wind damage to one foe
+
+Patra:
+  type: recovery
+  cost: 4 SP
+  description: Cures Distress, Confuse, Charm, Rage, or Fear on one ally
+
+Pierce Amp:
+  type: passive
+  description: Strengthens Pierce skills by 50%
+
+Pierce Boost:
+  type: passive
+  description: Strengthens Pierce skills by 25%
+
+Pierce Driver:
+  type: passive
+  description: Strengthens Pierce skills by 75%
+  inheritable: false
+
+Poisma:
+  type: ailment
+  cost: 5 SP
+  description: High chance of Poison on one foe
+
+Poison Arrow:
+  type: pierce
+  cost: 13% HP
+  description: Heavy Pierce damage to one foe, 50% chance of Poison
+
+Poison Boost:
+  type: passive
+  description: Raises the chance of inflicting Poison by 50%
+
+Poison Mist:
+  type: ailment
+  cost: 10 SP
+  description: Medium chance of Poison on all foes
+
+Power Slash:
+  type: slash
+  cost: 7% HP
+  description: Weak Slash damage to one foe
+
+Pralaya:
+  type: pierce
+  cost: 23% HP
+  description: Severe Pierce damage to all foes, 50% chance of Fear
+  inheritable: false
+
+Primal Force:
+  type: pierce
+  cost: 21% HP
+  description: Severe Pierce damage to one foe
+
+Provoke:
+  type: ailment
+  cost: 5 SP
+  description: High chance of Rage on one foe
+
+Pulinpa:
+  type: ailment
+  cost: 5 SP
+  description: High chance of Confuse on one foe
+
+Rage Boost:
+  type: passive
+  description: Raises the chance of inflicting Rage by 50%
+
+Raging Tiger:
+  type: passive
+  description: Strengthens attacks inflicted with the Rage status
+
+Rakukaja:
+  type: support
+  cost: 8 SP
+  description: One ally's Defense x1.40 for 3 turns
+
+Rakunda:
+  type: support
+  cost: 8 SP
+  description: One foe's Defense x0.60 for 3 turns
+
+Rebellion:
+  type: support
+  cost: 7 SP
+  description: One ally's crit rate +7% for 3 turns, stacks with Revolution
+
+Rebellion Blade:
+  type: almighty
+  cost: 80 SP
+  description: >-
+    Massive Almighty damage to one foe, with more damage to a downed foe
+  inheritable: false
+
+Recarm:
+  type: recovery
+  cost: 12 SP
+  description: Revives one ally with 50% HP
+
+Recarmdra:
+  type: recovery
+  cost: 5 SP
+  description: Fully restores all allies' HP; user is reduced to 1 HP
+
+Regenerate 1:
+  type: passive
+  description: Recovers 2% of max HP per turn in battle
+
+Regenerate 2:
+  type: passive
+  description: Recovers 4% of max HP per turn in battle
+
+Regenerate 3:
+  type: passive
+  description: Recovers 6% of max HP per turn in battle
+
+Repel Dark:
+  type: passive
+  description: Reflects Dark damage
+
+Repel Elec:
+  type: passive
+  description: Reflects Elec damage
+
+Repel Fire:
+  type: passive
+  description: Reflects Fire damage
+
+Repel Ice:
+  type: passive
+  description: Reflects Ice damage
+
+Repel Light:
+  type: passive
+  description: Reflects Light damage
+
+Repel Pierce:
+  type: passive
+  description: Reflects Pierce damage
+
+Repel Slash:
+  type: passive
+  description: Reflects Slash damage
+
+Repel Strike:
+  type: passive
+  description: Reflects Strike damage
+
+Repel Wind:
+  type: passive
+  description: Reflects Wind damage
+
+Resist Ailments:
+  type: passive
+  description: Lowers the chance of getting any ailment
+
+Resist Charm:
+  type: passive
+  description: Lowers the chance of getting Charm
+
+Resist Confuse:
+  type: passive
+  description: Lowers the chance of getting Confuse
+
+Resist Dark:
+  type: passive
+  description: Increases resistance to Dark damage
+
+Resist Distress:
+  type: passive
+  description: Lowers the chance of getting Distress
+
+Resist Dizzy:
+  type: passive
+  description: Lowers the chance of getting Dizzy
+
+Resist Elec:
+  type: passive
+  description: Increases resistance to Elec damage
+
+Resist Fear:
+  type: passive
+  description: Lowers the chance of getting Fear
+
+Resist Fire:
+  type: passive
+  description: Increases resistance to Fire damage
+
+Resist Freeze:
+  type: passive
+  description: Lowers the chance of getting Freeze
+
+Resist Ice:
+  type: passive
+  description: Increases resistance to Ice damage
+
+Resist Light:
+  type: passive
+  description: Increases resistance to Light damage
+
+Resist Phys:
+  type: passive
+  description: Increases resistance to physical damage
+
+Resist Pierce:
+  type: passive
+  description: Increases resistance to Pierce damage
+
+Resist Poison:
+  type: passive
+  description: Lowers the chance of getting Poison
+
+Resist Rage:
+  type: passive
+  description: Lowers the chance of getting Rage
+
+Resist Shock:
+  type: passive
+  description: Lowers the chance of getting Shock
+
+Resist Slash:
+  type: passive
+  description: Increases resistance to Slash damage
+
+Resist Strike:
+  type: passive
+  description: Increases resistance to Strike damage
+
+Resist Wind:
+  type: passive
+  description: Increases resistance to Wind damage
+
+Revolution:
+  type: support
+  cost: 14 SP
+  description: >-
+    All allies' and foes' crit rate +15% for 3 turns, stacks with Rebellion
+
+Salvation:
+  type: recovery
+  cost: 60 SP
+  description: Fully restores all allies' HP and cures all ailments except KO
+
+Samarecarm:
+  type: recovery
+  cost: 35 SP
+  description: Revives one fallen ally with full HP
+
+Samsara:
+  type: light
+  cost: 40 SP
+  description: High chance of instant kill on all foes
+  inheritable: false
+
+Scarlet Havoc:
+  type: slash
+  cost: Theurgy gauge
+  description: Severe Slash damage to all foes, ignoring resistances
+  inheritable: false
+
+Sexy Dance:
+  type: ailment
+  cost: 10 SP
+  description: Medium chance of Charm on all foes
+
+Sharp Student:
+  type: passive
+  description: Halves the chance of taking a critical hit
+
+Shift Amp:
+  type: passive
+  description: >-
+    Raises Attack by 20% for the rest of the turn after you receive a Shift
+
+Shift Boost:
+  type: passive
+  description: >-
+    Raises Attack by 10% for the rest of the turn after you receive a Shift
+
+Shining Arrows:
+  type: light
+  cost: 24 SP
+  description: Weak Light damage to all foes, hitting 4–8 times
+  inheritable: false
+
+Shock Boost:
+  type: passive
+  description: Raises the chance of inflicting Shock
+
+Sinful Shell:
+  type: almighty
+  cost: 66 SP
+  inheritable: false
+
+Single Shot:
+  type: pierce
+  cost: 6% HP
+  description: Weak Pierce damage to one foe
+
+Single-Target Boost:
+  type: passive
+  description: Increases damage of attacks that target one foe by 15%
+
+Slash Amp:
+  type: passive
+  description: Strengthens Slash skills by 50%
+
+Slash Boost:
+  type: passive
+  description: Strengthens Slash skills by 25%
+
+Slash Driver:
+  type: passive
+  description: Strengthens Slash skills by 75%
+  inheritable: false
+
+Sonic Punch:
+  type: strike
+  cost: 9% HP
+  description: Weak Strike damage to one foe, 35% chance of Distress
+
+Soul Chain:
+  type: passive
+  description: Recovers 5 SP when you receive a Shift
+
+Soul Link:
+  type: passive
+  description: Recovers 8 SP when you receive a Shift
+
+Soul Shift:
+  type: passive
+  description: When you Shift to an ally, that ally recovers 5 SP
+
+Spell Master:
+  type: passive
+  description: Halves the SP cost of magic skills
+
+Spirit Drain:
+  type: almighty
+  cost: 3 SP
+  description: Drains some SP from one foe to restore the user's SP
+
+Stagnant Air:
+  type: almighty
+  cost: 12 SP
+  description: Boosts ailment success for all combatants for 3 turns
+
+Strike Amp:
+  type: passive
+  description: Strengthens Strike skills by 50%
+
+Strike Boost:
+  type: passive
+  description: Strengthens Strike skills by 25%
+
+Strike Driver:
+  type: passive
+  description: Strengthens Strike skills by 75%
+  inheritable: false
+
+Sukukaja:
+  type: support
+  cost: 8 SP
+  description: One ally's Accuracy/Evasion x1.40 for 3 turns
+
+Sukunda:
+  type: support
+  cost: 8 SP
+  description: One foe's Accuracy/Evasion x0.60 for 3 turns
+
+Survival Trick:
+  type: passive
+  description: >-
+    Automatically survives one magic instant-kill attack with 1 HP remaining
+
+Survive Dark:
+  type: passive
+  description: >-
+    Automatically survives one Dark instant-kill attack with 1 HP remaining
+
+Survive Light:
+  type: passive
+  description: >-
+    Automatically survives one Light instant-kill attack with 1 HP remaining
+
+Swift Strike:
+  type: strike
+  cost: 15% HP
+  description: Weak Strike damage to all foes, hitting 1–2 times
+
+Tarukaja:
+  type: support
+  cost: 8 SP
+  description: One ally's Attack x1.40 for 3 turns
+
+Tarunda:
+  type: support
+  cost: 8 SP
+  description: One foe's Attack x0.60 for 3 turns
+
+Tempest Slash:
+  type: slash
+  cost: 14% HP
+  description: Weak Slash damage to one foe, hitting 1–4 times
+
+Tentarafoo:
+  type: ailment
+  cost: 10 SP
+  description: Medium chance of Confuse on all foes
+
+Tetrakarn:
+  type: support
+  cost: 24 SP
+  description: Barrier on one ally that repels one physical attack
+
+Thunder Reign:
+  type: elec
+  cost: 46 SP
+  description: Severe Elec damage to one foe, 60% chance of Shock
+
+Torrent Shot:
+  type: pierce
+  cost: 11% HP
+  description: Weak Pierce damage to one foe, hitting 2–4 times
+
+Trickster:
+  type: almighty
+  cost: Theurgy gauge
+  description: >-
+    Massive Almighty damage to all foes, with a high chance to inflict an
+    ailment
+  inheritable: false
+
+Unshaken Will:
+  type: passive
+  description: Protects you from mental ailments
+
+Vacuum Slash:
+  type: slash
+  cost: 14% HP
+  description: Weak Slash damage to all foes
+
+Vacuum Wave:
+  type: wind
+  cost: 44 SP
+  description: Severe Wind damage to all foes
+  inheritable: false
+
+Victory Cry:
+  type: passive
+  description: Fully restores HP and SP after battle
+
+Vidyaraja's Blessing:
+  type: passive
+
+Vile Assault:
+  type: pierce
+  cost: 15% HP
+  description: >-
+    Heavy Pierce damage to one foe, doing extra damage to a downed foe
+
+Virus Breath:
+  type: almighty
+  cost: 25 SP
+  description: Medium Almighty damage to all foes, 40% chance of Poison
+
+Vorpal Blade:
+  type: slash
+  cost: 22% HP
+  description: Severe Slash damage to all foes
+
+Wild Thunder:
+  type: elec
+  cost: 48 SP
+  description: Severe Elec damage to all foes, 35% chance of Shock
+  inheritable: false
+
+Wind Amp:
+  type: passive
+  description: Strengthens Wind skills by 50%. Stacks with Wind Boost
+
+Wind Boost:
+  type: passive
+  description: Strengthens Wind skills by 25%. Stacks with Wind Amp
+
+Wind Break:
+  type: support
+  cost: 12 SP
+  description: Negates Wind resistance of all foes for 3 turns
+
+Wind Driver:
+  type: passive
+  description: Strengthens Wind skills by 75%
+  inheritable: false
+
+Zan-ei:
+  type: slash
+  cost: 10% HP
+  description: >-
+    Medium Slash damage to one foe, stronger nearer a new moon (1.75x on a new
+    moon)
+
+Zio:
+  type: elec
+  cost: 4 SP
+  description: Weak Elec damage to one foe, 15% chance of Shock
+
+Ziodyne:
+  type: elec
+  cost: 14 SP
+  description: Heavy Elec damage to one foe, 15% chance of Shock
+
+Zionga:
+  type: elec
+  cost: 8 SP
+  description: Medium Elec damage to one foe, 15% chance of Shock
