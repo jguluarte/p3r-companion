@@ -1,0 +1,13 @@
+<script>
+    import { LOCALE, MONTH_DAY } from "@constants";
+    import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
+
+    let { game, onclick } = $props();
+
+    const dateText = $derived(game.date.toLocaleDateString(LOCALE, MONTH_DAY));
+    const timeOfDayText = $derived(TIME_OF_DAY_TEXT[game.timeOfDay]);
+</script>
+
+<button class="game-state" aria-label="Go to your timeline" {onclick}>
+    <b>{dateText}</b> ~ <time-of-day>{timeOfDayText}</time-of-day>
+</button>
