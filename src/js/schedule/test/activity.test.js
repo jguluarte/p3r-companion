@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { JOB } from "@constants";
+import { JOB, MAX_RANK } from "@constants";
 import * as model from "@js/schedule/activity.js";
 import * as schema from "@js/schedule/schema.js";
 
@@ -230,7 +230,7 @@ describe("a ranked activity", () => {
 
 describe("a stat line", () => {
     test("at its stat's top rank is maxed", () => {
-        const rank = model.Stat.MAX_RANK;
+        const rank = MAX_RANK.STAT;
         const maxCourage = new model.Stat({ ...fixture.wildDuckBurger, rank });
 
         expect(maxCourage.isMaxed).toBe(true);
@@ -256,6 +256,29 @@ describe("an activity's entry", () => {
 
     test("refuses a rank that isn't a number", () => {
         const entry = { ...fixture.raw.wildDuckBurger, rank: "maxed" };
+
+        expect(() => schema.ActivityTypes.parse(entry)).toThrow(ZodError);
+    });
+
+    test("refuses a stat rank above the stats' top rank", () => {
+        const rank = MAX_RANK.STAT + 1;
+        const entry = { ...fixture.raw.wildDuckBurger, rank };
+
+        expect(() => schema.ActivityTypes.parse(entry)).toThrow(ZodError);
+    });
+
+    test("for a Social Link reaches the Social Links' top rank", () => {
+        const rank = MAX_RANK.SOCIAL;
+        const entry = { ...fixture.raw.kazushi, rank };
+
+        const kazushi = schema.ActivityTypes.parse(entry);
+
+        expect(kazushi.rank).toBe(rank);
+    });
+
+    test("refuses a Social Link rank above the Social Links' top rank", () => {
+        const rank = MAX_RANK.SOCIAL + 1;
+        const entry = { ...fixture.raw.kazushi, rank };
 
         expect(() => schema.ActivityTypes.parse(entry)).toThrow(ZodError);
     });

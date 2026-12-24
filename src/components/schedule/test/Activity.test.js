@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
+import { MAX_RANK } from "@constants";
+
 import { Game } from "@js/core/game.svelte.js";
 import { nekomata, pixie } from "@js/persona/test/fixtures.js";
 import * as model from "@js/schedule/activity.js";
@@ -65,7 +67,7 @@ describe("an activity's line", () => {
     });
 
     test("for a stat at its top rank shows the stat maxed", () => {
-        const rank = model.Stat.MAX_RANK;
+        const rank = MAX_RANK.STAT;
         const activity = new model.Stat({ ...fixture.wildDuckBurger, rank });
         render(Activity, { props: { activity } });
 
@@ -79,7 +81,7 @@ describe("an activity's line", () => {
     });
 
     test("for a Social Link at a stat's top rank shows the rank", () => {
-        const rank = model.Stat.MAX_RANK;
+        const rank = MAX_RANK.STAT;
         const activity = new model.Social({ ...fixture.kazushi, rank });
         render(Activity, { props: { activity } });
 
