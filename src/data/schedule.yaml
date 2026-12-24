@@ -138,13 +138,17 @@
     - type: social
       arcana: hierophant
       location: strip mall
+      sub_location: bookworms
       text: Go into Bookworms
     - type: social
       arcana: hierophant
-      text: Take a Persimmon Leaf from the young tree in the school corridor
+      location: school
+      sub_location: corridor
+      text: Take a Persimmon Leaf from the young tree
     - type: social
       arcana: hierophant
       location: strip mall
+      sub_location: bookworms
       text: Go back into Bookworms
       rank: 1
   evening:
@@ -192,7 +196,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["just wanted to talk"]
     - type: social
       arcana: chariot
@@ -228,7 +234,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["I'm a guy"]
     - type: social
       arcana: hierophant
@@ -259,7 +267,8 @@
     - type: social
       arcana: justice
       location: school
-      text: Talk to Chihiro on 2F
+      sub_location: 2f
+      text: Talk to Chihiro
       answers: ["Hello.", "Let's hang out."]
     - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
@@ -2037,7 +2046,9 @@
   after_school:
     - type: social
       arcana: lovers
-      text: Yukari in the classroom
+      location: school
+      sub_location: classroom
+      text: Yukari
       rank: 1
   evening:
     - flags: [optional]
@@ -2896,6 +2907,7 @@
       rank: 10
   after_school:
     - location: school
+      sub_location: classroom
       text: Leave the classroom
   evening:
     - type: social
@@ -3677,7 +3689,9 @@
   after_school:
     - type: social
       arcana: aeon
-      text: Aigis in the classroom
+      location: school
+      sub_location: classroom
+      text: Aigis
       trophy: People Person
       rank: 1
   evening:
