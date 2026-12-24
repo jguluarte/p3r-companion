@@ -239,20 +239,6 @@ button {
 }
 
 body {
-    h1,
-    app-header {
-        padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
-    }
-
-    h1 {
-        margin: 0;
-        padding-block: 20px 8px;
-        font-size: 34px;
-        line-height: 1.05;
-        letter-spacing: $title-tracking;
-    }
-
     app-header {
         position: sticky;
         top: 0;
@@ -262,6 +248,8 @@ body {
         align-items: center;
         gap: 0 12px;
         padding-top: 4px;
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
         border-bottom: $edge;
 
         @media (width < $page-width-tablet) {
