@@ -57,6 +57,11 @@ export const Job = Activity.safeExtend({
     text: auto("Part-time job"),
 });
 
+export const Request = Activity.safeExtend({
+    type: auto(ACTIVITY_TYPES.REQUEST),
+    request: z.int().positive(),
+});
+
 export const Arcana = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.SOCIAL),
     arcana: z.enum(ARCANA),
@@ -81,7 +86,7 @@ export const Fusion = z.strictObject({
 });
 
 const _activityUnion = z.union([
-    Arcana, Branched, Compendium, Fusion, Stat, Job,
+    Arcana, Branched, Compendium, Fusion, Stat, Job, Request,
 
     // the default goes last
     Activity,

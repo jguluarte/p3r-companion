@@ -243,7 +243,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: 'Chihiro on 2F: "Hello.", then "Let''s hang out."'
+      location: school
+      text: Talk to Chihiro on 2F
+      answers: ["Hello.", "Let's hang out."]
     - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
     - type: social
@@ -376,15 +378,15 @@
   evening:
     - type: request
       text: Elizabeth requests open up (82 done needed for the room visit)
-    - type: request
-      text: "Yukari: get Pine Resin, finish request 12 (missable)"
+    - request: 12
+      text: "Yukari: get Pine Resin, finish the request (missable)"
     - type: request
       text: >-
         Junpei: get the handheld game console, finish request 13
         (missable)
     - type: money
       location: club escapade
-      text: Rarity fortune reading for more money tonight (optional)
+      text: "Optional: Rarity fortune reading for more money tonight"
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
@@ -394,6 +396,10 @@
       text: Reach level 15
     - location: tartarus
       text: "Grind money: ¥100,000+ after selling"
+    - type: warning
+      text: >-
+        From now on, carry a Persona of the matching Arcana for every Social
+        Link
 
 - date: 2009-05-11
   afternoon:
@@ -1613,6 +1619,14 @@
       stat: academics
       location: strip mall
       text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-10
+  daytime:
+    - type: stat
+      stat: academics
+      location: school
+      text: Summer school, 8/10 to 8/14
+      rank: 5
 
 - date: 2009-08-11
   daytime:
