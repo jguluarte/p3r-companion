@@ -38,6 +38,21 @@ $persona-leave: 0.3s;
     text-transform: uppercase;
 }
 
+// a label boxed in its --tag-color, dim until its value sets one
+@mixin tag {
+    --tag-color: #{$text-color-alt};
+
+    padding: 4px 7px 3px;
+
+    @include label;
+    line-height: 1;
+    color: var(--tag-color);
+
+    background: tint(var(--tag-color), 16%);
+    border: 1px solid tint(var(--tag-color), 45%);
+    border-radius: 4px;
+}
+
 @mixin subheading {
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -971,23 +986,14 @@ month {
             }
 
             tags > * {
-                --tag-color: #{$text-color-alt};
+                @include tag;
 
                 // with the space after each tag in the markup, a 7px gap
                 margin-right: 3px;
-                padding: 4px 7px 3px;
 
                 display: inline-block;
                 vertical-align: 2px;
                 white-space: nowrap;
-
-                @include label;
-                line-height: 1;
-                color: var(--tag-color);
-
-                background: tint(var(--tag-color), 16%);
-                border: 1px solid tint(var(--tag-color), 45%);
-                border-radius: 4px;
             }
 
             tag {
