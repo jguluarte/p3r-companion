@@ -15,15 +15,18 @@
 
     const edges = dayWith(
         raw.stayAwake,
-        raw.buyWeapons,
         raw.buyTakoyaki,
         raw.storyBattle,
-        raw.sellMaterials,
         raw.goIntoBookworms,
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
     const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
+    const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
+    const job = dayWith(raw.washDishes);
+    const requests = dayWith(raw.findKey, raw.readRequests);
+    const linkedEpisode = dayWith(raw.junpei);
+    const steps = dayWith(raw.streetMusician);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 
@@ -31,7 +34,7 @@
         main.querySelector("activity > button").click();
 
     const acquired = (...names) => {
-        const game = new Game(Game.new().personas, names);
+        const game = new Game(Game.new().personas, { registered: names });
         const page = { data: { game } };
 
         return { sveltekit_experimental: { state: { page } } };
@@ -59,6 +62,36 @@
 <Story name="Personas" asChild>
     <main>
         <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story name="Answers" asChild>
+    <main>
+        <Month days={[answers]} />
+    </main>
+</Story>
+
+<Story name="Part-time job" asChild>
+    <main>
+        <Month days={[job]} />
+    </main>
+</Story>
+
+<Story name="Requests" asChild>
+    <main>
+        <Month days={[requests]} />
+    </main>
+</Story>
+
+<Story name="Linked Episode" asChild>
+    <main>
+        <Month days={[linkedEpisode]} />
+    </main>
+</Story>
+
+<Story name="Steps" asChild>
+    <main>
+        <Month days={[steps]} />
     </main>
 </Story>
 

@@ -36,9 +36,26 @@ describe("an activity's line", () => {
     });
 
     test("tags it for the stylesheet to colour by type", () => {
+        render(Activity, { props: { activity: fixture.findKey } });
+
+        expect(screen.getByText("request").dataset.type).toBe("request");
+    });
+
+    test("carries its flags for the stylesheet to style the line", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
-        expect(screen.getByText("money").dataset.type).toBe("money");
+        const name = "money Sell all materials (under ¥40,000 total? reload)";
+        const line = screen.getByRole("checkbox", { name }).closest("activity");
+
+        expect(line.matches(".money")).toBe(true);
+    });
+
+    test("shows its flags after its other tags", () => {
+        render(Activity, { props: { activity: fixture.studyTogether } });
+
+        const name = "academics dorm optional hangout Study together";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
     test("for a stat shows the rank it raises the stat to", () => {
@@ -52,6 +69,62 @@ describe("an activity's line", () => {
 
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
     });
+
+    test("whose answers branch shows the rank it raises its Arcana to", () => {
+        const activity = fixture.practiceWithTeammate;
+        render(Activity, { props: { activity } });
+
+        expect(screen.getAllByText("→ strength 2")).toHaveLength(1);
+    });
+
+    test("shows the trophy it earns after its words", () => {
+        render(Activity, { props: { activity: fixture.clearMenu } });
+
+        const name = "courage strip mall Clear the menu Clean Plate";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("for a job reads Part-time job with its tags", () => {
+        render(Activity, { props: { activity: fixture.washDishes } });
+
+        const name = "cafe charm courage strip mall Part-time job";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+});
+
+describe("completing an activity from its line", () => {
+    const activity = fixture.buyTakoyaki;
+    const name = "strip mall octopia Buy Weird Takoyaki";
+
+    test("is checked off once the activity is completed", () => {
+        const { activities } = page.data.game;
+
+        activities.complete(activity);
+        render(Activity, { props: { activity } });
+
+        expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
+    });
+
+    test("completes the activity when it's checked off", async () => {
+        const { activities } = page.data.game;
+
+        render(Activity, { props: { activity } });
+        await fireEvent.click(screen.getByRole("checkbox", { name }));
+
+        expect(activities.isCompleted(activity)).toBe(true);
+    });
+
+    test("leaves the activity uncompleted when it's cleared", async () => {
+        const { activities } = page.data.game;
+
+        activities.complete(activity);
+        render(Activity, { props: { activity } });
+        await fireEvent.click(screen.getByRole("checkbox", { name }));
+
+        expect(activities.isCompleted(activity)).toBe(false);
+    });
 });
 
 describe("an activity's answers", () => {
@@ -62,6 +135,20 @@ describe("an activity's answers", () => {
         const texts = [...answers.children].map((e) => e.textContent);
 
         expect(texts).toEqual(["Answers", "2", "1"]);
+    });
+
+    test("in branches show each branch's answers under one heading", () => {
+        const activity = fixture.practiceWithTeammate;
+        render(Activity, { props: { activity } });
+
+        const answers = screen.getByText("Answers").parentElement;
+        const branches = [...answers.querySelectorAll("branch")];
+        const textsOf = (b) => [...b.children].map((e) => e.textContent);
+
+        expect(branches.map(textsOf)).toEqual([
+            ["1", "Any"],
+            ["2", "1", "Any"],
+        ]);
     });
 
     test("have no checkbox of their own", () => {
@@ -77,6 +164,21 @@ describe("an activity's answers", () => {
         const renderLine = () => render(Activity, { props: { activity } });
 
         expect(renderLine).toThrow('"Personas" has answers and children');
+    });
+});
+
+describe("a line's steps", () => {
+    test("are each checked off by their words, in order", () => {
+        render(Activity, { props: { activity: fixture.streetMusician } });
+
+        const checkbox = (name) => screen.getByRole("checkbox", { name });
+
+        expect(screen.getAllByRole("checkbox")).toEqual([
+            checkbox("magician Street musician → magician 1"),
+            checkbox("Listen by the fountain"),
+            checkbox("Ask about the song"),
+            checkbox("Bring a coffee"),
+        ]);
     });
 });
 
@@ -240,14 +342,12 @@ describe("a Persona checked off on its line", () => {
 
 describe("a line's Show completed", () => {
     test("counts its acquired Personas", () => {
-        const pixieAndNekomata = new model.Compendium({
-            personas: ["Pixie", "Nekomata"],
-        });
+        const activity = fixture.havePixieAndNekomata;
 
         page.data.game.compendium.register(pixie);
         page.data.game.compendium.register(nekomata);
 
-        render(Activity, { props: { activity: pixieAndNekomata } });
+        render(Activity, { props: { activity } });
 
         const name = "Show completed (2)";
 

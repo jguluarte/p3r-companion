@@ -15,7 +15,7 @@
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
 
-    const game = new Game(personas, registered);
+    const game = new Game(personas, { registered });
     const page = { data: { game } };
 
     const everyPersona = Game.new().personas;
