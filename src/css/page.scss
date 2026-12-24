@@ -682,6 +682,12 @@ main {
 
             type {
                 @include label;
+
+                @each $type, $color in $skill-type-colors {
+                    &[data-type="#{$type}"] {
+                        color: $color;
+                    }
+                }
             }
 
             cost {

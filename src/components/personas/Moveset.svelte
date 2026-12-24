@@ -4,7 +4,7 @@
 
 {#snippet details(skill)}
     <name>{skill.name}</name>
-    <type>{skill.type}</type>
+    <type data-type={skill.type}>{skill.type}</type>
     <cost>{skill.cost}</cost>
     <description>{skill.description}</description>
 {/snippet}

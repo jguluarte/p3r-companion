@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { Persona } from "@js/persona/persona.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import Moveset from "../Moveset.svelte";
@@ -9,6 +10,16 @@
         title: "Personas/Moveset",
         component: Moveset,
         render: inPersona,
+    });
+
+    const everyType = Persona.fromYAML({
+        ...fixture.raw.jackFrost,
+        moveset: {
+            innate: ["Power Slash", "Sonic Punch", "Single Shot"],
+            5: ["Agi", "Bufu", "Zio", "Garu"],
+            10: ["Kouha", "Eiha", "Life Drain"],
+            15: ["Pulinpa", "Dia", "Tarukaja", "Ice Boost"],
+        },
     });
 </script>
 
@@ -21,3 +32,4 @@
 {/snippet}
 
 <Story name="Innate and learned" args={{ persona: fixture.jackFrost }} />
+<Story name="Every type" args={{ persona: everyType }} />
