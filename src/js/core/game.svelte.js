@@ -59,9 +59,13 @@ export class Game {
 
     #account;
 
-    constructor(personas, registered, account, conflict = null) {
+    constructor(personas = [], registered, account, conflict = null) {
+        // The save doesn't record which DLC packs the player owns
+        const fusable = personas.filter((persona) => !persona.isDLC);
+
         this.personas = personas;
         this.compendium = new Compendium(registered, this.#save);
+        this.normalFusion = new NormalFusion(fusable);
         this.#account = account;
         this.conflict = conflict;
     }
@@ -110,12 +114,6 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
-    }
-
-    get normalFusion() {
-        const baseGame = this.personas.filter((persona) => !persona.isDLC);
-
-        return new NormalFusion(baseGame);
     }
 
     get date() {

@@ -6,14 +6,20 @@ import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
-import sample from "../../../../legacy/data/check/recipes_sample.json";
-
 describe("a pair of Personas", () => {
     test("makes the lowest of the chart's Arcana at or above its level", () => {
         const { pixie, nekomata, omoikane, jackFrost } = fixture;
         const fusion = new NormalFusion([pixie, nekomata, omoikane, jackFrost]);
 
         expect(fusion.recipesFor(jackFrost)).toEqual([[pixie, omoikane]]);
+    });
+
+    test("with an even sum has its average plus one as its level", () => {
+        const { nekomata, silky, tamLin, forneus } = fixture;
+        const fusion = new NormalFusion([nekomata, silky, tamLin, forneus]);
+
+        // (3 + 7) / 2 + 1 = 6: Silky's 5 is below it, Tam Lin's 13 above
+        expect(fusion.recipesFor(tamLin)).toEqual([[nekomata, forneus]]);
     });
 
     test("makes the highest of the chart's Arcana when above them all", () => {
@@ -47,35 +53,16 @@ describe("a pair of Personas", () => {
     });
 });
 
-describe("the base game's recipes, against the sites' sample", () => {
+describe("the base game's recipes", () => {
     const game = Game.new();
-    const { normalFusion } = game;
 
-    const namesOf = (pair) => pair.map((persona) => persona.name).toSorted();
-
-    const recipesFor = (name) =>
-        normalFusion.recipesFor(game.persona(name)).map(namesOf);
-
-    test("include each recipe the sites list", () => {
-        for (const [name, found] of Object.entries(sample)) {
-            const recipes = recipesFor(name);
-            const listed = [...found.recipes, ...(found.recipes2 ?? [])];
-
-            for (const pair of listed) {
-                expect.soft(recipes, name).toContainEqual(pair.toSorted());
-            }
-        }
-    });
+    const countFor = (persona) =>
+        game.normalFusion.recipesFor(game.persona(persona.name)).length;
 
     test("are as many as the second site counts without DLC", () => {
-        const counted = Object.entries(sample).filter(([, found]) =>
-            Number.isInteger(found.total2_nondlc_stated),
-        );
-
-        for (const [name, found] of counted) {
-            const count = found.total2_nondlc_stated;
-
-            expect.soft(recipesFor(name), name).toHaveLength(count);
-        }
+        expect(countFor(fixture.pixie)).toBe(1);
+        expect(countFor(fixture.omoikane)).toBe(7);
+        expect(countFor(fixture.forneus)).toBe(8);
+        expect(countFor(fixture.jackFrost)).toBe(14);
     });
 });

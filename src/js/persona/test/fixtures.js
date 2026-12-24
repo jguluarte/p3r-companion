@@ -8,6 +8,7 @@ export const pixie = Persona.fromYAML(raw.pixie);
 export const nekomata = Persona.fromYAML(raw.nekomata);
 export const jackFrost = Persona.fromYAML(raw.jackFrost);
 export const omoikane = Persona.fromYAML(raw.omoikane);
+export const forneus = Persona.fromYAML(raw.forneus);
 export const silky = Persona.fromYAML(raw.silky);
 export const tamLin = Persona.fromYAML(raw.tamLin);
 export const blackFrost = Persona.fromYAML(raw.blackFrost);

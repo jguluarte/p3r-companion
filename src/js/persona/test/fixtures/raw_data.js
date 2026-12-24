@@ -68,6 +68,23 @@ export const omoikane = {
     },
 };
 
+export const forneus = {
+    name: "Forneus",
+    arcana: "emperor",
+    level: 7,
+    stats: {
+        [STAT.strength]: 5,
+        [STAT.magic]: 6,
+        [STAT.endurance]: 7,
+        [STAT.agility]: 6,
+        [STAT.luck]: 4,
+    },
+    defenses: {
+        [ELEMENT.ice]: AFFINITY.resist,
+        [ELEMENT.elec]: AFFINITY.weak,
+    },
+};
+
 export const silky = {
     name: "Silky",
     arcana: "lovers",
