@@ -377,11 +377,10 @@
     - type: request
       text: Elizabeth requests open up (82 done needed for the room visit)
     - request: 12
-      text: "Yukari: get Pine Resin, finish the request (missable)"
+      text: "Missable: Yukari: get Pine Resin, finish the request"
     - request: 13
       text: >-
-        Junpei: get the handheld game console, finish the request
-        (missable)
+        Missable: Junpei: get the handheld game console, finish the request
     - type: money
       location: club escapade
       text: Rarity fortune reading for more money tonight (optional)
@@ -857,9 +856,9 @@
       answers: [3, 1]
   evening:
     - request: 27
-      text: "Mitsuru: get Triangular Sword, finish the request (missable)"
+      text: "Missable: Mitsuru: get Triangular Sword, finish the request"
     - request: 28
-      text: "Akihiko: get Protein, finish the request (missable)"
+      text: "Missable: Akihiko: get Protein, finish the request"
     - type: optional
       location: club escapade
       text: Fortune reading
@@ -1097,7 +1096,7 @@
       text: Rescue all 3 missing persons
     - request: 29
       location: tartarus
-      text: Get Black Quartz for the request (optional)
+      text: "Optional: Get Black Quartz for the request"
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
 
@@ -1378,7 +1377,7 @@
   daytime:
     - type: request
       location: beach
-      text: Pick up the Seashell by the bridge for Elizabeth (missable)
+      text: "Missable: Pick up the Seashell by the bridge for Elizabeth"
     - type: optional
       location: beach
       text: Strange Seaweed (water by the bridge)
@@ -1508,7 +1507,7 @@
       answers: [Any, Any]
   evening:
     - request: 43
-      text: "Fuuka: get Christmas Star, finish the request (missable)"
+      text: "Missable: Fuuka: get Christmas Star, finish the request"
     - type: optional
       location: club escapade
       text: Fortune reading
@@ -1771,7 +1770,7 @@
 - date: 2009-08-27
   daytime:
     - request: 58
-      text: The request chain (missable)
+      text: "Missable: The request chain"
     - request: 58
       text: Station alley man
     - request: 58
@@ -2212,9 +2211,9 @@
       answers: [Any, 1]
   evening:
     - request: 68
-      text: "Shinjiro: get Fruit Knife, finish the request (missable)"
+      text: "Missable: Shinjiro: get Fruit Knife, finish the request"
     - request: 69
-      text: "Aigis: get Oil, finish the request (missable)"
+      text: "Missable: Aigis: get Oil, finish the request"
     - text: "Shinjiro: garden with him"
 
 - date: 2009-09-29
@@ -2486,7 +2485,7 @@
       answers: [2, 1]
   evening:
     - request: 76
-      text: "Ikutsuki: get Glasses Wipe, finish the request (missable)"
+      text: "Missable: Ikutsuki: get Glasses Wipe, finish the request"
     - text: Read with Fuuka
 
 - date: 2009-10-23
@@ -2877,7 +2876,7 @@
   evening:
     - text: Brush Koromaru
     - request: 94
-      text: "Koromaru: get Dog Food, finish the request (missable)"
+      text: "Missable: Koromaru: get Dog Food, finish the request"
 
 - date: 2009-11-28
   after_school:
@@ -2925,7 +2924,7 @@
       answers: [1, 2]
   evening:
     - request: 95
-      text: "Ken: get Featherman R figure, finish the request (missable)"
+      text: "Missable: Ken: get Featherman R figure, finish the request"
     - text: Make coffee with Ken
 
 - date: 2009-11-30
@@ -3139,15 +3138,15 @@
       answers: [1, 2, 1, 1]
   evening:
     - request: 97
-      text: Accept Elizabeth's request (missable)
+      text: "Missable: Accept Elizabeth's request"
     - request: 97
       location: strip mall
       sub_location: 2f
       text: Talk to the man
     - type: request
       text: >-
-        If you saved the floor 50 person in June, trade the Thank You Note for
-        the Christmas Present and give it to Elizabeth (missable)
+        Missable: If you saved the floor 50 person in June, trade the Thank You
+        Note for the Christmas Present and give it to Elizabeth
     - location: dorm
       text: "Dorm computer: Image Muscle Trainer"
 
@@ -3686,10 +3685,10 @@
     - request: 101
       location: tartarus
       text: >-
-        Accept the request and beat Elizabeth at the deepest Monad Passage
-        spot on 255F (optional)
+        Optional: Accept the request and beat Elizabeth at the deepest Monad
+        Passage spot on 255F
     - type: request
-      text: Finish any other Elizabeth requests (optional)
+      text: "Optional: Finish any other Elizabeth requests"
     - location: tartarus
       text: Reach the top floor and beat Nyx
 
