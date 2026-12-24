@@ -15,10 +15,28 @@ describe("an Arcana", () => {
     test("throws on a name the game doesn't have", () => {
         expect(() => new Arcana("joker")).toThrow(UnknownArcana);
     });
+
+    test("holds the Social Bond its entry gives", () => {
+        const bond = { character: "S.E.E.S." };
+
+        expect(new Arcana("fool").socialBond).toEqual(bond);
+    });
 });
 
 describe("an Arcana's YAML", () => {
     test("throws without a name", () => {
         expect(() => Arcana.fromYAML({})).toThrow(ZodError);
+    });
+
+    test("throws on a Social Bond without its character", () => {
+        const fool = { name: "fool", social_bond: {} };
+
+        expect(() => Arcana.fromYAML(fool)).toThrow(ZodError);
+    });
+
+    test("throws on a key it doesn't take", () => {
+        const fool = { name: "fool", socialBond: { character: "S.E.E.S." } };
+
+        expect(() => Arcana.fromYAML(fool)).toThrow(ZodError);
     });
 });

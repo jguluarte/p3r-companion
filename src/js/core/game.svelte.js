@@ -1,6 +1,5 @@
 import jsyaml from "js-yaml";
 import scheduleYaml from "@data/schedule.yaml?raw";
-import socialBondsYaml from "@data/social_bonds.yaml?raw";
 
 import { now } from "@js/utils.js";
 import { TIME_OF_DAY } from "@constants";
@@ -118,10 +117,7 @@ export class Game {
     static #fromData(save, account, conflict) {
         const personas = roster.personas;
         const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
-        const socialBonds = SocialBond.everyFromYAML(
-            socialBondsYaml,
-            timeline.activities,
-        );
+        const socialBonds = SocialBond.every(timeline.activities);
 
         return new Game(
             personas,

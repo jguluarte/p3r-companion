@@ -1,26 +1,21 @@
-import jsyaml from "js-yaml";
-
+import { ARCANA } from "@constants";
 import { Arcana } from "@js/arcana/arcana.js";
-import * as schema from "@js/social_bond/schema.js";
 
 export class SocialBond {
     static MAX_RANK = 10;
 
-    constructor(data, activities) {
-        this.arcana = new Arcana(data.arcana);
-        this.character = data.character;
+    constructor(arcana, activities) {
+        this.arcana = arcana;
+        this.character = arcana.socialBond.character;
 
         this.rankUps = activities.filter(this.#isRaisedBy);
     }
 
-    static fromYAML(yaml, activities) {
-        return new SocialBond(schema.SocialBond.parse(yaml), activities);
-    }
+    static every(activities) {
+        const arcanas = Object.values(ARCANA).map((name) => new Arcana(name));
+        const withBond = arcanas.filter((arcana) => arcana.socialBond);
 
-    static everyFromYAML(text, activities) {
-        return jsyaml
-            .load(text)
-            .map((entry) => SocialBond.fromYAML(entry, activities));
+        return withBond.map((arcana) => new SocialBond(arcana, activities));
     }
 
     #isRaisedBy = (activity) => {

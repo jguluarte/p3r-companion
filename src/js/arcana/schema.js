@@ -1,5 +1,8 @@
 import { z } from "zod";
 
-export const Schema = z.object({
+const SocialBond = z.strictObject({ character: z.string() });
+
+export const Schema = z.strictObject({
     name: z.string(),
+    social_bond: SocialBond.optional(),
 });
