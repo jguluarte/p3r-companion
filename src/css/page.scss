@@ -468,7 +468,6 @@ main {
         --header-gap: 14px;
         --header-wrap: wrap;
         --header-size: 15px;
-        --name-size: 30px;
         --level-value-size: 18px;
         --stat-gap: 12px;
         --subheading-size: 12px;
@@ -482,12 +481,21 @@ main {
         --element-name-size: 12px;
         --element-affinity-size: 13px;
 
+        // between the heart item's label and its item, in the item's cap
+        // heights
+        $heart-item-gap: 0.75;
+
+        // the name's capitals reach from the top of the heart item's label to
+        // the foot of its item, as the label, the gap and the item add up
+        --name-size: calc(
+            var(--subheading-size) + #{1 + $heart-item-gap} * var(--header-size)
+        );
+
         display: grid;
         gap: $box-gap;
         padding-block: $box-gap;
 
         @media (width <= $page-width-phone) {
-            --name-size: 24px;
             --element-columns: 5;
             --element-stamp-size: 30px;
         }
@@ -496,7 +504,6 @@ main {
             --header-gap: 10px;
             --header-wrap: nowrap;
             --header-size: 13px;
-            --name-size: 22px;
             --level-value-size: 14px;
             --stat-gap: 6px;
             --subheading-size: 11px;
@@ -551,16 +558,22 @@ main {
         header {
             display: flex;
             flex-wrap: var(--header-wrap);
-            align-items: center;
+            align-items: last baseline;
             gap: var(--header-gap);
             font-size: var(--header-size);
             text-wrap-mode: var(--header-wrap);
+
+            // the name and the heart item's two lines each run from the top
+            // of their capitals to their baseline
+            name,
+            heart-item > * {
+                text-box: trim-both cap alphabetic;
+            }
 
             name {
                 font-size: var(--name-size);
                 font-weight: 700;
                 letter-spacing: -0.01em;
-                line-height: 1.05;
             }
 
             arcana {
@@ -592,6 +605,7 @@ main {
             // after the level, leaving the row's right end to the tabs
             heart-item {
                 display: grid;
+                row-gap: $heart-item-gap * 1cap;
 
                 // at the right end where the tabs aren't in its row: a phone
                 // gives them a row of their own, and with room for both
@@ -610,7 +624,6 @@ main {
                 // its tracking
                 title {
                     margin-right: -$subheading-tracking;
-                    line-height: 1;
                 }
             }
 
