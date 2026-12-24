@@ -3,6 +3,7 @@ import personasYaml from "@data/personas.yaml?raw";
 
 import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
+import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
@@ -28,10 +29,15 @@ export class UnknownTimeOfDay extends Error {
     }
 }
 
-const isSameSave = (save, other) => {
-    const registered = new Set(save.registered);
+const isSameSet = (list, other) => {
+    return new Set(list).symmetricDifference(new Set(other)).size === 0;
+};
 
-    return registered.symmetricDifference(new Set(other.registered)).size === 0;
+const isSameSave = (save, other) => {
+    const isSameCompendium = isSameSet(save.registered, other.registered);
+    const isSameCompleted = isSameSet(save.completed, other.completed);
+
+    return isSameCompendium && isSameCompleted;
 };
 
 const isConflict = (deviceSave, accountSave) => {
@@ -59,12 +65,13 @@ export class Game {
 
     #account;
 
-    constructor(personas = [], registered, account, conflict = null) {
+    constructor(personas = [], save, account, conflict = null) {
         // The save doesn't record which DLC packs the player owns
         const fusable = personas.filter((persona) => !persona.isDLC);
 
         this.personas = personas;
-        this.compendium = new Compendium(registered, this.#save);
+        this.compendium = new Compendium(save?.registered, this.#save);
+        this.activities = new Activities(save?.completed, this.#save);
         this.normalFusion = new NormalFusion(fusable);
         this.#account = account;
         this.conflict = conflict;
@@ -83,7 +90,7 @@ export class Game {
         if (isConflict(deviceSave, accountSave)) {
             const conflict = new Conflict(deviceSave, account);
 
-            return new Game(personas, deviceSave.registered, null, conflict);
+            return new Game(personas, deviceSave, null, conflict);
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
@@ -91,7 +98,7 @@ export class Game {
 
         const save = deviceSave ?? accountSave;
 
-        return new Game(personas, save?.registered, account);
+        return new Game(personas, save, account);
     }
 
     static #everyPersona() {
@@ -101,6 +108,7 @@ export class Game {
     #save = () => {
         const save = {
             registered: this.compendium.registered,
+            completed: this.activities.ids,
             savedAt: new Date().toISOString(),
         };
 

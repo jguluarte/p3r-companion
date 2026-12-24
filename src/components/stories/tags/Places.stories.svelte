@@ -3,13 +3,12 @@
 
     import { LOCATION } from "@constants";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { raw } from "@js/schedule/test/fixtures.js";
 
     import Day from "../../schedule/Day.svelte";
 
     const { Story } = defineMeta({ title: "Tags/Places", render: inDay });
 
-    const places = [...Object.values(LOCATION), raw.karaokeSolo.location];
+    const places = Object.values(LOCATION);
 
     const date = new Date("2009-04-21");
     const text = "An activity";
