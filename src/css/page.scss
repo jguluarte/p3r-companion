@@ -551,7 +551,7 @@ main {
         header {
             display: flex;
             flex-wrap: var(--header-wrap);
-            align-items: baseline;
+            align-items: last baseline;
             gap: var(--header-gap);
             font-size: var(--header-size);
             text-wrap-mode: var(--header-wrap);
