@@ -208,7 +208,7 @@ export const arsene = {
     name: "Arsene",
     arcana: "fool",
     level: 23,
-    dlc: "p5r-1",
+    prerequisite: [{ dlc: "p5r-1" }],
     stats: {
         [STAT.strength]: 17,
         [STAT.magic]: 17,

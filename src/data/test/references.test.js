@@ -23,6 +23,8 @@ const missing = (named, known) => [
 
 const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
 
+const prerequisitesOf = ({ prerequisite }) => prerequisite ?? [];
+
 describe("arcana.yaml", () => {
     test("holds each Arcana the game has, once", () => {
         const names = arcana.map(({ name }) => name).toSorted();
@@ -60,7 +62,8 @@ describe("personas.yaml", () => {
     });
 
     test("names only DLC packs dlc_packs.yaml has", () => {
-        const named = personas.map((persona) => persona.dlc).filter(Boolean);
+        const prerequisites = personas.flatMap(prerequisitesOf);
+        const named = prerequisites.map((prerequisite) => prerequisite.dlc);
         const known = dlc.map(({ id }) => id);
 
         const unknown = missing(named, known);

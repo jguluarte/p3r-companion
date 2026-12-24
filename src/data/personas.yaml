@@ -52,7 +52,8 @@
 - name: Arsene
   arcana: fool
   level: 23
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: dark a
   stats:
     strength: 17
@@ -165,7 +166,8 @@
 - name: Izanagi
   arcana: fool
   level: 46
-  dlc: p4g
+  prerequisite:
+    - dlc: p4g
   inherit: elec a
   stats:
     strength: 31
@@ -276,7 +278,8 @@
 - name: Satanael
   arcana: fool
   level: 89
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: almighty
   stats:
     strength: 63
@@ -446,7 +449,8 @@
 - name: Zorro
   arcana: magician
   level: 22
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: wind a
   stats:
     strength: 13
@@ -520,7 +524,8 @@
 - name: Mercurius
   arcana: magician
   level: 43
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: wind a
   stats:
     strength: 23
@@ -710,7 +715,8 @@
 - name: Johanna
   arcana: priestess
   level: 28
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: wind a
   stats:
     strength: 19
@@ -818,7 +824,8 @@
 - name: Anat
   arcana: priestess
   level: 53
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: wind a
   stats:
     strength: 36
@@ -953,7 +960,8 @@
 - name: Milady
   arcana: empress
   level: 36
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: ice a
   stats:
     strength: 27
@@ -998,7 +1006,8 @@
 - name: Astarte
   arcana: empress
   level: 54
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: ice a
   stats:
     strength: 42
@@ -1222,7 +1231,8 @@
 - name: Goemon
   arcana: emperor
   level: 27
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: ice a
   stats:
     strength: 24
@@ -1292,7 +1302,8 @@
 - name: Kamu Susano-o
   arcana: emperor
   level: 47
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: ice a
   stats:
     strength: 40
@@ -1688,7 +1699,8 @@
 - name: Carmen
   arcana: lovers
   level: 19
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: fire a
   stats:
     strength: 8
@@ -1791,7 +1803,8 @@
 - name: Hecate
   arcana: lovers
   level: 42
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: fire a
   stats:
     strength: 22
@@ -1972,7 +1985,8 @@
 - name: Captain Kidd
   arcana: chariot
   level: 18
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: elec a
   stats:
     strength: 14
@@ -2042,7 +2056,8 @@
 - name: Seiten Taisei
   arcana: chariot
   level: 40
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: elec a
   stats:
     strength: 30
@@ -2257,7 +2272,8 @@
 - name: Robin Hood
   arcana: justice
   level: 37
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: light a
   stats:
     strength: 25
@@ -2328,7 +2344,8 @@
 - name: Loki (DLC)
   arcana: justice
   level: 60
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: dark a
   stats:
     strength: 44
@@ -3979,7 +3996,8 @@
 - name: Magatsu-Izanagi
   arcana: tower
   level: 50
-  dlc: p4g
+  prerequisite:
+    - dlc: p4g
   inherit: fire a
   stats:
     strength: 42
@@ -4232,7 +4250,8 @@
 - name: Cendrillon
   arcana: star
   level: 36
-  dlc: p5r-1
+  prerequisite:
+    - dlc: p5r-1
   inherit: light a
   stats:
     strength: 25
@@ -4307,7 +4326,8 @@
 - name: Vanadis
   arcana: star
   level: 58
-  dlc: p5r-2
+  prerequisite:
+    - dlc: p5r-2
   inherit: light a
   stats:
     strength: 43
@@ -4498,7 +4518,8 @@
 - name: Kaguya
   arcana: moon
   level: 34
-  dlc: p4g
+  prerequisite:
+    - dlc: p4g
   inherit: ice a
   stats:
     strength: 19
