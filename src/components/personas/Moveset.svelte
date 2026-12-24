@@ -14,7 +14,7 @@
 
     {#each persona.moveset.innate as skill (skill)}
         <move role="listitem">
-            <level>Innate</level>
+            <innate>Innate</innate>
             {@render details(skill)}
         </move>
     {/each}

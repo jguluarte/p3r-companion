@@ -654,12 +654,46 @@ main {
         }
 
         moveset {
+            $columns: [learned] auto [name] auto [type] auto [cost] 1fr;
+
+            grid-template-columns: $columns;
+
+            move {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: subgrid;
+                align-items: baseline;
+                row-gap: 2px;
+            }
+
+            innate,
+            level {
+                @include tag;
+                text-align: center;
+            }
+
+            innate {
+                --tag-color: var(--arcana-color);
+            }
+
+            name {
+                font-weight: 600;
+            }
+
             type {
-                text-transform: capitalize;
+                @include label;
+            }
+
+            cost {
+                font: 0.8em $mono-font;
+                color: $text-color-alt;
             }
 
             description {
-                display: block;
+                grid-column: name / -1;
+                font-size: 0.875em;
+                font-style: italic;
+                color: $text-color-alt;
             }
         }
     }
