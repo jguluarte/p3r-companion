@@ -1997,31 +1997,21 @@
       rank: 3
       answers: [Any]
   evening:
-    - location: paulownia mall
-      sub_location: club escapade
-      text: Monk upstairs
-    - location: paulownia mall
-      sub_location: club escapade
-      text: Bartender downstairs
-    - location: paulownia mall
-      sub_location: club escapade
-      text: Both dancers
-    - location: paulownia mall
-      sub_location: club escapade
-      text: The two by the fortune teller
-    - location: paulownia mall
-      sub_location: club escapade
-      text: Bartender again
-    - location: paulownia mall
-      sub_location: club escapade
-      text: Drinks in order
-      answers: [Margarita, Bloody Mary, Screwdriver, Oolong Tea]
-    - type: social
-      arcana: tower
+    - arcana: tower
       location: paulownia mall
       sub_location: club escapade
       text: Monk
       rank: 1
+      steps:
+        - Monk upstairs
+        - Bartender downstairs
+        - Both dancers
+        - The two by the fortune teller
+        - Bartender, drinks in order
+        - Margarita
+        - Bloody Mary
+        - Screwdriver
+        - Oolong Tea
 
 - date: 2009-09-11
   morning:

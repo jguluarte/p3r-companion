@@ -109,6 +109,21 @@ describe("an activity's answers", () => {
     });
 });
 
+describe("a line's steps", () => {
+    test("are each checked off by their words, in order", () => {
+        render(Activity, { props: { activity: fixture.streetMusician } });
+
+        const checkbox = (name) => screen.getByRole("checkbox", { name });
+
+        expect(screen.getAllByRole("checkbox")).toEqual([
+            checkbox("magician Street musician → magician 1"),
+            checkbox("Listen by the fountain"),
+            checkbox("Ask about the song"),
+            checkbox("Bring a coffee"),
+        ]);
+    });
+});
+
 describe("a compendium's line", () => {
     test("is checked off by its tag and words", () => {
         render(Activity, { props: { activity: fixture.havePixie } });

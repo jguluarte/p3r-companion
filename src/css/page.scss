@@ -1138,6 +1138,11 @@ month {
             }
         }
 
+        steps {
+            display: grid;
+            padding-left: $line-text-inset;
+        }
+
         social-link-event {
             --schedule-color: var(--arcana-color);
 

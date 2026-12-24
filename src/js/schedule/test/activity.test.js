@@ -63,6 +63,16 @@ describe("an activity", () => {
 
         expect(fixture.practiceWithTeammate.answer_branches).toEqual(branches);
     });
+
+    test("holds its steps, in order", () => {
+        const steps = [
+            "Listen by the fountain",
+            "Ask about the song",
+            "Bring a coffee",
+        ];
+
+        expect(fixture.streetMusician.steps).toEqual(steps);
+    });
 });
 
 describe("an activity's tags", () => {
@@ -228,6 +238,13 @@ describe("an activity's entry", () => {
         const practice = { ...fixture.raw.practiceWithTeammate, answers };
 
         expect(() => schema.ActivityTypes.parse(practice)).toThrow(ZodError);
+    });
+
+    test("refuses a step with steps of its own", () => {
+        const steps = [{ text: "Ask about the song", steps: ["Hum it back"] }];
+        const musician = { ...fixture.raw.streetMusician, steps };
+
+        expect(() => schema.ActivityTypes.parse(musician)).toThrow(ZodError);
     });
 
     test("refuses a spot without the place it's in", () => {

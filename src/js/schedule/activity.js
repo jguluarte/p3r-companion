@@ -27,12 +27,7 @@ class BaseActivity {
     }
 }
 
-export class Activity extends BaseActivity {
-    constructor(data) {
-        super(data);
-        this.activities = (data.activities ?? []).map(activityFactory);
-    }
-}
+export class Activity extends BaseActivity { }
 
 class RankedActivity extends Activity {
     constructor(data) {

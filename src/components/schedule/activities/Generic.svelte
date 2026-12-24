@@ -1,11 +1,11 @@
 <script>
     import Tags from "./Tags.svelte";
-    import Activity from "./Activity.svelte";
+    import Steps from "./Steps.svelte";
     import Answers from "./Answers.svelte";
 
     let   { activity, withTitle, children, ...rest } = $props();
 
-    const { story, tags, activities } = $derived(activity);
+    const { story, tags, steps } = $derived(activity);
 
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
@@ -32,11 +32,5 @@
 
     {@render details?.()}
 
-    {#if activities?.length}
-        <nested>
-            {#each activities as subActivity}
-                <Activity activity={subActivity} />
-            {/each}
-        </nested>
-    {/if}
+    {#if steps} <Steps {steps} /> {/if}
 </activity>
