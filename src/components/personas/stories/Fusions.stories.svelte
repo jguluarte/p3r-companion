@@ -5,7 +5,7 @@
     import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
-    import FusionRecipes from "../FusionRecipes.svelte";
+    import Fusions from "../fusions/Fusions.svelte";
 
     const personas = [
         fixture.pixie,
@@ -33,8 +33,8 @@
     const on = (screen) => ({ viewport: { value: screen } });
 
     const { Story } = defineMeta({
-        title: "Personas/FusionRecipes",
-        component: FusionRecipes,
+        title: "Personas/Fusions",
+        component: Fusions,
         render: inPersona,
         args: { persona: fixture.jackFrost },
         ...defaultView({ sveltekit_experimental: { state: { page } } }),
@@ -44,7 +44,7 @@
 {#snippet inPersona(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
-            <FusionRecipes {...args} />
+            <Fusions {...args} />
         </persona>
     </main>
 {/snippet}
