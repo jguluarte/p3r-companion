@@ -482,11 +482,6 @@ main {
         --element-name-size: 12px;
         --element-affinity-size: 13px;
 
-        // the name's row, filled by the heart item's label and item, a line each
-        --name-row-height: calc(
-            #{$body-line-height} * (var(--subheading-size) + var(--header-size))
-        );
-
         display: grid;
         gap: $box-gap;
         padding-block: $box-gap;
@@ -556,7 +551,7 @@ main {
         header {
             display: flex;
             flex-wrap: var(--header-wrap);
-            align-items: baseline;
+            align-items: center;
             gap: var(--header-gap);
             font-size: var(--header-size);
             text-wrap-mode: var(--header-wrap);
@@ -565,7 +560,7 @@ main {
                 font-size: var(--name-size);
                 font-weight: 700;
                 letter-spacing: -0.01em;
-                line-height: var(--name-row-height);
+                line-height: 1.05;
             }
 
             arcana {
@@ -597,7 +592,6 @@ main {
             // after the level, leaving the row's right end to the tabs
             heart-item {
                 display: grid;
-                align-self: start;
 
                 // at the right end where the tabs aren't in its row: a phone
                 // gives them a row of their own, and with room for both
@@ -616,6 +610,7 @@ main {
                 // its tracking
                 title {
                     margin-right: -$subheading-tracking;
+                    line-height: 1;
                 }
             }
 
