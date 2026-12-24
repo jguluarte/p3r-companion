@@ -1,3 +1,4 @@
+import { flushSync } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
@@ -31,12 +32,25 @@ function renderDetail(persona) {
     return container.querySelector("persona");
 }
 
+function chooseTab(name) {
+    screen.getByRole("tab", { name }).click();
+    flushSync();
+}
+
+function renderFusion(persona) {
+    const detail = renderDetail(persona);
+
+    chooseTab("Fusion");
+
+    return detail;
+}
+
 function renderRecipes(persona) {
-    return renderDetail(persona).querySelector("recipes");
+    return renderFusion(persona).querySelector("recipes");
 }
 
 function renderRecipesUsing(persona) {
-    return renderDetail(persona).querySelector("recipes-using");
+    return renderFusion(persona).querySelector("recipes-using");
 }
 
 function register(...registered) {
@@ -91,6 +105,47 @@ describe("a Persona's detail", () => {
         const detail = renderDetail(fixture.jackFrost);
 
         expect(detail.dataset.arcana).toBe(fixture.jackFrost.arcana.name);
+    });
+});
+
+describe("a Persona's panels", () => {
+    test("open on Battle", () => {
+        renderDetail(fixture.jackFrost);
+
+        expect(screen.getByRole("tabpanel", { name: "Battle" })).toBeTruthy();
+        expect(screen.queryByRole("tabpanel", { name: "Fusion" })).toBeNull();
+    });
+
+    test("show Fusion once its tab is chosen, and hide Battle", () => {
+        renderDetail(fixture.jackFrost);
+        chooseTab("Fusion");
+
+        expect(screen.getByRole("tabpanel", { name: "Fusion" })).toBeTruthy();
+        expect(screen.queryByRole("tabpanel", { name: "Battle" })).toBeNull();
+    });
+
+    test("show Battle again once its tab is chosen, and hide Fusion", () => {
+        renderDetail(fixture.jackFrost);
+        chooseTab("Fusion");
+        chooseTab("Battle");
+
+        expect(screen.getByRole("tabpanel", { name: "Battle" })).toBeTruthy();
+        expect(screen.queryByRole("tabpanel", { name: "Fusion" })).toBeNull();
+    });
+
+    test("mark the chosen tab as selected", () => {
+        renderDetail(fixture.jackFrost);
+        chooseTab("Fusion");
+
+        const fusion = screen.getByRole("tab", { name: "Fusion" });
+
+        expect(screen.getByRole("tab", { selected: true })).toBe(fusion);
+    });
+
+    test("leave Fusion off for a DLC Persona", () => {
+        renderDetail(fixture.arsene);
+
+        expect(screen.queryByRole("tab", { name: "Fusion" })).toBeNull();
     });
 });
 
@@ -163,7 +218,8 @@ describe("a Persona's stats", () => {
 describe("a Persona's affinities", () => {
     test("name its affinity to each element", () => {
         const persona = renderDetail(fixture.jackFrost);
-        const affinities = within(persona.querySelector("affinities"));
+        const row = persona.querySelector("elemental-affinities");
+        const affinities = within(row);
         const elements = Object.values(ELEMENT);
         const fireWeak = affinityLabel(ELEMENT.fire, AFFINITY.weak);
         const iceNull = affinityLabel(ELEMENT.ice, AFFINITY.null);
@@ -365,7 +421,9 @@ describe("a Persona's recipes", () => {
     });
 
     test("are left off for a DLC Persona", () => {
-        expect(renderRecipes(fixture.arsene)).toBeNull();
+        const detail = renderDetail(fixture.arsene);
+
+        expect(detail.querySelector("recipes")).toBeNull();
     });
 });
 
@@ -454,6 +512,8 @@ describe("a Persona's recipes using it", () => {
     });
 
     test("are left off for a DLC Persona", () => {
-        expect(renderRecipesUsing(fixture.arsene)).toBeNull();
+        const detail = renderDetail(fixture.arsene);
+
+        expect(detail.querySelector("recipes-using")).toBeNull();
     });
 });

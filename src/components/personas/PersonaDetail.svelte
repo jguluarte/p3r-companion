@@ -6,6 +6,13 @@
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
+
+    const id = $props.id();
+
+    let isFusionShown = $state(false);
+
+    const showBattle = () => isFusionShown = false;
+    const showFusion = () => isFusionShown = true;
 </script>
 
 <persona data-arcana={persona.arcana.name}>
@@ -13,22 +20,53 @@
         <name>{persona.name}</name>
         <arcana>{persona.arcana.name}</arcana>
         <level>Lvl <value>{persona.level}</value></level>
+
+        {#if !persona.isDLC}
+            <tablist role="tablist">
+                <button
+                    id="{id}-battle"
+                    role="tab"
+                    aria-selected={!isFusionShown}
+                    onclick={showBattle}
+                >
+                    Battle
+                </button>
+
+                <button
+                    id="{id}-fusion"
+                    role="tab"
+                    aria-selected={isFusionShown}
+                    onclick={showFusion}
+                >
+                    Fusion
+                </button>
+            </tablist>
+        {/if}
     </header>
 
-    <affinities>
-        <title>Affinities</title>
+    <battle
+        role="tabpanel"
+        aria-labelledby="{id}-battle"
+        hidden={isFusionShown}
+    >
         <ElementalAffinities {persona} />
-    </affinities>
 
-    <Stats {persona} />
+        <Stats {persona} />
 
-    <Moveset {persona} />
-
-    {#if !persona.isSpecialFusion && !persona.isDLC}
-        <Recipes {persona} />
-    {/if}
+        <Moveset {persona} />
+    </battle>
 
     {#if !persona.isDLC}
-        <RecipesUsing {persona} />
+        <lineage
+            role="tabpanel"
+            aria-labelledby="{id}-fusion"
+            hidden={!isFusionShown}
+        >
+            {#if !persona.isSpecialFusion}
+                <Recipes {persona} />
+            {/if}
+
+            <RecipesUsing {persona} />
+        </lineage>
     {/if}
 </persona>

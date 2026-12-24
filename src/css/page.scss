@@ -139,6 +139,7 @@ $unregistered-opacity: 0.7;
     @include label(0.08em);
     font-size: 12px;
     color: $text-color-alt;
+    text-wrap-mode: nowrap;
 
     border-bottom: 3px solid transparent;
 }
@@ -280,6 +281,23 @@ body {
 }
 
 // ===========================
+// Tabs
+// ===========================
+
+// a tab that shows its panel, in the look of the header's sections
+[role="tab"] {
+    background: none;
+    border: 0;
+    border-radius: 0;
+
+    @include tab;
+
+    &[aria-selected="true"] {
+        @include selected-tab;
+    }
+}
+
+// ===========================
 // Settings
 // ===========================
 
@@ -393,6 +411,32 @@ settings {
 // Main
 // ===========================
 
+// Taller than a phone on its side, so the top of a Persona's page stays in
+// place and what is under it scrolls
+@mixin tall-screen {
+    @media (height > $page-height-phone) {
+        @content;
+    }
+}
+
+// A computer or an iPad on its side, with room for a Persona's battle and
+// fusion panels side by side
+@mixin room-for-both-panels {
+    @media (orientation: landscape) and (height > $page-height-phone) {
+        @content;
+    }
+}
+
+// Whatever holds the page, the app's body or a story's root, gives the
+// headers their height and a Persona the rest of the screen
+:has(> main > persona) {
+    @include tall-screen {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+    }
+}
+
 main {
     max-width: $page-width-desktop;
     margin: auto;
@@ -403,20 +447,27 @@ main {
         outline: none;
     }
 
+    &:has(> persona) {
+        @include tall-screen {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+        }
+    }
+
     > persona {
         $arcana-mark: 10px;
         $segment-gap: 3px;
+        $box-gap: 12px;
+        $box-corner-radius: 10px;
 
         --section-gap: 28px;
-        --block-inset: 28px;
         --header-gap: 14px;
         --header-wrap: wrap;
-        --rule-gap: 18px;
         --header-size: 15px;
-        --name-size: 40px;
+        --name-size: 30px;
         --level-value-size: 18px;
         --stat-gap: 12px;
-        --stat-columns: 1fr;
         --subheading-size: 12px;
         --bar-height: 12px;
         --stat-value-size: 18px;
@@ -424,35 +475,25 @@ main {
         --element-columns: 10;
         --element-inset: 10px 4px;
         --element-gap: 4px;
-        --element-stamp-size: 40px;
+        --element-stamp-size: 48px;
         --element-name-size: 12px;
         --element-affinity-size: 13px;
 
         display: grid;
-        gap: var(--section-gap);
-        padding-block: var(--block-inset);
-
-        // Any landscape window taller than a phone's: an iPad on its side
-        @media (orientation: landscape) and (height > $page-height-phone) {
-            --section-gap: 20px;
-            --block-inset: 22px 32px;
-            --name-size: 32px;
-            --stat-columns: 1fr 1fr;
-        }
+        gap: $box-gap;
+        padding-block: $box-gap;
 
         @media (width <= $page-width-phone) {
             --section-gap: 22px;
-            --block-inset: 16px;
-            --name-size: 30px;
+            --name-size: 24px;
             --element-columns: 5;
+            --element-stamp-size: 30px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
             --section-gap: 12px;
-            --block-inset: 10px;
             --header-gap: 10px;
             --header-wrap: nowrap;
-            --rule-gap: 8px;
             --header-size: 13px;
             --name-size: 22px;
             --level-value-size: 14px;
@@ -468,6 +509,30 @@ main {
             --element-affinity-size: 12px;
         }
 
+        @include tall-screen {
+            grid-template-rows: auto minmax(0, 1fr);
+            height: 100%;
+        }
+
+        @include room-for-both-panels {
+            grid-template:
+                "header lineage" auto
+                "battle lineage" minmax(0, 1fr);
+            grid-template-columns: 2fr 1fr;
+
+            header {
+                grid-area: header;
+            }
+
+            battle {
+                grid-area: battle;
+            }
+
+            lineage {
+                grid-area: lineage;
+            }
+        }
+
         value {
             font-weight: 700;
             font-variant-numeric: tabular-nums;
@@ -479,10 +544,8 @@ main {
             flex-wrap: var(--header-wrap);
             align-items: baseline;
             gap: var(--header-gap);
-            padding-bottom: var(--rule-gap);
             font-size: var(--header-size);
             text-wrap-mode: var(--header-wrap);
-            border-bottom: $edge;
 
             name {
                 font-size: var(--name-size);
@@ -516,6 +579,25 @@ main {
                     font-size: var(--level-value-size);
                 }
             }
+
+            // The tabs sit in the name row's open space, on a line of their
+            // own on a phone, and go once both panels have room
+            tablist {
+                display: flex;
+                margin-left: auto;
+
+                @media (width <= $page-width-phone) {
+                    flex-basis: 100%;
+                }
+
+                @include room-for-both-panels {
+                    display: none;
+                }
+
+                [role="tab"] {
+                    flex: 1;
+                }
+            }
         }
 
         title {
@@ -525,7 +607,72 @@ main {
             font-size: var(--subheading-size);
         }
 
-        affinities,
+        // a panel shows while its tab is chosen, and always once both have
+        // room
+        battle[hidden],
+        lineage[hidden] {
+            display: none;
+
+            @include room-for-both-panels {
+                display: grid;
+            }
+        }
+
+        // The affinities in one long row, with the stats and the moves side
+        // by side under it, reaching the foot of the screen once the lineage
+        // sits beside them
+        battle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-content: start;
+            gap: $box-gap;
+
+            @include tall-screen {
+                overflow: auto;
+            }
+
+            @include room-for-both-panels {
+                grid-template-rows: auto 1fr;
+            }
+
+            @media (width <= $page-width-phone) {
+                grid-template-columns: 1fr;
+            }
+
+            elemental-affinities {
+                grid-column: 1 / -1;
+            }
+        }
+
+        // The recipes for and using the Persona, stacked, or side by side
+        // where an iPad upright or a phone on its side gives the width
+        lineage {
+            display: grid;
+            align-items: start;
+            gap: var(--section-gap);
+
+            @include tall-screen {
+                overflow: auto;
+            }
+
+            @media (orientation: portrait) and (width > $page-width-phone),
+                (height <= $page-height-phone) {
+                grid-auto-columns: 1fr;
+                grid-auto-flow: column;
+            }
+        }
+
+        stats,
+        moveset,
+        lineage {
+            align-content: start;
+            padding: $box-gap;
+
+            background: $bg-color-alt;
+            border: $edge;
+            border-radius: $box-corner-radius;
+        }
+
         moveset,
         recipes,
         recipes-using {
@@ -555,8 +702,8 @@ main {
             display: grid;
             grid-template-columns: repeat(var(--element-columns), 1fr);
             border: $edge;
-            border-radius: 10px;
-            overflow: hidden;
+            border-radius: $box-corner-radius;
+            overflow: clip;
 
             acronym {
                 display: none;
@@ -573,15 +720,6 @@ main {
 
                 &:last-child {
                     border-right: 0;
-                }
-
-                // An iPad on its side is short on height and has the width
-                // for the stamp beside its words
-                @media (orientation: landscape) and (height > $page-height-phone) {
-                    grid-template-areas:
-                        "stamp element"
-                        "stamp affinity";
-                    column-gap: 8px;
                 }
 
                 @media (width <= $page-width-phone) {
@@ -605,8 +743,7 @@ main {
 
         stats {
             display: grid;
-            grid-template-columns: var(--stat-columns);
-            gap: var(--stat-gap) 24px;
+            gap: var(--stat-gap);
 
             attribute {
                 display: grid;
