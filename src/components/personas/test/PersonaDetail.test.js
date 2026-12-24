@@ -279,49 +279,59 @@ describe("a Persona's moves", () => {
 });
 
 describe("a Persona's recipes", () => {
-    test("name both Personas of each pair registered", () => {
-        register(fixture.pixie, fixture.silky, fixture.omoikane);
-
-        const recipes = renderRecipes(fixture.jackFrost);
-        const pairs = [...recipes.querySelectorAll("pair")].map(namesIn);
-
-        expect(pairs).toEqual([
-            [fixture.pixie.name, fixture.omoikane.name],
-            [fixture.silky.name, fixture.omoikane.name],
-        ]);
-    });
-
     describe("with Pixie and Omoikane registered", () => {
         beforeEach(() => register(fixture.pixie, fixture.omoikane));
 
         test("show an ingredient's Arcana and level", () => {
             renderRecipes(fixture.jackFrost);
 
-            const name = fixture.omoikane.name;
+            const name = fixture.pixie.name;
             const link = screen.getByRole("link", { name });
-            const omoikane = within(link.closest("ingredient"));
-            const arcana = fixture.omoikane.arcana.name;
-            const level = `Lvl ${fixture.omoikane.level}`;
+            const pixie = within(link.closest("ingredient"));
+            const arcana = fixture.pixie.arcana.name;
+            const level = `Lvl ${fixture.pixie.level}`;
 
-            expect(omoikane.getByText(arcana)).toBeTruthy();
-            expect(omoikane.getByText(level)).toBeTruthy();
+            expect(pixie.getByText(arcana)).toBeTruthy();
+            expect(pixie.getByText(level)).toBeTruthy();
         });
 
-        test("leave out a pair with a Persona not registered", () => {
+        test("list a pair with a Persona not registered", () => {
             const recipes = renderRecipes(fixture.jackFrost);
             const pairs = [...recipes.querySelectorAll("pair")].map(namesIn);
 
             expect(pairs).toEqual([
                 [fixture.pixie.name, fixture.omoikane.name],
+                [fixture.silky.name, fixture.omoikane.name],
             ]);
         });
 
-        test("count the pairs left out", () => {
-            const recipes = within(renderRecipes(fixture.jackFrost));
+        test("link a Persona not registered to its page", () => {
+            renderRecipes(fixture.jackFrost);
 
-            expect(
-                recipes.getByText("Hidden until registered: 1"),
-            ).toBeTruthy();
+            const name = fixture.silky.name;
+            const silky = screen.getByRole("link", { name });
+
+            expect(silky.getAttribute("href")).toBe(`#/personas/${name}`);
+        });
+
+        test("mark a Persona not registered", () => {
+            renderRecipes(fixture.jackFrost);
+
+            const name = fixture.silky.name;
+            const link = screen.getByRole("link", { name });
+            const silky = link.closest("ingredient");
+
+            expect(silky.dataset.registered).toBe("false");
+        });
+
+        test("mark a registered Persona", () => {
+            renderRecipes(fixture.jackFrost);
+
+            const name = fixture.pixie.name;
+            const link = screen.getByRole("link", { name });
+            const pixie = link.closest("ingredient");
+
+            expect(pixie.dataset.registered).toBe("true");
         });
     });
 

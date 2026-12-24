@@ -7,29 +7,21 @@
 
     const { normalFusion, compendium } = page.data.game;
 
-    const isFromRegistered = (pair) =>
-        pair.every((ingredient) => compendium.has(ingredient));
-
     const recipes = $derived(
         normalFusion.recipesFor(persona)
-    );
-
-    const fromRegistered = $derived(
-        recipes.filter((pair) => isFromRegistered(pair))
-    );
-
-    const withUnregistered = $derived(
-        recipes.filter((pair) => !isFromRegistered(pair))
     );
 </script>
 
 <recipes>
     <title>Recipes</title>
 
-    {#each fromRegistered as pair}
+    {#each recipes as pair}
         <pair>
             {#each pair as ingredient (ingredient.name)}
-                <ingredient data-arcana={ingredient.arcana.name}>
+                <ingredient
+                    data-arcana={ingredient.arcana.name}
+                    data-registered={compendium.has(ingredient)}
+                >
                     <name><PersonaLink persona={ingredient} /></name>
                     <arcana>{ingredient.arcana.name}</arcana>
                     <level>Lvl {ingredient.level}</level>
@@ -37,12 +29,6 @@
             {/each}
         </pair>
     {/each}
-
-    {#if withUnregistered.length}
-        <hidden-pairs>
-            Hidden until registered: {withUnregistered.length}
-        </hidden-pairs>
-    {/if}
 
     {#if !recipes.length}
         <none>None</none>
