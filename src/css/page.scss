@@ -788,21 +788,26 @@ main:has(> persona.one-screen) {
     }
 }
 
-// A phone's fusions tab holds to the screen too, so the recipes scroll
-// inside their panel under the Persona's name and tabs
-@include tight-screen {
-    :has(> main > persona.one-screen nav [value="fusions"]:checked) {
+// An upright phone holds to the screen too, under the Persona's name and
+// tabs: the fusions tab's recipes scroll inside their panel, and on the
+// battle tab the skills give up their room and scroll inside theirs
+@media (width < $page-width-tablet) {
+    :has(> main > persona.one-screen) {
         @include rows-under-two-bars;
         height: 100dvh;
     }
 
-    main:has(> persona.one-screen nav [value="fusions"]:checked) {
+    main:has(> persona.one-screen) {
         margin-block: 0;
     }
 
-    main > persona.one-screen:has(nav [value="fusions"]:checked) {
+    main > persona.one-screen {
         @include rows-under-two-bars;
         height: 100%;
+
+        &:has(nav [value="battle"]:checked) {
+            grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+        }
     }
 }
 
@@ -832,11 +837,16 @@ main > persona.one-screen {
         --name-size: 30px;
         --header-gap: 14px;
         --skill-row-height: 44px;
-        --stat-gap: 10px;
         --bar-height: 14px;
-        --element-stamp-size: 60px;
-        --element-inset: 14px 4px 12px;
         --element-gap: 4px;
+
+        // The stamps and the stat rows take their size from the screen's
+        // height, so a short one tightens them before anything clips: a
+        // stamp is 60px at an iPad's 834 and shrinks to 20px by 500
+        --stat-gap: clamp(4px, 1.2dvh, 10px);
+        --element-stamp-size: clamp(20px, 12dvh - 40px, 60px);
+        --element-inset: clamp(4px, 2dvh - 3px, 14px) 4px
+            clamp(4px, 2dvh - 5px, 12px);
         --element-name-size: 13px;
         --element-affinity-size: 14px;
 
