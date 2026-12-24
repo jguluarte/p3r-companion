@@ -1,8 +1,13 @@
 import { z } from "zod";
 
+import { listify } from "@js/utils.js";
 import { AFFINITY, ELEMENT, STAT } from "@constants";
 
 const OneTo99 = z.int().min(1).max(99);
+
+const InnateOrLevel = z.union([z.literal("innate"), OneTo99]);
+
+const SkillNames = listify(z.string());
 
 const isEachOnce = (recipe) => new Set(recipe).size === recipe.length;
 
@@ -39,6 +44,8 @@ export const Schema = z
 
         stats: z.record(z.enum(STAT), OneTo99),
         defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
+
+        moveset: z.record(InnateOrLevel, SkillNames),
     })
     .superRefine(refuseRecipeWithItself);
 
