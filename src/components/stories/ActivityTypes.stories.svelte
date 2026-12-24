@@ -1,13 +1,14 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
 
     import Month from "../schedule/Month.svelte";
 
-    const { Story } = defineMeta({ title: "Activity types" });
+    const { Story } = defineMeta({ title: "Activity types", ...defaultView() });
 
     const date = new Date("2009-04-21");
 

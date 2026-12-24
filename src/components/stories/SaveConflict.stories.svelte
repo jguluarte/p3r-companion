@@ -3,6 +3,7 @@
     import scheduleYaml from "@data/schedule.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
@@ -17,7 +18,7 @@
         title: "Save conflict",
         component: SaveConflict,
         render: overSchedule,
-        parameters: { sveltekit_experimental: { state: { page } } },
+        ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
