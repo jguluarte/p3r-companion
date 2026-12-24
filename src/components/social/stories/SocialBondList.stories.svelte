@@ -3,34 +3,42 @@
 
     import { page } from "$app/state";
 
+    import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Timeline } from "@js/schedule/timeline.js";
-    import { fool } from "@js/social_bond/test/fixtures.js";
-    import { foolRank1, foolRank2 } from "@js/schedule/test/fixtures.js";
+    import * as arcana from "@js/arcana/test/fixtures.js";
+    import { MajorArcana } from "@js/arcana/arcana.svelte.js";
+    import {
+        raw,
+        foolRank1,
+        foolRank2,
+        timelineOf,
+    } from "@js/schedule/test/fixtures.js";
 
     import Header from "../../Header.svelte";
     import SocialPage from "../../../routes/social/+page.svelte";
 
-    const timeline = new Timeline([]);
+    const timeline = timelineOf(raw.foolRank1, raw.foolRank2);
+    const majorArcana = new MajorArcana([arcana.fool]);
 
-    const gameHaving = (completed) => {
+    const dataHaving = (completed) => {
         const log = completed.map(({ id }) => id);
 
-        return new Game([], { log }, null, null, timeline, [fool]);
+        return { game: new Game([], { log }), timeline, majorArcana };
     };
 
-    const onSocial = (game) => {
-        const socialPage = { route: { id: "/social" }, data: { game } };
+    const onSocial = (data) => {
+        const socialPage = { route: { id: "/social" }, data };
 
         return { sveltekit_experimental: { state: { page: socialPage } } };
     };
 
-    const noBondFormed = gameHaving([]);
-    const foolFormed = gameHaving([foolRank1, foolRank2]);
+    const noBondFormed = dataHaving([]);
+    const foolFormed = dataHaving([foolRank1, foolRank2]);
 
     const { Story } = defineMeta({
         title: "Social/SocialBondList",
         render: onItsPage,
+        ...defaultView(),
     });
 </script>
 

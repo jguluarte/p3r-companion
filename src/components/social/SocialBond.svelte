@@ -1,17 +1,18 @@
 <script>
     import { page } from "$app/state";
 
-    import { SocialBond } from "@js/social_bond/social_bond.js";
+    import { MAX_RANK } from "@constants";
 
-    let { bond } = $props();
+    let { arcana } = $props();
 
-    const { game } = page.data;
+    const { game, timeline } = page.data;
 
-    const rank = $derived(game.activities.bondRank(bond));
+    const rankUps = $derived(timeline.rankUpsOf(arcana));
+    const rank = $derived(game.activities.bondRank(rankUps));
 </script>
 
-<social-bond data-arcana={bond.arcana.name}>
-    <arcana>{bond.arcana.name}</arcana>
-    <rank>Rank {rank}/{SocialBond.MAX_RANK}</rank>
-    <character>{bond.character}</character>
+<social-bond data-arcana={arcana.name}>
+    <arcana>{arcana.name}</arcana>
+    <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
+    <character>{arcana.character}</character>
 </social-bond>

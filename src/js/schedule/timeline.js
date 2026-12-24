@@ -43,6 +43,12 @@ export class Timeline {
     get activities() {
         return this.days.flatMap((day) => day.activities);
     }
+
+    rankUpsOf(arcana) {
+        const rankUps = this.activities.filter((line) => line.hasRankUp);
+
+        return rankUps.filter((line) => line.arcana === arcana.name);
+    }
 }
 
 export class Day {

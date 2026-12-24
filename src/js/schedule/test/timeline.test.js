@@ -2,6 +2,7 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
+import * as arcana from "@js/arcana/test/fixtures.js";
 import { Day, DuplicateIds, Timeline } from "@js/schedule/timeline.js";
 
 import * as fixture from "./fixtures.js";
@@ -23,6 +24,23 @@ describe("the Timeline", () => {
         const load = () => Timeline.fromYAML([{ date, dark_hour: darkHour }]);
 
         expect(load).toThrow(DuplicateIds);
+    });
+});
+
+describe("an Arcana's rank-ups", () => {
+    test("are the Schedule's lines of its Arcana that carry a rank", () => {
+        const timeline = fixture.timelineOf(
+            raw.foolRank1,
+            raw.foolStory,
+            raw.kazushi,
+            raw.goIntoBookworms,
+            raw.wildDuckBurger,
+            raw.foolRank2,
+        );
+
+        const rankUps = timeline.rankUpsOf(arcana.fool);
+
+        expect(rankUps).toEqual([fixture.foolRank1, fixture.foolRank2]);
     });
 });
 

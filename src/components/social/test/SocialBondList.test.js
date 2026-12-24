@@ -1,9 +1,9 @@
 import { cleanup, render } from "@testing-library/svelte";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
-import { fool } from "@js/social_bond/test/fixtures.js";
-import { foolRank1 } from "@js/schedule/test/fixtures.js";
+import { Timeline } from "@js/schedule/timeline.js";
+import * as arcana from "@js/arcana/test/fixtures.js";
 
 import SocialBondList from "@components/social/SocialBondList.svelte";
 
@@ -11,28 +11,29 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
+beforeEach(() => {
+    page.data.game = new Game([]);
+    page.data.timeline = new Timeline([]);
+});
+
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
 
-function renderList(socialBonds, completed) {
-    const log = completed.map(({ id }) => id);
-
-    page.data.game = new Game([], { log });
-
-    const { container } = render(SocialBondList, { props: { socialBonds } });
+function renderList(formed) {
+    const { container } = render(SocialBondList, { props: { formed } });
 
     return container;
 }
 
 describe("the Social Bond list", () => {
-    test("shows each bond it's handed", () => {
-        const list = renderList([fool], [foolRank1]);
+    test("shows the bond of each Arcana it's handed", () => {
+        const list = renderList([arcana.fool]);
 
         expect(list.querySelectorAll("social-bond")).toHaveLength(1);
     });
 
     test("says to keep playing, while it's handed none", () => {
-        const list = renderList([], []);
+        const list = renderList([]);
 
         expect(list.querySelector("p").textContent).toBe(
             "Keep playing to unlock your first social bond!",

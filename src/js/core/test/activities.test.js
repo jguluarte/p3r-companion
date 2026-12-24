@@ -1,7 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { Activities } from "@js/core/activities.js";
-import { fool } from "@js/social_bond/test/fixtures.js";
 import {
     foolRank1,
     foolRank2,
@@ -58,10 +57,12 @@ describe("the activities", () => {
 });
 
 describe("a Social Bond's rank", () => {
+    const rankUps = [foolRank1, foolRank2];
+
     test("is 0 before any of its rank-ups is completed", () => {
         const activities = new Activities([], vi.fn());
 
-        expect(activities.bondRank(fool)).toBe(0);
+        expect(activities.bondRank(rankUps)).toBe(0);
     });
 
     test("is the highest rank completed", () => {
@@ -70,13 +71,13 @@ describe("a Social Bond's rank", () => {
         activities.complete(foolRank1);
         activities.complete(foolRank2);
 
-        expect(activities.bondRank(fool)).toBe(2);
+        expect(activities.bondRank(rankUps)).toBe(2);
     });
 
     test("reaches past a rank-up that isn't completed", () => {
         const activities = new Activities([foolRank2.id], vi.fn());
 
-        expect(activities.bondRank(fool)).toBe(2);
+        expect(activities.bondRank(rankUps)).toBe(2);
     });
 
     test("drops when its highest rank-up is uncompleted", () => {
@@ -85,6 +86,6 @@ describe("a Social Bond's rank", () => {
 
         activities.uncomplete(foolRank2);
 
-        expect(activities.bondRank(fool)).toBe(1);
+        expect(activities.bondRank(rankUps)).toBe(1);
     });
 });

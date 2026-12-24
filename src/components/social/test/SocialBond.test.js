@@ -2,8 +2,13 @@ import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
-import { fool } from "@js/social_bond/test/fixtures.js";
-import { foolRank1, foolRank2 } from "@js/schedule/test/fixtures.js";
+import * as arcana from "@js/arcana/test/fixtures.js";
+import {
+    raw,
+    foolRank1,
+    foolRank2,
+    timelineOf,
+} from "@js/schedule/test/fixtures.js";
 
 import SocialBond from "@components/social/SocialBond.svelte";
 
@@ -14,19 +19,21 @@ vi.mock("$app/state", () => ({ page }));
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
 
-function renderCard(bond, completed) {
+function renderCard(completed) {
     const log = completed.map(({ id }) => id);
 
     page.data.game = new Game([], { log });
+    page.data.timeline = timelineOf(raw.foolRank1, raw.foolRank2);
 
-    const { container } = render(SocialBond, { props: { bond } });
+    const props = { arcana: arcana.fool };
+    const { container } = render(SocialBond, { props });
 
     return container.querySelector("social-bond");
 }
 
 describe("a Social Bond's card", () => {
     test("shows its Arcana, its character and its rank out of 10", () => {
-        const card = renderCard(fool, [foolRank1, foolRank2]);
+        const card = renderCard([foolRank1, foolRank2]);
 
         expect(card.querySelector("arcana").textContent).toBe("fool");
         expect(card.querySelector("character").textContent).toBe("S.E.E.S.");
@@ -34,8 +41,8 @@ describe("a Social Bond's card", () => {
     });
 
     test("carries its Arcana for the stylesheet to colour", () => {
-        const card = renderCard(fool, [foolRank1]);
+        const card = renderCard([foolRank1]);
 
-        expect(card.dataset.arcana).toBe(fool.arcana.name);
+        expect(card.dataset.arcana).toBe(arcana.fool.name);
     });
 });

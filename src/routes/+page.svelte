@@ -4,7 +4,7 @@
 
     let { data } = $props();
 
-    const timeline = $derived(data.game.timeline);
+    const timeline = $derived(data.timeline);
 
     const months = $derived(
         Map.groupBy(

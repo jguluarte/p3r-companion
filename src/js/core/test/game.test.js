@@ -8,16 +8,10 @@ import {
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
-import * as bond from "@js/social_bond/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { UnknownPersona } from "@js/core/roster.js";
-import { Timeline } from "@js/schedule/timeline.js";
 import { Device, Account } from "@js/core/storage.js";
-import {
-    foolRank1,
-    stayAwake,
-    buyTakoyaki,
-} from "@js/schedule/test/fixtures.js";
+import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", () => {
@@ -66,35 +60,6 @@ describe("the game's available Personas", () => {
         const game = new Game(personas, { owned_dlc: ["p5r-1"] });
 
         expect(game.availablePersonas).toEqual(personas);
-    });
-});
-
-describe("the game's Social Bonds", () => {
-    test("are raised by the Schedule's lines of their Arcana", () => {
-        const { socialBonds } = Game.new();
-        const fool = socialBonds.find(({ arcana }) => arcana.name === "fool");
-
-        expect(fool.rankUps[0].id).toBe("4-18_evening_fool_rank-1");
-    });
-});
-
-describe("the game's formed Social Bonds", () => {
-    test("are the ones with a completed rank-up", () => {
-        const save = { log: [foolRank1.id] };
-        const timeline = new Timeline([]);
-        const socialBonds = [bond.fool];
-        const game = new Game([], save, null, null, timeline, socialBonds);
-
-        expect(game.formedSocialBonds).toEqual([bond.fool]);
-    });
-
-    test("leave out one with no completed rank-up", () => {
-        const save = { log: [] };
-        const timeline = new Timeline([]);
-        const socialBonds = [bond.fool];
-        const game = new Game([], save, null, null, timeline, socialBonds);
-
-        expect(game.formedSocialBonds).toEqual([]);
     });
 });
 
