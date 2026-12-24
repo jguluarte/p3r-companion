@@ -13,7 +13,7 @@
 </script>
 
 <recipes>
-    <title>Recipes</title>
+    <title>Recipes for {persona.name}</title>
 
     {#each recipes as pair}
         <pair>
