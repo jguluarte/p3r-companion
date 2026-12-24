@@ -22,7 +22,7 @@
     const fortuna = everyPersona.find(({ name }) => name === "Fortuna");
 
     function registering(...names) {
-        const game = new Game(everyPersona, names);
+        const game = new Game(everyPersona, { registered: names });
         const page = { data: { game } };
 
         return { sveltekit_experimental: { state: { page } } };
