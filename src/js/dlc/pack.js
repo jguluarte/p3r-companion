@@ -28,6 +28,8 @@ export function dlcPackWithId(id) {
     return pack;
 }
 
+export const everyDLCPack = () => [...PACKS.values()];
+
 export class UnknownDLCPack extends Error {
     constructor(id) {
         super(`No DLC pack has the id ${id}`);

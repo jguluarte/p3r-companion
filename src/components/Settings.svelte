@@ -2,6 +2,10 @@
     import { tick } from "svelte";
     import { afterNavigate } from "$app/navigation";
 
+    import DLCPacks from "@components/settings/DLCPacks.svelte";
+
+    let { game } = $props();
+
     let isOpen = $state(false);
 
     let panel, dismissButton, settingsButton;
@@ -70,4 +74,6 @@
         <h2>Settings</h2>
         <button bind:this={dismissButton} onclick={closeButton}>Close</button>
     </heading>
+
+    <DLCPacks packs={game.dlcPacks} ownedDLC={game.ownedDLC} />
 </settings>
