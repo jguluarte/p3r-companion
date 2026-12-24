@@ -60,12 +60,12 @@
     {/key}
 
     {#if isFusable}
-        <lineage
+        <fusion
             role="tabpanel"
             aria-labelledby="{id}-fusion"
             hidden={!isFusionChosen}
         >
             <FusionRecipes {persona} />
-        </lineage>
+        </fusion>
     {/if}
 </persona>

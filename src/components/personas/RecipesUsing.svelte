@@ -27,7 +27,7 @@
     />
 
     {#each recipes as { partner, result } (partner.name)}
-        <fusion>
+        <recipe>
             <Ingredient persona={partner} />
 
             <result
@@ -38,7 +38,7 @@
                 <arcana>{result.arcana.name}</arcana>
                 <level>Lvl {result.level}</level>
             </result>
-        </fusion>
+        </recipe>
     {/each}
 
     {#if !recipes.length}

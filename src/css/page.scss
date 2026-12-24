@@ -516,11 +516,11 @@ main {
             }
         }
 
-        &:has(> lineage) {
+        &:has(> fusion) {
             @include room-for-both-panels {
                 grid-template:
-                    "header lineage" auto
-                    "battle lineage" minmax(0, 1fr);
+                    "header fusion" auto
+                    "battle fusion" minmax(0, 1fr);
                 grid-template-columns: 2fr 1fr;
 
                 header {
@@ -531,8 +531,8 @@ main {
                     grid-area: battle;
                 }
 
-                lineage {
-                    grid-area: lineage;
+                fusion {
+                    grid-area: fusion;
                 }
             }
         }
@@ -610,7 +610,7 @@ main {
         }
 
         battle[hidden],
-        lineage[hidden] {
+        fusion[hidden] {
             display: none;
 
             @include room-for-both-panels {
@@ -619,7 +619,7 @@ main {
         }
 
         // The affinities in one long row, with the stats and the moves side
-        // by side under it, reaching the foot of the screen once the lineage
+        // by side under it, reaching the foot of the screen once the fusion
         // sits beside them
         battle {
             display: grid;
@@ -646,14 +646,14 @@ main {
 
         // The fusion section fills its panel, held to the panel's height so
         // its lists scroll under their filters
-        lineage {
+        fusion {
             display: grid;
             grid-template-rows: minmax(0, 1fr);
         }
 
         stats,
         moveset,
-        lineage {
+        fusion {
             align-content: start;
             padding: $box-inset;
 
@@ -671,7 +671,7 @@ main {
         }
 
         pair,
-        fusion {
+        recipe {
             display: grid;
             grid-template-columns: 1fr 1fr;
         }
