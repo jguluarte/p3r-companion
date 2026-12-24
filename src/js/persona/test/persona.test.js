@@ -121,3 +121,45 @@ describe("a Persona's affinity to an element", () => {
         );
     });
 });
+
+describe("a Persona's skills", () => {
+    test("name each skill with the level it is learned at", () => {
+        const mabufu = { name: "Mabufu", level: 10 };
+
+        expect(fixture.jackFrost.skills[2]).toEqual(mabufu);
+    });
+
+    test("come in the data's order", () => {
+        const names = fixture.jackFrost.skills.map((skill) => skill.name);
+
+        expect(names).toEqual([
+            "Bufu",
+            "Pulinpa",
+            "Mabufu",
+            "Sonic Punch",
+            "Freeze Boost",
+            "Ice Boost",
+        ]);
+    });
+
+    test("are refused with a level over 99", () => {
+        const skills = [{ skill: "Dia", level: 100 }];
+        const pixie = { ...fixture.raw.pixie, skills };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+});
+
+describe("whether a Persona's skill is innate", () => {
+    test("it is where the skill is learned at the Persona's own level", () => {
+        const bufu = fixture.jackFrost.skills[0];
+
+        expect(fixture.jackFrost.isInnate(bufu)).toBe(true);
+    });
+
+    test("it isn't where the skill is learned at a later level", () => {
+        const mabufu = fixture.jackFrost.skills[2];
+
+        expect(fixture.jackFrost.isInnate(mabufu)).toBe(false);
+    });
+});

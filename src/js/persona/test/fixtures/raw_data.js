@@ -15,6 +15,13 @@ export const pixie = {
         [ELEMENT.ice]: AFFINITY.weak,
         [ELEMENT.elec]: AFFINITY.resist,
     },
+    skills: [
+        { skill: "Dia", level: 2 },
+        { skill: "Pulinpa", level: 2 },
+        { skill: "Zio", level: 4 },
+        { skill: "Tarukaja", level: 5 },
+        { skill: "Resist Confuse", level: 6 },
+    ],
 };
 
 export const nekomata = {
@@ -32,6 +39,14 @@ export const nekomata = {
         [ELEMENT.elec]: AFFINITY.weak,
         [ELEMENT.wind]: AFFINITY.resist,
     },
+    skills: [
+        { skill: "Agi", level: 3 },
+        { skill: "Rakunda", level: 3 },
+        { skill: "Power Slash", level: 4 },
+        { skill: "Resist Distress", level: 5 },
+        { skill: "Marin Karin", level: 6 },
+        { skill: "Maragi", level: 8 },
+    ],
 };
 
 export const jackFrost = {
@@ -49,6 +64,14 @@ export const jackFrost = {
         [ELEMENT.fire]: AFFINITY.weak,
         [ELEMENT.ice]: AFFINITY.null,
     },
+    skills: [
+        { skill: "Bufu", level: 8 },
+        { skill: "Pulinpa", level: 8 },
+        { skill: "Mabufu", level: 10 },
+        { skill: "Sonic Punch", level: 11 },
+        { skill: "Freeze Boost", level: 12 },
+        { skill: "Ice Boost", level: 13 },
+    ],
 };
 
 export const blackFrost = {
@@ -69,6 +92,16 @@ export const blackFrost = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.repel,
     },
+    skills: [
+        { skill: "Maeiga", level: 37 },
+        { skill: "Bufula", level: 37 },
+        { skill: "Matarukaja", level: 37 },
+        { skill: "Agidyne", level: 38 },
+        { skill: "Dark Boost", level: 39 },
+        { skill: "Bufudyne", level: 40 },
+        { skill: "Fast Heal", level: 42 },
+        { skill: "Resist Light", level: 43 },
+    ],
 };
 
 export const arsene = {
@@ -87,4 +120,13 @@ export const arsene = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.resist,
     },
+    skills: [
+        { skill: "Eiga", level: 23 },
+        { skill: "Fatal End", level: 23 },
+        { skill: "Dark Driver", level: 23 },
+        { skill: "Evil Smile", level: 24 },
+        { skill: "Vacuum Slash", level: 25 },
+        { skill: "Maeiga", level: 27 },
+        { skill: "Survival Trick", level: 29 },
+    ],
 };

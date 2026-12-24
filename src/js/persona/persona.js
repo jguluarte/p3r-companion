@@ -14,6 +14,8 @@ export class Persona {
         this.isDLC = data.dlc;
         this.fusionType = data.fusion;
 
+        this.skills = data.skills;
+
         for (const stat of Object.values(STAT)) {
             this.stats.set(stat, data.stats[stat]);
         }
@@ -33,5 +35,9 @@ export class Persona {
 
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
+    }
+
+    isInnate(skill) {
+        return skill.level === this.level;
     }
 }
