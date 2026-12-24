@@ -38,6 +38,21 @@ $persona-leave: 0.3s;
     text-transform: uppercase;
 }
 
+// a label boxed in its --tag-color, dim until its value sets one
+@mixin tag {
+    --tag-color: #{$text-color-alt};
+
+    padding: 4px 7px 3px;
+
+    @include label;
+    line-height: 1;
+    color: var(--tag-color);
+
+    background: tint(var(--tag-color), 16%);
+    border: 1px solid tint(var(--tag-color), 45%);
+    border-radius: 4px;
+}
+
 @mixin subheading {
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -487,6 +502,7 @@ main {
         title {
             @include subheading;
             display: block;
+            grid-column: 1 / -1;
             font-size: var(--subheading-size);
         }
 
@@ -593,10 +609,6 @@ main {
             grid-template-columns: var(--stat-columns);
             gap: var(--stat-gap) 24px;
 
-            title {
-                grid-column: 1 / -1;
-            }
-
             attribute {
                 display: grid;
                 grid-template-columns: 28px 1fr 26px;
@@ -642,12 +654,52 @@ main {
         }
 
         moveset {
+            $columns: [learned] auto [name] auto [type] auto [cost] 1fr;
+
+            grid-template-columns: $columns;
+
+            move {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: subgrid;
+                align-items: baseline;
+                row-gap: 2px;
+            }
+
+            innate,
+            level {
+                @include tag;
+                text-align: center;
+            }
+
+            innate {
+                --tag-color: var(--arcana-color);
+            }
+
+            name {
+                font-weight: 600;
+            }
+
             type {
-                text-transform: capitalize;
+                @include label;
+
+                @each $type, $color in $skill-type-colors {
+                    &[data-type="#{$type}"] {
+                        color: $color;
+                    }
+                }
+            }
+
+            cost {
+                font: 0.8em $mono-font;
+                color: $text-color-alt;
             }
 
             description {
-                display: block;
+                grid-column: name / -1;
+                font-size: 0.875em;
+                font-style: italic;
+                color: $text-color-alt;
             }
         }
     }
@@ -971,23 +1023,14 @@ month {
             }
 
             tags > * {
-                --tag-color: #{$text-color-alt};
+                @include tag;
 
                 // with the space after each tag in the markup, a 7px gap
                 margin-right: 3px;
-                padding: 4px 7px 3px;
 
                 display: inline-block;
                 vertical-align: 2px;
                 white-space: nowrap;
-
-                @include label;
-                line-height: 1;
-                color: var(--tag-color);
-
-                background: tint(var(--tag-color), 16%);
-                border: 1px solid tint(var(--tag-color), 45%);
-                border-radius: 4px;
             }
 
             tag {
