@@ -8,7 +8,7 @@
     let   { activity, withTitle, children, ...rest } = $props();
 
     const { game } = page.data;
-    const { story, tags, steps, trophy } = $derived(activity);
+    const { story, tags, flags, steps, trophy } = $derived(activity);
 
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
@@ -27,7 +27,7 @@
     <Answers answers={activity.answers} />
 {/snippet}
 
-<activity class:story data-type={activity.type} {...rest}>
+<activity class={flags} class:story data-type={activity.type} {...rest}>
     <label>
         <input type="checkbox" checked={isCompleted} {onchange} />
 

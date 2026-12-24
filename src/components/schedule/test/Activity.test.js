@@ -36,9 +36,18 @@ describe("an activity's line", () => {
     });
 
     test("tags it for the stylesheet to colour by type", () => {
+        render(Activity, { props: { activity: fixture.findKey } });
+
+        expect(screen.getByText("request").dataset.type).toBe("request");
+    });
+
+    test("carries its flags for the stylesheet to style the line", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
-        expect(screen.getByText("money").dataset.type).toBe("money");
+        const name = "money Sell all materials (under ¥40,000 total? reload)";
+        const line = screen.getByRole("checkbox", { name }).closest("activity");
+
+        expect(line.matches(".money")).toBe(true);
     });
 
     test("shows its flags after its other tags", () => {

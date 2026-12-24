@@ -116,13 +116,17 @@ $social-stats: academics, charm, courage;
 
 $schedule-color: (
     "stat":     $carnation,
-    "money":    $sunflower,
     "job":      $sunflower,
-    "warning":  $sunflower,
     "persona":  $velvet,
     "fusion":   $velvet,
     "request":  $teal,
     "linked episode": $rose,
+);
+
+// Flags that colour their line, keyed as constants.js names them
+$flag-color: (
+    "money":    $sunflower,
+    "warning":  $sunflower,
 );
 
 // Places, keyed as schedule.yaml names them

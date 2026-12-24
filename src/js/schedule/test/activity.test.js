@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { JOB } from "@constants";
+import { FLAG, JOB } from "@constants";
 import * as model from "@js/schedule/activity.js";
 import * as schema from "@js/schedule/schema.js";
 
@@ -95,10 +95,6 @@ describe("an activity's tags", () => {
         expect(fixture.buyTakoyaki.tags).toEqual(["strip mall", "octopia"]);
     });
 
-    test("name its type", () => {
-        expect(fixture.sellMaterials.tags).toEqual(["money"]);
-    });
-
     test("end with its flags, in order", () => {
         const tags = ["academics", "dorm", "optional", "hangout"];
 
@@ -160,7 +156,7 @@ describe("an activity's id", () => {
     });
 
     test("names its type", () => {
-        expect(fixture.sellMaterials.id).toBe("4-21_evening_money");
+        expect(fixture.readRequests.id).toBe("4-21_evening_request");
     });
 
     test("leaves out its flags", () => {
@@ -316,6 +312,15 @@ describe("an activity's entry", () => {
         const reachFloor = { ...fixture.raw.reachFloor, floor: 22 };
 
         expect(() => schema.ActivityTypes.parse(reachFloor)).toThrow(ZodError);
+    });
+
+    test("takes every flag the schedule has", () => {
+        for (const flag of Object.values(FLAG)) {
+            const watchMovie = { ...fixture.raw.watchMovie, flags: [flag] };
+            const { flags } = schema.ActivityTypes.parse(watchMovie);
+
+            expect(flags).toEqual([flag]);
+        }
     });
 
     test("refuses a flag the schedule doesn't have", () => {
