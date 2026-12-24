@@ -17,19 +17,18 @@
     const registered = [fixture.pixie.name, fixture.omoikane.name];
 
     const game = new Game(personas, { persona: registered });
-    const page = { route: { id: "/personas/[name]" }, data: { game } };
+
+    export const page = { route: { id: "/personas/[name]" }, data: { game } };
+    export { onItsPage };
 
     const { Story } = defineMeta({
         title: "Personas/PersonaDetail",
+        excludeStories: ["page", "onItsPage"],
         component: PersonaDetail,
         render: onItsPage,
         args: { persona: fixture.jackFrost },
         parameters: { sveltekit_experimental: { state: { page } } },
     });
-
-    function chooseFusion({ canvas }) {
-        canvas.getByRole("tab", { name: "Fusion", hidden: true }).click();
-    }
 </script>
 
 {#snippet onItsPage(args)}
@@ -40,5 +39,4 @@
     </main>
 {/snippet}
 
-<Story name="Battle" />
-<Story name="Fusion" play={chooseFusion} />
+<Story name="Wide" />
