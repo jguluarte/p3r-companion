@@ -6,7 +6,7 @@
     import Ingredient from "./Ingredient.svelte";
     import PersonaLink from "./PersonaLink.svelte";
 
-    let { persona } = $props();
+    let { persona, ...panel } = $props();
 
     const { normalFusion, compendium } = page.data.game;
     const filter = new NameFilter();
@@ -17,7 +17,7 @@
     );
 </script>
 
-<recipes-using>
+<starting-from {...panel}>
     <title>As a component</title>
 
     <input
@@ -44,4 +44,4 @@
     {#if !recipes.length}
         <none>None</none>
     {/if}
-</recipes-using>
+</starting-from>

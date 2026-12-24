@@ -516,11 +516,11 @@ main {
             }
         }
 
-        &:has(> lineage) {
+        &:has(> fusions) {
             @include room-for-both-panels {
                 grid-template:
-                    "header lineage" auto
-                    "battle lineage" minmax(0, 1fr);
+                    "header fusions" auto
+                    "battle fusions" minmax(0, 1fr);
                 grid-template-columns: 2fr 1fr;
 
                 header {
@@ -531,8 +531,8 @@ main {
                     grid-area: battle;
                 }
 
-                lineage {
-                    grid-area: lineage;
+                fusions {
+                    grid-area: fusions;
                 }
             }
         }
@@ -610,7 +610,7 @@ main {
         }
 
         battle[hidden],
-        lineage[hidden] {
+        fusions[hidden] {
             display: none;
 
             @include room-for-both-panels {
@@ -619,8 +619,8 @@ main {
         }
 
         // The affinities in one long row, with the stats and the moves side
-        // by side under it, reaching the foot of the screen once the lineage
-        // sits beside them
+        // by side under it, reaching the foot of the screen once the fusion
+        // panel sits beside them
         battle {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -644,16 +644,9 @@ main {
             }
         }
 
-        // The fusion section fills its panel, held to the panel's height so
-        // its lists scroll under their filters
-        lineage {
-            display: grid;
-            grid-template-rows: minmax(0, 1fr);
-        }
-
         stats,
         moveset,
-        lineage {
+        fusions {
             align-content: start;
             padding: $box-inset;
 
@@ -663,8 +656,6 @@ main {
         }
 
         moveset,
-        recipes,
-        recipes-using,
         special-recipe {
             display: grid;
             gap: var(--title-gap);
@@ -688,12 +679,12 @@ main {
             }
         }
 
-        fusion-recipes {
+        fusions {
             $list-least-width: 320px;
             $list-gap: 20px;
             $both-lists-least-width: 2 * $list-least-width + $list-gap;
 
-            container: fusion-recipes / inline-size;
+            container: fusions / inline-size;
             display: grid;
             grid-template: auto minmax(0, 1fr) / 1fr 1fr;
             gap: var(--title-gap) $list-gap;
@@ -706,9 +697,18 @@ main {
                 border-bottom: $edge;
             }
 
-            tabpanel {
+            // Each list scrolls inside its row, its lines packed at the top
+            resulting-in,
+            starting-from {
                 grid-column: 1 / -1;
+                display: grid;
+                align-content: start;
+                gap: var(--title-gap);
                 overflow: auto;
+
+                &[hidden] {
+                    display: none;
+                }
             }
 
             title {
@@ -732,17 +732,18 @@ main {
                 border-radius: 8px;
             }
 
-            @container fusion-recipes (width >= #{$both-lists-least-width}) {
+            @container fusions (width >= #{$both-lists-least-width}) {
                 tablist {
                     display: none;
                 }
 
-                tabpanel {
+                resulting-in,
+                starting-from {
                     grid-row: 1 / -1;
                     grid-column: auto;
 
                     &[hidden] {
-                        display: block;
+                        display: grid;
                     }
                 }
 
