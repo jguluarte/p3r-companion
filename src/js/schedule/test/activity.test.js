@@ -242,15 +242,9 @@ describe("an activity's entry", () => {
     });
 
     test("refuses a rank that isn't a number", () => {
-        const maxCourage = { ...fixture.raw.maxCourage, rank: "maxed" };
+        const entry = { ...fixture.raw.wildDuckBurger, rank: "maxed" };
 
-        expect(() => schema.ActivityTypes.parse(maxCourage)).toThrow(ZodError);
-    });
-
-    test("refuses a maximum on a Social Link", () => {
-        const kazushi = { ...fixture.raw.kazushi, maximum: true };
-
-        expect(() => schema.ActivityTypes.parse(kazushi)).toThrow(ZodError);
+        expect(() => schema.ActivityTypes.parse(entry)).toThrow(ZodError);
     });
 
     test("for a job reads as a Part-time job", () => {

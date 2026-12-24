@@ -63,12 +63,6 @@ export const wildDuckBurger = {
     rank: 2,
 };
 
-export const maxCourage = {
-    ...wildDuckBurger,
-    rank: 6,
-    maximum: true,
-};
-
 export const studyTogether = {
     type: ACTIVITY_TYPES.STAT,
     stat: SOCIAL_STAT.academics,

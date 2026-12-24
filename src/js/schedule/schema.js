@@ -51,7 +51,6 @@ export const Stat = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.STAT),
     stat: listify(z.enum(SOCIAL_STAT)),
     rank: z.int().optional(),
-    maximum: z.boolean().default(false),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
 export const Job = Activity.safeExtend({

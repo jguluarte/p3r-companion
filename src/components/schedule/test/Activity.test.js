@@ -64,8 +64,10 @@ describe("an activity's line", () => {
         expect(screen.getAllByText("→ courage 2")).toHaveLength(1);
     });
 
-    test("for a stat at its maximum shows the stat maxed", () => {
-        render(Activity, { props: { activity: fixture.maxCourage } });
+    test("for a stat at its top rank shows the stat maxed", () => {
+        const rank = model.Stat.MAX_RANK;
+        const activity = new model.Stat({ ...fixture.wildDuckBurger, rank });
+        render(Activity, { props: { activity } });
 
         expect(screen.getAllByText("→ courage maxed")).toHaveLength(1);
     });
@@ -74,6 +76,14 @@ describe("an activity's line", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
+    });
+
+    test("for a Social Link at a stat's top rank shows the rank", () => {
+        const rank = model.Stat.MAX_RANK;
+        const activity = new model.Social({ ...fixture.kazushi, rank });
+        render(Activity, { props: { activity } });
+
+        expect(screen.getAllByText(`→ chariot ${rank}`)).toHaveLength(1);
     });
 
     test("whose answers branch shows the rank it raises its Arcana to", () => {

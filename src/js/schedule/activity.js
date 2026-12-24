@@ -73,7 +73,9 @@ class RankedActivity extends Activity {
     }
 }
 
-export class Stat extends RankedActivity {}
+export class Stat extends RankedActivity {
+    static MAX_RANK = 6;
+}
 
 export class Job extends Activity {
     static #STATS = Object.freeze({

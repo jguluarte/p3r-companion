@@ -1268,7 +1268,6 @@
       location: dorm
       text: "Dorm computer: Revenge Site Note"
       rank: 6
-      maximum: true
 
 - date: 2009-07-03
   afternoon:
@@ -1615,7 +1614,6 @@
       sub_location: arcade
       text: High School of Youth
       rank: 6
-      maximum: true
 
 - date: 2009-07-28
   evening:
@@ -2153,7 +2151,6 @@
       text: Eat Seafood Full Course
       trophy: Peak Performance
       rank: 6
-      maximum: true
 
 - date: 2009-09-07
   after_school:
