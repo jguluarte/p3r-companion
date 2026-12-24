@@ -2398,7 +2398,7 @@
   evening:
     - type: stat
       stat: academics
-      text: Study with everyone (optional)
+      text: "Optional: study with everyone"
 
 - date: 2009-10-13
   morning:
