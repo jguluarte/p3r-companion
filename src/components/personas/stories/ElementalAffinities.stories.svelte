@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { screens } from "@screens";
     import { AFFINITY, ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
     import { pixie, blackFrost, raw } from "@js/persona/test/fixtures.js";
@@ -12,6 +13,7 @@
         title: "Personas/ElementalAffinities",
         component: ElementalAffinities,
         render: inPersona,
+        parameters: { viewport: { options: screens } },
     });
 
     const pixieWith = (affinity) => {

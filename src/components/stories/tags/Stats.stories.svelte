@@ -1,12 +1,17 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { screens } from "@screens";
     import { Timeline } from "@js/schedule/timeline.js";
     import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
 
     import Day from "../../schedule/Day.svelte";
 
-    const { Story } = defineMeta({ title: "Tags/Stats", render: inDay });
+    const { Story } = defineMeta({
+        title: "Tags/Stats",
+        render: inDay,
+        parameters: { viewport: { options: screens } },
+    });
 
     const date = new Date("2009-04-21");
     const text = "An activity";

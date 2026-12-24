@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { screens } from "@screens";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import PersonaList from "../PersonaList.svelte";
@@ -10,6 +11,7 @@
         title: "Personas/PersonaListEntry",
         component: PersonaListEntry,
         render: inList,
+        parameters: { viewport: { options: screens } },
     });
 </script>
 

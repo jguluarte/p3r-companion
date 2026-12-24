@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { screens } from "@screens";
     import { Persona } from "@js/persona/persona.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -10,6 +11,7 @@
         title: "Personas/Moveset",
         component: Moveset,
         render: inPersona,
+        parameters: { viewport: { options: screens } },
     });
 
     const everyType = Persona.fromYAML({

@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { screens } from "@screens";
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
 
@@ -11,6 +12,7 @@
         title: "Schedule/Activity",
         component: Activity,
         render: inDay,
+        parameters: { viewport: { options: screens } },
     });
 
     const date = new Date("2009-04-21");

@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { screens } from "@screens";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import Stats from "../Stats.svelte";
@@ -9,6 +10,7 @@
         title: "Personas/Stats",
         component: Stats,
         render: inPersona,
+        parameters: { viewport: { options: screens } },
     });
 </script>
 
