@@ -26,7 +26,7 @@ class BaseActivity {
             monthDay,
             this.time,
             this.type,
-            this._identity,
+            this._subject,
             this.location,
             this.sub_location,
         ];
@@ -34,7 +34,7 @@ class BaseActivity {
         return parts.flat().filter(Boolean).join("_");
     }
 
-    get _identity() {
+    get _subject() {
         return [];
     }
 
@@ -84,7 +84,7 @@ export class Job extends Activity {
         return [this.job, ...this.stat, this.location]
     }
 
-    get _identity() {
+    get _subject() {
         return [this.job]
     }
 }
@@ -100,7 +100,7 @@ export class Request extends Activity {
         ]
     }
 
-    get _identity() {
+    get _subject() {
         return [this.request]
     }
 }
@@ -115,7 +115,7 @@ export class LinkedEpisode extends Activity {
         ]
     }
 
-    get _identity() {
+    get _subject() {
         return [this.character, this.episode]
     }
 }

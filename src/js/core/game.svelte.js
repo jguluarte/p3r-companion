@@ -2,10 +2,10 @@ import jsyaml from "js-yaml";
 import personasYaml from "@data/personas.yaml?raw";
 
 import { TIME_OF_DAY } from "@constants";
-import { Schedule } from "./schedule.js";
 import { Compendium } from "./compendium.js";
 import { Device, Account } from "./storage.js";
 import { Persona } from "@js/persona/persona.js";
+import { CompletedActivities } from "./completed-activities.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -34,9 +34,9 @@ const isSameSet = (list, other) => {
 
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.registered, other.registered);
-    const isSameSchedule = isSameSet(save.completed, other.completed);
+    const isSameCompleted = isSameSet(save.completed, other.completed);
 
-    return isSameCompendium && isSameSchedule;
+    return isSameCompendium && isSameCompleted;
 };
 
 const isConflict = (deviceSave, accountSave) => {
@@ -52,7 +52,10 @@ export class Game {
     constructor(personas, save, account) {
         this.personas = personas;
         this.compendium = new Compendium(save?.registered, this.#save);
-        this.schedule = new Schedule(save?.completed, this.#save);
+        this.completedActivities = new CompletedActivities(
+            save?.completed,
+            this.#save,
+        );
         this.#account = account;
     }
 
@@ -85,7 +88,7 @@ export class Game {
     #save = () => {
         const save = {
             registered: this.compendium.registered,
-            completed: this.schedule.completed,
+            completed: this.completedActivities.ids,
             savedAt: new Date().toISOString(),
         };
 
