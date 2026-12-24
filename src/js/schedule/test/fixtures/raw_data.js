@@ -65,6 +65,17 @@ export const washDishes = {
     location: "strip mall",
 };
 
+export const findKey = {
+    request: 7,
+    location: LOCATION.school,
+    text: "Find a lost key",
+};
+
+export const readRequests = {
+    type: ACTIVITY_TYPES.REQUEST,
+    text: "Read through the request list",
+};
+
 export const goToTartarus = {
     location: LOCATION.tartarus,
     text: "Go to Tartarus",
