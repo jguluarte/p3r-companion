@@ -7,6 +7,7 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
+$subheading-tracking: 0.12em;
 $body-line-height: 1.45;
 
 $page-width-phone: 520px;
@@ -60,7 +61,7 @@ $unregistered-opacity: 0.7;
 
 @mixin subheading {
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: $subheading-tracking;
     text-transform: uppercase;
     color: $text-color-alt;
 }
@@ -594,7 +595,14 @@ main {
             // its own
             heart-item {
                 display: grid;
+                justify-items: end;
                 margin-left: auto;
+
+                // the label's last letter ends at the name's right edge, not
+                // its tracking
+                title {
+                    margin-right: -$subheading-tracking;
+                }
             }
 
             tablist {
