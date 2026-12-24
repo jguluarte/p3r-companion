@@ -3056,7 +3056,7 @@
   evening:
     - type: stat
       stat: academics
-      text: Study with Ken and Koromaru (optional)
+      text: "Optional: study with Ken and Koromaru"
 
 - date: 2009-12-10
   after_school:
@@ -3110,7 +3110,7 @@
   evening:
     - type: stat
       stat: academics
-      text: Study with everyone (optional)
+      text: "Optional: study with everyone"
 
 - date: 2009-12-14
   morning:
@@ -3292,7 +3292,8 @@
 
 - date: 2009-12-31
   evening:
-    - text: In your room pick 1, 1 for the good ending path
+    - text: In your room, pick the good ending path
+      answers: [1, 1]
     - text: Ryoji's Linked Episode ending plays if you saw all of them
     - type: social
       arcana: fool
