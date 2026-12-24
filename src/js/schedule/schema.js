@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 import {
-    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES, JOB, LINKED_EPISODE, FLAG
+    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES, JOB, LINKED_EPISODE,
+    FLAG, LOCATION
 } from "@constants";
 
 // js-yaml reads 2009-04-21 as midnight UTC, and the game's days are local
@@ -38,7 +39,7 @@ export const Activity = z.strictObject({
     text: z.string(),
     story: z.boolean().default(false),
     flags: z.array( z.enum(FLAG) ),
-    location: z.string(),
+    location: z.enum(LOCATION),
     sub_location: z.string(),
     answers: z.array(z.any()),
     steps: z.array(z.string()),

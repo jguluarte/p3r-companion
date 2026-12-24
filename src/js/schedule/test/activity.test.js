@@ -194,7 +194,7 @@ describe("an activity's id", () => {
     });
 
     test("for a rank up names the rank, before its place", () => {
-        const id = "4-21_evening_courage_rank-2_strip-mall";
+        const id = "4-21_evening_courage_rank-2_strip-mall_wild-duck-burger";
 
         expect(fixture.wildDuckBurger.id).toBe(id);
     });
@@ -354,6 +354,12 @@ describe("an activity's entry", () => {
 
     test("refuses a spot without the place it's in", () => {
         const { location, ...buyTakoyaki } = fixture.raw.buyTakoyaki;
+
+        expect(() => schema.ActivityTypes.parse(buyTakoyaki)).toThrow(ZodError);
+    });
+
+    test("refuses a spot written as its place", () => {
+        const buyTakoyaki = { ...fixture.raw.buyTakoyaki, location: "octopia" };
 
         expect(() => schema.ActivityTypes.parse(buyTakoyaki)).toThrow(ZodError);
     });

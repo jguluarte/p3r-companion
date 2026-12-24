@@ -26,7 +26,7 @@ export const buyWeapons = {
 };
 
 export const buyTakoyaki = {
-    location: "strip mall",
+    location: LOCATION["strip mall"],
     sub_location: "octopia",
     text: "Buy Weird Takoyaki",
 };
@@ -50,15 +50,16 @@ export const sellMaterials = {
 export const karaokeSolo = {
     type: ACTIVITY_TYPES.STAT,
     stat: SOCIAL_STAT.courage,
-    location: "paulownia mall",
+    location: LOCATION["paulownia mall"],
     text: "Karaoke solo",
 };
 
 export const wildDuckBurger = {
     type: ACTIVITY_TYPES.STAT,
     stat: SOCIAL_STAT.courage,
-    location: "strip mall",
-    text: "Wild Duck Burger",
+    location: LOCATION["strip mall"],
+    sub_location: "wild duck burger",
+    text: "Eat a meal",
     rank: 2,
 };
 
@@ -86,7 +87,7 @@ export const clearMenu = {
 
 export const washDishes = {
     job: JOB.cafe,
-    location: "strip mall",
+    location: LOCATION["strip mall"],
 };
 
 export const findKey = {
@@ -145,7 +146,7 @@ export const streetMusician = {
 export const goIntoBookworms = {
     type: ACTIVITY_TYPES.SOCIAL,
     arcana: "hierophant",
-    location: "strip mall",
+    location: LOCATION["strip mall"],
     text: "Go into Bookworms",
 };
 
