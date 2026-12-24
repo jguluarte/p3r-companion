@@ -280,6 +280,18 @@ describe("the game with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
+    test("holds both saves when completed activities differ", async () => {
+        const savedOnDevice = { ...accountSave, completed: [buyTakoyaki.id] };
+
+        connectAccountHolding(accountSave);
+
+        Device.write(savedOnDevice);
+        const { conflict } = await Game.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
     test("writes neither save while they differ", async () => {
         const account = connectAccountHolding(accountSave);
 
