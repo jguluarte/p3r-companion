@@ -52,6 +52,13 @@ describe("the Arcana chart's YAML", () => {
         expect(() => Chart.parse(chart)).toThrow(ZodError);
     });
 
+    test("is refused with an Arcana written with itself", () => {
+        const chart = rawChart();
+        chart[ARCANA.fool][ARCANA.fool] = ARCANA.fool;
+
+        expect(() => Chart.parse(chart)).toThrow(ZodError);
+    });
+
     test("is refused with a pair written both ways round", () => {
         const chart = rawChart();
         chart[ARCANA.magician][ARCANA.fool] = ARCANA.hierophant;
