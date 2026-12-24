@@ -132,9 +132,10 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: >-
     affinities from SG only (Game8 table garbled, Light weak agrees); special
-    recipe per Game8: Jack Frost + Jack-o'-Lantern + King Frost; heart item from
-    dotesports only; inheritance type not found (megatenwiki P3R section
-    unreachable)
+    recipe per Game8: Jack Frost + Jack-o'-Lantern + King Frost; heart item:
+    dotesports says Black Frostbite, GameFAQs (marendarade's walkthrough,
+    Materials) says Black Frostite, used here; inheritance type not found
+    (megatenwiki P3R section unreachable)
 - name: Ose
   arcana: fool
   level: 41
@@ -384,8 +385,9 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: >-
-    heart item: SG list says Frost Cap, dotesports says Jacktite; inheritance
-    type not found (megatenwiki P3R section unreachable)
+    heart item: SG list says Frost Cap, dotesports and GameFAQs (marendarade's
+    walkthrough, Materials) say Jacktite, used here; inheritance type not found
+    (megatenwiki P3R section unreachable)
 - name: Jack-o'-Lantern
   arcana: magician
   level: 15
@@ -594,8 +596,9 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: >-
     unlock from Game8 only; affinities from SG only (Game8 table garbled); heart
-    item: SG list says Blazing Flame, dotesports says Muspell Rock; inheritance
-    type not found (megatenwiki P3R section unreachable)
+    item: SG list says Blazing Flame, dotesports and GameFAQs (marendarade's
+    walkthrough, Materials) say Muspell Rock, used here; inheritance type not
+    found (megatenwiki P3R section unreachable)
 - name: Futsunushi
   arcana: magician
   level: 74
@@ -677,8 +680,9 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: >-
-    heart item: SG list says Alicorn, dotesports says Soul Sea Driblet;
-    inheritance type not found (megatenwiki P3R section unreachable)
+    heart item: SG list says Alicorn, dotesports and GameFAQs (marendarade's
+    walkthrough, Materials) say Soul Sea Driblet, used here; inheritance type
+    not found (megatenwiki P3R section unreachable)
 - name: High Pixie
   arcana: priestess
   level: 20
