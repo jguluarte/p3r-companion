@@ -15,13 +15,12 @@ export const pixie = {
         [ELEMENT.ice]: AFFINITY.weak,
         [ELEMENT.elec]: AFFINITY.resist,
     },
-    skills: [
-        { skill: "Dia", level: 2 },
-        { skill: "Pulinpa", level: 2 },
-        { skill: "Zio", level: 4 },
-        { skill: "Tarukaja", level: 5 },
-        { skill: "Resist Confuse", level: 6 },
-    ],
+    moveset: {
+        innate: ["Dia", "Pulinpa"],
+        4: "Zio",
+        5: "Tarukaja",
+        6: "Resist Confuse",
+    },
 };
 
 export const nekomata = {
@@ -39,14 +38,13 @@ export const nekomata = {
         [ELEMENT.elec]: AFFINITY.weak,
         [ELEMENT.wind]: AFFINITY.resist,
     },
-    skills: [
-        { skill: "Agi", level: 3 },
-        { skill: "Rakunda", level: 3 },
-        { skill: "Power Slash", level: 4 },
-        { skill: "Resist Distress", level: 5 },
-        { skill: "Marin Karin", level: 6 },
-        { skill: "Maragi", level: 8 },
-    ],
+    moveset: {
+        innate: ["Agi", "Rakunda"],
+        4: "Power Slash",
+        5: "Resist Distress",
+        6: "Marin Karin",
+        8: "Maragi",
+    },
 };
 
 export const jackFrost = {
@@ -64,14 +62,88 @@ export const jackFrost = {
         [ELEMENT.fire]: AFFINITY.weak,
         [ELEMENT.ice]: AFFINITY.null,
     },
-    skills: [
-        { skill: "Bufu", level: 8 },
-        { skill: "Pulinpa", level: 8 },
-        { skill: "Mabufu", level: 10 },
-        { skill: "Sonic Punch", level: 11 },
-        { skill: "Freeze Boost", level: 12 },
-        { skill: "Ice Boost", level: 13 },
-    ],
+    moveset: {
+        innate: ["Bufu", "Pulinpa"],
+        10: "Mabufu",
+        11: "Sonic Punch",
+        12: "Freeze Boost",
+        13: "Ice Boost",
+    },
+};
+
+export const omoikane = {
+    name: "Omoikane",
+    arcana: "hierophant",
+    level: 7,
+    stats: {
+        [STAT.strength]: 4,
+        [STAT.magic]: 8,
+        [STAT.endurance]: 6,
+        [STAT.agility]: 4,
+        [STAT.luck]: 6,
+    },
+    defenses: {
+        [ELEMENT.elec]: AFFINITY.resist,
+        [ELEMENT.dark]: AFFINITY.weak,
+    },
+    moveset: { innate: "Zio" },
+};
+
+export const forneus = {
+    name: "Forneus",
+    arcana: "emperor",
+    level: 7,
+    stats: {
+        [STAT.strength]: 5,
+        [STAT.magic]: 6,
+        [STAT.endurance]: 7,
+        [STAT.agility]: 6,
+        [STAT.luck]: 4,
+    },
+    defenses: {
+        [ELEMENT.ice]: AFFINITY.resist,
+        [ELEMENT.elec]: AFFINITY.weak,
+    },
+    moveset: { innate: "Bufu" },
+};
+
+export const silky = {
+    name: "Silky",
+    arcana: "lovers",
+    level: 5,
+    stats: {
+        [STAT.strength]: 3,
+        [STAT.magic]: 7,
+        [STAT.endurance]: 3,
+        [STAT.agility]: 4,
+        [STAT.luck]: 5,
+    },
+    defenses: {
+        [ELEMENT.fire]: AFFINITY.weak,
+        [ELEMENT.ice]: AFFINITY.resist,
+        [ELEMENT.elec]: AFFINITY.weak,
+    },
+    moveset: { innate: "Bewilder" },
+};
+
+export const tamLin = {
+    name: "Tam Lin",
+    arcana: "lovers",
+    level: 13,
+    stats: {
+        [STAT.strength]: 12,
+        [STAT.magic]: 11,
+        [STAT.endurance]: 8,
+        [STAT.agility]: 10,
+        [STAT.luck]: 5,
+    },
+    defenses: {
+        [ELEMENT.slash]: AFFINITY.resist,
+        [ELEMENT.elec]: AFFINITY.null,
+        [ELEMENT.light]: AFFINITY.resist,
+        [ELEMENT.dark]: AFFINITY.weak,
+    },
+    moveset: { innate: "Power Slash" },
 };
 
 export const blackFrost = {
@@ -92,16 +164,7 @@ export const blackFrost = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.repel,
     },
-    skills: [
-        { skill: "Maeiga", level: 37 },
-        { skill: "Bufula", level: 37 },
-        { skill: "Matarukaja", level: 37 },
-        { skill: "Agidyne", level: 38 },
-        { skill: "Dark Boost", level: 39 },
-        { skill: "Bufudyne", level: 40 },
-        { skill: "Fast Heal", level: 42 },
-        { skill: "Resist Light", level: 43 },
-    ],
+    moveset: { innate: "Bufula" },
 };
 
 export const arsene = {
@@ -120,13 +183,5 @@ export const arsene = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.resist,
     },
-    skills: [
-        { skill: "Eiga", level: 23 },
-        { skill: "Fatal End", level: 23 },
-        { skill: "Dark Driver", level: 23 },
-        { skill: "Evil Smile", level: 24 },
-        { skill: "Vacuum Slash", level: 25 },
-        { skill: "Maeiga", level: 27 },
-        { skill: "Survival Trick", level: 29 },
-    ],
+    moveset: { innate: "Eiga" },
 };

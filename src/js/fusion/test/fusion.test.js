@@ -1,0 +1,68 @@
+import { describe, expect, test } from "vitest";
+
+import { FUSION } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
+import { Persona } from "@js/persona/persona.js";
+import { NormalFusion } from "@js/fusion/fusion.js";
+import * as fixture from "@js/persona/test/fixtures.js";
+
+describe("a pair of Personas", () => {
+    test("makes the lowest of the chart's Arcana at or above its level", () => {
+        const { pixie, nekomata, omoikane, jackFrost } = fixture;
+        const fusion = new NormalFusion([pixie, nekomata, omoikane, jackFrost]);
+
+        expect(fusion.recipesFor(jackFrost)).toEqual([[pixie, omoikane]]);
+    });
+
+    test("with an even sum has its average plus one as its level", () => {
+        const { nekomata, silky, tamLin, forneus } = fixture;
+        const fusion = new NormalFusion([nekomata, silky, tamLin, forneus]);
+
+        // (3 + 7) / 2 + 1 = 6: Silky's 5 is below it, Tam Lin's 13 above
+        expect(fusion.recipesFor(tamLin)).toEqual([[nekomata, forneus]]);
+    });
+
+    test("makes the highest of the chart's Arcana when above them all", () => {
+        const { pixie, nekomata, omoikane } = fixture;
+        const fusion = new NormalFusion([pixie, nekomata, omoikane]);
+
+        expect(fusion.recipesFor(nekomata)).toEqual([[pixie, omoikane]]);
+    });
+
+    test("of one Arcana makes the highest of it at or below its level", () => {
+        const { pixie, silky, tamLin } = fixture;
+        const fusion = new NormalFusion([pixie, silky, tamLin]);
+
+        expect(fusion.recipesFor(silky)).toEqual([[pixie, tamLin]]);
+    });
+
+    test("of one Arcana steps down past either of the pair", () => {
+        const { pixie, silky, tamLin } = fixture;
+        const fusion = new NormalFusion([pixie, silky, tamLin]);
+
+        expect(fusion.recipesFor(pixie)).toEqual([[silky, tamLin]]);
+    });
+
+    test("never makes a special fusion", () => {
+        const { pixie, omoikane } = fixture;
+        const raw = { ...fixture.raw.jackFrost, fusion: FUSION.special };
+        const jackFrost = Persona.fromYAML(raw);
+        const fusion = new NormalFusion([pixie, omoikane, jackFrost]);
+
+        expect(fusion.recipesFor(jackFrost)).toEqual([]);
+    });
+});
+
+describe("the base game's recipes", () => {
+    const game = Game.new();
+
+    const countFor = (persona) =>
+        game.normalFusion.recipesFor(game.persona(persona.name)).length;
+
+    test("are as many as the second site counts without DLC", () => {
+        expect(countFor(fixture.pixie)).toBe(1);
+        expect(countFor(fixture.omoikane)).toBe(7);
+        expect(countFor(fixture.forneus)).toBe(8);
+        expect(countFor(fixture.jackFrost)).toBe(14);
+    });
+});

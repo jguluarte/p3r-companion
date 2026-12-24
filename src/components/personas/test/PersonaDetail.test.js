@@ -1,17 +1,50 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT, STAT, STAT_ACRONYM } from "@constants";
+import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+const personas = [
+    fixture.pixie,
+    fixture.silky,
+    fixture.omoikane,
+    fixture.jackFrost,
+    fixture.blackFrost,
+    fixture.arsene,
+];
+
+beforeEach(() => (page.data.game = new Game(personas)));
+
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderDetail(persona) {
     const { container } = render(PersonaDetail, { props: { persona } });
 
     return container.querySelector("persona");
+}
+
+function renderRecipes(persona) {
+    return renderDetail(persona).querySelector("recipes");
+}
+
+function register(...registered) {
+    const { compendium } = page.data.game;
+
+    registered.forEach((persona) => compendium.register(persona));
+}
+
+function namesIn(pair) {
+    const links = within(pair).getAllByRole("link");
+
+    return links.map((link) => link.textContent);
 }
 
 function statLabel(persona, stat) {
@@ -20,6 +53,14 @@ function statLabel(persona, stat) {
 
 function affinityLabel(element, affinity) {
     return `${element}: ${affinity}`;
+}
+
+function renderMoves(persona) {
+    renderDetail(persona);
+
+    const moves = screen.getByRole("list", { name: "Moves" });
+
+    return within(moves).getAllByRole("listitem");
 }
 
 describe("a Persona's detail", () => {
@@ -207,5 +248,113 @@ describe("a Persona's affinities", () => {
         const ice = screen.getByRole("img", { name: label });
 
         expect(ice.dataset.element).toBe(ELEMENT.ice);
+    });
+});
+
+describe("a Persona's moves", () => {
+    test("are listed in the order it learns them", () => {
+        const moves = renderMoves(fixture.jackFrost);
+
+        expect(moves).toHaveLength(6);
+        expect(within(moves[2]).getByText("Mabufu")).toBeTruthy();
+    });
+
+    test("show the level a move is learned at", () => {
+        const mabufu = renderMoves(fixture.jackFrost)[2];
+
+        expect(within(mabufu).getByText(10)).toBeTruthy();
+    });
+
+    test("say a move the Persona starts with is innate", () => {
+        const bufu = renderMoves(fixture.jackFrost)[0];
+
+        expect(within(bufu).getByText("Innate")).toBeTruthy();
+    });
+
+    test("show a move's type, cost and description", () => {
+        const mabufu = within(renderMoves(fixture.jackFrost)[2]);
+        const description = "Weak Ice damage to all foes, 10% chance of Freeze";
+
+        expect(mabufu.getByText(SKILL_TYPE.ice)).toBeTruthy();
+        expect(mabufu.getByText("10 SP")).toBeTruthy();
+        expect(mabufu.getByText(description)).toBeTruthy();
+    });
+
+    test("show no cost for a passive", () => {
+        const freezeBoost = renderMoves(fixture.jackFrost)[4];
+
+        expect(freezeBoost.querySelector("cost").textContent).toBe("");
+    });
+});
+
+describe("a Persona's recipes", () => {
+    describe("with Pixie and Omoikane registered", () => {
+        beforeEach(() => register(fixture.pixie, fixture.omoikane));
+
+        test("show an ingredient's Arcana and level", () => {
+            renderRecipes(fixture.jackFrost);
+
+            const name = fixture.pixie.name;
+            const link = screen.getByRole("link", { name });
+            const pixie = within(link.closest("ingredient"));
+            const arcana = fixture.pixie.arcana.name;
+            const level = `Lvl ${fixture.pixie.level}`;
+
+            expect(pixie.getByText(arcana)).toBeTruthy();
+            expect(pixie.getByText(level)).toBeTruthy();
+        });
+
+        test("list a pair with a Persona not registered", () => {
+            const recipes = renderRecipes(fixture.jackFrost);
+            const pairs = [...recipes.querySelectorAll("pair")].map(namesIn);
+
+            expect(pairs).toEqual([
+                [fixture.pixie.name, fixture.omoikane.name],
+                [fixture.silky.name, fixture.omoikane.name],
+            ]);
+        });
+
+        test("link a Persona not registered to its page", () => {
+            renderRecipes(fixture.jackFrost);
+
+            const name = fixture.silky.name;
+            const silky = screen.getByRole("link", { name });
+
+            expect(silky.getAttribute("href")).toBe(`#/personas/${name}`);
+        });
+
+        test("mark a Persona not registered", () => {
+            renderRecipes(fixture.jackFrost);
+
+            const name = fixture.silky.name;
+            const link = screen.getByRole("link", { name });
+            const silky = link.closest("ingredient");
+
+            expect(silky.dataset.registered).toBe("false");
+        });
+
+        test("mark a registered Persona", () => {
+            renderRecipes(fixture.jackFrost);
+
+            const name = fixture.pixie.name;
+            const link = screen.getByRole("link", { name });
+            const pixie = link.closest("ingredient");
+
+            expect(pixie.dataset.registered).toBe("true");
+        });
+    });
+
+    test("are None where no pair makes the Persona", () => {
+        const recipes = within(renderRecipes(fixture.pixie));
+
+        expect(recipes.getByText("None")).toBeTruthy();
+    });
+
+    test("are left off for a special fusion", () => {
+        expect(renderRecipes(fixture.blackFrost)).toBeNull();
+    });
+
+    test("are left off for a DLC Persona", () => {
+        expect(renderRecipes(fixture.arsene)).toBeNull();
     });
 });

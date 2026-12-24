@@ -50,6 +50,11 @@ export const [AFFINITY, AFFINITY_ACRONYM] = constantWithAcronyms(
     { normal: "·", weak: "wk", resist: "rs", repel: "rp" },
 );
 
+export const SKILL_TYPE = constantFromList([
+    ...Object.values(ELEMENT),
+    ...strList("ailment recovery support passive"),
+]);
+
 export const FUSION = constantFromList(strList("normal special"));
 
 
