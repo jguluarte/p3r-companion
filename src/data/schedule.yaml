@@ -2064,7 +2064,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 117F
-      text: Open the deepest Monad Passage chest on 117F
+      text: Open the deepest Monad Passage chest
     - location: tartarus
       text: Use a Theurgy with Ken, Koromaru and Shinjiro
       trophy: The Strength of Our Hearts
@@ -2325,7 +2325,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 143F
-      text: Open the 143F chest
+      text: Open the chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -2836,14 +2836,14 @@
       text: Reach floor 172
     - location: tartarus
       sub_location: 171F
-      text: Open the deepest Monad Passage chest on 171F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - flags: [missable]
       location: tartarus
       sub_location: 146F
-      text: Rescue the missing person on floor 146 (a Social Link needs it)
+      text: Rescue the missing person (a Social Link needs it)
     - flags: [optional]
       location: tartarus
       text: Rescue the other 2
@@ -3172,7 +3172,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 197F
-      text: Open the deepest Monad Passage chest on 197F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -3496,7 +3496,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 225F
-      text: Open the deepest Monad Passage chest on 225F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -3909,7 +3909,7 @@
     - flags: [optional]
       location: tartarus
       sub_location: 255F
-      text: Open the deepest Monad Passage chest on 255F
+      text: Open the deepest Monad Passage chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -4060,7 +4060,7 @@
       sub_location: 255F
       text: >-
         Accept the request and beat Elizabeth at the deepest Monad
-        Passage spot on 255F
+        Passage spot
     - type: request
       flags: [optional]
       text: Finish any other Elizabeth requests
