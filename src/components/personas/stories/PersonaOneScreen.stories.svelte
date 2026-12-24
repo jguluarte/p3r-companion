@@ -54,6 +54,7 @@
 {/snippet}
 
 <Story name="Sketch B, computer" globals={on("computer")} />
+<Story name="Sketch B, any size" />
 <Story name="Sketch B, iPad landscape" globals={on("iPadLandscape")} />
 <Story name="Sketch B, iPad portrait" globals={on("iPadPortrait")} />
 <Story name="Sketch B, iPhone" globals={on("iPhone")} />
@@ -76,13 +77,13 @@
     </main>
 {/snippet}
 
-<Story name="Sketch B, stamps 1 (from his)" globals={on("iPadPortrait")}>
+<Story name="Sketch B, stamps 1 (from his)">
     {#snippet template()}
         {@render withStamps(1)}
     {/snippet}
 </Story>
 
-<Story name="Sketch B, stamps 2 (fresh)" globals={on("iPadPortrait")}>
+<Story name="Sketch B, stamps 2 (fresh)">
     {#snippet template()}
         {@render withStamps(2)}
     {/snippet}
