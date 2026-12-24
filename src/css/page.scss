@@ -25,6 +25,15 @@ $box-gap: 12px;
 $box-inset: 12px;
 $box-corner-radius: 10px;
 
+// the box each of a Persona's panels is drawn in
+@mixin box {
+    padding: $box-inset;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: $box-corner-radius;
+}
+
 $underline-offset: 3px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -523,15 +532,6 @@ main {
     > persona {
         $arcana-mark: 10px;
         $segment-gap: 3px;
-
-        // the box each of a Persona's panels is drawn in
-        @mixin box {
-            padding: $box-inset;
-
-            background: $bg-color-alt;
-            border: $edge;
-            border-radius: $box-corner-radius;
-        }
 
         --header-gap: 14px;
         --header-wrap: wrap;
