@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
@@ -20,6 +26,9 @@ const personas = [
     fixture.arsene,
 ];
 
+const recipesFor = { name: "Recipes for" };
+const recipesUsing = { name: "Recipes using" };
+
 beforeEach(() => (page.data.game = new Game(personas)));
 
 afterEach(cleanup);
@@ -35,8 +44,16 @@ function renderRecipes(persona) {
     return renderDetail(persona).querySelector("recipes");
 }
 
-function renderRecipesUsing(persona) {
-    return renderDetail(persona).querySelector("recipes-using");
+async function renderRecipesUsing(persona) {
+    const detail = renderDetail(persona);
+
+    await chooseTab(recipesUsing);
+
+    return detail.querySelector("recipes-using");
+}
+
+function chooseTab(tab) {
+    return fireEvent.click(screen.getByRole("tab", tab));
 }
 
 function register(...registered) {
@@ -363,18 +380,14 @@ describe("a Persona's recipes", () => {
     test("are left off for a special fusion", () => {
         expect(renderRecipes(fixture.blackFrost)).toBeNull();
     });
-
-    test("are left off for a DLC Persona", () => {
-        expect(renderRecipes(fixture.arsene)).toBeNull();
-    });
 });
 
 describe("a Persona's recipes using it", () => {
     describe("with Pixie and Omoikane registered", () => {
         beforeEach(() => register(fixture.pixie, fixture.omoikane));
 
-        test("list each partner with their result", () => {
-            const recipes = renderRecipesUsing(fixture.omoikane);
+        test("list each partner with their result", async () => {
+            const recipes = await renderRecipesUsing(fixture.omoikane);
             const fusions = [...recipes.querySelectorAll("fusion")];
 
             expect(fusions.map(namesIn)).toEqual([
@@ -383,8 +396,8 @@ describe("a Persona's recipes using it", () => {
             ]);
         });
 
-        test("show a result's Arcana and level", () => {
-            const recipes = within(renderRecipesUsing(fixture.pixie));
+        test("show a result's Arcana and level", async () => {
+            const recipes = within(await renderRecipesUsing(fixture.pixie));
 
             const name = fixture.jackFrost.name;
             const link = recipes.getByRole("link", { name });
@@ -396,8 +409,8 @@ describe("a Persona's recipes using it", () => {
             expect(jackFrost.getByText(level)).toBeTruthy();
         });
 
-        test("link a result not registered to its page", () => {
-            const recipes = within(renderRecipesUsing(fixture.pixie));
+        test("link a result not registered to its page", async () => {
+            const recipes = within(await renderRecipesUsing(fixture.pixie));
 
             const name = fixture.jackFrost.name;
             const jackFrost = recipes.getByRole("link", { name });
@@ -405,8 +418,8 @@ describe("a Persona's recipes using it", () => {
             expect(jackFrost.getAttribute("href")).toBe(`#/personas/${name}`);
         });
 
-        test("mark a result not registered", () => {
-            const recipes = within(renderRecipesUsing(fixture.pixie));
+        test("mark a result not registered", async () => {
+            const recipes = within(await renderRecipesUsing(fixture.pixie));
 
             const name = fixture.jackFrost.name;
             const link = recipes.getByRole("link", { name });
@@ -415,8 +428,8 @@ describe("a Persona's recipes using it", () => {
             expect(jackFrost.dataset.registered).toBe("false");
         });
 
-        test("mark a registered result", () => {
-            const recipes = within(renderRecipesUsing(fixture.jackFrost));
+        test("mark a registered result", async () => {
+            const recipes = within(await renderRecipesUsing(fixture.jackFrost));
 
             const name = fixture.omoikane.name;
             const link = recipes.getByRole("link", { name });
@@ -425,8 +438,8 @@ describe("a Persona's recipes using it", () => {
             expect(omoikane.dataset.registered).toBe("true");
         });
 
-        test("mark a partner not registered", () => {
-            const recipes = within(renderRecipesUsing(fixture.omoikane));
+        test("mark a partner not registered", async () => {
+            const recipes = within(await renderRecipesUsing(fixture.omoikane));
 
             const name = fixture.silky.name;
             const link = recipes.getByRole("link", { name });
@@ -436,24 +449,63 @@ describe("a Persona's recipes using it", () => {
         });
     });
 
-    test("are None where the Persona has no partner", () => {
+    test("are None where the Persona has no partner", async () => {
         page.data.game = new Game([fixture.pixie]);
 
-        const recipes = within(renderRecipesUsing(fixture.pixie));
+        const recipes = within(await renderRecipesUsing(fixture.pixie));
 
         expect(recipes.getByText("None")).toBeTruthy();
     });
 
-    test("are listed for a special fusion", () => {
-        const recipes = renderRecipesUsing(fixture.blackFrost);
+    test("are listed for a special fusion", async () => {
+        const recipes = await renderRecipesUsing(fixture.blackFrost);
         const fusions = [...recipes.querySelectorAll("fusion")];
 
         expect(fusions.map(namesIn)).toEqual([
             [fixture.jackFrost.name, fixture.omoikane.name],
         ]);
     });
+});
+
+describe("a Persona's fusion recipes", () => {
+    test("show the recipes for the Persona first", () => {
+        renderDetail(fixture.jackFrost);
+
+        const tab = screen.getByRole("tab", recipesFor);
+        const recipes = screen.getByRole("tabpanel", recipesFor);
+        const using = screen.queryByRole("tabpanel", recipesUsing);
+
+        expect(tab.getAttribute("aria-selected")).toBe("true");
+        expect(recipes).toBeTruthy();
+        expect(using).toBeNull();
+    });
+
+    test("show the recipes using it once their tab is chosen", async () => {
+        renderDetail(fixture.jackFrost);
+
+        await chooseTab(recipesUsing);
+
+        const tab = screen.getByRole("tab", recipesUsing);
+        const recipes = screen.queryByRole("tabpanel", recipesFor);
+        const using = screen.getByRole("tabpanel", recipesUsing);
+
+        expect(tab.getAttribute("aria-selected")).toBe("true");
+        expect(using).toBeTruthy();
+        expect(recipes).toBeNull();
+    });
+
+    test("show a special fusion's recipes using it, its only list", () => {
+        renderDetail(fixture.blackFrost);
+
+        const using = screen.getByRole("tabpanel", recipesUsing);
+
+        expect(screen.getAllByRole("tab")).toHaveLength(1);
+        expect(using).toBeTruthy();
+    });
 
     test("are left off for a DLC Persona", () => {
-        expect(renderRecipesUsing(fixture.arsene)).toBeNull();
+        const detail = renderDetail(fixture.arsene);
+
+        expect(detail.querySelector("fusion-recipes")).toBeNull();
     });
 });

@@ -1,8 +1,7 @@
 <script>
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
-    import Recipes from "./Recipes.svelte";
-    import RecipesUsing from "./RecipesUsing.svelte";
+    import FusionRecipes from "./FusionRecipes.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -24,11 +23,7 @@
 
     <Moveset {persona} />
 
-    {#if !persona.isSpecialFusion && !persona.isDLC}
-        <Recipes {persona} />
-    {/if}
-
     {#if !persona.isDLC}
-        <RecipesUsing {persona} />
+        <FusionRecipes {persona} />
     {/if}
 </persona>
