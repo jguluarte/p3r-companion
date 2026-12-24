@@ -1120,8 +1120,7 @@
     - location: tartarus
       sub_location: 50F
       text: >-
-        Rescue the missing person on floor 50 (a later missable request
-        needs it)
+        Rescue the missing person
       trophy: Extracurricular Excellence
     - type: optional
       location: tartarus
@@ -1573,7 +1572,7 @@
       text: Reach level 31
     - location: tartarus
       sub_location: 91F
-      text: Open the deepest Monad Passage chest on 91F
+      text: Open the deepest Monad Passage chest
       trophy: Beyond the Darkness
     - id: 8-3_theurgy
       location: tartarus
