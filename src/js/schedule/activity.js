@@ -49,6 +49,8 @@ export class Stat extends RankedActivity { }
 export class Job extends Activity {
     static #STATS = Object.freeze({
         [JOB.cafe]: [SOCIAL_STAT.charm, SOCIAL_STAT.courage],
+        [JOB["be blue v"]]: [SOCIAL_STAT.courage, SOCIAL_STAT.academics],
+        [JOB["screen shot"]]: [SOCIAL_STAT.charm, SOCIAL_STAT.academics],
     });
 
     get stat() {
