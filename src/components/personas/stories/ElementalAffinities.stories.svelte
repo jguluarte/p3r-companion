@@ -40,7 +40,7 @@
 <Story name="Weak and resist" args={{ persona: pixie }} />
 <Story name="Null, drain, weak and repel" args={{ persona: blackFrost }} />
 
-<Story name="Each affinity on every element" asChild>
+{#snippet everyAffinity()}
     <main>
         {#each pixies as persona (persona.name)}
             <persona data-arcana={persona.arcana.name}>
@@ -48,7 +48,25 @@
             </persona>
         {/each}
     </main>
-</Story>
+{/snippet}
+
+<Story
+    name="Each affinity on every element, iPhone"
+    template={everyAffinity}
+    globals={{ viewport: { value: "iPhone" } }}
+/>
+
+<Story
+    name="Each affinity on every element, iPad portrait"
+    template={everyAffinity}
+    globals={{ viewport: { value: "iPadPortrait" } }}
+/>
+
+<Story
+    name="Each affinity on every element, iPad landscape"
+    template={everyAffinity}
+    globals={{ viewport: { value: "iPadLandscape" } }}
+/>
 
 <Story name="Each affinity on every element, in the list" asChild>
     <main>
