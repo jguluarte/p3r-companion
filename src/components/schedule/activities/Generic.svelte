@@ -17,9 +17,7 @@
     const isCompleted = $derived(game.activities.isCompleted(activity));
 
     function onchange(event) {
-        const { checked } = event.currentTarget;
-
-        checked
+        event.currentTarget?.checked
             ? game.activities.complete(activity)
             : game.activities.uncomplete(activity);
     }
