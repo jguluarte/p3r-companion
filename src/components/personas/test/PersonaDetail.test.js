@@ -397,12 +397,11 @@ describe("a Persona's moves", () => {
 });
 
 describe("a Persona's heart item", () => {
-    test("is shown in its Battle panel", () => {
-        renderDetail(fixture.jackFrost);
+    test("is shown in the header", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const heartItem = fixture.jackFrost.heartItem;
 
-        const panel = within(screen.getByRole("tabpanel", battle));
-
-        expect(panel.getByText(fixture.jackFrost.heartItem)).toBeTruthy();
+        expect(within(header).getByText(heartItem)).toBeTruthy();
     });
 
     test("is left off for a Persona without one", () => {
