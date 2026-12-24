@@ -7,7 +7,7 @@ import dlcYaml from "@data/dlc_packs.yaml?raw";
 import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
 
-import { ARCANA } from "@constants";
+import { ARCANA, INHERITANCE } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 
@@ -59,6 +59,16 @@ describe("personas.yaml", () => {
         const repeated = names.filter((name, i) => names.indexOf(name) !== i);
 
         expect(repeated, "names more than one Persona has").toEqual([]);
+    });
+
+    test("names each inheritance type the game has", () => {
+        const named = new Set(personas.map(({ inheritance }) => inheritance));
+        const types = [...named].toSorted();
+        const expected = Object.values(INHERITANCE).toSorted();
+
+        expect(types, "differs from INHERITANCE in constants.js").toEqual(
+            expected,
+        );
     });
 
     test("names only DLC packs dlc_packs.yaml has", () => {

@@ -20,6 +20,7 @@ export class Persona {
 
         this.prerequisites = data.prerequisite.map(prerequisiteFrom);
         this.#recipeNames = data.recipe;
+        this.inheritance = data.inheritance;
 
         for (const stat of Object.values(STAT)) {
             this.stats.set(stat, data.stats[stat]);

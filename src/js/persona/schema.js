@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { listify } from "@js/utils.js";
-import { AFFINITY, ARCANA, ELEMENT, STAT } from "@constants";
+import { AFFINITY, ARCANA, ELEMENT, INHERITANCE, STAT } from "@constants";
 
 const OneTo99 = z.int().min(1).max(99);
 
@@ -43,6 +43,7 @@ export const Schema = z
 
         recipe: Recipe.optional(),
         prerequisite: z.array(Prerequisite).default([]),
+        inheritance: z.enum(INHERITANCE),
 
         stats: z.record(z.enum(STAT), OneTo99),
         defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),

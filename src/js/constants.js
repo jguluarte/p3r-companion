@@ -52,6 +52,17 @@ export const SKILL_TYPE = constantFromList([
 export const FUSION = constantFromList(strList("normal special"));
 
 // prettier-ignore
+export const INHERITANCE = constantFromList([
+    "almighty", "ailment", "recovery", "magic a",
+    "slash a", "strike a", "pierce a",
+    "fire a", "ice a", "elec a", "wind a", "light a", "dark a",
+    "fire d", "ice d", "elec d", "wind d",
+    "fire l", "ice l", "elec l", "wind l",
+    "slash b", "strike b", "pierce b",
+    "fire b", "ice b", "elec b", "wind b", "light b",
+]);
+
+// prettier-ignore
 const _arcana = ["hanged man", ...strList(`
     aeon chariot death devil emperor empress fool fortune hermit hierophant
     judgement justice lovers magician moon priestess star strength sun

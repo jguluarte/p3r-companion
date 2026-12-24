@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
+import { AFFINITY, ELEMENT, FUSION, INHERITANCE, STAT } from "@constants";
 import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
 import { EveryPersona } from "@js/persona/schema.js";
@@ -107,6 +107,24 @@ describe("whether a Persona is DLC", () => {
 
     test("it isn't where the data leaves the pack unsaid", () => {
         expect(fixture.jackFrost.isDLC).toBe(false);
+    });
+});
+
+describe("a Persona's inheritance", () => {
+    test("is the type the data names", () => {
+        expect(fixture.jackFrost.inheritance).toBe(INHERITANCE["ice a"]);
+    });
+
+    test("is refused where the data leaves it out", () => {
+        const { inheritance, ...pixie } = fixture.raw.pixie;
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
+    test("is refused with a type the game doesn't have", () => {
+        const pixie = { ...fixture.raw.pixie, inheritance: "sound a" };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
 });
 

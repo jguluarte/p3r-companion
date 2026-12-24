@@ -1,9 +1,10 @@
-import { AFFINITY, ELEMENT, STAT } from "@constants";
+import { AFFINITY, ELEMENT, INHERITANCE, STAT } from "@constants";
 
 export const pixie = {
     name: "Pixie",
     arcana: "lovers",
     level: 2,
+    inheritance: INHERITANCE.recovery,
     stats: {
         [STAT.strength]: 2,
         [STAT.magic]: 2,
@@ -27,6 +28,7 @@ export const nekomata = {
     name: "Nekomata",
     arcana: "magician",
     level: 3,
+    inheritance: INHERITANCE["wind a"],
     stats: {
         [STAT.strength]: 4,
         [STAT.magic]: 4,
@@ -51,6 +53,7 @@ export const jackFrost = {
     name: "Jack Frost",
     arcana: "magician",
     level: 8,
+    inheritance: INHERITANCE["ice a"],
     stats: {
         [STAT.strength]: 5,
         [STAT.magic]: 9,
@@ -75,6 +78,7 @@ export const omoikane = {
     name: "Omoikane",
     arcana: "hierophant",
     level: 7,
+    inheritance: INHERITANCE["elec l"],
     stats: {
         [STAT.strength]: 4,
         [STAT.magic]: 8,
@@ -93,6 +97,7 @@ export const forneus = {
     name: "Forneus",
     arcana: "emperor",
     level: 7,
+    inheritance: INHERITANCE["wind a"],
     stats: {
         [STAT.strength]: 5,
         [STAT.magic]: 6,
@@ -111,6 +116,7 @@ export const silky = {
     name: "Silky",
     arcana: "lovers",
     level: 5,
+    inheritance: INHERITANCE["ice a"],
     stats: {
         [STAT.strength]: 3,
         [STAT.magic]: 7,
@@ -130,6 +136,7 @@ export const tamLin = {
     name: "Tam Lin",
     arcana: "lovers",
     level: 13,
+    inheritance: INHERITANCE["light a"],
     stats: {
         [STAT.strength]: 12,
         [STAT.magic]: 11,
@@ -151,6 +158,7 @@ export const blackFrost = {
     arcana: "fool",
     level: 37,
     recipe: ["Jack Frost", "Jack-o'-Lantern", "King Frost"],
+    inheritance: INHERITANCE.almighty,
     stats: {
         [STAT.strength]: 22,
         [STAT.magic]: 34,
@@ -171,6 +179,7 @@ export const jackOLantern = {
     name: "Jack-o'-Lantern",
     arcana: "magician",
     level: 15,
+    inheritance: INHERITANCE["fire a"],
     stats: {
         [STAT.strength]: 8,
         [STAT.magic]: 15,
@@ -189,6 +198,7 @@ export const kingFrost = {
     name: "King Frost",
     arcana: "emperor",
     level: 34,
+    inheritance: INHERITANCE["ice a"],
     stats: {
         [STAT.strength]: 18,
         [STAT.magic]: 31,
@@ -208,6 +218,7 @@ export const arsene = {
     arcana: "fool",
     level: 23,
     prerequisite: [{ dlc: "p5r-1" }],
+    inheritance: INHERITANCE["dark a"],
     stats: {
         [STAT.strength]: 17,
         [STAT.magic]: 17,
