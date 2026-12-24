@@ -8,6 +8,8 @@ export const activityFactory = (data) => {
     return new klass(data);
 };
 
+const hyphenated = (part) => String(part).replace(/[\s_]+/g, "-");
+
 class BaseActivity {
     #id;
 
@@ -31,7 +33,7 @@ class BaseActivity {
             this.sub_location,
         ];
 
-        return parts.flat().filter(Boolean).join("_");
+        return parts.flat().filter(Boolean).map(hyphenated).join("_");
     }
 
     get _subject() {

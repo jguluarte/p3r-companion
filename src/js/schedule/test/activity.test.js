@@ -133,7 +133,7 @@ describe("an activity's id", () => {
     test("starts with the date and time of day it's on", () => {
         const [kazushi] = fixture.april28.activities;
 
-        expect(kazushi.id).toBe("4-28_after_school_chariot");
+        expect(kazushi.id).toBe("4-28_after-school_chariot");
     });
 
     test("names its type", () => {
@@ -141,7 +141,7 @@ describe("an activity's id", () => {
     });
 
     test("ends with its place, then the spot in it", () => {
-        expect(fixture.buyTakoyaki.id).toBe("4-21_evening_strip mall_octopia");
+        expect(fixture.buyTakoyaki.id).toBe("4-21_evening_strip-mall_octopia");
     });
 
     test("for a stat names the stat in place of the type", () => {
@@ -149,7 +149,7 @@ describe("an activity's id", () => {
     });
 
     test("for a job names its type, then the job", () => {
-        expect(fixture.washDishes.id).toBe("4-21_evening_job_cafe_strip mall");
+        expect(fixture.washDishes.id).toBe("4-21_evening_job_cafe_strip-mall");
     });
 
     test("for a request names its type, then its number", () => {
@@ -157,7 +157,7 @@ describe("an activity's id", () => {
     });
 
     test("for a Linked Episode names its type, character and number", () => {
-        expect(fixture.junpei.id).toBe("4-21_evening_linked episode_junpei_1");
+        expect(fixture.junpei.id).toBe("4-21_evening_linked-episode_junpei_1");
     });
 
     test("for a Social Link names its Arcana in place of the type", () => {
