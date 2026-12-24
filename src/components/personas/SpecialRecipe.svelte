@@ -10,22 +10,8 @@
     const recipe = $derived(
         persona.recipe.map((name) => game.persona(name))
     );
-
-    const registered = $derived(
-        recipe.filter((ingredient) => game.compendium.has(ingredient))
-    );
-
-    const unregistered = $derived(
-        recipe.filter((ingredient) => !game.compendium.has(ingredient))
-    );
 </script>
 
-{#each registered as ingredient (ingredient.name)}
+{#each recipe as ingredient (ingredient.name)}
     <Ingredient persona={ingredient} />
 {/each}
-
-{#if unregistered.length}
-    <hidden-ingredients>
-        Hidden until registered: {unregistered.length}
-    </hidden-ingredients>
-{/if}

@@ -349,9 +349,9 @@ describe("a Persona's recipes", () => {
 });
 
 describe("a special fusion's recipe", () => {
-    test("names each ingredient registered", () => {
-        register(fixture.jackFrost, fixture.jackOLantern, fixture.kingFrost);
+    beforeEach(() => register(fixture.jackFrost));
 
+    test("lists an ingredient not registered", () => {
         const recipes = renderRecipes(fixture.blackFrost);
 
         expect(namesIn(recipes)).toEqual([
@@ -361,29 +361,32 @@ describe("a special fusion's recipe", () => {
         ]);
     });
 
-    describe("with Jack Frost registered", () => {
-        beforeEach(() => register(fixture.jackFrost));
+    test("links an ingredient not registered to its page", () => {
+        renderRecipes(fixture.blackFrost);
 
-        test("leaves out an ingredient not registered", () => {
-            const recipes = renderRecipes(fixture.blackFrost);
+        const name = fixture.kingFrost.name;
+        const kingFrost = screen.getByRole("link", { name });
 
-            expect(namesIn(recipes)).toEqual([fixture.jackFrost.name]);
-        });
-
-        test("counts the ingredients left out", () => {
-            const recipes = within(renderRecipes(fixture.blackFrost));
-
-            expect(
-                recipes.getByText("Hidden until registered: 2"),
-            ).toBeTruthy();
-        });
+        expect(kingFrost.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("counts every ingredient with none registered", () => {
-        const recipes = renderRecipes(fixture.blackFrost);
-        const hidden = "Hidden until registered: 3";
+    test("marks an ingredient not registered", () => {
+        renderRecipes(fixture.blackFrost);
 
-        expect(namesIn(recipes)).toEqual([]);
-        expect(within(recipes).getByText(hidden)).toBeTruthy();
+        const name = fixture.kingFrost.name;
+        const link = screen.getByRole("link", { name });
+        const kingFrost = link.closest("ingredient");
+
+        expect(kingFrost.dataset.registered).toBe("false");
+    });
+
+    test("marks a registered ingredient", () => {
+        renderRecipes(fixture.blackFrost);
+
+        const name = fixture.jackFrost.name;
+        const link = screen.getByRole("link", { name });
+        const jackFrost = link.closest("ingredient");
+
+        expect(jackFrost.dataset.registered).toBe("true");
     });
 });
