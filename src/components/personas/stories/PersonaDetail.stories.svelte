@@ -33,5 +33,3 @@
 {/snippet}
 
 <Story name="PersonaDetail" args={{ persona: fixture.jackFrost }} />
-
-<Story name="Recipes using a Persona" args={{ persona: fixture.omoikane }} />
