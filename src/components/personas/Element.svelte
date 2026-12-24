@@ -6,7 +6,12 @@
     const label = $derived(`${element}: ${affinity}`);
 </script>
 
-<element data-affinity={affinity} aria-label={label} role="img">
+<element
+    data-element={element}
+    data-affinity={affinity}
+    aria-label={label}
+    role="img"
+>
     <name>{element}</name>
     <acronym>{ELEMENT_ACRONYM[element]}</acronym>
 
