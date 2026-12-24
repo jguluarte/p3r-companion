@@ -9,6 +9,7 @@ const hyphenated = (part) => String(part).replace(/[\s_]+/g, "-");
 
 class BaseActivity {
     #id;
+    flags = [];
 
     constructor({ id, ...data }) {
         Object.assign(this, data);
@@ -38,7 +39,7 @@ class BaseActivity {
     }
 
     get tags() {
-        return this._tags.filter(Boolean);
+        return [...this._tags, ...this.flags].filter(Boolean);
     }
 
     get _tags() {

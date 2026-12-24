@@ -1,5 +1,6 @@
 import {
     ACTIVITY_TYPES,
+    FLAG,
     JOB,
     LINKED_EPISODE,
     LOCATION,
@@ -59,6 +60,13 @@ export const wildDuckBurger = {
     location: "strip mall",
     text: "Wild Duck Burger",
     rank: 2,
+};
+
+export const studyTogether = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.academics,
+    flags: [FLAG.optional, FLAG.hangout],
+    text: "Study together",
 };
 
 export const washDishes = {

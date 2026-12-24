@@ -95,6 +95,12 @@ describe("an activity's tags", () => {
         expect(fixture.sellMaterials.tags).toEqual(["money"]);
     });
 
+    test("end with its flags, in order", () => {
+        const tags = ["academics", "optional", "hangout"];
+
+        expect(fixture.studyTogether.tags).toEqual(tags);
+    });
+
     test("for a stat name the stat in place of the type", () => {
         expect(fixture.stayAwake.tags).toEqual(["academics", "school"]);
     });
@@ -296,6 +302,13 @@ describe("an activity's entry", () => {
         const reachFloor = { ...fixture.raw.reachFloor, floor: 22 };
 
         expect(() => schema.ActivityTypes.parse(reachFloor)).toThrow(ZodError);
+    });
+
+    test("refuses a flag the schedule doesn't have", () => {
+        const flags = ["urgent"];
+        const study = { ...fixture.raw.studyTogether, flags };
+
+        expect(() => schema.ActivityTypes.parse(study)).toThrow(ZodError);
     });
 
     test("refuses Personas to have and to fuse in one entry", () => {
