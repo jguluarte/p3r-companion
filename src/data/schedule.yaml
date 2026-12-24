@@ -1,0 +1,4171 @@
+- date: 2009-04-08
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["vivid carp streamers"]
+
+- date: 2009-04-09
+  morning:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  dark_hour:
+    - location: tartarus
+      story: true
+      text: Story battle
+
+- date: 2009-04-18
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["middens"]
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 1
+
+- date: 2009-04-20
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 2
+  dark_hour:
+    - location: tartarus
+      text: Tartarus tutorial
+
+- date: 2009-04-21
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - flags: [warning]
+      text: Buy weapons after the arcade
+    - location: strip mall
+      sub_location: octopia
+      text: Buy Weird Takoyaki (a later day is fine if short on cash)
+    - type: stat
+      stat: courage
+      location: paulownia mall
+      sub_location: arcade
+      text: House of the Deceased
+  evening:
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 22F
+      text: Reach floor 22
+    - id: 4-21_level-12
+      location: tartarus
+      text: Reach level 12
+    - id: 4-21_odd-morsel
+      location: tartarus
+      text: Pick up an Odd Morsel
+    - flags: [money]
+      location: tartarus
+      text: >-
+        Carry ¥40,000+ of materials out (save before leaving, don't save
+        again until they're sold)
+    - personas: [Ara Mitama, Pixie, Forneus, Silky, Apsaras, Angel]
+    - fusions: [Jack Frost, Omoikane]
+
+- date: 2009-04-22
+  after_school:
+    - type: social
+      arcana: magician
+      story: true
+      text: Automatic event
+      rank: 1
+  evening:
+    - flags: [money]
+      text: Sell all materials (under ¥40,000 total? reload)
+    - type: stat
+      stat: courage
+      location: paulownia mall
+      text: Karaoke solo
+
+- date: 2009-04-23
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Join the track team
+      rank: 1
+    - type: social
+      arcana: strength
+      text: Yuko event
+      answers: [1, 1]
+
+  evening:
+    - location: dorm
+      sub_location: 2f vending machine
+      text: Buy Mad Bull
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+
+- date: 2009-04-24
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 2
+      answers: [2, Any, Any]
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 1
+      answers: [1, 1, Any]
+  evening:
+    - type: stat
+      stat: courage
+      location: paulownia mall
+      sub_location: arcade
+      text: House of the Deceased
+
+- date: 2009-04-25
+  after_school:
+    - type: social
+      arcana: hierophant
+      location: strip mall
+      sub_location: bookworms
+      text: Go into Bookworms
+    - type: social
+      arcana: hierophant
+      location: school
+      sub_location: corridor
+      text: Take a Persimmon Leaf from the young tree
+    - type: social
+      arcana: hierophant
+      location: strip mall
+      sub_location: bookworms
+      text: Go back into Bookworms
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-04-26
+  daytime:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 2
+      answers: [1, 1, Any, Any, Any]
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      sub_location: wild duck burger
+      text: Eat a meal
+
+- date: 2009-04-27
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["A"]
+  after_school:
+    - type: social
+      arcana: emperor
+      location: school
+      sub_location: faculty office
+      text: Join the student council, then enter the council room
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat a meal
+
+- date: 2009-04-28
+  after_school:
+    - type: social
+      arcana: justice
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
+      answers: ["just wanted to talk"]
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 3
+      answers: [2, 1]
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      sub_location: wild duck burger
+      text: Eat a meal
+      rank: 2
+
+- date: 2009-04-29
+  daytime:
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: dorm
+      text: "Dorm computer: Digital Cram School"
+
+- date: 2009-04-30
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: justice
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
+      answers: ["I'm a guy"]
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 3
+      answers: [1, 2, Any, Any, Any, Any]
+  evening:
+    - location: strip mall
+      sub_location: net cafe
+      text: Buy all software
+    - type: stat
+      stat: courage
+      location: dorm
+      text: "Dorm computer: Animal Othello"
+
+- date: 2009-05-01
+  evening:
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Buy both notes from the suspicious man
+    - type: stat
+      stat: courage
+      location: dorm
+      text: "Dorm computer: TypinGhoul"
+
+- date: 2009-05-02
+  after_school:
+    - type: social
+      arcana: justice
+      location: school
+      sub_location: 2f
+      text: Talk to Chihiro
+      answers: ["Hello.", "Let's hang out."]
+    - fusions: [Valkyrie]
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 2
+      answers: [1, 2, 1]
+  evening:
+    - type: stat
+      stat: charm
+      location: dorm
+      text: "Dorm computer: Lessons in Etiquette"
+
+- date: 2009-05-03
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Rose Bouquet set"
+    - fusions: [Onmoraki]
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 2
+      answers: [1, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: dorm
+      text: "Dorm computer: Language Made Easy"
+      rank: 2
+
+- date: 2009-05-04
+  daytime:
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 3
+      answers: [1, 1]
+  evening:
+    - type: stat
+      stat: charm
+      location: dorm
+      text: "Dorm computer: Virtual Diet"
+      rank: 2
+
+- date: 2009-05-05
+  daytime:
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 4
+      answers: [3]
+  evening:
+    - flags: [deadline]
+      location: dorm
+      sub_location: 2f vending machine
+      text: Buy Mad Bull
+    - type: stat
+      stat: courage
+      location: strip mall
+      sub_location: wild duck burger
+      text: Eat a meal
+
+- date: 2009-05-06
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["a pantograph"]
+  after_school:
+    - type: social
+      arcana: hanged man
+      location: naganaki shrine
+      text: Give Maiko the Weird Takoyaki and Mad Bull
+      answers: ["Of course."]
+    - location: paulownia mall
+      sub_location: velvet room
+      text: Summon Valkyrie from the compendium
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 3
+      answers: [Any, 2, 1]
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      sub_location: wild duck burger
+      text: Eat a meal
+      rank: 3
+
+- date: 2009-05-07
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 1
+  evening:
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+
+- date: 2009-05-08
+  after_school:
+    - type: social
+      arcana: temperance
+      location: school
+      sub_location: home economics room
+      text: Greet Bebe, join the fashion club
+      rank: 1
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      sub_location: wild duck burger
+      text: Eat a meal
+
+- date: 2009-05-09
+  dark_hour:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story battle
+      rank: 3
+
+- date: 2009-05-10
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Antibiotic Gel set"
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 5
+      answers: [3, 3]
+  evening:
+    - type: request
+      text: Elizabeth requests open up (82 done needed for the room visit)
+    - request: 12
+      flags: [missable]
+      text: "Yukari: get Pine Resin, finish the request"
+    - request: 13
+      flags: [missable]
+      text: "Junpei: get the handheld game console, finish the request"
+    - flags: [money, optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Rarity fortune reading for more money tonight
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 43F
+      text: Reach floor 43
+    - location: tartarus
+      text: Reach level 15
+    - id: 5-10_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - flags: [warning]
+      text: >-
+        From now on, carry a Persona of the matching Arcana for every Social
+        Link
+
+- date: 2009-05-11
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - type: social
+      arcana: hanged man
+      location: naganaki shrine
+      text: Maiko
+      rank: 1
+  evening:
+    - flags: [optional]
+      text: Command room video
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+
+- date: 2009-05-12
+  after_school:
+    - character: junpei
+      episode: 1
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-05-13
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["The Pendulum"]
+      rank: 3
+  after_school:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 2
+      answers: [1, Any, Any]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-05-14
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 4
+      answers: [1, Any, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+      trophy: Gourmand
+
+- date: 2009-05-15
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["May Blues"]
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 5
+      answers: [1, 1]
+  evening:
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Study with Mitsuru and Akihiko
+
+- date: 2009-05-16
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 3
+      answers: [Any, 3]
+  evening:
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Study with Yukari and Junpei
+
+- date: 2009-05-17
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Blinding Flashlight set"
+    - type: social
+      arcana: hermit
+      text: MMORPG
+  evening:
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Study with the team
+
+- date: 2009-05-19
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["May Blues"]
+
+- date: 2009-05-20
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["a pendulum"]
+
+- date: 2009-05-21
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["electricity"]
+
+- date: 2009-05-22
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["Jomon"]
+
+- date: 2009-05-23
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 2
+      answers: [1, 2, 1, Any, Any]
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-05-24
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: All-Purpose Apron set"
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 6
+      answers: [2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-05-25
+  lunch:
+    - location: school
+      text: "Exam results: top 10"
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - flags: [optional]
+      location: school
+      sub_location: faculty office hallway
+      text: Mitsuru's exam reward
+    - type: social
+      arcana: emperor
+      location: school
+      sub_location: council room
+      text: Hidetoshi
+      rank: 2
+      answers: [2]
+  evening:
+    - flags: [optional]
+      location: dorm
+      sub_location: rooftop
+      text: Plant Healthy Tomato Sprout
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+      rank: 3
+
+- date: 2009-05-26
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 2
+      answers: [3, 1]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-05-27
+  after_school:
+    - type: social
+      arcana: emperor
+      text: Hidetoshi
+      rank: 3
+      answers: [1]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-05-28
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 3
+      answers: [3, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-05-29
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 4
+      answers: [Any, 1]
+  evening:
+    - character: akihiko
+      episode: 1
+
+- date: 2009-05-30
+  after_school:
+    - type: social
+      arcana: moon
+      location: paulownia mall
+      text: Chubby student's quiz
+      answers: [Pheromone Coffee, Red, Hagakure Bowl]
+    - type: social
+      arcana: moon
+      text: Give him the Odd Morsel, choose to spend time
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-05-31
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Health Sandals set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 2
+      answers: [1]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-06-01
+  after_school:
+    - type: social
+      arcana: emperor
+      text: Hidetoshi
+      rank: 4
+      answers: [1, 2]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-06-02
+  afternoon:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 2
+      answers: [1, 1]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-06-03
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 3
+      answers: [1, 3]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-06-04
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 3
+      answers: [1, 1]
+  evening:
+    - flags: [optional]
+      location: dorm
+      sub_location: rooftop
+      text: Harvest the tomato
+    - type: stat
+      stat: charm
+      location: strip mall
+      sub_location: hagakure ramen
+      text: Eat Pork Ramen
+      rank: 4
+
+- date: 2009-06-05
+  after_school:
+    - location: station
+      sub_location: flower shop
+      text: Buy Buff Potato Sprout
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 4
+      answers: [3, Any]
+  evening:
+    - location: dorm
+      sub_location: rooftop
+      text: Plant Buff Potato Sprout
+    - type: stat
+      stat: courage
+      location: paulownia mall
+      sub_location: arcade
+      text: House of the Deceased
+
+- date: 2009-06-06
+  after_school:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 4
+      answers: [1]
+  evening:
+    - type: social
+      arcana: devil
+      location: paulownia mall
+      text: Pay the man in a suit ¥20,000
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-06-07
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Perfume set"
+    - type: social
+      arcana: chariot
+      text: Accept Kazushi's phone invite
+      answers: [2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-06-08
+  dark_hour:
+    - story: true
+      text: Story battle
+
+- date: 2009-06-09
+  after_school:
+    - type: stat
+      stat: courage
+      location: school
+      sub_location: nurse's office
+      text: Drink the medicine
+      rank: 4
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 4
+      answers: [Any, 2]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-06-10
+  morning:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: emperor
+      text: Hidetoshi
+      rank: 5
+      answers: [1]
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-06-11
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 5
+      answers: [2]
+  evening:
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+
+- date: 2009-06-12
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 5
+      answers: [1, 1]
+  evening:
+    - type: stat
+      stat: courage
+      location: paulownia mall
+      sub_location: arcade
+      text: House of the Deceased
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 1
+
+- date: 2009-06-13
+  after_school:
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 3
+      answers: [2]
+  dark_hour:
+    - location: tartarus
+      text: Theurgy tutorial
+
+- date: 2009-06-14
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Brand Watch set"
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 7
+      answers: [3, 1]
+  evening:
+    - request: 27
+      flags: [missable]
+      text: "Mitsuru: get Triangular Sword, finish the request"
+    - request: 28
+      flags: [missable]
+      text: "Akihiko: get Protein, finish the request"
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 69F
+      text: Reach floor 69
+    - location: tartarus
+      text: Use a Theurgy with Junpei, Fuuka, Mitsuru and Akihiko
+    - id: 6-14_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+
+- date: 2009-06-15
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Keen Eye"]
+  after_school:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - type: stat
+      stat: courage
+      location: school
+      sub_location: nurse's office
+      text: >-
+        Drink the medicine (go in twice if you took Elizabeth's medicine
+        request)
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 6
+      answers: [2, 2, 2]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-06-16
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 6
+      answers: [Any, 1]
+  evening:
+    - type: social
+      arcana: devil
+      location: paulownia mall
+      text: Pay the man in a suit ¥10,000
+    - flags: [hangout]
+      text: Talk to Fuuka, garden with her
+      trophy: Dorm Life
+
+- date: 2009-06-17
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Shamanism"]
+  after_school:
+    - type: social
+      arcana: fortune
+      location: school
+      sub_location: art room 1f
+      text: Join the art club
+      rank: 1
+  evening:
+    - location: dorm
+      sub_location: rooftop
+      text: Harvest the potato
+      trophy: Eat Your Veggies, Peas!
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-06-18
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 2
+      answers: [Any, Any]
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-06-19
+  after_school:
+    - type: social
+      arcana: emperor
+      text: Hidetoshi
+      rank: 6
+      answers: [Any, 1]
+  evening:
+    - type: stat
+      stat: courage
+      location: paulownia mall
+      sub_location: arcade
+      text: House of the Deceased
+
+- date: 2009-06-20
+  evening:
+    - type: social
+      arcana: devil
+      location: paulownia mall
+      text: Pay the man in the suit ¥10,000 to hangout
+      rank: 1
+
+- date: 2009-06-21
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Amenity Suit set"
+    - type: social
+      arcana: justice
+      text: Accept Chihiro's phone invite
+      answers: [2]
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      sub_location: wild duck burger
+      text: Eat a meal
+      rank: 5
+
+- date: 2009-06-22
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Witch of Agnesi"]
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 7
+      answers: [1, 1]
+  evening:
+    - id: 6-22_command-room-video
+      flags: [optional]
+      text: Command room video
+    - flags: [hangout]
+      text: Read with Junpei
+
+- date: 2009-06-23
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 3
+      answers: [1, Any]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-06-24
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 4
+      answers: [1, 1]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-06-25
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["the flutter effect"]
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 4
+      answers: [Any, 2]
+  evening:
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+
+- date: 2009-06-26
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 5
+      answers: [1, 2]
+  evening:
+    - type: stat
+      stat: courage
+      location: paulownia mall
+      sub_location: arcade
+      text: House of the Deceased
+
+- date: 2009-06-27
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 5
+      answers: [1, 1, 1, 1]
+  evening:
+    - flags: [hangout]
+      text: Watch a DVD with Akihiko
+
+- date: 2009-06-28
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Amronion Sprout set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 4
+      answers: [2]
+  evening:
+    - type: stat
+      stat: courage
+      location: strip mall
+      sub_location: wild duck burger
+      text: Eat a meal
+
+- date: 2009-06-29
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Dowsing"]
+  after_school:
+    - type: social
+      arcana: emperor
+      text: Hidetoshi
+      rank: 7
+      answers: [2]
+  evening:
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - flags: [missable]
+      location: tartarus
+      sub_location: 50F
+      text: >-
+        Rescue the missing person
+      trophy: Extracurricular Excellence
+    - flags: [optional]
+      location: tartarus
+      text: Rescue all 3 missing persons
+    - request: 29
+      flags: [optional]
+      location: tartarus
+      text: Get Black Quartz for the request
+    - id: 6-29_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+
+- date: 2009-06-30
+  after_school:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - type: stat
+      stat: courage
+      location: school
+      sub_location: nurse's office
+      text: Drink the medicine
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 6
+      answers: [2, 1, 1]
+  evening:
+    - flags: [missable]
+      location: paulownia mall
+      sub_location: club escapade
+      text: >-
+        Buy the Fashionable item from the bartender (Black Quartz cuts the
+        price)
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-07-01
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 5
+      answers: [1]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-07-02
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 6
+      answers: [Any, 2]
+  evening:
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Buy Revenge Site Note
+    - type: stat
+      stat: courage
+      location: dorm
+      text: "Dorm computer: Revenge Site Note"
+      rank: maxed
+
+- date: 2009-07-03
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["the one about romance"]
+      rank: 5
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Tell Fuuka you're free, agree to taste her cooking
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-07-04
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 2
+      answers: [1, Any, 1]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 2
+      answers: [1, 1]
+
+- date: 2009-07-05
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: YABA Chocolate set"
+    - type: social
+      arcana: strength
+      text: Accept Yuko's phone invite
+      answers: [3]
+  evening:
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Read with Mitsuru
+      rank: 4
+
+- date: 2009-07-06
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 3
+      answers: [1, 1, Any]
+  evening:
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+
+- date: 2009-07-07
+  dark_hour:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story battle
+      rank: 4
+
+- date: 2009-07-08
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ['"time" vs "it''s"']
+  after_school:
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 5
+      answers: [1]
+  evening:
+    - type: stat
+      stat: charm
+      location: strip mall
+      sub_location: hagakure ramen
+      text: Eat a meal
+
+- date: 2009-07-09
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["social disparity"]
+  after_school:
+    - request: 42
+      text: Accept the Elizabeth request
+    - location: paulownia mall
+      sub_location: pharmacy
+      text: Buy 4 Super Cat Food
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 6
+      answers: [3]
+  evening:
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Study with Mitsuru and Akihiko
+
+- date: 2009-07-10
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Kabbalah"]
+  after_school:
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 7
+      answers: [3, Any]
+  evening:
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Study with Yukari and Fuuka
+
+- date: 2009-07-11
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["the katana"]
+  after_school:
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 5
+      answers: [1, 2]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 3
+      answers: [1]
+
+- date: 2009-07-12
+  daytime:
+    - request: 40
+      text: "Shopping channel: Max Safety Shoes set (needed for the request)"
+    - location: station
+      sub_location: outskirts
+      text: Feed the weak cat
+      trophy: Benevolent Purr-tector
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 8
+      answers: [2, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 3
+
+- date: 2009-07-13
+  morning:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 6
+      answers: [2, 1]
+  evening:
+    - text: Talk to Ikutsuki, study with everyone
+
+- date: 2009-07-14
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["Dowsing"]
+
+- date: 2009-07-15
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["an error in translation"]
+
+- date: 2009-07-16
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["Taira no Masakado"]
+
+- date: 2009-07-17
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["comma splice"]
+
+- date: 2009-07-18
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 4
+      answers: [1]
+
+- date: 2009-07-19
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Tetracone set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 8
+      answers: [2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-07-20
+  daytime:
+    - type: request
+      flags: [missable]
+      location: beach
+      sub_location: bridge
+      text: Pick up the Seashell for Elizabeth
+    - flags: [optional]
+      location: beach
+      sub_location: water by the bridge
+      text: Strange Seaweed
+    - flags: [optional]
+      location: beach
+      sub_location: near Fuuka
+      text: Driftwood
+    - flags: [optional]
+      location: beach
+      sub_location: rocks
+      text: Small crab
+
+- date: 2009-07-23
+  daytime:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 5
+  evening:
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+
+- date: 2009-07-24
+  lunch:
+    - location: school
+      text: "Exam results: top score"
+      trophy: Top of the Class
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 4
+      answers: [Any, 3, 1]
+  evening:
+    - character: akihiko
+      episode: 2
+
+- date: 2009-07-25
+  morning:
+    - type: stat
+      stat: academics
+      location: school
+      text: Stay awake in class
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 4
+      answers: [Any, 1]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 5
+      answers: [2, Any, 1]
+
+- date: 2009-07-26
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Brand Wallet set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 9
+      answers: [Any]
+  evening:
+    - flags: [optional]
+      text: Mitsuru's exam reward
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Read with Mitsuru
+
+- date: 2009-07-27
+  evening:
+    - type: stat
+      stat: charm
+      location: paulownia mall
+      sub_location: arcade
+      text: High School of Youth
+      rank: maxed
+
+- date: 2009-07-28
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 6
+      answers: [1]
+
+- date: 2009-07-29
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-07-30
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-07-31
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-01
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 7
+      answers: [2, 1]
+
+- date: 2009-08-02
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-03
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 7
+      answers: [Any, Any]
+  evening:
+    - request: 43
+      flags: [missable]
+      text: "Fuuka: get Christmas Star, finish the request"
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 92F
+      text: Reach floor 92
+    - id: 8-3_level-31
+      location: tartarus
+      text: Reach level 31
+    - location: tartarus
+      sub_location: 91F
+      text: Open the deepest Monad Passage chest
+      trophy: Beyond the Darkness
+    - id: 8-3_theurgy
+      location: tartarus
+      text: Use a Theurgy with Aigis
+    - id: 8-3_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - flags: [optional]
+      location: tartarus
+      text: Rescue 2 missing persons
+
+- date: 2009-08-04
+  daytime:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - type: social
+      arcana: strength
+      text: Accept Yuko's phone invite
+      answers: [3]
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 8
+      answers: [2]
+
+- date: 2009-08-05
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-08-06
+  dark_hour:
+    - story: true
+      text: Story battle
+    - type: Twilight Fragments
+      location: tartarus
+      sub_location: 21M dead end
+    - type: Twilight Fragments
+      location: tartarus
+      sub_location: 33M opening
+
+- date: 2009-08-07
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 2
+      answers: [2, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 5
+
+- date: 2009-08-08
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      rank: 9
+      answers: [1]
+
+- date: 2009-08-09
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Isotope Soda set"
+    - character: junpei
+      episode: 2
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-10
+  daytime:
+    - &summer_school
+      type: stat
+      stat: academics
+      location: school
+      text: Summer school
+
+- date: 2009-08-11
+  daytime:
+    - *summer_school
+
+- date: 2009-08-12
+  daytime:
+    - *summer_school
+
+- date: 2009-08-13
+  daytime:
+    - *summer_school
+
+- date: 2009-08-14
+  daytime:
+    - <<: *summer_school
+      rank: 5
+
+- date: 2009-08-15
+  daytime:
+    - location: school
+      text: Summer school
+  evening:
+    - type: social
+      arcana: devil
+      text: Tanaka
+      trophy: Unbreakable Link
+      rank: 10
+
+- date: 2009-08-16
+  daytime:
+    - location: naganaki shrine
+      text: Shrine visit, pick anyone
+
+- date: 2009-08-17
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Curse Paper set"
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 8
+      answers: [1, 1, 1]
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Koromaru
+
+- date: 2009-08-18
+  daytime:
+    - type: social
+      arcana: moon
+      text: Nozomi
+  evening:
+    - type: stat
+      stat: academics
+      text: Study in your room
+
+- date: 2009-08-19
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 3
+      answers: [1, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-08-20
+  daytime:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-21
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 4
+      answers: [1, 1, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-22
+  daytime:
+    - character: koromaru
+      episode: 1
+      location: dorm
+      sub_location: outside
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-08-23
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Soul Spinach Sprout set"
+    - type: social
+      arcana: sun
+      location: naganaki shrine
+      text: Agree to find the thin young man's pen
+    - type: social
+      arcana: sun
+      location: dorm
+      text: Get the Red Fountain Pen from Koromaru's paw
+    - type: social
+      arcana: sun
+      text: Return the pen
+      rank: 1
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-24
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 9
+      answers: [1]
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Koromaru
+
+- date: 2009-08-25
+  daytime:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 6
+      answers: [2, Any]
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+      trophy: Through Thick and Thin
+
+- date: 2009-08-26
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 5
+      answers: [2, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-08-27
+  daytime:
+    - request: 58
+      flags: [missable]
+      text: The request chain
+    - id: 8-27_station-alley
+      request: 58
+      text: Station alley man
+    - id: 8-27_man-outside
+      request: 58
+      text: Man outside
+    - id: 8-27_strip-mall
+      request: 58
+      text: Strip Mall kid
+    - id: 8-27_report-back
+      request: 58
+      text: Report back
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 7
+      answers: [1, 2, 3]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-28
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 6
+      answers: [Any, Any, Any, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-29
+  daytime:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 8
+      answers: [2, Any, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-08-30
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Fierce Sutra set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 2
+      answers: [2, 1]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-08-31
+  daytime:
+    - type: social
+      arcana: hanged man
+      text: Maiko
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Koromaru
+
+- date: 2009-09-01
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Resistance"]
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 6
+      answers: [1, 2]
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-09-02
+  evening:
+    - type: stat
+      stat: academics
+      location: paulownia mall
+      sub_location: arcade
+      text: You're the Answer
+
+- date: 2009-09-03
+  after_school:
+    - type: social
+      arcana: lovers
+      location: school
+      sub_location: classroom
+      text: Yukari
+      rank: 1
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 118F
+      text: Reach floor 118
+    - flags: [optional]
+      location: tartarus
+      sub_location: 117F
+      text: Open the deepest Monad Passage chest
+    - location: tartarus
+      text: Use a Theurgy with Ken, Koromaru and Shinjiro
+      trophy: The Strength of Our Hearts
+    - id: 9-3_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - id: 9-3_missing-persons
+      flags: [optional]
+      location: tartarus
+      text: Rescue 3 missing persons
+
+- date: 2009-09-04
+  daytime:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - character: shinjiro
+      episode: 1
+      location: station
+      sub_location: alley
+      steps:
+        - Take Mitsuru's envelope to Shinjiro
+        - Spend time with him
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+
+- date: 2009-09-05
+  dark_hour:
+    - story: true
+      text: Story battle
+
+- date: 2009-09-06
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Brand Purse set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 3
+      answers: [2, 2]
+  evening:
+    - type: stat
+      stat: academics
+      location: strip mall
+      sub_location: wakatsu kitchen
+      text: Eat Seafood Full Course
+      trophy: Peak Performance
+      rank: maxed
+
+- date: 2009-09-07
+  after_school:
+    - location: station
+      sub_location: flower shop
+      text: Buy 10+ sprouts for garden nights
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 2
+      answers: [1, 1]
+  evening:
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
+
+- date: 2009-09-08
+  after_school:
+    - character: koromaru
+      episode: 2
+  evening:
+    - character: ken
+      episode: 1
+
+- date: 2009-09-09
+  after_school:
+    - request: 9
+      location: station
+      sub_location: vending machine
+      text: If the request is open, buy every drink
+    - type: social
+      arcana: tower
+      text: Ask Yuko about the monk at the club, don't spend time with her
+    - character: koromaru
+      episode: 3
+  evening:
+    - request: 9
+      text: Turn in the request
+    - request: 11
+      text: Accept the request
+    - type: stat
+      stat: [academics, charm, courage]
+      location: strip mall
+      sub_location: wild duck burger
+      text: Big Eater Challenge
+      answers: [2, 1, 2]
+
+- date: 2009-09-10
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["to reveal a secret"]
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 3
+      answers: [Any]
+  evening:
+    - arcana: tower
+      location: paulownia mall
+      sub_location: club escapade
+      text: Monk
+      rank: 1
+      steps:
+        - Monk upstairs
+        - Bartender downstairs
+        - Both dancers
+        - The two by the fortune teller
+        - Bartender, drinks in order
+        - Margarita
+        - Bloody Mary
+        - Screwdriver
+        - Oolong Tea
+
+- date: 2009-09-11
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Hermetica"]
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 5
+      answers: [2, 1, 3]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 2
+      answers: [2, 1]
+
+- date: 2009-09-12
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 6
+      answers: [1, 1]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 3
+      answers: [2]
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 6
+
+- date: 2009-09-13
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Emergency Vest set"
+    - character: shinjiro
+      episode: 2
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 4
+      answers: [1]
+
+- date: 2009-09-14
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["their soulmate"]
+  after_school:
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 7
+      answers: [Any, Any, 3, 1]
+  evening:
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
+
+- date: 2009-09-15
+  after_school:
+    - character: koromaru
+      episode: 4
+  evening:
+    - flags: [hangout]
+      text: Watch a DVD with Yukari
+
+- date: 2009-09-16
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 5
+      answers: [3, 3]
+  evening:
+    - character: ken
+      episode: 2
+
+- date: 2009-09-17
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 7
+      answers: [1]
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-09-18
+  evening:
+    - text: Go to bed early
+
+- date: 2009-09-21
+  daytime:
+    - character: shinjiro
+      episode: 3
+  evening:
+    - job: cafe
+      location: paulownia mall
+
+- date: 2009-09-22
+  daytime:
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 9
+      answers: [2, Any, 1]
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 144F
+      text: Reach floor 144
+    - flags: [optional]
+      location: tartarus
+      sub_location: 143F
+      text: Open the chest
+    - id: 9-22_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - flags: [missable]
+      location: tartarus
+      sub_location: 120F
+      text: Rescue the missing person
+    - flags: [optional]
+      location: tartarus
+      text: Rescue the other 2
+
+- date: 2009-09-23
+  daytime:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - type: social
+      arcana: hermit
+      text: MMORPG
+      rank: 10
+  evening:
+    - flags: [optional, hangout]
+      text: Walk Koromaru with Shinjiro
+
+- date: 2009-09-24
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - text: Talk to Mitsuru (sets up Shinjiro's next Linked Episode)
+      answers: ["Wait a minute"]
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 7
+      answers: [2, 2]
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-09-25
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 7
+      answers: [1, 3, 1]
+  evening:
+    - flags: [hangout]
+      text: Cook with Yukari
+
+- date: 2009-09-26
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Tetractys"]
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 6
+      answers: [1, 2]
+  evening:
+    - flags: [hangout]
+      text: Cook with Shinjiro
+
+- date: 2009-09-27
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: R/C Geta set"
+    - character: shinjiro
+      episode: 4
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 5
+      answers: [1, 1]
+
+- date: 2009-09-28
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: emperor
+      location: school
+      sub_location: council room
+      text: Hidetoshi
+      rank: 8
+      answers: [Any, 1]
+  evening:
+    - request: 68
+      flags: [missable]
+      text: "Shinjiro: get Fruit Knife, finish the request"
+    - request: 69
+      flags: [missable]
+      text: "Aigis: get Oil, finish the request"
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
+
+- date: 2009-09-29
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 7
+      answers: [2]
+  evening:
+    - id: 9-29_command-room-videos
+      flags: [optional]
+      text: Command room videos
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
+
+- date: 2009-09-30
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 7
+      answers: [Any, 2, 1]
+  evening:
+    - flags: [hangout]
+      text: Cook with Akihiko
+
+- date: 2009-10-01
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 8
+      answers: [2, 2]
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-10-02
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 8
+      answers: [2]
+  evening:
+    - flags: [hangout]
+      text: Cook with Yukari
+
+- date: 2009-10-03
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 8
+      answers: [Any, Any, 2]
+  evening:
+    - flags: [hangout]
+      text: Cook with Shinjiro
+
+- date: 2009-10-04
+  dark_hour:
+    - story: true
+      text: Story battle
+
+- date: 2009-10-05
+  evening:
+    - character: shinjiro
+      episode: ending
+      steps:
+        - Check his drawer
+    - flags: [optional, hangout]
+      text: Walk Koromaru with Aigis
+
+- date: 2009-10-06
+  after_school:
+    - location: naganaki shrine
+      text: Fortune for Yuko
+  evening:
+    - location: dorm
+      text: "Dorm computer: Umiushi Fan Book"
+  dark_hour:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 8
+
+- date: 2009-10-07
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["dopamine"]
+  after_school:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 7
+      answers: [2, 1, Any, 2]
+  evening:
+    - location: dorm
+      text: "Dorm computer: School X Site Note"
+
+- date: 2009-10-08
+  after_school:
+    - location: naganaki shrine
+      text: Fortune for Fuuka
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 6
+      answers: [2, 2]
+
+- date: 2009-10-09
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 8
+      answers: [1, 2]
+  evening:
+    - character: akihiko
+      episode: 3
+
+- date: 2009-10-10
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Helena Blavatsky"]
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 9
+      answers: [1, Any]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 7
+      answers: [2]
+
+- date: 2009-10-11
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Paring Knife set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 4
+      answers: [1, 2]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 8
+      answers: [1, 3, Any, 2]
+
+- date: 2009-10-12
+  daytime:
+    - location: naganaki shrine
+      text: Fortune for Yukari
+  evening:
+    - type: stat
+      stat: academics
+      flags: [optional, hangout]
+      text: Study with everyone
+
+- date: 2009-10-13
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["addiction"]
+
+- date: 2009-10-14
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["Pythagoras"]
+
+- date: 2009-10-15
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["superconductivity"]
+
+- date: 2009-10-16
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["to reveal a secret"]
+
+- date: 2009-10-17
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 9
+      answers: [Any, 2, Any, "1 or 2", 1]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 9
+      answers: [2, 2, 1]
+
+- date: 2009-10-18
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Instant Curry set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 5
+      answers: [1]
+  evening:
+    - flags: [hangout]
+      text: Walk Koromaru with Yuko
+
+- date: 2009-10-19
+  lunch:
+    - location: school
+      text: "Exam results: top score"
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["India"]
+  after_school:
+    - flags: [optional]
+      text: Mitsuru's exam reward
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 4
+      answers: [3]
+  evening:
+    - type: stat
+      stat: academics
+      flags: [hangout]
+      text: Read with Mitsuru
+
+- date: 2009-10-20
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 8
+      answers: [Any, 2]
+  evening:
+    - flags: [hangout]
+      text: Watch a DVD with Yukari
+
+- date: 2009-10-21
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 5
+      answers: [Any, Any, Any, Any, 1]
+  evening:
+    - flags: [hangout]
+      text: Cook with Akihiko
+
+- date: 2009-10-22
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Venus"]
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 6
+      answers: [2, 1]
+  evening:
+    - request: 76
+      flags: [missable]
+      text: "Ikutsuki: get Glasses Wipe, finish the request"
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-10-23
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 8
+      answers: [2]
+  evening:
+    - flags: [hangout]
+      text: Cook with Yukari
+
+- date: 2009-10-24
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 7
+      answers: [1]
+  evening:
+    - flags: [hangout]
+      text: Walk Koromaru with Keisuke
+
+- date: 2009-10-25
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Pumpkin Mask set"
+    - type: social
+      arcana: justice
+      text: Accept Chihiro's phone invite
+      trophy: In High Demand
+      answers: [3]
+  evening:
+    - flags: [hangout]
+      text: Walk Koromaru with Mamoru
+
+- date: 2009-10-26
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Izumo"]
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 8
+      answers: [1, Any]
+  evening:
+    - flags: [hangout]
+      text: Read with Junpei
+
+- date: 2009-10-27
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 8
+      answers: [1, Any, Any]
+  evening:
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
+
+- date: 2009-10-28
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 9
+      answers: [2, "1 or 2"]
+  evening:
+    - flags: [hangout]
+      text: Cook with Akihiko
+
+- date: 2009-10-29
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 9
+      answers: [2]
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-10-30
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["beta-amylase"]
+  after_school:
+    - type: social
+      arcana: emperor
+      location: school
+      sub_location: council room
+      text: Hidetoshi
+      rank: 9
+      answers: [1]
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 172F
+      text: Reach floor 172
+    - location: tartarus
+      sub_location: 171F
+      text: Open the deepest Monad Passage chest
+    - id: 10-30_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - flags: [missable]
+      location: tartarus
+      sub_location: 146F
+      text: Rescue the missing person
+    - flags: [optional]
+      location: tartarus
+      text: Rescue the other 2
+
+- date: 2009-10-31
+  after_school:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 8
+      answers: [1, 1]
+  evening:
+    - type: social
+      arcana: tower
+      text: Monk
+      rank: 10
+
+- date: 2009-11-01
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Myohou Muramasa set"
+    - location: naganaki shrine
+      text: Fortune for Kazushi
+  evening:
+    - flags: [optional, hangout]
+      text: Walk Koromaru with Yukari
+
+- date: 2009-11-02
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 9
+      answers: [1]
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 6
+    - location: dorm
+      text: "Dorm computer: Iwatodai Forum Note"
+
+- date: 2009-11-03
+  dark_hour:
+    - story: true
+      text: Story battle
+
+- date: 2009-11-04
+  early_morning:
+    - type: social
+      arcana: death
+      story: true
+      text: Story event
+      rank: 10
+  after_school:
+    - location: school
+      sub_location: classroom
+      text: Leave the classroom
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 7
+
+- date: 2009-11-05
+  evening:
+    - location: dorm
+      text: "Dorm computer: Muscle Boot Camp"
+
+- date: 2009-11-06
+  after_school:
+    - flags: [missable]
+      text: Talk to the friendly student by the persimmon tree
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 9
+      answers: [2]
+  evening:
+    - location: dorm
+      text: "Dorm computer: Mindful Boot Camp"
+
+- date: 2009-11-07
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["the Upanishads"]
+  after_school:
+    - character: junpei
+      episode: 3
+  evening:
+    - flags: [hangout]
+      text: Walk Koromaru with Mamoru
+
+- date: 2009-11-08
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Japanese Doll set"
+    - location: station
+      sub_location: flower shop
+      text: Buy a White Flower
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 6
+      answers: [1, 1]
+  evening:
+    - text: Give the White Flower to Junpei
+    - id: 11-8_walk
+      flags: [hangout]
+      text: Walk Koromaru with Yuko
+
+- date: 2009-11-09
+  evening:
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Buy all notes from the suspicious man
+    - location: strip mall
+      sub_location: net cafe
+      text: Buy all software
+    - location: dorm
+      text: "Dorm computer: Veggie Blog Note"
+
+- date: 2009-11-10
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 9
+      answers: [1, Any, Any, Any, Any]
+  evening:
+    - character: ken
+      episode: 3
+
+- date: 2009-11-11
+  after_school:
+    - type: social
+      arcana: fortune
+      text: Keisuke
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: Read with Aigis
+
+- date: 2009-11-12
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["her favorite time in winter"]
+  after_school:
+    - character: ryoji
+      episode: 1
+  evening:
+    - flags: [hangout]
+      text: Read with Fuuka
+
+- date: 2009-11-13
+  after_school:
+    - type: social
+      arcana: magician
+      text: Kenji
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: Cook with Yukari
+
+- date: 2009-11-14
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 9
+      answers: [1, 2, Any, 1, "1 or 2", Any]
+  evening:
+    - flags: [hangout]
+      text: Walk Koromaru with Chihiro
+
+- date: 2009-11-15
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Sid's Jacket set"
+    - type: social
+      arcana: priestess
+      text: Accept Fuuka's phone invite
+      answers: [1]
+  evening:
+    - flags: [hangout]
+      text: "Aigis: garden with her"
+
+- date: 2009-11-16
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - arcana: priestess
+      text: Fuuka
+      rank: 9
+      answer_branches:
+        - [Any, Any, 2, 1]
+        - [Any, Any, 1, Any]
+  evening:
+    - location: dorm
+      text: "Dorm computer: Security Site Note"
+
+- date: 2009-11-17
+  evening:
+    - flags: [optional]
+      text: Kyoto souvenir shop items
+    - type: request
+      text: Kyoto vending machine items (needed for a missable request)
+
+- date: 2009-11-18
+  evening:
+    - text: Agree to hang out with Ryoji tomorrow (Linked Episode 2)
+
+- date: 2009-11-19
+  evening:
+    - flags: [optional]
+      text: Hot springs escape
+      answers: [1, 1, 2]
+
+- date: 2009-11-20
+  evening:
+    - flags: [optional]
+      text: Give Ken a souvenir
+    - id: 11-20_walk
+      flags: [optional, hangout]
+      text: Walk Koromaru with Ken
+
+- date: 2009-11-21
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: empress
+      location: school
+      sub_location: faculty office hallway
+      text: Mitsuru
+      rank: 1
+  evening:
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
+
+- date: 2009-11-22
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Garnet set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 7
+      answers: [2]
+  evening:
+    - flags: [hangout]
+      text: Make coffee with Ken
+
+- date: 2009-11-23
+  daytime:
+    - location: naganaki shrine
+      text: Fortune for Hidetoshi
+  evening:
+    - location: dorm
+      text: "Dorm computer: Mental Instructor"
+
+- date: 2009-11-24
+  afternoon:
+    - text: Career experience
+
+- date: 2009-11-25
+  afternoon:
+    - text: Career experience
+
+- date: 2009-11-26
+  afternoon:
+    - text: Career experience
+
+- date: 2009-11-27
+  afternoon:
+    - text: Career experience
+  evening:
+    - flags: [hangout]
+      text: Brush Koromaru
+    - request: 94
+      flags: [missable]
+      text: "Koromaru: get Dog Food, finish the request"
+
+- date: 2009-11-28
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 2
+      answers: [2]
+  evening:
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 9
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 198F
+      text: Reach floor 198
+    - flags: [optional]
+      location: tartarus
+      sub_location: 197F
+      text: Open the deepest Monad Passage chest
+    - id: 11-28_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - flags: [optional]
+      location: tartarus
+      text: Rescue 2 missing persons
+
+- date: 2009-11-29
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Shoes of Bane set"
+    - id: 11-29_sell-materials
+      flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 8
+      answers: [1, 2]
+  evening:
+    - request: 95
+      flags: [missable]
+      text: "Ken: get Featherman R figure, finish the request"
+    - flags: [hangout]
+      text: Make coffee with Ken
+
+- date: 2009-11-30
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["the cherry blossom"]
+  after_school:
+    - type: social
+      arcana: emperor
+      location: school
+      sub_location: council room
+      text: Hidetoshi
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: Tea with Mitsuru
+
+- date: 2009-12-01
+  after_school:
+    - character: ryoji
+      episode: 3
+  evening:
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
+
+- date: 2009-12-02
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 3
+      answers: [2, 2, 2, 2]
+  evening:
+    - flags: [hangout]
+      text: "Junpei: garden with him"
+
+- date: 2009-12-03
+  evening:
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Buy all notes from the suspicious man
+    - location: dorm
+      text: "Dorm computer: Ninja Fansite Note"
+
+- date: 2009-12-04
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 4
+      answers: [2, 1, Any]
+  evening:
+    - flags: [hangout]
+      text: Brush Koromaru
+
+- date: 2009-12-05
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 5
+      answers: [2, 1, 2]
+  evening:
+    - location: dorm
+      text: "Dorm computer: History Website Note"
+
+- date: 2009-12-06
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Hogyoku Apple set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 9
+      answers: [2]
+  evening:
+    - flags: [hangout]
+      text: Brush Koromaru
+
+- date: 2009-12-07
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["the ozone layer"]
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 6
+      answers: [1, Any, 2, 3]
+  evening:
+    - location: dorm
+      text: "Dorm computer: Assassin Site Note"
+
+- date: 2009-12-08
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 7
+      answers: [1]
+  evening:
+    - flags: [hangout]
+      text: Walk Koromaru with Chihiro
+
+- date: 2009-12-09
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Kido"]
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 8
+      answers: [Any, 1, 1, 2, 1]
+  evening:
+    - type: stat
+      stat: academics
+      flags: [optional, hangout]
+      text: Study with Ken and Koromaru
+
+- date: 2009-12-10
+  after_school:
+    - arcana: empress
+      text: Mitsuru
+      rank: 9
+      answer_branches:
+        - [3, Any, 2]
+        - [3, Any, 1, Any]
+  evening:
+    - location: dorm
+      text: "Dorm computer: Dating Site Note, pick Yukari"
+
+- date: 2009-12-11
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["lives"]
+  after_school:
+    - type: social
+      arcana: empress
+      text: Mitsuru
+      rank: 10
+  evening:
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Buy another Dating Site Note
+    - location: dorm
+      text: "Dorm computer: Dating Site Note, pick the old couple"
+
+- date: 2009-12-12
+  afternoon:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: hierophant
+      text: Old couple
+      rank: 10
+  evening:
+    - character: akihiko
+      episode: 4
+
+- date: 2009-12-13
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Victory Headband set"
+    - type: social
+      arcana: sun
+      text: Akinari
+      rank: 10
+  evening:
+    - type: stat
+      stat: academics
+      flags: [optional, hangout]
+      text: Study with everyone
+
+- date: 2009-12-14
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["the number zero"]
+
+- date: 2009-12-15
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["maltose"]
+
+- date: 2009-12-16
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["Venus"]
+
+- date: 2009-12-17
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["Murasaki-no-Ue"]
+
+- date: 2009-12-18
+  morning:
+    - location: school
+      text: Exam answer
+      answers: ["Geeses"]
+
+- date: 2009-12-19
+  after_school:
+    - character: junpei
+      episode: 4
+  evening:
+    - flags: [optional, hangout]
+      text: Walk Koromaru with Kenji
+
+- date: 2009-12-20
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Pink Duffle Coat set"
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 9
+      answers: [1, 2, 1, 1]
+  evening:
+    - request: 97
+      flags: [missable]
+      text: Accept the Elizabeth request
+    - request: 97
+      location: strip mall
+      sub_location: 2f
+      text: Talk to the man
+    - type: request
+      flags: [missable]
+      text: >-
+        If you saved the floor 50 person in June, trade the Thank You
+        Note for the Christmas Present and give it to Elizabeth
+    - location: dorm
+      text: "Dorm computer: Image Muscle Trainer"
+
+- date: 2009-12-21
+  lunch:
+    - location: school
+      text: "Exam results: top score"
+  afternoon:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - flags: [optional]
+      text: Mitsuru's exam reward
+    - type: social
+      arcana: priestess
+      text: Fuuka
+      rank: 10
+  evening:
+    - flags: [optional, hangout]
+      text: Walk Koromaru with Fuuka
+
+- date: 2009-12-22
+  afternoon:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["euphoria"]
+  after_school:
+    - type: social
+      arcana: temperance
+      text: Bebe
+      rank: 10
+  evening:
+    - character: ken
+      episode: 4
+
+- date: 2009-12-23
+  daytime:
+    - type: social
+      arcana: star
+      text: Mamoru
+      rank: 10
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - location: tartarus
+      sub_location: 226F
+      text: Reach floor 226
+    - location: tartarus
+      text: Reach level 47
+    - flags: [optional]
+      location: tartarus
+      sub_location: 225F
+      text: Open the deepest Monad Passage chest
+    - id: 12-23_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - id: 12-23_missing-persons
+      flags: [optional]
+      location: tartarus
+      text: Rescue 2 missing persons
+
+- date: 2009-12-24
+  after_school:
+    - flags: [optional]
+      text: Christmas Eve date
+  evening:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - location: dorm
+      text: "Dorm computer: Veggie Farmer Sim"
+
+- date: 2009-12-25
+  after_school:
+    - type: social
+      arcana: chariot
+      text: Kazushi
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Ken
+
+- date: 2009-12-26
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: strength
+      text: Yuko
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Akihiko
+
+- date: 2009-12-27
+  daytime:
+    - flags: [optional]
+      text: "Shopping channel: Ruby set"
+    - type: social
+      arcana: moon
+      text: Nozomi
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: Make coffee with Ken
+
+- date: 2009-12-28
+  daytime:
+    - flags: [optional]
+      location: station
+      sub_location: screen shot
+      text: Watch a movie
+  evening:
+    - flags: [hangout]
+      text: Tea with Mitsuru
+
+- date: 2009-12-29
+  daytime:
+    - job: screen shot
+      location: station
+      trophy: The Grindset Mindset
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Yukari
+
+- date: 2009-12-30
+  daytime:
+    - &be-blue-job-or-treatment
+      job: be blue v
+      flags: [optional]
+      location: paulownia mall
+      text: Part-time job or treatment
+  evening:
+    - story: true
+      text: Story event
+      trophy: A Newfound Strength
+    - location: dorm
+      text: "Dorm computer: Part-Time Master"
+
+- date: 2009-12-31
+  daytime:
+    - *be-blue-job-or-treatment
+  evening:
+    - text: In your room, pick the good ending path
+      answers: [1, 1]
+    - id: 12-31_linked-episodes
+      text: Ryoji's Linked Episode ending plays if you saw all of them
+    - type: social
+      arcana: fool
+      story: true
+      text: Story event
+      rank: 10
+    - type: social
+      arcana: judgement
+      story: true
+      text: Story event
+      rank: 1
+
+- date: 2010-01-01
+  daytime:
+    - location: naganaki shrine
+      text: Talk to Mitsuru when you're ready to leave
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Ken
+
+- date: 2010-01-02
+  daytime:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+  evening:
+    - id: 1-2_command-room-videos
+      flags: [optional]
+      text: Command room videos
+    - flags: [hangout]
+      text: Watch TV with Akihiko
+
+- date: 2010-01-03
+  daytime:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+  evening:
+    - type: stat
+      stat: charm
+      flags: [optional]
+      location: dorm
+      text: "Dorm computer: Pickup Line Master"
+
+- date: 2010-01-04
+  daytime:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+  evening:
+    - flags: [hangout]
+      text: Tea with Mitsuru
+
+- date: 2010-01-05
+  daytime:
+    - character: koromaru
+      episode: ending
+  evening:
+    - type: stat
+      stat: academics
+      flags: [optional]
+      location: dorm
+      text: "Dorm computer: Sage Brain Training"
+
+- date: 2010-01-06
+  daytime:
+    - type: social
+      arcana: justice
+      flags: [optional]
+      text: Accept Chihiro's phone invite
+  evening:
+    - flags: [hangout]
+      text: Read with Aigis
+
+- date: 2010-01-07
+  daytime:
+    - type: social
+      arcana: lovers
+      flags: [optional]
+      text: Accept Yukari's phone invite
+  evening:
+    - flags: [optional, hangout]
+      text: Walk Koromaru with Aigis
+
+- date: 2010-01-08
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["the underworld"]
+  after_school:
+    - type: social
+      arcana: aeon
+      location: school
+      sub_location: classroom
+      text: Aigis
+      trophy: People Person
+      rank: 1
+  evening:
+    - character: akihiko
+      episode: ending
+
+- date: 2010-01-09
+  after_school:
+    - type: social
+      arcana: justice
+      text: Chihiro
+      rank: 10
+  evening:
+    - flags: [hangout]
+      text: "Aigis: garden with her"
+
+- date: 2010-01-10
+  daytime:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+  evening:
+    - flags: [hangout]
+      text: "Aigis: garden with her"
+
+- date: 2010-01-11
+  daytime:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+  evening:
+    - type: stat
+      stat: courage
+      location: dorm
+      text: "Dorm computer: Sengoku Chronicles"
+
+- date: 2010-01-12
+  afternoon:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 2
+      answers: [1]
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+
+- date: 2010-01-13
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 3
+      answers: [Any, 2]
+  evening:
+    - flags: [hangout]
+      text: Read with Aigis
+
+- date: 2010-01-14
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 4
+      answers: [2, 1, Any]
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+
+- date: 2010-01-15
+  afternoon:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - character: junpei
+      episode: ending
+  evening:
+    - flags: [hangout]
+      text: Watch TV with Ken
+
+- date: 2010-01-16
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 5
+      answers: [1]
+  evening:
+    - flags: [hangout]
+      text: "Junpei: garden with him"
+
+- date: 2010-01-17
+  daytime:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+  evening:
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Talk to the suspicious-looking man, agree to meet the Messiah
+
+- date: 2010-01-18
+  morning:
+    - type: stat
+      stat: charm
+      location: school
+      text: Class answer
+      answers: ["Circe"]
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 6
+      answers: [2]
+  evening:
+    - flags: [hangout]
+      text: Read with Junpei
+
+- date: 2010-01-19
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 7
+      answers: [Any, Any, Any]
+  evening:
+    - character: ken
+      episode: ending
+
+- date: 2010-01-20
+  after_school:
+    - type: social
+      arcana: lovers
+      text: Yukari
+      rank: 10
+  evening:
+    - location: paulownia mall
+      sub_location: club escapade
+      text: Buy Believer's Blog Note
+    - location: dorm
+      text: "Dorm computer: Believer's Blog Note"
+
+- date: 2010-01-21
+  after_school:
+    - story: true
+      text: Story event (only if you gave Junpei the White Flower in November)
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 227F
+      text: Reach floor 227
+      rank: 2
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 230F
+      text: Clear floor 230
+      rank: 3
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 236F
+      text: Clear floor 236
+      rank: 4
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 241F
+      text: Clear floor 241
+      rank: 5
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 246F
+      text: Clear floor 246
+      rank: 6
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 247F
+      text: Clear floor 247
+      rank: 7
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 253F
+      text: Clear floor 253
+      rank: 8
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 254F
+      text: Clear floor 254
+      rank: 9
+    - type: social
+      arcana: judgement
+      location: tartarus
+      sub_location: 256F
+      text: Reach floor 256
+      rank: 10
+    - flags: [optional]
+      location: tartarus
+      sub_location: 255F
+      text: Open the deepest Monad Passage chest
+    - id: 1-21_selling-tomorrow
+      flags: [money]
+      location: tartarus
+      text: ¥100,000+ after selling tomorrow
+    - id: 1-21_missing-persons
+      flags: [optional]
+      location: tartarus
+      text: Rescue 2 missing persons
+    - location: tartarus
+      text: Defeat the Reaper
+      trophy: Reaper Reaped
+    - text: Reach level 91, fuse Messiah
+      trophy: Path to Salvation
+
+- date: 2010-01-22
+  afternoon:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - flags: [money]
+      text: Sell all materials (under ¥100,000? reload)
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: police station
+      text: Reward
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 8
+      answers: [2, Any, 1]
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+
+- date: 2010-01-23
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 9
+      answers: [1, "1 or 2"]
+  evening:
+    - flags: [hangout]
+      text: "Junpei: garden with him"
+
+- date: 2010-01-24
+  daytime:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+
+- date: 2010-01-25
+  afternoon:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - flags: [optional]
+      text: Catch up any Social Link that's behind, else arcade
+  evening:
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+
+- date: 2010-01-26
+  after_school:
+    - type: social
+      arcana: aeon
+      text: Aigis
+      rank: 10
+  evening:
+    - location: paulownia mall
+      sub_location: velvet room
+      text: Receive the Colorless Mask
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: arcade
+      text: Raise Persona stats
+
+- date: 2010-01-27
+  after_school:
+    - text: >-
+        Everything should be done: catch up missed links, else arcade, requests
+        or Tartarus
+  evening:
+    - text: Free time
+
+- date: 2010-01-28
+  morning:
+    - location: school
+      text: Class question
+      answers: [Any]
+  after_school:
+    - text: Free time
+  evening:
+    - text: Free time
+
+- date: 2010-01-29
+  after_school:
+    - text: Free time
+  evening:
+    - flags: [optional, hangout]
+      text: Walk Koromaru with everyone
+    - type: request
+      location: tartarus
+      text: >-
+        Under 82 Elizabeth requests? Go to Tartarus tonight, since tomorrow is
+        the last chance to show her your room
+
+- date: 2010-01-30
+  after_school:
+    - text: Free time
+    - request: 81
+      flags: [deadline]
+      text: >-
+        The Elizabeth request, if it's open (82 requests done):
+        accept it and show her your room today (its reward opens Lucifer)
+  evening:
+    - flags: [deadline]
+      text: >-
+        Tomorrow is the last day to trade gems at the antique shop: farm
+        gems in Tartarus tonight if needed
+
+- date: 2010-01-31
+  daytime:
+    - id: 1-31_command-room-video
+      flags: [optional]
+      text: Command room video
+    - text: Free time
+  evening:
+    - flags: [deadline]
+      text: "Point of no return: buy what you need"
+    - flags: [optional]
+      location: paulownia mall
+      sub_location: club escapade
+      text: Fortune reading
+    - location: tartarus
+      text: Go to Tartarus
+  dark_hour:
+    - request: 101
+      flags: [optional]
+      location: tartarus
+      sub_location: 255F
+      text: >-
+        Accept the request and beat Elizabeth at the deepest Monad
+        Passage spot
+    - type: request
+      flags: [optional]
+      text: Finish any other Elizabeth requests
+    - location: tartarus
+      text: Reach the top floor and beat Nyx
+
+- date: 2010-03-04
+  after_school:
+    - flags: [optional]
+      text: Ending scenes for every Social Link and Linked Episode
+  evening:
+    - flags: [optional]
+      text: Talk to Yukari and check the photo
+    - id: 3-4_garden
+      flags: [optional]
+      text: Harvest the garden
