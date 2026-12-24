@@ -2,6 +2,7 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
+import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
 import { EveryPersona } from "@js/persona/schema.js";
 import { skillNamed, UnknownSkill } from "@js/skill/skill.js";
@@ -40,10 +41,17 @@ describe("a Persona's fusion", () => {
 });
 
 describe("a Persona's recipe", () => {
-    test("names the ingredients the data gives", () => {
-        const ingredients = fixture.raw.blackFrost.recipe;
+    test("is the Personas its data names", () => {
+        const names = fixture.raw.blackFrost.recipe;
+        const ingredients = names.map((name) => roster.persona(name));
 
         expect(fixture.blackFrost.recipe).toEqual(ingredients);
+    });
+
+    test("finds its Personas once", () => {
+        const { recipe } = fixture.blackFrost;
+
+        expect(fixture.blackFrost.recipe).toBe(recipe);
     });
 
     test("is refused with one ingredient", () => {

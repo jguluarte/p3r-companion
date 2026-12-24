@@ -1,23 +1,13 @@
-import jsyaml from "js-yaml";
-import personasYaml from "@data/personas.yaml?raw";
-
 import { now } from "@js/utils.js";
 import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
-import { Persona } from "@js/persona/persona.js";
+import { roster, UnknownPersona } from "./roster.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
-import { EveryPersona } from "@js/persona/schema.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
-
-export class UnknownPersona extends Error {
-    constructor(name) {
-        super(`"${name}" is not a Persona`);
-    }
-}
 
 export class DateOutsideSchedule extends Error {
     constructor(date) {
@@ -80,11 +70,11 @@ export class Game {
     }
 
     static new() {
-        return new Game(Game.#everyPersona());
+        return new Game(roster.personas);
     }
 
     static async load() {
-        const personas = Game.#everyPersona();
+        const personas = roster.personas;
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -101,12 +91,6 @@ export class Game {
         const save = deviceSave ?? accountSave;
 
         return new Game(personas, save, account);
-    }
-
-    static #everyPersona() {
-        const entries = EveryPersona.parse(jsyaml.load(personasYaml));
-
-        return entries.map((entry) => new Persona(entry));
     }
 
     #save = () => {
@@ -126,10 +110,6 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
-    }
-
-    ingredientsOf(persona) {
-        return persona.recipe.map((name) => this.persona(name));
     }
 
     get date() {

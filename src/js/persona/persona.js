@@ -1,11 +1,17 @@
+import jsyaml from "js-yaml";
+
+import { roster } from "@js/core/roster.js";
 import { Arcana } from "@js/arcana/arcana.js";
-import { Schema } from "@js/persona/schema.js";
 import { skillNamed } from "@js/skill/skill.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
+import { Schema, EveryPersona } from "@js/persona/schema.js";
 
 export class Persona {
     stats = new Map();
     defenses = {};
+
+    #recipeNames;
+    #recipe;
 
     constructor(data) {
         this.name = data.name;
@@ -13,7 +19,7 @@ export class Persona {
         this.arcana = new Arcana(data.arcana);
 
         this.isDLC = data.dlc;
-        this.recipe = data.recipe;
+        this.#recipeNames = data.recipe;
 
         for (const stat of Object.values(STAT)) {
             this.stats.set(stat, data.stats[stat]);
@@ -30,8 +36,20 @@ export class Persona {
         return new Persona(Schema.parse(yaml));
     }
 
+    static everyFromYAML(text) {
+        const entries = EveryPersona.parse(jsyaml.load(text));
+
+        return entries.map((entry) => new Persona(entry));
+    }
+
+    get recipe() {
+        this.#recipe ??= this.#recipeNames?.map((name) => roster.persona(name));
+
+        return this.#recipe;
+    }
+
     get fusionType() {
-        return this.recipe ? FUSION.special : FUSION.normal;
+        return this.#recipeNames ? FUSION.special : FUSION.normal;
     }
 
     get isSpecialFusion() {

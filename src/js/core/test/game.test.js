@@ -4,11 +4,11 @@ import { TIME_OF_DAY } from "@constants";
 import {
     Game,
     Conflict,
-    UnknownPersona,
     UnknownTimeOfDay,
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
+import { UnknownPersona } from "@js/core/roster.js";
 import { Device, Account } from "@js/core/storage.js";
 import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
@@ -29,17 +29,6 @@ describe("the game's Personas", () => {
         const game = Game.new();
 
         expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
-    });
-
-    test("give a special fusion's ingredients as Personas", () => {
-        const { jackFrost, jackOLantern, kingFrost, blackFrost } = fixture;
-        const game = new Game([jackFrost, jackOLantern, kingFrost, blackFrost]);
-
-        expect(game.ingredientsOf(blackFrost)).toEqual([
-            jackFrost,
-            jackOLantern,
-            kingFrost,
-        ]);
     });
 });
 
