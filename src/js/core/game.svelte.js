@@ -5,6 +5,7 @@ import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
 import { Device, Account } from "./storage.js";
 import { Persona } from "@js/persona/persona.js";
+import { NormalFusion } from "@js/fusion/fusion.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -109,6 +110,12 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
+    }
+
+    get normalFusion() {
+        const baseGame = this.personas.filter((persona) => !persona.isDLC);
+
+        return new NormalFusion(baseGame);
     }
 
     get date() {
