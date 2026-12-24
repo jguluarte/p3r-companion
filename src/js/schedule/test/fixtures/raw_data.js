@@ -1,5 +1,6 @@
 import {
     ACTIVITY_TYPES,
+    FLAG,
     JOB,
     LINKED_EPISODE,
     LOCATION,
@@ -62,6 +63,28 @@ export const wildDuckBurger = {
     rank: 2,
 };
 
+export const studyTogether = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.academics,
+    flags: [FLAG.optional, FLAG.hangout],
+    location: LOCATION.dorm,
+    text: "Study together",
+};
+
+export const watchMovie = {
+    flags: [FLAG.optional],
+    location: LOCATION.dorm,
+    text: "Watch a movie",
+};
+
+export const clearMenu = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.courage,
+    location: "strip mall",
+    text: "Clear the menu",
+    trophy: "Clean Plate",
+};
+
 export const washDishes = {
     job: JOB.cafe,
     location: LOCATION["strip mall"],
@@ -71,6 +94,13 @@ export const findKey = {
     request: 7,
     location: LOCATION.school,
     text: "Find a lost key",
+};
+
+export const returnNotebook = {
+    request: 8,
+    flags: [FLAG.missable],
+    location: LOCATION.school,
+    text: "Return a lost notebook",
 };
 
 export const readRequests = {

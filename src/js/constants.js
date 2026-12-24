@@ -86,3 +86,7 @@ export const ACTIVITY_TYPES = Object.freeze({
     REQUEST: "request",
     LINKED_EPISODE: "linked episode",
 })
+
+export const FLAG = constantFromList(
+    strList("hangout optional missable")
+);

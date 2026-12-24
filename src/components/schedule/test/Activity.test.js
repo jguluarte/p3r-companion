@@ -41,6 +41,14 @@ describe("an activity's line", () => {
         expect(screen.getByText("money").dataset.type).toBe("money");
     });
 
+    test("shows its flags after its other tags", () => {
+        render(Activity, { props: { activity: fixture.studyTogether } });
+
+        const name = "academics dorm optional hangout Study together";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
     test("for a stat shows the rank it raises the stat to", () => {
         render(Activity, { props: { activity: fixture.wildDuckBurger } });
 
@@ -58,6 +66,14 @@ describe("an activity's line", () => {
         render(Activity, { props: { activity } });
 
         expect(screen.getAllByText("→ strength 2")).toHaveLength(1);
+    });
+
+    test("shows the trophy it earns after its words", () => {
+        render(Activity, { props: { activity: fixture.clearMenu } });
+
+        const name = "courage strip mall Clear the menu Clean Plate";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
     test("for a job reads Part-time job with its tags", () => {

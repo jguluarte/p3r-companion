@@ -80,6 +80,10 @@ describe("an activity", () => {
 
         expect(fixture.streetMusician.steps).toEqual(steps);
     });
+
+    test("holds the trophy it earns", () => {
+        expect(fixture.clearMenu.trophy).toBe("Clean Plate");
+    });
 });
 
 describe("an activity's tags", () => {
@@ -93,6 +97,12 @@ describe("an activity's tags", () => {
 
     test("name its type", () => {
         expect(fixture.sellMaterials.tags).toEqual(["money"]);
+    });
+
+    test("end with its flags, in order", () => {
+        const tags = ["academics", "dorm", "optional", "hangout"];
+
+        expect(fixture.studyTogether.tags).toEqual(tags);
     });
 
     test("for a stat name the stat in place of the type", () => {
@@ -110,6 +120,12 @@ describe("an activity's tags", () => {
 
     test("for a request name its type, then its number", () => {
         expect(fixture.findKey.tags).toEqual(["request", "#7", "school"]);
+    });
+
+    test("for a request end with its flags, after its place", () => {
+        const tags = ["request", "#8", "school", "missable"];
+
+        expect(fixture.returnNotebook.tags).toEqual(tags);
     });
 
     test("for a request with no number name only its type", () => {
@@ -145,6 +161,10 @@ describe("an activity's id", () => {
 
     test("names its type", () => {
         expect(fixture.sellMaterials.id).toBe("4-21_evening_money");
+    });
+
+    test("leaves out its flags", () => {
+        expect(fixture.watchMovie.id).toBe("4-21_evening_dorm");
     });
 
     test("ends with its place, then the spot in it", () => {
@@ -298,6 +318,13 @@ describe("an activity's entry", () => {
         expect(() => schema.ActivityTypes.parse(reachFloor)).toThrow(ZodError);
     });
 
+    test("refuses a flag the schedule doesn't have", () => {
+        const flags = ["urgent"];
+        const study = { ...fixture.raw.studyTogether, flags };
+
+        expect(() => schema.ActivityTypes.parse(study)).toThrow(ZodError);
+    });
+
     test("refuses Personas to have and to fuse in one entry", () => {
         const { havePixie, fuseOmoikane } = fixture.raw;
         const haveAndFuse = { ...havePixie, ...fuseOmoikane };
@@ -317,6 +344,12 @@ describe("an activity's entry", () => {
         const musician = { ...fixture.raw.streetMusician, steps };
 
         expect(() => schema.ActivityTypes.parse(musician)).toThrow(ZodError);
+    });
+
+    test("refuses a trophy that isn't a name", () => {
+        const clearMenu = { ...fixture.raw.clearMenu, trophy: true };
+
+        expect(() => schema.ActivityTypes.parse(clearMenu)).toThrow(ZodError);
     });
 
     test("refuses a spot without the place it's in", () => {
