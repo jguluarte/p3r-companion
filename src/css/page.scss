@@ -980,7 +980,40 @@ persona-detail {
         }
     }
 
-    // the frame of a section the app has no data for yet
+    pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 16px;
+        align-items: center;
+        min-height: $touch-target;
+        border-bottom: $edge;
+    }
+
+    ingredient {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 8px;
+
+        name {
+            font-size: 17px;
+        }
+
+        a {
+            @include persona-link;
+        }
+
+        level {
+            font-size: 14px;
+        }
+
+        &[data-registered="false"] {
+            color: $text-color-alt;
+            opacity: $unregistered-opacity;
+        }
+    }
+
+    // the frame of a section with nothing to list
     note {
         display: grid;
         place-items: center;
