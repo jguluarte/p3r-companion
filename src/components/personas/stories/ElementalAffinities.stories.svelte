@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { AFFINITY, ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
     import { pixie, blackFrost, raw } from "@js/persona/test/fixtures.js";
@@ -12,6 +13,7 @@
         title: "Personas/ElementalAffinities",
         component: ElementalAffinities,
         render: inPersona,
+        ...defaultView(),
     });
 
     const pixieWith = (affinity) => {
@@ -50,23 +52,7 @@
     </main>
 {/snippet}
 
-<Story
-    name="Each affinity on every element, iPhone"
-    template={everyAffinity}
-    globals={{ viewport: { value: "iPhone" } }}
-/>
-
-<Story
-    name="Each affinity on every element, iPad portrait"
-    template={everyAffinity}
-    globals={{ viewport: { value: "iPadPortrait" } }}
-/>
-
-<Story
-    name="Each affinity on every element, iPad landscape"
-    template={everyAffinity}
-    globals={{ viewport: { value: "iPadLandscape" } }}
-/>
+<Story name="Each affinity on every element" template={everyAffinity} />
 
 <Story name="Each affinity on every element, in the list" asChild>
     <main>

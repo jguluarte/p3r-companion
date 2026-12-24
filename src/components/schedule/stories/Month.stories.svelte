@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { april21, april22 } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
@@ -9,6 +10,7 @@
         title: "Schedule/Month",
         component: Month,
         render: inMain,
+        ...defaultView(),
     });
 </script>
 

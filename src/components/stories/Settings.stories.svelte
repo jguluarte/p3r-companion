@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
 
     import Header from "../Header.svelte";
@@ -10,6 +11,7 @@
         component: Header,
         args: { showActiveSchedule() {} },
         play: openSettings,
+        ...defaultView(),
     });
 
     const game = new Game([], { owned_dlc: ["p5r-1"] });

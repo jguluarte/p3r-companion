@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -36,7 +37,7 @@
         component: FusionRecipes,
         render: inPersona,
         args: { persona: fixture.jackFrost },
-        parameters: { sveltekit_experimental: { state: { page } } },
+        ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });
 </script>
 
