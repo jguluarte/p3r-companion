@@ -30,8 +30,6 @@
     const game = new Game(personas, { persona: registered });
     const page = { data: { game } };
 
-    const on = (screen) => ({ viewport: { value: screen } });
-
     const { Story } = defineMeta({
         title: "Personas/Fusions",
         component: Fusions,
@@ -49,18 +47,6 @@
     </main>
 {/snippet}
 
-<Story name="Tabs, on an iPhone" globals={on("iPhone")} />
+<Story name="Default" />
 
-<Story name="Side by side, on an iPad upright" globals={on("iPadPortrait")} />
-
-<Story
-    name="A special fusion, on an iPhone"
-    args={specialFusion}
-    globals={on("iPhone")}
-/>
-
-<Story
-    name="A special fusion, on an iPad upright"
-    args={specialFusion}
-    globals={on("iPadPortrait")}
-/>
+<Story name="A special fusion" args={specialFusion} />
