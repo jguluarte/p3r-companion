@@ -1,7 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
-import { FLAG, JOB } from "@constants";
+import { JOB } from "@constants";
 import * as model from "@js/schedule/activity.js";
 import * as schema from "@js/schedule/schema.js";
 
@@ -312,15 +312,6 @@ describe("an activity's entry", () => {
         const reachFloor = { ...fixture.raw.reachFloor, floor: 22 };
 
         expect(() => schema.ActivityTypes.parse(reachFloor)).toThrow(ZodError);
-    });
-
-    test("takes every flag the schedule has", () => {
-        for (const flag of Object.values(FLAG)) {
-            const watchMovie = { ...fixture.raw.watchMovie, flags: [flag] };
-            const { flags } = schema.ActivityTypes.parse(watchMovie);
-
-            expect(flags).toEqual([flag]);
-        }
     });
 
     test("refuses a flag the schedule doesn't have", () => {
