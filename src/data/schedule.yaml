@@ -166,7 +166,7 @@
       stat: courage
       location: strip mall
       sub_location: wild duck burger
-      text: Eat a burger
+      text: Eat a meal
 
 - date: 2009-04-27
   afternoon:
@@ -203,7 +203,7 @@
       stat: courage
       location: strip mall
       sub_location: wild duck burger
-      text: Eat a burger
+      text: Eat a meal
       rank: 2
 
 - date: 2009-04-29
@@ -320,7 +320,7 @@
       stat: courage
       location: strip mall
       sub_location: wild duck burger
-      text: Eat a burger
+      text: Eat a meal
 
 - date: 2009-05-06
   afternoon:
@@ -346,7 +346,7 @@
       stat: courage
       location: strip mall
       sub_location: wild duck burger
-      text: Eat a burger
+      text: Eat a meal
       rank: 3
 
 - date: 2009-05-07
@@ -375,7 +375,7 @@
       stat: courage
       location: strip mall
       sub_location: wild duck burger
-      text: Eat a burger
+      text: Eat a meal
 
 - date: 2009-05-09
   dark_hour:
@@ -1035,7 +1035,7 @@
       stat: courage
       location: strip mall
       sub_location: wild duck burger
-      text: Eat a burger
+      text: Eat a meal
       rank: 5
 
 - date: 2009-06-22
@@ -1134,7 +1134,7 @@
       stat: courage
       location: strip mall
       sub_location: wild duck burger
-      text: Eat a burger
+      text: Eat a meal
 
 - date: 2009-06-29
   afternoon:

@@ -58,7 +58,7 @@ export const wildDuckBurger = {
     stat: SOCIAL_STAT.courage,
     location: LOCATION["strip mall"],
     sub_location: "wild duck burger",
-    text: "Eat a burger",
+    text: "Eat a meal",
     rank: 2,
 };
 
