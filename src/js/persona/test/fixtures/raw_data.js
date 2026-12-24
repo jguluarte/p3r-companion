@@ -15,6 +15,12 @@ export const pixie = {
         [ELEMENT.ice]: AFFINITY.weak,
         [ELEMENT.elec]: AFFINITY.resist,
     },
+    moveset: {
+        innate: ["Dia", "Pulinpa"],
+        4: "Zio",
+        5: "Tarukaja",
+        6: "Resist Confuse",
+    },
 };
 
 export const nekomata = {
@@ -32,6 +38,13 @@ export const nekomata = {
         [ELEMENT.elec]: AFFINITY.weak,
         [ELEMENT.wind]: AFFINITY.resist,
     },
+    moveset: {
+        innate: ["Agi", "Rakunda"],
+        4: "Power Slash",
+        5: "Resist Distress",
+        6: "Marin Karin",
+        8: "Maragi",
+    },
 };
 
 export const jackFrost = {
@@ -48,6 +61,13 @@ export const jackFrost = {
     defenses: {
         [ELEMENT.fire]: AFFINITY.weak,
         [ELEMENT.ice]: AFFINITY.null,
+    },
+    moveset: {
+        innate: ["Bufu", "Pulinpa"],
+        10: "Mabufu",
+        11: "Sonic Punch",
+        12: "Freeze Boost",
+        13: "Ice Boost",
     },
 };
 
@@ -69,6 +89,7 @@ export const blackFrost = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.repel,
     },
+    moveset: { innate: "Bufula" },
 };
 
 export const arsene = {
@@ -87,4 +108,5 @@ export const arsene = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.resist,
     },
+    moveset: { innate: "Eiga" },
 };
