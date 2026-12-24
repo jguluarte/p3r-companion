@@ -104,6 +104,13 @@ A break he follows is information, not a reason the change won't work. Show
 where it breaks and what each break says about the layers; don't argue for
 keeping things working, and don't read an experiment as his chosen approach.
 
+## When sources disagree
+
+Where the sources disagree on a value, the data uses the one from the source
+he trusts most, GameFAQs' guides, rather than leaving it out: "I would rather
+have something in there than leave it blank". If he finds it wrong in play,
+it gets fixed then.
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
@@ -144,8 +151,7 @@ done says "Show completed" and "Hide completed", his words on #113.
 
 ### Game data
 
-Never invent a number or a URL. Where sources disagree, the page says so in
-the Guide rather than picking one. The schedule follows PowerPyx's 100%
+Never invent a number or a URL. The schedule follows PowerPyx's 100%
 walkthrough for sequencing only, with no boss strategies.
 
 ### Reviews and tests
