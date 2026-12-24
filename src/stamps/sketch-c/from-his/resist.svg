@@ -1,16 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <rect x="2" y="4" width="30" height="20" opacity="0.65"/>
-    <rect x="35" y="4" width="30" height="20" opacity="0.9"/>
-    <rect x="68" y="4" width="30" height="20" opacity="0.5"/>
-    <rect x="2" y="28" width="13" height="20" opacity="0.8"/>
-    <rect x="18" y="28" width="30" height="20" opacity="0.45"/>
-    <rect x="51" y="28" width="30" height="20" opacity="0.75"/>
-    <rect x="84" y="28" width="14" height="20" opacity="0.6"/>
-    <rect x="2" y="52" width="30" height="20" opacity="0.9"/>
-    <rect x="35" y="52" width="30" height="20" opacity="0.55"/>
-    <rect x="68" y="52" width="30" height="20" opacity="0.8"/>
-    <rect x="2" y="76" width="13" height="20" opacity="0.5"/>
-    <rect x="18" y="76" width="30" height="20" opacity="0.85"/>
-    <rect x="51" y="76" width="30" height="20" opacity="0.6"/>
-    <rect x="84" y="76" width="14" height="20" opacity="0.9"/>
+    <path d="
+        M7,11 46,10 47,32 7,32Z
+        M54,10 93,11 93,32 53,32Z
+        M7,39 22,39 23,61 7,61Z
+        M30,39 71,39 70,61 29,61Z
+        M78,39 93,39 93,61 77,61Z
+        M7,68 45,68 46,90 7,90Z
+        M53,68 93,68 93,90 52,90Z
+    "/>
 </svg>
