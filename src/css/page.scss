@@ -567,8 +567,8 @@ main {
             $heart-item-gap: 0.75;
 
             // the narrowest upright phone that shows the name's row at its
-            // full sizes; on a narrower one its type and gaps shrink with the
-            // screen, so the heart item keeps its place in the row
+            // full sizes; on a narrower one its type shrinks with the screen,
+            // so the heart item keeps its place in the row
             $full-size-width: 480px;
 
             // the name's capitals reach from the top of the heart item's
