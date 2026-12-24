@@ -2,6 +2,7 @@ import jsyaml from "js-yaml";
 import personasYaml from "@data/personas.yaml?raw";
 
 import { TIME_OF_DAY } from "@constants";
+import { Schedule } from "./schedule.js";
 import { Compendium } from "./compendium.js";
 import { Device, Account } from "./storage.js";
 import { Persona } from "@js/persona/persona.js";
@@ -27,10 +28,15 @@ export class UnknownTimeOfDay extends Error {
     }
 }
 
-const isSameSave = (save, other) => {
-    const registered = new Set(save.registered);
+const isSameSet = (list, other) => {
+    return new Set(list).symmetricDifference(new Set(other)).size === 0;
+};
 
-    return registered.symmetricDifference(new Set(other.registered)).size === 0;
+const isSameSave = (save, other) => {
+    const isSameCompendium = isSameSet(save.registered, other.registered);
+    const isSameSchedule = isSameSet(save.completed, other.completed);
+
+    return isSameCompendium && isSameSchedule;
 };
 
 const isConflict = (deviceSave, accountSave) => {
@@ -43,9 +49,10 @@ export class Game {
 
     #account;
 
-    constructor(personas, registered, account) {
+    constructor(personas, save, account) {
         this.personas = personas;
-        this.compendium = new Compendium(registered, this.#save);
+        this.compendium = new Compendium(save?.registered, this.#save);
+        this.schedule = new Schedule(save?.completed, this.#save);
         this.#account = account;
     }
 
@@ -60,7 +67,7 @@ export class Game {
         const accountSave = account?.saved;
 
         if (isConflict(deviceSave, accountSave)) {
-            return new Game(personas, deviceSave.registered);
+            return new Game(personas, deviceSave);
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
@@ -68,7 +75,7 @@ export class Game {
 
         const save = deviceSave ?? accountSave;
 
-        return new Game(personas, save?.registered, account);
+        return new Game(personas, save, account);
     }
 
     static #everyPersona() {
@@ -78,6 +85,7 @@ export class Game {
     #save = () => {
         const save = {
             registered: this.compendium.registered,
+            completed: this.schedule.completed,
             savedAt: new Date().toISOString(),
         };
 

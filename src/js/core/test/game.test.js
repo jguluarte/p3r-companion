@@ -9,6 +9,7 @@ import {
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { Device, Account } from "@js/core/storage.js";
+import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
     test("are every Persona in personas.yaml", () => {
@@ -91,6 +92,39 @@ describe("the game's compendium", () => {
     });
 });
 
+describe("the game's schedule", () => {
+    afterEach(() => localStorage.clear());
+
+    test("saves a completed activity to the device", async () => {
+        const { schedule } = await Game.load();
+
+        schedule.complete(buyTakoyaki);
+
+        expect(Device.read().completed).toEqual([buyTakoyaki.id]);
+    });
+
+    test("keeps a completed activity when the game loads again", async () => {
+        const { schedule } = await Game.load();
+
+        schedule.complete(buyTakoyaki);
+
+        const reloaded = await Game.load();
+
+        expect(reloaded.schedule.isCompleted(buyTakoyaki)).toBe(true);
+    });
+
+    test("drops a cleared activity when the game loads again", async () => {
+        const { schedule } = await Game.load();
+
+        schedule.complete(buyTakoyaki);
+        schedule.uncomplete(buyTakoyaki);
+
+        const reloaded = await Game.load();
+
+        expect(reloaded.schedule.isCompleted(buyTakoyaki)).toBe(false);
+    });
+});
+
 describe("the game's date", () => {
     test("takes a day in the schedule", () => {
         const game = Game.new();
@@ -151,8 +185,8 @@ describe("a save the game makes", () => {
 });
 
 describe("the game with an account", () => {
-    const deviceSave = { registered: ["Jack Frost"] };
-    const accountSave = { registered: ["Pixie"] };
+    const deviceSave = { registered: ["Jack Frost"], completed: [] };
+    const accountSave = { registered: ["Pixie"], completed: [] };
 
     const connectAccountHolding = (saved) => {
         const account = { saved, write: vi.fn() };
@@ -171,6 +205,16 @@ describe("the game with an account", () => {
         const save = expect.objectContaining({ registered: ["Pixie"] });
 
         compendium.register(fixture.pixie);
+
+        expect(account.write).toHaveBeenCalledWith(save);
+    });
+
+    test("saves a completed activity to the account", async () => {
+        const account = connectAccountHolding(null);
+        const { schedule } = await Game.load();
+        const save = expect.objectContaining({ completed: [buyTakoyaki.id] });
+
+        schedule.complete(buyTakoyaki);
 
         expect(account.write).toHaveBeenCalledWith(save);
     });
@@ -232,6 +276,17 @@ describe("the game with an account", () => {
         const { compendium } = await Game.load();
 
         compendium.register(fixture.pixie);
+
+        expect(account.write).not.toHaveBeenCalled();
+    });
+
+    test("sends nothing when only completed activities differ", async () => {
+        const account = connectAccountHolding(accountSave);
+
+        Device.write({ ...accountSave, completed: [buyTakoyaki.id] });
+        const { schedule } = await Game.load();
+
+        schedule.complete(stayAwake);
 
         expect(account.write).not.toHaveBeenCalled();
     });

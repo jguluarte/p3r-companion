@@ -69,6 +69,37 @@ describe("an activity's line", () => {
     });
 });
 
+describe("completing an activity from its line", () => {
+    const activity = fixture.buyTakoyaki;
+    const name = "strip mall octopia Buy Weird Takoyaki";
+
+    test("is checked off once the activity is completed", () => {
+        page.data.game.schedule.complete(activity);
+
+        render(Activity, { props: { activity } });
+
+        expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
+    });
+
+    test("completes the activity when it's checked off", async () => {
+        render(Activity, { props: { activity } });
+
+        await fireEvent.click(screen.getByRole("checkbox", { name }));
+
+        expect(page.data.game.schedule.isCompleted(activity)).toBe(true);
+    });
+
+    test("makes the activity one to do again when it's cleared", async () => {
+        page.data.game.schedule.complete(activity);
+
+        render(Activity, { props: { activity } });
+
+        await fireEvent.click(screen.getByRole("checkbox", { name }));
+
+        expect(page.data.game.schedule.isCompleted(activity)).toBe(false);
+    });
+});
+
 describe("an activity's answers", () => {
     test("show under their own heading, one per line, in order", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
@@ -284,14 +315,12 @@ describe("a Persona checked off on its line", () => {
 
 describe("a line's Show completed", () => {
     test("counts its acquired Personas", () => {
-        const pixieAndNekomata = new model.Compendium({
-            personas: ["Pixie", "Nekomata"],
-        });
+        const activity = fixture.havePixieAndNekomata;
 
         page.data.game.compendium.register(pixie);
         page.data.game.compendium.register(nekomata);
 
-        render(Activity, { props: { activity: pixieAndNekomata } });
+        render(Activity, { props: { activity } });
 
         const name = "Show completed (2)";
 
