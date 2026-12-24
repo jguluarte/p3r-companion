@@ -273,7 +273,6 @@
       sub_location: 2f
       text: Talk to Chihiro
       answers: ["Hello.", "Let's hang out."]
-    - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
     - type: social
       arcana: strength
@@ -290,7 +289,6 @@
   daytime:
     - flags: [optional]
       text: "Shopping channel: Rose Bouquet set"
-    - personas: [Valkyrie, Pixie]
     - fusions: [Onmoraki]
     - type: social
       arcana: hermit
