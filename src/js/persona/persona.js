@@ -5,6 +5,7 @@ import { AFFINITY, FUSION, STAT } from "@constants";
 export class Persona {
     stats = new Map();
     defenses = {};
+    skills = new Map();
 
     constructor(data) {
         this.name = data.name;
@@ -21,6 +22,10 @@ export class Persona {
         for (const [element, affinity] of Object.entries(data.defenses)) {
             this.defenses[element] = AFFINITY[affinity];
         }
+
+        for (const { skill, level } of data.skills) {
+            this.skills.set(skill, level);
+        }
     }
 
     static fromYAML(yaml) {
@@ -33,5 +38,9 @@ export class Persona {
 
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
+    }
+
+    isInnate(skill) {
+        return this.skills.get(skill) === this.level;
     }
 }
