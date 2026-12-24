@@ -2110,8 +2110,7 @@
 
 - date: 2009-09-04
   daytime:
-    - id: 9-4_sell-materials
-      flags: [money]
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
