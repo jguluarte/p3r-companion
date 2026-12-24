@@ -88,5 +88,5 @@ export const ACTIVITY_TYPES = Object.freeze({
 })
 
 export const FLAG = constantFromList(
-    strList("hangout optional missable")
+    strList("hangout optional missable money warning deadline")
 );

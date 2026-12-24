@@ -1010,6 +1010,12 @@ month {
                         border-radius: $arcana-corner-radius;
                     }
                 }
+
+                @each $flag, $color in $flag-color {
+                    &[data-type="#{$flag}"] {
+                        --tag-color: #{$color};
+                    }
+                }
             }
 
             rank {
@@ -1046,7 +1052,13 @@ month {
                 }
             }
 
-            &[data-type="warning"] {
+            @each $flag, $color in $flag-color {
+                &.#{$flag} {
+                    --schedule-color: #{$color};
+                }
+            }
+
+            &.warning {
                 font-style: italic;
             }
 

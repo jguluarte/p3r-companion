@@ -21,7 +21,7 @@ export const stayAwake = {
 };
 
 export const buyWeapons = {
-    type: "warning",
+    flags: [FLAG.warning],
     text: "Buy weapons after the arcade",
 };
 
@@ -43,7 +43,7 @@ export const reachLevel = {
 };
 
 export const sellMaterials = {
-    type: "money",
+    flags: [FLAG.money],
     text: "Sell all materials (under ¥40,000 total? reload)",
 };
 

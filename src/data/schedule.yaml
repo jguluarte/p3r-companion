@@ -49,7 +49,7 @@
       location: school
       text: Stay awake in class
   after_school:
-    - type: warning
+    - flags: [warning]
       text: Buy weapons after the arcade
     - location: strip mall
       sub_location: octopia
@@ -72,7 +72,7 @@
     - id: 4-21_odd-morsel
       location: tartarus
       text: Pick up an Odd Morsel
-    - type: money
+    - flags: [money]
       location: tartarus
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
@@ -88,7 +88,7 @@
       text: Automatic event
       rank: 1
   evening:
-    - type: money
+    - flags: [money]
       text: Sell all materials (under ¥40,000 total? reload)
     - type: stat
       stat: courage
@@ -326,7 +326,7 @@
       rank: 4
       answers: [3]
   evening:
-    - type: deadline
+    - flags: [deadline]
       location: dorm
       sub_location: 2f vending machine
       text: Last chance for Mad Bull
@@ -419,8 +419,7 @@
     - request: 13
       flags: [missable]
       text: "Junpei: get the handheld game console, finish the request"
-    - type: money
-      flags: [optional]
+    - flags: [money, optional]
       location: paulownia mall
       sub_location: club escapade
       text: Rarity fortune reading for more money tonight
@@ -432,10 +431,11 @@
       text: Reach floor 43
     - location: tartarus
       text: Reach level 15
-    - type: money
+    - id: 5-10_grind-money
+      flags: [money]
       location: tartarus
       text: "Grind money: ¥100,000+ after selling"
-    - type: warning
+    - flags: [warning]
       text: >-
         From now on, carry a Persona of the matching Arcana for every Social
         Link
@@ -447,7 +447,7 @@
       location: school
       text: Stay awake in class
   after_school:
-    - type: money
+    - flags: [money]
       text: Sell all materials (under ¥100,000? reload)
     - type: social
       arcana: hanged man
@@ -956,7 +956,8 @@
       text: Reach floor 69
     - location: tartarus
       text: Use a Theurgy with Junpei, Fuuka, Mitsuru and Akihiko
-    - type: money
+    - id: 6-14_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
 
@@ -968,7 +969,7 @@
       text: Class answer
       answers: ["Keen Eye"]
   after_school:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - type: stat
       stat: courage
@@ -1209,13 +1210,14 @@
       flags: [optional]
       location: tartarus
       text: Get Black Quartz for the request
-    - type: money
+    - id: 6-29_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
 
 - date: 2009-06-30
   after_school:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -1690,7 +1692,8 @@
     - id: 8-3_theurgy
       location: tartarus
       text: Use a Theurgy with Aigis
-    - type: money
+    - id: 8-3_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - flags: [optional]
@@ -1699,7 +1702,7 @@
 
 - date: 2009-08-04
   daytime:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -2096,7 +2099,8 @@
     - location: tartarus
       text: Use a Theurgy with Ken, Koromaru and Shinjiro
       trophy: The Strength of Our Hearts
-    - type: money
+    - id: 9-3_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - id: 9-3_missing-persons
@@ -2106,7 +2110,7 @@
 
 - date: 2009-09-04
   daytime:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -2362,7 +2366,8 @@
       location: tartarus
       sub_location: 143F
       text: Open the chest
-    - type: money
+    - id: 9-22_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - flags: [missable]
@@ -2376,7 +2381,7 @@
 
 - date: 2009-09-23
   daytime:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -2894,7 +2899,8 @@
     - location: tartarus
       sub_location: 171F
       text: Open the deepest Monad Passage chest
-    - type: money
+    - id: 10-30_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - flags: [missable]
@@ -2907,7 +2913,7 @@
 
 - date: 2009-10-31
   after_school:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -3235,7 +3241,8 @@
       location: tartarus
       sub_location: 197F
       text: Open the deepest Monad Passage chest
-    - type: money
+    - id: 11-28_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - flags: [optional]
@@ -3246,7 +3253,8 @@
   daytime:
     - flags: [optional]
       text: "Shopping channel: Shoes of Bane set"
-    - type: money
+    - id: 11-29_sell-materials
+      flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -3571,7 +3579,8 @@
       location: tartarus
       sub_location: 225F
       text: Open the deepest Monad Passage chest
-    - type: money
+    - id: 12-23_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - id: 12-23_missing-persons
@@ -3584,7 +3593,7 @@
     - flags: [optional]
       text: Christmas Eve date
   evening:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -3993,7 +4002,8 @@
       location: tartarus
       sub_location: 255F
       text: Open the deepest Monad Passage chest
-    - type: money
+    - id: 1-21_selling-tomorrow
+      flags: [money]
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - id: 1-21_missing-persons
@@ -4012,7 +4022,7 @@
       text: Class question
       answers: [Any]
   after_school:
-    - type: money
+    - flags: [money]
       text: Sell materials (under ¥100,000? reload)
     - flags: [optional]
       location: paulownia mall
@@ -4115,11 +4125,12 @@
   after_school:
     - text: Free time
     - request: 81
+      flags: [deadline]
       text: >-
-        Last chance: the Elizabeth request, if it's open (82 requests done):
+        The Elizabeth request, if it's open (82 requests done):
         accept it and show her your room today (its reward opens Lucifer)
   evening:
-    - type: deadline
+    - flags: [deadline]
       text: >-
         Tomorrow is the last day to trade gems at the antique shop: farm
         gems in Tartarus tonight if needed
@@ -4131,7 +4142,7 @@
       text: Command room video
     - text: Free time
   evening:
-    - type: deadline
+    - flags: [deadline]
       text: "Point of no return: buy what you need"
     - flags: [optional]
       location: paulownia mall

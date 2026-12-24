@@ -15,10 +15,8 @@
 
     const edges = dayWith(
         raw.stayAwake,
-        raw.buyWeapons,
         raw.buyTakoyaki,
         raw.storyBattle,
-        raw.sellMaterials,
         raw.goIntoBookworms,
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);

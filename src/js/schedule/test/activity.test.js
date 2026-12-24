@@ -95,10 +95,6 @@ describe("an activity's tags", () => {
         expect(fixture.buyTakoyaki.tags).toEqual(["strip mall", "octopia"]);
     });
 
-    test("name its type", () => {
-        expect(fixture.sellMaterials.tags).toEqual(["money"]);
-    });
-
     test("end with its flags, in order", () => {
         const tags = ["academics", "dorm", "optional", "hangout"];
 
@@ -164,7 +160,7 @@ describe("an activity's id", () => {
     });
 
     test("names its type", () => {
-        expect(fixture.sellMaterials.id).toBe("4-21_evening_money");
+        expect(fixture.readRequests.id).toBe("4-21_evening_request");
     });
 
     test("leaves out its flags", () => {
