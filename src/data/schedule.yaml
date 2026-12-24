@@ -267,7 +267,7 @@
 
 - date: 2009-05-03
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Rose Bouquet set"
     - personas: [Valkyrie, Pixie]
     - fusions: [Onmoraki]
@@ -375,7 +375,7 @@
 
 - date: 2009-05-10
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Antibiotic Gel set"
     - type: social
       arcana: hermit
@@ -386,13 +386,15 @@
     - type: request
       text: Elizabeth requests open up (82 done needed for the room visit)
     - request: 12
-      text: "Missable: Yukari: get Pine Resin, finish the request"
+      flags: [missable]
+      text: "Yukari: get Pine Resin, finish the request"
     - request: 13
-      text: >-
-        Missable: Junpei: get the handheld game console, finish the request
+      flags: [missable]
+      text: "Junpei: get the handheld game console, finish the request"
     - type: money
+      flags: [optional]
       location: club escapade
-      text: "Optional: Rarity fortune reading for more money tonight"
+      text: Rarity fortune reading for more money tonight
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
@@ -424,7 +426,7 @@
       text: Maiko
       rank: 1
   evening:
-    - type: optional
+    - flags: [optional]
       text: Command room video
     - type: stat
       stat: charm
@@ -485,6 +487,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Mitsuru and Akihiko
 
 - date: 2009-05-16
@@ -502,11 +505,12 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Yukari and Junpei
 
 - date: 2009-05-17
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Blinding Flashlight set"
     - type: social
       arcana: hermit
@@ -514,6 +518,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with the team
 
 - date: 2009-05-19
@@ -551,7 +556,7 @@
 
 - date: 2009-05-24
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: All-Purpose Apron set"
     - type: social
       arcana: hermit
@@ -574,7 +579,7 @@
       location: school
       text: Stay awake in class
   after_school:
-    - type: optional
+    - flags: [optional]
       location: faculty office hallway
       text: Mitsuru's exam reward
     - type: social
@@ -584,7 +589,7 @@
       rank: 2
       answers: [2]
   evening:
-    - type: optional
+    - flags: [optional]
       location: dorm
       sub_location: rooftop
       text: Plant Healthy Tomato Sprout
@@ -669,7 +674,7 @@
 
 - date: 2009-05-31
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Health Sandals set"
     - type: social
       arcana: moon
@@ -728,7 +733,7 @@
       rank: 3
       answers: [1, 1]
   evening:
-    - type: optional
+    - flags: [optional]
       location: dorm
       sub_location: rooftop
       text: Harvest the tomato
@@ -776,7 +781,7 @@
 
 - date: 2009-06-07
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Perfume set"
     - type: social
       arcana: chariot
@@ -872,7 +877,7 @@
 
 - date: 2009-06-14
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Brand Watch set"
     - type: social
       arcana: hermit
@@ -881,10 +886,12 @@
       answers: [3, 1]
   evening:
     - request: 27
-      text: "Missable: Mitsuru: get Triangular Sword, finish the request"
+      flags: [missable]
+      text: "Mitsuru: get Triangular Sword, finish the request"
     - request: 28
-      text: "Missable: Akihiko: get Protein, finish the request"
-    - type: optional
+      flags: [missable]
+      text: "Akihiko: get Protein, finish the request"
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -935,7 +942,8 @@
       arcana: devil
       location: paulownia mall
       text: Pay the man in a suit ¥10,000
-    - text: Talk to Fuuka, garden with her
+    - flags: [hangout]
+      text: Talk to Fuuka, garden with her
       trophy: Dorm Life
 
 - date: 2009-06-17
@@ -968,7 +976,8 @@
       rank: 2
       answers: [Any, Any]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-06-19
   after_school:
@@ -993,7 +1002,7 @@
 
 - date: 2009-06-21
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Amenity Suit set"
     - type: social
       arcana: justice
@@ -1019,9 +1028,11 @@
       rank: 7
       answers: [1, 1]
   evening:
-    - type: optional
+    - id: 6-22_command-room-video
+      flags: [optional]
       text: Command room video
-    - text: Read with Junpei
+    - flags: [hangout]
+      text: Read with Junpei
 
 - date: 2009-06-23
   after_school:
@@ -1084,11 +1095,12 @@
       rank: 5
       answers: [1, 1, 1, 1]
   evening:
-    - text: Watch a DVD with Akihiko
+    - flags: [hangout]
+      text: Watch a DVD with Akihiko
 
 - date: 2009-06-28
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Amronion Sprout set"
     - type: social
       arcana: moon
@@ -1117,17 +1129,19 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - location: tartarus
+    - flags: [missable]
+      location: tartarus
       sub_location: 50F
       text: >-
         Rescue the missing person
       trophy: Extracurricular Excellence
-    - type: optional
+    - flags: [optional]
       location: tartarus
       text: Rescue all 3 missing persons
     - request: 29
+      flags: [optional]
       location: tartarus
-      text: "Optional: Get Black Quartz for the request"
+      text: Get Black Quartz for the request
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -1136,7 +1150,7 @@
   after_school:
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - type: stat
@@ -1149,7 +1163,7 @@
       rank: 6
       answers: [2, 1, 1]
   evening:
-    - type: missable
+    - flags: [missable]
       location: club escapade
       sub_location: bartender
       text: Buy the Fashionable item (Black Quartz cuts the price)
@@ -1217,7 +1231,7 @@
 
 - date: 2009-07-05
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: YABA Chocolate set"
     - type: social
       arcana: strength
@@ -1226,6 +1240,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Read with Mitsuru
       rank: 4
 
@@ -1291,6 +1306,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Mitsuru and Akihiko
 
 - date: 2009-07-10
@@ -1311,6 +1327,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Study with Yukari and Fuuka
 
 - date: 2009-07-11
@@ -1405,7 +1422,7 @@
 
 - date: 2009-07-19
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Tetracone set"
     - type: social
       arcana: moon
@@ -1421,18 +1438,19 @@
 - date: 2009-07-20
   daytime:
     - type: request
+      flags: [missable]
       location: beach
-      text: "Missable: Pick up the Seashell by the bridge for Elizabeth"
+      text: Pick up the Seashell by the bridge for Elizabeth
     - id: 7-20_seaweed
-      type: optional
+      flags: [optional]
       location: beach
       text: Strange Seaweed (water by the bridge)
     - id: 7-20_driftwood
-      type: optional
+      flags: [optional]
       location: beach
       text: Driftwood (beach near Fuuka)
     - id: 7-20_crab
-      type: optional
+      flags: [optional]
       location: beach
       text: Small crab (rocks)
 
@@ -1485,7 +1503,7 @@
 
 - date: 2009-07-26
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Brand Wallet set"
     - type: social
       arcana: moon
@@ -1493,10 +1511,11 @@
       rank: 9
       answers: [Any]
   evening:
-    - type: optional
+    - flags: [optional]
       text: Mitsuru's exam reward
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Read with Mitsuru
 
 - date: 2009-07-27
@@ -1524,7 +1543,8 @@
 
 - date: 2009-07-30
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-07-31
   evening:
@@ -1557,8 +1577,9 @@
       answers: [Any, Any]
   evening:
     - request: 43
-      text: "Missable: Fuuka: get Christmas Star, finish the request"
-    - type: optional
+      flags: [missable]
+      text: "Fuuka: get Christmas Star, finish the request"
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -1580,7 +1601,7 @@
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: optional
+    - flags: [optional]
       location: tartarus
       text: Rescue 2 missing persons
 
@@ -1588,7 +1609,7 @@
   daytime:
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - type: social
@@ -1658,7 +1679,7 @@
 
 - date: 2009-08-09
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Isotope Soda set"
     - character: junpei
       episode: 2
@@ -1710,7 +1731,7 @@
 
 - date: 2009-08-17
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Curse Paper set"
     - type: social
       arcana: hanged man
@@ -1718,7 +1739,8 @@
       rank: 8
       answers: [1, 1, 1]
   evening:
-    - text: Watch TV with Koromaru
+    - flags: [hangout]
+      text: Watch TV with Koromaru
 
 - date: 2009-08-18
   daytime:
@@ -1778,7 +1800,7 @@
 
 - date: 2009-08-23
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Soul Spinach Sprout set"
     - type: social
       arcana: sun
@@ -1806,7 +1828,8 @@
       rank: 9
       answers: [1]
   evening:
-    - text: Watch TV with Koromaru
+    - flags: [hangout]
+      text: Watch TV with Koromaru
 
 - date: 2009-08-25
   daytime:
@@ -1816,7 +1839,8 @@
       rank: 6
       answers: [2, Any]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
       trophy: Through Thick and Thin
 
 - date: 2009-08-26
@@ -1836,7 +1860,8 @@
   daytime:
     - id: 8-27_request-chain
       request: 58
-      text: "Missable: The request chain"
+      flags: [missable]
+      text: The request chain
     - id: 8-27_station-alley
       request: 58
       text: Station alley man
@@ -1888,7 +1913,7 @@
 
 - date: 2009-08-30
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Fierce Sutra set"
     - type: social
       arcana: sun
@@ -1908,7 +1933,8 @@
       text: Maiko
       rank: 10
   evening:
-    - text: Watch TV with Koromaru
+    - flags: [hangout]
+      text: Watch TV with Koromaru
 
 - date: 2009-09-01
   morning:
@@ -1940,7 +1966,7 @@
       text: Yukari in the classroom
       rank: 1
   evening:
-    - type: optional
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -1949,7 +1975,7 @@
     - location: tartarus
       sub_location: 118F
       text: Reach floor 118
-    - type: optional
+    - flags: [optional]
       location: tartarus
       sub_location: 117F
       text: Open the deepest Monad Passage chest on 117F
@@ -1959,7 +1985,8 @@
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: optional
+    - id: 9-3_missing-persons
+      flags: [optional]
       location: tartarus
       text: Rescue 3 missing persons
 
@@ -1967,7 +1994,7 @@
   daytime:
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - text: >-
@@ -1986,7 +2013,7 @@
 
 - date: 2009-09-06
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Brand Purse set"
     - type: social
       arcana: sun
@@ -2012,7 +2039,8 @@
       rank: 2
       answers: [1, 1]
   evening:
-    - text: "Shinjiro: garden with him"
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
 
 - date: 2009-09-08
   after_school:
@@ -2117,7 +2145,7 @@
 
 - date: 2009-09-13
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Emergency Vest set"
     - character: shinjiro
       episode: 2
@@ -2141,14 +2169,16 @@
       rank: 7
       answers: [Any, Any, 3, 1]
   evening:
-    - text: "Shinjiro: garden with him"
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
 
 - date: 2009-09-15
   after_school:
     - character: koromaru
       episode: 4
   evening:
-    - text: Watch a DVD with Yukari
+    - flags: [hangout]
+      text: Watch a DVD with Yukari
 
 - date: 2009-09-16
   after_school:
@@ -2169,7 +2199,8 @@
       rank: 7
       answers: [1]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-09-18
   evening:
@@ -2191,7 +2222,7 @@
       rank: 9
       answers: [2, Any, 1]
   evening:
-    - type: optional
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -2200,19 +2231,19 @@
     - location: tartarus
       sub_location: 144F
       text: Reach floor 144
-    - type: optional
+    - flags: [optional]
       location: tartarus
       sub_location: 143F
       text: Open the 143F chest
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: missable
+    - flags: [missable]
       location: tartarus
       sub_location: 120F
       text: >-
         Rescue the missing person on floor 120 (a Social Link locks otherwise)
-    - type: optional
+    - flags: [optional]
       location: tartarus
       text: Rescue the other 2
 
@@ -2220,7 +2251,7 @@
   daytime:
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - type: social
@@ -2228,7 +2259,7 @@
       text: MMORPG
       rank: 10
   evening:
-    - type: optional
+    - flags: [optional, hangout]
       text: Walk Koromaru with Shinjiro
 
 - date: 2009-09-24
@@ -2244,7 +2275,8 @@
       rank: 7
       answers: [2, 2]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-09-25
   after_school:
@@ -2254,7 +2286,8 @@
       rank: 7
       answers: [1, 3, 1]
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-09-26
   morning:
@@ -2269,11 +2302,12 @@
       rank: 6
       answers: [1, 2]
   evening:
-    - text: Cook with Shinjiro
+    - flags: [hangout]
+      text: Cook with Shinjiro
 
 - date: 2009-09-27
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: R/C Geta set"
     - character: shinjiro
       episode: 4
@@ -2297,10 +2331,13 @@
       answers: [Any, 1]
   evening:
     - request: 68
-      text: "Missable: Shinjiro: get Fruit Knife, finish the request"
+      flags: [missable]
+      text: "Shinjiro: get Fruit Knife, finish the request"
     - request: 69
-      text: "Missable: Aigis: get Oil, finish the request"
-    - text: "Shinjiro: garden with him"
+      flags: [missable]
+      text: "Aigis: get Oil, finish the request"
+    - flags: [hangout]
+      text: "Shinjiro: garden with him"
 
 - date: 2009-09-29
   after_school:
@@ -2310,9 +2347,11 @@
       rank: 7
       answers: [2]
   evening:
-    - type: optional
+    - id: 9-29_command-room-videos
+      flags: [optional]
       text: Command room videos
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-09-30
   after_school:
@@ -2322,7 +2361,8 @@
       rank: 7
       answers: [Any, 2, 1]
   evening:
-    - text: Cook with Akihiko
+    - flags: [hangout]
+      text: Cook with Akihiko
 
 - date: 2009-10-01
   morning:
@@ -2335,7 +2375,8 @@
       rank: 8
       answers: [2, 2]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-10-02
   after_school:
@@ -2345,7 +2386,8 @@
       rank: 8
       answers: [2]
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-10-03
   morning:
@@ -2358,7 +2400,8 @@
       rank: 8
       answers: [Any, Any, 2]
   evening:
-    - text: Cook with Shinjiro
+    - flags: [hangout]
+      text: Cook with Shinjiro
 
 - date: 2009-10-04
   dark_hour:
@@ -2368,7 +2411,8 @@
 - date: 2009-10-05
   evening:
     - text: Check Shinjiro's drawer (his Linked Episode ending)
-    - type: optional
+    - id: 10-5_walk-koromaru
+      flags: [optional, hangout]
       text: Walk Koromaru with Aigis
 
 - date: 2009-10-06
@@ -2447,7 +2491,7 @@
 
 - date: 2009-10-11
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Paring Knife set"
     - type: social
       arcana: sun
@@ -2468,7 +2512,8 @@
   evening:
     - type: stat
       stat: academics
-      text: "Optional: Study with everyone"
+      flags: [optional, hangout]
+      text: Study with everyone
 
 - date: 2009-10-13
   morning:
@@ -2506,7 +2551,7 @@
 
 - date: 2009-10-18
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Instant Curry set"
     - type: social
       arcana: sun
@@ -2514,7 +2559,8 @@
       rank: 5
       answers: [1]
   evening:
-    - text: Walk Koromaru with Yuko
+    - flags: [hangout]
+      text: Walk Koromaru with Yuko
 
 - date: 2009-10-19
   lunch:
@@ -2526,7 +2572,7 @@
       location: school
       text: "Class answer: India"
   after_school:
-    - type: optional
+    - flags: [optional]
       text: Mitsuru's exam reward
     - type: social
       arcana: lovers
@@ -2536,6 +2582,7 @@
   evening:
     - type: stat
       stat: academics
+      flags: [hangout]
       text: Read with Mitsuru
 
 - date: 2009-10-20
@@ -2546,7 +2593,8 @@
       rank: 8
       answers: [Any, 2]
   evening:
-    - text: Watch a DVD with Yukari
+    - flags: [hangout]
+      text: Watch a DVD with Yukari
 
 - date: 2009-10-21
   after_school:
@@ -2556,7 +2604,8 @@
       rank: 5
       answers: [Any, Any, Any, Any, 1]
   evening:
-    - text: Cook with Akihiko
+    - flags: [hangout]
+      text: Cook with Akihiko
 
 - date: 2009-10-22
   morning:
@@ -2572,8 +2621,10 @@
       answers: [2, 1]
   evening:
     - request: 76
-      text: "Missable: Ikutsuki: get Glasses Wipe, finish the request"
-    - text: Read with Fuuka
+      flags: [missable]
+      text: "Ikutsuki: get Glasses Wipe, finish the request"
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-10-23
   morning:
@@ -2586,7 +2637,8 @@
       rank: 8
       answers: [2]
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-10-24
   after_school:
@@ -2596,11 +2648,12 @@
       rank: 7
       answers: [1]
   evening:
-    - text: Walk Koromaru with Keisuke
+    - flags: [hangout]
+      text: Walk Koromaru with Keisuke
 
 - date: 2009-10-25
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Pumpkin Mask set"
     - type: social
       arcana: justice
@@ -2608,7 +2661,8 @@
       trophy: In High Demand
       answers: [3]
   evening:
-    - text: Walk Koromaru with Mamoru
+    - flags: [hangout]
+      text: Walk Koromaru with Mamoru
 
 - date: 2009-10-26
   morning:
@@ -2623,7 +2677,8 @@
       rank: 8
       answers: [1, Any]
   evening:
-    - text: Read with Junpei
+    - flags: [hangout]
+      text: Read with Junpei
 
 - date: 2009-10-27
   after_school:
@@ -2633,7 +2688,8 @@
       rank: 8
       answers: [1, Any, Any]
   evening:
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-10-28
   after_school:
@@ -2643,7 +2699,8 @@
       rank: 9
       answers: [2, "1 or 2"]
   evening:
-    - text: Cook with Akihiko
+    - flags: [hangout]
+      text: Cook with Akihiko
 
 - date: 2009-10-29
   morning:
@@ -2656,7 +2713,8 @@
       rank: 9
       answers: [2]
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-10-30
   morning:
@@ -2672,7 +2730,7 @@
       rank: 9
       answers: [1]
   evening:
-    - type: optional
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -2687,11 +2745,11 @@
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: missable
+    - flags: [missable]
       location: tartarus
       sub_location: 146F
       text: Rescue the missing person on floor 146 (a Social Link needs it)
-    - type: optional
+    - flags: [optional]
       location: tartarus
       text: Rescue the other 2
 
@@ -2699,7 +2757,7 @@
   after_school:
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - type: social
@@ -2715,12 +2773,12 @@
 
 - date: 2009-11-01
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Myohou Muramasa set"
     - location: naganaki shrine
       text: Fortune for Kazushi
   evening:
-    - type: optional
+    - flags: [optional, hangout]
       text: Walk Koromaru with Yukari
 
 - date: 2009-11-02
@@ -2768,7 +2826,7 @@
 
 - date: 2009-11-06
   after_school:
-    - type: missable
+    - flags: [missable]
       text: Talk to the friendly student by the persimmon tree
     - type: social
       arcana: temperance
@@ -2789,11 +2847,12 @@
     - character: junpei
       episode: 3
   evening:
-    - text: Walk Koromaru with Mamoru
+    - flags: [hangout]
+      text: Walk Koromaru with Mamoru
 
 - date: 2009-11-08
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Japanese Doll set"
     - location: flower shop
       text: Buy a White Flower
@@ -2806,6 +2865,7 @@
     - id: 11-8_flower
       text: Give the White Flower to Junpei
     - id: 11-8_walk
+      flags: [hangout]
       text: Walk Koromaru with Yuko
 
 - date: 2009-11-09
@@ -2836,7 +2896,8 @@
       text: Keisuke
       rank: 10
   evening:
-    - text: Read with Aigis
+    - flags: [hangout]
+      text: Read with Aigis
 
 - date: 2009-11-12
   afternoon:
@@ -2848,7 +2909,8 @@
     - character: ryoji
       episode: 1
   evening:
-    - text: Read with Fuuka
+    - flags: [hangout]
+      text: Read with Fuuka
 
 - date: 2009-11-13
   after_school:
@@ -2857,7 +2919,8 @@
       text: Kenji
       rank: 10
   evening:
-    - text: Cook with Yukari
+    - flags: [hangout]
+      text: Cook with Yukari
 
 - date: 2009-11-14
   morning:
@@ -2870,18 +2933,20 @@
       rank: 9
       answers: [1, 2, Any, 1, "1 or 2", Any]
   evening:
-    - text: Walk Koromaru with Chihiro
+    - flags: [hangout]
+      text: Walk Koromaru with Chihiro
 
 - date: 2009-11-15
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Sid's Jacket set"
     - type: social
       arcana: priestess
       text: Accept Fuuka's phone invite
       answers: [1]
   evening:
-    - text: "Aigis: garden with her"
+    - flags: [hangout]
+      text: "Aigis: garden with her"
 
 - date: 2009-11-16
   morning:
@@ -2900,7 +2965,7 @@
 
 - date: 2009-11-17
   evening:
-    - type: optional
+    - flags: [optional]
       text: Kyoto souvenir shop items
     - type: request
       text: Kyoto vending machine items (needed for a missable request)
@@ -2911,17 +2976,17 @@
 
 - date: 2009-11-19
   evening:
-    - type: optional
+    - flags: [optional]
       text: Hot springs escape
       answers: [1, 1, 2]
 
 - date: 2009-11-20
   evening:
     - id: 11-20_souvenir
-      type: optional
+      flags: [optional]
       text: Give Ken a souvenir
     - id: 11-20_walk
-      type: optional
+      flags: [optional, hangout]
       text: Walk Koromaru with Ken
 
 - date: 2009-11-21
@@ -2935,11 +3000,12 @@
       text: Mitsuru
       rank: 1
   evening:
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-11-22
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Garnet set"
     - type: social
       arcana: sun
@@ -2947,7 +3013,8 @@
       rank: 7
       answers: [2]
   evening:
-    - text: Make coffee with Ken
+    - flags: [hangout]
+      text: Make coffee with Ken
 
 - date: 2009-11-23
   daytime:
@@ -2973,9 +3040,11 @@
   afternoon:
     - text: Career experience
   evening:
-    - text: Brush Koromaru
+    - flags: [hangout]
+      text: Brush Koromaru
     - request: 94
-      text: "Missable: Koromaru: get Dog Food, finish the request"
+      flags: [missable]
+      text: "Koromaru: get Dog Food, finish the request"
 
 - date: 2009-11-28
   after_school:
@@ -2990,7 +3059,7 @@
       story: true
       text: Story event
       rank: 9
-    - type: optional
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -2999,24 +3068,24 @@
     - location: tartarus
       sub_location: 198F
       text: Reach floor 198
-    - type: optional
+    - flags: [optional]
       location: tartarus
       sub_location: 197F
       text: Open the deepest Monad Passage chest on 197F
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: optional
+    - flags: [optional]
       location: tartarus
       text: Rescue 2 missing persons
 
 - date: 2009-11-29
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Shoes of Bane set"
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - type: social
@@ -3026,8 +3095,10 @@
       answers: [1, 2]
   evening:
     - request: 95
-      text: "Missable: Ken: get Featherman R figure, finish the request"
-    - text: Make coffee with Ken
+      flags: [missable]
+      text: "Ken: get Featherman R figure, finish the request"
+    - flags: [hangout]
+      text: Make coffee with Ken
 
 - date: 2009-11-30
   afternoon:
@@ -3042,14 +3113,16 @@
       text: Hidetoshi
       rank: 10
   evening:
-    - text: Tea with Mitsuru
+    - flags: [hangout]
+      text: Tea with Mitsuru
 
 - date: 2009-12-01
   after_school:
     - character: ryoji
       episode: 3
   evening:
-    - text: "Fuuka: garden with her"
+    - flags: [hangout]
+      text: "Fuuka: garden with her"
 
 - date: 2009-12-02
   after_school:
@@ -3059,7 +3132,8 @@
       rank: 3
       answers: [2, 2, 2, 2]
   evening:
-    - text: "Junpei: garden with him"
+    - flags: [hangout]
+      text: "Junpei: garden with him"
 
 - date: 2009-12-03
   evening:
@@ -3076,7 +3150,8 @@
       rank: 4
       answers: [2, 1, Any]
   evening:
-    - text: Brush Koromaru
+    - flags: [hangout]
+      text: Brush Koromaru
 
 - date: 2009-12-05
   after_school:
@@ -3091,7 +3166,7 @@
 
 - date: 2009-12-06
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Hogyoku Apple set"
     - type: social
       arcana: sun
@@ -3099,7 +3174,8 @@
       rank: 9
       answers: [2]
   evening:
-    - text: Brush Koromaru
+    - flags: [hangout]
+      text: Brush Koromaru
 
 - date: 2009-12-07
   afternoon:
@@ -3125,7 +3201,8 @@
       rank: 7
       answers: [1]
   evening:
-    - text: Walk Koromaru with Chihiro
+    - flags: [hangout]
+      text: Walk Koromaru with Chihiro
 
 - date: 2009-12-09
   morning:
@@ -3142,7 +3219,8 @@
   evening:
     - type: stat
       stat: academics
-      text: "Optional: Study with Ken and Koromaru"
+      flags: [optional, hangout]
+      text: Study with Ken and Koromaru
 
 - date: 2009-12-10
   after_school:
@@ -3188,7 +3266,7 @@
 
 - date: 2009-12-13
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Victory Headband set"
     - type: social
       arcana: sun
@@ -3197,7 +3275,8 @@
   evening:
     - type: stat
       stat: academics
-      text: "Optional: Study with everyone"
+      flags: [optional, hangout]
+      text: Study with everyone
 
 - date: 2009-12-14
   morning:
@@ -3229,12 +3308,12 @@
     - character: junpei
       episode: 4
   evening:
-    - type: optional
+    - flags: [optional, hangout]
       text: Walk Koromaru with Kenji
 
 - date: 2009-12-20
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Pink Duffle Coat set"
     - type: social
       arcana: star
@@ -3243,14 +3322,16 @@
       answers: [1, 2, 1, 1]
   evening:
     - request: 97
-      text: "Missable: Accept Elizabeth's request"
+      flags: [missable]
+      text: Accept Elizabeth's request
     - request: 97
       location: strip mall
       sub_location: 2f
       text: Talk to the man
     - type: request
+      flags: [missable]
       text: >-
-        Missable: If you saved the floor 50 person in June, trade the Thank You
+        If you saved the floor 50 person in June, trade the Thank You
         Note for the Christmas Present and give it to Elizabeth
     - location: dorm
       text: "Dorm computer: Image Muscle Trainer"
@@ -3263,14 +3344,14 @@
     - location: school
       text: "Class question: any answer"
   after_school:
-    - type: optional
+    - flags: [optional]
       text: Mitsuru's exam reward
     - type: social
       arcana: priestess
       text: Fuuka
       rank: 10
   evening:
-    - type: optional
+    - flags: [optional, hangout]
       text: Walk Koromaru with Fuuka
 
 - date: 2009-12-22
@@ -3295,7 +3376,7 @@
       text: Mamoru
       rank: 10
   evening:
-    - type: optional
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -3306,25 +3387,26 @@
       text: Reach floor 226
     - location: tartarus
       text: Reach level 47
-    - type: optional
+    - flags: [optional]
       location: tartarus
       sub_location: 225F
       text: Open the deepest Monad Passage chest on 225F
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: optional
+    - id: 12-23_missing-persons
+      flags: [optional]
       location: tartarus
       text: Rescue 2 missing persons
 
 - date: 2009-12-24
   after_school:
-    - type: optional
+    - flags: [optional]
       text: Christmas Eve date
   evening:
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - location: dorm
@@ -3337,7 +3419,8 @@
       text: Kazushi
       rank: 10
   evening:
-    - text: Watch TV with Ken
+    - flags: [hangout]
+      text: Watch TV with Ken
 
 - date: 2009-12-26
   morning:
@@ -3349,27 +3432,30 @@
       text: Yuko
       rank: 10
   evening:
-    - text: Watch TV with Akihiko
+    - flags: [hangout]
+      text: Watch TV with Akihiko
 
 - date: 2009-12-27
   daytime:
-    - type: optional
+    - flags: [optional]
       text: "Shopping channel: Ruby set"
     - type: social
       arcana: moon
       text: Nozomi
       rank: 10
   evening:
-    - text: Make coffee with Ken
+    - flags: [hangout]
+      text: Make coffee with Ken
 
 - date: 2009-12-28
   daytime:
-    - type: optional
+    - flags: [optional]
       location: station
       sub_location: screen shot
       text: Watch a movie
   evening:
-    - text: Tea with Mitsuru
+    - flags: [hangout]
+      text: Tea with Mitsuru
 
 - date: 2009-12-29
   daytime:
@@ -3377,14 +3463,16 @@
       location: station
       trophy: The Grindset Mindset
   evening:
-    - text: Watch TV with Yukari
+    - flags: [hangout]
+      text: Watch TV with Yukari
 
 - date: 2009-12-30
   daytime:
     - &be-blue-job-or-treatment
       job: be blue v
+      flags: [optional]
       location: paulownia mall
-      text: "Optional: Part-time job or treatment"
+      text: Part-time job or treatment
   evening:
     - story: true
       text: Story event
@@ -3416,36 +3504,41 @@
   daytime:
     - text: Talk to Mitsuru when you're ready to leave the shrine
   evening:
-    - text: Watch TV with Ken
+    - flags: [hangout]
+      text: Watch TV with Ken
 
 - date: 2010-01-02
   daytime:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
   evening:
-    - type: optional
+    - id: 1-2_command-room-videos
+      flags: [optional]
       text: Command room videos
-    - text: Watch TV with Akihiko
+    - flags: [hangout]
+      text: Watch TV with Akihiko
 
 - date: 2010-01-03
   daytime:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
   evening:
     - type: stat
       stat: charm
+      flags: [optional]
       location: dorm
-      text: "Optional: Dorm computer: Pickup Line Master"
+      text: "Dorm computer: Pickup Line Master"
 
 - date: 2010-01-04
   daytime:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
   evening:
-    - text: Tea with Mitsuru
+    - flags: [hangout]
+      text: Tea with Mitsuru
 
 - date: 2010-01-05
   daytime:
@@ -3453,24 +3546,28 @@
   evening:
     - type: stat
       stat: academics
+      flags: [optional]
       location: dorm
-      text: "Optional: Dorm computer: Sage Brain Training"
+      text: "Dorm computer: Sage Brain Training"
 
 - date: 2010-01-06
   daytime:
     - type: social
       arcana: justice
-      text: "Optional: Accept Chihiro's phone invite"
+      flags: [optional]
+      text: Accept Chihiro's phone invite
   evening:
-    - text: Read with Aigis
+    - flags: [hangout]
+      text: Read with Aigis
 
 - date: 2010-01-07
   daytime:
     - type: social
       arcana: lovers
-      text: "Optional: Accept Yukari's phone invite"
+      flags: [optional]
+      text: Accept Yukari's phone invite
   evening:
-    - type: optional
+    - flags: [optional, hangout]
       text: Walk Koromaru with Aigis
 
 - date: 2010-01-08
@@ -3495,19 +3592,21 @@
       text: Chihiro
       rank: 10
   evening:
-    - text: "Aigis: garden with her"
+    - flags: [hangout]
+      text: "Aigis: garden with her"
 
 - date: 2010-01-10
   daytime:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
   evening:
-    - text: "Aigis: garden with her"
+    - flags: [hangout]
+      text: "Aigis: garden with her"
 
 - date: 2010-01-11
   daytime:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
   evening:
@@ -3527,7 +3626,7 @@
       rank: 2
       answers: [1]
   evening:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
 
@@ -3539,7 +3638,8 @@
       rank: 3
       answers: [Any, 2]
   evening:
-    - text: Read with Aigis
+    - flags: [hangout]
+      text: Read with Aigis
 
 - date: 2010-01-14
   after_school:
@@ -3549,7 +3649,7 @@
       rank: 4
       answers: [2, 1, Any]
   evening:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
 
@@ -3560,7 +3660,8 @@
   after_school:
     - text: "Junpei: Linked Episode ending"
   evening:
-    - text: Watch TV with Ken
+    - flags: [hangout]
+      text: Watch TV with Ken
 
 - date: 2010-01-16
   after_school:
@@ -3570,11 +3671,12 @@
       rank: 5
       answers: [1]
   evening:
-    - text: "Junpei: garden with him"
+    - flags: [hangout]
+      text: "Junpei: garden with him"
 
 - date: 2010-01-17
   daytime:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
   evening:
@@ -3594,7 +3696,8 @@
       rank: 6
       answers: [2]
   evening:
-    - text: Read with Junpei
+    - flags: [hangout]
+      text: Read with Junpei
 
 - date: 2010-01-19
   after_school:
@@ -3623,7 +3726,7 @@
     - story: true
       text: Story event (only if you gave Junpei the White Flower in November)
   evening:
-    - type: optional
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
@@ -3683,14 +3786,15 @@
       sub_location: 256F
       text: Reach floor 256
       rank: 10
-    - type: optional
+    - flags: [optional]
       location: tartarus
       sub_location: 255F
       text: Open the deepest Monad Passage chest on 255F
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: optional
+    - id: 1-21_missing-persons
+      flags: [optional]
       location: tartarus
       text: Rescue 2 missing persons
     - location: tartarus
@@ -3706,7 +3810,7 @@
   after_school:
     - type: money
       text: Sell materials (under ¥100,000? reload)
-    - type: optional
+    - flags: [optional]
       location: police station
       text: Reward
     - type: social
@@ -3715,7 +3819,7 @@
       rank: 8
       answers: [2, Any, 1]
   evening:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
 
@@ -3727,15 +3831,16 @@
       rank: 9
       answers: [1, "1 or 2"]
   evening:
-    - text: "Junpei: garden with him"
+    - flags: [hangout]
+      text: "Junpei: garden with him"
 
 - date: 2010-01-24
   daytime:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
   evening:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
 
@@ -3744,10 +3849,10 @@
     - location: school
       text: "Class question: any answer"
   after_school:
-    - type: optional
+    - flags: [optional]
       text: Catch up any Social Link that's behind, else arcade
   evening:
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
 
@@ -3760,7 +3865,7 @@
   evening:
     - location: velvet room
       text: Receive the Colorless Mask
-    - type: optional
+    - flags: [optional]
       location: arcade
       text: Raise Persona stats
 
@@ -3785,7 +3890,7 @@
   after_school:
     - text: Free time
   evening:
-    - type: optional
+    - flags: [optional, hangout]
       text: Walk Koromaru with everyone
     - type: request
       location: tartarus
@@ -3808,37 +3913,40 @@
 
 - date: 2010-01-31
   daytime:
-    - type: optional
+    - id: 1-31_command-room-video
+      flags: [optional]
       text: Command room video
     - text: Free time
   evening:
     - type: deadline
       text: "Point of no return: buy what you need"
-    - type: optional
+    - flags: [optional]
       location: club escapade
       text: Fortune reading
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
     - request: 101
+      flags: [optional]
       location: tartarus
       sub_location: 255F
       text: >-
-        Optional: Accept the request and beat Elizabeth at the deepest Monad
+        Accept the request and beat Elizabeth at the deepest Monad
         Passage spot on 255F
     - type: request
-      text: "Optional: Finish any other Elizabeth requests"
+      flags: [optional]
+      text: Finish any other Elizabeth requests
     - location: tartarus
       text: Reach the top floor and beat Nyx
 
 - date: 2010-03-04
   after_school:
-    - type: optional
+    - flags: [optional]
       text: Ending scenes for every Social Link and Linked Episode
   evening:
     - id: 3-4_photo
-      type: optional
+      flags: [optional]
       text: Talk to Yukari and check the photo
     - id: 3-4_garden
-      type: optional
+      flags: [optional]
       text: Harvest the garden

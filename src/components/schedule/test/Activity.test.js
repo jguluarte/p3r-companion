@@ -41,6 +41,14 @@ describe("an activity's line", () => {
         expect(screen.getByText("money").dataset.type).toBe("money");
     });
 
+    test("shows its flags after its other tags", () => {
+        render(Activity, { props: { activity: fixture.studyTogether } });
+
+        const name = "academics dorm optional hangout Study together";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
     test("for a stat shows the rank it raises the stat to", () => {
         render(Activity, { props: { activity: fixture.wildDuckBurger } });
 
