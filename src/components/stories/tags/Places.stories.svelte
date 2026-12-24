@@ -1,8 +1,8 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { screens } from "@screens";
     import { LOCATION } from "@constants";
+    import { all as allViewports } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Day from "../../schedule/Day.svelte";
@@ -10,7 +10,7 @@
     const { Story } = defineMeta({
         title: "Tags/Places",
         render: inDay,
-        parameters: { viewport: { options: screens } },
+        parameters: { viewport: { options: allViewports } },
     });
 
     const places = Object.values(LOCATION);

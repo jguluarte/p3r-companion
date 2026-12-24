@@ -1,8 +1,8 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { screens } from "@screens";
     import { Game } from "@js/core/game.svelte.js";
+    import { all as allViewports } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import FusionRecipes from "../FusionRecipes.svelte";
@@ -39,7 +39,7 @@
         args: { persona: fixture.jackFrost },
         parameters: {
             sveltekit_experimental: { state: { page } },
-            viewport: { options: screens },
+            viewport: { options: allViewports },
         },
     });
 </script>

@@ -2,7 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { FLAG } from "@constants";
-    import { screens } from "@screens";
+    import { all as allViewports } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
 
@@ -10,7 +10,7 @@
 
     const { Story } = defineMeta({
         title: "Tags/Flags",
-        parameters: { viewport: { options: screens } },
+        parameters: { viewport: { options: allViewports } },
     });
 
     const date = new Date("2009-04-21");

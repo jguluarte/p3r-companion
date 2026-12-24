@@ -1,8 +1,8 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { screens } from "@screens";
     import { Day } from "@js/schedule/timeline.js";
+    import { all as allViewports } from "@viewport";
     import { raw } from "@js/schedule/test/fixtures.js";
 
     import DayEntry from "../Day.svelte";
@@ -12,7 +12,7 @@
         title: "Schedule/Activity",
         component: Activity,
         render: inDay,
-        parameters: { viewport: { options: screens } },
+        parameters: { viewport: { options: allViewports } },
     });
 
     const date = new Date("2009-04-21");

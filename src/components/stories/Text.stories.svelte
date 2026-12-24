@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { screens } from "@screens";
+    import { all as allViewports } from "@viewport";
     import { pixie } from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
@@ -10,7 +10,7 @@
 
     const { Story } = defineMeta({
         title: "Text",
-        parameters: { viewport: { options: screens } },
+        parameters: { viewport: { options: allViewports } },
     });
 </script>
 

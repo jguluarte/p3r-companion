@@ -9,5 +9,5 @@ export const aliases = {
     "@data": path.resolve(root, "src/data"),
     "@dist": path.resolve(root, "dist"),
     "@constants": path.resolve(root, "src/js/constants.js"),
-    "@screens": path.resolve(root, ".config/storybook/screens.js"),
+    "@viewport": path.resolve(root, ".config/storybook/viewport.js"),
 };

@@ -9,7 +9,7 @@
         iPadPortrait,
         iPhoneLandscape,
         onOfferedScreen,
-    } from "@screens";
+    } from "@viewport";
 
     import PersonaDetail from "../PersonaDetail.svelte";
     import { page, onItsPage } from "./PersonaDetail.stories.svelte";

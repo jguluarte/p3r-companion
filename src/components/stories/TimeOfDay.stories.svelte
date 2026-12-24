@@ -1,15 +1,15 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { screens } from "@screens";
     import { TIME_OF_DAY } from "@constants";
+    import { all as allViewports } from "@viewport";
     import * as model from "@js/schedule/timeline.js";
 
     import Day from "../schedule/Day.svelte";
 
     const { Story } = defineMeta({
         title: "Time of day",
-        parameters: { viewport: { options: screens } },
+        parameters: { viewport: { options: allViewports } },
     });
 
     const date = new Date("2009-04-21");

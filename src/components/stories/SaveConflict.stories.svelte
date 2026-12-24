@@ -3,8 +3,8 @@
     import scheduleYaml from "@data/schedule.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { screens } from "@screens";
     import { Game } from "@js/core/game.svelte.js";
+    import { all as allViewports } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Header from "../Header.svelte";
@@ -20,7 +20,7 @@
         render: overSchedule,
         parameters: {
             sveltekit_experimental: { state: { page } },
-            viewport: { options: screens },
+            viewport: { options: allViewports },
         },
     });
 

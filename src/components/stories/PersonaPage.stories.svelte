@@ -4,15 +4,15 @@
     import jsyaml from "js-yaml";
     import arcanaYaml from "@data/arcana.yaml?raw";
 
-    import { screens } from "@screens";
     import { Arcana } from "@js/arcana/arcana.js";
+    import { all as allViewports } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import Stats from "../personas/Stats.svelte";
 
     const { Story } = defineMeta({
         title: "Persona page",
-        parameters: { viewport: { options: screens } },
+        parameters: { viewport: { options: allViewports } },
     });
 
     const arcanas = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);

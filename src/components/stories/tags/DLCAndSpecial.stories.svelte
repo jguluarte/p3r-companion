@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { screens } from "@screens";
+    import { all as allViewports } from "@viewport";
     import { arsene, blackFrost } from "@js/persona/test/fixtures.js";
 
     import PersonaList from "../../personas/PersonaList.svelte";
@@ -10,7 +10,7 @@
         title: "Tags/DLC and Special",
         component: PersonaList,
         render: inMain,
-        parameters: { viewport: { options: screens } },
+        parameters: { viewport: { options: allViewports } },
     });
 </script>
 
