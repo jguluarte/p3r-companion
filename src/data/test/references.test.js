@@ -6,16 +6,20 @@ import skillsYaml from "@data/skills.yaml?raw";
 import dlcYaml from "@data/dlc_packs.yaml?raw";
 import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
+import socialBondsYaml from "@data/social_bonds.yaml?raw";
 
 import { ARCANA } from "@constants";
 import { Persona } from "@js/persona/persona.js";
+import { Social } from "@js/schedule/activity.js";
 import { Timeline } from "@js/schedule/timeline.js";
+import { SocialBond } from "@js/social_bond/social_bond.js";
 
 const dlc = jsyaml.load(dlcYaml);
 const arcana = jsyaml.load(arcanaYaml);
 const skills = jsyaml.load(skillsYaml);
 const personas = jsyaml.load(personasYaml);
 const schedule = jsyaml.load(scheduleYaml);
+const socialBonds = jsyaml.load(socialBondsYaml);
 
 const missing = (named, known) => [
     ...new Set(named).difference(new Set(known)),
@@ -80,5 +84,46 @@ describe("schedule.yaml", () => {
         const unknown = missing(named, known);
 
         expect(unknown, "Personas personas.yaml doesn't have").toEqual([]);
+    });
+});
+
+describe("social_bonds.yaml", () => {
+    const { activities } = Timeline.fromYAML(schedule);
+
+    test("names only Arcana the game has", () => {
+        expect(() =>
+            SocialBond.everyFromYAML(socialBondsYaml, activities),
+        ).not.toThrow();
+    });
+
+    test("gives each Arcana one bond", () => {
+        const named = socialBonds.map(({ arcana }) => arcana);
+        const repeated = named.filter((name, i) => named.indexOf(name) !== i);
+
+        expect(repeated, "Arcana more than one bond has").toEqual([]);
+    });
+
+    test("holds a bond for each Arcana on the Schedule's social lines", () => {
+        const social = activities.filter((line) => line instanceof Social);
+
+        const scheduled = social.map(({ arcana }) => arcana);
+        const named = socialBonds.map(({ arcana }) => arcana);
+
+        const unbonded = missing(scheduled, named);
+
+        expect(unbonded, "Arcana on the Schedule with no bond").toEqual([]);
+    });
+
+    test("has each bond's rank 1 and rank 10 on the Schedule", () => {
+        const bonds = SocialBond.everyFromYAML(socialBondsYaml, activities);
+        const firstAndLast = new Set([1, SocialBond.MAX_RANK]);
+
+        const ranksOf = (bond) => new Set(bond.rankUps.map(({ rank }) => rank));
+
+        const incomplete = bonds
+            .filter((bond) => !ranksOf(bond).isSupersetOf(firstAndLast))
+            .map((bond) => bond.arcana.name);
+
+        expect(incomplete, "bonds without rank 1 or 10 on it").toEqual([]);
     });
 });
