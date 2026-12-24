@@ -93,6 +93,8 @@ export const ACTIVITY_TYPES = Object.freeze({
     LINKED_EPISODE: "linked episode",
 });
 
+export const MAX_RANK = Object.freeze({ STAT: 6, SOCIAL: 10 });
+
 export const FLAG = constantFromList(
     strList("hangout optional missable money warning deadline"),
 );
