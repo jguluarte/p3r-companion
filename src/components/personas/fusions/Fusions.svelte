@@ -1,6 +1,6 @@
 <script>
+    import Using from "./Using.svelte";
     import Recipes from "./Recipes.svelte";
-    import RecipesUsing from "./RecipesUsing.svelte";
 
     let { persona, ...panel } = $props();
 
@@ -41,7 +41,7 @@
             hidden={isUsingChosen}
         />
 
-        <RecipesUsing
+        <Using
             {persona}
             role="tabpanel"
             aria-labelledby="{id}-using"
