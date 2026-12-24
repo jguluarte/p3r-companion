@@ -78,7 +78,7 @@ export const readRequests = {
 };
 
 export const junpei = {
-    linked_episode: LINKED_EPISODE.junpei,
+    character: LINKED_EPISODE.junpei,
     episode: 1,
 };
 

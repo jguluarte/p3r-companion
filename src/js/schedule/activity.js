@@ -80,7 +80,7 @@ export class Request extends Activity {
 export class LinkedEpisode extends Activity {
     get _tags() {
         return [
-            this.linked_episode,
+            this.character,
             `#${this.episode}`,
             this.location,
             this.sub_location,

@@ -419,7 +419,7 @@
 
 - date: 2009-05-12
   after_school:
-    - linked_episode: junpei
+    - character: junpei
       episode: 1
   evening:
     - job: cafe
