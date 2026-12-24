@@ -44,7 +44,7 @@ describe("an activity's line", () => {
     test("shows its flags after its other tags", () => {
         render(Activity, { props: { activity: fixture.studyTogether } });
 
-        const name = "academics optional hangout Study together";
+        const name = "academics dorm optional hangout Study together";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });

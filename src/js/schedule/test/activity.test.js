@@ -96,7 +96,7 @@ describe("an activity's tags", () => {
     });
 
     test("end with its flags, in order", () => {
-        const tags = ["academics", "optional", "hangout"];
+        const tags = ["academics", "dorm", "optional", "hangout"];
 
         expect(fixture.studyTogether.tags).toEqual(tags);
     });
@@ -116,6 +116,12 @@ describe("an activity's tags", () => {
 
     test("for a request name its type, then its number", () => {
         expect(fixture.findKey.tags).toEqual(["request", "#7", "school"]);
+    });
+
+    test("for a request end with its flags, after its place", () => {
+        const tags = ["request", "#8", "school", "missable"];
+
+        expect(fixture.returnNotebook.tags).toEqual(tags);
     });
 
     test("for a request with no number name only its type", () => {
@@ -151,6 +157,10 @@ describe("an activity's id", () => {
 
     test("names its type", () => {
         expect(fixture.sellMaterials.id).toBe("4-21_evening_money");
+    });
+
+    test("leaves out its flags", () => {
+        expect(fixture.watchMovie.id).toBe("4-21_evening_dorm");
     });
 
     test("ends with its place, then the spot in it", () => {
