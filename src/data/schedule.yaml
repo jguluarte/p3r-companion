@@ -1267,7 +1267,8 @@
       stat: courage
       location: dorm
       text: "Dorm computer: Revenge Site Note"
-      rank: maxed
+      rank: 6
+      maximum: true
 
 - date: 2009-07-03
   afternoon:
@@ -1613,7 +1614,8 @@
       location: paulownia mall
       sub_location: arcade
       text: High School of Youth
-      rank: maxed
+      rank: 6
+      maximum: true
 
 - date: 2009-07-28
   evening:
@@ -2150,7 +2152,8 @@
       sub_location: wakatsu kitchen
       text: Eat Seafood Full Course
       trophy: Peak Performance
-      rank: maxed
+      rank: 6
+      maximum: true
 
 - date: 2009-09-07
   after_school:

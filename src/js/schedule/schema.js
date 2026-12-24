@@ -31,7 +31,6 @@ function enumOf(...lists) {
 const auto = (v) => z.literal(v).default(v);
 const StringList = listify(z.string());
 
-const RankSchema = z.union([z.string(), z.int()]);
 const EpisodeSchema = z.union([z.literal("ending"), z.int().positive()]);
 
 // prettier-ignore
@@ -51,7 +50,8 @@ export const Activity = z.strictObject({
 export const Stat = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.STAT),
     stat: listify(z.enum(SOCIAL_STAT)),
-    rank: RankSchema.optional(),
+    rank: z.int().optional(),
+    maximum: z.boolean().default(false),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
 export const Job = Activity.safeExtend({
@@ -75,7 +75,7 @@ export const LinkedEpisode = Activity.safeExtend({
 export const Arcana = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.SOCIAL),
     arcana: z.enum(ARCANA),
-    rank: RankSchema.optional(),
+    rank: z.int().optional(),
 });
 
 export const Branched = Arcana.omit({ answers: true }).safeExtend({

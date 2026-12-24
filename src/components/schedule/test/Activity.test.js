@@ -64,6 +64,12 @@ describe("an activity's line", () => {
         expect(screen.getAllByText("→ courage 2")).toHaveLength(1);
     });
 
+    test("for a stat at its maximum shows the stat maxed", () => {
+        render(Activity, { props: { activity: fixture.maxCourage } });
+
+        expect(screen.getAllByText("→ courage maxed")).toHaveLength(1);
+    });
+
     test("for a Social Link shows the rank it raises its Arcana to", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
