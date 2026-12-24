@@ -121,3 +121,31 @@ describe("a Persona's affinity to an element", () => {
         );
     });
 });
+
+describe("a Persona's skills", () => {
+    test("hold the level each is learned at", () => {
+        expect(fixture.jackFrost.skills.get("Mabufu")).toBe(10);
+    });
+
+    test("come in the data's order", () => {
+        expect([...fixture.pixie.skills.keys()]).toEqual(
+            fixture.raw.pixie.skills.map(({ skill }) => skill),
+        );
+    });
+
+    test("are refused with one missing its level", () => {
+        const pixie = { ...fixture.raw.pixie, skills: [{ skill: "Dia" }] };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+});
+
+describe("whether a skill is innate to a Persona", () => {
+    test("it is where the skill is learned at the Persona's own level", () => {
+        expect(fixture.jackFrost.isInnate("Bufu")).toBe(true);
+    });
+
+    test("it isn't where the skill is learned at a later level", () => {
+        expect(fixture.jackFrost.isInnate("Mabufu")).toBe(false);
+    });
+});
