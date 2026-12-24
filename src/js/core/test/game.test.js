@@ -96,7 +96,7 @@ describe("the game's compendium", () => {
 describe("the game's completed activities", () => {
     afterEach(() => localStorage.clear());
 
-    test("are none for a save that holds only registered Personas", async () => {
+    test("are none in a save holding only registered Personas", async () => {
         Device.write({ registered: ["Pixie"] });
 
         const { completedActivities } = await Game.load();

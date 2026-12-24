@@ -74,29 +74,31 @@ describe("completing an activity from its line", () => {
     const name = "strip mall octopia Buy Weird Takoyaki";
 
     test("is checked off once the activity is completed", () => {
-        page.data.game.completedActivities.complete(activity);
+        const { completedActivities } = page.data.game;
 
+        completedActivities.complete(activity);
         render(Activity, { props: { activity } });
 
         expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
     });
 
     test("completes the activity when it's checked off", async () => {
-        render(Activity, { props: { activity } });
+        const { completedActivities } = page.data.game;
 
+        render(Activity, { props: { activity } });
         await fireEvent.click(screen.getByRole("checkbox", { name }));
 
-        expect(page.data.game.completedActivities.isCompleted(activity)).toBe(true);
+        expect(completedActivities.isCompleted(activity)).toBe(true);
     });
 
     test("leaves the activity uncompleted when it's cleared", async () => {
-        page.data.game.completedActivities.complete(activity);
+        const { completedActivities } = page.data.game;
 
+        completedActivities.complete(activity);
         render(Activity, { props: { activity } });
-
         await fireEvent.click(screen.getByRole("checkbox", { name }));
 
-        expect(page.data.game.completedActivities.isCompleted(activity)).toBe(false);
+        expect(completedActivities.isCompleted(activity)).toBe(false);
     });
 });
 
