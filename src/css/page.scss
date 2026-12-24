@@ -537,10 +537,14 @@ main {
             }
         }
 
-        value {
+        value,
+        item {
             font-weight: 700;
-            font-variant-numeric: tabular-nums;
             color: $text-color;
+        }
+
+        value {
+            font-variant-numeric: tabular-nums;
         }
 
         header {
@@ -576,8 +580,7 @@ main {
                 }
             }
 
-            level,
-            heart-item {
+            level {
                 color: $text-color-alt;
 
                 value {
@@ -642,6 +645,14 @@ main {
 
             elemental-affinities {
                 grid-column: 1 / -1;
+            }
+
+            // Under the moves, whether they share a row with the stats or
+            // sit below them
+            heart-item {
+                grid-column: -2;
+                padding-inline: $box-inset;
+                color: $text-color-alt;
             }
         }
 

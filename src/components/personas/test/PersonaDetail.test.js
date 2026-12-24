@@ -130,19 +130,6 @@ describe("a Persona's detail", () => {
         expect(within(header).getByText(fixture.jackFrost.level)).toBeTruthy();
     });
 
-    test("is headed by the Persona's heart item", () => {
-        const header = renderDetail(fixture.jackFrost).querySelector("header");
-        const { heartItem } = fixture.jackFrost;
-
-        expect(within(header).getByText(heartItem)).toBeTruthy();
-    });
-
-    test("leaves the heart item off for a Persona without one", () => {
-        const detail = renderDetail(fixture.omoikane);
-
-        expect(detail.querySelector("heart-item")).toBeNull();
-    });
-
     test("carries the Persona's Arcana for the stylesheet to colour", () => {
         const detail = renderDetail(fixture.jackFrost);
 
@@ -406,6 +393,22 @@ describe("a Persona's moves", () => {
         const freezeBoost = renderMoves(fixture.jackFrost)[4];
 
         expect(freezeBoost.querySelector("cost").textContent).toBe("");
+    });
+});
+
+describe("a Persona's heart item", () => {
+    test("is shown in its Battle panel", () => {
+        renderDetail(fixture.jackFrost);
+
+        const panel = within(screen.getByRole("tabpanel", battle));
+
+        expect(panel.getByText(fixture.jackFrost.heartItem)).toBeTruthy();
+    });
+
+    test("is left off for a Persona without one", () => {
+        const detail = renderDetail(fixture.omoikane);
+
+        expect(detail.querySelector("heart-item")).toBeNull();
     });
 });
 
