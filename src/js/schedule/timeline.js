@@ -30,7 +30,7 @@ export class Timeline {
     }
 
     static fromYAML(yaml) {
-        return new Timeline(yaml.map( (day) => Day.fromYAML(day) ));
+        return new Timeline(yaml.map((day) => Day.fromYAML(day)));
     }
 
     #refuseDuplicateIds() {
@@ -52,9 +52,7 @@ export class Day {
     }
 
     static fromYAML(yaml) {
-        return new Day(
-            schema.Day.parse(yaml)
-        );
+        return new Day(schema.Day.parse(yaml));
     }
 
     get activities() {
@@ -65,7 +63,8 @@ export class Day {
 class DaySlice {
     constructor(date, time, activities) {
         this.time = time;
-        this.activities = activities.map(
-            (data) => activityFactory({ ...data, date, time }) );
+        this.activities = activities.map((data) =>
+            activityFactory({ ...data, date, time }),
+        );
     }
 }
