@@ -41,6 +41,7 @@ export const Activity = z.strictObject({
     sub_location: z.string(),
     answers: z.array(z.any()),
     steps: z.array(z.string()),
+    trophy: z.string(),
 }).partial();
 
 export const Stat = Activity.safeExtend({

@@ -61,6 +61,14 @@ export const wildDuckBurger = {
     rank: 2,
 };
 
+export const clearMenu = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.courage,
+    location: "strip mall",
+    text: "Clear the menu",
+    trophy: "Clean Plate",
+};
+
 export const washDishes = {
     job: JOB.cafe,
     location: "strip mall",

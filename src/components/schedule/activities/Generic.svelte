@@ -8,7 +8,7 @@
     let   { activity, withTitle, children, ...rest } = $props();
 
     const { game } = page.data;
-    const { story, tags, steps } = $derived(activity);
+    const { story, tags, steps, trophy } = $derived(activity);
 
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
@@ -39,6 +39,8 @@
             {activity.text}
 
             {@render withTitle?.()}
+
+            {#if trophy} <trophy>Trophy: {trophy}</trophy> {/if}
         </text>
     </label>
 
