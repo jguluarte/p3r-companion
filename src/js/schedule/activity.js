@@ -65,6 +65,29 @@ export class Job extends Activity {
     }
 }
 
+export class Request extends Activity {
+    get _tags() {
+        return [
+            this.story && "story",
+            this.type,
+            this.request && `#${this.request}`,
+            this.location,
+            this.sub_location,
+        ]
+    }
+}
+
+export class LinkedEpisode extends Activity {
+    get _tags() {
+        return [
+            this.character,
+            `#${this.episode}`,
+            this.location,
+            this.sub_location,
+        ]
+    }
+}
+
 export class Social extends RankedActivity {
     get stat() {
         return [this.arcana]
@@ -88,4 +111,6 @@ const _MAP = new Map([
     [ACTIVITY_TYPES.PERSONA, Compendium],
     [ACTIVITY_TYPES.FUSION, Fusion],
     [ACTIVITY_TYPES.JOB, Job],
+    [ACTIVITY_TYPES.REQUEST, Request],
+    [ACTIVITY_TYPES.LINKED_EPISODE, LinkedEpisode],
 ]);

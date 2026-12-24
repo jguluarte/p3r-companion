@@ -1,6 +1,7 @@
 import {
     ACTIVITY_TYPES,
     JOB,
+    LINKED_EPISODE,
     LOCATION,
     SCHEDULE_TYPE,
     SOCIAL_STAT,
@@ -63,6 +64,22 @@ export const wildDuckBurger = {
 export const washDishes = {
     job: JOB.cafe,
     location: "strip mall",
+};
+
+export const findKey = {
+    request: 7,
+    location: LOCATION.school,
+    text: "Find a lost key",
+};
+
+export const readRequests = {
+    type: ACTIVITY_TYPES.REQUEST,
+    text: "Read through the request list",
+};
+
+export const junpei = {
+    character: LINKED_EPISODE.junpei,
+    episode: 1,
 };
 
 export const goToTartarus = {
