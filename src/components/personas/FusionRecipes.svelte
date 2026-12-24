@@ -13,23 +13,19 @@
 
     const { normalFusion, compendium } = page.data.game;
 
-    const normalRecipes = (persona) => ({
-        recipes: normalFusion.recipesFor(persona),
-        row: pair,
-        filterBy: (ingredients) => ingredients,
-    });
-
-    const specialRecipe = (persona) => ({
-        recipes: [persona.recipe],
-        row: fixedIngredients,
-    });
-
     const _map = new Map([
-        [FUSION.normal,  normalRecipes],
-        [FUSION.special, specialRecipe],
+        [FUSION.normal, {
+            recipes:  () => normalFusion.recipesFor(persona),
+            row:      pair,
+            filterBy: (ingredients) => ingredients,
+        }],
+        [FUSION.special, {
+            recipes:  () => [persona.recipe],
+            row:      specialRecipe,
+        }],
     ]);
 
-    const recipesFor = $derived(
+    const resultingIn = $derived(
         _map.get(persona.fusionType)
     );
 
@@ -39,20 +35,33 @@
     const showRecipesUsing = () => isUsingChosen = true;
 </script>
 
-{#snippet pair(ingredients)}
-    <pair>
-        {#each ingredients as ingredient (ingredient.name)}
-            <Ingredient persona={ingredient} />
-        {/each}
-    </pair>
+{#snippet ingredients(recipe)}
+    {#each recipe as ingredient (ingredient.name)}
+        <Ingredient persona={ingredient} />
+    {/each}
 {/snippet}
 
-{#snippet fixedIngredients(ingredients)}
-    <special-recipe>
-        {#each ingredients as ingredient (ingredient.name)}
-            <Ingredient persona={ingredient} />
-        {/each}
-    </special-recipe>
+{#snippet pair(recipe)}
+    <pair>{@render ingredients(recipe)}</pair>
+{/snippet}
+
+{#snippet specialRecipe(recipe)}
+    <special-recipe>{@render ingredients(recipe)}</special-recipe>
+{/snippet}
+
+{#snippet fusion({ partner, result })}
+    <fusion>
+        <Ingredient persona={partner} />
+
+        <result
+            data-arcana={result.arcana.name}
+            data-registered={compendium.has(result)}
+        >
+            <name><PersonaLink persona={result} /></name>
+            <arcana>{result.arcana.name}</arcana>
+            <level>Lvl {result.level}</level>
+        </result>
+    </fusion>
 {/snippet}
 
 <fusions {...panel}>
@@ -78,37 +87,25 @@
 
     {#key persona}
         <FusionGroup
-            element="resulting-in"
+            tag="resulting-in"
             title="Fuse me"
-            {...recipesFor(persona)}
+            recipes={resultingIn.recipes()}
+            row={resultingIn.row}
+            filterBy={resultingIn.filterBy}
             role="tabpanel"
             aria-labelledby="{id}-for"
             hidden={isUsingChosen}
         />
 
         <FusionGroup
-            element="starting-from"
+            tag="starting-from"
             title="As a component"
             recipes={normalFusion.recipesUsing(persona)}
+            row={fusion}
             filterBy={({ partner, result }) => [partner, result]}
             role="tabpanel"
             aria-labelledby="{id}-using"
             hidden={!isUsingChosen}
-        >
-            {#snippet row({ partner, result })}
-                <fusion>
-                    <Ingredient persona={partner} />
-
-                    <result
-                        data-arcana={result.arcana}
-                        data-registered={compendium.has(result)}
-                    >
-                        <name><PersonaLink persona={result} /></name>
-                        <arcana>{result.arcana}</arcana>
-                        <level>Lvl {result.level}</level>
-                    </result>
-                </fusion>
-            {/snippet}
-        </FusionGroup>
+        />
     {/key}
 </fusions>
