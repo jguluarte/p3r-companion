@@ -32,6 +32,8 @@ $arcana-corner-radius: 10px;
 $persona-hold: 2s;
 $persona-leave: 0.3s;
 
+$unregistered-opacity: 0.7;
+
 @mixin label($tracking: 0.06em) {
     font: $label-font;
     letter-spacing: $tracking;
@@ -74,6 +76,13 @@ $persona-leave: 0.3s;
 @mixin time-of-day {
     @include label(0.05em);
     line-height: 1.3;
+}
+
+@mixin persona-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: tint(var(--arcana-color), 70%);
+    text-underline-offset: 3px;
 }
 
 @mixin check-box {
@@ -488,9 +497,27 @@ main {
             font-size: var(--subheading-size);
         }
 
-        affinities {
+        affinities,
+        moveset,
+        recipes {
             display: grid;
             gap: var(--title-gap);
+        }
+
+        pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        ingredient {
+            a {
+                @include persona-link;
+            }
+
+            &[data-registered="false"] {
+                color: $text-color-alt;
+                opacity: $unregistered-opacity;
+            }
         }
 
         elemental-affinities {
@@ -595,6 +622,16 @@ main {
                         color: var(--arcana-color);
                     }
                 }
+            }
+        }
+
+        moveset {
+            type {
+                text-transform: capitalize;
+            }
+
+            description {
+                display: block;
             }
         }
     }
@@ -729,12 +766,17 @@ $page-width-landscape: 1100px;
     border-radius: $panel-corner-radius;
 }
 
+// two bars at their own height, and the last row takes the rest
+@mixin rows-under-two-bars {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+}
+
 // Whatever holds the page, the app's body or a story's root: the header
 // takes its own height and the Persona gets the rest of the screen
 :has(> main > persona.one-screen) {
     @include roomy-screen {
-        display: grid;
-        grid-template-rows: auto auto minmax(0, 1fr);
+        @include rows-under-two-bars;
         height: 100dvh;
     }
 }
@@ -743,6 +785,24 @@ main:has(> persona.one-screen) {
     @include roomy-screen {
         width: 100%;
         margin-block: 0;
+    }
+}
+
+// A phone's fusions tab holds to the screen too, so the recipes scroll
+// inside their panel under the Persona's name and tabs
+@include tight-screen {
+    :has(> main > persona.one-screen nav [value="fusions"]:checked) {
+        @include rows-under-two-bars;
+        height: 100dvh;
+    }
+
+    main:has(> persona.one-screen nav [value="fusions"]:checked) {
+        margin-block: 0;
+    }
+
+    main > persona.one-screen:has(nav [value="fusions"]:checked) {
+        @include rows-under-two-bars;
+        height: 100%;
     }
 }
 
@@ -1033,13 +1093,42 @@ main > persona.one-screen {
 
         // ruled a recipe apart, so the frame shows how many fit
         recipes {
+            grid-auto-rows: $recipe-row-height;
+            align-content: start;
+            gap: 0;
             min-height: 3 * $recipe-row-height;
             overflow: auto;
+
+            font-size: $fusions-text-size;
 
             background: repeating-linear-gradient(
                 transparent 0 calc($recipe-row-height - 1px),
                 $border calc($recipe-row-height - 1px) $recipe-row-height
             );
+            background-attachment: local;
+        }
+
+        pair {
+            align-items: center;
+            column-gap: 10px;
+        }
+
+        ingredient {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            min-width: 0;
+
+            a {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            level {
+                flex: none;
+                color: $text-color-alt;
+            }
         }
 
         note {
@@ -1484,10 +1573,7 @@ month {
             }
 
             a {
-                font-weight: 600;
-                text-decoration: underline;
-                text-decoration-color: tint(var(--arcana-color), 70%);
-                text-underline-offset: 3px;
+                @include persona-link;
             }
 
             level {

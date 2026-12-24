@@ -1,5 +1,15 @@
 <script>
+    import { page } from "$app/state";
+
+    import PersonaLink from "./PersonaLink.svelte";
+
     let { persona } = $props();
+
+    const { normalFusion, compendium } = page.data.game;
+
+    const recipes = $derived(
+        normalFusion.recipesFor(persona)
+    );
 
     let isCreating = $state(true);
 
@@ -22,6 +32,22 @@
     </header>
 
     <recipes>
-        <note>The app holds no fusion recipes yet.</note>
+        {#if isCreating}
+            {#each recipes as pair}
+                <pair>
+                    {#each pair as ingredient (ingredient.name)}
+                        <ingredient
+                            data-arcana={ingredient.arcana.name}
+                            data-registered={compendium.has(ingredient)}
+                        >
+                            <PersonaLink persona={ingredient} />
+                            <level>Lvl {ingredient.level}</level>
+                        </ingredient>
+                    {/each}
+                </pair>
+            {/each}
+        {:else}
+            <note>The app holds no recipes using a Persona yet.</note>
+        {/if}
     </recipes>
 </fusions>

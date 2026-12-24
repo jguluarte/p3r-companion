@@ -1,11 +1,11 @@
 import { Arcana } from "@js/arcana/arcana.js";
 import { Schema } from "@js/persona/schema.js";
+import { skillNamed } from "@js/skill/skill.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 
 export class Persona {
     stats = new Map();
     defenses = {};
-    skills = new Map();
 
     constructor(data) {
         this.name = data.name;
@@ -23,9 +23,7 @@ export class Persona {
             this.defenses[element] = AFFINITY[affinity];
         }
 
-        for (const { skill, level } of data.skills) {
-            this.skills.set(skill, level);
-        }
+        this.moveset = new Moveset(data.moveset);
     }
 
     static fromYAML(yaml) {
@@ -39,8 +37,16 @@ export class Persona {
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }
+}
 
-    isInnate(skill) {
-        return this.skills.get(skill) === this.level;
+class Moveset {
+    levels = new Map();
+
+    constructor({ innate, ...levels }) {
+        this.innate = innate.map(skillNamed);
+
+        for (const [level, names] of Object.entries(levels)) {
+            this.levels.set(Number(level), names.map(skillNamed));
+        }
     }
 }

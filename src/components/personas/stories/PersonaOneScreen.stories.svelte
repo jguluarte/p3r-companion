@@ -11,14 +11,16 @@
 
     import "./StampSets.scss";
 
-    const game = Game.new();
+    // a few Personas registered by April, so both looks of a recipe show
+    const registered = ["Orpheus", "Pixie", "Apsaras", "Jack Frost", "Silky"];
+    const game = new Game(Game.new().personas, registered);
     const page = { route: { id: "/personas/[name]" }, data: { game } };
 
     const { Story } = defineMeta({
         title: "Personas/PersonaDetail",
         component: PersonaOneScreen,
         render: onItsPage,
-        args: { persona: game.persona("Jack Frost") },
+        args: { persona: game.persona("Archangel") },
         parameters: { sveltekit_experimental: { state: { page } } },
     });
 
