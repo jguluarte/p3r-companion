@@ -43,7 +43,7 @@ describe("the game's available Personas", () => {
     });
 
     test("hold the Personas of a pack the save names", () => {
-        const save = { owned_packs: ["p5r-1"] };
+        const save = { owned_dlc: ["p5r-1"] };
         const game = new Game(personas, save);
 
         expect(game.availablePersonas).toEqual([
@@ -155,17 +155,17 @@ describe("the game's activities", () => {
     });
 });
 
-describe("the game's owned packs", () => {
+describe("the game's owned DLC", () => {
     afterEach(() => localStorage.clear());
 
     test("hold the packs the device saved", async () => {
         const pack = dlcPackWithId("p5r-1");
 
-        Device.write({ owned_packs: [pack.id] });
+        Device.write({ owned_dlc: [pack.id] });
 
-        const { ownedPacks } = await Game.load();
+        const { ownedDLC } = await Game.load();
 
-        expect(ownedPacks.has(pack)).toBe(true);
+        expect(ownedDLC.has(pack)).toBe(true);
     });
 });
 
@@ -232,7 +232,7 @@ describe("the game with an account", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
-        owned_packs: [],
+        owned_dlc: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
     const accountSave = { ...deviceSave, persona: ["Pixie"] };
@@ -332,8 +332,8 @@ describe("the game with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
-    test("holds both saves when owned packs differ", async () => {
-        const savedOnDevice = { ...accountSave, owned_packs: ["p5r-1"] };
+    test("holds both saves when owned DLC differs", async () => {
+        const savedOnDevice = { ...accountSave, owned_dlc: ["p5r-1"] };
 
         connectAccountHolding(accountSave);
 
@@ -381,7 +381,7 @@ describe("a conflict between saves", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
-        owned_packs: [],
+        owned_dlc: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
     const accountSave = { ...deviceSave, persona: ["Pixie"] };

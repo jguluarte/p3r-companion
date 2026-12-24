@@ -38,13 +38,13 @@ describe("a save stored under its earlier field names", () => {
         expect(Device.read()).toEqual({
             persona: ["Pixie"],
             log: [stayAwake.id],
-            owned_packs: [],
+            owned_dlc: [],
             last_modified: lastNight,
         });
     });
 });
 
-describe("a save stored before it named owned packs", () => {
+describe("a save stored before it named owned_dlc", () => {
     afterEach(() => localStorage.clear());
 
     test("is read with none", () => {
@@ -56,7 +56,7 @@ describe("a save stored before it named owned packs", () => {
 
         Device.write(save);
 
-        expect(Device.read()).toEqual({ ...save, owned_packs: [] });
+        expect(Device.read()).toEqual({ ...save, owned_dlc: [] });
     });
 });
 
@@ -65,7 +65,7 @@ describe("the account", () => {
         const save = {
             persona: ["Pixie"],
             log: [],
-            owned_packs: [],
+            owned_dlc: [],
             last_modified: "2026-12-22T23:40:00.000Z",
         };
 

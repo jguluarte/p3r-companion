@@ -3,7 +3,7 @@ import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
-import { OwnedPacks } from "./owned_packs.js";
+import { OwnedDLC } from "./owned_dlc.js";
 import { roster, UnknownPersona } from "./roster.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 
@@ -29,9 +29,9 @@ const isSameSet = (list, other) => {
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
     const isSameCompleted = isSameSet(save.log, other.log);
-    const isSameOwnedPacks = isSameSet(save.owned_packs, other.owned_packs);
+    const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
 
-    return isSameCompendium && isSameCompleted && isSameOwnedPacks;
+    return isSameCompendium && isSameCompleted && isSameOwnedDLC;
 };
 
 const isConflict = (deviceSave, accountSave) => {
@@ -69,7 +69,7 @@ export class Game {
         this.personas = personas;
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
-        this.ownedPacks = new OwnedPacks(save?.owned_packs);
+        this.ownedDLC = new OwnedDLC(save?.owned_dlc);
         this.normalFusion = new NormalFusion(fusable);
         this.#account = account;
         this.conflict = conflict;
@@ -103,7 +103,7 @@ export class Game {
         const save = {
             persona: this.compendium.registered,
             log: this.activities.ids,
-            owned_packs: this.ownedPacks.ids,
+            owned_dlc: this.ownedDLC.ids,
             last_modified: now(),
         };
 
@@ -120,7 +120,7 @@ export class Game {
     }
 
     #isAvailable(persona) {
-        return !persona.isDLC || this.ownedPacks.has(persona.dlcPack);
+        return !persona.isDLC || this.ownedDLC.has(persona.dlcPack);
     }
 
     get date() {

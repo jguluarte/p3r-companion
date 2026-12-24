@@ -1,6 +1,6 @@
 import { SvelteSet } from "svelte/reactivity";
 
-export class OwnedPacks {
+export class OwnedDLC {
     #ids;
 
     constructor(ids) {

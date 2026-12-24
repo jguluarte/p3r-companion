@@ -30,7 +30,7 @@ describe("the Personas page", () => {
 
     test("lists the Personas of a pack the player owns", () => {
         const personas = [fixture.jackFrost, fixture.arsene];
-        const save = { owned_packs: [fixture.arsene.dlcPack.id] };
+        const save = { owned_dlc: [fixture.arsene.dlcPack.id] };
 
         page.data.game = new Game(personas, save);
         render(Personas, { props: { data: page.data } });
