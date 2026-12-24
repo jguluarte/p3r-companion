@@ -1857,7 +1857,10 @@
 
 - date: 2009-08-22
   daytime:
-    - text: "Koromaru outside the dorm: Linked Episode 1"
+    - character: koromaru
+      episode: 1
+      location: dorm
+      sub_location: outside
   evening:
     - type: stat
       stat: academics
@@ -2073,9 +2076,13 @@
       location: paulownia mall
       sub_location: police station
       text: Reward
-    - text: >-
-        Mitsuru: take the envelope to Shinjiro in the station alley, spend time
-        (Linked Episode 1)
+    - character: shinjiro
+      episode: 1
+      location: station
+      sub_location: alley
+      steps:
+        - Take Mitsuru's envelope to Shinjiro
+        - Spend time with him
   evening:
     - type: stat
       stat: academics
@@ -2492,7 +2499,10 @@
 
 - date: 2009-10-05
   evening:
-    - text: Check Shinjiro's drawer (his Linked Episode ending)
+    - character: shinjiro
+      episode: ending
+      steps:
+        - Check his drawer
     - id: 10-5_walk-koromaru
       flags: [optional, hangout]
       text: Walk Koromaru with Aigis
@@ -3640,7 +3650,8 @@
 
 - date: 2010-01-05
   daytime:
-    - text: "Koromaru: Linked Episode ending"
+    - character: koromaru
+      episode: ending
   evening:
     - type: stat
       stat: academics
@@ -3681,7 +3692,8 @@
       trophy: People Person
       rank: 1
   evening:
-    - text: "Akihiko: Linked Episode ending"
+    - character: akihiko
+      episode: ending
 
 - date: 2010-01-09
   after_school:
@@ -3760,7 +3772,8 @@
     - location: school
       text: "Class question: any answer"
   after_school:
-    - text: "Junpei: Linked Episode ending"
+    - character: junpei
+      episode: ending
   evening:
     - flags: [hangout]
       text: Watch TV with Ken
@@ -3811,7 +3824,8 @@
       rank: 7
       answers: [Any, Any, Any]
   evening:
-    - text: "Ken: Linked Episode ending"
+    - character: ken
+      episode: ending
 
 - date: 2010-01-20
   after_school:
