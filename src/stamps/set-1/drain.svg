@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <path fill-rule="evenodd" d="
-        M34 4 H66 V34 H96 V66 H66 V96 H34 V66 H4 V34 H34 Z
-        M44 14 V44 H14 V56 H44 V86 H56 V56 H86 V44 H56 V14 Z
-    "/>
-    <path opacity="0.4" d="
-        M44 14 V44 H14 V56 H44 V86 H56 V56 H86 V44 H56 V14 Z
+    <path d="
+        M50 94 L9.9 47.7 A24 24 0 1 1 50 22.4 A24 24 0 1 1 90.1 47.7 Z
     "/>
 </svg>
