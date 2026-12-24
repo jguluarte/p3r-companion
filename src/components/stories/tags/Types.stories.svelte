@@ -9,7 +9,7 @@
     const { Story } = defineMeta({ title: "Tags/Types" });
 
     const date = new Date("2009-04-21");
-    const evening = [{ type: SCHEDULE_TYPE.MONEY, text: "An activity" }];
+    const evening = [{ type: SCHEDULE_TYPE.money, text: "An activity" }];
 
     const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 

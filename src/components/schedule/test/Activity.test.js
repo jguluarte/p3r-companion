@@ -1,96 +1,314 @@
-import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
-import { Activity } from "@js/schedule/schedule.js";
+import { Game } from "@js/core/game.svelte.js";
+import { nekomata, pixie } from "@js/persona/test/fixtures.js";
+import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
-import ActivityEntry from "@components/schedule/Activity.svelte";
+import PersonaList from "@components/personas/PersonaList.svelte";
+import Activity from "@components/schedule/activities/Activity.svelte";
+
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = Game.new()));
 
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
-function renderActivity(yaml) {
-  render(ActivityEntry, { props: { activity: Activity.fromYAML(yaml) } });
-}
+const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 
-describe("an Activity's entry", () => {
-  test("shows its type, then its words", () => {
-    renderActivity(fixture.sellMaterials);
+const isAcquired = (checkbox) =>
+    checkbox.closest("persona").matches(".acquired");
 
-    const { type, text } = fixture.sellMaterials;
-    const name = `${type} ${text}`;
+const isShowingAcquired = (checkbox) =>
+    checkbox.closest("personas").matches(".show-acquired");
 
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
+describe("an activity's line", () => {
+    test("is checked off by its tags and words", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
 
-  test("with no type shows where it's done, then its words", () => {
-    renderActivity(fixture.buyTakoyaki);
+        const name = "strip mall octopia Buy Weird Takoyaki";
 
-    const { location, text } = fixture.buyTakoyaki;
-    const name = `${location.join(" ")} ${text}`;
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
 
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
+    test("tags it for the stylesheet to colour by type", () => {
+        render(Activity, { props: { activity: fixture.sellMaterials } });
 
-  test("for a warning shows ⚠️ in place of the type", () => {
-    renderActivity(fixture.buyWeapons);
+        expect(screen.getByText("money").dataset.type).toBe("money");
+    });
 
-    const name = `⚠️ ${fixture.buyWeapons.text}`;
+    test("for a stat shows the rank it raises the stat to", () => {
+        render(Activity, { props: { activity: fixture.wildDuckBurger } });
 
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
+        expect(screen.getAllByText("→ courage 2")).toHaveLength(1);
+    });
 
-  test("for a stat shows the stat in place of the type, with its rank", () => {
-    renderActivity(fixture.wildDuckBurger);
+    test("for a Social Link shows the rank it raises its Arcana to", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
 
-    const { location, stat, text, rank } = fixture.wildDuckBurger;
-    const name = `${location.join(" ")} ${stat} ${text} → ${stat} ${rank}`;
-
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
-
-  test("shows where it's done before the stat it raises", () => {
-    renderActivity(fixture.youreTheAnswer);
-
-    const { location, stat, text } = fixture.youreTheAnswer;
-    const name = `${location.join(" ")} ${stat} ${text}`;
-
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
-
-  test("shows each place of where it's done, widest first", () => {
-    renderActivity(fixture.buyMadBull);
-
-    const { location, text } = fixture.buyMadBull;
-    const name = `${location.join(" ")} ${text}`;
-
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
-
-  test("for a forced event starts with Story", () => {
-    renderActivity(fixture.storyBattle);
-
-    const { location, text } = fixture.storyBattle;
-    const name = `Story ${location.join(" ")} ${text}`;
-
-    expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-  });
+        expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
+    });
 });
 
-describe("an Activity's tags", () => {
-  test("carry its type for the stylesheet to colour", () => {
-    renderActivity(fixture.sellMaterials);
+describe("an activity's answers", () => {
+    test("show under their own heading, one per line, in order", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
 
-    const { type } = fixture.sellMaterials;
+        const answers = screen.getByText("Answers").parentElement;
+        const texts = [...answers.children].map((e) => e.textContent);
 
-    expect(screen.getByText(type).dataset.name).toBe(type);
-  });
+        expect(texts).toEqual(["Answers", "2", "1"]);
+    });
 
-  test("carry each place for the stylesheet to colour", () => {
-    renderActivity(fixture.buyMadBull);
+    test("have no checkbox of their own", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
 
-    const { location } = fixture.buyMadBull;
-    const names = location.map((place) => screen.getByText(place).dataset.name);
+        expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    });
 
-    expect(names).toEqual(location);
-  });
+    test("can't share a line with the Personas its view draws", () => {
+        const havePixie = { ...fixture.havePixie, answers: [2, 1] };
+        const activity = new model.Compendium(havePixie);
+
+        const renderLine = () => render(Activity, { props: { activity } });
+
+        expect(renderLine).toThrow('"Personas" has answers and children');
+    });
+});
+
+describe("a compendium's line", () => {
+    test("is checked off by its tag and words", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "persona Personas";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("checks off each Persona to have by its name and level", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Pixie Lv 2";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("stays when all its Personas are acquired", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "persona Personas";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+});
+
+describe("a fusion's line", () => {
+    test("is checked off by its tag and words", () => {
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
+
+        const name = "fusion Personas to Fuse";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("checks off each Persona to fuse by its name and level", () => {
+        render(Activity, { props: { activity: fixture.fuseOmoikane } });
+
+        const jackFrost = { name: "Jack Frost Lv 8" };
+        const omoikane = { name: "Omoikane Lv 7" };
+
+        expect(screen.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
+        expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
+    });
+});
+
+describe("a Persona on a line", () => {
+    test("links to its page", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const pixie = screen.getByRole("link", { name: "Pixie" });
+
+        expect(pixie.getAttribute("href")).toBe("#/personas/Pixie");
+    });
+});
+
+describe("registering a Persona from its line", () => {
+    test("is checked off once the Persona is registered", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        expect(registered.checked).toBe(true);
+    });
+
+    test("registers the Persona when it's checked off", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        await fireEvent.click(registered);
+
+        expect(page.data.game.compendium.has(pixie)).toBe(true);
+    });
+
+    test("unregisters the Persona when it's cleared", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+
+        await fireEvent.click(registered);
+
+        expect(page.data.game.compendium.has(pixie)).toBe(false);
+    });
+
+    test("shows the Persona as registered in the Persona list", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+        render(PersonaList, { props: { personas: [pixie] } });
+
+        const registeredOnLine = screen.getByRole("checkbox", {
+            name: "Pixie Lv 2",
+        });
+        const name = "Pixie registered";
+        const registeredInList = screen.getByRole("checkbox", { name });
+
+        await fireEvent.click(registeredOnLine);
+
+        expect(registeredInList.checked).toBe(true);
+    });
+
+    test("is checked off on every line that names its Persona", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const registeredOnLines = screen.getAllByRole("checkbox", {
+            name: "Pixie Lv 2",
+        });
+
+        expect(registeredOnLines).toHaveLength(2);
+
+        await fireEvent.click(registeredOnLines[0]);
+
+        expect(registeredOnLines[1].checked).toBe(true);
+    });
+});
+
+describe("a Persona checked off on its line", () => {
+    test("is acquired from the start when it's registered", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        expect(isAcquired(pixieOnLine())).toBe(true);
+    });
+
+    test("stays on its line until its row has closed", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        await fireEvent.click(pixieOnLine());
+
+        expect(isAcquired(pixieOnLine())).toBe(false);
+    });
+
+    test("is acquired once its row has closed", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        await fireEvent.click(pixieOnLine());
+        await fireEvent.transitionEnd(pixieOnLine().closest("persona"));
+
+        expect(isAcquired(pixieOnLine())).toBe(true);
+    });
+
+    test("is not acquired when only its label has shrunk", async () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        await fireEvent.click(pixieOnLine());
+        await fireEvent.transitionEnd(pixieOnLine().closest("label"));
+
+        expect(isAcquired(pixieOnLine())).toBe(false);
+    });
+});
+
+describe("a line's Show completed", () => {
+    test("counts its acquired Personas", () => {
+        const pixieAndNekomata = new model.Compendium({
+            personas: ["Pixie", "Nekomata"],
+        });
+
+        page.data.game.compendium.register(pixie);
+        page.data.game.compendium.register(nekomata);
+
+        render(Activity, { props: { activity: pixieAndNekomata } });
+
+        const name = "Show completed (2)";
+
+        expect(screen.getAllByRole("button", { name })).toHaveLength(1);
+    });
+
+    test("is absent while no Persona is acquired", () => {
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    test("shows the acquired Personas again, checked off", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+
+        expect(isShowingAcquired(pixieOnLine())).toBe(true);
+        expect(pixieOnLine().checked).toBe(true);
+    });
+
+    test("makes a Persona cleared there one to have again", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+        await fireEvent.click(pixieOnLine());
+
+        expect(isAcquired(pixieOnLine())).toBe(false);
+    });
+
+    test("reads Hide completed while it shows them", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+        const hideCompleted = { name: "Hide completed" };
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+
+        expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
+    });
+
+    test("goes once the last acquired Persona is cleared", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Activity, { props: { activity: fixture.havePixie } });
+
+        const name = "Show completed (1)";
+
+        await fireEvent.click(screen.getByRole("button", { name }));
+        await fireEvent.click(pixieOnLine());
+
+        expect(screen.queryByRole("button")).toBeNull();
+    });
 });

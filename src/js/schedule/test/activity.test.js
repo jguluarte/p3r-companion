@@ -1,0 +1,115 @@
+import { ZodError } from "zod";
+import { describe, expect, test } from "vitest";
+
+import * as model from "@js/schedule/activity.js";
+import * as schema from "@js/schedule/schema.js";
+
+import * as fixture from "./fixtures.js";
+
+describe("an activity", () => {
+    test("with no type of its own is a plain Activity", () => {
+        expect(fixture.buyTakoyaki).toBeInstanceOf(model.Activity);
+    });
+
+    test("for a stat is a Stat", () => {
+        expect(fixture.stayAwake).toBeInstanceOf(model.Stat);
+    });
+
+    test("for a Social Link is a Social", () => {
+        expect(fixture.kazushi).toBeInstanceOf(model.Social);
+    });
+
+    test("for Personas to have is a Compendium", () => {
+        expect(fixture.havePixie).toBeInstanceOf(model.Compendium);
+    });
+
+    test("for Personas to fuse is a Fusion", () => {
+        expect(fixture.fuseOmoikane).toBeInstanceOf(model.Fusion);
+    });
+
+    test("holds its answers, in order", () => {
+        expect(fixture.kazushi.answers).toEqual([2, 1]);
+    });
+});
+
+describe("an activity's tags", () => {
+    test("are its story, then where it's done", () => {
+        expect(fixture.storyBattle.tags).toEqual(["story", "tartarus"]);
+    });
+
+    test("name its place, then the spot in it", () => {
+        expect(fixture.buyTakoyaki.tags).toEqual(["strip mall", "octopia"]);
+    });
+
+    test("name its type", () => {
+        expect(fixture.sellMaterials.tags).toEqual(["money"]);
+    });
+
+    test("for a stat name the stat in place of the type", () => {
+        expect(fixture.stayAwake.tags).toEqual(["academics", "school"]);
+    });
+
+    test("for a Social Link name its Arcana in place of the type", () => {
+        expect(fixture.goIntoBookworms.tags).toEqual([
+            "hierophant",
+            "strip mall",
+        ]);
+    });
+
+    test("for Personas to have name the persona type", () => {
+        expect(fixture.havePixie.tags).toEqual(["persona"]);
+    });
+
+    test("for Personas to fuse name the fusion type", () => {
+        expect(fixture.fuseOmoikane.tags).toEqual(["fusion"]);
+    });
+});
+
+describe("a ranked activity", () => {
+    test("ranks up when its entry names a rank", () => {
+        expect(fixture.wildDuckBurger.hasRankUp).toBe(true);
+    });
+
+    test("doesn't rank up when its entry names none", () => {
+        expect(fixture.stayAwake.hasRankUp).toBe(false);
+    });
+});
+
+describe("an activity's entry", () => {
+    test("refuses a stat the game doesn't have", () => {
+        const stayAwake = { ...fixture.raw.stayAwake, stat: "luck" };
+
+        expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
+    });
+
+    test("refuses a stat line without its stat", () => {
+        const { stat, ...stayAwake } = fixture.raw.stayAwake;
+
+        expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
+    });
+
+    test("refuses an Arcana the game doesn't have", () => {
+        const kazushi = { ...fixture.raw.kazushi, arcana: "jester" };
+
+        expect(() => schema.ActivityTypes.parse(kazushi)).toThrow(ZodError);
+    });
+
+    test("refuses a field no activity has", () => {
+        const reachFloor = { ...fixture.raw.reachFloor, floor: 22 };
+
+        expect(() => schema.ActivityTypes.parse(reachFloor)).toThrow(ZodError);
+    });
+
+    test("refuses Personas to have and to fuse in one entry", () => {
+        const { havePixie, fuseOmoikane } = fixture.raw;
+        const haveAndFuse = { ...havePixie, ...fuseOmoikane };
+
+        expect(() => schema.ActivityTypes.parse(haveAndFuse)).toThrow(ZodError);
+    });
+
+    test("refuses a spot without the place it's in", () => {
+        const { location, ...buyTakoyaki } = fixture.raw.buyTakoyaki;
+
+        expect(() => schema.ActivityTypes.parse(buyTakoyaki)).toThrow(ZodError);
+    });
+});

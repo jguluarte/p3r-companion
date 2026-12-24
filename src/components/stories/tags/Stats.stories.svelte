@@ -11,7 +11,7 @@
     const date = new Date("2009-04-21");
     const text = "An activity";
 
-    const entryRaising = (stat) => ({ type: SCHEDULE_TYPE.STAT, stat, text });
+    const entryRaising = (stat) => ({ type: SCHEDULE_TYPE.stat, stat, text });
     const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 </script>
 
@@ -26,6 +26,6 @@
 {/snippet}
 
 <Story name="All" args={{ stats: Object.values(SOCIAL_STAT) }} />
-<Story name="Charm" args={{ stats: [SOCIAL_STAT.CHARM] }} />
-<Story name="Courage" args={{ stats: [SOCIAL_STAT.COURAGE] }} />
-<Story name="Academics" args={{ stats: [SOCIAL_STAT.ACADEMICS] }} />
+<Story name="Charm" args={{ stats: [SOCIAL_STAT.charm] }} />
+<Story name="Courage" args={{ stats: [SOCIAL_STAT.courage] }} />
+<Story name="Academics" args={{ stats: [SOCIAL_STAT.academics] }} />

@@ -1,90 +1,90 @@
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 
 export const pixie = {
-  name: "Pixie",
-  arcana: "Lovers",
-  level: 2,
-  stats: {
-    [STAT.STRENGTH.name]: 2,
-    [STAT.MAGIC.name]: 2,
-    [STAT.ENDURANCE.name]: 2,
-    [STAT.AGILITY.name]: 4,
-    [STAT.LUCK.name]: 3,
-  },
-  affinities: {
-    [ELEMENT.ICE.name]: AFFINITY.WEAK.name,
-    [ELEMENT.ELEC.name]: AFFINITY.RESIST.name,
-  },
+    name: "Pixie",
+    arcana: "lovers",
+    level: 2,
+    stats: {
+        [STAT.strength]: 2,
+        [STAT.magic]: 2,
+        [STAT.endurance]: 2,
+        [STAT.agility]: 4,
+        [STAT.luck]: 3,
+    },
+    defenses: {
+        [ELEMENT.ice]: AFFINITY.weak,
+        [ELEMENT.elec]: AFFINITY.resist,
+    },
 };
 
 export const nekomata = {
-  name: "Nekomata",
-  arcana: "Magician",
-  level: 3,
-  stats: {
-    [STAT.STRENGTH.name]: 4,
-    [STAT.MAGIC.name]: 4,
-    [STAT.ENDURANCE.name]: 2,
-    [STAT.AGILITY.name]: 5,
-    [STAT.LUCK.name]: 2,
-  },
-  affinities: {
-    [ELEMENT.ELEC.name]: AFFINITY.WEAK.name,
-    [ELEMENT.WIND.name]: AFFINITY.RESIST.name,
-  },
+    name: "Nekomata",
+    arcana: "magician",
+    level: 3,
+    stats: {
+        [STAT.strength]: 4,
+        [STAT.magic]: 4,
+        [STAT.endurance]: 2,
+        [STAT.agility]: 5,
+        [STAT.luck]: 2,
+    },
+    defenses: {
+        [ELEMENT.elec]: AFFINITY.weak,
+        [ELEMENT.wind]: AFFINITY.resist,
+    },
 };
 
 export const jackFrost = {
-  name: "Jack Frost",
-  arcana: "Magician",
-  level: 8,
-  stats: {
-    [STAT.STRENGTH.name]: 5,
-    [STAT.MAGIC.name]: 9,
-    [STAT.ENDURANCE.name]: 8,
-    [STAT.AGILITY.name]: 6,
-    [STAT.LUCK.name]: 4,
-  },
-  affinities: {
-    [ELEMENT.FIRE.name]: AFFINITY.WEAK.name,
-    [ELEMENT.ICE.name]: AFFINITY.NULL.name,
-  },
+    name: "Jack Frost",
+    arcana: "magician",
+    level: 8,
+    stats: {
+        [STAT.strength]: 5,
+        [STAT.magic]: 9,
+        [STAT.endurance]: 8,
+        [STAT.agility]: 6,
+        [STAT.luck]: 4,
+    },
+    defenses: {
+        [ELEMENT.fire]: AFFINITY.weak,
+        [ELEMENT.ice]: AFFINITY.null,
+    },
 };
 
 export const blackFrost = {
-  name: "Black Frost",
-  arcana: "Fool",
-  level: 37,
-  fusion: FUSION.SPECIAL,
-  stats: {
-    [STAT.STRENGTH.name]: 22,
-    [STAT.MAGIC.name]: 34,
-    [STAT.ENDURANCE.name]: 23,
-    [STAT.AGILITY.name]: 25,
-    [STAT.LUCK.name]: 20,
-  },
-  affinities: {
-    [ELEMENT.FIRE.name]: AFFINITY.NULL.name,
-    [ELEMENT.ICE.name]: AFFINITY.DRAIN.name,
-    [ELEMENT.LIGHT.name]: AFFINITY.WEAK.name,
-    [ELEMENT.DARK.name]: AFFINITY.REPEL.name,
-  },
+    name: "Black Frost",
+    arcana: "fool",
+    level: 37,
+    fusion: FUSION.special,
+    stats: {
+        [STAT.strength]: 22,
+        [STAT.magic]: 34,
+        [STAT.endurance]: 23,
+        [STAT.agility]: 25,
+        [STAT.luck]: 20,
+    },
+    defenses: {
+        [ELEMENT.fire]: AFFINITY.null,
+        [ELEMENT.ice]: AFFINITY.drain,
+        [ELEMENT.light]: AFFINITY.weak,
+        [ELEMENT.dark]: AFFINITY.repel,
+    },
 };
 
 export const arsene = {
-  name: "Arsene",
-  arcana: "Fool",
-  level: 23,
-  dlc: "p5r-1",
-  stats: {
-    [STAT.STRENGTH.name]: 17,
-    [STAT.MAGIC.name]: 17,
-    [STAT.ENDURANCE.name]: 14,
-    [STAT.AGILITY.name]: 18,
-    [STAT.LUCK.name]: 11,
-  },
-  affinities: {
-    [ELEMENT.LIGHT.name]: AFFINITY.WEAK.name,
-    [ELEMENT.DARK.name]: AFFINITY.RESIST.name,
-  },
+    name: "Arsene",
+    arcana: "fool",
+    level: 23,
+    dlc: "p5r-1",
+    stats: {
+        [STAT.strength]: 17,
+        [STAT.magic]: 17,
+        [STAT.endurance]: 14,
+        [STAT.agility]: 18,
+        [STAT.luck]: 11,
+    },
+    defenses: {
+        [ELEMENT.light]: AFFINITY.weak,
+        [ELEMENT.dark]: AFFINITY.resist,
+    },
 };

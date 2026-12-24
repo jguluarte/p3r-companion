@@ -15,14 +15,14 @@
     });
 
     const pixieWith = (affinity) => {
-        const affinities = Object.values(ELEMENT).map(
-            (element) => [element.name, affinity.name],
+        const defenses = Object.values(ELEMENT).map(
+            (element) => [element, affinity],
         );
 
         return Persona.fromYAML({
             ...raw.pixie,
-            name: `Pixie, ${affinity.name} to all`,
-            affinities: Object.fromEntries(affinities),
+            name: `Pixie, ${affinity} to all`,
+            defenses: Object.fromEntries(defenses),
         });
     };
 

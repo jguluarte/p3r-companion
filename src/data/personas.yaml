@@ -1,5 +1,5 @@
 - name: Orpheus
-  arcana: Fool
+  arcana: fool
   level: 1
   inherit: wind a
   stats:
@@ -8,7 +8,7 @@
     endurance: 2
     agility: 3
     luck: 2
-  affinities:
+  defenses:
     fire: resist
     elec: weak
     dark: weak
@@ -29,7 +29,7 @@
     Game8 has Bash at Lv3 (SG and megatenwiki: Lv4); inheritance as megatenwiki
     writes it ('Wind A')
 - name: Slime
-  arcana: Fool
+  arcana: fool
   level: 12
   stats:
     strength: 10
@@ -37,7 +37,7 @@
     endurance: 14
     agility: 6
     luck: 7
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     fire: weak
@@ -62,7 +62,7 @@
   unsure: >-
     inheritance type not found (megatenwiki P3R section unreachable)
 - name: Arsene
-  arcana: Fool
+  arcana: fool
   level: 23
   dlc: p5r-1
   inherit: dark a
@@ -72,7 +72,7 @@
     endurance: 14
     agility: 18
     luck: 11
-  affinities:
+  defenses:
     light: weak
     dark: resist
   skills:
@@ -93,7 +93,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Legion
-  arcana: Fool
+  arcana: fool
   level: 26
   heart_item: Unbreakable Cage
   stats:
@@ -102,7 +102,7 @@
     endurance: 26
     agility: 9
     luck: 20
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: weak
@@ -131,7 +131,7 @@
     heart item from SG heart-item list only; inheritance type not found
     (megatenwiki P3R section unreachable)
 - name: Black Frost
-  arcana: Fool
+  arcana: fool
   level: 37
   fusion: special
   heart_item: Black Frostbite
@@ -141,7 +141,7 @@
     endurance: 23
     agility: 25
     luck: 20
-  affinities:
+  defenses:
     fire: "null"
     ice: drain
     light: weak
@@ -173,7 +173,7 @@
     dotesports only; inheritance type not found (megatenwiki P3R section
     unreachable)
 - name: Ose
-  arcana: Fool
+  arcana: fool
   level: 41
   stats:
     strength: 32
@@ -181,7 +181,7 @@
     endurance: 28
     agility: 25
     luck: 22
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     light: weak
@@ -208,7 +208,7 @@
     Ma 23 per Game8 and SG compendium; SG Ose guide says 22; Dark null from SG
     only; inheritance type not found (megatenwiki P3R section unreachable)
 - name: Izanagi
-  arcana: Fool
+  arcana: fool
   level: 46
   dlc: p4g
   inherit: elec a
@@ -218,7 +218,7 @@
     endurance: 25
     agility: 31
     luck: 28
-  affinities:
+  defenses:
     elec: resist
     wind: weak
     dark: "null"
@@ -240,7 +240,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Decarabia
-  arcana: Fool
+  arcana: fool
   level: 54
   unlock: Pentagram Stone (Tartarus floor 143, Isolated Castle)
   stats:
@@ -249,7 +249,7 @@
     endurance: 35
     agility: 35
     luck: 35
-  affinities:
+  defenses:
     slash: weak
   skills:
     - skill: Megido
@@ -273,7 +273,7 @@
     unlock item from Game8 only; affinities from SG only (Game8 table garbled);
     inheritance type not found (megatenwiki P3R section unreachable)
 - name: Loki
-  arcana: Fool
+  arcana: fool
   level: 69
   stats:
     strength: 48
@@ -281,7 +281,7 @@
     endurance: 45
     agility: 42
     luck: 28
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     wind: drain
@@ -311,7 +311,7 @@
     table garbled); inheritance type not found (megatenwiki P3R section
     unreachable)
 - name: Susano-o
-  arcana: Fool
+  arcana: fool
   level: 77
   fusion: special
   unlock: Fool Social Link (S.E.E.S.) max rank
@@ -322,7 +322,7 @@
     endurance: 43
     agility: 49
     luck: 55
-  affinities:
+  defenses:
     pierce: repel
     elec: weak
     wind: "null"
@@ -352,7 +352,7 @@
     Pierce repel/Wind null from SG only; heart item from dotesports only;
     inheritance type not found (megatenwiki P3R section unreachable)
 - name: Satanael
-  arcana: Fool
+  arcana: fool
   level: 89
   dlc: p5r-2
   inherit: almighty
@@ -362,7 +362,7 @@
     endurance: 57
     agility: 56
     luck: 56
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     elec: resist
@@ -387,7 +387,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Orpheus Telos
-  arcana: Fool
+  arcana: fool
   level: 91
   fusion: special
   unlock: Colorless Mask (all Social Links maxed)
@@ -397,7 +397,7 @@
     endurance: 63
     agility: 63
     luck: 63
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -418,7 +418,7 @@
     both sources list only Victory Cry; learned skills may be missing;
     inheritance type not found (megatenwiki P3R section unreachable)
 - name: Nekomata
-  arcana: Magician
+  arcana: magician
   level: 3
   stats:
     strength: 4
@@ -426,7 +426,7 @@
     endurance: 2
     agility: 5
     luck: 2
-  affinities:
+  defenses:
     elec: weak
     wind: resist
   skills:
@@ -450,7 +450,7 @@
     table garbled); inheritance type not found (megatenwiki P3R section
     unreachable)
 - name: Jack Frost
-  arcana: Magician
+  arcana: magician
   level: 8
   heart_item: Frost Cap
   stats:
@@ -459,7 +459,7 @@
     endurance: 8
     agility: 6
     luck: 4
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
   skills:
@@ -484,7 +484,7 @@
     heart item: SG list says Frost Cap, dotesports says Jacktite; inheritance
     type not found (megatenwiki P3R section unreachable)
 - name: Jack-o'-Lantern
-  arcana: Magician
+  arcana: magician
   level: 15
   heart_item: Jacktite
   stats:
@@ -493,7 +493,7 @@
     endurance: 9
     agility: 9
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
   skills:
@@ -517,7 +517,7 @@
     heart item from dotesports only; Fire null from SG only; inheritance type
     not found (megatenwiki P3R section unreachable)
 - name: Hua Po
-  arcana: Magician
+  arcana: magician
   level: 19
   unlock: Small Cheongsam (Elizabeth's request)
   inherit: fire a
@@ -528,7 +528,7 @@
     endurance: 13
     agility: 17
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     dark: "null"
@@ -555,7 +555,7 @@
     megatenwiki writes it ('Fire A'); heart item = megatenwiki 'Persona
     Conception' item, dotesports agrees
 - name: Zorro
-  arcana: Magician
+  arcana: magician
   level: 22
   dlc: p5r-1
   inherit: wind a
@@ -565,7 +565,7 @@
     endurance: 13
     agility: 15
     luck: 15
-  affinities:
+  defenses:
     elec: weak
     wind: resist
   skills:
@@ -586,7 +586,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Sati
-  arcana: Magician
+  arcana: magician
   level: 29
   heart_item: Soul Sea Driblet
   stats:
@@ -595,7 +595,7 @@
     endurance: 13
     agility: 21
     luck: 20
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
   skills:
@@ -621,7 +621,7 @@
     heart item from dotesports only; Fire null from SG only; inheritance type
     not found (megatenwiki P3R section unreachable)
 - name: Orobas
-  arcana: Magician
+  arcana: magician
   level: 39
   stats:
     strength: 22
@@ -629,7 +629,7 @@
     endurance: 22
     agility: 28
     luck: 19
-  affinities:
+  defenses:
     ice: weak
     wind: "null"
     dark: resist
@@ -656,7 +656,7 @@
     possibly from older P3 titles); inheritance type not found (megatenwiki P3R
     section unreachable)
 - name: Mercurius
-  arcana: Magician
+  arcana: magician
   level: 43
   dlc: p5r-2
   inherit: wind a
@@ -666,7 +666,7 @@
     endurance: 22
     agility: 33
     luck: 27
-  affinities:
+  defenses:
     elec: weak
     wind: "null"
     light: resist
@@ -688,7 +688,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Rangda
-  arcana: Magician
+  arcana: magician
   level: 50
   heart_item: Soul Sea Droplet
   stats:
@@ -697,7 +697,7 @@
     endurance: 28
     agility: 30
     luck: 30
-  affinities:
+  defenses:
     slash: repel
     fire: resist
     ice: weak
@@ -726,7 +726,7 @@
     from dotesports only; inheritance type not found (megatenwiki P3R section
     unreachable)
 - name: Surt
-  arcana: Magician
+  arcana: magician
   level: 60
   unlock: Junpei's Linked Episodes (Baseball Glove)
   heart_item: Blazing Flame
@@ -736,7 +736,7 @@
     endurance: 40
     agility: 28
     luck: 34
-  affinities:
+  defenses:
     fire: drain
     ice: weak
   skills:
@@ -764,7 +764,7 @@
     item: SG list says Blazing Flame, dotesports says Muspell Rock; inheritance
     type not found (megatenwiki P3R section unreachable)
 - name: Futsunushi
-  arcana: Magician
+  arcana: magician
   level: 74
   unlock: Magician rank 10 (Handmade Choker)
   heart_item: Sword God Steel
@@ -774,7 +774,7 @@
     endurance: 50
     agility: 42
     luck: 35
-  affinities:
+  defenses:
     slash: "null"
     strike: resist
     elec: resist
@@ -803,7 +803,7 @@
     Slash null from SG only; heart item from dotesports only; inheritance type
     not found (megatenwiki P3R section unreachable)
 - name: Apsaras
-  arcana: Priestess
+  arcana: priestess
   level: 2
   stats:
     strength: 2
@@ -811,7 +811,7 @@
     endurance: 2
     agility: 3
     luck: 2
-  affinities:
+  defenses:
     fire: weak
     ice: resist
   skills:
@@ -832,7 +832,7 @@
     affinities from SG only (Game8 table garbled); inheritance type not found
     (megatenwiki P3R section unreachable)
 - name: Unicorn
-  arcana: Priestess
+  arcana: priestess
   level: 11
   heart_item: Alicorn
   stats:
@@ -841,7 +841,7 @@
     endurance: 12
     agility: 8
     luck: 7
-  affinities:
+  defenses:
     ice: "null"
     wind: weak
     light: "null"
@@ -868,7 +868,7 @@
     heart item: SG list says Alicorn, dotesports says Soul Sea Driblet;
     inheritance type not found (megatenwiki P3R section unreachable)
 - name: High Pixie
-  arcana: Priestess
+  arcana: priestess
   level: 20
   stats:
     strength: 11
@@ -876,7 +876,7 @@
     endurance: 10
     agility: 13
     luck: 13
-  affinities:
+  defenses:
     ice: "null"
     wind: weak
   skills:
@@ -900,7 +900,7 @@
     possibly from older P3 titles); inheritance type not found (megatenwiki P3R
     section unreachable)
 - name: Johanna
-  arcana: Priestess
+  arcana: priestess
   level: 28
   dlc: p5r-1
   inherit: wind a
@@ -910,7 +910,7 @@
     endurance: 17
     agility: 21
     luck: 15
-  affinities:
+  defenses:
     strike: resist
     elec: weak
   skills:
@@ -931,7 +931,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Sarasvati
-  arcana: Priestess
+  arcana: priestess
   level: 32
   heart_item: Soul Sea Driblet
   stats:
@@ -940,7 +940,7 @@
     endurance: 16
     agility: 24
     luck: 22
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
     light: resist
@@ -968,7 +968,7 @@
     possibly from older P3 titles); heart item from dotesports only; inheritance
     type not found (megatenwiki P3R section unreachable)
 - name: Ganga
-  arcana: Priestess
+  arcana: priestess
   level: 41
   stats:
     strength: 24
@@ -976,7 +976,7 @@
     endurance: 26
     agility: 22
     luck: 28
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     ice: resist
@@ -1003,7 +1003,7 @@
   unsure: >-
     inheritance type not found (megatenwiki P3R section unreachable)
 - name: Parvati
-  arcana: Priestess
+  arcana: priestess
   level: 48
   fusion: special
   heart_item: Soul Sea Droplet
@@ -1013,7 +1013,7 @@
     endurance: 26
     agility: 31
     luck: 31
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
   skills:
@@ -1041,7 +1041,7 @@
     dotesports only; inheritance type not found (megatenwiki P3R section
     unreachable)
 - name: Anat
-  arcana: Priestess
+  arcana: priestess
   level: 53
   dlc: p5r-2
   inherit: wind a
@@ -1051,7 +1051,7 @@
     endurance: 33
     agility: 37
     luck: 23
-  affinities:
+  defenses:
     strike: "null"
     ice: resist
     elec: weak
@@ -1073,7 +1073,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Kikuri-Hime
-  arcana: Priestess
+  arcana: priestess
   level: 61
   heart_item: Soul Sea Drop
   stats:
@@ -1082,7 +1082,7 @@
     endurance: 34
     agility: 41
     luck: 39
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     wind: resist
@@ -1110,7 +1110,7 @@
     Game8 page shows level 53 (given level 61 kept); heart item from dotesports
     only; inheritance type not found (megatenwiki P3R section unreachable)
 - name: Scathach
-  arcana: Priestess
+  arcana: priestess
   level: 75
   unlock: Priestess rank 10 (Headphones)
   heart_item: Preceptress Silk
@@ -1120,7 +1120,7 @@
     endurance: 40
     agility: 49
     luck: 42
-  affinities:
+  defenses:
     pierce: "null"
     fire: weak
     ice: "null"
@@ -1152,7 +1152,7 @@
     dotesports only; inheritance type not found (megatenwiki P3R section
     unreachable)
 - name: Leanan Sidhe
-  arcana: Empress
+  arcana: empress
   level: 21
   inherit: recovery
   stats:
@@ -1161,7 +1161,7 @@
     endurance: 13
     agility: 15
     luck: 14
-  affinities:
+  defenses:
     fire: weak
     wind: resist
   skills:
@@ -1185,7 +1185,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442736
     - https://megamitensei.fandom.com/wiki/Leanan_Sidhe
 - name: Yakshini
-  arcana: Empress
+  arcana: empress
   level: 32
   stats:
     strength: 33
@@ -1193,7 +1193,7 @@
     endurance: 13
     agility: 25
     luck: 18
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     ice: "null"
@@ -1219,7 +1219,7 @@
     inheritance type not found in any source fetched; Reload spells it Yakshini
     (megatenwiki, Game8); brief said Yaksini
 - name: Milady
-  arcana: Empress
+  arcana: empress
   level: 36
   dlc: p5r-1
   inherit: ice a
@@ -1229,7 +1229,7 @@
     endurance: 22
     agility: 22
     luck: 20
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
   skills:
@@ -1250,7 +1250,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Hariti
-  arcana: Empress
+  arcana: empress
   level: 48
   stats:
     strength: 24
@@ -1258,7 +1258,7 @@
     endurance: 31
     agility: 28
     luck: 33
-  affinities:
+  defenses:
     ice: drain
     elec: weak
     light: drain
@@ -1281,7 +1281,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442739
   unsure: inheritance type not found in any source fetched
 - name: Astarte
-  arcana: Empress
+  arcana: empress
   level: 54
   dlc: p5r-2
   inherit: ice a
@@ -1291,7 +1291,7 @@
     endurance: 33
     agility: 33
     luck: 31
-  affinities:
+  defenses:
     pierce: "null"
     fire: weak
     dark: resist
@@ -1313,7 +1313,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Gabriel
-  arcana: Empress
+  arcana: empress
   level: 62
   heart_item: Soul Sea Drop
   stats:
@@ -1322,7 +1322,7 @@
     endurance: 35
     agility: 41
     luck: 37
-  affinities:
+  defenses:
     ice: drain
     wind: weak
     light: "null"
@@ -1352,7 +1352,7 @@
     inheritance type not found in any source fetched; Game8 spells Divine
     Judgment
 - name: Skadi
-  arcana: Empress
+  arcana: empress
   level: 68
   heart_item: Shadow Lipstick
   stats:
@@ -1361,7 +1361,7 @@
     endurance: 33
     agility: 40
     luck: 40
-  affinities:
+  defenses:
     fire: weak
     ice: drain
     wind: resist
@@ -1390,7 +1390,7 @@
     inheritance type not found in any source fetched; skill levels from Game8:
     Samurai Gamers gives 78/80/82/83 (copied from Mother Harlot, clearly wrong)
 - name: Mother Harlot
-  arcana: Empress
+  arcana: empress
   level: 77
   heart_item: Soul Sea Drop
   stats:
@@ -1399,7 +1399,7 @@
     endurance: 60
     agility: 36
     luck: 42
-  affinities:
+  defenses:
     slash: "null"
     fire: weak
     elec: repel
@@ -1430,7 +1430,7 @@
     inheritance type not found in any source fetched; null Slash per Samurai
     Gamers; Game8 shows null Strike instead
 - name: Alilat
-  arcana: Empress
+  arcana: empress
   level: 84
   unlock: Empress rank 10 (Motorcycle Key)
   heart_item: Black Pillar Shard
@@ -1440,7 +1440,7 @@
     endurance: 60
     agility: 51
     luck: 51
-  affinities:
+  defenses:
     slash: repel
     strike: repel
     fire: weak
@@ -1471,7 +1471,7 @@
     - https://samurai-gamers.com/?p=303026
   unsure: inheritance type not found in any source fetched
 - name: Forneus
-  arcana: Emperor
+  arcana: emperor
   level: 7
   stats:
     strength: 5
@@ -1479,7 +1479,7 @@
     endurance: 7
     agility: 6
     luck: 4
-  affinities:
+  defenses:
     ice: resist
     elec: weak
   skills:
@@ -1501,7 +1501,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442745
   unsure: inheritance type not found in any source fetched
 - name: Oberon
-  arcana: Emperor
+  arcana: emperor
   level: 16
   heart_item: Soul Sea Driblet
   stats:
@@ -1510,7 +1510,7 @@
     endurance: 9
     agility: 12
     luck: 8
-  affinities:
+  defenses:
     ice: weak
     elec: "null"
     light: resist
@@ -1538,7 +1538,7 @@
     inheritance type not found in any source fetched; Game8 also lists Light as
     a weakness (and a resistance); Samurai Gamers resist only
 - name: Take-Mikazuchi
-  arcana: Emperor
+  arcana: emperor
   level: 23
   stats:
     strength: 18
@@ -1546,7 +1546,7 @@
     endurance: 13
     agility: 15
     luck: 14
-  affinities:
+  defenses:
     slash: resist
     elec: "null"
     wind: weak
@@ -1574,7 +1574,7 @@
     item Lightning Armlet; the Reload heart-item lists (Prima, Dot Esports) list
     none
 - name: Goemon
-  arcana: Emperor
+  arcana: emperor
   level: 27
   dlc: p5r-1
   inherit: ice a
@@ -1584,7 +1584,7 @@
     endurance: 18
     agility: 17
     luck: 13
-  affinities:
+  defenses:
     fire: weak
     ice: resist
   skills:
@@ -1605,7 +1605,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: King Frost
-  arcana: Emperor
+  arcana: emperor
   level: 34
   stats:
     strength: 18
@@ -1613,7 +1613,7 @@
     endurance: 26
     agility: 14
     luck: 20
-  affinities:
+  defenses:
     fire: weak
     ice: drain
   skills:
@@ -1638,7 +1638,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Naga Raja
-  arcana: Emperor
+  arcana: emperor
   level: 43
   stats:
     strength: 33
@@ -1646,7 +1646,7 @@
     endurance: 22
     agility: 27
     luck: 23
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     elec: "null"
@@ -1671,7 +1671,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442749
   unsure: inheritance type not found in any source fetched
 - name: Kamu Susano-o
-  arcana: Emperor
+  arcana: emperor
   level: 47
   dlc: p5r-2
   inherit: ice a
@@ -1681,7 +1681,7 @@
     endurance: 30
     agility: 30
     luck: 23
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     wind: resist
@@ -1703,7 +1703,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Belphegor
-  arcana: Emperor
+  arcana: emperor
   level: 53
   stats:
     strength: 34
@@ -1711,7 +1711,7 @@
     endurance: 38
     agility: 28
     luck: 29
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: resist
@@ -1739,7 +1739,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Barong
-  arcana: Emperor
+  arcana: emperor
   level: 63
   stats:
     strength: 43
@@ -1747,7 +1747,7 @@
     endurance: 41
     agility: 31
     luck: 32
-  affinities:
+  defenses:
     elec: "null"
     wind: weak
     light: "null"
@@ -1775,7 +1775,7 @@
     inheritance type not found in any source fetched; Samurai Gamers Arcana list
     shows Lv 68; its guide, Game8 and megatenwiki give 63
 - name: Odin
-  arcana: Emperor
+  arcana: emperor
   level: 74
   unlock: Emperor rank 10
   heart_item: Eyepatch of Wisdom
@@ -1785,7 +1785,7 @@
     endurance: 42
     agility: 46
     luck: 49
-  affinities:
+  defenses:
     elec: drain
     wind: weak
   skills:
@@ -1814,7 +1814,7 @@
     inheritance type not found in any source fetched; max-rank item name not
     found
 - name: Omoikane
-  arcana: Hierophant
+  arcana: hierophant
   level: 7
   stats:
     strength: 4
@@ -1822,7 +1822,7 @@
     endurance: 6
     agility: 4
     luck: 6
-  affinities:
+  defenses:
     elec: resist
     dark: weak
   skills:
@@ -1843,7 +1843,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Berith
-  arcana: Hierophant
+  arcana: hierophant
   level: 13
   stats:
     strength: 12
@@ -1851,7 +1851,7 @@
     endurance: 10
     agility: 11
     luck: 6
-  affinities:
+  defenses:
     fire: resist
     elec: weak
     wind: resist
@@ -1875,7 +1875,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Shiisaa
-  arcana: Hierophant
+  arcana: hierophant
   level: 23
   stats:
     strength: 15
@@ -1883,7 +1883,7 @@
     endurance: 19
     agility: 16
     luck: 11
-  affinities:
+  defenses:
     slash: resist
     fire: weak
     ice: "null"
@@ -1908,7 +1908,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Flauros
-  arcana: Hierophant
+  arcana: hierophant
   level: 33
   fusion: special
   unlock: Forneus + Berith + Eligor
@@ -1919,7 +1919,7 @@
     endurance: 20
     agility: 18
     luck: 16
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     wind: resist
@@ -1948,7 +1948,7 @@
     inheritance type not found in any source fetched; special recipe from
     PowerPyx only; affinities from Samurai Gamers only
 - name: Thoth
-  arcana: Hierophant
+  arcana: hierophant
   level: 40
   stats:
     strength: 20
@@ -1956,7 +1956,7 @@
     endurance: 20
     agility: 25
     luck: 25
-  affinities:
+  defenses:
     slash: weak
     elec: "null"
     light: "null"
@@ -1983,7 +1983,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Mishaguji
-  arcana: Hierophant
+  arcana: hierophant
   level: 48
   stats:
     strength: 36
@@ -1991,7 +1991,7 @@
     endurance: 30
     agility: 24
     luck: 26
-  affinities:
+  defenses:
     ice: weak
     elec: "null"
     dark: "null"
@@ -2017,7 +2017,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Daisoujou
-  arcana: Hierophant
+  arcana: hierophant
   level: 59
   stats:
     strength: 33
@@ -2025,7 +2025,7 @@
     endurance: 38
     agility: 31
     luck: 42
-  affinities:
+  defenses:
     light: "null"
     dark: weak
   skills:
@@ -2050,7 +2050,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only; Game8 lists Hamaon twice
 - name: Kohryu
-  arcana: Hierophant
+  arcana: hierophant
   level: 71
   fusion: special
   unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
@@ -2061,7 +2061,7 @@
     endurance: 58
     agility: 31
     luck: 40
-  affinities:
+  defenses:
     elec: repel
     light: "null"
   skills:
@@ -2090,7 +2090,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Pixie
-  arcana: Lovers
+  arcana: lovers
   level: 2
   stats:
     strength: 2
@@ -2098,7 +2098,7 @@
     endurance: 2
     agility: 4
     luck: 3
-  affinities:
+  defenses:
     ice: weak
     elec: resist
   skills:
@@ -2119,7 +2119,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Silky
-  arcana: Lovers
+  arcana: lovers
   level: 5
   stats:
     strength: 3
@@ -2127,7 +2127,7 @@
     endurance: 3
     agility: 4
     luck: 5
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: weak
@@ -2149,7 +2149,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Tam Lin
-  arcana: Lovers
+  arcana: lovers
   level: 13
   stats:
     strength: 12
@@ -2157,7 +2157,7 @@
     endurance: 8
     agility: 10
     luck: 5
-  affinities:
+  defenses:
     slash: resist
     elec: "null"
     light: resist
@@ -2182,7 +2182,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Carmen
-  arcana: Lovers
+  arcana: lovers
   level: 19
   dlc: p5r-1
   inherit: fire a
@@ -2192,7 +2192,7 @@
     endurance: 12
     agility: 14
     luck: 12
-  affinities:
+  defenses:
     fire: resist
     ice: weak
   skills:
@@ -2213,7 +2213,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Narcissus
-  arcana: Lovers
+  arcana: lovers
   level: 23
   heart_item: Soul Sea Driblet
   stats:
@@ -2222,7 +2222,7 @@
     endurance: 10
     agility: 17
     luck: 20
-  affinities:
+  defenses:
     slash: weak
     ice: resist
     elec: resist
@@ -2251,7 +2251,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only; Samurai Gamers gives heart item Narcissus Flower
 - name: Queen Medb
-  arcana: Lovers
+  arcana: lovers
   level: 28
   stats:
     strength: 14
@@ -2259,7 +2259,7 @@
     endurance: 15
     agility: 19
     luck: 17
-  affinities:
+  defenses:
     fire: resist
     elec: "null"
     wind: weak
@@ -2285,7 +2285,7 @@
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
   unsure: inheritance type not found in any source fetched
 - name: Saki Mitama
-  arcana: Lovers
+  arcana: lovers
   level: 36
   stats:
     strength: 16
@@ -2293,7 +2293,7 @@
     endurance: 20
     agility: 22
     luck: 28
-  affinities:
+  defenses:
     strike: weak
     fire: resist
     ice: resist
@@ -2321,7 +2321,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Hecate
-  arcana: Lovers
+  arcana: lovers
   level: 42
   dlc: p5r-2
   inherit: fire a
@@ -2331,7 +2331,7 @@
     endurance: 24
     agility: 26
     luck: 26
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     elec: resist
@@ -2353,7 +2353,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Titania
-  arcana: Lovers
+  arcana: lovers
   level: 49
   heart_item: Soul Sea Droplet
   stats:
@@ -2362,7 +2362,7 @@
     endurance: 23
     agility: 34
     luck: 36
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     light: resist
@@ -2388,7 +2388,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Raphael
-  arcana: Lovers
+  arcana: lovers
   level: 60
   stats:
     strength: 46
@@ -2396,7 +2396,7 @@
     endurance: 37
     agility: 31
     luck: 40
-  affinities:
+  defenses:
     fire: resist
     elec: weak
     wind: "null"
@@ -2424,7 +2424,7 @@
     inheritance type not found in any source fetched; affinities from Samurai
     Gamers only, second-source check not done
 - name: Cybele
-  arcana: Lovers
+  arcana: lovers
   level: 67
   unlock: Lovers rank 10
   heart_item: Earth Goddess Ring
@@ -2434,7 +2434,7 @@
     endurance: 40
     agility: 42
     luck: 45
-  affinities:
+  defenses:
     fire: resist
     ice: "null"
     elec: weak
@@ -2466,7 +2466,7 @@
     and Diarahan as innate (no Makougaon); max-rank item name not found;
     affinities from Samurai Gamers only
 - name: Ara Mitama
-  arcana: Chariot
+  arcana: chariot
   level: 6
   stats:
     strength: 8
@@ -2474,7 +2474,7 @@
     endurance: 4
     agility: 5
     luck: 5
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     wind: weak
@@ -2496,7 +2496,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-ara-mitama-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Chimera
-  arcana: Chariot
+  arcana: chariot
   level: 9
   stats:
     strength: 8
@@ -2504,7 +2504,7 @@
     endurance: 12
     agility: 4
     luck: 6
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     dark: weak
@@ -2531,7 +2531,7 @@
     incomplete); kept Game8; inheritance type not given by any Reload source
     found
 - name: Zouchouten
-  arcana: Chariot
+  arcana: chariot
   level: 14
   stats:
     strength: 14
@@ -2539,7 +2539,7 @@
     endurance: 13
     agility: 6
     luck: 10
-  affinities:
+  defenses:
     strike: resist
     wind: weak
   skills:
@@ -2562,7 +2562,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-zouchouten-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Captain Kidd
-  arcana: Chariot
+  arcana: chariot
   level: 18
   dlc: p5r-1
   inherit: elec a
@@ -2572,7 +2572,7 @@
     endurance: 16
     agility: 12
     luck: 11
-  affinities:
+  defenses:
     elec: resist
     wind: weak
   skills:
@@ -2593,7 +2593,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Mithras
-  arcana: Chariot
+  arcana: chariot
   level: 24
   stats:
     strength: 16
@@ -2601,7 +2601,7 @@
     endurance: 15
     agility: 14
     luck: 15
-  affinities:
+  defenses:
     slash: resist
     fire: drain
     elec: weak
@@ -2625,7 +2625,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-mithras-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Oni
-  arcana: Chariot
+  arcana: chariot
   level: 31
   stats:
     strength: 30
@@ -2633,7 +2633,7 @@
     endurance: 26
     agility: 21
     luck: 19
-  affinities:
+  defenses:
     strike: resist
   skills:
     - skill: Bash
@@ -2658,7 +2658,7 @@
     base level); kept Game8; inheritance type not given by any Reload source
     found
 - name: Seiten Taisei
-  arcana: Chariot
+  arcana: chariot
   level: 40
   dlc: p5r-2
   inherit: elec a
@@ -2668,7 +2668,7 @@
     endurance: 33
     agility: 24
     luck: 20
-  affinities:
+  defenses:
     fire: resist
     elec: "null"
     wind: weak
@@ -2690,7 +2690,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Shiki-Ouji
-  arcana: Chariot
+  arcana: chariot
   level: 45
   stats:
     strength: 33
@@ -2698,7 +2698,7 @@
     endurance: 28
     agility: 25
     luck: 28
-  affinities:
+  defenses:
     strike: repel
     pierce: "null"
     fire: weak
@@ -2725,7 +2725,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-shiki-ouji-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Koumokuten
-  arcana: Chariot
+  arcana: chariot
   level: 52
   stats:
     strength: 40
@@ -2733,7 +2733,7 @@
     endurance: 40
     agility: 25
     luck: 29
-  affinities:
+  defenses:
     strike: resist
     pierce: resist
     elec: weak
@@ -2760,7 +2760,7 @@
     Game8 says resist Strike+Pierce, SG says resist Slash+Pierce; kept Game8;
     inheritance type not given by any Reload source found
 - name: Thor
-  arcana: Chariot
+  arcana: chariot
   level: 64
   unlock: Chariot Social Link max rank (Kazushi)
   stats:
@@ -2769,7 +2769,7 @@
     endurance: 42
     agility: 30
     luck: 35
-  affinities:
+  defenses:
     strike: "null"
     elec: "null"
     wind: weak
@@ -2793,7 +2793,7 @@
     lock from Game8 only (megatenwiki list and SG give no note); max-rank item
     name not found; inheritance type not given by any Reload source found
 - name: Angel
-  arcana: Justice
+  arcana: justice
   level: 4
   stats:
     strength: 4
@@ -2801,7 +2801,7 @@
     endurance: 3
     agility: 4
     luck: 3
-  affinities:
+  defenses:
     elec: resist
     light: resist
     dark: weak
@@ -2821,7 +2821,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-angel-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Archangel
-  arcana: Justice
+  arcana: justice
   level: 10
   stats:
     strength: 8
@@ -2829,7 +2829,7 @@
     endurance: 8
     agility: 7
     luck: 6
-  affinities:
+  defenses:
     slash: resist
     elec: weak
     light: "null"
@@ -2852,7 +2852,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-archangel-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Principality
-  arcana: Justice
+  arcana: justice
   level: 16
   stats:
     strength: 11
@@ -2860,7 +2860,7 @@
     endurance: 7
     agility: 12
     luck: 12
-  affinities:
+  defenses:
     fire: resist
     light: "null"
     dark: weak
@@ -2882,7 +2882,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-principality-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Power
-  arcana: Justice
+  arcana: justice
   level: 25
   stats:
     strength: 20
@@ -2890,7 +2890,7 @@
     endurance: 15
     agility: 16
     luck: 15
-  affinities:
+  defenses:
     pierce: resist
     wind: resist
     light: "null"
@@ -2915,7 +2915,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-power-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Virtue
-  arcana: Justice
+  arcana: justice
   level: 32
   stats:
     strength: 21
@@ -2923,7 +2923,7 @@
     endurance: 15
     agility: 22
     luck: 22
-  affinities:
+  defenses:
     wind: resist
     light: repel
     dark: weak
@@ -2945,7 +2945,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-virtue-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Robin Hood
-  arcana: Justice
+  arcana: justice
   level: 37
   dlc: p5r-1
   inherit: light a
@@ -2955,7 +2955,7 @@
     endurance: 22
     agility: 24
     luck: 20
-  affinities:
+  defenses:
     light: resist
     dark: weak
   skills:
@@ -2976,7 +2976,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Dominion
-  arcana: Justice
+  arcana: justice
   level: 42
   stats:
     strength: 25
@@ -2984,7 +2984,7 @@
     endurance: 24
     agility: 26
     luck: 26
-  affinities:
+  defenses:
     elec: weak
     wind: resist
     light: "null"
@@ -3009,7 +3009,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-dominion-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Throne
-  arcana: Justice
+  arcana: justice
   level: 52
   stats:
     strength: 39
@@ -3017,7 +3017,7 @@
     endurance: 30
     agility: 30
     luck: 33
-  affinities:
+  defenses:
     strike: weak
     fire: "null"
     light: repel
@@ -3042,7 +3042,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-throne-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Loki (DLC)
-  arcana: Justice
+  arcana: justice
   level: 60
   dlc: p5r-2
   inherit: dark a
@@ -3052,7 +3052,7 @@
     endurance: 33
     agility: 38
     luck: 33
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     light: weak
@@ -3075,7 +3075,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Melchizedek
-  arcana: Justice
+  arcana: justice
   level: 66
   unlock: Justice Social Link max rank (Chihiro)
   stats:
@@ -3084,7 +3084,7 @@
     endurance: 47
     agility: 35
     luck: 31
-  affinities:
+  defenses:
     strike: repel
     wind: weak
     light: repel
@@ -3110,7 +3110,7 @@
     lock from Game8 only (megatenwiki list and SG give no note); max-rank item
     name not found; inheritance type not given by any Reload source found
 - name: Onmoraki
-  arcana: Hermit
+  arcana: hermit
   level: 8
   stats:
     strength: 4
@@ -3118,7 +3118,7 @@
     endurance: 6
     agility: 10
     luck: 4
-  affinities:
+  defenses:
     slash: weak
     fire: resist
     wind: resist
@@ -3143,7 +3143,7 @@
     weaknesses differ: Game8 Slash+Light, SG Strike+Dark; kept Game8;
     inheritance type not given by any Reload source found
 - name: Naga
-  arcana: Hermit
+  arcana: hermit
   level: 17
   stats:
     strength: 14
@@ -3151,7 +3151,7 @@
     endurance: 11
     agility: 14
     luck: 9
-  affinities:
+  defenses:
     strike: weak
     elec: resist
     dark: resist
@@ -3173,7 +3173,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-naga-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Lamia
-  arcana: Hermit
+  arcana: hermit
   level: 25
   stats:
     strength: 15
@@ -3181,7 +3181,7 @@
     endurance: 16
     agility: 14
     luck: 17
-  affinities:
+  defenses:
     strike: weak
     fire: "null"
     elec: resist
@@ -3204,7 +3204,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-lamia-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Mothman
-  arcana: Hermit
+  arcana: hermit
   level: 31
   unlock: Vibrant Feather (from defeating Arcanist Decapitator)
   stats:
@@ -3213,7 +3213,7 @@
     endurance: 18
     agility: 27
     luck: 22
-  affinities:
+  defenses:
     pierce: weak
     fire: resist
     ice: weak
@@ -3240,7 +3240,7 @@
     lock and item from Game8 only; SG gives no item requirement; inheritance
     type not given by any Reload source found
 - name: Dakini
-  arcana: Hermit
+  arcana: hermit
   level: 38
   stats:
     strength: 36
@@ -3248,7 +3248,7 @@
     endurance: 16
     agility: 29
     luck: 18
-  affinities:
+  defenses:
     strike: resist
     fire: resist
     ice: weak
@@ -3272,7 +3272,7 @@
     SG says resist Slash (not Strike) and lists High Boost at 43 (not High
     Counter); kept Game8; inheritance type not given by any Reload source found
 - name: Kurama Tengu
-  arcana: Hermit
+  arcana: hermit
   level: 46
   stats:
     strength: 26
@@ -3280,7 +3280,7 @@
     endurance: 25
     agility: 37
     luck: 25
-  affinities:
+  defenses:
     elec: weak
     wind: drain
     dark: resist
@@ -3302,7 +3302,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-kurama-tengu-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Nebiros
-  arcana: Hermit
+  arcana: hermit
   level: 52
   unlock: Marionette (Elizabeth's Request 42)
   stats:
@@ -3311,7 +3311,7 @@
     endurance: 31
     agility: 31
     luck: 37
-  affinities:
+  defenses:
     ice: repel
     light: weak
     dark: "null"
@@ -3337,7 +3337,7 @@
     lock from Game8 only; SG gives no item requirement; inheritance type not
     given by any Reload source found
 - name: Kumbhanda
-  arcana: Hermit
+  arcana: hermit
   level: 61
   stats:
     strength: 48
@@ -3345,7 +3345,7 @@
     endurance: 39
     agility: 45
     luck: 20
-  affinities:
+  defenses:
     fire: drain
     wind: "null"
     light: weak
@@ -3370,7 +3370,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-kumbhanda-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Arahabaki
-  arcana: Hermit
+  arcana: hermit
   level: 68
   unlock: Hermit Social Link max rank (Maya); Screenshot Data
   stats:
@@ -3379,7 +3379,7 @@
     endurance: 53
     agility: 32
     luck: 36
-  affinities:
+  defenses:
     strike: weak
     slash: repel
     pierce: repel
@@ -3406,7 +3406,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-arahabaki-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Fortuna
-  arcana: Fortune
+  arcana: fortune
   level: 15
   fusion: special
   unlock: "Special fusion: Angel + Silky + Unicorn"
@@ -3416,7 +3416,7 @@
     endurance: 10
     agility: 13
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     elec: weak
     wind: "null"
@@ -3442,7 +3442,7 @@
     special recipe from Game8 only; inheritance type not given by any Reload
     source found
 - name: Sandman
-  arcana: Fortune
+  arcana: fortune
   level: 20
   stats:
     strength: 13
@@ -3450,7 +3450,7 @@
     endurance: 15
     agility: 15
     luck: 20
-  affinities:
+  defenses:
     fire: "null"
     ice: weak
     elec: weak
@@ -3473,7 +3473,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-sandman-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Kushi Mitama
-  arcana: Fortune
+  arcana: fortune
   level: 28
   stats:
     strength: 16
@@ -3481,7 +3481,7 @@
     endurance: 18
     agility: 13
     luck: 22
-  affinities:
+  defenses:
     fire: weak
     elec: resist
     wind: "null"
@@ -3508,7 +3508,7 @@
     (SG compendium); skills and other affinities from Game8 only; inheritance
     type not given by any Reload source found
 - name: Clotho
-  arcana: Fortune
+  arcana: fortune
   level: 37
   stats:
     strength: 20
@@ -3516,7 +3516,7 @@
     endurance: 22
     agility: 24
     luck: 26
-  affinities:
+  defenses:
     fire: weak
     wind: "null"
   skills:
@@ -3539,7 +3539,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-clotho-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Lachesis
-  arcana: Fortune
+  arcana: fortune
   level: 44
   stats:
     strength: 22
@@ -3547,7 +3547,7 @@
     endurance: 23
     agility: 30
     luck: 29
-  affinities:
+  defenses:
     ice: resist
     elec: weak
     wind: "null"
@@ -3571,7 +3571,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-lachesis-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Atropos
-  arcana: Fortune
+  arcana: fortune
   level: 56
   stats:
     strength: 26
@@ -3579,7 +3579,7 @@
     endurance: 32
     agility: 36
     luck: 40
-  affinities:
+  defenses:
     fire: weak
     wind: "null"
     light: resist
@@ -3604,7 +3604,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-atropos-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Norn
-  arcana: Fortune
+  arcana: fortune
   level: 65
   fusion: special
   unlock: "Special fusion: Clotho + Lachesis + Atropos"
@@ -3614,7 +3614,7 @@
     endurance: 40
     agility: 37
     luck: 40
-  affinities:
+  defenses:
     fire: "null"
     ice: repel
     elec: weak
@@ -3639,7 +3639,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-norn-persona-guide/
   unsure: inheritance type not given by any Reload source found
 - name: Lakshmi
-  arcana: Fortune
+  arcana: fortune
   level: 73
   unlock: Fortune Social Link max rank (Keisuke)
   stats:
@@ -3648,7 +3648,7 @@
     endurance: 38
     agility: 45
     luck: 52
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     light: "null"
@@ -3674,7 +3674,7 @@
     max-rank item name not found; inheritance type not given by any Reload
     source found
 - name: Valkyrie
-  arcana: Strength
+  arcana: strength
   level: 10
   stats:
     strength: 11
@@ -3682,7 +3682,7 @@
     endurance: 6
     agility: 8
     luck: 5
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     ice: resist
@@ -3707,7 +3707,7 @@
     Dodge Slash innate per SG only (Game8 omits it); inherit type not found in
     Reload sources
 - name: Rakshasa
-  arcana: Strength
+  arcana: strength
   level: 15
   stats:
     strength: 17
@@ -3715,7 +3715,7 @@
     endurance: 13
     agility: 11
     luck: 6
-  affinities:
+  defenses:
     slash: resist
     pierce: resist
     wind: weak
@@ -3741,7 +3741,7 @@
     slash vs strike resist: Game8 says slash, SG says strike (used Game8);
     inherit type not found in Reload sources
 - name: Matador
-  arcana: Strength
+  arcana: strength
   level: 22
   stats:
     strength: 17
@@ -3749,7 +3749,7 @@
     endurance: 12
     agility: 23
     luck: 10
-  affinities:
+  defenses:
     fire: weak
     wind: "null"
     dark: repel
@@ -3774,7 +3774,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442820
   unsure: inherit type not found in Reload sources
 - name: Jikokuten
-  arcana: Strength
+  arcana: strength
   level: 29
   stats:
     strength: 27
@@ -3782,7 +3782,7 @@
     endurance: 25
     agility: 12
     luck: 17
-  affinities:
+  defenses:
     slash: resist
     fire: weak
     ice: repel
@@ -3807,7 +3807,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442815
   unsure: inherit type not found in Reload sources
 - name: Hanuman
-  arcana: Strength
+  arcana: strength
   level: 36
   stats:
     strength: 30
@@ -3815,7 +3815,7 @@
     endurance: 24
     agility: 22
     luck: 22
-  affinities:
+  defenses:
     slash: resist
     fire: resist
     wind: weak
@@ -3841,7 +3841,7 @@
     Lv37 skill: SG says Recarm, Game8 says Recarmdra (a Game8 commenter says
     Recarm); used Recarm; inherit type not found in Reload sources
 - name: White Rider
-  arcana: Strength
+  arcana: strength
   level: 46
   stats:
     strength: 36
@@ -3849,7 +3849,7 @@
     endurance: 30
     agility: 27
     luck: 25
-  affinities:
+  defenses:
     fire: resist
     ice: weak
     light: "null"
@@ -3875,7 +3875,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442821
   unsure: inherit type not found in Reload sources
 - name: Siegfried
-  arcana: Strength
+  arcana: strength
   level: 54
   stats:
     strength: 44
@@ -3883,7 +3883,7 @@
     endurance: 38
     agility: 36
     luck: 25
-  affinities:
+  defenses:
     slash: "null"
     strike: resist
     light: "null"
@@ -3911,7 +3911,7 @@
     affinities from SG only (Game8 table garbled); slash/strike could be
     swapped; inherit type not found in Reload sources
 - name: Kali
-  arcana: Strength
+  arcana: strength
   level: 63
   stats:
     strength: 53
@@ -3919,7 +3919,7 @@
     endurance: 34
     agility: 48
     luck: 34
-  affinities:
+  defenses:
     slash: repel
     fire: resist
     wind: weak
@@ -3943,7 +3943,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442818
   unsure: inherit type not found in Reload sources
 - name: Atavaka
-  arcana: Strength
+  arcana: strength
   level: 72
   unlock: Strength rank 10 (max Strength Social Link)
   stats:
@@ -3952,7 +3952,7 @@
     endurance: 64
     agility: 39
     luck: 35
-  affinities:
+  defenses:
     pierce: "null"
     ice: weak
     light: "null"
@@ -3979,7 +3979,7 @@
     pierce/light null from SG only (Game8 table garbled); inherit type not found
     in Reload sources
 - name: Inugami
-  arcana: Hanged Man
+  arcana: hanged man
   level: 10
   stats:
     strength: 4
@@ -3987,7 +3987,7 @@
     endurance: 7
     agility: 7
     luck: 11
-  affinities:
+  defenses:
     fire: "null"
     wind: weak
     dark: resist
@@ -4008,7 +4008,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-hanged-man-arcana-compendium/
   unsure: inherit type not found in Reload sources
 - name: Take-Minakata
-  arcana: Hanged Man
+  arcana: hanged man
   level: 20
   stats:
     strength: 14
@@ -4016,7 +4016,7 @@
     endurance: 21
     agility: 10
     luck: 10
-  affinities:
+  defenses:
     pierce: resist
     fire: resist
     elec: resist
@@ -4042,7 +4042,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442823
   unsure: inherit type not found in Reload sources
 - name: Orthrus
-  arcana: Hanged Man
+  arcana: hanged man
   level: 27
   stats:
     strength: 22
@@ -4050,7 +4050,7 @@
     endurance: 20
     agility: 18
     luck: 15
-  affinities:
+  defenses:
     fire: drain
     ice: weak
     dark: resist
@@ -4076,7 +4076,7 @@
     fire drain from SG only (Game8 table garbled); inherit type not found in
     Reload sources
 - name: Vasuki
-  arcana: Hanged Man
+  arcana: hanged man
   level: 38
   stats:
     strength: 27
@@ -4084,7 +4084,7 @@
     endurance: 35
     agility: 15
     luck: 17
-  affinities:
+  defenses:
     ice: resist
     elec: resist
     wind: weak
@@ -4109,7 +4109,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442825
   unsure: inherit type not found in Reload sources
 - name: Hecatoncheires
-  arcana: Hanged Man
+  arcana: hanged man
   level: 47
   stats:
     strength: 37
@@ -4117,7 +4117,7 @@
     endurance: 48
     agility: 20
     luck: 25
-  affinities:
+  defenses:
     strike: resist
     pierce: resist
     ice: resist
@@ -4147,7 +4147,7 @@
     affinities from Game8 and gameludens (SG page did not give them); inherit
     type not found in Reload sources
 - name: Mada
-  arcana: Hanged Man
+  arcana: hanged man
   level: 57
   fusion: special
   inherit: fire a
@@ -4157,7 +4157,7 @@
     endurance: 45
     agility: 33
     luck: 28
-  affinities:
+  defenses:
     strike: resist
     fire: drain
     ice: weak
@@ -4191,7 +4191,7 @@
     SG gives slash resist; megatenwiki and Game8 give strike resist (used
     strike). Special fusion: Hanuman + Vasuki + Naga Raja + Ganesha
 - name: Hell Biker
-  arcana: Hanged Man
+  arcana: hanged man
   level: 65
   unlock: Shinjiro's Linked Episodes (Incomplete Form)
   inherit: dark a
@@ -4201,7 +4201,7 @@
     endurance: 50
     agility: 40
     luck: 22
-  affinities:
+  defenses:
     fire: repel
     wind: repel
     light: weak
@@ -4227,7 +4227,7 @@
   unsure: >-
     fire/wind repel per SG; Game8 lists them as resist (table garbled)
 - name: Attis
-  arcana: Hanged Man
+  arcana: hanged man
   level: 73
   unlock: Hanged Man rank 10 (max Hanged Man Social Link)
   stats:
@@ -4236,7 +4236,7 @@
     endurance: 51
     agility: 57
     luck: 32
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -4267,7 +4267,7 @@
     fire null/wind repel from SG only (Game8 table garbled); Enduring Soul 79
     per SG only (Game8 omits it); inherit type not found in Reload sources
 - name: Pisaca
-  arcana: Death
+  arcana: death
   level: 15
   stats:
     strength: 10
@@ -4275,7 +4275,7 @@
     endurance: 16
     agility: 9
     luck: 7
-  affinities:
+  defenses:
     strike: resist
     pierce: weak
     fire: weak
@@ -4300,7 +4300,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442837
   unsure: inherit type not found in Reload sources
 - name: Pale Rider
-  arcana: Death
+  arcana: death
   level: 23
   fusion: special
   stats:
@@ -4309,7 +4309,7 @@
     endurance: 13
     agility: 17
     luck: 11
-  affinities:
+  defenses:
     wind: resist
     light: weak
     dark: repel
@@ -4336,7 +4336,7 @@
     fusion: Berith + Gurulu + Matador; inherit type not found
     in Reload sources"
 - name: Loa
-  arcana: Death
+  arcana: death
   level: 33
   stats:
     strength: 21
@@ -4344,7 +4344,7 @@
     endurance: 24
     agility: 19
     luck: 18
-  affinities:
+  defenses:
     elec: resist
     light: weak
     dark: resist
@@ -4368,7 +4368,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442832
   unsure: inherit type not found in Reload sources
 - name: Samael
-  arcana: Death
+  arcana: death
   level: 41
   stats:
     strength: 26
@@ -4376,7 +4376,7 @@
     endurance: 27
     agility: 21
     luck: 25
-  affinities:
+  defenses:
     ice: resist
     elec: "null"
     wind: weak
@@ -4405,7 +4405,7 @@
     SG, whose compendium also gives wind weak; inherit type not found in Reload
     sources
 - name: Mot
-  arcana: Death
+  arcana: death
   level: 58
   stats:
     strength: 37
@@ -4413,7 +4413,7 @@
     endurance: 44
     agility: 29
     luck: 33
-  affinities:
+  defenses:
     elec: "null"
     wind: weak
     dark: repel
@@ -4440,7 +4440,7 @@
     affinities from SG only (Game8 table garbled); inherit type not found in
     Reload sources
 - name: Alice
-  arcana: Death
+  arcana: death
   level: 68
   fusion: special
   stats:
@@ -4449,7 +4449,7 @@
     endurance: 31
     agility: 51
     luck: 44
-  affinities:
+  defenses:
     light: weak
     dark: repel
   skills:
@@ -4475,7 +4475,7 @@
     Special fusion: Pixie + Lilim + Narcissus + Titania; inherit type not found
     in Reload sources
 - name: Thanatos
-  arcana: Death
+  arcana: death
   level: 78
   fusion: special
   unlock: Death rank 10 (max Death Social Link)
@@ -4485,7 +4485,7 @@
     endurance: 53
     agility: 45
     luck: 40
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     elec: resist
@@ -4517,7 +4517,7 @@
     Pisaca + Pale Rider + Loa + Samael + Mot + Alice; inherit type not found in
     Reload sources
 - name: Nigi Mitama
-  arcana: Temperance
+  arcana: temperance
   level: 12
   stats:
     strength: 6
@@ -4525,7 +4525,7 @@
     endurance: 9
     agility: 10
     luck: 8
-  affinities:
+  defenses:
     elec: weak
     wind: "null"
     light: resist
@@ -4548,7 +4548,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442838
   unsure: inherit type not found in Reload sources
 - name: Mitra
-  arcana: Temperance
+  arcana: temperance
   level: 22
   stats:
     strength: 13
@@ -4556,7 +4556,7 @@
     endurance: 16
     agility: 10
     luck: 15
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
     light: "null"
@@ -4581,7 +4581,7 @@
     ice/light null per SG; Game8 table garbled (reads as resist); inherit type
     not found in Reload sources
 - name: Genbu
-  arcana: Temperance
+  arcana: temperance
   level: 30
   stats:
     strength: 18
@@ -4589,7 +4589,7 @@
     endurance: 30
     agility: 12
     luck: 20
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
   skills:
@@ -4615,7 +4615,7 @@
     ice null from SG only (Game8 table garbled); Lv33 skill named Anti-Ice by
     Game8; inherit type not found in Reload sources
 - name: Seiryu
-  arcana: Temperance
+  arcana: temperance
   level: 38
   stats:
     strength: 24
@@ -4623,7 +4623,7 @@
     endurance: 27
     agility: 21
     luck: 18
-  affinities:
+  defenses:
     ice: "null"
     elec: weak
   skills:
@@ -4647,7 +4647,7 @@
     ice null from SG only (Game8 table garbled); inherit type not found in
     Reload sources
 - name: Okuninushi
-  arcana: Temperance
+  arcana: temperance
   level: 44
   stats:
     strength: 35
@@ -4655,7 +4655,7 @@
     endurance: 29
     agility: 24
     luck: 19
-  affinities:
+  defenses:
     fire: "null"
     elec: repel
     wind: weak
@@ -4682,7 +4682,7 @@
     fire null/elec repel from SG only (Game8 table garbled); inherit type not
     found in Reload sources
 - name: Suzaku
-  arcana: Temperance
+  arcana: temperance
   level: 55
   stats:
     strength: 31
@@ -4690,7 +4690,7 @@
     endurance: 32
     agility: 42
     luck: 31
-  affinities:
+  defenses:
     fire: repel
     ice: weak
     light: resist
@@ -4714,7 +4714,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442843
   unsure: inherit type not found in Reload sources
 - name: Byakko
-  arcana: Temperance
+  arcana: temperance
   level: 63
   unlock: Koromaru's Linked Episodes (Koromaru's Collar)
   stats:
@@ -4723,7 +4723,7 @@
     endurance: 50
     agility: 39
     luck: 30
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     elec: repel
@@ -4750,7 +4750,7 @@
     affinities per SG; Game8 table garbled and disagrees; inherit type not found
     in Reload sources
 - name: Yurlungur
-  arcana: Temperance
+  arcana: temperance
   level: 71
   unlock: Temperance rank 10 (max Temperance Social Link)
   stats:
@@ -4759,7 +4759,7 @@
     endurance: 63
     agility: 42
     luck: 38
-  affinities:
+  defenses:
     fire: resist
     elec: resist
     light: resist
@@ -4785,7 +4785,7 @@
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
   unsure: inherit type not found in Reload sources
 - name: Lilim
-  arcana: Devil
+  arcana: devil
   level: 8
   stats:
     strength: 4
@@ -4793,7 +4793,7 @@
     endurance: 4
     agility: 6
     luck: 7
-  affinities:
+  defenses:
     elec: resist
     light: weak
     dark: resist
@@ -4813,7 +4813,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442847
   unsure: inheritance type not given by any source reached
 - name: Mokoi
-  arcana: Devil
+  arcana: devil
   level: 18
   stats:
     strength: 7
@@ -4821,7 +4821,7 @@
     endurance: 12
     agility: 16
     luck: 22
-  affinities:
+  defenses:
     fire: weak
     ice: "null"
     dark: "null"
@@ -4843,7 +4843,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442848
   unsure: inheritance type not given by any source reached
 - name: Baphomet
-  arcana: Devil
+  arcana: devil
   level: 30
   stats:
     strength: 20
@@ -4851,7 +4851,7 @@
     endurance: 22
     agility: 16
     luck: 19
-  affinities:
+  defenses:
     fire: resist
     wind: weak
     light: weak
@@ -4876,7 +4876,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442856
   unsure: inheritance type not given by any source reached
 - name: Incubus
-  arcana: Devil
+  arcana: devil
   level: 37
   stats:
     strength: 22
@@ -4884,7 +4884,7 @@
     endurance: 20
     agility: 21
     luck: 28
-  affinities:
+  defenses:
     slash: weak
     fire: "null"
     light: weak
@@ -4911,7 +4911,7 @@
     inheritance type not given by any source reached; En 20 per Samurai Gamers,
     30 per Game8
 - name: Succubus
-  arcana: Devil
+  arcana: devil
   level: 47
   heart_item: Soul Sea Droplet
   stats:
@@ -4920,7 +4920,7 @@
     endurance: 28
     agility: 33
     luck: 27
-  affinities:
+  defenses:
     pierce: weak
     fire: repel
     light: weak
@@ -4947,7 +4947,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Pazuzu
-  arcana: Devil
+  arcana: devil
   level: 56
   stats:
     strength: 34
@@ -4955,7 +4955,7 @@
     endurance: 35
     agility: 32
     luck: 34
-  affinities:
+  defenses:
     ice: repel
     elec: weak
     wind: "null"
@@ -4981,7 +4981,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442852
   unsure: inheritance type not given by any source reached
 - name: Lilith
-  arcana: Devil
+  arcana: devil
   level: 65
   heart_item: Soul Sea Drop
   stats:
@@ -4990,7 +4990,7 @@
     endurance: 38
     agility: 44
     luck: 35
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: drain
@@ -5017,7 +5017,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Abaddon
-  arcana: Devil
+  arcana: devil
   level: 76
   heart_item: Abyssal King Tooth
   stats:
@@ -5026,7 +5026,7 @@
     endurance: 48
     agility: 33
     luck: 46
-  affinities:
+  defenses:
     slash: drain
     strike: drain
     fire: "null"
@@ -5057,7 +5057,7 @@
     inheritance type not given by any source reached; Ailment Boost at 78 per
     Samurai Gamers, 81 per Game8
 - name: Beelzebub
-  arcana: Devil
+  arcana: devil
   level: 81
   fusion: special
   unlock: Devil Social Link rank 10
@@ -5068,7 +5068,7 @@
     endurance: 50
     agility: 60
     luck: 52
-  affinities:
+  defenses:
     strike: "null"
     fire: weak
     elec: "null"
@@ -5102,7 +5102,7 @@
     Social Link; unlock item name not found; Demonic Decree 82 only in Samurai
     Gamers
 - name: Eligor
-  arcana: Tower
+  arcana: tower
   level: 31
   stats:
     strength: 26
@@ -5110,7 +5110,7 @@
     endurance: 24
     agility: 20
     luck: 15
-  affinities:
+  defenses:
     pierce: resist
     fire: "null"
     elec: weak
@@ -5133,7 +5133,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442857
   unsure: inheritance type not given by any source reached
 - name: Cu Chulainn
-  arcana: Tower
+  arcana: tower
   level: 40
   heart_item: Fetching Hero's Comb
   stats:
@@ -5142,7 +5142,7 @@
     endurance: 24
     agility: 26
     luck: 21
-  affinities:
+  defenses:
     pierce: resist
     ice: weak
     elec: resist
@@ -5171,7 +5171,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Magatsu-Izanagi
-  arcana: Tower
+  arcana: tower
   level: 50
   dlc: p4g
   inherit: fire a
@@ -5181,7 +5181,7 @@
     endurance: 36
     agility: 28
     luck: 17
-  affinities:
+  defenses:
     pierce: resist
     ice: weak
     light: "null"
@@ -5204,7 +5204,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Bishamonten
-  arcana: Tower
+  arcana: tower
   level: 60
   stats:
     strength: 50
@@ -5212,7 +5212,7 @@
     endurance: 45
     agility: 36
     luck: 30
-  affinities:
+  defenses:
     strike: "null"
     fire: "null"
     ice: weak
@@ -5237,7 +5237,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442859
   unsure: inheritance type not given by any source reached
 - name: Qitian Dasheng
-  arcana: Tower
+  arcana: tower
   level: 67
   stats:
     strength: 52
@@ -5245,7 +5245,7 @@
     endurance: 39
     agility: 50
     luck: 41
-  affinities:
+  defenses:
     strike: "null"
     fire: weak
     wind: resist
@@ -5271,7 +5271,7 @@
     inheritance type not given by any source reached; null Strike per Samurai
     Gamers, null Pierce per Game8; Samurai Gamers' Light cell is blank
 - name: Mara
-  arcana: Tower
+  arcana: tower
   level: 75
   fusion: special
   heart_item: Mara's Head
@@ -5281,7 +5281,7 @@
     endurance: 50
     agility: 48
     luck: 39
-  affinities:
+  defenses:
     strike: drain
     fire: drain
     ice: weak
@@ -5310,7 +5310,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Masakado
-  arcana: Tower
+  arcana: tower
   level: 79
   fusion: special
   heart_item: Emperor's Sake Cup
@@ -5320,7 +5320,7 @@
     endurance: 55
     agility: 43
     luck: 48
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -5350,7 +5350,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Shiva
-  arcana: Tower
+  arcana: tower
   level: 82
   fusion: special
   heart_item: Destroyer's Drums
@@ -5360,7 +5360,7 @@
     endurance: 48
     agility: 57
     luck: 55
-  affinities:
+  defenses:
     pierce: "null"
     ice: weak
     elec: drain
@@ -5390,7 +5390,7 @@
     inheritance type not given by any source reached; PowerPyx lists Barong +
     Rangda as a special fusion; Game8 does not label it special
 - name: Chi You
-  arcana: Tower
+  arcana: tower
   level: 86
   unlock: Tower Social Link rank 10 (Reserve Tag)
   heart_item: Bull Warrior Horns
@@ -5400,7 +5400,7 @@
     endurance: 63
     agility: 53
     luck: 60
-  affinities:
+  defenses:
     slash: resist
     pierce: resist
     elec: weak
@@ -5429,7 +5429,7 @@
     inheritance type not given by any source reached; St 69 per Samurai Gamers,
     65 per Game8; not on PowerPyx special fusion list
 - name: Neko Shogun
-  arcana: Star
+  arcana: star
   level: 17
   stats:
     strength: 15
@@ -5437,7 +5437,7 @@
     endurance: 10
     agility: 14
     luck: 8
-  affinities:
+  defenses:
     elec: resist
     wind: weak
     light: "null"
@@ -5460,7 +5460,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442865
   unsure: inheritance type not given by any source reached
 - name: Setanta
-  arcana: Star
+  arcana: star
   level: 29
   stats:
     strength: 26
@@ -5468,7 +5468,7 @@
     endurance: 17
     agility: 21
     luck: 15
-  affinities:
+  defenses:
     pierce: resist
     fire: weak
     elec: "null"
@@ -5493,7 +5493,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442866
   unsure: inheritance type not given by any source reached
 - name: Cendrillon
-  arcana: Star
+  arcana: star
   level: 36
   dlc: p5r-1
   inherit: light a
@@ -5503,7 +5503,7 @@
     endurance: 20
     agility: 28
     luck: 20
-  affinities:
+  defenses:
     light: resist
     dark: weak
   skills:
@@ -5524,7 +5524,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Kaiwan
-  arcana: Star
+  arcana: star
   level: 42
   stats:
     strength: 23
@@ -5532,7 +5532,7 @@
     endurance: 25
     agility: 25
     luck: 32
-  affinities:
+  defenses:
     pierce: weak
     fire: resist
     ice: resist
@@ -5560,7 +5560,7 @@
     learned skills (Brave Blade 64, Charge 66, High Counter 67, Vorpal Blade
     70), looks like a copy error; used Samurai Gamers
 - name: Ganesha
-  arcana: Star
+  arcana: star
   level: 51
   stats:
     strength: 39
@@ -5568,7 +5568,7 @@
     endurance: 34
     agility: 20
     luck: 40
-  affinities:
+  defenses:
     pierce: "null"
     wind: drain
     dark: weak
@@ -5595,7 +5595,7 @@
     inheritance type not given by any source reached; not on PowerPyx special
     fusion list, so normal
 - name: Vanadis
-  arcana: Star
+  arcana: star
   level: 58
   dlc: p5r-2
   inherit: light a
@@ -5605,7 +5605,7 @@
     endurance: 30
     agility: 42
     luck: 33
-  affinities:
+  defenses:
     slash: resist
     light: "null"
     dark: weak
@@ -5627,7 +5627,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Garuda
-  arcana: Star
+  arcana: star
   level: 64
   stats:
     strength: 45
@@ -5635,7 +5635,7 @@
     endurance: 35
     agility: 51
     luck: 36
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     fire: resist
@@ -5664,7 +5664,7 @@
     inheritance type not given by any source reached; both sources list only 6
     skills
 - name: Houou
-  arcana: Star
+  arcana: star
   level: 70
   heart_item: Soul Sea Drop
   stats:
@@ -5673,7 +5673,7 @@
     endurance: 39
     agility: 54
     luck: 41
-  affinities:
+  defenses:
     pierce: weak
     fire: drain
     ice: resist
@@ -5702,7 +5702,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Saturnus
-  arcana: Star
+  arcana: star
   level: 76
   unlock: Ryoji's Music Box (all Ryoji Linked Episodes)
   heart_item: Black Sun Candle
@@ -5712,7 +5712,7 @@
     endurance: 45
     agility: 51
     luck: 41
-  affinities:
+  defenses:
     fire: drain
     ice: weak
     wind: "null"
@@ -5739,7 +5739,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Helel
-  arcana: Star
+  arcana: star
   level: 88
   unlock: Star Social Link rank 10
   stats:
@@ -5748,7 +5748,7 @@
     endurance: 62
     agility: 58
     luck: 58
-  affinities:
+  defenses:
     slash: resist
     strike: resist
     pierce: resist
@@ -5776,7 +5776,7 @@
   unsure: >-
     inheritance type not given by any source reached; unlock item name not found
 - name: Gurulu
-  arcana: Moon
+  arcana: moon
   level: 14
   stats:
     strength: 13
@@ -5784,7 +5784,7 @@
     endurance: 10
     agility: 12
     luck: 6
-  affinities:
+  defenses:
     fire: weak
     wind: resist
     light: weak
@@ -5811,7 +5811,7 @@
     inheritance type not given by any source reached; Samurai Gamers spells it
     Gurr
 - name: Yamata-no-Orochi
-  arcana: Moon
+  arcana: moon
   level: 25
   heart_item: Soul Sea Driblet
   stats:
@@ -5820,7 +5820,7 @@
     endurance: 17
     agility: 13
     luck: 14
-  affinities:
+  defenses:
     slash: weak
     ice: "null"
     elec: "null"
@@ -5848,7 +5848,7 @@
     inheritance type not given by any source reached; Cruel Attack 30 only in
     Samurai Gamers
 - name: Kaguya
-  arcana: Moon
+  arcana: moon
   level: 34
   dlc: p4g
   inherit: ice a
@@ -5858,7 +5858,7 @@
     endurance: 28
     agility: 19
     luck: 11
-  affinities:
+  defenses:
     fire: weak
     wind: resist
     light: "null"
@@ -5881,7 +5881,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
 - name: Girimekhala
-  arcana: Moon
+  arcana: moon
   level: 39
   stats:
     strength: 36
@@ -5889,7 +5889,7 @@
     endurance: 28
     agility: 20
     luck: 20
-  affinities:
+  defenses:
     slash: repel
     pierce: repel
     wind: weak
@@ -5916,7 +5916,7 @@
     inheritance type not given by any source reached; Samurai Gamers spells it
     Girimehkala
 - name: Dionysus
-  arcana: Moon
+  arcana: moon
   level: 49
   stats:
     strength: 30
@@ -5924,7 +5924,7 @@
     endurance: 26
     agility: 30
     luck: 33
-  affinities:
+  defenses:
     strike: resist
     elec: repel
     wind: weak
@@ -5950,7 +5950,7 @@
     inheritance type not given by any source reached; resist Strike per Samurai
     Gamers, resist Slash per Game8
 - name: Chernobog
-  arcana: Moon
+  arcana: moon
   level: 56
   heart_item: Soul Sea Drop
   stats:
@@ -5959,7 +5959,7 @@
     endurance: 31
     agility: 35
     luck: 32
-  affinities:
+  defenses:
     slash: "null"
     pierce: resist
     fire: weak
@@ -5986,7 +5986,7 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
   unsure: inheritance type not given by any source reached
 - name: Seth
-  arcana: Moon
+  arcana: moon
   level: 62
   stats:
     strength: 47
@@ -5994,7 +5994,7 @@
     endurance: 42
     agility: 29
     luck: 35
-  affinities:
+  defenses:
     fire: repel
     ice: weak
     light: weak
@@ -6019,7 +6019,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442879
   unsure: inheritance type not given by any source reached
 - name: Baal Zebul
-  arcana: Moon
+  arcana: moon
   level: 72
   stats:
     strength: 51
@@ -6027,7 +6027,7 @@
     endurance: 45
     agility: 42
     luck: 41
-  affinities:
+  defenses:
     fire: weak
     ice: resist
     elec: resist
@@ -6054,7 +6054,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442880
   unsure: inheritance type not given by any source reached
 - name: Sandalphon
-  arcana: Moon
+  arcana: moon
   level: 80
   unlock: Moon Social Link rank 10
   heart_item: Prayer Angel Garland
@@ -6064,7 +6064,7 @@
     endurance: 67
     agility: 46
     luck: 49
-  affinities:
+  defenses:
     strike: "null"
     elec: resist
     light: repel
@@ -6094,7 +6094,7 @@
     Gamers, null Slash per Game8; Game8 spells Divine Judgment; unlock item name
     not found
 - name: Yatagarasu
-  arcana: Sun
+  arcana: sun
   level: 24
   stats:
     strength: 16
@@ -6102,7 +6102,7 @@
     endurance: 14
     agility: 24
     luck: 13
-  affinities:
+  defenses:
     ice: weak
     wind: resist
     light: "null"
@@ -6126,7 +6126,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442883
   unsure: inheritance type not found in sources
 - name: Thunderbird
-  arcana: Sun
+  arcana: sun
   level: 35
   inherit: magic a
   stats:
@@ -6135,7 +6135,7 @@
     endurance: 18
     agility: 32
     luck: 21
-  affinities:
+  defenses:
     pierce: weak
     elec: drain
     light: "null"
@@ -6156,7 +6156,7 @@
     - https://megatenwiki.com/wiki/Gameplay:Thunderbird
     - https://samurai-gamers.com/persona-3-reload/p3re-thunderbird-persona-guide/
 - name: Quetzalcoatl
-  arcana: Sun
+  arcana: sun
   level: 45
   stats:
     strength: 25
@@ -6164,7 +6164,7 @@
     endurance: 33
     agility: 30
     luck: 25
-  affinities:
+  defenses:
     ice: "null"
     wind: resist
     light: "null"
@@ -6189,7 +6189,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442884
   unsure: inheritance type not found in sources
 - name: Jatayu
-  arcana: Sun
+  arcana: sun
   level: 55
   inherit: slash a
   heart_item: Soul Sea Drop
@@ -6199,7 +6199,7 @@
     endurance: 30
     agility: 50
     luck: 28
-  affinities:
+  defenses:
     pierce: weak
     fire: resist
     ice: resist
@@ -6228,7 +6228,7 @@
   unsure: >-
     heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 60)
 - name: Horus
-  arcana: Sun
+  arcana: sun
   level: 67
   unlock: Akihiko's Linked Episode complete (Akihiko's Hand Wraps)
   inherit: light a
@@ -6239,7 +6239,7 @@
     endurance: 34
     agility: 48
     luck: 40
-  affinities:
+  defenses:
     ice: resist
     elec: "null"
     light: repel
@@ -6266,7 +6266,7 @@
   unsure: >-
     heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 72)
 - name: Vishnu
-  arcana: Sun
+  arcana: sun
   level: 78
   stats:
     strength: 65
@@ -6274,7 +6274,7 @@
     endurance: 50
     agility: 53
     luck: 42
-  affinities:
+  defenses:
     ice: "null"
     elec: "null"
     light: drain
@@ -6300,7 +6300,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442888
   unsure: inheritance type not found in sources
 - name: Asura
-  arcana: Sun
+  arcana: sun
   level: 85
   fusion: special
   unlock: >-
@@ -6312,7 +6312,7 @@
     endurance: 58
     agility: 50
     luck: 54
-  affinities:
+  defenses:
     strike: "null"
     fire: drain
     wind: weak
@@ -6341,7 +6341,7 @@
     inheritance type not found in sources; Game8 skill list omits Heat Riser (SG
     and fusionhelper have it at 86)
 - name: Anubis
-  arcana: Judgement
+  arcana: judgement
   level: 40
   stats:
     strength: 27
@@ -6349,7 +6349,7 @@
     endurance: 30
     agility: 21
     luck: 26
-  affinities:
+  defenses:
     light: "null"
     dark: "null"
   skills:
@@ -6372,7 +6372,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442891
   unsure: inheritance type not found in sources
 - name: Trumpeter
-  arcana: Judgement
+  arcana: judgement
   level: 59
   inherit: almighty
   stats:
@@ -6381,7 +6381,7 @@
     endurance: 37
     agility: 35
     luck: 33
-  affinities:
+  defenses:
     ice: "null"
     wind: weak
     light: repel
@@ -6409,7 +6409,7 @@
     megatenwiki Episode Aigis table gives learn levels 60/61/62/63; used SG and
     fusionhelper
 - name: Michael
-  arcana: Judgement
+  arcana: judgement
   level: 70
   unlock: Ken's Social Link max (Ken's Silver Key)
   stats:
@@ -6418,7 +6418,7 @@
     endurance: 46
     agility: 37
     luck: 42
-  affinities:
+  defenses:
     slash: resist
     pierce: resist
     wind: weak
@@ -6446,7 +6446,7 @@
   unsure: >-
     inheritance type not found in sources; SG spells it Divine Judgement
 - name: Satan
-  arcana: Judgement
+  arcana: judgement
   level: 82
   stats:
     strength: 55
@@ -6454,7 +6454,7 @@
     endurance: 52
     agility: 43
     luck: 53
-  affinities:
+  defenses:
     fire: resist
     ice: repel
     wind: weak
@@ -6482,7 +6482,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442894
   unsure: inheritance type not found in sources
 - name: Lucifer
-  arcana: Judgement
+  arcana: judgement
   level: 89
   fusion: special
   unlock: >-
@@ -6493,7 +6493,7 @@
     endurance: 61
     agility: 51
     luck: 55
-  affinities:
+  defenses:
     fire: drain
     elec: drain
     dark: repel
@@ -6519,7 +6519,7 @@
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
   unsure: inheritance type not found in sources
 - name: Messiah
-  arcana: Judgement
+  arcana: judgement
   level: 91
   fusion: special
   unlock: Judgement rank 10; Orpheus + Thanatos
@@ -6531,7 +6531,7 @@
     endurance: 62
     agility: 59
     luck: 59
-  affinities:
+  defenses:
     fire: resist
     ice: resist
     elec: resist
@@ -6564,7 +6564,7 @@
     heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 99); Episode
     Aigis table has Null Phys 95, Magic Ability 96
 - name: Nidhoggr
-  arcana: Aeon
+  arcana: aeon
   level: 47
   inherit: elec d
   stats:
@@ -6573,7 +6573,7 @@
     endurance: 43
     agility: 21
     luck: 28
-  affinities:
+  defenses:
     pierce: resist
     ice: "null"
     elec: "null"
@@ -6602,7 +6602,7 @@
     Null Light level: megatenwiki Reload 53 (Episode Aigis 51, Ailment Boost
     50); SG says 33; used megatenwiki Reload table
 - name: Uriel
-  arcana: Aeon
+  arcana: aeon
   level: 57
   stats:
     strength: 47
@@ -6610,7 +6610,7 @@
     endurance: 35
     agility: 36
     luck: 30
-  affinities:
+  defenses:
     slash: resist
     fire: drain
     ice: weak
@@ -6639,7 +6639,7 @@
     inheritance type not found in sources; Game8 also lists Dark under Repel;
     used SG (Dark weak, also on Game8)
 - name: Ananta
-  arcana: Aeon
+  arcana: aeon
   level: 73
   stats:
     strength: 51
@@ -6647,7 +6647,7 @@
     endurance: 68
     agility: 35
     luck: 42
-  affinities:
+  defenses:
     slash: weak
     pierce: resist
     ice: drain
@@ -6674,7 +6674,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442899
   unsure: inheritance type not found in sources
 - name: Metatron
-  arcana: Aeon
+  arcana: aeon
   level: 87
   fusion: special
   unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
@@ -6684,7 +6684,7 @@
     endurance: 65
     agility: 55
     luck: 53
-  affinities:
+  defenses:
     fire: repel
     ice: resist
     elec: weak

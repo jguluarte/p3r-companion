@@ -1,78 +1,82 @@
-export const TIME_OF_DAY = Object.freeze({
-  EARLY_MORNING: "Early morning",
-  MORNING: "Morning",
-  LUNCH: "Lunch",
-  AFTERNOON: "Afternoon",
-  DAYTIME: "Daytime",
-  AFTER_SCHOOL: "After school",
-  EVENING: "Evening",
-  DARK_HOUR: "Dark Hour",
-});
-
-function __pair(name, acronym = name[0].toUpperCase() + name[1]) {
-  return { name, acronym };
-}
-
-// prettier-ignore
-export const STAT = Object.freeze({
-  STRENGTH:  __pair("strength"),
-  MAGIC:     __pair("magic"),
-  ENDURANCE: __pair("endurance"),
-  AGILITY:   __pair("agility"),
-  LUCK:      __pair("luck"),
-});
-
-// prettier-ignore
-export const ELEMENT = Object.freeze({
-  SLASH:    __pair("slash"),
-  STRIKE:   __pair("strike", "Stk"),
-  PIERCE:   __pair("pierce"),
-  FIRE:     __pair("fire"),
-  ICE:      __pair("ice"),
-  ELEC:     __pair("elec"),
-  WIND:     __pair("wind"),
-  LIGHT:    __pair("light"),
-  DARK:     __pair("dark"),
-  ALMIGHTY: __pair("almighty"),
-});
-
-// prettier-ignore
-export const AFFINITY = Object.freeze({
-  NORMAL: __pair("normal", "·"),
-  WEAK:   __pair("weak", "Wk"),
-  RESIST: __pair("resist", "Rs"),
-  NULL:   __pair("null"),
-  REPEL:  __pair("repel", "Rp"),
-  DRAIN:  __pair("drain"),
-});
-
-// prettier-ignore
-export const FUSION = Object.freeze({
-  NORMAL:  "normal",
-  SPECIAL: "special",
-});
-
-// prettier-ignore
-export const SOCIAL_STAT = Object.freeze({
-  CHARM:     "Charm",
-  COURAGE:   "Courage",
-  ACADEMICS: "Academics",
-});
-
-// prettier-ignore
-export const SCHEDULE_TYPE = Object.freeze({
-  STAT:    "stat",
-  MONEY:   "money",
-  SOCIAL:  "social",
-  WARNING: "warning",
-});
-
-// prettier-ignore
-export const LOCATION = Object.freeze({
-  DORM:     "Dorm",
-  SCHOOL:   "School",
-  TARTARUS: "Tartarus",
-});
-
 export const LOCALE = "en-US";
 export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
+
+// Utilities
+const strList = (s) => s.trim().split(/\s+/);
+
+const constantFromList = (names) => Object.freeze(Object.fromEntries(
+    names.map((name) => [name, name])
+));
+
+function constantWithAcronyms(names, overrides = {}) {
+    const constant = constantFromList(names);
+
+    return [constant, withAcronyms(constant, overrides)];
+}
+
+function withAcronyms(constant, overrides = {}) {
+    const acronymOf = (name) => overrides[name] ?? name.slice(0, 2);
+
+    const acronyms = Object.keys(constant).map(
+        (name) => [name, acronymOf(name)] );
+
+    return Object.freeze(Object.fromEntries(acronyms));
+}
+
+
+// Time of day
+export const TIME_OF_DAY = constantFromList(strList(`
+    early_morning
+    morning lunch
+    afternoon daytime
+    after_school
+    evening
+    dark_hour
+`));
+
+
+export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
+    strList("strength magic endurance agility luck")
+);
+
+
+export const [ELEMENT, ELEMENT_ACRONYM] = constantWithAcronyms(
+    strList("slash strike pierce fire ice elec wind light dark almighty"),
+    { strike: "stk" },
+);
+
+export const [AFFINITY, AFFINITY_ACRONYM] = constantWithAcronyms(
+    strList("normal weak resist null repel drain"),
+    { normal: "·", weak: "wk", resist: "rs", repel: "rp" },
+);
+
+export const FUSION = constantFromList(strList("normal special"));
+
+
+const _arcana = ["hanged man", ...strList(`
+    aeon chariot death devil emperor empress fool fortune hermit hierophant
+    judgement justice lovers magician moon priestess star strength sun
+    temperance tower
+`)];
+export const ARCANA = constantFromList(_arcana);
+
+
+export const SOCIAL_STAT = constantFromList(strList(`
+    charm courage academics
+`));
+
+// FIXME: not sure if we need this anymore...
+export const SCHEDULE_TYPE = constantFromList(strList(`
+    stat money social warning
+`));
+
+export const LOCATION = constantFromList(
+    strList("dorm school tartarus")
+);
+
+export const ACTIVITY_TYPES = Object.freeze({
+    STAT: "stat",
+    SOCIAL: "social",
+    PERSONA: "persona",
+    FUSION: "fusion",
+})

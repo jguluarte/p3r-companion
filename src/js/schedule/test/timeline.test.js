@@ -2,123 +2,46 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
-import { Timeline } from "@js/schedule/timeline.js";
-import { Activity, SocialLinkEvent } from "@js/schedule/schedule.js";
+import { Day, Timeline } from "@js/schedule/timeline.js";
 
 import * as fixture from "./fixtures.js";
 
-const wordsOf = (schedules) => schedules.map((schedule) => schedule.text);
+const { raw } = fixture;
 
 describe("the Timeline", () => {
-  test("gives each entry the date it's under", () => {
-    const timeline = Timeline.fromYAML([fixture.april21]);
-    const [stayAwake, reachFloor] = timeline.schedules;
+    test("holds its days in date order", () => {
+        const timeline = Timeline.fromYAML([raw.may6, raw.april21]);
+        const dates = timeline.days.map(({ date }) => date);
 
-    expect(stayAwake.date).toEqual(new Date(2009, 3, 21));
-    expect(reachFloor.date).toEqual(new Date(2009, 3, 21));
-  });
-
-  test("gives each entry the time of day its key names", () => {
-    const timeline = Timeline.fromYAML([fixture.april21]);
-    const [stayAwake, reachFloor] = timeline.schedules;
-
-    expect(stayAwake.timeOfDay).toBe(TIME_OF_DAY.AFTERNOON);
-    expect(reachFloor.timeOfDay).toBe(TIME_OF_DAY.DARK_HOUR);
-  });
-
-  test("refuses a key that isn't a time of day", () => {
-    const { date, evening } = fixture.april22;
-    const yaml = [{ date, night: evening }];
-
-    expect(() => Timeline.fromYAML(yaml)).toThrow(ZodError);
-  });
-
-  test("orders its Schedules by date, time of day, then as written", () => {
-    const timeline = Timeline.fromYAML([fixture.april22, fixture.april21]);
-
-    const { stayAwake, reachFloor, reachLevel, karaokeSolo } = fixture;
-    const inOrder = [stayAwake, reachFloor, reachLevel, karaokeSolo];
-
-    expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
-  });
-
-  test("orders a day's times of day as it runs, not as keyed", () => {
-    const { april21 } = fixture;
-    const darkHourFirst = {
-      date: april21.date,
-      dark_hour: april21.dark_hour,
-      afternoon: april21.afternoon,
-    };
-    const timeline = Timeline.fromYAML([darkHourFirst]);
-
-    const { stayAwake, reachFloor, reachLevel } = fixture;
-    const inOrder = [stayAwake, reachFloor, reachLevel];
-
-    expect(wordsOf(timeline.schedules)).toEqual(wordsOf(inOrder));
-  });
-
-  test("makes a Social Link event of an entry of that type", () => {
-    const [kazushi] = Timeline.fromYAML([fixture.april28]).schedules;
-
-    expect(kazushi).toBeInstanceOf(SocialLinkEvent);
-  });
-
-  test("makes an Activity of every other entry", () => {
-    const [stayAwake] = Timeline.fromYAML([fixture.april21]).schedules;
-
-    expect(stayAwake).toBeInstanceOf(Activity);
-  });
+        expect(dates).toEqual([new Date(2009, 3, 21), new Date(2009, 4, 6)]);
+    });
 });
 
-describe("the Timeline's days", () => {
-  test("are one per date, in order", () => {
-    const timeline = Timeline.fromYAML([fixture.april22, fixture.april21]);
-    const [april21, april22] = timeline.days;
+describe("a Day", () => {
+    test("is on its date in the game, wherever the player is", () => {
+        expect(fixture.april21.date).toEqual(new Date(2009, 3, 21));
+    });
 
-    expect(timeline.days).toHaveLength(2);
-    expect(april21.date).toEqual(new Date(2009, 3, 21));
-    expect(april22.date).toEqual(new Date(2009, 3, 22));
-  });
+    test("groups its activities by time of day, as the day runs", () => {
+        const { date, afternoon, dark_hour } = raw.april21;
+        const day = Day.fromYAML({ date, dark_hour, afternoon });
+        const times = day.times.map(({ time }) => time);
 
-  test("group a day's Schedules by time of day", () => {
-    const [april21] = Timeline.fromYAML([fixture.april21]).days;
-    const times = april21.times;
+        expect(times).toEqual([TIME_OF_DAY.afternoon, TIME_OF_DAY.dark_hour]);
+    });
 
-    const { reachFloor, reachLevel } = fixture;
+    test("keeps a time of day's activities as written", () => {
+        const darkHour = fixture.april21.times.find(
+            ({ time }) => time === TIME_OF_DAY.dark_hour,
+        );
+        const words = darkHour.activities.map(({ text }) => text);
 
-    expect([...times.keys()]).toEqual([
-      TIME_OF_DAY.AFTERNOON,
-      TIME_OF_DAY.DARK_HOUR,
-    ]);
-    expect(wordsOf(times.get(TIME_OF_DAY.DARK_HOUR))).toEqual(
-      wordsOf([reachFloor, reachLevel]),
-    );
-  });
-});
+        expect(words).toEqual([raw.reachFloor.text, raw.reachLevel.text]);
+    });
 
-describe("the Timeline's months", () => {
-  test("are one per month, in order", () => {
-    const yaml = [fixture.may6, fixture.april21, fixture.april22];
-    const timeline = Timeline.fromYAML(yaml);
-    const [april, may] = timeline.months;
+    test("refuses a key that isn't a time of day", () => {
+        const { date, evening } = raw.april22;
 
-    expect(timeline.months).toHaveLength(2);
-    expect(april.date.getMonth()).toBe(3);
-    expect(may.date.getMonth()).toBe(4);
-  });
-
-  test("each hold their days", () => {
-    const yaml = [fixture.may6, fixture.april21, fixture.april22];
-    const [april, may] = Timeline.fromYAML(yaml).months;
-
-    expect(april.days).toHaveLength(2);
-    expect(may.days).toHaveLength(1);
-  });
-
-  test("are dated by their first day", () => {
-    const yaml = [fixture.may6, fixture.april21, fixture.april22];
-    const [april] = Timeline.fromYAML(yaml).months;
-
-    expect(april.date).toEqual(new Date(2009, 3, 21));
-  });
+        expect(() => Day.fromYAML({ date, night: evening })).toThrow(ZodError);
+    });
 });

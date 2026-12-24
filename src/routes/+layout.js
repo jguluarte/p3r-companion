@@ -1,5 +1,5 @@
-import { Game } from "@js/game.svelte.js";
+import { Game } from "@js/core/game.svelte.js";
 
-export function load() {
-  return { game: Game.load() };
+export async function load() {
+    return { game: await Game.load() };
 }

@@ -1,7 +1,6 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { Timeline } from "@js/schedule/timeline.js";
     import { april21, april28 } from "@js/schedule/test/fixtures.js";
 
     import Day from "../Day.svelte";
@@ -11,8 +10,6 @@
         component: Day,
         render: inMonth,
     });
-
-    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 </script>
 
 {#snippet inMonth(args)}
@@ -23,5 +20,5 @@
     </main>
 {/snippet}
 
-<Story name="Activities" args={{ day: dayOf(april21) }} />
-<Story name="Social Link event" args={{ day: dayOf(april28) }} />
+<Story name="Activities" args={{ day: april21 }} />
+<Story name="Social Link" args={{ day: april28 }} />

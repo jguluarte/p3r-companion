@@ -7,19 +7,30 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
+$body-line-height: 1.45;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-desktop: 1400px;
 $page-height-phone: 500px;
+$page-side-margin: 12px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
+// the header stays over the page as it scrolls, and the overlay covers both.
+// The settings and the save pick are drawn on the overlay's layer, after the
+// overlay they sit on, so each stacks over the one drawn before it
+$header-layer: 5;
+$overlay-layer: $header-layer + 1;
+
 // half the Arcana tag's 20px height, so its ends are fully round
 $arcana-corner-radius: 10px;
+
+$persona-hold: 2s;
+$persona-leave: 0.3s;
 
 @mixin label($tracking: 0.06em) {
     font: $label-font;
@@ -43,9 +54,56 @@ $arcana-corner-radius: 10px;
     color: $accent;
 }
 
+// a surface drawn above the page, such as the settings
+@mixin raised-surface {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px $shadow;
+}
+
+// a box centered over the overlay, a page side margin from the screen's edges
+@mixin centered-box {
+    position: fixed;
+    inset: 0 $page-side-margin;
+    height: fit-content;
+    max-width: $page-width-phone;
+    margin: auto;
+}
+
 @mixin time-of-day {
     @include label(0.05em);
     line-height: 1.3;
+}
+
+@mixin check-box {
+    $size: calc($touch-target / 2);
+
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: $size;
+    height: $size;
+    margin: 1px 0 0;
+
+    border: 2px solid $text-color-alt;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:checked {
+        background: $accent;
+        border-color: $accent;
+
+        &::after {
+            content: "";
+            width: 6px;
+            height: calc($size / 2);
+            border: solid $bg-color;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg) translate(-1px, -1px);
+        }
+    }
 }
 
 * {
@@ -55,12 +113,27 @@ $arcana-corner-radius: 10px;
 
 body {
     color: $text-color;
-    font: 16px/1.45 $body-font;
+    font: 16px/#{$body-line-height} $body-font;
+
+    &:has(save-conflict) {
+        overflow: hidden;
+    }
+
+    // the settings' overlay shows only at phone width
+    @media (width <= $page-width-phone) {
+        &:has(overlay) {
+            overflow: hidden;
+        }
+    }
 }
 
 a {
     color: inherit;
     text-decoration: none;
+}
+
+acronym {
+    text-transform: capitalize;
 }
 
 h2 {
@@ -111,7 +184,7 @@ body {
     app-header {
         position: sticky;
         top: 0;
-        z-index: 5;
+        z-index: $header-layer;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -188,31 +261,31 @@ button.settings {
     }
 }
 
+// wider than a phone the settings hang under the header, with no overlay
+overlay:has(+ settings) {
+    @media (width > $page-width-phone) {
+        display: none;
+    }
+}
+
 settings {
     $screen-margin: 8px;
-    $bottom-padding: 14px;
 
     position: absolute;
-    z-index: 1;
+    z-index: $overlay-layer;
     top: calc(100% + 6px);
     left: $screen-margin;
     width: min(440px, 100vw - 2 * $screen-margin);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0 16px $bottom-padding;
+    padding: 0 16px 14px;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 14px;
-    box-shadow: 0 16px 40px $shadow;
+    @include raised-surface;
 
     @media (width <= $page-width-phone) {
-        position: fixed;
-        inset: auto 0 0;
+        @include centered-box;
         width: auto;
         max-height: 85dvh;
-        padding-bottom: calc($bottom-padding + env(safe-area-inset-bottom));
-        border-radius: 16px 16px 0 0;
     }
 
     heading {
@@ -287,8 +360,8 @@ settings {
 main {
     max-width: $page-width-desktop;
     margin: auto;
-    padding: 0 max(12px, env(safe-area-inset-right)) 0
-        max(12px, env(safe-area-inset-left));
+    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
+        max($page-side-margin, env(safe-area-inset-left));
 
     &:focus-visible {
         outline: none;
@@ -389,6 +462,7 @@ main {
                 align-items: center;
                 gap: 7px;
                 font-weight: 600;
+                text-transform: capitalize;
                 color: var(--arcana-color);
 
                 &::before {
@@ -621,13 +695,14 @@ elemental-affinities {
 // ===========================
 
 persona-list {
+    $registered-column: [registered] auto;
     $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
     $affinities-column: [affinities] minmax(min-content, 1fr);
 
     --cell-inset: 10px;
 
     display: grid;
-    grid-template-columns: $columns $affinities-column;
+    grid-template-columns: $registered-column $columns $affinities-column;
     column-gap: calc(2 * var(--cell-inset));
     margin-bottom: 12px;
     font-size: 14px;
@@ -640,7 +715,7 @@ persona-list {
     @media (width < $page-width-tablet) {
         --cell-inset: 6px;
 
-        grid-template-columns: $columns;
+        grid-template-columns: $registered-column $columns;
     }
 
     columns,
@@ -660,6 +735,9 @@ persona-list {
 
     tags {
         grid-column: tags;
+
+        // on a phone a long name wraps, so a tag never runs under the level
+        min-width: min-content;
     }
 
     level {
@@ -772,6 +850,24 @@ persona-list {
                 }
             }
         }
+
+        registered {
+            grid-column: registered;
+
+            label {
+                display: grid;
+                place-items: center;
+                min-width: $touch-target;
+                min-height: $touch-target;
+                cursor: pointer;
+            }
+
+            input {
+                @include check-box;
+
+                border-color: var(--arcana-color);
+            }
+        }
     }
 }
 
@@ -787,6 +883,8 @@ month {
     }
 
     day {
+        $line-text-inset: 42px;
+
         display: block;
         margin-bottom: 10px;
         padding: 10px 12px;
@@ -833,17 +931,17 @@ month {
                 }
             }
 
-            &[data-time="Dark Hour"] > header {
-                color: map.get($location-color, "Tartarus");
+            &[data-time="dark_hour"] > header {
+                color: map.get($location-color, "tartarus");
             }
         }
 
-        entries > * {
+        activities > * {
             display: block;
             margin: 2px 0;
             border-left: 3px solid var(--schedule-color);
 
-            &.forced {
+            &.story {
                 font-style: italic;
                 color: $text-color-alt;
 
@@ -862,37 +960,11 @@ month {
             }
 
             input {
-                $size: calc($touch-target / 2);
+                @include check-box;
 
-                appearance: none;
-                display: grid;
-                flex: none;
-                place-items: center;
-                width: $size;
-                height: $size;
-                margin: 1px 0 0;
-
-                border: 2px solid $text-color-alt;
-                border-radius: 6px;
-                cursor: pointer;
-
-                &:checked {
-                    background: $accent;
-                    border-color: $accent;
-
-                    &::after {
-                        content: "";
-                        width: 6px;
-                        height: calc($size / 2);
-                        border: solid $bg-color;
-                        border-width: 0 3px 3px 0;
-                        transform: rotate(45deg) translate(-1px, -1px);
-                    }
-
-                    + text {
-                        color: $text-color-alt;
-                        text-decoration: line-through;
-                    }
+                &:checked + text {
+                    color: $text-color-alt;
+                    text-decoration: line-through;
                 }
             }
 
@@ -923,22 +995,34 @@ month {
                 border-radius: 4px;
             }
 
-            story {
-                --tag-color: #{$story};
-            }
+            tag {
+                &[data-type="story"] {
+                    --tag-color: #{$story};
+                }
 
-            type {
                 @each $type, $color in $schedule-color {
-                    &[data-name="#{$type}"] {
+                    &[data-type="#{$type}"] {
                         --tag-color: #{$color};
                     }
                 }
-            }
 
-            location {
+                @each $stat in $social-stats {
+                    &[data-type="#{$stat}"] {
+                        --tag-color: #{map.get($schedule-color, "stat")};
+                    }
+                }
+
                 @each $place, $color in $location-color {
-                    &[data-name="#{$place}"] {
+                    &[data-type="#{$place}"] {
                         --tag-color: #{$color};
+                    }
+                }
+
+                @each $arcana, $color in $arcana-colors {
+                    &[data-type="#{$arcana}"] {
+                        --tag-color: #{$color};
+
+                        border-radius: $arcana-corner-radius;
                     }
                 }
             }
@@ -946,6 +1030,7 @@ month {
             rank {
                 font-weight: 700;
                 white-space: nowrap;
+                text-transform: capitalize;
                 color: var(--schedule-color);
             }
         }
@@ -959,12 +1044,143 @@ month {
                 }
             }
 
+            @each $stat in $social-stats {
+                &[data-type="#{$stat}"] {
+                    --schedule-color: #{map.get($schedule-color, "stat")};
+                }
+            }
+
+            @each $arcana, $color in $arcana-colors {
+                &[data-type="#{$arcana}"] {
+                    --schedule-color: #{$color};
+                }
+            }
+
             &[data-type="warning"] {
                 font-style: italic;
             }
 
-            stat {
-                --tag-color: #{map.get($schedule-color, "stat")};
+            &[data-type="persona"],
+            &[data-type="fusion"] {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                margin: 4px 0;
+
+                background: tint(var(--schedule-color), 6%);
+                border: 1px solid tint(var(--schedule-color), 45%);
+                border-left: 3px solid var(--schedule-color);
+                border-radius: 0 10px 10px 0;
+
+                button {
+                    align-self: start;
+                    margin-right: 10px;
+                    padding: 0 10px;
+
+                    font-size: 13px;
+                    color: $text-color-alt;
+                    white-space: nowrap;
+
+                    background: transparent;
+                    border-style: dashed;
+                }
+            }
+        }
+
+        personas {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 2px 10px;
+            padding: 0 10px 6px $line-text-inset;
+
+            @media (width <= $page-width-phone) {
+                padding-left: 10px;
+            }
+        }
+
+        persona {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
+
+            font-size: 14px;
+            border-left: 3px solid var(--arcana-color);
+
+            // in em, so its text keeps this height as it shrinks
+            line-height: $body-line-height * 1em;
+
+            label {
+                gap: 8px;
+                padding: 12px 0 12px 8px;
+                transform-origin: top left;
+            }
+
+            input {
+                width: 18px;
+                height: 18px;
+                border-color: var(--arcana-color);
+                border-radius: 5px;
+
+                &:checked + text {
+                    font-size: 13px;
+                }
+            }
+
+            a {
+                font-weight: 600;
+                text-decoration: underline;
+                text-decoration-color: tint(var(--arcana-color), 70%);
+                text-underline-offset: 3px;
+            }
+
+            level {
+                font-size: 13px;
+                white-space: nowrap;
+                color: $text-color-alt;
+            }
+        }
+
+        personas:not(.show-acquired) persona {
+            &.acquired:has(input:checked) {
+                display: none;
+            }
+
+            &:not(.acquired):has(input:checked) {
+                grid-template-rows: minmax(0, 0fr);
+                transition-property: grid-template-rows;
+
+                &,
+                label {
+                    transition-duration: $persona-leave;
+                    transition-delay: $persona-hold;
+                }
+
+                label {
+                    opacity: 0;
+                    scale: 0;
+                    transition-property: opacity, scale;
+                }
+            }
+        }
+
+        answers {
+            display: block;
+            padding: 0 0 6px $line-text-inset;
+
+            font-size: 13px;
+            line-height: 1.3;
+            color: $text-color-alt;
+
+            header,
+            answer {
+                display: block;
+            }
+
+            answer {
+                padding-left: 1em;
+
+                &::before {
+                    content: "- ";
+                }
             }
         }
 
@@ -997,5 +1213,61 @@ month {
                 }
             }
         }
+    }
+}
+
+// ===========================
+// Save conflict
+// ===========================
+
+overlay {
+    position: fixed;
+    z-index: $overlay-layer;
+    inset: 0;
+
+    background: tint($bg-color, 50%);
+    backdrop-filter: blur(4px);
+
+    // fixed doesn't cover the page while iOS scrolls it, so on touch
+    // screens it reaches far past the bottom instead
+    @media (hover: none) and (pointer: coarse) {
+        position: absolute;
+        min-height: 1000px;
+        min-height: -webkit-fill-available;
+        bottom: -5000vh;
+    }
+}
+
+save-conflict {
+    @include centered-box;
+    z-index: $overlay-layer;
+    padding: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    @include raised-surface;
+
+    header,
+    save {
+        flex-basis: 100%;
+    }
+
+    header {
+        @include title;
+        margin: 0;
+    }
+
+    save {
+        color: $text-color-alt;
+    }
+
+    time {
+        color: $text-color;
+    }
+
+    button {
+        flex: 1;
     }
 }
