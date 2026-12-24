@@ -644,22 +644,11 @@ main {
             }
         }
 
-        // The recipes for and using the Persona, stacked, or side by side
-        // where an iPad upright or a phone on its side gives the width
+        // The fusion section fills its panel, held to the panel's height so
+        // its lists scroll under their filters
         lineage {
             display: grid;
-            align-items: start;
-            gap: var(--section-gap);
-
-            @include tall-screen {
-                overflow: auto;
-            }
-
-            @media (orientation: portrait) and (width > $page-width-phone),
-                (height <= $page-height-phone) {
-                grid-auto-columns: 1fr;
-                grid-auto-flow: column;
-            }
+            grid-template-rows: minmax(0, 1fr);
         }
 
         stats,
