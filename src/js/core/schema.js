@@ -2,10 +2,10 @@ import { z } from "zod";
 
 import { now } from "@js/utils.js";
 
-const EmptyArray = z.array( z.string() ).default( [] );
+const EmptyArray = z.array(z.string()).default([]);
 
 export const Save = z.object({
     persona: EmptyArray,
     log: EmptyArray,
-    last_modified: z.iso.datetime().default( now ),
+    last_modified: z.iso.datetime().default(now),
 });

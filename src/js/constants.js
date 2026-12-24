@@ -4,9 +4,8 @@ export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
 // Utilities
 const strList = (s) => s.trim().split(/\s+/);
 
-const constantFromList = (names) => Object.freeze(Object.fromEntries(
-    names.map((name) => [name, name])
-));
+const constantFromList = (names) =>
+    Object.freeze(Object.fromEntries(names.map((name) => [name, name])));
 
 function constantWithAcronyms(names, overrides = {}) {
     const constant = constantFromList(names);
@@ -17,28 +16,29 @@ function constantWithAcronyms(names, overrides = {}) {
 function withAcronyms(constant, overrides = {}) {
     const acronymOf = (name) => overrides[name] ?? name.slice(0, 2);
 
-    const acronyms = Object.keys(constant).map(
-        (name) => [name, acronymOf(name)] );
+    const acronyms = Object.keys(constant).map((name) => [
+        name,
+        acronymOf(name),
+    ]);
 
     return Object.freeze(Object.fromEntries(acronyms));
 }
 
-
 // Time of day
-export const TIME_OF_DAY = constantFromList(strList(`
+export const TIME_OF_DAY = constantFromList(
+    strList(`
     early_morning
     morning lunch
     afternoon daytime
     after_school
     evening
     dark_hour
-`));
-
-
-export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
-    strList("strength magic endurance agility luck")
+`),
 );
 
+export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
+    strList("strength magic endurance agility luck"),
+);
 
 export const [ELEMENT, ELEMENT_ACRONYM] = constantWithAcronyms(
     strList("slash strike pierce fire ice elec wind light dark almighty"),
@@ -57,28 +57,39 @@ export const SKILL_TYPE = constantFromList([
 
 export const FUSION = constantFromList(strList("normal special"));
 
-
-const _arcana = ["hanged man", ...strList(`
+const _arcana = [
+    "hanged man",
+    ...strList(`
     aeon chariot death devil emperor empress fool fortune hermit hierophant
     judgement justice lovers magician moon priestess star strength sun
     temperance tower
-`)];
+`),
+];
 export const ARCANA = constantFromList(_arcana);
 
-
-export const SOCIAL_STAT = constantFromList(strList(`
+export const SOCIAL_STAT = constantFromList(
+    strList(`
     charm courage academics
-`));
+`),
+);
 
 export const JOB = constantFromList(["cafe", "be blue v", "screen shot"]);
 
-export const LINKED_EPISODE = constantFromList(strList(`
+export const LINKED_EPISODE = constantFromList(
+    strList(`
     akihiko junpei ken koromaru ryoji shinjiro
-`));
+`),
+);
 
 export const LOCATION = constantFromList([
-    "dorm", "school", "tartarus", "beach", "station",
-    "strip mall", "paulownia mall", "naganaki shrine",
+    "dorm",
+    "school",
+    "tartarus",
+    "beach",
+    "station",
+    "strip mall",
+    "paulownia mall",
+    "naganaki shrine",
 ]);
 
 export const ACTIVITY_TYPES = Object.freeze({
@@ -90,8 +101,8 @@ export const ACTIVITY_TYPES = Object.freeze({
     JOB: "job",
     REQUEST: "request",
     LINKED_EPISODE: "linked episode",
-})
+});
 
 export const FLAG = constantFromList(
-    strList("hangout optional missable money warning deadline")
+    strList("hangout optional missable money warning deadline"),
 );

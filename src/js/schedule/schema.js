@@ -1,8 +1,14 @@
 import { z } from "zod";
 
 import {
-    SOCIAL_STAT, TIME_OF_DAY, ARCANA, ACTIVITY_TYPES, JOB, LINKED_EPISODE,
-    FLAG, LOCATION
+    SOCIAL_STAT,
+    TIME_OF_DAY,
+    ARCANA,
+    ACTIVITY_TYPES,
+    JOB,
+    LINKED_EPISODE,
+    FLAG,
+    LOCATION,
 } from "@constants";
 import { listify } from "@js/utils.js";
 
@@ -15,37 +21,37 @@ function localDay(date) {
     );
 }
 
-
 // *****************************
 // Fields
 
 function enumOf(...lists) {
-    return z.enum( Object.assign({}, ...lists) );
+    return z.enum(Object.assign({}, ...lists));
 }
 
-const auto    = (v) => z.literal(v).default(v);
-const StringList = listify( z.string() );
+const auto = (v) => z.literal(v).default(v);
+const StringList = listify(z.string());
 
-const RankSchema = z.union([ z.string(), z.int() ]);
-const EpisodeSchema = z.union([ z.literal("ending"), z.int().positive() ]);
+const RankSchema = z.union([z.string(), z.int()]);
+const EpisodeSchema = z.union([z.literal("ending"), z.int().positive()]);
 
-
-export const Activity = z.strictObject({
-    id: z.string(),
-    type: z.string(),
-    text: z.string(),
-    story: z.boolean().default(false),
-    flags: z.array( z.enum(FLAG) ),
-    location: z.enum(LOCATION),
-    sub_location: z.string(),
-    answers: z.array(z.any()),
-    steps: z.array(z.string()),
-    trophy: z.string(),
-}).partial();
+export const Activity = z
+    .strictObject({
+        id: z.string(),
+        type: z.string(),
+        text: z.string(),
+        story: z.boolean().default(false),
+        flags: z.array(z.enum(FLAG)),
+        location: z.enum(LOCATION),
+        sub_location: z.string(),
+        answers: z.array(z.any()),
+        steps: z.array(z.string()),
+        trophy: z.string(),
+    })
+    .partial();
 
 export const Stat = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.STAT),
-    stat: listify( z.enum(SOCIAL_STAT) ),
+    stat: listify(z.enum(SOCIAL_STAT)),
     rank: RankSchema.optional(),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
@@ -75,7 +81,7 @@ export const Arcana = Activity.safeExtend({
 
 export const Branched = Arcana.omit({ answers: true }).safeExtend({
     type: auto(ACTIVITY_TYPES.BRANCHED),
-    answer_branches: z.array( z.array(z.any()) ),
+    answer_branches: z.array(z.array(z.any())),
 });
 
 export const Compendium = z.strictObject({
@@ -93,25 +99,31 @@ export const Fusion = z.strictObject({
 });
 
 const _activityUnion = z.union([
-    Arcana, Branched, Compendium, Fusion, Stat, Job, Request, LinkedEpisode,
+    Arcana,
+    Branched,
+    Compendium,
+    Fusion,
+    Stat,
+    Job,
+    Request,
+    LinkedEpisode,
 
     // the default goes last
     Activity,
 ]);
 
-export const ActivityTypes = _activityUnion.refine(
-    ({ location, sub_location }) => !sub_location || location
-).refine(
-    ({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat,
-    {error: "a stat line needs its stat"},
-);
-
+export const ActivityTypes = _activityUnion
+    .refine(({ location, sub_location }) => !sub_location || location)
+    .refine(({ type, stat }) => type !== ACTIVITY_TYPES.STAT || stat, {
+        error: "a stat line needs its stat",
+    });
 
 export const Day = z.strictObject({
     date: z.date().transform(localDay),
     ...Object.fromEntries(
-        Object.keys(TIME_OF_DAY).map(
-            (t) => [t, z.array(ActivityTypes).optional()]
-        )
+        Object.keys(TIME_OF_DAY).map((t) => [
+            t,
+            z.array(ActivityTypes).optional(),
+        ]),
     ),
 });
