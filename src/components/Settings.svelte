@@ -43,8 +43,8 @@
         const anHourAgo = new Date(Date.now() - 60 * 60 * 1000);
 
         previewConflict = {
-            deviceSave: { savedAt: new Date().toISOString() },
-            accountSave: { savedAt: anHourAgo.toISOString() },
+            deviceSave: { last_modified: new Date().toISOString() },
+            accountSave: { last_modified: anHourAgo.toISOString() },
         };
     }
 </script>
