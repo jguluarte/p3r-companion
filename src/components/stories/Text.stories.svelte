@@ -1,17 +1,14 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { all as allViewports } from "@viewport";
+    import { defaultView } from "@viewport";
     import { pixie } from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Month from "../schedule/Month.svelte";
     import PersonaList from "../personas/PersonaList.svelte";
 
-    const { Story } = defineMeta({
-        title: "Text",
-        parameters: { viewport: { options: allViewports } },
-    });
+    const { Story } = defineMeta({ title: "Text", ...defaultView() });
 </script>
 
 <Story name="Titles" asChild>

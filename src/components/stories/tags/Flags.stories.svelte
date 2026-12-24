@@ -2,16 +2,13 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { FLAG } from "@constants";
-    import { all as allViewports } from "@viewport";
+    import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
 
     import Day from "../../schedule/Day.svelte";
 
-    const { Story } = defineMeta({
-        title: "Tags/Flags",
-        parameters: { viewport: { options: allViewports } },
-    });
+    const { Story } = defineMeta({ title: "Tags/Flags", ...defaultView() });
 
     const date = new Date("2009-04-21");
 

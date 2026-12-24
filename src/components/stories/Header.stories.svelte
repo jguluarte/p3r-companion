@@ -1,8 +1,8 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { all as allViewports } from "@viewport";
 
     import Header from "../Header.svelte";
 
@@ -10,7 +10,7 @@
         title: "Header",
         component: Header,
         args: { game: new Game(), showActiveSchedule() {} },
-        parameters: { viewport: { options: allViewports } },
+        ...defaultView(),
     });
 
     const onRoute = (id) => ({

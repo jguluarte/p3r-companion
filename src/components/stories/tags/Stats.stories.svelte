@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { all as allViewports } from "@viewport";
+    import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
     import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
 
@@ -10,7 +10,7 @@
     const { Story } = defineMeta({
         title: "Tags/Stats",
         render: inDay,
-        parameters: { viewport: { options: allViewports } },
+        ...defaultView(),
     });
 
     const date = new Date("2009-04-21");

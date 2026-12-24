@@ -19,6 +19,10 @@ export const all = {
     computer,
 };
 
+export const defaultView = (parameters) => ({
+    parameters: { viewport: { options: all }, ...parameters },
+});
+
 // Opened with no screen chosen, after Reset, or on a screen its group doesn't
 // offer, a story moves to the first screen its group offers
 export function onOfferedScreen(story, { parameters }) {

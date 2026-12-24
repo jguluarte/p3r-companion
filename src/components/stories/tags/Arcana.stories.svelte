@@ -4,9 +4,9 @@
     import jsyaml from "js-yaml";
     import arcanaYaml from "@data/arcana.yaml?raw";
 
+    import { defaultView } from "@viewport";
     import { ACTIVITY_TYPES } from "@constants";
     import { Arcana } from "@js/arcana/arcana.js";
-    import { all as allViewports } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Day from "../../schedule/Day.svelte";
@@ -14,7 +14,7 @@
     const { Story } = defineMeta({
         title: "Tags/Arcana",
         render: inDay,
-        parameters: { viewport: { options: allViewports } },
+        ...defaultView(),
     });
 
     const arcanas = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);

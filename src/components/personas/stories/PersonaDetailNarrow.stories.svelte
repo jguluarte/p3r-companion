@@ -8,6 +8,7 @@
         iPhone,
         iPadPortrait,
         iPhoneLandscape,
+        defaultView,
         onOfferedScreen,
     } from "@viewport";
 
@@ -20,10 +21,10 @@
         render: onItsPage,
         args: { persona: fixture.jackFrost },
         decorators: [onOfferedScreen, tabsChooseStories],
-        parameters: {
+        ...defaultView({
             sveltekit_experimental: { state: { page } },
             viewport: { options: { iPhone, iPadPortrait, iPhoneLandscape } },
-        },
+        }),
     });
 
     function tabsChooseStories(story, { title, canvasElement }) {
