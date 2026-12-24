@@ -27,6 +27,12 @@ export class UnknownTimeOfDay extends Error {
     }
 }
 
+export class UnknownSocialBond extends Error {
+    constructor(arcana) {
+        super(`"${arcana}" has no Social Bond`);
+    }
+}
+
 const isSameSet = (list, other) => {
     return new Set(list).symmetricDifference(new Set(other)).size === 0;
 };
@@ -144,10 +150,27 @@ export class Game {
         return persona;
     }
 
-    get formedSocialBonds() {
-        const isFormed = (bond) => this.activities.rankOf(bond) >= 1;
+    socialBond(arcana) {
+        const bond = this.socialBonds.find((b) => b.arcana.name === arcana);
 
-        return this.socialBonds.filter(isFormed);
+        if (!bond) throw new UnknownSocialBond(arcana);
+
+        return bond;
+    }
+
+    isFormed(bond) {
+        return this.activities.rankOf(bond) >= 1;
+    }
+
+    isSpoiler(activity) {
+        if (activity.story) return false;
+        if (!activity.isPastRank1) return false;
+
+        return !this.isFormed(this.socialBond(activity.arcana));
+    }
+
+    get formedSocialBonds() {
+        return this.socialBonds.filter((bond) => this.isFormed(bond));
     }
 
     get date() {

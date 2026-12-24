@@ -148,6 +148,12 @@ export const streetMusician = {
     steps: ["Listen by the fountain", "Ask about the song", "Bring a coffee"],
 };
 
+export const kenji = {
+    arcana: "magician",
+    text: "Kenji",
+    rank: 2,
+};
+
 export const foolStory = {
     type: ACTIVITY_TYPES.SOCIAL,
     arcana: "fool",

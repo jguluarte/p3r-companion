@@ -38,6 +38,10 @@ class BaseActivity {
         return [];
     }
 
+    get isPastRank1() {
+        return false;
+    }
+
     get tags() {
         return [...this._tags, ...this.flags].filter(Boolean);
     }
@@ -129,6 +133,10 @@ export class LinkedEpisode extends Activity {
 export class Social extends RankedActivity {
     get stat() {
         return [this.arcana];
+    }
+
+    get isPastRank1() {
+        return this.rank > 1;
     }
 }
 

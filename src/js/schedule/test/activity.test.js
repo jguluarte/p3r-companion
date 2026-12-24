@@ -228,6 +228,26 @@ describe("a ranked activity", () => {
     });
 });
 
+describe("a Social Link's activity", () => {
+    test("is past rank 1 when it raises its bond to rank 2", () => {
+        expect(fixture.kenji.isPastRank1).toBe(true);
+    });
+
+    test("isn't past rank 1 when it raises its bond to rank 1", () => {
+        expect(fixture.streetMusician.isPastRank1).toBe(false);
+    });
+
+    test("isn't past rank 1 when it names no rank", () => {
+        expect(fixture.goIntoBookworms.isPastRank1).toBe(false);
+    });
+});
+
+describe("a stat's activity", () => {
+    test("isn't past a bond's rank 1 when it raises its stat", () => {
+        expect(fixture.wildDuckBurger.isPastRank1).toBe(false);
+    });
+});
+
 describe("an activity's entry", () => {
     test("refuses a stat the game doesn't have", () => {
         const stayAwake = { ...fixture.raw.stayAwake, stat: "luck" };

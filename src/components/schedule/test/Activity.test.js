@@ -3,8 +3,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
 import { nekomata, pixie } from "@js/persona/test/fixtures.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
+import * as bond from "@js/social_bond/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 import Activity from "@components/schedule/activities/Activity.svelte";
@@ -89,6 +91,52 @@ describe("an activity's line", () => {
         render(Activity, { props: { activity: fixture.washDishes } });
 
         const name = "cafe charm courage strip mall Part-time job";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+});
+
+describe("a Social Link's line", () => {
+    const gameWith = (...completed) => {
+        const save = { log: completed.map(({ id }) => id) };
+        const timeline = new Timeline([]);
+        const socialBonds = [bond.magician];
+
+        return new Game([], save, null, null, timeline, socialBonds);
+    };
+
+    test("shows only its Arcana and rank before rank 1", () => {
+        page.data.game = gameWith();
+        render(Activity, { props: { activity: fixture.kenji } });
+
+        const name = "magician → magician 2";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("shows its character's name once rank 1 is completed", () => {
+        page.data.game = gameWith(fixture.streetMusician);
+        render(Activity, { props: { activity: fixture.kenji } });
+
+        const name = "magician Kenji → magician 2";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("that forms its bond shows its words before rank 1", () => {
+        page.data.game = gameWith();
+        render(Activity, { props: { activity: fixture.streetMusician } });
+
+        const name = "magician Street musician → magician 1";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("with no rank shows its words before rank 1", () => {
+        page.data.game = gameWith();
+        render(Activity, { props: { activity: fixture.goIntoBookworms } });
+
+        const name = "hierophant strip mall Go into Bookworms";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });

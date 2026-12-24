@@ -5,6 +5,7 @@ import {
     Game,
     Conflict,
     UnknownTimeOfDay,
+    UnknownSocialBond,
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
@@ -13,9 +14,12 @@ import { UnknownPersona } from "@js/core/roster.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { Device, Account } from "@js/core/storage.js";
 import {
+    kenji,
     foolRank1,
+    foolRank2,
     stayAwake,
     buyTakoyaki,
+    streetMusician,
 } from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
@@ -44,6 +48,48 @@ describe("the game's Social Bonds", () => {
         const fool = socialBonds.find(({ arcana }) => arcana.name === "fool");
 
         expect(fool.rankUps[0].id).toBe("4-18_evening_fool_rank-1");
+    });
+
+    test("are found by their Arcana", () => {
+        const timeline = new Timeline([]);
+        const socialBonds = [bond.fool, bond.magician];
+        const game = new Game([], {}, null, null, timeline, socialBonds);
+
+        expect(game.socialBond("magician")).toBe(bond.magician);
+    });
+
+    test("refuse an Arcana with no bond in the game", () => {
+        const timeline = new Timeline([]);
+        const socialBonds = [bond.fool, bond.magician];
+        const game = new Game([], {}, null, null, timeline, socialBonds);
+
+        expect(() => game.socialBond("chariot")).toThrow(UnknownSocialBond);
+    });
+});
+
+describe("a Social Link's line as a spoiler", () => {
+    const gameWith = (...completed) => {
+        const save = { log: completed.map(({ id }) => id) };
+        const timeline = new Timeline([]);
+        const socialBonds = [bond.fool, bond.magician];
+
+        return new Game([], save, null, null, timeline, socialBonds);
+    };
+
+    test("is one past rank 1 while its bond isn't formed", () => {
+        expect(gameWith().isSpoiler(kenji)).toBe(true);
+    });
+
+    test("isn't one past rank 1 once its bond is formed", () => {
+        expect(gameWith(streetMusician).isSpoiler(kenji)).toBe(false);
+    });
+
+    test("isn't one at rank 1", () => {
+        expect(gameWith().isSpoiler(streetMusician)).toBe(false);
+    });
+
+    test("isn't one for a story, past rank 1 and unformed", () => {
+        expect(gameWith().isSpoiler(foolRank2)).toBe(false);
     });
 });
 

@@ -15,6 +15,7 @@
 
     const details = $derived(activity.answers ? answers : children);
     const isCompleted = $derived(game.activities.isCompleted(activity));
+    const isSpoiler = $derived(game.isSpoiler(activity));
 
     function onchange(event) {
         event.currentTarget?.checked
@@ -34,7 +35,7 @@
         <text>
             {#if tags} <Tags {tags} /> {/if}
 
-            {activity.text}
+            {#if !isSpoiler} {activity.text} {/if}
 
             {@render withTitle?.()}
 
