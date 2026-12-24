@@ -1,5 +1,7 @@
+@use "sass:map";
+
 // Backgrounds
-$bg-color:         #071330;
+$bg-color:        #071330;
 $bg-color-alt:     #0c1d45;
 
 // Text
@@ -20,7 +22,6 @@ $peach:            #ffa371;
 $orange:           #f8ab5e;
 $amber:            #e9b452;
 $sunflower:        #ffd166;
-$cream:            #fff2b8;
 $mustard:          #d5be51;
 $lemon:            #f3e657;
 $almond:           #faeecd;
@@ -113,23 +114,14 @@ $element-colors: (
     "almighty":  $orchid,
 );
 
-// Skill types, keyed as constants.js names them
-$skill-type-colors: (
-    "slash":     $peach,
-    "strike":    $peach,
-    "pierce":    $peach,
-    "fire":      $scarlet,
-    "ice":       $sky-blue,
-    "elec":      $sunflower,
-    "wind":      $light-green,
-    "light":     $cream,
-    "dark":      $violet,
-    "almighty":  $carnation,
+// Skill types, keyed as constants.js names them. A skill of an element
+// takes its element's colour.
+$skill-type-colors: map.merge($element-colors, (
     "ailment":   $olive,
     "recovery":  $teal,
     "support":   $cornflower,
     "passive":   $light-steel-blue,
-);
+));
 
 // Schedule types, keyed as schedule.yaml names them
 // The stats a stat activity raises, all coloured as "stat"
