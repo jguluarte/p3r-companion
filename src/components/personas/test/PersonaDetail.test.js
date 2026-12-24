@@ -28,8 +28,8 @@ const personas = [
     fixture.arsene,
 ];
 
-const recipesFor = { name: "Recipes for" };
-const recipesUsing = { name: "Recipes using" };
+const fuseMe = { name: "Fuse me" };
+const asAComponent = { name: "As a component" };
 
 beforeEach(() => (page.data.game = new Game(personas)));
 
@@ -45,15 +45,15 @@ function renderDetail(persona) {
 function renderRecipes(persona) {
     renderDetail(persona);
 
-    return screen.getByRole("tabpanel", recipesFor);
+    return screen.getByRole("tabpanel", fuseMe);
 }
 
 async function renderRecipesUsing(persona) {
     renderDetail(persona);
 
-    await chooseTab(recipesUsing);
+    await chooseTab(asAComponent);
 
-    return screen.getByRole("tabpanel", recipesUsing);
+    return screen.getByRole("tabpanel", asAComponent);
 }
 
 function chooseTab(tab) {
@@ -484,9 +484,9 @@ describe("a Persona's fusion recipes", () => {
     test("show the recipes for the Persona first", () => {
         renderDetail(fixture.jackFrost);
 
-        const tab = screen.getByRole("tab", recipesFor);
-        const recipes = screen.getByRole("tabpanel", recipesFor);
-        const using = screen.queryByRole("tabpanel", recipesUsing);
+        const tab = screen.getByRole("tab", fuseMe);
+        const recipes = screen.getByRole("tabpanel", fuseMe);
+        const using = screen.queryByRole("tabpanel", asAComponent);
 
         expect(tab.getAttribute("aria-selected")).toBe("true");
         expect(recipes).toBeTruthy();
@@ -496,11 +496,11 @@ describe("a Persona's fusion recipes", () => {
     test("show the recipes using it once their tab is chosen", async () => {
         renderDetail(fixture.jackFrost);
 
-        await chooseTab(recipesUsing);
+        await chooseTab(asAComponent);
 
-        const tab = screen.getByRole("tab", recipesUsing);
-        const recipes = screen.queryByRole("tabpanel", recipesFor);
-        const using = screen.getByRole("tabpanel", recipesUsing);
+        const tab = screen.getByRole("tab", asAComponent);
+        const recipes = screen.queryByRole("tabpanel", fuseMe);
+        const using = screen.getByRole("tabpanel", asAComponent);
 
         expect(tab.getAttribute("aria-selected")).toBe("true");
         expect(using).toBeTruthy();
@@ -510,9 +510,9 @@ describe("a Persona's fusion recipes", () => {
     test("show a special fusion's recipe first", () => {
         renderDetail(fixture.blackFrost);
 
-        const tab = screen.getByRole("tab", recipesFor);
-        const recipe = screen.getByRole("tabpanel", recipesFor);
-        const using = screen.queryByRole("tabpanel", recipesUsing);
+        const tab = screen.getByRole("tab", fuseMe);
+        const recipe = screen.getByRole("tabpanel", fuseMe);
+        const using = screen.queryByRole("tabpanel", asAComponent);
 
         expect(tab.getAttribute("aria-selected")).toBe("true");
         expect(recipe).toBeTruthy();
@@ -529,7 +529,7 @@ describe("a Persona's fusion recipes", () => {
         test("narrow a list to the rows naming the text", async () => {
             renderDetail(fixture.jackFrost);
 
-            const recipes = screen.getByRole("tabpanel", recipesFor);
+            const recipes = screen.getByRole("tabpanel", fuseMe);
 
             await filterBy(recipes, fixture.silky.name);
 
@@ -541,12 +541,12 @@ describe("a Persona's fusion recipes", () => {
         test("leave the other list whole", async () => {
             renderDetail(fixture.jackFrost);
 
-            const recipes = screen.getByRole("tabpanel", recipesFor);
+            const recipes = screen.getByRole("tabpanel", fuseMe);
 
             await filterBy(recipes, fixture.silky.name);
-            await chooseTab(recipesUsing);
+            await chooseTab(asAComponent);
 
-            const using = screen.getByRole("tabpanel", recipesUsing);
+            const using = screen.getByRole("tabpanel", asAComponent);
 
             expect(rowsIn(using)).toEqual([
                 [fixture.kingFrost.name, fixture.silky.name],
@@ -557,7 +557,7 @@ describe("a Persona's fusion recipes", () => {
         test("show every row again once the text is cleared", async () => {
             renderDetail(fixture.jackFrost);
 
-            const recipes = screen.getByRole("tabpanel", recipesFor);
+            const recipes = screen.getByRole("tabpanel", fuseMe);
 
             await filterBy(recipes, fixture.silky.name);
             await filterBy(recipes, "");
@@ -571,7 +571,7 @@ describe("a Persona's fusion recipes", () => {
         test("are None where no row names the text", async () => {
             renderDetail(fixture.jackFrost);
 
-            const recipes = screen.getByRole("tabpanel", recipesFor);
+            const recipes = screen.getByRole("tabpanel", fuseMe);
 
             await filterBy(recipes, fixture.forneus.name);
 
@@ -582,12 +582,12 @@ describe("a Persona's fusion recipes", () => {
             const props = { persona: fixture.jackFrost };
             const { rerender } = render(PersonaDetail, { props });
 
-            const recipes = screen.getByRole("tabpanel", recipesFor);
+            const recipes = screen.getByRole("tabpanel", fuseMe);
 
             await filterBy(recipes, fixture.silky.name);
             await rerender({ persona: fixture.omoikane });
 
-            const next = screen.getByRole("tabpanel", recipesFor);
+            const next = screen.getByRole("tabpanel", fuseMe);
 
             expect(within(next).getByRole("searchbox").value).toBe("");
         });

@@ -32,7 +32,7 @@
             aria-selected={!isUsingChosen}
             onclick={showRecipesFor}
         >
-            Recipes for
+            Fuse me
         </button>
 
         <button
@@ -41,7 +41,7 @@
             aria-selected={isUsingChosen}
             onclick={showRecipesUsing}
         >
-            Recipes using
+            As a component
         </button>
     </tablist>
 

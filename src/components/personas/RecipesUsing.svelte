@@ -18,7 +18,7 @@
 </script>
 
 <recipes-using>
-    <title>Recipes using {persona.name}</title>
+    <title>As a component</title>
 
     <input
         type="search"

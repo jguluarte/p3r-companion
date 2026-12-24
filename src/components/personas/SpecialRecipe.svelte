@@ -13,7 +13,7 @@
 </script>
 
 <special-recipe>
-    <title>Recipe for {persona.name}</title>
+    <title>Fuse me</title>
 
     {#each ingredients as ingredient (ingredient.name)}
         <Ingredient persona={ingredient} />

@@ -17,7 +17,7 @@
 </script>
 
 <recipes>
-    <title>Recipes for {persona.name}</title>
+    <title>Fuse me</title>
 
     <input
         type="search"
