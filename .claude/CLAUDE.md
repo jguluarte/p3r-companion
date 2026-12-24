@@ -62,6 +62,10 @@ sizes. The page has no browser test; whether Storybook makes a smoke test
 unneeded is open with him: "I think the smoke tests might not be needed now
 that we have storybook?" The jsdom tests stay for now.
 
+The data tests check that every data file fits where it is supposed to, once
+everything is loaded: "The data tests are important now too - it makes sure
+everything fits where it is supposed to - provided everything is loaded."
+
 ## The Svelte page's shape
 
 From his reviews of the rebuild:
