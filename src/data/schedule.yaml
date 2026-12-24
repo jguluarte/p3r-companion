@@ -185,7 +185,8 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F, pick "just wanted to talk"
+      text: Talk to Chihiro on 2F
+      answers: ["just wanted to talk"]
     - type: social
       arcana: chariot
       text: Kazushi
@@ -219,7 +220,8 @@
   after_school:
     - type: social
       arcana: justice
-      text: Talk to Chihiro on 2F, pick "I'm a guy"
+      text: Talk to Chihiro on 2F
+      answers: ["I'm a guy"]
     - type: social
       arcana: hierophant
       text: Old couple
@@ -322,7 +324,8 @@
     - type: social
       arcana: hanged man
       location: naganaki shrine
-      text: Give Maiko the Weird Takoyaki and Mad Bull, pick "Of course."
+      text: Give Maiko the Weird Takoyaki and Mad Bull
+      answers: ["Of course."]
     - location: velvet room
       text: Summon Valkyrie from the compendium
     - type: social
@@ -2224,9 +2227,8 @@
     - location: school
       text: "Class question: any answer"
   after_school:
-    - text: >-
-        Talk to Mitsuru, pick "Wait a minute" (sets up Shinjiro's next Linked
-        Episode)
+    - text: Talk to Mitsuru (sets up Shinjiro's next Linked Episode)
+      answers: ["Wait a minute"]
     - type: social
       arcana: justice
       text: Chihiro
