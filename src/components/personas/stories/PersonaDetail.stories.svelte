@@ -10,14 +10,35 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import PersonaDetailSketchC from "../PersonaDetailSketchC.svelte";
 
+    const personas = [
+        fixture.pixie,
+        fixture.silky,
+        fixture.omoikane,
+        fixture.jackFrost,
+    ];
+
+    const registered = [fixture.pixie.name, fixture.omoikane.name];
+
+    const game = new Game(personas, registered);
+    const page = { data: { game } };
+
     const { Story } = defineMeta({
         title: "Personas/PersonaDetail",
         component: PersonaDetail,
         render: inMain,
+        parameters: { sveltekit_experimental: { state: { page } } },
     });
 
-    const game = Game.new();
-    const jackFrost = game.persona("Jack Frost");
+    // registered: a few Personas the player can have in April
+    const april = new Game(Game.new().personas, [
+        "Orpheus",
+        "Pixie",
+        "Apsaras",
+        "Nekomata",
+        "Jack Frost",
+    ]);
+
+    const archangel = april.persona("Archangel");
 
     const pixieWithEachAffinity = Persona.fromYAML({
         ...fixture.raw.pixie,
@@ -33,7 +54,12 @@
 
     const onPersonaPage = {
         sveltekit_experimental: {
-            state: { page: { route: { id: "/personas/[name]" } } },
+            state: {
+                page: {
+                    data: { game: april },
+                    route: { id: "/personas/[name]" },
+                },
+            },
         },
     };
 
@@ -53,7 +79,7 @@
 <Story name="PersonaDetail" args={{ persona: fixture.jackFrost }} />
 
 {#snippet sketchC(args)}
-    <Header {game} showActiveSchedule={() => {}} bind:height={headerHeight} />
+    <Header game={april} showActiveSchedule={() => {}} bind:height={headerHeight} />
 
     <main style:--header-height="{headerHeight}px">
         <PersonaDetailSketchC {...args} />
@@ -63,7 +89,7 @@
 <Story
     name="Sketch C, iPhone"
     template={sketchC}
-    args={{ persona: jackFrost }}
+    args={{ persona: archangel }}
     parameters={onPersonaPage}
     globals={on("iPhone")}
 />
@@ -71,7 +97,7 @@
 <Story
     name="Sketch C, iPad portrait"
     template={sketchC}
-    args={{ persona: jackFrost }}
+    args={{ persona: archangel }}
     parameters={onPersonaPage}
     globals={on("iPadPortrait")}
 />
@@ -79,7 +105,7 @@
 <Story
     name="Sketch C, iPad landscape"
     template={sketchC}
-    args={{ persona: jackFrost }}
+    args={{ persona: archangel }}
     parameters={onPersonaPage}
     globals={on("iPadLandscape")}
 />
@@ -87,7 +113,7 @@
 <Story
     name="Sketch C, computer"
     template={sketchC}
-    args={{ persona: jackFrost }}
+    args={{ persona: archangel }}
     parameters={onPersonaPage}
     globals={on("computer")}
 />

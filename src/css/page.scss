@@ -32,6 +32,8 @@ $arcana-corner-radius: 10px;
 $persona-hold: 2s;
 $persona-leave: 0.3s;
 
+$unregistered-opacity: 0.7;
+
 @mixin label($tracking: 0.06em) {
     font: $label-font;
     letter-spacing: $tracking;
@@ -74,6 +76,13 @@ $persona-leave: 0.3s;
 @mixin time-of-day {
     @include label(0.05em);
     line-height: 1.3;
+}
+
+@mixin persona-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: tint(var(--arcana-color), 70%);
+    text-underline-offset: 3px;
 }
 
 @mixin check-box {
@@ -488,9 +497,27 @@ main {
             font-size: var(--subheading-size);
         }
 
-        affinities {
+        affinities,
+        moveset,
+        recipes {
             display: grid;
             gap: var(--title-gap);
+        }
+
+        pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        ingredient {
+            a {
+                @include persona-link;
+            }
+
+            &[data-registered="false"] {
+                color: $text-color-alt;
+                opacity: $unregistered-opacity;
+            }
         }
 
         elemental-affinities {
@@ -595,6 +622,16 @@ main {
                         color: var(--arcana-color);
                     }
                 }
+            }
+        }
+
+        moveset {
+            type {
+                text-transform: capitalize;
+            }
+
+            description {
+                display: block;
             }
         }
     }
@@ -1477,10 +1514,7 @@ month {
             }
 
             a {
-                font-weight: 600;
-                text-decoration: underline;
-                text-decoration-color: tint(var(--arcana-color), 70%);
-                text-underline-offset: 3px;
+                @include persona-link;
             }
 
             level {
