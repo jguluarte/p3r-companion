@@ -1,4 +1,3 @@
-import { ARCANA } from "@constants";
 import { Arcana } from "@js/arcana/arcana.js";
 
 export class SocialBond {
@@ -12,8 +11,7 @@ export class SocialBond {
     }
 
     static every(activities) {
-        const arcanas = Object.values(ARCANA).map((name) => new Arcana(name));
-        const withBond = arcanas.filter((arcana) => arcana.socialBond);
+        const withBond = Arcana.every().filter((arcana) => arcana.socialBond);
 
         return withBond.map((arcana) => new SocialBond(arcana, activities));
     }

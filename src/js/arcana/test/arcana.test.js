@@ -1,5 +1,8 @@
+import jsyaml from "js-yaml";
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
+
+import arcanaYaml from "@data/arcana.yaml?raw";
 
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
@@ -38,5 +41,13 @@ describe("an Arcana's YAML", () => {
         const fool = { name: "fool", socialBond: { character: "S.E.E.S." } };
 
         expect(() => Arcana.fromYAML(fool)).toThrow(ZodError);
+    });
+});
+
+describe("every Arcana", () => {
+    test("comes in arcana.yaml's order", () => {
+        const names = jsyaml.load(arcanaYaml).map(({ name }) => name);
+
+        expect(Arcana.every().map(({ name }) => name)).toEqual(names);
     });
 });

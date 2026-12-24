@@ -1,4 +1,7 @@
+import jsyaml from "js-yaml";
 import { describe, expect, test } from "vitest";
+
+import arcanaYaml from "@data/arcana.yaml?raw";
 
 import { Arcana } from "@js/arcana/arcana.js";
 import { SocialBond } from "@js/social_bond/social_bond.js";
@@ -35,5 +38,16 @@ describe("a Social Bond's rank-ups", () => {
         const fool = new SocialBond(arcana, schedule);
 
         expect(fool.rankUps).toEqual([foolRank1, foolRank2]);
+    });
+});
+
+describe("every Social Bond", () => {
+    test("comes from an Arcana's entry, in arcana.yaml's order", () => {
+        const entries = jsyaml.load(arcanaYaml).filter((e) => e.social_bond);
+        const names = entries.map(({ name }) => name);
+
+        const bonds = SocialBond.every([]);
+
+        expect(bonds.map(({ arcana }) => arcana.name)).toEqual(names);
     });
 });

@@ -31,6 +31,10 @@ export class Arcana {
 
         return new Arcana(data.name, data.social_bond);
     }
+
+    static every() {
+        return [...Arcana.#ARCANA.values()];
+    }
 }
 
 export class UnknownArcana extends Error {
