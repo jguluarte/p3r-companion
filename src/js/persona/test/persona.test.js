@@ -111,6 +111,19 @@ describe("whether a Persona is DLC", () => {
     });
 });
 
+describe("a Persona's prerequisites", () => {
+    test("are none where the data leaves them unsaid", () => {
+        expect(fixture.jackFrost.prerequisites).toEqual([]);
+    });
+
+    test("are refused in a type the game doesn't have", () => {
+        const prerequisite = [{ dlc_pack: "p5r-1" }];
+        const arsene = { ...fixture.raw.arsene, prerequisite };
+
+        expect(() => Persona.fromYAML(arsene)).toThrow(ZodError);
+    });
+});
+
 describe("a Persona's stats", () => {
     test("hold the data's value for a stat", () => {
         const magic = fixture.raw.jackFrost.stats[STAT.magic];
