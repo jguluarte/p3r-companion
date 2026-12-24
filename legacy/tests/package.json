@@ -1,8 +1,0 @@
-{
-  "name": "p3r-companion-tests",
-  "private": true,
-  "description": "Unit tests, and checks that drive the built page in WebKit",
-  "devDependencies": {
-    "vitest": "~4.0.18"
-  }
-}
