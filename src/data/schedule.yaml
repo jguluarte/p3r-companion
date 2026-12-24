@@ -243,7 +243,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: 'Chihiro on 2F: "Hello.", then "Let''s hang out."'
+      location: school
+      text: Talk to Chihiro on 2F
+      answers: ["Hello.", "Let's hang out."]
     - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
     - type: social
@@ -384,7 +386,7 @@
         (missable)
     - type: money
       location: club escapade
-      text: Rarity fortune reading for more money tonight (optional)
+      text: "Optional: Rarity fortune reading for more money tonight"
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
