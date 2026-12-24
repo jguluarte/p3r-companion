@@ -1129,7 +1129,8 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - location: tartarus
+    - flags: [missable]
+      location: tartarus
       sub_location: 50F
       text: >-
         Rescue the missing person
