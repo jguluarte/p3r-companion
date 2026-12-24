@@ -1,6 +1,7 @@
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import { JOB } from "@constants";
 import * as model from "@js/schedule/activity.js";
 import * as schema from "@js/schedule/schema.js";
 
@@ -21,6 +22,12 @@ describe("an activity", () => {
 
     test("for a part-time job raises the stats its job raises", () => {
         expect(fixture.washDishes.stat).toEqual(["charm", "courage"]);
+    });
+
+    test("for every job lists the stats it raises", () => {
+        for (const job of Object.values(JOB)) {
+            expect(new model.Job({ job }).stat).toBeInstanceOf(Array);
+        }
     });
 
     test("for a request is a Request", () => {
@@ -139,6 +146,15 @@ describe("an activity's entry", () => {
 
         expect(washDishes.type).toBe("job");
         expect(washDishes.text).toBe("Part-time job");
+    });
+
+    test("for a job keeps its own text", () => {
+        const text = "Part-time job (Closing)";
+        const raw = { ...fixture.raw.washDishes, text };
+
+        const washDishes = schema.ActivityTypes.parse(raw);
+
+        expect(washDishes.text).toBe(text);
     });
 
     test("refuses a job the game doesn't have", () => {

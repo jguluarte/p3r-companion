@@ -3270,10 +3270,9 @@
 
 - date: 2009-12-29
   daytime:
-    - type: money
+    - job: screen shot
       location: station
-      sub_location: screen shot
-      text: Work the part-time job (The Grindset Mindset)
+      text: Part-time job (The Grindset Mindset)
   evening:
     - text: Watch TV with Yukari
 

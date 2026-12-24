@@ -54,7 +54,7 @@ export const Stat = Activity.safeExtend({
 export const Job = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.JOB),
     job: z.enum(JOB),
-    text: auto("Part-time job"),
+    text: z.string().default("Part-time job"),
 });
 
 export const Request = Activity.safeExtend({
