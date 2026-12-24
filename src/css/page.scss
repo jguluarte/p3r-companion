@@ -694,6 +694,366 @@ elemental-affinities {
 }
 
 // ===========================
+// Persona, on one screen
+// ===========================
+
+$panel-gap: 12px;
+$panel-corner-radius: 10px;
+
+// the least width with room for the fusions beside the battle panels
+$page-width-landscape: 1100px;
+
+@mixin roomy-screen {
+    @media (width >= $page-width-tablet) and (height > $page-height-phone) {
+        @content;
+    }
+}
+
+@mixin tight-screen {
+    @media (width < $page-width-tablet), (height <= $page-height-phone) {
+        @content;
+    }
+}
+
+@mixin landscape-screen {
+    @media (width >= $page-width-landscape) and (height > $page-height-phone) {
+        @content;
+    }
+}
+
+@mixin panel {
+    padding: 10px 14px;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: $panel-corner-radius;
+}
+
+// Whatever holds the page, the app's body or a story's root: the header
+// takes its own height and the Persona gets the rest of the screen
+:has(> main > persona.one-screen) {
+    @include roomy-screen {
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        height: 100dvh;
+    }
+}
+
+main:has(> persona.one-screen) {
+    @include roomy-screen {
+        width: 100%;
+        margin-block: 0;
+    }
+}
+
+main > persona.one-screen {
+    $skill-level-width: 46px;
+    $stat-row-most-height: 48px;
+    $recipe-row-height: 40px;
+    $fusions-least-height: 140px;
+    $fusions-text-size: 14px;
+
+    --name-size: 24px;
+    --header-gap: 10px;
+    --subheading-size: 11px;
+    --skill-row-height: 40px;
+    --stat-columns: 1fr;
+    --stat-gap: 6px;
+    --bar-height: 10px;
+    --element-columns: 5;
+    --element-stamp-size: 30px;
+    --element-inset: 8px 2px;
+    --element-gap: 2px;
+
+    gap: $panel-gap;
+    padding-block: $panel-gap;
+
+    @include roomy-screen {
+        --name-size: 30px;
+        --header-gap: 14px;
+        --skill-row-height: 44px;
+        --stat-gap: 10px;
+        --bar-height: 14px;
+        --element-stamp-size: 60px;
+        --element-inset: 14px 4px 12px;
+        --element-gap: 4px;
+        --element-name-size: 13px;
+        --element-affinity-size: 14px;
+
+        grid-template:
+            "header     header" auto
+            "affinities skills" auto
+            "stats      skills" auto
+            "fusions    fusions" minmax($fusions-least-height, 1fr);
+        grid-template-columns: 5fr 3fr;
+        height: 100%;
+
+        > header {
+            grid-area: header;
+        }
+
+        elemental-affinities {
+            grid-area: affinities;
+        }
+
+        skills {
+            grid-area: skills;
+        }
+
+        stats {
+            grid-area: stats;
+        }
+
+        fusions {
+            grid-area: fusions;
+        }
+    }
+
+    @include landscape-screen {
+        grid-template:
+            "header     header fusions" auto
+            "affinities skills fusions" auto
+            "stats      skills fusions" minmax(0, 1fr);
+        grid-template-columns: 5fr 3fr 4fr;
+    }
+
+    // A phone shows the battle panels or the fusions, as its tab says
+    @include tight-screen {
+        &:has(nav [value="battle"]:checked) fusions,
+        &:has(nav [value="fusions"]:checked) elemental-affinities,
+        &:has(nav [value="fusions"]:checked) skills,
+        &:has(nav [value="fusions"]:checked) stats {
+            display: none;
+        }
+    }
+
+    // a panel's edge sets a title apart, so no header is ruled off
+    header {
+        align-items: center;
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    registered {
+        margin-left: auto;
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: $bar-button-size;
+
+            @include label;
+            color: $text-color-alt;
+            cursor: pointer;
+        }
+
+        input {
+            @include check-box;
+
+            margin: 0;
+            border-color: var(--arcana-color);
+        }
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        border: $edge;
+        border-radius: $panel-corner-radius;
+        overflow: hidden;
+
+        @include roomy-screen {
+            display: none;
+        }
+
+        label {
+            display: grid;
+            place-items: center;
+            min-height: $bar-button-size;
+
+            @include label(0.08em);
+            font-size: 12px;
+            color: $text-color-alt;
+            cursor: pointer;
+
+            &:has(:checked) {
+                color: $text-color;
+                background: $bg-color-alt;
+            }
+        }
+
+        input {
+            position: absolute;
+            appearance: none;
+        }
+    }
+
+    // Five across at every width, ruled by the gaps between the cells
+    elemental-affinities {
+        gap: 1px;
+        background: $border;
+
+        // both rows one height, whichever cells carry a stamp
+        @include roomy-screen {
+            grid-auto-rows: 1fr;
+        }
+
+        element {
+            grid-template-areas:
+                "stamp"
+                "element"
+                "affinity";
+            border: 0;
+        }
+    }
+
+    skills {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 6px;
+
+        @include panel;
+
+        learned {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-content: start;
+            column-gap: 14px;
+            overflow: auto;
+
+            @include roomy-screen {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        move {
+            display: grid;
+            grid-template-columns: $skill-level-width 1fr;
+            align-items: center;
+            gap: 8px;
+            min-height: var(--skill-row-height);
+
+            line-height: 1.2;
+            border-top: $edge;
+        }
+
+        innate,
+        level {
+            @include label;
+            color: $text-color-alt;
+        }
+
+        innate {
+            color: var(--arcana-color);
+        }
+
+        name {
+            font-weight: 600;
+        }
+    }
+
+    // The best stat alone takes the Arcana's colour
+    stats {
+        @include panel;
+
+        // a row opens up as the panel grows, to a height that keeps
+        // the five reading as one spread
+        @include landscape-screen {
+            grid-template-rows: auto;
+            grid-auto-rows: minmax(auto, $stat-row-most-height);
+            align-content: start;
+        }
+
+        segment.lit {
+            background: tint($text-color-alt, 70%, $bar-track);
+        }
+
+        .highest segment.lit {
+            background: var(--arcana-color);
+        }
+    }
+
+    fusions {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 8px;
+
+        @include panel;
+
+        header {
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 8px;
+            min-height: $bar-button-size;
+            padding: 0 10px;
+
+            font-size: $fusions-text-size;
+            text-align: left;
+
+            // both phrases share a cell, so the button keeps one size
+            creating,
+            using {
+                grid-area: 1 / 1;
+            }
+
+            using {
+                visibility: hidden;
+            }
+
+            svg {
+                width: 16px;
+                height: 16px;
+
+                fill: none;
+                stroke: currentcolor;
+                stroke-width: 1.6;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+        }
+
+        &.using button {
+            creating {
+                visibility: hidden;
+            }
+
+            using {
+                visibility: visible;
+            }
+        }
+
+        // ruled a recipe apart, so the frame shows how many fit
+        recipes {
+            min-height: 3 * $recipe-row-height;
+            overflow: auto;
+
+            background: repeating-linear-gradient(
+                transparent 0 calc($recipe-row-height - 1px),
+                $border calc($recipe-row-height - 1px) $recipe-row-height
+            );
+        }
+
+        note {
+            display: grid;
+            align-items: center;
+            height: $recipe-row-height;
+
+            font-size: $fusions-text-size;
+            color: $text-color-alt;
+        }
+    }
+}
+
+// ===========================
 // Persona list
 // ===========================
 
