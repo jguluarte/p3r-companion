@@ -6,7 +6,7 @@
     import Ingredient from "./Ingredient.svelte";
     import PersonaLink from "./PersonaLink.svelte";
 
-    let { persona } = $props();
+    let { persona, ...panel } = $props();
 
     const { normalFusion, compendium } = page.data.game;
     const filter = new NameFilter();
@@ -17,7 +17,7 @@
     );
 </script>
 
-<recipes-using>
+<starting-from {...panel}>
     <title>As a component</title>
 
     <input
@@ -27,7 +27,7 @@
     />
 
     {#each recipes as { partner, result } (partner.name)}
-        <recipe>
+        <fusion>
             <Ingredient persona={partner} />
 
             <result
@@ -38,10 +38,10 @@
                 <arcana>{result.arcana.name}</arcana>
                 <level>Lvl {result.level}</level>
             </result>
-        </recipe>
+        </fusion>
     {/each}
 
     {#if !recipes.length}
         <none>None</none>
     {/if}
-</recipes-using>
+</starting-from>

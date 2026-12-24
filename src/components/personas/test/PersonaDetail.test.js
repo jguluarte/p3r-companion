@@ -77,7 +77,7 @@ function filterBy(panel, text) {
 }
 
 function rowsIn(panel) {
-    const rows = panel.querySelectorAll("pair, recipe");
+    const rows = panel.querySelectorAll("pair, fusion");
 
     return [...rows].map(namesIn);
 }
@@ -466,7 +466,7 @@ describe("a Persona's recipes using it", () => {
 
         test("list each partner with their result", async () => {
             const recipes = await renderRecipesUsing(fixture.omoikane);
-            const rows = [...recipes.querySelectorAll("recipe")];
+            const rows = [...recipes.querySelectorAll("fusion")];
 
             expect(rows.map(namesIn)).toEqual([
                 [fixture.pixie.name, fixture.jackFrost.name],
@@ -537,7 +537,7 @@ describe("a Persona's recipes using it", () => {
 
     test("are listed for a special fusion", async () => {
         const recipes = await renderRecipesUsing(fixture.blackFrost);
-        const rows = [...recipes.querySelectorAll("recipe")];
+        const rows = [...recipes.querySelectorAll("fusion")];
 
         expect(rows.map(namesIn)).toEqual([
             [fixture.jackFrost.name, fixture.omoikane.name],
@@ -590,7 +590,7 @@ describe("a Persona's fusion recipes", () => {
     test("are left off for a DLC Persona", () => {
         const detail = renderDetail(fixture.arsene);
 
-        expect(detail.querySelector("fusion-recipes")).toBeNull();
+        expect(detail.querySelector("fusions")).toBeNull();
     });
 
     describe("filtered by name", () => {

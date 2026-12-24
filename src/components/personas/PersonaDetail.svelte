@@ -60,12 +60,11 @@
     {/key}
 
     {#if isFusable}
-        <fusion
+        <FusionRecipes
+            {persona}
             role="tabpanel"
             aria-labelledby="{id}-fusion"
             hidden={!isFusionChosen}
-        >
-            <FusionRecipes {persona} />
-        </fusion>
+        />
     {/if}
 </persona>

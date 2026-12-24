@@ -1,22 +1,10 @@
 <script>
-    import { FUSION } from "@constants";
-
     import Recipes from "./Recipes.svelte";
     import RecipesUsing from "./RecipesUsing.svelte";
-    import SpecialRecipe from "./SpecialRecipe.svelte";
 
-    let { persona } = $props();
+    let { persona, ...panel } = $props();
 
     const id = $props.id();
-
-    const _map = new Map([
-        [FUSION.normal,  Recipes],
-        [FUSION.special, SpecialRecipe],
-    ]);
-
-    const RecipesFor = $derived(
-        _map.get(persona.fusionType)
-    );
 
     let isUsingChosen = $state(false);
 
@@ -24,7 +12,7 @@
     const showRecipesUsing = () => isUsingChosen = true;
 </script>
 
-<fusion-recipes>
+<fusions {...panel}>
     <tablist role="tablist">
         <button
             id="{id}-for"
@@ -46,20 +34,18 @@
     </tablist>
 
     {#key persona}
-        <tabpanel
+        <Recipes
+            {persona}
             role="tabpanel"
             aria-labelledby="{id}-for"
             hidden={isUsingChosen}
-        >
-            <RecipesFor {persona} />
-        </tabpanel>
+        />
 
-        <tabpanel
+        <RecipesUsing
+            {persona}
             role="tabpanel"
             aria-labelledby="{id}-using"
             hidden={!isUsingChosen}
-        >
-            <RecipesUsing {persona} />
-        </tabpanel>
+        />
     {/key}
-</fusion-recipes>
+</fusions>
