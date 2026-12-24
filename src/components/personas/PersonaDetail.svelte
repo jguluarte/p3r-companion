@@ -1,6 +1,6 @@
 <script>
     import Stats from "./Stats.svelte";
-    import Recipes from "./Recipes.svelte";
+    import NormalRecipes from "./NormalRecipes.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -21,6 +21,6 @@
     <Stats {persona} />
 
     {#if !persona.isSpecialFusion && !persona.isDLC}
-        <Recipes {persona} />
+        <NormalRecipes {persona} />
     {/if}
 </persona>
