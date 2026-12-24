@@ -71,6 +71,81 @@ export const jackFrost = {
     },
 };
 
+export const omoikane = {
+    name: "Omoikane",
+    arcana: "hierophant",
+    level: 7,
+    stats: {
+        [STAT.strength]: 4,
+        [STAT.magic]: 8,
+        [STAT.endurance]: 6,
+        [STAT.agility]: 4,
+        [STAT.luck]: 6,
+    },
+    defenses: {
+        [ELEMENT.elec]: AFFINITY.resist,
+        [ELEMENT.dark]: AFFINITY.weak,
+    },
+    moveset: { innate: "Zio" },
+};
+
+export const forneus = {
+    name: "Forneus",
+    arcana: "emperor",
+    level: 7,
+    stats: {
+        [STAT.strength]: 5,
+        [STAT.magic]: 6,
+        [STAT.endurance]: 7,
+        [STAT.agility]: 6,
+        [STAT.luck]: 4,
+    },
+    defenses: {
+        [ELEMENT.ice]: AFFINITY.resist,
+        [ELEMENT.elec]: AFFINITY.weak,
+    },
+    moveset: { innate: "Bufu" },
+};
+
+export const silky = {
+    name: "Silky",
+    arcana: "lovers",
+    level: 5,
+    stats: {
+        [STAT.strength]: 3,
+        [STAT.magic]: 7,
+        [STAT.endurance]: 3,
+        [STAT.agility]: 4,
+        [STAT.luck]: 5,
+    },
+    defenses: {
+        [ELEMENT.fire]: AFFINITY.weak,
+        [ELEMENT.ice]: AFFINITY.resist,
+        [ELEMENT.elec]: AFFINITY.weak,
+    },
+    moveset: { innate: "Bewilder" },
+};
+
+export const tamLin = {
+    name: "Tam Lin",
+    arcana: "lovers",
+    level: 13,
+    stats: {
+        [STAT.strength]: 12,
+        [STAT.magic]: 11,
+        [STAT.endurance]: 8,
+        [STAT.agility]: 10,
+        [STAT.luck]: 5,
+    },
+    defenses: {
+        [ELEMENT.slash]: AFFINITY.resist,
+        [ELEMENT.elec]: AFFINITY.null,
+        [ELEMENT.light]: AFFINITY.resist,
+        [ELEMENT.dark]: AFFINITY.weak,
+    },
+    moveset: { innate: "Power Slash" },
+};
+
 export const blackFrost = {
     name: "Black Frost",
     arcana: "fool",
