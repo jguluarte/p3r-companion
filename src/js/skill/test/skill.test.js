@@ -8,17 +8,17 @@ import { Skill, UnknownSkill } from "@js/skill/skill.js";
 const agi = {
     type: SKILL_TYPE.fire,
     cost: "3 SP",
-    effect: "Weak Fire damage to one foe",
+    description: "Weak Fire damage to one foe",
 };
 
 describe("a skill", () => {
-    test("has its name, type, cost and effect", () => {
+    test("has its name, type, cost and description", () => {
         const skill = new Skill("Agi");
 
         expect(skill.name).toBe("Agi");
         expect(skill.type).toBe(SKILL_TYPE.fire);
         expect(skill.cost).toBe("3 SP");
-        expect(skill.effect).toBe("Weak Fire damage to one foe");
+        expect(skill.description).toBe("Weak Fire damage to one foe");
     });
 
     test("is the one skill of its name", () => {
@@ -60,11 +60,11 @@ describe("a skill's cost", () => {
     });
 });
 
-describe("a skill's effect", () => {
+describe("a skill's description", () => {
     test("is left out where no source gives it", () => {
-        const { effect, ...skill } = agi;
+        const { description, ...skill } = agi;
 
-        expect(Schema.parse(skill).effect).toBeUndefined();
+        expect(Schema.parse(skill).description).toBeUndefined();
     });
 });
 

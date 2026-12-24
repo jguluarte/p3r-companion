@@ -15,7 +15,7 @@ export class Skill {
         this.name = name;
         this.type = data.type;
         this.cost = data.cost;
-        this.effect = data.effect;
+        this.description = data.description;
         this.unsure = data.unsure;
 
         Skill.#SKILLS.set(name, this);

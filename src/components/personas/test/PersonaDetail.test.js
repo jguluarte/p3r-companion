@@ -229,13 +229,13 @@ describe("a Persona's moves", () => {
         expect(within(bufu).getByText("Innate")).toBeTruthy();
     });
 
-    test("show a move's type, cost and effect", () => {
+    test("show a move's type, cost and description", () => {
         const mabufu = within(renderMoves(fixture.jackFrost)[2]);
-        const effect = "Weak Ice damage to all foes, 10% chance of Freeze";
+        const description = "Weak Ice damage to all foes, 10% chance of Freeze";
 
         expect(mabufu.getByText(SKILL_TYPE.ice)).toBeTruthy();
         expect(mabufu.getByText("10 SP")).toBeTruthy();
-        expect(mabufu.getByText(effect)).toBeTruthy();
+        expect(mabufu.getByText(description)).toBeTruthy();
     });
 
     test("show no cost for a passive", () => {

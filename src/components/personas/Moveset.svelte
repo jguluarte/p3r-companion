@@ -16,7 +16,7 @@
             <name>{move.skill.name}</name>
             <type>{move.skill.type}</type>
             <cost>{move.skill.cost}</cost>
-            <effect>{move.skill.effect}</effect>
+            <description>{move.skill.description}</description>
         </move>
     {/each}
 </moveset>
