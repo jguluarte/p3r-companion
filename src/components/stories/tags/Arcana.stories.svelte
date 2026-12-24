@@ -20,7 +20,6 @@
 
     const entryOf = (arcana) => ({ type: ACTIVITY_TYPES.SOCIAL, arcana, text });
     const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
-    const namesOf = (majorArcana) => [...majorArcana].map(({ name }) => name);
 </script>
 
 {#snippet inDay(args)}
@@ -34,7 +33,7 @@
 {/snippet}
 
 <Story name="All" asChild>
-    {@render inDay({ arcanas: namesOf(page.data.majorArcana) })}
+    {@render inDay({ arcanas: [...page.data.arcana.keys()] })}
 </Story>
 <Story name="Fool" args={{ arcanas: ["fool"] }} />
 <Story name="Magician" args={{ arcanas: ["magician"] }} />

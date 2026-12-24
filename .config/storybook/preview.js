@@ -3,13 +3,17 @@ import "./preview.scss";
 
 import { init } from "../../src/hooks.client.js";
 import { Game } from "../../src/js/core/game.svelte.js";
-import { MajorArcana } from "../../src/js/arcana/arcana.svelte.js";
+import { loadArcanaFromYAML } from "../../src/js/arcana/arcana.svelte.js";
 
 init();
 
-const data = { game: Game.new(), majorArcana: MajorArcana.load() };
+const data = { game: Game.new() };
 
 export default {
+    async beforeAll() {
+        data.arcana = await loadArcanaFromYAML();
+    },
+
     parameters: {
         layout: "fullscreen",
 
