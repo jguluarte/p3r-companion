@@ -10,11 +10,14 @@ import {
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import * as bond from "@js/social_bond/test/fixtures.js";
+import { Persona } from "@js/persona/persona.js";
 import { UnknownPersona } from "@js/core/roster.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { Device, Account } from "@js/core/storage.js";
+import { SocialBond } from "@js/social_bond/social_bond.js";
 import {
     foolRank1,
+    foolRank10,
     stayAwake,
     buyTakoyaki,
 } from "@js/schedule/test/fixtures.js";
@@ -56,6 +59,43 @@ describe("the game's available Personas", () => {
             fixture.jackFrost,
             fixture.arsene,
         ]);
+    });
+});
+
+describe("the game's available Personas, by what holds them back", () => {
+    const timeline = new Timeline([]);
+    const fool = SocialBond.fromYAML(bond.raw.fool, [foolRank1, foolRank10]);
+
+    test("leave out the one a bond rewards until it is at rank 10", () => {
+        const personas = [fixture.jackFrost, fixture.blackFrost];
+        const save = { log: [foolRank1.id] };
+        const game = new Game(personas, save, null, null, timeline, [fool]);
+
+        expect(game.availablePersonas).toEqual([fixture.jackFrost]);
+    });
+
+    test("hold the one a bond rewards once it is at rank 10", () => {
+        const personas = [fixture.jackFrost, fixture.blackFrost];
+        const save = { log: [foolRank10.id] };
+        const game = new Game(personas, save, null, null, timeline, [fool]);
+
+        expect(game.availablePersonas).toEqual([
+            fixture.jackFrost,
+            fixture.blackFrost,
+        ]);
+    });
+
+    test("leave out one the data gives an unlock", () => {
+        const forneus = Persona.fromYAML({
+            ...fixture.raw.forneus,
+            unlock: "Finish a request",
+        });
+
+        const personas = [fixture.jackFrost, forneus];
+        const save = { log: [] };
+        const game = new Game(personas, save, null, null, timeline, [fool]);
+
+        expect(game.availablePersonas).toEqual([fixture.jackFrost]);
     });
 });
 

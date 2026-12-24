@@ -41,6 +41,7 @@ export const Schema = z
 
         recipe: Recipe.optional(),
         dlc: z.string().optional(),
+        unlock: z.string().optional(),
 
         stats: z.record(z.enum(STAT), OneTo99),
         defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),

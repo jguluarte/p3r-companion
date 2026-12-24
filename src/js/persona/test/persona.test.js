@@ -130,6 +130,25 @@ describe("a Persona's DLC pack", () => {
     });
 });
 
+describe("a Persona's unlock", () => {
+    test("is none where the data leaves it unsaid", () => {
+        expect(fixture.pixie.unlock).toBeNull();
+    });
+
+    test("is the data's text", () => {
+        const unlock = "Finish a request";
+        const forneus = { ...fixture.raw.forneus, unlock };
+
+        expect(Persona.fromYAML(forneus).unlock).toBe(unlock);
+    });
+
+    test("refuses an unlock that isn't text", () => {
+        const forneus = { ...fixture.raw.forneus, unlock: { request: 1 } };
+
+        expect(() => Persona.fromYAML(forneus)).toThrow(ZodError);
+    });
+});
+
 describe("a Persona's stats", () => {
     test("hold the data's value for a stat", () => {
         const magic = fixture.raw.jackFrost.stats[STAT.magic];

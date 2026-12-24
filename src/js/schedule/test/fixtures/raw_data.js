@@ -158,6 +158,7 @@ export const foolStory = {
 export const foolRank1 = { ...foolStory, rank: 1 };
 
 export const foolRank2 = { ...foolRank1, rank: 2 };
+export const foolRank10 = { ...foolRank1, rank: 10 };
 
 export const goIntoBookworms = {
     type: ACTIVITY_TYPES.SOCIAL,

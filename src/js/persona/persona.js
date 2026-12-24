@@ -20,6 +20,7 @@ export class Persona {
         this.arcana = new Arcana(data.arcana);
 
         this.dlcPack = data.dlc ? dlcPackWithId(data.dlc) : null;
+        this.unlock = data.unlock ?? null;
         this.#recipeNames = data.recipe;
 
         for (const stat of Object.values(STAT)) {

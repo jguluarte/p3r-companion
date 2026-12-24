@@ -244,7 +244,6 @@
     - Okuninushi
     - Shiki-Ouji
     - Kikuri-Hime
-  unlock: Fool Social Link (S.E.E.S.) max rank
   heart_item: Susano-o's Cloth
   stats:
     strength: 71
@@ -599,7 +598,6 @@
 - name: Futsunushi
   arcana: magician
   level: 74
-  unlock: Magician rank 10 (Handmade Choker)
   heart_item: Sword God Steel
   stats:
     strength: 62
@@ -865,7 +863,6 @@
 - name: Scathach
   arcana: priestess
   level: 75
-  unlock: Priestess rank 10 (Headphones)
   heart_item: Preceptress Silk
   stats:
     strength: 55
@@ -1107,7 +1104,6 @@
 - name: Alilat
   arcana: empress
   level: 84
-  unlock: Empress rank 10 (Motorcycle Key)
   heart_item: Black Pillar Shard
   stats:
     strength: 51
@@ -1365,7 +1361,6 @@
 - name: Odin
   arcana: emperor
   level: 74
-  unlock: Emperor rank 10
   heart_item: Eyepatch of Wisdom
   stats:
     strength: 44
@@ -1472,7 +1467,6 @@
     - Forneus
     - Berith
     - Eligor
-  unlock: Forneus + Berith + Eligor
   heart_item: Soul Sea Droplet
   stats:
     strength: 27
@@ -1582,7 +1576,6 @@
     - Seiryu
     - Suzaku
     - Byakko
-  unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
   heart_item: God Dragon Whiskers
   stats:
     strength: 44
@@ -1865,7 +1858,6 @@
 - name: Cybele
   arcana: lovers
   level: 67
-  unlock: Lovers rank 10
   heart_item: Earth Goddess Ring
   stats:
     strength: 39
@@ -2112,7 +2104,6 @@
 - name: Thor
   arcana: chariot
   level: 64
-  unlock: Chariot Social Link max rank (Kazushi)
   stats:
     strength: 54
     magic: 50
@@ -2345,7 +2336,6 @@
 - name: Melchizedek
   arcana: justice
   level: 66
-  unlock: Justice Social Link max rank (Chihiro)
   stats:
     strength: 54
     magic: 47
@@ -2568,7 +2558,6 @@
 - name: Arahabaki
   arcana: hermit
   level: 68
-  unlock: Hermit Social Link max rank (Maya); Screenshot Data
   stats:
     strength: 47
     magic: 52
@@ -2599,7 +2588,6 @@
     - Angel
     - Silky
     - Unicorn
-  unlock: "Special fusion: Angel + Silky + Unicorn"
   stats:
     strength: 7
     magic: 17
@@ -2748,7 +2736,6 @@
     - Clotho
     - Lachesis
     - Atropos
-  unlock: "Special fusion: Clotho + Lachesis + Atropos"
   stats:
     strength: 37
     magic: 60
@@ -2773,7 +2760,6 @@
 - name: Lakshmi
   arcana: fortune
   level: 73
-  unlock: Fortune Social Link max rank (Keisuke)
   stats:
     strength: 39
     magic: 61
@@ -2998,7 +2984,6 @@
 - name: Atavaka
   arcana: strength
   level: 72
-  unlock: Strength rank 10 (max Strength Social Link)
   stats:
     strength: 63
     magic: 37
@@ -3216,7 +3201,6 @@
 - name: Attis
   arcana: hanged man
   level: 73
-  unlock: Hanged Man rank 10 (max Hanged Man Social Link)
   stats:
     strength: 45
     magic: 53
@@ -3417,7 +3401,6 @@
     - Samael
     - Mot
     - Alice
-  unlock: Death rank 10 (max Death Social Link)
   stats:
     strength: 52
     magic: 66
@@ -3624,7 +3607,6 @@
 - name: Yurlungur
   arcana: temperance
   level: 71
-  unlock: Temperance rank 10 (max Temperance Social Link)
   stats:
     strength: 41
     magic: 45
@@ -3861,7 +3843,6 @@
     - Lilith
     - Baal Zebul
     - Abaddon
-  unlock: Devil Social Link rank 10
   heart_item: Lord of Flies Wings
   stats:
     strength: 50
@@ -4124,7 +4105,6 @@
 - name: Chi You
   arcana: tower
   level: 86
-  unlock: Tower Social Link rank 10 (Reserve Tag)
   heart_item: Bull Warrior Horns
   stats:
     strength: 69
@@ -4385,7 +4365,6 @@
 - name: Helel
   arcana: star
   level: 88
-  unlock: Star Social Link rank 10
   stats:
     strength: 63
     magic: 63
@@ -4619,7 +4598,6 @@
 - name: Sandalphon
   arcana: moon
   level: 80
-  unlock: Moon Social Link rank 10
   heart_item: Prayer Angel Garland
   stats:
     strength: 53
@@ -4811,9 +4789,6 @@
     - Qitian Dasheng
     - Atavaka
     - Vishnu
-  unlock: >-
-    Sun rank 10; Rakshasa + Girimekhala + Bishamonten + Qitian Dasheng + Atavaka
-    + Vishnu
   stats:
     strength: 75
     magic: 55
@@ -4982,7 +4957,6 @@
   recipe:
     - Orpheus
     - Thanatos
-  unlock: Judgement rank 10; Orpheus + Thanatos
   inherit: light a
   heart_item: Savior's Augite
   stats:
@@ -5104,7 +5078,6 @@
     - Raphael
     - Gabriel
     - Michael
-  unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
   stats:
     strength: 60
     magic: 65

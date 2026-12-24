@@ -152,7 +152,29 @@ export class Game {
     }
 
     #isAvailable(persona) {
-        return !persona.isDLC || this.ownedDLC.has(persona.dlcPack);
+        const isOwned = !persona.isDLC || this.ownedDLC.has(persona.dlcPack);
+        const isUnlocked = this.#isUnlocked(persona);
+
+        return isOwned && isUnlocked;
+    }
+
+    #isUnlocked(persona) {
+        const bond = this.#bondRewarding(persona);
+
+        const isHeldByBond = bond !== undefined && !this.#isMaxed(bond);
+        const isHeldByUnlock = persona.unlock !== null;
+
+        return !isHeldByBond && !isHeldByUnlock;
+    }
+
+    #bondRewarding(persona) {
+        return this.socialBonds.find(
+            (bond) => bond.reward.persona === persona.name,
+        );
+    }
+
+    #isMaxed(bond) {
+        return this.activities.rankOf(bond) === SocialBond.MAX_RANK;
     }
 
     get formedSocialBonds() {
