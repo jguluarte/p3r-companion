@@ -119,11 +119,17 @@
 />
 
 <Story
+    name="Sketch C, any size"
+    template={sketchC}
+    args={{ persona: archangel }}
+    parameters={onPersonaPage}
+/>
+
+<Story
     name="Sketch C, stamps 1 (from his)"
     template={sketchC}
     args={{ persona: pixieWithEachAffinity, stamps: "from-his" }}
     parameters={onPersonaPage}
-    globals={on("iPadPortrait")}
 />
 
 <Story
@@ -131,5 +137,4 @@
     template={sketchC}
     args={{ persona: pixieWithEachAffinity, stamps: "fresh" }}
     parameters={onPersonaPage}
-    globals={on("iPadPortrait")}
 />
