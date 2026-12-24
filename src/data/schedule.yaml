@@ -716,7 +716,8 @@
       sub_location: rooftop
       text: Harvest the tomato
     - location: strip mall
-      text: Hagakure Ramen
+      sub_location: hagakure ramen
+      text: Eat ramen
 
 - date: 2009-06-05
   after_school:
@@ -1235,7 +1236,8 @@
       answers: [1]
   evening:
     - location: strip mall
-      text: Hagakure Ramen
+      sub_location: hagakure ramen
+      text: Eat ramen
 
 - date: 2009-07-09
   morning:
@@ -3271,7 +3273,7 @@
     - type: money
       location: station
       sub_location: screen shot
-      text: Part-time job (The Grindset Mindset)
+      text: Work the part-time job (The Grindset Mindset)
   evening:
     - text: Watch TV with Yukari
 
@@ -3280,7 +3282,7 @@
     - type: money
       location: paulownia mall
       sub_location: be blue v
-      text: Part-time job or treatment (optional)
+      text: Work the part-time job or get a treatment (optional)
   evening:
     - story: true
       text: Story event (A Newfound Strength)
@@ -3292,7 +3294,7 @@
     - type: money
       location: paulownia mall
       sub_location: be blue v
-      text: Part-time job or treatment (optional)
+      text: Work the part-time job or get a treatment (optional)
   evening:
     - text: In your room pick 1, 1 for the good ending path
     - text: Ryoji's Linked Episode ending plays if you saw all of them
