@@ -632,7 +632,8 @@
       rank: 4
       answers: [Any, 1]
   evening:
-    - text: "Akihiko: Linked Episode 1"
+    - linked_episode: akihiko
+      episode: 1
 
 - date: 2009-05-30
   after_school:
@@ -1414,7 +1415,8 @@
       rank: 4
       answers: [Any, 3, 1]
   evening:
-    - text: "Akihiko: Linked Episode 2"
+    - linked_episode: akihiko
+      episode: 2
 
 - date: 2009-07-25
   morning:
@@ -1605,7 +1607,8 @@
   daytime:
     - type: optional
       text: "Shopping channel: Isotope Soda set"
-    - text: "Junpei: Linked Episode 2"
+    - linked_episode: junpei
+      episode: 2
   evening:
     - type: stat
       stat: academics
@@ -1945,9 +1948,11 @@
 
 - date: 2009-09-08
   after_school:
-    - text: "Koromaru: Linked Episode 2"
+    - linked_episode: koromaru
+      episode: 2
   evening:
-    - text: "Ken: Linked Episode 1"
+    - linked_episode: ken
+      episode: 1
 
 - date: 2009-09-09
   after_school:
@@ -1957,7 +1962,8 @@
       text: If request 9 is open, buy every drink
     - type: warning
       text: Ask Yuko about the monk at the club, don't spend time with her
-    - text: "Koromaru: Linked Episode 3"
+    - linked_episode: koromaru
+      episode: 3
   evening:
     - type: request
       text: Turn in request 9, accept request 11
@@ -2041,7 +2047,8 @@
   daytime:
     - type: optional
       text: "Shopping channel: Emergency Vest set"
-    - text: "Shinjiro: Linked Episode 2"
+    - linked_episode: shinjiro
+      episode: 2
   evening:
     - type: social
       arcana: tower
@@ -2066,7 +2073,8 @@
 
 - date: 2009-09-15
   after_school:
-    - text: "Koromaru: Linked Episode 4"
+    - linked_episode: koromaru
+      episode: 4
   evening:
     - text: Watch a DVD with Yukari
 
@@ -2078,7 +2086,8 @@
       rank: 5
       answers: [3, 3]
   evening:
-    - text: "Ken: Linked Episode 2"
+    - linked_episode: ken
+      episode: 2
 
 - date: 2009-09-17
   after_school:
@@ -2096,7 +2105,8 @@
 
 - date: 2009-09-21
   daytime:
-    - text: "Shinjiro: Linked Episode 3"
+    - linked_episode: shinjiro
+      episode: 3
   evening:
     - job: cafe
       location: paulownia mall
@@ -2190,7 +2200,8 @@
   daytime:
     - type: optional
       text: "Shopping channel: R/C Geta set"
-    - text: "Shinjiro: Linked Episode 4"
+    - linked_episode: shinjiro
+      episode: 4
   evening:
     - type: social
       arcana: tower
@@ -2337,7 +2348,8 @@
       rank: 8
       answers: [1, 2]
   evening:
-    - text: "Akihiko: Linked Episode 3"
+    - linked_episode: akihiko
+      episode: 3
 
 - date: 2009-10-10
   morning:
@@ -2694,7 +2706,8 @@
       location: school
       text: "Class answer: the Upanishads"
   after_school:
-    - text: "Junpei: Linked Episode 3"
+    - linked_episode: junpei
+      episode: 3
   evening:
     - text: Walk Koromaru with Mamoru
 
@@ -2731,7 +2744,8 @@
       rank: 9
       answers: [1, Any, Any, Any, Any]
   evening:
-    - text: "Ken: Linked Episode 3"
+    - linked_episode: ken
+      episode: 3
 
 - date: 2009-11-11
   after_school:
@@ -2749,7 +2763,8 @@
       location: school
       text: "Class answer: her favorite time in winter"
   after_school:
-    - text: "Ryoji: Linked Episode 1"
+    - linked_episode: ryoji
+      episode: 1
   evening:
     - text: Read with Fuuka
 
@@ -2944,7 +2959,8 @@
 
 - date: 2009-12-01
   after_school:
-    - text: "Ryoji: Linked Episode 3"
+    - linked_episode: ryoji
+      episode: 3
   evening:
     - text: "Fuuka: garden with her"
 
@@ -3080,7 +3096,8 @@
       text: Old couple
       rank: 10
   evening:
-    - text: "Akihiko: Linked Episode 4"
+    - linked_episode: akihiko
+      episode: 4
 
 - date: 2009-12-13
   daytime:
@@ -3122,7 +3139,8 @@
 
 - date: 2009-12-19
   after_school:
-    - text: "Junpei: Linked Episode 4"
+    - linked_episode: junpei
+      episode: 4
   evening:
     - type: optional
       text: Walk Koromaru with Kenji
@@ -3180,7 +3198,8 @@
       text: Bebe
       rank: 10
   evening:
-    - text: "Ken: Linked Episode 4"
+    - linked_episode: ken
+      episode: 4
 
 - date: 2009-12-23
   daytime:
