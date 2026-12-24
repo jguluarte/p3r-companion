@@ -35,6 +35,10 @@ function renderRecipes(persona) {
     return renderDetail(persona).querySelector("recipes");
 }
 
+function renderRecipesUsing(persona) {
+    return renderDetail(persona).querySelector("recipes-using");
+}
+
 function register(...registered) {
     const { compendium } = page.data.game;
 
@@ -353,5 +357,94 @@ describe("a Persona's recipes", () => {
 
     test("are left off for a DLC Persona", () => {
         expect(renderRecipes(fixture.arsene)).toBeNull();
+    });
+});
+
+describe("a Persona's recipes using it", () => {
+    describe("with Pixie and Omoikane registered", () => {
+        beforeEach(() => register(fixture.pixie, fixture.omoikane));
+
+        test("list each partner with their result", () => {
+            const recipes = renderRecipesUsing(fixture.omoikane);
+            const fusions = [...recipes.querySelectorAll("fusion")];
+
+            expect(fusions.map(namesIn)).toEqual([
+                [fixture.pixie.name, fixture.jackFrost.name],
+                [fixture.silky.name, fixture.jackFrost.name],
+            ]);
+        });
+
+        test("show a result's Arcana and level", () => {
+            const recipes = within(renderRecipesUsing(fixture.pixie));
+
+            const name = fixture.jackFrost.name;
+            const link = recipes.getByRole("link", { name });
+            const jackFrost = within(link.closest("result"));
+            const arcana = fixture.jackFrost.arcana.name;
+            const level = `Lvl ${fixture.jackFrost.level}`;
+
+            expect(jackFrost.getByText(arcana)).toBeTruthy();
+            expect(jackFrost.getByText(level)).toBeTruthy();
+        });
+
+        test("link a result not registered to its page", () => {
+            const recipes = within(renderRecipesUsing(fixture.pixie));
+
+            const name = fixture.jackFrost.name;
+            const jackFrost = recipes.getByRole("link", { name });
+
+            expect(jackFrost.getAttribute("href")).toBe(`#/personas/${name}`);
+        });
+
+        test("mark a result not registered", () => {
+            const recipes = within(renderRecipesUsing(fixture.pixie));
+
+            const name = fixture.jackFrost.name;
+            const link = recipes.getByRole("link", { name });
+            const jackFrost = link.closest("result");
+
+            expect(jackFrost.dataset.registered).toBe("false");
+        });
+
+        test("mark a registered result", () => {
+            const recipes = within(renderRecipesUsing(fixture.jackFrost));
+
+            const name = fixture.omoikane.name;
+            const link = recipes.getByRole("link", { name });
+            const omoikane = link.closest("result");
+
+            expect(omoikane.dataset.registered).toBe("true");
+        });
+
+        test("mark a partner not registered", () => {
+            const recipes = within(renderRecipesUsing(fixture.omoikane));
+
+            const name = fixture.silky.name;
+            const link = recipes.getByRole("link", { name });
+            const silky = link.closest("ingredient");
+
+            expect(silky.dataset.registered).toBe("false");
+        });
+    });
+
+    test("are None where the Persona has no partner", () => {
+        page.data.game = new Game([fixture.pixie]);
+
+        const recipes = within(renderRecipesUsing(fixture.pixie));
+
+        expect(recipes.getByText("None")).toBeTruthy();
+    });
+
+    test("are listed for a special fusion", () => {
+        const recipes = renderRecipesUsing(fixture.blackFrost);
+        const fusions = [...recipes.querySelectorAll("fusion")];
+
+        expect(fusions.map(namesIn)).toEqual([
+            [fixture.jackFrost.name, fixture.omoikane.name],
+        ]);
+    });
+
+    test("are left off for a DLC Persona", () => {
+        expect(renderRecipesUsing(fixture.arsene)).toBeNull();
     });
 });

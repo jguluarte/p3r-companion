@@ -519,17 +519,20 @@ main {
 
         affinities,
         moveset,
-        recipes {
+        recipes,
+        recipes-using {
             display: grid;
             gap: var(--title-gap);
         }
 
-        pair {
+        pair,
+        fusion {
             display: grid;
             grid-template-columns: 1fr 1fr;
         }
 
-        ingredient {
+        ingredient,
+        result {
             a {
                 @include persona-link;
             }

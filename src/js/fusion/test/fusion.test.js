@@ -53,6 +53,38 @@ describe("a pair of Personas", () => {
     });
 });
 
+describe("the recipes using a Persona", () => {
+    test("hold each partner and result the recipes for a Persona hold", () => {
+        const { pixie, nekomata, omoikane, jackFrost } = fixture;
+        const fusion = new NormalFusion([pixie, nekomata, omoikane, jackFrost]);
+
+        expect(fusion.recipesFor(jackFrost)).toEqual([[pixie, omoikane]]);
+
+        expect(fusion.recipesUsing(pixie)).toEqual([
+            { partner: omoikane, result: jackFrost },
+        ]);
+        expect(fusion.recipesUsing(omoikane)).toEqual([
+            { partner: pixie, result: jackFrost },
+        ]);
+    });
+
+    test("leave out a partner the two make nothing with", () => {
+        const { pixie, nekomata, omoikane, jackFrost } = fixture;
+        const fusion = new NormalFusion([pixie, nekomata, omoikane, jackFrost]);
+
+        expect(fusion.recipesUsing(nekomata)).toEqual([]);
+    });
+
+    test("include a special fusion's", () => {
+        const { omoikane, jackFrost, blackFrost } = fixture;
+        const fusion = new NormalFusion([omoikane, jackFrost, blackFrost]);
+
+        expect(fusion.recipesUsing(blackFrost)).toEqual([
+            { partner: jackFrost, result: omoikane },
+        ]);
+    });
+});
+
 describe("the base game's recipes", () => {
     const game = Game.new();
 
