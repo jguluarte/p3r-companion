@@ -761,23 +761,23 @@ elemental-affinities {
         }
 
         &[data-affinity="weak"]::before {
-            mask-image: url("../stamps/torn-x.svg");
+            mask-image: url("../stamps/broken-star.svg");
         }
 
         &[data-affinity="resist"]::before {
-            mask-image: url("../stamps/bricks.svg");
-        }
-
-        &[data-affinity="null"]::before {
             mask-image: url("../stamps/shield.svg");
         }
 
+        &[data-affinity="null"]::before {
+            mask-image: url("../stamps/no-sign.svg");
+        }
+
         &[data-affinity="repel"]::before {
-            mask-image: url("../stamps/sword.svg");
+            mask-image: url("../stamps/rebound.svg");
         }
 
         &[data-affinity="drain"]::before {
-            mask-image: url("../stamps/plus.svg");
+            mask-image: url("../stamps/heart.svg");
         }
     }
 }
