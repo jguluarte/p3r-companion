@@ -128,8 +128,9 @@ with him before treating any of it as settled.
 The page deploys as the Claude artifact `B9akACnz46WBuvT8Cg853i`
 (<https://claude.ai/artifact/B9akACnz46WBuvT8Cg853i>; the artifact tools take
 the slug `522e21df-0cd2-496e-a0b5-ca597ba11155`). It is built into `dist/`
-and published as a new version of that artifact, never as a new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
-the saving code uses.
+and published as a new version of that artifact, never as a new one. Keep
+runtime contract 0.2.110 and the `db` and `user` capabilities the saving code
+uses.
 
 Read the claude-artifacts guide's pages topic before the first publish of a
 session. Nothing new is published before the switch after phase 2: "after
