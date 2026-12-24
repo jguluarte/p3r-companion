@@ -1567,7 +1567,10 @@
       text: Story battle
     - type: optional
       location: tartarus
-      text: "Twilight Fragments: 21M dead end and 33M opening"
+      text: "Twilight Fragments: 21M dead end"
+    - type: optional
+      location: tartarus
+      text: "Twilight Fragments: 33M opening"
 
 - date: 2009-08-07
   daytime:
