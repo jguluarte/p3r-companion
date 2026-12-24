@@ -4,11 +4,21 @@ import { activityFactory } from "@js/schedule/activity.js";
 
 const byDate = (first, second) => first.date - second.date;
 
-export class DuplicateId extends Error {
-    constructor(first, second) {
-        const lines = `"${first.text}" and "${second.text}"`;
+const describeActivity = ({ date, time, text = "" }) => {
+    const day = `${date.getMonth() + 1}/${date.getDate()}`;
 
-        super(`${lines} share the id "${first.id}"`);
+    return `${day} ${time} "${text.slice(0, 40)}"`;
+};
+
+const describeGroup = (group) => {
+    const activities = group.map(describeActivity).join(", ");
+
+    return `${group[0].id}: ${activities}`;
+};
+
+export class DuplicateIds extends Error {
+    constructor(groups) {
+        super(groups.map(describeGroup).join("\n"));
     }
 }
 
@@ -25,10 +35,10 @@ export class Timeline {
 
     #refuseDuplicateIds() {
         const activities = this.days.flatMap((day) => day.activities);
-        const byId = Map.groupBy(activities, ({ id }) => id);
-        const duplicates = [...byId.values()].find((group) => group.length > 1);
+        const groups = Map.groupBy(activities, ({ id }) => id).values();
+        const duplicates = [...groups].filter((group) => group.length > 1);
 
-        if (duplicates) throw new DuplicateId(...duplicates);
+        if (duplicates.length) throw new DuplicateIds(duplicates);
     }
 }
 
