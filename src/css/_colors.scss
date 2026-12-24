@@ -118,8 +118,8 @@ $element-colors: (
 // takes its element's colour.
 $skill-type-colors: map.merge($element-colors, (
     "ailment":   $olive,
-    "recovery":  $teal,
-    "support":   $cornflower,
+    "recovery":  $salmon-pink,
+    "support":   $lavender,
     "passive":   $light-steel-blue,
 ));
 
