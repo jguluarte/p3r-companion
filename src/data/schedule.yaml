@@ -60,8 +60,8 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 4-21_floor-22
-      location: tartarus
+    - location: tartarus
+      sub_location: 22F
       text: Reach floor 22
     - id: 4-21_level-12
       location: tartarus
@@ -69,7 +69,7 @@
     - id: 4-21_odd-morsel
       location: tartarus
       text: Pick up an Odd Morsel
-    - id: 4-21_carry-materials
+    - type: money
       location: tartarus
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
@@ -132,16 +132,14 @@
 
 - date: 2009-04-25
   after_school:
-    - id: 4-25_bookworms
-      type: social
+    - type: social
       arcana: hierophant
       location: strip mall
       text: Go into Bookworms
     - type: social
       arcana: hierophant
       text: Take a Persimmon Leaf from the young tree in the school corridor
-    - id: 4-25_bookworms-again
-      type: social
+    - type: social
       arcana: hierophant
       location: strip mall
       text: Go back into Bookworms
@@ -395,13 +393,12 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 5-10_floor-43
-      location: tartarus
+    - location: tartarus
+      sub_location: 43F
       text: Reach floor 43
-    - id: 5-10_level-15
-      location: tartarus
+    - location: tartarus
       text: Reach level 15
-    - id: 5-10_money
+    - type: money
       location: tartarus
       text: "Grind money: ¥100,000+ after selling"
     - type: warning
@@ -882,13 +879,12 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 6-14_floor-69
-      location: tartarus
+    - location: tartarus
+      sub_location: 69F
       text: Reach floor 69
-    - id: 6-14_theurgy
-      location: tartarus
+    - location: tartarus
       text: Use a Theurgy with Junpei, Fuuka, Mitsuru and Akihiko
-    - id: 6-14_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
 
@@ -1107,8 +1103,8 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 6-29_rescue
-      location: tartarus
+    - location: tartarus
+      sub_location: 50F
       text: >-
         Rescue the missing person on floor 50 (Extracurricular Excellence,
         and a later missable request needs it)
@@ -1118,7 +1114,7 @@
     - request: 29
       location: tartarus
       text: "Optional: Get Black Quartz for the request"
-    - id: 6-29_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
 
@@ -1540,21 +1536,21 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 8-3_floor-92
-      location: tartarus
+    - location: tartarus
+      sub_location: 92F
       text: Reach floor 92
     - id: 8-3_level-31
       location: tartarus
       text: Reach level 31
-    - id: 8-3_chest
-      location: tartarus
+    - location: tartarus
+      sub_location: 91F
       text: >-
         Open the deepest Monad Passage chest on 91F (Beyond the
         Darkness)
     - id: 8-3_theurgy
       location: tartarus
       text: Use a Theurgy with Aigis
-    - id: 8-3_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: optional
@@ -1921,23 +1917,21 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 9-3_floor-118
-      location: tartarus
+    - location: tartarus
+      sub_location: 118F
       text: Reach floor 118
-    - id: 9-3_chest
-      type: optional
+    - type: optional
       location: tartarus
+      sub_location: 117F
       text: Open the deepest Monad Passage chest on 117F
-    - id: 9-3_theurgy
-      location: tartarus
+    - location: tartarus
       text: >-
         Use a Theurgy with Ken, Koromaru and Shinjiro (The Strength of
         Our Hearts)
-    - id: 9-3_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - id: 9-3_rescue
-      type: optional
+    - type: optional
       location: tartarus
       text: Rescue 3 missing persons
 
@@ -2173,22 +2167,22 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 9-22_floor-144
-      location: tartarus
+    - location: tartarus
+      sub_location: 144F
       text: Reach floor 144
-    - id: 9-22_chest
-      type: optional
+    - type: optional
       location: tartarus
+      sub_location: 143F
       text: Open the 143F chest
-    - id: 9-22_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: missable
       location: tartarus
+      sub_location: 120F
       text: >-
         Rescue the missing person on floor 120 (a Social Link locks otherwise)
-    - id: 9-22_rescue
-      type: optional
+    - type: optional
       location: tartarus
       text: Rescue the other 2
 
@@ -2654,17 +2648,18 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 10-30_floor-172
-      location: tartarus
+    - location: tartarus
+      sub_location: 172F
       text: Reach floor 172
-    - id: 10-30_chest
-      location: tartarus
+    - location: tartarus
+      sub_location: 171F
       text: Open the deepest Monad Passage chest on 171F
-    - id: 10-30_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: missable
       location: tartarus
+      sub_location: 146F
       text: Rescue the missing person on floor 146 (a Social Link needs it)
     - type: optional
       location: tartarus
@@ -2971,18 +2966,17 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 11-28_floor-198
-      location: tartarus
+    - location: tartarus
+      sub_location: 198F
       text: Reach floor 198
-    - id: 11-28_chest
-      type: optional
+    - type: optional
       location: tartarus
+      sub_location: 197F
       text: Open the deepest Monad Passage chest on 197F
-    - id: 11-28_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - id: 11-28_rescue
-      type: optional
+    - type: optional
       location: tartarus
       text: Rescue 2 missing persons
 
@@ -3277,21 +3271,19 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 12-23_floor-226
-      location: tartarus
+    - location: tartarus
+      sub_location: 226F
       text: Reach floor 226
-    - id: 12-23_level-47
-      location: tartarus
+    - location: tartarus
       text: Reach level 47
-    - id: 12-23_chest
-      type: optional
+    - type: optional
       location: tartarus
+      sub_location: 225F
       text: Open the deepest Monad Passage chest on 225F
-    - id: 12-23_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - id: 12-23_rescue
-      type: optional
+    - type: optional
       location: tartarus
       text: Rescue 2 missing persons
 
@@ -3594,73 +3586,71 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - id: 1-21_floor-227
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 227F
       text: Reach floor 227
       rank: 2
-    - id: 1-21_floor-230
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 230F
       text: Clear floor 230
       rank: 3
-    - id: 1-21_floor-236
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 236F
       text: Clear floor 236
       rank: 4
-    - id: 1-21_floor-241
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 241F
       text: Clear floor 241
       rank: 5
-    - id: 1-21_floor-246
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 246F
       text: Clear floor 246
       rank: 6
-    - id: 1-21_floor-247
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 247F
       text: Clear floor 247
       rank: 7
-    - id: 1-21_floor-253
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 253F
       text: Clear floor 253
       rank: 8
-    - id: 1-21_floor-254
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 254F
       text: Clear floor 254
       rank: 9
-    - id: 1-21_floor-256
-      type: social
+    - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 256F
       text: Reach floor 256
       rank: 10
-    - id: 1-21_chest
-      type: optional
+    - type: optional
       location: tartarus
+      sub_location: 255F
       text: Open the deepest Monad Passage chest on 255F
-    - id: 1-21_money
+    - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - id: 1-21_rescue
-      type: optional
+    - type: optional
       location: tartarus
       text: Rescue 2 missing persons
-    - id: 1-21_reaper
-      location: tartarus
+    - location: tartarus
       text: Defeat the Reaper (Reaper Reaped)
     - text: Reach level 91, fuse Messiah (Path to Salvation)
 
@@ -3787,6 +3777,7 @@
   dark_hour:
     - request: 101
       location: tartarus
+      sub_location: 255F
       text: >-
         Optional: Accept the request and beat Elizabeth at the deepest Monad
         Passage spot on 255F
