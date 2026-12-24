@@ -727,6 +727,7 @@
       location: strip mall
       sub_location: hagakure ramen
       text: Eat Pork Ramen
+      rank: 4
 
 - date: 2009-06-05
   after_school:
