@@ -23,6 +23,14 @@ describe("an activity", () => {
         expect(fixture.washDishes.stat).toEqual(["charm", "courage"]);
     });
 
+    test("for a request is a Request", () => {
+        expect(fixture.findKey).toBeInstanceOf(model.Request);
+    });
+
+    test("for a request with no number is a Request", () => {
+        expect(fixture.readRequests).toBeInstanceOf(model.Request);
+    });
+
     test("for a Social Link is a Social", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
@@ -77,6 +85,14 @@ describe("an activity's tags", () => {
             "courage",
             "strip mall",
         ]);
+    });
+
+    test("for a request name its type, then its number", () => {
+        expect(fixture.findKey.tags).toEqual(["request", "#7", "school"]);
+    });
+
+    test("for a request with no number name only its type", () => {
+        expect(fixture.readRequests.tags).toEqual(["request"]);
     });
 
     test("for a Social Link name its Arcana in place of the type", () => {
@@ -141,6 +157,24 @@ describe("an activity's entry", () => {
         const washDishes = { ...fixture.raw.washDishes, rank: 2 };
 
         expect(() => schema.ActivityTypes.parse(washDishes)).toThrow(ZodError);
+    });
+
+    test("for a request reads as a request", () => {
+        const findKey = schema.ActivityTypes.parse(fixture.raw.findKey);
+
+        expect(findKey.type).toBe("request");
+    });
+
+    test("refuses a request number the game doesn't have", () => {
+        const findKey = { ...fixture.raw.findKey, request: 0 };
+
+        expect(() => schema.ActivityTypes.parse(findKey)).toThrow(ZodError);
+    });
+
+    test("refuses a request with a rank", () => {
+        const findKey = { ...fixture.raw.findKey, rank: 2 };
+
+        expect(() => schema.ActivityTypes.parse(findKey)).toThrow(ZodError);
     });
 
     test("refuses an Arcana the game doesn't have", () => {
