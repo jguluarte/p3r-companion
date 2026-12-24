@@ -139,9 +139,7 @@ describe("the base game's special recipes", () => {
     const game = Game.new();
 
     const specials = game.personas.filter((persona) => persona.isSpecialFusion);
-    const ingredients = specials.flatMap((persona) =>
-        game.ingredientsOf(persona),
-    );
+    const ingredients = specials.flatMap((persona) => persona.recipe);
 
     test("use no DLC Persona", () => {
         expect(specials).toHaveLength(20);

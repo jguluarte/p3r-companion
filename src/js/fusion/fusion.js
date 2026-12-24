@@ -85,8 +85,9 @@ export class NormalFusion {
     }
 
     #specialMadeBy(first, second) {
+        const names = [first.name, second.name];
         const isMadeBy = ({ recipe }) =>
-            recipe.includes(first.name) && recipe.includes(second.name);
+            recipe.every((ingredient) => names.includes(ingredient.name));
 
         return this.#twoPersonaSpecials.find(isMadeBy);
     }
