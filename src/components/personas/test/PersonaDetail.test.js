@@ -273,6 +273,13 @@ describe("a Persona's moves", () => {
         expect(mabufu.getByText(description)).toBeTruthy();
     });
 
+    test("carry a move's type for the stylesheet to colour", () => {
+        const mabufu = within(renderMoves(fixture.jackFrost)[2]);
+        const type = mabufu.getByText(SKILL_TYPE.ice);
+
+        expect(type.dataset.type).toBe(SKILL_TYPE.ice);
+    });
+
     test("show no cost for a passive", () => {
         const freezeBoost = renderMoves(fixture.jackFrost)[4];
 
