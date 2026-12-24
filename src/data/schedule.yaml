@@ -1345,7 +1345,7 @@
   after_school:
     - request: 42
       text: Accept the Elizabeth request
-    - location: strip mall
+    - location: paulownia mall
       sub_location: pharmacy
       text: Buy 4 Super Cat Food
     - location: station
