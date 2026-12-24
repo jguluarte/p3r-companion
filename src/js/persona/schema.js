@@ -16,6 +16,8 @@ const Recipe = z
     .min(2)
     .refine(isEachOnce, "an ingredient is written twice");
 
+const Prerequisite = z.strictObject({ dlc: z.string() });
+
 function refuseRecipeWithItself(persona, ctx) {
     if (persona.recipe?.includes(persona.name)) {
         ctx.addIssue(`${persona.name}'s recipe has ${persona.name}`);
@@ -40,7 +42,7 @@ export const Schema = z
         arcana: z.string(),
 
         recipe: Recipe.optional(),
-        dlc: z.string().transform(Boolean).default(false),
+        prerequisite: z.array(Prerequisite).default([]),
 
         stats: z.record(z.enum(STAT), OneTo99),
         defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),

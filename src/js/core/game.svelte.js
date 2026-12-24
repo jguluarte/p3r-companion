@@ -1,5 +1,6 @@
 import { now } from "@js/utils.js";
 import { TIME_OF_DAY } from "@constants";
+import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
@@ -28,8 +29,9 @@ const isSameSet = (list, other) => {
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
     const isSameCompleted = isSameSet(save.log, other.log);
+    const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
 
-    return isSameCompendium && isSameCompleted;
+    return isSameCompendium && isSameCompleted && isSameOwnedDLC;
 };
 
 const isConflict = (deviceSave, accountSave) => {
@@ -57,13 +59,17 @@ export class Game {
 
     #account;
 
+    availablePersonas = $derived(
+        this.personas.filter((persona) => this.#isAvailable(persona)),
+    );
+
     constructor(personas = [], save, account, conflict = null) {
-        // The save doesn't record which DLC packs the player owns
         const fusable = personas.filter((persona) => !persona.isDLC);
 
         this.personas = personas;
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
+        this.ownedDLC = new OwnedDLC(save?.owned_dlc);
         this.normalFusion = new NormalFusion(fusable);
         this.#account = account;
         this.conflict = conflict;
@@ -97,6 +103,7 @@ export class Game {
         const save = {
             persona: this.compendium.registered,
             log: this.activities.ids,
+            owned_dlc: this.ownedDLC.ids,
             last_modified: now(),
         };
 
@@ -110,6 +117,12 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
+    }
+
+    #isAvailable(persona) {
+        return persona.prerequisites.every((prerequisite) =>
+            prerequisite.isMet(this),
+        );
     }
 
     get date() {
