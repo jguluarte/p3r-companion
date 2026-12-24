@@ -21,6 +21,10 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
+$box-gap: 12px;
+$box-inset: 12px;
+$box-corner-radius: 10px;
+
 $underline-offset: 3px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -460,9 +464,6 @@ main {
     > persona {
         $arcana-mark: 10px;
         $segment-gap: 3px;
-        $box-gap: 12px;
-        $box-inset: 12px;
-        $box-corner-radius: 10px;
 
         --header-gap: 14px;
         --header-wrap: wrap;
