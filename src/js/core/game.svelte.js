@@ -4,6 +4,7 @@ import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
+import { everyDLCPack } from "@js/dlc/pack.js";
 import { roster, UnknownPersona } from "./roster.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 
@@ -67,9 +68,10 @@ export class Game {
         const fusable = personas.filter((persona) => !persona.isDLC);
 
         this.personas = personas;
+        this.dlcPacks = everyDLCPack();
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
-        this.ownedDLC = new OwnedDLC(save?.owned_dlc);
+        this.ownedDLC = new OwnedDLC(save?.owned_dlc, this.#save);
         this.normalFusion = new NormalFusion(fusable);
         this.#account = account;
         this.conflict = conflict;
