@@ -5,8 +5,6 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import * as arcana from "@js/arcana/test/fixtures.js";
-    import { MajorArcana } from "@js/arcana/arcana.svelte.js";
     import {
         raw,
         foolRank1,
@@ -18,14 +16,13 @@
     import SocialPage from "../../routes/social/+page.svelte";
 
     const timeline = timelineOf(raw.foolRank1, raw.foolRank2);
-    const majorArcana = new MajorArcana([arcana.fool]);
 
     const dataHaving = (completed) => {
         const game = new Game([]);
 
         completed.forEach((line) => game.activities.complete(line));
 
-        return { game, timeline, majorArcana };
+        return { game, timeline };
     };
 
     const onSocial = (data) => {

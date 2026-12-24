@@ -2,8 +2,7 @@ import { cleanup, render } from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
-import * as arcana from "@js/arcana/test/fixtures.js";
-import { MajorArcana } from "@js/arcana/arcana.svelte.js";
+import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 import {
     raw,
     foolRank1,
@@ -15,13 +14,13 @@ import Social from "../+page.svelte";
 
 let data;
 
-beforeEach(() => {
+beforeEach(async () => {
     const lines = [raw.foolStory, raw.foolRank1, raw.kazushi];
 
     data = {
         game: new Game([]),
         timeline: timelineOf(...lines),
-        majorArcana: new MajorArcana([arcana.fool, arcana.chariot]),
+        arcana: await loadArcanaFromYAML(),
     };
 });
 

@@ -4,7 +4,7 @@
 
     let { data } = $props();
 
-    const { game, timeline, majorArcana } = $derived(data);
+    const { game, timeline } = $derived(data);
 
     const rankOf = (arcana) => {
         const rankUps = timeline.rankUpsOf(arcana);
@@ -14,7 +14,7 @@
 
     const isFormed = (arcana) => rankOf(arcana) >= 1;
 
-    const formed = $derived([...majorArcana].filter(isFormed));
+    const formed = $derived([...data.arcana.values()].filter(isFormed));
 </script>
 
 <PageTitle name="Social" />
