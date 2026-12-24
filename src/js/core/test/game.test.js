@@ -30,6 +30,17 @@ describe("the game's Personas", () => {
 
         expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
     });
+
+    test("give a special fusion's ingredients as Personas", () => {
+        const { jackFrost, jackOLantern, kingFrost, blackFrost } = fixture;
+        const game = new Game([jackFrost, jackOLantern, kingFrost, blackFrost]);
+
+        expect(game.ingredientsOf(blackFrost)).toEqual([
+            jackFrost,
+            jackOLantern,
+            kingFrost,
+        ]);
+    });
 });
 
 describe("a new game", () => {
