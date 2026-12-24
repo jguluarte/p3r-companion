@@ -41,7 +41,7 @@ export function onOfferedScreen(story, { parameters }) {
 }
 
 // Opened, a story clears the chosen screen, as Reset does, and fills the canvas
-export function onFullCanvas(story) {
+export function defaultViewport(story) {
     const [, updateGlobals] = useGlobals();
 
     useEffect(() => {

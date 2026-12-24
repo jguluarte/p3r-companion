@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { defaultView, onFullCanvas } from "@viewport";
+    import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -40,4 +40,4 @@
     </main>
 {/snippet}
 
-<Story name="Default" decorators={[onFullCanvas]} />
+<Story name="Default" decorators={[defaultViewport]} />
