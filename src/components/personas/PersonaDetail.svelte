@@ -1,8 +1,7 @@
 <script>
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
-    import Recipes from "./Recipes.svelte";
-    import RecipesUsing from "./RecipesUsing.svelte";
+    import FusionRecipes from "./FusionRecipes.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -62,11 +61,7 @@
             aria-labelledby="{id}-fusion"
             hidden={!isFusionShown}
         >
-            {#if !persona.isSpecialFusion}
-                <Recipes {persona} />
-            {/if}
-
-            <RecipesUsing {persona} />
+            <FusionRecipes {persona} />
         </lineage>
     {/if}
 </persona>

@@ -63,5 +63,3 @@
 <Story name="iPhone" globals={on("iPhone")} />
 <Story name="iPhone, Fusion" globals={on("iPhone")} play={chooseFusion} />
 <Story name="Any size" />
-
-<Story name="Recipes using a Persona" args={{ persona: fixture.omoikane }} />
