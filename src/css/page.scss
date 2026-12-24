@@ -149,6 +149,22 @@ $unregistered-opacity: 0.7;
     border-bottom-color: $accent;
 }
 
+// Taller than a phone on its side, so the top of a Persona's page stays in
+// place and what is under it scrolls
+@mixin tall-screen {
+    @media (height > $page-height-phone) {
+        @content;
+    }
+}
+
+// A computer or an iPad on its side, with room for a Persona's battle and
+// fusion panels side by side
+@mixin room-for-both-panels {
+    @media (orientation: landscape) and (height > $page-height-phone) {
+        @content;
+    }
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -411,25 +427,9 @@ settings {
 // Main
 // ===========================
 
-// Taller than a phone on its side, so the top of a Persona's page stays in
-// place and what is under it scrolls
-@mixin tall-screen {
-    @media (height > $page-height-phone) {
-        @content;
-    }
-}
-
-// A computer or an iPad on its side, with room for a Persona's battle and
-// fusion panels side by side
-@mixin room-for-both-panels {
-    @media (orientation: landscape) and (height > $page-height-phone) {
-        @content;
-    }
-}
-
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
-:has(> main > persona) {
+:has(> main > persona > battle) {
     @include tall-screen {
         display: flex;
         flex-direction: column;
@@ -447,7 +447,7 @@ main {
         outline: none;
     }
 
-    &:has(> persona) {
+    &:has(> persona > battle) {
         @include tall-screen {
             flex: 1;
             width: 100%;
@@ -459,9 +459,9 @@ main {
         $arcana-mark: 10px;
         $segment-gap: 3px;
         $box-gap: 12px;
+        $box-inset: 12px;
         $box-corner-radius: 10px;
 
-        --section-gap: 28px;
         --header-gap: 14px;
         --header-wrap: wrap;
         --header-size: 15px;
@@ -484,14 +484,12 @@ main {
         padding-block: $box-gap;
 
         @media (width <= $page-width-phone) {
-            --section-gap: 22px;
             --name-size: 24px;
             --element-columns: 5;
             --element-stamp-size: 30px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
-            --section-gap: 12px;
             --header-gap: 10px;
             --header-wrap: nowrap;
             --header-size: 13px;
@@ -509,27 +507,31 @@ main {
             --element-affinity-size: 12px;
         }
 
-        @include tall-screen {
-            grid-template-rows: auto minmax(0, 1fr);
-            height: 100%;
+        &:has(> battle) {
+            @include tall-screen {
+                grid-template-rows: auto minmax(0, 1fr);
+                height: 100%;
+            }
         }
 
-        @include room-for-both-panels {
-            grid-template:
-                "header lineage" auto
-                "battle lineage" minmax(0, 1fr);
-            grid-template-columns: 2fr 1fr;
+        &:has(> lineage) {
+            @include room-for-both-panels {
+                grid-template:
+                    "header lineage" auto
+                    "battle lineage" minmax(0, 1fr);
+                grid-template-columns: 2fr 1fr;
 
-            header {
-                grid-area: header;
-            }
+                header {
+                    grid-area: header;
+                }
 
-            battle {
-                grid-area: battle;
-            }
+                battle {
+                    grid-area: battle;
+                }
 
-            lineage {
-                grid-area: lineage;
+                lineage {
+                    grid-area: lineage;
+                }
             }
         }
 
@@ -580,8 +582,6 @@ main {
                 }
             }
 
-            // The tabs sit in the name row's open space, on a line of their
-            // own on a phone, and go once both panels have room
             tablist {
                 display: flex;
                 margin-left: auto;
@@ -607,8 +607,6 @@ main {
             font-size: var(--subheading-size);
         }
 
-        // a panel shows while its tab is chosen, and always once both have
-        // room
         battle[hidden],
         lineage[hidden] {
             display: none;
@@ -655,7 +653,7 @@ main {
         moveset,
         lineage {
             align-content: start;
-            padding: $box-gap;
+            padding: $box-inset;
 
             background: $bg-color-alt;
             border: $edge;

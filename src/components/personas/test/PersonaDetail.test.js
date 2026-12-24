@@ -172,10 +172,21 @@ describe("a Persona's panels", () => {
         expect(tab.getAttribute("aria-selected")).toBe("true");
     });
 
-    test("leave Fusion off for a DLC Persona", () => {
+    test("open the next Persona's Battle at its top", async () => {
+        const props = { persona: fixture.jackFrost };
+        const { rerender } = render(PersonaDetail, { props });
+
+        screen.getByRole("tabpanel", battle).scrollTop = 100;
+        await rerender({ persona: fixture.omoikane });
+
+        expect(screen.getByRole("tabpanel", battle).scrollTop).toBe(0);
+    });
+
+    test("leave the tabs off for a DLC Persona", () => {
         renderDetail(fixture.arsene);
 
-        expect(screen.queryByRole("tab", fusion)).toBeNull();
+        expect(screen.queryByRole("tab")).toBeNull();
+        expect(screen.queryByRole("tabpanel")).toBeNull();
     });
 });
 

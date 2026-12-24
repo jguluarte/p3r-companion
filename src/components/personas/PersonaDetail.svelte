@@ -8,10 +8,12 @@
 
     const id = $props.id();
 
-    let isFusionShown = $state(false);
+    const isFusable = $derived(!persona.isDLC);
 
-    const showBattle = () => isFusionShown = false;
-    const showFusion = () => isFusionShown = true;
+    let isFusionChosen = $state(false);
+
+    const showBattle = () => isFusionChosen = false;
+    const showFusion = () => isFusionChosen = true;
 </script>
 
 <persona data-arcana={persona.arcana.name}>
@@ -20,12 +22,12 @@
         <arcana>{persona.arcana.name}</arcana>
         <level>Lvl <value>{persona.level}</value></level>
 
-        {#if !persona.isDLC}
+        {#if isFusable}
             <tablist role="tablist">
                 <button
                     id="{id}-battle"
                     role="tab"
-                    aria-selected={!isFusionShown}
+                    aria-selected={!isFusionChosen}
                     onclick={showBattle}
                 >
                     Battle
@@ -34,7 +36,7 @@
                 <button
                     id="{id}-fusion"
                     role="tab"
-                    aria-selected={isFusionShown}
+                    aria-selected={isFusionChosen}
                     onclick={showFusion}
                 >
                     Fusion
@@ -43,23 +45,25 @@
         {/if}
     </header>
 
-    <battle
-        role="tabpanel"
-        aria-labelledby="{id}-battle"
-        hidden={isFusionShown}
-    >
-        <ElementalAffinities {persona} />
+    {#key persona}
+        <battle
+            role={isFusable ? "tabpanel" : undefined}
+            aria-labelledby={isFusable ? `${id}-battle` : undefined}
+            hidden={isFusionChosen}
+        >
+            <ElementalAffinities {persona} />
 
-        <Stats {persona} />
+            <Stats {persona} />
 
-        <Moveset {persona} />
-    </battle>
+            <Moveset {persona} />
+        </battle>
+    {/key}
 
-    {#if !persona.isDLC}
+    {#if isFusable}
         <lineage
             role="tabpanel"
             aria-labelledby="{id}-fusion"
-            hidden={!isFusionShown}
+            hidden={!isFusionChosen}
         >
             <FusionRecipes {persona} />
         </lineage>
