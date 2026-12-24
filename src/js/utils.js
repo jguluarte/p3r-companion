@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// prettier-ignore
 export const listify = (t) => z.union([
     t.transform((v) => [v]),
     z.array(t)

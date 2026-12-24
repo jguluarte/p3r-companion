@@ -30,6 +30,7 @@ export class Timeline {
     }
 
     static fromYAML(yaml) {
+        // prettier-ignore
         return new Timeline(yaml.map( (day) => Day.fromYAML(day) ));
     }
 
@@ -52,6 +53,7 @@ export class Day {
     }
 
     static fromYAML(yaml) {
+        // prettier-ignore
         return new Day(
             schema.Day.parse(yaml)
         );
@@ -65,6 +67,7 @@ export class Day {
 class DaySlice {
     constructor(date, time, activities) {
         this.time = time;
+        // prettier-ignore
         this.activities = activities.map(
             (data) => activityFactory({ ...data, date, time }) );
     }
