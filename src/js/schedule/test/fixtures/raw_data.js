@@ -1,7 +1,9 @@
 import {
     ACTIVITY_TYPES,
+    FLAG,
+    JOB,
+    LINKED_EPISODE,
     LOCATION,
-    SCHEDULE_TYPE,
     SOCIAL_STAT,
 } from "@constants";
 
@@ -19,12 +21,12 @@ export const stayAwake = {
 };
 
 export const buyWeapons = {
-    type: SCHEDULE_TYPE.warning,
+    flags: [FLAG.warning],
     text: "Buy weapons after the arcade",
 };
 
 export const buyTakoyaki = {
-    location: "strip mall",
+    location: LOCATION["strip mall"],
     sub_location: "octopia",
     text: "Buy Weird Takoyaki",
 };
@@ -35,28 +37,85 @@ export const reachFloor = {
 };
 
 export const reachLevel = {
+    id: "4-21_level-12",
     location: LOCATION.tartarus,
     text: "Reach level 12",
 };
 
 export const sellMaterials = {
-    type: SCHEDULE_TYPE.money,
+    flags: [FLAG.money],
     text: "Sell all materials (under ¥40,000 total? reload)",
 };
 
 export const karaokeSolo = {
     type: ACTIVITY_TYPES.STAT,
     stat: SOCIAL_STAT.courage,
-    location: "paulownia mall",
+    location: LOCATION["paulownia mall"],
     text: "Karaoke solo",
 };
 
 export const wildDuckBurger = {
     type: ACTIVITY_TYPES.STAT,
     stat: SOCIAL_STAT.courage,
-    location: "strip mall",
-    text: "Wild Duck Burger",
+    location: LOCATION["strip mall"],
+    sub_location: "wild duck burger",
+    text: "Eat a meal",
     rank: 2,
+};
+
+export const studyTogether = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.academics,
+    flags: [FLAG.optional, FLAG.hangout],
+    location: LOCATION.dorm,
+    text: "Study together",
+};
+
+export const watchMovie = {
+    flags: [FLAG.optional],
+    location: LOCATION.dorm,
+    text: "Watch a movie",
+};
+
+export const clearMenu = {
+    type: ACTIVITY_TYPES.STAT,
+    stat: SOCIAL_STAT.courage,
+    location: "strip mall",
+    text: "Clear the menu",
+    trophy: "Clean Plate",
+};
+
+export const washDishes = {
+    job: JOB.cafe,
+    location: LOCATION["strip mall"],
+};
+
+export const findKey = {
+    request: 7,
+    location: LOCATION.school,
+    text: "Find a lost key",
+};
+
+export const returnNotebook = {
+    request: 8,
+    flags: [FLAG.missable],
+    location: LOCATION.school,
+    text: "Return a lost notebook",
+};
+
+export const readRequests = {
+    type: ACTIVITY_TYPES.REQUEST,
+    text: "Read through the request list",
+};
+
+export const junpei = {
+    character: LINKED_EPISODE.junpei,
+    episode: 1,
+};
+
+export const junpeiEnding = {
+    character: LINKED_EPISODE.junpei,
+    episode: "ending",
 };
 
 export const goToTartarus = {
@@ -72,15 +131,36 @@ export const kazushi = {
     answers: [2, 1],
 };
 
+export const practiceWithTeammate = {
+    arcana: "strength",
+    text: "Practice with a teammate",
+    rank: 2,
+    answer_branches: [
+        [1, "Any"],
+        [2, 1, "Any"],
+    ],
+};
+
+export const streetMusician = {
+    arcana: "magician",
+    text: "Street musician",
+    rank: 1,
+    steps: ["Listen by the fountain", "Ask about the song", "Bring a coffee"],
+};
+
 export const goIntoBookworms = {
     type: ACTIVITY_TYPES.SOCIAL,
     arcana: "hierophant",
-    location: "strip mall",
+    location: LOCATION["strip mall"],
     text: "Go into Bookworms",
 };
 
 export const havePixie = {
     personas: ["Pixie"],
+};
+
+export const havePixieAndNekomata = {
+    personas: ["Pixie", "Nekomata"],
 };
 
 export const fuseOmoikane = {

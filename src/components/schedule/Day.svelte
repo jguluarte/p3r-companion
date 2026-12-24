@@ -1,5 +1,5 @@
 <script>
-    import { LOCALE, MONTH_DAY, SCHEDULE_TYPE } from "@constants";
+    import { LOCALE, MONTH_DAY } from "@constants";
 
     import DaySlice from "./DaySlice.svelte";
     import Activity from "./activities/Activity.svelte";

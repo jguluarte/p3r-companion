@@ -1,12 +1,12 @@
 <script>
     import GenericActivity from "./Generic.svelte";
 
-    let   { activity } = $props();
+    let   { activity, children } = $props();
 
     const rankUpText = $derived(`→ ${activity.stat[0]} ${activity.rank}`);
 </script>
 
-<GenericActivity {activity}>
+<GenericActivity {activity} {children}>
 
     {#snippet withTitle()}
         {#if activity.hasRankUp}
