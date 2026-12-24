@@ -1,6 +1,6 @@
 import { SvelteSet } from "svelte/reactivity";
 
-export class CompletedActivities {
+export class Activities {
     #ids;
     #save;
 

@@ -7,21 +7,21 @@
 
     let   { activity, withTitle, children, ...rest } = $props();
 
-    const { completedActivities } = page.data.game;
+    const { game } = page.data;
     const { story, tags, steps } = $derived(activity);
 
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
 
     const details = $derived(activity.answers ? answers : children);
-    const isCompleted = $derived(completedActivities.isCompleted(activity));
+    const isCompleted = $derived(game.activities.isCompleted(activity));
 
     function onchange(event) {
         const { checked } = event.currentTarget;
 
         checked
-            ? completedActivities.complete(activity)
-            : completedActivities.uncomplete(activity);
+            ? game.activities.complete(activity)
+            : game.activities.uncomplete(activity);
     }
 </script>
 

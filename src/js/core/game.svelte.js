@@ -3,9 +3,9 @@ import personasYaml from "@data/personas.yaml?raw";
 
 import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
+import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
 import { Persona } from "@js/persona/persona.js";
-import { CompletedActivities } from "./completed-activities.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -67,10 +67,7 @@ export class Game {
     constructor(personas, save, account, conflict = null) {
         this.personas = personas;
         this.compendium = new Compendium(save?.registered, this.#save);
-        this.completedActivities = new CompletedActivities(
-            save?.completed,
-            this.#save,
-        );
+        this.activities = new Activities(save?.completed, this.#save);
         this.#account = account;
         this.conflict = conflict;
     }
@@ -106,7 +103,7 @@ export class Game {
     #save = () => {
         const save = {
             registered: this.compendium.registered,
-            completed: this.completedActivities.ids,
+            completed: this.activities.ids,
             savedAt: new Date().toISOString(),
         };
 

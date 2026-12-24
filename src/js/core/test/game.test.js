@@ -93,44 +93,44 @@ describe("the game's compendium", () => {
     });
 });
 
-describe("the game's completed activities", () => {
+describe("the game's activities", () => {
     afterEach(() => localStorage.clear());
 
     test("are none in a save holding only registered Personas", async () => {
         Device.write({ registered: ["Pixie"] });
 
-        const { completedActivities } = await Game.load();
+        const { activities } = await Game.load();
 
-        expect(completedActivities.ids).toEqual([]);
+        expect(activities.ids).toEqual([]);
     });
 
     test("save a completed activity to the device", async () => {
-        const { completedActivities } = await Game.load();
+        const { activities } = await Game.load();
 
-        completedActivities.complete(stayAwake);
+        activities.complete(stayAwake);
 
         expect(Device.read().completed).toEqual([stayAwake.id]);
     });
 
     test("keep a completed activity when the game loads again", async () => {
-        const { completedActivities } = await Game.load();
+        const { activities } = await Game.load();
 
-        completedActivities.complete(stayAwake);
+        activities.complete(stayAwake);
 
         const reloaded = await Game.load();
 
-        expect(reloaded.completedActivities.isCompleted(stayAwake)).toBe(true);
+        expect(reloaded.activities.isCompleted(stayAwake)).toBe(true);
     });
 
     test("leave out an uncompleted activity on the next load", async () => {
-        const { completedActivities } = await Game.load();
+        const { activities } = await Game.load();
 
-        completedActivities.complete(stayAwake);
-        completedActivities.uncomplete(stayAwake);
+        activities.complete(stayAwake);
+        activities.uncomplete(stayAwake);
 
         const reloaded = await Game.load();
 
-        expect(reloaded.completedActivities.isCompleted(stayAwake)).toBe(false);
+        expect(reloaded.activities.isCompleted(stayAwake)).toBe(false);
     });
 });
 
@@ -220,10 +220,10 @@ describe("the game with an account", () => {
 
     test("saves a completed activity to the account", async () => {
         const account = connectAccountHolding(null);
-        const { completedActivities } = await Game.load();
+        const { activities } = await Game.load();
         const save = expect.objectContaining({ completed: [buyTakoyaki.id] });
 
-        completedActivities.complete(buyTakoyaki);
+        activities.complete(buyTakoyaki);
 
         expect(account.write).toHaveBeenCalledWith(save);
     });
@@ -317,9 +317,9 @@ describe("the game with an account", () => {
         const account = connectAccountHolding(accountSave);
 
         Device.write({ ...accountSave, completed: [buyTakoyaki.id] });
-        const { completedActivities } = await Game.load();
+        const { activities } = await Game.load();
 
-        completedActivities.complete(stayAwake);
+        activities.complete(stayAwake);
 
         expect(account.write).not.toHaveBeenCalled();
     });
