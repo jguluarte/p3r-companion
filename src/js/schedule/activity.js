@@ -75,6 +75,10 @@ class RankedActivity extends Activity {
 
 export class Stat extends RankedActivity {
     static MAX_RANK = 6;
+
+    get isMaxed() {
+        return this.rank === Stat.MAX_RANK;
+    }
 }
 
 export class Job extends Activity {

@@ -3,8 +3,7 @@
 
     let   { activity, children } = $props();
 
-    const isMaxed = $derived(activity.rank === activity.constructor.MAX_RANK);
-    const rank = $derived(isMaxed ? "maxed" : activity.rank);
+    const rank = $derived(activity.isMaxed ? "maxed" : activity.rank);
     const rankUpText = $derived(`→ ${activity.stat[0]} ${rank}`);
 </script>
 

@@ -228,6 +228,19 @@ describe("a ranked activity", () => {
     });
 });
 
+describe("a stat line", () => {
+    test("at its stat's top rank is maxed", () => {
+        const rank = model.Stat.MAX_RANK;
+        const maxCourage = new model.Stat({ ...fixture.wildDuckBurger, rank });
+
+        expect(maxCourage.isMaxed).toBe(true);
+    });
+
+    test("below its stat's top rank isn't maxed", () => {
+        expect(fixture.wildDuckBurger.isMaxed).toBe(false);
+    });
+});
+
 describe("an activity's entry", () => {
     test("refuses a stat the game doesn't have", () => {
         const stayAwake = { ...fixture.raw.stayAwake, stat: "luck" };
