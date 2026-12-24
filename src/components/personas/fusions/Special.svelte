@@ -6,7 +6,6 @@
 </script>
 
 <FusionGroup
-    tag="resulting-in"
     title="Fuse me"
     recipes={[persona.recipe]}
     {...panel}

@@ -11,7 +11,6 @@
 </script>
 
 <FusionGroup
-    tag="starting-from"
     title="As a component"
     recipes={normalFusion.recipesUsing(persona)}
     filterBy={({ partner, result }) => [partner, result]}
