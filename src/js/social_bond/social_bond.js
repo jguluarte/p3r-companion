@@ -1,4 +1,4 @@
-import { Arcana } from "@js/arcana/arcana.js";
+import { everyArcana } from "@js/arcana/arcana.js";
 
 export class SocialBond {
     static MAX_RANK = 10;
@@ -11,7 +11,7 @@ export class SocialBond {
     }
 
     static every(activities) {
-        const withBond = Arcana.every().filter((arcana) => arcana.character);
+        const withBond = everyArcana().filter((arcana) => arcana.character);
 
         return withBond.map((arcana) => new SocialBond(arcana, activities));
     }

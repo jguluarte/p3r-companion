@@ -1,17 +1,14 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import jsyaml from "js-yaml";
-    import arcanaYaml from "@data/arcana.yaml?raw";
-
-    import { Arcana } from "@js/arcana/arcana.js";
+    import { everyArcana } from "@js/arcana/arcana.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import Stats from "../personas/Stats.svelte";
 
     const { Story } = defineMeta({ title: "Persona page" });
 
-    const arcanas = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
+    const arcanas = everyArcana();
 </script>
 
 <Story name="Arcana colours" asChild>

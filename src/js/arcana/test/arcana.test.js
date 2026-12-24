@@ -4,25 +4,28 @@ import { describe, expect, test } from "vitest";
 
 import arcanaYaml from "@data/arcana.yaml?raw";
 
-import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
+import {
+    Arcana,
+    arcanaNamed,
+    everyArcana,
+    UnknownArcana,
+} from "@js/arcana/arcana.js";
 
 describe("an Arcana", () => {
     test("has its name", () => {
-        expect(new Arcana({ name: "magician" }).name).toBe("magician");
+        expect(arcanaNamed("magician").name).toBe("magician");
     });
 
     test("is the one Arcana of its name", () => {
-        const magician = { name: "magician" };
-
-        expect(new Arcana(magician)).toBe(new Arcana(magician));
+        expect(arcanaNamed("magician")).toBe(arcanaNamed("magician"));
     });
 
     test("throws on a name the game doesn't have", () => {
-        expect(() => new Arcana({ name: "joker" })).toThrow(UnknownArcana);
+        expect(() => arcanaNamed("joker")).toThrow(UnknownArcana);
     });
 
     test("holds the character its entry names", () => {
-        expect(new Arcana({ name: "fool" }).character).toBe("S.E.E.S.");
+        expect(arcanaNamed("fool").character).toBe("S.E.E.S.");
     });
 });
 
@@ -42,6 +45,6 @@ describe("every Arcana", () => {
     test("comes in arcana.yaml's order", () => {
         const names = jsyaml.load(arcanaYaml).map(({ name }) => name);
 
-        expect(Arcana.every().map(({ name }) => name)).toEqual(names);
+        expect(everyArcana().map(({ name }) => name)).toEqual(names);
     });
 });

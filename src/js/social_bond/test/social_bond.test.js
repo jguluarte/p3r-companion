@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import arcanaYaml from "@data/arcana.yaml?raw";
 
-import { Arcana } from "@js/arcana/arcana.js";
+import { arcanaNamed } from "@js/arcana/arcana.js";
 import { SocialBond } from "@js/social_bond/social_bond.js";
 import {
     kazushi,
@@ -25,7 +25,7 @@ describe("a Social Bond", () => {
 
 describe("a Social Bond's rank-ups", () => {
     test("are the Schedule's lines of its Arcana that carry a rank", () => {
-        const arcana = new Arcana({ name: "fool" });
+        const arcana = arcanaNamed("fool");
         const schedule = [
             foolRank1,
             foolStory,

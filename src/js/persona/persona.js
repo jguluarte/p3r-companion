@@ -1,9 +1,9 @@
 import jsyaml from "js-yaml";
 
 import { roster } from "@js/core/roster.js";
-import { Arcana } from "@js/arcana/arcana.js";
 import { skillNamed } from "@js/skill/skill.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
+import { arcanaNamed } from "@js/arcana/arcana.js";
 import { Schema, EveryPersona } from "@js/persona/schema.js";
 import { DLCPrerequisite, prerequisiteFrom } from "@js/persona/prerequisite.js";
 
@@ -17,7 +17,7 @@ export class Persona {
     constructor(data) {
         this.name = data.name;
         this.level = data.level;
-        this.arcana = new Arcana({ name: data.arcana });
+        this.arcana = arcanaNamed(data.arcana);
 
         this.prerequisites = data.prerequisite.map(prerequisiteFrom);
         this.#recipeNames = data.recipe;

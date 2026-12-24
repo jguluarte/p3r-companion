@@ -4,13 +4,13 @@ import personasYaml from "@data/personas.yaml?raw";
 import dlcPacksYaml from "@data/dlc_packs.yaml?raw";
 
 import { roster } from "@js/core/roster.js";
-import { Arcana } from "@js/arcana/arcana.js";
 import { loadDLCPacks } from "@js/dlc/pack.js";
 import { loadSkills } from "@js/skill/skill.js";
 import { Persona } from "@js/persona/persona.js";
+import { loadArcana } from "@js/arcana/arcana.js";
 
 export function init() {
-    Arcana.loadYAML(arcanaYaml);
+    loadArcana(arcanaYaml);
     loadSkills(skillsYaml);
     loadDLCPacks(dlcPacksYaml);
     roster.load(Persona.everyFromYAML(personasYaml));
