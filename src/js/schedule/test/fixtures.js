@@ -1,17 +1,22 @@
-import * as schema from "@js/schedule/schema.js";
-import { activityFactory } from "@js/schedule/activity.js";
 import { Day } from "@js/schedule/timeline.js";
 
 import * as raw from "./fixtures/raw_data.js";
 
 export { raw };
 
-const activityOf = (yaml) => activityFactory(schema.ActivityTypes.parse(yaml));
+const date = new Date("2009-04-21");
+
+const activityOf = (yaml) => {
+    const day = Day.fromYAML({ date, evening: [yaml] });
+
+    return day.activities[0];
+};
 
 export const storyBattle = activityOf(raw.storyBattle);
 export const stayAwake = activityOf(raw.stayAwake);
 export const buyWeapons = activityOf(raw.buyWeapons);
 export const buyTakoyaki = activityOf(raw.buyTakoyaki);
+export const reachLevel = activityOf(raw.reachLevel);
 export const sellMaterials = activityOf(raw.sellMaterials);
 export const wildDuckBurger = activityOf(raw.wildDuckBurger);
 export const washDishes = activityOf(raw.washDishes);
@@ -23,6 +28,7 @@ export const practiceWithTeammate = activityOf(raw.practiceWithTeammate);
 export const streetMusician = activityOf(raw.streetMusician);
 export const goIntoBookworms = activityOf(raw.goIntoBookworms);
 export const havePixie = activityOf(raw.havePixie);
+export const havePixieAndNekomata = activityOf(raw.havePixieAndNekomata);
 export const fuseOmoikane = activityOf(raw.fuseOmoikane);
 
 export const april21 = Day.fromYAML(raw.april21);

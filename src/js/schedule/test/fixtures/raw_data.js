@@ -37,6 +37,7 @@ export const reachFloor = {
 };
 
 export const reachLevel = {
+    id: "4-21_level-12",
     location: LOCATION.tartarus,
     text: "Reach level 12",
 };
@@ -121,6 +122,10 @@ export const goIntoBookworms = {
 
 export const havePixie = {
     personas: ["Pixie"],
+};
+
+export const havePixieAndNekomata = {
+    personas: ["Pixie", "Nekomata"],
 };
 
 export const fuseOmoikane = {

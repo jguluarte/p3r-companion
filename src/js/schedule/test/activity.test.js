@@ -129,6 +129,54 @@ describe("an activity's tags", () => {
     });
 });
 
+describe("an activity's id", () => {
+    test("starts with the date and time of day it's on", () => {
+        const [kazushi] = fixture.april28.activities;
+
+        expect(kazushi.id).toBe("4-28_after_school_chariot");
+    });
+
+    test("names its type", () => {
+        expect(fixture.sellMaterials.id).toBe("4-21_evening_money");
+    });
+
+    test("ends with its place, then the spot in it", () => {
+        expect(fixture.buyTakoyaki.id).toBe("4-21_evening_strip mall_octopia");
+    });
+
+    test("for a stat names the stat in place of the type", () => {
+        expect(fixture.stayAwake.id).toBe("4-21_evening_academics_school");
+    });
+
+    test("for a job names its type, then the job", () => {
+        expect(fixture.washDishes.id).toBe("4-21_evening_job_cafe_strip mall");
+    });
+
+    test("for a request names its type, then its number", () => {
+        expect(fixture.findKey.id).toBe("4-21_evening_request_7_school");
+    });
+
+    test("for a Linked Episode names its type, character and number", () => {
+        expect(fixture.junpei.id).toBe("4-21_evening_linked episode_junpei_1");
+    });
+
+    test("for a Social Link names its Arcana in place of the type", () => {
+        expect(fixture.kazushi.id).toBe("4-21_evening_chariot");
+    });
+
+    test("for Personas to have names the persona type", () => {
+        expect(fixture.havePixie.id).toBe("4-21_evening_persona");
+    });
+
+    test("for Personas to fuse names the fusion type", () => {
+        expect(fixture.fuseOmoikane.id).toBe("4-21_evening_fusion");
+    });
+
+    test("is the one written in its entry, when it has one", () => {
+        expect(fixture.reachLevel.id).toBe("4-21_level-12");
+    });
+});
+
 describe("a ranked activity", () => {
     test("ranks up when its entry names a rank", () => {
         expect(fixture.wildDuckBurger.hasRankUp).toBe(true);

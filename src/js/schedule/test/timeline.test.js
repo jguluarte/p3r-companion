@@ -2,7 +2,7 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
-import { Day, Timeline } from "@js/schedule/timeline.js";
+import { Day, DuplicateId, Timeline } from "@js/schedule/timeline.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -14,6 +14,16 @@ describe("the Timeline", () => {
         const dates = timeline.days.map(({ date }) => date);
 
         expect(dates).toEqual([new Date(2009, 3, 21), new Date(2009, 4, 6)]);
+    });
+
+    test("refuses two activities that share an id, naming both", () => {
+        const { date } = raw.april21;
+        const darkHour = [raw.reachFloor, raw.goToTartarus];
+
+        const load = () => Timeline.fromYAML([{ date, dark_hour: darkHour }]);
+
+        expect(load).toThrow(DuplicateId);
+        expect(load).toThrow('"Reach floor 22" and "Go to Tartarus"');
     });
 });
 

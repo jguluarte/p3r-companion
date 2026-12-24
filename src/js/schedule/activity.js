@@ -9,8 +9,33 @@ export const activityFactory = (data) => {
 };
 
 class BaseActivity {
-    constructor(data) {
+    #id;
+
+    constructor({ id, ...data }) {
         Object.assign(this, data);
+
+        this.#id = id;
+    }
+
+    get id() {
+        if (this.#id) return this.#id;
+
+        const monthDay = `${this.date.getMonth() + 1}-${this.date.getDate()}`;
+
+        const parts = [
+            monthDay,
+            this.time,
+            this.type,
+            this._identity,
+            this.location,
+            this.sub_location,
+        ];
+
+        return parts.flat().filter(Boolean).join("_");
+    }
+
+    get _identity() {
+        return [];
     }
 
     get tags() {
@@ -58,6 +83,10 @@ export class Job extends Activity {
     get _tags() {
         return [this.job, ...this.stat, this.location]
     }
+
+    get _identity() {
+        return [this.job]
+    }
 }
 
 export class Request extends Activity {
@@ -70,6 +99,10 @@ export class Request extends Activity {
             this.sub_location,
         ]
     }
+
+    get _identity() {
+        return [this.request]
+    }
 }
 
 export class LinkedEpisode extends Activity {
@@ -80,6 +113,10 @@ export class LinkedEpisode extends Activity {
             this.location,
             this.sub_location,
         ]
+    }
+
+    get _identity() {
+        return [this.character, this.episode]
     }
 }
 
