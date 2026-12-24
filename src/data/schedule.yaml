@@ -725,7 +725,7 @@
       stat: charm
       location: strip mall
       sub_location: hagakure ramen
-      text: Eat ramen
+      text: Eat Pork Ramen
 
 - date: 2009-06-05
   after_school:
@@ -3301,9 +3301,10 @@
 
 - date: 2009-12-30
   daytime:
-    - job: be blue v
+    - &be-blue-job-or-treatment
+      job: be blue v
       location: paulownia mall
-      text: "Optional: Part-time job or treatment at Be Blue V"
+      text: "Optional: Part-time job or treatment"
   evening:
     - story: true
       text: Story event (A Newfound Strength)
@@ -3312,9 +3313,7 @@
 
 - date: 2009-12-31
   daytime:
-    - job: be blue v
-      location: paulownia mall
-      text: "Optional: Part-time job or treatment at Be Blue V"
+    - *be-blue-job-or-treatment
   evening:
     - text: In your room, pick the good ending path
       answers: [1, 1]
