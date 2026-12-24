@@ -66,6 +66,14 @@ The data tests check that every data file fits where it is supposed to, once
 everything is loaded: "The data tests are important now too - it makes sure
 everything fits where it is supposed to - provided everything is loaded."
 
+Fixtures and Storybook stories load from the YAML, only enough for the tests:
+"I just am starting to notice the repo has bloat, and I think the fixtures are
+part of it." They pick the earliest available game data, so a Social test uses
+the first two bonds; names may be massaged slightly. This holds while the data
+tests load every object through zod's schema without error. Hand-built data is
+only for a branch changing something not yet in the schema or data, and only
+temporarily. He finds the same reasonable for dos2, whose core data is static.
+
 ## The Svelte page's shape
 
 From his reviews of the rebuild:
