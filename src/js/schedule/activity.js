@@ -48,24 +48,24 @@ class BaseActivity {
             this.type,
             this.location,
             this.sub_location,
-        ]
+        ];
     }
 }
 
-export class Activity extends BaseActivity { }
+export class Activity extends BaseActivity {}
 
 class RankedActivity extends Activity {
     constructor(data) {
         super(data);
-        this.type = this.stat
+        this.type = this.stat;
     }
 
     get _tags() {
-        return super._tags.flat()
+        return super._tags.flat();
     }
 
     get _subject() {
-        return [this.hasRankUp && `rank ${this.rank}`]
+        return [this.hasRankUp && `rank ${this.rank}`];
     }
 
     get hasRankUp() {
@@ -73,7 +73,7 @@ class RankedActivity extends Activity {
     }
 }
 
-export class Stat extends RankedActivity { }
+export class Stat extends RankedActivity {}
 
 export class Job extends Activity {
     static #STATS = Object.freeze({
@@ -83,15 +83,15 @@ export class Job extends Activity {
     });
 
     get stat() {
-        return Job.#STATS[this.job]
+        return Job.#STATS[this.job];
     }
 
     get _tags() {
-        return [this.job, ...this.stat, this.location]
+        return [this.job, ...this.stat, this.location];
     }
 
     get _subject() {
-        return [this.job]
+        return [this.job];
     }
 }
 
@@ -103,11 +103,11 @@ export class Request extends Activity {
             this.request && `#${this.request}`,
             this.location,
             this.sub_location,
-        ]
+        ];
     }
 
     get _subject() {
-        return [this.request]
+        return [this.request];
     }
 }
 
@@ -118,23 +118,23 @@ export class LinkedEpisode extends Activity {
             `#${this.episode}`,
             this.location,
             this.sub_location,
-        ]
+        ];
     }
 
     get _subject() {
-        return [this.character, this.episode]
+        return [this.character, this.episode];
     }
 }
 
 export class Social extends RankedActivity {
     get stat() {
-        return [this.arcana]
+        return [this.arcana];
     }
 }
 
-export class Branched extends Social { }
+export class Branched extends Social {}
 
-export class Compendium extends BaseActivity { }
+export class Compendium extends BaseActivity {}
 
 export class Fusion extends Compendium {
     get personas() {
