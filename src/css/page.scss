@@ -171,6 +171,13 @@ $unregistered-opacity: 0.7;
     }
 }
 
+// Narrower, a Persona's battle and fusion panels take turns behind its tabs
+@mixin one-panel-at-a-time {
+    @media (width < $page-width-tablet-landscape) {
+        @content;
+    }
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -528,6 +535,15 @@ main {
         $box-inset: 12px;
         $box-corner-radius: 10px;
 
+        // the box each of a Persona's panels is drawn in
+        @mixin box {
+            padding: $box-inset;
+
+            background: $bg-color-alt;
+            border: $edge;
+            border-radius: $box-corner-radius;
+        }
+
         --header-gap: 14px;
         --header-wrap: wrap;
         --header-size: 15px;
@@ -587,8 +603,13 @@ main {
                     "battle fusions" minmax(0, 1fr);
                 grid-template-columns: 2fr 1fr;
 
+                // the header holds the space under it, so the fusion tabs
+                // beside it can reach down to their box
+                row-gap: 0;
+
                 header {
                     grid-area: header;
+                    padding-bottom: $box-gap;
                 }
 
                 battle {
@@ -712,11 +733,11 @@ main {
         moveset,
         fusions {
             align-content: start;
-            padding: $box-inset;
+        }
 
-            background: $bg-color-alt;
-            border: $edge;
-            border-radius: $box-corner-radius;
+        stats,
+        moveset {
+            @include box;
         }
 
         moveset,
@@ -752,6 +773,35 @@ main {
             display: grid;
             grid-template: auto minmax(0, 1fr) / 1fr 1fr;
             gap: var(--title-gap) $list-gap;
+
+            @include one-panel-at-a-time {
+                @include box;
+            }
+
+            // The tabs sit in the header's row on the page, as the app
+            // header's do, over the box their lists are drawn in, which
+            // starts level with the affinities
+            @include room-for-both-panels {
+                // never wide enough here for both lists, and a container
+                // can't share the Persona's rows
+                container-type: normal;
+
+                grid-template-rows: subgrid;
+                row-gap: normal;
+
+                // the box's square top edge is the rule under the tabs
+                tablist {
+                    align-self: end;
+                    border-bottom: 0;
+                }
+
+                resulting-in,
+                starting-from {
+                    @include box;
+                    border-start-start-radius: 0;
+                    border-start-end-radius: 0;
+                }
+            }
 
             tablist {
                 grid-column: 1 / -1;
