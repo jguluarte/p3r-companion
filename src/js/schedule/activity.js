@@ -43,6 +43,7 @@ class BaseActivity {
     }
 
     get _tags() {
+        // prettier-ignore
         return [
             this.story && "story",
             this.type,
@@ -52,19 +53,23 @@ class BaseActivity {
     }
 }
 
+// prettier-ignore
 export class Activity extends BaseActivity { }
 
 class RankedActivity extends Activity {
     constructor(data) {
         super(data);
+        // prettier-ignore
         this.type = this.stat
     }
 
     get _tags() {
+        // prettier-ignore
         return super._tags.flat()
     }
 
     get _subject() {
+        // prettier-ignore
         return [this.hasRankUp && `rank ${this.rank}`]
     }
 
@@ -73,6 +78,7 @@ class RankedActivity extends Activity {
     }
 }
 
+// prettier-ignore
 export class Stat extends RankedActivity { }
 
 export class Job extends Activity {
@@ -83,20 +89,24 @@ export class Job extends Activity {
     });
 
     get stat() {
+        // prettier-ignore
         return Job.#STATS[this.job]
     }
 
     get _tags() {
+        // prettier-ignore
         return [this.job, ...this.stat, this.location]
     }
 
     get _subject() {
+        // prettier-ignore
         return [this.job]
     }
 }
 
 export class Request extends Activity {
     get _tags() {
+        // prettier-ignore
         return [
             this.story && "story",
             this.type,
@@ -107,12 +117,14 @@ export class Request extends Activity {
     }
 
     get _subject() {
+        // prettier-ignore
         return [this.request]
     }
 }
 
 export class LinkedEpisode extends Activity {
     get _tags() {
+        // prettier-ignore
         return [
             this.character,
             `#${this.episode}`,
@@ -122,18 +134,22 @@ export class LinkedEpisode extends Activity {
     }
 
     get _subject() {
+        // prettier-ignore
         return [this.character, this.episode]
     }
 }
 
 export class Social extends RankedActivity {
     get stat() {
+        // prettier-ignore
         return [this.arcana]
     }
 }
 
+// prettier-ignore
 export class Branched extends Social { }
 
+// prettier-ignore
 export class Compendium extends BaseActivity { }
 
 export class Fusion extends Compendium {
