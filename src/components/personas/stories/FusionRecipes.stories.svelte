@@ -42,7 +42,7 @@
 
 {#snippet inPersona(args)}
     <main>
-        <persona data-arcana={args.persona.arcana.name}>
+        <persona data-arcana={args.persona.arcana}>
             <FusionRecipes {...args} />
         </persona>
     </main>

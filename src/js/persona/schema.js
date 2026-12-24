@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { listify } from "@js/utils.js";
-import { AFFINITY, ELEMENT, STAT } from "@constants";
+import { AFFINITY, ARCANA, ELEMENT, STAT } from "@constants";
 
 const OneTo99 = z.int().min(1).max(99);
 
@@ -39,7 +39,7 @@ export const Schema = z
     .object({
         name: z.string(),
         level: OneTo99,
-        arcana: z.string(),
+        arcana: z.enum(ARCANA),
 
         recipe: Recipe.optional(),
         prerequisite: z.array(Prerequisite).default([]),

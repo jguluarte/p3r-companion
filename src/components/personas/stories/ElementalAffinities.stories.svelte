@@ -31,7 +31,7 @@
 
 {#snippet inPersona(args)}
     <main>
-        <persona data-arcana={args.persona.arcana.name}>
+        <persona data-arcana={args.persona.arcana}>
             <ElementalAffinities {...args} />
         </persona>
     </main>
@@ -43,7 +43,7 @@
 {#snippet everyAffinity()}
     <main>
         {#each pixies as persona (persona.name)}
-            <persona data-arcana={persona.arcana.name}>
+            <persona data-arcana={persona.arcana}>
                 <ElementalAffinities {persona} />
             </persona>
         {/each}
