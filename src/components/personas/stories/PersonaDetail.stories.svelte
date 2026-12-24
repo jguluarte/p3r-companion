@@ -1,5 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
+    import jsyaml from "js-yaml";
+    import personasYaml from "@data/personas.yaml?raw";
 
     import { AFFINITY, ELEMENT } from "@constants";
     import { Game } from "@js/core/game.svelte.js";
@@ -29,20 +31,24 @@
         parameters: { sveltekit_experimental: { state: { page } } },
     });
 
-    // registered: a few Personas the player can have in April
-    const april = new Game(Game.new().personas, [
+    // a few Personas the player can have in April
+    const registeredInApril = [
         "Orpheus",
         "Pixie",
         "Apsaras",
         "Nekomata",
         "Jack Frost",
-    ]);
+    ];
 
+    const april = new Game(Game.new().personas, registeredInApril);
     const archangel = april.persona("Archangel");
 
-    const pixieWithEachAffinity = Persona.fromYAML({
-        ...fixture.raw.pixie,
-        name: "Pixie, each affinity",
+    const archangelYAML = jsyaml
+        .load(personasYaml)
+        .find(({ name }) => name === archangel.name);
+
+    const archangelWithEachAffinity = Persona.fromYAML({
+        ...archangelYAML,
         defenses: {
             [ELEMENT.slash]: AFFINITY.weak,
             [ELEMENT.strike]: AFFINITY.resist,
@@ -52,16 +58,24 @@
         },
     });
 
-    const onPersonaPage = {
+    // the same game, with its Archangel showing every stamp
+    const aprilWithEachAffinity = new Game(
+        april.personas.map((persona) =>
+            persona === archangel ? archangelWithEachAffinity : persona
+        ),
+        registeredInApril,
+    );
+
+    const onPersonaPage = (game) => ({
         sveltekit_experimental: {
             state: {
                 page: {
-                    data: { game: april },
+                    data: { game },
                     route: { id: "/personas/[name]" },
                 },
             },
         },
-    };
+    });
 
     const on = (screen) => ({ viewport: { value: screen } });
 </script>
@@ -90,7 +104,7 @@
     name="Sketch C, iPhone"
     template={sketchC}
     args={{ persona: archangel }}
-    parameters={onPersonaPage}
+    parameters={onPersonaPage(april)}
     globals={on("iPhone")}
 />
 
@@ -98,7 +112,7 @@
     name="Sketch C, iPad portrait"
     template={sketchC}
     args={{ persona: archangel }}
-    parameters={onPersonaPage}
+    parameters={onPersonaPage(april)}
     globals={on("iPadPortrait")}
 />
 
@@ -106,7 +120,7 @@
     name="Sketch C, iPad landscape"
     template={sketchC}
     args={{ persona: archangel }}
-    parameters={onPersonaPage}
+    parameters={onPersonaPage(april)}
     globals={on("iPadLandscape")}
 />
 
@@ -114,7 +128,7 @@
     name="Sketch C, computer"
     template={sketchC}
     args={{ persona: archangel }}
-    parameters={onPersonaPage}
+    parameters={onPersonaPage(april)}
     globals={on("computer")}
 />
 
@@ -122,19 +136,19 @@
     name="Sketch C, any size"
     template={sketchC}
     args={{ persona: archangel }}
-    parameters={onPersonaPage}
+    parameters={onPersonaPage(april)}
 />
 
 <Story
     name="Sketch C, stamps 1 (from his)"
     template={sketchC}
-    args={{ persona: pixieWithEachAffinity, stamps: "from-his" }}
-    parameters={onPersonaPage}
+    args={{ persona: archangelWithEachAffinity, stamps: "from-his" }}
+    parameters={onPersonaPage(aprilWithEachAffinity)}
 />
 
 <Story
     name="Sketch C, stamps 2 (fresh)"
     template={sketchC}
-    args={{ persona: pixieWithEachAffinity, stamps: "fresh" }}
-    parameters={onPersonaPage}
+    args={{ persona: archangelWithEachAffinity, stamps: "fresh" }}
+    parameters={onPersonaPage(aprilWithEachAffinity)}
 />
