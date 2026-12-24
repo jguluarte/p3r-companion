@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import { NameFilter } from "@js/persona/name-filter.svelte.js";
+    import { NameFilter } from "@components/personas/name-filter.svelte.js";
 
     import PersonaLink from "./PersonaLink.svelte";
 

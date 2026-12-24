@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { NameFilter } from "@js/persona/name-filter.svelte.js";
 import { pixie, jackFrost } from "@js/persona/test/fixtures.js";
+
+import { NameFilter } from "@components/personas/name-filter.svelte.js";
 
 describe("a name filter", () => {
     test("matches any Persona while it's empty", () => {

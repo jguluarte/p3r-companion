@@ -569,8 +569,6 @@ main {
             }
         }
 
-        // The tabs show one recipe list at a time, until the section has the
-        // width for the two side by side
         fusion-recipes {
             $list-least-width: 320px;
             $list-gap: 20px;
@@ -598,8 +596,7 @@ main {
                 display: none;
             }
 
-            // the greyed rows' opacity lifts them over a filter that stays
-            // in place without a layer of its own
+            // over the greyed rows, which their opacity lifts to a layer
             input {
                 position: sticky;
                 top: 0;
@@ -627,6 +624,10 @@ main {
 
                     &[hidden] {
                         display: block;
+                    }
+
+                    &:has(recipes-using) {
+                        grid-column: 2;
                     }
                 }
 

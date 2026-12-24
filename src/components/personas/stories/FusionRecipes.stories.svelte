@@ -13,6 +13,7 @@
         fixture.omoikane,
         fixture.forneus,
         fixture.jackFrost,
+        fixture.blackFrost,
     ];
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
@@ -42,3 +43,5 @@
 <Story name="Tabs, on an iPhone" globals={on("iPhone")} />
 
 <Story name="Side by side, on an iPad upright" globals={on("iPadPortrait")} />
+
+<Story name="A special fusion" args={{ persona: fixture.blackFrost }} />
