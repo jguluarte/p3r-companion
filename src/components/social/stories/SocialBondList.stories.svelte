@@ -5,24 +5,26 @@
     import { fool } from "@js/social_bond/test/fixtures.js";
     import { foolRank1, foolRank2 } from "@js/schedule/test/fixtures.js";
 
+    import Header from "../../Header.svelte";
     import SocialBondList from "../SocialBondList.svelte";
+
+    const log = [foolRank1.id, foolRank2.id];
+
+    const game = new Game([], { log });
+    const page = { route: { id: "/social" }, data: { game } };
 
     const { Story } = defineMeta({
         title: "Social/SocialBondList",
         component: SocialBondList,
-        render: inMain,
+        render: onItsPage,
         args: { socialBonds: [fool] },
+        parameters: { sveltekit_experimental: { state: { page } } },
     });
-
-    const completed = (...activities) => {
-        const log = activities.map(({ id }) => id);
-        const page = { data: { game: new Game([], { log }) } };
-
-        return { sveltekit_experimental: { state: { page } } };
-    };
 </script>
 
-{#snippet inMain(args)}
+{#snippet onItsPage(args)}
+    <Header {game} showActiveSchedule={() => {}} />
+
     <main>
         <SocialBondList {...args} />
     </main>
@@ -30,10 +32,4 @@
 
 <Story name="No bond formed" args={{ socialBonds: [] }} />
 
-<Story name="The Fool" parameters={completed(foolRank1, foolRank2)} />
-
-<Story
-    name="The Fool, iPhone"
-    parameters={completed(foolRank1, foolRank2)}
-    globals={{ viewport: { value: "iPhone" } }}
-/>
+<Story name="The Fool" />
