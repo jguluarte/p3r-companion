@@ -71,11 +71,6 @@ export const LINKED_EPISODE = constantFromList(strList(`
     akihiko junpei ken koromaru ryoji shinjiro
 `));
 
-// FIXME: not sure if we need this anymore...
-export const SCHEDULE_TYPE = constantFromList(strList(`
-    stat money social warning
-`));
-
 export const LOCATION = constantFromList(
     strList("dorm school tartarus")
 );
