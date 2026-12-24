@@ -38,7 +38,7 @@
 
             {@render withTitle?.()}
 
-            {#if trophy} <trophy>Trophy: {trophy}</trophy> {/if}
+            {#if trophy} <trophy>{trophy}</trophy> {/if}
         </text>
     </label>
 

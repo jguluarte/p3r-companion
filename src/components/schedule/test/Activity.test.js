@@ -63,7 +63,7 @@ describe("an activity's line", () => {
     test("shows the trophy it earns after its words", () => {
         render(Activity, { props: { activity: fixture.clearMenu } });
 
-        const name = "courage strip mall Clear the menu Trophy: Clean Plate";
+        const name = "courage strip mall Clear the menu Clean Plate";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
