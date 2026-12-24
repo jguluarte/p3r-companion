@@ -54,12 +54,13 @@ preview". When he asks about one, build it and show it in his Browser pane, as
 ## How the page is tested
 
 Most behaviour gets unit tests that run without a browser; the component
-split is what makes that possible. Playwright (`make integration-test`) is a
-smoke test plus the checks that need a real browser, not the default for
-everything. His words: "we shouldn't require full playwright tests for
-everything. We should be able to unit test quite a bit of things, and then
-augment with a smoke test, and specific things which require a full browser".
-The jsdom tests stay for now.
+split is what makes that possible. His words: "we shouldn't require full
+playwright tests for everything. We should be able to unit test quite a bit of
+things, and then augment with a smoke test, and specific things which require
+a full browser". Storybook shows each component in its states and screen
+sizes. The page has no browser test; whether Storybook makes a smoke test
+unneeded is open with him: "I think the smoke tests might not be needed now
+that we have storybook?" The jsdom tests stay for now.
 
 ## The Svelte page's shape
 
@@ -122,13 +123,14 @@ with him before treating any of it as settled.
 
 The page deploys as the Claude artifact `B9akACnz46WBuvT8Cg853i`
 (<https://claude.ai/artifact/B9akACnz46WBuvT8Cg853i>; the artifact tools take
-the slug `522e21df-0cd2-496e-a0b5-ca597ba11155`). It is built from
-`dist/index.html` and published as a new version of that artifact, never as a
-new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
+the slug `522e21df-0cd2-496e-a0b5-ca597ba11155`). It is built into `dist/`
+and published as a new version of that artifact, never as a new one. Keep runtime contract 0.2.110 and the `db` and `user` capabilities
 the saving code uses.
 
 Read the claude-artifacts guide's pages topic before the first publish of a
-session. The page follows main without asking him: Coder decides when to run
+session. Nothing new is published before the switch after phase 2: "after
+phase 2 we can change what is deployed. That is my usability MVP." From the
+switch, the page follows main without asking him: Coder decides when to run
 `/deploy` after his approved PRs merge and the whole suite passes on main. With
 several PRs in flight, it waits until they merge and deploys them together.
 
