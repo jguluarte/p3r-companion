@@ -14,4 +14,6 @@ export const Schema = z.object({
 
     stats: z.record(z.enum(STAT), OneTo99),
     defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
+
+    skills: z.array(z.object({ skill: z.string(), level: OneTo99 })),
 });

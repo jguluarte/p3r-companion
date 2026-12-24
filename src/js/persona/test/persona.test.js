@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { Persona } from "@js/persona/persona.js";
+import { Skill, UnknownSkill } from "@js/skill/skill.js";
 import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
 import * as fixture from "./fixtures.js";
@@ -119,5 +120,55 @@ describe("a Persona's affinity to an element", () => {
         expect(fixture.jackFrost.affinityTo(ELEMENT.slash)).toBe(
             AFFINITY.normal,
         );
+    });
+});
+
+describe("a Persona's moves", () => {
+    test("come in the order it learns them", () => {
+        const names = fixture.jackFrost.moves.map((move) => move.skill.name);
+
+        expect(names).toEqual([
+            "Bufu",
+            "Pulinpa",
+            "Mabufu",
+            "Sonic Punch",
+            "Freeze Boost",
+            "Ice Boost",
+        ]);
+    });
+
+    test("hold each skill with the level it's learned at", () => {
+        const mabufu = fixture.jackFrost.moves[2];
+
+        expect(mabufu.skill).toBe(new Skill("Mabufu"));
+        expect(mabufu.level).toBe(10);
+    });
+
+    test("throw on a skill skills.yaml doesn't have", () => {
+        const skills = [{ skill: "Bufudyne Prime", level: 8 }];
+        const jackFrost = { ...fixture.raw.jackFrost, skills };
+
+        expect(() => Persona.fromYAML(jackFrost)).toThrow(UnknownSkill);
+    });
+
+    test("are refused with a move missing its level", () => {
+        const skills = [{ skill: "Bufu" }];
+        const jackFrost = { ...fixture.raw.jackFrost, skills };
+
+        expect(() => Persona.fromYAML(jackFrost)).toThrow(ZodError);
+    });
+});
+
+describe("whether a move is innate", () => {
+    test("it is where it's learned at the Persona's own level", () => {
+        const bufu = fixture.jackFrost.moves[0];
+
+        expect(bufu.isInnate).toBe(true);
+    });
+
+    test("it isn't where it's learned past the Persona's level", () => {
+        const mabufu = fixture.jackFrost.moves[2];
+
+        expect(mabufu.isInnate).toBe(false);
     });
 });
