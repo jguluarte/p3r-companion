@@ -66,10 +66,13 @@ Most behaviour gets unit tests that run without a browser; the component
 split is what makes that possible. His words: "we shouldn't require full
 playwright tests for everything. We should be able to unit test quite a bit of
 things, and then augment with a smoke test, and specific things which require
-a full browser". Storybook shows each component in its states and screen
-sizes. The page has no browser test; whether Storybook makes a smoke test
-unneeded is open with him: "I think the smoke tests might not be needed now
-that we have storybook?" The jsdom tests stay for now.
+a full browser". Each Storybook story is one variation of a component's state,
+such as the Fusion tab selected. There are no per-size stories; he picks the
+size himself from the toolbar's viewport menu: "just give me the `any size`
+version and allow me to set it myself. That way each entry underneath a section
+is each variation thereof". The page has no browser test; whether Storybook
+makes a smoke test unneeded is open with him: "I think the smoke tests might
+not be needed now that we have storybook?" The jsdom tests stay for now.
 
 The data tests check that every data file fits where it is supposed to, once
 everything is loaded: "The data tests are important now too - it makes sure
