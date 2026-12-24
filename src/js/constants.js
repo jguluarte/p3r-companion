@@ -67,6 +67,8 @@ export const SOCIAL_STAT = constantFromList(strList(`
 
 export const JOB = constantFromList(["screen shot", ...strList("cafe")]);
 
+export const LINKED_EPISODE = constantFromList(strList("junpei"));
+
 // FIXME: not sure if we need this anymore...
 export const SCHEDULE_TYPE = constantFromList(strList(`
     stat money social warning
@@ -84,4 +86,5 @@ export const ACTIVITY_TYPES = Object.freeze({
     BRANCHED: "branched",
     JOB: "job",
     REQUEST: "request",
+    LINKED_EPISODE: "linked episode",
 })

@@ -243,7 +243,9 @@
   after_school:
     - type: social
       arcana: justice
-      text: 'Chihiro on 2F: "Hello.", then "Let''s hang out."'
+      location: school
+      text: Talk to Chihiro on 2F
+      answers: ["Hello.", "Let's hang out."]
     - personas: [Forneus, Omoikane]
     - fusions: [Valkyrie]
     - type: social
@@ -377,14 +379,13 @@
     - type: request
       text: Elizabeth requests open up (82 done needed for the room visit)
     - request: 12
-      text: "Yukari: get Pine Resin, finish the request (missable)"
-    - type: request
+      text: "Missable: Yukari: get Pine Resin, finish the request"
+    - request: 13
       text: >-
-        Junpei: get the handheld game console, finish request 13
-        (missable)
+        Missable: Junpei: get the handheld game console, finish the request
     - type: money
       location: club escapade
-      text: Rarity fortune reading for more money tonight (optional)
+      text: "Optional: Rarity fortune reading for more money tonight"
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
@@ -394,6 +395,10 @@
       text: Reach level 15
     - location: tartarus
       text: "Grind money: ¥100,000+ after selling"
+    - type: warning
+      text: >-
+        From now on, carry a Persona of the matching Arcana for every Social
+        Link
 
 - date: 2009-05-11
   afternoon:
@@ -419,7 +424,8 @@
 
 - date: 2009-05-12
   after_school:
-    - text: "Junpei: Linked Episode 1"
+    - character: junpei
+      episode: 1
   evening:
     - job: cafe
       location: paulownia mall
@@ -859,10 +865,10 @@
       rank: 7
       answers: [3, 1]
   evening:
-    - type: request
-      text: "Mitsuru: get Triangular Sword, finish request 27 (missable)"
-    - type: request
-      text: "Akihiko: get Protein, finish request 28 (missable)"
+    - request: 27
+      text: "Missable: Mitsuru: get Triangular Sword, finish the request"
+    - request: 28
+      text: "Missable: Akihiko: get Protein, finish the request"
     - type: optional
       location: club escapade
       text: Fortune reading
@@ -962,7 +968,7 @@
     - type: social
       arcana: devil
       location: paulownia mall
-      text: Pay the man in a suit ¥10,000, spend time
+      text: Pay the man in the suit ¥10,000 to hangout
       rank: 1
 
 - date: 2009-06-21
@@ -1098,9 +1104,9 @@
     - type: optional
       location: tartarus
       text: Rescue all 3 missing persons
-    - type: request
+    - request: 29
       location: tartarus
-      text: Get Black Quartz for request 29 (optional)
+      text: "Optional: Get Black Quartz for the request"
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
 
@@ -1246,8 +1252,8 @@
       location: school
       text: "Class answer: social disparity"
   after_school:
-    - type: request
-      text: Accept Elizabeth request 42
+    - request: 42
+      text: Accept the Elizabeth request
     - location: pharmacy
       text: Buy 4 Super Cat Food
     - location: station
@@ -1303,8 +1309,8 @@
 
 - date: 2009-07-12
   daytime:
-    - type: request
-      text: "Shopping channel: Max Safety Shoes set (needed for request 40)"
+    - request: 40
+      text: "Shopping channel: Max Safety Shoes set (needed for the request)"
     - text: Feed the weak cat (Benevolent Purr-tector)
     - type: social
       arcana: hermit
@@ -1385,7 +1391,7 @@
   daytime:
     - type: request
       location: beach
-      text: Pick up the Seashell by the bridge for Elizabeth (missable)
+      text: "Missable: Pick up the Seashell by the bridge for Elizabeth"
     - type: optional
       location: beach
       text: Strange Seaweed (water by the bridge)
@@ -1514,8 +1520,8 @@
       rank: 7
       answers: [Any, Any]
   evening:
-    - type: request
-      text: "Fuuka: get Christmas Star, finish request 43 (missable)"
+    - request: 43
+      text: "Missable: Fuuka: get Christmas Star, finish the request"
     - type: optional
       location: club escapade
       text: Fortune reading
@@ -1572,9 +1578,12 @@
   dark_hour:
     - story: true
       text: Story battle
-    - type: optional
+    - type: Twilight Fragments
       location: tartarus
-      text: "Twilight Fragments: 21M dead end and 33M opening"
+      sub_location: 21M dead end
+    - type: Twilight Fragments
+      location: tartarus
+      sub_location: 33M opening
 
 - date: 2009-08-07
   daytime:
@@ -1617,6 +1626,14 @@
       stat: academics
       location: strip mall
       text: "Wakatsu Kitchen: Seafood Full Course"
+
+- date: 2009-08-10
+  daytime:
+    - type: stat
+      stat: academics
+      location: school
+      text: Summer school, 8/10 to 8/14
+      rank: 5
 
 - date: 2009-08-11
   daytime:
@@ -1777,15 +1794,15 @@
 
 - date: 2009-08-27
   daytime:
-    - type: request
-      text: Request 58 chain (missable)
-    - type: request
+    - request: 58
+      text: "Missable: The request chain"
+    - request: 58
       text: Station alley man
-    - type: request
+    - request: 58
       text: Man outside
-    - type: request
+    - request: 58
       text: Strip Mall kid
-    - type: request
+    - request: 58
       text: Report back
     - type: social
       arcana: hierophant
@@ -1957,16 +1974,18 @@
 
 - date: 2009-09-09
   after_school:
-    - type: request
+    - request: 9
       location: station
       sub_location: vending machine
-      text: If request 9 is open, buy every drink
+      text: If the request is open, buy every drink
     - type: warning
       text: Ask Yuko about the monk at the club, don't spend time with her
     - text: "Koromaru: Linked Episode 3"
   evening:
-    - type: request
-      text: Turn in request 9, accept request 11
+    - request: 9
+      text: Turn in the request
+    - request: 11
+      text: Accept the request
     - type: stat
       stat: [academics, charm, courage]
       location: strip mall
@@ -2128,7 +2147,7 @@
       text: Open the 143F chest
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: required
+    - type: missable
       location: tartarus
       text: >-
         Rescue the missing person on floor 120 (a Social Link locks otherwise)
@@ -2216,10 +2235,10 @@
       rank: 8
       answers: [Any, 1]
   evening:
-    - type: request
-      text: "Shinjiro: get Fruit Knife, finish request 68 (missable)"
-    - type: request
-      text: "Aigis: get Oil, finish request 69 (missable)"
+    - request: 68
+      text: "Missable: Shinjiro: get Fruit Knife, finish the request"
+    - request: 69
+      text: "Missable: Aigis: get Oil, finish the request"
     - text: "Shinjiro: garden with him"
 
 - date: 2009-09-29
@@ -2387,7 +2406,7 @@
   evening:
     - type: stat
       stat: academics
-      text: Study with everyone (optional)
+      text: "Optional: study with everyone"
 
 - date: 2009-10-13
   morning:
@@ -2490,8 +2509,8 @@
       rank: 6
       answers: [2, 1]
   evening:
-    - type: request
-      text: "Ikutsuki: get Glasses Wipe, finish request 76 (missable)"
+    - request: 76
+      text: "Missable: Ikutsuki: get Glasses Wipe, finish the request"
     - text: Read with Fuuka
 
 - date: 2009-10-23
@@ -2602,7 +2621,7 @@
       text: Open the deepest Monad Passage chest on 171F
     - location: tartarus
       text: ¥100,000+ after selling tomorrow
-    - type: required
+    - type: missable
       location: tartarus
       text: Rescue the missing person on floor 146 (a Social Link needs it)
     - type: optional
@@ -2881,8 +2900,8 @@
     - text: Career experience
   evening:
     - text: Brush Koromaru
-    - type: request
-      text: "Koromaru: get Dog Food, finish request 94 (missable)"
+    - request: 94
+      text: "Missable: Koromaru: get Dog Food, finish the request"
 
 - date: 2009-11-28
   after_school:
@@ -2929,8 +2948,8 @@
       rank: 8
       answers: [1, 2]
   evening:
-    - type: request
-      text: "Ken: get Featherman R figure, finish request 95 (missable)"
+    - request: 95
+      text: "Missable: Ken: get Featherman R figure, finish the request"
     - text: Make coffee with Ken
 
 - date: 2009-11-30
@@ -3045,7 +3064,7 @@
   evening:
     - type: stat
       stat: academics
-      text: Study with Ken and Koromaru (optional)
+      text: "Optional: study with Ken and Koromaru"
 
 - date: 2009-12-10
   after_school:
@@ -3099,7 +3118,7 @@
   evening:
     - type: stat
       stat: academics
-      text: Study with everyone (optional)
+      text: "Optional: study with everyone"
 
 - date: 2009-12-14
   morning:
@@ -3143,16 +3162,16 @@
       rank: 9
       answers: [1, 2, 1, 1]
   evening:
-    - type: request
-      text: Accept Elizabeth's request 97 (missable)
-    - type: request
+    - request: 97
+      text: "Missable: Accept Elizabeth's request"
+    - request: 97
       location: strip mall
       sub_location: 2f
       text: Talk to the man
     - type: request
       text: >-
-        If you saved the floor 50 person in June, trade the Thank You Note for
-        the Christmas Present and give it to Elizabeth (missable)
+        Missable: If you saved the floor 50 person in June, trade the Thank You
+        Note for the Christmas Present and give it to Elizabeth
     - location: dorm
       text: "Dorm computer: Image Muscle Trainer"
 
@@ -3293,7 +3312,8 @@
       location: paulownia mall
       text: "Optional: Part-time job or treatment at Be Blue V"
   evening:
-    - text: In your room pick 1, 1 for the good ending path
+    - text: In your room, pick the good ending path
+      answers: [1, 1]
     - text: Ryoji's Linked Episode ending plays if you saw all of them
     - type: social
       arcana: fool
@@ -3676,9 +3696,9 @@
 - date: 2010-01-30
   after_school:
     - text: Free time
-    - type: request
+    - request: 81
       text: >-
-        Last chance: Elizabeth request 81, if it's open (82 requests done):
+        Last chance: the Elizabeth request, if it's open (82 requests done):
         accept it and show her your room today (its reward opens Lucifer)
   evening:
     - type: deadline
@@ -3700,13 +3720,13 @@
     - location: tartarus
       text: Go to Tartarus
   dark_hour:
-    - type: request
+    - request: 101
       location: tartarus
       text: >-
-        Accept request 101 and beat Elizabeth at the deepest Monad Passage
-        spot on 255F (optional)
+        Optional: Accept the request and beat Elizabeth at the deepest Monad
+        Passage spot on 255F
     - type: request
-      text: Finish any other Elizabeth requests (optional)
+      text: "Optional: Finish any other Elizabeth requests"
     - location: tartarus
       text: Reach the top floor and beat Nyx
 

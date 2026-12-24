@@ -38,6 +38,10 @@ describe("an activity", () => {
         expect(fixture.readRequests).toBeInstanceOf(model.Request);
     });
 
+    test("for a Linked Episode is a LinkedEpisode", () => {
+        expect(fixture.junpei).toBeInstanceOf(model.LinkedEpisode);
+    });
+
     test("for a Social Link is a Social", () => {
         expect(fixture.kazushi).toBeInstanceOf(model.Social);
     });
@@ -100,6 +104,10 @@ describe("an activity's tags", () => {
 
     test("for a request with no number name only its type", () => {
         expect(fixture.readRequests.tags).toEqual(["request"]);
+    });
+
+    test("for a Linked Episode name whose it is, then its number", () => {
+        expect(fixture.junpei.tags).toEqual(["junpei", "#1"]);
     });
 
     test("for a Social Link name its Arcana in place of the type", () => {
@@ -191,6 +199,25 @@ describe("an activity's entry", () => {
         const findKey = { ...fixture.raw.findKey, rank: 2 };
 
         expect(() => schema.ActivityTypes.parse(findKey)).toThrow(ZodError);
+    });
+
+    test("for a Linked Episode reads as a Linked Episode", () => {
+        const junpei = schema.ActivityTypes.parse(fixture.raw.junpei);
+
+        expect(junpei.type).toBe("linked episode");
+        expect(junpei.text).toBe("Linked Episode");
+    });
+
+    test("refuses a Linked Episode the game doesn't have", () => {
+        const junpei = { ...fixture.raw.junpei, character: "taro" };
+
+        expect(() => schema.ActivityTypes.parse(junpei)).toThrow(ZodError);
+    });
+
+    test("refuses a Linked Episode with a rank", () => {
+        const junpei = { ...fixture.raw.junpei, rank: 2 };
+
+        expect(() => schema.ActivityTypes.parse(junpei)).toThrow(ZodError);
     });
 
     test("refuses an Arcana the game doesn't have", () => {
