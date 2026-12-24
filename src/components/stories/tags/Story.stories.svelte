@@ -1,11 +1,12 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Day from "../../schedule/Day.svelte";
 
-    const { Story } = defineMeta({ title: "Tags/Story" });
+    const { Story } = defineMeta({ title: "Tags/Story", ...defaultView() });
 
     const date = new Date("2009-04-21");
     const evening = [{ story: true, text: "A story event" }];

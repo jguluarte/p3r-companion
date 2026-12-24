@@ -19,7 +19,7 @@
 </script>
 
 <persona
-    data-arcana={persona.arcana.name}
+    data-arcana={persona.arcana}
     class:acquired={isAcquired}
     {onchange}
     ontransitionend={acquire}

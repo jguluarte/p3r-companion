@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Persona } from "@js/persona/persona.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -10,6 +11,7 @@
         title: "Personas/Moveset",
         component: Moveset,
         render: inPersona,
+        ...defaultView(),
     });
 
     const everyType = Persona.fromYAML({
@@ -25,7 +27,7 @@
 
 {#snippet inPersona(args)}
     <main>
-        <persona data-arcana={args.persona.arcana.name}>
+        <persona data-arcana={args.persona.arcana}>
             <Moveset {...args} />
         </persona>
     </main>

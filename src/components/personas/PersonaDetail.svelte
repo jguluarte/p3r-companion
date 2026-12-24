@@ -16,10 +16,10 @@
     const showFusion = () => isFusionChosen = true;
 </script>
 
-<persona data-arcana={persona.arcana.name}>
+<persona data-arcana={persona.arcana}>
     <header>
         <name>{persona.name}</name>
-        <arcana>{persona.arcana.name}</arcana>
+        <arcana>{persona.arcana}</arcana>
         <level>Lvl <value>{persona.level}</value></level>
 
         {#if isFusable}

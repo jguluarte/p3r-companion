@@ -2,15 +2,10 @@ import jsyaml from "js-yaml";
 import chartYaml from "@data/arcana_chart.yaml?raw";
 
 import { Chart } from "@js/fusion/schema.js";
-import { arcanaNamed } from "@js/arcana/arcana.js";
 
 const ARCANA_CHART = Chart.parse(jsyaml.load(chartYaml));
 
-function mixArcana(first, second) {
-    const result = ARCANA_CHART[first.name][second.name];
-
-    return result ? arcanaNamed(result) : null;
-}
+const mixArcana = (first, second) => ARCANA_CHART[first][second];
 
 const fusionLevel = (first, second) =>
     Math.floor((first.level + second.level) / 2) + 1;

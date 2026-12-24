@@ -5,6 +5,7 @@ import {
     FLAG,
     ARCANA,
     LOCATION,
+    MAX_RANK,
     SOCIAL_STAT,
     TIME_OF_DAY,
     ACTIVITY_TYPES,
@@ -31,7 +32,7 @@ function enumOf(...lists) {
 const auto = (v) => z.literal(v).default(v);
 const StringList = listify(z.string());
 
-const RankSchema = z.union([z.string(), z.int()]);
+const RankSchema = z.int().positive();
 const EpisodeSchema = z.union([z.literal("ending"), z.int().positive()]);
 
 // prettier-ignore
@@ -51,7 +52,7 @@ export const Activity = z.strictObject({
 export const Stat = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.STAT),
     stat: listify(z.enum(SOCIAL_STAT)),
-    rank: RankSchema.optional(),
+    rank: RankSchema.lte(MAX_RANK.STAT).optional(),
 }).refine(({ stat, rank }) => !rank || stat?.length === 1);
 
 export const Job = Activity.safeExtend({
@@ -75,7 +76,7 @@ export const LinkedEpisode = Activity.safeExtend({
 export const Arcana = Activity.safeExtend({
     type: auto(ACTIVITY_TYPES.SOCIAL),
     arcana: z.enum(ARCANA),
-    rank: RankSchema.optional(),
+    rank: RankSchema.lte(MAX_RANK.SOCIAL).optional(),
 });
 
 export const Branched = Arcana.omit({ answers: true }).safeExtend({

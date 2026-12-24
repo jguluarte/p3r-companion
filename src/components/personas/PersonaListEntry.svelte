@@ -20,14 +20,14 @@
     });
 </script>
 
-<persona data-arcana={persona.arcana.name}>
+<persona data-arcana={persona.arcana}>
     <registered>
         <label>
             <Compendium {persona} aria-label="{persona.name} registered" />
         </label>
     </registered>
 
-    <arcana>{persona.arcana.name}</arcana>
+    <arcana>{persona.arcana}</arcana>
     <name><PersonaLink {persona} /></name>
     <level>{persona.level}</level>
     <ElementalAffinities {persona} />

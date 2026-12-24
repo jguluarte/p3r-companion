@@ -1,4 +1,4 @@
-import { ACTIVITY_TYPES, JOB, SOCIAL_STAT } from "@constants";
+import { ACTIVITY_TYPES, JOB, MAX_RANK, SOCIAL_STAT } from "@constants";
 
 export const activityFactory = (data) => {
     const klass = _MAP.get(data.type) ?? Activity;
@@ -73,7 +73,11 @@ class RankedActivity extends Activity {
     }
 }
 
-export class Stat extends RankedActivity {}
+export class Stat extends RankedActivity {
+    get isMaxed() {
+        return this.rank === MAX_RANK.STAT;
+    }
+}
 
 export class Job extends Activity {
     static #STATS = Object.freeze({

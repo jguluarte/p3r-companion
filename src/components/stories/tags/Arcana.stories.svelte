@@ -1,15 +1,23 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import jsyaml from "js-yaml";
+    import arcanaYaml from "@data/arcana.yaml?raw";
+
+    import { defaultView } from "@viewport";
     import { ACTIVITY_TYPES } from "@constants";
-    import { everyArcana } from "@js/arcana/arcana.js";
+    import { Arcana } from "@js/arcana/arcana.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Day from "../../schedule/Day.svelte";
 
-    const { Story } = defineMeta({ title: "Tags/Arcana", render: inDay });
+    const { Story } = defineMeta({
+        title: "Tags/Arcana",
+        render: inDay,
+        ...defaultView(),
+    });
 
-    const arcanas = everyArcana();
+    const arcanas = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const names = arcanas.map(({ name }) => name);
 
     const date = new Date("2009-04-21");
