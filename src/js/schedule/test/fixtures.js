@@ -20,6 +20,7 @@ export const readRequests = activityOf(raw.readRequests);
 export const junpei = activityOf(raw.junpei);
 export const kazushi = activityOf(raw.kazushi);
 export const practiceWithTeammate = activityOf(raw.practiceWithTeammate);
+export const streetMusician = activityOf(raw.streetMusician);
 export const goIntoBookworms = activityOf(raw.goIntoBookworms);
 export const havePixie = activityOf(raw.havePixie);
 export const fuseOmoikane = activityOf(raw.fuseOmoikane);

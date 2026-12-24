@@ -2001,20 +2001,21 @@
       rank: 3
       answers: [Any]
   evening:
-    - type: social
-      arcana: tower
-      location: club escapade
-      text: >-
-        Monk upstairs, bartender downstairs, both dancers, the two by the
-        fortune teller, then the bartender
-    - type: social
-      arcana: tower
-      text: Drinks in order
-      answers: [Margarita, Bloody Mary, Screwdriver, Oolong Tea]
-    - type: social
-      arcana: tower
+    - arcana: tower
+      location: paulownia mall
+      sub_location: club escapade
       text: Monk
       rank: 1
+      steps:
+        - Monk upstairs
+        - Bartender downstairs
+        - Both dancers
+        - The two by the fortune teller
+        - Bartender, drinks in order
+        - Margarita
+        - Bloody Mary
+        - Screwdriver
+        - Oolong Tea
 
 - date: 2009-09-11
   morning:

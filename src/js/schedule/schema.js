@@ -39,10 +39,7 @@ export const Activity = z.strictObject({
     location: z.string(),
     sub_location: z.string(),
     answers: z.array(z.any()),
-
-    get activities() {
-        return z.array(ActivityTypes);
-    }
+    steps: z.array(z.string()),
 }).partial();
 
 export const Stat = Activity.safeExtend({

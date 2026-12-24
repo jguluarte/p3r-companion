@@ -105,6 +105,13 @@ export const practiceWithTeammate = {
     ],
 };
 
+export const streetMusician = {
+    arcana: "magician",
+    text: "Street musician",
+    rank: 1,
+    steps: ["Listen by the fountain", "Ask about the song", "Bring a coffee"],
+};
+
 export const goIntoBookworms = {
     type: ACTIVITY_TYPES.SOCIAL,
     arcana: "hierophant",
