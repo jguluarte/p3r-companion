@@ -9,6 +9,7 @@ import {
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import * as bond from "@js/social_bond/test/fixtures.js";
+import { dlcPackWithId } from "@js/dlc/pack.js";
 import { UnknownPersona } from "@js/core/roster.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { Device, Account } from "@js/core/storage.js";
@@ -35,6 +36,14 @@ describe("the game's Personas", () => {
         const game = Game.new();
 
         expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
+    });
+});
+
+describe("the game's DLC packs", () => {
+    test("are every pack in dlc_packs.yaml", () => {
+        const game = Game.new();
+
+        expect(game.dlcPacks).toHaveLength(3);
     });
 });
 
@@ -214,6 +223,15 @@ describe("the game's owned DLC", () => {
         compendium.register(fixture.pixie);
 
         expect(Device.read().owned_dlc).toEqual(save.owned_dlc);
+    });
+
+    test("save an added pack to the device", async () => {
+        const pack = dlcPackWithId("p5r-1");
+        const { ownedDLC } = await Game.load();
+
+        ownedDLC.add(pack);
+
+        expect(Device.read().owned_dlc).toEqual([pack.id]);
     });
 });
 
