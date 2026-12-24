@@ -56,6 +56,18 @@ function chooseTab(tab) {
     return fireEvent.click(screen.getByRole("tab", tab));
 }
 
+function filterBy(panel, text) {
+    const filter = within(panel).getByRole("searchbox");
+
+    return fireEvent.input(filter, { target: { value: text } });
+}
+
+function rowsIn(panel) {
+    const rows = panel.querySelectorAll("pair, fusion");
+
+    return [...rows].map(namesIn);
+}
+
 function register(...registered) {
     const { compendium } = page.data.game;
 
@@ -507,5 +519,72 @@ describe("a Persona's fusion recipes", () => {
         const detail = renderDetail(fixture.arsene);
 
         expect(detail.querySelector("fusion-recipes")).toBeNull();
+    });
+
+    describe("filtered by name", () => {
+        test("narrow a list to the rows naming the text", async () => {
+            renderDetail(fixture.jackFrost);
+
+            const recipes = screen.getByRole("tabpanel", recipesFor);
+
+            await filterBy(recipes, fixture.silky.name);
+
+            expect(rowsIn(recipes)).toEqual([
+                [fixture.silky.name, fixture.omoikane.name],
+            ]);
+        });
+
+        test("leave the other list whole", async () => {
+            renderDetail(fixture.jackFrost);
+
+            const recipes = screen.getByRole("tabpanel", recipesFor);
+
+            await filterBy(recipes, fixture.silky.name);
+            await chooseTab(recipesUsing);
+
+            const using = screen.getByRole("tabpanel", recipesUsing);
+
+            expect(rowsIn(using)).toEqual([
+                [fixture.blackFrost.name, fixture.omoikane.name],
+            ]);
+        });
+
+        test("show every row again once the text is cleared", async () => {
+            renderDetail(fixture.jackFrost);
+
+            const recipes = screen.getByRole("tabpanel", recipesFor);
+
+            await filterBy(recipes, fixture.silky.name);
+            await filterBy(recipes, "");
+
+            expect(rowsIn(recipes)).toEqual([
+                [fixture.pixie.name, fixture.omoikane.name],
+                [fixture.silky.name, fixture.omoikane.name],
+            ]);
+        });
+
+        test("are None where no row names the text", async () => {
+            renderDetail(fixture.jackFrost);
+
+            const recipes = screen.getByRole("tabpanel", recipesFor);
+
+            await filterBy(recipes, fixture.forneus.name);
+
+            expect(within(recipes).getByText("None")).toBeTruthy();
+        });
+
+        test("start empty on the next Persona's page", async () => {
+            const props = { persona: fixture.jackFrost };
+            const { rerender } = render(PersonaDetail, { props });
+
+            const recipes = screen.getByRole("tabpanel", recipesFor);
+
+            await filterBy(recipes, fixture.silky.name);
+            await rerender({ persona: fixture.omoikane });
+
+            const next = screen.getByRole("tabpanel", recipesFor);
+
+            expect(within(next).getByRole("searchbox").value).toBe("");
+        });
     });
 });

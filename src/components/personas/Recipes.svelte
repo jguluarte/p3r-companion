@@ -1,19 +1,29 @@
 <script>
     import { page } from "$app/state";
 
+    import { NameFilter } from "@js/persona/name-filter.svelte.js";
+
     import PersonaLink from "./PersonaLink.svelte";
 
     let { persona } = $props();
 
     const { normalFusion, compendium } = page.data.game;
+    const filter = new NameFilter();
 
     const recipes = $derived(
         normalFusion.recipesFor(persona)
+            .filter((pair) => filter.matchesAny(...pair))
     );
 </script>
 
 <recipes>
     <title>Recipes for {persona.name}</title>
+
+    <input
+        type="search"
+        placeholder="Filter by name"
+        bind:value={filter.text}
+    />
 
     {#each recipes as pair}
         <pair>

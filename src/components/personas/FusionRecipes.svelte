@@ -37,21 +37,23 @@
         </button>
     </tablist>
 
-    {#if !persona.isSpecialFusion}
+    {#key persona}
+        {#if !persona.isSpecialFusion}
+            <tabpanel
+                role="tabpanel"
+                aria-labelledby="{id}-for"
+                hidden={isUsingShown}
+            >
+                <Recipes {persona} />
+            </tabpanel>
+        {/if}
+
         <tabpanel
             role="tabpanel"
-            aria-labelledby="{id}-for"
-            hidden={isUsingShown}
+            aria-labelledby="{id}-using"
+            hidden={!isUsingShown}
         >
-            <Recipes {persona} />
+            <RecipesUsing {persona} />
         </tabpanel>
-    {/if}
-
-    <tabpanel
-        role="tabpanel"
-        aria-labelledby="{id}-using"
-        hidden={!isUsingShown}
-    >
-        <RecipesUsing {persona} />
-    </tabpanel>
+    {/key}
 </fusion-recipes>
