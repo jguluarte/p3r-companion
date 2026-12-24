@@ -1,5 +1,4 @@
 *.lock
-legacy/
 .venv/
 devbox.json
 src/app.html

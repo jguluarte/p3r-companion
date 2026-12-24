@@ -1,8 +1,5 @@
 .PHONY: build start storybook unit npm lint lint-css clean
 
-legacy-%:
-	$(MAKE) -C legacy $*
-
 build: npm
 	npx vite build --config .config/vite.config.js
 
@@ -15,7 +12,7 @@ storybook: npm
 unit: npm
 	npx vitest run --config .config/vitest.config.js
 
-npm: legacy-npm .make-timestamp.npm
+npm: .make-timestamp.npm
 .make-timestamp.npm: package.json package-lock.json
 	npm install --silent
 	@touch $@
@@ -28,5 +25,5 @@ lint: lint-css
 lint-css: npm
 	npx stylelint --config .config/stylelintrc.json src/css/
 
-clean: legacy-clean
+clean:
 	-rm -rf dist/ .svelte-kit/ .make-timestamp*
