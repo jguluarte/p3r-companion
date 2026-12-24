@@ -561,9 +561,14 @@ main {
         }
 
         header {
+            // the heart item's label and its item, a step under the
+            // subheadings and a step over the header type
+            $heart-label-size: 11px;
+            $item-size: 16px;
+
             // between the heart item's label and its item, in the item's cap
             // heights
-            $heart-item-gap: 0.75;
+            $heart-item-gap: 0.7;
 
             // the narrowest upright phone that shows the name's row at its
             // full sizes; on a narrower one its type shrinks with the screen,
@@ -575,8 +580,10 @@ main {
             // item add up
             $item-with-gap: 1 + $heart-item-gap;
 
+            --heart-label-size: #{$heart-label-size};
+            --item-size: #{$item-size};
             --name-size: calc(
-                var(--subheading-size) + #{$item-with-gap} * var(--header-size)
+                var(--heart-label-size) + #{$item-with-gap} * var(--item-size)
             );
 
             display: flex;
@@ -605,6 +612,16 @@ main {
                         $full-size-width,
                         $level-value-size
                     )};
+                --heart-label-size: #{shrinks-below(
+                        $full-size-width,
+                        $heart-label-size
+                    )};
+                --item-size: #{shrinks-below($full-size-width, $item-size)};
+            }
+
+            @include phone-on-its-side {
+                --heart-label-size: 10px;
+                --item-size: 14px;
             }
 
             // the name and the heart item's two lines each run from the top
@@ -657,6 +674,7 @@ main {
             heart-item {
                 display: grid;
                 row-gap: $heart-item-gap * 1cap;
+                font-size: var(--item-size);
 
                 // at the right end where the tabs aren't in its row: an
                 // upright phone gives them a row of their own, and with room
@@ -680,6 +698,7 @@ main {
                 // its tracking
                 title {
                     margin-right: -$subheading-tracking;
+                    font-size: var(--heart-label-size);
                 }
             }
 
