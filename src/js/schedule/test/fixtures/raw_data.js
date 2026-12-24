@@ -113,6 +113,11 @@ export const junpei = {
     episode: 1,
 };
 
+export const junpeiEnding = {
+    character: LINKED_EPISODE.junpei,
+    episode: "ending",
+};
+
 export const goToTartarus = {
     location: LOCATION.tartarus,
     text: "Go to Tartarus",
