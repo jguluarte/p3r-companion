@@ -376,8 +376,8 @@
   evening:
     - type: request
       text: Elizabeth requests open up (82 done needed for the room visit)
-    - type: request
-      text: "Yukari: get Pine Resin, finish request 12 (missable)"
+    - request: 12
+      text: "Yukari: get Pine Resin, finish the request (missable)"
     - type: request
       text: >-
         Junpei: get the handheld game console, finish request 13
