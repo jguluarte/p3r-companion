@@ -763,9 +763,11 @@ main {
                 }
             }
 
+            // the tabs stand on an edge of their own, under the row
             tablist {
                 display: flex;
                 align-self: stretch;
+                box-shadow: inset 0 -1px $border;
 
                 @media (width <= $page-width-phone) {
                     grid-column: 1 / -1;
@@ -776,12 +778,14 @@ main {
                 }
 
                 // as tall as the row, the chosen one's underline on the
-                // name's baseline, as the app header's tabs fill theirs;
-                // their touch target reaches past the row's top and foot
+                // name's baseline; their touch target reaches past the row's
+                // top and foot
                 [role="tab"] {
                     flex: 1;
                     position: relative;
                     min-height: 0;
+
+                    @include page-tab;
 
                     &::before {
                         content: "";
