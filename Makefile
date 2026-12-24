@@ -1,28 +1,32 @@
+.PHONY: build start storybook unit npm lint lint-css clean
 
-.PHONY: build test unit integration-test npm lint clean
+legacy-%:
+	$(MAKE) -C legacy $*
 
-build:
-	python3 build.py
+build: npm
+	npx vite build --config .config/vite.config.js
 
-# the checks drive the built page, so build first
-test: build npm
-	node tests/run.js
+start: npm
+	npx vite --config .config/vite.config.js --port 8000 --host
+
+storybook: npm
+	npx storybook dev -c .config/storybook -p 6006 --host 0.0.0.0 --no-open
 
 unit: npm
-	tests/node_modules/.bin/vitest run --config .config/vitest.config.js
+	npx vitest run --config .config/vitest.config.js
 
-integration-test: build
-	playwright test tests/*.test.js --fully-parallel --output dist/test-results
-
-npm: .make-timestamp.npm
-.make-timestamp.npm: tests/package.json tests/package-lock.json
-	npm --prefix tests install --silent
+npm: legacy-npm .make-timestamp.npm
+.make-timestamp.npm: package.json package-lock.json
+	npm install --silent
 	@touch $@
 
-lint:
+lint: lint-css
 	yamllint --strict .
 	prettier --check .
 	editorconfig-checker
 
-clean:
-	-rm -rf dist/ .make-timestamp*
+lint-css: npm
+	npx stylelint --config .config/stylelintrc.json src/css/
+
+clean: legacy-clean
+	-rm -rf dist/ .svelte-kit/ .make-timestamp*
