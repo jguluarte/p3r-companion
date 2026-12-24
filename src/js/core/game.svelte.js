@@ -128,6 +128,10 @@ export class Game {
         return persona;
     }
 
+    ingredientsOf(persona) {
+        return persona.recipe.map((name) => this.persona(name));
+    }
+
     get date() {
         return this.#date;
     }

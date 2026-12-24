@@ -597,7 +597,7 @@ describe("a Persona's fusion recipes", () => {
 describe("a special fusion's recipe", () => {
     beforeEach(() => register(fixture.jackFrost));
 
-    test("lists an ingredient not registered", () => {
+    test("lists its ingredients", () => {
         const recipes = renderRecipes(fixture.blackFrost);
 
         expect(namesIn(recipes)).toEqual([

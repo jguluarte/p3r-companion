@@ -42,7 +42,7 @@ describe("a pair of Personas", () => {
         expect(fusion.recipesFor(pixie)).toEqual([[silky, tamLin]]);
     });
 
-    test("never makes a special fusion", () => {
+    test("makes a special fusion only from its recipe", () => {
         const { pixie, omoikane } = fixture;
         const recipe = [fixture.silky.name, fixture.forneus.name];
         const raw = { ...fixture.raw.jackFrost, recipe };
@@ -52,7 +52,7 @@ describe("a pair of Personas", () => {
         expect(fusion.recipesFor(jackFrost)).toEqual([]);
     });
 
-    test("makes nothing where it is a special recipe", () => {
+    test("makes its special fusion where it is a special recipe", () => {
         const { pixie, omoikane, jackFrost } = fixture;
         const recipe = [pixie.name, omoikane.name];
         const raw = { ...fixture.raw.blackFrost, recipe };
@@ -60,6 +60,7 @@ describe("a pair of Personas", () => {
         const personas = [pixie, omoikane, jackFrost, blackFrost];
         const fusion = new NormalFusion(personas);
 
+        expect(fusion.recipesFor(blackFrost)).toEqual([[pixie, omoikane]]);
         expect(fusion.recipesFor(jackFrost)).toEqual([]);
     });
 
@@ -97,6 +98,19 @@ describe("the recipes using a Persona", () => {
         expect(fusion.recipesUsing(nekomata)).toEqual([]);
     });
 
+    test("include the special fusion two ingredients make", () => {
+        const { pixie, omoikane, jackFrost } = fixture;
+        const recipe = [pixie.name, omoikane.name];
+        const raw = { ...fixture.raw.blackFrost, recipe };
+        const blackFrost = Persona.fromYAML(raw);
+        const personas = [pixie, omoikane, jackFrost, blackFrost];
+        const fusion = new NormalFusion(personas);
+
+        expect(fusion.recipesUsing(pixie)).toEqual([
+            { partner: omoikane, result: blackFrost },
+        ]);
+    });
+
     test("include a special fusion's", () => {
         const { omoikane, jackFrost, blackFrost } = fixture;
         const fusion = new NormalFusion([omoikane, jackFrost, blackFrost]);
@@ -126,7 +140,7 @@ describe("the base game's special recipes", () => {
 
     const specials = game.personas.filter((persona) => persona.isSpecialFusion);
     const ingredients = specials.flatMap((persona) =>
-        persona.recipe.map((name) => game.persona(name)),
+        game.ingredientsOf(persona),
     );
 
     test("use no DLC Persona", () => {

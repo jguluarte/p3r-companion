@@ -7,15 +7,15 @@
 
     const { game } = page.data;
 
-    const recipe = $derived(
-        persona.recipe.map((name) => game.persona(name))
+    const ingredients = $derived(
+        game.ingredientsOf(persona)
     );
 </script>
 
 <special-recipe>
     <title>Recipe for {persona.name}</title>
 
-    {#each recipe as ingredient (ingredient.name)}
+    {#each ingredients as ingredient (ingredient.name)}
         <Ingredient persona={ingredient} />
     {/each}
 </special-recipe>
