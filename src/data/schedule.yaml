@@ -721,7 +721,9 @@
       location: dorm
       sub_location: rooftop
       text: Harvest the tomato
-    - location: strip mall
+    - type: stat
+      stat: charm
+      location: strip mall
       sub_location: hagakure ramen
       text: Eat ramen
 
@@ -1241,7 +1243,9 @@
       rank: 5
       answers: [1]
   evening:
-    - location: strip mall
+    - type: stat
+      stat: charm
+      location: strip mall
       sub_location: hagakure ramen
       text: Eat ramen
 
