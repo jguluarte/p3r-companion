@@ -202,11 +202,19 @@ describe("a Persona's elemental affinities", () => {
         expect(within(ice).getByText(affinityAcronym)).toBeTruthy();
     });
 
-    test("carry their affinity for the stylesheet to colour", () => {
+    test("carry their affinity for the stylesheet to mark", () => {
         renderList([fixture.pixie]);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const ice = screen.getByRole("img", { name: iceWeak });
 
         expect(ice.dataset.affinity).toBe(AFFINITY.weak);
+    });
+
+    test("carry their element for the stylesheet to colour", () => {
+        renderList([fixture.pixie]);
+        const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
+        const ice = screen.getByRole("img", { name: iceWeak });
+
+        expect(ice.dataset.element).toBe(ELEMENT.ice);
     });
 });
