@@ -60,6 +60,14 @@ describe("an activity's line", () => {
         expect(screen.getAllByText("→ strength 2")).toHaveLength(1);
     });
 
+    test("shows the trophy it earns after its words", () => {
+        render(Activity, { props: { activity: fixture.clearMenu } });
+
+        const name = "courage strip mall Clear the menu Clean Plate";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
     test("for a job reads Part-time job with its tags", () => {
         render(Activity, { props: { activity: fixture.washDishes } });
 

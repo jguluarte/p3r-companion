@@ -467,7 +467,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course (Gourmand trophy)"
+      text: "Wakatsu Kitchen: Seafood Full Course"
+      trophy: Gourmand
 
 - date: 2009-05-15
   afternoon:
@@ -934,7 +935,8 @@
       arcana: devil
       location: paulownia mall
       text: Pay the man in a suit ¥10,000
-    - text: Talk to Fuuka, garden with her (Dorm Life)
+    - text: Talk to Fuuka, garden with her
+      trophy: Dorm Life
 
 - date: 2009-06-17
   afternoon:
@@ -951,7 +953,8 @@
   evening:
     - location: dorm
       sub_location: rooftop
-      text: Harvest the potato (Eat Your Veggies, Peas!)
+      text: Harvest the potato
+      trophy: Eat Your Veggies, Peas!
     - type: stat
       stat: academics
       location: arcade
@@ -1117,8 +1120,8 @@
     - location: tartarus
       sub_location: 50F
       text: >-
-        Rescue the missing person on floor 50 (Extracurricular Excellence,
-        and a later missable request needs it)
+        Rescue the missing person
+      trophy: Extracurricular Excellence
     - type: optional
       location: tartarus
       text: Rescue all 3 missing persons
@@ -1338,7 +1341,8 @@
       text: "Shopping channel: Max Safety Shoes set (needed for the request)"
     - location: station
       sub_location: outskirts
-      text: Feed the weak cat (Benevolent Purr-tector)
+      text: Feed the weak cat
+      trophy: Benevolent Purr-tector
     - type: social
       arcana: hermit
       text: MMORPG
@@ -1448,7 +1452,8 @@
 - date: 2009-07-24
   lunch:
     - location: school
-      text: "Exam results: top score (Top of the Class)"
+      text: "Exam results: top score"
+      trophy: Top of the Class
   after_school:
     - type: social
       arcana: priestess
@@ -1567,9 +1572,8 @@
       text: Reach level 31
     - location: tartarus
       sub_location: 91F
-      text: >-
-        Open the deepest Monad Passage chest on 91F (Beyond the
-        Darkness)
+      text: Open the deepest Monad Passage chest
+      trophy: Beyond the Darkness
     - id: 8-3_theurgy
       location: tartarus
       text: Use a Theurgy with Aigis
@@ -1696,7 +1700,8 @@
   evening:
     - type: social
       arcana: devil
-      text: Tanaka (Unbreakable Link)
+      text: Tanaka
+      trophy: Unbreakable Link
       rank: 10
 
 - date: 2009-08-16
@@ -1811,7 +1816,8 @@
       rank: 6
       answers: [2, Any]
   evening:
-    - text: Read with Fuuka (Through Thick and Thin)
+    - text: Read with Fuuka
+      trophy: Through Thick and Thin
 
 - date: 2009-08-26
   daytime:
@@ -1948,9 +1954,8 @@
       sub_location: 117F
       text: Open the deepest Monad Passage chest on 117F
     - location: tartarus
-      text: >-
-        Use a Theurgy with Ken, Koromaru and Shinjiro (The Strength of
-        Our Hearts)
+      text: Use a Theurgy with Ken, Koromaru and Shinjiro
+      trophy: The Strength of Our Hearts
     - type: money
       location: tartarus
       text: ¥100,000+ after selling tomorrow
@@ -1992,7 +1997,8 @@
     - type: stat
       stat: academics
       location: strip mall
-      text: "Wakatsu Kitchen: Seafood Full Course (Peak Performance)"
+      text: "Wakatsu Kitchen: Seafood Full Course"
+      trophy: Peak Performance
       rank: maxed
 
 - date: 2009-09-07
@@ -2598,7 +2604,8 @@
       text: "Shopping channel: Pumpkin Mask set"
     - type: social
       arcana: justice
-      text: Accept Chihiro's phone invite (In High Demand)
+      text: Accept Chihiro's phone invite
+      trophy: In High Demand
       answers: [3]
   evening:
     - text: Walk Koromaru with Mamoru
@@ -3368,7 +3375,7 @@
   daytime:
     - job: screen shot
       location: station
-      text: Part-time job (The Grindset Mindset)
+      trophy: The Grindset Mindset
   evening:
     - text: Watch TV with Yukari
 
@@ -3380,7 +3387,8 @@
       text: "Optional: Part-time job or treatment"
   evening:
     - story: true
-      text: Story event (A Newfound Strength)
+      text: Story event
+      trophy: A Newfound Strength
     - location: dorm
       text: "Dorm computer: Part-Time Master"
 
@@ -3474,7 +3482,8 @@
   after_school:
     - type: social
       arcana: aeon
-      text: Aigis in the classroom (People Person)
+      text: Aigis in the classroom
+      trophy: People Person
       rank: 1
   evening:
     - text: "Akihiko: Linked Episode ending"
@@ -3685,8 +3694,10 @@
       location: tartarus
       text: Rescue 2 missing persons
     - location: tartarus
-      text: Defeat the Reaper (Reaper Reaped)
-    - text: Reach level 91, fuse Messiah (Path to Salvation)
+      text: Defeat the Reaper
+      trophy: Reaper Reaped
+    - text: Reach level 91, fuse Messiah
+      trophy: Path to Salvation
 
 - date: 2010-01-22
   afternoon:

@@ -19,6 +19,7 @@ export const buyTakoyaki = activityOf(raw.buyTakoyaki);
 export const reachLevel = activityOf(raw.reachLevel);
 export const sellMaterials = activityOf(raw.sellMaterials);
 export const wildDuckBurger = activityOf(raw.wildDuckBurger);
+export const clearMenu = activityOf(raw.clearMenu);
 export const washDishes = activityOf(raw.washDishes);
 export const findKey = activityOf(raw.findKey);
 export const readRequests = activityOf(raw.readRequests);
