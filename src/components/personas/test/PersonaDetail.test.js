@@ -119,7 +119,7 @@ describe("a Persona's detail", () => {
 
     test("is headed by the Persona's Arcana", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
-        const arcana = fixture.jackFrost.arcana.name;
+        const arcana = fixture.jackFrost.arcana;
 
         expect(within(header).getByText(arcana)).toBeTruthy();
     });
@@ -133,7 +133,7 @@ describe("a Persona's detail", () => {
     test("carries the Persona's Arcana for the stylesheet to colour", () => {
         const detail = renderDetail(fixture.jackFrost);
 
-        expect(detail.dataset.arcana).toBe(fixture.jackFrost.arcana.name);
+        expect(detail.dataset.arcana).toBe(fixture.jackFrost.arcana);
     });
 });
 
@@ -421,7 +421,7 @@ describe("a Persona's recipes", () => {
             const name = fixture.pixie.name;
             const link = screen.getByRole("link", { name });
             const pixie = within(link.closest("ingredient"));
-            const arcana = fixture.pixie.arcana.name;
+            const arcana = fixture.pixie.arcana;
             const level = `Lvl ${fixture.pixie.level}`;
 
             expect(pixie.getByText(arcana)).toBeTruthy();
@@ -495,7 +495,7 @@ describe("a Persona's recipes using it", () => {
             const name = fixture.jackFrost.name;
             const link = recipes.getByRole("link", { name });
             const jackFrost = within(link.closest("result"));
-            const arcana = fixture.jackFrost.arcana.name;
+            const arcana = fixture.jackFrost.arcana;
             const level = `Lvl ${fixture.jackFrost.level}`;
 
             expect(jackFrost.getByText(arcana)).toBeTruthy();

@@ -99,7 +99,7 @@ describe("a Persona's entry", () => {
     test("carries its Arcana for the stylesheet to colour", () => {
         const entry = renderEntry(fixture.pixie);
 
-        expect(entry.dataset.arcana).toBe(fixture.pixie.arcana.name);
+        expect(entry.dataset.arcana).toBe(fixture.pixie.arcana);
     });
 
     test("tags a DLC Persona", () => {

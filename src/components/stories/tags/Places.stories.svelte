@@ -2,11 +2,16 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { LOCATION } from "@constants";
+    import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Day from "../../schedule/Day.svelte";
 
-    const { Story } = defineMeta({ title: "Tags/Places", render: inDay });
+    const { Story } = defineMeta({
+        title: "Tags/Places",
+        render: inDay,
+        ...defaultView(),
+    });
 
     const places = Object.values(LOCATION);
 

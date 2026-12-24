@@ -1,10 +1,11 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
-    import FusionRecipes from "../FusionRecipes.svelte";
+    import Fusions from "../fusions/Fusions.svelte";
 
     const personas = [
         fixture.pixie,
@@ -29,37 +30,23 @@
     const game = new Game(personas, { persona: registered });
     const page = { data: { game } };
 
-    const on = (screen) => ({ viewport: { value: screen } });
-
     const { Story } = defineMeta({
-        title: "Personas/FusionRecipes",
-        component: FusionRecipes,
+        title: "Personas/Fusions",
+        component: Fusions,
         render: inPersona,
         args: { persona: fixture.jackFrost },
-        parameters: { sveltekit_experimental: { state: { page } } },
+        ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });
 </script>
 
 {#snippet inPersona(args)}
     <main>
-        <persona data-arcana={args.persona.arcana.name}>
-            <FusionRecipes {...args} />
+        <persona data-arcana={args.persona.arcana}>
+            <Fusions {...args} />
         </persona>
     </main>
 {/snippet}
 
-<Story name="Tabs, on an iPhone" globals={on("iPhone")} />
+<Story name="Default" />
 
-<Story name="Side by side, on an iPad upright" globals={on("iPadPortrait")} />
-
-<Story
-    name="A special fusion, on an iPhone"
-    args={specialFusion}
-    globals={on("iPhone")}
-/>
-
-<Story
-    name="A special fusion, on an iPad upright"
-    args={specialFusion}
-    globals={on("iPadPortrait")}
-/>
+<Story name="A special fusion" args={specialFusion} />

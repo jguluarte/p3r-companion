@@ -1,7 +1,7 @@
 <script>
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
-    import FusionRecipes from "./FusionRecipes.svelte";
+    import Fusions from "./fusions/Fusions.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -16,10 +16,10 @@
     const showFusion = () => isFusionChosen = true;
 </script>
 
-<persona data-arcana={persona.arcana.name}>
+<persona data-arcana={persona.arcana}>
     <header>
         <name>{persona.name}</name>
-        <arcana>{persona.arcana.name}</arcana>
+        <arcana>{persona.arcana}</arcana>
         <level>Lvl <value>{persona.level}</value></level>
 
         {#if persona.heartItem}
@@ -67,7 +67,7 @@
     {/key}
 
     {#if isFusable}
-        <FusionRecipes
+        <Fusions
             {persona}
             role="tabpanel"
             aria-labelledby="{id}-fusion"

@@ -1,6 +1,6 @@
 export default {
     stories: ["../../src/components/**/*.stories.svelte"],
-    addons: ["@storybook/addon-svelte-csf"],
+    addons: ["@storybook/addon-links", "@storybook/addon-svelte-csf"],
 
     framework: {
         name: "@storybook/sveltekit",

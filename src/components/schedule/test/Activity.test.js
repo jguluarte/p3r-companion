@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
+import { MAX_RANK } from "@constants";
+
 import { Game } from "@js/core/game.svelte.js";
 import { nekomata, pixie } from "@js/persona/test/fixtures.js";
 import * as model from "@js/schedule/activity.js";
@@ -64,10 +66,26 @@ describe("an activity's line", () => {
         expect(screen.getAllByText("→ courage 2")).toHaveLength(1);
     });
 
+    test("for a stat at its top rank shows the stat maxed", () => {
+        const rank = MAX_RANK.STAT;
+        const activity = new model.Stat({ ...fixture.wildDuckBurger, rank });
+        render(Activity, { props: { activity } });
+
+        expect(screen.getAllByText("→ courage maxed")).toHaveLength(1);
+    });
+
     test("for a Social Link shows the rank it raises its Arcana to", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
+    });
+
+    test("for a Social Link at a stat's top rank shows the rank", () => {
+        const rank = MAX_RANK.STAT;
+        const activity = new model.Social({ ...fixture.kazushi, rank });
+        render(Activity, { props: { activity } });
+
+        expect(screen.getAllByText(`→ chariot ${rank}`)).toHaveLength(1);
     });
 
     test("whose answers branch shows the rank it raises its Arcana to", () => {

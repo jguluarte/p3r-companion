@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { defaultView } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import Stats from "../Stats.svelte";
@@ -9,12 +10,13 @@
         title: "Personas/Stats",
         component: Stats,
         render: inPersona,
+        ...defaultView(),
     });
 </script>
 
 {#snippet inPersona(args)}
     <main>
-        <persona data-arcana={args.persona.arcana.name}>
+        <persona data-arcana={args.persona.arcana}>
             <Stats {...args} />
         </persona>
     </main>

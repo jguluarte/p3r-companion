@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import PersonaLink from "./PersonaLink.svelte";
+    import PersonaLink from "../PersonaLink.svelte";
 
     let { persona } = $props();
 
@@ -9,10 +9,10 @@
 </script>
 
 <ingredient
-    data-arcana={persona.arcana.name}
+    data-arcana={persona.arcana}
     data-registered={compendium.has(persona)}
 >
     <name><PersonaLink {persona} /></name>
-    <arcana>{persona.arcana.name}</arcana>
+    <arcana>{persona.arcana}</arcana>
     <level>Lvl {persona.level}</level>
 </ingredient>

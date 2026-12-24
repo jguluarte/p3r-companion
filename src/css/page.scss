@@ -105,6 +105,11 @@ $unregistered-opacity: 0.7;
     text-underline-offset: $underline-offset;
 }
 
+@mixin checked-input {
+    background: $accent;
+    border-color: $accent;
+}
+
 @mixin check-box {
     $size: calc($touch-target / 2);
 
@@ -121,8 +126,7 @@ $unregistered-opacity: 0.7;
     cursor: pointer;
 
     &:checked {
-        background: $accent;
-        border-color: $accent;
+        @include checked-input;
 
         &::after {
             content: "";
@@ -171,6 +175,13 @@ $unregistered-opacity: 0.7;
 // since Storybook fits a tall canvas to the space it has
 @mixin room-for-both-panels {
     @media (width >= $page-width-tablet-landscape) {
+        @content;
+    }
+}
+
+// Narrower, a Persona's battle and fusion panels take turns behind its tabs
+@mixin one-panel-at-a-time {
+    @media (width < $page-width-tablet-landscape) {
         @content;
     }
 }
@@ -236,20 +247,6 @@ button {
 }
 
 body {
-    h1,
-    app-header {
-        padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
-    }
-
-    h1 {
-        margin: 0;
-        padding-block: 20px 8px;
-        font-size: 34px;
-        line-height: 1.05;
-        letter-spacing: $title-tracking;
-    }
-
     app-header {
         position: sticky;
         top: 0;
@@ -259,6 +256,8 @@ body {
         align-items: center;
         gap: 0 12px;
         padding-top: 4px;
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
         border-bottom: $edge;
 
         @media (width < $page-width-tablet) {
@@ -385,6 +384,66 @@ settings {
         margin: 0;
         font-size: 20px;
     }
+
+    dlc-packs {
+        display: block;
+
+        header {
+            padding-block: 12px 4px;
+
+            @include subheading;
+            font-size: 12px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: $touch-target;
+
+            border-top: $edge;
+            cursor: pointer;
+        }
+    }
+
+    [role="switch"] {
+        $track-width: $touch-target;
+        $track-height: 26px;
+        $thumb-inset: 3px;
+
+        appearance: none;
+        flex: none;
+        position: relative;
+        width: $track-width;
+        height: $track-height;
+        margin: 0;
+
+        background: $bg-color;
+        border: $edge;
+        border-radius: calc($track-height / 2);
+        cursor: pointer;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: $thumb-inset auto $thumb-inset $thumb-inset;
+            aspect-ratio: 1;
+
+            background: $text-color-alt;
+            border-radius: 50%;
+            transition: translate 0.15s;
+        }
+
+        &:checked {
+            @include checked-input;
+
+            &::after {
+                translate: $track-width - $track-height;
+                background: $bg-color;
+            }
+        }
+    }
 }
 
 // ===========================
@@ -475,6 +534,15 @@ main {
         $box-inset: 12px;
         $box-corner-radius: 10px;
 
+        // the box each of a Persona's panels is drawn in
+        @mixin box {
+            padding: $box-inset;
+
+            background: $bg-color-alt;
+            border: $edge;
+            border-radius: $box-corner-radius;
+        }
+
         --header-gap: 14px;
         --header-size: #{$header-size};
         --level-value-size: #{$level-value-size};
@@ -529,8 +597,13 @@ main {
                     "battle fusions" minmax(0, 1fr);
                 grid-template-columns: 2fr 1fr;
 
+                // the header holds the space under it, so the fusion tabs
+                // beside it can reach down to their box
+                row-gap: 0;
+
                 header {
                     grid-area: header;
+                    padding-bottom: $box-gap;
                 }
 
                 battle {
@@ -756,11 +829,11 @@ main {
         moveset,
         fusions {
             align-content: start;
-            padding: $box-inset;
+        }
 
-            background: $bg-color-alt;
-            border: $edge;
-            border-radius: $box-corner-radius;
+        stats,
+        moveset {
+            @include box;
         }
 
         moveset,
@@ -805,9 +878,49 @@ main {
                 border-bottom: $edge;
             }
 
+            @include one-panel-at-a-time {
+                @include box;
+            }
+
+            // The tabs sit in the header's row on the page, as the app
+            // header's do, over the box their lists are drawn in, which
+            // starts level with the affinities
+            @include room-for-both-panels {
+                // never wide enough here for both lists, and a container
+                // can't share the Persona's rows
+                container-type: normal;
+
+                grid-template-rows: subgrid;
+                row-gap: normal;
+
+                // on the straight part of the box's top edge, clear of its
+                // rounded corners
+                tablist {
+                    align-self: end;
+                    padding-inline: $box-corner-radius;
+                    border-bottom: 0;
+                }
+
+                // each tab outlined on the box's edge, and the chosen one
+                // filled as the box is
+                [role="tab"] {
+                    border-top: $edge;
+                    border-inline: $edge;
+                    border-start-start-radius: $box-corner-radius;
+                    border-start-end-radius: $box-corner-radius;
+
+                    &[aria-selected="true"] {
+                        background: $bg-color-alt;
+                    }
+                }
+
+                group {
+                    @include box;
+                }
+            }
+
             // Each list scrolls inside its row, its lines packed at the top
-            resulting-in,
-            starting-from {
+            group {
                 grid-column: 1 / -1;
                 display: grid;
                 align-content: start;
@@ -845,8 +958,7 @@ main {
                     display: none;
                 }
 
-                resulting-in,
-                starting-from {
+                group {
                     grid-row: 1 / -1;
                     grid-column: auto;
 
