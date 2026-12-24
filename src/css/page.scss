@@ -491,6 +491,7 @@ main {
         }
 
         affinities,
+        moveset,
         recipes {
             display: grid;
             gap: var(--title-gap);
@@ -643,6 +644,16 @@ main {
                         color: var(--arcana-color);
                     }
                 }
+            }
+        }
+
+        moveset {
+            type {
+                text-transform: capitalize;
+            }
+
+            description {
+                display: block;
             }
         }
     }

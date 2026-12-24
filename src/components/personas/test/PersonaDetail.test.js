@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT, STAT, STAT_ACRONYM } from "@constants";
+import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -53,6 +53,14 @@ function statLabel(persona, stat) {
 
 function affinityLabel(element, affinity) {
     return `${element}: ${affinity}`;
+}
+
+function renderMoves(persona) {
+    renderDetail(persona);
+
+    const moves = screen.getByRole("list", { name: "Moves" });
+
+    return within(moves).getAllByRole("listitem");
 }
 
 describe("a Persona's detail", () => {
@@ -231,6 +239,42 @@ describe("a Persona's affinities", () => {
         const ice = screen.getByRole("img", { name: label });
 
         expect(ice.dataset.affinity).toBe(AFFINITY.null);
+    });
+});
+
+describe("a Persona's moves", () => {
+    test("are listed in the order it learns them", () => {
+        const moves = renderMoves(fixture.jackFrost);
+
+        expect(moves).toHaveLength(6);
+        expect(within(moves[2]).getByText("Mabufu")).toBeTruthy();
+    });
+
+    test("show the level a move is learned at", () => {
+        const mabufu = renderMoves(fixture.jackFrost)[2];
+
+        expect(within(mabufu).getByText(10)).toBeTruthy();
+    });
+
+    test("say a move the Persona starts with is innate", () => {
+        const bufu = renderMoves(fixture.jackFrost)[0];
+
+        expect(within(bufu).getByText("Innate")).toBeTruthy();
+    });
+
+    test("show a move's type, cost and description", () => {
+        const mabufu = within(renderMoves(fixture.jackFrost)[2]);
+        const description = "Weak Ice damage to all foes, 10% chance of Freeze";
+
+        expect(mabufu.getByText(SKILL_TYPE.ice)).toBeTruthy();
+        expect(mabufu.getByText("10 SP")).toBeTruthy();
+        expect(mabufu.getByText(description)).toBeTruthy();
+    });
+
+    test("show no cost for a passive", () => {
+        const freezeBoost = renderMoves(fixture.jackFrost)[4];
+
+        expect(freezeBoost.querySelector("cost").textContent).toBe("");
     });
 });
 

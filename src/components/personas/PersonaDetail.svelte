@@ -1,5 +1,6 @@
 <script>
     import Stats from "./Stats.svelte";
+    import Moveset from "./Moveset.svelte";
     import Recipes from "./Recipes.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
@@ -19,6 +20,8 @@
     </affinities>
 
     <Stats {persona} />
+
+    <Moveset {persona} />
 
     {#if !persona.isSpecialFusion && !persona.isDLC}
         <Recipes {persona} />

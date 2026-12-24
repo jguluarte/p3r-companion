@@ -15,6 +15,12 @@ export const pixie = {
         [ELEMENT.ice]: AFFINITY.weak,
         [ELEMENT.elec]: AFFINITY.resist,
     },
+    moveset: {
+        innate: ["Dia", "Pulinpa"],
+        4: "Zio",
+        5: "Tarukaja",
+        6: "Resist Confuse",
+    },
 };
 
 export const nekomata = {
@@ -31,6 +37,13 @@ export const nekomata = {
     defenses: {
         [ELEMENT.elec]: AFFINITY.weak,
         [ELEMENT.wind]: AFFINITY.resist,
+    },
+    moveset: {
+        innate: ["Agi", "Rakunda"],
+        4: "Power Slash",
+        5: "Resist Distress",
+        6: "Marin Karin",
+        8: "Maragi",
     },
 };
 
@@ -49,6 +62,13 @@ export const jackFrost = {
         [ELEMENT.fire]: AFFINITY.weak,
         [ELEMENT.ice]: AFFINITY.null,
     },
+    moveset: {
+        innate: ["Bufu", "Pulinpa"],
+        10: "Mabufu",
+        11: "Sonic Punch",
+        12: "Freeze Boost",
+        13: "Ice Boost",
+    },
 };
 
 export const omoikane = {
@@ -66,6 +86,7 @@ export const omoikane = {
         [ELEMENT.elec]: AFFINITY.resist,
         [ELEMENT.dark]: AFFINITY.weak,
     },
+    moveset: { innate: "Zio" },
 };
 
 export const forneus = {
@@ -83,6 +104,7 @@ export const forneus = {
         [ELEMENT.ice]: AFFINITY.resist,
         [ELEMENT.elec]: AFFINITY.weak,
     },
+    moveset: { innate: "Bufu" },
 };
 
 export const silky = {
@@ -101,6 +123,7 @@ export const silky = {
         [ELEMENT.ice]: AFFINITY.resist,
         [ELEMENT.elec]: AFFINITY.weak,
     },
+    moveset: { innate: "Bewilder" },
 };
 
 export const tamLin = {
@@ -120,6 +143,7 @@ export const tamLin = {
         [ELEMENT.light]: AFFINITY.resist,
         [ELEMENT.dark]: AFFINITY.weak,
     },
+    moveset: { innate: "Power Slash" },
 };
 
 export const blackFrost = {
@@ -140,6 +164,7 @@ export const blackFrost = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.repel,
     },
+    moveset: { innate: "Bufula" },
 };
 
 export const arsene = {
@@ -158,4 +183,5 @@ export const arsene = {
         [ELEMENT.light]: AFFINITY.weak,
         [ELEMENT.dark]: AFFINITY.resist,
     },
+    moveset: { innate: "Eiga" },
 };
