@@ -20,6 +20,8 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
+$underline-offset: 3px;
+
 // the header stays over the page as it scrolls, and the overlay covers both.
 // The settings and the save pick are drawn on the overlay's layer, after the
 // overlay they sit on, so each stacks over the one drawn before it
@@ -97,7 +99,7 @@ $unregistered-opacity: 0.7;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: tint(var(--arcana-color), 70%);
-    text-underline-offset: 3px;
+    text-underline-offset: $underline-offset;
 }
 
 @mixin check-box {
@@ -690,6 +692,12 @@ main {
                 grid-template-columns: subgrid;
                 align-items: baseline;
                 row-gap: 2px;
+
+                @each $type, $color in $skill-type-colors {
+                    &[data-type="#{$type}"] {
+                        --type-color: #{$color};
+                    }
+                }
             }
 
             innate,
@@ -704,16 +712,12 @@ main {
 
             name {
                 font-weight: 600;
+                color: var(--type-color);
             }
 
             type {
                 @include label;
-
-                @each $type, $color in $skill-type-colors {
-                    &[data-type="#{$type}"] {
-                        color: $color;
-                    }
-                }
+                color: var(--type-color);
             }
 
             cost {
