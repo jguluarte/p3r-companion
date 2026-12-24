@@ -65,7 +65,7 @@ export const SOCIAL_STAT = constantFromList(strList(`
     charm courage academics
 `));
 
-export const JOB = constantFromList(["screen shot", ...strList("cafe")]);
+export const JOB = constantFromList(["cafe", "be blue v", "screen shot"]);
 
 export const LINKED_EPISODE = constantFromList(strList("junpei"));
 
