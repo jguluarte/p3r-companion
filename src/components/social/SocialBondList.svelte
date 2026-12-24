@@ -1,13 +1,13 @@
 <script>
     import SocialBond from "./SocialBond.svelte";
 
-    let { formed } = $props();
+    let { arcanas, rankOf } = $props();
 </script>
 
-{#if formed.length}
+{#if arcanas.length}
     <social-bond-list>
-        {#each formed as arcana (arcana.name)}
-            <SocialBond {arcana} />
+        {#each arcanas as arcana (arcana.name)}
+            <SocialBond {arcana} rank={rankOf(arcana)} />
         {/each}
     </social-bond-list>
 {:else}

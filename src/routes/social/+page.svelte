@@ -6,11 +6,13 @@
 
     const { game, timeline, majorArcana } = $derived(data);
 
-    const isFormed = (arcana) => {
+    const rankOf = (arcana) => {
         const rankUps = timeline.rankUpsOf(arcana);
 
-        return game.activities.bondRank(rankUps) >= 1;
+        return game.activities.bondRank(rankUps);
     };
+
+    const isFormed = (arcana) => rankOf(arcana) >= 1;
 
     const formed = $derived([...majorArcana].filter(isFormed));
 </script>
@@ -25,5 +27,5 @@
         at higher ranks
     </bonus>
 
-    <SocialBondList {formed} />
+    <SocialBondList arcanas={formed} {rankOf} />
 </section>

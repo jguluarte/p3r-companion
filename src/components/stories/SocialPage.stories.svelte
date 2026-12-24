@@ -21,9 +21,11 @@
     const majorArcana = new MajorArcana([arcana.fool]);
 
     const dataHaving = (completed) => {
-        const log = completed.map(({ id }) => id);
+        const game = new Game([]);
 
-        return { game: new Game([], { log }), timeline, majorArcana };
+        completed.forEach((line) => game.activities.complete(line));
+
+        return { game, timeline, majorArcana };
     };
 
     const onSocial = (data) => {

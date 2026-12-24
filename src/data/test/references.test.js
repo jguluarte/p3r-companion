@@ -8,7 +8,6 @@ import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
 
 import { ARCANA } from "@constants";
-import { Arcana } from "@js/arcana/arcana.js";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 
@@ -32,10 +31,6 @@ describe("arcana.yaml", () => {
         const expected = Object.values(ARCANA).toSorted();
 
         expect(names, "differs from ARCANA in constants.js").toEqual(expected);
-    });
-
-    test("loads each entry as an Arcana", () => {
-        expect(() => arcana.map(Arcana.fromYAML)).not.toThrow();
     });
 });
 

@@ -7,12 +7,15 @@ import arcanaYaml from "@data/arcana.yaml?raw";
 import { Arcana } from "@js/arcana/arcana.js";
 import { MajorArcana } from "@js/arcana/arcana.svelte.js";
 
-import * as fixture from "./fixtures.js";
-
 describe("an Arcana", () => {
-    test("has its name and the character of its Social Bond", () => {
-        expect(fixture.fool.name).toBe("fool");
-        expect(fixture.fool.character).toBe("S.E.E.S.");
+    test("has its name", () => {
+        expect(Arcana.fromYAML({ name: "magician" }).name).toBe("magician");
+    });
+
+    test("holds the character of its Social Bond", () => {
+        const fool = Arcana.fromYAML({ name: "fool", character: "S.E.E.S." });
+
+        expect(fool.character).toBe("S.E.E.S.");
     });
 });
 

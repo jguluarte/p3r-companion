@@ -1,14 +1,7 @@
 <script>
-    import { page } from "$app/state";
-
     import { MAX_RANK } from "@constants";
 
-    let { arcana } = $props();
-
-    const { game, timeline } = page.data;
-
-    const rankUps = $derived(timeline.rankUpsOf(arcana));
-    const rank = $derived(game.activities.bondRank(rankUps));
+    let { arcana, rank } = $props();
 </script>
 
 <social-bond data-arcana={arcana.name}>

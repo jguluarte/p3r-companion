@@ -33,7 +33,6 @@ describe("an Arcana's rank-ups", () => {
             raw.foolRank1,
             raw.foolStory,
             raw.kazushi,
-            raw.goIntoBookworms,
             raw.wildDuckBurger,
             raw.foolRank2,
         );
