@@ -20,7 +20,6 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
-$underline-thickness: 2px;
 $underline-offset: 3px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -711,12 +710,9 @@ main {
                 --tag-color: var(--arcana-color);
             }
 
-            // dotted, since the name isn't a link
             name {
                 font-weight: 600;
-                text-decoration: underline dotted $underline-thickness;
-                text-decoration-color: var(--type-color);
-                text-underline-offset: $underline-offset;
+                color: var(--type-color);
             }
 
             type {
