@@ -6,7 +6,6 @@ import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
 import { EveryPersona } from "@js/persona/schema.js";
 import { skillNamed, UnknownSkill } from "@js/skill/skill.js";
-import { Arcana, UnknownArcana } from "@js/arcana/arcana.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -14,13 +13,13 @@ describe("a Persona", () => {
     test("has a name, a level and its Arcana", () => {
         expect(fixture.pixie.name).toBe("Pixie");
         expect(fixture.pixie.level).toBe(2);
-        expect(fixture.pixie.arcana).toBe(new Arcana("lovers"));
+        expect(fixture.pixie.arcana).toBe("lovers");
     });
 
     test("throws on an Arcana the game doesn't have", () => {
         const pixie = { ...fixture.raw.pixie, arcana: "Joker" };
 
-        expect(() => Persona.fromYAML(pixie)).toThrow(UnknownArcana);
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
 
     test("throws without a level", () => {
