@@ -24,7 +24,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("the account", () => {
     test("connects with the save it holds", async () => {
-        const save = { registered: ["Pixie"] };
+        const save = { registered: ["Pixie"], completed: [] };
 
         doc.get.mockResolvedValue(snapshot(save));
 

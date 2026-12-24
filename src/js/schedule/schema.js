@@ -33,6 +33,7 @@ const RankSchema = z.union([ z.string(), z.int() ]);
 
 
 export const Activity = z.strictObject({
+    id: z.string(),
     type: z.string(),
     text: z.string(),
     story: z.boolean().default(false),
@@ -78,12 +79,14 @@ export const Branched = Arcana.omit({ answers: true }).safeExtend({
 });
 
 export const Compendium = z.strictObject({
+    id: z.string().optional(),
     type: auto(ACTIVITY_TYPES.PERSONA),
     text: auto("Personas"),
     personas: StringList,
 });
 
 export const Fusion = z.strictObject({
+    id: z.string().optional(),
     type: auto(ACTIVITY_TYPES.FUSION),
     text: auto("Personas to Fuse"),
     fusions: StringList,

@@ -5,9 +5,36 @@ export const activityFactory = (data) => {
     return new klass(data);
 };
 
+const hyphenated = (part) => String(part).replace(/[\s_]+/g, "-");
+
 class BaseActivity {
-    constructor(data) {
+    #id;
+
+    constructor({ id, ...data }) {
         Object.assign(this, data);
+
+        this.#id = id;
+    }
+
+    get id() {
+        if (this.#id) return this.#id;
+
+        const monthDay = `${this.date.getMonth() + 1}-${this.date.getDate()}`;
+
+        const parts = [
+            monthDay,
+            this.time,
+            this.type,
+            this._subject,
+            this.location,
+            this.sub_location,
+        ];
+
+        return parts.flat().filter(Boolean).map(hyphenated).join("_");
+    }
+
+    get _subject() {
+        return [];
     }
 
     get tags() {
@@ -36,6 +63,10 @@ class RankedActivity extends Activity {
         return super._tags.flat()
     }
 
+    get _subject() {
+        return [this.hasRankUp && `rank ${this.rank}`]
+    }
+
     get hasRankUp() {
         return !!this.rank;
     }
@@ -57,6 +88,10 @@ export class Job extends Activity {
     get _tags() {
         return [this.job, ...this.stat, this.location]
     }
+
+    get _subject() {
+        return [this.job]
+    }
 }
 
 export class Request extends Activity {
@@ -69,6 +104,10 @@ export class Request extends Activity {
             this.sub_location,
         ]
     }
+
+    get _subject() {
+        return [this.request]
+    }
 }
 
 export class LinkedEpisode extends Activity {
@@ -79,6 +118,10 @@ export class LinkedEpisode extends Activity {
             this.location,
             this.sub_location,
         ]
+    }
+
+    get _subject() {
+        return [this.character, this.episode]
     }
 }
 

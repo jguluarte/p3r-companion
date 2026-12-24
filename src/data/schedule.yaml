@@ -61,12 +61,16 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 22F
       text: Reach floor 22
-    - location: tartarus
+    - id: 4-21_level-12
+      location: tartarus
       text: Reach level 12
-    - location: tartarus
+    - id: 4-21_odd-morsel
+      location: tartarus
       text: Pick up an Odd Morsel
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
         again until they're sold)
@@ -390,10 +394,12 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 43F
       text: Reach floor 43
     - location: tartarus
       text: Reach level 15
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: "Grind money: ¥100,000+ after selling"
     - type: warning
       text: >-
@@ -880,10 +886,12 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 69F
       text: Reach floor 69
     - location: tartarus
       text: Use a Theurgy with Junpei, Fuuka, Mitsuru and Akihiko
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
 
 - date: 2009-06-15
@@ -1102,6 +1110,7 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 50F
       text: >-
         Rescue the missing person on floor 50 (Extracurricular Excellence,
         and a later missable request needs it)
@@ -1111,7 +1120,8 @@
     - request: 29
       location: tartarus
       text: "Optional: Get Black Quartz for the request"
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
 
 - date: 2009-06-30
@@ -1398,13 +1408,16 @@
     - type: request
       location: beach
       text: "Missable: Pick up the Seashell by the bridge for Elizabeth"
-    - type: optional
+    - id: 7-20_seaweed
+      type: optional
       location: beach
       text: Strange Seaweed (water by the bridge)
-    - type: optional
+    - id: 7-20_driftwood
+      type: optional
       location: beach
       text: Driftwood (beach near Fuuka)
-    - type: optional
+    - id: 7-20_crab
+      type: optional
       location: beach
       text: Small crab (rocks)
 
@@ -1536,16 +1549,21 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 92F
       text: Reach floor 92
-    - location: tartarus
+    - id: 8-3_level-31
+      location: tartarus
       text: Reach level 31
     - location: tartarus
+      sub_location: 91F
       text: >-
         Open the deepest Monad Passage chest on 91F (Beyond the
         Darkness)
-    - location: tartarus
+    - id: 8-3_theurgy
+      location: tartarus
       text: Use a Theurgy with Aigis
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: optional
       location: tartarus
@@ -1799,15 +1817,20 @@
 
 - date: 2009-08-27
   daytime:
-    - request: 58
+    - id: 8-27_request-chain
+      request: 58
       text: "Missable: The request chain"
-    - request: 58
+    - id: 8-27_station-alley
+      request: 58
       text: Station alley man
-    - request: 58
+    - id: 8-27_man-outside
+      request: 58
       text: Man outside
-    - request: 58
+    - id: 8-27_strip-mall
+      request: 58
       text: Strip Mall kid
-    - request: 58
+    - id: 8-27_report-back
+      request: 58
       text: Report back
     - type: social
       arcana: hierophant
@@ -1907,15 +1930,18 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 118F
       text: Reach floor 118
     - type: optional
       location: tartarus
+      sub_location: 117F
       text: Open the deepest Monad Passage chest on 117F
     - location: tartarus
       text: >-
         Use a Theurgy with Ken, Koromaru and Shinjiro (The Strength of
         Our Hearts)
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: optional
       location: tartarus
@@ -2154,14 +2180,18 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 144F
       text: Reach floor 144
     - type: optional
       location: tartarus
+      sub_location: 143F
       text: Open the 143F chest
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: missable
       location: tartarus
+      sub_location: 120F
       text: >-
         Rescue the missing person on floor 120 (a Social Link locks otherwise)
     - type: optional
@@ -2631,13 +2661,17 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 172F
       text: Reach floor 172
     - location: tartarus
+      sub_location: 171F
       text: Open the deepest Monad Passage chest on 171F
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: missable
       location: tartarus
+      sub_location: 146F
       text: Rescue the missing person on floor 146 (a Social Link needs it)
     - type: optional
       location: tartarus
@@ -2751,8 +2785,10 @@
       rank: 6
       answers: [1, 1]
   evening:
-    - text: Give the White Flower to Junpei
-    - text: Walk Koromaru with Yuko
+    - id: 11-8_flower
+      text: Give the White Flower to Junpei
+    - id: 11-8_walk
+      text: Walk Koromaru with Yuko
 
 - date: 2009-11-09
   evening:
@@ -2863,9 +2899,11 @@
 
 - date: 2009-11-20
   evening:
-    - type: optional
+    - id: 11-20_souvenir
+      type: optional
       text: Give Ken a souvenir
-    - type: optional
+    - id: 11-20_walk
+      type: optional
       text: Walk Koromaru with Ken
 
 - date: 2009-11-21
@@ -2941,11 +2979,14 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 198F
       text: Reach floor 198
     - type: optional
       location: tartarus
+      sub_location: 197F
       text: Open the deepest Monad Passage chest on 197F
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: optional
       location: tartarus
@@ -3243,13 +3284,16 @@
       text: Go to Tartarus
   dark_hour:
     - location: tartarus
+      sub_location: 226F
       text: Reach floor 226
     - location: tartarus
       text: Reach level 47
     - type: optional
       location: tartarus
+      sub_location: 225F
       text: Open the deepest Monad Passage chest on 225F
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: optional
       location: tartarus
@@ -3333,9 +3377,11 @@
   daytime:
     - *be-blue-job-or-treatment
   evening:
-    - text: In your room, pick the good ending path
+    - id: 12-31_your-room
+      text: In your room, pick the good ending path
       answers: [1, 1]
-    - text: Ryoji's Linked Episode ending plays if you saw all of them
+    - id: 12-31_linked-episodes
+      text: Ryoji's Linked Episode ending plays if you saw all of them
     - type: social
       arcana: fool
       story: true
@@ -3566,52 +3612,63 @@
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 227F
       text: Reach floor 227
       rank: 2
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 230F
       text: Clear floor 230
       rank: 3
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 236F
       text: Clear floor 236
       rank: 4
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 241F
       text: Clear floor 241
       rank: 5
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 246F
       text: Clear floor 246
       rank: 6
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 247F
       text: Clear floor 247
       rank: 7
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 253F
       text: Clear floor 253
       rank: 8
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 254F
       text: Clear floor 254
       rank: 9
     - type: social
       arcana: judgement
       location: tartarus
+      sub_location: 256F
       text: Reach floor 256
       rank: 10
     - type: optional
       location: tartarus
+      sub_location: 255F
       text: Open the deepest Monad Passage chest on 255F
-    - location: tartarus
+    - type: money
+      location: tartarus
       text: ¥100,000+ after selling tomorrow
     - type: optional
       location: tartarus
@@ -3743,6 +3800,7 @@
   dark_hour:
     - request: 101
       location: tartarus
+      sub_location: 255F
       text: >-
         Optional: Accept the request and beat Elizabeth at the deepest Monad
         Passage spot on 255F
@@ -3756,7 +3814,9 @@
     - type: optional
       text: Ending scenes for every Social Link and Linked Episode
   evening:
-    - type: optional
+    - id: 3-4_photo
+      type: optional
       text: Talk to Yukari and check the photo
-    - type: optional
+    - id: 3-4_garden
+      type: optional
       text: Harvest the garden
