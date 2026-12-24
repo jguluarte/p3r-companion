@@ -11,6 +11,7 @@ $body-line-height: 1.45;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
+$page-width-tablet-landscape: 1080px;
 $page-width-desktop: 1400px;
 $page-height-phone: 500px;
 $page-side-margin: 12px;
@@ -157,10 +158,11 @@ $unregistered-opacity: 0.7;
     }
 }
 
-// A computer or an iPad on its side, with room for a Persona's battle and
-// fusion panels side by side
+// A computer or an iPad on its side, the narrowest 1080px wide, with room
+// for a Persona's battle and fusion panels side by side. It goes by width,
+// since Storybook fits a tall canvas to the space it has
 @mixin room-for-both-panels {
-    @media (orientation: landscape) and (height > $page-height-phone) {
+    @media (width >= $page-width-tablet-landscape) {
         @content;
     }
 }
@@ -764,14 +766,28 @@ main {
                 display: none;
             }
 
+            // A cell sizes its stamp and words from its own width, so ten fit
+            // in a row on an iPad upright. The longest names, "Almighty" and
+            // "Normal", are 3.8 and 4.3 times their font size wide
             element {
+                $element-name-fit: calc(100cqi / 3.8);
+                $affinity-name-fit: calc(100cqi / 4.3);
+
+                container-type: inline-size;
                 gap: var(--element-gap);
                 padding: var(--element-inset);
 
-                font-size: var(--element-name-size);
                 text-transform: capitalize;
 
                 border-right: $edge;
+
+                &::before {
+                    width: min(var(--element-stamp-size), 100cqi);
+                }
+
+                > name {
+                    font-size: min(var(--element-name-size), $element-name-fit);
+                }
 
                 &:last-child {
                     border-right: 0;
@@ -788,7 +804,10 @@ main {
                 }
 
                 affinity {
-                    font-size: var(--element-affinity-size);
+                    font-size: min(
+                        var(--element-affinity-size),
+                        $affinity-name-fit
+                    );
                     font-weight: 700;
                     letter-spacing: 0.04em;
                     text-transform: uppercase;
@@ -886,6 +905,7 @@ main {
             cost {
                 font: 0.8em $mono-font;
                 color: $text-color-alt;
+                text-wrap-mode: nowrap;
             }
 
             description {
