@@ -1,0 +1,58 @@
+@use "sass:list";
+@use "../../../css/colors" as *;
+
+// The pictures and sizes, as Stamps.stories.svelte names them
+$pictures: torn-x, bricks, shield, sword, u-turn, rebound, plus, heart, droplet;
+$sizes: 16, 24, 40;
+
+$sample-inset: 8px;
+
+// A cell under a picture's name draws that picture, whichever one the page
+// uses for the cell's affinity
+@each $picture in $pictures {
+    [data-picture="#{$picture}"] element[data-affinity]::before {
+        mask-image: url("../../../stamps/#{$picture}.svg");
+    }
+}
+
+@each $size in $sizes {
+    [data-px="#{$size}"] {
+        --element-stamp-size: #{$size}px;
+    }
+}
+
+stamp-sizes {
+    display: grid;
+    grid-template-columns: repeat(list.length($sizes) + 1, max-content);
+    gap: 6px 28px;
+    padding-block: 20px;
+
+    // wider than a phone, so it scrolls there instead of squeezing the samples
+    overflow-x: auto;
+
+    font-size: 12px;
+    color: $text-color-alt;
+
+    columns,
+    stamp {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-items: center;
+    }
+
+    elemental-affinities {
+        display: flex;
+        align-items: center;
+        gap: $sample-inset;
+    }
+
+    // a sample is a cell with its words left out
+    element {
+        padding: $sample-inset;
+    }
+
+    element > * {
+        display: none;
+    }
+}
