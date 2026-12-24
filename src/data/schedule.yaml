@@ -1617,31 +1617,28 @@
 
 - date: 2009-08-10
   daytime:
-    - type: stat
+    - &summer_school
+      type: stat
       stat: academics
       location: school
-      text: Summer school, 8/10 to 8/14
-      rank: 5
+      text: Summer school
 
 - date: 2009-08-11
   daytime:
-    - location: school
-      text: Summer school
+    - *summer_school
 
 - date: 2009-08-12
   daytime:
-    - location: school
-      text: Summer school
+    - *summer_school
 
 - date: 2009-08-13
   daytime:
-    - location: school
-      text: Summer school
+    - *summer_school
 
 - date: 2009-08-14
   daytime:
-    - location: school
-      text: Summer school
+    - <<: *summer_school
+      rank: 5
 
 - date: 2009-08-15
   daytime:
