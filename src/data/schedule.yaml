@@ -1572,9 +1572,12 @@
   dark_hour:
     - story: true
       text: Story battle
-    - type: optional
+    - type: Twilight Fragments
       location: tartarus
-      text: "Twilight Fragments: 21M dead end and 33M opening"
+      sub_location: 21M dead end
+    - type: Twilight Fragments
+      location: tartarus
+      sub_location: 33M opening
 
 - date: 2009-08-07
   daytime:
