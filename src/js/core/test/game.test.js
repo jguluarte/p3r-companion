@@ -134,6 +134,32 @@ describe("the game's activities", () => {
     });
 });
 
+describe("the game's owned DLC", () => {
+    afterEach(() => localStorage.clear());
+
+    test("hold the packs the device saved", async () => {
+        const save = { owned_dlc: ["p5r-1"] };
+
+        Device.write(save);
+
+        const { ownedDLC } = await Game.load();
+
+        expect(ownedDLC.ids).toEqual(save.owned_dlc);
+    });
+
+    test("stay saved when a Persona is registered", async () => {
+        const save = { owned_dlc: ["p5r-1"] };
+
+        Device.write(save);
+
+        const { compendium } = await Game.load();
+
+        compendium.register(fixture.pixie);
+
+        expect(Device.read().owned_dlc).toEqual(save.owned_dlc);
+    });
+});
+
 describe("the game's date", () => {
     test("takes a day in the schedule", () => {
         const game = Game.new();
@@ -197,6 +223,7 @@ describe("the game with an account", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
+        owned_dlc: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
     const accountSave = { ...deviceSave, persona: ["Pixie"] };
@@ -296,6 +323,18 @@ describe("the game with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
+    test("holds both saves when owned DLC differs", async () => {
+        const savedOnDevice = { ...accountSave, owned_dlc: ["p5r-1"] };
+
+        connectAccountHolding(accountSave);
+
+        Device.write(savedOnDevice);
+        const { conflict } = await Game.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
     test("writes neither save while they differ", async () => {
         const account = connectAccountHolding(accountSave);
 
@@ -333,6 +372,7 @@ describe("a conflict between saves", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
+        owned_dlc: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
     const accountSave = { ...deviceSave, persona: ["Pixie"] };
