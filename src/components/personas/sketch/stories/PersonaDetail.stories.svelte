@@ -10,7 +10,13 @@
 
     import PersonaDetail from "../PersonaDetail.svelte";
 
-    const game = Game.new();
+    // Personas met by April, so the recipes show both looks
+    const registered = ["Orpheus", "Pixie", "Apsaras", "Silky", "Jack Frost"];
+
+    const game = new Game(Game.new().personas, registered);
+
+    // A Persona met in April with a long list of recipes
+    const archangel = game.persona("Archangel");
 
     const page = { data: { game }, route: { id: "/personas/[name]" } };
 
@@ -43,7 +49,7 @@
     </main>
 {/snippet}
 
-<Story name="Sketch A" args={{ persona: fixture.jackFrost }} />
+<Story name="Sketch A" args={{ persona: archangel }} />
 
 <Story
     name="Sketch A, stamps 1 (from his)"

@@ -1,9 +1,19 @@
 <script>
+    import { page } from "$app/state";
+
+    import PersonaLink from "../PersonaLink.svelte";
+
     let { persona } = $props();
+
+    const { normalFusion, compendium } = page.data.game;
 
     let isResult = $state(true);
 
     const flip = () => isResult = !isResult;
+
+    const recipes = $derived(
+        normalFusion.recipesFor(persona)
+    );
 </script>
 
 <fusions>
@@ -28,11 +38,21 @@
 
     <recipes>
         {#if isResult}
-            The recipes that create {persona.name} go here, one a row.
+            {#each recipes as pair}
+                <pair>
+                    {#each pair as ingredient (ingredient.name)}
+                        <ingredient
+                            data-arcana={ingredient.arcana.name}
+                            data-registered={compendium.has(ingredient)}
+                        >
+                            <name><PersonaLink persona={ingredient} /></name>
+                            <level>Lvl <value>{ingredient.level}</value></level>
+                        </ingredient>
+                    {/each}
+                </pair>
+            {/each}
         {:else}
-            The fusions that use {persona.name} go here, one a row.
+            <none>The app has no data yet for what {persona.name} fuses into.</none>
         {/if}
-
-        <button disabled>Show recipes past your progress</button>
     </recipes>
 </fusions>

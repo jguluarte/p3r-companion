@@ -2,21 +2,22 @@
     let { persona } = $props();
 </script>
 
-{#snippet learnedAt(skill)}
-    {#if persona.isInnate(skill)}
-        Innate
-    {:else}
-        Lv <value>{skill.level}</value>
-    {/if}
-{/snippet}
-
 <skills>
     <title>Skills</title>
 
-    {#each persona.skills as skill (skill.name)}
-        <skill class:innate={ persona.isInnate(skill) }>
-            <level>{@render learnedAt(skill)}</level>
+    {#each persona.moveset.innate as skill (skill)}
+        <skill class="innate">
+            <level>Innate</level>
             <name>{skill.name}</name>
         </skill>
+    {/each}
+
+    {#each persona.moveset.levels as [level, skills] (level)}
+        {#each skills as skill (skill)}
+            <skill>
+                <level>Lv <value>{level}</value></level>
+                <name>{skill.name}</name>
+            </skill>
+        {/each}
     {/each}
 </skills>

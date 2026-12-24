@@ -659,9 +659,6 @@ main > persona.sketch {
     $column-gap: 32px;
     $skill-inset: 9px;
 
-    // room for about four recipes, so the frame reads as a list to come
-    $recipes-frame-height: 200px;
-
     // Each stamp designer's set, which a story picks
     $stamp-sets: "from-his", "fresh";
     $stamped-affinities: "weak", "resist", "null", "repel", "drain";
@@ -864,28 +861,46 @@ main > persona.sketch {
         }
 
         recipes {
-            display: grid;
-            align-content: space-between;
-            gap: 16px;
-            min-height: $recipes-frame-height;
-            padding: 16px;
+            align-content: start;
+            gap: 0;
 
+            // beside the rest, the list scrolls inside its column, so the
+            // page stays one screen
+            @media (width >= $page-width-side-column) {
+                contain: size;
+                overflow-y: auto;
+            }
+        }
+
+        pair {
+            column-gap: 16px;
+            padding-block: $skill-inset;
+            border-top: $edge;
+
+            &:last-child {
+                border-bottom: $edge;
+            }
+        }
+
+        ingredient {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+
+            name {
+                font-size: 15px;
+            }
+
+            level {
+                font-size: 13px;
+                white-space: nowrap;
+                color: $text-color-alt;
+            }
+        }
+
+        none {
             font-size: 14px;
             color: $text-color-alt;
-
-            border: 1px dashed $border;
-            border-radius: 10px;
-
-            button {
-                justify-self: start;
-                padding: 0 10px;
-
-                font-size: 13px;
-                color: $text-color-alt;
-
-                background: transparent;
-                border-style: dashed;
-            }
         }
     }
 }
