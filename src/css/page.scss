@@ -21,6 +21,10 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
+$box-gap: 12px;
+$box-inset: 12px;
+$box-corner-radius: 10px;
+
 $underline-offset: 3px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -56,6 +60,13 @@ $unregistered-opacity: 0.7;
     background: tint(var(--tag-color), 16%);
     border: 1px solid tint(var(--tag-color), 45%);
     border-radius: 4px;
+}
+
+// a tag in its Arcana's colour, its ends fully round
+@mixin arcana-tag($color: var(--arcana-color)) {
+    --tag-color: #{$color};
+
+    border-radius: $arcana-corner-radius;
 }
 
 @mixin subheading {
@@ -460,9 +471,6 @@ main {
     > persona {
         $arcana-mark: 10px;
         $segment-gap: 3px;
-        $box-gap: 12px;
-        $box-inset: 12px;
-        $box-corner-radius: 10px;
 
         --header-gap: 14px;
         --header-wrap: wrap;
@@ -1109,22 +1117,15 @@ persona-list {
             color: $text-color-alt;
         }
 
-        arcana,
+        arcana {
+            @include tag;
+            @include arcana-tag;
+        }
+
         tag {
             @include label;
 
             border: $edge;
-        }
-
-        arcana {
-            padding: 4px 7px 3px;
-
-            line-height: 1;
-            color: var(--arcana-color);
-
-            background: tint(var(--arcana-color), 16%);
-            border-color: tint(var(--arcana-color), $pill-edge);
-            border-radius: $arcana-corner-radius;
         }
 
         tags {
@@ -1182,6 +1183,79 @@ persona-list {
                 border-color: var(--arcana-color);
             }
         }
+    }
+}
+
+// ===========================
+// Social
+// ===========================
+
+bonus {
+    display: block;
+    margin: 0 4px $box-gap;
+
+    font-size: 14px;
+    color: $text-color-alt;
+}
+
+social-bond-list {
+    $narrowest-card: 300px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
+    gap: $box-gap;
+    margin-bottom: $box-gap;
+}
+
+social-bond {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: $box-inset;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-left: 3px solid var(--arcana-color);
+    border-radius: $box-corner-radius;
+
+    arcana {
+        @include tag;
+        @include arcana-tag;
+
+        justify-self: start;
+    }
+
+    rank {
+        @include label;
+        color: $text-color-alt;
+    }
+
+    character,
+    button,
+    reward {
+        grid-column: 1 / -1;
+    }
+
+    character {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    button {
+        justify-self: start;
+    }
+
+    reward {
+        font-size: 14px;
+    }
+
+    reward a {
+        @include persona-link;
+    }
+
+    item {
+        display: block;
     }
 }
 
@@ -1326,9 +1400,7 @@ month {
 
                 @each $arcana, $color in $arcana-colors {
                     &[data-type="#{$arcana}"] {
-                        --tag-color: #{$color};
-
-                        border-radius: $arcana-corner-radius;
+                        @include arcana-tag($color);
                     }
                 }
 
@@ -1518,9 +1590,7 @@ month {
             --schedule-color: var(--arcana-color);
 
             arcana {
-                --tag-color: var(--arcana-color);
-
-                border-radius: $arcana-corner-radius;
+                @include arcana-tag;
             }
 
             answers {

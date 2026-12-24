@@ -1,0 +1,128 @@
+- arcana: fool
+  character: S.E.E.S.
+  reward:
+    persona: Susano-o
+
+- arcana: magician
+  character: Kenji
+  reward:
+    persona: Futsunushi
+    item: Handmade Choker
+
+- arcana: priestess
+  character: Fuuka
+  reward:
+    persona: Scathach
+    item: Headphones
+
+- arcana: empress
+  character: Mitsuru
+  reward:
+    persona: Alilat
+    item: Motorcycle Key
+
+- arcana: emperor
+  character: Hidetoshi
+  reward:
+    persona: Odin
+    item: Cheap Lighter
+
+- arcana: hierophant
+  character: Old couple
+  reward:
+    persona: Kohryu
+    item: Persimmon Fruit
+
+- arcana: lovers
+  character: Yukari
+  reward:
+    persona: Cybele
+    item: Yukari's Strap
+
+- arcana: chariot
+  character: Kazushi
+  reward:
+    persona: Thor
+    item: Sports Tape
+
+- arcana: justice
+  character: Chihiro
+  reward:
+    persona: Melchizedek
+    item: Manga
+
+- arcana: hermit
+  character: MMORPG
+  reward:
+    persona: Arahabaki
+    item: Screenshot Data
+
+- arcana: fortune
+  character: Keisuke
+  reward:
+    persona: Lakshmi
+    item: Award Letter
+
+- arcana: strength
+  character: Yuko
+  reward:
+    persona: Atavaka
+    item: Kids' Letter
+
+- arcana: hanged man
+  character: Maiko
+  reward:
+    persona: Attis
+    item: Bead Ring
+
+- arcana: death
+  character: Pharos
+  reward:
+    persona: Thanatos
+
+- arcana: temperance
+  character: Bebe
+  reward:
+    persona: Yurlungur
+    item: Money Pouch
+
+- arcana: devil
+  character: Tanaka
+  reward:
+    persona: Beelzebub
+    item: Thank-you Letter
+
+- arcana: tower
+  character: The monk
+  reward:
+    persona: Chi You
+    item: Reserve Tag
+
+- arcana: star
+  character: Mamoru
+  reward:
+    persona: Helel
+    item: Car Key
+
+- arcana: moon
+  character: Nozomi
+  reward:
+    persona: Sandalphon
+    item: Gourmet License
+
+- arcana: sun
+  character: Akinari
+  reward:
+    persona: Asura
+    item: Worn Notebook
+
+- arcana: judgement
+  character: S.E.E.S.
+  reward:
+    persona: Messiah
+
+- arcana: aeon
+  character: Aigis
+  reward:
+    persona: Metatron
+    item: Charred Screw

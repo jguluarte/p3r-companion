@@ -1,3 +1,7 @@
+import jsyaml from "js-yaml";
+import scheduleYaml from "@data/schedule.yaml?raw";
+import socialBondsYaml from "@data/social_bonds.yaml?raw";
+
 import { now } from "@js/utils.js";
 import { TIME_OF_DAY } from "@constants";
 import { Compendium } from "./compendium.js";
@@ -6,6 +10,8 @@ import { Device, Account } from "./storage.js";
 import { OwnedDLC } from "./owned_dlc.js";
 import { roster, UnknownPersona } from "./roster.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
+import { Timeline } from "@js/schedule/timeline.js";
+import { SocialBond } from "@js/social_bond/social_bond.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -63,10 +69,19 @@ export class Game {
         this.personas.filter((persona) => this.#isAvailable(persona)),
     );
 
-    constructor(personas = [], save, account, conflict = null) {
+    constructor(
+        personas = [],
+        save,
+        account,
+        conflict = null,
+        timeline = new Timeline([]),
+        socialBonds = [],
+    ) {
         const fusable = personas.filter((persona) => !persona.isDLC);
 
         this.personas = personas;
+        this.timeline = timeline;
+        this.socialBonds = socialBonds;
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
         this.ownedDLC = new OwnedDLC(save?.owned_dlc);
@@ -76,11 +91,10 @@ export class Game {
     }
 
     static new() {
-        return new Game(roster.personas);
+        return Game.#fromData();
     }
 
     static async load() {
-        const personas = roster.personas;
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -88,7 +102,7 @@ export class Game {
         if (isConflict(deviceSave, accountSave)) {
             const conflict = new Conflict(deviceSave, account);
 
-            return new Game(personas, deviceSave, null, conflict);
+            return Game.#fromData(deviceSave, null, conflict);
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
@@ -96,7 +110,25 @@ export class Game {
 
         const save = deviceSave ?? accountSave;
 
-        return new Game(personas, save, account);
+        return Game.#fromData(save, account);
+    }
+
+    static #fromData(save, account, conflict) {
+        const personas = roster.personas;
+        const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+        const socialBonds = SocialBond.everyFromYAML(
+            socialBondsYaml,
+            timeline.activities,
+        );
+
+        return new Game(
+            personas,
+            save,
+            account,
+            conflict,
+            timeline,
+            socialBonds,
+        );
     }
 
     #save = () => {
@@ -121,6 +153,12 @@ export class Game {
 
     #isAvailable(persona) {
         return !persona.isDLC || this.ownedDLC.has(persona.dlcPack);
+    }
+
+    get formedSocialBonds() {
+        const isFormed = (bond) => this.activities.rankOf(bond) >= 1;
+
+        return this.socialBonds.filter(isFormed);
     }
 
     get date() {
