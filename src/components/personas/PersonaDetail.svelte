@@ -20,5 +20,7 @@
 
     <Stats {persona} />
 
-    <Recipes {persona} />
+    {#if !persona.isSpecialFusion && !persona.isDLC}
+        <Recipes {persona} />
+    {/if}
 </persona>
