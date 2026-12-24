@@ -610,6 +610,11 @@ section {
 // Persona detail, sketch A
 // ===========================
 
+// A set is a folder holding a picture named for each affinity
+@function sketch-stamp($set, $affinity) {
+    @return url("../stamps/sketch/#{$set}/#{$affinity}.svg");
+}
+
 main > persona.sketch {
     // the narrowest page with room for the fusions beside the rest
     $page-width-side-column: 1180px;
@@ -619,6 +624,10 @@ main > persona.sketch {
 
     // room for about four recipes, so the frame reads as a list to come
     $recipes-frame-height: 200px;
+
+    // Each stamp designer's set, which a story picks
+    $stamp-sets: "from-his", "fresh";
+    $stamped-affinities: "weak", "resist", "null", "repel", "drain";
 
     --stat-columns: 1fr;
     --element-columns: 5;
@@ -716,6 +725,16 @@ main > persona.sketch {
                 "element"
                 "affinity";
             border: 0;
+        }
+    }
+
+    @each $set in $stamp-sets {
+        &[data-stamps="#{$set}"] element {
+            @each $affinity in $stamped-affinities {
+                &[data-affinity="#{$affinity}"]::before {
+                    mask-image: sketch-stamp($set, $affinity);
+                }
+            }
         }
     }
 

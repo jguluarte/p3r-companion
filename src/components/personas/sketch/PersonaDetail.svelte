@@ -6,10 +6,14 @@
     import Skills from "./Skills.svelte";
     import Fusions from "./Fusions.svelte";
 
-    let { persona } = $props();
+    let { persona, stamps } = $props();
 </script>
 
-<persona class="sketch" data-arcana={persona.arcana.name}>
+<persona
+    class="sketch"
+    data-arcana={persona.arcana.name}
+    data-stamps={stamps}
+>
     <header>
         <name>{persona.name}</name>
         <arcana>{persona.arcana.name}</arcana>
