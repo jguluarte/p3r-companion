@@ -5,7 +5,7 @@
     import StatSpread from "./StatSpread.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
-    let { persona } = $props();
+    let { persona, stamps } = $props();
 
     const sections = ["affinities", "stats", "skills", "fusions"];
     const inView = new SvelteSet();
@@ -29,7 +29,7 @@
     };
 </script>
 
-<persona-detail data-arcana={persona.arcana.name}>
+<persona-detail data-arcana={persona.arcana.name} data-stamps={stamps}>
     <header>
         <registered>
             <label>

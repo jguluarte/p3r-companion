@@ -849,6 +849,22 @@ persona-detail {
         }
     }
 
+    // a stamp set draws each stamped affinity from its own folder
+    $stamp-sets: "from-his", "fresh";
+    $stamped-affinities: "weak", "resist", "null", "repel", "drain";
+
+    @each $set in $stamp-sets {
+        &[data-stamps="#{$set}"] element {
+            @each $affinity in $stamped-affinities {
+                $stamp: "../stamps/sketch-c/#{$set}/#{$affinity}.svg";
+
+                &[data-affinity="#{$affinity}"]::before {
+                    mask-image: url($stamp);
+                }
+            }
+        }
+    }
+
     stat-spread {
         $bar-thickness: 10px;
 
