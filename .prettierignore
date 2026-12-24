@@ -1,3 +1,5 @@
 *.lock
-vendor/aqiu384
+legacy/
+.venv/
 devbox.json
+src/app.html
