@@ -66,6 +66,10 @@ class RankedActivity extends Activity {
         return super._tags.flat()
     }
 
+    get _subject() {
+        return [this.hasRankUp && `rank ${this.rank}`]
+    }
+
     get hasRankUp() {
         return !!this.rank;
     }

@@ -133,7 +133,7 @@ describe("an activity's id", () => {
     test("starts with the date and time of day it's on", () => {
         const [kazushi] = fixture.april28.activities;
 
-        expect(kazushi.id).toBe("4-28_after-school_chariot");
+        expect(kazushi.id).toBe("4-28_after-school_chariot_rank-3");
     });
 
     test("names its type", () => {
@@ -161,7 +161,15 @@ describe("an activity's id", () => {
     });
 
     test("for a Social Link names its Arcana in place of the type", () => {
-        expect(fixture.kazushi.id).toBe("4-21_evening_chariot");
+        const id = "4-21_evening_hierophant_strip-mall";
+
+        expect(fixture.goIntoBookworms.id).toBe(id);
+    });
+
+    test("for a rank up names the rank, before its place", () => {
+        const id = "4-21_evening_courage_rank-2_strip-mall";
+
+        expect(fixture.wildDuckBurger.id).toBe(id);
     });
 
     test("for Personas to have names the persona type", () => {
