@@ -2,12 +2,14 @@ import { flushSync } from "svelte";
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
-import { TIME_OF_DAY } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
+import { april21, april22 } from "@js/schedule/test/fixtures.js";
 
 import GameState from "@components/GameState.svelte";
 
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderGameState(game) {
     render(GameState, { props: { game, onclick() {} } });
@@ -16,20 +18,21 @@ function renderGameState(game) {
 }
 
 describe("the game state button", () => {
-    test("shows the game's date and time of day", () => {
-        const button = renderGameState(new Game());
+    const { activities: schedule } = new Timeline([april21, april22]);
 
-        expect(button.textContent).toBe("4/18 ~ Evening");
+    test("shows the game's date and time of day", () => {
+        const button = renderGameState(new Game({ schedule }));
+
+        expect(button.textContent).toBe("4/21 ~ Afternoon");
     });
 
     test("follows the game as its day moves on", () => {
-        const game = new Game();
+        const game = new Game({ schedule });
         const button = renderGameState(game);
 
-        game.date = new Date(2009, 3, 19);
-        game.timeOfDay = TIME_OF_DAY.afternoon;
+        april21.activities.forEach((line) => game.activities.complete(line));
         flushSync();
 
-        expect(button.textContent).toBe("4/19 ~ Afternoon");
+        expect(button.textContent).toBe("4/22 ~ Evening");
     });
 });

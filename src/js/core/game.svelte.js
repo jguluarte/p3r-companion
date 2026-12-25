@@ -1,25 +1,9 @@
 import { now } from "@js/utils.js";
-import { TIME_OF_DAY } from "@constants";
 import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
 import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
-
-const FIRST_DAY = new Date(2009, 3, 8);
-const LAST_DAY = new Date(2010, 2, 4);
-
-export class DateOutsideSchedule extends Error {
-    constructor(date) {
-        super(`${date.toDateString()} is outside the schedule`);
-    }
-}
-
-export class UnknownTimeOfDay extends Error {
-    constructor(timeOfDay) {
-        super(`"${timeOfDay}" is not a time of day`);
-    }
-}
 
 const isSameSet = (list, other) => {
     return new Set(list).symmetricDifference(new Set(other)).size === 0;
@@ -55,15 +39,21 @@ export class Conflict {
 }
 
 export class Game {
-    #date = $state(new Date(2009, 3, 18));
-    #timeOfDay = $state(TIME_OF_DAY.evening);
+    #currentActivity;
     #shouldShowBondRewards;
     #lastSaved;
 
     #account;
     #rankUpsByArcana;
 
-    constructor({ personas = [], bondRankUps, save, account, conflict } = {}) {
+    constructor({
+        personas = [],
+        bondRankUps,
+        schedule,
+        save,
+        account,
+        conflict,
+    } = {}) {
         this.dlcPacks = everyDLCPack();
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = new Compendium(save?.persona, this.#save);
@@ -75,9 +65,13 @@ export class Game {
         this.conflict = conflict ?? null;
 
         this.personas = $derived(personas.filter(this.hasMetPrerequisites));
+
+        this.#currentActivity = $derived(
+            schedule.find(this.#isUncompleted) ?? schedule.at(-1),
+        );
     }
 
-    static async load({ personas, bondRankUps } = {}) {
+    static async load({ personas, bondRankUps, schedule } = {}) {
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -88,6 +82,7 @@ export class Game {
             return new Game({
                 personas,
                 bondRankUps,
+                schedule,
                 save: deviceSave,
                 conflict,
             });
@@ -98,7 +93,7 @@ export class Game {
 
         const save = deviceSave ?? accountSave;
 
-        return new Game({ personas, bondRankUps, save, account });
+        return new Game({ personas, bondRankUps, schedule, save, account });
     }
 
     #save = () => {
@@ -148,28 +143,14 @@ export class Game {
         return Object.entries(persona.prerequisites).every(isMet);
     };
 
+    #isUncompleted = (activity) => !this.activities.isCompleted(activity);
+
     get date() {
-        return this.#date;
-    }
-
-    set date(date) {
-        const isInSchedule = date >= FIRST_DAY && date <= LAST_DAY;
-
-        if (!isInSchedule) throw new DateOutsideSchedule(date);
-
-        this.#date = date;
+        return this.#currentActivity.date;
     }
 
     get timeOfDay() {
-        return this.#timeOfDay;
-    }
-
-    set timeOfDay(timeOfDay) {
-        const isKnown = Object.values(TIME_OF_DAY).includes(timeOfDay);
-
-        if (!isKnown) throw new UnknownTimeOfDay(timeOfDay);
-
-        this.#timeOfDay = timeOfDay;
+        return this.#currentActivity.time;
     }
 
     get shouldShowBondRewards() {

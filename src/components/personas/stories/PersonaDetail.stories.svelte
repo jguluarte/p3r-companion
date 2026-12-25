@@ -5,6 +5,7 @@
     import { Game } from "@js/core/game.svelte.js";
     import { NormalFusion } from "@js/fusion/fusion.js";
     import * as fixture from "@js/persona/test/fixtures.js";
+    import { april21 } from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Header from "../../Header.svelte";
@@ -20,7 +21,7 @@
     const registered = [fixture.pixie.name, fixture.omoikane.name];
 
     const save = { persona: registered };
-    const game = new Game({ save });
+    const game = new Game({ save, schedule: april21.activities });
 
     export const page = { route: { id: "/personas/[name]" }, data: { game } };
     export { onItsPage, loadNormalFusion };
