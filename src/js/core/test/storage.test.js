@@ -319,23 +319,23 @@ describe("showing bond rewards in the save file", () => {
     test("is off in a save made before the setting", async () => {
         device.write({ persona: ["Pixie"] });
 
-        const saveFile = await SaveFile.load();
+        const { settings } = await SaveFile.load();
 
-        expect(saveFile.shouldShowBondRewards).toBe(false);
+        expect(settings.shouldShowBondRewards).toBe(false);
     });
 
     test("is on where the device saved it on", async () => {
         device.write({ show_bond_rewards: true });
 
-        const saveFile = await SaveFile.load();
+        const { settings } = await SaveFile.load();
 
-        expect(saveFile.shouldShowBondRewards).toBe(true);
+        expect(settings.shouldShowBondRewards).toBe(true);
     });
 
     test("saves to the device once switched on", async () => {
-        const saveFile = await SaveFile.load();
+        const { settings } = await SaveFile.load();
 
-        saveFile.shouldShowBondRewards = true;
+        settings.shouldShowBondRewards = true;
 
         expect(device.read().show_bond_rewards).toBe(true);
     });

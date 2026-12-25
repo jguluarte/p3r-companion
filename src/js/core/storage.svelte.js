@@ -126,8 +126,30 @@ export class Conflict {
     }
 }
 
-export class SaveFile {
+export class Settings {
     #shouldShowBondRewards;
+    #save;
+
+    constructor(saved, save) {
+        this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#save = save;
+    }
+
+    get shouldShowBondRewards() {
+        return this.#shouldShowBondRewards;
+    }
+
+    set shouldShowBondRewards(shouldShow) {
+        this.#shouldShowBondRewards = shouldShow;
+        this.#save();
+    }
+
+    get saved() {
+        return { show_bond_rewards: this.#shouldShowBondRewards };
+    }
+}
+
+export class SaveFile {
     #lastSaved;
 
     #device;
@@ -137,7 +159,7 @@ export class SaveFile {
         this.compendium = new Compendium(save?.persona, this.#write);
         this.activities = new Activities(save?.log, this.#write);
         this.dlc = new OwnedDLC(save?.owned_dlc, this.#write);
-        this.#shouldShowBondRewards = $state(save?.show_bond_rewards ?? false);
+        this.settings = new Settings(save, this.#write);
         this.#lastSaved = $state(save?.last_modified);
         this.#device = device;
         this.#account = account;
@@ -169,7 +191,7 @@ export class SaveFile {
             persona: this.compendium.registered,
             log: this.activities.ids,
             owned_dlc: this.dlc.ids,
-            show_bond_rewards: this.shouldShowBondRewards,
+            ...this.settings.saved,
             last_modified: now(),
         };
 
@@ -178,15 +200,6 @@ export class SaveFile {
 
         this.#lastSaved = save.last_modified;
     };
-
-    get shouldShowBondRewards() {
-        return this.#shouldShowBondRewards;
-    }
-
-    set shouldShowBondRewards(shouldShow) {
-        this.#shouldShowBondRewards = shouldShow;
-        this.#write();
-    }
 
     get lastSaved() {
         return this.#lastSaved;
