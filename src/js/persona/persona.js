@@ -55,10 +55,6 @@ export class Persona {
         return this.fusionType === FUSION.special;
     }
 
-    get isDLC() {
-        return "dlc" in this.prerequisites;
-    }
-
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }

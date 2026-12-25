@@ -13,8 +13,8 @@
     const tags = $derived.by(() => {
         const tags = [];
 
-        if (persona.isDLC)           tags.push( _tag("DLC") );
-        if (persona.isSpecialFusion) tags.push( _tag("Special", "fusion") );
+        if (persona.prerequisites.dlc) tags.push( _tag("DLC") );
+        if (persona.isSpecialFusion)   tags.push( _tag("Special", "fusion") );
 
         return tags;
     });

@@ -99,19 +99,13 @@ describe("whether a Persona is a special fusion", () => {
     });
 });
 
-describe("whether a Persona is DLC", () => {
-    test("it is where the data names its pack", () => {
-        expect(fixture.arsene.isDLC).toBe(true);
-    });
-
-    test("it isn't where the data leaves the pack unsaid", () => {
-        expect(fixture.jackFrost.isDLC).toBe(false);
-    });
-});
-
 describe("a Persona's prerequisites", () => {
     test("are none where the data leaves them unsaid", () => {
         expect(fixture.jackFrost.prerequisites).toEqual({});
+    });
+
+    test("name the DLC pack the data names", () => {
+        expect(fixture.arsene.prerequisites).toEqual({ dlc: "p5r-1" });
     });
 
     test("are refused in a type the game doesn't have", () => {

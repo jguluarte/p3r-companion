@@ -135,7 +135,7 @@ describe("the recipes using a Persona", () => {
 
 describe("the base game's recipes", () => {
     const game = Game.new();
-    const fusable = game.personas.filter((persona) => !persona.isDLC);
+    const fusable = game.personas.filter((p) => !p.prerequisites.dlc);
     const fusion = new NormalFusion(chart, fusable);
 
     const countFor = (persona) =>
@@ -158,6 +158,6 @@ describe("the base game's special recipes", () => {
     test("use no DLC Persona", () => {
         expect(specials).toHaveLength(20);
         expect(ingredients).toHaveLength(81);
-        expect(ingredients.filter((persona) => persona.isDLC)).toEqual([]);
+        expect(ingredients.filter((p) => p.prerequisites.dlc)).toEqual([]);
     });
 });
