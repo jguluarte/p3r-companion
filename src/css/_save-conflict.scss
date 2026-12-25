@@ -1,0 +1,54 @@
+@use "colors" as *;
+@use "system" as *;
+
+overlay {
+    position: fixed;
+    z-index: $overlay-layer;
+    inset: 0;
+
+    background: tint($bg-color, 50%);
+    backdrop-filter: blur(4px);
+
+    // fixed doesn't cover the page while iOS scrolls it, so on touch
+    // screens it reaches far past the bottom instead
+    @media (hover: none) and (pointer: coarse) {
+        position: absolute;
+        min-height: 1000px;
+        min-height: -webkit-fill-available;
+        bottom: -5000vh;
+    }
+}
+
+save-conflict {
+    @include centered-box;
+    z-index: $overlay-layer;
+    padding: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    @include raised-surface;
+
+    header,
+    save {
+        flex-basis: 100%;
+    }
+
+    header {
+        @include title;
+        margin: 0;
+    }
+
+    save {
+        color: $text-color-alt;
+    }
+
+    time {
+        color: $text-color;
+    }
+
+    button {
+        flex: 1;
+    }
+}

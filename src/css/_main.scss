@@ -1,0 +1,57 @@
+@use "colors" as *;
+@use "system" as *;
+
+// Whatever holds the page, the app's body or a story's root, gives the
+// headers their height and a Persona the rest of the screen
+:has(> main > persona > battle) {
+    @include tall-screen {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+    }
+}
+
+main {
+    max-width: $page-width-desktop;
+    margin: auto;
+    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
+        max($page-side-margin, env(safe-area-inset-left));
+
+    &:focus-visible {
+        outline: none;
+    }
+
+    &:has(> persona > battle) {
+        @include tall-screen {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+        }
+    }
+}
+
+section {
+    header {
+        @include title;
+    }
+
+    none {
+        display: block;
+        color: $text-color-alt;
+    }
+
+    > input[type="search"] {
+        display: block;
+        margin-bottom: $box-gap;
+
+        // under the header, on a band of the page's own colour, which the
+        // rows scrolling under it go behind
+        @include search-stays-in-view {
+            position: sticky;
+            top: var(--header-height);
+            z-index: 1;
+
+            box-shadow: 0 0 0 $box-gap $bg-color;
+        }
+    }
+}
