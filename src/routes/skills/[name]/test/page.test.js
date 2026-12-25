@@ -113,7 +113,23 @@ describe("the Personas that learn a skill", () => {
 
         const [pixie] = learners();
 
-        expect(within(pixie).getByText("Lvl 4")).toBeTruthy();
+        expect(within(pixie).getByText("Lvl").textContent).toBe("Lvl 4");
+    });
+
+    test("are counted beside their heading", () => {
+        renderSkill("Zio");
+
+        const count = learnedBy().querySelector("header count");
+
+        expect(count.textContent).toBe("2");
+    });
+
+    test("show a Persona's Arcana", () => {
+        renderSkill("Zio");
+
+        const [pixie] = learners();
+
+        expect(within(pixie).getByText(fixture.pixie.arcana)).toBeTruthy();
     });
 
     test("show a Persona's own level for a skill it starts with", () => {
@@ -121,7 +137,7 @@ describe("the Personas that learn a skill", () => {
 
         const [, omoikane] = learners();
 
-        expect(within(omoikane).getByText("Lvl 7")).toBeTruthy();
+        expect(within(omoikane).getByText("Lvl").textContent).toBe("Lvl 7");
     });
 
     test("link a Persona to its page", () => {

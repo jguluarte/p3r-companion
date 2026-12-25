@@ -31,7 +31,10 @@
     <header>
         <name>{skill.name}</name>
         <type>{skill.type}</type>
-        <cost>{skill.cost?.text}</cost>
+
+        {#if skill.cost}
+            <cost>Cost <value>{skill.cost.text}</value></cost>
+        {/if}
     </header>
 
     <description>{skill.description}</description>
@@ -44,12 +47,19 @@
     </used-by>
 {:else}
     <learners role="list" aria-label="Learned by">
-        <header>Learned by</header>
+        <header>
+            Learned by
+
+            {#if filtered_learners.length}
+                <count>{filtered_learners.length}</count>
+            {/if}
+        </header>
 
         {#each filtered_learners as persona (persona.name)}
             <persona role="listitem" data-arcana={persona.arcana}>
-                <level>Lvl {levelLearned(persona)}</level>
+                <level>Lvl <value>{levelLearned(persona)}</value></level>
                 <name><PersonaLink {persona} /></name>
+                <arcana>{persona.arcana}</arcana>
             </persona>
         {/each}
 
