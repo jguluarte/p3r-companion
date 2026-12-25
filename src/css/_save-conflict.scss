@@ -59,14 +59,17 @@ save-conflict {
         border-radius: $card-radius;
     }
 
+    // a time stays on one line, so the two saves keep one shape
     last-saved {
         display: grid;
+        align-content: start;
         gap: 6px;
 
         @include field-label;
 
         time {
-            @include figures(22px);
+            @include figures(20px);
+            white-space: nowrap;
             color: $text-bright;
         }
     }

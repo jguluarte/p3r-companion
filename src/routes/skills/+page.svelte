@@ -75,7 +75,7 @@
             <option value="">All types</option>
 
             {#each skillTypes as skillType (skillType)}
-                <option value={skillType}>{skillType.toUpperCase()}</option>
+                <option value={skillType}>{skillType}</option>
             {/each}
         </select>
     </SkillList>

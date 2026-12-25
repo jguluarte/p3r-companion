@@ -55,10 +55,15 @@ social-bond {
         index {
             justify-self: start;
 
-            // the index again, turned as a card's far corner is
+            // The far corner repeats the emblem, turned as a card's is. A
+            // turned numeral would read as another Arcana's
             &:last-child {
                 justify-self: end;
                 rotate: 180deg;
+
+                &::before {
+                    content: none;
+                }
             }
         }
 
@@ -139,12 +144,10 @@ social-bond {
     }
 }
 
-// Before the first bond, one card lies face down
+// Before the first bond, one card lies face down where the first bond's
+// card will be dealt, so that bond turns it over
 card-back {
-    display: block;
     position: relative;
-    width: 150px;
-    margin: 32px auto 16px;
 
     @include card-shape;
     @include card-back(8px, $edge);
@@ -158,10 +161,9 @@ card-back {
         border: $strong-edge;
         border-radius: $frame-radius;
     }
+}
 
-    + p {
-        margin: 0;
-        text-align: center;
-        color: $text-dim;
-    }
+social-bond-list + p {
+    margin: 16px 0 0;
+    color: $text-dim;
 }

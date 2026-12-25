@@ -140,6 +140,7 @@ skill-list {
         padding-block: 6px;
 
         @include table-row;
+        @include answers-a-touch;
 
         name {
             @include row-name;
@@ -164,16 +165,16 @@ skill-list {
 }
 
 main {
-    $page-width-skill: 920px;
+    $skill-column-width: 444px;
     $skill-column-gap: 32px;
 
-    // A skill's own page: the skill on the left, who has it on the right
+    // A skill's own page: the skill on the left, who has it on the right,
+    // from the page's left edge as every page's title is
     &:has(> skill) {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, $skill-column-width));
         align-items: start;
         gap: 24px $skill-column-gap;
-        max-width: calc($page-width-skill + 2 * $page-inset);
         padding-top: $page-inset;
 
         @media (width < $page-width-tablet) {
@@ -262,7 +263,7 @@ main {
 
         compendium-card[data-registered="false"] + name {
             font-weight: 500;
-            color: $text-dim;
+            color: $text;
         }
 
         arcana {

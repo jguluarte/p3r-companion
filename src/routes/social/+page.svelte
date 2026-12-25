@@ -36,19 +36,19 @@
         at higher ranks
     </bonus>
 
-    {#if formed.length}
-        <social-bond-list>
-            {#each formed as arcana (arcana.name)}
-                <SocialBond
-                    {arcana}
-                    rank={rankOf(arcana)}
-                    rewardPersona={rewardPersonaOf(arcana)}
-                />
-            {/each}
-        </social-bond-list>
-    {:else}
-        <card-back aria-hidden="true"></card-back>
+    <social-bond-list>
+        {#each formed as arcana (arcana.name)}
+            <SocialBond
+                {arcana}
+                rank={rankOf(arcana)}
+                rewardPersona={rewardPersonaOf(arcana)}
+            />
+        {:else}
+            <card-back aria-hidden="true"></card-back>
+        {/each}
+    </social-bond-list>
 
+    {#if !formed.length}
         <p>
             Keep playing to unlock your first social bond!
         </p>

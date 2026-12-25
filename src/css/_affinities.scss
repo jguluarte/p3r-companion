@@ -2,7 +2,6 @@
 @use "colors" as *;
 @use "layout" as *;
 @use "type" as *;
-@use "surfaces" as *;
 @use "drawings/drawing";
 @use "drawings/elements" as drawings;
 @use "drawings/affinities" as plates;
@@ -98,15 +97,13 @@ element {
 // A Persona's affinities: a row of ten cells, each the element's plate, its
 // name and its affinity's word. A phone lays them five to a row
 elemental-affinities {
-    $elements-in-a-phone-row: 5;
-
     --plate-size: 36px;
 
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
 
     @media (width <= $page-width-phone) {
-        grid-template-columns: repeat($elements-in-a-phone-row, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         row-gap: 12px;
     }
 
@@ -114,17 +111,5 @@ elemental-affinities {
         align-content: start;
         gap: 5px;
         padding-block: 4px;
-
-        border-left: $hairline;
-
-        &:first-child {
-            border-left: 0;
-        }
-
-        @media (width <= $page-width-phone) {
-            &:nth-child(#{$elements-in-a-phone-row}n + 1) {
-                border-left: 0;
-            }
-        }
     }
 }

@@ -38,3 +38,10 @@
     min-height: $height;
     border-bottom: $hairline;
 }
+
+// a row of a long list lights while the link in it is under a finger
+@mixin answers-a-touch {
+    &:has(a:active) {
+        background: $rail;
+    }
+}

@@ -18,6 +18,7 @@
 <persona data-arcana={persona.arcana}>
     <CompendiumCard {persona} />
     <name><PersonaLink {persona} /></name>
+    <arcana>{persona.arcana}</arcana>
 
     <tags>
         {#each tags as tag (tag.class)}
@@ -25,7 +26,6 @@
         {/each}
     </tags>
 
-    <arcana>{persona.arcana}</arcana>
     <level>{persona.level}</level>
     <ElementalAffinities {persona} />
 </persona>

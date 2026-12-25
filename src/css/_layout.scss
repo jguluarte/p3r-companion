@@ -1,5 +1,3 @@
-@use "sass:math";
-
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-tablet-landscape: 1080px;
@@ -29,12 +27,6 @@ $overlay-layer: $header-layer + 1;
     @media (height > $page-height-phone) and (width > $page-width-phone) {
         @content;
     }
-}
-
-// $size where the screen is $width wide or wider, and shrinking with the
-// screen below that
-@function shrinks-below($width, $size) {
-    @return min($size, math.div($size, $width) * 100vw);
 }
 
 // A computer or an iPad on its side, the narrowest 1080px wide, with room

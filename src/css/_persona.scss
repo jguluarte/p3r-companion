@@ -172,10 +172,22 @@ main {
             align-content: start;
             gap: 10px;
 
+            // on a phone the stats go across in one row, so the affinities
+            // come up onto the first screen
+            @media (width <= $page-width-phone) {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 8px 12px;
+            }
+
             title {
+                grid-column: 1 / -1;
                 margin-bottom: 4px;
 
                 @include section-label;
+
+                @media (width <= $page-width-phone) {
+                    margin-bottom: 0;
+                }
             }
 
             attribute {
@@ -183,6 +195,20 @@ main {
                 grid-template-columns: 24px 1fr 20px;
                 align-items: center;
                 gap: 10px;
+
+                // its name and value over its bar
+                @media (width <= $page-width-phone) {
+                    grid-template:
+                        "acronym value" auto
+                        "bar bar" auto
+                        / 1fr auto;
+                    align-items: baseline;
+                    gap: 5px 0;
+
+                    bar {
+                        grid-area: bar;
+                    }
+                }
 
                 acronym {
                     @include field-label;
@@ -245,11 +271,15 @@ main {
             }
         }
 
-        // with room for both, the Persona in battle lies on the table;
-        // otherwise it is the panel its tab is joined to
+        // With room for both, the Persona in battle lies on the table.
+        // Otherwise it is the panel its tab is joined to, as tall as what it
+        // holds up to the room it has
         > battle,
         > fusions {
             @include one-panel-at-a-time {
+                align-self: start;
+                max-height: 100%;
+
                 @include panel;
             }
         }
@@ -387,6 +417,7 @@ main {
         fusions {
             $list-least-width: 320px;
             $list-gap: 24px;
+            $letter-edge: 2px;
             $both-lists-least-width: 2 * $list-least-width + $list-gap;
 
             container: fusions / inline-size;
@@ -404,11 +435,14 @@ main {
                 grid-column: 1 / -1;
             }
 
-            // Each list scrolls inside its row, its lines packed at the top
+            // Each list is as tall as its lines, up to the room its row has,
+            // and scrolls inside past that
             group {
                 grid-column: 1 / -1;
                 display: grid;
                 align-content: start;
+                align-self: start;
+                max-height: 100%;
                 overflow: auto;
 
                 @include panel;
@@ -455,10 +489,13 @@ main {
                     display: none;
                 }
 
+                // a scrolling list clips at its edge, so it keeps a sliver
+                // of its own for the first letter of its name
                 group {
                     grid-row: 1 / -1;
                     grid-column: auto;
-                    padding: 0;
+                    margin-inline: -$letter-edge;
+                    padding: 0 $letter-edge;
 
                     background: none;
                     border: 0;
@@ -483,6 +520,7 @@ main {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
+            padding-block: 6px;
 
             @include table-row;
 
@@ -494,7 +532,7 @@ main {
             // arrow for what a partner makes
             > :first-child::after {
                 content: "";
-                grid-column: sign;
+                grid-area: sign;
 
                 @include drawing.drawn(var(--sign), 12px);
                 color: $text-faint;
@@ -509,28 +547,28 @@ main {
             --sign: #{drawing.image(chrome.$arrow-right)};
         }
 
-        special-recipe {
-            display: grid;
-
-            ingredient {
-                @include table-row;
-
-                &:last-child {
-                    border-bottom: 0;
-                }
-            }
-        }
-
-        // a Persona's card, its name and its level
+        // A Persona's card beside its name, with its level under the name:
+        // half a row is too narrow for a long name and a level on one line
         ingredient,
         result {
             display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto;
+            grid-template:
+                "card name" auto
+                "card level" auto
+                / auto minmax(0, 1fr);
+            align-content: center;
             align-items: center;
-            gap: 8px;
+            gap: 2px 8px;
+
+            compendium-card {
+                grid-area: card;
+            }
 
             name {
-                font: 500 15px/1.3 $sans;
+                grid-area: name;
+
+                font: 500 15px/1.2 $sans;
+                overflow-wrap: anywhere;
                 color: $text-bright;
             }
 
@@ -540,19 +578,51 @@ main {
             }
 
             level {
-                @include figures(14px);
+                grid-area: level;
+
+                @include figures(12px);
+                line-height: 1;
                 color: $text-dim;
             }
 
-            &[data-registered="false"] name {
-                color: $text-faint;
+            // which of a recipe's two he holds shows at a glance
+            &[data-registered="false"] {
+                name,
+                level {
+                    color: $text-faint;
+                }
             }
         }
 
-        // the first of a row holds the sign after its level
+        // the first of a row holds the sign after it
         pair > ingredient:first-child,
         fusion > ingredient:first-child {
-            grid-template-columns: auto minmax(0, 1fr) auto [sign] auto;
+            grid-template:
+                "card name sign" auto
+                "card level sign" auto
+                / auto minmax(0, 1fr) auto;
+        }
+
+        // A special recipe lists one ingredient to a row, with room for its
+        // level at the row's end
+        special-recipe {
+            display: grid;
+
+            ingredient {
+                grid-template:
+                    "card name level" auto
+                    / auto minmax(0, 1fr) auto;
+
+                @include table-row;
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+
+                level {
+                    @include figures(14px);
+                }
+            }
         }
     }
 }

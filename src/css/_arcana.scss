@@ -61,7 +61,7 @@ $numeral-diamond-size: 7px;
 // small capitals, so the name is set in title case
 @mixin arcana-tag($size: 16px) {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 6px;
 
     font: 400 list.slash($size, 1) $small-caps;
@@ -70,7 +70,10 @@ $numeral-diamond-size: 7px;
     white-space: nowrap;
     color: $text;
 
+    // the name keeps the baseline of the line the tag is in
     &::before {
+        align-self: center;
+
         @include arcana-emblem($size - 1px);
     }
 }

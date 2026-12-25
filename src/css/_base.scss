@@ -15,6 +15,9 @@ body {
     background: $table;
     -webkit-font-smoothing: antialiased;
 
+    // a link answers a touch itself
+    -webkit-tap-highlight-color: transparent;
+
     &:has(save-conflict) {
         overflow: hidden;
     }

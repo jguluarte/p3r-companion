@@ -40,7 +40,7 @@
         <text>
             {#if tags} <Tags {tags} /> {/if}
 
-            {activity.text}
+            <words>{activity.text}</words>
 
             {@render withTitle?.()}
 
