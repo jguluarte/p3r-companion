@@ -57,6 +57,7 @@ export class Conflict {
 export class Game {
     #date = $state(new Date(2009, 3, 18));
     #timeOfDay = $state(TIME_OF_DAY.evening);
+    #shouldShowBondRewards;
 
     #account;
     #rankUpsByArcana;
@@ -67,6 +68,7 @@ export class Game {
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
         this.dlc = new OwnedDLC(save?.owned_dlc, this.#save);
+        this.#shouldShowBondRewards = $state(save?.show_bond_rewards ?? false);
         this.#account = account;
         this.conflict = conflict ?? null;
 
@@ -102,6 +104,7 @@ export class Game {
             persona: this.compendium.registered,
             log: this.activities.ids,
             owned_dlc: this.dlc.ids,
+            show_bond_rewards: this.shouldShowBondRewards,
             last_modified: now(),
         };
 
@@ -163,5 +166,14 @@ export class Game {
         if (!isKnown) throw new UnknownTimeOfDay(timeOfDay);
 
         this.#timeOfDay = timeOfDay;
+    }
+
+    get shouldShowBondRewards() {
+        return this.#shouldShowBondRewards;
+    }
+
+    set shouldShowBondRewards(shouldShow) {
+        this.#shouldShowBondRewards = shouldShow;
+        this.#save();
     }
 }

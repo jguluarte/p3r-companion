@@ -19,6 +19,14 @@ describe("an Arcana", () => {
 
         expect(fool.character).toBe("S.E.E.S.");
     });
+
+    test("holds the item its Social Bond gives at rank 10", () => {
+        expect(Arcana.fromYAML(raw.magician).rewardItem).toBe("Made-up Item");
+    });
+
+    test("holds no item when its Social Bond gives none", () => {
+        expect(Arcana.fromYAML(raw.fool).rewardItem).toBeUndefined();
+    });
 });
 
 describe("an Arcana's YAML", () => {

@@ -7,3 +7,8 @@ const entryNamed = (name) => arcana.find((entry) => entry.name === name);
 
 export const fool = entryNamed("fool");
 export const chariot = entryNamed("chariot");
+
+export const magician = {
+    ...entryNamed("magician"),
+    reward_item: "Made-up Item",
+};

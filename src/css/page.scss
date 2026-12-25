@@ -480,7 +480,8 @@ settings {
         font-size: 20px;
     }
 
-    dlc-packs {
+    dlc-packs,
+    bond-rewards {
         display: block;
 
         header {
@@ -1659,11 +1660,32 @@ social-bond {
         color: $text-color-alt;
     }
 
-    character {
+    character,
+    reward {
         grid-column: 1 / -1;
+    }
 
+    character {
         font-size: 20px;
         font-weight: 700;
+    }
+
+    reward {
+        font-size: 14px;
+
+        title {
+            display: block;
+
+            @include field-label;
+        }
+
+        a {
+            @include persona-link;
+        }
+
+        item {
+            display: block;
+        }
     }
 }
 

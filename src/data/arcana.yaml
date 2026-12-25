@@ -2,43 +2,62 @@
   character: S.E.E.S.
 - name: magician
   character: Kenji
+  reward_item: Handmade Choker
 - name: priestess
   character: Fuuka
+  reward_item: Headphones
 - name: empress
   character: Mitsuru
+  reward_item: Motorcycle Key
 - name: emperor
   character: Hidetoshi
+  reward_item: Cheap Lighter
 - name: hierophant
   character: Old couple
+  reward_item: Persimmon Fruit
 - name: lovers
   character: Yukari
+  reward_item: Yukari's Strap
 - name: chariot
   character: Kazushi
+  reward_item: Sports Tape
 - name: justice
   character: Chihiro
+  reward_item: Manga
 - name: hermit
   character: Maya
+  reward_item: Screenshot Data
 - name: fortune
   character: Keisuke
+  reward_item: Award Letter
 - name: strength
   character: Yuko
+  reward_item: Kids' Letter
 - name: hanged man
   character: Maiko
+  reward_item: Bead Ring
 - name: death
   character: Pharos
 - name: temperance
   character: Bebe
+  reward_item: Money Pouch
 - name: devil
   character: Tanaka
+  reward_item: Thank-you Letter
 - name: tower
   character: The monk
+  reward_item: Reserve Tag
 - name: star
   character: Mamoru
+  reward_item: Car Key
 - name: moon
   character: Nozomi
+  reward_item: Gourmet License
 - name: sun
   character: Akinari
+  reward_item: Worn Notebook
 - name: judgement
   character: S.E.E.S.
 - name: aeon
   character: Aigis
+  reward_item: Charred Screw

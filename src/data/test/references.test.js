@@ -7,7 +7,7 @@ import dlcYaml from "@data/dlc_packs.yaml?raw";
 import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
 
-import { ARCANA } from "@constants";
+import { ARCANA, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 
@@ -108,6 +108,19 @@ describe("personas.yaml", () => {
         const unknown = missing(named, known);
 
         expect(unknown, "activities the Schedule doesn't have").toEqual([]);
+    });
+
+    test("has each Social Bond as one Persona's only bond, at rank 10", () => {
+        const ranksOf = ({ bonds }) => Object.entries(bonds ?? {});
+        const needsOneBond = (entry) => ranksOf(entry).length === 1;
+        const isMax = ([, rank]) => rank === MAX_RANK.SOCIAL;
+
+        const onlyBonds = prerequisites.filter(needsOneBond).flatMap(ranksOf);
+        const rewarding = onlyBonds.filter(isMax).map(([name]) => name);
+
+        const names = arcana.map(({ name }) => name).toSorted();
+
+        expect(rewarding.toSorted(), "bonds rewarding Personas").toEqual(names);
     });
 });
 

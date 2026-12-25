@@ -8,5 +8,6 @@ export const Save = z.object({
     persona: EmptyArray,
     log: EmptyArray,
     owned_dlc: EmptyArray,
+    show_bond_rewards: z.boolean().optional(),
     last_modified: z.iso.datetime().default(now),
 });
