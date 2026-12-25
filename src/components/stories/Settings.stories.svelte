@@ -19,7 +19,10 @@
     const game = new Game({ save, schedule: april21.activities });
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
-    const savedLastNight = new Game({ save: { last_modified: lastNight } });
+    const savedLastNight = new Game({
+        save: { last_modified: lastNight },
+        schedule: april21.activities,
+    });
 
     function openSettings({ canvas }) {
         canvas.getByRole("button", { name: "Settings" }).click();

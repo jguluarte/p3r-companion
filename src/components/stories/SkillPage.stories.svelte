@@ -8,6 +8,7 @@
     import { Skill } from "@js/skill/skill.js";
     import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
+    import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
     import SkillPage from "../../routes/skills/[name]/+page.svelte";
@@ -20,7 +21,7 @@
         fixture.jackFrost,
     ];
 
-    const game = new Game({ personas });
+    const game = new Game({ personas, schedule: april21.activities });
 
     const partyMemberSkill = Skill.fromYAML("Practice Swing", {
         type: SKILL_TYPE.almighty,
