@@ -103,16 +103,6 @@ $unregistered-opacity: 0.7;
     color: $accent;
 }
 
-// boxes side by side, as many to a row as fit, such as the Social Bond cards
-@mixin box-grid {
-    $narrowest-box: 300px;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax($narrowest-box, 1fr));
-    gap: $box-gap;
-    margin-bottom: $box-gap;
-}
-
 // a surface drawn above the page, such as the settings
 @mixin raised-surface {
     background: $bg-color-alt;
@@ -135,22 +125,18 @@ $unregistered-opacity: 0.7;
     line-height: 1.3;
 }
 
-// a link a finger can tap, in the page's accent colour
-@mixin touch-link {
-    display: flex;
-    align-items: center;
-    min-height: $touch-target;
-
-    color: $accent;
-    text-decoration: underline;
-    text-underline-offset: $underline-offset;
-}
-
 @mixin persona-link {
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: tint(var(--arcana-color), 70%);
     text-underline-offset: $underline-offset;
+}
+
+// an Arcana's name in its colour, such as the one heading a Persona's page
+@mixin arcana-name {
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--arcana-color);
 }
 
 // a skill's name, type, cost and description, in the colour of its type
@@ -187,6 +173,12 @@ $unregistered-opacity: 0.7;
 @mixin checked-input {
     background: $accent;
     border-color: $accent;
+}
+
+// an activity's words once it is completed
+@mixin completed {
+    color: $text-color-alt;
+    text-decoration: line-through;
 }
 
 @mixin check-box {
@@ -582,7 +574,14 @@ settings {
     }
 
     a {
-        @include touch-link;
+        display: flex;
+        align-items: center;
+        min-height: $touch-target;
+
+        color: $accent;
+        text-decoration: underline;
+        text-underline-offset: $underline-offset;
+
         border-top: $edge;
     }
 }
@@ -732,7 +731,7 @@ main {
             }
         }
 
-        &:has(> fusions) {
+        &:has(> fusions, > prerequisites) {
             @include room-for-both-panels {
                 grid-template:
                     "header fusions" auto
@@ -752,7 +751,8 @@ main {
                     grid-area: battle;
                 }
 
-                fusions {
+                fusions,
+                prerequisites {
                     grid-area: fusions;
                 }
             }
@@ -856,9 +856,7 @@ main {
             }
 
             arcana {
-                font-weight: 600;
-                text-transform: capitalize;
-                color: var(--arcana-color);
+                @include arcana-name;
 
                 // centred on the capitals
                 &::before {
@@ -945,6 +943,7 @@ main {
         }
 
         // a section's title, such as Stats or Moves
+        prerequisites,
         battle,
         fusions {
             title {
@@ -955,7 +954,8 @@ main {
         }
 
         battle[hidden],
-        fusions[hidden] {
+        fusions[hidden],
+        prerequisites[hidden] {
             display: none;
 
             @include room-for-both-panels {
@@ -991,19 +991,37 @@ main {
 
         stats,
         moveset,
-        fusions {
+        fusions,
+        prerequisites {
             align-content: start;
         }
 
+        prerequisites,
         stats,
         moveset {
             @include box;
         }
 
+        prerequisites,
         moveset,
         special-recipe {
             display: grid;
             gap: var(--title-gap);
+        }
+
+        prerequisites {
+            date,
+            time-of-day {
+                @include field-label;
+            }
+
+            activity.completed {
+                @include completed;
+            }
+
+            arcana {
+                @include arcana-name;
+            }
         }
 
         pair,
@@ -1739,7 +1757,12 @@ bonus {
 }
 
 social-bond-list {
-    @include box-grid;
+    $narrowest-card: 300px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
+    gap: $box-gap;
+    margin-bottom: $box-gap;
 }
 
 social-bond {
@@ -1801,33 +1824,19 @@ social-bond {
 
 intro {
     display: block;
-    margin: 0 4px $box-gap;
+    margin: 0 4px;
 
     color: $text-color-alt;
 }
 
-credit-list {
-    @include box-grid;
-}
+// a list of links, such as the Sources page's
+ul a {
+    display: inline-block;
+    padding-block: 4px;
 
-credit {
-    @include box;
-
-    display: flex;
-    flex-wrap: wrap;
-    align-content: start;
-    column-gap: 16px;
-
-    used-for {
-        flex-basis: 100%;
-
-        @include subheading;
-        font-size: 12px;
-    }
-
-    a {
-        @include touch-link;
-    }
+    color: $accent;
+    text-decoration: underline;
+    text-underline-offset: $underline-offset;
 }
 
 // ===========================
@@ -1923,8 +1932,7 @@ month {
                 @include check-box;
 
                 &:checked + text {
-                    color: $text-color-alt;
-                    text-decoration: line-through;
+                    @include completed;
                 }
             }
 

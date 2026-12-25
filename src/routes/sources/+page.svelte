@@ -15,15 +15,17 @@
         Pages read to build and check the game data, by what each was used for
     </intro>
 
-    <credit-list>
+    <ul>
         {#each data.credits as credit (credit.data)}
-            <credit>
-                <used-for>{credit.data}</used-for>
+            <li>
+                {credit.data}
 
-                {#each credit.sources as url (url)}
-                    <a href={url}>{siteOf(url)}</a>
-                {/each}
-            </credit>
+                <ul>
+                    {#each credit.sources as url (url)}
+                        <li><a href={url}>{siteOf(url)}</a></li>
+                    {/each}
+                </ul>
+            </li>
         {/each}
-    </credit-list>
+    </ul>
 </section>
