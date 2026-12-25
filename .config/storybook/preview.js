@@ -1,22 +1,19 @@
 import "../../src/css/page.scss";
 import "./preview.scss";
 
-import jsyaml from "js-yaml";
-import scheduleYaml from "../../src/data/schedule.yaml?raw";
-
 import { init } from "../../src/hooks.client.js";
 import { Game } from "../../src/js/core/game.svelte.js";
-import { Timeline } from "../../src/js/schedule/timeline.js";
 import { loadArcanaFromYAML } from "../../src/js/arcana/arcana.svelte.js";
+import { loadTimelineFromYAML } from "../../src/js/schedule/timeline.svelte.js";
 
 init();
 
-const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
-const data = { game: Game.new(), timeline };
+const data = { game: Game.new() };
 
 export default {
     async beforeAll() {
         data.arcana = await loadArcanaFromYAML();
+        data.timeline = await loadTimelineFromYAML();
     },
 
     parameters: {
