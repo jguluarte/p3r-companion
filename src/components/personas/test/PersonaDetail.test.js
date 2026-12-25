@@ -17,7 +17,6 @@ import {
 
 import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
-import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
@@ -78,6 +77,12 @@ async function renderRecipes(persona) {
     await renderFusion(persona);
 
     return screen.getByRole("tabpanel", fuseMe);
+}
+
+async function renderPrerequisites(persona) {
+    await renderFusion(persona);
+
+    return screen.getByRole("tabpanel", fusion);
 }
 
 async function renderRecipesUsing(persona) {
@@ -419,8 +424,6 @@ describe("a Persona's moves", () => {
 });
 
 describe("a Persona's unmet prerequisites", () => {
-    const unmet = { name: "Unmet prerequisites" };
-
     const jackFrostNeeding = (prerequisite) => {
         return Persona.fromYAML({ ...fixture.raw.jackFrost, prerequisite });
     };
@@ -433,82 +436,80 @@ describe("a Persona's unmet prerequisites", () => {
         page.data.timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
     });
 
-    test("name an activity not completed, with its date and time", () => {
+    test("show in the Fusion panel's place, with no fusion lists", async () => {
+        const activity = reachLevel.id;
+
+        const detail = await renderFusion(jackFrostNeeding({ activity }));
+
+        expect(detail.querySelector("prerequisites")).toBeTruthy();
+        expect(detail.querySelector("fusions")).toBeNull();
+    });
+
+    test("sit behind the Fusion tab while Battle is chosen", () => {
         const activity = reachLevel.id;
 
         renderDetail(jackFrostNeeding({ activity }));
 
-        const list = within(screen.getByRole("list", unmet));
-
-        expect(list.getByText("Reach level 12")).toBeTruthy();
-        expect(list.getByText("4/21")).toBeTruthy();
-        expect(list.getByText("Evening")).toBeTruthy();
+        expect(screen.getByRole("tabpanel", battle)).toBeTruthy();
+        expect(screen.queryByRole("tabpanel", fusion)).toBeNull();
     });
 
-    test("mark an activity already completed", () => {
+    test("give way to the fusion lists once every one is met", async () => {
+        const activity = reachLevel.id;
+
+        page.data.game.activities.complete(reachLevel);
+
+        const detail = await renderFusion(jackFrostNeeding({ activity }));
+
+        expect(detail.querySelector("fusions")).toBeTruthy();
+        expect(detail.querySelector("prerequisites")).toBeNull();
+    });
+
+    test("name an activity not completed, with its date and time", async () => {
+        const activity = reachLevel.id;
+
+        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
+        const prerequisites = within(panel);
+
+        expect(prerequisites.getByText("Reach level 12")).toBeTruthy();
+        expect(prerequisites.getByText("4/21")).toBeTruthy();
+        expect(prerequisites.getByText("Evening")).toBeTruthy();
+    });
+
+    test("mark an activity already completed", async () => {
         const activity = [reachLevel.id, stayAwake.id];
 
         page.data.game.activities.complete(reachLevel);
-        renderDetail(jackFrostNeeding({ activity }));
 
-        const list = within(screen.getByRole("list", unmet));
-        const line = list.getByText("Reach level 12");
+        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
+        const line = within(panel).getByText("Reach level 12");
 
         expect(line.classList.contains("completed")).toBe(true);
     });
 
-    test("leave an activity not completed unmarked", () => {
+    test("leave an activity not completed unmarked", async () => {
         const activity = [reachLevel.id, stayAwake.id];
 
         page.data.game.activities.complete(reachLevel);
-        renderDetail(jackFrostNeeding({ activity }));
 
-        const list = within(screen.getByRole("list", unmet));
-        const line = list.getByText("Stay awake in class");
+        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
+        const line = within(panel).getByText("Stay awake in class");
 
         expect(line.classList.contains("completed")).toBe(false);
     });
 
-    test("name a bond below its rank, with the rank it is at", () => {
+    test("name a bond below its rank, with the rank it is at", async () => {
         const { foolRank1, foolRank2 } = schedule;
         const game = new Game({ bondRankUps: [foolRank1, foolRank2] });
 
         page.data.game = game;
         game.activities.complete(foolRank1);
 
-        renderDetail(fixture.blackFrostAtFool2);
+        const panel = await renderPrerequisites(fixture.blackFrostAtFool2);
+        const prerequisites = within(panel);
 
-        const list = within(screen.getByRole("list", unmet));
-        const fool = within(list.getByRole("listitem"));
-
-        expect(fool.getByText("fool")).toBeTruthy();
-        expect(fool.getByText("rank 2, now 1")).toBeTruthy();
-    });
-
-    test("name a pack not owned", () => {
-        renderDetail(fixture.arsene);
-
-        const list = within(screen.getByRole("list", unmet));
-
-        expect(list.getByText("Persona 5 Royal Persona Set 1")).toBeTruthy();
-    });
-
-    test("stay shown once the Fusion tab is chosen", async () => {
-        const activity = reachLevel.id;
-
-        renderDetail(jackFrostNeeding({ activity }));
-
-        await chooseTab(fusion);
-
-        expect(screen.getByRole("list", unmet)).toBeTruthy();
-    });
-
-    test("are left off once every prerequisite is met", () => {
-        page.data.game.dlc.add(dlcPackWithId("p5r-1"));
-
-        renderDetail(fixture.arsene);
-
-        expect(screen.queryByRole("list", unmet)).toBeNull();
+        expect(prerequisites.getByText("fool")).toBeTruthy();
+        expect(prerequisites.getByText("rank 2, now 1")).toBeTruthy();
     });
 });
 

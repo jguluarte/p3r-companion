@@ -57,10 +57,6 @@
         {/if}
     </header>
 
-    {#if !game.hasMetPrerequisites(persona)}
-        <Prerequisites {persona} />
-    {/if}
-
     {#key persona}
         <battle
             role={isFusable ? "tabpanel" : undefined}
@@ -76,11 +72,20 @@
     {/key}
 
     {#if isFusable}
-        <Fusions
-            {persona}
-            role="tabpanel"
-            aria-labelledby="{id}-fusion"
-            hidden={!isFusionChosen}
-        />
+        {#if game.hasMetPrerequisites(persona)}
+            <Fusions
+                {persona}
+                role="tabpanel"
+                aria-labelledby="{id}-fusion"
+                hidden={!isFusionChosen}
+            />
+        {:else}
+            <Prerequisites
+                {persona}
+                role="tabpanel"
+                aria-labelledby="{id}-fusion"
+                hidden={!isFusionChosen}
+            />
+        {/if}
     {/if}
 </persona>

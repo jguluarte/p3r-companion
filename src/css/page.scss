@@ -719,18 +719,11 @@ main {
             }
         }
 
-        &:has(> prerequisites) {
-            @include tall-screen {
-                grid-template-rows: auto auto minmax(0, 1fr);
-            }
-        }
-
-        &:has(> fusions) {
+        &:has(> fusions, > prerequisites) {
             @include room-for-both-panels {
                 grid-template:
-                    "header        fusions" auto
-                    "prerequisites fusions" auto
-                    "battle        fusions" minmax(0, 1fr);
+                    "header fusions" auto
+                    "battle fusions" minmax(0, 1fr);
                 grid-template-columns: 2fr 1fr;
 
                 // the header holds the space under it, so the fusion tabs
@@ -742,16 +735,12 @@ main {
                     padding-bottom: $box-gap;
                 }
 
-                prerequisites {
-                    grid-area: prerequisites;
-                    margin-bottom: $box-gap;
-                }
-
                 battle {
                     grid-area: battle;
                 }
 
-                fusions {
+                fusions,
+                prerequisites {
                     grid-area: fusions;
                 }
             }
@@ -953,7 +942,8 @@ main {
         }
 
         battle[hidden],
-        fusions[hidden] {
+        fusions[hidden],
+        prerequisites[hidden] {
             display: none;
 
             @include room-for-both-panels {
@@ -989,7 +979,8 @@ main {
 
         stats,
         moveset,
-        fusions {
+        fusions,
+        prerequisites {
             align-content: start;
         }
 
@@ -1063,8 +1054,7 @@ main {
 
             // The tabs sit in the header's row on the page, as the app
             // header's do, over the box their lists are drawn in, which
-            // starts level with the unmet prerequisites, or the affinities
-            // where there are none
+            // starts level with the affinities
             @include room-for-both-panels {
                 // never wide enough here for both lists, and a container
                 // can't share the Persona's rows
@@ -1086,8 +1076,6 @@ main {
                 }
 
                 group {
-                    grid-row: 2 / -1;
-
                     @include box;
                 }
             }
