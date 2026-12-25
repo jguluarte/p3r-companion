@@ -496,7 +496,7 @@ main {
             border-left: $unit solid var(--arcana-color);
 
             a {
-                @include persona-link;
+                @include name-link;
             }
 
             arcana {

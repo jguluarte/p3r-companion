@@ -143,16 +143,14 @@ skill-list {
         border-left-color: var(--type-color);
 
         @include skill-details;
+        @include row-opened-by-its-link;
 
         name {
             @include type-size(17px, 16px);
         }
 
         name a {
-            text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 60%);
-            text-decoration-thickness: 2px;
-            text-underline-offset: $underline-offset;
+            @include name-link;
         }
 
         description {
@@ -252,6 +250,8 @@ main {
 
             border-top: $rule-edge;
             border-left: $category-bar solid var(--arcana-color);
+
+            @include row-opened-by-its-link;
         }
 
         level {
@@ -265,7 +265,7 @@ main {
         }
 
         a {
-            @include persona-link;
+            @include name-link;
         }
 
         hidden {

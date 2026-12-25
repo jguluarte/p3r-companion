@@ -419,12 +419,36 @@ $unregistered-opacity: 0.6;
     }
 }
 
-@mixin persona-link {
+@mixin prose-link {
     font-weight: 700;
     text-decoration: underline;
     text-decoration-color: tint(var(--arcana-color), 70%);
     text-decoration-thickness: 2px;
     text-underline-offset: $underline-offset;
+}
+
+// a name in a list, plain bold ink: its row's bar already carries the colour
+@mixin name-link {
+    font-weight: 700;
+    color: $ink;
+}
+
+// a row opened by the one link in it: the link's tap area spreads over the
+// whole row, which lights as it's pointed at
+@mixin row-opened-by-its-link {
+    position: relative;
+
+    a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background: $panel-high;
+        }
+    }
 }
 
 // a skill's name, type, cost and description, in the colour of its type
