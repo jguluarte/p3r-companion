@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
@@ -26,8 +26,6 @@ describe("the game's DLC packs", () => {
 });
 
 describe("a bond's rank in the game", () => {
-    afterEach(() => localStorage.clear());
-
     test("is 0 while none of its rank-ups is completed", () => {
         const game = new Game({ bondRankUps: [foolRank1] });
 
@@ -71,8 +69,6 @@ describe("the game's Personas", () => {
     const personas = [jackFrost, arsene, blackFrostAtFool2];
     const bondRankUps = [foolRank1, foolRank2];
 
-    afterEach(() => localStorage.clear());
-
     test("are the Personas without prerequisites, in a new game", () => {
         const game = new Game({ personas, bondRankUps });
 
@@ -109,8 +105,6 @@ const blackFrostNeeding = (prerequisite) => {
 };
 
 describe("the game's Personas that need an activity", () => {
-    afterEach(() => localStorage.clear());
-
     test("leave out a Persona until its activity is completed", () => {
         const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
         const game = new Game({ personas: [blackFrost] });
@@ -150,8 +144,6 @@ describe("the game's Personas that need an activity", () => {
 
 describe("a Persona's unmet prerequisites in the game", () => {
     const bondRankUps = [foolRank1, foolRank2];
-
-    afterEach(() => localStorage.clear());
 
     test("name a pack not owned", () => {
         const game = new Game();
@@ -219,8 +211,6 @@ describe("the game's date and time of day", () => {
     const { activities: schedule } = new Timeline([april21, april22]);
     const [firstActivity] = schedule;
     const lastActivity = schedule.at(-1);
-
-    afterEach(() => localStorage.clear());
 
     test("start at the first activity", () => {
         const game = new Game({ schedule });

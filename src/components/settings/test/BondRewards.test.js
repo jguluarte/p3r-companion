@@ -9,7 +9,6 @@ import BondRewards from "@components/settings/BondRewards.svelte";
 const rewards = { name: "Show rank 10 rewards" };
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 describe("the rank 10 rewards switch in Settings", () => {
     test("is off in a new game", () => {

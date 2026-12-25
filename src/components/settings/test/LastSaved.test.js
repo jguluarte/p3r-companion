@@ -9,7 +9,6 @@ import * as fixture from "@js/persona/test/fixtures.js";
 import LastSaved from "@components/settings/LastSaved.svelte";
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 afterEach(() => vi.useRealTimers());
 
 describe("when the game was last saved, in Settings", () => {

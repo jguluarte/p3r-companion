@@ -16,7 +16,6 @@ vi.mock("$app/state", () => ({ page }));
 beforeEach(() => (page.data.game = new Game()));
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function renderCard(arcana, rank = 1) {
     const props = { arcana, rank, rewardPersona: blackFrost };

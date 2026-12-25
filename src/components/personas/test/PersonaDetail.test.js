@@ -57,7 +57,6 @@ beforeEach(() => (page.data.game = new Game()));
 beforeEach(() => (page.data.normalFusion = new NormalFusion(chart, fusable)));
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function renderDetail(persona) {
     const { container } = render(PersonaDetail, { props: { persona } });

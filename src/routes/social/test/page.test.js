@@ -29,7 +29,6 @@ beforeEach(() => {
 });
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function shownBonds() {
     const cards = document.querySelectorAll("social-bond");
