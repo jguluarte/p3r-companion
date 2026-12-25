@@ -5,7 +5,7 @@
     import Steps from "./Steps.svelte";
     import Answers from "./Answers.svelte";
 
-    let   { activity, withTitle, children, ...rest } = $props();
+    let   { activity, rankUp, children, ...rest } = $props();
 
     const { game } = page.data;
     const { story, tags, flags, steps, trophy } = $derived(activity);
@@ -32,13 +32,11 @@
         <input type="checkbox" checked={isCompleted} {onchange} />
 
         <text>
-            {#if tags} <Tags {tags} /> {/if}
-
             {activity.text}
 
-            {@render withTitle?.()}
-
             {#if trophy} <trophy>{trophy}</trophy> {/if}
+
+            {#if tags} <Tags {activity} {rankUp} /> {/if}
         </text>
     </label>
 

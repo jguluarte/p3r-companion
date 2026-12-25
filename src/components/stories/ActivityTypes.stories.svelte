@@ -29,6 +29,7 @@
     const requests = dayWith(raw.findKey, raw.readRequests);
     const linkedEpisode = dayWith(raw.junpei);
     const steps = dayWith(raw.streetMusician);
+    const trophy = dayWith(raw.clearMenu);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 
@@ -95,6 +96,12 @@
 <Story name="Steps" asChild>
     <main>
         <Month days={[steps]} />
+    </main>
+</Story>
+
+<Story name="Trophy" asChild>
+    <main>
+        <Month days={[trophy]} />
     </main>
 </Story>
 

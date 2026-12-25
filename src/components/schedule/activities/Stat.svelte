@@ -3,13 +3,14 @@
 
     let   { activity, children } = $props();
 
-    const rank = $derived(activity.isMaxed ? "maxed" : activity.rank);
-    const rankUpText = $derived(`→ ${activity.stat[0]} ${rank}`);
+    const rankUpText = $derived(
+        activity.isMaxed ? "Max rank" : `Rank ${activity.rank}`
+    );
 </script>
 
 <GenericActivity {activity} {children}>
 
-    {#snippet withTitle()}
+    {#snippet rankUp()}
         {#if activity.hasRankUp}
             <rank>{rankUpText}</rank>
         {/if}

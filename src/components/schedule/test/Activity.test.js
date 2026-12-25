@@ -29,10 +29,10 @@ const isShowingAcquired = (checkbox) =>
     checkbox.closest("personas").matches(".show-acquired");
 
 describe("an activity's line", () => {
-    test("is checked off by its tags and words", () => {
+    test("is checked off by its words and tags", () => {
         render(Activity, { props: { activity: fixture.buyTakoyaki } });
 
-        const name = "strip mall octopia Buy Weird Takoyaki";
+        const name = "Buy Weird Takoyaki strip mall octopia";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -46,7 +46,7 @@ describe("an activity's line", () => {
     test("carries its flags for the stylesheet to style the line", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
-        const name = "money Sell all materials (under ¥40,000 total? reload)";
+        const name = "Sell all materials (under ¥40,000 total? reload) money";
         const line = screen.getByRole("checkbox", { name }).closest("activity");
 
         expect(line.matches(".money")).toBe(true);
@@ -55,7 +55,7 @@ describe("an activity's line", () => {
     test("shows its flags after its other tags", () => {
         render(Activity, { props: { activity: fixture.studyTogether } });
 
-        const name = "academics dorm optional hangout Study together";
+        const name = "Study together academics dorm optional hangout";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -63,7 +63,9 @@ describe("an activity's line", () => {
     test("for a stat shows the rank it raises the stat to", () => {
         render(Activity, { props: { activity: fixture.wildDuckBurger } });
 
-        expect(screen.getAllByText("→ courage 2")).toHaveLength(1);
+        const name = /courage Rank 2/;
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
     test("for a stat at its top rank shows the stat maxed", () => {
@@ -71,13 +73,17 @@ describe("an activity's line", () => {
         const activity = new model.Stat({ ...fixture.wildDuckBurger, rank });
         render(Activity, { props: { activity } });
 
-        expect(screen.getAllByText("→ courage maxed")).toHaveLength(1);
+        const name = /courage Max rank/;
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
     test("for a Social Link shows the rank it raises its Arcana to", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
-        expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
+        const name = /chariot Rank 3/;
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
     test("for a Social Link at a stat's top rank shows the rank", () => {
@@ -85,20 +91,24 @@ describe("an activity's line", () => {
         const activity = new model.Social({ ...fixture.kazushi, rank });
         render(Activity, { props: { activity } });
 
-        expect(screen.getAllByText(`→ chariot ${rank}`)).toHaveLength(1);
+        const name = new RegExp(`chariot Rank ${rank}`);
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
     test("whose answers branch shows the rank it raises its Arcana to", () => {
         const activity = fixture.practiceWithTeammate;
         render(Activity, { props: { activity } });
 
-        expect(screen.getAllByText("→ strength 2")).toHaveLength(1);
+        const name = /strength Rank 2/;
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
     test("shows the trophy it earns after its words", () => {
         render(Activity, { props: { activity: fixture.clearMenu } });
 
-        const name = "courage strip mall Clear the menu Clean Plate";
+        const name = "Clear the menu Clean Plate courage strip mall";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -106,7 +116,7 @@ describe("an activity's line", () => {
     test("for a job reads Part-time job with its tags", () => {
         render(Activity, { props: { activity: fixture.washDishes } });
 
-        const name = "cafe charm courage strip mall Part-time job";
+        const name = "Part-time job cafe charm courage strip mall";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -114,7 +124,7 @@ describe("an activity's line", () => {
 
 describe("completing an activity from its line", () => {
     const activity = fixture.buyTakoyaki;
-    const name = "strip mall octopia Buy Weird Takoyaki";
+    const name = "Buy Weird Takoyaki strip mall octopia";
 
     test("is checked off once the activity is completed", () => {
         const { activities } = page.data.game;
@@ -192,7 +202,7 @@ describe("a line's steps", () => {
         const checkbox = (name) => screen.getByRole("checkbox", { name });
 
         expect(screen.getAllByRole("checkbox")).toEqual([
-            checkbox("magician Street musician → magician 1"),
+            checkbox("Street musician magician Rank 1"),
             checkbox("Listen by the fountain"),
             checkbox("Ask about the song"),
             checkbox("Bring a coffee"),
@@ -201,10 +211,10 @@ describe("a line's steps", () => {
 });
 
 describe("a compendium's line", () => {
-    test("is checked off by its tag and words", () => {
+    test("is checked off by its words and tag", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const name = "persona Personas";
+        const name = "Personas persona";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -222,17 +232,17 @@ describe("a compendium's line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const name = "persona Personas";
+        const name = "Personas persona";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 });
 
 describe("a fusion's line", () => {
-    test("is checked off by its tag and words", () => {
+    test("is checked off by its words and tag", () => {
         render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
-        const name = "fusion Personas to Fuse";
+        const name = "Personas to Fuse fusion";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
