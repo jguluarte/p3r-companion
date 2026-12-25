@@ -417,11 +417,10 @@
     - request: 13
       flags: [missable]
       text: "Junpei: get the handheld game console, finish the request"
-    - id: 5-10_request-77
-      request: 77
-      text: >-
-        The Elizabeth request, once 15 requests are done: walk around
-        Paulownia Mall with her in the daytime
+    - request: 5
+      text: Accept the Elizabeth request and create a Persona at level 13+
+    - request: 6
+      text: Accept the Elizabeth request and create a Persona with Kouha
     - flags: [money, optional]
       location: paulownia mall
       sub_location: club escapade
@@ -922,6 +921,8 @@
 
 - date: 2009-06-13
   after_school:
+    - request: 24
+      text: Accept the Elizabeth request and create a Persona at level 23+
     - type: social
       arcana: moon
       text: Nozomi
@@ -1375,6 +1376,8 @@
   after_school:
     - request: 42
       text: Accept the Elizabeth request
+    - request: 34
+      text: Accept the Elizabeth request and create a Persona with Torrent Shot
     - location: paulownia mall
       sub_location: pharmacy
       text: Buy 4 Super Cat Food
@@ -1775,9 +1778,7 @@
   daytime:
     - id: 8-8_request-49
       request: 49
-      text: >-
-        The Elizabeth request, once request 34 is done: create a Persona at
-        level 38 or above
+      text: Accept the Elizabeth request and create a Persona at level 38+
     - type: social
       arcana: hanged man
       text: Maiko
@@ -2670,6 +2671,10 @@
   daytime:
     - location: naganaki shrine
       text: Fortune for Yukari
+    - id: 10-12_request-77
+      request: 77
+      location: paulownia mall
+      text: Accept the Elizabeth request and walk around the mall with her
   evening:
     - type: stat
       stat: academics

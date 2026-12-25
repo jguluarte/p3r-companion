@@ -399,7 +399,7 @@
   arcana: magician
   level: 19
   prerequisite:
-    activity: 5-10_request-77
+    activity: 10-12_request-77
     note: Small Cheongsam
   heart_item: Soul Sea Driblet
   stats:
