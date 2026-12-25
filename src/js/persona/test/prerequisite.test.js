@@ -2,14 +2,13 @@ import { describe, expect, test } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
 import { prerequisiteFrom } from "@js/persona/prerequisite.js";
-import { dlcPackWithId, UnknownDLCPack } from "@js/dlc/pack.js";
 
 describe("a DLC prerequisite", () => {
-    const pack = dlcPackWithId("p5r-1");
-    const prerequisite = prerequisiteFrom({ dlc: pack.id });
+    const packId = "p5r-1";
+    const prerequisite = prerequisiteFrom({ dlc: packId });
 
     test("is met in a game that owns its pack", () => {
-        const game = new Game([], { owned_dlc: [pack.id] });
+        const game = new Game([], { owned_dlc: [packId] });
 
         expect(prerequisite.isMet(game)).toBe(true);
     });
@@ -18,11 +17,5 @@ describe("a DLC prerequisite", () => {
         const game = new Game([], { owned_dlc: ["p4g"] });
 
         expect(prerequisite.isMet(game)).toBe(false);
-    });
-
-    test("throws on a pack dlc_packs.yaml doesn't have", () => {
-        const entry = { dlc: "p5r-3" };
-
-        expect(() => prerequisiteFrom(entry)).toThrow(UnknownDLCPack);
     });
 });

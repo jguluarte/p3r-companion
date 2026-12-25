@@ -1,14 +1,12 @@
-import { dlcPackWithId } from "@js/dlc/pack.js";
-
 export class DLCPrerequisite {
-    #pack;
+    #packId;
 
     constructor(entry) {
-        this.#pack = dlcPackWithId(entry.dlc);
+        this.#packId = entry.dlc;
     }
 
     isMet(game) {
-        return game.ownedDLC.has(this.#pack);
+        return game.ownedDLC.has(this.#packId);
     }
 }
 

@@ -1,54 +1,53 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { dlcPackWithId } from "@js/dlc/pack.js";
 import { OwnedDLC } from "@js/core/owned_dlc.js";
 
-const pack = dlcPackWithId("p5r-1");
-const otherPack = dlcPackWithId("p4g");
+const packId = "p5r-1";
+const otherPackId = "p4g";
 
 describe("the owned DLC", () => {
     test("have the packs the player owns", () => {
-        const ownedDLC = new OwnedDLC([pack.id]);
+        const ownedDLC = new OwnedDLC([packId]);
 
-        expect(ownedDLC.has(pack)).toBe(true);
+        expect(ownedDLC.has(packId)).toBe(true);
     });
 
     test("don't have a pack the player doesn't own", () => {
-        const ownedDLC = new OwnedDLC([pack.id]);
+        const ownedDLC = new OwnedDLC([packId]);
 
-        expect(ownedDLC.has(otherPack)).toBe(false);
+        expect(ownedDLC.has(otherPackId)).toBe(false);
     });
 
     test("have a pack once it's added", () => {
         const ownedDLC = new OwnedDLC([], vi.fn());
 
-        ownedDLC.add(pack);
+        ownedDLC.add(packId);
 
-        expect(ownedDLC.has(pack)).toBe(true);
+        expect(ownedDLC.has(packId)).toBe(true);
     });
 
     test("let a pack go once it's removed", () => {
-        const ownedDLC = new OwnedDLC([pack.id], vi.fn());
+        const ownedDLC = new OwnedDLC([packId], vi.fn());
 
-        ownedDLC.remove(pack);
+        ownedDLC.remove(packId);
 
-        expect(ownedDLC.has(pack)).toBe(false);
+        expect(ownedDLC.has(packId)).toBe(false);
     });
 
     test("are saved when a pack is added", () => {
         const save = vi.fn();
         const ownedDLC = new OwnedDLC([], save);
 
-        ownedDLC.add(pack);
+        ownedDLC.add(packId);
 
         expect(save).toHaveBeenCalledTimes(1);
     });
 
     test("are saved when a pack is removed", () => {
         const save = vi.fn();
-        const ownedDLC = new OwnedDLC([pack.id], save);
+        const ownedDLC = new OwnedDLC([packId], save);
 
-        ownedDLC.remove(pack);
+        ownedDLC.remove(packId);
 
         expect(save).toHaveBeenCalledTimes(1);
     });

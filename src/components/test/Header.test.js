@@ -5,7 +5,10 @@ import { Game } from "@js/core/game.svelte.js";
 
 import Header from "@components/Header.svelte";
 
-const page = vi.hoisted(() => ({ route: { id: null } }));
+const page = vi.hoisted(() => ({
+    route: { id: null },
+    data: { dlcPacks: new Map() },
+}));
 
 vi.mock("$app/state", () => ({ page }));
 

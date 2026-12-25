@@ -9,17 +9,17 @@ export class OwnedDLC {
         this.#save = save;
     }
 
-    has(pack) {
-        return this.#ids.has(pack.id);
+    has(id) {
+        return this.#ids.has(id);
     }
 
-    add(pack) {
-        this.#ids.add(pack.id);
+    add(id) {
+        this.#ids.add(id);
         this.#save();
     }
 
-    remove(pack) {
-        this.#ids.delete(pack.id);
+    remove(id) {
+        this.#ids.delete(id);
         this.#save();
     }
 
