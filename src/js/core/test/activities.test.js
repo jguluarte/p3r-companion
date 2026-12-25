@@ -75,15 +75,18 @@ describe("a Social Bond's rank", () => {
     });
 
     test("reaches past a rank-up that isn't completed", () => {
-        const activities = new Activities([foolRank2.id], vi.fn());
+        const activities = new Activities([], vi.fn());
+
+        activities.complete(foolRank2);
 
         expect(activities.bondRank(rankUps)).toBe(2);
     });
 
     test("drops when its highest rank-up is uncompleted", () => {
-        const completed = [foolRank1.id, foolRank2.id];
-        const activities = new Activities(completed, vi.fn());
+        const activities = new Activities([], vi.fn());
 
+        activities.complete(foolRank1);
+        activities.complete(foolRank2);
         activities.uncomplete(foolRank2);
 
         expect(activities.bondRank(rankUps)).toBe(1);

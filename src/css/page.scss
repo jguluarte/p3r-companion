@@ -25,7 +25,7 @@ $box-gap: 12px;
 $box-inset: 12px;
 $box-corner-radius: 10px;
 
-// the box each of a Persona's panels is drawn in
+// the box each of a Persona's panels and a Social Bond's card is drawn in
 @mixin box {
     padding: $box-inset;
 
@@ -1321,16 +1321,14 @@ social-bond-list {
 }
 
 social-bond {
+    @include box;
+
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 8px;
-    padding: $box-inset;
 
-    background: $bg-color-alt;
-    border: $edge;
     border-left: 3px solid var(--arcana-color);
-    border-radius: $box-corner-radius;
 
     arcana {
         @include tag;
