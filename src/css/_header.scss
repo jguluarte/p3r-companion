@@ -1,0 +1,112 @@
+@use "colors" as *;
+@use "type" as *;
+@use "screens" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+$bar-button-size: 36px;
+
+@function header-inset($side) {
+    $page-inset: calc((100% - $page-width-desktop) / 2);
+
+    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
+}
+
+body {
+    app-header {
+        position: sticky;
+        top: 0;
+        z-index: $header-layer;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 12px;
+        padding-top: 4px;
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
+        border-bottom: $edge;
+
+        @media (width < $page-width-tablet) {
+            row-gap: 6px;
+        }
+
+        group {
+            display: flex;
+            flex: 2 1 280px;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2px;
+            flex: 1 1 400px;
+
+            @media (width < $page-width-tablet) {
+                border-top: $edge;
+            }
+
+            tab {
+                flex: 1;
+                display: grid;
+
+                @include tab;
+
+                &:has([aria-current="page"]) {
+                    @include selected-tab;
+                }
+
+                a {
+                    display: grid;
+                    place-items: center;
+                }
+            }
+        }
+    }
+}
+
+// ===========================
+// Game state
+// ===========================
+
+.game-state {
+    flex: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    padding: 0 8px;
+
+    font: 13px/1.2 $body-font;
+    text-align: left;
+    color: $text-color-alt;
+
+    background: $bg-color;
+    border-color: transparent;
+
+    &:hover {
+        border-color: $border;
+    }
+
+    @media (width >= $page-width-tablet) {
+        font-size: 15px;
+    }
+
+    @media (width < $page-width-tablet) {
+        min-height: $bar-button-size;
+        border-color: $border;
+    }
+
+    b {
+        color: $text-color;
+        font-weight: 600;
+    }
+
+    time-of-day {
+        @include time-of-day;
+
+        @media (width >= $page-width-tablet) {
+            font-size: 13px;
+        }
+    }
+}

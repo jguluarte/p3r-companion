@@ -155,3 +155,23 @@ $location-color: (
     "school": $light-steel-blue,
     "tartarus": $violet,
 );
+
+// ===========================
+// Arcana
+// ===========================
+
+@each $arcana, $color in $arcana-colors {
+    [data-arcana="#{$arcana}"] {
+        --arcana-color: #{$color};
+    }
+}
+
+// ===========================
+// Elemental affinities
+// ===========================
+
+@each $element, $color in $element-colors {
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+    }
+}

@@ -1,0 +1,68 @@
+@use "colors" as *;
+
+elemental-affinities {
+    element {
+        display: grid;
+        grid-template-areas:
+            "stamp"
+            "element"
+            "affinity";
+        place-items: center;
+
+        // at the foot of the cell, so the words line up across a row
+        // whether or not a stamp sits above them
+        place-content: end center;
+
+        color: $text-color;
+        background: tint(var(--element-color), 14%, $bg-color);
+
+        // The affinity's stamp, cut from the element's colour
+        &::before {
+            content: "";
+            grid-area: stamp;
+            width: var(--element-stamp-size);
+            aspect-ratio: 1;
+
+            background: var(--element-color);
+            mask: center / contain no-repeat;
+        }
+
+        > name,
+        > acronym {
+            grid-area: element;
+        }
+
+        affinity {
+            grid-area: affinity;
+        }
+
+        &[data-affinity="normal"] {
+            color: $text-color-alt;
+            background: tint(var(--element-color), 12%, $affinity-normal);
+
+            &::before {
+                content: none;
+            }
+        }
+
+        &[data-affinity="weak"]::before {
+            mask-image: url("../stamps/broken-star.svg");
+        }
+
+        &[data-affinity="resist"]::before {
+            mask-image: url("../stamps/shield.svg");
+        }
+
+        &[data-affinity="null"]::before {
+            mask-image: url("../stamps/no-sign.svg");
+        }
+
+        &[data-affinity="repel"]::before {
+            mask-image: url("../stamps/rebound.svg");
+        }
+
+        &[data-affinity="drain"]::before {
+            mask-image: url("../stamps/heart.svg");
+        }
+    }
+}

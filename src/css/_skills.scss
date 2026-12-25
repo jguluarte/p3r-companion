@@ -1,0 +1,177 @@
+@use "colors" as *;
+@use "type" as *;
+@use "screens" as *;
+@use "surfaces" as *;
+
+search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: $box-gap;
+
+    select {
+        flex: none;
+    }
+}
+
+skill-list {
+    $columns: [name] auto [type] auto;
+
+    --cell-inset: 10px;
+
+    display: grid;
+    grid-template-columns: $columns [cost] auto [description] 1fr;
+    column-gap: calc(2 * var(--cell-inset));
+    margin-bottom: $box-gap;
+    font-size: 14px;
+
+    @include list-box;
+
+    // on a phone a skill's description runs under its name, type and cost
+    @media (width < $page-width-tablet) {
+        --cell-inset: 6px;
+
+        grid-template-columns: $columns [cost] 1fr;
+    }
+
+    columns,
+    skill {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        padding-inline: var(--cell-inset);
+        border-left: 4px solid transparent;
+    }
+
+    columns {
+        position: sticky;
+        top: var(--header-height);
+        align-items: center;
+
+        @include label;
+        color: $text-color-alt;
+        background: $bg-color-alt;
+
+        button {
+            padding: 0;
+
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: inherit;
+
+            background: none;
+            border: none;
+        }
+
+        [aria-sort] button {
+            color: $text-color;
+        }
+
+        [aria-sort="ascending"] button::after {
+            content: " ↑" / "";
+        }
+
+        [aria-sort="descending"] button::after {
+            content: " ↓" / "";
+        }
+
+        description {
+            @media (width < $page-width-tablet) {
+                display: none;
+            }
+        }
+    }
+
+    skill {
+        align-items: baseline;
+        row-gap: 2px;
+        padding-block: 10px;
+        border-top: $edge;
+        border-left-color: var(--type-color);
+
+        @include skill-details;
+
+        name a {
+            text-decoration: underline;
+            text-decoration-color: tint(var(--type-color), 70%);
+            text-underline-offset: $underline-offset;
+        }
+
+        description {
+            @media (width < $page-width-tablet) {
+                grid-column: name / -1;
+            }
+        }
+    }
+
+    none {
+        grid-column: 1 / -1;
+        padding: 12px var(--cell-inset);
+
+        color: $text-color-alt;
+
+        border-top: $edge;
+    }
+}
+
+main {
+    // a skill's own page, headed by its name, type and cost as a page's title
+    > skill {
+        display: grid;
+
+        @include skill-details;
+
+        header {
+            display: flex;
+            align-items: baseline;
+            gap: $box-gap;
+
+            @include title;
+        }
+    }
+
+    // who has the skill: the Personas that learn it, or for a skill no Persona
+    // learns, the party member who uses it
+    > learners,
+    > used-by {
+        display: grid;
+        gap: $box-gap;
+        margin-block: $box-gap;
+
+        @include box;
+
+        header {
+            grid-column: 1 / -1;
+
+            @include subheading;
+            font-size: 12px;
+        }
+    }
+
+    // each Persona by the level it learns the skill at, as a Persona's moves
+    // are listed
+    > learners {
+        grid-template-columns: [learned] auto [name] 1fr;
+
+        persona {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: subgrid;
+            align-items: baseline;
+        }
+
+        level {
+            @include tag;
+            text-align: center;
+        }
+
+        a {
+            @include persona-link;
+        }
+
+        hidden {
+            grid-column: 1 / -1;
+            color: $text-color-alt;
+        }
+    }
+}
