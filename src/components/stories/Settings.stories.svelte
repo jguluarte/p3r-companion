@@ -3,6 +3,7 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
 
@@ -14,7 +15,8 @@
         ...defaultView(),
     });
 
-    const game = new Game({ save: { owned_dlc: ["p5r-1"] } });
+    const save = { owned_dlc: ["p5r-1"] };
+    const game = new Game({ save, schedule: april21.activities });
 
     function openSettings({ canvas }) {
         canvas.getByRole("button", { name: "Settings" }).click();

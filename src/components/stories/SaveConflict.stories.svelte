@@ -16,7 +16,7 @@
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const personas = new Map(everyPersona.map((p) => [p.name, p]));
-    const game = new Game();
+    const game = new Game({ schedule: timeline.activities });
     const page = { route: { id: "/" }, data: { game, personas } };
 
     const { Story } = defineMeta({

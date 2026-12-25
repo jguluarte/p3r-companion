@@ -19,7 +19,10 @@
     const [foolRank1, foolRank2] = timeline.activities.filter(isFoolRankUp);
 
     const gameHaving = (completed) => {
-        const game = new Game({ bondRankUps: timeline.bondRankUps });
+        const game = new Game({
+            bondRankUps: timeline.bondRankUps,
+            schedule: timeline.activities,
+        });
 
         completed.forEach((line) => game.activities.complete(line));
 

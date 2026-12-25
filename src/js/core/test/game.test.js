@@ -1,18 +1,16 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { TIME_OF_DAY } from "@constants";
-import {
-    Game,
-    Conflict,
-    UnknownTimeOfDay,
-    DateOutsideSchedule,
-} from "@js/core/game.svelte.js";
+import { Game, Conflict } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import { Device, Account } from "@js/core/storage.js";
 import {
     kazushi,
+    april21,
+    april22,
     foolRank1,
     foolRank2,
     stayAwake,
@@ -323,45 +321,54 @@ describe("the game's Personas that need an activity", () => {
     });
 });
 
-describe("the game's date", () => {
-    test("takes a day in the schedule", () => {
-        const game = new Game();
-        const date = new Date(2009, 3, 21);
+describe("the game's date and time of day", () => {
+    const { activities: schedule } = new Timeline([april21, april22]);
+    const [firstActivity] = schedule;
+    const lastActivity = schedule.at(-1);
 
-        game.date = date;
+    afterEach(() => localStorage.clear());
 
-        expect(game.date).toBe(date);
+    test("start at the first activity", () => {
+        const game = new Game({ schedule });
+
+        expect(game.date).toEqual(new Date(2009, 3, 21));
+        expect(game.timeOfDay).toBe(TIME_OF_DAY.afternoon);
     });
 
-    test("refuses the day before the schedule starts", () => {
-        const game = new Game();
-        const date = new Date(2009, 3, 7);
+    test("move to the next activity once the first is completed", () => {
+        const game = new Game({ schedule });
 
-        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
+        game.activities.complete(firstActivity);
+
+        expect(game.date).toEqual(new Date(2009, 3, 21));
+        expect(game.timeOfDay).toBe(TIME_OF_DAY.dark_hour);
     });
 
-    test("refuses the day after the schedule ends", () => {
-        const game = new Game();
-        const date = new Date(2010, 2, 5);
+    test("stay on the earliest activity not completed", () => {
+        const game = new Game({ schedule });
 
-        expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
-    });
-});
+        game.activities.complete(lastActivity);
 
-describe("the game's time of day", () => {
-    test("takes a time of day", () => {
-        const game = new Game();
-        const timeOfDay = TIME_OF_DAY.after_school;
-
-        game.timeOfDay = timeOfDay;
-
-        expect(game.timeOfDay).toBe(timeOfDay);
+        expect(game.date).toEqual(new Date(2009, 3, 21));
+        expect(game.timeOfDay).toBe(TIME_OF_DAY.afternoon);
     });
 
-    test("refuses one it doesn't know", () => {
-        const game = new Game();
+    test("stay on the last activity once every one is completed", () => {
+        const game = new Game({ schedule });
 
-        expect(() => (game.timeOfDay = "Brunch")).toThrow(UnknownTimeOfDay);
+        schedule.forEach((activity) => game.activities.complete(activity));
+
+        expect(game.date).toEqual(new Date(2009, 3, 22));
+        expect(game.timeOfDay).toBe(TIME_OF_DAY.evening);
+    });
+
+    test("follow the save the game loads", async () => {
+        Device.write({ log: [firstActivity.id] });
+
+        const game = await Game.load({ schedule });
+
+        expect(game.date).toEqual(new Date(2009, 3, 21));
+        expect(game.timeOfDay).toBe(TIME_OF_DAY.dark_hour);
     });
 });
 
