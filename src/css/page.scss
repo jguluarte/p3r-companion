@@ -1083,7 +1083,7 @@ main {
     > skill {
         display: grid;
 
-        @include skill-details;
+        @include skill-details($types-in-a-column: false);
 
         header {
             display: flex;
@@ -1195,12 +1195,26 @@ section {
     }
 }
 
+// An element's icon, in the colour of the words around it. Its lines are as
+// heavy as its solid parts
+.element-icon {
+    aspect-ratio: 1;
+    fill: currentcolor;
+
+    .stroked {
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
 // An element's icon and name over its affinity's mark and name. How much the
 // affinity matters reads from the cell before any mark: solid where the
 // Persona is weak, tinted where it resists, ringed where it blocks
 elemental-affinities {
     element {
-        $icon-stroke: 2.5;
         $mark-stroke: 1.75;
 
         display: grid;
@@ -1215,20 +1229,6 @@ elemental-affinities {
 
         color: var(--element-color);
         background: tint(var(--element-color), 16%);
-
-        svg {
-            aspect-ratio: 1;
-            fill: currentcolor;
-        }
-
-        // the lines an icon is drawn in, as heavy as its solid parts
-        .stroked {
-            fill: none;
-            stroke: currentcolor;
-            stroke-width: $icon-stroke;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
 
         > svg {
             grid-area: icon;
@@ -1248,6 +1248,7 @@ elemental-affinities {
             color: $text-primary;
 
             svg {
+                aspect-ratio: 1;
                 fill: none;
                 stroke: currentcolor;
                 stroke-width: $mark-stroke;

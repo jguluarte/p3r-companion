@@ -3,6 +3,7 @@
 
     import PageTitle from "@components/PageTitle.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
+    import SkillType from "@components/skills/SkillType.svelte";
 
     let { data } = $props();
 
@@ -30,7 +31,7 @@
 <skill data-type={skill.type}>
     <header>
         <name>{skill.name}</name>
-        <type>{skill.type}</type>
+        <SkillType {skill} />
         <cost>{skill.cost?.text}</cost>
     </header>
 

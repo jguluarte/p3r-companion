@@ -183,8 +183,13 @@ $underline-offset: 3px;
     color: var(--arcana-color);
 }
 
-// a skill's name, type, cost and description, its type in its colour
-@mixin skill-details {
+// A skill's name, type, cost and description, its type in its colour. A
+// skill of an element shows the element's icon before its type; in a list, a
+// type with no icon keeps the icon's room, so the types line up
+@mixin skill-details($types-in-a-column: true) {
+    $icon-size: 14px;
+    $icon-gap: 4px;
+
     @each $type, $color in $skill-type-colors {
         &[data-type="#{$type}"] {
             --type-color: #{$color};
@@ -200,8 +205,24 @@ $underline-offset: 3px;
     }
 
     type {
+        display: inline-flex;
+        align-items: baseline;
+        gap: $icon-gap;
+
         @include game-term;
         color: var(--type-color);
+
+        svg {
+            flex: none;
+            align-self: center;
+            width: $icon-size;
+        }
+
+        @if $types-in-a-column {
+            &:not(:has(svg)) {
+                padding-left: $icon-size + $icon-gap;
+            }
+        }
     }
 
     cost {

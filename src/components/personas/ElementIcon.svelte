@@ -102,6 +102,6 @@ and an upright spear -->
     </g>
 {/snippet}
 
-<svg viewBox="0 0 24 24" aria-hidden="true">
+<svg class="element-icon" viewBox="0 0 24 24" aria-hidden="true">
     {@render icons[element]?.()}
 </svg>

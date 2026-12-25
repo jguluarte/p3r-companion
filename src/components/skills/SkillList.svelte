@@ -2,6 +2,7 @@
     import { SKILL_COLUMN, SORT } from "@constants";
 
     import SkillLink from "./SkillLink.svelte";
+    import SkillType from "./SkillType.svelte";
 
     let { skills, sort = $bindable() } = $props();
 
@@ -35,7 +36,7 @@
     {#each skills as skill (skill.name)}
         <skill role="row" data-type={skill.type}>
             <name role="rowheader"><SkillLink {skill} /></name>
-            <type role="cell">{skill.type}</type>
+            <SkillType {skill} role="cell" />
             <cost role="cell">{skill.cost?.text}</cost>
             <description role="cell">{skill.description}</description>
         </skill>
