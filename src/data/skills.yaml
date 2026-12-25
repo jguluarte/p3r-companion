@@ -552,7 +552,6 @@ Garula:
   type: wind
   cost: 6 SP
   description: Medium Wind damage to one foe
-  unsure: aqiu384 gives 6 SP, megatenwiki 8 SP
 
 Getsu-ei:
   type: slash

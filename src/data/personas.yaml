@@ -20,8 +20,6 @@
     - https://megatenwiki.com/wiki/Gameplay:Orpheus
     - https://samurai-gamers.com/persona-3-reload/p3re-orpheus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442710
-  unsure: >-
-    Game8 has Bash at Lv3 (SG and megatenwiki: Lv4)
 - name: Slime
   arcana: fool
   level: 12
@@ -93,8 +91,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-legion-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442712
     - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
-  unsure: >-
-    heart item from SG heart-item list only
 - name: Black Frost
   arcana: fool
   level: 37
@@ -125,10 +121,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-black-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442713
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    affinities from SG only (Game8 table garbled, Light weak agrees); special
-    recipe per Game8: Jack Frost + Jack-o'-Lantern + King Frost; heart item from
-    dotesports only
 - name: Ose
   arcana: fool
   level: 41
@@ -152,9 +144,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-ose-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442714
-  unsure: >-
-    Ma 23 per Game8 and SG compendium; SG Ose guide says 22; Dark null from SG
-    only
 - name: Izanagi
   arcana: fool
   level: 46
@@ -199,8 +188,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-decarabia-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442715
-  unsure: >-
-    unlock item from Game8 only; affinities from SG only (Game8 table garbled)
 - name: Loki
   arcana: fool
   level: 69
@@ -224,9 +211,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-loki-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442716
-  unsure: >-
-    Spell Master Lv75 per SG, Lv76 per Game8; affinities from SG only (Game8
-    table garbled)
 - name: Susano-o
   arcana: fool
   level: 77
@@ -260,9 +244,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442717
     - https://game8.co/games/Persona-3-Reload/archives/435602
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    special fusion and also needs max Fool S.Link (Game8 S.Link table, no item);
-    Pierce repel/Wind null from SG only; heart item from dotesports only
 - name: Satanael
   arcana: fool
   level: 89
@@ -322,8 +303,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-orpheus-telos-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442718
     - https://game8.co/games/Persona-3-Reload/archives/435602
-  unsure: >-
-    both sources list only Victory Cry; learned skills may be missing
 - name: Nekomata
   arcana: magician
   level: 3
@@ -345,9 +324,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-nekomata-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442719
-  unsure: >-
-    Game8 also lists Dia as innate (SG does not); affinities from SG only (Game8
-    table garbled)
 - name: Jack Frost
   arcana: magician
   level: 8
@@ -372,8 +348,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442720
     - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    heart item: SG list says Frost Cap, dotesports says Jacktite
 - name: Jack-o'-Lantern
   arcana: magician
   level: 15
@@ -396,8 +370,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-jack-o-lantern-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442721
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    heart item from dotesports only; Fire null from SG only
 - name: Hua Po
   arcana: magician
   level: 19
@@ -423,9 +395,6 @@
     - https://megatenwiki.com/wiki/Gameplay:Hua_Po
     - https://game8.co/games/Persona-3-Reload/archives/442722
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    request number differs (Game8 #56, megatenwiki #77); heart item =
-    megatenwiki 'Persona Conception' item, dotesports agrees
 - name: Zorro
   arcana: magician
   level: 22
@@ -471,8 +440,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-sati-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442723
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    heart item from dotesports only; Fire null from SG only
 - name: Orobas
   arcana: magician
   level: 39
@@ -495,9 +462,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-orobas-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442724
-  unsure: >-
-    affinities from SG only (Game8 table garbled; SG page flags its data as
-    possibly from older P3 titles)
 - name: Mercurius
   arcana: magician
   level: 43
@@ -546,9 +510,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-rangda-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442725
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    SG says Slash repel, Game8's garbled table reads as Strike repel; heart item
-    from dotesports only
 - name: Surt
   arcana: magician
   level: 60
@@ -574,9 +535,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442726
     - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    unlock from Game8 only; affinities from SG only (Game8 table garbled); heart
-    item: SG list says Blazing Flame, dotesports says Muspell Rock
 - name: Futsunushi
   arcana: magician
   level: 74
@@ -604,8 +562,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442939
     - https://game8.co/games/Persona-3-Reload/archives/435602
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    Slash null from SG only; heart item from dotesports only
 - name: Apsaras
   arcana: priestess
   level: 2
@@ -627,8 +583,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-apsaras-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442727
-  unsure: >-
-    affinities from SG only (Game8 table garbled)
 - name: Unicorn
   arcana: priestess
   level: 11
@@ -655,8 +609,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442728
     - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    heart item: SG list says Alicorn, dotesports says Soul Sea Driblet
 - name: High Pixie
   arcana: priestess
   level: 20
@@ -677,9 +629,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-high-pixie-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442729
-  unsure: >-
-    affinities from SG only (Game8 table garbled; SG page flags its data as
-    possibly from older P3 titles)
 - name: Johanna
   arcana: priestess
   level: 28
@@ -726,9 +675,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-sarasvati-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442730
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    affinities from SG only (Game8 table garbled; SG page flags its data as
-    possibly from older P3 titles); heart item from dotesports only
 - name: Ganga
   arcana: priestess
   level: 41
@@ -780,10 +726,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-parvati-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442732
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    special fusion per Game8 only (Sati + Sarasvati + Dakini); affinities and
-    Lv50+ skills from SG only (Game8 garbled/cut off); heart item from
-    dotesports only
 - name: Anat
   arcana: priestess
   level: 53
@@ -832,9 +774,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-kikuri-hime-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442733
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    Game8 page shows level 53 (given level 61 kept); heart item from dotesports
-    only
 - name: Scathach
   arcana: priestess
   level: 75
@@ -863,10 +802,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442734
     - https://game8.co/games/Persona-3-Reload/archives/435602
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    Pierce/Ice null from SG only (Game8 garbled table reads them differently; SG
-    page flags data as possibly from older P3 titles); heart item from
-    dotesports only
 - name: Leanan Sidhe
   arcana: empress
   level: 21
@@ -914,8 +849,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/439592
     - https://game8.co/games/Persona-3-Reload/archives/442737
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
-  unsure: >-
-    Reload spells it Yakshini (megatenwiki, Game8); brief said Yaksini
 - name: Milady
   arcana: empress
   level: 36
@@ -1010,8 +943,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442740
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    Game8 spells Divine Judgment
 - name: Skadi
   arcana: empress
   level: 68
@@ -1038,9 +969,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442742
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    skill levels from Game8: Samurai Gamers gives 78/80/82/83 (copied from
-    Mother Harlot, clearly wrong)
 - name: Mother Harlot
   arcana: empress
   level: 77
@@ -1069,8 +997,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442741
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    null Slash per Samurai Gamers; Game8 shows null Strike instead
 - name: Alilat
   arcana: empress
   level: 84
@@ -1150,9 +1076,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442746
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    Game8 also lists Light as a weakness (and a resistance); Samurai Gamers
-    resist only
 - name: Take-Mikazuchi
   arcana: emperor
   level: 23
@@ -1176,9 +1099,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-take-mikazuchi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
     - https://game8.co/games/Persona-3-Reload/archives/442747
-  unsure: >-
-    Samurai Gamers lists heart item Lightning Armlet; the Reload heart-item
-    lists (Prima, Dot Esports) list none
 - name: Goemon
   arcana: emperor
   level: 27
@@ -1222,8 +1142,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-king-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Naga Raja
   arcana: emperor
   level: 43
@@ -1294,8 +1212,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-belphegor-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Barong
   arcana: emperor
   level: 63
@@ -1320,9 +1236,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/439593
     - https://game8.co/games/Persona-3-Reload/archives/442751
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
-  unsure: >-
-    Samurai Gamers Arcana list shows Lv 68; its guide, Game8 and megatenwiki
-    give 63
 - name: Odin
   arcana: emperor
   level: 74
@@ -1350,8 +1263,6 @@
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
     - https://samurai-gamers.com/?p=303026
-  unsure: >-
-    max-rank item name not found
 - name: Omoikane
   arcana: hierophant
   level: 7
@@ -1372,8 +1283,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-omoikane-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Berith
   arcana: hierophant
   level: 13
@@ -1395,8 +1304,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-berith-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Shiisaa
   arcana: hierophant
   level: 23
@@ -1420,8 +1327,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-shiisaa-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Flauros
   arcana: hierophant
   level: 33
@@ -1453,8 +1358,6 @@
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
-  unsure: >-
-    special recipe from PowerPyx only; affinities from Samurai Gamers only
 - name: Thoth
   arcana: hierophant
   level: 40
@@ -1478,8 +1381,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-thoth-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Mishaguji
   arcana: hierophant
   level: 48
@@ -1502,8 +1403,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-mishaguji-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Daisoujou
   arcana: hierophant
   level: 59
@@ -1525,8 +1424,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-daisoujou-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
-  unsure: >-
-    affinities from Samurai Gamers only; Game8 lists Hamaon twice
 - name: Kohryu
   arcana: hierophant
   level: 71
@@ -1559,8 +1456,6 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
     - https://samurai-gamers.com/?p=303026
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Pixie
   arcana: lovers
   level: 2
@@ -1581,8 +1476,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-pixie-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Silky
   arcana: lovers
   level: 5
@@ -1604,8 +1497,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-silky-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Tam Lin
   arcana: lovers
   level: 13
@@ -1628,8 +1519,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-tam-lin-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Carmen
   arcana: lovers
   level: 19
@@ -1678,9 +1567,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/439595
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    affinities from Samurai Gamers only; Samurai Gamers gives heart item
-    Narcissus Flower
 - name: Queen Medb
   arcana: lovers
   level: 28
@@ -1729,8 +1615,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-saki-mitama-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Hecate
   arcana: lovers
   level: 42
@@ -1779,8 +1663,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/439595
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Raphael
   arcana: lovers
   level: 60
@@ -1805,8 +1687,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-raphael-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439595
-  unsure: >-
-    affinities from Samurai Gamers only, second-source check not done
 - name: Cybele
   arcana: lovers
   level: 67
@@ -1836,9 +1716,6 @@
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
     - https://samurai-gamers.com/?p=303026
-  unsure: >-
-    Game8 lists only Garudyne and Diarahan as innate (no Makougaon); max-rank
-    item name not found; affinities from Samurai Gamers only
 - name: Ara Mitama
   arcana: chariot
   level: 6
@@ -1882,9 +1759,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442774
     - https://samurai-gamers.com/persona-3-reload/p3re-chimera-persona-guide/
-  unsure: >-
-    Game8 lists Bash as innate, SG omits it (SG page says its data may be
-    incomplete); kept Game8
 - name: Zouchouten
   arcana: chariot
   level: 14
@@ -1970,9 +1844,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442782
     - https://samurai-gamers.com/persona-3-reload/p3re-oni-persona-guide/
-  unsure: >-
-    SG lists Vorpal Blade innate instead of Bash and learn levels 25-29 (below
-    base level); kept Game8
 - name: Seiten Taisei
   arcana: chariot
   level: 40
@@ -2044,8 +1915,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442779
     - https://samurai-gamers.com/persona-3-reload/p3re-koumokuten-persona-guide/
-  unsure: >-
-    Game8 says resist Strike+Pierce, SG says resist Slash+Pierce; kept Game8
 - name: Thor
   arcana: chariot
   level: 64
@@ -2068,9 +1937,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442780
     - https://samurai-gamers.com/persona-3-reload/p3re-thor-persona-guide/
-  unsure: >-
-    lock from Game8 only (megatenwiki list and SG give no note); max-rank item
-    name not found
 - name: Angel
   arcana: justice
   level: 4
@@ -2295,9 +2161,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442791
     - https://samurai-gamers.com/persona-3-reload/p3re-melchizedek-persona-guide/
-  unsure: >-
-    lock from Game8 only (megatenwiki list and SG give no note); max-rank item
-    name not found
 - name: Onmoraki
   arcana: hermit
   level: 8
@@ -2320,8 +2183,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442801
     - https://samurai-gamers.com/persona-3-reload/p3re-onmoraki-persona-guide/
-  unsure: >-
-    weaknesses differ: Game8 Slash+Light, SG Strike+Dark; kept Game8
 - name: Naga
   arcana: hermit
   level: 17
@@ -2392,8 +2253,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442795
     - https://samurai-gamers.com/persona-3-reload/p3re-mothman-persona-guide/
-  unsure: >-
-    lock and item from Game8 only; SG gives no item requirement
 - name: Dakini
   arcana: hermit
   level: 38
@@ -2416,9 +2275,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442802
     - https://samurai-gamers.com/persona-3-reload/p3re-dakini-persona-guide/
-  unsure: >-
-    SG says resist Slash (not Strike) and lists High Boost at 43 (not High
-    Counter); kept Game8
 - name: Kurama Tengu
   arcana: hermit
   level: 46
@@ -2463,8 +2319,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442798
     - https://samurai-gamers.com/persona-3-reload/p3re-nebiros-persona-guide/
-  unsure: >-
-    lock from Game8 only; SG gives no item requirement
 - name: Kumbhanda
   arcana: hermit
   level: 61
@@ -2541,8 +2395,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442803
     - https://samurai-gamers.com/persona-3-reload/p3re-fortuna-persona-guide/
-  unsure: >-
-    special recipe from Game8 only
 - name: Sandman
   arcana: fortune
   level: 20
@@ -2588,9 +2440,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442811
     - https://samurai-gamers.com/persona-3-reload/p3re-fortune-arcana-compendium/
-  unsure: >-
-    SG Persona page would not load: only stats and Fire weakness spot-checked
-    (SG compendium); skills and other affinities from Game8 only
 - name: Clotho
   arcana: fortune
   level: 37
@@ -2708,8 +2557,6 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442738
     - https://samurai-gamers.com/persona-3-reload/p3re-lakshmi-persona-guide/
-  unsure: >-
-    max-rank item name not found
 - name: Valkyrie
   arcana: strength
   level: 10
@@ -2732,8 +2579,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-valkyrie-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442812
     - https://samurai-gamers.com/persona-3-reload/p3re-strength-arcana-compendium/
-  unsure: >-
-    Dodge Slash innate per SG only (Game8 omits it)
 - name: Rakshasa
   arcana: strength
   level: 15
@@ -2757,8 +2602,6 @@
     - https://samurai-gamers.com/?p=304237
     - https://game8.co/games/Persona-3-Reload/archives/442813
     - https://samurai-gamers.com/persona-3-reload/p3re-strength-arcana-compendium/
-  unsure: >-
-    slash vs strike resist: Game8 says slash, SG says strike (used Game8)
 - name: Matador
   arcana: strength
   level: 22
@@ -2827,9 +2670,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-hanuman-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442816
-  unsure: >-
-    Lv37 skill: SG says Recarm, Game8 says Recarmdra (a Game8 commenter says
-    Recarm); used Recarm
 - name: White Rider
   arcana: strength
   level: 46
@@ -2878,8 +2718,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-siegfried-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442819
     - https://samurai-gamers.com/persona-3-reload/p3re-strength-arcana-compendium/
-  unsure: >-
-    affinities from SG only (Game8 table garbled); slash/strike could be swapped
 - name: Kali
   arcana: strength
   level: 63
@@ -2926,8 +2764,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-atavaka-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442900
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
-  unsure: >-
-    pierce/light null from SG only (Game8 table garbled)
 - name: Inugami
   arcana: hanged man
   level: 10
@@ -2996,8 +2832,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-orthrus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442824
-  unsure: >-
-    fire drain from SG only (Game8 table garbled)
 - name: Vasuki
   arcana: hanged man
   level: 38
@@ -3047,8 +2881,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-hecatoncheires-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442827
     - https://gameludens.com/tool/p3r/en/personas/Hecatoncheires
-  unsure: >-
-    affinities from Game8 and gameludens (SG page did not give them)
 - name: Mada
   arcana: hanged man
   level: 57
@@ -3083,9 +2915,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-mada-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/443257
     - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
-  unsure: >-
-    SG gives slash resist; megatenwiki and Game8 give strike resist (used
-    strike). Special fusion: Hanuman + Vasuki + Naga Raja + Ganesha
 - name: Hell Biker
   arcana: hanged man
   level: 65
@@ -3110,8 +2939,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-hell-biker-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442828
     - https://megatenwiki.com/wiki/Gameplay:Hell_Biker
-  unsure: >-
-    fire/wind repel per SG; Game8 lists them as resist (table garbled)
 - name: Attis
   arcana: hanged man
   level: 73
@@ -3140,9 +2967,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-attis-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442829
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
-  unsure: >-
-    fire null/wind repel from SG only (Game8 table garbled); Enduring Soul 79
-    per SG only (Game8 omits it)
 - name: Pisaca
   arcana: death
   level: 15
@@ -3195,8 +3019,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-pale-rider-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442831
     - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
-  unsure: "dark repel from SG only (Game8 table garbled). Special
-    fusion: Berith + Gurulu + Matador"
 - name: Loa
   arcana: death
   level: 33
@@ -3243,9 +3065,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-samael-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442833
     - https://samurai-gamers.com/persona-3-reload/p3re-death-arcana-compendium/
-  unsure: >-
-    Game8 table garbled and disagrees (weak elec/dark, resist wind/ice); used
-    SG, whose compendium also gives wind weak
 - name: Mot
   arcana: death
   level: 58
@@ -3269,8 +3088,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-mot-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442834
     - https://samurai-gamers.com/persona-3-reload/p3re-death-arcana-compendium/
-  unsure: >-
-    affinities from SG only (Game8 table garbled)
 - name: Alice
   arcana: death
   level: 68
@@ -3298,8 +3115,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-alice-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442835
     - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
-  unsure: >-
-    Special fusion: Pixie + Lilim + Narcissus + Titania
 - name: Thanatos
   arcana: death
   level: 78
@@ -3335,9 +3150,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442836
     - https://megatenwiki.com/wiki/List_of_Persona_3_Reload_Personas
     - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
-  unsure: >-
-    dark repel per SG; Game8 table garbled (possibly null). Special fusion:
-    Pisaca + Pale Rider + Loa + Samael + Mot + Alice
 - name: Nigi Mitama
   arcana: temperance
   level: 12
@@ -3383,8 +3195,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-mithra-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442846
     - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
-  unsure: >-
-    ice/light null per SG; Game8 table garbled (reads as resist)
 - name: Genbu
   arcana: temperance
   level: 30
@@ -3407,9 +3217,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-genbu-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442840
     - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
-  unsure: >-
-    ice null from SG only (Game8 table garbled); Lv33 skill named Anti-Ice by
-    Game8
 - name: Seiryu
   arcana: temperance
   level: 38
@@ -3432,8 +3239,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-seiryu-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442841
     - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
-  unsure: >-
-    ice null from SG only (Game8 table garbled)
 - name: Okuninushi
   arcana: temperance
   level: 44
@@ -3457,8 +3262,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-okuninushi-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442842
-  unsure: >-
-    fire null/elec repel from SG only (Game8 table garbled)
 - name: Suzaku
   arcana: temperance
   level: 55
@@ -3505,8 +3308,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-byakko-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442844
     - https://samurai-gamers.com/persona-3-reload/p3re-temperance-arcana-compendium/
-  unsure: >-
-    affinities per SG; Game8 table garbled and disagrees
 - name: Yurlungur
   arcana: temperance
   level: 71
@@ -3620,8 +3421,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-incubus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442850
-  unsure: >-
-    En 20 per Samurai Gamers, 30 per Game8
 - name: Succubus
   arcana: devil
   level: 47
@@ -3726,8 +3525,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442854
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    Ailment Boost at 78 per Samurai Gamers, 81 per Game8
 - name: Beelzebub
   arcana: devil
   level: 81
@@ -3765,10 +3562,6 @@
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    both special (Incubus, Succubus, Pazuzu, Lilith, Baal Zebul, Abaddon) and
-    locked by max Devil Social Link; unlock item name not found; Demonic Decree
-    82 only in Samurai Gamers
 - name: Eligor
   arcana: tower
   level: 31
@@ -3888,9 +3681,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-qitian-dasheng-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/443642
-  unsure: >-
-    null Strike per Samurai Gamers, null Pierce per Game8; Samurai Gamers' Light
-    cell is blank
 - name: Mara
   arcana: tower
   level: 75
@@ -3989,9 +3779,6 @@
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    PowerPyx lists Barong + Rangda as a special fusion; Game8 does not label it
-    special
 - name: Chi You
   arcana: tower
   level: 86
@@ -4019,8 +3806,6 @@
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    St 69 per Samurai Gamers, 65 per Game8; not on PowerPyx special fusion list
 - name: Neko Shogun
   arcana: star
   level: 17
@@ -4111,9 +3896,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-kaiwan-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442868
-  unsure: >-
-    Game8 lists different learned skills (Brave Blade 64, Charge 66, High
-    Counter 67, Vorpal Blade 70), looks like a copy error; used Samurai Gamers
 - name: Ganesha
   arcana: star
   level: 51
@@ -4137,8 +3919,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-ganesha-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442869
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
-  unsure: >-
-    not on PowerPyx special fusion list, so normal
 - name: Vanadis
   arcana: star
   level: 58
@@ -4188,8 +3968,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-garuda-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442870
-  unsure: >-
-    both sources list only 6 skills
 - name: Houou
   arcana: star
   level: 70
@@ -4271,8 +4049,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-helel-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442873
-  unsure: >-
-    unlock item name not found
 - name: Gurulu
   arcana: moon
   level: 14
@@ -4296,8 +4072,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-gurr-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442874
-  unsure: >-
-    Samurai Gamers spells it Gurr
 - name: Yamata-no-Orochi
   arcana: moon
   level: 25
@@ -4323,8 +4097,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442882
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    Cruel Attack 30 only in Samurai Gamers
 - name: Kaguya
   arcana: moon
   level: 34
@@ -4372,8 +4144,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-girimehkala-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442876
-  unsure: >-
-    Samurai Gamers spells it Girimehkala
 - name: Dionysus
   arcana: moon
   level: 49
@@ -4396,8 +4166,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-dionysus-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442877
-  unsure: >-
-    resist Strike per Samurai Gamers, resist Slash per Game8
 - name: Chernobog
   arcana: moon
   level: 56
@@ -4499,9 +4267,6 @@
     - https://game8.co/games/Persona-3-Reload/archives/442881
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-  unsure: >-
-    null Strike per Samurai Gamers, null Slash per Game8; Game8 spells Divine
-    Judgment; unlock item name not found
 - name: Yatagarasu
   arcana: sun
   level: 24
@@ -4596,8 +4361,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-jatayu-persona-guide/
     - https://megatenwiki.com/wiki/Gameplay:Jatayu
     - https://fusionhelper.com/p3r/personas/jatayu/
-  unsure: >-
-    heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 60)
 - name: Horus
   arcana: sun
   level: 67
@@ -4624,8 +4387,6 @@
     - https://megatenwiki.com/wiki/Gameplay:Horus
     - https://samurai-gamers.com/persona-3-reload/p3re-horus-persona-guide/
     - https://fusionhelper.com/p3r/personas/horus/
-  unsure: >-
-    heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 72)
 - name: Vishnu
   arcana: sun
   level: 78
@@ -4685,8 +4446,6 @@
     - https://fusionhelper.com/p3r/personas/asura/
     - https://game8.co/games/Persona-3-Reload/archives/442889
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
-  unsure: >-
-    Game8 skill list omits Heat Riser (SG and fusionhelper have it at 86)
 - name: Anubis
   arcana: judgement
   level: 40
@@ -4732,9 +4491,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-trumpeter-persona-guide/
     - https://fusionhelper.com/p3r/personas/trumpeter/
     - https://megatenwiki.com/wiki/Gameplay:Trumpeter
-  unsure: >-
-    megatenwiki Episode Aigis table gives learn levels 60/61/62/63; used SG and
-    fusionhelper
 - name: Michael
   arcana: judgement
   level: 70
@@ -4761,8 +4517,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-michael-persona-guide/
     - https://fusionhelper.com/p3r/personas/michael/
     - https://game8.co/games/Persona-3-Reload/archives/442893
-  unsure: >-
-    SG spells it Divine Judgement
 - name: Satan
   arcana: judgement
   level: 82
@@ -4853,9 +4607,6 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-messiah-persona-guide/
     - https://fusionhelper.com/p3r/personas/messiah/
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
-  unsure: >-
-    heart_item is megatenwiki's P3R 'Persona Conception Item' (Lv 99); Episode
-    Aigis table has Null Phys 95, Magic Ability 96
 - name: Nidhoggr
   arcana: aeon
   level: 47
@@ -4881,9 +4632,6 @@
   sources:
     - https://megatenwiki.com/wiki/Gameplay:Nidhoggr
     - https://samurai-gamers.com/persona-3-reload/p3re-nidhoggr-persona-guide/
-  unsure: >-
-    Null Light level: megatenwiki Reload 53 (Episode Aigis 51, Ailment Boost
-    50); SG says 33; used megatenwiki Reload table
 - name: Uriel
   arcana: aeon
   level: 57
@@ -4909,8 +4657,6 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-uriel-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442897
-  unsure: >-
-    Game8 also lists Dark under Repel; used SG (Dark weak, also on Game8)
 - name: Ananta
   arcana: aeon
   level: 73
@@ -4968,5 +4714,3 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-metatron-persona-guide/
     - https://fusionhelper.com/p3r/personas/metatron/
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium-guide/
-  unsure: >-
-    SG spells it Divine Judgement
