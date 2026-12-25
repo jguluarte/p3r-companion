@@ -49,7 +49,7 @@
 
         {#each filtered_learners as persona (persona.name)}
             <persona role="listitem" data-arcana={persona.arcana}>
-                <level>Lvl {levelLearned(persona)}</level>
+                <level>Lvl <value>{levelLearned(persona)}</value></level>
                 <name><PersonaLink {persona} /></name>
             </persona>
         {/each}

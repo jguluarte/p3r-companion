@@ -14,5 +14,5 @@
 >
     <name><PersonaLink {persona} /></name>
     <arcana>{persona.arcana}</arcana>
-    <level>Lvl {persona.level}</level>
+    <level>Lvl <value>{persona.level}</value></level>
 </ingredient>

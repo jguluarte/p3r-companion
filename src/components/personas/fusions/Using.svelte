@@ -28,7 +28,7 @@
             >
                 <name><PersonaLink persona={result} /></name>
                 <arcana>{result.arcana}</arcana>
-                <level>Lvl {result.level}</level>
+                <level>Lvl <value>{result.level}</value></level>
             </result>
         </fusion>
     {/snippet}

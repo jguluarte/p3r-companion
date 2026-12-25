@@ -504,8 +504,18 @@ main {
             }
 
             level {
+                display: flex;
+                align-items: baseline;
+                gap: $unit;
+
                 @include field-label;
-                font-size: 14px;
+                font-size: 13px;
+
+                value {
+                    @include value;
+                    font-size: 15px;
+                    color: $ink;
+                }
             }
 
             &[data-registered="false"] {

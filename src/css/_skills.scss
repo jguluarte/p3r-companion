@@ -258,10 +258,21 @@ main {
             @include row-opened-by-its-link;
         }
 
+        // as a Persona's moves show the level they're learned at
         level {
-            @include value;
-            font-size: 17px;
+            display: flex;
+            align-items: baseline;
+            gap: $unit;
+
+            @include field-label;
+            font-size: 14px;
             text-wrap-mode: nowrap;
+
+            value {
+                @include value;
+                font-size: 20px;
+                color: $ink;
+            }
         }
 
         name {

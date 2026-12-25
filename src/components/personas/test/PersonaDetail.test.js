@@ -439,12 +439,13 @@ describe("a Persona's recipes", () => {
 
             const name = fixture.pixie.name;
             const link = screen.getByRole("link", { name });
-            const pixie = within(link.closest("ingredient"));
+            const ingredient = link.closest("ingredient");
+            const pixie = within(ingredient);
             const arcana = fixture.pixie.arcana;
             const level = `Lvl ${fixture.pixie.level}`;
 
             expect(pixie.getByText(arcana)).toBeTruthy();
-            expect(pixie.getByText(level)).toBeTruthy();
+            expect(ingredient.querySelector("level").textContent).toBe(level);
         });
 
         test("list a pair with a Persona not registered", async () => {
@@ -521,12 +522,13 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.jackFrost.name;
             const link = recipes.getByRole("link", { name });
-            const jackFrost = within(link.closest("result"));
+            const result = link.closest("result");
+            const jackFrost = within(result);
             const arcana = fixture.jackFrost.arcana;
             const level = `Lvl ${fixture.jackFrost.level}`;
 
             expect(jackFrost.getByText(arcana)).toBeTruthy();
-            expect(jackFrost.getByText(level)).toBeTruthy();
+            expect(result.querySelector("level").textContent).toBe(level);
         });
 
         test("link a result not registered to its page", async () => {
