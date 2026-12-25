@@ -28,6 +28,13 @@ $panel-inset: 16px;
     border-radius: $panel-corner-radius;
 }
 
+// a row in a panel, divided from the next by a hairline
+@mixin panel-row {
+    &:not(:last-child) {
+        border-bottom: $hairline;
+    }
+}
+
 // the header stays over the page as it scrolls, and the overlay covers both.
 // The settings and the save pick are drawn on the overlay's layer, after the
 // overlay they sit on, so each stacks over the one drawn before it

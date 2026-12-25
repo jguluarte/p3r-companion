@@ -373,7 +373,9 @@ month {
                 transform-origin: top left;
             }
 
+            // a step under its line's words, as a name in a recipe is
             a {
+                @include step("data");
                 @include link;
             }
 

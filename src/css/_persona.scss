@@ -276,11 +276,13 @@ main {
             }
         }
 
-        // Each move says when it is learned, then what it is
+        // Each move says when it is learned, then what it is. Its name and
+        // type take the room they need, and its effect has the rest
         moveset {
-            $columns: [learned] 56px [name] 176px [type] 120px [cost] 72px;
-
-            @include table($columns [effect] 1fr);
+            @include table(
+                [learned] 56px [name] fit-content(176px) [type] max-content
+                    [cost] 72px [description] 1fr
+            );
 
             // on a phone a move's effect runs under its name
             @include phone {
@@ -429,7 +431,7 @@ main {
             min-height: $tall-row-height;
             padding-block: 8px;
 
-            border-bottom: $hairline;
+            @include panel-row;
 
             > :last-child {
                 position: relative;
@@ -521,7 +523,7 @@ main {
                 min-height: $row-height;
                 padding-block: $label-gap;
 
-                border-bottom: $hairline;
+                @include panel-row;
 
                 // room for the tick, whether or not it is drawn
                 &::before {

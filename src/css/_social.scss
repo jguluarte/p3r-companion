@@ -5,15 +5,6 @@
 @use "marks" as *;
 @use "table" as *;
 
-// What a Social Bond is for, said once over the bonds
-bonus {
-    display: block;
-    margin-block: $panel-inset $label-gap;
-
-    @include step("data");
-    color: $text-secondary;
-}
-
 // The Social Bonds: a row each, its rank counted in pips of its Arcana's
 // colour. The reward's column is there only while Settings shows rewards
 social-bond-list {
@@ -21,6 +12,7 @@ social-bond-list {
     $columns-portrait: [arcana] 140px [character] 1fr [rank] 220px;
     $columns-phone: [character] 1fr [rank] auto;
 
+    // its band joins the header's bar
     @include table($columns);
     margin-bottom: $column-gap;
 
@@ -73,13 +65,31 @@ social-bond-list {
         }
     }
 
+    // a phone's rows name their own parts, so there the band goes and its
+    // sentence stands on the page
+    list-head {
+        @include table-head;
+
+        @include phone {
+            display: contents;
+        }
+    }
+
+    // What a Social Bond is for, said once over the bonds
+    bonus {
+        grid-column: 1 / -1;
+
+        @include step("data");
+        color: $text-secondary;
+
+        @include phone {
+            margin-block: $panel-inset $label-gap;
+        }
+    }
+
     columns {
         @include column-heads;
-        padding-top: $band-inset;
 
-        @include band;
-
-        // each row names its own parts where they are stacked
         @include phone {
             display: none;
         }
@@ -124,19 +134,32 @@ social-bond-list {
         }
     }
 
+    // The column's head says what a reward is, where it has a column.
+    // Where it has none, its own label stands beside all it says
     social-bond reward {
         @include step("data");
 
-        // the column's head says what this is, where it has a column
+        @media (width < $page-width-tablet-landscape) {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            column-gap: $fact-gap;
+            align-items: baseline;
+        }
+
         title {
             display: none;
-            margin-right: $fact-gap;
 
             @include field-label;
 
             @media (width < $page-width-tablet-landscape) {
-                display: inline;
+                display: block;
             }
+        }
+
+        persona,
+        item {
+            grid-column: 2;
+            display: block;
         }
 
         a {
@@ -144,8 +167,6 @@ social-bond-list {
         }
 
         item {
-            display: block;
-
             color: $text-secondary;
         }
     }

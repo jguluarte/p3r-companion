@@ -27,7 +27,9 @@
         <reward>
             <title>Rank {MAX_RANK.SOCIAL} reward</title>
 
-            You can fuse <PersonaLink persona={rewardPersona} />
+            <persona>
+                You can fuse <PersonaLink persona={rewardPersona} />
+            </persona>
 
             {#if arcana.rewardItem}
                 <item>You also get the item {arcana.rewardItem}</item>

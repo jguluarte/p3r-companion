@@ -23,13 +23,21 @@ skill-list {
             [description] 1fr;
     }
 
-    // on a phone a skill's effect runs under its name
+    // on a phone a skill's effect runs under its name, and the columns
+    // close up to leave the name its room
     @media (width < $page-width-tablet) {
-        grid-template-columns: [name] 1fr [type] 112px [cost] 72px;
+        grid-template-columns: [name] 1fr [type] 96px [cost] 64px;
+
+        &,
+        columns,
+        skill {
+            column-gap: 8px;
+        }
     }
 
     list-head {
         @include table-head;
+        @include stays-under-the-header;
     }
 
     name {
@@ -148,10 +156,11 @@ skill-list {
         }
     }
 
-    // what the page says while no skill is listed
+    // what the page says while no skill is listed, as far under the list
+    // as the list's own margin sets it
     & + none {
         display: block;
-        padding-block: $column-gap;
+        padding-bottom: $column-gap;
 
         color: $text-secondary;
     }

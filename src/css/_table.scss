@@ -24,18 +24,9 @@ $head-inset: 8px;
     align-items: center;
 }
 
-// The band across the top of a table, out to the screen's edges
-@mixin band {
-    background: $surface-box;
-    border-bottom: $rule;
-
-    @include reaches-screen-edges;
-}
-
-// The band that heads a table: its filters, each over the column it
-// filters, then its column heads on the band's bottom edge, next to what
-// they head. On an iPad it stays under the header as the rows scroll, and
-// on a phone it scrolls away with them
+// The band that heads a table, out to the screen's edges: what is set or
+// said over the whole table, then its column heads on the band's bottom
+// edge, next to what they head
 @mixin table-head {
     grid-column: 1 / -1;
     display: grid;
@@ -43,8 +34,15 @@ $head-inset: 8px;
     row-gap: $head-inset;
     padding-top: $band-inset;
 
-    @include band;
+    background: $surface-box;
+    border-bottom: $rule;
 
+    @include reaches-screen-edges;
+}
+
+// A long table's head stays under the header as its rows scroll on an
+// iPad, and scrolls away with them on a phone
+@mixin stays-under-the-header {
     @media (width > $page-width-phone) and (height > $page-height-phone) {
         position: sticky;
         top: var(--header-height);
