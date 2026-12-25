@@ -1854,7 +1854,9 @@ month {
     day {
         $line-text-inset: 42px;
 
-        display: block;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 12px;
         margin-bottom: 10px;
         padding: 10px 12px;
 
@@ -1879,17 +1881,23 @@ month {
         }
 
         > button {
-            margin-bottom: 6px;
-            padding: 0 10px;
+            justify-self: end;
+            min-width: 0;
+            max-width: 100%;
+            padding: 0;
+            overflow: hidden;
 
             font-size: 13px;
             color: $text-color-alt;
+            text-overflow: ellipsis;
+            white-space: nowrap;
 
             background: transparent;
-            border-style: dashed;
+            border: none;
         }
 
         time-of-day {
+            grid-column: 1 / -1;
             display: grid;
             grid-template-columns: 112px 1fr;
             align-items: baseline;

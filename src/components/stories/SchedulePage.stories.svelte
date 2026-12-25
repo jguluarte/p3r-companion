@@ -44,7 +44,7 @@
     });
 
     async function showCurrentDayCompleted({ canvas, userEvent }) {
-        const name = "Show completed (1)";
+        const name = "Show done: Afternoon";
 
         await userEvent.click(canvas.getByRole("button", { name }));
     }

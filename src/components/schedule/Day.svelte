@@ -1,6 +1,7 @@
 <script>
     import { getContext } from "svelte";
     import { LOCALE, MONTH_DAY } from "@constants";
+    import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
 
     import DaySlice from "./DaySlice.svelte";
     import Activity from "./activities/Activity.svelte";
@@ -19,11 +20,25 @@
     const times = $derived(day.times.filter(hasShownActivity));
 
     const isShowingCompleted = $derived(filter.isShowingCompleted);
-    const count = $derived(filter.countCompleted(day));
+
+    const isFinished = (section) =>
+        filter.countCompleted(section) === section.activities.length;
+
+    const lineCount = (count) => `${count} ${count === 1 ? "line" : "lines"}`;
+
+    const done = $derived.by(() => {
+        const finished = day.times.filter(isFinished);
+        const finishedLines = finished.flatMap(({ activities }) => activities);
+        const otherLines = filter.countCompleted(day) - finishedLines.length;
+
+        const names = finished.map(({ time }) => TIME_OF_DAY_TEXT[time]);
+
+        return otherLines ? [...names, lineCount(otherLines)] : names;
+    });
 
     const buttonText = $derived(
-        isShowingCompleted ? "Hide completed"
-                           : `Show completed (${count})`
+        isShowingCompleted ? "Hide done"
+                           : `Show done: ${done.join(", ")}`
     );
 
     const onclick = () =>

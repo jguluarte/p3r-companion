@@ -46,10 +46,10 @@ describe("a Day", () => {
     });
 });
 
-describe("the current day's Show completed", () => {
-    const [stayAwake] = fixture.april21.activities;
+describe("the current day's Show done", () => {
+    const [stayAwake, reachFloor] = fixture.april21.activities;
     const stayAwakeLine = { name: "academics school Stay awake in class" };
-    const showCompleted = { name: "Show completed (1)" };
+    const showDone = { name: "Show done: Afternoon" };
 
     beforeEach(() => {
         page.data.game = new Game({ schedule: fixture.april21.activities });
@@ -58,27 +58,37 @@ describe("the current day's Show completed", () => {
         context = filterContext(page.data.game);
     });
 
-    test("counts the day's completed activities", () => {
+    test("names each time of day it finished", () => {
         render(Day, { props: { day: fixture.april21 }, context });
 
-        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
+        expect(screen.getAllByRole("button", showDone)).toHaveLength(1);
+    });
+
+    test("counts the lines done in a time of day still going", () => {
+        page.data.game.activities.complete(reachFloor);
+
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        const name = "Show done: Afternoon, 1 line";
+
+        expect(screen.getAllByRole("button", { name })).toHaveLength(1);
     });
 
     test("shows them on the day's card, checked off", async () => {
         render(Day, { props: { day: fixture.april21 }, context });
 
-        await fireEvent.click(screen.getByRole("button", showCompleted));
+        await fireEvent.click(screen.getByRole("button", showDone));
 
         expect(screen.getByRole("checkbox", stayAwakeLine).checked).toBe(true);
     });
 
-    test("reads Hide completed while it shows them", async () => {
+    test("reads Hide done while it shows them", async () => {
         render(Day, { props: { day: fixture.april21 }, context });
 
-        const hideCompleted = { name: "Hide completed" };
+        const hideDone = { name: "Hide done" };
 
-        await fireEvent.click(screen.getByRole("button", showCompleted));
+        await fireEvent.click(screen.getByRole("button", showDone));
 
-        expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
+        expect(screen.getAllByRole("button", hideDone)).toHaveLength(1);
     });
 });
