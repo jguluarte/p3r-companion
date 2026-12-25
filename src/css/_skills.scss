@@ -24,6 +24,13 @@ skill-list {
 
     background: $panel;
 
+    // narrower on an upright iPad, so a description stays on one line
+    @media (width < $page-width-tablet-landscape) {
+        grid-template-columns:
+            [name] 200px [type] 130px [cost] 90px
+            [description] minmax(0, 1fr);
+    }
+
     // on a phone a skill's description runs under its name, type and cost
     @media (width < $page-width-tablet) {
         grid-template-columns: [name] minmax(0, 1fr) [type] 112px [cost] 64px;

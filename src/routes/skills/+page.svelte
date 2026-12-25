@@ -68,7 +68,7 @@
         {#snippet nameFilter()}
             <input
                 type="search"
-                placeholder="Filter by name"
+                placeholder="Filter"
                 bind:value={filter.text}
             />
         {/snippet}
