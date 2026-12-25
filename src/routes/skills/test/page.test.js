@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { SKILL_TYPE } from "@constants";
@@ -6,19 +6,22 @@ import { Skill } from "@js/skill/skill.js";
 
 import Skills from "../+page.svelte";
 
-let data;
+// prettier-ignore
+const raw = {
+    "Agi":           { type: SKILL_TYPE.fire,     cost: "3 SP" },
+    "Bash":          { type: SKILL_TYPE.strike,   cost: "7% HP" },
+    "Bufu":          { type: SKILL_TYPE.ice,      cost: "4 SP" },
+    "Mabufu":        { type: SKILL_TYPE.ice,      cost: "10 SP" },
+    "Maragi":        { type: SKILL_TYPE.fire,     cost: "8 SP" },
+    "Fire Boost":    { type: SKILL_TYPE.passive },
+    "Jack Brothers": { type: SKILL_TYPE.almighty, cost: "Theurgy gauge" },
+};
 
-beforeEach(() => {
-    const skills = [
-        new Skill({ name: "Agi", type: SKILL_TYPE.fire, cost: "3 SP" }),
-        new Skill({ name: "Bash", type: SKILL_TYPE.strike, cost: "7% HP" }),
-        new Skill({ name: "Bufu", type: SKILL_TYPE.ice, cost: "4 SP" }),
-        new Skill({ name: "Agidyne", type: SKILL_TYPE.fire, cost: "12 SP" }),
-        new Skill({ name: "Fire Boost", type: SKILL_TYPE.passive }),
-    ];
+const skills = Object.entries(raw).map(([name, entry]) =>
+    Skill.fromYAML(name, entry),
+);
 
-    data = { skills: new Map(skills.map((skill) => [skill.name, skill])) };
-});
+const data = { skills: new Map(skills.map((skill) => [skill.name, skill])) };
 
 afterEach(cleanup);
 
@@ -56,10 +59,12 @@ describe("the Skills page", () => {
 
         expect(listedNames()).toEqual([
             "Agi",
-            "Agidyne",
             "Bash",
             "Bufu",
             "Fire Boost",
+            "Jack Brothers",
+            "Mabufu",
+            "Maragi",
         ]);
     });
 
@@ -80,7 +85,7 @@ describe("sorting the Skills page", () => {
         expect(head("Cost").hasAttribute("aria-sort")).toBe(false);
     });
 
-    test("sorts by cost, cheapest first", async () => {
+    test("sorts by cost, by its resource and then its amount", async () => {
         render(Skills, { props: { data } });
 
         await sortBy("Cost");
@@ -89,8 +94,10 @@ describe("sorting the Skills page", () => {
             "Fire Boost",
             "Agi",
             "Bufu",
+            "Maragi",
+            "Mabufu",
             "Bash",
-            "Agidyne",
+            "Jack Brothers",
         ]);
     });
 
@@ -110,8 +117,10 @@ describe("sorting the Skills page", () => {
         await sortBy("Cost");
 
         expect(listedNames()).toEqual([
-            "Agidyne",
+            "Jack Brothers",
             "Bash",
+            "Mabufu",
+            "Maragi",
             "Bufu",
             "Agi",
             "Fire Boost",
@@ -127,8 +136,10 @@ describe("sorting the Skills page", () => {
         expect(listedNames()).toEqual([
             "Bash",
             "Agi",
-            "Agidyne",
+            "Maragi",
             "Bufu",
+            "Mabufu",
+            "Jack Brothers",
             "Fire Boost",
         ]);
     });
@@ -140,7 +151,7 @@ describe("filtering the Skills page", () => {
 
         await showOnly(SKILL_TYPE.fire);
 
-        expect(listedNames()).toEqual(["Agi", "Agidyne"]);
+        expect(listedNames()).toEqual(["Agi", "Maragi"]);
     });
 
     test("lists the skills whose name holds the search", async () => {
@@ -148,7 +159,7 @@ describe("filtering the Skills page", () => {
 
         await search("bu");
 
-        expect(listedNames()).toEqual(["Bufu"]);
+        expect(listedNames()).toEqual(["Bufu", "Mabufu"]);
     });
 
     test("says None when no skill matches", async () => {

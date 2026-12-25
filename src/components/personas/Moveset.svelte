@@ -1,12 +1,17 @@
 <script>
     import { page } from "$app/state";
 
-    import SkillDetails from "@components/skills/SkillDetails.svelte";
-
     let { persona } = $props();
 
     const { skills } = page.data;
 </script>
+
+{#snippet details(skill)}
+    <name>{skill.name}</name>
+    <type>{skill.type}</type>
+    <cost>{skill.cost?.text}</cost>
+    <description>{skill.description}</description>
+{/snippet}
 
 <moveset role="list" aria-label="Moves">
     <title>Moves</title>
@@ -16,7 +21,7 @@
 
         <move role="listitem" data-type={skill.type}>
             <innate>Innate</innate>
-            <SkillDetails {skill} />
+            {@render details(skill)}
         </move>
     {/each}
 
@@ -26,7 +31,7 @@
 
             <move role="listitem" data-type={skill.type}>
                 <level>Lvl <value>{level}</value></level>
-                <SkillDetails {skill} />
+                {@render details(skill)}
             </move>
         {/each}
     {/each}
