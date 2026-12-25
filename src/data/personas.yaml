@@ -282,7 +282,29 @@
     - Metatron
     - Helel
     - Messiah
-  unlock: Colorless Mask (all Social Links maxed)
+  prerequisite:
+    fool: 10
+    magician: 10
+    priestess: 10
+    empress: 10
+    emperor: 10
+    hierophant: 10
+    lovers: 10
+    chariot: 10
+    justice: 10
+    hermit: 10
+    fortune: 10
+    strength: 10
+    hanged man: 10
+    death: 10
+    temperance: 10
+    devil: 10
+    tower: 10
+    star: 10
+    moon: 10
+    sun: 10
+    judgement: 10
+    aeon: 10
   stats:
     strength: 63
     magic: 63
