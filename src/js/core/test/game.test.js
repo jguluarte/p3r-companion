@@ -279,11 +279,11 @@ describe("the game's Personas", () => {
     });
 });
 
-describe("the game's Personas that need an activity", () => {
-    const blackFrostNeeding = (prerequisite) => {
-        return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
-    };
+const blackFrostNeeding = (prerequisite) => {
+    return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
+};
 
+describe("the game's Personas that need an activity", () => {
     afterEach(() => localStorage.clear());
 
     test("leave out a Persona until its activity is completed", () => {
