@@ -266,12 +266,13 @@ month {
                     }
                 }
 
+                // the arrow between two places, a space clear of each
                 + place {
-                    margin-left: -2px;
-                    padding-left: 12px;
+                    padding-left: 1.1em;
 
                     &::before {
                         content: "›" / "";
+                        left: 0.35em;
                     }
                 }
             }
