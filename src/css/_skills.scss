@@ -20,7 +20,7 @@ skill-list {
     @media (width < $page-width-tablet) {
         --cell-inset: 12px;
 
-        grid-template-columns: $columns [cost] 1fr;
+        grid-template-columns: [name] minmax(0, 1fr) [type] auto [cost] auto;
         column-gap: 12px;
     }
 
@@ -41,6 +41,14 @@ skill-list {
         padding-block: 8px;
 
         @include column-heads;
+
+        // too narrow for the table's columns, the search takes a row and
+        // the other heads share the next
+        @media (width < $page-width-tablet) {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 16px;
+        }
 
         // a head that does something shows it: sorts as a word to tap,
         // filters as a field or a choice
@@ -83,7 +91,7 @@ skill-list {
             }
 
             @media (width < $page-width-tablet) {
-                grid-column: 1 / -1;
+                flex-basis: 100%;
             }
         }
 
@@ -96,13 +104,6 @@ skill-list {
 
             &[data-type] {
                 color: var(--type-color, #{$text-color});
-            }
-        }
-
-        type,
-        cost {
-            @media (width < $page-width-tablet) {
-                grid-row: 2;
             }
         }
 
