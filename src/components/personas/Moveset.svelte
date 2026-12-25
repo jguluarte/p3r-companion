@@ -1,6 +1,8 @@
 <script>
     import { page } from "$app/state";
 
+    import SkillType from "@components/skills/SkillType.svelte";
+
     let { persona } = $props();
 
     const { skills } = page.data;
@@ -8,7 +10,7 @@
 
 {#snippet details(skill)}
     <name>{skill.name}</name>
-    <type>{skill.type}</type>
+    <SkillType type={skill.type} />
     <cost>{skill.cost?.text}</cost>
     <description>{skill.description}</description>
 {/snippet}
