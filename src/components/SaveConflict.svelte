@@ -1,12 +1,10 @@
 <script>
-    import { LOCALE } from "@constants";
+    import { LOCALE, DATE_TIME } from "@constants";
 
     let { conflict, load } = $props();
 
-    const dateAndTime = { dateStyle: "medium", timeStyle: "short" };
-
     const timeText = (save) => {
-        return new Date(save.last_modified).toLocaleString(LOCALE, dateAndTime);
+        return new Date(save.last_modified).toLocaleString(LOCALE, DATE_TIME);
     };
 </script>
 

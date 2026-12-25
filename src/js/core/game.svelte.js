@@ -58,6 +58,7 @@ export class Game {
     #date = $state(new Date(2009, 3, 18));
     #timeOfDay = $state(TIME_OF_DAY.evening);
     #shouldShowBondRewards;
+    #lastSaved;
 
     #account;
     #rankUpsByArcana;
@@ -69,6 +70,7 @@ export class Game {
         this.activities = new Activities(save?.log, this.#save);
         this.dlc = new OwnedDLC(save?.owned_dlc, this.#save);
         this.#shouldShowBondRewards = $state(save?.show_bond_rewards ?? false);
+        this.#lastSaved = $state(save?.last_modified);
         this.#account = account;
         this.conflict = conflict ?? null;
 
@@ -110,6 +112,8 @@ export class Game {
 
         Device.write(save);
         this.#account?.write(save);
+
+        this.#lastSaved = save.last_modified;
     };
 
     bond(arcana) {
@@ -175,5 +179,9 @@ export class Game {
     set shouldShowBondRewards(shouldShow) {
         this.#shouldShowBondRewards = shouldShow;
         this.#save();
+    }
+
+    get lastSaved() {
+        return this.#lastSaved;
     }
 }

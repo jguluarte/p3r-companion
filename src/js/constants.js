@@ -1,5 +1,9 @@
 export const LOCALE = "en-US";
 export const MONTH_DAY = Object.freeze({ month: "numeric", day: "numeric" });
+export const DATE_TIME = Object.freeze({
+    dateStyle: "medium",
+    timeStyle: "short",
+});
 
 // Utilities
 const strList = (s) => s.trim().split(/\s+/);
