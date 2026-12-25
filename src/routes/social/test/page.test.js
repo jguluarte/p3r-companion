@@ -81,7 +81,7 @@ describe("the Social page", () => {
             ["Pixie", pixie],
         ]);
         data.game.activities.complete(foolRank1);
-        data.game.shouldShowBondRewards = true;
+        data.game.settings.shouldShowBondRewards = true;
 
         render(Social, { props: { data } });
 
@@ -99,7 +99,7 @@ describe("the Social page", () => {
             ["Pixie", pixie],
         ]);
         data.game.activities.complete(foolRank1);
-        data.game.shouldShowBondRewards = true;
+        data.game.settings.shouldShowBondRewards = true;
 
         render(Social, { props: { data } });
 

@@ -20,6 +20,7 @@ export class Game {
         this.compendium = saveFile.compendium;
         this.activities = saveFile.activities;
         this.dlc = saveFile.dlc;
+        this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
         this.personas = $derived(personas.filter(this.hasMetPrerequisites));
@@ -76,14 +77,6 @@ export class Game {
 
     get timeOfDay() {
         return this.#currentActivity.time;
-    }
-
-    get shouldShowBondRewards() {
-        return this.#saveFile.shouldShowBondRewards;
-    }
-
-    set shouldShowBondRewards(shouldShow) {
-        this.#saveFile.shouldShowBondRewards = shouldShow;
     }
 
     get lastSaved() {

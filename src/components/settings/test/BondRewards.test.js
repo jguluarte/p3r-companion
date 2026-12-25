@@ -34,7 +34,7 @@ describe("switching the rank 10 rewards in Settings", () => {
         render(BondRewards, { props: { game } });
         await fireEvent.click(screen.getByRole("switch", rewards));
 
-        expect(game.shouldShowBondRewards).toBe(true);
+        expect(game.settings.shouldShowBondRewards).toBe(true);
     });
 
     test("off hides them", async () => {
@@ -44,6 +44,6 @@ describe("switching the rank 10 rewards in Settings", () => {
         render(BondRewards, { props: { game } });
         await fireEvent.click(screen.getByRole("switch", rewards));
 
-        expect(game.shouldShowBondRewards).toBe(false);
+        expect(game.settings.shouldShowBondRewards).toBe(false);
     });
 });
