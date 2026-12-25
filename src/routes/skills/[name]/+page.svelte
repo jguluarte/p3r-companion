@@ -2,13 +2,16 @@
     import { LOCALE } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
+    import SkillType from "@components/skills/SkillType.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
+    import Registration from "@components/personas/Registration.svelte";
 
     let { data } = $props();
 
     const skill = $derived(data.skill);
 
     const levelLearned = (persona) => persona.levelFor(skill.name);
+    const isRegistered = (persona) => data.game.compendium.has(persona);
     const isLearner = (persona) => levelLearned(persona) !== undefined;
 
     const byName = (a, b) => a.name.localeCompare(b.name, LOCALE);
@@ -30,7 +33,7 @@
 <skill data-type={skill.type}>
     <header>
         <name>{skill.name}</name>
-        <type>{skill.type}</type>
+        <SkillType type={skill.type} />
         <cost>{skill.cost?.text}</cost>
     </header>
 
@@ -47,9 +50,17 @@
         <header>Learned by</header>
 
         {#each filtered_learners as persona (persona.name)}
-            <persona role="listitem" data-arcana={persona.arcana}>
+            <persona
+                role="listitem"
+                data-arcana={persona.arcana}
+                data-registered={isRegistered(persona)}
+            >
                 <level>Lvl {levelLearned(persona)}</level>
-                <name><PersonaLink {persona} /></name>
+                <name>
+                    <Registration isRegistered={isRegistered(persona)} />
+                    <PersonaLink {persona} />
+                </name>
+                <arcana>{persona.arcana}</arcana>
             </persona>
         {/each}
 

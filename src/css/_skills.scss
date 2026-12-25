@@ -2,56 +2,52 @@
 @use "type" as *;
 @use "screens" as *;
 @use "surfaces" as *;
-
-search {
-    display: flex;
-    gap: 8px;
-    margin-bottom: $box-gap;
-
-    select {
-        flex: none;
-    }
-}
+@use "controls" as *;
 
 skill-list {
-    $columns: [name] auto [type] auto;
+    $columns: [name] auto [type] auto [cost] auto;
 
-    --cell-inset: 10px;
+    // as wide as the longest amount, such as 22% HP; a cost in words wraps
+    $cost-width-phone: 72px;
+
+    --cell-inset: 12px;
 
     display: grid;
-    grid-template-columns: $columns [cost] auto [description] 1fr;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: $box-gap;
-    font-size: 14px;
+    grid-template-columns: $columns [description] 1fr;
+    column-gap: 16px;
+    margin-bottom: $panel-gap;
 
     @include list-box;
 
     // on a phone a skill's description runs under its name, type and cost
     @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
-        grid-template-columns: $columns [cost] 1fr;
+        grid-template-columns: [name] 1fr [type] auto [cost] $cost-width-phone;
+        column-gap: 12px;
     }
 
     columns,
+    search,
     skill {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: subgrid;
+        align-items: center;
         padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
     }
 
     columns {
-        position: sticky;
-        top: var(--header-height);
-        align-items: center;
+        min-height: $column-heads-height;
 
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+        @include head-band;
+        @include column-head;
+        white-space: nowrap;
+
+        > * {
+            @include sortable-column;
+        }
 
         button {
+            min-height: $column-heads-height;
             padding: 0;
 
             font: inherit;
@@ -59,20 +55,11 @@ skill-list {
             text-transform: inherit;
             color: inherit;
 
-            background: none;
-            border: none;
+            border: 0;
         }
 
-        [aria-sort] button {
-            color: $text-color;
-        }
-
-        [aria-sort="ascending"] button::after {
-            content: " ↑" / "";
-        }
-
-        [aria-sort="descending"] button::after {
-            content: " ↓" / "";
+        cost {
+            justify-self: end;
         }
 
         description {
@@ -82,35 +69,47 @@ skill-list {
         }
     }
 
+    // each filter under the head of the column it narrows
+    search {
+        @include filter-band;
+
+        input {
+            grid-column: name;
+        }
+
+        select {
+            grid-column: type / span 2;
+            justify-self: start;
+        }
+    }
+
     skill {
         align-items: baseline;
         row-gap: 2px;
-        padding-block: 10px;
-        border-top: $edge;
-        border-left-color: var(--type-color);
+        padding-block: 12px;
 
-        @include skill-details;
+        border-top: $hairline;
 
-        name a {
-            text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 70%);
-            text-underline-offset: $underline-offset;
+        name {
+            font-weight: 600;
+
+            a:hover {
+                @include link-in-text;
+            }
+        }
+
+        cost {
+            text-align: end;
+            color: $text-label;
         }
 
         description {
+            @include field-label;
+
             @media (width < $page-width-tablet) {
                 grid-column: name / -1;
             }
         }
-    }
-
-    none {
-        grid-column: 1 / -1;
-        padding: 12px var(--cell-inset);
-
-        color: $text-color-alt;
-
-        border-top: $edge;
     }
 }
 
@@ -118,15 +117,31 @@ main {
     // a skill's own page, headed by its name, type and cost as a page's title
     > skill {
         display: grid;
-
-        @include skill-details;
+        gap: 8px;
+        margin-block: 24px $panel-gap;
 
         header {
             display: flex;
-            align-items: baseline;
-            gap: $box-gap;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 16px;
 
-            @include title;
+            name {
+                @include page-title;
+            }
+
+            type svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            cost {
+                @include heading-type;
+            }
+        }
+
+        description {
+            color: $text-label;
         }
     }
 
@@ -135,43 +150,72 @@ main {
     > learners,
     > used-by {
         display: grid;
-        gap: $box-gap;
-        margin-block: $box-gap;
+        margin-block: $panel-gap;
+        padding-bottom: 8px;
 
-        @include box;
+        @include panel;
 
         header {
             grid-column: 1 / -1;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-label;
         }
+    }
+
+    > used-by party-member {
+        padding-block: 12px;
     }
 
     // each Persona by the level it learns the skill at, as a Persona's moves
     // are listed
     > learners {
-        grid-template-columns: [learned] auto [name] 1fr;
+        grid-template-columns: [learned] auto [name] auto [arcana] 1fr;
+        column-gap: 16px;
 
         persona {
             grid-column: 1 / -1;
             display: grid;
             grid-template-columns: subgrid;
-            align-items: baseline;
+            align-items: center;
+            min-height: $touch-target;
+
+            border-top: $hairline;
         }
 
         level {
-            @include tag;
-            text-align: center;
+            justify-self: end;
+
+            @include field-label;
+
+            value {
+                @include value-type;
+                margin-left: $field-gap;
+                font-weight: 600;
+                color: $text-value;
+            }
         }
 
-        a {
-            @include persona-link;
+        name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            font-weight: 600;
+
+            a {
+                padding-block: 12px;
+            }
+        }
+
+        arcana {
+            @include arcana-tag;
         }
 
         hidden {
             grid-column: 1 / -1;
-            color: $text-color-alt;
+            padding-top: 8px;
+
+            @include field-label;
         }
     }
 }
