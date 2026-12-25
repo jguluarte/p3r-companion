@@ -4,6 +4,7 @@
 
     import DLCPacks from "@components/settings/DLCPacks.svelte";
     import LastSaved from "@components/settings/LastSaved.svelte";
+    import Spoilers from "@components/settings/Spoilers.svelte";
     import BondRewards from "@components/settings/BondRewards.svelte";
     import SourcesLink from "@components/settings/SourcesLink.svelte";
 
@@ -80,6 +81,7 @@
 
     <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
     <BondRewards {game} />
+    <Spoilers {game} />
 
     <SourcesLink />
     <LastSaved {game} />

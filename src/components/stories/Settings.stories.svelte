@@ -20,6 +20,11 @@
     const saveFile = new SaveFile({ save });
     const game = new Game({ schedule: april21.activities, saveFile });
 
+    const showingAll = new Game({
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { show_all: true } }),
+    });
+
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const savedLastNight = new Game({
         schedule: april21.activities,
@@ -33,3 +38,4 @@
 
 <Story name="Owned DLC packs" args={{ game }} />
 <Story name="Last saved" args={{ game: savedLastNight }} />
+<Story name="All spoilers shown" args={{ game: showingAll }} />
