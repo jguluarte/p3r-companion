@@ -87,12 +87,14 @@ month {
                 z-index: -1;
                 inset: 0;
 
-                background: linear-gradient(
-                    90deg,
-                    tint($lamp, 13%),
-                    tint($lamp, 5%) 55%,
-                    transparent
-                );
+                background:
+                    linear-gradient(
+                        90deg,
+                        tint($lamp, 13%),
+                        tint($lamp, 4%) 55%,
+                        transparent
+                    ),
+                    $bg-lit;
                 border-radius: $control-corner-radius;
                 opacity: 0;
                 pointer-events: none;
@@ -176,7 +178,8 @@ month {
                 }
 
                 > label > tags {
-                    opacity: 0.5;
+                    opacity: 0.4;
+                    filter: grayscale(0.6);
                 }
             }
 
@@ -386,7 +389,7 @@ month {
             }
 
             a {
-                @include persona-link;
+                @include persona-link($list-underline);
             }
 
             level {
@@ -499,8 +502,8 @@ month:nth-child(1 of #{$holds-open-line}) {
 
                 > label > input {
                     background: tint($lamp, 16%);
-                    border-color: $lamp;
-                    box-shadow: 0 0 0 4px tint($lamp, 12%);
+                    border: 2.5px solid $lamp;
+                    box-shadow: 0 0 0 4px tint($lamp, 18%);
                 }
             }
         }
