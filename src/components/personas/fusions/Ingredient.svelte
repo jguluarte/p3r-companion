@@ -14,6 +14,8 @@
     data-registered={compendium.has(persona)}
 >
     <name><PersonaLink {persona} /><RegisteredMark {persona} /></name>
-    <arcana>{persona.arcana}</arcana>
-    <level>Lvl {persona.level}</level>
+    <arcana-level>
+        <arcana>{persona.arcana}</arcana>
+        <level>Lvl {persona.level}</level>
+    </arcana-level>
 </ingredient>

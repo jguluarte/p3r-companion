@@ -31,8 +31,10 @@
                     <PersonaLink persona={result} />
                     <RegisteredMark persona={result} />
                 </name>
-                <arcana>{result.arcana}</arcana>
-                <level>Lvl {result.level}</level>
+                <arcana-level>
+                    <arcana>{result.arcana}</arcana>
+                    <level>Lvl {result.level}</level>
+                </arcana-level>
             </result>
         </fusion>
     {/snippet}

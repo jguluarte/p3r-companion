@@ -813,16 +813,30 @@ main {
             }
         }
 
+        // the two entries of a pair kept apart, by less than the two lists
         pair,
         fusion {
             display: grid;
             grid-template-columns: 1fr 1fr;
+            column-gap: 12px;
         }
 
+        // a Persona's name, then its Arcana and level in quieter words, which
+        // wrap onto the next line together
         ingredient,
         result {
+            color: $text-secondary;
+
             a {
                 @include persona-link;
+            }
+
+            arcana-level {
+                white-space: nowrap;
+            }
+
+            arcana {
+                text-transform: capitalize;
             }
 
             &[data-registered="false"] {
