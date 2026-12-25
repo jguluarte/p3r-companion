@@ -1,0 +1,140 @@
+@use "system" as *;
+
+button.settings {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: $settings-button-size;
+    min-height: $settings-button-size;
+    padding: 0;
+    background: $bg-color;
+
+    // the touch target reaches past the drawn button
+    &::before {
+        content: "";
+        position: absolute;
+        inset: calc((100% - $touch-target) / 2);
+    }
+
+    &[aria-expanded="true"] {
+        border-color: $accent;
+    }
+}
+
+// wider than a phone the settings hang under the header, with no overlay
+overlay:has(+ settings) {
+    @media (width > $page-width-phone) {
+        display: none;
+    }
+}
+
+settings {
+    $screen-margin: 8px;
+
+    position: absolute;
+    z-index: $overlay-layer;
+    top: calc(100% + 6px);
+    left: $screen-margin;
+    width: min(440px, 100vw - 2 * $screen-margin);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 16px 14px;
+
+    @include raised-surface;
+
+    @media (width <= $page-width-phone) {
+        @include centered-box;
+        width: auto;
+        max-height: 85dvh;
+    }
+
+    heading {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0 4px;
+        margin-bottom: 4px;
+
+        background: $bg-color-alt;
+        border-bottom: $edge;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    dlc-packs,
+    bond-rewards {
+        display: block;
+
+        header {
+            padding-block: 12px 4px;
+
+            @include subheading;
+            font-size: 12px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: $touch-target;
+
+            border-top: $edge;
+            cursor: pointer;
+        }
+    }
+
+    last-saved {
+        display: block;
+        padding-top: 12px;
+
+        font-size: 13px;
+        color: $text-color-alt;
+
+        border-top: $edge;
+    }
+
+    [role="switch"] {
+        $track-width: $touch-target;
+        $track-height: 26px;
+        $thumb-inset: 3px;
+
+        appearance: none;
+        flex: none;
+        position: relative;
+        width: $track-width;
+        height: $track-height;
+        margin: 0;
+
+        background: $bg-color;
+        border: $edge;
+        border-radius: calc($track-height / 2);
+        cursor: pointer;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: $thumb-inset auto $thumb-inset $thumb-inset;
+            aspect-ratio: 1;
+
+            background: $text-color-alt;
+            border-radius: 50%;
+            transition: translate 0.15s;
+        }
+
+        &:checked {
+            @include checked-input;
+
+            &::after {
+                translate: $track-width - $track-height;
+                background: $bg-color;
+            }
+        }
+    }
+}

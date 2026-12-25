@@ -1,0 +1,72 @@
+@use "system" as *;
+
+bonus {
+    display: block;
+    margin: 0 4px $box-gap;
+
+    font-size: 14px;
+    font-style: italic;
+    color: $text-color-alt;
+}
+
+social-bond-list {
+    $narrowest-card: 300px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
+    gap: $box-gap;
+    margin-bottom: $box-gap;
+}
+
+social-bond {
+    @include box;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+
+    border-left: 3px solid var(--arcana-color);
+
+    arcana {
+        @include tag;
+
+        --tag-color: var(--arcana-color);
+
+        justify-self: start;
+        border-radius: $arcana-corner-radius;
+    }
+
+    rank {
+        @include label;
+        color: $text-color-alt;
+    }
+
+    character,
+    reward {
+        grid-column: 1 / -1;
+    }
+
+    character {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    reward {
+        font-size: 14px;
+
+        title {
+            display: block;
+
+            @include field-label;
+        }
+
+        a {
+            @include persona-link;
+        }
+
+        item {
+            display: block;
+        }
+    }
+}

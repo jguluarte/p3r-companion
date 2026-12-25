@@ -1,0 +1,254 @@
+@use "sass:math";
+@use "colors" as *;
+@forward "colors";
+
+
+$body-font:
+    -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
+    cantarell, sans-serif;
+$mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
+$label-font: 700 11px $mono-font;
+$title-tracking: 0.01em;
+$body-line-height: 1.45;
+
+$page-width-phone: 520px;
+$page-width-tablet: 724px;
+$page-width-tablet-landscape: 1080px;
+$page-width-desktop: 1400px;
+$page-height-phone: 500px;
+$page-side-margin: 12px;
+
+$touch-target: 44px;
+$bar-button-size: 36px;
+$settings-button-size: 32px;
+
+$edge: 1px solid $border;
+
+$box-gap: 12px;
+$box-inset: 12px;
+$box-corner-radius: 10px;
+
+// the box each of a Persona's panels and a Social Bond's card is drawn in
+@mixin box {
+    padding: $box-inset;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: $box-corner-radius;
+}
+
+// the box a list of rows, such as the Persona list, is drawn in, its rows
+// running to its edges
+@mixin list-box {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 12px;
+    overflow: clip;
+}
+
+$underline-offset: 3px;
+
+// the header stays over the page as it scrolls, and the overlay covers both.
+// The settings and the save pick are drawn on the overlay's layer, after the
+// overlay they sit on, so each stacks over the one drawn before it
+$header-layer: 5;
+$overlay-layer: $header-layer + 1;
+
+// half the Arcana tag's 20px height, so its ends are fully round
+$arcana-corner-radius: 10px;
+
+$persona-hold: 2s;
+$persona-leave: 0.3s;
+
+$unregistered-opacity: 0.7;
+
+@mixin label($tracking: 0.06em) {
+    font: $label-font;
+    letter-spacing: $tracking;
+    text-transform: uppercase;
+}
+
+// a label boxed in its --tag-color, dim until its value sets one
+@mixin tag {
+    --tag-color: #{$text-color-alt};
+
+    padding: 4px 7px 3px;
+
+    @include label;
+    line-height: 1;
+    color: var(--tag-color);
+
+    background: tint(var(--tag-color), 16%);
+    border: 1px solid tint(var(--tag-color), 45%);
+    border-radius: 4px;
+}
+
+@mixin subheading {
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $text-color-alt;
+}
+
+// what a fact is, such as a Persona's level, in plain words by its value
+@mixin field-label {
+    color: $text-color-alt;
+}
+
+@mixin title {
+    margin: 26px 4px 8px;
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: $title-tracking;
+    color: $accent;
+}
+
+// a surface drawn above the page, such as the settings
+@mixin raised-surface {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px $shadow;
+}
+
+// a box centered over the overlay, a page side margin from the screen's edges
+@mixin centered-box {
+    position: fixed;
+    inset: 0 $page-side-margin;
+    height: fit-content;
+    max-width: $page-width-phone;
+    margin: auto;
+}
+
+@mixin time-of-day {
+    @include label(0.05em);
+    line-height: 1.3;
+}
+
+@mixin persona-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: tint(var(--arcana-color), 70%);
+    text-underline-offset: $underline-offset;
+}
+
+// a skill's name, type, cost and description, in the colour of its type
+@mixin skill-details {
+    @each $type, $color in $skill-type-colors {
+        &[data-type="#{$type}"] {
+            --type-color: #{$color};
+        }
+    }
+
+    name {
+        font-weight: 600;
+        color: var(--type-color);
+    }
+
+    type {
+        @include label;
+        color: var(--type-color);
+    }
+
+    cost {
+        font: 0.8em $mono-font;
+        color: $text-color-alt;
+        text-wrap-mode: nowrap;
+    }
+
+    description {
+        font-size: 0.875em;
+        font-style: italic;
+        color: $text-color-alt;
+    }
+}
+
+@mixin checked-input {
+    background: $accent;
+    border-color: $accent;
+}
+
+@mixin check-box {
+    $size: calc($touch-target / 2);
+
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: $size;
+    height: $size;
+    margin: 1px 0 0;
+
+    border: 2px solid $text-color-alt;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:checked {
+        @include checked-input;
+
+        &::after {
+            content: "";
+            width: 6px;
+            height: calc($size / 2);
+            border: solid $bg-color;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg) translate(-1px, -1px);
+        }
+    }
+}
+
+// one of a row of tabs, such as the app header's sections
+@mixin tab {
+    min-height: $touch-target;
+
+    @include label(0.08em);
+    font-size: 12px;
+    color: $text-color-alt;
+    text-wrap-mode: nowrap;
+
+    border-bottom: 3px solid transparent;
+}
+
+@mixin selected-tab {
+    color: $text-color;
+    border-bottom-color: $accent;
+}
+
+// Taller than a phone on its side, so the top of a Persona's page stays in
+// place and what is under it scrolls
+@mixin tall-screen {
+    @media (height > $page-height-phone) {
+        @content;
+    }
+}
+
+// $size where the screen is $width wide or wider, and shrinking with the
+// screen below that
+@function shrinks-below($width, $size) {
+    @return min($size, math.div($size, $width) * 100vw);
+}
+
+// A computer or an iPad on its side, the narrowest 1080px wide, with room
+// for a Persona's battle and fusion panels side by side. It goes by width,
+// since Storybook fits a tall canvas to the space it has
+@mixin room-for-both-panels {
+    @media (width >= $page-width-tablet-landscape) {
+        @content;
+    }
+}
+
+// Narrower, a Persona's battle and fusion panels take turns behind its tabs
+@mixin one-panel-at-a-time {
+    @media (width < $page-width-tablet-landscape) {
+        @content;
+    }
+}
+
+// An iPad either way up, where a page's search stays over its list as it
+// scrolls. A phone either way up is too short for that
+@mixin search-stays-in-view {
+    @media (width >= $page-width-tablet) and (height > $page-height-phone) {
+        @content;
+    }
+}
