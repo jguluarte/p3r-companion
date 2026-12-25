@@ -1613,6 +1613,60 @@ skill-list {
     }
 }
 
+// a skill's own page, headed by its name, type and cost as a page's title
+main > skill {
+    display: grid;
+
+    @include skill-details;
+
+    header {
+        display: flex;
+        align-items: baseline;
+        gap: $box-gap;
+
+        @include title;
+    }
+}
+
+// each Persona that learns the skill, by the level it learns it at, as a
+// Persona's moves are listed
+main > learners {
+    display: grid;
+    grid-template-columns: [learned] auto [name] 1fr;
+    gap: $box-gap;
+    margin-block: $box-gap;
+
+    @include box;
+
+    header {
+        grid-column: 1 / -1;
+
+        @include subheading;
+        font-size: 12px;
+    }
+
+    persona {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-items: baseline;
+    }
+
+    level {
+        @include tag;
+        text-align: center;
+    }
+
+    a {
+        @include persona-link;
+    }
+
+    none {
+        grid-column: 1 / -1;
+        color: $text-color-alt;
+    }
+}
+
 // ===========================
 // Social
 // ===========================

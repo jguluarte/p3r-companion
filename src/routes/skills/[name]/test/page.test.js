@@ -1,0 +1,142 @@
+import { isHttpError } from "@sveltejs/kit";
+import {
+    afterEach,
+    beforeAll,
+    beforeEach,
+    describe,
+    expect,
+    test,
+} from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/svelte";
+
+import { SKILL_TYPE } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
+import { dlcPackWithId } from "@js/dlc/pack.js";
+import * as fixture from "@js/persona/test/fixtures.js";
+import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
+
+import { load } from "../+page.js";
+import SkillPage from "../+page.svelte";
+
+let skills;
+let game;
+
+const parent = async () => ({ skills });
+
+beforeAll(async () => (skills = await loadSkillsFromYAML()));
+
+beforeEach(() => {
+    const { omoikane, pixie, arsene } = fixture;
+
+    game = new Game({ personas: [omoikane, pixie, arsene] });
+});
+
+afterEach(cleanup);
+afterEach(() => localStorage.clear());
+
+function renderSkill(name) {
+    const data = { skill: skills.get(name), game };
+    const { container } = render(SkillPage, { props: { data } });
+
+    return container.querySelector("skill");
+}
+
+const learnedBy = () => screen.getByRole("list", { name: "Learned by" });
+
+function learners() {
+    return within(learnedBy()).queryAllByRole("listitem");
+}
+
+function listedNames() {
+    const links = within(learnedBy()).queryAllByRole("link");
+
+    return links.map((link) => link.textContent);
+}
+
+describe("finding the skill a page names", () => {
+    test("finds it by its name", async () => {
+        const { skill } = await load({ params: { name: "Zio" }, parent });
+
+        expect(skill).toBe(skills.get("Zio"));
+    });
+
+    test("is not found for a name that isn't a skill", async () => {
+        const params = { name: "Fireball" };
+        const isNotFound = (error) => isHttpError(error, 404);
+
+        await expect(load({ params, parent })).rejects.toSatisfy(isNotFound);
+    });
+});
+
+describe("a skill's page", () => {
+    test("is headed by the skill's name", () => {
+        const header = renderSkill("Zio").querySelector("header");
+
+        expect(within(header).getByText("Zio")).toBeTruthy();
+    });
+
+    test("shows the skill's type, cost and description", () => {
+        const zio = within(renderSkill("Zio"));
+        const description = "Weak Elec damage to one foe, 15% chance of Shock";
+
+        expect(zio.getByText(SKILL_TYPE.elec)).toBeTruthy();
+        expect(zio.getByText("4 SP")).toBeTruthy();
+        expect(zio.getByText(description)).toBeTruthy();
+    });
+
+    test("carries the skill's type for the stylesheet to colour", () => {
+        expect(renderSkill("Zio").dataset.type).toBe(SKILL_TYPE.elec);
+    });
+});
+
+describe("the Personas that learn a skill", () => {
+    test("are listed by the level they learn it at", () => {
+        renderSkill("Zio");
+
+        expect(listedNames()).toEqual(["Pixie", "Omoikane"]);
+    });
+
+    test("show the level a Persona learns it at", () => {
+        renderSkill("Zio");
+
+        const [pixie] = learners();
+
+        expect(within(pixie).getByText("Lvl 4")).toBeTruthy();
+    });
+
+    test("show a Persona's own level for a skill it starts with", () => {
+        renderSkill("Zio");
+
+        const [, omoikane] = learners();
+
+        expect(within(omoikane).getByText("Lvl 7")).toBeTruthy();
+    });
+
+    test("link a Persona to its page", () => {
+        renderSkill("Zio");
+
+        const pixie = screen.getByRole("link", { name: "Pixie" });
+
+        expect(pixie.getAttribute("href")).toBe("#/personas/Pixie");
+    });
+
+    test("leave out a Persona whose DLC pack isn't owned", () => {
+        renderSkill("Eiga");
+
+        expect(listedNames()).toEqual([]);
+    });
+
+    test("list a DLC Persona once its pack is owned", () => {
+        game.dlc.add(dlcPackWithId("p5r-1"));
+
+        renderSkill("Eiga");
+
+        expect(listedNames()).toEqual(["Arsene"]);
+    });
+
+    test("are None where no Persona in the game learns it", () => {
+        renderSkill("Agi");
+
+        expect(screen.getByText("None")).toBeTruthy();
+    });
+});
