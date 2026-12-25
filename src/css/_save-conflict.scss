@@ -70,6 +70,7 @@ save-conflict {
     time {
         @include value;
         @include type-size(20px, 18px);
+        white-space: nowrap;
     }
 
     button {
