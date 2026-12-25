@@ -6,26 +6,26 @@ import chartYaml from "@data/arcana_chart.yaml?raw";
 
 import { ARCANA } from "@constants";
 import * as schema from "@js/fusion/schema.js";
-import { loadChartFromYAML } from "@js/fusion/fusion.svelte.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
 const rawChart = () => jsyaml.load(chartYaml);
 
 describe("the Arcana chart", () => {
     test("gives a pair's Arcana either way round", async () => {
-        const chart = await loadChartFromYAML();
+        const chart = await loadArcanaChartFromYAML();
 
         expect(chart[ARCANA.fool][ARCANA.magician]).toBe(ARCANA.hierophant);
         expect(chart[ARCANA.magician][ARCANA.fool]).toBe(ARCANA.hierophant);
     });
 
     test("gives an Arcana fused with itself as itself", async () => {
-        const chart = await loadChartFromYAML();
+        const chart = await loadArcanaChartFromYAML();
 
         expect(chart[ARCANA.fool][ARCANA.fool]).toBe(ARCANA.fool);
     });
 
     test("gives nothing for a pair that makes nothing", async () => {
-        const chart = await loadChartFromYAML();
+        const chart = await loadArcanaChartFromYAML();
 
         expect(chart[ARCANA.death][ARCANA.aeon]).toBeNull();
         expect(chart[ARCANA.aeon][ARCANA.death]).toBeNull();

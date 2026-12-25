@@ -4,9 +4,9 @@ import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
-import { loadChartFromYAML } from "@js/fusion/fusion.svelte.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
-const chart = await loadChartFromYAML();
+const chart = await loadArcanaChartFromYAML();
 
 describe("a pair of Personas", () => {
     test("makes the lowest of the chart's Arcana at or above its level", () => {

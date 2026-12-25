@@ -5,7 +5,7 @@
     import { Game } from "@js/core/game.svelte.js";
     import { NormalFusion } from "@js/fusion/fusion.js";
     import * as fixture from "@js/persona/test/fixtures.js";
-    import { loadChartFromYAML } from "@js/fusion/fusion.svelte.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Fusions from "../fusions/Fusions.svelte";
 
@@ -34,7 +34,7 @@
 
     async function loadNormalFusion({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
-        const chart = await loadChartFromYAML();
+        const chart = await loadArcanaChartFromYAML();
 
         data.normalFusion = new NormalFusion(chart, personas);
     }

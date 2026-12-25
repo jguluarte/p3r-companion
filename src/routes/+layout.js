@@ -1,19 +1,19 @@
 import { Game } from "@js/core/game.svelte.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
-import { loadChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
 export async function load() {
-    const chart = await loadChartFromYAML();
     const arcana = await loadArcanaFromYAML();
     const skills = await loadSkillsFromYAML();
     const timeline = await loadTimelineFromYAML();
+    const arcanaChart = await loadArcanaChartFromYAML();
 
     const game = await Game.load();
     const fusable = game.personas.filter((persona) => !persona.isDLC);
-    const normalFusion = new NormalFusion(chart, fusable);
+    const normalFusion = new NormalFusion(arcanaChart, fusable);
 
     return { game, timeline, arcana, skills, normalFusion };
 }

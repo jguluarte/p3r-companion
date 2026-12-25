@@ -20,7 +20,7 @@ import { Game } from "@js/core/game.svelte.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
-import { loadChartFromYAML } from "@js/fusion/fusion.svelte.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
@@ -49,7 +49,7 @@ const asAComponent = { name: "As a component" };
 let chart;
 
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
-beforeAll(async () => (chart = await loadChartFromYAML()));
+beforeAll(async () => (chart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game(personas)));
 beforeEach(() => (page.data.normalFusion = new NormalFusion(chart, fusable)));
 
