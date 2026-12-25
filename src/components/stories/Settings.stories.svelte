@@ -22,6 +22,7 @@
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const savedLastNight = new Game({
+        schedule: april21.activities,
         saveFile: new SaveFile({ save: { last_modified: lastNight } }),
     });
 
