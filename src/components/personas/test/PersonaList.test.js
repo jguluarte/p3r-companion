@@ -47,6 +47,12 @@ describe("the Persona list", () => {
             new Set(["heading", "level", "elemental-affinities"]),
         );
     });
+
+    test("shows None while it has no Persona", () => {
+        const list = renderList([]);
+
+        expect(list.querySelector("none").textContent).toBe("None");
+    });
 });
 
 describe("a Persona's entry", () => {

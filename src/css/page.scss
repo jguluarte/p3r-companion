@@ -243,6 +243,14 @@ $unregistered-opacity: 0.7;
     }
 }
 
+// An iPad either way up, where a page's search stays over its list as it
+// scrolls. A phone either way up is too short for that
+@mixin search-stays-in-view {
+    @media (width >= $page-width-tablet) and (height > $page-height-phone) {
+        @content;
+    }
+}
+
 * {
     box-sizing: border-box;
     min-width: 0;
@@ -1232,6 +1240,21 @@ section {
         display: block;
         color: $text-color-alt;
     }
+
+    > input[type="search"] {
+        display: block;
+        margin-bottom: $box-gap;
+
+        // under the header, on a band of the page's own colour, which the
+        // rows scrolling under it go behind
+        @include search-stays-in-view {
+            position: sticky;
+            top: var(--header-height);
+            z-index: 1;
+
+            box-shadow: 0 0 0 $box-gap $bg-color;
+        }
+    }
 }
 
 // ===========================
@@ -1381,9 +1404,15 @@ persona-list {
     }
 
     columns {
+        $under-search: calc(var(--header-height) + $touch-target + $box-gap);
+
         position: sticky;
         top: var(--header-height);
         padding-block: 8px;
+
+        @include search-stays-in-view {
+            top: $under-search;
+        }
 
         @include label;
         color: $text-color-alt;
@@ -1572,6 +1601,15 @@ skill-list {
                 grid-column: name / -1;
             }
         }
+    }
+
+    none {
+        grid-column: 1 / -1;
+        padding: 12px var(--cell-inset);
+
+        color: $text-color-alt;
+
+        border-top: $edge;
     }
 }
 
