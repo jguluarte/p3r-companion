@@ -472,7 +472,8 @@ settings {
         font-size: 20px;
     }
 
-    dlc-packs {
+    dlc-packs,
+    bond-rewards {
         display: block;
 
         header {
@@ -1622,7 +1623,6 @@ social-bond {
     }
 
     character,
-    button,
     reward {
         grid-column: 1 / -1;
     }
@@ -1630,10 +1630,6 @@ social-bond {
     character {
         font-size: 20px;
         font-weight: 700;
-    }
-
-    button {
-        justify-self: start;
     }
 
     reward {

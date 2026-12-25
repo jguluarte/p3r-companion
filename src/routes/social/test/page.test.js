@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { cleanup, render, screen } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
@@ -8,6 +8,10 @@ import * as persona from "@js/persona/test/fixtures.js";
 import { kazushi, foolRank1, foolStory } from "@js/schedule/test/fixtures.js";
 
 import Social from "../+page.svelte";
+
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
 
 let data;
 
@@ -20,6 +24,8 @@ beforeEach(() => {
             ["chariot", arcana.chariot],
         ]),
     };
+
+    page.data = data;
 });
 
 afterEach(cleanup);
@@ -40,8 +46,6 @@ function linkedPersonas() {
 
     return links.map(({ textContent }) => textContent);
 }
-
-const showReward = { name: "Show rank 10 reward" };
 
 describe("the Social page", () => {
     test("shows the bond of an Arcana once its rank 1 is completed", () => {
@@ -69,7 +73,7 @@ describe("the Social page", () => {
         expect(shownBonds()).toEqual([]);
     });
 
-    test("links the Persona needing only its bond, at rank 10", async () => {
+    test("links the Persona needing only its bond, at rank 10", () => {
         const pixie = needingBonds(persona.raw.pixie, { fool: 10 });
         const jackFrost = needingBonds(persona.raw.jackFrost, { chariot: 10 });
 
@@ -78,15 +82,14 @@ describe("the Social page", () => {
             ["Pixie", pixie],
         ]);
         data.game.activities.complete(foolRank1);
+        data.game.shouldShowBondRewards = true;
 
         render(Social, { props: { data } });
-
-        await fireEvent.click(screen.getByRole("button", showReward));
 
         expect(linkedPersonas()).toEqual(["Pixie"]);
     });
 
-    test("links no Persona needing two bonds at rank 10", async () => {
+    test("links no Persona needing two bonds at rank 10", () => {
         const foolAndChariot = { fool: 10, chariot: 10 };
 
         const pixie = needingBonds(persona.raw.pixie, { fool: 10 });
@@ -97,10 +100,9 @@ describe("the Social page", () => {
             ["Pixie", pixie],
         ]);
         data.game.activities.complete(foolRank1);
+        data.game.shouldShowBondRewards = true;
 
         render(Social, { props: { data } });
-
-        await fireEvent.click(screen.getByRole("button", showReward));
 
         expect(linkedPersonas()).toEqual(["Pixie"]);
     });

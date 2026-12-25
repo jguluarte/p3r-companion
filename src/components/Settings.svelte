@@ -3,6 +3,7 @@
     import { afterNavigate } from "$app/navigation";
 
     import DLCPacks from "@components/settings/DLCPacks.svelte";
+    import BondRewards from "@components/settings/BondRewards.svelte";
 
     let { game } = $props();
 
@@ -76,4 +77,5 @@
     </heading>
 
     <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
+    <BondRewards {game} />
 </settings>

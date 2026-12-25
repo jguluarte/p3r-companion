@@ -2,6 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
+    import { Game } from "@js/core/game.svelte.js";
     import * as arcana from "@js/arcana/test/fixtures.js";
     import * as persona from "@js/persona/test/fixtures.js";
 
@@ -19,9 +20,14 @@
         ...defaultView(),
     });
 
-    function showReward({ canvas }) {
-        canvas.getByRole("button", { name: "Show rank 10 reward" }).click();
-    }
+    const inGame = (game) => {
+        const page = { data: { game } };
+
+        return { sveltekit_experimental: { state: { page } } };
+    };
+
+    const newGame = new Game();
+    const showingRewards = new Game({ save: { show_bond_rewards: true } });
 </script>
 
 {#snippet inList(args)}
@@ -32,12 +38,12 @@
     </main>
 {/snippet}
 
-<Story name="Reward hidden" />
+<Story name="Reward hidden" parameters={inGame(newGame)} />
 
-<Story name="Reward shown" play={showReward} />
+<Story name="Reward shown" parameters={inGame(showingRewards)} />
 
 <Story
     name="Reward with an item"
     args={{ arcana: arcana.magician, rewardPersona: persona.jackFrost }}
-    play={showReward}
+    parameters={inGame(showingRewards)}
 />

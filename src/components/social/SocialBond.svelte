@@ -1,17 +1,12 @@
 <script>
+    import { page } from "$app/state";
     import { MAX_RANK } from "@constants";
 
     import PersonaLink from "@components/personas/PersonaLink.svelte";
 
     let { arcana, rank, rewardPersona } = $props();
 
-    let isRewardShown = $state(false);
-    const onclick = () => isRewardShown = !isRewardShown;
-
-    const buttonText = $derived(
-        isRewardShown ? `Hide rank ${MAX_RANK.SOCIAL} reward`
-                      : `Show rank ${MAX_RANK.SOCIAL} reward`
-    );
+    const { game } = page.data;
 </script>
 
 <social-bond data-arcana={arcana.name}>
@@ -19,9 +14,7 @@
     <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
     <character>{arcana.character}</character>
 
-    <button aria-expanded={isRewardShown} {onclick}>{buttonText}</button>
-
-    {#if isRewardShown}
+    {#if game.shouldShowBondRewards}
         <reward>
             You can fuse <PersonaLink persona={rewardPersona} />
 

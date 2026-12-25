@@ -1,14 +1,21 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
-import { afterEach, describe, expect, test } from "vitest";
+import { cleanup, render, screen } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { tick } from "svelte";
 
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/arcana/test/fixtures.js";
 import { blackFrost } from "@js/persona/test/fixtures.js";
 
 import SocialBond from "@components/social/SocialBond.svelte";
 
-afterEach(cleanup);
+const page = vi.hoisted(() => ({ data: {} }));
 
-const showReward = { name: "Show rank 10 reward" };
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = new Game()));
+
+afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderCard(arcana, rank = 1) {
     const props = { arcana, rank, rewardPersona: blackFrost };
@@ -35,63 +42,45 @@ describe("a Social Bond's card", () => {
 });
 
 describe("a Social Bond's rank 10 reward", () => {
-    test("is offered behind a button", () => {
-        renderCard(fixture.fool);
-
-        expect(screen.getAllByRole("button", showReward)).toHaveLength(1);
-    });
-
-    test("stays hidden until asked for", () => {
+    test("stays hidden in a new game", () => {
         const card = renderCard(fixture.fool);
 
         expect(card.querySelector("reward")).toBeNull();
     });
 
-    test("offers to hide it once shown", async () => {
-        renderCard(fixture.fool);
-
-        const hideReward = { name: "Hide rank 10 reward" };
-
-        await fireEvent.click(screen.getByRole("button", showReward));
-
-        expect(screen.getAllByRole("button", hideReward)).toHaveLength(1);
-    });
-
-    test("hides again from its button", async () => {
+    test("shows once Settings switches rank 10 rewards on", async () => {
         const card = renderCard(fixture.fool);
 
-        const button = screen.getByRole("button", showReward);
+        page.data.game.shouldShowBondRewards = true;
+        await tick();
 
-        await fireEvent.click(button);
-        await fireEvent.click(button);
-
-        expect(card.querySelector("reward")).toBeNull();
+        expect(card.querySelector("reward")).not.toBeNull();
     });
+});
 
-    test("links the Persona its Social Bond lets you fuse", async () => {
+describe("a Social Bond's shown rank 10 reward", () => {
+    const save = { show_bond_rewards: true };
+
+    beforeEach(() => (page.data.game = new Game({ save })));
+
+    test("links the Persona its Social Bond lets you fuse", () => {
         renderCard(fixture.fool);
-
-        await fireEvent.click(screen.getByRole("button", showReward));
 
         const { name } = blackFrost;
 
         expect(screen.getAllByRole("link", { name })).toHaveLength(1);
     });
 
-    test("names the item its Social Bond also gives", async () => {
+    test("names the item its Social Bond also gives", () => {
         const card = renderCard(fixture.magician);
-
-        await fireEvent.click(screen.getByRole("button", showReward));
 
         expect(card.querySelector("item").textContent).toBe(
             "You also get the item Made-up Item",
         );
     });
 
-    test("names no item when its Social Bond gives none", async () => {
+    test("names no item when its Social Bond gives none", () => {
         const card = renderCard(fixture.fool);
-
-        await fireEvent.click(screen.getByRole("button", showReward));
 
         expect(card.querySelector("item")).toBeNull();
     });
