@@ -1,7 +1,6 @@
 import jsyaml from "js-yaml";
 
 import { roster } from "@js/core/roster.js";
-import { skillNamed } from "@js/skill/skill.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 import * as schema from "@js/persona/schema.js";
 import { DLCPrerequisite, prerequisiteFrom } from "@js/persona/prerequisite.js";
@@ -72,10 +71,10 @@ class Moveset {
     levels = new Map();
 
     constructor({ innate, ...levels }) {
-        this.innate = innate.map(skillNamed);
+        this.innate = innate;
 
         for (const [level, names] of Object.entries(levels)) {
-            this.levels.set(Number(level), names.map(skillNamed));
+            this.levels.set(Number(level), names);
         }
     }
 }

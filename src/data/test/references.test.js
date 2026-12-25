@@ -23,6 +23,8 @@ const missing = (named, known) => [
 
 const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
 
+const skillsOf = ({ moveset }) => Object.values(moveset).flat();
+
 const prerequisitesOf = ({ prerequisite }) => prerequisite ?? [];
 
 describe("arcana.yaml", () => {
@@ -36,9 +38,7 @@ describe("arcana.yaml", () => {
 
 describe("skills.yaml", () => {
     test("holds only Theurgies and skills a Persona learns", () => {
-        const learned = personas.flatMap(({ moveset }) =>
-            Object.values(moveset).flat(),
-        );
+        const learned = personas.flatMap(skillsOf);
 
         const names = Object.keys(skills);
         const learnable = names.filter((name) => !isTheurgy(name));
@@ -50,8 +50,17 @@ describe("skills.yaml", () => {
 });
 
 describe("personas.yaml", () => {
-    test("names only skills and Arcana their files have", () => {
+    test("names only Arcana the game has", () => {
         expect(() => personas.map(Persona.fromYAML)).not.toThrow();
+    });
+
+    test("names only skills skills.yaml has", () => {
+        const named = personas.flatMap(skillsOf);
+        const known = Object.keys(skills);
+
+        const unknown = missing(named, known);
+
+        expect(unknown, "skills skills.yaml doesn't have").toEqual([]);
     });
 
     test("gives each Persona its own name", () => {

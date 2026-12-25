@@ -5,7 +5,6 @@ import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
 import * as schema from "@js/persona/schema.js";
-import { skillNamed, UnknownSkill } from "@js/skill/skill.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -200,53 +199,30 @@ describe("a Persona's affinity to an element", () => {
 
 describe("a Persona's moveset", () => {
     test("holds the skills it starts with as innate", () => {
-        const bufu = skillNamed("Bufu");
-        const pulinpa = skillNamed("Pulinpa");
-
-        expect(fixture.jackFrost.moveset.innate).toEqual([bufu, pulinpa]);
+        expect(fixture.jackFrost.moveset.innate).toEqual(["Bufu", "Pulinpa"]);
     });
 
     test("holds a lone innate skill as a list of one", () => {
-        const bufula = skillNamed("Bufula");
-
-        expect(fixture.blackFrost.moveset.innate).toEqual([bufula]);
+        expect(fixture.blackFrost.moveset.innate).toEqual(["Bufula"]);
     });
 
     test("holds the skill a level unlocks", () => {
-        const mabufu = skillNamed("Mabufu");
-
-        expect(fixture.jackFrost.moveset.levels.get(10)).toEqual([mabufu]);
+        expect(fixture.jackFrost.moveset.levels.get(10)).toEqual(["Mabufu"]);
     });
 
     test("holds every skill a level unlocks", () => {
-        const pulinpa = skillNamed("Pulinpa");
-        const mabufu = skillNamed("Mabufu");
-
-        const moveset = { innate: "Bufu", 10: ["Pulinpa", "Mabufu"] };
+        const learned = ["Pulinpa", "Mabufu"];
+        const moveset = { innate: "Bufu", 10: learned };
         const jackFrost = { ...fixture.raw.jackFrost, moveset };
         const { levels } = Persona.fromYAML(jackFrost).moveset;
 
-        expect(levels.get(10)).toEqual([pulinpa, mabufu]);
+        expect(levels.get(10)).toEqual(learned);
     });
 
     test("lists its levels in the order they unlock", () => {
         const { levels } = fixture.jackFrost.moveset;
 
         expect([...levels.keys()]).toEqual([10, 11, 12, 13]);
-    });
-
-    test("shares a skill with every Persona that learns it", () => {
-        const pulinpa = skillNamed("Pulinpa");
-
-        expect(fixture.pixie.moveset.innate).toContain(pulinpa);
-        expect(fixture.jackFrost.moveset.innate).toContain(pulinpa);
-    });
-
-    test("throws on a skill skills.yaml doesn't have", () => {
-        const moveset = { innate: "Bufudyne Prime" };
-        const jackFrost = { ...fixture.raw.jackFrost, moveset };
-
-        expect(() => Persona.fromYAML(jackFrost)).toThrow(UnknownSkill);
     });
 
     test("is refused with a level over 99", () => {
