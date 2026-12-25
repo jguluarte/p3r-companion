@@ -37,21 +37,24 @@
     <description>{skill.description}</description>
 </skill>
 
-<learners role="list" aria-label="Learned by">
-    <header>Learned by</header>
+{#if skill.isPartyMemberSkill}
+    <used-by>
+        <header>Used by</header>
+        <party-member>A party member</party-member>
+    </used-by>
+{:else}
+    <learners role="list" aria-label="Learned by">
+        <header>Learned by</header>
 
-    {#each filtered_learners as persona (persona.name)}
-        <persona role="listitem" data-arcana={persona.arcana}>
-            <level>Lvl {levelLearned(persona)}</level>
-            <name><PersonaLink {persona} /></name>
-        </persona>
-    {/each}
+        {#each filtered_learners as persona (persona.name)}
+            <persona role="listitem" data-arcana={persona.arcana}>
+                <level>Lvl {levelLearned(persona)}</level>
+                <name><PersonaLink {persona} /></name>
+            </persona>
+        {/each}
 
-    {#if !filtered_learners.length}
-        <none>None</none>
-    {/if}
-
-    {#if hiddenCount}
-        <hidden>{hiddenCount} {learnerWord(hiddenCount)} hidden.</hidden>
-    {/if}
-</learners>
+        {#if hiddenCount}
+            <hidden>{hiddenCount} {learnerWord(hiddenCount)} hidden.</hidden>
+        {/if}
+    </learners>
+{/if}

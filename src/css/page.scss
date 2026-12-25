@@ -1245,11 +1245,11 @@ main {
         }
     }
 
-    // each Persona that learns the skill, by the level it learns it at, as a
-    // Persona's moves are listed
-    > learners {
+    // who has the skill: the Personas that learn it, or for a skill no Persona
+    // learns, the party member who uses it
+    > learners,
+    > used-by {
         display: grid;
-        grid-template-columns: [learned] auto [name] 1fr;
         gap: $box-gap;
         margin-block: $box-gap;
 
@@ -1261,6 +1261,12 @@ main {
             @include subheading;
             font-size: 12px;
         }
+    }
+
+    // each Persona by the level it learns the skill at, as a Persona's moves
+    // are listed
+    > learners {
+        grid-template-columns: [learned] auto [name] 1fr;
 
         persona {
             grid-column: 1 / -1;
@@ -1278,7 +1284,6 @@ main {
             @include persona-link;
         }
 
-        none,
         hidden {
             grid-column: 1 / -1;
             color: $text-color-alt;

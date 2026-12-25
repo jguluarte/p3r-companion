@@ -10,6 +10,7 @@ import {
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { SKILL_TYPE } from "@constants";
+import { Skill } from "@js/skill/skill.js";
 import { Game } from "@js/core/game.svelte.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import * as fixture from "@js/persona/test/fixtures.js";
@@ -20,6 +21,11 @@ import SkillPage from "../+page.svelte";
 
 let skills;
 let game;
+
+const partyMemberSkill = Skill.fromYAML("Practice Swing", {
+    type: SKILL_TYPE.almighty,
+    cost: "Theurgy gauge",
+});
 
 const parent = async () => ({ skills });
 
@@ -34,12 +40,14 @@ beforeEach(() => {
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
 
-function renderSkill(name) {
-    const data = { skill: skills.get(name), personas: fixture.personas, game };
+function renderPage(skill) {
+    const data = { skill, personas: fixture.personas, game };
     const { container } = render(SkillPage, { props: { data } });
 
     return container.querySelector("skill");
 }
+
+const renderSkill = (name) => renderPage(skills.get(name));
 
 const learnedBy = () => screen.getByRole("list", { name: "Learned by" });
 
@@ -137,12 +145,6 @@ describe("the Personas that learn a skill", () => {
 
         expect(listedNames()).toEqual(["Arsene"]);
     });
-
-    test("are None where no Persona in the game learns it", () => {
-        renderSkill("Agi");
-
-        expect(screen.getByText("None")).toBeTruthy();
-    });
 });
 
 describe("the Personas a skill's page hides", () => {
@@ -162,5 +164,28 @@ describe("the Personas a skill's page hides", () => {
         renderSkill("Zio");
 
         expect(hiddenNote()).toBeNull();
+    });
+
+    test("leave the count alone under the title where all are hidden", () => {
+        renderSkill("Agi");
+
+        const lines = [...learnedBy().children].map((line) => line.localName);
+
+        expect(lines).toEqual(["header", "hidden"]);
+    });
+});
+
+describe("a party member's skill", () => {
+    test("says a party member uses it", () => {
+        renderPage(partyMemberSkill);
+
+        expect(screen.getByText("Used by")).toBeTruthy();
+        expect(screen.getByText("A party member")).toBeTruthy();
+    });
+
+    test("has no Personas listed as learning it", () => {
+        renderPage(partyMemberSkill);
+
+        expect(screen.queryByRole("list", { name: "Learned by" })).toBeNull();
     });
 });

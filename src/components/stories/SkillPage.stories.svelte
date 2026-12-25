@@ -3,7 +3,9 @@
 
     import { page } from "$app/state";
 
+    import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
+    import { Skill } from "@js/skill/skill.js";
     import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -20,6 +22,11 @@
 
     const game = new Game({ personas });
 
+    const partyMemberSkill = Skill.fromYAML("Practice Swing", {
+        type: SKILL_TYPE.almighty,
+        cost: "Theurgy gauge",
+    });
+
     const skillPage = { route: { id: "/skills/[name]" } };
 
     const { Story } = defineMeta({
@@ -32,8 +39,10 @@
 </script>
 
 {#snippet onItsPage(args)}
-    {@const skill = page.data.skills.get(args.name)}
+    {@render onPage(page.data.skills.get(args.name))}
+{/snippet}
 
+{#snippet onPage(skill)}
     <Header {game} showActiveSchedule={() => {}} />
 
     <main>
@@ -43,6 +52,8 @@
 
 <Story name="Learned by Personas" args={{ name: "Zio" }} />
 
-<Story name="Learned by none" args={{ name: "Garu" }} />
-
 <Story name="Some learners hidden" args={{ name: "Agi" }} />
+
+<Story name="Used by a party member" asChild>
+    {@render onPage(partyMemberSkill)}
+</Story>
