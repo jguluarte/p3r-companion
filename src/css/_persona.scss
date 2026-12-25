@@ -177,20 +177,8 @@ main {
                 grid-template-columns: 1fr;
             }
 
-            // ten separate plates, five to a row on a phone
             elemental-affinities {
                 grid-column: 1 / -1;
-                display: grid;
-                grid-template-columns: repeat(10, minmax(0, 1fr));
-                gap: 6px;
-
-                @include phone {
-                    grid-template-columns: repeat(5, minmax(0, 1fr));
-
-                    element {
-                        --stamp-size: 30px;
-                    }
-                }
 
                 @include short-screen {
                     element {

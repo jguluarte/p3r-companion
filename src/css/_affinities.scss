@@ -14,6 +14,15 @@
 // stamp over it, the same on every element: a bite for weak, a wall for
 // resist, a shield for null, a sword for repel, a swirl for drain
 elemental-affinities {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 6px;
+
+    // ten separate plates, five to a row on a phone
+    @include phone {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
     element {
         --stamp-size: 36px;
         --plate-inset: 10px;
@@ -42,6 +51,10 @@ elemental-affinities {
             $bg-color-alt
         );
         border-radius: $control-corner-radius;
+
+        @include phone {
+            --stamp-size: 30px;
+        }
 
         // the element's icon, over whatever the affinity lays behind it
         &::before,
