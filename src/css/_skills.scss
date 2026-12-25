@@ -1,8 +1,9 @@
 @use "system" as *;
 
-// what a hidden part looks like: fine hatching on the sheet, its words dim
+// what a hidden part looks like: fine hatching on the sheet, which says
+// unavailable alone, so its words stay readable
 @mixin unavailable {
-    color: $ink-done;
+    color: $ink-quiet;
     background: repeating-linear-gradient(
         135deg,
         $rule 0 1.5px,
@@ -298,6 +299,7 @@ main {
             padding-left: 3 * $unit;
 
             @include unavailable;
+            font-size: 15px;
             border-top: $rule-edge;
         }
     }
