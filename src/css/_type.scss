@@ -1,0 +1,63 @@
+@use "colors" as *;
+
+$body-font:
+    -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
+    cantarell, sans-serif;
+$mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
+$label-font: 700 11px $mono-font;
+$title-tracking: 0.01em;
+$body-line-height: 1.45;
+
+$underline-offset: 3px;
+
+@mixin label($tracking: 0.06em) {
+    font: $label-font;
+    letter-spacing: $tracking;
+    text-transform: uppercase;
+}
+
+@mixin subheading {
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $text-color-alt;
+}
+
+// what a fact is, such as a Persona's level, in plain words by its value
+@mixin field-label {
+    color: $text-color-alt;
+}
+
+@mixin title {
+    margin: 26px 4px 8px;
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: $title-tracking;
+    color: $accent;
+}
+
+@mixin time-of-day {
+    @include label(0.05em);
+    line-height: 1.3;
+}
+
+@mixin persona-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: tint(var(--arcana-color), 70%);
+    text-underline-offset: $underline-offset;
+}
+
+// an Arcana's name in its colour, such as the one heading a Persona's page
+@mixin arcana-name {
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--arcana-color);
+}
+
+// an activity's words once it is completed
+@mixin completed {
+    color: $text-color-alt;
+    text-decoration: line-through;
+}

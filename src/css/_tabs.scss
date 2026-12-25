@@ -1,0 +1,18 @@
+@use "controls" as *;
+
+// ===========================
+// Tabs
+// ===========================
+
+// a tab that shows its panel, in the look of the header's sections
+[role="tab"] {
+    background: none;
+    border: 0;
+    border-radius: 0;
+
+    @include tab;
+
+    &[aria-selected="true"] {
+        @include selected-tab;
+    }
+}

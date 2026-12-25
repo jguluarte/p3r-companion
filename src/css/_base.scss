@@ -1,0 +1,91 @@
+@use "colors" as *;
+@use "type" as *;
+@use "screen" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    color: $text-color;
+    font: 16px/#{$body-line-height} $body-font;
+
+    &:has(save-conflict) {
+        overflow: hidden;
+    }
+
+    // the settings' overlay shows only at phone width
+    @media (width <= $page-width-phone) {
+        &:has(overlay) {
+            overflow: hidden;
+        }
+    }
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+acronym {
+    text-transform: capitalize;
+}
+
+h2 {
+    @include title;
+}
+
+button {
+    font: 600 15px $body-font;
+    min-height: $touch-target;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: $edge;
+    background: $bg-color-alt;
+    color: $text-color;
+    cursor: pointer;
+}
+
+$field-inset: 12px;
+
+input[type="search"],
+select {
+    min-height: $touch-target;
+    padding: 0 $field-inset;
+
+    font: inherit;
+    color: $text-color;
+
+    appearance: none;
+    background: $bg-color;
+    border: $edge;
+    border-radius: 8px;
+}
+
+input[type="search"] {
+    width: 100%;
+}
+
+// its arrow is two halves of a square, each cut on the diagonal
+select {
+    $arrow-half: 5px;
+
+    padding-right: calc(2 * $field-inset + 2 * $arrow-half);
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, $text-color-alt 50%),
+        linear-gradient(-45deg, transparent 50%, $text-color-alt 50%);
+    background-repeat: no-repeat;
+    background-position:
+        right calc($field-inset + $arrow-half) center,
+        right $field-inset center;
+    background-size: $arrow-half $arrow-half;
+}
+
+:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+}

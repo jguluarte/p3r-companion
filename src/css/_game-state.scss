@@ -1,0 +1,50 @@
+@use "colors" as *;
+@use "type" as *;
+@use "screen" as *;
+@use "controls" as *;
+
+// ===========================
+// Game state
+// ===========================
+
+.game-state {
+    flex: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    padding: 0 8px;
+
+    font: 13px/1.2 $body-font;
+    text-align: left;
+    color: $text-color-alt;
+
+    background: $bg-color;
+    border-color: transparent;
+
+    &:hover {
+        border-color: $border;
+    }
+
+    @media (width >= $page-width-tablet) {
+        font-size: 15px;
+    }
+
+    @media (width < $page-width-tablet) {
+        min-height: $bar-button-size;
+        border-color: $border;
+    }
+
+    b {
+        color: $text-color;
+        font-weight: 600;
+    }
+
+    time-of-day {
+        @include time-of-day;
+
+        @media (width >= $page-width-tablet) {
+            font-size: 13px;
+        }
+    }
+}
