@@ -1,3 +1,9 @@
-export const fool = { name: "fool", character: "S.E.E.S." };
+import jsyaml from "js-yaml";
+import arcanaYaml from "@data/arcana.yaml?raw";
 
-export const chariot = { name: "chariot", character: "Kazushi" };
+const arcana = jsyaml.load(arcanaYaml);
+
+const entryNamed = (name) => arcana.find((entry) => entry.name === name);
+
+export const fool = entryNamed("fool");
+export const chariot = entryNamed("chariot");
