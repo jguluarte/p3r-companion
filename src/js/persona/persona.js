@@ -53,11 +53,11 @@ export class Persona {
         return this.defenses[element] ?? AFFINITY.normal;
     }
 
-    levelFor(name) {
-        if (this.moveset.innate.includes(name)) return this.level;
+    levelFor(skill) {
+        if (this.moveset.innate.includes(skill)) return this.level;
 
-        for (const [level, names] of this.moveset.levels) {
-            if (names.includes(name)) return level;
+        for (const [level, skills] of this.moveset.levels) {
+            if (skills.includes(skill)) return level;
         }
     }
 }
