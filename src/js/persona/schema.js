@@ -11,8 +11,8 @@ const SkillNames = listify(z.string());
 
 const isEachOnce = (recipe) => new Set(recipe).size === recipe.length;
 
-const Recipe = z
-    .array(z.string())
+// prettier-ignore
+const Recipe = z.array(z.string())
     .min(2)
     .refine(isEachOnce, "an ingredient is written twice");
 
@@ -35,22 +35,20 @@ function requireKnownIngredients(personas, ctx) {
     }
 }
 
-export const Schema = z
-    .object({
-        name: z.string(),
-        level: OneTo99,
-        arcana: z.enum(ARCANA),
+// prettier-ignore
+export const Schema = z.object({
+    name: z.string(),
+    level: OneTo99,
+    arcana: z.enum(ARCANA),
 
-        recipe: Recipe.optional(),
-        prerequisite: z.array(Prerequisite).default([]),
+    recipe: Recipe.optional(),
+    prerequisite: z.array(Prerequisite).default([]),
 
-        stats: z.record(z.enum(STAT), OneTo99),
-        defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
+    stats: z.record(z.enum(STAT), OneTo99),
+    defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
 
-        moveset: z.record(InnateOrLevel, SkillNames),
-    })
-    .superRefine(refuseRecipeWithItself);
+    moveset: z.record(InnateOrLevel, SkillNames),
+}).superRefine(refuseRecipeWithItself);
 
-export const EveryPersona = z
-    .array(Schema)
-    .superRefine(requireKnownIngredients);
+// prettier-ignore
+export const EveryPersona = z.array(Schema).superRefine(requireKnownIngredients);
