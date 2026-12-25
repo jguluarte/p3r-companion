@@ -29,7 +29,7 @@
 
         <text>
             <PersonaLink {persona} />
-            <level>Lv {persona.level}</level>
+            <level>Lvl {persona.level}</level>
         </text>
     </label>
 </persona>

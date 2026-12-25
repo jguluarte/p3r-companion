@@ -12,166 +12,107 @@ month {
     display: block;
 
     > header {
-        @include title;
+        margin: 24px 0 12px;
+
+        @include page-title;
     }
 
+    // A panel for each day, headed by its date; each time of day's name in a
+    // column beside its lines on an iPad, over them on a phone
     day {
-        $line-text-inset: 42px;
+        $time-column: 120px;
+        $line-gap: 12px;
+
+        // where a line's words start: past its type's rule, its box and the
+        // gaps either side of the box
+        $text-inset: $mark-weight + $line-gap + $check-box-size + $line-gap;
 
         display: block;
-        margin-bottom: 10px;
-        padding: 10px 12px;
+        margin-bottom: $panel-gap;
 
-        background: $bg-color-alt;
-        border: $edge;
-        border-radius: 14px;
+        @include panel;
 
         > header {
-            min-height: $touch-target;
-            align-content: center;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            min-height: 48px;
+            padding-top: 14px;
 
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: $title-tracking;
-            color: $text-color;
+            @include heading;
+
+            border-bottom: $hairline;
 
             weekday {
-                font-size: 14px;
-                font-weight: 600;
-                color: $text-color-alt;
+                @include field-label;
+            }
+        }
+
+        // the game's day, its edge and date in the signal
+        &[aria-current="date"] {
+            border-left: $mark-weight solid $signal;
+
+            > header {
+                color: $signal;
             }
         }
 
         time-of-day {
             display: grid;
-            grid-template-columns: 112px 1fr;
+            grid-template-columns: $time-column 1fr;
             align-items: baseline;
-            gap: 8px;
-            padding: 4px 0;
-            border-top: $edge;
+            padding-block: 4px;
+
+            border-top: $hairline;
+
+            &:first-of-type {
+                border-top: 0;
+            }
 
             @media (width <= $page-width-phone) {
                 grid-template-columns: 1fr;
-                gap: 0;
+                padding-top: 8px;
             }
 
             > header {
-                @include time-of-day;
-                color: $text-color-alt;
+                @include field-label;
+            }
+
+            // the game's time of day, its name in the signal behind a caret
+            // set just off the day's edge
+            &[aria-current="time"] > header {
+                $caret-width: 6px;
+                $caret-height: 8px;
+                $caret-inset: 4px;
+
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin-left: -($panel-inset - $caret-inset);
 
                 @media (width <= $page-width-phone) {
-                    padding-top: 8px;
+                    margin-left: -($panel-inset-phone - $caret-inset);
                 }
-            }
 
-            &[data-time="dark_hour"] > header {
-                color: map.get($location-color, "tartarus");
+                color: $signal;
+
+                &::before {
+                    content: "";
+                    width: $caret-width;
+                    height: $caret-height;
+
+                    background: $signal;
+                    clip-path: polygon(0 0, 100% 50%, 0 100%);
+                }
             }
         }
 
-        activities > * {
-            display: block;
-            margin: 2px 0;
-            border-left: 3px solid var(--schedule-color);
-
-            &.story {
-                font-style: italic;
-                color: $text-color-alt;
-
-                rank,
-                trophy {
-                    font-style: normal;
-                }
-            }
-
-            label {
-                display: flex;
-                gap: 10px;
-                align-items: flex-start;
-                min-height: $touch-target;
-                padding: 9px 0 9px 10px;
-                cursor: pointer;
-            }
-
-            input {
-                @include check-box;
-
-                &:checked + text {
-                    @include completed;
-                }
-            }
-
-            text {
-                // the baseline its time of day's name lines up with
-                align-self: baseline;
-                max-width: 90ch;
-                overflow-wrap: anywhere;
-            }
-
-            tags > * {
-                @include tag;
-
-                // with the space after each tag in the markup, a 7px gap
-                margin-right: 3px;
-
-                display: inline-block;
-                vertical-align: 2px;
-                white-space: nowrap;
-            }
-
-            tag {
-                &[data-type="story"] {
-                    --tag-color: #{$story};
-                }
-
-                @each $type, $color in $schedule-color {
-                    &[data-type="#{$type}"] {
-                        --tag-color: #{$color};
-                    }
-                }
-
-                @each $stat in $social-stats {
-                    &[data-type="#{$stat}"] {
-                        --tag-color: #{map.get($schedule-color, "stat")};
-                    }
-                }
-
-                @each $place, $color in $location-color {
-                    &[data-type="#{$place}"] {
-                        --tag-color: #{$color};
-                    }
-                }
-
-                @each $arcana, $color in $arcana-colors {
-                    &[data-type="#{$arcana}"] {
-                        --tag-color: #{$color};
-
-                        border-radius: $arcana-corner-radius;
-                    }
-                }
-
-                @each $flag, $color in $flag-color {
-                    &[data-type="#{$flag}"] {
-                        --tag-color: #{$color};
-                    }
-                }
-            }
-
-            rank {
-                font-weight: 700;
-                white-space: nowrap;
-                text-transform: capitalize;
-                color: var(--schedule-color);
-            }
-
-            trophy {
-                font-weight: 700;
-                color: $trophy;
-            }
-        }
-
+        // a line's type as a rule at its left, then its box and its words
         activity {
-            --schedule-color: #{$plain};
+            --schedule-color: #{$rule-strong};
+
+            display: block;
+            border-left: $mark-weight solid var(--schedule-color);
 
             @each $type, $color in $schedule-color {
                 &[data-type="#{$type}"] {
@@ -191,89 +132,149 @@ month {
                 }
             }
 
-            @each $flag, $color in $flag-color {
+            @each $flag in $caution-flags {
                 &.#{$flag} {
-                    --schedule-color: #{$color};
+                    --schedule-color: #{$caution};
                 }
             }
 
-            &.warning {
-                font-style: italic;
+            &.story text {
+                color: $text-label;
+            }
+
+            // a completed line steps back: its words and its rule go quiet
+            &:has(> label > input:checked) {
+                --schedule-color: #{$rule-strong};
+
+                > label > text,
+                tags > *,
+                answers,
+                answer {
+                    color: $text-engraved;
+                }
             }
 
             &[data-type="persona"],
             &[data-type="fusion"] {
                 display: grid;
                 grid-template-columns: 1fr auto;
-                margin: 4px 0;
+                align-items: start;
 
-                background: tint(var(--schedule-color), 6%);
-                border: 1px solid tint(var(--schedule-color), 45%);
-                border-left: 3px solid var(--schedule-color);
-                border-radius: 0 10px 10px 0;
-
+                // the count of completed Personas, at the line's right
                 button {
-                    align-self: start;
-                    margin-right: 10px;
+                    align-self: center;
+                    min-height: 32px;
                     padding: 0 10px;
 
-                    font-size: 13px;
-                    color: $text-color-alt;
+                    @include label-type;
+                    font-weight: 500;
+                    color: $text-label;
                     white-space: nowrap;
 
-                    background: transparent;
-                    border-style: dashed;
+                    @include reaches-touch-target;
                 }
             }
         }
 
-        personas {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 2px 10px;
-            padding: 0 10px 6px $line-text-inset;
+        // the line's words set its baseline, for its time of day's name to
+        // sit on; its box hangs from the top
+        label {
+            display: flex;
+            align-items: baseline;
+            gap: $line-gap;
+            min-height: $touch-target;
+            padding: 11px 0 11px $line-gap;
 
-            @media (width <= $page-width-phone) {
-                padding-left: 10px;
+            cursor: pointer;
+        }
+
+        input {
+            @include check-box;
+            align-self: flex-start;
+            margin-top: -1px;
+        }
+
+        text {
+            max-width: 90ch;
+            overflow-wrap: anywhere;
+        }
+
+        tags > * {
+            margin-right: 6px;
+            vertical-align: 1px;
+
+            @include outlined-tag;
+        }
+
+        tag {
+            &[data-arcana] {
+                @include arcana-diamond;
+            }
+
+            @each $flag in $caution-flags {
+                &[data-type="#{$flag}"] {
+                    color: $caution;
+                    border-color: tint($caution, 50%, $surface-panel);
+                }
             }
         }
 
+        rank,
+        trophy {
+            font-weight: 600;
+            white-space: nowrap;
+            color: $text-value;
+        }
+
+        rank {
+            text-transform: capitalize;
+        }
+
+        // the Personas to register, each a line of its own under the words
+        personas {
+            $narrowest-persona: 160px;
+
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax($narrowest-persona, 1fr)
+            );
+            column-gap: 12px;
+            padding: 0 0 8px $text-inset;
+        }
+
         persona {
+            $persona-check-box-size: 18px;
+
             display: grid;
             grid-template-rows: minmax(0, 1fr);
 
-            font-size: 14px;
-            border-left: 3px solid var(--arcana-color);
-
-            // in em, so its text keeps this height as it shrinks
-            line-height: $body-line-height * 1em;
-
             label {
                 gap: 8px;
-                padding: 12px 0 12px 8px;
+                padding: 12px 0;
                 transform-origin: top left;
             }
 
             input {
-                width: 18px;
-                height: 18px;
-                border-color: var(--arcana-color);
-                border-radius: 5px;
-
-                &:checked + text {
-                    font-size: 13px;
-                }
+                @include check-box($persona-check-box-size);
+                margin-top: 1px;
             }
 
             a {
-                @include persona-link;
+                font-weight: 600;
+
+                @include arcana-diamond;
             }
 
             level {
-                font-size: 13px;
-                white-space: nowrap;
-                color: $text-color-alt;
+                margin-left: $field-gap;
+
+                @include field-label;
+            }
+
+            input:checked + text {
+                color: $text-engraved;
             }
         }
 
@@ -300,13 +301,12 @@ month {
             }
         }
 
+        // what to answer, each on a line of its own under the words
         answers {
             display: block;
-            padding: 0 0 6px $line-text-inset;
+            padding: 0 0 10px $text-inset;
 
-            font-size: 13px;
-            line-height: 1.3;
-            color: $text-color-alt;
+            @include field-label;
 
             header,
             branch,
@@ -319,47 +319,18 @@ month {
             }
 
             answer {
-                padding-left: 1em;
+                color: $text-value;
 
                 &::before {
-                    content: "- ";
+                    content: "– ";
+                    color: $text-engraved;
                 }
             }
         }
 
         steps {
             display: grid;
-            padding-left: $line-text-inset;
-        }
-
-        social-link-event {
-            --schedule-color: var(--arcana-color);
-
-            arcana {
-                --tag-color: var(--arcana-color);
-
-                border-radius: $arcana-corner-radius;
-            }
-
-            answers {
-                display: block;
-                font-size: 13px;
-                line-height: 1.3;
-                color: $text-color-alt;
-
-                header {
-                    display: block;
-                }
-
-                choice {
-                    display: block;
-                    padding-left: 1em;
-
-                    &::before {
-                        content: "- ";
-                    }
-                }
-            }
+            padding-left: $text-inset - $line-gap;
         }
     }
 }

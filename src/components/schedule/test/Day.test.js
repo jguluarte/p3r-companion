@@ -10,7 +10,9 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-beforeEach(() => (page.data.game = new Game()));
+beforeEach(() => {
+    page.data.game = new Game({ schedule: fixture.april21.activities });
+});
 
 afterEach(cleanup);
 

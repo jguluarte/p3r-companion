@@ -20,7 +20,7 @@ beforeEach(() => (page.data.game = new Game()));
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
 
-const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lvl 2" });
 
 const isAcquired = (checkbox) =>
     checkbox.closest("persona").matches(".acquired");
@@ -212,7 +212,7 @@ describe("a compendium's line", () => {
     test("checks off each Persona to have by its name and level", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const name = "Pixie Lv 2";
+        const name = "Pixie Lvl 2";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -240,8 +240,8 @@ describe("a fusion's line", () => {
     test("checks off each Persona to fuse by its name and level", () => {
         render(Activity, { props: { activity: fixture.fuseOmoikane } });
 
-        const jackFrost = { name: "Jack Frost Lv 8" };
-        const omoikane = { name: "Omoikane Lv 7" };
+        const jackFrost = { name: "Jack Frost Lvl 8" };
+        const omoikane = { name: "Omoikane Lvl 7" };
 
         expect(screen.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
         expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
@@ -264,7 +264,9 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie Lvl 2",
+        });
 
         expect(registered.checked).toBe(true);
     });
@@ -272,7 +274,9 @@ describe("registering a Persona from its line", () => {
     test("registers the Persona when it's checked off", async () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie Lvl 2",
+        });
 
         await fireEvent.click(registered);
 
@@ -284,7 +288,9 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie } });
 
-        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const registered = screen.getByRole("checkbox", {
+            name: "Pixie Lvl 2",
+        });
 
         await fireEvent.click(registered);
 
@@ -296,7 +302,7 @@ describe("registering a Persona from its line", () => {
         render(Activity, { props: { activity: fixture.havePixie } });
 
         const registeredOnLines = screen.getAllByRole("checkbox", {
-            name: "Pixie Lv 2",
+            name: "Pixie Lvl 2",
         });
 
         expect(registeredOnLines).toHaveLength(2);
