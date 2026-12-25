@@ -16,9 +16,13 @@
 
     const game = new Game({ save: { owned_dlc: ["p5r-1"] } });
 
+    const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
+    const savedLastNight = new Game({ save: { last_modified: lastNight } });
+
     function openSettings({ canvas }) {
         canvas.getByRole("button", { name: "Settings" }).click();
     }
 </script>
 
 <Story name="Owned DLC packs" args={{ game }} />
+<Story name="Last saved" args={{ game: savedLastNight }} />

@@ -75,6 +75,14 @@ describe("the Skills page", () => {
 
         expect(agi.dataset.type).toBe(SKILL_TYPE.fire);
     });
+
+    test("links a skill to its page", () => {
+        render(Skills, { props: { data } });
+
+        const agi = screen.getByRole("link", { name: "Agi" });
+
+        expect(agi.getAttribute("href")).toBe("#/skills/Agi");
+    });
 });
 
 describe("sorting the Skills page", () => {

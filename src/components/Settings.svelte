@@ -3,6 +3,7 @@
     import { afterNavigate } from "$app/navigation";
 
     import DLCPacks from "@components/settings/DLCPacks.svelte";
+    import LastSaved from "@components/settings/LastSaved.svelte";
     import BondRewards from "@components/settings/BondRewards.svelte";
     import SourcesLink from "@components/settings/SourcesLink.svelte";
 
@@ -81,4 +82,5 @@
     <BondRewards {game} />
 
     <SourcesLink />
+    <LastSaved {game} />
 </settings>

@@ -283,6 +283,20 @@ describe("a Persona's moveset", () => {
     });
 });
 
+describe("the level a Persona learns a skill at", () => {
+    test("is its own level for a skill it starts with", () => {
+        expect(fixture.pixie.levelFor("Dia")).toBe(2);
+    });
+
+    test("is the level its moveset gives for a skill it learns later", () => {
+        expect(fixture.pixie.levelFor("Zio")).toBe(4);
+    });
+
+    test("is unset for a skill it doesn't learn", () => {
+        expect(fixture.pixie.levelFor("Agi")).toBeUndefined();
+    });
+});
+
 describe("the Personas loaded from personas.yaml", () => {
     test("are every Persona in it, by name, in its order", async () => {
         const names = jsyaml.load(personasYaml).map(({ name }) => name);
