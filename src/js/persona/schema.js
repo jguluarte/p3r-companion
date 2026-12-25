@@ -36,7 +36,7 @@ function requireKnownIngredients(personas, ctx) {
 }
 
 // prettier-ignore
-export const Schema = z.object({
+export const Persona = z.object({
     name: z.string(),
     level: OneTo99,
     arcana: z.enum(ARCANA),
@@ -51,4 +51,4 @@ export const Schema = z.object({
 }).superRefine(refuseRecipeWithItself);
 
 // prettier-ignore
-export const EveryPersona = z.array(Schema).superRefine(requireKnownIngredients);
+export const EveryPersona = z.array(Persona).superRefine(requireKnownIngredients);
