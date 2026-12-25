@@ -3,6 +3,7 @@
 
     import { page } from "$app/state";
 
+    import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
 
     import Header from "@components/Header.svelte";
@@ -16,18 +17,18 @@
         ...defaultView({ sveltekit_experimental: onSkills }),
     });
 
-    // prettier-ignore
-    const oneOfEachType = new Set([
-        "Agi", "Dia", "Zio", "Bufu", "Garu", "Eiha", "Kouha", "Pulinpa",
-        "Tarukaja", "Ice Boost", "Life Drain", "Power Slash", "Sonic Punch",
-        "Single Shot",
-    ]);
+    async function sortByCostDearestFirst({ canvas, userEvent }) {
+        const cost = canvas.getByRole("button", { name: "Cost" });
 
-    const withOneOfEachType = ({ skills }) => {
-        const entries = [...skills].filter(([name]) => oneOfEachType.has(name));
+        await userEvent.click(cost);
+        await userEvent.click(cost);
+    }
 
-        return { skills: new Map(entries) };
-    };
+    async function showFireSkills({ canvas, userEvent }) {
+        const type = canvas.getByRole("combobox", { name: "Type" });
+
+        await userEvent.selectOptions(type, SKILL_TYPE.fire);
+    }
 
     async function searchForNothing({ canvas, userEvent }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Fireball");
@@ -38,10 +39,14 @@
     <Header game={page.data.game} showActiveSchedule={() => {}} />
 
     <main>
-        <SkillsPage data={withOneOfEachType(page.data)} />
+        <SkillsPage data={page.data} />
     </main>
 {/snippet}
 
-<Story name="One skill of each type" />
+<Story name="Every skill" />
+
+<Story name="Sorted by cost, dearest first" play={sortByCostDearestFirst} />
+
+<Story name="Fire skills" play={showFireSkills} />
 
 <Story name="No skill found" play={searchForNothing} />

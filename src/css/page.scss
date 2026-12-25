@@ -131,15 +131,8 @@ $unregistered-opacity: 0.7;
     text-underline-offset: $underline-offset;
 }
 
-// a row of a skill's details, laid on its list's columns, in the colour of
-// its type
+// a skill's name, type, cost and description, in the colour of its type
 @mixin skill-details {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
-    align-items: baseline;
-    row-gap: 2px;
-
     @each $type, $color in $skill-type-colors {
         &[data-type="#{$type}"] {
             --type-color: #{$color};
@@ -163,7 +156,6 @@ $unregistered-opacity: 0.7;
     }
 
     description {
-        grid-column: name / -1;
         font-size: 0.875em;
         font-style: italic;
         color: $text-color-alt;
@@ -296,18 +288,22 @@ button {
     cursor: pointer;
 }
 
-input[type="search"] {
-    width: 100%;
+input[type="search"],
+select {
     min-height: $touch-target;
     padding: 0 12px;
 
     font: inherit;
     color: $text-color;
 
-    appearance: none;
     background: $bg-color;
     border: $edge;
     border-radius: 8px;
+}
+
+input[type="search"] {
+    width: 100%;
+    appearance: none;
 }
 
 :focus-visible {
@@ -1183,7 +1179,17 @@ main {
             grid-template-columns: $columns;
 
             move {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: subgrid;
+                align-items: baseline;
+                row-gap: 2px;
+
                 @include skill-details;
+
+                description {
+                    grid-column: name / -1;
+                }
             }
 
             innate,
@@ -1202,11 +1208,6 @@ main {
 section {
     header {
         @include title;
-    }
-
-    none {
-        display: block;
-        margin-block: $box-gap;
     }
 }
 
@@ -1474,26 +1475,108 @@ persona-list {
 // Skills
 // ===========================
 
+search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: $box-gap;
+
+    select {
+        flex: none;
+    }
+}
+
 skill-list {
-    $inset: 10px;
+    $columns: [name] auto [type] auto;
+
+    --cell-inset: 10px;
 
     display: grid;
-    grid-template-columns: [name] auto [type] auto [cost] 1fr;
-    column-gap: 2 * $inset;
-    margin-block: $box-gap;
+    grid-template-columns: $columns [cost] auto [description] 1fr;
+    column-gap: calc(2 * var(--cell-inset));
+    margin-bottom: $box-gap;
     font-size: 14px;
 
     @include list-box;
 
+    // on a phone a skill's description runs under its name, type and cost
+    @media (width < $page-width-tablet) {
+        --cell-inset: 6px;
+
+        grid-template-columns: $columns [cost] 1fr;
+    }
+
+    columns,
+    skill,
+    none {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        padding-inline: var(--cell-inset);
+        border-left: 4px solid transparent;
+    }
+
+    columns {
+        position: sticky;
+        top: var(--header-height);
+        align-items: center;
+
+        @include label;
+        color: $text-color-alt;
+        background: $bg-color-alt;
+
+        button {
+            padding: 0;
+
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: inherit;
+
+            background: none;
+            border: none;
+        }
+
+        [aria-sort] button {
+            color: $text-color;
+        }
+
+        [aria-sort="ascending"] button::after {
+            content: " ↑" / "";
+        }
+
+        [aria-sort="descending"] button::after {
+            content: " ↓" / "";
+        }
+
+        description {
+            @media (width < $page-width-tablet) {
+                display: none;
+            }
+        }
+    }
+
     skill {
-        padding: $inset;
-        border-left: 4px solid var(--type-color);
+        align-items: baseline;
+        row-gap: 2px;
+        padding-block: 10px;
+        border-top: $edge;
+        border-left-color: var(--type-color);
 
         @include skill-details;
 
-        & + skill {
-            border-top: $edge;
+        description {
+            @media (width < $page-width-tablet) {
+                grid-column: name / -1;
+            }
         }
+    }
+
+    none {
+        padding-block: 12px;
+
+        color: $text-color-alt;
+
+        border-top: $edge;
     }
 }
 
