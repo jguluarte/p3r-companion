@@ -1364,7 +1364,6 @@
     - Forneus
     - Berith
     - Eligor
-  unlock: Forneus + Berith + Eligor
   heart_item: Soul Sea Droplet
   stats:
     strength: 27
@@ -2385,7 +2384,6 @@
 - name: Arahabaki
   arcana: hermit
   level: 68
-  unlock: Screenshot Data
   prerequisite:
     hermit: 10
   heart_item: Clay God Fragment
@@ -2418,7 +2416,6 @@
     - Angel
     - Silky
     - Unicorn
-  unlock: "Special fusion: Angel + Silky + Unicorn"
   heart_item: Soul Sea Driblet
   stats:
     strength: 7
@@ -2560,7 +2557,6 @@
     - Clotho
     - Lachesis
     - Atropos
-  unlock: "Special fusion: Clotho + Lachesis + Atropos"
   heart_item: Second Hand of Fate
   stats:
     strength: 37
