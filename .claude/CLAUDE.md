@@ -70,8 +70,8 @@ a full browser". Each Storybook story is one variation of a component's state,
 such as the Fusion tab selected. There are no per-size stories; he picks the
 size himself from the toolbar's viewport menu: "just give me the `any size`
 version and allow me to set it myself. That way each entry underneath a section
-is each variation thereof". The page has no browser test; whether Storybook
-makes a smoke test unneeded is open with him: "I think the smoke tests might
+is each variation thereof". `make integration-test` is the page's smoke test in
+a real browser; whether Storybook makes it unneeded is open with him: "I think the smoke tests might
 not be needed now that we have storybook?"
 
 The data tests check that every data file fits where it is supposed to, once
