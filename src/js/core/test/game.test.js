@@ -5,8 +5,8 @@ import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
-import { Device } from "@js/core/storage.svelte.js";
 import { Timeline } from "@js/schedule/timeline.js";
+import { SaveFile } from "@js/core/storage.svelte.js";
 import {
     kazushi,
     april21,
@@ -52,10 +52,9 @@ describe("a bond's rank in the game", () => {
         expect(game.bond("fool")).toBe(1);
     });
 
-    test("is the rank reached in the save the game loads", async () => {
-        Device.write({ log: [foolRank1.id] });
-
-        const game = await Game.load({ bondRankUps: [foolRank1] });
+    test("is the rank reached in the game's save", () => {
+        const saveFile = new SaveFile({ save: { log: [foolRank1.id] } });
+        const game = new Game({ bondRankUps: [foolRank1], saveFile });
 
         expect(game.bond("fool")).toBe(1);
     });
@@ -73,12 +72,6 @@ describe("the game's Personas", () => {
     const bondRankUps = [foolRank1, foolRank2];
 
     afterEach(() => localStorage.clear());
-
-    test("come from the Personas the game loads with", async () => {
-        const game = await Game.load({ personas, bondRankUps });
-
-        expect(game.personas).toEqual([jackFrost]);
-    });
 
     test("are the Personas without prerequisites, in a new game", () => {
         const game = new Game({ personas, bondRankUps });
@@ -263,10 +256,9 @@ describe("the game's date and time of day", () => {
         expect(game.timeOfDay).toBe(TIME_OF_DAY.evening);
     });
 
-    test("follow the save the game loads", async () => {
-        Device.write({ log: [firstActivity.id] });
-
-        const game = await Game.load({ schedule });
+    test("follow the game's save", () => {
+        const saveFile = new SaveFile({ save: { log: [firstActivity.id] } });
+        const game = new Game({ schedule, saveFile });
 
         expect(game.date).toEqual(new Date(2009, 3, 21));
         expect(game.timeOfDay).toBe(TIME_OF_DAY.dark_hour);

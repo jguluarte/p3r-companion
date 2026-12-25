@@ -1,4 +1,8 @@
+import { now } from "@js/utils.js";
 import * as schema from "./schema.js";
+import { OwnedDLC } from "./owned_dlc.js";
+import { Compendium } from "./compendium.js";
+import { Activities } from "./activities.js";
 
 // A save stored by an earlier version of the page names its fields
 // registered, completed and savedAt
@@ -23,20 +27,20 @@ const isSameSave = (save, other) => {
     return isSameCompendium && isSameCompleted && isSameOwnedDLC;
 };
 
-export const isConflict = (deviceSave, accountSave) => {
+const isConflict = (deviceSave, accountSave) => {
     return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
 };
 
 export class Device {
     static #key = "p3r-companion";
 
-    static read() {
+    read() {
         const saved = JSON.parse(localStorage.getItem(Device.#key));
 
         return saved ? parseSave(saved) : null;
     }
 
-    static write(save) {
+    write(save) {
         localStorage.setItem(Device.#key, JSON.stringify(save));
     }
 }
@@ -117,7 +121,74 @@ export class Conflict {
     }
 
     async resolve(save) {
-        Device.write(save);
+        new Device().write(save);
         await this.#account.write(save);
+    }
+}
+
+export class SaveFile {
+    #shouldShowBondRewards;
+    #lastSaved;
+
+    #device;
+    #account;
+
+    constructor({ save, device, account, conflict } = {}) {
+        this.compendium = new Compendium(save?.persona, this.#write);
+        this.activities = new Activities(save?.log, this.#write);
+        this.dlc = new OwnedDLC(save?.owned_dlc, this.#write);
+        this.#shouldShowBondRewards = $state(save?.show_bond_rewards ?? false);
+        this.#lastSaved = $state(save?.last_modified);
+        this.#device = device;
+        this.#account = account;
+        this.conflict = conflict ?? null;
+    }
+
+    static async load() {
+        const device = new Device();
+        const deviceSave = device.read();
+        const account = await Account.connect();
+        const accountSave = account?.saved;
+
+        if (isConflict(deviceSave, accountSave)) {
+            const conflict = new Conflict(deviceSave, account);
+
+            return new SaveFile({ save: deviceSave, device, conflict });
+        }
+
+        if (!deviceSave && accountSave) device.write(accountSave);
+        if (deviceSave && !accountSave) account?.write(deviceSave);
+
+        const save = deviceSave ?? accountSave;
+
+        return new SaveFile({ save, device, account });
+    }
+
+    #write = () => {
+        const save = {
+            persona: this.compendium.registered,
+            log: this.activities.ids,
+            owned_dlc: this.dlc.ids,
+            show_bond_rewards: this.shouldShowBondRewards,
+            last_modified: now(),
+        };
+
+        this.#device?.write(save);
+        this.#account?.write(save);
+
+        this.#lastSaved = save.last_modified;
+    };
+
+    get shouldShowBondRewards() {
+        return this.#shouldShowBondRewards;
+    }
+
+    set shouldShowBondRewards(shouldShow) {
+        this.#shouldShowBondRewards = shouldShow;
+        this.#write();
+    }
+
+    get lastSaved() {
+        return this.#lastSaved;
     }
 }
