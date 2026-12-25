@@ -119,17 +119,17 @@ elemental-affinities {
                 100% 100%,
                 0 100%,
                 0 0,
-                20.8% 20.8%,
-                20.8% 79.2%,
-                79.2% 79.2%,
-                79.2% 20.8%,
-                20.8% 20.8%
+                16.7% 16.7%,
+                16.7% 83.3%,
+                83.3% 83.3%,
+                83.3% 16.7%,
+                16.7% 16.7%
             );
 
-            background: tint(var(--element-color), 14%, $panel);
+            background: tint(var(--element-color), 22%, $panel);
 
             element-icon {
-                scale: 0.58;
+                scale: 0.66;
             }
 
             stamp {
@@ -137,7 +137,7 @@ elemental-affinities {
             }
 
             stamp .line {
-                stroke: tint(var(--element-color), 40%, $panel);
+                stroke: tint(var(--element-color), 55%, $panel);
                 stroke-width: 1px;
                 vector-effect: non-scaling-stroke;
             }
