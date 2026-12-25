@@ -21,7 +21,7 @@
 
     // happy-dom's :checked skips options, so a bound select can't be tested
     const chooseType = (event) => (type = event.target.value);
-    const typeFilter = (skill) => !type || skill.type === type;
+    const isOfChosenType = (skill) => !type || skill.type === type;
 
     const skillTypes = Object.values(SKILL_TYPE);
     const resources = Object.values(RESOURCE);
@@ -53,7 +53,7 @@
 
     const skills = $derived(
         [...data.skills.values()]
-            .filter(typeFilter)
+            .filter(isOfChosenType)
             .filter(searchFilter)
             .sort(inSortOrder),
     );
@@ -61,24 +61,28 @@
 
 <PageTitle name="Skills" />
 
-<section>
-    <header>Skills</header>
+<SkillList {skills} bind:sort>
 
-    <search>
+    {#snippet nameFilter()}
         <input
             type="search"
             placeholder="Filter by name"
             bind:value={filter.text}
         />
+    {/snippet}
 
-        <select aria-label="Type" onchange={chooseType}>
+    {#snippet typeFilter()}
+        <select
+            aria-label="Type"
+            data-type={type || undefined}
+            onchange={chooseType}
+        >
             <option value="">All types</option>
 
             {#each skillTypes as skillType (skillType)}
                 <option value={skillType}>{skillType.toUpperCase()}</option>
             {/each}
         </select>
-    </search>
+    {/snippet}
 
-    <SkillList {skills} bind:sort />
-</section>
+</SkillList>

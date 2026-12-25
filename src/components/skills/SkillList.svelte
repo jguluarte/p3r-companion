@@ -3,7 +3,7 @@
 
     import SkillLink from "./SkillLink.svelte";
 
-    let { skills, sort = $bindable() } = $props();
+    let { skills, sort = $bindable(), nameFilter, typeFilter } = $props();
 
     const { ascending, descending } = SORT;
 
@@ -19,18 +19,31 @@
 </script>
 
 <skill-list role="table" aria-label="Skills">
-    <columns role="row">
-        <name role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.name)}>
-            <button onclick={() => sortBy(SKILL_COLUMN.name)}>Skill</button>
-        </name>
-        <type role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.type)}>
-            <button onclick={() => sortBy(SKILL_COLUMN.type)}>Type</button>
-        </type>
-        <cost role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.cost)}>
-            <button onclick={() => sortBy(SKILL_COLUMN.cost)}>Cost</button>
-        </cost>
-        <description role="columnheader">Description</description>
-    </columns>
+    <list-head role="rowgroup">
+        <columns role="row">
+            <name role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.name)}>
+                <button onclick={() => sortBy(SKILL_COLUMN.name)}>
+                    Skill
+                </button>
+            </name>
+            <type role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.type)}>
+                <button onclick={() => sortBy(SKILL_COLUMN.type)}>
+                    Type
+                </button>
+            </type>
+            <cost role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.cost)}>
+                <button onclick={() => sortBy(SKILL_COLUMN.cost)}>
+                    Cost
+                </button>
+            </cost>
+            <description role="columnheader">Description</description>
+        </columns>
+
+        <filters role="row">
+            <name role="cell">{@render nameFilter()}</name>
+            <type role="cell">{@render typeFilter()}</type>
+        </filters>
+    </list-head>
 
     {#each skills as skill (skill.name)}
         <skill role="row" data-type={skill.type}>
