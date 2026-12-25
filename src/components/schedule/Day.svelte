@@ -18,7 +18,7 @@
 
     const times = $derived(day.times.filter(hasShownActivity));
 
-    const isShowingCompleted = $derived(filter.isShowingCompleted(day));
+    const isShowingCompleted = $derived(filter.isShowingCompleted);
     const count = $derived(filter.countCompleted(day));
 
     const buttonText = $derived(
@@ -27,14 +27,14 @@
     );
 
     const onclick = () =>
-        isShowingCompleted ? filter.hideCompleted() : filter.showCompleted(day);
+        isShowingCompleted ? filter.hideCompleted() : filter.showCompleted();
 
 </script>
 
 <day out:leave>
     <header>{date} <weekday>{weekday}</weekday></header>
 
-    {#if filter.offersCompleted(day)}
+    {#if filter.canShowCompleted(day)}
         <button aria-expanded={isShowingCompleted} {onclick}>
             {buttonText}
         </button>

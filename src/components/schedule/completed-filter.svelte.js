@@ -26,15 +26,13 @@ export class CompletedFilter {
     isShown = (activity) => {
         const isUncompleted = !this.#isCompleted(activity);
         const isHeld = this.#timeouts.has(activity);
-        const isCompletedShown =
-            this.#game.shouldShowCompleted || this.isShowingCompleted(activity);
 
-        return isUncompleted || isHeld || isCompletedShown;
+        return isUncompleted || isHeld || this.#isCompletedShown(activity);
     };
 
     hasShownActivity = ({ activities }) => activities.some(this.isShown);
 
-    offersCompleted(day) {
+    canShowCompleted(day) {
         const areCompletedHidden = !this.#game.shouldShowCompleted;
         const hasCompleted = this.countCompleted(day) > 0;
 
@@ -47,23 +45,43 @@ export class CompletedFilter {
         return day.activities.filter(this.#isCompleted).length;
     }
 
-    isShowingCompleted({ date }) {
-        const isShownDay = date.getTime() === this.#completedShownOn;
-
-        return isShownDay && this.#isCurrentDay(date);
+    get isShowingCompleted() {
+        return this.#completedShownOn === this.#currentDay;
     }
 
-    showCompleted(day) {
-        this.#completedShownOn = day.date.getTime();
+    showCompleted() {
+        this.#completedShownOn = this.#game.date.getTime();
     }
 
     hideCompleted() {
         this.#completedShownOn = null;
     }
 
+    #isCompletedShown = (activity) => {
+        const isOnShownDay =
+            this.isShowingCompleted && this.#isCurrentDay(activity.date);
+
+        return this.#game.shouldShowCompleted || isOnShownDay;
+    };
+
     #isCompleted = (activity) => this.#game.activities.isCompleted(activity);
 
-    #isCurrentDay = (date) => date.getTime() === this.#game.date.getTime();
+    #isCurrentDay = (date) => date.getTime() === this.#currentDay;
+
+    // the day shown keeps its place while a line just checked off on it
+    // is held, so the whole day leaves together
+    get #currentDay() {
+        const shownOn = this.#completedShownOn;
+        const gameDay = this.#game.date.getTime();
+
+        return this.#hasLineHeldOn(shownOn) ? shownOn : gameDay;
+    }
+
+    #hasLineHeldOn = (day) => {
+        const isOnThatDay = (activity) => activity.date.getTime() === day;
+
+        return [...this.#timeouts.keys()].some(isOnThatDay);
+    };
 }
 
 export function leave(element) {
