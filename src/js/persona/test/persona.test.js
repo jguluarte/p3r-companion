@@ -29,6 +29,13 @@ describe("a Persona", () => {
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
+
+    test("throws on an unlock line", () => {
+        const unlock = "Pick up an Odd Morsel";
+        const pixie = { ...fixture.raw.pixie, unlock };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
 });
 
 describe("a Persona's fusion", () => {
@@ -146,6 +153,36 @@ describe("a Persona's prerequisites", () => {
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("name the Schedule activity the data gives", () => {
+        const activity = "4-21_odd-morsel";
+        const prerequisite = { activity };
+        const jackFrost = { ...fixture.raw.jackFrost, prerequisite };
+
+        const { prerequisites } = Persona.fromYAML(jackFrost);
+
+        expect(prerequisites.activity).toEqual([activity]);
+    });
+
+    test("name each Schedule activity the data lists", () => {
+        const activity = ["4-21_level-12", "4-21_odd-morsel"];
+        const prerequisite = { activity };
+        const jackFrost = { ...fixture.raw.jackFrost, prerequisite };
+
+        const { prerequisites } = Persona.fromYAML(jackFrost);
+
+        expect(prerequisites.activity).toEqual(activity);
+    });
+
+    test("keep the note the data gives", () => {
+        const note = "Odd Morsel";
+        const prerequisite = { activity: "4-21_odd-morsel", note };
+        const jackFrost = { ...fixture.raw.jackFrost, prerequisite };
+
+        const { prerequisites } = Persona.fromYAML(jackFrost);
+
+        expect(prerequisites.note).toBe(note);
     });
 });
 
