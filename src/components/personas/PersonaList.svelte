@@ -1,15 +1,32 @@
 <script>
+    import { ELEMENT } from "@constants";
+
     import Persona from "./PersonaListEntry.svelte";
 
-    let { personas } = $props();
+    let { personas, children } = $props();
 </script>
 
 <persona-list>
     <columns>
         <heading>Persona</heading>
+        <arcana>Arcana</arcana>
         <level>Lvl</level>
-        <elemental-affinities>Affinities</elemental-affinities>
+
+        <elemental-affinities>
+            {#each Object.values(ELEMENT) as element (element)}
+                <element
+                    data-element={element}
+                    aria-label={element}
+                    title={element}
+                    role="img"
+                ></element>
+            {/each}
+        </elemental-affinities>
     </columns>
+
+    <search>
+        {@render children?.()}
+    </search>
 
     {#each personas as persona (persona.name)}
         <Persona {persona} />

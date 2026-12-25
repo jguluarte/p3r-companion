@@ -1,74 +1,167 @@
 @use "colors" as *;
+@use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "arcana" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
+
+$pip-size: 7px;
 
 bonus {
     display: block;
-    margin: 0 4px $box-gap;
+    margin-bottom: 20px;
 
-    font-size: 14px;
-    font-style: italic;
-    color: $text-color-alt;
+    @include description;
 }
 
 social-bond-list {
-    $narrowest-card: 300px;
-
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
-    gap: $box-gap;
-    margin-bottom: $box-gap;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px 16px;
+
+    @include one-panel-at-a-time {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (width <= $page-width-phone) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+    }
 }
 
 social-bond {
-    @include box;
-
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 8px;
 
-    border-left: 3px solid var(--arcana-color);
+    // The bond's card, a card's shape exactly, with one fact in each zone:
+    // the index, the emblem, who the bond is with, its Arcana, its rank,
+    // and the index again
+    card {
+        $emblem-size: 64px;
 
-    arcana {
-        @include tag;
+        display: grid;
+        grid-template-rows: auto 1fr auto auto auto auto;
+        justify-items: center;
+        gap: 6px;
+        padding: 12px;
 
-        --tag-color: var(--arcana-color);
+        @include card-shape;
 
-        justify-self: start;
-        border-radius: $arcana-corner-radius;
+        text-align: center;
+
+        @include card;
+
+        index {
+            justify-self: start;
+
+            // the index again, turned as a card's far corner is
+            &:last-child {
+                justify-self: end;
+                rotate: 180deg;
+            }
+        }
+
+        emblem {
+            align-self: center;
+
+            &::before {
+                display: block;
+
+                @include arcana-emblem($emblem-size);
+            }
+        }
+
+        character {
+            @include card-name;
+        }
+
+        arcana {
+            @include arcana-tag(14px);
+        }
+
+        // "Rank 4/10" over ten pips, filled to the rank
+        rank {
+            $pip-gap: 4px;
+            $pip-cell: $pip-size + $pip-gap;
+            $filled: calc(var(--rank) * 10%);
+
+            @include field-label;
+
+            value {
+                @include figures;
+                color: $text;
+            }
+
+            &::after {
+                content: "";
+                display: block;
+                width: 10 * $pip-cell;
+                height: $pip-size;
+                margin: 6px auto 0;
+
+                background: linear-gradient(
+                    90deg,
+                    var(--arcana-color) $filled,
+                    $edge $filled
+                );
+                mask: drawing.image(chrome.$pip) left / $pip-cell 100% repeat-x;
+            }
+        }
     }
 
-    rank {
-        @include label;
-        color: $text-color-alt;
-    }
-
-    character,
+    // The rank 10 reward hangs under the card as a stub, so the card keeps
+    // its shape
     reward {
-        grid-column: 1 / -1;
-    }
+        display: block;
+        margin-inline: 10px;
+        padding: 8px 10px 10px;
 
-    character {
-        font-size: 20px;
-        font-weight: 700;
-    }
+        font: 400 13px/1.35 $sans;
+        color: $text-dim;
 
-    reward {
-        font-size: 14px;
+        border: $hairline;
+        border-top: 1px dashed $edge-strong;
+        border-radius: 0 0 $frame-radius $frame-radius;
 
         title {
-            display: block;
-
             @include field-label;
         }
 
         a {
-            @include persona-link;
+            font-weight: 600;
+            color: $text;
         }
 
         item {
             display: block;
         }
+    }
+}
+
+// Before the first bond, one card lies face down
+card-back {
+    display: block;
+    position: relative;
+    width: 150px;
+    margin: 32px auto 16px;
+
+    @include card-shape;
+    @include card-back(8px, $edge);
+    border-radius: $card-radius;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: $frame-inset;
+
+        border: $strong-edge;
+        border-radius: $frame-radius;
+    }
+
+    + p {
+        margin: 0;
+        text-align: center;
+        color: $text-dim;
     }
 }

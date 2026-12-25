@@ -1,74 +1,130 @@
+@use "sass:map";
 @use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "drawings/drawing";
+@use "drawings/elements" as drawings;
+@use "drawings/affinities" as plates;
 
 @each $element, $color in $element-colors {
+    $icon: map.get(drawings.$element-icons, $element);
+
     [data-element="#{$element}"] {
         --element-color: #{$color};
+        --element-icon: #{drawing.image($icon)};
     }
 }
 
+@each $affinity, $plate in plates.$affinity-plates {
+    $icon: map.get(plates.$icon-on-plate, $affinity);
+
+    [data-affinity="#{$affinity}"] {
+        --affinity-plate: #{drawing.image($plate)};
+        --icon-size: #{map.get($icon, "size")};
+        --icon-position: #{map.get($icon, "position")};
+    }
+}
+
+// a normal affinity's icon, as a share of the plate another would have
+$normal-icon-share: 0.72;
+
+// An element under an affinity. The icon says which element and its colour
+// stays the element's; the plate the icon is cut out of says which affinity.
+// --plate-size is set by whatever lists the affinities
+element {
+    display: grid;
+    justify-items: center;
+
+    // the plate, with the element's icon cut out of it
+    &::before {
+        content: "";
+        width: var(--plate-size);
+        aspect-ratio: 1;
+
+        background: var(--element-color);
+        mask:
+            var(--element-icon) var(--icon-position) / var(--icon-size)
+                no-repeat,
+            var(--affinity-plate) center / contain no-repeat;
+        mask-composite: exclude;
+    }
+
+    // with no affinity to show, the element's icon alone, as a column's head
+    &:not([data-affinity])::before {
+        mask: var(--element-icon) center / contain no-repeat;
+    }
+
+    // no plate: the icon alone, smaller and greyed, so it recedes
+    &[data-affinity="normal"]::before {
+        margin: calc((1 - $normal-icon-share) / 2 * var(--plate-size));
+        width: calc($normal-icon-share * var(--plate-size));
+
+        background: tint(var(--element-color), 25%, $edge-strong);
+        mask: var(--element-icon) center / contain no-repeat;
+    }
+
+    // the only dimmed plate
+    &[data-affinity="resist"]::before {
+        background: tint(var(--element-color), 62%);
+    }
+
+    name {
+        @include field-label;
+        font-size: 11px;
+        text-transform: capitalize;
+    }
+
+    // Weak is the one he looks for: the only plate that fills its square, and
+    // the only word in the element's colour
+    affinity {
+        @include tag-words(10px, 0.12em);
+        color: $text;
+    }
+
+    &[data-affinity="weak"] affinity {
+        color: var(--element-color);
+    }
+
+    &[data-affinity="resist"] affinity {
+        color: $text-dim;
+    }
+
+    &[data-affinity="normal"] affinity {
+        visibility: hidden;
+    }
+}
+
+// A Persona's affinities: a row of ten cells, each the element's plate, its
+// name and its affinity's word. A phone lays them five to a row
 elemental-affinities {
+    $elements-in-a-phone-row: 5;
+
+    --plate-size: 36px;
+
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+
+    @media (width <= $page-width-phone) {
+        grid-template-columns: repeat($elements-in-a-phone-row, minmax(0, 1fr));
+        row-gap: 12px;
+    }
+
     element {
-        display: grid;
-        grid-template-areas:
-            "stamp"
-            "element"
-            "affinity";
-        place-items: center;
+        align-content: start;
+        gap: 5px;
+        padding-block: 4px;
 
-        // at the foot of the cell, so the words line up across a row
-        // whether or not a stamp sits above them
-        place-content: end center;
+        border-left: $hairline;
 
-        color: $text-color;
-        background: tint(var(--element-color), 14%, $bg-color);
-
-        // The affinity's stamp, cut from the element's colour
-        &::before {
-            content: "";
-            grid-area: stamp;
-            width: var(--element-stamp-size);
-            aspect-ratio: 1;
-
-            background: var(--element-color);
-            mask: center / contain no-repeat;
+        &:first-child {
+            border-left: 0;
         }
 
-        > name,
-        > acronym {
-            grid-area: element;
-        }
-
-        affinity {
-            grid-area: affinity;
-        }
-
-        &[data-affinity="normal"] {
-            color: $text-color-alt;
-            background: tint(var(--element-color), 12%, $affinity-normal);
-
-            &::before {
-                content: none;
+        @media (width <= $page-width-phone) {
+            &:nth-child(#{$elements-in-a-phone-row}n + 1) {
+                border-left: 0;
             }
-        }
-
-        &[data-affinity="weak"]::before {
-            mask-image: url("../stamps/broken-star.svg");
-        }
-
-        &[data-affinity="resist"]::before {
-            mask-image: url("../stamps/shield.svg");
-        }
-
-        &[data-affinity="null"]::before {
-            mask-image: url("../stamps/no-sign.svg");
-        }
-
-        &[data-affinity="repel"]::before {
-            mask-image: url("../stamps/rebound.svg");
-        }
-
-        &[data-affinity="drain"]::before {
-            mask-image: url("../stamps/heart.svg");
         }
     }
 }

@@ -2,6 +2,7 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 
 * {
     box-sizing: border-box;
@@ -9,8 +10,10 @@
 }
 
 body {
-    color: $text-color;
-    font: 16px/#{$body-line-height} $body-font;
+    font: #{$body-size}/#{$body-line-height} $sans;
+    color: $text;
+    background: $table;
+    -webkit-font-smoothing: antialiased;
 
     &:has(save-conflict) {
         overflow: hidden;
@@ -27,73 +30,43 @@ body {
 a {
     color: inherit;
     text-decoration: none;
-}
 
-acronym {
-    text-transform: capitalize;
-}
-
-h2 {
-    @include title;
+    @include page-link;
 }
 
 button {
-    font: 600 15px $body-font;
-    min-height: $touch-target;
-    padding: 0 14px;
-    border-radius: 10px;
-    border: $edge;
-    background: $bg-color-alt;
-    color: $text-color;
-    cursor: pointer;
-}
-
-$field-inset: 12px;
-
-input[type="search"],
-select {
-    min-height: $touch-target;
-    padding: 0 $field-inset;
-
-    font: inherit;
-    color: $text-color;
-
-    appearance: none;
-    background: $bg-color;
-    border: $edge;
-    border-radius: 8px;
+    @include button;
 }
 
 input[type="search"] {
+    @include search-field;
     width: 100%;
 }
 
-// its arrow is two halves of a square, each cut on the diagonal
 select {
-    $arrow-half: 5px;
-
-    padding-right: calc(2 * $field-inset + 2 * $arrow-half);
-
-    background-image:
-        linear-gradient(45deg, transparent 50%, $text-color-alt 50%),
-        linear-gradient(-45deg, transparent 50%, $text-color-alt 50%);
-    background-repeat: no-repeat;
-    background-position:
-        right calc($field-inset + $arrow-half) center,
-        right $field-inset center;
-    background-size: $arrow-half $arrow-half;
+    @include select-field;
 }
 
 :focus-visible {
-    outline: 2px solid $accent;
+    outline: 2px solid $focus;
     outline-offset: 2px;
+}
+
+// the browser hides a title outside the document's head
+title {
+    display: block;
 }
 
 main {
     max-width: $page-width-desktop;
     margin: auto;
-    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
-        max($page-side-margin, env(safe-area-inset-left));
+    padding: 0 max($page-inset, env(safe-area-inset-right)) $page-inset
+        max($page-inset, env(safe-area-inset-left));
+
+    @media (width <= $page-width-phone) {
+        padding-inline: max($page-inset-phone, env(safe-area-inset-left))
+            max($page-inset-phone, env(safe-area-inset-right));
+    }
 
     &:focus-visible {
         outline: none;
@@ -101,27 +74,15 @@ main {
 }
 
 section {
-    header {
-        @include title;
+    > header {
+        margin-block: $page-inset 12px;
+
+        @include page-title;
     }
 
     none {
         display: block;
-        color: $text-color-alt;
-    }
-
-    > input[type="search"] {
-        display: block;
-        margin-bottom: $box-gap;
-
-        // under the header, on a band of the page's own colour, which the
-        // rows scrolling under it go behind
-        @include search-stays-in-view {
-            position: sticky;
-            top: var(--header-height);
-            z-index: 1;
-
-            box-shadow: 0 0 0 $box-gap $bg-color;
-        }
+        padding-block: 12px;
+        color: $text-dim;
     }
 }

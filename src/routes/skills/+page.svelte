@@ -64,7 +64,7 @@
 <section>
     <header>Skills</header>
 
-    <search>
+    <SkillList {skills} bind:sort>
         <input
             type="search"
             placeholder="Filter by name"
@@ -78,7 +78,5 @@
                 <option value={skillType}>{skillType.toUpperCase()}</option>
             {/each}
         </select>
-    </search>
-
-    <SkillList {skills} bind:sort />
+    </SkillList>
 </section>

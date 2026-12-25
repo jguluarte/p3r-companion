@@ -2,159 +2,147 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "tables" as *;
+@use "tags" as *;
+@use "arcana" as *;
 
 persona-list {
-    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
-    $affinities-column: [affinities] minmax(min-content, 1fr);
+    $columns: [card] auto [name] auto [tags] minmax(0, 1fr);
+    $level-column: [level] 40px;
 
-    --cell-inset: 10px;
+    // one cell for each element's affinity
+    $affinity-cell: 38px;
+    $affinity-cell-upright: 34px;
+
+    --arcana-width: 170px;
+    --affinity-cell: #{$affinity-cell};
 
     display: grid;
-    grid-template-columns: $columns $affinities-column;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: 12px;
-    font-size: 14px;
+    grid-template-columns:
+        $columns [arcana] var(--arcana-width) $level-column
+        [affinities] auto;
+    column-gap: 12px;
 
-    @include list-box;
-
-    @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
-        grid-template-columns: $columns;
+    @include one-panel-at-a-time {
+        --arcana-width: 150px;
+        --affinity-cell: #{$affinity-cell-upright};
     }
 
     columns,
+    search,
     persona {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: subgrid;
-        grid-auto-flow: dense;
-        place-items: center start;
-        padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
     }
 
     arcana {
         grid-column: arcana;
     }
 
-    tags {
-        grid-column: tags;
-
-        // on a phone a long name wraps, so a tag never runs under the level
-        min-width: min-content;
-    }
-
     level {
         grid-column: level;
+        justify-self: end;
     }
 
+    // a cell for each element, with no line between them
     elemental-affinities {
-        display: grid;
         grid-column: affinities;
+        grid-template-columns: repeat(10, var(--affinity-cell));
 
-        @media (width < $page-width-tablet) {
-            display: none;
+        element {
+            padding: 0;
+            border: 0;
         }
     }
 
     columns {
-        $under-search: calc(var(--header-height) + $touch-target + $box-gap);
-
-        position: sticky;
-        top: var(--header-height);
-        padding-block: 8px;
-
-        @include search-stays-in-view {
-            top: $under-search;
-        }
-
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+        @include column-heads;
 
         heading {
-            grid-column: arcana / level;
+            grid-column: card / arcana;
+        }
+
+        elemental-affinities {
+            --plate-size: 16px;
+        }
+    }
+
+    search {
+        @include column-filters;
+
+        input {
+            grid-column: card / arcana;
+
+            @media (width < $page-width-tablet) {
+                grid-column: 1 / -1;
+            }
         }
     }
 
     persona {
-        $pill-edge: 45%;
-
-        padding-block: 2px;
-        border-top: $edge;
-        border-left-color: var(--arcana-color);
+        @include table-row;
 
         > name {
             grid-column: name;
-            font-weight: 600;
+
+            @include row-name;
 
             a {
                 display: block;
-                padding: 12px 0;
+                padding-block: 12px;
             }
         }
 
-        level {
-            font: $label-font;
-            font-size: 13px;
-            color: $text-color-alt;
-        }
-
-        arcana,
-        tag {
-            @include label;
-
-            border: $edge;
-        }
-
-        arcana {
-            padding: 4px 7px 3px;
-
-            line-height: 1;
-            color: var(--arcana-color);
-
-            background: tint(var(--arcana-color), 16%);
-            border-color: tint(var(--arcana-color), $pill-edge);
-            border-radius: $arcana-corner-radius;
+        // a Persona he doesn't hold yet steps back with its empty slot
+        compendium-card[data-registered="false"] + name {
+            font-weight: 500;
+            color: $text-dim;
         }
 
         tags {
+            grid-column: tags;
             display: flex;
+            gap: 6px;
+
+            // on a phone a long name wraps, so a tag never runs under the
+            // level
+            min-width: min-content;
 
             tag {
-                padding: 2px 5px;
-
-                color: $text-color-alt;
-
-                border-radius: 6px;
+                @include tag;
 
                 &.dlc {
-                    color: $dlc;
-                    border-color: tint($dlc, $pill-edge);
+                    @include dlc-tag;
                 }
             }
         }
 
+        arcana {
+            @include arcana-tag(14px);
+        }
+
+        level {
+            @include figures;
+        }
+
+        // in a row an affinity is its plate alone, named by its hover text
         elemental-affinities {
-            --element-stamp-size: 16px;
+            --plate-size: 22px;
 
-            grid-auto-flow: column;
-            grid-auto-columns: minmax(26px, 1fr);
-            gap: 2px;
-
-            font: $label-font;
-            line-height: 1.1;
-
-            name {
+            name,
+            affinity {
                 display: none;
             }
+        }
+    }
 
-            element {
-                padding: 2px 0;
+    // a phone lists each Persona by its card, name and level
+    @media (width < $page-width-tablet) {
+        grid-template-columns: $columns $level-column;
 
-                border-radius: 5px;
-            }
+        :is(columns, persona) > :is(arcana, elemental-affinities) {
+            display: none;
         }
     }
 }

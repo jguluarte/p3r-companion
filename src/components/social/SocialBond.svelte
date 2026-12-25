@@ -10,9 +10,18 @@
 </script>
 
 <social-bond data-arcana={arcana.name}>
-    <arcana>{arcana.name}</arcana>
-    <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
-    <character>{arcana.character}</character>
+    <card>
+        <index aria-hidden="true"></index>
+        <emblem aria-hidden="true"></emblem>
+        <character>{arcana.character}</character>
+        <arcana>{arcana.name}</arcana>
+
+        <rank style:--rank={rank}>
+            Rank <value>{rank}</value>/{MAX_RANK.SOCIAL}
+        </rank>
+
+        <index aria-hidden="true"></index>
+    </card>
 
     {#if game.shouldShowBondRewards}
         <reward>

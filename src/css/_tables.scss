@@ -1,0 +1,40 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+// A table lies flat on the table: no box round it, a rule under its head
+// and a hairline under each row
+
+// The head's first tier: what each column is. It stays under the app header
+// as the rows scroll
+@mixin column-heads {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 1;
+    align-items: center;
+    min-height: $touch-target;
+
+    @include column-label;
+    background: $table;
+}
+
+// The head's second tier: a filter under the column it narrows, so the
+// filters are inside the head and its rule runs under them
+@mixin column-filters {
+    align-items: center;
+    background: $table;
+    border-bottom: $rule;
+
+    @include search-stays-in-view {
+        position: sticky;
+        top: calc(var(--header-height) + $touch-target);
+        z-index: 1;
+    }
+}
+
+@mixin table-row($height: $row-height) {
+    align-items: center;
+    min-height: $height;
+    border-bottom: $hairline;
+}

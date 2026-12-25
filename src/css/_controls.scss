@@ -1,36 +1,160 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
 
-@mixin checked-input {
-    background: $accent;
-    border-color: $accent;
-}
+$check-box-size: 22px;
+
+// A field is drawn shorter than the target a finger gets
+$field-height: 36px;
+$field-inset: 10px;
+$field-icon-size: 14px;
+$field-margin: calc(($touch-target - $field-height) / 2);
 
 @mixin check-box {
-    $size: calc($touch-target / 2);
-
     appearance: none;
-    display: grid;
     flex: none;
-    place-items: center;
-    width: $size;
-    height: $size;
-    margin: 1px 0 0;
+    width: $check-box-size;
+    height: $check-box-size;
+    margin: 0;
 
-    border: 2px solid $text-color-alt;
-    border-radius: 6px;
+    border: 1.5px solid $edge-strong;
+    border-radius: $check-box-radius;
     cursor: pointer;
 
     &:checked {
-        @include checked-input;
+        background: $on drawing.image(chrome.$check, $on-ink) center / 14px
+            no-repeat;
+        border-color: $on;
+    }
+}
+
+@mixin switch {
+    $track-width: $touch-target;
+    $track-height: 26px;
+    $thumb-inset: 3px;
+
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: $track-width;
+    height: $track-height;
+    margin: 0;
+
+    background: $edge;
+    border-radius: calc($track-height / 2);
+    cursor: pointer;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: $thumb-inset auto $thumb-inset $thumb-inset;
+        aspect-ratio: 1;
+
+        background: $text-dim;
+        border-radius: 50%;
+        transition: translate 0.15s;
+    }
+
+    &:checked {
+        background: $on;
 
         &::after {
-            content: "";
-            width: 6px;
-            height: calc($size / 2);
-            border: solid $bg-color;
-            border-width: 0 3px 3px 0;
-            transform: rotate(45deg) translate(-1px, -1px);
+            translate: $track-width - $track-height;
+            background: $on-ink;
         }
     }
+}
+
+@mixin button {
+    min-height: $touch-target;
+    padding: 0 18px;
+
+    font: 600 15px/1 $sans;
+    color: $text-bright;
+
+    background: $raised;
+    border: $strong-edge;
+    border-radius: $button-radius;
+    cursor: pointer;
+}
+
+// the one a tray or a dialog is there for
+@mixin primary-button {
+    color: $on-ink;
+    background: $on;
+    border-color: $on;
+}
+
+// a button with no box, for what is beside the point of its line
+@mixin quiet-button {
+    padding: 0 8px;
+
+    font-weight: 500;
+    color: $text-dim;
+    text-decoration: underline 1px $edge-strong;
+    text-underline-offset: $underline-offset;
+
+    background: none;
+    border: 0;
+}
+
+// A text input or a select. Its box is the field's height, inside a clear
+// margin that takes it to a touch target
+@mixin field {
+    appearance: none;
+    height: $touch-target;
+    padding: 0 $field-inset;
+
+    font: 400 15px/1 $sans;
+    color: $text;
+
+    background-color: $table;
+    background-clip: padding-box;
+    background-repeat: no-repeat;
+    border: $field-margin solid transparent;
+    border-radius: calc($field-radius + $field-margin);
+    box-shadow: inset 0 0 0 1px $edge-strong;
+
+    // round its box, not its margin
+    outline-offset: calc(2px - $field-margin);
+
+    &::placeholder {
+        color: $text-faint;
+    }
+}
+
+// led by a magnifier, and cleared by a cross once it holds text
+@mixin search-field {
+    $icon-space: calc(2 * $field-inset + $field-icon-size);
+
+    @include field;
+    padding-left: $icon-space;
+
+    background-image: drawing.image(chrome.$search, $text-faint);
+    background-position: $field-inset center;
+    background-size: $field-icon-size;
+
+    &::-webkit-search-cancel-button {
+        appearance: none;
+
+        @include drawing.drawn(drawing.image(chrome.$close), $field-icon-size);
+        color: $text-dim;
+        cursor: pointer;
+    }
+}
+
+// always prints what it is set to, then a chevron
+@mixin select-field {
+    $chevron-size: 12px;
+
+    @include field;
+    padding-right: calc(2 * $field-inset + $chevron-size);
+
+    background-image: drawing.image(chrome.$chevron-down, $text-dim);
+    background-position: right $field-inset center;
+    background-size: $chevron-size;
+    cursor: pointer;
 }

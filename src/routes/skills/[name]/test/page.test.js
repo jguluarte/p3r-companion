@@ -6,6 +6,7 @@ import {
     describe,
     expect,
     test,
+    vi,
 } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
@@ -18,6 +19,10 @@ import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 
 import { load } from "../+page.js";
 import SkillPage from "../+page.svelte";
+
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
 
 let skills;
 let game;
@@ -35,6 +40,7 @@ beforeEach(() => {
     const { omoikane, pixie, arsene } = fixture;
 
     game = new Game({ personas: [omoikane, pixie, arsene] });
+    page.data.game = game;
 });
 
 afterEach(cleanup);

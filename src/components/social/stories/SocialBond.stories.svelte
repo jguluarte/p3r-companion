@@ -1,6 +1,9 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { page } from "$app/state";
+
+    import { MAX_RANK } from "@constants";
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import * as arcana from "@js/arcana/test/fixtures.js";
@@ -28,6 +31,12 @@
 
     const newGame = new Game();
     const showingRewards = new Game({ save: { show_bond_rewards: true } });
+
+    // the Arcana as it is, its bond with nobody the game names
+    const withAFriend = ({ name }) => ({ name, character: "A friend" });
+    const rankOfCard = (index) => (index % MAX_RANK.SOCIAL) + 1;
+
+    const everyArcana = () => [...page.data.arcana.values()];
 </script>
 
 {#snippet inList(args)}
@@ -47,3 +56,16 @@
     args={{ arcana: arcana.magician, rewardPersona: persona.jackFrost }}
     parameters={inGame(showingRewards)}
 />
+
+<Story name="Every Arcana" parameters={inGame(newGame)} asChild>
+    <main>
+        <social-bond-list>
+            {#each everyArcana() as arcana, index (arcana.name)}
+                <SocialBond
+                    arcana={withAFriend(arcana)}
+                    rank={rankOfCard(index)}
+                />
+            {/each}
+        </social-bond-list>
+    </main>
+</Story>

@@ -3,6 +3,7 @@
 
     import PageTitle from "@components/PageTitle.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
+    import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
     let { data } = $props();
 
@@ -48,8 +49,10 @@
 
         {#each filtered_learners as persona (persona.name)}
             <persona role="listitem" data-arcana={persona.arcana}>
-                <level>Lvl {levelLearned(persona)}</level>
+                <CompendiumCard {persona} />
                 <name><PersonaLink {persona} /></name>
+                <arcana>{persona.arcana}</arcana>
+                <level>Lvl {levelLearned(persona)}</level>
             </persona>
         {/each}
 

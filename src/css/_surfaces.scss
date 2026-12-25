@@ -1,43 +1,95 @@
 @use "colors" as *;
 @use "layout" as *;
 
-$edge: 1px solid $border;
+// between rows
+$hairline: 1px solid $edge;
 
-$box-gap: 12px;
-$box-inset: 12px;
-$box-corner-radius: 10px;
+// under a table's column heads
+$rule: 2px solid $edge-strong;
 
-// the box each of a Persona's panels and a Social Bond's card is drawn in
-@mixin box {
-    padding: $box-inset;
+// round a control, a panel or a tray
+$strong-edge: 1px solid $edge-strong;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: $box-corner-radius;
+$tag-radius: 2px;
+$small-card-radius: 3px;
+$check-box-radius: 4px;
+$field-radius: 6px;
+$button-radius: 8px;
+$card-radius: 10px;
+$tray-radius: 12px;
+
+// a card's printed inner frame line, this far in from its edge
+$frame-inset: 5px;
+$frame-radius: 6px;
+
+$panel-inset: 16px;
+$tray-inset: 20px;
+
+// Five wide to seven tall, as a playing card is
+$card-wide: 5;
+$card-tall: 7;
+
+@mixin card-shape {
+    aspect-ratio: #{$card-wide} / #{$card-tall};
 }
 
-// the box a list of rows, such as the Persona list, is drawn in, its rows
-// running to its edges
-@mixin list-box {
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 12px;
-    overflow: clip;
+// A card of the deck: its face, a frame in its Arcana's colour and a printed
+// frame line inside that. Only what belongs to an Arcana is a card
+@mixin card {
+    position: relative;
+
+    background: $card-face;
+    border: 1px solid tint(var(--arcana-color), 60%, $card-face);
+    border-radius: $card-radius;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: $frame-inset;
+
+        border: 1px solid tint(var(--arcana-color), 30%, $card-face);
+        border-radius: $frame-radius;
+        pointer-events: none;
+    }
+}
+
+// A card's back: two crossed sets of lines $spacing apart. What the page
+// hides, or doesn't have yet, lies face down
+@mixin card-back($spacing, $line) {
+    $lines:
+        $line 0 1px,
+        transparent 1px $spacing;
+
+    background:
+        repeating-linear-gradient(45deg, $lines),
+        repeating-linear-gradient(-45deg, $lines), $rail;
+    border: $strong-edge;
+}
+
+// what a row of page tabs is joined to
+@mixin panel {
+    padding: $panel-inset;
+
+    background: $card-face;
+    border: $strong-edge;
+    border-radius: $card-radius;
 }
 
 // a surface drawn above the page, such as the settings
-@mixin raised-surface {
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 14px;
-    box-shadow: 0 16px 40px $shadow;
+@mixin tray {
+    padding: $tray-inset;
+
+    background: $card-face;
+    border: $strong-edge;
+    border-radius: $tray-radius;
+    box-shadow: 0 24px 60px $shadow;
 }
 
-// a box centered over the overlay, a page side margin from the screen's edges
-@mixin centered-box {
+// a box centered over the overlay, a page inset from the screen's edges
+@mixin centered-box($widest) {
     position: fixed;
-    inset: 0 $page-side-margin;
+    inset: 0 $page-inset-phone;
     height: fit-content;
-    max-width: $page-width-phone;
+    max-width: $widest;
     margin: auto;
 }

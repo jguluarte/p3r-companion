@@ -1,0 +1,54 @@
+@use "colors" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+$tag-height: 18px;
+$pennant-notch: 6px;
+
+// A tag is the only label that is a shape. Its form says what sort of tag it
+// is and --tag-color says which one. With nothing known about it, it is a
+// quiet outline
+@mixin tag {
+    display: inline-flex;
+    align-items: center;
+    height: $tag-height;
+    padding: 0 6px;
+
+    @include tag-words;
+    white-space: nowrap;
+    color: $text-dim;
+
+    border-radius: $tag-radius;
+    box-shadow: inset 0 0 0 1px $edge-strong;
+}
+
+// what sort of thing a line is: a filled chip, inked in the table's colour
+@mixin filled-tag {
+    color: $table;
+    background: var(--tag-color);
+    box-shadow: none;
+}
+
+// a flag on a line, such as one that can be missed: a pennant
+@mixin pennant-tag {
+    $notch: calc(100% - $pennant-notch);
+
+    @include filled-tag;
+    padding-right: 6px + $pennant-notch;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, $notch 50%, 100% 100%, 0 100%);
+}
+
+// where a line happens: an outlined chip
+@mixin place-tag {
+    color: var(--tag-color);
+    box-shadow: inset 0 0 0 1px tint(var(--tag-color), 70%);
+}
+
+// what comes with a DLC pack, an add-on and not the base: a dashed outline
+@mixin dlc-tag {
+    color: $dlc;
+    box-shadow: none;
+    outline: 1px dashed $dlc;
+    outline-offset: -1px;
+}

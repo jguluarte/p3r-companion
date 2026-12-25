@@ -27,7 +27,13 @@
     <Answers answers={activity.answers} />
 {/snippet}
 
-<activity class={flags} class:story data-type={activity.type} {...rest}>
+<activity
+    class={flags}
+    class:story
+    data-type={activity.type}
+    data-arcana={activity.arcana}
+    {...rest}
+>
     <label>
         <input type="checkbox" checked={isCompleted} {onchange} />
 

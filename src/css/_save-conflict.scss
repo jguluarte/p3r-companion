@@ -2,13 +2,16 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
+
+$dialog-width: 560px;
 
 overlay {
     position: fixed;
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($bg-color, 50%);
+    background: tint($table, 50%);
     backdrop-filter: blur(4px);
 
     // fixed doesn't cover the page while iOS scrolls it, so on touch
@@ -21,36 +24,54 @@ overlay {
     }
 }
 
+// The two saves are two things of one shape, so the choice is between two
+// times and not two button labels
 save-conflict {
-    @include centered-box;
+    @include centered-box($dialog-width);
     z-index: $overlay-layer;
-    padding: 20px;
 
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
 
-    @include raised-surface;
+    @include tray;
 
-    header,
-    save {
-        flex-basis: 100%;
+    @media (width <= $page-width-phone) {
+        grid-template-columns: 1fr;
     }
 
     header {
-        @include title;
-        margin: 0;
+        grid-column: 1 / -1;
+
+        @include tray-title;
     }
 
+    // its button at its foot, level with the other's whatever the times'
+    // lengths
     save {
-        color: $text-color-alt;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        gap: 12px;
+        padding: 14px;
+
+        background: $rail;
+        border: $strong-edge;
+        border-radius: $card-radius;
     }
 
-    time {
-        color: $text-color;
+    last-saved {
+        display: grid;
+        gap: 6px;
+
+        @include field-label;
+
+        time {
+            @include figures(22px);
+            color: $text-bright;
+        }
     }
 
     button {
-        flex: 1;
+        @include primary-button;
     }
 }

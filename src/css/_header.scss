@@ -2,6 +2,16 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "time-of-day" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
+
+$bar-height: 60px;
+$bar-height-phone: 56px;
+$tabs-height-phone: 46px;
+
+// under the current tab, and no other label is marked by one
+$diamond-size: 7px;
 
 @function header-inset($side) {
     $page-inset: calc((100% - $page-width-desktop) / 2);
@@ -10,6 +20,7 @@
 }
 
 body {
+    // Nothing in the bar has a hue
     app-header {
         position: sticky;
         top: 0;
@@ -17,65 +28,83 @@ body {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0 12px;
-        padding-top: 4px;
+        gap: 0 8px;
         padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
-        border-bottom: $edge;
 
-        @media (width < $page-width-tablet) {
-            row-gap: 6px;
-        }
+        background: $rail;
+        border-bottom: $hairline;
 
         group {
             display: flex;
-            flex: 2 1 280px;
             align-items: center;
             gap: 8px;
-        }
-
-        nav {
-            display: flex;
-            gap: 2px;
-            flex: 1 1 400px;
+            min-height: $bar-height;
 
             @media (width < $page-width-tablet) {
-                border-top: $edge;
+                flex: 1 0 100%;
+                min-height: $bar-height-phone;
+            }
+        }
+
+        // The sections' tabs look the same at every size: the bar's only
+        // italic, mixed case, in no box. Only their spacing moves
+        nav {
+            display: flex;
+            gap: 4px;
+            margin-left: auto;
+
+            @media (width < $page-width-tablet) {
+                flex: 1 0 100%;
+                justify-content: space-between;
+                margin-inline: -8px;
             }
 
-            tab {
-                flex: 1;
+            a {
+                $current: '[aria-current="page"]';
+
+                position: relative;
                 display: grid;
+                place-items: center;
+                height: $bar-height;
+                padding: 0 18px;
 
-                @include tab;
+                font: italic 700 20px/1 $serif;
+                letter-spacing: 0.01em;
+                color: $text-dim;
 
-                &:has([aria-current="page"]) {
-                    @include selected-tab;
+                &:hover,
+                &:focus-visible {
+                    text-decoration: none;
+                    color: $text-bright;
                 }
 
-                a {
-                    display: grid;
-                    place-items: center;
+                &#{$current} {
+                    color: $text-bright;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        bottom: 9px;
+                        left: calc(50% - $diamond-size / 2);
+                        width: $diamond-size;
+                        height: $diamond-size;
+
+                        background: $on;
+                        rotate: 45deg;
+                    }
+                }
+
+                @media (width < $page-width-tablet) {
+                    height: $tabs-height-phone;
+                    padding: 0 8px;
+                    font-size: 19px;
+
+                    &#{$current}::after {
+                        bottom: 4px;
+                    }
                 }
             }
         }
-    }
-}
-
-// ===========================
-// Tabs
-// ===========================
-
-// a tab that shows its panel, in the look of the header's sections
-[role="tab"] {
-    background: none;
-    border: 0;
-    border-radius: 0;
-
-    @include tab;
-
-    &[aria-selected="true"] {
-        @include selected-tab;
     }
 }
 
@@ -83,44 +112,27 @@ body {
 // Game state
 // ===========================
 
+// the game's date and its time of day
 .game-state {
-    flex: 1;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
 
-    font: 13px/1.2 $body-font;
-    text-align: left;
-    color: $text-color-alt;
-
-    background: $bg-color;
-    border-color: transparent;
-
-    &:hover {
-        border-color: $border;
-    }
-
-    @media (width >= $page-width-tablet) {
-        font-size: 15px;
-    }
-
-    @media (width < $page-width-tablet) {
-        min-height: $bar-button-size;
-        border-color: $border;
-    }
+    background: none;
+    border-color: $edge;
 
     b {
-        color: $text-color;
-        font-weight: 600;
+        font: 700 22px/1 $serif;
+        font-variant-numeric: lining-nums;
+        color: $text-bright;
     }
 
     time-of-day {
-        @include time-of-day;
+        @include time-of-day-label;
 
-        @media (width >= $page-width-tablet) {
-            font-size: 13px;
+        &[data-time="dark_hour"] {
+            @include dark-hour-label;
         }
     }
 }

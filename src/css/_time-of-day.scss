@@ -1,0 +1,62 @@
+@use "colors" as *;
+@use "type" as *;
+
+$dial-size: 12px;
+
+// How far through the day each time of day is, keyed as constants.js names
+// them. Daytime is the whole school day, and has a dial of its own below
+$day-phases: (
+    "early_morning": 0.1,
+    "morning": 0.25,
+    "lunch": 0.4,
+    "afternoon": 0.55,
+    "after_school": 0.7,
+    "evening": 0.85,
+    "dark_hour": 1,
+);
+
+@each $time, $phase in $day-phases {
+    [data-time="#{$time}"] {
+        --day-phase: #{$phase};
+    }
+}
+
+// the top half of the dial, a dome
+[data-time="daytime"] {
+    --day-phase: 0.5;
+    --dial-turn: -90deg;
+}
+
+// A time of day's name, led by a dial filled clockwise from the top by how
+// far through the day it is. No other label has a dial
+@mixin time-of-day-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    font: 600 12px/1 $condensed;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: $text-dim;
+
+    &::before {
+        content: "";
+        flex: none;
+        width: $dial-size;
+        height: $dial-size;
+
+        background: conic-gradient(
+            from var(--dial-turn, 0deg),
+            currentcolor calc(var(--day-phase) * 1turn),
+            transparent 0
+        );
+        border-radius: 50%;
+        box-shadow: 0 0 0 1.5px currentcolor;
+    }
+}
+
+// the Dark Hour is Tartarus's, and takes its violet
+@mixin dark-hour-label {
+    color: $night-violet;
+}

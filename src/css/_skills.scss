@@ -2,56 +2,76 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "tables" as *;
+@use "arcana" as *;
+@use "skill-types" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
 
-search {
+// a skill's type, as its icon and its name, both in the type's colour
+@mixin skill-type($icon-size: 16px) {
     display: flex;
+    align-items: center;
     gap: 8px;
-    margin-bottom: $box-gap;
 
-    select {
-        flex: none;
+    font: 500 14px/1.3 $sans;
+    text-transform: capitalize;
+    color: var(--type-color);
+
+    &::before {
+        @include skill-type-icon($icon-size);
     }
 }
 
 skill-list {
-    $columns: [name] auto [type] auto;
-
-    --cell-inset: 10px;
+    $columns: [name] minmax(140px, 232px) [type] 160px [cost] 64px;
 
     display: grid;
-    grid-template-columns: $columns [cost] auto [description] 1fr;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: $box-gap;
-    font-size: 14px;
-
-    @include list-box;
+    grid-template-columns: $columns [description] 1fr;
+    column-gap: 20px;
 
     // on a phone a skill's description runs under its name, type and cost
     @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
-        grid-template-columns: $columns [cost] 1fr;
+        grid-template-columns: [name] 1fr [type] auto [cost] auto;
+        column-gap: 12px;
     }
 
     columns,
+    search,
     skill {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: subgrid;
-        padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
     }
 
-    columns {
-        position: sticky;
-        top: var(--header-height);
-        align-items: center;
+    name {
+        grid-column: name;
+    }
 
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+    type {
+        grid-column: type;
+    }
+
+    cost {
+        grid-column: cost;
+        justify-self: end;
+    }
+
+    description {
+        grid-column: description;
+    }
+
+    // A column that sorts is a button with an arrow: the sorted one bright,
+    // with which way it runs
+    columns {
+        $sort-arrow-size: 12px;
+
+        @include column-heads;
 
         button {
+            display: flex;
+            align-items: center;
+            gap: 4px;
             padding: 0;
 
             font: inherit;
@@ -60,19 +80,28 @@ skill-list {
             color: inherit;
 
             background: none;
-            border: none;
+            border: 0;
+
+            &::after {
+                content: "";
+
+                @include drawing.drawn(
+                    drawing.image(chrome.$sort-none),
+                    $sort-arrow-size
+                );
+            }
         }
 
         [aria-sort] button {
-            color: $text-color;
+            color: $text-bright;
         }
 
         [aria-sort="ascending"] button::after {
-            content: " ↑" / "";
+            mask-image: drawing.image(chrome.$sort-asc);
         }
 
         [aria-sort="descending"] button::after {
-            content: " ↓" / "";
+            mask-image: drawing.image(chrome.$sort-desc);
         }
 
         description {
@@ -82,51 +111,116 @@ skill-list {
         }
     }
 
+    // Each filter under the column it narrows. On a phone the two share the
+    // row, the search taking what the Type leaves
+    search {
+        @include column-filters;
+
+        input {
+            grid-column: name;
+        }
+
+        select {
+            grid-column: type;
+            text-transform: capitalize;
+        }
+
+        @media (width < $page-width-tablet) {
+            display: flex;
+            gap: 4px;
+
+            input {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+    }
+
     skill {
-        align-items: baseline;
-        row-gap: 2px;
-        padding-block: 10px;
-        border-top: $edge;
-        border-left-color: var(--type-color);
+        padding-block: 6px;
 
-        @include skill-details;
+        @include table-row;
 
-        name a {
-            text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 70%);
-            text-underline-offset: $underline-offset;
+        name {
+            @include row-name;
+        }
+
+        type {
+            @include skill-type;
+        }
+
+        cost {
+            @include skill-cost;
         }
 
         description {
+            @include description;
+
             @media (width < $page-width-tablet) {
                 grid-column: name / -1;
             }
         }
     }
-
-    none {
-        grid-column: 1 / -1;
-        padding: 12px var(--cell-inset);
-
-        color: $text-color-alt;
-
-        border-top: $edge;
-    }
 }
 
 main {
-    // a skill's own page, headed by its name, type and cost as a page's title
+    $page-width-skill: 920px;
+    $skill-column-gap: 32px;
+
+    // A skill's own page: the skill on the left, who has it on the right
+    &:has(> skill) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 24px $skill-column-gap;
+        max-width: calc($page-width-skill + 2 * $page-inset);
+        padding-top: $page-inset;
+
+        @media (width < $page-width-tablet) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    // headed by its name as the page's title, then its type and its cost
     > skill {
         display: grid;
-
-        @include skill-details;
+        gap: 14px;
 
         header {
             display: flex;
+            flex-wrap: wrap;
             align-items: baseline;
-            gap: $box-gap;
+            gap: 10px 18px;
+        }
 
-            @include title;
+        name {
+            flex-basis: 100%;
+
+            @include page-title;
+        }
+
+        type {
+            @include skill-type(18px);
+            font-size: $body-size;
+        }
+
+        cost {
+            @include skill-cost;
+
+            &::before {
+                content: "Cost";
+                margin-right: 6px;
+
+                @include field-label;
+            }
+
+            &:empty {
+                display: none;
+            }
+        }
+
+        description {
+            font-size: 17px;
         }
     }
 
@@ -135,43 +229,72 @@ main {
     > learners,
     > used-by {
         display: grid;
-        gap: $box-gap;
-        margin-block: $box-gap;
-
-        @include box;
+        padding-top: 14px;
 
         header {
             grid-column: 1 / -1;
+            margin-bottom: 4px;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-label;
         }
     }
 
-    // each Persona by the level it learns the skill at, as a Persona's moves
-    // are listed
+    // each Persona by its card and name, its Arcana, and the level it learns
+    // the skill at
     > learners {
-        grid-template-columns: [learned] auto [name] 1fr;
+        grid-template-columns:
+            [card] auto [name] 1fr
+            [arcana] auto [level] auto;
+        column-gap: 12px;
 
-        persona {
+        persona,
+        hidden {
             grid-column: 1 / -1;
             display: grid;
             grid-template-columns: subgrid;
-            align-items: baseline;
+
+            @include table-row;
+        }
+
+        name {
+            @include row-name;
+        }
+
+        compendium-card[data-registered="false"] + name {
+            font-weight: 500;
+            color: $text-dim;
+        }
+
+        arcana {
+            @include arcana-tag(14px);
+            color: $text-dim;
         }
 
         level {
-            @include tag;
-            text-align: center;
+            justify-self: end;
+
+            @include figures(15px);
         }
 
-        a {
-            @include persona-link;
-        }
-
+        // the learners the page hides lie face down
         hidden {
-            grid-column: 1 / -1;
-            color: $text-color-alt;
+            color: $text-dim;
+
+            &::before {
+                content: "";
+                width: 20px;
+                height: 28px;
+
+                @include card-back(4px, $edge-strong);
+                border-radius: $small-card-radius;
+            }
         }
+    }
+
+    > used-by party-member {
+        display: flex;
+        align-items: center;
+        min-height: $row-height;
+        border-bottom: $hairline;
     }
 }

@@ -1,14 +1,20 @@
 <script>
+    import { page } from "$app/state";
+
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
+    import CompendiumCard from "./CompendiumCard.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
 
     const id = $props.id();
 
+    const { compendium } = page.data.game;
+
     const isFusable = $derived(!persona.isDLC);
+    const isRegistered = $derived(compendium.has(persona));
 
     let isFusionChosen = $state(false);
 
@@ -17,40 +23,53 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <header>
-        <name>{persona.name}</name>
-        <arcana>{persona.arcana}</arcana>
-        <level>Lvl <value>{persona.level}</value></level>
+    <card>
+        <header>
+            <index aria-hidden="true"></index>
+            <name>{persona.name}</name>
+            <arcana>{persona.arcana}</arcana>
 
-        {#if persona.heartItem}
-            <heart-item>
-                <title>Heart item</title>
-                <item>{persona.heartItem}</item>
-            </heart-item>
-        {/if}
+            <facts>
+                <level>Level <value>{persona.level}</value></level>
 
-        {#if isFusable}
-            <tablist role="tablist">
-                <button
-                    id="{id}-battle"
-                    role="tab"
-                    aria-selected={!isFusionChosen}
-                    onclick={showBattle}
-                >
-                    Battle
-                </button>
+                {#if persona.heartItem}
+                    <heart-item>
+                        <title>Heart item</title>
+                        <item>{persona.heartItem}</item>
+                    </heart-item>
+                {/if}
+            </facts>
 
-                <button
-                    id="{id}-fusion"
-                    role="tab"
-                    aria-selected={isFusionChosen}
-                    onclick={showFusion}
-                >
-                    Fusion
-                </button>
-            </tablist>
-        {/if}
-    </header>
+            <registered>
+                <CompendiumCard {persona} aria-hidden="true" />
+                {isRegistered ? "Registered" : "Not registered"}
+            </registered>
+        </header>
+
+        <Stats {persona} />
+    </card>
+
+    {#if isFusable}
+        <tablist role="tablist">
+            <button
+                id="{id}-battle"
+                role="tab"
+                aria-selected={!isFusionChosen}
+                onclick={showBattle}
+            >
+                Battle
+            </button>
+
+            <button
+                id="{id}-fusion"
+                role="tab"
+                aria-selected={isFusionChosen}
+                onclick={showFusion}
+            >
+                Fusion
+            </button>
+        </tablist>
+    {/if}
 
     {#key persona}
         <battle
@@ -58,9 +77,8 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
+            <title>Affinities</title>
             <ElementalAffinities {persona} />
-
-            <Stats {persona} />
 
             <Moveset {persona} />
         </battle>

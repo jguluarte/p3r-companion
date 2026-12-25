@@ -47,6 +47,8 @@
             {/each}
         </social-bond-list>
     {:else}
+        <card-back aria-hidden="true"></card-back>
+
         <p>
             Keep playing to unlock your first social bond!
         </p>

@@ -3,6 +3,7 @@
 
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import Compendium from "@components/personas/Compendium.svelte";
+    import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
     let { persona } = $props();
 
@@ -26,6 +27,7 @@
 >
     <label>
         <Compendium {persona} />
+        <CompendiumCard {persona} aria-hidden="true" />
 
         <text>
             <PersonaLink {persona} />
