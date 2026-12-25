@@ -29,3 +29,5 @@
 {/snippet}
 
 <Story name="Normal, DLC and Special" args={{ personas }} />
+
+<Story name="No Persona" args={{ personas: [] }} />

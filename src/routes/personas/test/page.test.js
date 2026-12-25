@@ -1,6 +1,6 @@
 import { tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
@@ -29,6 +29,12 @@ function listedNames() {
     return screen.getAllByRole("link").map((link) => link.textContent);
 }
 
+function search(text) {
+    const searchbox = screen.getByRole("searchbox");
+
+    return fireEvent.input(searchbox, { target: { value: text } });
+}
+
 describe("the Personas page", () => {
     test("lists the Personas available in the game", () => {
         render(Personas, { props: { data: page.data } });
@@ -43,5 +49,35 @@ describe("the Personas page", () => {
         await tick();
 
         expect(listedNames()).toEqual(["Jack Frost", "Black Frost"]);
+    });
+});
+
+describe("searching the Personas page", () => {
+    beforeEach(() => {
+        const personas = [fixture.pixie, fixture.jackFrost];
+
+        page.data.game = new Game({ personas });
+    });
+
+    test("lists every Persona while the search is empty", () => {
+        render(Personas, { props: { data: page.data } });
+
+        expect(listedNames()).toEqual(["Pixie", "Jack Frost"]);
+    });
+
+    test("lists the Personas whose name holds the search", async () => {
+        render(Personas, { props: { data: page.data } });
+
+        await search("Frost");
+
+        expect(listedNames()).toEqual(["Jack Frost"]);
+    });
+
+    test("lists no Persona when no name holds the search", async () => {
+        render(Personas, { props: { data: page.data } });
+
+        await search("Nekomata");
+
+        expect(screen.queryAllByRole("link")).toHaveLength(0);
     });
 });
