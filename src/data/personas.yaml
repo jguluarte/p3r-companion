@@ -1,6 +1,7 @@
 - name: Orpheus
   arcana: fool
   level: 1
+  # was noted: inheritance as megatenwiki writes it ('Wind A')
   inheritance: wind a
   stats:
     strength: 2
@@ -26,6 +27,7 @@
 - name: Slime
   arcana: fool
   level: 12
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: almighty
   stats:
     strength: 10
@@ -74,6 +76,7 @@
 - name: Legion
   arcana: fool
   level: 26
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: almighty
   heart_item: Unbreakable Cage
   stats:
@@ -108,6 +111,7 @@
     - Jack Frost
     - Jack-o'-Lantern
     - King Frost
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: almighty
   heart_item: Black Frostbite
   stats:
@@ -140,6 +144,7 @@
 - name: Ose
   arcana: fool
   level: 41
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: almighty
   stats:
     strength: 32
@@ -193,6 +198,7 @@
   arcana: fool
   level: 54
   unlock: Pentagram Stone (Tartarus floor 143, Isolated Castle)
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: almighty
   stats:
     strength: 35
@@ -217,6 +223,7 @@
 - name: Loki
   arcana: fool
   level: 69
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: almighty
   stats:
     strength: 48
@@ -252,6 +259,7 @@
     - Shiki-Ouji
     - Kikuri-Hime
   unlock: Fool Social Link (S.E.E.S.) max rank
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: pierce b
   heart_item: Susano-o's Cloth
   stats:
@@ -318,6 +326,7 @@
     - Helel
     - Messiah
   unlock: Colorless Mask (all Social Links maxed)
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: almighty
   stats:
     strength: 63
@@ -347,6 +356,7 @@
 - name: Nekomata
   arcana: magician
   level: 3
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: wind a
   stats:
     strength: 4
@@ -373,6 +383,7 @@
 - name: Jack Frost
   arcana: magician
   level: 8
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: ice a
   heart_item: Frost Cap
   stats:
@@ -401,6 +412,7 @@
 - name: Jack-o'-Lantern
   arcana: magician
   level: 15
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: fire a
   heart_item: Jacktite
   stats:
@@ -428,6 +440,7 @@
   arcana: magician
   level: 19
   unlock: Small Cheongsam (Elizabeth's request)
+  # was noted: inheritance as megatenwiki writes it ('Fire A')
   inheritance: fire a
   heart_item: Soul Sea Driblet
   stats:
@@ -479,6 +492,7 @@
 - name: Sati
   arcana: magician
   level: 29
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: fire a
   heart_item: Soul Sea Driblet
   stats:
@@ -506,6 +520,7 @@
 - name: Orobas
   arcana: magician
   level: 39
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: fire a
   stats:
     strength: 22
@@ -557,6 +572,7 @@
 - name: Rangda
   arcana: magician
   level: 50
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: fire d
   heart_item: Soul Sea Droplet
   stats:
@@ -588,6 +604,7 @@
   arcana: magician
   level: 60
   unlock: Junpei's Linked Episodes (Baseball Glove)
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: fire a
   heart_item: Blazing Flame
   stats:
@@ -618,6 +635,7 @@
   arcana: magician
   level: 74
   unlock: Magician rank 10 (Handmade Choker)
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: slash b
   heart_item: Sword God Steel
   stats:
@@ -648,6 +666,7 @@
 - name: Apsaras
   arcana: priestess
   level: 2
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: ice b
   stats:
     strength: 2
@@ -673,6 +692,7 @@
 - name: Unicorn
   arcana: priestess
   level: 11
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: recovery
   heart_item: Alicorn
   stats:
@@ -703,6 +723,7 @@
 - name: High Pixie
   arcana: priestess
   level: 20
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: elec a
   stats:
     strength: 11
@@ -751,6 +772,7 @@
 - name: Sarasvati
   arcana: priestess
   level: 32
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: recovery
   heart_item: Soul Sea Driblet
   stats:
@@ -780,6 +802,7 @@
 - name: Ganga
   arcana: priestess
   level: 41
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: ice a
   stats:
     strength: 24
@@ -810,6 +833,7 @@
     - Sati
     - Sarasvati
     - Dakini
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: magic a
   heart_item: Soul Sea Droplet
   stats:
@@ -863,6 +887,7 @@
 - name: Kikuri-Hime
   arcana: priestess
   level: 61
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: magic a
   heart_item: Soul Sea Drop
   stats:
@@ -894,6 +919,7 @@
   arcana: priestess
   level: 75
   unlock: Priestess rank 10 (Headphones)
+  # was noted: inheritance type not found (megatenwiki P3R section unreachable)
   inheritance: ice a
   heart_item: Preceptress Silk
   stats:
@@ -951,6 +977,7 @@
 - name: Yakshini
   arcana: empress
   level: 32
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice a
   stats:
     strength: 33
@@ -1003,6 +1030,7 @@
 - name: Hariti
   arcana: empress
   level: 48
+  # was noted: inheritance type not found in any source fetched
   inheritance: recovery
   stats:
     strength: 24
@@ -1051,6 +1079,7 @@
 - name: Gabriel
   arcana: empress
   level: 62
+  # was noted: inheritance type not found in any source fetched
   inheritance: elec l
   heart_item: Soul Sea Drop
   stats:
@@ -1083,6 +1112,7 @@
 - name: Skadi
   arcana: empress
   level: 68
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice a
   heart_item: Shadow Lipstick
   stats:
@@ -1114,6 +1144,7 @@
 - name: Mother Harlot
   arcana: empress
   level: 77
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice a
   heart_item: Soul Sea Drop
   stats:
@@ -1148,6 +1179,7 @@
   arcana: empress
   level: 84
   unlock: Empress rank 10 (Motorcycle Key)
+  # was noted: inheritance type not found in any source fetched
   inheritance: recovery
   heart_item: Black Pillar Shard
   stats:
@@ -1180,6 +1212,7 @@
 - name: Forneus
   arcana: emperor
   level: 7
+  # was noted: inheritance type not found in any source fetched
   inheritance: wind a
   stats:
     strength: 5
@@ -1203,6 +1236,7 @@
 - name: Oberon
   arcana: emperor
   level: 16
+  # was noted: inheritance type not found in any source fetched
   inheritance: fire a
   heart_item: Soul Sea Driblet
   stats:
@@ -1235,6 +1269,7 @@
 - name: Take-Mikazuchi
   arcana: emperor
   level: 23
+  # was noted: inheritance type not found in any source fetched
   inheritance: elec b
   stats:
     strength: 18
@@ -1287,6 +1322,7 @@
 - name: King Frost
   arcana: emperor
   level: 34
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice a
   stats:
     strength: 18
@@ -1313,6 +1349,7 @@
 - name: Naga Raja
   arcana: emperor
   level: 43
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice a
   stats:
     strength: 33
@@ -1362,6 +1399,7 @@
 - name: Belphegor
   arcana: emperor
   level: 53
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice d
   stats:
     strength: 34
@@ -1391,6 +1429,7 @@
 - name: Barong
   arcana: emperor
   level: 63
+  # was noted: inheritance type not found in any source fetched
   inheritance: elec a
   stats:
     strength: 43
@@ -1421,6 +1460,7 @@
   arcana: emperor
   level: 74
   unlock: Emperor rank 10
+  # was noted: inheritance type not found in any source fetched
   inheritance: elec a
   heart_item: Eyepatch of Wisdom
   stats:
@@ -1452,6 +1492,7 @@
 - name: Omoikane
   arcana: hierophant
   level: 7
+  # was noted: inheritance type not found in any source fetched
   inheritance: elec l
   stats:
     strength: 4
@@ -1477,6 +1518,7 @@
 - name: Berith
   arcana: hierophant
   level: 13
+  # was noted: inheritance type not found in any source fetched
   inheritance: wind a
   stats:
     strength: 12
@@ -1503,6 +1545,7 @@
 - name: Shiisaa
   arcana: hierophant
   level: 23
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice l
   stats:
     strength: 15
@@ -1536,6 +1579,7 @@
     - Berith
     - Eligor
   unlock: Forneus + Berith + Eligor
+  # was noted: inheritance type not found in any source fetched
   inheritance: fire a
   heart_item: Soul Sea Droplet
   stats:
@@ -1567,6 +1611,7 @@
 - name: Thoth
   arcana: hierophant
   level: 40
+  # was noted: inheritance type not found in any source fetched
   inheritance: magic a
   stats:
     strength: 20
@@ -1595,6 +1640,7 @@
 - name: Mishaguji
   arcana: hierophant
   level: 48
+  # was noted: inheritance type not found in any source fetched
   inheritance: fire a
   stats:
     strength: 36
@@ -1622,6 +1668,7 @@
 - name: Daisoujou
   arcana: hierophant
   level: 59
+  # was noted: inheritance type not found in any source fetched
   inheritance: almighty
   stats:
     strength: 33
@@ -1654,6 +1701,7 @@
     - Suzaku
     - Byakko
   unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
+  # was noted: inheritance type not found in any source fetched
   inheritance: light a
   heart_item: God Dragon Whiskers
   stats:
@@ -1685,6 +1733,7 @@
 - name: Pixie
   arcana: lovers
   level: 2
+  # was noted: inheritance type not found in any source fetched
   inheritance: recovery
   stats:
     strength: 2
@@ -1710,6 +1759,7 @@
 - name: Silky
   arcana: lovers
   level: 5
+  # was noted: inheritance type not found in any source fetched
   inheritance: ice a
   stats:
     strength: 3
@@ -1736,6 +1786,7 @@
 - name: Tam Lin
   arcana: lovers
   level: 13
+  # was noted: inheritance type not found in any source fetched
   inheritance: light a
   stats:
     strength: 12
@@ -1786,6 +1837,7 @@
 - name: Narcissus
   arcana: lovers
   level: 23
+  # was noted: inheritance type not found in any source fetched
   inheritance: ailment
   heart_item: Soul Sea Driblet
   stats:
@@ -1817,6 +1869,7 @@
 - name: Queen Medb
   arcana: lovers
   level: 28
+  # was noted: inheritance type not found in any source fetched
   inheritance: magic a
   stats:
     strength: 14
@@ -1843,6 +1896,7 @@
 - name: Saki Mitama
   arcana: lovers
   level: 36
+  # was noted: inheritance type not found in any source fetched
   inheritance: recovery
   stats:
     strength: 16
@@ -1896,6 +1950,7 @@
 - name: Titania
   arcana: lovers
   level: 49
+  # was noted: inheritance type not found in any source fetched
   inheritance: magic a
   heart_item: Soul Sea Droplet
   stats:
@@ -1926,6 +1981,7 @@
 - name: Raphael
   arcana: lovers
   level: 60
+  # was noted: inheritance type not found in any source fetched
   inheritance: wind l
   stats:
     strength: 46
@@ -1956,6 +2012,7 @@
   arcana: lovers
   level: 67
   unlock: Lovers rank 10
+  # was noted: inheritance type not found in any source fetched
   inheritance: wind a
   heart_item: Earth Goddess Ring
   stats:
@@ -1990,6 +2047,7 @@
 - name: Ara Mitama
   arcana: chariot
   level: 6
+  # was noted: inheritance type not given by any Reload source found
   inheritance: elec a
   stats:
     strength: 8
@@ -2013,6 +2071,7 @@
 - name: Chimera
   arcana: chariot
   level: 9
+  # was noted: inheritance type not given by any Reload source found
   inheritance: fire b
   stats:
     strength: 8
@@ -2040,6 +2099,7 @@
 - name: Zouchouten
   arcana: chariot
   level: 14
+  # was noted: inheritance type not given by any Reload source found
   inheritance: elec b
   stats:
     strength: 14
@@ -2086,6 +2146,7 @@
 - name: Mithras
   arcana: chariot
   level: 24
+  # was noted: inheritance type not given by any Reload source found
   inheritance: wind a
   stats:
     strength: 16
@@ -2110,6 +2171,7 @@
 - name: Oni
   arcana: chariot
   level: 31
+  # was noted: inheritance type not given by any Reload source found
   inheritance: slash b
   stats:
     strength: 30
@@ -2159,6 +2221,7 @@
 - name: Shiki-Ouji
   arcana: chariot
   level: 45
+  # was noted: inheritance type not given by any Reload source found
   inheritance: ice a
   stats:
     strength: 33
@@ -2186,6 +2249,7 @@
 - name: Koumokuten
   arcana: chariot
   level: 52
+  # was noted: inheritance type not given by any Reload source found
   inheritance: wind b
   stats:
     strength: 40
@@ -2214,6 +2278,7 @@
   arcana: chariot
   level: 64
   unlock: Chariot Social Link max rank (Kazushi)
+  # was noted: inheritance type not given by any Reload source found
   inheritance: elec a
   stats:
     strength: 54
@@ -2240,6 +2305,7 @@
 - name: Angel
   arcana: justice
   level: 4
+  # was noted: inheritance type not given by any Reload source found
   inheritance: light a
   stats:
     strength: 4
@@ -2263,6 +2329,7 @@
 - name: Archangel
   arcana: justice
   level: 10
+  # was noted: inheritance type not given by any Reload source found
   inheritance: light a
   stats:
     strength: 8
@@ -2287,6 +2354,7 @@
 - name: Principality
   arcana: justice
   level: 16
+  # was noted: inheritance type not given by any Reload source found
   inheritance: light a
   stats:
     strength: 11
@@ -2310,6 +2378,7 @@
 - name: Power
   arcana: justice
   level: 25
+  # was noted: inheritance type not given by any Reload source found
   inheritance: light a
   stats:
     strength: 20
@@ -2335,6 +2404,7 @@
 - name: Virtue
   arcana: justice
   level: 32
+  # was noted: inheritance type not given by any Reload source found
   inheritance: light a
   stats:
     strength: 21
@@ -2382,6 +2452,7 @@
 - name: Dominion
   arcana: justice
   level: 42
+  # was noted: inheritance type not given by any Reload source found
   inheritance: wind l
   stats:
     strength: 25
@@ -2407,6 +2478,7 @@
 - name: Throne
   arcana: justice
   level: 52
+  # was noted: inheritance type not given by any Reload source found
   inheritance: light a
   stats:
     strength: 39
@@ -2458,6 +2530,7 @@
   arcana: justice
   level: 66
   unlock: Justice Social Link max rank (Chihiro)
+  # was noted: inheritance type not given by any Reload source found
   inheritance: elec a
   stats:
     strength: 54
@@ -2485,6 +2558,7 @@
 - name: Onmoraki
   arcana: hermit
   level: 8
+  # was noted: inheritance type not given by any Reload source found
   inheritance: dark a
   stats:
     strength: 4
@@ -2511,6 +2585,7 @@
 - name: Naga
   arcana: hermit
   level: 17
+  # was noted: inheritance type not given by any Reload source found
   inheritance: dark a
   stats:
     strength: 14
@@ -2535,6 +2610,7 @@
 - name: Lamia
   arcana: hermit
   level: 25
+  # was noted: inheritance type not given by any Reload source found
   inheritance: pierce a
   stats:
     strength: 15
@@ -2560,6 +2636,7 @@
   arcana: hermit
   level: 31
   unlock: Vibrant Feather (from defeating Arcanist Decapitator)
+  # was noted: inheritance type not given by any Reload source found
   inheritance: ailment
   stats:
     strength: 15
@@ -2589,6 +2666,7 @@
 - name: Dakini
   arcana: hermit
   level: 38
+  # was noted: inheritance type not given by any Reload source found
   inheritance: slash b
   stats:
     strength: 36
@@ -2616,6 +2694,7 @@
 - name: Kurama Tengu
   arcana: hermit
   level: 46
+  # was noted: inheritance type not given by any Reload source found
   inheritance: wind a
   stats:
     strength: 26
@@ -2640,6 +2719,7 @@
   arcana: hermit
   level: 52
   unlock: Marionette (Elizabeth's Request 42)
+  # was noted: inheritance type not given by any Reload source found
   inheritance: ailment
   stats:
     strength: 28
@@ -2666,6 +2746,7 @@
 - name: Kumbhanda
   arcana: hermit
   level: 61
+  # was noted: inheritance type not given by any Reload source found
   inheritance: dark a
   stats:
     strength: 48
@@ -2692,6 +2773,7 @@
   arcana: hermit
   level: 68
   unlock: Hermit Social Link max rank (Maya); Screenshot Data
+  # was noted: inheritance type not given by any Reload source found
   inheritance: strike b
   stats:
     strength: 47
@@ -2724,6 +2806,7 @@
     - Silky
     - Unicorn
   unlock: "Special fusion: Angel + Silky + Unicorn"
+  # was noted: inheritance type not given by any Reload source found
   inheritance: magic a
   stats:
     strength: 7
@@ -2750,6 +2833,7 @@
 - name: Sandman
   arcana: fortune
   level: 20
+  # was noted: inheritance type not given by any Reload source found
   inheritance: almighty
   stats:
     strength: 13
@@ -2775,6 +2859,7 @@
 - name: Kushi Mitama
   arcana: fortune
   level: 28
+  # was noted: inheritance type not given by any Reload source found
   inheritance: ice a
   stats:
     strength: 16
@@ -2802,6 +2887,7 @@
 - name: Clotho
   arcana: fortune
   level: 37
+  # was noted: inheritance type not given by any Reload source found
   inheritance: ice a
   stats:
     strength: 20
@@ -2825,6 +2911,7 @@
 - name: Lachesis
   arcana: fortune
   level: 44
+  # was noted: inheritance type not given by any Reload source found
   inheritance: wind a
   stats:
     strength: 22
@@ -2849,6 +2936,7 @@
 - name: Atropos
   arcana: fortune
   level: 56
+  # was noted: inheritance type not given by any Reload source found
   inheritance: ice a
   stats:
     strength: 26
@@ -2879,6 +2967,7 @@
     - Lachesis
     - Atropos
   unlock: "Special fusion: Clotho + Lachesis + Atropos"
+  # was noted: inheritance type not given by any Reload source found
   inheritance: wind a
   stats:
     strength: 37
@@ -2905,6 +2994,7 @@
   arcana: fortune
   level: 73
   unlock: Fortune Social Link max rank (Keisuke)
+  # was noted: inheritance type not given by any Reload source found
   inheritance: ice a
   stats:
     strength: 39
@@ -2931,6 +3021,7 @@
 - name: Valkyrie
   arcana: strength
   level: 10
+  # was noted: inherit type not found in Reload sources
   inheritance: ice l
   stats:
     strength: 11
@@ -2957,6 +3048,7 @@
 - name: Rakshasa
   arcana: strength
   level: 15
+  # was noted: inherit type not found in Reload sources
   inheritance: elec b
   stats:
     strength: 17
@@ -2984,6 +3076,7 @@
 - name: Matador
   arcana: strength
   level: 22
+  # was noted: inherit type not found in Reload sources
   inheritance: ice d
   stats:
     strength: 17
@@ -3009,6 +3102,7 @@
 - name: Jikokuten
   arcana: strength
   level: 29
+  # was noted: inherit type not found in Reload sources
   inheritance: light b
   stats:
     strength: 27
@@ -3034,6 +3128,7 @@
 - name: Hanuman
   arcana: strength
   level: 36
+  # was noted: inherit type not found in Reload sources
   inheritance: elec a
   stats:
     strength: 30
@@ -3061,6 +3156,7 @@
 - name: White Rider
   arcana: strength
   level: 46
+  # was noted: inherit type not found in Reload sources
   inheritance: fire a
   stats:
     strength: 36
@@ -3087,6 +3183,7 @@
 - name: Siegfried
   arcana: strength
   level: 54
+  # was noted: inherit type not found in Reload sources
   inheritance: light a
   stats:
     strength: 44
@@ -3116,6 +3213,7 @@
 - name: Kali
   arcana: strength
   level: 63
+  # was noted: inherit type not found in Reload sources
   inheritance: slash b
   stats:
     strength: 53
@@ -3141,6 +3239,7 @@
   arcana: strength
   level: 72
   unlock: Strength rank 10 (max Strength Social Link)
+  # was noted: inherit type not found in Reload sources
   inheritance: fire l
   stats:
     strength: 63
@@ -3168,6 +3267,7 @@
 - name: Inugami
   arcana: hanged man
   level: 10
+  # was noted: inherit type not found in Reload sources
   inheritance: ailment
   stats:
     strength: 4
@@ -3192,6 +3292,7 @@
 - name: Take-Minakata
   arcana: hanged man
   level: 20
+  # was noted: inherit type not found in Reload sources
   inheritance: pierce b
   stats:
     strength: 14
@@ -3218,6 +3319,7 @@
 - name: Orthrus
   arcana: hanged man
   level: 27
+  # was noted: inherit type not found in Reload sources
   inheritance: fire b
   stats:
     strength: 22
@@ -3244,6 +3346,7 @@
 - name: Vasuki
   arcana: hanged man
   level: 38
+  # was noted: inherit type not found in Reload sources
   inheritance: elec a
   stats:
     strength: 27
@@ -3269,6 +3372,7 @@
 - name: Hecatoncheires
   arcana: hanged man
   level: 47
+  # was noted: inherit type not found in Reload sources
   inheritance: dark a
   stats:
     strength: 37
@@ -3365,6 +3469,7 @@
   arcana: hanged man
   level: 73
   unlock: Hanged Man rank 10 (max Hanged Man Social Link)
+  # was noted: inherit type not found in Reload sources
   inheritance: recovery
   stats:
     strength: 45
@@ -3397,6 +3502,7 @@
 - name: Pisaca
   arcana: death
   level: 15
+  # was noted: inherit type not found in Reload sources
   inheritance: ice d
   stats:
     strength: 10
@@ -3428,6 +3534,7 @@
     - Berith
     - Gurulu
     - Matador
+  # was noted: inherit type not found in Reload sources"
   inheritance: dark a
   stats:
     strength: 20
@@ -3455,6 +3562,7 @@
 - name: Loa
   arcana: death
   level: 33
+  # was noted: inherit type not found in Reload sources
   inheritance: dark a
   stats:
     strength: 21
@@ -3479,6 +3587,7 @@
 - name: Samael
   arcana: death
   level: 41
+  # was noted: inherit type not found in Reload sources
   inheritance: elec d
   stats:
     strength: 26
@@ -3508,6 +3617,7 @@
 - name: Mot
   arcana: death
   level: 58
+  # was noted: inherit type not found in Reload sources
   inheritance: elec d
   stats:
     strength: 37
@@ -3540,6 +3650,7 @@
     - Lilim
     - Narcissus
     - Titania
+  # was noted: inherit type not found in Reload sources
   inheritance: dark a
   stats:
     strength: 35
@@ -3574,6 +3685,7 @@
     - Mot
     - Alice
   unlock: Death rank 10 (max Death Social Link)
+  # was noted: inherit type not found in Reload sources
   inheritance: dark a
   stats:
     strength: 52
@@ -3606,6 +3718,7 @@
 - name: Nigi Mitama
   arcana: temperance
   level: 12
+  # was noted: inherit type not found in Reload sources
   inheritance: wind a
   stats:
     strength: 6
@@ -3630,6 +3743,7 @@
 - name: Mitra
   arcana: temperance
   level: 22
+  # was noted: inherit type not found in Reload sources
   inheritance: wind l
   stats:
     strength: 13
@@ -3657,6 +3771,7 @@
 - name: Genbu
   arcana: temperance
   level: 30
+  # was noted: inherit type not found in Reload sources
   inheritance: wind a
   stats:
     strength: 18
@@ -3684,6 +3799,7 @@
 - name: Seiryu
   arcana: temperance
   level: 38
+  # was noted: inherit type not found in Reload sources
   inheritance: wind a
   stats:
     strength: 24
@@ -3710,6 +3826,7 @@
 - name: Okuninushi
   arcana: temperance
   level: 44
+  # was noted: inherit type not found in Reload sources
   inheritance: elec a
   stats:
     strength: 35
@@ -3737,6 +3854,7 @@
 - name: Suzaku
   arcana: temperance
   level: 55
+  # was noted: inherit type not found in Reload sources
   inheritance: fire l
   stats:
     strength: 31
@@ -3762,6 +3880,7 @@
   arcana: temperance
   level: 63
   unlock: Koromaru's Linked Episodes (Koromaru's Collar)
+  # was noted: inherit type not found in Reload sources
   inheritance: ice l
   stats:
     strength: 45
@@ -3790,6 +3909,7 @@
   arcana: temperance
   level: 71
   unlock: Temperance rank 10 (max Temperance Social Link)
+  # was noted: inherit type not found in Reload sources
   inheritance: light a
   stats:
     strength: 41
@@ -3816,6 +3936,7 @@
 - name: Lilim
   arcana: devil
   level: 8
+  # was noted: inheritance type not given by any source reached
   inheritance: elec d
   stats:
     strength: 4
@@ -3839,6 +3960,7 @@
 - name: Mokoi
   arcana: devil
   level: 18
+  # was noted: inheritance type not given by any source reached
   inheritance: ailment
   stats:
     strength: 7
@@ -3862,6 +3984,7 @@
 - name: Baphomet
   arcana: devil
   level: 30
+  # was noted: inheritance type not given by any source reached
   inheritance: elec d
   stats:
     strength: 20
@@ -3887,6 +4010,7 @@
 - name: Incubus
   arcana: devil
   level: 37
+  # was noted: inheritance type not given by any source reached
   inheritance: ailment
   stats:
     strength: 22
@@ -3914,6 +4038,7 @@
 - name: Succubus
   arcana: devil
   level: 47
+  # was noted: inheritance type not given by any source reached
   inheritance: ailment
   heart_item: Soul Sea Droplet
   stats:
@@ -3942,6 +4067,7 @@
 - name: Pazuzu
   arcana: devil
   level: 56
+  # was noted: inheritance type not given by any source reached
   inheritance: wind d
   stats:
     strength: 34
@@ -3968,6 +4094,7 @@
 - name: Lilith
   arcana: devil
   level: 65
+  # was noted: inheritance type not given by any source reached
   inheritance: ailment
   heart_item: Soul Sea Drop
   stats:
@@ -3996,6 +4123,7 @@
 - name: Abaddon
   arcana: devil
   level: 76
+  # was noted: inheritance type not given by any source reached
   inheritance: fire d
   heart_item: Abyssal King Tooth
   stats:
@@ -4036,6 +4164,7 @@
     - Baal Zebul
     - Abaddon
   unlock: Devil Social Link rank 10
+  # was noted: inheritance type not given by any source reached
   inheritance: ice d
   heart_item: Lord of Flies Wings
   stats:
@@ -4071,6 +4200,7 @@
 - name: Eligor
   arcana: tower
   level: 31
+  # was noted: inheritance type not given by any source reached
   inheritance: wind a
   stats:
     strength: 26
@@ -4096,6 +4226,7 @@
 - name: Cu Chulainn
   arcana: tower
   level: 40
+  # was noted: inheritance type not given by any source reached
   inheritance: fire a
   heart_item: Fetching Hero's Comb
   stats:
@@ -4150,6 +4281,7 @@
 - name: Bishamonten
   arcana: tower
   level: 60
+  # was noted: inheritance type not given by any source reached
   inheritance: fire l
   stats:
     strength: 50
@@ -4175,6 +4307,7 @@
 - name: Qitian Dasheng
   arcana: tower
   level: 67
+  # was noted: inheritance type not given by any source reached
   inheritance: ice a
   stats:
     strength: 52
@@ -4208,6 +4341,7 @@
     - Mot
     - Kumbhanda
     - Attis
+  # was noted: inheritance type not given by any source reached
   inheritance: fire a
   heart_item: Mara's Head
   stats:
@@ -4243,6 +4377,7 @@
     - Jikokuten
     - Koumokuten
     - Bishamonten
+  # was noted: inheritance type not given by any source reached
   inheritance: almighty
   heart_item: Emperor's Sake Cup
   stats:
@@ -4277,6 +4412,7 @@
   recipe:
     - Rangda
     - Barong
+  # was noted: inheritance type not given by any source reached
   inheritance: fire a
   heart_item: Destroyer's Drums
   stats:
@@ -4310,6 +4446,7 @@
   arcana: tower
   level: 86
   unlock: Tower Social Link rank 10 (Reserve Tag)
+  # was noted: inheritance type not given by any source reached
   inheritance: wind a
   heart_item: Bull Warrior Horns
   stats:
@@ -4340,6 +4477,7 @@
 - name: Neko Shogun
   arcana: star
   level: 17
+  # was noted: inheritance type not given by any source reached
   inheritance: strike b
   stats:
     strength: 15
@@ -4364,6 +4502,7 @@
 - name: Setanta
   arcana: star
   level: 29
+  # was noted: inheritance type not given by any source reached
   inheritance: ice l
   stats:
     strength: 26
@@ -4412,6 +4551,7 @@
 - name: Kaiwan
   arcana: star
   level: 42
+  # was noted: inheritance type not given by any source reached
   inheritance: dark a
   stats:
     strength: 23
@@ -4440,6 +4580,7 @@
 - name: Ganesha
   arcana: star
   level: 51
+  # was noted: inheritance type not given by any source reached
   inheritance: light a
   stats:
     strength: 39
@@ -4491,6 +4632,7 @@
 - name: Garuda
   arcana: star
   level: 64
+  # was noted: inheritance type not given by any source reached
   inheritance: wind l
   stats:
     strength: 45
@@ -4521,6 +4663,7 @@
 - name: Houou
   arcana: star
   level: 70
+  # was noted: inheritance type not given by any source reached
   inheritance: wind l
   heart_item: Soul Sea Drop
   stats:
@@ -4552,6 +4695,7 @@
   arcana: star
   level: 76
   unlock: Ryoji's Music Box (all Ryoji Linked Episodes)
+  # was noted: inheritance type not given by any source reached
   inheritance: fire a
   heart_item: Black Sun Candle
   stats:
@@ -4581,6 +4725,7 @@
   arcana: star
   level: 88
   unlock: Star Social Link rank 10
+  # was noted: inheritance type not given by any source reached
   inheritance: fire l
   stats:
     strength: 63
@@ -4610,6 +4755,7 @@
 - name: Gurulu
   arcana: moon
   level: 14
+  # was noted: inheritance type not given by any source reached
   inheritance: dark a
   stats:
     strength: 13
@@ -4637,6 +4783,7 @@
 - name: Yamata-no-Orochi
   arcana: moon
   level: 25
+  # was noted: inheritance type not given by any source reached
   inheritance: strike a
   heart_item: Soul Sea Driblet
   stats:
@@ -4691,6 +4838,7 @@
 - name: Girimekhala
   arcana: moon
   level: 39
+  # was noted: inheritance type not given by any source reached
   inheritance: elec d
   stats:
     strength: 36
@@ -4718,6 +4866,7 @@
 - name: Dionysus
   arcana: moon
   level: 49
+  # was noted: inheritance type not given by any source reached
   inheritance: elec a
   stats:
     strength: 30
@@ -4744,6 +4893,7 @@
 - name: Chernobog
   arcana: moon
   level: 56
+  # was noted: inheritance type not given by any source reached
   inheritance: ice d
   heart_item: Soul Sea Drop
   stats:
@@ -4772,6 +4922,7 @@
 - name: Seth
   arcana: moon
   level: 62
+  # was noted: inheritance type not given by any source reached
   inheritance: dark a
   stats:
     strength: 47
@@ -4797,6 +4948,7 @@
 - name: Baal Zebul
   arcana: moon
   level: 72
+  # was noted: inheritance type not given by any source reached
   inheritance: ice d
   stats:
     strength: 51
@@ -4825,6 +4977,7 @@
   arcana: moon
   level: 80
   unlock: Moon Social Link rank 10
+  # was noted: inheritance type not given by any source reached
   inheritance: light a
   heart_item: Prayer Angel Garland
   stats:
@@ -4856,6 +5009,7 @@
 - name: Yatagarasu
   arcana: sun
   level: 24
+  # was noted: inheritance type not found in sources
   inheritance: fire l
   stats:
     strength: 16
@@ -4903,6 +5057,7 @@
 - name: Quetzalcoatl
   arcana: sun
   level: 45
+  # was noted: inheritance type not found in sources
   inheritance: wind l
   stats:
     strength: 25
@@ -4987,6 +5142,7 @@
 - name: Vishnu
   arcana: sun
   level: 78
+  # was noted: inheritance type not found in sources
   inheritance: light a
   stats:
     strength: 65
@@ -5023,6 +5179,7 @@
   unlock: >-
     Sun rank 10; Rakshasa + Girimekhala + Bishamonten + Qitian Dasheng + Atavaka
     + Vishnu
+  # was noted: inheritance type not found in sources
   inheritance: almighty
   stats:
     strength: 75
@@ -5053,6 +5210,7 @@
 - name: Anubis
   arcana: judgement
   level: 40
+  # was noted: inheritance type not found in sources
   inheritance: magic a
   stats:
     strength: 27
@@ -5105,6 +5263,7 @@
   arcana: judgement
   level: 70
   unlock: Ken's Social Link max (Ken's Silver Key)
+  # was noted: inheritance type not found in sources
   inheritance: elec a
   stats:
     strength: 56
@@ -5134,6 +5293,7 @@
 - name: Satan
   arcana: judgement
   level: 82
+  # was noted: inheritance type not found in sources
   inheritance: elec a
   stats:
     strength: 55
@@ -5169,6 +5329,7 @@
     - Helel
   unlock: >-
     Elizabeth's Request #81; Samael + Abaddon + Beelzebub + Satan + Helel
+  # was noted: inheritance type not found in sources
   inheritance: dark a
   stats:
     strength: 70
@@ -5261,6 +5422,7 @@
 - name: Uriel
   arcana: aeon
   level: 57
+  # was noted: inheritance type not found in sources
   inheritance: fire l
   stats:
     strength: 47
@@ -5291,6 +5453,7 @@
 - name: Ananta
   arcana: aeon
   level: 73
+  # was noted: inheritance type not found in sources
   inheritance: wind a
   stats:
     strength: 51
@@ -5324,6 +5487,7 @@
     - Gabriel
     - Michael
   unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
+  # was noted: inheritance type not found in sources
   inheritance: light a
   stats:
     strength: 60
