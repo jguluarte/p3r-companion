@@ -36,6 +36,12 @@ export class Game {
         return this.activities.bondRank(rankUps);
     }
 
+    isBondAvailable = (arcana) => {
+        const isFormed = this.bond(arcana) >= 1;
+
+        return isFormed || this.settings.shouldShowAllSocial;
+    };
+
     hasDLC = (id) => this.dlc.has(dlcPackWithId(id));
 
     hasCompletedActivity = (ids) => {

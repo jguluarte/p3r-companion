@@ -229,6 +229,32 @@ describe("a Persona's unmet prerequisites in the game", () => {
     });
 });
 
+describe("a bond in the game", () => {
+    const bondRankUps = [foolRank1];
+
+    test("is unavailable while none of its rank-ups is completed", () => {
+        const game = new Game({ bondRankUps });
+
+        expect(game.isBondAvailable("fool")).toBe(false);
+    });
+
+    test("is available once its rank 1 is completed", () => {
+        const game = new Game({ bondRankUps });
+
+        game.activities.complete(foolRank1);
+
+        expect(game.isBondAvailable("fool")).toBe(true);
+    });
+
+    test("is available with all Social Bonds shown", () => {
+        const game = new Game({ bondRankUps });
+
+        game.settings.shouldShowAllSocial = true;
+
+        expect(game.isBondAvailable("fool")).toBe(true);
+    });
+});
+
 describe("the game's date and time of day", () => {
     const { activities: schedule } = new Timeline([april21, april22]);
     const [firstActivity] = schedule;

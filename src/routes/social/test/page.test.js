@@ -72,6 +72,14 @@ describe("the Social page", () => {
         expect(shownBonds()).toEqual([]);
     });
 
+    test("shows every bond with all Social Bonds shown", () => {
+        data.game.settings.shouldShowAllSocial = true;
+
+        render(Social, { props: { data } });
+
+        expect(shownBonds()).toEqual(["fool", "chariot"]);
+    });
+
     test("links the Persona needing only its bond, at rank 10", () => {
         const pixie = needingBonds(persona.raw.pixie, { fool: 10 });
         const jackFrost = needingBonds(persona.raw.jackFrost, { chariot: 10 });
