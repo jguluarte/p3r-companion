@@ -10,7 +10,11 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-beforeEach(() => (page.data.game = new Game()));
+beforeEach(() => {
+    const schedule = fixture.april21.activities;
+
+    page.data.game = new Game({ schedule });
+});
 
 afterEach(cleanup);
 
@@ -39,5 +43,41 @@ describe("a Day", () => {
         ].map((name) => screen.getByRole("checkbox", { name }));
 
         expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);
+    });
+});
+
+describe("the day the game is at", () => {
+    const sliceOf = (day, time) => {
+        return day.querySelector(`time-of-day[data-time="${time}"]`);
+    };
+
+    test("is marked today", () => {
+        render(Day, { props: { day: fixture.april21 } });
+
+        expect(screen.getAllByText("Today")).toHaveLength(1);
+    });
+
+    test("marks the time of day the game is at", () => {
+        const { container } = render(Day, { props: { day: fixture.april21 } });
+
+        const afternoon = sliceOf(container, "afternoon");
+
+        expect(afternoon.classList.contains("now")).toBe(true);
+    });
+
+    test("leaves its other times of day unmarked", () => {
+        const { container } = render(Day, { props: { day: fixture.april21 } });
+
+        const darkHour = sliceOf(container, "dark_hour");
+
+        expect(darkHour.classList.contains("now")).toBe(false);
+    });
+});
+
+describe("a day the game isn't at", () => {
+    test("isn't marked today", () => {
+        render(Day, { props: { day: fixture.april22 } });
+
+        expect(screen.queryByText("Today")).toBeNull();
     });
 });
