@@ -1,9 +1,9 @@
 import jsyaml from "js-yaml";
 import chartYaml from "@data/arcana_chart.yaml?raw";
 
-import { Chart } from "@js/fusion/schema.js";
+import * as schema from "@js/fusion/schema.js";
 
-const ARCANA_CHART = Chart.parse(jsyaml.load(chartYaml));
+const ARCANA_CHART = schema.Chart.parse(jsyaml.load(chartYaml));
 
 const mixArcana = (first, second) => ARCANA_CHART[first][second];
 

@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
-import { EveryPersona } from "@js/persona/schema.js";
+import * as schema from "@js/persona/schema.js";
 import { skillNamed, UnknownSkill } from "@js/skill/skill.js";
 
 import * as fixture from "./fixtures.js";
@@ -80,13 +80,13 @@ describe("the Personas' YAML", () => {
         const { jackFrost, jackOLantern, kingFrost, blackFrost } = fixture.raw;
         const personas = [jackFrost, jackOLantern, kingFrost, blackFrost];
 
-        expect(() => EveryPersona.parse(personas)).not.toThrow();
+        expect(() => schema.EveryPersona.parse(personas)).not.toThrow();
     });
 
     test("is refused with an ingredient that isn't among them", () => {
         const personas = [fixture.raw.jackFrost, fixture.raw.blackFrost];
 
-        expect(() => EveryPersona.parse(personas)).toThrow(ZodError);
+        expect(() => schema.EveryPersona.parse(personas)).toThrow(ZodError);
     });
 });
 

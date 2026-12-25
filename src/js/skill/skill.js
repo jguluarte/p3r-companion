@@ -1,6 +1,6 @@
 import jsyaml from "js-yaml";
 
-import { Schema } from "@js/skill/schema.js";
+import * as schema from "@js/skill/schema.js";
 
 export class Skill {
     constructor(name, data) {
@@ -12,7 +12,7 @@ export class Skill {
     }
 
     static fromYAML(name, yaml) {
-        return new Skill(name, Schema.parse(yaml));
+        return new Skill(name, schema.Skill.parse(yaml));
     }
 }
 

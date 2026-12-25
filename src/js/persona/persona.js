@@ -3,7 +3,7 @@ import jsyaml from "js-yaml";
 import { roster } from "@js/core/roster.js";
 import { skillNamed } from "@js/skill/skill.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
-import { Schema, EveryPersona } from "@js/persona/schema.js";
+import * as schema from "@js/persona/schema.js";
 import { DLCPrerequisite, prerequisiteFrom } from "@js/persona/prerequisite.js";
 
 export class Persona {
@@ -34,11 +34,11 @@ export class Persona {
     }
 
     static fromYAML(yaml) {
-        return new Persona(Schema.parse(yaml));
+        return new Persona(schema.Persona.parse(yaml));
     }
 
     static everyFromYAML(text) {
-        const entries = EveryPersona.parse(jsyaml.load(text));
+        const entries = schema.EveryPersona.parse(jsyaml.load(text));
 
         return entries.map((entry) => new Persona(entry));
     }

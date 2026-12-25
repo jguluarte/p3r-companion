@@ -1,12 +1,10 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import jsyaml from "js-yaml";
-    import arcanaYaml from "@data/arcana.yaml?raw";
+    import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
     import { ACTIVITY_TYPES } from "@constants";
-    import { Arcana } from "@js/arcana/arcana.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Day from "../../schedule/Day.svelte";
@@ -16,9 +14,6 @@
         render: inDay,
         ...defaultView(),
     });
-
-    const arcanas = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
-    const names = arcanas.map(({ name }) => name);
 
     const date = new Date("2009-04-21");
     const text = "A Social Link event";
@@ -37,7 +32,9 @@
     </main>
 {/snippet}
 
-<Story name="All" args={{ arcanas: names }} />
+<Story name="All" asChild>
+    {@render inDay({ arcanas: [...page.data.arcana.keys()] })}
+</Story>
 <Story name="Fool" args={{ arcanas: ["fool"] }} />
 <Story name="Magician" args={{ arcanas: ["magician"] }} />
 <Story name="Priestess" args={{ arcanas: ["priestess"] }} />
