@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { Device, Account } from "@js/core/storage.js";
+import { Device, Account } from "@js/core/storage.svelte.js";
 import { stayAwake } from "@js/schedule/test/fixtures.js";
 
 const snapshot = (data, metadata = { fromCache: false }) => {

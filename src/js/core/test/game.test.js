@@ -6,7 +6,7 @@ import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
-import { Device, Account } from "@js/core/storage.js";
+import { Device, Account } from "@js/core/storage.svelte.js";
 import {
     kazushi,
     april21,

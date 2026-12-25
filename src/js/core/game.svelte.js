@@ -2,7 +2,7 @@ import { now } from "@js/utils.js";
 import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
-import { Device, Account } from "./storage.js";
+import { Device, Account } from "./storage.svelte.js";
 import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
 
 const isSameSet = (list, other) => {
