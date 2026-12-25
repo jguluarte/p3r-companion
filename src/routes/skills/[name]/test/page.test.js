@@ -132,6 +132,24 @@ describe("the Personas that learn a skill", () => {
         expect(within(pixie).getByText(fixture.pixie.arcana)).toBeTruthy();
     });
 
+    test("mark a registered Persona", () => {
+        game.compendium.register(fixture.pixie);
+
+        renderSkill("Zio");
+
+        const [pixie] = learners();
+
+        expect(pixie.dataset.registered).toBe("true");
+    });
+
+    test("mark a Persona not registered", () => {
+        renderSkill("Zio");
+
+        const [pixie] = learners();
+
+        expect(pixie.dataset.registered).toBe("false");
+    });
+
     test("show a Persona's own level for a skill it starts with", () => {
         renderSkill("Zio");
 

@@ -164,6 +164,36 @@ describe("a Persona's detail", () => {
     });
 });
 
+describe("a registered Persona's detail", () => {
+    beforeEach(() => register(fixture.jackFrost));
+
+    test("says the Persona is registered", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+
+        expect(within(header).getByText("Registered")).toBeTruthy();
+    });
+
+    test("is marked registered", () => {
+        const detail = renderDetail(fixture.jackFrost);
+
+        expect(detail.dataset.registered).toBe("true");
+    });
+});
+
+describe("the detail of a Persona not registered", () => {
+    test("says the Persona is not registered", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+
+        expect(within(header).getByText("Not registered")).toBeTruthy();
+    });
+
+    test("is marked not registered", () => {
+        const detail = renderDetail(fixture.jackFrost);
+
+        expect(detail.dataset.registered).toBe("false");
+    });
+});
+
 describe("a Persona's panels", () => {
     test("open on Battle", () => {
         renderDetail(fixture.jackFrost);

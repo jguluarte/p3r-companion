@@ -2,6 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
+    import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import PersonaList from "../PersonaList.svelte";
@@ -20,6 +21,10 @@
         fixture.jackFrost,
         fixture.pixie,
     ];
+
+    const save = { persona: [fixture.pixie.name, fixture.nekomata.name] };
+    const game = new Game({ save });
+    const withTwoRegistered = { state: { page: { data: { game } } } };
 </script>
 
 {#snippet inMain(args)}
@@ -29,5 +34,11 @@
 {/snippet}
 
 <Story name="Normal, DLC and Special" args={{ personas }} />
+
+<Story
+    name="Two registered"
+    args={{ personas }}
+    parameters={{ sveltekit_experimental: withTwoRegistered }}
+/>
 
 <Story name="No Persona" args={{ personas: [] }} />

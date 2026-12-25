@@ -14,6 +14,7 @@
     const id = $props.id();
 
     const isFusable = $derived(!persona.isDLC);
+    const isRegistered = $derived(game.compendium.has(persona));
 
     let isFusionChosen = $state(false);
 
@@ -21,7 +22,7 @@
     const showFusion = () => isFusionChosen = true;
 </script>
 
-<persona data-arcana={persona.arcana}>
+<persona data-arcana={persona.arcana} data-registered={isRegistered}>
     <header>
         <name>{persona.name}</name>
         <arcana>{persona.arcana}</arcana>
@@ -33,6 +34,10 @@
                 <item>{persona.heartItem}</item>
             </heart-item>
         {/if}
+
+        <registration>
+            {isRegistered ? "Registered" : "Not registered"}
+        </registration>
 
         {#if isFusable}
             <tablist role="tablist">

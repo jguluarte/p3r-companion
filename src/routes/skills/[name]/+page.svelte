@@ -56,7 +56,11 @@
         </header>
 
         {#each filtered_learners as persona (persona.name)}
-            <persona role="listitem" data-arcana={persona.arcana}>
+            <persona
+                role="listitem"
+                data-arcana={persona.arcana}
+                data-registered={data.game.compendium.has(persona)}
+            >
                 <level>Lvl <value>{levelLearned(persona)}</value></level>
                 <name><PersonaLink {persona} /></name>
                 <arcana>{persona.arcana}</arcana>

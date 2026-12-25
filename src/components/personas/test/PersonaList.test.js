@@ -1,12 +1,20 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = new Game()));
+
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderList(personas) {
     const { container } = render(PersonaList, { props: { personas } });
@@ -112,6 +120,20 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+
+    test("marks a registered Persona", () => {
+        page.data.game.compendium.register(fixture.pixie);
+
+        const entry = renderEntry(fixture.pixie);
+
+        expect(entry.dataset.registered).toBe("true");
+    });
+
+    test("marks a Persona not registered", () => {
+        const entry = renderEntry(fixture.pixie);
+
+        expect(entry.dataset.registered).toBe("false");
     });
 });
 
