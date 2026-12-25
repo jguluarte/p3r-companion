@@ -288,14 +288,17 @@ button {
     cursor: pointer;
 }
 
+$field-inset: 12px;
+
 input[type="search"],
 select {
     min-height: $touch-target;
-    padding: 0 12px;
+    padding: 0 $field-inset;
 
     font: inherit;
     color: $text-color;
 
+    appearance: none;
     background: $bg-color;
     border: $edge;
     border-radius: 8px;
@@ -303,7 +306,22 @@ select {
 
 input[type="search"] {
     width: 100%;
-    appearance: none;
+}
+
+// its arrow is two halves of a square, each cut on the diagonal
+select {
+    $arrow-half: 5px;
+
+    padding-right: calc(2 * $field-inset + 2 * $arrow-half);
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, $text-color-alt 50%),
+        linear-gradient(-45deg, transparent 50%, $text-color-alt 50%);
+    background-repeat: no-repeat;
+    background-position:
+        right calc($field-inset + $arrow-half) center,
+        right $field-inset center;
+    background-size: $arrow-half $arrow-half;
 }
 
 :focus-visible {
