@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
 import Month from "@components/schedule/Month.svelte";
@@ -10,7 +11,10 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-beforeEach(() => (page.data.game = new Game()));
+const { april21, april22 } = fixture;
+const { activities: schedule } = new Timeline([april21, april22]);
+
+beforeEach(() => (page.data.game = new Game({ schedule })));
 
 afterEach(cleanup);
 
