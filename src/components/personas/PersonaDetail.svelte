@@ -63,6 +63,7 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
+            <title>Affinities</title>
             <ElementalAffinities {persona} />
 
             <Stats {persona} />

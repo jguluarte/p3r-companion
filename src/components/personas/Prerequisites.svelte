@@ -27,7 +27,9 @@
 
     {#each Object.entries(bonds) as [arcana, rank] (arcana)}
         <bond data-arcana={arcana}>
-            <arcana>{arcana}</arcana> rank {rank}, now {game.bond(arcana)}
+            <arcana>{arcana}</arcana>
+            <rank>Rank <value>{rank}</value></rank>
+            <now>now <value>{game.bond(arcana)}</value></now>
         </bond>
     {/each}
 </prerequisites>

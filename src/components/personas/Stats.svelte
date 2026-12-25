@@ -1,6 +1,4 @@
 <script>
-    import { STAT_ACRONYM } from "@constants";
-
     let { persona } = $props();
 
     const segments = 10;
@@ -18,15 +16,14 @@
     {@const label = `${stat}: ${value}`}
 
     <attribute class:highest={ isBest(value) } aria-label={label} role="img">
-        <acronym>{STAT_ACRONYM[stat]}</acronym>
+        <name>{stat}</name>
+        <value>{value}</value>
 
         <bar>
             {#each { length: segments }, i}
                 <segment class:lit={ hasSegment(i, value) }></segment>
             {/each}
         </bar>
-
-        <value>{value}</value>
     </attribute>
 {/snippet}
 

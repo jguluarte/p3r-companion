@@ -15,7 +15,7 @@ import {
     within,
 } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
+import { AFFINITY, ELEMENT, SKILL_TYPE, STAT } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
@@ -228,13 +228,13 @@ describe("a Persona's stats", () => {
         expect(screen.getByRole("img", { name: label })).toBeTruthy();
     });
 
-    test("show a stat's acronym", () => {
+    test("show a stat's name", () => {
         renderDetail(fixture.jackFrost);
 
         const label = statLabel(fixture.jackFrost, STAT.magic);
         const magic = screen.getByRole("img", { name: label });
 
-        expect(within(magic).getByText(STAT_ACRONYM[STAT.magic])).toBeTruthy();
+        expect(within(magic).getByText(STAT.magic)).toBeTruthy();
     });
 
     test("show a stat's value", () => {
@@ -509,7 +509,8 @@ describe("a Persona's unmet prerequisites", () => {
         const prerequisites = within(panel);
 
         expect(prerequisites.getByText("fool")).toBeTruthy();
-        expect(prerequisites.getByText("rank 2, now 1")).toBeTruthy();
+        expect(prerequisites.getByText("Rank").textContent).toBe("Rank 2");
+        expect(prerequisites.getByText("now").textContent).toBe("now 1");
     });
 });
 
