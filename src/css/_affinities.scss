@@ -31,6 +31,8 @@ elemental-affinities {
         --icon-scale: 100%;
         --bricks: #{$resist-bricks};
 
+        // its icon's layers stack inside it, never over a sticky head
+        isolation: isolate;
         display: grid;
         grid-template-areas:
             "stamp"
@@ -88,40 +90,51 @@ elemental-affinities {
             color: $text-color;
         }
 
-        // mostly a muted grey, each element still faintly its own
+        // a plain plate and a muted icon, each element still faintly its
+        // own, so the cells that matter stand out from it
         &[data-affinity="normal"] {
-            --plate-tint: 6%;
-            --icon-color: #{tint(var(--element-color), 40%, $text-label)};
+            --icon-color: #{tint(var(--element-color), 25%, $text-label)};
+
+            background: $bg-lit;
 
             affinity {
                 color: $text-label;
             }
         }
 
-        // the brightest cell, bitten through
+        // the brightest cell, bitten through, its torn edge catching the
+        // light
         &[data-affinity="weak"] {
             --plate-tint: 20%;
+            --affinity-layer: #{$weak-rim};
 
             mask:
                 linear-gradient(#000 0 0),
                 $weak-bite 50% var(--plate-inset) / var(--stamp-size) no-repeat;
             mask-composite: exclude;
 
+            &::after {
+                content: "";
+                opacity: 0.6;
+            }
+
             affinity {
                 font-weight: 700;
             }
         }
 
-        // dimmed, behind a wall
+        // whole but dimmed, in front of a faint wall
         &[data-affinity="resist"] {
             --plate-tint: 10%;
+            --affinity-layer: var(--bricks);
 
             &::before {
                 opacity: 0.7;
-                mask:
-                    var(--element-icon) center / contain no-repeat,
-                    var(--bricks) center / contain no-repeat;
-                mask-composite: subtract;
+            }
+
+            &::after {
+                content: "";
+                opacity: 0.25;
             }
         }
 
