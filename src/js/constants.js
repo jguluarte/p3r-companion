@@ -49,6 +49,13 @@ export const SKILL_TYPE = constantFromList([
     ...strList("ailment recovery support passive"),
 ]);
 
+export const RESOURCE = constantFromList(strList("sp hp theurgy"));
+
+export const SKILL_COLUMN = constantFromList(strList("name type cost"));
+
+// a sort's direction, in aria-sort's words
+export const SORT = constantFromList(strList("ascending descending"));
+
 export const FUSION = constantFromList(strList("normal special"));
 
 // prettier-ignore

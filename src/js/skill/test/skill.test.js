@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import skillsYaml from "@data/skills.yaml?raw";
 
-import { SKILL_TYPE } from "@constants";
+import { RESOURCE, SKILL_TYPE } from "@constants";
 import { Skill } from "@js/skill/skill.js";
 import * as schema from "@js/skill/schema.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
@@ -15,13 +15,16 @@ const agi = {
     description: "Weak Fire damage to one foe",
 };
 
+const bash = { type: SKILL_TYPE.strike, cost: "7% HP" };
+const jackBrothers = { type: SKILL_TYPE.almighty, cost: "Theurgy gauge" };
+
 describe("a skill", () => {
     test("has its name, type, cost and description", () => {
         const skill = Skill.fromYAML("Agi", agi);
 
         expect(skill.name).toBe("Agi");
         expect(skill.type).toBe(SKILL_TYPE.fire);
-        expect(skill.cost).toBe("3 SP");
+        expect(skill.cost.text).toBe("3 SP");
         expect(skill.description).toBe("Weak Fire damage to one foe");
     });
 
@@ -39,6 +42,30 @@ describe("a skill", () => {
 });
 
 describe("a skill's cost", () => {
+    test("is an amount of SP, with its text as the data writes it", () => {
+        const { cost } = Skill.fromYAML("Agi", agi);
+
+        const sp = { text: "3 SP", resource: RESOURCE.sp, amount: 3 };
+
+        expect(cost).toEqual(sp);
+    });
+
+    test("is a share of HP, with its text as the data writes it", () => {
+        const { cost } = Skill.fromYAML("Bash", bash);
+
+        const hp = { text: "7% HP", resource: RESOURCE.hp, amount: 7 };
+
+        expect(cost).toEqual(hp);
+    });
+
+    test("is the Theurgy gauge, with no amount", () => {
+        const { cost } = Skill.fromYAML("Jack Brothers", jackBrothers);
+
+        const theurgy = { text: "Theurgy gauge", resource: RESOURCE.theurgy };
+
+        expect(cost).toEqual(theurgy);
+    });
+
     test("is left out for a passive", () => {
         const fireBoost = { type: SKILL_TYPE.passive };
 
