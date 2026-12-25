@@ -136,8 +136,7 @@ describe("the recipes using a Persona", () => {
 describe("the base game's recipes", () => {
     test("are as many as the second site counts without DLC", async () => {
         const personas = await loadPersonasFromYAML();
-        const isFusable = (p) => !p.prerequisites.dlc;
-        const fusable = [...personas.values()].filter(isFusable);
+        const fusable = [...personas.values()].filter((p) => !p.isDLC);
         const fusion = new NormalFusion(chart, fusable);
 
         const countFor = (persona) =>
@@ -162,6 +161,6 @@ describe("the base game's special recipes", () => {
 
         expect(specials).toHaveLength(20);
         expect(ingredients).toHaveLength(81);
-        expect(ingredients.filter((p) => p.prerequisites.dlc)).toEqual([]);
+        expect(ingredients.filter((persona) => persona.isDLC)).toEqual([]);
     });
 });

@@ -8,7 +8,7 @@
 
     const id = $props.id();
 
-    const isFusable = $derived(!persona.prerequisites.dlc);
+    const isFusable = $derived(!persona.isDLC);
 
     let isFusionChosen = $state(false);
 

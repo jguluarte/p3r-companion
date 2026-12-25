@@ -39,7 +39,7 @@ const personas = [
     fixture.arsene,
 ];
 
-const fusable = personas.filter((persona) => !persona.prerequisites.dlc);
+const fusable = personas.filter((persona) => !persona.isDLC);
 
 const battle = { name: "Battle" };
 const fusion = { name: "Fusion" };

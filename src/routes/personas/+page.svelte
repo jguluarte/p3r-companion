@@ -16,6 +16,8 @@
     const isReached = ([arcana, rank]) => bondRanks.get(arcana) >= rank;
 
     const isAvailable = (persona) => {
+        if (!persona.hasPrerequisites) return true;
+
         const { dlc, ...neededRanks } = persona.prerequisites;
 
         if (dlc && !isOwned(dlc)) return false;

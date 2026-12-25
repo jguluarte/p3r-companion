@@ -9,14 +9,11 @@
         return { class: className, text };
     }
 
-    // prettier-ignore
     const tags = $derived.by(() => {
-        const tags = [];
-
-        if (persona.prerequisites.dlc) tags.push( _tag("DLC") );
-        if (persona.isSpecialFusion)   tags.push( _tag("Special", "fusion") );
-
-        return tags;
+        return [
+            persona.isDLC && _tag("DLC"),
+            persona.isSpecialFusion && _tag("Special", "fusion"),
+        ].filter(Boolean);
     });
 </script>
 
