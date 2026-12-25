@@ -1,7 +1,7 @@
 <script>
     import { NameFilter } from "@components/personas/name-filter.svelte.js";
 
-    let { title, recipes, row, filterBy, ...panel } = $props();
+    let { title, intro, recipes, row, filterBy, ...panel } = $props();
 
     const filter = new NameFilter();
 
@@ -21,6 +21,10 @@
             placeholder="Filter by name"
             bind:value={filter.text}
         />
+    {/if}
+
+    {#if intro}
+        <intro>{intro}</intro>
     {/if}
 
     {#each listed as recipe}
