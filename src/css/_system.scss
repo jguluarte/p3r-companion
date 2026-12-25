@@ -5,8 +5,14 @@
 // One family for every word on the page, its weight, case and container
 // telling the kinds of label apart
 $body-font:
-    system-ui, -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto,
-    "Helvetica Neue", arial, sans-serif;
+    system-ui,
+    -apple-system,
+    "BlinkMacSystemFont",
+    "Segoe UI",
+    roboto,
+    "Helvetica Neue",
+    arial,
+    sans-serif;
 $body-line-height: 1.35;
 
 $page-width-phone: 520px;

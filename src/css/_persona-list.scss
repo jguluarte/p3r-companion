@@ -3,22 +3,21 @@
 // A row per Persona, its Arcana's bar down its left edge, a ribbon hung from
 // its top when it's registered, and its affinities in ten columns on an iPad
 persona-list {
-    $columns:
-        [registered] 16px [arcana] auto [name] auto [tags] 1fr
-        [level] auto;
+    $ribbon-column: [registered] 16px;
+    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
     $affinities-column: [affinities] minmax(min-content, 1fr);
 
     --element-icon-size: 22px;
 
     display: grid;
-    grid-template-columns: $columns $affinities-column;
+    grid-template-columns: $ribbon-column $columns $affinities-column;
     column-gap: 4 * $unit;
     margin-bottom: $panel-gap;
 
     background: $panel;
 
     @media (width < $page-width-tablet) {
-        grid-template-columns: $columns;
+        grid-template-columns: $ribbon-column $columns;
         column-gap: 3 * $unit;
     }
 
