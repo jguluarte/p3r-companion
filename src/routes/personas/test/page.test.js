@@ -4,7 +4,9 @@ import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
+import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
+import { raw, foolRank2, timelineOf } from "@js/schedule/test/fixtures.js";
 
 import Personas from "../+page.svelte";
 
@@ -12,8 +14,16 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
+const blackFrost = Persona.fromYAML({
+    ...fixture.raw.blackFrost,
+    prerequisite: [{ bond: [{ fool: 2 }] }],
+});
+
 beforeEach(() => {
-    page.data.game = new Game([fixture.jackFrost, fixture.arsene]);
+    const personas = [fixture.jackFrost, fixture.arsene, blackFrost];
+
+    page.data.game = new Game(personas);
+    page.data.timeline = timelineOf(raw.foolRank1, raw.foolRank2);
 });
 
 afterEach(cleanup);
@@ -37,5 +47,14 @@ describe("the Personas page", () => {
         await tick();
 
         expect(listedNames()).toEqual(["Jack Frost", "Arsene"]);
+    });
+
+    test("lists a bond's Persona once the bond reaches its rank", async () => {
+        render(Personas, { props: { data: page.data } });
+
+        page.data.game.activities.complete(foolRank2);
+        await tick();
+
+        expect(listedNames()).toEqual(["Jack Frost", "Black Frost"]);
     });
 });

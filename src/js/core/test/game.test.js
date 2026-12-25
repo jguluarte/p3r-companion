@@ -41,28 +41,6 @@ describe("the game's DLC packs", () => {
     });
 });
 
-describe("the game's available Personas", () => {
-    const personas = [fixture.jackFrost, fixture.arsene];
-
-    test("hold a Persona with no prerequisites", () => {
-        const game = new Game([fixture.jackFrost]);
-
-        expect(game.availablePersonas).toEqual([fixture.jackFrost]);
-    });
-
-    test("leave out a Persona whose pack isn't owned", () => {
-        const game = new Game(personas);
-
-        expect(game.availablePersonas).toEqual([fixture.jackFrost]);
-    });
-
-    test("hold a Persona once its pack is owned", () => {
-        const game = new Game(personas, { owned_dlc: ["p5r-1"] });
-
-        expect(game.availablePersonas).toEqual(personas);
-    });
-});
-
 describe("a new game", () => {
     afterEach(() => localStorage.clear());
 

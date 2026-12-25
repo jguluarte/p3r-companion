@@ -60,10 +60,6 @@ export class Game {
 
     #account;
 
-    availablePersonas = $derived(
-        this.personas.filter((persona) => this.#isAvailable(persona)),
-    );
-
     constructor(personas = [], save, account, conflict = null) {
         const fusable = personas.filter((persona) => !persona.isDLC);
 
@@ -119,12 +115,6 @@ export class Game {
         if (!persona) throw new UnknownPersona(name);
 
         return persona;
-    }
-
-    #isAvailable(persona) {
-        return persona.prerequisites.every((prerequisite) =>
-            prerequisite.isMet(this),
-        );
     }
 
     get date() {

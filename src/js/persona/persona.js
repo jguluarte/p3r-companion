@@ -62,6 +62,12 @@ export class Persona {
         );
     }
 
+    isAvailable({ ownedDLC, bondRanks }) {
+        return this.prerequisites.every((prerequisite) =>
+            prerequisite.isMet({ ownedDLC, bondRanks }),
+        );
+    }
+
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }
