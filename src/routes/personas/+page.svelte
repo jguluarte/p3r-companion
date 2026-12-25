@@ -4,7 +4,7 @@
 
     let { data } = $props();
 
-    const personas = $derived(data.game.availablePersonas);
+    const personas = $derived(data.game.personas);
 </script>
 
 <PageTitle name="Personas" />

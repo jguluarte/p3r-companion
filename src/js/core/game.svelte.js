@@ -59,6 +59,7 @@ export class Game {
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
     #account;
+    #everyPersona;
     #rankUpsByArcana;
 
     bondRanks = $derived.by(() => {
@@ -73,12 +74,12 @@ export class Game {
         return ranks;
     });
 
-    availablePersonas = $derived(
-        [...this.personas.values()].filter(this.#isAvailable),
-    );
+    personas = $derived([
+        ...this.#everyPersona.values().filter(this.#isAvailable),
+    ]);
 
     constructor({ personas, bondRankUps, save, account, conflict } = {}) {
-        this.personas = personas ?? new Map();
+        this.#everyPersona = personas ?? new Map();
         this.dlcPacks = everyDLCPack();
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = new Compendium(save?.persona, this.#save);

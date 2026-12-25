@@ -18,14 +18,6 @@ import {
     buyTakoyaki,
 } from "@js/schedule/test/fixtures.js";
 
-describe("the game's Personas", () => {
-    test("are the ones it loads with", async () => {
-        const game = await Game.load({ personas: fixture.personas });
-
-        expect(game.personas).toBe(fixture.personas);
-    });
-});
-
 describe("the game's DLC packs", () => {
     test("are every pack in dlc_packs.yaml", () => {
         const game = new Game();
@@ -218,17 +210,23 @@ describe("the game's owned DLC", () => {
     });
 });
 
-describe("the game's available Personas", () => {
+describe("the game's Personas", () => {
     const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
     const personas = fixture.byName([jackFrost, arsene, blackFrostAtFool2]);
     const bondRankUps = [foolRank1, foolRank2];
 
     afterEach(() => localStorage.clear());
 
+    test("come from the Personas the game loads with", async () => {
+        const game = await Game.load({ personas, bondRankUps });
+
+        expect(game.personas).toEqual([jackFrost]);
+    });
+
     test("are the Personas without prerequisites, in a new game", () => {
         const game = new Game({ personas, bondRankUps });
 
-        expect(game.availablePersonas).toEqual([jackFrost]);
+        expect(game.personas).toEqual([jackFrost]);
     });
 
     test("hold a pack's Personas once the pack is added", () => {
@@ -236,7 +234,7 @@ describe("the game's available Personas", () => {
 
         game.ownedDLC.add(dlcPackWithId("p5r-1"));
 
-        expect(game.availablePersonas).toEqual([jackFrost, arsene]);
+        expect(game.personas).toEqual([jackFrost, arsene]);
     });
 
     test("leave out a bond's Persona below the rank it needs", () => {
@@ -244,7 +242,7 @@ describe("the game's available Personas", () => {
 
         game.activities.complete(foolRank1);
 
-        expect(game.availablePersonas).toEqual([jackFrost]);
+        expect(game.personas).toEqual([jackFrost]);
     });
 
     test("hold a bond's Persona once the bond reaches its rank", () => {
@@ -252,7 +250,7 @@ describe("the game's available Personas", () => {
 
         game.activities.complete(foolRank2);
 
-        expect(game.availablePersonas).toEqual([jackFrost, blackFrostAtFool2]);
+        expect(game.personas).toEqual([jackFrost, blackFrostAtFool2]);
     });
 });
 

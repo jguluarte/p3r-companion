@@ -15,7 +15,7 @@ export async function load() {
 
     const { bondRankUps } = timeline;
     const game = await Game.load({ personas, bondRankUps });
-    const fusable = [...game.personas.values()].filter((p) => !p.isDLC);
+    const fusable = [...personas.values()].filter((p) => !p.isDLC);
     const normalFusion = new NormalFusion(arcanaChart, fusable);
 
     return { game, personas, timeline, arcana, skills, normalFusion };
