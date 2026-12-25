@@ -9,12 +9,10 @@
         return { class: className, text };
     }
 
-    const tags = $derived.by(() => {
-        return [
-            persona.isDLC && _tag("DLC"),
-            persona.isSpecialFusion && _tag("Special", "fusion"),
-        ].filter(Boolean);
-    });
+    const tags = $derived.by(() => [
+        persona.isDLC && _tag("DLC"),
+        persona.isSpecialFusion && _tag("Special", "fusion"),
+    ].filter(Boolean));
 </script>
 
 <persona data-arcana={persona.arcana}>
