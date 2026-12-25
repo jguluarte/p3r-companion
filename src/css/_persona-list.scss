@@ -1,23 +1,25 @@
 @use "system" as *;
 
+// A row per Persona, its Arcana's bar down its left edge, a ribbon hung from
+// its top when it's registered, and its affinities in ten columns on an iPad
 persona-list {
-    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
+    $columns:
+        [registered] 16px [arcana] auto [name] auto [tags] 1fr
+        [level] auto;
     $affinities-column: [affinities] minmax(min-content, 1fr);
 
-    --cell-inset: 10px;
+    --element-icon-size: 22px;
 
     display: grid;
     grid-template-columns: $columns $affinities-column;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: 12px;
-    font-size: 14px;
+    column-gap: 4 * $unit;
+    margin-bottom: $panel-gap;
 
-    @include list-box;
+    background: $panel;
 
     @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
         grid-template-columns: $columns;
+        column-gap: 3 * $unit;
     }
 
     columns,
@@ -27,8 +29,13 @@ persona-list {
         grid-template-columns: subgrid;
         grid-auto-flow: dense;
         place-items: center start;
-        padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
+        padding-inline: 3 * $unit;
+
+        border-left: $category-bar solid transparent;
+    }
+
+    registered {
+        grid-column: registered;
     }
 
     arcana {
@@ -44,114 +51,117 @@ persona-list {
 
     level {
         grid-column: level;
+        justify-self: end;
     }
 
     elemental-affinities {
         display: grid;
         grid-column: affinities;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(30px, 1fr);
+        gap: 2px;
+        justify-self: stretch;
 
         @media (width < $page-width-tablet) {
             display: none;
         }
     }
 
+    // the band the columns are headed in, the affinities headed by each
+    // element's icon over its column
     columns {
-        $under-search: calc(var(--header-height) + $touch-target + $box-gap);
+        $under-search: calc(var(--header-height) + $touch-target + $panel-gap);
 
         position: sticky;
         top: var(--header-height);
-        padding-block: 8px;
+        z-index: 1;
+        min-height: 44px;
 
         @include search-stays-in-view {
             top: $under-search;
         }
 
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+        @include column-head;
+        background: $panel-raised;
 
         heading {
-            grid-column: arcana / level;
+            grid-column: registered / level;
+        }
+
+        element-icon {
+            justify-self: center;
+            width: 18px;
+            height: 18px;
         }
     }
 
     persona {
-        $pill-edge: 45%;
+        min-height: $row-height;
 
-        padding-block: 2px;
-        border-top: $edge;
+        border-top: $rule-edge;
         border-left-color: var(--arcana-color);
+
+        registered {
+            align-self: start;
+
+            &::before {
+                display: block;
+
+                @include ribbon(16px);
+            }
+        }
 
         > name {
             grid-column: name;
-            font-weight: 600;
+
+            @include type-size(18px, 16px);
+            font-weight: 700;
 
             a {
                 display: block;
-                padding: 12px 0;
+                padding: 3 * $unit 0;
             }
         }
 
         level {
-            font: $label-font;
-            font-size: 13px;
-            color: $text-color-alt;
-        }
-
-        arcana,
-        tag {
-            @include label;
-
-            border: $edge;
+            @include value;
+            @include type-size(18px, 16px);
         }
 
         arcana {
-            padding: 4px 7px 3px;
-
-            line-height: 1;
-            color: var(--arcana-color);
-
-            background: tint(var(--arcana-color), 16%);
-            border-color: tint(var(--arcana-color), $pill-edge);
-            border-radius: $arcana-corner-radius;
+            @include arcana-tag;
+            text-transform: uppercase;
         }
 
         tags {
             display: flex;
+            gap: 6px;
 
             tag {
-                padding: 2px 5px;
-
-                color: $text-color-alt;
-
-                border-radius: 6px;
+                @include tag;
 
                 &.dlc {
                     color: $dlc;
-                    border-color: tint($dlc, $pill-edge);
+                    border-color: $dlc;
                 }
             }
         }
 
         elemental-affinities {
-            --element-stamp-size: 16px;
-
-            grid-auto-flow: column;
-            grid-auto-columns: minmax(26px, 1fr);
-            gap: 2px;
-
-            font: $label-font;
-            line-height: 1.1;
-
-            name {
-                display: none;
-            }
-
             element {
-                padding: 2px 0;
+                height: 30px;
 
-                border-radius: 5px;
+                > name,
+                affinity {
+                    display: none;
+                }
             }
         }
+    }
+
+    none {
+        grid-column: 1 / -1;
+        padding: 4 * $unit;
+        color: $ink-quiet;
     }
 }

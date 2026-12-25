@@ -2,63 +2,101 @@
 
 bonus {
     display: block;
-    margin: 0 4px $box-gap;
+    max-width: 60ch;
+    margin-bottom: 5 * $unit;
 
-    font-size: 14px;
-    font-style: italic;
-    color: $text-color-alt;
+    @include description;
 }
 
+// three cards a row on an iPad on its side, two upright, one on a phone
 social-bond-list {
     $narrowest-card: 300px;
 
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
-    gap: $box-gap;
-    margin-bottom: $box-gap;
+    gap: $panel-gap;
+    margin-bottom: $panel-gap;
 }
 
+// Its Arcana and rank, the character, a meter of its ten ranks, and the rank
+// 10 reward in a band across its foot
 social-bond {
-    @include box;
-
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 8px;
+    gap: 3 * $unit;
 
-    border-left: 3px solid var(--arcana-color);
+    @include panel;
+    border-left: $category-bar solid var(--arcana-color);
 
     arcana {
-        @include tag;
-
-        --tag-color: var(--arcana-color);
-
         justify-self: start;
-        border-radius: $arcana-corner-radius;
+
+        @include arcana-tag;
     }
 
     rank {
-        @include label;
-        color: $text-color-alt;
+        display: flex;
+        align-items: baseline;
+        gap: $unit;
+
+        @include field-label;
+
+        value {
+            @include value;
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1;
+        }
     }
 
     character,
+    bar,
     reward {
         grid-column: 1 / -1;
     }
 
     character {
-        font-size: 20px;
-        font-weight: 700;
+        @include type-size(22px, 20px);
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    bar {
+        display: grid;
+        grid-template-columns: repeat(10, 14px);
+        gap: $unit;
+
+        segment {
+            height: 14px;
+            background: $panel-high;
+
+            &.lit {
+                background: var(--arcana-color);
+            }
+        }
     }
 
     reward {
-        font-size: 14px;
+        display: block;
+        margin: $unit (-$panel-inset) (-$panel-inset);
+        padding: 3 * $unit $panel-inset;
+
+        @include line-text;
+        font-size: 16px;
+
+        background: $panel-raised;
+
+        @include phone {
+            margin: $unit (-$panel-inset-phone) (-$panel-inset-phone);
+            padding-inline: $panel-inset-phone;
+        }
 
         title {
             display: block;
 
             @include field-label;
+            font-size: 14px;
         }
 
         a {
@@ -67,6 +105,12 @@ social-bond {
 
         item {
             display: block;
+            color: $ink-quiet;
         }
     }
+}
+
+section > p {
+    @include line-text;
+    color: $ink-quiet;
 }

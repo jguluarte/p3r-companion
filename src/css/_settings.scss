@@ -1,24 +1,16 @@
 @use "system" as *;
 
 button.settings {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    width: $settings-button-size;
-    min-height: $settings-button-size;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: $touch-target;
     padding: 0;
-    background: $bg-color;
-
-    // the touch target reaches past the drawn button
-    &::before {
-        content: "";
-        position: absolute;
-        inset: calc((100% - $touch-target) / 2);
-    }
 
     &[aria-expanded="true"] {
-        border-color: $accent;
+        color: $ink-on-signal;
+        background: $selected;
+        border-color: $selected;
     }
 }
 
@@ -30,20 +22,18 @@ overlay:has(+ settings) {
 }
 
 settings {
-    $screen-margin: 8px;
-
     position: absolute;
     z-index: $overlay-layer;
-    top: calc(100% + 6px);
-    left: $screen-margin;
-    width: min(440px, 100vw - 2 * $screen-margin);
+    top: 100%;
+    left: max($gutter-phone, env(safe-area-inset-left));
+    width: min(420px, 100vw - 2 * $gutter-phone);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0 16px 14px;
+    padding: 0 $panel-inset $panel-inset;
 
     @include raised-surface;
 
-    @media (width <= $page-width-phone) {
+    @include phone {
         @include centered-box;
         width: auto;
         max-height: 85dvh;
@@ -55,16 +45,15 @@ settings {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 8px 0 4px;
-        margin-bottom: 4px;
+        padding-block: 3 * $unit;
 
-        background: $bg-color-alt;
-        border-bottom: $edge;
+        background: $panel-raised;
     }
 
     h2 {
         margin: 0;
-        font-size: 20px;
+
+        @include type-size(24px, 22px);
     }
 
     dlc-packs,
@@ -72,68 +61,97 @@ settings {
         display: block;
 
         header {
-            padding-block: 12px 4px;
-
-            @include subheading;
-            font-size: 12px;
+            @include section-label;
+            padding-block: 5 * $unit 2 * $unit;
         }
 
         label {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            min-height: $touch-target;
+            gap: 3 * $unit;
+            min-height: $row-height;
 
-            border-top: $edge;
+            @include line-text;
+
+            border-top: $rule-edge;
             cursor: pointer;
         }
     }
 
     last-saved {
         display: block;
-        padding-top: 12px;
+        margin-top: 5 * $unit;
+        padding-top: 3 * $unit;
 
-        font-size: 13px;
-        color: $text-color-alt;
+        @include field-label;
 
-        border-top: $edge;
+        border-top: $control-edge;
+
+        time {
+            @include value;
+        }
     }
 
+    // square, with its state written in the track
     [role="switch"] {
-        $track-width: $touch-target;
-        $track-height: 26px;
-        $thumb-inset: 3px;
+        $track-width: 64px;
+        $track-height: 32px;
+        $handle-inset: 4px;
+        $handle-size: $track-height - 2 * $handle-inset - 4px;
 
         appearance: none;
         flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
         position: relative;
         width: $track-width;
         height: $track-height;
         margin: 0;
+        padding-inline: 7px;
 
-        background: $bg-color;
-        border: $edge;
-        border-radius: calc($track-height / 2);
+        background: $board-deep;
+        border: $control-edge;
         cursor: pointer;
+
+        transition: background-color $choose-time linear;
+
+        &::before {
+            content: "Off";
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: $ink-done;
+        }
 
         &::after {
             content: "";
             position: absolute;
-            inset: $thumb-inset auto $thumb-inset $thumb-inset;
-            aspect-ratio: 1;
+            top: $handle-inset;
+            left: $handle-inset;
+            width: $handle-size;
+            height: $handle-size;
 
-            background: $text-color-alt;
-            border-radius: 50%;
-            transition: translate 0.15s;
+            background: $ink-done;
+            transition: translate $choose-time $ease-out;
         }
 
         &:checked {
-            @include checked-input;
+            justify-content: flex-start;
+
+            background: $selected;
+            border-color: $selected;
+
+            &::before {
+                content: "On";
+                color: $ink-on-signal;
+            }
 
             &::after {
-                translate: $track-width - $track-height;
-                background: $bg-color;
+                translate: $track-width - $handle-size - 2 * $handle-inset - 4px;
+                background: $ink-on-signal;
             }
         }
     }

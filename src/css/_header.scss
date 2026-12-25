@@ -1,9 +1,12 @@
 @use "system" as *;
 
+$header-height: 64px;
+$header-height-phone: 56px;
+
 @function header-inset($side) {
     $page-inset: calc((100% - $page-width-desktop) / 2);
 
-    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
+    @return max($gutter-phone, env(safe-area-inset-#{$side}), $page-inset);
 }
 
 body {
@@ -13,90 +16,80 @@ body {
         z-index: $header-layer;
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 0 12px;
-        padding-top: 4px;
+        align-items: stretch;
+        column-gap: 3 * $unit;
         padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
-        border-bottom: $edge;
 
-        @media (width < $page-width-tablet) {
-            row-gap: 6px;
-        }
+        background: $board-deep;
+        border-bottom: $control-edge;
 
         group {
             display: flex;
             flex: 2 1 280px;
             align-items: center;
-            gap: 8px;
-        }
-
-        nav {
-            display: flex;
-            gap: 2px;
-            flex: 1 1 400px;
+            gap: 3 * $unit;
+            min-height: $header-height;
 
             @media (width < $page-width-tablet) {
-                border-top: $edge;
+                min-height: $header-height-phone;
+            }
+        }
+
+        // a row of their own under the date on a phone, and full width there
+        nav {
+            display: flex;
+            flex: 1 1 480px;
+
+            @media (width < $page-width-tablet) {
+                margin-inline: calc(-1 * header-inset(left))
+                    calc(-1 * header-inset(right));
+                border-top: $rule-edge;
             }
 
             tab {
                 flex: 1;
                 display: grid;
 
-                @include tab;
+                @include header-tab;
 
                 &:has([aria-current="page"]) {
-                    @include selected-tab;
+                    @include selected-header-tab;
                 }
 
                 a {
                     display: grid;
                     place-items: center;
+                    padding-inline: 2 * $unit;
                 }
             }
         }
     }
 }
 
+// the game's date, and its time of day as the cyan plate the Schedule marks
+// it with
 .game-state {
-    flex: 1;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 3 * $unit;
+    min-height: $touch-target;
+    padding: 0 2 * $unit 0 0;
 
-    font: 13px/1.2 $body-font;
-    text-align: left;
-    color: $text-color-alt;
+    text-transform: none;
+    letter-spacing: 0;
 
-    background: $bg-color;
-    border-color: transparent;
-
-    &:hover {
-        border-color: $border;
-    }
-
-    @media (width >= $page-width-tablet) {
-        font-size: 15px;
-    }
-
-    @media (width < $page-width-tablet) {
-        min-height: $bar-button-size;
-        border-color: $border;
-    }
+    border: 0;
 
     b {
-        color: $text-color;
-        font-weight: 600;
+        @include type-size(24px, 20px);
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        color: $ink;
     }
 
     time-of-day {
-        @include time-of-day;
-
-        @media (width >= $page-width-tablet) {
-            font-size: 13px;
-        }
+        @include now-plate;
+        @include type-size(14px, 12px);
+        min-height: 28px;
     }
 }

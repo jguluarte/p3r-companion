@@ -1,33 +1,32 @@
 @use "system" as *;
 
-search {
-    display: flex;
-    gap: 8px;
-    margin-bottom: $box-gap;
-
-    select {
-        flex: none;
-    }
+// what a hidden part looks like: fine hatching on the sheet, its words dim
+@mixin unavailable {
+    color: $ink-done;
+    background: repeating-linear-gradient(
+        135deg,
+        $rule 0 1.5px,
+        transparent 1.5px 7px
+    );
 }
 
+// A row per skill, its type's bar down its left edge. Each column is headed
+// by its sort, and the name and type columns by their filters under it, as
+// a spreadsheet's are
 skill-list {
     $columns: [name] auto [type] auto;
 
-    --cell-inset: 10px;
-
     display: grid;
     grid-template-columns: $columns [cost] auto [description] 1fr;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: $box-gap;
-    font-size: 14px;
+    column-gap: 5 * $unit;
+    margin-bottom: $panel-gap;
 
-    @include list-box;
+    background: $panel;
 
     // on a phone a skill's description runs under its name, type and cost
     @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
         grid-template-columns: $columns [cost] 1fr;
+        column-gap: 3 * $unit;
     }
 
     columns,
@@ -35,20 +34,30 @@ skill-list {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: subgrid;
-        padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
+        padding-inline: 3 * $unit;
+
+        border-left: $category-bar solid transparent;
     }
 
     columns {
         position: sticky;
         top: var(--header-height);
-        align-items: center;
+        z-index: 1;
+        align-items: start;
+        padding-block: 2 * $unit 3 * $unit;
 
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+        @include column-head;
+        background: $panel-raised;
+
+        > * {
+            display: grid;
+            align-content: start;
+            gap: $unit;
+        }
 
         button {
+            justify-self: start;
+            min-height: 36px;
             padding: 0;
 
             font: inherit;
@@ -56,23 +65,68 @@ skill-list {
             text-transform: inherit;
             color: inherit;
 
-            background: none;
-            border: none;
+            border: 0;
+
+            &:active {
+                background: none;
+            }
         }
 
         [aria-sort] button {
-            color: $text-color;
+            color: $ink;
         }
 
         [aria-sort="ascending"] button::after {
-            content: " ↑" / "";
+            content: " ▲" / "";
         }
 
         [aria-sort="descending"] button::after {
-            content: " ↓" / "";
+            content: " ▼" / "";
         }
 
+        input[type="search"] {
+            width: 100%;
+            min-width: 120px;
+
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        // its face always says which type it shows, in that type's colour
+        select {
+            $arrow-half: 5px;
+
+            padding-right: calc(3 * $unit + 2 * $arrow-half);
+
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--type-color, $ink);
+
+            background-image:
+                linear-gradient(45deg, transparent 50%, $ink-quiet 50%),
+                linear-gradient(-45deg, transparent 50%, $ink-quiet 50%);
+            background-repeat: no-repeat;
+            background-position:
+                right calc(3 * $unit + $arrow-half) center,
+                right 3 * $unit center;
+            background-size: $arrow-half $arrow-half;
+
+            @each $type, $color in $skill-type-colors {
+                &[data-type="#{$type}"] {
+                    --type-color: #{$color};
+
+                    border-color: $color;
+                }
+            }
+        }
+
+        // level with the sort buttons beside it
         description {
+            min-height: 36px;
+            align-content: center;
+
             @media (width < $page-width-tablet) {
                 display: none;
             }
@@ -81,16 +135,23 @@ skill-list {
 
     skill {
         align-items: baseline;
-        row-gap: 2px;
-        padding-block: 10px;
-        border-top: $edge;
+        row-gap: $unit;
+        min-height: $row-height;
+        padding-block: 3 * $unit;
+
+        border-top: $rule-edge;
         border-left-color: var(--type-color);
 
         @include skill-details;
 
+        name {
+            @include type-size(17px, 16px);
+        }
+
         name a {
             text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 70%);
+            text-decoration-color: tint(var(--type-color), 60%);
+            text-decoration-thickness: 2px;
             text-underline-offset: $underline-offset;
         }
 
@@ -103,27 +164,54 @@ skill-list {
 
     none {
         grid-column: 1 / -1;
-        padding: 12px var(--cell-inset);
-
-        color: $text-color-alt;
-
-        border-top: $edge;
+        padding: 4 * $unit;
+        color: $ink-quiet;
+        border-top: $rule-edge;
     }
 }
 
 main {
-    // a skill's own page, headed by its name, type and cost as a page's title
+    // a skill's own page, headed by its name, then its type and cost
     > skill {
         display: grid;
+        gap: 3 * $unit;
+        padding-bottom: 5 * $unit;
 
         @include skill-details;
 
         header {
             display: flex;
-            align-items: baseline;
-            gap: $box-gap;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3 * $unit 5 * $unit;
 
-            @include title;
+            name {
+                flex-basis: 100%;
+
+                @include page-title;
+                margin-bottom: 0;
+            }
+
+            type {
+                @include type-size(15px, 14px);
+
+                element-icon {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+
+            cost {
+                @include type-size(20px, 18px);
+            }
+        }
+
+        description {
+            max-width: 60ch;
+
+            @include line-text;
+            font-style: normal;
+            color: $ink;
         }
     }
 
@@ -132,34 +220,48 @@ main {
     > learners,
     > used-by {
         display: grid;
-        gap: $box-gap;
-        margin-block: $box-gap;
+        margin-bottom: $panel-gap;
 
-        @include box;
+        @include panel;
 
         header {
             grid-column: 1 / -1;
+            margin-bottom: 2 * $unit;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-label;
         }
+    }
+
+    > used-by party-member {
+        @include line-text;
     }
 
     // each Persona by the level it learns the skill at, as a Persona's moves
     // are listed
     > learners {
         grid-template-columns: [learned] auto [name] 1fr;
+        column-gap: 4 * $unit;
 
         persona {
             grid-column: 1 / -1;
             display: grid;
             grid-template-columns: subgrid;
-            align-items: baseline;
+            align-items: center;
+            min-height: $row-height;
+            padding-left: 3 * $unit;
+
+            border-top: $rule-edge;
+            border-left: $category-bar solid var(--arcana-color);
         }
 
         level {
-            @include tag;
-            text-align: center;
+            @include value;
+            font-size: 17px;
+            text-wrap-mode: nowrap;
+        }
+
+        name {
+            @include type-size(18px, 17px);
         }
 
         a {
@@ -168,7 +270,13 @@ main {
 
         hidden {
             grid-column: 1 / -1;
-            color: $text-color-alt;
+            display: flex;
+            align-items: center;
+            min-height: $row-height;
+            padding-left: 3 * $unit;
+
+            @include unavailable;
+            border-top: $rule-edge;
         }
     }
 }

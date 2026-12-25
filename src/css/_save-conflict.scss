@@ -5,8 +5,7 @@ overlay {
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($bg-color, 50%);
-    backdrop-filter: blur(4px);
+    background: tint($board, 80%);
 
     // fixed doesn't cover the page while iOS scrolls it, so on touch
     // screens it reaches far past the bottom instead
@@ -18,36 +17,70 @@ overlay {
     }
 }
 
+// each save over the button that loads it, side by side, or one after the
+// other on a phone. Its bar is the warning's colour, since the wrong pick
+// loses progress
 save-conflict {
     @include centered-box;
     z-index: $overlay-layer;
-    padding: 20px;
+    display: grid;
+    grid-template:
+        "header header" auto
+        "device account" auto
+        "load-device load-account" auto
+        / 1fr 1fr;
+    gap: 3 * $unit 4 * $unit;
+    padding: 5 * $unit;
 
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    @include raised-surface($warning);
 
-    @include raised-surface;
-
-    header,
-    save {
-        flex-basis: 100%;
+    @include phone {
+        grid-template:
+            "header" auto
+            "device" auto
+            "load-device" auto
+            "account" auto
+            "load-account" auto
+            / 1fr;
     }
 
     header {
-        @include title;
-        margin: 0;
+        grid-area: header;
+        margin-bottom: 2 * $unit;
+
+        @include type-size(24px, 22px);
+        font-weight: 800;
+        line-height: 1.2;
     }
 
     save {
-        color: $text-color-alt;
+        display: grid;
+
+        @include field-label;
+
+        &:nth-of-type(1) {
+            grid-area: device;
+        }
+
+        &:nth-of-type(2) {
+            grid-area: account;
+        }
     }
 
     time {
-        color: $text-color;
+        @include value;
+        @include type-size(20px, 18px);
     }
 
     button {
-        flex: 1;
+        min-height: 2 * $touch-target;
+
+        &:nth-of-type(1) {
+            grid-area: load-device;
+        }
+
+        &:nth-of-type(2) {
+            grid-area: load-account;
+        }
     }
 }

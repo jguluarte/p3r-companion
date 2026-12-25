@@ -1,165 +1,258 @@
 @use "sass:map";
 @use "system" as *;
 
+// the times of day stand in a column of their own beside their lines
+$time-column: 140px;
+
+// a line's words start past its bar's inset, its checkbox and the gap after
+// it, where its answers and steps line up under them
+$line-inset: 3 * $unit;
+$line-text-inset: $line-inset + $checkbox-size + 3 * $unit;
+
+// a line once ticked: its bar faded, its words and tags grey
+@mixin done-line {
+    border-left-color: tint(var(--schedule-color), 25%);
+    border-image: none;
+
+    > label text,
+    rank,
+    trophy,
+    answer {
+        color: $ink-done;
+    }
+
+    tags > * {
+        min-height: 22px;
+        padding: 0 7px;
+
+        color: $ink-done;
+        background: none;
+        border: 1.5px solid $ink-done;
+        clip-path: none;
+
+        &::before {
+            background: $ink-done;
+        }
+    }
+}
+
 month {
     display: block;
 
     > header {
-        @include title;
+        @include page-title;
     }
 
     day {
-        $line-text-inset: 42px;
-
         display: block;
-        margin-bottom: 10px;
-        padding: 10px 12px;
+        margin-bottom: $panel-gap;
 
-        background: $bg-color-alt;
-        border: $edge;
-        border-radius: 14px;
+        @include panel;
 
         > header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2 * $unit 3 * $unit;
             min-height: $touch-target;
-            align-content: center;
+            margin-bottom: 2 * $unit;
 
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: $title-tracking;
-            color: $text-color;
+            @include type-size(28px, 24px);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
 
             weekday {
-                font-size: 14px;
-                font-weight: 600;
-                color: $text-color-alt;
+                @include type-size(17px, 15px);
+                font-weight: 700;
+                letter-spacing: 0;
+                color: $ink-quiet;
+            }
+
+            today {
+                @include now-plate;
+                @include type-size(14px, 12px);
+                min-height: 28px;
+                letter-spacing: 0.1em;
+            }
+        }
+
+        // every one of its lines ticked
+        &:not(:has(activity > label > input:not(:checked))) > header {
+            &,
+            weekday {
+                color: $ink-done;
+            }
+        }
+
+        &.today {
+            outline: 3px solid $now;
+            outline-offset: -3px;
+
+            > header {
+                @include type-size(44px, 34px);
+                font-weight: 900;
+                letter-spacing: -0.02em;
             }
         }
 
         time-of-day {
             display: grid;
-            grid-template-columns: 112px 1fr;
-            align-items: baseline;
-            gap: 8px;
-            padding: 4px 0;
-            border-top: $edge;
+            grid-template-columns: $time-column 1fr;
+            align-items: start;
+            column-gap: 4 * $unit;
+            padding-block: 2 * $unit;
 
-            @media (width <= $page-width-phone) {
+            border-top: $rule-edge;
+
+            @include phone {
                 grid-template-columns: 1fr;
-                gap: 0;
+                row-gap: 2 * $unit;
             }
 
+            // level with the middle of its first line's checkbox
             > header {
-                @include time-of-day;
-                color: $text-color-alt;
+                display: flex;
+                align-items: center;
+                min-height: $touch-target;
 
-                @media (width <= $page-width-phone) {
-                    padding-top: 8px;
+                @include column-head;
+                @include type-size(13px, 12px);
+
+                @include phone {
+                    min-height: 0;
                 }
             }
 
             &[data-time="dark_hour"] > header {
                 color: map.get($location-color, "tartarus");
             }
+
+            // the time of day the game is at, in the header's cyan plate
+            &.now > header {
+                @include now-plate;
+                min-height: $touch-target;
+                padding-inline: 3 * $unit;
+
+                @include phone {
+                    justify-self: start;
+                    min-height: 28px;
+                }
+            }
+        }
+
+        activities {
+            display: grid;
+            gap: $unit;
         }
 
         activities > * {
             display: block;
-            margin: 2px 0;
-            border-left: 3px solid var(--schedule-color);
+            border-left: $category-bar solid var(--schedule-color);
 
-            &.story {
-                font-style: italic;
-                color: $text-color-alt;
-
-                rank,
-                trophy {
-                    font-style: normal;
-                }
+            &.story > label text {
+                color: $ink-quiet;
             }
 
             label {
                 display: flex;
-                gap: 10px;
+                gap: 3 * $unit;
                 align-items: flex-start;
                 min-height: $touch-target;
-                padding: 9px 0 9px 10px;
+                padding: 10px 0 10px $line-inset;
                 cursor: pointer;
             }
 
             input {
                 @include check-box;
-
-                &:checked + text {
-                    color: $text-color-alt;
-                    text-decoration: line-through;
-                }
             }
 
             text {
-                // the baseline its time of day's name lines up with
-                align-self: baseline;
-                max-width: 90ch;
+                align-self: center;
+                max-width: 70ch;
+
+                @include line-text;
                 overflow-wrap: anywhere;
+
+                transition: color $settle-time $ease-out 120ms;
+            }
+
+            // its signals first, then what kind of line it is, then the rest
+            tags {
+                display: inline-flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-right: 2 * $unit;
+                vertical-align: 3px;
             }
 
             tags > * {
                 @include tag;
 
-                // with the space after each tag in the markup, a 7px gap
-                margin-right: 3px;
-
-                display: inline-block;
-                vertical-align: 2px;
-                white-space: nowrap;
+                transition:
+                    color $settle-time $ease-out 120ms,
+                    background-color $settle-time $ease-out 120ms;
             }
 
             tag {
                 &[data-type="story"] {
-                    --tag-color: #{$story};
+                    @include category-tag($story);
+                }
+
+                &[data-type="optional"] {
+                    border-style: dashed;
                 }
 
                 @each $type, $color in $schedule-color {
                     &[data-type="#{$type}"] {
-                        --tag-color: #{$color};
+                        @include category-tag($color);
                     }
                 }
 
                 @each $stat in $social-stats {
                     &[data-type="#{$stat}"] {
-                        --tag-color: #{map.get($schedule-color, "stat")};
+                        @include category-tag(map.get($schedule-color, "stat"));
                     }
                 }
 
                 @each $place, $color in $location-color {
                     &[data-type="#{$place}"] {
-                        --tag-color: #{$color};
+                        @include category-tag($color);
                     }
                 }
 
                 @each $arcana, $color in $arcana-colors {
                     &[data-type="#{$arcana}"] {
-                        --tag-color: #{$color};
+                        --arcana-color: #{$color};
 
-                        border-radius: $arcana-corner-radius;
+                        @include category-tag($color);
+                        gap: 6px;
+
+                        &::before {
+                            @include arcana-mark;
+                        }
                     }
                 }
 
-                @each $flag, $color in $flag-color {
+                @each $flag, $color in $signal-color {
                     &[data-type="#{$flag}"] {
-                        --tag-color: #{$color};
+                        order: -1;
+
+                        @include signal($color);
                     }
                 }
             }
 
             rank {
-                font-weight: 700;
+                font-weight: 800;
                 white-space: nowrap;
                 text-transform: capitalize;
                 color: var(--schedule-color);
             }
 
             trophy {
-                font-weight: 700;
+                font-weight: 800;
                 color: $trophy;
             }
         }
@@ -185,38 +278,40 @@ month {
                 }
             }
 
-            @each $flag, $color in $flag-color {
+            @each $flag, $color in $signal-color {
                 &.#{$flag} {
                     --schedule-color: #{$color};
                 }
             }
 
-            &.warning {
-                font-style: italic;
+            // its bar striped, so it reads apart from every coloured bar
+            &.missable {
+                border-image: repeating-linear-gradient(
+                        45deg,
+                        $missable 0 4px,
+                        $board 4px 8px
+                    )
+                    1;
+            }
+
+            &:has(> label > input:checked) {
+                @include done-line;
             }
 
             &[data-type="persona"],
             &[data-type="fusion"] {
                 display: grid;
                 grid-template-columns: 1fr auto;
-                margin: 4px 0;
+                margin-block: 2 * $unit;
 
-                background: tint(var(--schedule-color), 6%);
-                border: 1px solid tint(var(--schedule-color), 45%);
-                border-left: 3px solid var(--schedule-color);
-                border-radius: 0 10px 10px 0;
+                background: tint(var(--schedule-color), 8%, $panel);
 
                 button {
-                    align-self: start;
-                    margin-right: 10px;
-                    padding: 0 10px;
+                    align-self: center;
+                    margin-right: 3 * $unit;
 
                     font-size: 13px;
-                    color: $text-color-alt;
                     white-space: nowrap;
-
-                    background: transparent;
-                    border-style: dashed;
                 }
             }
         }
@@ -224,40 +319,35 @@ month {
         personas {
             grid-column: 1 / -1;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 2px 10px;
-            padding: 0 10px 6px $line-text-inset;
-
-            @media (width <= $page-width-phone) {
-                padding-left: 10px;
-            }
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: $unit 2 * $unit;
+            padding: 0 3 * $unit 3 * $unit $line-inset;
         }
 
         persona {
             display: grid;
             grid-template-rows: minmax(0, 1fr);
 
-            font-size: 14px;
-            border-left: 3px solid var(--arcana-color);
+            background: $panel;
+            border-left: $unit solid var(--arcana-color);
 
             // in em, so its text keeps this height as it shrinks
             line-height: $body-line-height * 1em;
 
             label {
-                gap: 8px;
-                padding: 12px 0 12px 8px;
+                align-items: center;
+                min-height: 52px;
+                padding: 0 2 * $unit;
                 transform-origin: top left;
             }
 
-            input {
-                width: 18px;
-                height: 18px;
-                border-color: var(--arcana-color);
-                border-radius: 5px;
+            text {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                column-gap: 2 * $unit;
 
-                &:checked + text {
-                    font-size: 13px;
-                }
+                font-size: 16px;
             }
 
             a {
@@ -265,9 +355,21 @@ month {
             }
 
             level {
-                font-size: 13px;
+                @include field-label;
+                font-size: 14px;
                 white-space: nowrap;
-                color: $text-color-alt;
+
+                value {
+                    @include value;
+                }
+            }
+
+            input:checked + text {
+                &,
+                a,
+                level value {
+                    color: $ink-done;
+                }
             }
         }
 
@@ -294,65 +396,45 @@ month {
             }
         }
 
+        // the answers to pick, loud enough to read across the room
         answers {
-            display: block;
-            padding: 0 0 6px $line-text-inset;
+            display: grid;
+            gap: $unit;
+            padding: 0 3 * $unit 3 * $unit $line-text-inset;
 
-            font-size: 13px;
-            line-height: 1.3;
-            color: $text-color-alt;
+            header {
+                @include field-label;
+                font-size: 14px;
+            }
 
-            header,
-            branch,
-            answer {
-                display: block;
+            branch {
+                display: grid;
+                gap: $unit;
             }
 
             branch + branch::before {
                 content: "or";
+
+                @include field-label;
+                font-size: 14px;
             }
 
             answer {
-                padding-left: 1em;
+                display: block;
 
-                &::before {
-                    content: "- ";
-                }
+                @include type-size(20px, 18px);
+                font-weight: 800;
+                line-height: 1.25;
+                color: $ink;
             }
         }
 
         steps {
             display: grid;
-            padding-left: $line-text-inset;
-        }
+            padding-left: $line-text-inset - $line-inset;
 
-        social-link-event {
-            --schedule-color: var(--arcana-color);
-
-            arcana {
-                --tag-color: var(--arcana-color);
-
-                border-radius: $arcana-corner-radius;
-            }
-
-            answers {
-                display: block;
-                font-size: 13px;
-                line-height: 1.3;
-                color: $text-color-alt;
-
-                header {
-                    display: block;
-                }
-
-                choice {
-                    display: block;
-                    padding-left: 1em;
-
-                    &::before {
-                        content: "- ";
-                    }
-                }
+            label {
+                min-height: $touch-target;
             }
         }
     }

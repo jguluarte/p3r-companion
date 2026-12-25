@@ -1,5 +1,7 @@
 @use "system" as *;
 
+$segment-gap: 3px;
+
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
 :has(> main > persona > battle) {
@@ -19,278 +21,38 @@ main {
         }
     }
 
+    // The title block, then the tabs as lids on the one sheet they open,
+    // with no gap between them
     > persona {
-        $header-size: 15px;
-        $subheading-size: 12px;
-        $level-value-size: 18px;
-        $arcana-mark: 10px;
-        $segment-gap: 3px;
-
-        // each tab outlined on the box's edge, and the chosen one filled as
-        // the box is
-        @mixin page-tab {
-            border-top: $edge;
-            border-inline: $edge;
-            border-start-start-radius: $box-corner-radius;
-            border-start-end-radius: $box-corner-radius;
-
-            &[aria-selected="true"] {
-                background: $bg-color-alt;
-            }
-        }
-
-        --header-gap: 14px;
-        --header-size: #{$header-size};
-        --level-value-size: #{$level-value-size};
-        --stat-gap: 12px;
-        --subheading-size: #{$subheading-size};
-        --bar-height: 12px;
-        --stat-value-size: 18px;
-        --title-gap: 10px;
-        --element-columns: 10;
-        --element-inset: 10px 4px;
-        --element-gap: 4px;
-        --element-stamp-size: 48px;
-        --element-name-size: 12px;
-        --element-affinity-size: 13px;
+        --element-icon-size: 36px;
+        --element-cell-height: 92px;
+        --bar-height: 16px;
 
         display: grid;
-        gap: $box-gap;
-        padding-block: $box-gap;
+        grid-template:
+            "header" auto
+            "tabs" auto
+            "panel" minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
+        padding-bottom: $panel-gap;
 
-        @media (width <= $page-width-phone) {
-            --element-columns: 5;
-            --element-stamp-size: 30px;
+        @include phone {
+            --element-icon-size: 24px;
+            --element-cell-height: 40px;
+            --bar-height: 14px;
         }
 
-        @media (orientation: landscape) and (height <= $page-height-phone) {
-            --header-gap: 10px;
-            --header-size: 13px;
-            --level-value-size: 14px;
-            --stat-gap: 6px;
-            --subheading-size: 11px;
-            --bar-height: 10px;
-            --stat-value-size: 15px;
-            --title-gap: 6px;
-            --element-inset: 5px 2px;
-            --element-gap: 1px;
-            --element-stamp-size: 24px;
-            --element-name-size: 11px;
-            --element-affinity-size: 12px;
+        @include tall-screen {
+            height: 100%;
         }
 
-        &:has(> battle) {
-            @include tall-screen {
-                grid-template-rows: auto minmax(0, 1fr);
-                height: 100%;
-            }
-        }
-
-        &:has(> fusions) {
-            @include room-for-both-panels {
-                grid-template:
-                    "header fusions" auto
-                    "battle fusions" minmax(0, 1fr);
-                grid-template-columns: 2fr 1fr;
-
-                // the header holds the space under it, so the fusion tabs
-                // beside it can reach down to their box
-                row-gap: 0;
-
-                header {
-                    grid-area: header;
-                    padding-bottom: $box-gap;
-                }
-
-                battle {
-                    grid-area: battle;
-                }
-
-                fusions {
-                    grid-area: fusions;
-                }
-            }
-        }
-
-        value,
-        item {
-            font-weight: 700;
-            color: $text-color;
-        }
-
-        value {
-            font-variant-numeric: tabular-nums;
-        }
-
-        header {
-            // the heart item's label and its item, a step under the
-            // subheadings and a step over the header type
-            $heart-label-size: 11px;
-            $item-size: 16px;
-
-            // between the heart item's label and its item, in the item's cap
-            // heights
-            $heart-item-gap: 0.7;
-
-            // the narrowest upright phone that shows the name's row at its
-            // full sizes; on a narrower one its type shrinks with the screen,
-            // so the heart item keeps its place in the row
-            $full-size-width: 480px;
-
-            // the name's capitals reach from the top of the heart item's
-            // label to the foot of its item, as the label, the gap and the
-            // item add up
-            $item-with-gap: 1 + $heart-item-gap;
-
-            --heart-label-size: #{$heart-label-size};
-            --item-size: #{$item-size};
-            --name-size: calc(
-                var(--heart-label-size) + #{$item-with-gap} * var(--item-size)
-            );
-
-            display: flex;
-            align-self: start;
-            align-items: last baseline;
-            gap: var(--header-gap);
-            font-size: var(--header-size);
-
-            // an upright phone keeps the name, Arcana, level and heart item
-            // in one row, the name wrapping in its own column when it must,
-            // with the tabs in a row under them
-            @media (width <= $page-width-phone) {
-                display: grid;
-                grid-template-columns:
-                    auto max-content max-content
-                    minmax(max-content, 1fr);
-            }
-
-            @media (width <= $page-width-phone) {
-                --header-size: #{shrinks-below($full-size-width, $header-size)};
-                --subheading-size: #{shrinks-below(
-                        $full-size-width,
-                        $subheading-size
-                    )};
-                --level-value-size: #{shrinks-below(
-                        $full-size-width,
-                        $level-value-size
-                    )};
-                --heart-label-size: #{shrinks-below(
-                        $full-size-width,
-                        $heart-label-size
-                    )};
-                --item-size: #{shrinks-below($full-size-width, $item-size)};
-            }
-
-            @media (orientation: landscape) and (height <= $page-height-phone) {
-                --heart-label-size: 10px;
-                --item-size: 14px;
-            }
-
-            // only the name gives up width, wrapping in its own column
-            arcana,
-            level,
-            heart-item,
-            tablist {
-                flex-shrink: 0;
-            }
-
-            // the row's type each runs from the top of its capitals to its
-            // baseline, so the row ends on the baseline
-            name,
-            arcana,
-            level,
-            heart-item > * {
-                text-box: trim-both cap alphabetic;
-            }
-
-            name {
-                font-size: var(--name-size);
-                font-weight: 700;
-                letter-spacing: -0.01em;
-            }
-
-            arcana {
-                font-weight: 600;
-                text-transform: capitalize;
-                color: var(--arcana-color);
-
-                // centred on the capitals
-                &::before {
-                    content: "";
-                    display: inline-block;
-                    margin-right: 7px;
-                    vertical-align: calc(0.5cap - $arcana-mark / 2);
-                    width: $arcana-mark;
-                    height: $arcana-mark;
-                    background: var(--arcana-color);
-                    border-radius: 2px;
-                    transform: rotate(45deg);
-                }
-            }
-
-            // the row's free space comes after the level, so the heart item
-            // sits just before the tabs, or at the row's right end where they
-            // aren't in it
-            level {
-                margin-right: auto;
-
-                @include field-label;
-
-                value {
-                    font-size: var(--level-value-size);
-                }
-            }
-
-            heart-item {
-                display: grid;
-                justify-items: end;
-                row-gap: $heart-item-gap * 1cap;
-                font-size: var(--item-size);
-
-                title {
-                    @include field-label;
-                    font-size: var(--heart-label-size);
-                }
-            }
-
-            // at the row's foot, as tall as the name's capitals and so the
-            // heart block, the tabs standing on an edge of their own
-            tablist {
-                display: flex;
-                align-self: end;
-                height: 1cap;
-                font-size: var(--name-size);
-                box-shadow: inset 0 -1px $border;
-
-                @media (width <= $page-width-phone) {
-                    grid-column: 1 / -1;
-                    height: auto;
-                }
-
-                @include room-for-both-panels {
-                    display: none;
-                }
-
-                // the chosen one's underline on the name's baseline; their
-                // touch target reaches past the row's top and foot
-                [role="tab"] {
-                    flex: 1;
-                    position: relative;
-                    min-height: 0;
-
-                    @include page-tab;
-
-                    &::before {
-                        content: "";
-                        position: absolute;
-                        inset: calc((100% - $touch-target) / 2) 0;
-                    }
-
-                    @media (width <= $page-width-phone) {
-                        min-height: $touch-target;
-                    }
-                }
-            }
+        // Side by side, each sheet's top level with the other's tabs
+        @include room-for-both-panels {
+            grid-template:
+                "header header" auto
+                "battle fusions" minmax(0, 1fr);
+            grid-template-columns: 2fr 1fr;
+            column-gap: $panel-gap;
         }
 
         // the browser hides a title outside the document's head
@@ -298,147 +60,325 @@ main {
             display: block;
         }
 
+        value,
+        item {
+            @include value;
+        }
+
+        header {
+            grid-area: header;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2 * $unit 5 * $unit;
+            padding-block: 6 * $unit 5 * $unit;
+
+            @include type-size(17px, 15px);
+
+            @include phone {
+                padding-block: 4 * $unit;
+            }
+
+            name {
+                flex-basis: 100%;
+
+                @include page-title;
+                margin: 0;
+            }
+
+            arcana {
+                display: inline-flex;
+                align-items: center;
+                gap: 2 * $unit;
+
+                font-weight: 800;
+                text-transform: capitalize;
+                color: var(--arcana-color);
+
+                &::before {
+                    @include arcana-mark(10px);
+                }
+            }
+
+            level,
+            heart-item {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+
+                @include field-label;
+            }
+
+            value,
+            item {
+                @include type-size(20px, 18px);
+            }
+
+            registered {
+                display: inline-flex;
+                align-items: center;
+                gap: 2 * $unit;
+                align-self: center;
+
+                @include field-label;
+                color: $registered;
+
+                &::before {
+                    @include ribbon(16px);
+                }
+            }
+        }
+
+        > tablist {
+            grid-area: tabs;
+            display: grid;
+            grid-auto-columns: 1fr;
+            grid-auto-flow: column;
+
+            @include room-for-both-panels {
+                display: none;
+            }
+        }
+
         // a section's title, such as Stats or Moves
         battle,
         fusions {
             title {
-                @include subheading;
                 grid-column: 1 / -1;
-                font-size: var(--subheading-size);
+
+                @include section-label;
             }
         }
 
-        battle[hidden],
-        fusions[hidden] {
-            display: none;
+        battle,
+        fusions {
+            grid-area: panel;
 
-            @include room-for-both-panels {
-                display: grid;
+            &[hidden] {
+                display: none;
+
+                @include room-for-both-panels {
+                    display: grid;
+                }
             }
         }
 
-        // The affinities in one long row, with the stats and the moves side
-        // by side under it, reaching the foot of the screen once the fusion
-        // panel sits beside them
+        // One sheet: the affinities across it, then the stats and the moves
+        // side by side, a rule between them
         battle {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
             align-content: start;
-            gap: $box-gap;
+            gap: 4 * $unit 6 * $unit;
+
+            @include panel;
 
             @include tall-screen {
                 overflow: auto;
             }
 
             @include room-for-both-panels {
-                grid-template-rows: auto 1fr;
+                grid-area: battle;
             }
 
-            @media (width <= $page-width-phone) {
-                grid-template-columns: 1fr;
+            @media (width < $page-width-tablet) {
+                grid-template-columns: minmax(0, 1fr);
             }
 
             elemental-affinities {
                 grid-column: 1 / -1;
             }
-        }
 
-        stats,
-        moveset,
-        fusions {
-            align-content: start;
+            moveset {
+                @media (width >= $page-width-tablet) {
+                    padding-left: 6 * $unit;
+                    border-left: $rule-edge;
+                }
+            }
         }
 
         stats,
         moveset {
-            @include box;
-        }
-
-        moveset,
-        special-recipe {
             display: grid;
-            gap: var(--title-gap);
+            align-content: start;
+            gap: 3 * $unit;
         }
 
-        pair,
-        fusion {
+        // One row of ten, as the whole of a Persona's affinities are always
+        // read together
+        elemental-affinities {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 2px;
+
+            element {
+                gap: $unit;
+                min-height: var(--element-cell-height);
+                padding: 2 * $unit $unit;
+
+                text-transform: capitalize;
+
+                > name {
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+
+                affinity {
+                    font-size: 12px;
+                    font-weight: 900;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                }
+
+                @include phone {
+                    padding: 6px 2px;
+
+                    > name,
+                    affinity {
+                        display: none;
+                    }
+                }
+            }
         }
 
-        ingredient,
-        result {
-            a {
-                @include persona-link;
+        stats {
+            attribute {
+                display: grid;
+                grid-template-columns: 28px 1fr 32px;
+                align-items: center;
+                gap: 3 * $unit;
+
+                acronym {
+                    @include field-label;
+                    text-transform: capitalize;
+                }
+
+                bar {
+                    display: grid;
+                    grid-auto-columns: 1fr;
+                    grid-auto-flow: column;
+                    gap: $segment-gap;
+                    height: var(--bar-height);
+
+                    segment {
+                        background: $panel-high;
+
+                        &.lit {
+                            background: var(--arcana-color);
+                        }
+                    }
+                }
+
+                value {
+                    justify-self: end;
+
+                    @include type-size(22px, 20px);
+                    font-weight: 900;
+                }
+
+                &.highest {
+                    acronym,
+                    value {
+                        color: var(--arcana-color);
+                    }
+                }
+            }
+        }
+
+        moveset {
+            $columns: [learned] 72px [name] auto [type] auto [cost] 1fr;
+
+            grid-template-columns: $columns;
+            column-gap: 3 * $unit;
+
+            move {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: subgrid;
+                align-items: baseline;
+                row-gap: $unit;
+                padding-block: 2 * $unit;
+
+                border-top: $rule-edge;
+
+                @include skill-details;
+
+                name {
+                    @include type-size(18px, 17px);
+                }
+
+                description {
+                    grid-column: name / -1;
+                }
             }
 
-            &[data-registered="false"] {
-                color: $text-color-alt;
-                opacity: $unregistered-opacity;
+            level {
+                display: flex;
+                align-items: baseline;
+                gap: $unit;
+
+                @include field-label;
+                font-size: 14px;
+
+                value {
+                    @include type-size(18px, 17px);
+                }
+            }
+
+            innate {
+                justify-self: start;
+
+                @include tag;
             }
         }
 
+        // The tabs lie as lids on the fusion sheet; narrower, the sheet is
+        // the one Fusion opens, the lists drawn a step raised inside it
         fusions {
             $list-least-width: 320px;
-            $list-gap: 20px;
+            $list-gap: 5 * $unit;
             $both-lists-least-width: 2 * $list-least-width + $list-gap;
 
             container: fusions / inline-size;
             display: grid;
             grid-template: auto minmax(0, 1fr) / 1fr 1fr;
-            gap: var(--title-gap) $list-gap;
+            column-gap: $list-gap;
 
-            tablist {
+            > tablist {
                 grid-column: 1 / -1;
                 display: grid;
                 grid-auto-columns: 1fr;
                 grid-auto-flow: column;
-                border-bottom: $edge;
             }
 
-            @include one-panel-at-a-time {
-                @include box;
-            }
-
-            // The tabs sit in the header's row on the page, as the app
-            // header's do, over the box their lists are drawn in, which
-            // starts level with the affinities
-            @include room-for-both-panels {
-                // never wide enough here for both lists, and a container
-                // can't share the Persona's rows
-                container-type: normal;
-
-                grid-template-rows: subgrid;
-                row-gap: normal;
-
-                // on the straight part of the box's top edge, clear of its
-                // rounded corners
-                tablist {
-                    align-self: end;
-                    padding-inline: $box-corner-radius;
-                    border-bottom: 0;
-                }
-
-                [role="tab"] {
-                    @include page-tab;
-                }
-
-                group {
-                    @include box;
-                }
-            }
-
-            // Each list scrolls inside its row, its lines packed at the top
             group {
                 grid-column: 1 / -1;
                 display: grid;
                 align-content: start;
-                gap: var(--title-gap);
+                gap: $unit;
                 overflow: auto;
+
+                @include panel;
 
                 &[hidden] {
                     display: none;
                 }
+            }
+
+            @include one-panel-at-a-time {
+                @include panel;
+
+                [role="tab"][aria-selected="true"],
+                group {
+                    background: $panel-raised;
+                }
+            }
+
+            @include room-for-both-panels {
+                grid-area: fusions;
+
+                // never wide enough here for both lists
+                container-type: normal;
             }
 
             title {
@@ -450,18 +390,11 @@ main {
                 position: sticky;
                 top: 0;
                 z-index: 1;
+                margin-bottom: 2 * $unit;
 
-                // a gap of the box's own surface around it, which the rows
-                // scrolling under it go behind
-                box-shadow: 0 0 0 var(--title-gap) $bg-color-alt;
-
-                // where its list is drawn in a box, the rows also scroll
-                // through the box's inset above it, so the surface reaches
-                // that far all round, with as much room under it
-                @include room-for-both-panels {
-                    margin-bottom: calc($box-inset - var(--title-gap));
-                    box-shadow: 0 0 0 $box-inset $bg-color-alt;
-                }
+                // a band of the list's own surface around it, which the
+                // rows scrolling under it go behind
+                box-shadow: 0 0 0 $panel-inset $panel;
             }
 
             // as tall as the search, so the rows start level in both lists
@@ -469,10 +402,12 @@ main {
                 display: flex;
                 align-items: center;
                 min-height: $touch-target;
+
+                @include field-label;
             }
 
             @container fusions (width >= #{$both-lists-least-width}) {
-                tablist {
+                > tablist {
                     display: none;
                 }
 
@@ -491,141 +426,90 @@ main {
             }
         }
 
-        elemental-affinities {
+        // One recipe a row: the two to fuse, or the partner and what they
+        // make
+        pair,
+        fusion {
             display: grid;
-            grid-template-columns: repeat(var(--element-columns), 1fr);
-            border: $edge;
-            border-radius: $box-corner-radius;
-            overflow: clip;
+            align-items: center;
+            gap: 2 * $unit;
+            min-height: 52px;
 
-            acronym {
+            border-top: $rule-edge;
+
+            &::before,
+            &::after {
+                font-weight: 800;
+                color: $ink-done;
+            }
+        }
+
+        pair {
+            grid-template-columns: 1fr auto 1fr;
+
+            &::before {
+                content: "+";
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            ingredient:last-child {
+                grid-column: 3;
+            }
+        }
+
+        fusion {
+            grid-template-columns: auto 1fr auto 1fr;
+
+            &::before {
+                content: "+";
+            }
+
+            &::after {
+                content: "→";
+                grid-column: 3;
+                grid-row: 1;
+            }
+
+            result {
+                grid-column: 4;
+            }
+        }
+
+        special-recipe {
+            display: grid;
+        }
+
+        special-recipe ingredient {
+            min-height: 52px;
+            border-top: $rule-edge;
+        }
+
+        ingredient,
+        result {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            column-gap: 2 * $unit;
+            padding-left: 2 * $unit;
+
+            border-left: $unit solid var(--arcana-color);
+
+            a {
+                @include persona-link;
+            }
+
+            arcana {
                 display: none;
             }
 
-            // A cell's stamp and words shrink to fit its width when it is too
-            // narrow for their set sizes. The longest names, "Almighty" and
-            // "Normal", are 3.8 and 4.3 times their font size wide
-            element {
-                $element-name-fit: calc(100cqi / 3.8);
-                $affinity-name-fit: calc(100cqi / 4.3);
-
-                container-type: inline-size;
-                gap: var(--element-gap);
-                padding: var(--element-inset);
-
-                text-transform: capitalize;
-
-                border-right: $edge;
-
-                &::before {
-                    width: min(var(--element-stamp-size), 100cqi);
-                }
-
-                > name {
-                    font-size: min(var(--element-name-size), $element-name-fit);
-                }
-
-                &:last-child {
-                    border-right: 0;
-                }
-
-                @media (width <= $page-width-phone) {
-                    &:nth-child(5) {
-                        border-right: 0;
-                    }
-
-                    &:nth-child(-n + 5) {
-                        border-bottom: $edge;
-                    }
-                }
-
-                affinity {
-                    font-size: min(
-                        var(--element-affinity-size),
-                        $affinity-name-fit
-                    );
-                    font-weight: 700;
-                    letter-spacing: 0.04em;
-                    text-transform: uppercase;
-                }
-            }
-        }
-
-        stats {
-            display: grid;
-            gap: var(--stat-gap);
-
-            attribute {
-                display: grid;
-                grid-template-columns: 28px 1fr 26px;
-                align-items: center;
-                gap: 10px;
-
-                acronym {
-                    font-size: 13px;
-                    font-weight: 600;
-                    color: $text-color-alt;
-                }
-
-                bar {
-                    display: grid;
-                    grid-auto-columns: 1fr;
-                    grid-auto-flow: column;
-                    gap: $segment-gap;
-                    height: var(--bar-height);
-                    border-radius: 3px;
-                    overflow: hidden;
-
-                    segment {
-                        background: $bar-track;
-
-                        &.lit {
-                            background: var(--arcana-color);
-                        }
-                    }
-                }
-
-                value {
-                    justify-self: end;
-                    font-size: var(--stat-value-size);
-                }
-
-                &.highest {
-                    acronym,
-                    value {
-                        color: var(--arcana-color);
-                    }
-                }
-            }
-        }
-
-        moveset {
-            $columns: [learned] auto [name] auto [type] auto [cost] 1fr;
-
-            grid-template-columns: $columns;
-
-            move {
-                grid-column: 1 / -1;
-                display: grid;
-                grid-template-columns: subgrid;
-                align-items: baseline;
-                row-gap: 2px;
-
-                @include skill-details;
-
-                description {
-                    grid-column: name / -1;
-                }
-            }
-
-            innate,
             level {
-                @include tag;
-                text-align: center;
+                @include field-label;
+                font-size: 14px;
             }
 
-            innate {
-                --tag-color: var(--arcana-color);
+            &[data-registered="false"] {
+                opacity: $unregistered-opacity;
             }
         }
     }
