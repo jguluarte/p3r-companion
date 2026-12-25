@@ -299,13 +299,13 @@ describe("a Persona's affinities", () => {
         expect(affinities.getByRole("img", { name: iceNull })).toBeTruthy();
     });
 
-    test("show an element's name", () => {
+    test("name an element in its hover text", () => {
         renderDetail(fixture.jackFrost);
 
         const label = affinityLabel(ELEMENT.fire, AFFINITY.weak);
         const fire = screen.getByRole("img", { name: label });
 
-        expect(within(fire).getByText(ELEMENT.fire)).toBeTruthy();
+        expect(fire.title).toBe(label);
     });
 
     test("show a weak affinity's name", () => {

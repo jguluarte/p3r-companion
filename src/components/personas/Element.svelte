@@ -1,5 +1,6 @@
 <script>
-    import { AFFINITY_ACRONYM, ELEMENT_ACRONYM } from "@constants";
+    import ElementIcon from "./ElementIcon.svelte";
+    import AffinityIcon from "./AffinityIcon.svelte";
 
     let { element, affinity } = $props();
 
@@ -10,13 +11,13 @@
     data-element={element}
     data-affinity={affinity}
     aria-label={label}
+    title={label}
     role="img"
 >
-    <name>{element}</name>
-    <acronym>{ELEMENT_ACRONYM[element]}</acronym>
+    <ElementIcon {element} />
 
     <affinity>
+        <AffinityIcon {affinity} />
         <name>{affinity}</name>
-        <acronym>{AFFINITY_ACRONYM[affinity]}</acronym>
     </affinity>
 </element>
