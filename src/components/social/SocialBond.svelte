@@ -10,14 +10,10 @@
 </script>
 
 <social-bond data-arcana={arcana.name}>
-    <arcana>{arcana.name}</arcana>
-    <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
-
-    <bar aria-hidden="true">
-        {#each { length: MAX_RANK.SOCIAL }, i}
-            <segment class:lit={i < rank}></segment>
-        {/each}
-    </bar>
+    <header>
+        <arcana>{arcana.name}</arcana>
+        <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
+    </header>
 
     <character>{arcana.character}</character>
 
@@ -32,4 +28,10 @@
             {/if}
         </reward>
     {/if}
+
+    <bar aria-hidden="true">
+        {#each { length: MAX_RANK.SOCIAL }, i}
+            <segment class:lit={i < rank}></segment>
+        {/each}
+    </bar>
 </social-bond>
