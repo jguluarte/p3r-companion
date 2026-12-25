@@ -23,6 +23,19 @@ $bar-button-size: 36px;
 
 $edge: 1px solid $border;
 
+$box-gap: 12px;
+$box-inset: 12px;
+$box-corner-radius: 10px;
+
+// the box each of a Persona's panels and a Social Bond's card is drawn in
+@mixin box {
+    padding: $box-inset;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: $box-corner-radius;
+}
+
 $underline-offset: 3px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -530,18 +543,6 @@ main {
         $level-value-size: 18px;
         $arcana-mark: 10px;
         $segment-gap: 3px;
-        $box-gap: 12px;
-        $box-inset: 12px;
-        $box-corner-radius: 10px;
-
-        // the box each of a Persona's panels is drawn in
-        @mixin box {
-            padding: $box-inset;
-
-            background: $bg-color-alt;
-            border: $edge;
-            border-radius: $box-corner-radius;
-        }
 
         // each tab outlined on the box's edge, and the chosen one filled as
         // the box is
@@ -1421,6 +1422,60 @@ persona-list {
                 border-color: var(--arcana-color);
             }
         }
+    }
+}
+
+// ===========================
+// Social
+// ===========================
+
+bonus {
+    display: block;
+    margin: 0 4px $box-gap;
+
+    font-size: 14px;
+    font-style: italic;
+    color: $text-color-alt;
+}
+
+social-bond-list {
+    $narrowest-card: 300px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
+    gap: $box-gap;
+    margin-bottom: $box-gap;
+}
+
+social-bond {
+    @include box;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+
+    border-left: 3px solid var(--arcana-color);
+
+    arcana {
+        @include tag;
+
+        --tag-color: var(--arcana-color);
+
+        justify-self: start;
+        border-radius: $arcana-corner-radius;
+    }
+
+    rank {
+        @include label;
+        color: $text-color-alt;
+    }
+
+    character {
+        grid-column: 1 / -1;
+
+        font-size: 20px;
+        font-weight: 700;
     }
 }
 
