@@ -277,11 +277,11 @@ describe("the game's Personas", () => {
     });
 });
 
-describe("the game's Personas that need an activity", () => {
-    const blackFrostNeeding = (prerequisite) => {
-        return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
-    };
+const blackFrostNeeding = (prerequisite) => {
+    return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
+};
 
+describe("the game's Personas that need an activity", () => {
     afterEach(() => localStorage.clear());
 
     test("leave out a Persona until its activity is completed", () => {
@@ -318,6 +318,73 @@ describe("the game's Personas that need an activity", () => {
         game.activities.complete(reachLevel);
 
         expect(game.personas).toEqual([]);
+    });
+});
+
+describe("a Persona's unmet prerequisites in the game", () => {
+    const bondRankUps = [foolRank1, foolRank2];
+
+    afterEach(() => localStorage.clear());
+
+    test("name a pack not owned", () => {
+        const game = new Game();
+
+        const unmet = game.unmetPrerequisites(fixture.arsene);
+
+        expect(unmet).toEqual({ dlc: "p5r-1" });
+    });
+
+    test("name an activity not completed", () => {
+        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const game = new Game();
+
+        const unmet = game.unmetPrerequisites(blackFrost);
+
+        expect(unmet).toEqual({ activity: [reachLevel.id] });
+    });
+
+    test("name both activities while one of the two is completed", () => {
+        const activity = [reachLevel.id, stayAwake.id];
+        const blackFrost = blackFrostNeeding({ activity });
+        const game = new Game();
+
+        game.activities.complete(reachLevel);
+
+        const unmet = game.unmetPrerequisites(blackFrost);
+
+        expect(unmet).toEqual({ activity });
+    });
+
+    test("name a bond below the rank it needs", () => {
+        const game = new Game({ bondRankUps });
+
+        game.activities.complete(foolRank1);
+
+        const unmet = game.unmetPrerequisites(fixture.blackFrostAtFool2);
+
+        expect(unmet).toEqual({ bonds: { fool: 2 } });
+    });
+
+    test("leave out a met prerequisite, naming the rest", () => {
+        const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
+        const blackFrost = blackFrostNeeding(prerequisite);
+        const game = new Game({ bondRankUps });
+
+        game.activities.complete(reachLevel);
+
+        const unmet = game.unmetPrerequisites(blackFrost);
+
+        expect(unmet).toEqual({ bonds: { fool: 2 } });
+    });
+
+    test("are none once every prerequisite is met", () => {
+        const game = new Game({ bondRankUps });
+
+        game.activities.complete(foolRank2);
+
+        const unmet = game.unmetPrerequisites(fixture.blackFrostAtFool2);
+
+        expect(unmet).toEqual({});
     });
 });
 

@@ -17,8 +17,10 @@ import {
 
 import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
+import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
+import * as schedule from "@js/schedule/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
@@ -75,6 +77,12 @@ async function renderRecipes(persona) {
     await renderFusion(persona);
 
     return screen.getByRole("tabpanel", fuseMe);
+}
+
+async function renderPrerequisites(persona) {
+    await renderFusion(persona);
+
+    return screen.getByRole("tabpanel", fusion);
 }
 
 async function renderRecipesUsing(persona) {
@@ -412,6 +420,96 @@ describe("a Persona's moves", () => {
         const freezeBoost = renderMoves(fixture.jackFrost)[4];
 
         expect(freezeBoost.querySelector("cost").textContent).toBe("");
+    });
+});
+
+describe("a Persona's unmet prerequisites", () => {
+    const jackFrostNeeding = (prerequisite) => {
+        return Persona.fromYAML({ ...fixture.raw.jackFrost, prerequisite });
+    };
+
+    const { reachLevel, stayAwake } = schedule;
+
+    beforeEach(() => {
+        const { raw } = schedule;
+
+        page.data.timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
+    });
+
+    test("show in the Fusion panel's place, with no fusion lists", async () => {
+        const activity = reachLevel.id;
+
+        const detail = await renderFusion(jackFrostNeeding({ activity }));
+
+        expect(detail.querySelector("prerequisites")).toBeTruthy();
+        expect(detail.querySelector("fusions")).toBeNull();
+    });
+
+    test("sit behind the Fusion tab while Battle is chosen", () => {
+        const activity = reachLevel.id;
+
+        renderDetail(jackFrostNeeding({ activity }));
+
+        expect(screen.getByRole("tabpanel", battle)).toBeTruthy();
+        expect(screen.queryByRole("tabpanel", fusion)).toBeNull();
+    });
+
+    test("give way to the fusion lists once every one is met", async () => {
+        const activity = reachLevel.id;
+
+        page.data.game.activities.complete(reachLevel);
+
+        const detail = await renderFusion(jackFrostNeeding({ activity }));
+
+        expect(detail.querySelector("fusions")).toBeTruthy();
+        expect(detail.querySelector("prerequisites")).toBeNull();
+    });
+
+    test("name an activity not completed, with its date and time", async () => {
+        const activity = reachLevel.id;
+
+        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
+        const prerequisites = within(panel);
+
+        expect(prerequisites.getByText("Reach level 12")).toBeTruthy();
+        expect(prerequisites.getByText("4/21")).toBeTruthy();
+        expect(prerequisites.getByText("Evening")).toBeTruthy();
+    });
+
+    test("mark an activity already completed", async () => {
+        const activity = [reachLevel.id, stayAwake.id];
+
+        page.data.game.activities.complete(reachLevel);
+
+        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
+        const line = within(panel).getByText("Reach level 12");
+
+        expect(line.classList.contains("completed")).toBe(true);
+    });
+
+    test("leave an activity not completed unmarked", async () => {
+        const activity = [reachLevel.id, stayAwake.id];
+
+        page.data.game.activities.complete(reachLevel);
+
+        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
+        const line = within(panel).getByText("Stay awake in class");
+
+        expect(line.classList.contains("completed")).toBe(false);
+    });
+
+    test("name a bond below its rank, with the rank it is at", async () => {
+        const { foolRank1, foolRank2 } = schedule;
+        const game = new Game({ bondRankUps: [foolRank1, foolRank2] });
+
+        page.data.game = game;
+        game.activities.complete(foolRank1);
+
+        const panel = await renderPrerequisites(fixture.blackFrostAtFool2);
+        const prerequisites = within(panel);
+
+        expect(prerequisites.getByText("fool")).toBeTruthy();
+        expect(prerequisites.getByText("rank 2, now 1")).toBeTruthy();
     });
 });
 

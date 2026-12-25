@@ -132,6 +132,13 @@ $unregistered-opacity: 0.7;
     text-underline-offset: $underline-offset;
 }
 
+// an Arcana's name in its colour, such as the one heading a Persona's page
+@mixin arcana-name {
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--arcana-color);
+}
+
 // a skill's name, type, cost and description, in the colour of its type
 @mixin skill-details {
     @each $type, $color in $skill-type-colors {
@@ -166,6 +173,12 @@ $unregistered-opacity: 0.7;
 @mixin checked-input {
     background: $accent;
     border-color: $accent;
+}
+
+// an activity's words once it is completed
+@mixin completed {
+    color: $text-color-alt;
+    text-decoration: line-through;
 }
 
 @mixin check-box {
@@ -706,7 +719,7 @@ main {
             }
         }
 
-        &:has(> fusions) {
+        &:has(> fusions, > prerequisites) {
             @include room-for-both-panels {
                 grid-template:
                     "header fusions" auto
@@ -726,7 +739,8 @@ main {
                     grid-area: battle;
                 }
 
-                fusions {
+                fusions,
+                prerequisites {
                     grid-area: fusions;
                 }
             }
@@ -830,9 +844,7 @@ main {
             }
 
             arcana {
-                font-weight: 600;
-                text-transform: capitalize;
-                color: var(--arcana-color);
+                @include arcana-name;
 
                 // centred on the capitals
                 &::before {
@@ -919,6 +931,7 @@ main {
         }
 
         // a section's title, such as Stats or Moves
+        prerequisites,
         battle,
         fusions {
             title {
@@ -929,7 +942,8 @@ main {
         }
 
         battle[hidden],
-        fusions[hidden] {
+        fusions[hidden],
+        prerequisites[hidden] {
             display: none;
 
             @include room-for-both-panels {
@@ -965,19 +979,37 @@ main {
 
         stats,
         moveset,
-        fusions {
+        fusions,
+        prerequisites {
             align-content: start;
         }
 
+        prerequisites,
         stats,
         moveset {
             @include box;
         }
 
+        prerequisites,
         moveset,
         special-recipe {
             display: grid;
             gap: var(--title-gap);
+        }
+
+        prerequisites {
+            date,
+            time-of-day {
+                @include field-label;
+            }
+
+            activity.completed {
+                @include completed;
+            }
+
+            arcana {
+                @include arcana-name;
+            }
         }
 
         pair,
@@ -1867,8 +1899,7 @@ month {
                 @include check-box;
 
                 &:checked + text {
-                    color: $text-color-alt;
-                    text-decoration: line-through;
+                    @include completed;
                 }
             }
 

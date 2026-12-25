@@ -1,10 +1,15 @@
 <script>
+    import { page } from "$app/state";
+
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
+    import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
+
+    const { game } = page.data;
 
     const id = $props.id();
 
@@ -67,11 +72,20 @@
     {/key}
 
     {#if isFusable}
-        <Fusions
-            {persona}
-            role="tabpanel"
-            aria-labelledby="{id}-fusion"
-            hidden={!isFusionChosen}
-        />
+        {#if game.hasMetPrerequisites(persona)}
+            <Fusions
+                {persona}
+                role="tabpanel"
+                aria-labelledby="{id}-fusion"
+                hidden={!isFusionChosen}
+            />
+        {:else}
+            <Prerequisites
+                {persona}
+                role="tabpanel"
+                aria-labelledby="{id}-fusion"
+                hidden={!isFusionChosen}
+            />
+        {/if}
     {/if}
 </persona>
