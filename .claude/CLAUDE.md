@@ -97,8 +97,12 @@ From his reviews of the rebuild:
 - Width variables are named `$page-width-<target>`.
 - "Affinity" is a relationship: the component is `ElementalAffinities`,
   holding `Element`s, while the data keeps `persona.affinities`.
-- The Persona list comes from `Game`, which loads the data files, not from
-  each page: user-specific data is coming, and this keeps loading in one place.
+- The layout loads each kind of game data once, as a Map by name in the page
+  data, not each page on its own; `Game` holds the same `personas` Map: "Game
+  can have a pointer to `personas` and it be the same version here."
+- A search or filter shapes the one derived value the page reads, never a
+  second value beside it: "it should affect the derived `personas` value that
+  is used below. Not into a `listed` like you've done."
 
 ## While he refactors
 
