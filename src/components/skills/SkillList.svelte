@@ -2,8 +2,9 @@
     import { SKILL_COLUMN, SORT } from "@constants";
 
     import SkillLink from "./SkillLink.svelte";
+    import SkillType from "./SkillType.svelte";
 
-    let { skills, sort = $bindable() } = $props();
+    let { skills, sort = $bindable(), nameFilter, typeFilter } = $props();
 
     const { ascending, descending } = SORT;
 
@@ -22,9 +23,11 @@
     <columns role="row">
         <name role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.name)}>
             <button onclick={() => sortBy(SKILL_COLUMN.name)}>Skill</button>
+            {@render nameFilter?.()}
         </name>
         <type role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.type)}>
             <button onclick={() => sortBy(SKILL_COLUMN.type)}>Type</button>
+            {@render typeFilter?.()}
         </type>
         <cost role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.cost)}>
             <button onclick={() => sortBy(SKILL_COLUMN.cost)}>Cost</button>
@@ -35,7 +38,7 @@
     {#each skills as skill (skill.name)}
         <skill role="row" data-type={skill.type}>
             <name role="rowheader"><SkillLink {skill} /></name>
-            <type role="cell">{skill.type}</type>
+            <SkillType type={skill.type} role="cell" />
             <cost role="cell">{skill.cost?.text}</cost>
             <description role="cell">{skill.description}</description>
         </skill>
