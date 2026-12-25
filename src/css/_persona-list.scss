@@ -1,10 +1,11 @@
 @use "system" as *;
 
-// A row per Persona, its Arcana's bar down its left edge, a ribbon hung from
-// its top when it's registered, and its affinities in ten columns on an iPad
+// A row per Persona under a band for each Arcana, the Arcana's bar down its
+// left edge, a ribbon hung from its top when it's registered, and its
+// affinities in ten columns on an iPad
 persona-list {
     $ribbon-column: [registered] 16px;
-    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
+    $columns: [name] minmax(0, max-content) [tags] 1fr [level] auto;
     $affinities-column: [affinities] minmax(min-content, 1fr);
 
     --element-icon-size: 22px;
@@ -37,14 +38,8 @@ persona-list {
         grid-column: registered;
     }
 
-    arcana {
-        grid-column: arcana;
-    }
-
     tags {
         grid-column: tags;
-
-        // on a phone a long name wraps, so a tag never runs under the level
         min-width: min-content;
     }
 
@@ -71,9 +66,10 @@ persona-list {
     columns {
         $under-search: calc(var(--header-height) + $touch-target + $panel-gap);
 
+        // over the rows' affinities, which sit a layer up themselves
         position: sticky;
         top: var(--header-height);
-        z-index: 1;
+        z-index: 2;
         min-height: 44px;
 
         @include search-stays-in-view {
@@ -94,11 +90,37 @@ persona-list {
         }
     }
 
+    // the Arcana of the run of rows under it
+    > arcana {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 2 * $unit;
+        min-height: 40px;
+        padding-inline: 3 * $unit;
+
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--arcana-color);
+
+        background: $panel-raised;
+        border-top: $rule-edge;
+        border-left: $category-bar solid var(--arcana-color);
+
+        &::before {
+            @include arcana-mark(10px);
+        }
+    }
+
     persona {
         min-height: $row-height;
 
         border-top: $rule-edge;
         border-left-color: var(--arcana-color);
+
+        @include row-opened-by-its-link;
 
         registered {
             align-self: start;
@@ -110,26 +132,28 @@ persona-list {
             }
         }
 
+        // on one line, cut short where a phone has no room for all of it
         > name {
             grid-column: name;
+            justify-self: stretch;
+            min-width: 0;
 
             @include type-size(18px, 16px);
-            font-weight: 700;
 
             a {
                 display: block;
+                overflow: hidden;
                 padding: 3 * $unit 0;
+
+                @include name-link;
+                white-space: nowrap;
+                text-overflow: ellipsis;
             }
         }
 
         level {
             @include value;
             @include type-size(18px, 16px);
-        }
-
-        arcana {
-            @include arcana-tag;
-            text-transform: uppercase;
         }
 
         tags {
@@ -146,7 +170,11 @@ persona-list {
             }
         }
 
+        // over the row's link, so each cell still names itself on hover
         elemental-affinities {
+            position: relative;
+            z-index: 1;
+
             element {
                 height: 30px;
 

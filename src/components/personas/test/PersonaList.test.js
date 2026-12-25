@@ -51,6 +51,26 @@ describe("the Persona list", () => {
         );
     });
 
+    test("heads each run of Personas of one Arcana with its name", () => {
+        const { nekomata, jackFrost, pixie } = fixture;
+        const list = renderList([nekomata, jackFrost, pixie]);
+
+        const bands = [...list.querySelectorAll(":scope > arcana")];
+
+        expect(bands.map((band) => band.textContent)).toEqual([
+            "magician",
+            "lovers",
+        ]);
+    });
+
+    test("carries each band's Arcana for the stylesheet to colour", () => {
+        const list = renderList([fixture.pixie]);
+
+        const band = list.querySelector(":scope > arcana");
+
+        expect(band.dataset.arcana).toBe(fixture.pixie.arcana);
+    });
+
     test("shows None while it has no Persona", () => {
         const list = renderList([]);
 
@@ -59,10 +79,9 @@ describe("the Persona list", () => {
 });
 
 describe("a Persona's entry", () => {
-    test("shows its Arcana, name and level", () => {
+    test("shows its name and level", () => {
         const entry = renderEntry(fixture.pixie);
 
-        expect(entry.querySelector("arcana").textContent).toBe("lovers");
         expect(entry.querySelector("name").textContent).toBe("Pixie");
         expect(entry.querySelector("level").textContent).toBe("2");
     });
@@ -76,17 +95,11 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("has its Arcana, name, level, affinities and tags", () => {
+    test("has its name, level, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
-            new Set([
-                "arcana",
-                "name",
-                "level",
-                "elemental-affinities",
-                "tags",
-            ]),
+            new Set(["name", "level", "elemental-affinities", "tags"]),
         );
     });
 

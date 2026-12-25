@@ -26,7 +26,6 @@
         </registered>
     {/if}
 
-    <arcana>{persona.arcana}</arcana>
     <name><PersonaLink {persona} /></name>
     <level>{persona.level}</level>
     <ElementalAffinities {persona} />

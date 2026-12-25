@@ -5,6 +5,11 @@
     import ElementIcon from "@components/ElementIcon.svelte";
 
     let { personas } = $props();
+
+    // the first of a run of Personas of one Arcana, which heads the run
+    const opensArcana = (index) => {
+        return personas[index].arcana !== personas[index - 1]?.arcana;
+    };
 </script>
 
 <persona-list>
@@ -18,7 +23,11 @@
         </elemental-affinities>
     </columns>
 
-    {#each personas as persona (persona.name)}
+    {#each personas as persona, index (persona.name)}
+        {#if opensArcana(index)}
+            <arcana data-arcana={persona.arcana}>{persona.arcana}</arcana>
+        {/if}
+
         <Persona {persona} />
     {/each}
 
