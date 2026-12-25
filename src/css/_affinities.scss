@@ -80,7 +80,7 @@ elemental-affinities {
         // the quietest cell: its icon a grey with only a hint of its colour
         &[data-affinity="normal"] {
             element-icon {
-                color: color-mix(in oklab, var(--element-color) 15%, $grey-blue);
+                color: tint(var(--element-color), 15%, $grey-blue);
             }
 
             affinity {
@@ -150,7 +150,6 @@ elemental-affinities {
 
         // shrunk onto a shield in its colour
         &[data-affinity="null"] {
-
             element-icon {
                 order: 1;
                 color: $ink-on-signal;
