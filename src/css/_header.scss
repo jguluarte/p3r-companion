@@ -22,10 +22,11 @@ body {
         padding-top: 4px;
         padding-inline: header-inset(left) header-inset(right);
 
-        background: tint($bg-raised, 92%);
+        // opaque, since a backdrop filter would make the header the box
+        // the settings' fixed panel is placed in
+        background: $bg-raised;
         border-bottom: $edge;
         box-shadow: 0 6px 18px $shadow-soft;
-        backdrop-filter: blur(8px);
 
         group {
             display: flex;
