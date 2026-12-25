@@ -1284,14 +1284,13 @@ elemental-affinities {
 // ===========================
 
 persona-list {
-    $registered-column: [registered] auto;
     $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
     $affinities-column: [affinities] minmax(min-content, 1fr);
 
     --cell-inset: 10px;
 
     display: grid;
-    grid-template-columns: $registered-column $columns $affinities-column;
+    grid-template-columns: $columns $affinities-column;
     column-gap: calc(2 * var(--cell-inset));
     margin-bottom: 12px;
     font-size: 14px;
@@ -1304,7 +1303,7 @@ persona-list {
     @media (width < $page-width-tablet) {
         --cell-inset: 6px;
 
-        grid-template-columns: $registered-column $columns;
+        grid-template-columns: $columns;
     }
 
     columns,
@@ -1432,24 +1431,6 @@ persona-list {
                 padding: 2px 0;
 
                 border-radius: 5px;
-            }
-        }
-
-        registered {
-            grid-column: registered;
-
-            label {
-                display: grid;
-                place-items: center;
-                min-width: $touch-target;
-                min-height: $touch-target;
-                cursor: pointer;
-            }
-
-            input {
-                @include check-box;
-
-                border-color: var(--arcana-color);
             }
         }
     }
