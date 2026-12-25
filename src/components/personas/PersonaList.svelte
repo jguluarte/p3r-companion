@@ -1,4 +1,6 @@
 <script>
+    import { ELEMENT } from "@constants";
+
     import Persona from "./PersonaListEntry.svelte";
 
     let { personas } = $props();
@@ -6,9 +8,15 @@
 
 <persona-list>
     <columns>
-        <heading>Persona</heading>
-        <level>Lvl</level>
-        <elemental-affinities>Affinities</elemental-affinities>
+        <heading class="arcana">Arcana</heading>
+        <heading class="name">Persona</heading>
+        <level>Lv</level>
+
+        <elemental-affinities aria-hidden="true">
+            {#each Object.values(ELEMENT) as element (element)}
+                <element data-element={element} title={element}></element>
+            {/each}
+        </elemental-affinities>
     </columns>
 
     {#each personas as persona (persona.name)}
