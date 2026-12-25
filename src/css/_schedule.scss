@@ -11,6 +11,7 @@ $line-text-inset: $line-inset + $checkbox-size + 3 * $unit;
 
 // a line once ticked: its bar faded, its words and tags grey
 @mixin done-line {
+    border-left-width: $category-bar;
     border-left-color: tint(var(--schedule-color), 25%);
     border-image: none;
 
@@ -151,10 +152,6 @@ month {
             display: block;
             border-left: $category-bar solid var(--schedule-color);
 
-            &.story > label text {
-                color: $ink-quiet;
-            }
-
             label {
                 display: flex;
                 gap: 3 * $unit;
@@ -198,6 +195,11 @@ month {
             tag {
                 &[data-type="story"] {
                     @include category-tag($story);
+                }
+
+                // a place with no colour of its own
+                &.place {
+                    @include category-tag($ink-quiet);
                 }
 
                 &[data-type="optional"] {
@@ -284,14 +286,23 @@ month {
                 }
             }
 
-            // its bar striped, so it reads apart from every coloured bar
+            // its bar wider and striped, and the line washed in its red
+            // until it's ticked, so it reads apart from every other line
             &.missable {
+                $stripe: 3px;
+
+                background: tint($missable, 9%, $panel);
+                border-left-width: $missable-bar;
                 border-image: repeating-linear-gradient(
-                        45deg,
-                        $missable 0 4px,
-                        $board 4px 8px
+                        -45deg,
+                        $missable 0 $stripe,
+                        $board $stripe 2 * $stripe
                     )
                     1;
+
+                &:has(> label > input:checked) {
+                    background: none;
+                }
             }
 
             &:has(> label > input:checked) {

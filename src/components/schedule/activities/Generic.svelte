@@ -9,6 +9,7 @@
 
     const { game } = page.data;
     const { story, tags, flags, steps, trophy } = $derived(activity);
+    const places = $derived([activity.location, activity.sub_location]);
 
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
@@ -32,7 +33,7 @@
         <input type="checkbox" checked={isCompleted} {onchange} />
 
         <text>
-            {#if tags} <Tags {tags} /> {/if}
+            {#if tags} <Tags {tags} {places} /> {/if}
 
             {activity.text}
 

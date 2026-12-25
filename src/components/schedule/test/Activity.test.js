@@ -43,6 +43,22 @@ describe("an activity's line", () => {
         expect(screen.getByText("request").dataset.type).toBe("request");
     });
 
+    test("marks its place and the spot in it as places", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        const places = ["strip mall", "octopia"].map((place) => {
+            return screen.getByText(place);
+        });
+
+        expect(places.every((tag) => tag.matches(".place"))).toBe(true);
+    });
+
+    test("marks no other tag as a place", () => {
+        render(Activity, { props: { activity: fixture.findKey } });
+
+        expect(screen.getByText("request").matches(".place")).toBe(false);
+    });
+
     test("carries its flags for the stylesheet to style the line", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
