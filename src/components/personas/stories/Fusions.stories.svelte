@@ -30,7 +30,7 @@
     const specialFusion = { persona: fixture.blackFrost };
 
     const game = new Game(personas, { persona: registered });
-    const page = { data: { game } };
+    const page = { data: { game, personas: fixture.personas } };
 
     async function loadNormalFusion({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;

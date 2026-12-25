@@ -5,7 +5,6 @@ import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
 import { everyDLCPack } from "@js/dlc/pack.js";
-import { roster, UnknownPersona } from "./roster.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -73,12 +72,7 @@ export class Game {
         this.conflict = conflict;
     }
 
-    static new() {
-        return new Game(roster.personas);
-    }
-
-    static async load() {
-        const personas = roster.personas;
+    static async load(personas) {
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -108,14 +102,6 @@ export class Game {
         Device.write(save);
         this.#account?.write(save);
     };
-
-    persona(name) {
-        const persona = this.personas.find((p) => p.name === name);
-
-        if (!persona) throw new UnknownPersona(name);
-
-        return persona;
-    }
 
     #isAvailable(persona) {
         return persona.prerequisites.every((prerequisite) =>

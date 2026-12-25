@@ -5,17 +5,21 @@ import { Game } from "@js/core/game.svelte.js";
 import { init } from "../../src/hooks.client.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
 init();
 
-const data = { game: Game.new() };
+const data = {};
 
 export default {
     async beforeAll() {
         data.arcana = await loadArcanaFromYAML();
         data.skills = await loadSkillsFromYAML();
         data.timeline = await loadTimelineFromYAML();
+        data.personas = await loadPersonasFromYAML();
+
+        data.game = new Game([...data.personas.values()]);
     },
 
     parameters: {

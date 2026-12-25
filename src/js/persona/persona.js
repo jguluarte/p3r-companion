@@ -1,6 +1,5 @@
 import jsyaml from "js-yaml";
 
-import { roster } from "@js/core/roster.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 import * as schema from "@js/persona/schema.js";
 import { DLCPrerequisite, prerequisiteFrom } from "@js/persona/prerequisite.js";
@@ -9,16 +8,13 @@ export class Persona {
     stats = new Map();
     defenses = {};
 
-    #recipeNames;
-    #recipe;
-
     constructor(data) {
         this.name = data.name;
         this.level = data.level;
         this.arcana = data.arcana;
 
         this.prerequisites = data.prerequisite.map(prerequisiteFrom);
-        this.#recipeNames = data.recipe;
+        this.recipe = data.recipe;
         this.heartItem = data.heart_item;
 
         for (const stat of Object.values(STAT)) {
@@ -42,14 +38,8 @@ export class Persona {
         return entries.map((entry) => new Persona(entry));
     }
 
-    get recipe() {
-        this.#recipe ??= this.#recipeNames?.map((name) => roster.persona(name));
-
-        return this.#recipe;
-    }
-
     get fusionType() {
-        return this.#recipeNames ? FUSION.special : FUSION.normal;
+        return this.recipe ? FUSION.special : FUSION.normal;
     }
 
     get isSpecialFusion() {
