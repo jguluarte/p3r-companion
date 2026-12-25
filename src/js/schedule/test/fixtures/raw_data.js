@@ -148,6 +148,17 @@ export const streetMusician = {
     steps: ["Listen by the fountain", "Ask about the song", "Bring a coffee"],
 };
 
+export const foolStory = {
+    type: ACTIVITY_TYPES.SOCIAL,
+    arcana: "fool",
+    story: true,
+    text: "Story event",
+};
+
+export const foolRank1 = { ...foolStory, rank: 1 };
+
+export const foolRank2 = { ...foolRank1, rank: 2 };
+
 export const goIntoBookworms = {
     type: ACTIVITY_TYPES.SOCIAL,
     arcana: "hierophant",

@@ -25,9 +25,11 @@ describe("the tabs in the header", () => {
         renderHeader("/");
 
         const schedule = screen.getByRole("link", { name: "Schedule" });
+        const social = screen.getByRole("link", { name: "Social" });
         const personas = screen.getByRole("link", { name: "Personas" });
 
         expect(schedule.getAttribute("href")).toBe("#/");
+        expect(social.getAttribute("href")).toBe("#/social");
         expect(personas.getAttribute("href")).toBe("#/personas");
     });
 
@@ -66,11 +68,8 @@ describe("the tabs in the header", () => {
     test("a disabled tab is marked disabled and has no href", () => {
         renderHeader("/");
 
-        const social = screen.getByRole("link", { name: "Social" });
         const fuse = screen.getByRole("link", { name: "Fuse" });
 
-        expect(social.getAttribute("aria-disabled")).toBe("true");
-        expect(social.hasAttribute("href")).toBe(false);
         expect(fuse.getAttribute("aria-disabled")).toBe("true");
         expect(fuse.hasAttribute("href")).toBe(false);
     });

@@ -23,6 +23,12 @@ export class Activities {
         this.#save();
     }
 
+    bondRank(rankUps) {
+        const completed = rankUps.filter((line) => this.isCompleted(line));
+
+        return Math.max(0, ...completed.map(({ rank }) => rank));
+    }
+
     get ids() {
         return [...this.#ids];
     }

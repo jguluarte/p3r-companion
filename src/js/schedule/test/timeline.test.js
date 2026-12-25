@@ -1,8 +1,13 @@
+import jsyaml from "js-yaml";
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import scheduleYaml from "@data/schedule.yaml?raw";
+
 import { TIME_OF_DAY } from "@constants";
+import * as arcana from "@js/arcana/test/fixtures.js";
 import { Day, DuplicateIds, Timeline } from "@js/schedule/timeline.js";
+import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -23,6 +28,22 @@ describe("the Timeline", () => {
         const load = () => Timeline.fromYAML([{ date, dark_hour: darkHour }]);
 
         expect(load).toThrow(DuplicateIds);
+    });
+});
+
+describe("an Arcana's rank-ups", () => {
+    test("are the Schedule's lines of its Arcana that carry a rank", () => {
+        const timeline = fixture.timelineOf(
+            raw.foolRank1,
+            raw.foolStory,
+            raw.kazushi,
+            raw.wildDuckBurger,
+            raw.foolRank2,
+        );
+
+        const rankUps = timeline.rankUpsOf(arcana.fool);
+
+        expect(rankUps).toEqual([fixture.foolRank1, fixture.foolRank2]);
     });
 });
 
@@ -52,5 +73,15 @@ describe("a Day", () => {
         const { date, evening } = raw.april22;
 
         expect(() => Day.fromYAML({ date, night: evening })).toThrow(ZodError);
+    });
+});
+
+describe("the Timeline loaded from schedule.yaml", () => {
+    test("has a day for each day in it", async () => {
+        const days = jsyaml.load(scheduleYaml);
+
+        const timeline = await loadTimelineFromYAML();
+
+        expect(timeline.days).toHaveLength(days.length);
     });
 });

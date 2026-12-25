@@ -1,4 +1,4 @@
-import { Day } from "@js/schedule/timeline.js";
+import { Day, Timeline } from "@js/schedule/timeline.js";
 
 import * as raw from "./fixtures/raw_data.js";
 
@@ -10,6 +10,10 @@ const activityOf = (yaml) => {
     const day = Day.fromYAML({ date, evening: [yaml] });
 
     return day.activities[0];
+};
+
+export const timelineOf = (...yamls) => {
+    return Timeline.fromYAML([{ date, evening: yamls }]);
 };
 
 export const storyBattle = activityOf(raw.storyBattle);
@@ -31,6 +35,9 @@ export const junpeiEnding = activityOf(raw.junpeiEnding);
 export const kazushi = activityOf(raw.kazushi);
 export const practiceWithTeammate = activityOf(raw.practiceWithTeammate);
 export const streetMusician = activityOf(raw.streetMusician);
+export const foolStory = activityOf(raw.foolStory);
+export const foolRank1 = activityOf(raw.foolRank1);
+export const foolRank2 = activityOf(raw.foolRank2);
 export const goIntoBookworms = activityOf(raw.goIntoBookworms);
 export const havePixie = activityOf(raw.havePixie);
 export const havePixieAndNekomata = activityOf(raw.havePixieAndNekomata);
