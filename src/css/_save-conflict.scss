@@ -19,20 +19,16 @@ overlay {
     }
 }
 
-// the two saves side by side as equal cards, each over its own button,
-// neither lit: which one is newer is for him to weigh
+// the two saves side by side as equal cards, neither lit, since which to
+// keep is the player's to weigh. Each card is its save's button
 save-conflict {
     @include centered-box;
     z-index: $overlay-layer;
 
     display: grid;
-    grid-template-areas:
-        "question question"
-        "local cloud"
-        "load-local load-cloud";
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    width: min(520px, calc(100vw - 2 * #{$page-side-margin}));
+    width: min(600px, calc(100vw - 2 * #{$page-side-margin}));
     padding: 24px;
 
     @include raised-surface;
@@ -47,39 +43,35 @@ save-conflict {
         scale $panel-rise;
 
     @include phone {
-        grid-template-areas:
-            "question"
-            "local"
-            "load-local"
-            "cloud"
-            "load-cloud";
         grid-template-columns: 1fr;
     }
 
     header {
-        grid-area: question;
+        grid-column: 1 / -1;
         margin-bottom: 8px;
 
         @include sheet-heading;
     }
 
-    save {
-        min-height: 96px;
+    choice {
+        position: relative;
+        display: grid;
+        gap: 16px;
         padding: 16px;
 
+        background: $bg-lit;
+        border: $hairline-edge;
+        border-radius: $sheet-corner-radius;
+        transition: border-color $hover-ease;
+
+        &:hover {
+            border-color: $control-rim;
+        }
+    }
+
+    save {
         font-size: $text-size-small;
         color: $text-label;
-
-        @include well;
-        border-radius: $control-corner-radius;
-
-        &:first-of-type {
-            grid-area: local;
-        }
-
-        &:last-of-type {
-            grid-area: cloud;
-        }
     }
 
     time {
@@ -90,13 +82,13 @@ save-conflict {
         font-weight: 600;
         line-height: 1.35;
         color: $text-color;
+        text-wrap: balance;
     }
 
-    button:first-of-type {
-        grid-area: load-local;
-    }
-
-    button:last-of-type {
-        grid-area: load-cloud;
+    // its tap target stretched over the whole card
+    button::before {
+        content: "";
+        position: absolute;
+        inset: 0;
     }
 }

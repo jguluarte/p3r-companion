@@ -6,6 +6,8 @@
     const timeText = (save) => {
         return new Date(save.last_modified).toLocaleString(LOCALE, DATE_TIME);
     };
+
+    const { deviceSave, accountSave } = $derived(conflict);
 </script>
 
 {#snippet lastModified(save)}
@@ -17,9 +19,13 @@
 <save-conflict>
     <header>Pick which save to load</header>
 
-    <save>Last local save: {@render lastModified(conflict.deviceSave)}</save>
-    <save>Last cloud save: {@render lastModified(conflict.accountSave)}</save>
+    <choice>
+        <save>Last local save: {@render lastModified(deviceSave)}</save>
+        <button onclick={() => load(deviceSave)}>Local save</button>
+    </choice>
 
-    <button onclick={() => load(conflict.deviceSave)}>Local save</button>
-    <button onclick={() => load(conflict.accountSave)}>Cloud save</button>
+    <choice>
+        <save>Last cloud save: {@render lastModified(accountSave)}</save>
+        <button onclick={() => load(accountSave)}>Cloud save</button>
+    </choice>
 </save-conflict>
