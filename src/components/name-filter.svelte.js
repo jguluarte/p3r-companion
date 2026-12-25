@@ -1,9 +1,9 @@
 export class NameFilter {
     text = $state("");
 
-    matchesAny(...personas) {
+    matchesAny(...named) {
         const text = this.text.trim().toLowerCase();
 
-        return personas.some(({ name }) => name.toLowerCase().includes(text));
+        return named.some(({ name }) => name.toLowerCase().includes(text));
     }
 }

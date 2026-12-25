@@ -18,16 +18,18 @@ function renderHeader(route) {
 }
 
 describe("the tabs in the header", () => {
-    test("an enabled tab links to its route", () => {
+    test("each tab links to its route", () => {
         renderHeader("/");
 
         const schedule = screen.getByRole("link", { name: "Schedule" });
         const social = screen.getByRole("link", { name: "Social" });
         const personas = screen.getByRole("link", { name: "Personas" });
+        const skills = screen.getByRole("link", { name: "Skills" });
 
         expect(schedule.getAttribute("href")).toBe("#/");
         expect(social.getAttribute("href")).toBe("#/social");
         expect(personas.getAttribute("href")).toBe("#/personas");
+        expect(skills.getAttribute("href")).toBe("#/skills");
     });
 
     test("the current tab is marked", () => {
@@ -54,20 +56,11 @@ describe("the tabs in the header", () => {
         expect(personas.getAttribute("aria-current")).toBe("page");
     });
 
-    test("the other enabled tab is not marked", () => {
+    test("another tab is not marked", () => {
         renderHeader("/personas");
 
         const schedule = screen.getByRole("link", { name: "Schedule" });
 
         expect(schedule.hasAttribute("aria-current")).toBe(false);
-    });
-
-    test("a disabled tab is marked disabled and has no href", () => {
-        renderHeader("/");
-
-        const fuse = screen.getByRole("link", { name: "Fuse" });
-
-        expect(fuse.getAttribute("aria-disabled")).toBe("true");
-        expect(fuse.hasAttribute("href")).toBe(false);
     });
 });
