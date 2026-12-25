@@ -127,15 +127,21 @@ month {
                     padding-top: $label-gap;
                 }
 
+                // the caret hangs to the left of its word, so the word
+                // starts where every time of day's does
                 &[aria-current="time"] {
+                    $caret-size: 10px;
+
+                    position: relative;
                     color: $now;
 
                     &::before {
                         content: "";
-                        display: inline-block;
-                        margin-right: 4px;
+                        position: absolute;
+                        right: calc(100% + 4px);
+                        bottom: calc((line-height("label") - $caret-size) / 2);
 
-                        @include drawn($caret, 10px);
+                        @include drawn($caret, $caret-size);
                     }
                 }
             }
@@ -215,15 +221,22 @@ month {
                 // completed: the tick stays, and its words recede with
                 // every hue on them
                 &:checked + text {
-                    --place-color: #{$text-tertiary};
-
                     &,
                     * {
                         @include completed;
                     }
 
+                    place {
+                        --place-color: #{$text-tertiary};
+                    }
+
                     signal {
                         --signal-color: #{$edge};
+                    }
+
+                    number,
+                    flag {
+                        border-color: $edge;
                     }
                 }
             }
@@ -237,7 +250,7 @@ month {
                 display: flex;
                 flex-wrap: wrap;
                 align-items: baseline;
-                column-gap: $line-gap;
+                gap: 6px $line-gap;
                 overflow-wrap: anywhere;
             }
 

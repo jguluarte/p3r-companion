@@ -237,10 +237,15 @@ main {
         stats {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: $panel-inset $column-gap;
+            gap: $label-gap $column-gap;
 
             @include phone {
                 grid-template-columns: 1fr 1fr;
+            }
+
+            // the grid's own gap is under the label
+            title {
+                margin-bottom: 0;
             }
 
             attribute {
@@ -337,11 +342,13 @@ main {
                 @include page-tab($surface-box);
             }
 
-            // Each list scrolls inside its panel, its rows packed at the top
+            // Each list's panel is as tall as its rows, and they scroll
+            // inside it once they outgrow the room the page has
             group {
                 grid-column: 1 / -1;
                 display: grid;
-                align-content: start;
+                align-self: start;
+                max-height: 100%;
                 overflow: auto;
                 padding: $panel-inset;
 
@@ -454,8 +461,9 @@ main {
             padding-block: 8px;
         }
 
-        // a Persona in a recipe: its name over its Arcana and level. It is
-        // in full ink once registered
+        // a Persona in a recipe: its name over its Arcana and level. A
+        // recipe is read for what is already registered, so a name is a
+        // step back until its Persona is
         ingredient,
         result {
             display: grid;
@@ -463,12 +471,17 @@ main {
             align-items: baseline;
             column-gap: 8px;
 
-            @include registered-name;
+            @include registered-ribbon;
 
             name {
                 grid-column: 1 / -1;
 
                 @include step("data");
+                color: $text-secondary;
+            }
+
+            &[data-registered="true"] name {
+                color: $text-primary;
             }
 
             a {
@@ -485,6 +498,9 @@ main {
         // far along each is at its right end
         prerequisites {
             display: grid;
+            align-self: start;
+            max-height: 100%;
+            overflow: auto;
             padding: $panel-inset;
 
             @include panel;

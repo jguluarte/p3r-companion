@@ -31,6 +31,20 @@ $page-gutter-phone: 16px;
     }
 }
 
+// What runs out to the screen's edges from inside the page: it takes the
+// page's gutters back, and keeps them as its own padding
+@mixin reaches-screen-edges {
+    margin-inline: calc(-1 * gutter(left)) calc(-1 * gutter(right));
+    padding-inline: gutter(left) gutter(right);
+
+    @include phone {
+        margin-inline: calc(-1 * gutter(left, $page-gutter-phone))
+            calc(-1 * gutter(right, $page-gutter-phone));
+        padding-inline: gutter(left, $page-gutter-phone)
+            gutter(right, $page-gutter-phone);
+    }
+}
+
 // An upright phone, where a page is one narrow column
 @mixin phone {
     @media (width <= $page-width-phone) {

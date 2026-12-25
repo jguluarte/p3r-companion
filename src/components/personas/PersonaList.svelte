@@ -8,6 +8,12 @@
 
 <persona-list>
     <list-head>
+        {#if nameFilter}
+            <filters>
+                <name>{@render nameFilter()}</name>
+            </filters>
+        {/if}
+
         <columns>
             <name>Name</name>
             <arcana>Arcana</arcana>
@@ -19,12 +25,6 @@
                 {/each}
             </elemental-affinities>
         </columns>
-
-        {#if nameFilter}
-            <filters>
-                <name>{@render nameFilter()}</name>
-            </filters>
-        {/if}
     </list-head>
 
     {#each personas as persona (persona.name)}

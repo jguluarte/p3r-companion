@@ -75,9 +75,9 @@ social-bond-list {
 
     columns {
         @include column-heads;
+        padding-top: $band-inset;
 
-        background: $surface-box;
-        border-bottom: $rule;
+        @include band;
 
         // each row names its own parts where they are stacked
         @include phone {

@@ -16,8 +16,9 @@ persona-list {
     // a name is as wide as its words, so its flags follow it
     $name-columns: [name] auto [flags] 1fr;
 
+    // its band joins the header's bar
     display: grid;
-    margin-block: $panel-inset $column-gap;
+    margin-bottom: $column-gap;
 
     list-head {
         @include table-head;
@@ -57,6 +58,12 @@ persona-list {
         name {
             grid-column: name / span 2;
             max-width: 320px;
+
+            // on a phone the band is all the field's
+            @media (width < $page-width-tablet) {
+                grid-column: 1 / -1;
+                max-width: none;
+            }
         }
     }
 
@@ -113,7 +120,6 @@ persona-list {
     // icon over its name
     columns element {
         gap: 2px;
-        padding-block: 8px;
 
         @include step("micro");
         font-weight: 500;
@@ -135,7 +141,7 @@ persona-list {
             min-height: $tall-row-height;
         }
 
-        @include registered-name;
+        @include registered-ribbon;
 
         name {
             @include row-name;

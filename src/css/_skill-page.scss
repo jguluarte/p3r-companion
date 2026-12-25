@@ -57,7 +57,8 @@ main {
     // each Persona by the level it learns the skill at, as a Persona's
     // moves are listed, with how many there are at the far end of the rule
     > learners {
-        @include table([learned] 56px [name] 1fr [arcana] 150px);
+        // the Arcana follows its name, and the rules run the page's width
+        @include table([learned] 64px [name] 280px [arcana] 1fr);
 
         @include phone {
             grid-template-columns: [learned] 56px [name] 1fr;
@@ -74,7 +75,7 @@ main {
         persona {
             @include table-row;
             @include opens-a-page;
-            @include registered-name;
+            @include registered-ribbon;
 
             @include phone {
                 align-content: center;

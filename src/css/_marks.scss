@@ -39,23 +39,14 @@ $diamond-size: 8px;
     @include drawn($ribbon, $size);
 }
 
-// What names a Persona where Personas are listed: the name is in full ink
-// with its ribbon once the Persona is registered, and a step back until
-// then
-@mixin registered-name {
-    name {
-        color: $text-secondary;
-    }
+// What names a Persona where Personas are listed: its name is followed by
+// the ribbon once the Persona is registered
+@mixin registered-ribbon {
+    &[data-registered="true"] name::after {
+        content: "";
+        margin-left: 6px;
 
-    &[data-registered="true"] name {
-        color: $text-primary;
-
-        &::after {
-            content: "";
-            margin-left: 6px;
-
-            @include ribbon(14px);
-        }
+        @include ribbon(14px);
     }
 }
 

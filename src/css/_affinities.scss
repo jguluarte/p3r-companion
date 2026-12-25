@@ -37,8 +37,9 @@ element {
         }
     }
 
-    // a wall holds back half of what hits it
+    // a wall is dimmer than a pane, so a weakness leads a row, and still
+    // bright enough to read its element by
     &[data-affinity="resist"]::before {
-        background: tint(var(--element-color), 50%);
+        background: tint(var(--element-color), 65%);
     }
 }

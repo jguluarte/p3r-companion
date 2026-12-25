@@ -71,7 +71,7 @@ describe("the Skills page", () => {
     test("carries a skill's type for the stylesheet to colour", () => {
         render(Skills, { props: { data } });
 
-        const [heads, filters, agi] = screen.getAllByRole("row");
+        const [filters, heads, agi] = screen.getAllByRole("row");
 
         expect(agi.dataset.type).toBe(SKILL_TYPE.fire);
     });

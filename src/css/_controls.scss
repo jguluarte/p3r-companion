@@ -47,7 +47,8 @@ $field-inset: 12px;
 
     font: inherit;
 
-    @include step("data");
+    // an iPhone zooms the page into a field whose text is under 16px
+    @include step("body");
     color: $text-primary;
 
     appearance: none;

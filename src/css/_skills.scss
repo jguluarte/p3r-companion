@@ -13,8 +13,9 @@
 skill-list {
     $columns: [name] 240px [type] 180px [cost] 96px;
 
+    // its band joins the header's bar
     @include table($columns [description] 1fr);
-    margin-block: $panel-inset $column-gap;
+    margin-bottom: $column-gap;
 
     @media (width < $page-width-tablet-landscape) {
         grid-template-columns:
@@ -53,16 +54,20 @@ skill-list {
     }
 
     columns {
+        $arrow-size: 10px;
+
         @include column-heads;
 
         // a head that sorts is its word and an arrow: both ways until its
-        // column is the sorted one, then the way it runs
+        // column is the sorted one, then the way it runs. Its touch target
+        // runs down to the band's edge, under its word
         button {
             display: inline-flex;
-            align-items: center;
+            align-items: end;
             gap: 4px;
             min-height: $touch-target;
-            padding: 0;
+            margin-bottom: -$head-inset;
+            padding: 0 0 $head-inset;
 
             font: inherit;
             color: inherit;
@@ -70,10 +75,12 @@ skill-list {
             background: none;
             border: 0;
 
+            // the arrow sits at the middle of the word's line
             &::after {
                 content: "";
+                margin-bottom: calc((line-height("small") - $arrow-size) / 2);
 
-                @include drawn($sort-arrows, 10px);
+                @include drawn($sort-arrows, $arrow-size);
             }
         }
 
@@ -81,7 +88,7 @@ skill-list {
             color: $text-primary;
 
             &::after {
-                @include drawn($sort-arrow, 10px, $now);
+                @include drawn($sort-arrow, $arrow-size, $now);
             }
         }
 
@@ -99,10 +106,15 @@ skill-list {
     filters {
         @include filters;
 
-        // on a phone the type's column is too narrow to read a type in
-        type {
-            @media (width < $page-width-tablet) {
-                grid-column: type / -1;
+        // a phone's type column is too narrow to read a type in, so there
+        // the two filters share the band between them
+        @media (width < $page-width-tablet) {
+            grid-template-columns: 1fr 132px;
+            column-gap: 8px;
+
+            name,
+            type {
+                grid-column: auto;
             }
         }
 
@@ -125,12 +137,21 @@ skill-list {
         padding-block: $label-gap;
 
         @include skill-details;
+
+        // a cost said in words is wider than a phone's column for it, so
+        // it takes two lines there
+        cost {
+            @media (width < $page-width-tablet) {
+                white-space: normal;
+                text-align: right;
+            }
+        }
     }
 
     // what the page says while no skill is listed
     & + none {
         display: block;
-        padding: $column-gap $table-inset;
+        padding-block: $column-gap;
 
         color: $text-secondary;
     }

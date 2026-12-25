@@ -3,10 +3,11 @@
 @use "screen" as *;
 @use "surfaces" as *;
 
-// A table is one grid: its head and every row sit on the same columns, a
-// table inset in from its edges
-$table-inset: 12px;
+// A table is one grid: its head and every row sit on the same columns, and
+// its text starts on the page's gutter
 $table-column-gap: 16px;
+$band-inset: 12px;
+$head-inset: 8px;
 
 @mixin table($columns) {
     display: grid;
@@ -21,19 +22,28 @@ $table-column-gap: 16px;
     grid-template-columns: subgrid;
     column-gap: $table-column-gap;
     align-items: center;
-    padding-inline: $table-inset;
 }
 
-// The band that heads a table: its column heads, then its filters, each
-// under the column it filters. On an iPad it stays under the header as the
-// rows scroll, and on a phone it scrolls away with them
+// The band across the top of a table, out to the screen's edges
+@mixin band {
+    background: $surface-box;
+    border-bottom: $rule;
+
+    @include reaches-screen-edges;
+}
+
+// The band that heads a table: its filters, each over the column it
+// filters, then its column heads on the band's bottom edge, next to what
+// they head. On an iPad it stays under the header as the rows scroll, and
+// on a phone it scrolls away with them
 @mixin table-head {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: subgrid;
+    row-gap: $head-inset;
+    padding-top: $band-inset;
 
-    background: $surface-box;
-    border-bottom: $rule;
+    @include band;
 
     @media (width > $page-width-phone) and (height > $page-height-phone) {
         position: sticky;
@@ -42,9 +52,11 @@ $table-column-gap: 16px;
     }
 }
 
+// the column heads stand on the band's bottom edge, on one baseline
 @mixin column-heads {
     @include table-line;
-    min-height: 40px;
+    align-items: last baseline;
+    padding-bottom: $head-inset;
 
     @include column-head;
 }
@@ -52,7 +64,6 @@ $table-column-gap: 16px;
 // a filter that is set is edged in the colour of what is on
 @mixin filters {
     @include table-line;
-    padding-bottom: $table-inset;
 
     input,
     select {
@@ -75,7 +86,7 @@ $table-column-gap: 16px;
 // what a table says while it has no row
 @mixin no-rows {
     grid-column: 1 / -1;
-    padding: $column-gap $table-inset;
+    padding-block: $column-gap;
 
     color: $text-secondary;
 }

@@ -20,6 +20,11 @@
 
 <skill-list role="table" aria-label="Skills">
     <list-head role="rowgroup">
+        <filters role="row">
+            <name role="cell">{@render nameFilter()}</name>
+            <type role="cell">{@render typeFilter()}</type>
+        </filters>
+
         <columns role="row">
             <name role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.name)}>
                 <button onclick={() => sortBy(SKILL_COLUMN.name)}>
@@ -39,10 +44,6 @@
             <description role="columnheader">Description</description>
         </columns>
 
-        <filters role="row">
-            <name role="cell">{@render nameFilter()}</name>
-            <type role="cell">{@render typeFilter()}</type>
-        </filters>
     </list-head>
 
     {#each skills as skill (skill.name)}
