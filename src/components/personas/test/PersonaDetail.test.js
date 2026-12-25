@@ -491,6 +491,15 @@ describe("a Persona's recipes", () => {
 
         expect(recipes.getByText("None")).toBeTruthy();
     });
+
+    test("are not said to need each ingredient", async () => {
+        const recipes = within(await renderRecipes(fixture.jackFrost));
+
+        const name = fixture.jackFrost.name;
+        const intro = `To fuse ${name}, you will need all of the following:`;
+
+        expect(recipes.queryByText(intro)).toBeNull();
+    });
 });
 
 describe("a Persona's recipes using it", () => {
@@ -714,6 +723,15 @@ describe("a special fusion's recipe", () => {
         const recipe = within(await renderRecipes(fixture.blackFrost));
 
         expect(recipe.queryByRole("searchbox")).toBeNull();
+    });
+
+    test("says each ingredient is needed", async () => {
+        const recipe = within(await renderRecipes(fixture.blackFrost));
+
+        const name = fixture.blackFrost.name;
+        const intro = `To fuse ${name}, you will need all of the following:`;
+
+        expect(recipe.getByText(intro)).toBeTruthy();
     });
 
     test("links an ingredient not registered to its page", async () => {
