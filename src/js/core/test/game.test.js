@@ -100,6 +100,28 @@ describe("the game's Personas", () => {
     });
 });
 
+describe("the game's Personas with all Personas shown", () => {
+    const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
+    const personas = [jackFrost, arsene, blackFrostAtFool2];
+
+    test("hold every Persona except an unowned pack's", () => {
+        const game = new Game({ personas });
+
+        game.settings.shouldShowAllPersonas = true;
+
+        expect(game.personas).toEqual([jackFrost, blackFrostAtFool2]);
+    });
+
+    test("hold a pack's Personas once the pack is added", () => {
+        const game = new Game({ personas });
+
+        game.settings.shouldShowAllPersonas = true;
+        game.dlc.add(dlcPackWithId("p5r-1"));
+
+        expect(game.personas).toEqual([jackFrost, arsene, blackFrostAtFool2]);
+    });
+});
+
 const blackFrostNeeding = (prerequisite) => {
     return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
 };

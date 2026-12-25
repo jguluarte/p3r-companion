@@ -23,7 +23,7 @@ export class Game {
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
-        this.personas = $derived(personas.filter(this.hasMetPrerequisites));
+        this.personas = $derived(personas.filter(this.#isAvailable));
 
         this.#currentActivity = $derived(
             schedule.find(this.#isUncompleted) ?? schedule.at(-1),
@@ -67,6 +67,16 @@ export class Game {
         const unmet = Object.entries(persona.prerequisites).filter(isUnmet);
 
         return Object.fromEntries(unmet);
+    };
+
+    #isAvailable = (persona) => {
+        if (this.settings.shouldShowAllPersonas) return this.#isOwned(persona);
+
+        return this.hasMetPrerequisites(persona);
+    };
+
+    #isOwned = (persona) => {
+        return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
 
     #isUncompleted = (activity) => !this.activities.isCompleted(activity);
