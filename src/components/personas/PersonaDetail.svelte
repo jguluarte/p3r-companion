@@ -1,4 +1,6 @@
 <script>
+    import { page } from "$app/state";
+
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
@@ -6,9 +8,12 @@
 
     let { persona } = $props();
 
+    const { compendium } = page.data.game;
+
     const id = $props.id();
 
     const isFusable = $derived(!persona.isDLC);
+    const isRegistered = $derived(compendium.has(persona));
 
     let isFusionChosen = $state(false);
 
@@ -29,28 +34,32 @@
             </heart-item>
         {/if}
 
-        {#if isFusable}
-            <tablist role="tablist">
-                <button
-                    id="{id}-battle"
-                    role="tab"
-                    aria-selected={!isFusionChosen}
-                    onclick={showBattle}
-                >
-                    Battle
-                </button>
-
-                <button
-                    id="{id}-fusion"
-                    role="tab"
-                    aria-selected={isFusionChosen}
-                    onclick={showFusion}
-                >
-                    Fusion
-                </button>
-            </tablist>
+        {#if isRegistered}
+            <registered>Registered</registered>
         {/if}
     </header>
+
+    {#if isFusable}
+        <tablist role="tablist">
+            <button
+                id="{id}-battle"
+                role="tab"
+                aria-selected={!isFusionChosen}
+                onclick={showBattle}
+            >
+                Battle
+            </button>
+
+            <button
+                id="{id}-fusion"
+                role="tab"
+                aria-selected={isFusionChosen}
+                onclick={showFusion}
+            >
+                Fusion
+            </button>
+        </tablist>
+    {/if}
 
     {#key persona}
         <battle
@@ -58,6 +67,7 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
+            <title>Affinities</title>
             <ElementalAffinities {persona} />
 
             <Stats {persona} />
