@@ -119,6 +119,12 @@ From his reviews of the rebuild:
 - A saved setting lives on the save's `Settings` part and is read as
   `game.settings.<name>`, never as a field of `Game` or `SaveFile`: "might be
   better under another object though, `game.settings.foo`".
+- Settings that belong together, such as ones with a switch that turns them
+  all on, are a nested part of `Settings`, and the Settings page shows them
+  through a component of their own: "I think this should probably be a nested
+  setting component, too. Since there is a way to turn all on with a different
+  toggle. Similarly, that sub-setting pane should have its own component that
+  Settings uses (that way we can keep grouped settings together neatly, too."
 - `Game` owns availability: "`game.personas` needs to be an array of personas
   available in the game." A route only narrows that list further, as a search
   does.
