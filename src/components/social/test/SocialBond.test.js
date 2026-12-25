@@ -63,6 +63,13 @@ describe("a Social Bond's shown rank 10 reward", () => {
 
     beforeEach(() => (page.data.game = new Game({ save })));
 
+    test("is titled as the rank 10 reward", () => {
+        const card = renderCard(fixture.fool);
+        const title = card.querySelector("reward title");
+
+        expect(title.textContent).toBe("Rank 10 reward");
+    });
+
     test("links the Persona its Social Bond lets you fuse", () => {
         renderCard(fixture.fool);
 

@@ -16,6 +16,8 @@
 
     {#if game.shouldShowBondRewards}
         <reward>
+            <title>Rank {MAX_RANK.SOCIAL} reward</title>
+
             You can fuse <PersonaLink persona={rewardPersona} />
 
             {#if arcana.rewardItem}

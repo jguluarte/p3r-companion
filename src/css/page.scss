@@ -1635,6 +1635,12 @@ social-bond {
     reward {
         font-size: 14px;
 
+        title {
+            display: block;
+
+            @include field-label;
+        }
+
         a {
             @include persona-link;
         }
