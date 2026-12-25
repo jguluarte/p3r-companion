@@ -136,6 +136,12 @@ he trusts most, GameFAQs' guides, rather than leaving it out: "I would rather
 have something in there than leave it blank". If he finds it wrong in play,
 it gets fixed then.
 
+## The README
+
+The README says what the page is and does, not how to run it: no table of
+`make` commands. His words, removing one: "I don't want this - this is too
+rigid when LLMs are invovled".
+
 ## Migrated from the Duet handoff
 
 These sections were migrated from the handoff received from the Duet-based
