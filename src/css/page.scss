@@ -19,6 +19,7 @@ $page-side-margin: 12px;
 
 $touch-target: 44px;
 $bar-button-size: 36px;
+$settings-button-size: 32px;
 
 $edge: 1px solid $border;
 
@@ -425,10 +426,18 @@ button.settings {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: $bar-button-size;
-    min-height: $bar-button-size;
+    position: relative;
+    width: $settings-button-size;
+    min-height: $settings-button-size;
     padding: 0;
     background: $bg-color;
+
+    // the touch target reaches past the drawn button
+    &::before {
+        content: "";
+        position: absolute;
+        inset: calc((100% - $touch-target) / 2);
+    }
 
     &[aria-expanded="true"] {
         border-color: $accent;
