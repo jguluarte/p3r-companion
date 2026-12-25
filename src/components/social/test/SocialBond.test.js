@@ -16,9 +16,10 @@ function renderCard(arcana, rank = 1) {
 describe("a Social Bond's card", () => {
     test("shows its Arcana, its character and its rank out of 10", () => {
         const card = renderCard(fixture.fool, 2);
+        const { character } = fixture.fool;
 
         expect(card.querySelector("arcana").textContent).toBe("fool");
-        expect(card.querySelector("character").textContent).toBe("S.E.E.S.");
+        expect(card.querySelector("character").textContent).toBe(character);
         expect(card.querySelector("rank").textContent).toBe("Rank 2/10");
     });
 
