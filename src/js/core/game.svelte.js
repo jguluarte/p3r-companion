@@ -2,41 +2,10 @@ import { now } from "@js/utils.js";
 import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
-import { Device, Account } from "./storage.svelte.js";
 import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
-
-const isSameSet = (list, other) => {
-    return new Set(list).symmetricDifference(new Set(other)).size === 0;
-};
-
-const isSameSave = (save, other) => {
-    const isSameCompendium = isSameSet(save.persona, other.persona);
-    const isSameCompleted = isSameSet(save.log, other.log);
-    const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
-
-    return isSameCompendium && isSameCompleted && isSameOwnedDLC;
-};
-
-const isConflict = (deviceSave, accountSave) => {
-    return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
-};
+import { Device, Account, Conflict, isConflict } from "./storage.svelte.js";
 
 const byArcana = ({ arcana }) => arcana;
-
-export class Conflict {
-    #account;
-
-    constructor(deviceSave, account) {
-        this.deviceSave = deviceSave;
-        this.accountSave = account.saved;
-        this.#account = account;
-    }
-
-    async resolve(save) {
-        Device.write(save);
-        await this.#account.write(save);
-    }
-}
 
 export class Game {
     #currentActivity;

@@ -11,6 +11,22 @@ const parseSave = ({ registered, completed, savedAt, ...save }) => {
     });
 };
 
+const isSameSet = (list, other) => {
+    return new Set(list).symmetricDifference(new Set(other)).size === 0;
+};
+
+const isSameSave = (save, other) => {
+    const isSameCompendium = isSameSet(save.persona, other.persona);
+    const isSameCompleted = isSameSet(save.log, other.log);
+    const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
+
+    return isSameCompendium && isSameCompleted && isSameOwnedDLC;
+};
+
+export const isConflict = (deviceSave, accountSave) => {
+    return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
+};
+
 export class Device {
     static #key = "p3r-companion";
 
@@ -88,5 +104,20 @@ export class Account {
         this.#lastWrite = this.#lastWrite.then(send).catch(console.error);
 
         return this.#lastWrite;
+    }
+}
+
+export class Conflict {
+    #account;
+
+    constructor(deviceSave, account) {
+        this.deviceSave = deviceSave;
+        this.accountSave = account.saved;
+        this.#account = account;
+    }
+
+    async resolve(save) {
+        Device.write(save);
+        await this.#account.write(save);
     }
 }
