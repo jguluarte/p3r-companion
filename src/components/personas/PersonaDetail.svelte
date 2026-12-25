@@ -20,7 +20,7 @@
     <header>
         <name>{persona.name}</name>
         <arcana>{persona.arcana}</arcana>
-        <level>Lvl <value>{persona.level}</value></level>
+        <level><title>Level</title> <value>{persona.level}</value></level>
 
         {#if persona.heartItem}
             <heart-item>
@@ -28,29 +28,29 @@
                 <item>{persona.heartItem}</item>
             </heart-item>
         {/if}
-
-        {#if isFusable}
-            <tablist role="tablist">
-                <button
-                    id="{id}-battle"
-                    role="tab"
-                    aria-selected={!isFusionChosen}
-                    onclick={showBattle}
-                >
-                    Battle
-                </button>
-
-                <button
-                    id="{id}-fusion"
-                    role="tab"
-                    aria-selected={isFusionChosen}
-                    onclick={showFusion}
-                >
-                    Fusion
-                </button>
-            </tablist>
-        {/if}
     </header>
+
+    {#if isFusable}
+        <tablist role="tablist">
+            <button
+                id="{id}-battle"
+                role="tab"
+                aria-selected={!isFusionChosen}
+                onclick={showBattle}
+            >
+                Battle
+            </button>
+
+            <button
+                id="{id}-fusion"
+                role="tab"
+                aria-selected={isFusionChosen}
+                onclick={showFusion}
+            >
+                Fusion
+            </button>
+        </tablist>
+    {/if}
 
     {#key persona}
         <battle
