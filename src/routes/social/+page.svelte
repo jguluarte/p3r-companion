@@ -7,7 +7,7 @@
     const { game, timeline } = $derived(data);
 
     const rankOf = (arcana) => {
-        const rankUps = timeline.rankUpsOf(arcana);
+        const rankUps = timeline.rankUpsOf(arcana.name);
 
         return game.activities.bondRank(rankUps);
     };

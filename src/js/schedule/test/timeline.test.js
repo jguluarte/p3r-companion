@@ -5,7 +5,6 @@ import { describe, expect, test } from "vitest";
 import scheduleYaml from "@data/schedule.yaml?raw";
 
 import { TIME_OF_DAY } from "@constants";
-import * as arcana from "@js/arcana/test/fixtures.js";
 import { Day, DuplicateIds, Timeline } from "@js/schedule/timeline.js";
 import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
@@ -41,7 +40,7 @@ describe("an Arcana's rank-ups", () => {
             raw.foolRank2,
         );
 
-        const rankUps = timeline.rankUpsOf(arcana.fool);
+        const rankUps = timeline.rankUpsOf("fool");
 
         expect(rankUps).toEqual([fixture.foolRank1, fixture.foolRank2]);
     });

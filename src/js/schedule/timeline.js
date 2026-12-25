@@ -47,7 +47,7 @@ export class Timeline {
     rankUpsOf(arcana) {
         const rankUps = this.activities.filter((line) => line.hasRankUp);
 
-        return rankUps.filter((line) => line.arcana === arcana.name);
+        return rankUps.filter((line) => line.arcana === arcana);
     }
 }
 
