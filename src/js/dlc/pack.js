@@ -1,6 +1,6 @@
 import jsyaml from "js-yaml";
 
-import { Schema } from "@js/dlc/schema.js";
+import * as schema from "@js/dlc/schema.js";
 
 export class DLCPack {
     constructor(data) {
@@ -9,7 +9,7 @@ export class DLCPack {
     }
 
     static fromYAML(yaml) {
-        return new DLCPack(Schema.parse(yaml));
+        return new DLCPack(schema.DLCPack.parse(yaml));
     }
 }
 

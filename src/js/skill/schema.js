@@ -5,7 +5,7 @@ import { SKILL_TYPE } from "@constants";
 const Cost = z.string().regex(/^(\d+ SP|\d+% HP|Theurgy gauge)$/);
 
 // prettier-ignore
-export const Schema = z.object({
+export const Skill = z.object({
     type: z.enum(SKILL_TYPE),
     cost: Cost.optional(),
     description: z.string().optional(),

@@ -2,7 +2,7 @@ import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
 import { SKILL_TYPE } from "@constants";
-import { Schema } from "@js/skill/schema.js";
+import * as schema from "@js/skill/schema.js";
 import { Skill, skillNamed, UnknownSkill } from "@js/skill/skill.js";
 
 const agi = {
@@ -64,7 +64,7 @@ describe("a skill's description", () => {
     test("is left out where no source gives it", () => {
         const { description, ...skill } = agi;
 
-        expect(Schema.parse(skill).description).toBeUndefined();
+        expect(schema.Skill.parse(skill).description).toBeUndefined();
     });
 });
 
