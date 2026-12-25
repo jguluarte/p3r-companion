@@ -9,43 +9,30 @@ import {
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
-import { UnknownPersona } from "@js/core/roster.js";
 import { Device, Account } from "@js/core/storage.js";
 import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
-    test("are every Persona in personas.yaml", () => {
-        const game = Game.new();
+    test("are the ones it loads with", async () => {
+        const game = await Game.load(fixture.personas);
 
-        expect(game.personas).toHaveLength(194);
-    });
-
-    test("are found by name", () => {
-        const game = Game.new();
-
-        expect(game.persona("Pixie").name).toBe("Pixie");
-    });
-
-    test("refuse a name that isn't a Persona", () => {
-        const game = Game.new();
-
-        expect(() => game.persona("Pixy")).toThrow(UnknownPersona);
+        expect(game.personas).toBe(fixture.personas);
     });
 });
 
 describe("the game's DLC packs", () => {
     test("are every pack in dlc_packs.yaml", () => {
-        const game = Game.new();
+        const game = new Game();
 
         expect(game.dlcPacks).toHaveLength(3);
     });
 });
 
 describe("the game's available Personas", () => {
-    const personas = [fixture.jackFrost, fixture.arsene];
+    const personas = fixture.byName([fixture.jackFrost, fixture.arsene]);
 
     test("hold a Persona with no prerequisites", () => {
-        const game = new Game([fixture.jackFrost]);
+        const game = new Game(fixture.byName([fixture.jackFrost]));
 
         expect(game.availablePersonas).toEqual([fixture.jackFrost]);
     });
@@ -59,7 +46,7 @@ describe("the game's available Personas", () => {
     test("hold a Persona once its pack is owned", () => {
         const game = new Game(personas, { owned_dlc: ["p5r-1"] });
 
-        expect(game.availablePersonas).toEqual(personas);
+        expect(game.availablePersonas).toEqual([...personas.values()]);
     });
 });
 
@@ -69,7 +56,7 @@ describe("a new game", () => {
     test("has nothing registered, whatever the device saved", () => {
         Device.write({ persona: ["Pixie"] });
 
-        expect(Game.new().compendium.registered).toEqual([]);
+        expect(new Game().compendium.registered).toEqual([]);
     });
 });
 
@@ -202,7 +189,7 @@ describe("the game's owned DLC", () => {
 
 describe("the game's date", () => {
     test("takes a day in the schedule", () => {
-        const game = Game.new();
+        const game = new Game();
         const date = new Date(2009, 3, 21);
 
         game.date = date;
@@ -211,14 +198,14 @@ describe("the game's date", () => {
     });
 
     test("refuses the day before the schedule starts", () => {
-        const game = Game.new();
+        const game = new Game();
         const date = new Date(2009, 3, 7);
 
         expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
     });
 
     test("refuses the day after the schedule ends", () => {
-        const game = Game.new();
+        const game = new Game();
         const date = new Date(2010, 2, 5);
 
         expect(() => (game.date = date)).toThrow(DateOutsideSchedule);
@@ -227,7 +214,7 @@ describe("the game's date", () => {
 
 describe("the game's time of day", () => {
     test("takes a time of day", () => {
-        const game = Game.new();
+        const game = new Game();
         const timeOfDay = TIME_OF_DAY.after_school;
 
         game.timeOfDay = timeOfDay;
@@ -236,7 +223,7 @@ describe("the game's time of day", () => {
     });
 
     test("refuses one it doesn't know", () => {
-        const game = Game.new();
+        const game = new Game();
 
         expect(() => (game.timeOfDay = "Brunch")).toThrow(UnknownTimeOfDay);
     });
