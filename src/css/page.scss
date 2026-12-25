@@ -512,6 +512,16 @@ settings {
         }
     }
 
+    last-saved {
+        display: block;
+        padding-top: 12px;
+
+        font-size: 13px;
+        color: $text-color-alt;
+
+        border-top: $edge;
+    }
+
     [role="switch"] {
         $track-width: $touch-target;
         $track-height: 26px;
