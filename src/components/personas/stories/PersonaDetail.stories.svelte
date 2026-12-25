@@ -40,7 +40,7 @@
         route: { id: "/personas/[name]" },
         data: { game, timeline },
     };
-    export { onItsPage, loadNormalFusion };
+    export { onItsPage, loadNormalFusion, jackFrostWithPrerequisites };
 
     async function loadNormalFusion({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
@@ -51,7 +51,12 @@
 
     const { Story } = defineMeta({
         title: "Personas/PersonaDetail",
-        excludeStories: ["page", "onItsPage", "loadNormalFusion"],
+        excludeStories: [
+            "page",
+            "onItsPage",
+            "loadNormalFusion",
+            "jackFrostWithPrerequisites",
+        ],
         component: PersonaDetail,
         render: onItsPage,
         beforeEach: loadNormalFusion,
