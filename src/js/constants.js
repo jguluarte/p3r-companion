@@ -50,6 +50,7 @@ export const SKILL_TYPE = constantFromList([
 ]);
 
 export const RESOURCE = constantFromList(strList("sp hp theurgy"));
+export const NO_COST = "none";
 
 export const SKILL_COLUMN = constantFromList(strList("name type cost"));
 

@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { SKILL_TYPE } from "@constants";
 import { Skill } from "@js/skill/skill.js";
@@ -47,10 +53,11 @@ function search(text) {
     return fireEvent.input(searchbox, { target: { value: text } });
 }
 
-function showOnly(type) {
-    const select = screen.getByRole("combobox", { name: "Type" });
+function choose(filter, option) {
+    const select = screen.getByRole("combobox", { name: filter });
+    const { value } = within(select).getByRole("option", { name: option });
 
-    return fireEvent.change(select, { target: { value: type } });
+    return fireEvent.change(select, { target: { value } });
 }
 
 describe("the Skills page", () => {
@@ -149,9 +156,67 @@ describe("filtering the Skills page", () => {
     test("lists only the skills of the type chosen", async () => {
         render(Skills, { props: { data } });
 
-        await showOnly(SKILL_TYPE.fire);
+        await choose("Filter by type", "FIRE");
 
         expect(listedNames()).toEqual(["Agi", "Maragi"]);
+    });
+
+    test("lists only the skills that cost SP", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by cost", "SP");
+
+        expect(listedNames()).toEqual(["Agi", "Bufu", "Mabufu", "Maragi"]);
+    });
+
+    test("lists only the skills that cost HP", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by cost", "HP");
+
+        expect(listedNames()).toEqual(["Bash"]);
+    });
+
+    test("lists only the skills that cost the Theurgy gauge", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by cost", "THEURGY");
+
+        expect(listedNames()).toEqual(["Jack Brothers"]);
+    });
+
+    test("lists only the skills with no cost", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by cost", "No cost");
+
+        expect(listedNames()).toEqual(["Fire Boost"]);
+    });
+
+    test("lists a skill only with both the type and cost chosen", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by type", "FIRE");
+        await choose("Filter by cost", "HP");
+
+        expect(listedNames()).toEqual([]);
+    });
+
+    test("lists every skill again once the cost is cleared", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by cost", "SP");
+        await choose("Filter by cost", "All costs");
+
+        expect(listedNames()).toEqual([
+            "Agi",
+            "Bash",
+            "Bufu",
+            "Fire Boost",
+            "Jack Brothers",
+            "Mabufu",
+            "Maragi",
+        ]);
     });
 
     test("lists the skills whose name holds the search", async () => {
@@ -160,6 +225,24 @@ describe("filtering the Skills page", () => {
         await search("bu");
 
         expect(listedNames()).toEqual(["Bufu", "Mabufu"]);
+    });
+
+    test("searches only the skills of the cost chosen", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by cost", "SP");
+        await search("a");
+
+        expect(listedNames()).toEqual(["Agi", "Mabufu", "Maragi"]);
+    });
+
+    test("sorts only the skills of the cost chosen", async () => {
+        render(Skills, { props: { data } });
+
+        await choose("Filter by cost", "SP");
+        await sortBy("Cost");
+
+        expect(listedNames()).toEqual(["Agi", "Bufu", "Maragi", "Mabufu"]);
     });
 
     test("says None when no skill matches", async () => {

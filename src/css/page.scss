@@ -163,7 +163,7 @@ $unregistered-opacity: 0.7;
 }
 
 @mixin checked-input {
-    background: $accent;
+    background-color: $accent;
     border-color: $accent;
 }
 
@@ -308,15 +308,18 @@ input[type="search"] {
     width: 100%;
 }
 
+$arrow-half: 5px;
+$arrow-room: calc(2 * $field-inset + 2 * $arrow-half);
+
 // its arrow is two halves of a square, each cut on the diagonal
 select {
-    $arrow-half: 5px;
+    --arrow-color: #{$text-color-alt};
 
-    padding-right: calc(2 * $field-inset + 2 * $arrow-half);
+    padding-right: $arrow-room;
 
     background-image:
-        linear-gradient(45deg, transparent 50%, $text-color-alt 50%),
-        linear-gradient(-45deg, transparent 50%, $text-color-alt 50%);
+        linear-gradient(45deg, transparent 50%, var(--arrow-color) 50%),
+        linear-gradient(-45deg, transparent 50%, var(--arrow-color) 50%);
     background-repeat: no-repeat;
     background-position:
         right calc($field-inset + $arrow-half) center,
@@ -1480,13 +1483,7 @@ persona-list {
 // ===========================
 
 search {
-    display: flex;
-    gap: 8px;
     margin-bottom: $box-gap;
-
-    select {
-        flex: none;
-    }
 }
 
 skill-list {
@@ -1549,6 +1546,25 @@ skill-list {
 
         [aria-sort="descending"] button::after {
             content: " ↓" / "";
+        }
+
+        type,
+        cost {
+            display: flex;
+            gap: var(--cell-inset);
+            align-items: center;
+        }
+
+        // only as wide as its arrow's room, so only the arrow shows
+        select {
+            width: $arrow-room;
+            padding-left: 0;
+        }
+
+        .filtered select {
+            --arrow-color: #{$bg-color};
+
+            @include checked-input;
         }
 
         description {

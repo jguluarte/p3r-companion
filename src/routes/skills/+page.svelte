@@ -2,6 +2,7 @@
     import {
         SORT,
         LOCALE,
+        NO_COST,
         RESOURCE,
         SKILL_TYPE,
         SKILL_COLUMN,
@@ -14,14 +15,16 @@
     let { data } = $props();
 
     let type = $state("");
+    let cost = $state("");
     let sort = $state({ column: SKILL_COLUMN.name, direction: SORT.ascending });
 
     const filter = new NameFilter();
     const searchFilter = (skill) => filter.matchesAny(skill);
 
-    // happy-dom's :checked skips options, so a bound select can't be tested
-    const chooseType = (event) => (type = event.target.value);
     const typeFilter = (skill) => !type || skill.type === type;
+
+    const paidIn = (skill) => skill.cost?.resource ?? NO_COST;
+    const costFilter = (skill) => !cost || paidIn(skill) === cost;
 
     const skillTypes = Object.values(SKILL_TYPE);
     const resources = Object.values(RESOURCE);
@@ -54,6 +57,7 @@
     const skills = $derived(
         [...data.skills.values()]
             .filter(typeFilter)
+            .filter(costFilter)
             .filter(searchFilter)
             .sort(inSortOrder),
     );
@@ -70,15 +74,7 @@
             placeholder="Filter by name"
             bind:value={filter.text}
         />
-
-        <select aria-label="Type" onchange={chooseType}>
-            <option value="">All types</option>
-
-            {#each skillTypes as skillType (skillType)}
-                <option value={skillType}>{skillType.toUpperCase()}</option>
-            {/each}
-        </select>
     </search>
 
-    <SkillList {skills} bind:sort />
+    <SkillList {skills} bind:sort bind:type bind:cost />
 </section>
