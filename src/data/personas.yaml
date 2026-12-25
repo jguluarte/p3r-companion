@@ -189,6 +189,7 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-decarabia-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442715
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/tziah-i
 - name: Loki
   arcana: fool
   level: 69
@@ -397,7 +398,9 @@
 - name: Hua Po
   arcana: magician
   level: 19
-  unlock: Small Cheongsam (Elizabeth's request)
+  prerequisite:
+    activity: 5-10_request-77
+    note: Small Cheongsam
   heart_item: Soul Sea Driblet
   stats:
     strength: 8
@@ -419,6 +422,7 @@
     - https://megatenwiki.com/wiki/Gameplay:Hua_Po
     - https://game8.co/games/Persona-3-Reload/archives/442722
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Zorro
   arcana: magician
   level: 22
@@ -2268,7 +2272,8 @@
 - name: Mothman
   arcana: hermit
   level: 31
-  unlock: Vibrant Feather (from defeating Arcanist Decapitator)
+  prerequisite:
+    activity: 8-3_vibrant-feather
   stats:
     strength: 15
     magic: 25
@@ -2291,6 +2296,7 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442795
     - https://samurai-gamers.com/persona-3-reload/p3re-mothman-persona-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/yabbashah-i
 - name: Dakini
   arcana: hermit
   level: 38
@@ -2337,7 +2343,9 @@
 - name: Nebiros
   arcana: hermit
   level: 52
-  unlock: Marionette (Elizabeth's Request 42)
+  prerequisite:
+    activity: 8-8_request-49
+    note: Marionette
   heart_item: Unholy Wooden Doll
   stats:
     strength: 28
@@ -2358,6 +2366,7 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442798
     - https://samurai-gamers.com/persona-3-reload/p3re-nebiros-persona-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Kumbhanda
   arcana: hermit
   level: 61

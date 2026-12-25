@@ -417,6 +417,11 @@
     - request: 13
       flags: [missable]
       text: "Junpei: get the handheld game console, finish the request"
+    - id: 5-10_request-77
+      request: 77
+      text: >-
+        The Elizabeth request, once 15 requests are done: walk around
+        Paulownia Mall with her in the daytime
     - flags: [money, optional]
       location: paulownia mall
       sub_location: club escapade
@@ -1688,6 +1693,10 @@
       sub_location: 91F
       text: Open the deepest Monad Passage chest
       trophy: Beyond the Darkness
+    - id: 8-3_vibrant-feather
+      location: tartarus
+      sub_location: 82F
+      text: Defeat the Sky Overseer for the Vibrant Feather
     - id: 8-3_theurgy
       location: tartarus
       text: Use a Theurgy with Aigis
@@ -1764,6 +1773,11 @@
 
 - date: 2009-08-08
   daytime:
+    - id: 8-8_request-49
+      request: 49
+      text: >-
+        The Elizabeth request, once request 34 is done: create a Persona at
+        level 38 or above
     - type: social
       arcana: hanged man
       text: Maiko
