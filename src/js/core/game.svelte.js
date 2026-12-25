@@ -144,6 +144,13 @@ export class Game {
         return Object.entries(persona.prerequisites).every(isMet);
     };
 
+    unmetPrerequisites = (persona) => {
+        const isUnmet = ([type, need]) => !this.#meets[type](need);
+        const unmet = Object.entries(persona.prerequisites).filter(isUnmet);
+
+        return Object.fromEntries(unmet);
+    };
+
     get date() {
         return this.#date;
     }

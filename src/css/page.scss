@@ -167,6 +167,12 @@ $unregistered-opacity: 0.7;
     border-color: $accent;
 }
 
+// an activity's words once it is completed
+@mixin completed {
+    color: $text-color-alt;
+    text-decoration: line-through;
+}
+
 @mixin check-box {
     $size: calc($touch-target / 2);
 
@@ -918,9 +924,9 @@ main {
             }
         }
 
-        // The affinities in one long row, with the stats and the moves side
-        // by side under it, reaching the foot of the screen once the fusion
-        // panel sits beside them
+        // The unmet prerequisites and the affinities each in one long row,
+        // with the stats and the moves side by side under them, reaching the
+        // foot of the screen once the fusion panel sits beside them
         battle {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -933,12 +939,17 @@ main {
 
             @include room-for-both-panels {
                 grid-template-rows: auto 1fr;
+
+                &:has(> prerequisites) {
+                    grid-template-rows: auto auto 1fr;
+                }
             }
 
             @media (width <= $page-width-phone) {
                 grid-template-columns: 1fr;
             }
 
+            prerequisites,
             elemental-affinities {
                 grid-column: 1 / -1;
             }
@@ -950,15 +961,34 @@ main {
             align-content: start;
         }
 
+        prerequisites,
         stats,
         moveset {
             @include box;
         }
 
+        prerequisites,
         moveset,
         special-recipe {
             display: grid;
             gap: var(--title-gap);
+        }
+
+        prerequisites {
+            date,
+            time-of-day {
+                @include field-label;
+            }
+
+            activity.completed {
+                @include completed;
+            }
+
+            arcana {
+                font-weight: 600;
+                text-transform: capitalize;
+                color: var(--arcana-color);
+            }
         }
 
         pair,
@@ -1782,8 +1812,7 @@ month {
                 @include check-box;
 
                 &:checked + text {
-                    color: $text-color-alt;
-                    text-decoration: line-through;
+                    @include completed;
                 }
             }
 

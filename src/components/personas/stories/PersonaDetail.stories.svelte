@@ -3,8 +3,10 @@
 
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { Persona } from "@js/persona/persona.js";
     import { NormalFusion } from "@js/fusion/fusion.js";
     import * as fixture from "@js/persona/test/fixtures.js";
+    import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Header from "../../Header.svelte";
@@ -17,12 +19,27 @@
         fixture.jackFrost,
     ];
 
+    const { raw, reachLevel, stayAwake } = schedule;
+
     const registered = [fixture.pixie.name, fixture.omoikane.name];
+    const completed = [reachLevel.id];
 
-    const save = { persona: registered };
+    const save = { persona: registered, log: completed, owned_dlc: ["p5r-1"] };
     const game = new Game({ save });
+    const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
 
-    export const page = { route: { id: "/personas/[name]" }, data: { game } };
+    const jackFrostWithPrerequisites = Persona.fromYAML({
+        ...fixture.raw.jackFrost,
+        prerequisite: {
+            activity: [reachLevel.id, stayAwake.id],
+            bonds: { fool: 2 },
+        },
+    });
+
+    export const page = {
+        route: { id: "/personas/[name]" },
+        data: { game, timeline },
+    };
     export { onItsPage, loadNormalFusion };
 
     async function loadNormalFusion({ parameters }) {
@@ -52,3 +69,15 @@
 {/snippet}
 
 <Story name="Default" decorators={[defaultViewport]} />
+
+<Story
+    name="Unmet prerequisites"
+    args={{ persona: jackFrostWithPrerequisites }}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="Met prerequisites"
+    args={{ persona: fixture.arsene }}
+    decorators={[defaultViewport]}
+/>

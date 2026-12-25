@@ -17,8 +17,11 @@ import {
 
 import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
+import { dlcPackWithId } from "@js/dlc/pack.js";
+import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
+import * as schedule from "@js/schedule/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
@@ -412,6 +415,90 @@ describe("a Persona's moves", () => {
         const freezeBoost = renderMoves(fixture.jackFrost)[4];
 
         expect(freezeBoost.querySelector("cost").textContent).toBe("");
+    });
+});
+
+describe("a Persona's unmet prerequisites", () => {
+    const unmet = { name: "Unmet prerequisites" };
+
+    const jackFrostNeeding = (prerequisite) => {
+        return Persona.fromYAML({ ...fixture.raw.jackFrost, prerequisite });
+    };
+
+    const { reachLevel, stayAwake } = schedule;
+
+    beforeEach(() => {
+        const { raw } = schedule;
+
+        page.data.timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
+    });
+
+    test("name an activity not completed, with its date and time", () => {
+        const activity = reachLevel.id;
+
+        renderDetail(jackFrostNeeding({ activity }));
+
+        const list = within(screen.getByRole("list", unmet));
+
+        expect(list.getByText("Reach level 12")).toBeTruthy();
+        expect(list.getByText("4/21")).toBeTruthy();
+        expect(list.getByText("Evening")).toBeTruthy();
+    });
+
+    test("mark an activity already completed", () => {
+        const activity = [reachLevel.id, stayAwake.id];
+
+        page.data.game.activities.complete(reachLevel);
+        renderDetail(jackFrostNeeding({ activity }));
+
+        const list = within(screen.getByRole("list", unmet));
+        const line = list.getByText("Reach level 12");
+
+        expect(line.classList.contains("completed")).toBe(true);
+    });
+
+    test("leave an activity not completed unmarked", () => {
+        const activity = [reachLevel.id, stayAwake.id];
+
+        page.data.game.activities.complete(reachLevel);
+        renderDetail(jackFrostNeeding({ activity }));
+
+        const list = within(screen.getByRole("list", unmet));
+        const line = list.getByText("Stay awake in class");
+
+        expect(line.classList.contains("completed")).toBe(false);
+    });
+
+    test("name a bond below its rank, with the rank it is at", () => {
+        const { foolRank1, foolRank2 } = schedule;
+        const game = new Game({ bondRankUps: [foolRank1, foolRank2] });
+
+        page.data.game = game;
+        game.activities.complete(foolRank1);
+
+        renderDetail(fixture.blackFrostAtFool2);
+
+        const list = within(screen.getByRole("list", unmet));
+        const fool = within(list.getByRole("listitem"));
+
+        expect(fool.getByText("fool")).toBeTruthy();
+        expect(fool.getByText("rank 2, now 1")).toBeTruthy();
+    });
+
+    test("name a pack not owned", () => {
+        renderDetail(fixture.arsene);
+
+        const list = within(screen.getByRole("list", unmet));
+
+        expect(list.getByText("Persona 5 Royal Persona Set 1")).toBeTruthy();
+    });
+
+    test("are left off once every prerequisite is met", () => {
+        page.data.game.dlc.add(dlcPackWithId("p5r-1"));
+
+        renderDetail(fixture.arsene);
+
+        expect(screen.queryByRole("list", unmet)).toBeNull();
     });
 });
 
