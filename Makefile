@@ -1,4 +1,4 @@
-.PHONY: build start storybook unit npm lint lint-css clean
+.PHONY: build start storybook unit integration-test npm lint lint-css clean
 
 build: npm
 	npx vite build --config .config/vite.config.js
@@ -11,6 +11,9 @@ storybook: npm
 
 unit: npm
 	npx vitest run --config .config/vitest.config.js
+
+integration-test: build
+	playwright test --config .config/playwright.config.cjs
 
 npm: .make-timestamp.npm
 .make-timestamp.npm: package.json package-lock.json
