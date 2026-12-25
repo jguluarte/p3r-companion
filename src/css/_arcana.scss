@@ -1,0 +1,7 @@
+@use "colors" as *;
+
+@each $arcana, $color in $arcana-colors {
+    [data-arcana="#{$arcana}"] {
+        --arcana-color: #{$color};
+    }
+}

@@ -1,0 +1,63 @@
+@use "colors" as *;
+@use "screen" as *;
+@use "surface" as *;
+@use "controls" as *;
+
+@function header-inset($side) {
+    $page-inset: calc((100% - $page-width-desktop) / 2);
+
+    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
+}
+
+body {
+    app-header {
+        position: sticky;
+        top: 0;
+        z-index: $header-layer;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 12px;
+        padding-top: 4px;
+        padding-inline: header-inset(left) header-inset(right);
+        background: $bg-color-alt;
+        border-bottom: $edge;
+
+        @media (width < $page-width-tablet) {
+            row-gap: 6px;
+        }
+
+        group {
+            display: flex;
+            flex: 2 1 280px;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2px;
+            flex: 1 1 400px;
+
+            @media (width < $page-width-tablet) {
+                border-top: $edge;
+            }
+
+            tab {
+                flex: 1;
+                display: grid;
+
+                @include tab;
+
+                &:has([aria-current="page"]) {
+                    @include selected-tab;
+                }
+
+                a {
+                    display: grid;
+                    place-items: center;
+                }
+            }
+        }
+    }
+}

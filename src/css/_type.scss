@@ -1,0 +1,75 @@
+@use "colors" as *;
+
+$body-font:
+    -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
+    cantarell, sans-serif;
+$mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
+$label-font: 700 11px $mono-font;
+$title-tracking: 0.01em;
+$body-line-height: 1.45;
+
+$underline-offset: 3px;
+
+// half the Arcana tag's 20px height, so its ends are fully round
+$arcana-corner-radius: 10px;
+
+@mixin label($tracking: 0.06em) {
+    font: $label-font;
+    letter-spacing: $tracking;
+    text-transform: uppercase;
+}
+
+// a label boxed in its --tag-color, dim until its value sets one
+@mixin tag {
+    --tag-color: #{$text-color-alt};
+
+    padding: 4px 7px 3px;
+
+    @include label;
+    line-height: 1;
+    color: var(--tag-color);
+
+    background: tint(var(--tag-color), 16%);
+    border: 1px solid tint(var(--tag-color), 45%);
+    border-radius: 4px;
+}
+
+@mixin subheading {
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $text-color-alt;
+}
+
+// what a fact is, such as a Persona's level, in plain words by its value
+@mixin field-label {
+    color: $text-color-alt;
+}
+
+@mixin title {
+    margin: 26px 4px 8px;
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: $title-tracking;
+    color: $accent;
+}
+
+@mixin time-of-day {
+    @include label(0.05em);
+    line-height: 1.3;
+}
+
+// an Arcana's name in its colour, such as the one heading a Persona's page
+@mixin arcana-name {
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--arcana-color);
+}
+
+@mixin persona-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: tint(var(--arcana-color), 70%);
+    text-underline-offset: $underline-offset;
+}

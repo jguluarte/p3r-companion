@@ -1,0 +1,30 @@
+@use "colors" as *;
+@use "type" as *;
+@use "screen" as *;
+@use "surface" as *;
+
+section {
+    header {
+        @include title;
+    }
+
+    none {
+        display: block;
+        color: $text-color-alt;
+    }
+
+    > input[type="search"] {
+        display: block;
+        margin-bottom: $box-gap;
+
+        // under the header, on a band of the page's own colour, which the
+        // rows scrolling under it go behind
+        @include search-stays-in-view {
+            position: sticky;
+            top: var(--header-height);
+            z-index: 1;
+
+            box-shadow: 0 0 0 $box-gap $bg-color;
+        }
+    }
+}

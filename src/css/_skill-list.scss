@@ -1,0 +1,116 @@
+@use "colors" as *;
+@use "type" as *;
+@use "screen" as *;
+@use "surface" as *;
+@use "skill-details" as *;
+
+search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: $box-gap;
+
+    select {
+        flex: none;
+    }
+}
+
+skill-list {
+    $columns: [name] auto [type] auto;
+
+    --cell-inset: 10px;
+
+    display: grid;
+    grid-template-columns: $columns [cost] auto [description] 1fr;
+    column-gap: calc(2 * var(--cell-inset));
+    margin-bottom: $box-gap;
+    font-size: 14px;
+
+    @include list-box;
+
+    // on a phone a skill's description runs under its name, type and cost
+    @media (width < $page-width-tablet) {
+        --cell-inset: 6px;
+
+        grid-template-columns: $columns [cost] 1fr;
+    }
+
+    columns,
+    skill {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        padding-inline: var(--cell-inset);
+        border-left: 4px solid transparent;
+    }
+
+    columns {
+        position: sticky;
+        top: var(--header-height);
+        align-items: center;
+
+        @include label;
+        color: $text-color-alt;
+        background: $bg-color-alt;
+
+        button {
+            padding: 0;
+
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: inherit;
+
+            background: none;
+            border: none;
+        }
+
+        [aria-sort] button {
+            color: $text-color;
+        }
+
+        [aria-sort="ascending"] button::after {
+            content: " ↑" / "";
+        }
+
+        [aria-sort="descending"] button::after {
+            content: " ↓" / "";
+        }
+
+        description {
+            @media (width < $page-width-tablet) {
+                display: none;
+            }
+        }
+    }
+
+    skill {
+        align-items: baseline;
+        row-gap: 2px;
+        padding-block: 10px;
+        border-top: $edge;
+        border-left-color: var(--type-color);
+
+        @include skill-details;
+
+        name a {
+            text-decoration: underline;
+            text-decoration-color: tint(var(--type-color), 70%);
+            text-underline-offset: $underline-offset;
+        }
+
+        description {
+            @media (width < $page-width-tablet) {
+                grid-column: name / -1;
+            }
+        }
+    }
+
+    none {
+        grid-column: 1 / -1;
+        padding: 12px var(--cell-inset);
+
+        color: $text-color-alt;
+
+        border-top: $edge;
+    }
+}
