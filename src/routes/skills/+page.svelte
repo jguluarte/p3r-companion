@@ -19,8 +19,6 @@
     const filter = new NameFilter();
     const searchFilter = (skill) => filter.matchesAny(skill);
 
-    // happy-dom's :checked skips options, so a bound select can't be tested
-    const chooseType = (event) => (type = event.target.value);
     const typeFilter = (skill) => !type || skill.type === type;
 
     const skillTypes = Object.values(SKILL_TYPE);
@@ -64,21 +62,5 @@
 <section>
     <header>Skills</header>
 
-    <search>
-        <input
-            type="search"
-            placeholder="Filter by name"
-            bind:value={filter.text}
-        />
-
-        <select aria-label="Type" onchange={chooseType}>
-            <option value="">All types</option>
-
-            {#each skillTypes as skillType (skillType)}
-                <option value={skillType}>{skillType.toUpperCase()}</option>
-            {/each}
-        </select>
-    </search>
-
-    <SkillList {skills} bind:sort />
+    <SkillList {skills} {filter} bind:sort bind:type />
 </section>

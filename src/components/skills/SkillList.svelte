@@ -1,11 +1,13 @@
 <script>
-    import { SKILL_COLUMN, SORT } from "@constants";
+    import { SKILL_COLUMN, SKILL_TYPE, SORT } from "@constants";
 
     import SkillLink from "./SkillLink.svelte";
 
-    let { skills, sort = $bindable() } = $props();
+    let { skills, filter, sort = $bindable(), type = $bindable() } = $props();
 
     const { ascending, descending } = SORT;
+
+    const skillTypes = Object.values(SKILL_TYPE);
 
     const isSorted = (column) => sort.column === column;
 
@@ -16,19 +18,41 @@
     }
 
     const ariaSort = (column) => (isSorted(column) ? sort.direction : null);
+
+    // happy-dom's :checked skips options, so a bound select can't be tested
+    const chooseType = (event) => (type = event.target.value);
+
+    const capitalized = (word) => word[0].toUpperCase() + word.slice(1);
 </script>
 
 <skill-list role="table" aria-label="Skills">
     <columns role="row">
         <name role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.name)}>
             <button onclick={() => sortBy(SKILL_COLUMN.name)}>Skill</button>
+
+            <input
+                type="search"
+                placeholder="Filter by name"
+                bind:value={filter.text}
+            />
         </name>
+
         <type role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.type)}>
             <button onclick={() => sortBy(SKILL_COLUMN.type)}>Type</button>
+
+            <select aria-label="Type" data-type={type} onchange={chooseType}>
+                <option value="">All types</option>
+
+                {#each skillTypes as skillType (skillType)}
+                    <option value={skillType}>{capitalized(skillType)}</option>
+                {/each}
+            </select>
         </type>
+
         <cost role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.cost)}>
             <button onclick={() => sortBy(SKILL_COLUMN.cost)}>Cost</button>
         </cost>
+
         <description role="columnheader">Description</description>
     </columns>
 
