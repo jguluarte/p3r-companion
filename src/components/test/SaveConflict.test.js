@@ -28,24 +28,22 @@ describe("a save conflict", () => {
         expect(screen.getAllByText("Pick which save to load")).toHaveLength(1);
     });
 
-    test("shows when the local save was made", () => {
-        const line = "Last local save: Dec 22, 2026, 11:40 PM";
-
+    test("shows when the local save was made, on its choice", () => {
         render(SaveConflict, { props: { conflict, load } });
 
         const time = screen.getByText("Dec 22, 2026, 11:40 PM");
+        const choice = screen.getByRole("button", { name: "Local save" });
 
-        expect(time.parentElement.textContent).toBe(line);
+        expect(time.closest("button")).toBe(choice);
     });
 
-    test("shows when the cloud save was made", () => {
-        const line = "Last cloud save: Dec 23, 2026, 8:05 AM";
-
+    test("shows when the cloud save was made, on its choice", () => {
         render(SaveConflict, { props: { conflict, load } });
 
         const time = screen.getByText("Dec 23, 2026, 8:05 AM");
+        const choice = screen.getByRole("button", { name: "Cloud save" });
 
-        expect(time.parentElement.textContent).toBe(line);
+        expect(time.closest("button")).toBe(choice);
     });
 
     test("loads the local save when it's picked", async () => {

@@ -1,5 +1,6 @@
 @use "colors" as *;
 @use "type" as *;
+@use "screens" as *;
 @use "surfaces" as *;
 
 overlay {
@@ -7,8 +8,7 @@ overlay {
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($bg-color, 50%);
-    backdrop-filter: blur(4px);
+    background: $scrim;
 
     // fixed doesn't cover the page while iOS scrolls it, so on touch
     // screens it reaches far past the bottom instead
@@ -23,33 +23,47 @@ overlay {
 save-conflict {
     @include centered-box;
     z-index: $overlay-layer;
+    max-width: 520px;
     padding: 20px;
 
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
 
     @include raised-surface;
 
-    header,
-    save {
-        flex-basis: 100%;
+    @media (width <= $page-width-phone) {
+        grid-template-columns: 1fr;
     }
 
     header {
-        @include title;
-        margin: 0;
+        grid-column: 1 / -1;
+        font: 700 20px/24px $sans;
     }
 
-    save {
-        color: $text-color-alt;
+    // each save's name over when it was made
+    button {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        gap: 2px;
+        min-height: 72px;
+        padding: 12px 14px;
+
+        @include field-label;
+        text-align: start;
+
+        border-radius: $panel-corner-radius;
+
+        &:hover,
+        &:focus-visible {
+            border-color: $text-label;
+        }
     }
 
     time {
-        color: $text-color;
-    }
-
-    button {
-        flex: 1;
+        font: 600 17px/24px $sans;
+        color: $text-value;
+        white-space: nowrap;
     }
 }

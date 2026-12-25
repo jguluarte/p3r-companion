@@ -4,12 +4,15 @@
 @use "surfaces" as *;
 @use "controls" as *;
 
-$bar-button-size: 36px;
+$header-height: 52px;
+
+// a section's tab where they share the header's bar
+$section-tab-width: 104px;
 
 @function header-inset($side) {
     $page-inset: calc((100% - $page-width-desktop) / 2);
 
-    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
+    @return max($panel-inset, env(safe-area-inset-#{$side}), $page-inset);
 }
 
 body {
@@ -19,41 +22,51 @@ body {
         z-index: $header-layer;
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 0 12px;
-        padding-top: 4px;
+        align-items: stretch;
+        column-gap: 12px;
         padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
+
+        background: $surface-raised;
         border-bottom: $edge;
 
-        @media (width < $page-width-tablet) {
-            row-gap: 6px;
+        @media (width <= $page-width-phone) {
+            padding-inline: $panel-inset-phone;
         }
 
         group {
             display: flex;
-            flex: 2 1 280px;
             align-items: center;
             gap: 8px;
+            min-height: $header-height;
         }
 
+        // the sections share the bar on an iPad; on a phone they take a row
+        // of their own, in four equal tabs
         nav {
             display: flex;
-            gap: 2px;
-            flex: 1 1 400px;
+            flex: none;
+            margin-left: auto;
 
             @media (width < $page-width-tablet) {
-                border-top: $edge;
+                flex-basis: 100%;
+                margin-inline: -$panel-inset-phone;
+                border-top: $hairline;
             }
 
             tab {
-                flex: 1;
                 display: grid;
+                width: $section-tab-width;
 
                 @include tab;
+                padding: 0;
+
+                @media (width < $page-width-tablet) {
+                    flex: 1;
+                    width: auto;
+                }
 
                 &:has([aria-current="page"]) {
-                    @include selected-tab;
+                    @include current-tab;
                 }
 
                 a {
@@ -69,44 +82,29 @@ body {
 // Game state
 // ===========================
 
+// the game's date and time of day, read off the bar as a readout
 .game-state {
-    flex: 1;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+    display: grid;
+    grid-auto-flow: column;
+    place-content: center start;
+    align-items: baseline;
+    gap: 8px;
     padding: 0 8px;
 
-    font: 13px/1.2 $body-font;
     text-align: left;
-    color: $text-color-alt;
+    white-space: nowrap;
 
-    background: $bg-color;
     border-color: transparent;
 
     &:hover {
-        border-color: $border;
+        border-color: $rule-strong;
     }
 
-    @media (width >= $page-width-tablet) {
-        font-size: 15px;
-    }
-
-    @media (width < $page-width-tablet) {
-        min-height: $bar-button-size;
-        border-color: $border;
-    }
-
-    b {
-        color: $text-color;
-        font-weight: 600;
+    date {
+        font: 600 17px/24px $sans;
     }
 
     time-of-day {
-        @include time-of-day;
-
-        @media (width >= $page-width-tablet) {
-            font-size: 13px;
-        }
+        @include field-label;
     }
 }
