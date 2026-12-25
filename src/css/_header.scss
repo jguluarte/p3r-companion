@@ -66,12 +66,16 @@ body {
                 display: grid;
                 place-items: center;
                 height: $bar-height;
-                margin: 0;
                 padding: 0 18px;
 
                 font: italic 700 20px/1 $serif;
                 letter-spacing: 0.01em;
                 color: $text-dim;
+
+                // a tab is as tall as the bar, so it has no reach past it
+                &::before {
+                    content: none;
+                }
 
                 // a tab brightens, and is never underlined
                 &:hover,

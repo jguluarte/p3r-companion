@@ -106,13 +106,16 @@ $underline-offset: 4px;
 
 // Text that opens a page keeps the look of what it names: every name is a
 // link, so an underline at rest would mark nothing. It is underlined under a
-// pointer, the keyboard's focus or a finger. Its padding makes it a touch
-// target tall, and its margin takes that back out of the line it is in
+// pointer, the keyboard's focus or a finger. A finger reaches it a touch
+// target tall, past its line, while the keyboard's ring stays round its words
 @mixin page-link {
-    $reach: calc(($touch-target - 1lh) / 2);
+    position: relative;
 
-    padding-block: $reach;
-    margin-block: calc(-1 * $reach);
+    &::before {
+        content: "";
+        position: absolute;
+        inset: calc((1lh - $touch-target) / 2) 0;
+    }
 
     &:hover,
     &:focus-visible,
