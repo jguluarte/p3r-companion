@@ -23,7 +23,9 @@ export class Game {
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
-        this.personas = $derived(personas.filter(this.#isAvailable));
+        this.personas = $derived(
+            personas.filter(this.#hasPersonaPrerequisites),
+        );
 
         this.#currentActivity = $derived(
             schedule.find(this.#isUncompleted) ?? schedule.at(-1),
@@ -75,7 +77,7 @@ export class Game {
         return Object.fromEntries(unmet);
     };
 
-    #isAvailable = (persona) => {
+    #hasPersonaPrerequisites = (persona) => {
         if (this.settings.shouldShowAllPersonas) return this.#isOwned(persona);
 
         return this.hasMetPrerequisites(persona);
