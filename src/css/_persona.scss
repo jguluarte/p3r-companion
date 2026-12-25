@@ -359,7 +359,7 @@ main {
             align-items: start;
             gap: 8px;
             min-height: $touch-target;
-            padding-block: 10px;
+            padding-block: 8px;
 
             border-top: $hairline-edge;
 
@@ -405,10 +405,12 @@ main {
                 grid-column: 1 / -1;
             }
 
-            // Each list scrolls inside its row, its lines packed at the top
+            // Each list scrolls inside its row, its lines packed at the top,
+            // each as tall as its content even while the list overflows
             group {
                 grid-column: 1 / -1;
                 display: grid;
+                grid-auto-rows: max-content;
                 align-content: start;
                 gap: 0;
                 overflow: auto;
