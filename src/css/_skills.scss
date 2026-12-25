@@ -74,7 +74,7 @@ skill-list {
             color: $text-color;
 
             &::after {
-                color: $lamp;
+                color: inherit;
             }
         }
 
