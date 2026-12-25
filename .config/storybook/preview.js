@@ -1,11 +1,11 @@
 import "../../src/css/page.scss";
 import "./preview.scss";
 
+import { Game } from "@js/core/game.svelte.js";
 import { init } from "../../src/hooks.client.js";
-import { Game } from "../../src/js/core/game.svelte.js";
-import { loadSkillsFromYAML } from "../../src/js/skill/skill.svelte.js";
-import { loadArcanaFromYAML } from "../../src/js/arcana/arcana.svelte.js";
-import { loadTimelineFromYAML } from "../../src/js/schedule/timeline.svelte.js";
+import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
+import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
+import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
 init();
 
