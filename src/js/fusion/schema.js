@@ -47,8 +47,8 @@ function fullChart(halfChart) {
 const Arcana = z.enum(ARCANA);
 const Results = z.partialRecord(Arcana, Arcana.nullable());
 
-export const Chart = z
-    .partialRecord(Arcana, Results)
+// prettier-ignore
+export const Chart = z.partialRecord(Arcana, Results)
     .superRefine(refuseArcanaWithItself)
     .superRefine(requireEachPairOnce)
     .transform(fullChart);
