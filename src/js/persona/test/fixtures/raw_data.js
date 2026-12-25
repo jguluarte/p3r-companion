@@ -168,7 +168,10 @@ export const blackFrost = {
     moveset: { innate: "Bufula" },
 };
 
-export const blackFrostAtFool2 = { ...blackFrost, prerequisite: { fool: 2 } };
+export const blackFrostAtFool2 = {
+    ...blackFrost,
+    prerequisite: { bonds: { fool: 2 } },
+};
 
 export const jackOLantern = {
     name: "Jack-o'-Lantern",

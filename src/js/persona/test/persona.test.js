@@ -135,24 +135,30 @@ describe("a Persona's prerequisites", () => {
     });
 
     test("are refused with an Arcana the game doesn't have", () => {
-        const prerequisite = { joker: 10 };
+        const prerequisite = { bonds: { joker: 10 } };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank of 0", () => {
-        const prerequisite = { fool: 0 };
+        const prerequisite = { bonds: { fool: 0 } };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank past its maximum", () => {
-        const prerequisite = { fool: 11 };
+        const prerequisite = { bonds: { fool: 11 } };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("hold the bond ranks the data gives", () => {
+        const { prerequisites } = fixture.blackFrostAtFool2;
+
+        expect(prerequisites.bonds).toEqual({ fool: 2 });
     });
 
     test("name the Schedule activity the data gives", () => {

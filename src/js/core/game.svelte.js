@@ -132,11 +132,11 @@ export class Game {
     #isAvailable = (persona) => {
         if (!persona.hasPrerequisites) return true;
 
-        const { dlc, ...neededRanks } = persona.prerequisites;
+        const { dlc, bonds = {} } = persona.prerequisites;
 
         if (dlc && !this.#isOwned(dlc)) return false;
 
-        return Object.entries(neededRanks).every(this.#isReached);
+        return Object.entries(bonds).every(this.#isReached);
     };
 
     get date() {

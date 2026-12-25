@@ -16,15 +16,13 @@ const Recipe = z.array(z.string())
     .min(2)
     .refine(isEachOnce, "an ingredient is written twice");
 
-const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL).optional();
-
-const bondTypes = Object.values(ARCANA).map((arcana) => [arcana, BondRank]);
+const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL);
 
 const Prerequisite = z.strictObject({
     dlc: z.string().optional(),
     activity: listify(z.string()).optional(),
     note: z.string().optional(),
-    ...Object.fromEntries(bondTypes),
+    bonds: z.partialRecord(z.enum(ARCANA), BondRank).optional(),
 });
 
 function refuseRecipeWithItself(persona, ctx) {
