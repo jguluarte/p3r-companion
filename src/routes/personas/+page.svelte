@@ -23,7 +23,9 @@
         return Object.entries(neededRanks).every(isReached);
     };
 
-    const personas = $derived(game.personas.filter(isAvailable));
+    const personas = $derived(
+        [...game.personas.values()].filter(isAvailable),
+    );
 </script>
 
 <PageTitle name="Personas" />

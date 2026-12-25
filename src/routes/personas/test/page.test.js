@@ -27,7 +27,7 @@ const blackFrost = Persona.fromYAML({
 beforeEach(() => {
     const personas = [fixture.jackFrost, fixture.arsene, blackFrost];
 
-    page.data.game = new Game(personas);
+    page.data.game = new Game(fixture.byName(personas));
     page.data.timeline = timelineOf(raw.foolRank1, raw.foolRank2);
 });
 

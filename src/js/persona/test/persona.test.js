@@ -1,10 +1,13 @@
+import jsyaml from "js-yaml";
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import personasYaml from "@data/personas.yaml?raw";
+
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
-import { roster } from "@js/core/roster.js";
 import { Persona } from "@js/persona/persona.js";
 import * as schema from "@js/persona/schema.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 
 import * as fixture from "./fixtures.js";
 
@@ -39,17 +42,10 @@ describe("a Persona's fusion", () => {
 });
 
 describe("a Persona's recipe", () => {
-    test("is the Personas its data names", () => {
-        const names = fixture.raw.blackFrost.recipe;
-        const ingredients = names.map((name) => roster.persona(name));
+    test("names the Personas its data gives", () => {
+        const names = ["Jack Frost", "Jack-o'-Lantern", "King Frost"];
 
-        expect(fixture.blackFrost.recipe).toEqual(ingredients);
-    });
-
-    test("finds its Personas once", () => {
-        const { recipe } = fixture.blackFrost;
-
-        expect(fixture.blackFrost.recipe).toBe(recipe);
+        expect(fixture.blackFrost.recipe).toEqual(names);
     });
 
     test("is refused with one ingredient", () => {
@@ -245,5 +241,21 @@ describe("a Persona's moveset", () => {
         const jackFrost = { ...fixture.raw.jackFrost, moveset };
 
         expect(() => Persona.fromYAML(jackFrost)).toThrow(ZodError);
+    });
+});
+
+describe("the Personas loaded from personas.yaml", () => {
+    test("are every Persona in it, by name, in its order", async () => {
+        const names = jsyaml.load(personasYaml).map(({ name }) => name);
+
+        const personas = await loadPersonasFromYAML();
+
+        expect([...personas.keys()]).toEqual(names);
+    });
+
+    test("hold each Persona under its name", async () => {
+        const personas = await loadPersonasFromYAML();
+
+        expect(personas.get("Pixie").name).toBe("Pixie");
     });
 });

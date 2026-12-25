@@ -19,7 +19,7 @@
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
 
-    const game = new Game(personas, { persona: registered });
+    const game = new Game(fixture.personas, { persona: registered });
 
     export const page = { route: { id: "/personas/[name]" }, data: { game } };
     export { onItsPage, loadNormalFusion };
