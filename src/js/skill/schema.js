@@ -9,8 +9,6 @@ export const Skill = z.object({
     type: z.enum(SKILL_TYPE),
     cost: Cost.optional(),
     description: z.string().optional(),
-
-    unsure: z.string().optional(),
 }).refine(
     ({ type, cost }) => type === SKILL_TYPE.passive || cost,
     { error: "a skill that isn't passive needs its cost" },
