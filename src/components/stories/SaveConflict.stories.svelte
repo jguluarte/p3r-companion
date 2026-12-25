@@ -13,6 +13,7 @@
     import Month from "../schedule/Month.svelte";
     import SaveConflict from "../SaveConflict.svelte";
 
+    const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const personas = new Map(everyPersona.map((p) => [p.name, p]));
     const game = new Game();
@@ -25,7 +26,6 @@
         ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });
 
-    const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
     const april = timeline.days.filter(({ date }) => date.getMonth() === 3);
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
