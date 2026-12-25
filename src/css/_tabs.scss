@@ -2,10 +2,10 @@
 
 // a page's own tabs, such as a Persona's Battle and Fusion: a sunk track,
 // the chosen one raised inside it
-[role="tablist"] {
+tablist {
     @include tab-track;
-}
 
-[role="tab"] {
-    @include tab-segment;
+    > button {
+        @include tab-segment;
+    }
 }
