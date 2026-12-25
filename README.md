@@ -57,7 +57,7 @@ in `test/` folders beside what they test, and the data has its own: a name one
 file uses has to be in the file that defines it. Storybook shows each
 component in each of its states, at iPhone, iPad and computer sizes.
 
-## Licence
+## License
 
 The page and its code are under the
 [PolyForm Noncommercial License 1.0.0](LICENSE): you may use and change them
