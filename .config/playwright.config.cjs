@@ -3,7 +3,7 @@ const { devices, defineConfig } = require("@playwright/test");
 const port = 8830;
 
 module.exports = defineConfig({
-    testDir: "../test",
+    testDir: "../src/test",
     outputDir: "../dist/test-results",
     use: { ...devices["iPad Pro 11"], baseURL: `http://127.0.0.1:${port}` },
 
