@@ -475,9 +475,10 @@ main {
         --element-columns: 10;
         --element-inset: 10px 4px;
         --element-gap: 4px;
-        --element-stamp-size: 48px;
+        --element-icon-size: 28px;
         --element-name-size: 12px;
-        --element-affinity-size: 13px;
+        --affinity-icon-size: 14px;
+        --affinity-name-size: 11px;
 
         display: grid;
         gap: $box-gap;
@@ -485,7 +486,7 @@ main {
 
         @media (width <= $page-width-phone) {
             --element-columns: 5;
-            --element-stamp-size: 30px;
+            --element-icon-size: 24px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
@@ -499,9 +500,10 @@ main {
             --title-gap: 6px;
             --element-inset: 5px 2px;
             --element-gap: 1px;
-            --element-stamp-size: 24px;
+            --element-icon-size: 20px;
             --element-name-size: 11px;
-            --element-affinity-size: 12px;
+            --affinity-icon-size: 12px;
+            --affinity-name-size: 10px;
         }
 
         &:has(> battle) {
@@ -949,31 +951,28 @@ main {
             border-radius: $box-corner-radius;
             overflow: clip;
 
-            acronym {
-                display: none;
-            }
-
-            // A cell's stamp and words shrink to fit its width when it is too
-            // narrow for their set sizes. The longest names, "Almighty" and
-            // "Normal", are 3.8 and 4.3 times their font size wide
+            // A cell's icon and words shrink to fit its width when it is too
+            // narrow for their set sizes. The longest name, "Almighty", is 3.8
+            // times its font size wide, and the longest affinity, "Resist",
+            // with its mark, 5.6 times
             element {
                 $element-name-fit: calc(100cqi / 3.8);
-                $affinity-name-fit: calc(100cqi / 4.3);
+                $affinity-name-fit: calc(100cqi / 5.6);
 
                 container-type: inline-size;
                 gap: var(--element-gap);
                 padding: var(--element-inset);
 
-                text-transform: capitalize;
-
                 border-right: $hairline;
 
-                &::before {
-                    width: min(var(--element-stamp-size), 100cqi);
+                > svg {
+                    width: min(var(--element-icon-size), 100cqi);
                 }
 
                 > name {
                     font-size: min(var(--element-name-size), $element-name-fit);
+                    font-weight: 500;
+                    text-transform: capitalize;
                 }
 
                 &:last-child {
@@ -991,13 +990,17 @@ main {
                 }
 
                 affinity {
-                    font-size: min(
-                        var(--element-affinity-size),
-                        $affinity-name-fit
-                    );
-                    font-weight: 700;
-                    letter-spacing: 0.04em;
-                    text-transform: uppercase;
+                    svg {
+                        width: var(--affinity-icon-size);
+                    }
+
+                    name {
+                        @include game-term;
+                        font-size: min(
+                            var(--affinity-name-size),
+                            $affinity-name-fit
+                        );
+                    }
                 }
             }
         }
@@ -1192,69 +1195,95 @@ section {
     }
 }
 
+// An element's icon and name over its affinity's mark and name. How much the
+// affinity matters reads from the cell before any mark: solid where the
+// Persona is weak, tinted where it resists, ringed where it blocks
 elemental-affinities {
     element {
+        $icon-stroke: 2.5;
+        $mark-stroke: 1.75;
+
         display: grid;
         grid-template-areas:
-            "stamp"
+            "icon"
             "element"
             "affinity";
         place-items: center;
 
         // at the foot of the cell, so the words line up across a row
-        // whether or not a stamp sits above them
         place-content: end center;
 
-        color: $text-primary;
-        background: tint(var(--element-color), 14%, $surface-page);
+        color: var(--element-color);
+        background: tint(var(--element-color), 16%);
 
-        // The affinity's stamp, cut from the element's colour
-        &::before {
-            content: "";
-            grid-area: stamp;
-            width: var(--element-stamp-size);
+        svg {
             aspect-ratio: 1;
-
-            background: var(--element-color);
-            mask: center / contain no-repeat;
+            fill: currentcolor;
         }
 
-        > name,
-        > acronym {
+        // the lines an icon is drawn in, as heavy as its solid parts
+        .stroked {
+            fill: none;
+            stroke: currentcolor;
+            stroke-width: $icon-stroke;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        > svg {
+            grid-area: icon;
+        }
+
+        > name {
             grid-area: element;
+            color: $text-primary;
         }
 
         affinity {
             grid-area: affinity;
-        }
+            display: flex;
+            align-items: center;
+            gap: 4px;
 
-        &[data-affinity="normal"] {
-            color: $text-secondary;
-            background: $surface-sunken;
+            color: $text-primary;
 
-            &::before {
-                content: none;
+            svg {
+                fill: none;
+                stroke: currentcolor;
+                stroke-width: $mark-stroke;
+                stroke-linecap: round;
+                stroke-linejoin: round;
             }
         }
 
-        &[data-affinity="weak"]::before {
-            mask-image: url("../stamps/broken-star.svg");
+        // the cell keeps its affinity's room, so the rows line up
+        &[data-affinity="normal"] {
+            color: $edge-strong;
+            background: $surface-sunken;
+
+            > name {
+                color: $text-tertiary;
+            }
+
+            affinity {
+                visibility: hidden;
+            }
         }
 
-        &[data-affinity="resist"]::before {
-            mask-image: url("../stamps/shield.svg");
+        &[data-affinity="weak"] {
+            color: $surface-page;
+            background: var(--element-color);
+
+            > name,
+            affinity {
+                color: inherit;
+            }
         }
 
-        &[data-affinity="null"]::before {
-            mask-image: url("../stamps/no-sign.svg");
-        }
-
-        &[data-affinity="repel"]::before {
-            mask-image: url("../stamps/rebound.svg");
-        }
-
-        &[data-affinity="drain"]::before {
-            mask-image: url("../stamps/heart.svg");
+        &[data-affinity="null"],
+        &[data-affinity="repel"],
+        &[data-affinity="drain"] {
+            box-shadow: inset 0 0 0 2px var(--element-color);
         }
     }
 }
@@ -1373,24 +1402,37 @@ persona-list {
             }
         }
 
+        // only the icons, the words left to the cell's hover text
         elemental-affinities {
-            --element-stamp-size: 16px;
-
             grid-auto-flow: column;
             grid-auto-columns: minmax(26px, 1fr);
             gap: 2px;
-
-            @include game-term;
-            line-height: 1.1;
 
             name {
                 display: none;
             }
 
             element {
-                padding: 2px 0;
+                gap: 3px;
+                min-height: 40px;
+                padding: 4px 0;
+                place-content: center;
 
                 border-radius: $mark-corner-radius;
+
+                > svg {
+                    width: 16px;
+                }
+
+                affinity svg {
+                    width: 12px;
+                }
+
+                &[data-affinity="null"],
+                &[data-affinity="repel"],
+                &[data-affinity="drain"] {
+                    box-shadow: inset 0 0 0 1.5px var(--element-color);
+                }
             }
         }
     }
