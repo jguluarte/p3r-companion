@@ -30,7 +30,7 @@ describe("the current day's Show completed", () => {
 
     test("isn't offered while Settings shows completed activities", () => {
         game.activities.complete(stayAwake);
-        game.shouldShowCompleted = true;
+        game.settings.shouldShowCompleted = true;
 
         expect(filter.canShowCompleted(april21)).toBe(false);
     });

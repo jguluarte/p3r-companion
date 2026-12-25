@@ -34,7 +34,7 @@ describe("switching the completed activities in Settings", () => {
         render(CompletedActivities, { props: { game } });
         await fireEvent.click(screen.getByRole("switch", completed));
 
-        expect(game.shouldShowCompleted).toBe(true);
+        expect(game.settings.shouldShowCompleted).toBe(true);
     });
 
     test("off hides them", async () => {
@@ -44,6 +44,6 @@ describe("switching the completed activities in Settings", () => {
         render(CompletedActivities, { props: { game } });
         await fireEvent.click(screen.getByRole("switch", completed));
 
-        expect(game.shouldShowCompleted).toBe(false);
+        expect(game.settings.shouldShowCompleted).toBe(false);
     });
 });

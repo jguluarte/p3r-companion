@@ -56,7 +56,7 @@ describe("the Schedule", () => {
 });
 
 describe("the Schedule showing completed activities", () => {
-    beforeEach(() => (page.data.game.shouldShowCompleted = true));
+    beforeEach(() => (page.data.game.settings.shouldShowCompleted = true));
 
     test("shows a completed activity, checked off", () => {
         page.data.game.activities.complete(reachFloor);
@@ -84,7 +84,7 @@ describe("switching completed activities on in Settings", () => {
         page.data.game.activities.complete(reachFloor);
 
         renderSchedule();
-        page.data.game.shouldShowCompleted = true;
+        page.data.game.settings.shouldShowCompleted = true;
         flushSync();
 
         expect(screen.getAllByRole("checkbox", reachFloorLine)).toHaveLength(1);

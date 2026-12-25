@@ -33,7 +33,7 @@ export class CompletedFilter {
     hasShownActivity = ({ activities }) => activities.some(this.isShown);
 
     canShowCompleted(day) {
-        const areCompletedHidden = !this.#game.shouldShowCompleted;
+        const areCompletedHidden = !this.#game.settings.shouldShowCompleted;
         const hasCompleted = this.countCompleted(day) > 0;
 
         return (
@@ -61,7 +61,7 @@ export class CompletedFilter {
         const isOnShownDay =
             this.isShowingCompleted && this.#isCurrentDay(activity.date);
 
-        return this.#game.shouldShowCompleted || isOnShownDay;
+        return this.#game.settings.shouldShowCompleted || isOnShownDay;
     };
 
     #isCompleted = (activity) => this.#game.activities.isCompleted(activity);

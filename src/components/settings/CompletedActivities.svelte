@@ -11,7 +11,7 @@
         <input
             type="checkbox"
             role="switch"
-            bind:checked={game.shouldShowCompleted}
+            bind:checked={game.settings.shouldShowCompleted}
         />
     </label>
 </completed-activities>

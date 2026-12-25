@@ -573,6 +573,18 @@ settings {
             }
         }
     }
+
+    a {
+        display: flex;
+        align-items: center;
+        min-height: $touch-target;
+
+        color: $accent;
+        text-decoration: underline;
+        text-underline-offset: $underline-offset;
+
+        border-top: $edge;
+    }
 }
 
 // ===========================
@@ -1805,6 +1817,27 @@ social-bond {
             display: block;
         }
     }
+}
+
+// ===========================
+// Sources
+// ===========================
+
+intro {
+    display: block;
+    margin: 0 4px;
+
+    color: $text-color-alt;
+}
+
+// a list of links, such as the Sources page's
+ul a {
+    display: inline-block;
+    padding-block: 4px;
+
+    color: $accent;
+    text-decoration: underline;
+    text-underline-offset: $underline-offset;
 }
 
 // ===========================

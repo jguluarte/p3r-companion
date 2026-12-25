@@ -107,11 +107,21 @@ From his reviews of the rebuild:
   holding `Element`s, while the data keeps `persona.affinities`.
 - The layout loads each kind of game data once, as a Map by name in the page
   data, not each page on its own.
-- `Game` owns the settings and game progress, so it owns availability:
-  "`game.personas` needs to be an array of personas available in the game.
-  Since the settings and/or game state progress really belong to `Game`...it
-  makes things like the `isAvailable` already belong to that other object."
-  A route only narrows that list further, as a search does.
+- `SaveFile` owns the saved parts and their writing and syncing. Each
+  top-level entry of the save is a part with its own class, such as the
+  compendium, completed activities, owned DLC and the settings: "each
+  top-level entry in the safe file needs its own data manager - otherwise this
+  class will get unruly. They can all be in this file, though." `Game` is handed
+  it and follows those parts: "game should be able to rely on the storage
+  being stateful, so it just listens to changes on specific cached componets.
+  But that other storage object actually manages writing and syncing and
+  everything."
+- A saved setting lives on the save's `Settings` part and is read as
+  `game.settings.<name>`, never as a field of `Game` or `SaveFile`: "might be
+  better under another object though, `game.settings.foo`".
+- `Game` owns availability: "`game.personas` needs to be an array of personas
+  available in the game." A route only narrows that list further, as a search
+  does.
 - A search or filter shapes the one derived value the page reads, never a
   second value beside it: "it should affect the derived `personas` value that
   is used below. Not into a `listed` like you've done."
