@@ -126,39 +126,17 @@ export class Conflict {
     }
 }
 
-export class Settings {
-    #shouldShowBondRewards;
-    #shouldShowCompleted;
+export class SpoilerSettings {
     #shouldShowAll;
     #shouldShowAllPersonas;
     #shouldShowAllSocial;
     #save;
 
     constructor(saved, save) {
-        this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
-        this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
         this.#shouldShowAll = $state(saved?.show_all ?? false);
         this.#shouldShowAllPersonas = $state(saved?.show_all_personas ?? false);
         this.#shouldShowAllSocial = $state(saved?.show_all_social ?? false);
         this.#save = save;
-    }
-
-    get shouldShowBondRewards() {
-        return this.#shouldShowBondRewards;
-    }
-
-    set shouldShowBondRewards(shouldShow) {
-        this.#shouldShowBondRewards = shouldShow;
-        this.#save();
-    }
-
-    get shouldShowCompleted() {
-        return this.#shouldShowCompleted;
-    }
-
-    set shouldShowCompleted(shouldShow) {
-        this.#shouldShowCompleted = shouldShow;
-        this.#save();
     }
 
     get shouldShowAll() {
@@ -190,11 +168,48 @@ export class Settings {
 
     get saved() {
         return {
-            show_bond_rewards: this.#shouldShowBondRewards,
-            show_completed: this.#shouldShowCompleted,
             show_all: this.#shouldShowAll,
             show_all_personas: this.#shouldShowAllPersonas,
             show_all_social: this.#shouldShowAllSocial,
+        };
+    }
+}
+
+export class Settings {
+    #shouldShowBondRewards;
+    #shouldShowCompleted;
+    #save;
+
+    constructor(saved, save) {
+        this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
+        this.spoilers = new SpoilerSettings(saved, save);
+        this.#save = save;
+    }
+
+    get shouldShowBondRewards() {
+        return this.#shouldShowBondRewards;
+    }
+
+    set shouldShowBondRewards(shouldShow) {
+        this.#shouldShowBondRewards = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowCompleted() {
+        return this.#shouldShowCompleted;
+    }
+
+    set shouldShowCompleted(shouldShow) {
+        this.#shouldShowCompleted = shouldShow;
+        this.#save();
+    }
+
+    get saved() {
+        return {
+            show_bond_rewards: this.#shouldShowBondRewards,
+            show_completed: this.#shouldShowCompleted,
+            ...this.spoilers.saved,
         };
     }
 }

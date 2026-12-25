@@ -73,7 +73,7 @@ describe("the Social page", () => {
     });
 
     test("shows every bond with all Social Bonds shown", () => {
-        data.game.settings.shouldShowAllSocial = true;
+        data.game.settings.spoilers.shouldShowAllSocial = true;
 
         render(Social, { props: { data } });
 

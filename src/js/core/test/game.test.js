@@ -107,7 +107,7 @@ describe("the game's Personas with all Personas shown", () => {
     test("hold every Persona except an unowned pack's", () => {
         const game = new Game({ personas });
 
-        game.settings.shouldShowAllPersonas = true;
+        game.settings.spoilers.shouldShowAllPersonas = true;
 
         expect(game.personas).toEqual([jackFrost, blackFrostAtFool2]);
     });
@@ -115,7 +115,7 @@ describe("the game's Personas with all Personas shown", () => {
     test("hold a pack's Personas once the pack is added", () => {
         const game = new Game({ personas });
 
-        game.settings.shouldShowAllPersonas = true;
+        game.settings.spoilers.shouldShowAllPersonas = true;
         game.dlc.add(dlcPackWithId("p5r-1"));
 
         expect(game.personas).toEqual([jackFrost, arsene, blackFrostAtFool2]);
@@ -235,7 +235,7 @@ describe("a bond in the game", () => {
     test("is unavailable while none of its rank-ups is completed", () => {
         const game = new Game({ bondRankUps });
 
-        expect(game.isBondAvailable("fool")).toBe(false);
+        expect(game.hasBond("fool")).toBe(false);
     });
 
     test("is available once its rank 1 is completed", () => {
@@ -243,15 +243,15 @@ describe("a bond in the game", () => {
 
         game.activities.complete(foolRank1);
 
-        expect(game.isBondAvailable("fool")).toBe(true);
+        expect(game.hasBond("fool")).toBe(true);
     });
 
     test("is available with all Social Bonds shown", () => {
         const game = new Game({ bondRankUps });
 
-        game.settings.shouldShowAllSocial = true;
+        game.settings.spoilers.shouldShowAllSocial = true;
 
-        expect(game.isBondAvailable("fool")).toBe(true);
+        expect(game.hasBond("fool")).toBe(true);
     });
 });
 

@@ -38,10 +38,10 @@ export class Game {
         return this.activities.bondRank(rankUps);
     }
 
-    isBondAvailable = (arcana) => {
+    hasBond = (arcana) => {
         const isFormed = this.bond(arcana) >= 1;
 
-        return isFormed || this.settings.shouldShowAllSocial;
+        return isFormed || this.settings.spoilers.shouldShowAllSocial;
     };
 
     hasDLC = (id) => this.dlc.has(dlcPackWithId(id));
@@ -78,12 +78,14 @@ export class Game {
     };
 
     #hasPersonaPrerequisites = (persona) => {
-        if (this.settings.shouldShowAllPersonas) return this.#isOwned(persona);
+        const { shouldShowAllPersonas } = this.settings.spoilers;
+
+        if (shouldShowAllPersonas) return this.#hasRequiredDLC(persona);
 
         return this.hasMetPrerequisites(persona);
     };
 
-    #isOwned = (persona) => {
+    #hasRequiredDLC = (persona) => {
         return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
 

@@ -83,7 +83,7 @@
     <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
     <CompletedActivities {game} />
     <BondRewards {game} />
-    <Spoilers {game} />
+    <Spoilers spoilers={game.settings.spoilers} />
 
     <SourcesLink />
     <LastSaved {game} />

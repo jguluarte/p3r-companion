@@ -1,5 +1,5 @@
 <script>
-    let { game } = $props();
+    let { spoilers } = $props();
 </script>
 
 <spoilers>
@@ -11,7 +11,7 @@
         <input
             type="checkbox"
             role="switch"
-            bind:checked={game.settings.shouldShowAll}
+            bind:checked={spoilers.shouldShowAll}
         />
     </label>
 
@@ -21,8 +21,8 @@
         <input
             type="checkbox"
             role="switch"
-            disabled={game.settings.shouldShowAll}
-            bind:checked={game.settings.shouldShowAllPersonas}
+            disabled={spoilers.shouldShowAll}
+            bind:checked={spoilers.shouldShowAllPersonas}
         />
     </label>
 
@@ -32,8 +32,8 @@
         <input
             type="checkbox"
             role="switch"
-            disabled={game.settings.shouldShowAll}
-            bind:checked={game.settings.shouldShowAllSocial}
+            disabled={spoilers.shouldShowAll}
+            bind:checked={spoilers.shouldShowAllSocial}
         />
     </label>
 </spoilers>

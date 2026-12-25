@@ -8,9 +8,9 @@
 
     const rankOf = (arcana) => data.game.bond(arcana.name);
 
-    const isAvailable = (arcana) => data.game.isBondAvailable(arcana.name);
+    const hasBond = (arcana) => data.game.hasBond(arcana.name);
 
-    const available = $derived([...data.arcana.values()].filter(isAvailable));
+    const available = $derived([...data.arcana.values()].filter(hasBond));
 
     const isMax = (rank) => rank === MAX_RANK.SOCIAL;
 

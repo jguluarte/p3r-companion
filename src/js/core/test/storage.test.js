@@ -369,119 +369,117 @@ describe("showing completed activities in the save file", () => {
     });
 });
 
-describe("showing all in the save file", () => {
+describe("the spoiler settings in the save file", () => {
     afterEach(() => localStorage.clear());
 
-    test("is off in a save made before the setting", async () => {
-        device.write({ persona: ["Pixie"] });
+    describe("showing all", () => {
+        test("is off in a save made before the setting", async () => {
+            device.write({ persona: ["Pixie"] });
 
-        const { settings } = await SaveFile.load();
+            const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowAll).toBe(false);
+            expect(settings.spoilers.shouldShowAll).toBe(false);
+        });
+
+        test("is on where the device saved it on", async () => {
+            device.write({ show_all: true });
+
+            const { settings } = await SaveFile.load();
+
+            expect(settings.spoilers.shouldShowAll).toBe(true);
+        });
+
+        test("saves to the device once switched on", async () => {
+            const { settings } = await SaveFile.load();
+
+            settings.spoilers.shouldShowAll = true;
+
+            expect(device.read().show_all).toBe(true);
+        });
     });
 
-    test("is on where the device saved it on", async () => {
-        device.write({ show_all: true });
+    describe("showing all Personas", () => {
+        test("is off in a save made before the setting", async () => {
+            device.write({ persona: ["Pixie"] });
 
-        const { settings } = await SaveFile.load();
+            const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowAll).toBe(true);
+            expect(settings.spoilers.shouldShowAllPersonas).toBe(false);
+        });
+
+        test("is on where the device saved it on", async () => {
+            device.write({ show_all_personas: true });
+
+            const { settings } = await SaveFile.load();
+
+            expect(settings.spoilers.shouldShowAllPersonas).toBe(true);
+        });
+
+        test("is on while showing all is on", async () => {
+            device.write({ show_all: true });
+
+            const { settings } = await SaveFile.load();
+
+            expect(settings.spoilers.shouldShowAllPersonas).toBe(true);
+        });
+
+        test("saves to the device once switched on", async () => {
+            const { settings } = await SaveFile.load();
+
+            settings.spoilers.shouldShowAllPersonas = true;
+
+            expect(device.read().show_all_personas).toBe(true);
+        });
+
+        test("saves its own switch while showing all is on", async () => {
+            const { settings } = await SaveFile.load();
+
+            settings.spoilers.shouldShowAll = true;
+
+            expect(device.read().show_all_personas).toBe(false);
+        });
     });
 
-    test("saves to the device once switched on", async () => {
-        const { settings } = await SaveFile.load();
+    describe("showing all Social Bonds", () => {
+        test("is off in a save made before the setting", async () => {
+            device.write({ persona: ["Pixie"] });
 
-        settings.shouldShowAll = true;
+            const { settings } = await SaveFile.load();
 
-        expect(device.read().show_all).toBe(true);
-    });
-});
+            expect(settings.spoilers.shouldShowAllSocial).toBe(false);
+        });
 
-describe("showing all Personas in the save file", () => {
-    afterEach(() => localStorage.clear());
+        test("is on where the device saved it on", async () => {
+            device.write({ show_all_social: true });
 
-    test("is off in a save made before the setting", async () => {
-        device.write({ persona: ["Pixie"] });
+            const { settings } = await SaveFile.load();
 
-        const { settings } = await SaveFile.load();
+            expect(settings.spoilers.shouldShowAllSocial).toBe(true);
+        });
 
-        expect(settings.shouldShowAllPersonas).toBe(false);
-    });
+        test("is on while showing all is on", async () => {
+            device.write({ show_all: true });
 
-    test("is on where the device saved it on", async () => {
-        device.write({ show_all_personas: true });
+            const { settings } = await SaveFile.load();
 
-        const { settings } = await SaveFile.load();
+            expect(settings.spoilers.shouldShowAllSocial).toBe(true);
+        });
 
-        expect(settings.shouldShowAllPersonas).toBe(true);
-    });
+        test("saves to the device once switched on", async () => {
+            const { settings } = await SaveFile.load();
 
-    test("is on while showing all is on", async () => {
-        device.write({ show_all: true });
+            settings.spoilers.shouldShowAllSocial = true;
 
-        const { settings } = await SaveFile.load();
+            expect(device.read().show_all_social).toBe(true);
+        });
 
-        expect(settings.shouldShowAllPersonas).toBe(true);
-    });
+        test("saves its own switch while showing all is on", async () => {
+            const { settings } = await SaveFile.load();
 
-    test("saves to the device once switched on", async () => {
-        const { settings } = await SaveFile.load();
+            settings.spoilers.shouldShowAll = true;
 
-        settings.shouldShowAllPersonas = true;
-
-        expect(device.read().show_all_personas).toBe(true);
-    });
-
-    test("saves its own switch while showing all is on", async () => {
-        const { settings } = await SaveFile.load();
-
-        settings.shouldShowAll = true;
-
-        expect(device.read().show_all_personas).toBe(false);
-    });
-});
-
-describe("showing all Social Bonds in the save file", () => {
-    afterEach(() => localStorage.clear());
-
-    test("is off in a save made before the setting", async () => {
-        device.write({ persona: ["Pixie"] });
-
-        const { settings } = await SaveFile.load();
-
-        expect(settings.shouldShowAllSocial).toBe(false);
-    });
-
-    test("is on where the device saved it on", async () => {
-        device.write({ show_all_social: true });
-
-        const { settings } = await SaveFile.load();
-
-        expect(settings.shouldShowAllSocial).toBe(true);
-    });
-
-    test("is on while showing all is on", async () => {
-        device.write({ show_all: true });
-
-        const { settings } = await SaveFile.load();
-
-        expect(settings.shouldShowAllSocial).toBe(true);
-    });
-
-    test("saves to the device once switched on", async () => {
-        const { settings } = await SaveFile.load();
-
-        settings.shouldShowAllSocial = true;
-
-        expect(device.read().show_all_social).toBe(true);
-    });
-
-    test("saves its own switch while showing all is on", async () => {
-        const { settings } = await SaveFile.load();
-
-        settings.shouldShowAll = true;
-
-        expect(device.read().show_all_social).toBe(false);
+            expect(device.read().show_all_social).toBe(false);
+        });
     });
 });
 
