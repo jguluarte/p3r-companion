@@ -25,6 +25,14 @@
 
     const personasPage = { route: { id: "/personas" }, data: { game } };
 
+    const withPixie = new Game({
+        personas,
+        save: { persona: [fixture.pixie.name] },
+        schedule: april21.activities,
+    });
+
+    const pixieRegistered = { data: { game: withPixie } };
+
     const { Story } = defineMeta({
         title: "Personas page",
         render: onItsPage,
@@ -51,5 +59,12 @@
 {/snippet}
 
 <Story name="Every Persona" />
+
+<Story
+    name="Pixie registered"
+    parameters={{
+        sveltekit_experimental: { state: { page: pixieRegistered } },
+    }}
+/>
 
 <Story name="Searched by name" play={searchFrost} />
