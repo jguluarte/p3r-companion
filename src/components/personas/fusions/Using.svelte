@@ -4,6 +4,7 @@
     import FusionGroup from "./Group.svelte";
     import Ingredient from "./Ingredient.svelte";
     import PersonaLink from "../PersonaLink.svelte";
+    import Registration from "../Registration.svelte";
 
     let   { persona, ...panel } = $props();
 
@@ -19,14 +20,16 @@
 >
 
     {#snippet row({ partner, result })}
+        {@const isRegistered = compendium.has(result)}
+
         <fusion>
             <Ingredient persona={partner} />
 
-            <result
-                data-arcana={result.arcana}
-                data-registered={compendium.has(result)}
-            >
-                <name><PersonaLink persona={result} /></name>
+            <result data-arcana={result.arcana} data-registered={isRegistered}>
+                <name>
+                    <Registration {isRegistered} />
+                    <PersonaLink persona={result} />
+                </name>
                 <arcana>{result.arcana}</arcana>
                 <level>Lvl {result.level}</level>
             </result>
