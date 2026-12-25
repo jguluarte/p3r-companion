@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { SaveFile } from "@js/core/storage.svelte.js";
 
 import BondRewards from "@components/settings/BondRewards.svelte";
 
@@ -18,7 +19,8 @@ describe("the rank 10 rewards switch in Settings", () => {
     });
 
     test("is on where the save shows them", () => {
-        const game = new Game({ save: { show_bond_rewards: true } });
+        const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
+        const game = new Game({ saveFile });
 
         render(BondRewards, { props: { game } });
 
@@ -37,7 +39,8 @@ describe("switching the rank 10 rewards in Settings", () => {
     });
 
     test("off hides them", async () => {
-        const game = new Game({ save: { show_bond_rewards: true } });
+        const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
+        const game = new Game({ saveFile });
 
         render(BondRewards, { props: { game } });
         await fireEvent.click(screen.getByRole("switch", rewards));

@@ -5,6 +5,7 @@
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
     import { NormalFusion } from "@js/fusion/fusion.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -25,7 +26,8 @@
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
-    const game = new Game({ save, schedule: april21.activities });
+    const saveFile = new SaveFile({ save });
+    const game = new Game({ schedule: april21.activities, saveFile });
     const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
 
     const jackFrostWithPrerequisites = Persona.fromYAML({
