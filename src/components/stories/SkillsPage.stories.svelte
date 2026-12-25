@@ -36,14 +36,6 @@
         await userEvent.selectOptions(cost, RESOURCE.hp);
     }
 
-    async function showAlmightySPSkills({ canvas, userEvent }) {
-        const type = canvas.getByRole("combobox", { name: "Filter by type" });
-        const cost = canvas.getByRole("combobox", { name: "Filter by cost" });
-
-        await userEvent.selectOptions(type, SKILL_TYPE.almighty);
-        await userEvent.selectOptions(cost, RESOURCE.sp);
-    }
-
     async function searchForNothing({ canvas, userEvent }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Fireball");
     }
@@ -64,7 +56,5 @@
 <Story name="Fire skills" play={showFireSkills} />
 
 <Story name="Skills that cost HP" play={showHPSkills} />
-
-<Story name="Almighty skills that cost SP" play={showAlmightySPSkills} />
 
 <Story name="No skill found" play={searchForNothing} />

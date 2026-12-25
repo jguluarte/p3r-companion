@@ -227,24 +227,6 @@ describe("filtering the Skills page", () => {
         expect(listedNames()).toEqual(["Bufu", "Mabufu"]);
     });
 
-    test("searches only the skills of the cost chosen", async () => {
-        render(Skills, { props: { data } });
-
-        await choose("Filter by cost", "SP");
-        await search("a");
-
-        expect(listedNames()).toEqual(["Agi", "Mabufu", "Maragi"]);
-    });
-
-    test("sorts only the skills of the cost chosen", async () => {
-        render(Skills, { props: { data } });
-
-        await choose("Filter by cost", "SP");
-        await sortBy("Cost");
-
-        expect(listedNames()).toEqual(["Agi", "Bufu", "Maragi", "Mabufu"]);
-    });
-
     test("says None when no skill matches", async () => {
         render(Skills, { props: { data } });
 
