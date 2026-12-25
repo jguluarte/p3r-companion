@@ -2,6 +2,7 @@
 @use "type" as *;
 @use "screens" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 
 * {
     box-sizing: border-box;
@@ -9,8 +10,9 @@
 }
 
 body {
-    color: $text-color;
-    font: 16px/#{$body-line-height} $body-font;
+    @include value-type;
+    font-variant-numeric: tabular-nums;
+    color: $text-value;
 
     &:has(save-conflict) {
         overflow: hidden;
@@ -33,59 +35,52 @@ acronym {
     text-transform: capitalize;
 }
 
-h2 {
-    @include title;
-}
-
 button {
-    font: 600 15px $body-font;
     min-height: $touch-target;
     padding: 0 14px;
-    border-radius: 10px;
+
+    @include value-type;
+    font-weight: 500;
+    color: $text-value;
+
+    background: none;
     border: $edge;
-    background: $bg-color-alt;
-    color: $text-color;
+    border-radius: $control-corner-radius;
     cursor: pointer;
 }
 
-$field-inset: 12px;
-
 input[type="search"],
 select {
-    min-height: $touch-target;
-    padding: 0 $field-inset;
-
-    font: inherit;
-    color: $text-color;
-
-    appearance: none;
-    background: $bg-color;
-    border: $edge;
-    border-radius: 8px;
+    @include filter-field;
 }
 
-input[type="search"] {
-    width: 100%;
+input[type="search"]:not(:placeholder-shown) {
+    @include filter-in-effect;
 }
 
 // its arrow is two halves of a square, each cut on the diagonal
 select {
+    $field-inset: 12px;
     $arrow-half: 5px;
 
     padding-right: calc(2 * $field-inset + 2 * $arrow-half);
 
     background-image:
-        linear-gradient(45deg, transparent 50%, $text-color-alt 50%),
-        linear-gradient(-45deg, transparent 50%, $text-color-alt 50%);
+        linear-gradient(45deg, transparent 50%, $text-label 50%),
+        linear-gradient(-45deg, transparent 50%, $text-label 50%);
     background-repeat: no-repeat;
     background-position:
         right calc($field-inset + $arrow-half) center,
         right $field-inset center;
     background-size: $arrow-half $arrow-half;
+
+    &:not(:has(option[value=""]:checked)) {
+        @include filter-in-effect;
+    }
 }
 
 :focus-visible {
-    outline: 2px solid $accent;
+    outline: $mark-weight solid $signal;
     outline-offset: 2px;
 }
 
@@ -95,33 +90,25 @@ main {
     padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
         max($page-side-margin, env(safe-area-inset-left));
 
+    @media (width > $page-width-phone) {
+        padding-inline: max($panel-inset, env(safe-area-inset-left))
+            max($panel-inset, env(safe-area-inset-right));
+    }
+
     &:focus-visible {
         outline: none;
     }
 }
 
 section {
-    header {
-        @include title;
+    > header {
+        margin: 24px 0 12px;
+
+        @include page-title;
     }
 
     none {
         display: block;
-        color: $text-color-alt;
-    }
-
-    > input[type="search"] {
-        display: block;
-        margin-bottom: $box-gap;
-
-        // under the header, on a band of the page's own colour, which the
-        // rows scrolling under it go behind
-        @include search-stays-in-view {
-            position: sticky;
-            top: var(--header-height);
-            z-index: 1;
-
-            box-shadow: 0 0 0 $box-gap $bg-color;
-        }
+        color: $text-label;
     }
 }

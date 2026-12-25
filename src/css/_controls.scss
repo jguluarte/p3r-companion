@@ -1,60 +1,236 @@
 @use "colors" as *;
 @use "type" as *;
 @use "screens" as *;
+@use "surfaces" as *;
 
-@mixin checked-input {
-    background: $accent;
-    border-color: $accent;
+$check-box-size: 22px;
+$check-box-border: 1.5px;
+
+// a control drawn smaller than a finger, its touch target reaching past it
+@mixin reaches-touch-target {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: calc((100% - $touch-target) / 2);
+    }
 }
 
-// an activity's words once it is completed
-@mixin completed {
-    color: $text-color-alt;
-    text-decoration: line-through;
-}
-
-@mixin check-box {
-    $size: calc($touch-target / 2);
-
+// a box to mark a thing completed, filled and checked once it is
+@mixin check-box($size: $check-box-size) {
     appearance: none;
     display: grid;
     flex: none;
     place-items: center;
     width: $size;
     height: $size;
-    margin: 1px 0 0;
+    margin: 0;
 
-    border: 2px solid $text-color-alt;
-    border-radius: 6px;
+    border: $check-box-border solid $text-engraved;
+    border-radius: 3px;
     cursor: pointer;
 
     &:checked {
-        @include checked-input;
+        background: $text-label;
+        border-color: $text-label;
 
         &::after {
             content: "";
-            width: 6px;
+            width: calc($size / 4);
             height: calc($size / 2);
-            border: solid $bg-color;
-            border-width: 0 3px 3px 0;
+
+            border: solid $surface-panel;
+            border-width: 0 2px 2px 0;
             transform: rotate(45deg) translate(-1px, -1px);
         }
     }
 }
 
-// one of a row of tabs, such as the app header's sections
-@mixin tab {
-    min-height: $touch-target;
+// the check of a completed thing that isn't a control, such as a prerequisite
+$done-mark-width: 16px;
 
-    @include label(0.08em);
-    font-size: 12px;
-    color: $text-color-alt;
-    text-wrap-mode: nowrap;
+@mixin done-mark {
+    $check-width: 5px;
+    $check-height: 10px;
 
-    border-bottom: 3px solid transparent;
+    width: $check-width;
+    height: $check-height;
+    margin-right: $done-mark-width - $check-width;
+
+    border: solid $text-label;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
 }
 
-@mixin selected-tab {
-    color: $text-color;
-    border-bottom-color: $accent;
+// a rocker that is on or off, its thumb sliding to the on side
+@mixin switch {
+    $track-width: 40px;
+    $track-height: 24px;
+    $thumb-inset: 2px;
+
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: $track-width;
+    height: $track-height;
+    margin: 0;
+
+    background: $surface-well;
+    border: $edge;
+    border-radius: $control-corner-radius;
+    cursor: pointer;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: $thumb-inset auto $thumb-inset $thumb-inset;
+        aspect-ratio: 1;
+
+        background: $text-label;
+        border-radius: $tag-corner-radius;
+        transition: translate 120ms;
+    }
+
+    &:checked {
+        background: $signal;
+        border-color: $signal;
+
+        &::after {
+            translate: $track-width - $track-height;
+            background: $surface-page;
+        }
+    }
+}
+
+// a row of tabs, standing on a line the chosen one's bar is drawn on
+@mixin tab-strip {
+    display: flex;
+    box-shadow: inset 0 -1px $rule-strong;
+}
+
+// one of a row of tabs, such as the app header's sections
+@mixin tab {
+    position: relative;
+    min-height: $touch-target;
+    padding: 0 16px;
+
+    @include value-type;
+    font-weight: 500;
+    color: $text-label;
+    white-space: nowrap;
+
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+// the tab you are on: its words lit, and the signal's bar under it
+@mixin current-tab {
+    font-weight: 600;
+    color: $text-value;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: auto 8px 0;
+        height: $mark-weight;
+
+        background: $signal;
+    }
+}
+
+// a round light for a state, such as being registered: a ring while it's
+// off, filled once it's on. Round reads as a state, where a square box is
+// something to tap
+@mixin lamp {
+    $size: 10px;
+
+    flex: none;
+    width: $size;
+    height: $size;
+
+    border: 1.5px solid $text-engraved;
+    border-radius: 50%;
+}
+
+@mixin lit-lamp {
+    background: $text-value;
+    border-color: $text-value;
+}
+
+// a value out of its most, as a row of equal cells lit from the left in the
+// Arcana's colour, such as a stat or a Social Bond's rank
+@mixin meter($height) {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 2px;
+    height: $height;
+
+    > * {
+        background: $rule-strong;
+        border-radius: 1px;
+    }
+
+    > .lit {
+        background: var(--arcana-color);
+    }
+}
+
+// a field that narrows a table, such as a search by name
+@mixin filter-field {
+    width: 100%;
+    min-height: $touch-target;
+    padding: 0 12px;
+
+    @include value-type;
+    color: $text-value;
+
+    appearance: none;
+    background: $surface-well;
+    border: $edge;
+    border-radius: $control-corner-radius;
+
+    &::placeholder {
+        color: $text-label;
+    }
+}
+
+// a filter set to anything but showing everything
+@mixin filter-in-effect {
+    border-color: $signal;
+}
+
+// the head of a column a table can sort by, its button marked with a pair of
+// triangles while it could, and one triangle in the signal while it does
+@mixin sortable-column {
+    button::after {
+        content: "";
+        display: inline-block;
+        width: 5px;
+        height: 7px;
+        margin-left: 4px;
+
+        background: $text-engraved;
+        clip-path: path("M2.5 0L5 3H0Z M0 4H5L2.5 7Z");
+    }
+
+    &[aria-sort] button {
+        color: $text-value;
+
+        &::after {
+            width: 7px;
+            height: 4px;
+            background: $signal;
+        }
+    }
+
+    &[aria-sort="ascending"] button::after {
+        clip-path: path("M3.5 0L7 4H0Z");
+    }
+
+    &[aria-sort="descending"] button::after {
+        clip-path: path("M0 0H7L3.5 4Z");
+    }
 }

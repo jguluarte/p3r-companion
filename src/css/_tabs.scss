@@ -1,14 +1,17 @@
 @use "controls" as *;
 
-// a tab that shows its panel, in the look of the header's sections
+// a tab that shows its panel, in the look of the header's sections; a strip's
+// owner places it and decides when it shows
+:where([role="tablist"]) {
+    @include tab-strip;
+}
+
 [role="tab"] {
-    background: none;
-    border: 0;
-    border-radius: 0;
+    flex: 1;
 
     @include tab;
 
     &[aria-selected="true"] {
-        @include selected-tab;
+        @include current-tab;
     }
 }

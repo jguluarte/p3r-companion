@@ -1,29 +1,26 @@
 @use "colors" as *;
 @use "screens" as *;
 
-$edge: 1px solid $border;
+$edge: 1px solid $rule-strong;
+$hairline: 1px solid $rule;
 
-$box-gap: 12px;
-$box-inset: 12px;
-$box-corner-radius: 10px;
+// The 2px line a mark is drawn with, such as the current tab's bar or a
+// Schedule line's type
+$mark-weight: 2px;
 
-// the box each of a Persona's panels and a Social Bond's card is drawn in
-@mixin box {
-    padding: $box-inset;
+// the size of a glyph or mark in a row, such as a skill's element
+$mark-size: 16px;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: $box-corner-radius;
-}
+$panel-gap: 12px;
+$panel-inset: 16px;
+$panel-inset-phone: 12px;
 
-// the box a list of rows, such as the Persona list, is drawn in, its rows
-// running to its edges
-@mixin list-box {
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 12px;
-    overflow: clip;
-}
+// a small mark first, then controls, panels and the surfaces drawn over the
+// page, each a step rounder; nothing rounder than a dialog
+$tag-corner-radius: 2px;
+$control-corner-radius: 4px;
+$panel-corner-radius: 6px;
+$dialog-corner-radius: 8px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
 // The settings and the save pick are drawn on the overlay's layer, after the
@@ -31,15 +28,62 @@ $box-corner-radius: 10px;
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
 
-// half the Arcana tag's 20px height, so its ends are fully round
-$arcana-corner-radius: 10px;
+// a flat panel on the page, its rows running to its edges between hairlines
+@mixin panel {
+    padding: 0 $panel-inset;
+
+    background: $surface-panel;
+    border: $edge;
+    border-radius: $panel-corner-radius;
+
+    @media (width <= $page-width-phone) {
+        padding-inline: $panel-inset-phone;
+    }
+}
+
+// the panel a table, such as the Persona list, is drawn in, its head band and
+// rows reaching its edges
+@mixin list-box {
+    background: $surface-panel;
+    border: $edge;
+    border-radius: $panel-corner-radius;
+    overflow: clip;
+}
+
+$column-heads-height: 36px;
+$filters-height: 52px;
+
+// a table's column heads, kept under the app header as the rows scroll
+@mixin head-band {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 1;
+
+    background: $surface-raised;
+    border-bottom: $edge;
+}
+
+// the space a table's filters sit in, under its column heads, which stays in
+// view on an iPad and scrolls away on a phone
+@mixin filter-band {
+    min-height: $filters-height;
+
+    background: $surface-raised;
+    border-bottom: $edge;
+
+    @include search-stays-in-view {
+        position: sticky;
+        top: calc(var(--header-height) + $column-heads-height);
+        z-index: 1;
+    }
+}
 
 // a surface drawn above the page, such as the settings
 @mixin raised-surface {
-    background: $bg-color-alt;
+    background: $surface-raised;
     border: $edge;
-    border-radius: 14px;
-    box-shadow: 0 16px 40px $shadow;
+    border-radius: $dialog-corner-radius;
+    box-shadow: 0 12px 32px $shadow;
 }
 
 // a box centered over the overlay, a page side margin from the screen's edges
