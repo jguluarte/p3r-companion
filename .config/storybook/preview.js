@@ -20,7 +20,7 @@ export default {
         data.personas = await loadPersonasFromYAML();
 
         data.game = new Game({
-            personas: data.personas,
+            personas: [...data.personas.values()],
             bondRankUps: data.timeline.bondRankUps,
         });
     },

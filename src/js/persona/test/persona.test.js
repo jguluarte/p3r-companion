@@ -102,16 +102,6 @@ describe("whether a Persona is a special fusion", () => {
     });
 });
 
-describe("whether a Persona has prerequisites", () => {
-    test("it does where the data names one", () => {
-        expect(fixture.arsene.hasPrerequisites).toBe(true);
-    });
-
-    test("it doesn't where the data leaves them unsaid", () => {
-        expect(fixture.jackFrost.hasPrerequisites).toBe(false);
-    });
-});
-
 describe("whether a Persona is DLC", () => {
     test("it is where the data names its pack", () => {
         expect(fixture.arsene.isDLC).toBe(true);

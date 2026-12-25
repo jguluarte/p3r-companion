@@ -17,7 +17,7 @@ beforeEach(() => {
     const personas = [jackFrost, arsene, blackFrostAtFool2];
 
     page.data.game = new Game({
-        personas: fixture.byName(personas),
+        personas,
         bondRankUps: [foolRank1, foolRank2],
     });
 });

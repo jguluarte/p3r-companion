@@ -1,9 +1,9 @@
 import { now } from "@js/utils.js";
+import { TIME_OF_DAY } from "@constants";
 import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
-import { ARCANA, TIME_OF_DAY } from "@constants";
 import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
@@ -59,27 +59,9 @@ export class Game {
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
     #account;
-    #everyPersona;
     #rankUpsByArcana;
 
-    bondRanks = $derived.by(() => {
-        const ranks = new Map();
-
-        for (const arcana of Object.values(ARCANA)) {
-            const rankUps = this.#rankUpsByArcana.get(arcana) ?? [];
-
-            ranks.set(arcana, this.activities.bondRank(rankUps));
-        }
-
-        return ranks;
-    });
-
-    personas = $derived([
-        ...this.#everyPersona.values().filter(this.#isAvailable),
-    ]);
-
-    constructor({ personas, bondRankUps, save, account, conflict } = {}) {
-        this.#everyPersona = personas ?? new Map();
+    constructor({ personas = [], bondRankUps, save, account, conflict } = {}) {
         this.dlcPacks = everyDLCPack();
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = new Compendium(save?.persona, this.#save);
@@ -87,6 +69,8 @@ export class Game {
         this.dlc = new OwnedDLC(save?.owned_dlc, this.#save);
         this.#account = account;
         this.conflict = conflict ?? null;
+
+        this.personas = $derived(personas.filter(this.hasMetPrerequisites));
     }
 
     static async load({ personas, bondRankUps } = {}) {
@@ -125,18 +109,36 @@ export class Game {
         this.#account?.write(save);
     };
 
-    #isOwned = (dlc) => this.dlc.has(dlcPackWithId(dlc));
+    bond(arcana) {
+        const rankUps = this.#rankUpsByArcana.get(arcana) ?? [];
 
-    #isReached = ([arcana, rank]) => this.bondRanks.get(arcana) >= rank;
+        return this.activities.bondRank(rankUps);
+    }
 
-    #isAvailable = (persona) => {
-        if (!persona.hasPrerequisites) return true;
+    hasDLC = (id) => this.dlc.has(dlcPackWithId(id));
 
-        const { dlc, bonds = {} } = persona.prerequisites;
+    hasCompletedActivity = (ids) => {
+        const log = this.activities.ids;
 
-        if (dlc && !this.#isOwned(dlc)) return false;
+        return ids.every((id) => log.includes(id));
+    };
 
-        return Object.entries(bonds).every(this.#isReached);
+    checkBonds = (ranks) => {
+        const isReached = ([arcana, rank]) => this.bond(arcana) >= rank;
+
+        return Object.entries(ranks).every(isReached);
+    };
+
+    #meets = {
+        dlc: this.hasDLC,
+        activity: this.hasCompletedActivity,
+        bonds: this.checkBonds,
+    };
+
+    hasMetPrerequisites = (persona) => {
+        const isMet = ([type, need]) => this.#meets[type](need);
+
+        return Object.entries(persona.prerequisites).every(isMet);
     };
 
     get date() {

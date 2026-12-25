@@ -4,9 +4,7 @@
 
     let { data } = $props();
 
-    const { bondRanks } = $derived(data.game);
-
-    const rankOf = (arcana) => bondRanks.get(arcana.name);
+    const rankOf = (arcana) => data.game.bond(arcana.name);
 
     const isFormed = (arcana) => rankOf(arcana) >= 1;
 
