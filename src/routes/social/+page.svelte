@@ -5,12 +5,11 @@
     let { data } = $props();
 
     const { game, timeline } = $derived(data);
+    const { activities } = $derived(game);
 
-    const rankOf = (arcana) => {
-        const rankUps = timeline.rankUpsOf(arcana.name);
+    const bondRanks = $derived(timeline.bondRanks(activities));
 
-        return game.activities.bondRank(rankUps);
-    };
+    const rankOf = (arcana) => bondRanks.get(arcana.name);
 
     const isFormed = (arcana) => rankOf(arcana) >= 1;
 

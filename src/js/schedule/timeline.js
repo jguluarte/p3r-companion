@@ -1,4 +1,4 @@
-import { TIME_OF_DAY } from "@constants";
+import { ARCANA, TIME_OF_DAY } from "@constants";
 import * as schema from "@js/schedule/schema.js";
 import { activityFactory } from "@js/schedule/activity.js";
 
@@ -48,6 +48,13 @@ export class Timeline {
         const rankUps = this.activities.filter((line) => line.hasRankUp);
 
         return rankUps.filter((line) => line.arcana === arcana);
+    }
+
+    bondRanks(activities) {
+        const everyArcana = Object.values(ARCANA);
+        const rankOf = (arcana) => activities.bondRank(this.rankUpsOf(arcana));
+
+        return new Map(everyArcana.map((arcana) => [arcana, rankOf(arcana)]));
     }
 }
 

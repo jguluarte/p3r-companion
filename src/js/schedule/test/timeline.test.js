@@ -1,10 +1,11 @@
 import jsyaml from "js-yaml";
 import { ZodError } from "zod";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import scheduleYaml from "@data/schedule.yaml?raw";
 
-import { TIME_OF_DAY } from "@constants";
+import { ARCANA, TIME_OF_DAY } from "@constants";
+import { Activities } from "@js/core/activities.js";
 import { Day, DuplicateIds, Timeline } from "@js/schedule/timeline.js";
 import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
@@ -43,6 +44,29 @@ describe("an Arcana's rank-ups", () => {
         const rankUps = timeline.rankUpsOf("fool");
 
         expect(rankUps).toEqual([fixture.foolRank1, fixture.foolRank2]);
+    });
+});
+
+describe("the bond ranks", () => {
+    const timeline = fixture.timelineOf(raw.foolRank1, raw.foolRank2);
+
+    test("hold each bond at the highest rank completed", () => {
+        const activities = new Activities([fixture.foolRank2.id], vi.fn());
+
+        expect(timeline.bondRanks(activities).get("fool")).toBe(2);
+    });
+
+    test("hold a bond at 0 while none of its rank-ups is completed", () => {
+        const activities = new Activities([], vi.fn());
+
+        expect(timeline.bondRanks(activities).get("fool")).toBe(0);
+    });
+
+    test("hold every Arcana the game has", () => {
+        const activities = new Activities([], vi.fn());
+        const arcana = [...timeline.bondRanks(activities).keys()];
+
+        expect(arcana).toEqual(Object.values(ARCANA));
     });
 });
 
