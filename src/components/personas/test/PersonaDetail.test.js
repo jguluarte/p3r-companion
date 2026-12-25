@@ -495,8 +495,7 @@ describe("a Persona's recipes", () => {
     test("are not said to need each ingredient", async () => {
         const recipes = within(await renderRecipes(fixture.jackFrost));
 
-        const name = fixture.jackFrost.name;
-        const intro = `To fuse ${name}, you will need all of the following:`;
+        const intro = "To fuse, you need the following:";
 
         expect(recipes.queryByText(intro)).toBeNull();
     });
@@ -728,8 +727,7 @@ describe("a special fusion's recipe", () => {
     test("says each ingredient is needed", async () => {
         const recipe = within(await renderRecipes(fixture.blackFrost));
 
-        const name = fixture.blackFrost.name;
-        const intro = `To fuse ${name}, you will need all of the following:`;
+        const intro = "To fuse, you need the following:";
 
         expect(recipe.getByText(intro)).toBeTruthy();
     });

@@ -7,7 +7,7 @@
 
 <FusionGroup
     title="Fuse me"
-    intro="To fuse {persona.name}, you will need all of the following:"
+    intro="To fuse, you need the following:"
     recipes={[persona.recipe]}
     {...panel}
 >
