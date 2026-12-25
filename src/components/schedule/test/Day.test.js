@@ -33,9 +33,9 @@ describe("a Day", () => {
         render(Day, { props: { day: fixture.april21 } });
 
         const checkboxes = [
-            "academics school Stay awake in class",
-            "tartarus Reach floor 22",
-            "tartarus Reach level 12",
+            "Stay awake in class academics school",
+            "Reach floor 22 tartarus",
+            "Reach level 12 tartarus",
         ].map((name) => screen.getByRole("checkbox", { name }));
 
         expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);
