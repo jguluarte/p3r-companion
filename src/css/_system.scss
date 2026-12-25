@@ -68,6 +68,7 @@ $lamp-move: 360ms ease-in-out;
 $panel-rise: 200ms ease-out;
 $panel-rise-distance: 6px;
 
+$list-underline: 30%;
 $underline-offset: 3px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -289,10 +290,12 @@ $lamp-pool: radial-gradient(
     border-bottom: $hairline-edge;
 }
 
-@mixin persona-link {
+// a Persona's name as a link, underlined in its Arcana's ink; fainter in
+// a list, where a column of underlines would be heavy
+@mixin persona-link($underline: 50%) {
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: tint(var(--arcana-color), 50%);
+    text-decoration-color: tint(var(--arcana-color), $underline);
     text-underline-offset: $underline-offset;
 }
 
@@ -388,15 +391,17 @@ $lamp-pool: radial-gradient(
         background-color $tick-fill,
         border-color $tick-fill;
 
+    // done, it steps back: a dark fill with a quiet check, so the lamp's
+    // empty ring stays the brightest box on the page
     &:checked {
-        background: $text-label;
-        border-color: $text-label;
+        background: $edge-color;
+        border-color: $edge-color;
 
         &::after {
             content: "";
             width: 6px;
             height: calc($size / 2);
-            border: solid $bg-color-alt;
+            border: solid $text-label;
             border-width: 0 2.5px 2.5px 0;
             transform: rotate(45deg) translate(-1px, -1px);
         }

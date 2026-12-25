@@ -106,7 +106,7 @@ main {
         }
 
         a {
-            @include persona-link;
+            @include persona-link($list-underline);
         }
 
         arcana {

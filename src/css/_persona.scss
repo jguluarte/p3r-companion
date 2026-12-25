@@ -206,8 +206,10 @@ main {
             gap: 12px;
         }
 
+        // as tall as its five bars, never stretched to the moves beside it
         stats {
             display: grid;
+            align-self: start;
             gap: var(--stat-gap);
 
             attribute {
@@ -291,26 +293,52 @@ main {
             }
         }
 
+        // a Persona on two lines, so every row is as tall as the next: its
+        // name, then its Arcana and level
         ingredient,
         result {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 2px 10px;
+            $dot: 3px;
+
+            display: grid;
+            grid-template:
+                "name name" auto
+                "arcana level" auto / auto 1fr;
+            place-items: baseline start;
+            gap: 4px 8px;
+
+            name {
+                grid-area: name;
+            }
 
             a {
-                @include persona-link;
+                @include persona-link($list-underline);
             }
 
             arcana {
+                grid-area: arcana;
+
                 @include arcana-mark;
                 font-weight: 600;
             }
 
             level {
+                grid-area: level;
+
                 font-size: $text-size-small;
                 font-variant-numeric: tabular-nums;
                 color: $text-label;
+                white-space: nowrap;
+
+                &::before {
+                    content: "";
+                    display: inline-block;
+                    width: $dot;
+                    height: $dot;
+                    margin: 0 8px 3px 0;
+
+                    background: $text-label;
+                    border-radius: 50%;
+                }
             }
 
             &[data-registered="false"] {
@@ -328,7 +356,7 @@ main {
         fusion {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
-            align-items: baseline;
+            align-items: start;
             gap: 8px;
             min-height: $touch-target;
             padding-block: 10px;

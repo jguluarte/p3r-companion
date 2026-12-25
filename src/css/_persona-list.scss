@@ -132,7 +132,7 @@ persona-list {
             grid-column: name;
 
             a {
-                @include persona-link;
+                @include persona-link($list-underline);
 
                 display: block;
                 padding-block: 12px;
@@ -152,8 +152,10 @@ persona-list {
                 --tag-color: #{$dlc};
             }
 
+            // a fact about its recipe, in no colour of its own
             &.fusion {
-                --tag-color: #{$special};
+                color: $text-color-alt;
+                background: $bg-lit;
             }
         }
 
@@ -169,6 +171,16 @@ persona-list {
             > name,
             affinity {
                 display: none;
+            }
+
+            // no plate at all, so the four that matter in a row are the
+            // ones the eye finds
+            &[data-affinity="normal"] {
+                background: none;
+
+                &::before {
+                    opacity: 0.5;
+                }
             }
 
             @each $affinity, $layer in $affinity-layers-compact {
