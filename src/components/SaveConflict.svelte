@@ -20,6 +20,10 @@
     <save>Last local save: {@render lastModified(conflict.deviceSave)}</save>
     <save>Last cloud save: {@render lastModified(conflict.accountSave)}</save>
 
-    <button onclick={() => load(conflict.deviceSave)}>Local save</button>
-    <button onclick={() => load(conflict.accountSave)}>Cloud save</button>
+    <button data-save="device" onclick={() => load(conflict.deviceSave)}>
+        Local save
+    </button>
+    <button data-save="account" onclick={() => load(conflict.accountSave)}>
+        Cloud save
+    </button>
 </save-conflict>
