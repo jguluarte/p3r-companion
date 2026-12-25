@@ -223,8 +223,8 @@ $drain-comma: ("M12 1.5a10.5 10.5 0 0 1 9.6 12 8.8 8.8 0 0 0-9.6-9Z");
 
 $null-shield-shade: "fill-opacity='0.3' stroke-opacity='0.85'";
 
-// What an affinity lays behind the element's icon: the shield it's held
-// by, the sword that turns it back, the swirl that draws it in
+// What an affinity lays behind the element's icon: the shield that stops
+// it, the sword that turns it back, the swirl that draws it in
 $affinity-layers: (
     "null": icon(
             path(
