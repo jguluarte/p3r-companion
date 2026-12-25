@@ -32,7 +32,7 @@
 
             <input
                 type="search"
-                placeholder="Filter by name"
+                placeholder="Filter"
                 bind:value={filter.text}
             />
         </name>

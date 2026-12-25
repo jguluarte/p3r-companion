@@ -5,6 +5,7 @@
 skill-list {
     $columns: [name] auto [type] auto;
     $search-least-width: 200px;
+    $sort-width: $touch-target;
 
     --cell-inset: 16px;
 
@@ -42,35 +43,39 @@ skill-list {
 
         @include column-heads;
 
-        // too narrow for the table's columns, the search takes a row and
-        // the other heads share the next
+        // too narrow for the table's columns, the heads share one row
         @media (width < $page-width-tablet) {
             display: flex;
-            flex-wrap: wrap;
-            column-gap: 16px;
+            column-gap: 8px;
         }
 
-        // a head that does something shows it: sorts as a word to tap,
-        // filters as a field or a choice
         > * {
             display: flex;
             align-items: center;
-            gap: 8px;
         }
 
         button {
             flex: none;
-            padding: 0 4px;
+            min-width: $sort-width;
+            padding: 0 6px;
 
             font: inherit;
             color: inherit;
 
             background: none;
             border: none;
+
+            &::after {
+                color: $text-label;
+            }
         }
 
         [aria-sort] button {
             color: $text-color;
+
+            &::after {
+                color: $lamp;
+            }
         }
 
         [aria-sort="ascending"] button::after {
@@ -81,29 +86,59 @@ skill-list {
             content: " ↓" / "";
         }
 
-        // the search, with the name's sort at its right end
-        name {
-            min-width: $search-least-width;
+        // A head with a filter is the filter, its sort an arrow at its end
+        // that carries the column's name for a screen reader
+        name,
+        type {
+            button {
+                font-size: 0;
 
-            input {
-                order: -1;
-                flex: 1;
-            }
-
-            @media (width < $page-width-tablet) {
-                flex-basis: 100%;
+                &::after {
+                    content: "↕" / "";
+                    font-size: $text-size-label;
+                }
             }
         }
 
-        // the chosen type in its own colour
+        // the search, with the name's sort inside its right end
+        name {
+            position: relative;
+            min-width: $search-least-width;
+
+            @media (width < $page-width-tablet) {
+                flex: 1;
+                min-width: 0;
+            }
+
+            input {
+                flex: 1;
+                min-width: 0;
+                padding-right: $sort-width;
+            }
+
+            button {
+                position: absolute;
+                right: 0;
+                height: 100%;
+            }
+        }
+
+        type button {
+            order: 1;
+        }
+
+        // quiet until a type is chosen, then in that type's colour
         select {
             @include skill-type;
 
-            font-size: $text-size-tab;
-            font-weight: 600;
+            min-width: 0;
 
-            &[data-type] {
-                color: var(--type-color, #{$text-color});
+            font-size: $text-size-small;
+            font-weight: 600;
+            color: $text-color-alt;
+
+            &:not([data-type=""]) {
+                color: var(--type-color);
             }
         }
 
@@ -139,7 +174,7 @@ skill-list {
 
         name a {
             text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 50%);
+            text-decoration-color: tint(var(--type-color), $list-underline);
             text-underline-offset: $underline-offset;
         }
 
