@@ -3,7 +3,7 @@
 
     import PersonaLink from "@components/personas/PersonaLink.svelte";
 
-    let { arcana, rank, grantedPersona } = $props();
+    let { arcana, rank, rewardPersona } = $props();
 
     let isRewardShown = $state(false);
     const onclick = () => isRewardShown = !isRewardShown;
@@ -23,7 +23,7 @@
 
     {#if isRewardShown}
         <reward>
-            You can fuse <PersonaLink persona={grantedPersona} />
+            You can fuse <PersonaLink persona={rewardPersona} />
 
             {#if arcana.rewardItem}
                 <item>You also get the item {arcana.rewardItem}</item>

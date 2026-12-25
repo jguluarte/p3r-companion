@@ -14,7 +14,7 @@
         args: {
             arcana: arcana.fool,
             rank: 2,
-            grantedPersona: persona.blackFrost,
+            rewardPersona: persona.blackFrost,
         },
         ...defaultView(),
     });
@@ -38,6 +38,6 @@
 
 <Story
     name="Reward with an item"
-    args={{ arcana: arcana.magician, grantedPersona: persona.jackFrost }}
+    args={{ arcana: arcana.magician, rewardPersona: persona.jackFrost }}
     play={showReward}
 />

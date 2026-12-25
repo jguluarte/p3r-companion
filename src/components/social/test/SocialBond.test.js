@@ -11,7 +11,7 @@ afterEach(cleanup);
 const showReward = { name: "Show rank 10 reward" };
 
 function renderCard(arcana, rank = 1) {
-    const props = { arcana, rank, grantedPersona: blackFrost };
+    const props = { arcana, rank, rewardPersona: blackFrost };
     const { container } = render(SocialBond, { props });
 
     return container.querySelector("social-bond");

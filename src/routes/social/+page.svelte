@@ -42,7 +42,7 @@
                 <SocialBond
                     {arcana}
                     rank={rankOf(arcana)}
-                    grantedPersona={rewardPersonaOf(arcana)}
+                    rewardPersona={rewardPersonaOf(arcana)}
                 />
             {/each}
         </social-bond-list>
