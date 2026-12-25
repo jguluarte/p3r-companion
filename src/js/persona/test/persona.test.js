@@ -180,16 +180,6 @@ describe("a Persona's prerequisites", () => {
 
         expect(prerequisites.activity).toEqual(activity);
     });
-
-    test("keep the note the data gives", () => {
-        const note = "Odd Morsel";
-        const prerequisite = { activity: "4-21_odd-morsel", note };
-        const jackFrost = { ...fixture.raw.jackFrost, prerequisite };
-
-        const { prerequisites } = Persona.fromYAML(jackFrost);
-
-        expect(prerequisites.note).toBe(note);
-    });
 });
 
 describe("a Persona's heart item", () => {

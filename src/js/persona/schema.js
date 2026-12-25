@@ -21,7 +21,6 @@ const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL);
 const Prerequisite = z.strictObject({
     dlc: z.string().optional(),
     activity: listify(z.string()).optional(),
-    note: z.string().optional(),
     bonds: z.partialRecord(z.enum(ARCANA), BondRank).optional(),
 });
 

@@ -401,8 +401,8 @@
   arcana: magician
   level: 19
   prerequisite:
+    # Small Cheongsam
     activity: 10-12_request-77
-    note: Small Cheongsam
   heart_item: Soul Sea Driblet
   stats:
     strength: 8
@@ -544,8 +544,8 @@
   arcana: magician
   level: 60
   prerequisite:
+    # Baseball Glove
     activity: 1-15_junpei-ending
-    note: Baseball Glove
   heart_item: Muspell Rock
   stats:
     strength: 43
@@ -2354,8 +2354,8 @@
   arcana: hermit
   level: 52
   prerequisite:
+    # Marionette
     activity: 8-8_request-49
-    note: Marionette
   heart_item: Unholy Wooden Doll
   stats:
     strength: 28
@@ -2992,8 +2992,8 @@
   arcana: hanged man
   level: 65
   prerequisite:
+    # Incomplete Form
     activity: 10-5_shinjiro-ending
-    note: Incomplete Form
   heart_item: Hell's Muffler
   stats:
     strength: 48
@@ -3375,8 +3375,8 @@
   arcana: temperance
   level: 63
   prerequisite:
+    # Koromaru's Collar
     activity: 1-5_koromaru-ending
-    note: Koromaru's Collar
   heart_item: King of Beasts Fang
   stats:
     strength: 45
@@ -4097,8 +4097,8 @@
   arcana: star
   level: 76
   prerequisite:
+    # Ryoji's Music Box
     activity: 12-31_linked-episodes
-    note: Ryoji's Music Box
   heart_item: Black Sun Candle
   stats:
     strength: 43
@@ -4468,8 +4468,8 @@
   arcana: sun
   level: 67
   prerequisite:
+    # Akihiko's Hand Wraps
     activity: 1-8_akihiko-ending
-    note: Akihiko's Hand Wraps
   heart_item: Eye of Wadjet
   stats:
     strength: 42
@@ -4602,8 +4602,8 @@
   arcana: judgement
   level: 70
   prerequisite:
+    # Ken's Silver Key
     activity: 1-19_ken-ending
-    note: Ken's Silver Key
   heart_item: Archangel Wings
   stats:
     strength: 56
