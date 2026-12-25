@@ -1,12 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
-import {
-    AFFINITY,
-    ELEMENT,
-    AFFINITY_ACRONYM,
-    ELEMENT_ACRONYM,
-} from "@constants";
+import { AFFINITY, ELEMENT } from "@constants";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
@@ -39,13 +34,21 @@ describe("the Persona list", () => {
         expect(list.querySelectorAll("persona")).toHaveLength(3);
     });
 
-    test("heads the Persona, level and affinity columns", () => {
+    test("heads the name, Arcana, level and affinity columns", () => {
         const list = renderList([fixture.pixie]);
         const columns = list.querySelector("columns");
 
         expect(piecesOf(columns)).toEqual(
-            new Set(["heading", "level", "elemental-affinities"]),
+            new Set(["name", "arcana", "level", "elemental-affinities"]),
         );
+    });
+
+    test("heads each element's column with the element's name", () => {
+        const list = renderList([fixture.pixie]);
+        const heads = list.querySelectorAll("columns element");
+        const names = [...heads].map((head) => head.textContent);
+
+        expect(names).toEqual(Object.values(ELEMENT));
     });
 
     test("shows None while it has no Persona", () => {
@@ -131,16 +134,13 @@ describe("a Persona's elemental affinities", () => {
         expect(screen.getByRole("img", { name: slashNormal })).toBeTruthy();
     });
 
-    test("show the element's acronym and the affinity's", () => {
+    test("show the element's name and the affinity's", () => {
         renderList([fixture.pixie]);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const ice = screen.getByRole("img", { name: iceWeak });
 
-        const elementAcronym = ELEMENT_ACRONYM[ELEMENT.ice];
-        const affinityAcronym = AFFINITY_ACRONYM[AFFINITY.weak];
-
-        expect(within(ice).getByText(elementAcronym)).toBeTruthy();
-        expect(within(ice).getByText(affinityAcronym)).toBeTruthy();
+        expect(within(ice).getByText(ELEMENT.ice)).toBeTruthy();
+        expect(within(ice).getByText(AFFINITY.weak)).toBeTruthy();
     });
 
     test("carry their affinity for the stylesheet to mark", () => {

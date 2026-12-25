@@ -13,14 +13,14 @@
 
 <PageTitle name="Personas" />
 
-<section>
-    <header>Personas</header>
+<PersonaList {personas}>
 
-    <input
-        type="search"
-        placeholder="Filter by name"
-        bind:value={filter.text}
-    />
+    {#snippet nameFilter()}
+        <input
+            type="search"
+            placeholder="Filter by name"
+            bind:value={filter.text}
+        />
+    {/snippet}
 
-    <PersonaList {personas} />
-</section>
+</PersonaList>

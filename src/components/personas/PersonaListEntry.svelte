@@ -15,14 +15,15 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <arcana>{persona.arcana}</arcana>
     <name><PersonaLink {persona} /></name>
-    <level>{persona.level}</level>
-    <ElementalAffinities {persona} />
 
     <tags>
         {#each tags as tag (tag.class)}
             <tag class={tag.class}>{tag.text}</tag>
         {/each}
     </tags>
+
+    <arcana>{persona.arcana}</arcana>
+    <level>{persona.level}</level>
+    <ElementalAffinities {persona} />
 </persona>
