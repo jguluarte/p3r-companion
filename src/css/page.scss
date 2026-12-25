@@ -1810,6 +1810,20 @@ social-bond {
 // Schedule
 // ===========================
 
+completed-filter {
+    display: flex;
+    justify-content: end;
+    padding-block: 8px;
+
+    @include room-to-stay-in-view {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 1;
+
+        background: $bg-color;
+    }
+}
+
 month {
     display: block;
 

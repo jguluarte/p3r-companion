@@ -23,6 +23,7 @@ test.describe("a new game", () => {
 
         await checkbox.check();
         await page.reload();
+        await page.getByRole("button", { name: "Show completed (1)" }).click();
 
         await expect(checkbox).toBeChecked();
     });
