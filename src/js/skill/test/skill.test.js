@@ -67,11 +67,3 @@ describe("a skill's description", () => {
         expect(schema.Skill.parse(skill).description).toBeUndefined();
     });
 });
-
-describe("a skill's unsure note", () => {
-    test("is kept where the sources disagree", () => {
-        const garula = skillNamed("Garula");
-
-        expect(garula.unsure).toBe("aqiu384 gives 6 SP, megatenwiki 8 SP");
-    });
-});

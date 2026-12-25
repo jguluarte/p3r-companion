@@ -79,7 +79,6 @@ Armageddon:
   cost: Theurgy gauge
   description: >-
     Ultimate Almighty damage to all foes, but reduces the user's HP and SP to 1
-  inheritable: false
 
 Arms Master:
   type: passive
@@ -137,7 +136,6 @@ Best Friends:
   type: support
   cost: Theurgy gauge
   description: Greatly boosts the next physical or magic attack from one ally
-  inheritable: false
 
 Bewilder:
   type: ailment
@@ -148,7 +146,6 @@ Black Viper:
   type: almighty
   cost: 70 SP
   description: Massive Almighty damage to one foe
-  inheritable: false
 
 Blade of Fury:
   type: slash
@@ -159,7 +156,6 @@ Blazing Hell:
   type: fire
   cost: 44 SP
   description: Severe Fire damage to all foes
-  inheritable: false
 
 Bloody Charge:
   type: support
@@ -191,7 +187,6 @@ Cadenza:
   type: recovery
   cost: Theurgy gauge
   description: Restores 50% HP and boosts Accuracy and Evasion for all allies
-  inheritable: false
 
 Charge:
   type: support
@@ -217,7 +212,6 @@ Cosmic Flare:
   type: almighty
   cost: 40 SP
   description: Severe Almighty damage to all foes
-  inheritable: false
 
 Counter:
   type: passive
@@ -239,7 +233,6 @@ Cross Slash:
   type: slash
   cost: 18% HP
   description: Medium Slash damage to one foe, hitting twice
-  inheritable: false
 
 Cruel Attack:
   type: pierce
@@ -258,7 +251,6 @@ Dark Boost:
 Dark Driver:
   type: passive
   description: Strengthens Dark skills by 75%
-  inheritable: false
 
 Deathbound:
   type: slash
@@ -309,7 +301,6 @@ Die For Me!:
   type: dark
   cost: 40 SP
   description: High chance of instant kill on all foes
-  inheritable: false
 
 Distress Boost:
   type: passive
@@ -440,7 +431,6 @@ Elec Break:
 Elec Driver:
   type: passive
   description: Strengthens Elec skills by 75%
-  inheritable: false
 
 Endure:
   type: passive
@@ -534,7 +524,6 @@ Fire Break:
 Fire Driver:
   type: passive
   description: Strengthens Fire skills by 75%
-  inheritable: false
 
 Firm Stance:
   type: passive
@@ -563,7 +552,6 @@ Garula:
   type: wind
   cost: 6 SP
   description: Medium Wind damage to one foe
-  unsure: aqiu384 gives 6 SP, megatenwiki 8 SP
 
 Getsu-ei:
   type: slash
@@ -627,7 +615,6 @@ Heaven's Blade:
   type: slash
   cost: 18% HP
   description: Severe Slash damage to one foe, with a high critical hit chance
-  inheritable: false
 
 Herculean Strike:
   type: strike
@@ -647,7 +634,6 @@ Ice Age:
   type: ice
   cost: 48 SP
   description: Severe Ice damage to all foes, 35% chance of Freeze
-  inheritable: false
 
 Ice Amp:
   type: passive
@@ -665,7 +651,6 @@ Ice Break:
 Ice Driver:
   type: passive
   description: Strengthens Ice skills by 75%
-  inheritable: false
 
 Inferno:
   type: fire
@@ -698,7 +683,6 @@ Jack Brothers:
   cost: Theurgy gauge
   description: >-
     Medium Almighty damage to all foes, with a high chance to inflict Down
-  inheritable: false
 
 King and I:
   type: ice
@@ -706,7 +690,6 @@ King and I:
   description: >-
     Heavy Ice damage to all foes, ignoring resistances, with a medium chance to
     Freeze
-  inheritable: false
 
 Kouga:
   type: light
@@ -743,7 +726,6 @@ Light Boost:
 Light Driver:
   type: passive
   description: Strengthens Light skills by 75%
-  inheritable: false
 
 Mabaisudi:
   type: recovery
@@ -799,7 +781,6 @@ Magatsu Mandala:
   type: dark
   cost: 38 SP
   description: Heavy Dark damage to all foes, 50% chance of Fear or Confuse
-  inheritable: false
 
 Magic Ability:
   type: passive
@@ -874,7 +855,6 @@ Maralagidyne:
   type: fire
   cost: 24 SP
   description: Heavy Fire damage to all foes, 35% chance of Charm
-  inheritable: false
 
 Marin Karin:
   type: ailment
@@ -887,7 +867,6 @@ Masquerade:
   description: >-
     Medium Slash damage to all foes, hitting twice, with a high critical hit
     chance
-  inheritable: false
 
 Masukukaja:
   type: support
@@ -1072,7 +1051,6 @@ One-shot Kill:
   type: pierce
   cost: 17% HP
   description: Severe Pierce damage to one foe, with a high critical hit chance
-  inheritable: false
 
 Panta Rhei:
   type: wind
@@ -1095,7 +1073,6 @@ Pierce Boost:
 Pierce Driver:
   type: passive
   description: Strengthens Pierce skills by 75%
-  inheritable: false
 
 Poisma:
   type: ailment
@@ -1125,7 +1102,6 @@ Pralaya:
   type: pierce
   cost: 23% HP
   description: Severe Pierce damage to all foes, 50% chance of Fear
-  inheritable: false
 
 Primal Force:
   type: pierce
@@ -1170,7 +1146,6 @@ Rebellion Blade:
   cost: 80 SP
   description: >-
     Massive Almighty damage to one foe, with more damage to a downed foe
-  inheritable: false
 
 Recarm:
   type: recovery
@@ -1330,13 +1305,11 @@ Samsara:
   type: light
   cost: 40 SP
   description: High chance of instant kill on all foes
-  inheritable: false
 
 Scarlet Havoc:
   type: slash
   cost: Theurgy gauge
   description: Severe Slash damage to all foes, ignoring resistances
-  inheritable: false
 
 Sexy Dance:
   type: ailment
@@ -1361,7 +1334,6 @@ Shining Arrows:
   type: light
   cost: 24 SP
   description: Weak Light damage to all foes, hitting 4–8 times
-  inheritable: false
 
 Shock Boost:
   type: passive
@@ -1370,7 +1342,6 @@ Shock Boost:
 Sinful Shell:
   type: almighty
   cost: 66 SP
-  inheritable: false
 
 Single Shot:
   type: pierce
@@ -1392,7 +1363,6 @@ Slash Boost:
 Slash Driver:
   type: passive
   description: Strengthens Slash skills by 75%
-  inheritable: false
 
 Sonic Punch:
   type: strike
@@ -1436,7 +1406,6 @@ Strike Boost:
 Strike Driver:
   type: passive
   description: Strengthens Strike skills by 75%
-  inheritable: false
 
 Sukukaja:
   type: support
@@ -1509,7 +1478,6 @@ Trickster:
   description: >-
     Massive Almighty damage to all foes, with a high chance to inflict an
     ailment
-  inheritable: false
 
 Unshaken Will:
   type: passive
@@ -1524,7 +1492,6 @@ Vacuum Wave:
   type: wind
   cost: 44 SP
   description: Severe Wind damage to all foes
-  inheritable: false
 
 Victory Cry:
   type: passive
@@ -1553,7 +1520,6 @@ Wild Thunder:
   type: elec
   cost: 48 SP
   description: Severe Elec damage to all foes, 35% chance of Shock
-  inheritable: false
 
 Wind Amp:
   type: passive
@@ -1571,7 +1537,6 @@ Wind Break:
 Wind Driver:
   type: passive
   description: Strengthens Wind skills by 75%
-  inheritable: false
 
 Zan-ei:
   type: slash

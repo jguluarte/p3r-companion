@@ -8,7 +8,6 @@ export class Skill {
         this.type = data.type;
         this.cost = data.cost;
         this.description = data.description;
-        this.unsure = data.unsure;
     }
 
     static fromYAML(name, yaml) {
