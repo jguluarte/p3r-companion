@@ -38,6 +38,18 @@
 
     {#if formed.length}
         <social-bond-list>
+            <columns aria-hidden="true">
+                <heading class="arcana">Arcana</heading>
+                <heading class="character">Character</heading>
+                <heading class="rank">Rank</heading>
+
+                {#if data.game.shouldShowBondRewards}
+                    <heading class="reward">
+                        Rank {MAX_RANK.SOCIAL} reward
+                    </heading>
+                {/if}
+            </columns>
+
             {#each formed as arcana (arcana.name)}
                 <SocialBond
                     {arcana}
