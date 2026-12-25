@@ -4,6 +4,7 @@
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { NormalFusion } from "@js/fusion/fusion.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
@@ -30,7 +31,8 @@
     const specialFusion = { persona: fixture.blackFrost };
 
     const save = { persona: registered };
-    const game = new Game({ save });
+    const saveFile = new SaveFile({ save });
+    const game = new Game({ saveFile });
     const page = { data: { game, personas: fixture.personas } };
 
     async function loadNormalFusion({ parameters }) {

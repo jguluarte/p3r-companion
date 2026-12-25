@@ -6,6 +6,7 @@
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import { april21, april22, april28 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
@@ -17,7 +18,8 @@
     const [karaokeSolo] = april22.activities;
 
     const gameHaving = (completed, save) => {
-        const game = new Game({ schedule: timeline.activities, save });
+        const saveFile = new SaveFile({ save });
+        const game = new Game({ schedule: timeline.activities, saveFile });
 
         completed.forEach((line) => game.activities.complete(line));
 

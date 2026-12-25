@@ -24,7 +24,6 @@ beforeEach(() => {
 });
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 const renderSchedule = () => render(Schedule, { props: { data: page.data } });
 

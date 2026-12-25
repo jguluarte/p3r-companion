@@ -19,7 +19,6 @@ beforeEach(() => (page.data.personas = personas));
 beforeEach(() => (page.data.game = new Game()));
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 

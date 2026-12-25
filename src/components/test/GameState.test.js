@@ -9,7 +9,6 @@ import { april21, april22 } from "@js/schedule/test/fixtures.js";
 import GameState from "@components/GameState.svelte";
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function renderGameState(game) {
     render(GameState, { props: { game, onclick() {} } });

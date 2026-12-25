@@ -46,6 +46,14 @@ Changes to `.claude/` are committed straight to main, with no PR, and never
 ride inside a code PR. In his words: "keep .claude directory changes separate
 moving forward. I think you can maintain those without a PR moving forward."
 
+## CI lint
+
+CI's Lint job skips a draft PR, and marking the PR ready runs it: "Marking a
+PR ready is what fires the job." A green or skipped Lint on a draft means CI
+hasn't linted it: "A skipped lint run doesn't count as a pass, even though
+GitHub reports it as one." A PR merges only after a real Lint run on its
+latest commit succeeds.
+
 ## Page comments
 
 Justin's comments on the published page come to chat from the watcher. Chat,

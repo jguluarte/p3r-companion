@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { tick } from "svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { SaveFile } from "@js/core/storage.svelte.js";
 import * as fixture from "@js/arcana/test/fixtures.js";
 import { blackFrost } from "@js/persona/test/fixtures.js";
 
@@ -15,7 +16,6 @@ vi.mock("$app/state", () => ({ page }));
 beforeEach(() => (page.data.game = new Game()));
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function renderCard(arcana, rank = 1) {
     const props = { arcana, rank, rewardPersona: blackFrost };
@@ -61,7 +61,11 @@ describe("a Social Bond's rank 10 reward", () => {
 describe("a Social Bond's shown rank 10 reward", () => {
     const save = { show_bond_rewards: true };
 
-    beforeEach(() => (page.data.game = new Game({ save })));
+    beforeEach(() => {
+        const saveFile = new SaveFile({ save });
+
+        page.data.game = new Game({ saveFile });
+    });
 
     test("is titled as the rank 10 reward", () => {
         const card = renderCard(fixture.fool);
