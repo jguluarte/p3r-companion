@@ -29,6 +29,13 @@ describe("a Persona", () => {
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
+
+    test("throws on an unlock line", () => {
+        const unlock = "Pick up an Odd Morsel";
+        const pixie = { ...fixture.raw.pixie, unlock };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
 });
 
 describe("a Persona's fusion", () => {

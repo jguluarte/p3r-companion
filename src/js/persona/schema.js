@@ -45,7 +45,7 @@ function requireKnownIngredients(personas, ctx) {
 }
 
 // prettier-ignore
-export const Persona = z.object({
+export const Persona = z.strictObject({
     name: z.string(),
     level: OneTo99,
     arcana: z.enum(ARCANA),
@@ -58,6 +58,8 @@ export const Persona = z.object({
     defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
 
     moveset: z.record(InnateOrLevel, SkillNames),
+
+    sources: z.array(z.url()).optional(),
 }).superRefine(refuseRecipeWithItself);
 
 // prettier-ignore
