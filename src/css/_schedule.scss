@@ -291,6 +291,9 @@ month {
             &.missable {
                 $stripe: 3px;
 
+                // out past the other bars, so its checkbox lines up with theirs
+                margin-left: $category-bar - $missable-bar;
+
                 background: tint($missable, 9%, $panel);
                 border-left-width: $missable-bar;
                 border-image: repeating-linear-gradient(
@@ -301,6 +304,7 @@ month {
                     1;
 
                 &:has(> label > input:checked) {
+                    margin-left: 0;
                     background: none;
                 }
             }
