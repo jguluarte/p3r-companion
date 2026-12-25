@@ -1,15 +1,24 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { Device, Account } from "@js/core/storage.js";
-import { stayAwake } from "@js/schedule/test/fixtures.js";
+import { dlcPackWithId } from "@js/dlc/pack.js";
+import * as fixture from "@js/persona/test/fixtures.js";
+import { stayAwake, buyTakoyaki } from "@js/schedule/test/fixtures.js";
+import {
+    Device,
+    Account,
+    Conflict,
+    SaveFile,
+} from "@js/core/storage.svelte.js";
 
 const snapshot = (data, metadata = { fromCache: false }) => {
     return { exists: data !== null, data: () => data, metadata };
 };
 
+const device = new Device();
+
 let db, doc;
 
-beforeEach(() => {
+const runOnTheArtifact = () => {
     doc = { get: vi.fn(async () => snapshot(null)), set: vi.fn() };
     db = { doc: vi.fn(() => doc) };
 
@@ -17,7 +26,7 @@ beforeEach(() => {
     const use = async (name) => ({ db, user })[name];
 
     vi.stubGlobal("claude", { use });
-});
+};
 
 afterEach(() => vi.useRealTimers());
 afterEach(() => vi.restoreAllMocks());
@@ -29,13 +38,13 @@ describe("a save stored under its earlier field names", () => {
     test("is read as persona, log and last_modified", () => {
         const lastNight = "2026-12-22T23:40:00.000Z";
 
-        Device.write({
+        device.write({
             registered: ["Pixie"],
             completed: [stayAwake.id],
             savedAt: lastNight,
         });
 
-        expect(Device.read()).toEqual({
+        expect(device.read()).toEqual({
             persona: ["Pixie"],
             log: [stayAwake.id],
             owned_dlc: [],
@@ -54,13 +63,15 @@ describe("a save stored before it named owned_dlc", () => {
             last_modified: "2026-12-22T23:40:00.000Z",
         };
 
-        Device.write(save);
+        device.write(save);
 
-        expect(Device.read()).toEqual({ ...save, owned_dlc: [] });
+        expect(device.read()).toEqual({ ...save, owned_dlc: [] });
     });
 });
 
 describe("the account", () => {
+    beforeEach(runOnTheArtifact);
+
     test("connects with the save it holds", async () => {
         const save = {
             persona: ["Pixie"],
@@ -121,6 +132,8 @@ describe("the account", () => {
 describe("a save sent to the account", () => {
     const save = { persona: ["Pixie"] };
 
+    beforeEach(runOnTheArtifact);
+
     test("is kept in the player's document", async () => {
         const path = "data/users/player-1/p3r-companion";
         const account = await Account.connect();
@@ -160,5 +173,410 @@ describe("a save sent to the account", () => {
         await account.write(save);
 
         expect(doc.set).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("a new save file", () => {
+    test("keeps a registered Persona off the device", () => {
+        const { compendium } = new SaveFile();
+
+        compendium.register(fixture.pixie);
+
+        expect(device.read()).toBeNull();
+    });
+});
+
+describe("the save file's compendium", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is empty on a device that has saved nothing", async () => {
+        const { compendium } = await SaveFile.load();
+
+        expect(compendium.registered).toEqual([]);
+    });
+
+    test("holds the Personas the device saved", async () => {
+        const save = { persona: ["Pixie"] };
+
+        localStorage.setItem("p3r-companion", JSON.stringify(save));
+
+        const { compendium } = await SaveFile.load();
+
+        expect(compendium.has(fixture.pixie)).toBe(true);
+    });
+
+    test("saves a registered Persona to the device", async () => {
+        const { compendium } = await SaveFile.load();
+
+        compendium.register(fixture.pixie);
+
+        const saved = JSON.parse(localStorage.getItem("p3r-companion"));
+
+        expect(saved.persona).toEqual(["Pixie"]);
+    });
+
+    test("keeps a registered Persona on the next load", async () => {
+        const { compendium } = await SaveFile.load();
+
+        compendium.register(fixture.pixie);
+
+        const reloaded = await SaveFile.load();
+
+        expect(reloaded.compendium.has(fixture.pixie)).toBe(true);
+    });
+
+    test("leaves out an unregistered Persona on the next load", async () => {
+        const { compendium } = await SaveFile.load();
+
+        compendium.register(fixture.pixie);
+        compendium.unregister(fixture.pixie);
+
+        const reloaded = await SaveFile.load();
+
+        expect(reloaded.compendium.has(fixture.pixie)).toBe(false);
+    });
+});
+
+describe("the save file's activities", () => {
+    afterEach(() => localStorage.clear());
+
+    test("are none in a save holding only registered Personas", async () => {
+        device.write({ persona: ["Pixie"] });
+
+        const { activities } = await SaveFile.load();
+
+        expect(activities.ids).toEqual([]);
+    });
+
+    test("save a completed activity to the device", async () => {
+        const { activities } = await SaveFile.load();
+
+        activities.complete(stayAwake);
+
+        expect(device.read().log).toEqual([stayAwake.id]);
+    });
+
+    test("keep a completed activity on the next load", async () => {
+        const { activities } = await SaveFile.load();
+
+        activities.complete(stayAwake);
+
+        const reloaded = await SaveFile.load();
+
+        expect(reloaded.activities.isCompleted(stayAwake)).toBe(true);
+    });
+
+    test("leave out an uncompleted activity on the next load", async () => {
+        const { activities } = await SaveFile.load();
+
+        activities.complete(stayAwake);
+        activities.uncomplete(stayAwake);
+
+        const reloaded = await SaveFile.load();
+
+        expect(reloaded.activities.isCompleted(stayAwake)).toBe(false);
+    });
+});
+
+describe("the save file's owned DLC", () => {
+    afterEach(() => localStorage.clear());
+
+    test("hold the packs the device saved", async () => {
+        const save = { owned_dlc: ["p5r-1"] };
+
+        device.write(save);
+
+        const { dlc } = await SaveFile.load();
+
+        expect(dlc.ids).toEqual(save.owned_dlc);
+    });
+
+    test("stay saved when a Persona is registered", async () => {
+        const save = { owned_dlc: ["p5r-1"] };
+
+        device.write(save);
+
+        const { compendium } = await SaveFile.load();
+
+        compendium.register(fixture.pixie);
+
+        expect(device.read().owned_dlc).toEqual(save.owned_dlc);
+    });
+
+    test("save an added pack to the device", async () => {
+        const pack = dlcPackWithId("p5r-1");
+        const { dlc } = await SaveFile.load();
+
+        dlc.add(pack);
+
+        expect(device.read().owned_dlc).toEqual([pack.id]);
+    });
+});
+
+describe("showing bond rewards in the save file", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is off in a save made before the setting", async () => {
+        device.write({ persona: ["Pixie"] });
+
+        const saveFile = await SaveFile.load();
+
+        expect(saveFile.shouldShowBondRewards).toBe(false);
+    });
+
+    test("is on where the device saved it on", async () => {
+        device.write({ show_bond_rewards: true });
+
+        const saveFile = await SaveFile.load();
+
+        expect(saveFile.shouldShowBondRewards).toBe(true);
+    });
+
+    test("saves to the device once switched on", async () => {
+        const saveFile = await SaveFile.load();
+
+        saveFile.shouldShowBondRewards = true;
+
+        expect(device.read().show_bond_rewards).toBe(true);
+    });
+});
+
+describe("a save written to the device", () => {
+    afterEach(() => localStorage.clear());
+
+    test("records when it was made", async () => {
+        const now = new Date(2026, 11, 22, 23, 40);
+
+        vi.useFakeTimers({ now, toFake: ["Date"] });
+
+        const { compendium } = await SaveFile.load();
+
+        compendium.register(fixture.pixie);
+
+        expect(device.read().last_modified).toBe(now.toISOString());
+    });
+});
+
+describe("when the save file was last saved", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is unknown on a device that has saved nothing", async () => {
+        const saveFile = await SaveFile.load();
+
+        expect(saveFile.lastSaved).toBeUndefined();
+    });
+
+    test("is the time of the save it loads", async () => {
+        const lastNight = "2026-12-22T23:40:00.000Z";
+
+        device.write({ last_modified: lastNight });
+
+        const saveFile = await SaveFile.load();
+
+        expect(saveFile.lastSaved).toBe(lastNight);
+    });
+
+    test("is the time of its latest save", async () => {
+        const now = new Date(2026, 11, 24, 21, 41);
+
+        vi.useFakeTimers({ now, toFake: ["Date"] });
+
+        const saveFile = await SaveFile.load();
+
+        saveFile.compendium.register(fixture.pixie);
+
+        expect(saveFile.lastSaved).toBe(now.toISOString());
+    });
+});
+
+describe("a save file with no account", () => {
+    afterEach(() => localStorage.clear());
+
+    test("loads the save the device holds", async () => {
+        device.write({ persona: ["Pixie"] });
+
+        const { compendium } = await SaveFile.load();
+
+        expect(compendium.has(fixture.pixie)).toBe(true);
+    });
+});
+
+describe("the save file with an account", () => {
+    const deviceSave = {
+        persona: ["Jack Frost"],
+        log: [],
+        owned_dlc: [],
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
+    const accountSave = { ...deviceSave, persona: ["Pixie"] };
+
+    const connectAccountHolding = (saved) => {
+        const account = { saved, write: vi.fn() };
+
+        vi.spyOn(Account, "connect").mockResolvedValue(account);
+
+        return account;
+    };
+
+    afterEach(() => localStorage.clear());
+
+    test("saves a registered Persona to the account", async () => {
+        const account = connectAccountHolding(null);
+        const { compendium } = await SaveFile.load();
+        const save = expect.objectContaining({ persona: ["Pixie"] });
+
+        compendium.register(fixture.pixie);
+
+        expect(account.write).toHaveBeenCalledWith(save);
+    });
+
+    test("saves a completed activity to the account", async () => {
+        const account = connectAccountHolding(null);
+        const { activities } = await SaveFile.load();
+        const save = expect.objectContaining({ log: [buyTakoyaki.id] });
+
+        activities.complete(buyTakoyaki);
+
+        expect(account.write).toHaveBeenCalledWith(save);
+    });
+
+    test("loads saves that differ only in when they were made", async () => {
+        const deviceTime = "2026-12-22T23:40:00.000Z";
+        const accountTime = "2026-12-21T09:10:00.000Z";
+        const savedOnDevice = { ...accountSave, last_modified: deviceTime };
+        const savedOnAccount = { ...accountSave, last_modified: accountTime };
+
+        device.write(savedOnDevice);
+
+        const account = connectAccountHolding(savedOnAccount);
+        const { compendium, conflict } = await SaveFile.load();
+
+        expect(conflict).toBeNull();
+        expect(compendium.has(fixture.pixie)).toBe(true);
+        expect(account.write).not.toHaveBeenCalled();
+        expect(device.read()).toEqual(savedOnDevice);
+    });
+
+    test("sends the device's save to an account that holds none", async () => {
+        const account = connectAccountHolding(null);
+
+        device.write(deviceSave);
+        await SaveFile.load();
+
+        expect(account.write).toHaveBeenCalledWith(deviceSave);
+    });
+
+    test("loads the account's save on a device that has never saved", async () => {
+        connectAccountHolding(accountSave);
+
+        const { compendium } = await SaveFile.load();
+
+        expect(compendium.has(fixture.pixie)).toBe(true);
+    });
+
+    test("writes the account's save to a device that has never saved", async () => {
+        connectAccountHolding(accountSave);
+
+        await SaveFile.load();
+
+        expect(device.read()).toEqual(accountSave);
+    });
+
+    test("holds both saves in a conflict when they differ", async () => {
+        connectAccountHolding(accountSave);
+
+        device.write(deviceSave);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(deviceSave);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("holds both saves when completed activities differ", async () => {
+        const savedOnDevice = { ...accountSave, log: [buyTakoyaki.id] };
+
+        connectAccountHolding(accountSave);
+
+        device.write(savedOnDevice);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("holds both saves when owned DLC differs", async () => {
+        const savedOnDevice = { ...accountSave, owned_dlc: ["p5r-1"] };
+
+        connectAccountHolding(accountSave);
+
+        device.write(savedOnDevice);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("writes neither save while they differ", async () => {
+        const account = connectAccountHolding(accountSave);
+
+        device.write(deviceSave);
+        await SaveFile.load();
+
+        expect(device.read()).toEqual(deviceSave);
+        expect(account.write).not.toHaveBeenCalled();
+    });
+
+    test("sends nothing to an account whose save differs", async () => {
+        const account = connectAccountHolding(accountSave);
+
+        device.write(deviceSave);
+        const { compendium } = await SaveFile.load();
+
+        compendium.register(fixture.pixie);
+
+        expect(account.write).not.toHaveBeenCalled();
+    });
+
+    test("sends nothing when only completed activities differ", async () => {
+        const account = connectAccountHolding(accountSave);
+
+        device.write({ ...accountSave, log: [buyTakoyaki.id] });
+        const { activities } = await SaveFile.load();
+
+        activities.complete(stayAwake);
+
+        expect(account.write).not.toHaveBeenCalled();
+    });
+});
+
+describe("a conflict between saves", () => {
+    const deviceSave = {
+        persona: ["Jack Frost"],
+        log: [],
+        owned_dlc: [],
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
+    const accountSave = { ...deviceSave, persona: ["Pixie"] };
+
+    let account;
+
+    beforeEach(() => (account = { saved: accountSave, write: vi.fn() }));
+
+    afterEach(() => localStorage.clear());
+
+    test("writes the picked save to the device", async () => {
+        const conflict = new Conflict(deviceSave, account);
+
+        await conflict.resolve(accountSave);
+
+        expect(device.read()).toEqual(accountSave);
+    });
+
+    test("sends the picked save to the account", async () => {
+        const conflict = new Conflict(deviceSave, account);
+
+        await conflict.resolve(deviceSave);
+
+        expect(account.write).toHaveBeenCalledWith(deviceSave);
     });
 });

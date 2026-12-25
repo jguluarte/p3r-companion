@@ -10,6 +10,7 @@
     let { data, children } = $props();
 
     const game = $derived(data.game);
+    const saveFile = $derived(data.saveFile);
 
     let main;
     let headerHeight = $state();
@@ -19,7 +20,7 @@
     };
 
     const load = async (save) => {
-        await game.conflict.resolve(save);
+        await saveFile.conflict.resolve(save);
         await invalidateAll();
     };
 
@@ -34,6 +35,6 @@
     {@render children()}
 </main>
 
-{#if game.conflict}
-    <SaveConflict conflict={game.conflict} {load} />
+{#if saveFile.conflict}
+    <SaveConflict conflict={saveFile.conflict} {load} />
 {/if}

@@ -3,6 +3,7 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
@@ -16,10 +17,14 @@
     });
 
     const save = { owned_dlc: ["p5r-1"] };
-    const game = new Game({ save, schedule: april21.activities });
+    const saveFile = new SaveFile({ save });
+    const game = new Game({ schedule: april21.activities, saveFile });
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
-    const savedLastNight = new Game({ save: { last_modified: lastNight } });
+    const savedLastNight = new Game({
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { last_modified: lastNight } }),
+    });
 
     function openSettings({ canvas }) {
         canvas.getByRole("button", { name: "Settings" }).click();

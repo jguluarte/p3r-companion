@@ -4,6 +4,7 @@
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import * as arcana from "@js/arcana/test/fixtures.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as persona from "@js/persona/test/fixtures.js";
 
     import SocialBond from "../SocialBond.svelte";
@@ -27,7 +28,9 @@
     };
 
     const newGame = new Game();
-    const showingRewards = new Game({ save: { show_bond_rewards: true } });
+
+    const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
+    const showingRewards = new Game({ saveFile });
 </script>
 
 {#snippet inList(args)}
