@@ -1621,11 +1621,31 @@ social-bond {
         color: $text-color-alt;
     }
 
-    character {
+    character,
+    button,
+    reward {
         grid-column: 1 / -1;
+    }
 
+    character {
         font-size: 20px;
         font-weight: 700;
+    }
+
+    button {
+        justify-self: start;
+    }
+
+    reward {
+        font-size: 14px;
+
+        a {
+            @include persona-link;
+        }
+
+        item {
+            display: block;
+        }
     }
 }
 
