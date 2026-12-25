@@ -35,7 +35,8 @@ body {
             }
         }
 
-        // a row of their own under the date on a phone, and full width there
+        // a row of their own under the date on a phone, its rule across the
+        // whole width and its four tabs in equal quarters inside the gutters
         nav {
             display: flex;
             flex: 1 1 480px;
@@ -43,14 +44,20 @@ body {
             @media (width < $page-width-tablet) {
                 margin-inline: calc(-1 * header-inset(left))
                     calc(-1 * header-inset(right));
+                padding-inline: header-inset(left) header-inset(right);
                 border-top: $rule-edge;
             }
 
             tab {
-                flex: 1;
+                flex: 1 1 0;
                 display: grid;
+                min-width: 0;
 
                 @include header-tab;
+
+                @media (width < $page-width-tablet) {
+                    letter-spacing: 0.06em;
+                }
 
                 &:has([aria-current="page"]) {
                     @include selected-header-tab;
@@ -60,6 +67,10 @@ body {
                     display: grid;
                     place-items: center;
                     padding-inline: 2 * $unit;
+
+                    @media (width < $page-width-tablet) {
+                        padding-inline: 0;
+                    }
                 }
             }
         }
@@ -67,18 +78,16 @@ body {
 }
 
 // the game's date, and its time of day as the cyan plate the Schedule marks
-// it with
+// it with, outlined as the button back to the Schedule it is
 .game-state {
     display: flex;
     align-items: center;
     gap: 3 * $unit;
     min-height: $touch-target;
-    padding: 0 2 * $unit 0 0;
+    padding: 0 2 * $unit;
 
     text-transform: none;
     letter-spacing: 0;
-
-    border: 0;
 
     b {
         @include type-size(24px, 20px);
