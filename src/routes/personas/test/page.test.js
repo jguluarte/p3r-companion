@@ -59,6 +59,15 @@ describe("searching the Personas page", () => {
         page.data.game = new Game({ personas });
     });
 
+    test("is done from the list's head, under the Persona column", () => {
+        render(Personas, { props: { data: page.data } });
+
+        const cell = screen.getByRole("searchbox").parentElement;
+
+        expect(cell.localName).toBe("name");
+        expect(cell.closest("persona-list > filters")).toBeTruthy();
+    });
+
     test("lists every Persona while the search is empty", () => {
         render(Personas, { props: { data: page.data } });
 

@@ -3,7 +3,7 @@
 
     import Persona from "./PersonaListEntry.svelte";
 
-    let { personas } = $props();
+    let { personas, nameFilter } = $props();
 </script>
 
 <persona-list>
@@ -18,6 +18,12 @@
             {/each}
         </elemental-affinities>
     </columns>
+
+    {#if nameFilter}
+        <filters>
+            <name>{@render nameFilter()}</name>
+        </filters>
+    {/if}
 
     {#each personas as persona (persona.name)}
         <Persona {persona} />
