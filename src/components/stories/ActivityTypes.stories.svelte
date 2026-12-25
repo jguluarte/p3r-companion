@@ -37,7 +37,7 @@
 
     const acquired = (...names) => {
         const save = { persona: names };
-        const game = new Game({ save });
+        const game = new Game({ save, schedule: personas.activities });
         const page = { data: { game, personas: fixture.personas } };
 
         return { sveltekit_experimental: { state: { page } } };
