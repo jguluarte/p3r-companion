@@ -17,9 +17,15 @@
 <save-conflict>
     <header>Pick which save to load</header>
 
-    <save>Last local save: {@render lastModified(conflict.deviceSave)}</save>
-    <save>Last cloud save: {@render lastModified(conflict.accountSave)}</save>
+    <button aria-label="Local save" onclick={() => load(conflict.deviceSave)}>
+        <save>
+            Last local save: {@render lastModified(conflict.deviceSave)}
+        </save>
+    </button>
 
-    <button onclick={() => load(conflict.deviceSave)}>Local save</button>
-    <button onclick={() => load(conflict.accountSave)}>Cloud save</button>
+    <button aria-label="Cloud save" onclick={() => load(conflict.accountSave)}>
+        <save>
+            Last cloud save: {@render lastModified(conflict.accountSave)}
+        </save>
+    </button>
 </save-conflict>
