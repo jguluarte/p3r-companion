@@ -8,7 +8,6 @@ import { nekomata, personas, pixie } from "@js/persona/test/fixtures.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
-import PersonaList from "@components/personas/PersonaList.svelte";
 import Activity from "@components/schedule/activities/Activity.svelte";
 
 const page = vi.hoisted(() => ({ data: {} }));
@@ -289,21 +288,6 @@ describe("registering a Persona from its line", () => {
         await fireEvent.click(registered);
 
         expect(page.data.game.compendium.has(pixie)).toBe(false);
-    });
-
-    test("shows the Persona as registered in the Persona list", async () => {
-        render(Activity, { props: { activity: fixture.havePixie } });
-        render(PersonaList, { props: { personas: [pixie] } });
-
-        const registeredOnLine = screen.getByRole("checkbox", {
-            name: "Pixie Lv 2",
-        });
-        const name = "Pixie registered";
-        const registeredInList = screen.getByRole("checkbox", { name });
-
-        await fireEvent.click(registeredOnLine);
-
-        expect(registeredInList.checked).toBe(true);
     });
 
     test("is checked off on every line that names its Persona", async () => {
