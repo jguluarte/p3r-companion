@@ -13,6 +13,7 @@
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
 
+    const places = $derived([activity.location, activity.sub_location]);
     const details = $derived(activity.answers ? answers : children);
     const isCompleted = $derived(game.activities.isCompleted(activity));
 
@@ -31,9 +32,9 @@
     <label>
         <input type="checkbox" checked={isCompleted} {onchange} />
 
-        <text>
-            {#if tags} <Tags {tags} /> {/if}
+        {#if tags} <Tags {tags} {places} /> {/if}
 
+        <text>
             {activity.text}
 
             {@render withTitle?.()}
