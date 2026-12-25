@@ -35,6 +35,15 @@ $box-corner-radius: 10px;
     border-radius: $box-corner-radius;
 }
 
+// the box a list of rows, such as the Persona list, is drawn in, its rows
+// running to its edges
+@mixin list-box {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 12px;
+    overflow: clip;
+}
+
 $underline-offset: 3px;
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -1285,10 +1294,7 @@ persona-list {
     margin-bottom: 12px;
     font-size: 14px;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 12px;
-    overflow: clip;
+    @include list-box;
 
     @media (width < $page-width-tablet) {
         --cell-inset: 6px;
