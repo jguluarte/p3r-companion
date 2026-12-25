@@ -6,7 +6,7 @@
 
     let   { persona, ...panel } = $props();
 
-    const { normalFusion } = page.data.game;
+    const { normalFusion } = page.data;
 </script>
 
 <FusionGroup
