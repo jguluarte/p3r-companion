@@ -13,9 +13,9 @@
     import Month from "../schedule/Month.svelte";
     import SaveConflict from "../SaveConflict.svelte";
 
-    const game = new Game();
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const personas = new Map(everyPersona.map((p) => [p.name, p]));
+    const game = new Game(personas);
     const page = { route: { id: "/" }, data: { game, personas } };
 
     const { Story } = defineMeta({

@@ -15,8 +15,7 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-beforeEach(() => (page.data.personas = personas));
-beforeEach(() => (page.data.game = new Game()));
+beforeEach(() => (page.data.game = new Game(personas)));
 
 afterEach(cleanup);
 afterEach(() => localStorage.clear());

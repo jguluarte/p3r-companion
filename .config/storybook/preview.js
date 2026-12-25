@@ -19,7 +19,7 @@ export default {
         data.timeline = await loadTimelineFromYAML();
         data.personas = await loadPersonasFromYAML();
 
-        data.game = new Game([...data.personas.values()]);
+        data.game = new Game(data.personas);
     },
 
     parameters: {

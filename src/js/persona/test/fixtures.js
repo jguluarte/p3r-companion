@@ -16,7 +16,9 @@ export const jackOLantern = Persona.fromYAML(raw.jackOLantern);
 export const kingFrost = Persona.fromYAML(raw.kingFrost);
 export const arsene = Persona.fromYAML(raw.arsene);
 
-const everyFixture = [
+export const byName = (list) => new Map(list.map((p) => [p.name, p]));
+
+const all = [
     pixie,
     nekomata,
     jackFrost,
@@ -30,4 +32,4 @@ const everyFixture = [
     arsene,
 ];
 
-export const personas = new Map(everyFixture.map((p) => [p.name, p]));
+export const personas = byName(all);

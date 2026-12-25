@@ -12,10 +12,10 @@
     const onclick = () => showAcquired = !showAcquired;
 
     // Objects here really need to be backed by the compendium
-    const fromPageData = (p) => page.data.personas.get(p);
+    const fromGame = (p) => game.personas.get(p);
     const inCompendium = (p) => game.compendium.has(p);
 
-    const personas = $derived(activity.personas.map( fromPageData ));
+    const personas = $derived(activity.personas.map( fromGame ));
     const count    = $derived(personas.filter( inCompendium ).length);
 
     const buttonText = $derived(

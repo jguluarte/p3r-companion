@@ -14,11 +14,9 @@ import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
     test("are the ones it loads with", async () => {
-        const personas = [fixture.pixie, fixture.jackFrost];
+        const game = await Game.load(fixture.personas);
 
-        const game = await Game.load(personas);
-
-        expect(game.personas).toBe(personas);
+        expect(game.personas).toBe(fixture.personas);
     });
 });
 
@@ -31,10 +29,10 @@ describe("the game's DLC packs", () => {
 });
 
 describe("the game's available Personas", () => {
-    const personas = [fixture.jackFrost, fixture.arsene];
+    const personas = fixture.byName([fixture.jackFrost, fixture.arsene]);
 
     test("hold a Persona with no prerequisites", () => {
-        const game = new Game([fixture.jackFrost]);
+        const game = new Game(fixture.byName([fixture.jackFrost]));
 
         expect(game.availablePersonas).toEqual([fixture.jackFrost]);
     });
@@ -48,7 +46,7 @@ describe("the game's available Personas", () => {
     test("hold a Persona once its pack is owned", () => {
         const game = new Game(personas, { owned_dlc: ["p5r-1"] });
 
-        expect(game.availablePersonas).toEqual(personas);
+        expect(game.availablePersonas).toEqual([...personas.values()]);
     });
 });
 

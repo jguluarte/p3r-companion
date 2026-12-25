@@ -13,8 +13,8 @@ export async function load() {
     const arcanaChart = await loadArcanaChartFromYAML();
     const personas = await loadPersonasFromYAML();
 
-    const game = await Game.load([...personas.values()]);
-    const fusable = game.personas.filter((persona) => !persona.isDLC);
+    const game = await Game.load(personas);
+    const fusable = [...game.personas.values()].filter((p) => !p.isDLC);
     const normalFusion = new NormalFusion(arcanaChart, fusable);
 
     return { game, personas, timeline, arcana, skills, normalFusion };

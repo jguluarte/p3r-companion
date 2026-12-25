@@ -59,10 +59,10 @@ export class Game {
     #account;
 
     availablePersonas = $derived(
-        this.personas.filter((persona) => this.#isAvailable(persona)),
+        [...this.personas.values()].filter((p) => this.#isAvailable(p)),
     );
 
-    constructor(personas = [], save, account, conflict = null) {
+    constructor(personas = new Map(), save, account, conflict = null) {
         this.personas = personas;
         this.dlcPacks = everyDLCPack();
         this.compendium = new Compendium(save?.persona, this.#save);
