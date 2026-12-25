@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { listify } from "@js/utils.js";
-import { AFFINITY, ARCANA, ELEMENT, STAT } from "@constants";
+import { AFFINITY, ARCANA, ELEMENT, MAX_RANK, STAT } from "@constants";
 
 const OneTo99 = z.int().min(1).max(99);
 
@@ -16,7 +16,14 @@ const Recipe = z.array(z.string())
     .min(2)
     .refine(isEachOnce, "an ingredient is written twice");
 
-const Prerequisite = z.strictObject({ dlc: z.string() });
+const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL).optional();
+
+const bondTypes = Object.values(ARCANA).map((arcana) => [arcana, BondRank]);
+
+const Prerequisite = z.strictObject({
+    dlc: z.string().optional(),
+    ...Object.fromEntries(bondTypes),
+});
 
 function refuseRecipeWithItself(persona, ctx) {
     if (persona.recipe?.includes(persona.name)) {
@@ -42,7 +49,7 @@ export const Persona = z.object({
     arcana: z.enum(ARCANA),
 
     recipe: Recipe.optional(),
-    prerequisite: z.array(Prerequisite).default([]),
+    prerequisite: Prerequisite.default({}),
     heart_item: z.string().optional(),
 
     stats: z.record(z.enum(STAT), OneTo99),
