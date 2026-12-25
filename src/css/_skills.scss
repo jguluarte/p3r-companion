@@ -12,12 +12,13 @@
 
 // A row per skill, its type's bar down its left edge. Each column is headed
 // by its sort, and the name and type columns by their filters under it, as
-// a spreadsheet's are
+// a spreadsheet's are. The columns are fixed, so they hold still as a filter
+// changes the rows
 skill-list {
-    $columns: [name] auto [type] auto;
-
     display: grid;
-    grid-template-columns: $columns [cost] auto [description] 1fr;
+    grid-template-columns:
+        [name] 260px [type] 150px [cost] 110px
+        [description] minmax(0, 1fr);
     column-gap: 5 * $unit;
     margin-bottom: $panel-gap;
 
@@ -25,7 +26,7 @@ skill-list {
 
     // on a phone a skill's description runs under its name, type and cost
     @media (width < $page-width-tablet) {
-        grid-template-columns: $columns [cost] 1fr;
+        grid-template-columns: [name] minmax(0, 1fr) [type] 112px [cost] 64px;
         column-gap: 3 * $unit;
     }
 
@@ -84,10 +85,13 @@ skill-list {
             content: " ▼" / "";
         }
 
-        input[type="search"] {
+        input[type="search"],
+        select {
             width: 100%;
-            min-width: 120px;
+            min-width: 0;
+        }
 
+        input[type="search"] {
             font-weight: 500;
             text-transform: none;
             letter-spacing: 0;

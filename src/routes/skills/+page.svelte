@@ -75,7 +75,7 @@
 
         {#snippet typeFilter()}
             <select aria-label="Type" data-type={type} onchange={chooseType}>
-                <option value="">All types</option>
+                <option value="">All</option>
 
                 {#each skillTypes as skillType (skillType)}
                     <option value={skillType}>{skillType.toUpperCase()}</option>
