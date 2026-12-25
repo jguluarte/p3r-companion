@@ -1,34 +1,27 @@
 @use "colors" as *;
 @use "system" as *;
 
-search {
-    display: flex;
-    gap: 8px;
-    margin-bottom: $box-gap;
-
-    select {
-        flex: none;
-    }
-}
-
+// the Skills table, filtered from its own column heads
 skill-list {
     $columns: [name] auto [type] auto;
+    $search-least-width: 200px;
 
-    --cell-inset: 10px;
+    --cell-inset: 16px;
 
     display: grid;
     grid-template-columns: $columns [cost] auto [description] 1fr;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: $box-gap;
-    font-size: 14px;
+    column-gap: 20px;
+    margin-bottom: $sheet-gap;
+    font-size: $text-size-tab;
 
-    @include list-box;
+    @include list-sheet;
 
     // on a phone a skill's description runs under its name, type and cost
     @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
+        --cell-inset: 12px;
 
         grid-template-columns: $columns [cost] 1fr;
+        column-gap: 12px;
     }
 
     columns,
@@ -37,24 +30,31 @@ skill-list {
         display: grid;
         grid-template-columns: subgrid;
         padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
     }
 
     columns {
         position: sticky;
         top: var(--header-height);
+        z-index: 1;
         align-items: center;
+        row-gap: 8px;
+        padding-block: 8px;
 
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+        @include column-heads;
+
+        // a head that does something shows it: sorts as a word to tap,
+        // filters as a field or a choice
+        > * {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         button {
-            padding: 0;
+            flex: none;
+            padding: 0 4px;
 
             font: inherit;
-            letter-spacing: inherit;
-            text-transform: inherit;
             color: inherit;
 
             background: none;
@@ -73,25 +73,72 @@ skill-list {
             content: " ↓" / "";
         }
 
+        // the search, with the name's sort at its right end
+        name {
+            min-width: $search-least-width;
+
+            input {
+                order: -1;
+                flex: 1;
+            }
+
+            @media (width < $page-width-tablet) {
+                grid-column: 1 / -1;
+            }
+        }
+
+        // the chosen type in its own colour
+        select {
+            @include skill-type;
+
+            font-size: $text-size-tab;
+            font-weight: 600;
+
+            &[data-type] {
+                color: var(--type-color, #{$text-color});
+            }
+        }
+
+        type,
+        cost {
+            @media (width < $page-width-tablet) {
+                grid-row: 2;
+            }
+        }
+
         description {
+            padding-left: 4px;
+
             @media (width < $page-width-tablet) {
                 display: none;
             }
         }
     }
 
+    // each skill on its row, with its type's colour on a rounded bar
     skill {
+        position: relative;
         align-items: baseline;
-        row-gap: 2px;
-        padding-block: 10px;
-        border-top: $edge;
-        border-left-color: var(--type-color);
+        row-gap: 4px;
+        min-height: $row-height;
+        padding-block: 12px;
+        border-top: $hairline-edge;
 
         @include skill-details;
 
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 12px auto 12px 0;
+            width: 3px;
+
+            background: var(--type-color);
+            border-radius: 0 2px 2px 0;
+        }
+
         name a {
             text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 70%);
+            text-decoration-color: tint(var(--type-color), 50%);
             text-underline-offset: $underline-offset;
         }
 
@@ -101,13 +148,11 @@ skill-list {
             }
         }
     }
+}
 
-    none {
-        grid-column: 1 / -1;
-        padding: 12px var(--cell-inset);
-
-        color: $text-color-alt;
-
-        border-top: $edge;
-    }
+// under the table, when the filters leave no skill
+skill-list + none {
+    display: block;
+    padding: 12px 4px;
+    color: $text-label;
 }

@@ -9,46 +9,71 @@
 
 body {
     app-header {
+        $current-bar-width: 28px;
+        $current-bar-height: 3px;
+
         position: sticky;
         top: 0;
         z-index: $header-layer;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0 12px;
+        gap: 0 16px;
         padding-top: 4px;
         padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
-        border-bottom: $edge;
 
-        @media (width < $page-width-tablet) {
-            row-gap: 6px;
-        }
+        background: tint($bg-raised, 92%);
+        border-bottom: $edge;
+        box-shadow: 0 6px 18px $shadow-soft;
+        backdrop-filter: blur(8px);
 
         group {
             display: flex;
-            flex: 2 1 280px;
             align-items: center;
             gap: 8px;
         }
 
         nav {
             display: flex;
-            gap: 2px;
             flex: 1 1 400px;
 
             @media (width < $page-width-tablet) {
-                border-top: $edge;
+                border-top: $hairline-edge;
             }
 
+            // the header's own tabs look the same at every size: the
+            // current one lit, with the lamp's bar under it
             tab {
                 flex: 1;
                 display: grid;
+                position: relative;
+                min-height: $touch-target;
 
-                @include tab;
+                font: 600 #{$text-size-label} $rounded-font;
+                color: $text-color-alt;
+                white-space: nowrap;
+                transition: color $hover-ease;
+
+                &:hover {
+                    color: $text-color;
+                }
 
                 &:has([aria-current="page"]) {
-                    @include selected-tab;
+                    color: $text-color;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        bottom: 0;
+                        left: calc(50% - $current-bar-width / 2);
+                        width: $current-bar-width;
+                        height: $current-bar-height;
+
+                        background: $lamp;
+                        border-radius: $current-bar-height $current-bar-height 0
+                            0;
+                        box-shadow: 0 0 12px tint($lamp, 60%);
+                    }
                 }
 
                 a {

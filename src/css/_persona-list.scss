@@ -1,43 +1,45 @@
 @use "colors" as *;
+@use "icons" as *;
 @use "system" as *;
 
+// Each Arcana's Personas under a band with its name, each row headed by the
+// ribbon that says whether it's registered
 persona-list {
-    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
+    $columns: [registration] auto [name] auto [tags] 1fr [level] auto;
     $affinities-column: [affinities] minmax(min-content, 1fr);
+    $ribbon-size: 20px;
 
-    --cell-inset: 10px;
+    --cell-inset: 16px;
 
     display: grid;
     grid-template-columns: $columns $affinities-column;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: 12px;
-    font-size: 14px;
+    column-gap: 16px;
+    margin-bottom: $sheet-gap;
+    font-size: $text-size-tab;
 
-    @include list-box;
+    @include list-sheet;
 
     @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
+        --cell-inset: 12px;
 
         grid-template-columns: $columns;
+        column-gap: 10px;
     }
 
     columns,
+    arcana-band,
     persona {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: subgrid;
-        grid-auto-flow: dense;
         place-items: center start;
         padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
-    }
-
-    arcana {
-        grid-column: arcana;
     }
 
     tags {
         grid-column: tags;
+        display: flex;
+        gap: 6px;
 
         // on a phone a long name wraps, so a tag never runs under the level
         min-width: min-content;
@@ -45,11 +47,15 @@ persona-list {
 
     level {
         grid-column: level;
+        justify-self: end;
     }
 
     elemental-affinities {
-        display: grid;
         grid-column: affinities;
+        display: grid;
+        grid-template-columns: repeat(10, minmax(26px, 1fr));
+        gap: 3px;
+        justify-self: stretch;
 
         @media (width < $page-width-tablet) {
             display: none;
@@ -57,102 +63,124 @@ persona-list {
     }
 
     columns {
-        $under-search: calc(var(--header-height) + $touch-target + $box-gap);
+        $under-search: calc(var(--header-height) + $touch-target + $sheet-gap);
 
         position: sticky;
         top: var(--header-height);
-        padding-block: 8px;
+        z-index: 1;
+        padding-block: 10px;
+
+        @include column-heads;
 
         @include search-stays-in-view {
             top: $under-search;
         }
 
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
-
         heading {
-            grid-column: arcana / level;
+            grid-column: registration / level;
+        }
+
+        // the ten icons, in the columns' order, as a key to the cells
+        element {
+            --stamp-size: 14px;
+            --icon-color: #{$text-label};
+
+            padding: 0;
+            background: none;
+            justify-self: center;
+        }
+    }
+
+    // where an Arcana's Personas start
+    arcana-band {
+        padding-block: 16px 6px;
+        border-bottom: 1px solid tint(var(--arcana-color), 30%);
+
+        arcana {
+            grid-column: 1 / -1;
+
+            @include arcana-mark;
+            font-weight: 600;
         }
     }
 
     persona {
-        $pill-edge: 45%;
+        min-height: $row-height;
+        border-top: $hairline-edge;
 
-        padding-block: 2px;
-        border-top: $edge;
-        border-left-color: var(--arcana-color);
+        arcana-band + & {
+            border-top: none;
+        }
+
+        // filled once registered, an empty outline until then
+        registration {
+            grid-column: registration;
+            width: $ribbon-size;
+            height: $ribbon-size;
+
+            background: tint($text-label, 50%);
+            mask: $ribbon-outline center / contain no-repeat;
+        }
+
+        &[data-registered="true"] registration {
+            background: $registered;
+            mask-image: $ribbon-filled;
+        }
 
         > name {
             grid-column: name;
-            font-weight: 600;
 
             a {
+                @include persona-link;
+
                 display: block;
-                padding: 12px 0;
+                padding-block: 12px;
             }
         }
 
         level {
-            font: $label-font;
-            font-size: 13px;
+            font-size: $text-size-small;
+            font-variant-numeric: tabular-nums;
             color: $text-color-alt;
         }
 
-        arcana,
         tag {
-            @include label;
+            @include kind-tag;
 
-            border: $edge;
-        }
+            &.dlc {
+                --tag-color: #{$dlc};
+            }
 
-        arcana {
-            padding: 4px 7px 3px;
-
-            line-height: 1;
-            color: var(--arcana-color);
-
-            background: tint(var(--arcana-color), 16%);
-            border-color: tint(var(--arcana-color), $pill-edge);
-            border-radius: $arcana-corner-radius;
-        }
-
-        tags {
-            display: flex;
-
-            tag {
-                padding: 2px 5px;
-
-                color: $text-color-alt;
-
-                border-radius: 6px;
-
-                &.dlc {
-                    color: $dlc;
-                    border-color: tint($dlc, $pill-edge);
-                }
+            &.fusion {
+                --tag-color: #{$special};
             }
         }
 
-        elemental-affinities {
-            --element-stamp-size: 16px;
+        // the compact cells: the icon and its stamp, with no words
+        elemental-affinities element {
+            --stamp-size: 18px;
+            --plate-inset: 4px;
+            --bricks: #{$resist-bricks-compact};
 
-            grid-auto-flow: column;
-            grid-auto-columns: minmax(26px, 1fr);
-            gap: 2px;
+            padding: 4px 0;
+            border-radius: $cell-corner-radius - 2px;
 
-            font: $label-font;
-            line-height: 1.1;
-
-            name {
+            > name,
+            affinity {
                 display: none;
             }
 
-            element {
-                padding: 2px 0;
-
-                border-radius: 5px;
+            @each $affinity, $layer in $affinity-layers-compact {
+                &[data-affinity="#{$affinity}"] {
+                    --affinity-layer: #{$layer};
+                }
             }
         }
+    }
+
+    none {
+        grid-column: 1 / -1;
+        padding: 16px var(--cell-inset);
+        color: $text-label;
     }
 }

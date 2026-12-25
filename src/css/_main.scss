@@ -14,7 +14,7 @@
 main {
     max-width: $page-width-desktop;
     margin: auto;
-    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
+    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 32px
         max($page-side-margin, env(safe-area-inset-left));
 
     &:focus-visible {
@@ -26,13 +26,14 @@ main {
             flex: 1;
             width: 100%;
             min-height: 0;
+            padding-bottom: 0;
         }
     }
 }
 
 section {
-    header {
-        @include title;
+    > header {
+        @include page-title;
     }
 
     none {
@@ -42,7 +43,7 @@ section {
 
     > input[type="search"] {
         display: block;
-        margin-bottom: $box-gap;
+        margin-bottom: $sheet-gap;
 
         // under the header, on a band of the page's own colour, which the
         // rows scrolling under it go behind
@@ -51,7 +52,7 @@ section {
             top: var(--header-height);
             z-index: 1;
 
-            box-shadow: 0 0 0 $box-gap $bg-color;
+            box-shadow: 0 0 0 $sheet-gap $bg-color;
         }
     }
 }

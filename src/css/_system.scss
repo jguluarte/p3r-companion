@@ -1,48 +1,72 @@
+@use "sass:map";
 @use "sass:math";
 @use "colors" as *;
+@use "icons" as *;
 
+// Type: the rounded face is the soft voice of names and labels, the body
+// face carries what is read and what is counted
+$rounded-font:
+    ui-rounded,
+    "SF Pro Rounded",
+    -apple-system,
+    system-ui,
+    sans-serif;
 $body-font:
-    -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
-    cantarell, sans-serif;
-$mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
-$label-font: 700 11px $mono-font;
-$title-tracking: 0.01em;
-$body-line-height: 1.45;
+    -apple-system, "BlinkMacSystemFont", system-ui, "Segoe UI", roboto,
+    sans-serif;
+$body-line-height: 1.5;
+$label-line-height: 1.2;
+$heading-line-height: 1.2;
+$title-line-height: 1.15;
+$title-tracking: -0.01em;
+
+$text-size-title: 30px;
+$text-size-title-phone: 26px;
+$text-size-heading: 22px;
+$text-size-name: 20px;
+$text-size-reading: 17px;
+$text-size-body: 16px;
+$text-size-label: 15px;
+$text-size-tab: 14px;
+$text-size-small: 13px;
+$text-size-caption: 12px;
 
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-tablet-landscape: 1080px;
 $page-width-desktop: 1400px;
 $page-height-phone: 500px;
-$page-side-margin: 12px;
 
 $touch-target: 44px;
-$bar-button-size: 36px;
-$settings-button-size: 32px;
+$row-height: 48px;
 
-$edge: 1px solid $border;
+// set on the page, narrower on a phone
+$page-side-margin: var(--page-side-margin);
+$sheet-inset: var(--sheet-inset);
+$sheet-gap: var(--sheet-gap);
 
-$box-gap: 12px;
-$box-inset: 12px;
-$box-corner-radius: 10px;
+$tag-corner-radius: 7px;
+$cell-corner-radius: 10px;
+$control-corner-radius: 12px;
+$sheet-corner-radius: 16px;
+$raised-corner-radius: 22px;
 
-// the box each of a Persona's panels and a Social Bond's card is drawn in
-@mixin box {
-    padding: $box-inset;
+// a page's tabs sit in a sunk track, the chosen one raised inside it
+$track-inset: 3px;
+$track-corner-radius: 14px;
+$segment-corner-radius: $track-corner-radius - $track-inset;
 
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: $box-corner-radius;
-}
+$hairline-edge: 1px solid $hairline;
+$edge: 1px solid $edge-color;
 
-// the box a list of rows, such as the Persona list, is drawn in, its rows
-// running to its edges
-@mixin list-box {
-    background: $bg-color-alt;
-    border: $edge;
-    border-radius: 12px;
-    overflow: clip;
-}
+// motion is quiet, and only shows what caused what
+$hover-ease: 140ms ease-out;
+$segment-slide: 220ms cubic-bezier(0.3, 0.7, 0.2, 1);
+$tick-fill: 180ms ease-out;
+$done-fade: 240ms ease-out;
+$lamp-move: 360ms ease-in-out;
+$panel-rise: 200ms ease-out;
+$panel-rise-distance: 6px;
 
 $underline-offset: 3px;
 
@@ -52,62 +76,57 @@ $underline-offset: 3px;
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
 
-// half the Arcana tag's 20px height, so its ends are fully round
-$arcana-corner-radius: 10px;
-
 $persona-hold: 2s;
 $persona-leave: 0.3s;
 
-$unregistered-opacity: 0.7;
+// the pool of lamplight that falls from the top of the page
+$lamp-pool: radial-gradient(
+    900px 600px at 20% -10%,
+    tint($lamp, 7%),
+    transparent 70%
+);
 
-@mixin label($tracking: 0.06em) {
-    font: $label-font;
-    letter-spacing: $tracking;
-    text-transform: uppercase;
+// Surfaces rise by getting lighter, as if nearer the lamp, never by a
+// heavier edge
+
+// what a page's content sits on: a day, a list, a Persona's panel, a card
+@mixin sheet {
+    padding: $sheet-inset;
+
+    background: $bg-color-alt;
+    border: $hairline-edge;
+    border-radius: $sheet-corner-radius;
+    box-shadow:
+        inset 0 1px 0 $lamp-highlight,
+        0 6px 18px $shadow-soft;
 }
 
-// a label boxed in its --tag-color, dim until its value sets one
-@mixin tag {
-    --tag-color: #{$text-color-alt};
-
-    padding: 4px 7px 3px;
-
-    @include label;
-    line-height: 1;
-    color: var(--tag-color);
-
-    background: tint(var(--tag-color), 16%);
-    border: 1px solid tint(var(--tag-color), 45%);
-    border-radius: 4px;
-}
-
-@mixin subheading {
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: $text-color-alt;
-}
-
-// what a fact is, such as a Persona's level, in plain words by its value
-@mixin field-label {
-    color: $text-color-alt;
-}
-
-@mixin title {
-    margin: 26px 4px 8px;
-
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: $title-tracking;
-    color: $accent;
+// a sheet whose rows run to its edges, such as the Persona list
+@mixin list-sheet {
+    background: $bg-color-alt;
+    border: $hairline-edge;
+    border-radius: $sheet-corner-radius;
+    box-shadow:
+        inset 0 1px 0 $lamp-highlight,
+        0 6px 18px $shadow-soft;
+    overflow: clip;
 }
 
 // a surface drawn above the page, such as the settings
 @mixin raised-surface {
-    background: $bg-color-alt;
+    background: $bg-raised;
     border: $edge;
-    border-radius: 14px;
-    box-shadow: 0 16px 40px $shadow;
+    border-radius: $raised-corner-radius;
+    box-shadow:
+        0 18px 48px $shadow,
+        0 2px 6px $shadow-near;
+}
+
+// sunk below the page: a field, a page's tab track, a switch's track
+@mixin well {
+    background: $bg-well;
+    border: 0;
+    box-shadow: inset 0 1px 2px $shadow-sunk;
 }
 
 // a box centered over the overlay, a page side margin from the screen's edges
@@ -119,25 +138,213 @@ $unregistered-opacity: 0.7;
     margin: auto;
 }
 
+// Labels: each kind differs by face, size and what holds it
+
+@mixin sentence-case {
+    &::first-letter {
+        text-transform: uppercase;
+    }
+}
+
+@mixin page-title {
+    margin: 32px 0 16px;
+
+    font: 700 #{$text-size-title}/#{$title-line-height} $rounded-font;
+    letter-spacing: $title-tracking;
+    color: $text-color;
+
+    @media (width <= $page-width-phone) {
+        margin-top: 24px;
+        font-size: $text-size-title-phone;
+    }
+}
+
+// what a part of a page holds, such as "Stats", at the top of its sheet
+@mixin section-label {
+    display: block;
+    margin-bottom: 12px;
+
+    font: 600 #{$text-size-label}/#{$label-line-height} $rounded-font;
+    color: $text-color-alt;
+}
+
+// what heads a sheet, such as a day or a dialog's question
+@mixin sheet-heading {
+    font: 700 #{$text-size-heading}/#{$heading-line-height} $rounded-font;
+    letter-spacing: $title-tracking;
+    color: $text-color;
+}
+
+// what a fact is, such as a Persona's level, beside its value
+@mixin field-label {
+    font: 400 #{$text-size-caption}/#{$label-line-height} $body-font;
+    color: $text-label;
+}
+
+// when a Persona learns a skill, as "Lvl 4" or "Innate", on a small plate
+@mixin learned-badge {
+    padding: 3px 8px;
+
+    font: 600 #{$text-size-caption}/#{$label-line-height} $body-font;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: $text-color-alt;
+    white-space: nowrap;
+
+    background: $bg-lit;
+    border-radius: $tag-corner-radius;
+}
+
+// a word boxed in its --tag-color, dim until its value sets one
+@mixin kind-tag {
+    --tag-color: #{$text-label};
+
+    display: inline-block;
+    padding: 3px 7px;
+
+    font: 600 #{$text-size-caption}/#{$label-line-height} $rounded-font;
+    color: var(--tag-color);
+    white-space: nowrap;
+
+    background: tint(var(--tag-color), 14%);
+    border-radius: $tag-corner-radius;
+
+    @include sentence-case;
+}
+
+// an Arcana's name in its colour after a diamond: the diamond always means
+// Arcana
+@mixin arcana-mark {
+    $diamond: 8px;
+
+    font: 700 #{$text-size-small}/#{$label-line-height} $rounded-font;
+    color: var(--arcana-color);
+    text-transform: capitalize;
+    white-space: nowrap;
+
+    // centred on the capitals
+    &::before {
+        content: "";
+        display: inline-block;
+        width: $diamond;
+        height: $diamond;
+        margin-right: 6px;
+        vertical-align: calc(0.5cap - $diamond / 2);
+
+        background: var(--arcana-color);
+        border-radius: 1.5px;
+        transform: rotate(45deg);
+    }
+}
+
 @mixin time-of-day {
-    @include label(0.05em);
-    line-height: 1.3;
+    font: 600 #{$text-size-small}/#{$label-line-height} $rounded-font;
+    color: $text-color-alt;
+}
+
+// a row of the page's own tabs, sunk into a track
+@mixin tab-track {
+    display: flex;
+    gap: $track-inset;
+    padding: $track-inset;
+
+    border-radius: $track-corner-radius;
+
+    @include well;
+}
+
+// one of a page's own tabs, raised and lit when it's the chosen one
+@mixin tab-segment {
+    flex: 1;
+    min-height: $touch-target - 2 * $track-inset;
+    padding: 0 16px;
+
+    font: 600 #{$text-size-tab} $body-font;
+    color: $text-color-alt;
+    white-space: nowrap;
+
+    background: transparent;
+    border: 0;
+    border-radius: $segment-corner-radius;
+    transition:
+        background-color $segment-slide,
+        color $segment-slide;
+
+    &[aria-selected="true"] {
+        color: $text-color;
+
+        background: $bg-lit;
+        box-shadow:
+            inset 0 1px 0 $lamp-highlight,
+            0 1px 3px $shadow-near;
+    }
+}
+
+// the heads over a list's columns, on a band of their own
+@mixin column-heads {
+    font: 600 #{$text-size-small}/#{$label-line-height} $body-font;
+    color: $text-color-alt;
+
+    background: $bg-raised;
+    border-bottom: $hairline-edge;
 }
 
 @mixin persona-link {
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: tint(var(--arcana-color), 70%);
+    text-decoration-color: tint(var(--arcana-color), 50%);
     text-underline-offset: $underline-offset;
 }
 
-// a skill's name, type, cost and description, in the colour of its type
-@mixin skill-details {
+// an icon drawn in --icon-color, from the mask in --icon
+@mixin icon($size) {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: $size;
+    height: $size;
+
+    background: var(--icon-color);
+    mask: var(--icon) center / contain no-repeat;
+}
+
+// a skill's type sets its colour and icon: an element's own, or the type's
+@mixin skill-type {
     @each $type, $color in $skill-type-colors {
         &[data-type="#{$type}"] {
             --type-color: #{$color};
         }
     }
+
+    @each $type, $icon in map.merge($element-icons, $skill-type-icons) {
+        &[data-type="#{$type}"] {
+            --type-icon: #{$icon};
+        }
+    }
+}
+
+// a skill's type word, after its icon
+@mixin type-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    font: 600 #{$text-size-caption}/#{$label-line-height} $rounded-font;
+    color: var(--type-color);
+    text-transform: capitalize;
+    white-space: nowrap;
+
+    &::before {
+        --icon: var(--type-icon);
+        --icon-color: var(--type-color);
+
+        @include icon(14px);
+    }
+}
+
+// a skill's name, type, cost and description, in the colour of its type
+@mixin skill-details {
+    @include skill-type;
 
     name {
         font-weight: 600;
@@ -145,30 +352,26 @@ $unregistered-opacity: 0.7;
     }
 
     type {
-        @include label;
-        color: var(--type-color);
+        @include type-with-icon;
     }
 
     cost {
-        font: 0.8em $mono-font;
-        color: $text-color-alt;
+        font-size: $text-size-small;
+        font-variant-numeric: tabular-nums;
+        color: $text-label;
         text-wrap-mode: nowrap;
     }
 
     description {
-        font-size: 0.875em;
-        font-style: italic;
+        font-size: $text-size-tab;
         color: $text-color-alt;
     }
 }
 
-@mixin checked-input {
-    background: $accent;
-    border-color: $accent;
-}
-
+// a box to tick: a ring until it's ticked, then filled and quiet, so done
+// things recede
 @mixin check-box {
-    $size: calc($touch-target / 2);
+    $size: 22px;
 
     appearance: none;
     display: grid;
@@ -176,41 +379,35 @@ $unregistered-opacity: 0.7;
     place-items: center;
     width: $size;
     height: $size;
-    margin: 1px 0 0;
+    margin: 0;
 
-    border: 2px solid $text-color-alt;
-    border-radius: 6px;
+    border: 2px solid $text-label;
+    border-radius: 7px;
     cursor: pointer;
+    transition:
+        background-color $tick-fill,
+        border-color $tick-fill;
 
     &:checked {
-        @include checked-input;
+        background: $text-label;
+        border-color: $text-label;
 
         &::after {
             content: "";
             width: 6px;
             height: calc($size / 2);
-            border: solid $bg-color;
-            border-width: 0 3px 3px 0;
+            border: solid $bg-color-alt;
+            border-width: 0 2.5px 2.5px 0;
             transform: rotate(45deg) translate(-1px, -1px);
         }
     }
 }
 
-// one of a row of tabs, such as the app header's sections
-@mixin tab {
-    min-height: $touch-target;
-
-    @include label(0.08em);
-    font-size: 12px;
-    color: $text-color-alt;
-    text-wrap-mode: nowrap;
-
-    border-bottom: 3px solid transparent;
-}
-
-@mixin selected-tab {
-    color: $text-color;
-    border-bottom-color: $accent;
+// A phone, either way up
+@mixin phone {
+    @media (width <= $page-width-phone) {
+        @content;
+    }
 }
 
 // Taller than a phone on its side, so the top of a Persona's page stays in

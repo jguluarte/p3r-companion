@@ -1,44 +1,25 @@
 @use "colors" as *;
 @use "system" as *;
 
+// the game's date and time of day, a quiet button that hugs its words
 .game-state {
-    flex: 1;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    padding: 0 8px;
+    padding: 0 12px;
 
-    font: 13px/1.2 $body-font;
+    font: 500 #{$text-size-label}/#{$heading-line-height} $rounded-font;
     text-align: left;
-    color: $text-color-alt;
+    color: $text-label;
+    white-space: nowrap;
 
-    background: $bg-color;
+    background: transparent;
     border-color: transparent;
 
-    &:hover {
-        border-color: $border;
-    }
-
-    @media (width >= $page-width-tablet) {
-        font-size: 15px;
-    }
-
-    @media (width < $page-width-tablet) {
-        min-height: $bar-button-size;
-        border-color: $border;
-    }
-
     b {
+        font-size: $text-size-reading;
+        font-weight: 700;
         color: $text-color;
-        font-weight: 600;
     }
 
     time-of-day {
-        @include time-of-day;
-
-        @media (width >= $page-width-tablet) {
-            font-size: 13px;
-        }
+        color: $text-color-alt;
     }
 }

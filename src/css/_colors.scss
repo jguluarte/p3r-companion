@@ -1,78 +1,118 @@
 @use "sass:map";
 
-// Backgrounds
-$bg-color: #071330;
-$bg-color-alt: #0c1d45;
+// The room at night: warm browns, lighter the nearer a surface sits to
+// the lamp
+$walnut-black: #0f0d0b;
+$walnut: #14110e;
+$umber-dark: #1d1915;
+$umber: #27211c;
+$umber-light: #332b24;
 
-// Text
-$text-color: #eaf2ff;
-$text-color-alt: #93a6cc;
+// Edges, quietest first
+$umber-line: #2e2721;
+$umber-edge: #3a3129;
+$umber-rim: #4a4036;
 
-// Edges and highlights
-$border: #1d3266;
-$accent: #38d1ff;
+// Warm whites and greys for type, brightest first
+$cream: #efe6d8;
+$oat: #bfb2a0;
+$stone: #9a8d7c;
+$pebble: #7e7366;
+$parchment: #cdbfab;
+$taupe: #b5a997;
+$umber-grey: #5e534a;
+
+// The lamp
+$honey: #f5c46b;
 
 // Shadows
-$shadow: #0009;
+$shadow: #0007;
+$shadow-soft: #0004;
+$shadow-near: #0005;
+$shadow-sunk: #0008;
+$lamp-highlight: #fff0dc08;
 
-// Palette
-$scarlet: #ff6a50;
-$salmon: #ff9d8a;
-$peach: #ffa371;
-$orange: #f8ab5e;
-$amber: #e9b452;
-$sunflower: #ffd166;
-$mustard: #d5be51;
-$lemon: #f3e657;
-$almond: #faeecd;
-$olive: #bec65d;
-$pistachio: #a2ce72;
-$light-green: #8fdc7a;
-$fern: #84d48a;
-$emerald: #64d8a4;
-$teal: #42d9bf;
-$turquoise: #2ad7d7;
-$cyan: #31d4ed;
-$sky-blue: #4fceff;
-$light-blue: #6ec6ff;
-$baby-blue: #9fd3ff;
-$light-cornflower: #92bfff;
-$light-steel-blue: #a9b8d8;
-$slate: #4a5f8f;
-$charcoal: #2e333d;
-$cornflower: #7aa2ff;
-$navy: #13285a;
-$periwinkle: #abb7ff;
-$lavender: #c1adff;
-$violet: #b49bff;
-$purple: #ae6dee;
-$mauve: #d7a6fc;
-$lilac: #e7a8ff;
-$plum: #e9a0eb;
-$orchid: #f79bd5;
-$carnation: #ff9ad5;
-$bubblegum: #ff99bc;
-$rose: #ff6b8b;
-$salmon-pink: #ff99a3;
+// Vivid, for the elements
+$auburn: #e8923a;
+$flame: #ff6a4e;
+$glacier: #5ed3f8;
+$lime: #d4ee48;
+$mint: #62de97;
+$frost: #ddf6f8;
+$amethyst: #a97bf2;
+$magenta: #ec7fd8;
 
-// Tags
-$dlc: $cornflower;
-$story: $lilac;
+// Soft inks, for the skill types without an element, the Schedule's kinds
+// and its places
+$olive: #c2c46a;
+$rose: #f2a2ae;
+$periwinkle: #9ca8f2;
+$orchid: #e8b0d5;
+$apricot: #edac93;
+$cornflower: #a3bdf5;
+$seafoam: #7ed0be;
+$sage: #a2cb97;
+$lilac: #d4ade3;
+$straw: #dbd496;
+$mist: #aebedf;
+$lavender: #c0b4f0;
+$coral: #ee8a80;
 
-// Schedule entries with no type
-$plain: $slate;
+// Soft inks, for the Arcana: two lightness tiers in game order, so
+// neighbours in a list differ in lightness as well as hue
+$blush: #ffc1c2;
+$sage-green: #a4b77b;
+$aqua: #91e9ec;
+$hyacinth: #9cabe4;
+$pink: #ffc1e1;
+$brass: #c0ad6e;
+$jade: #9feacd;
+$steel-blue: #7eb5e0;
+$thistle: #efc6fc;
+$terracotta: #de9a8b;
+$celadon: #bce5af;
+$teal: #69bcce;
+$iris: #d4cfff;
+$dusty-rose: #dc97a9;
+$khaki: #dcdc9b;
+$verdigris: #6bc0b3;
+$powder-blue: #b5daff;
+$mauve: #cf9ac5;
+$peach: #ffc7a7;
+$fern: #84be94;
+$sky: #9be3ff;
+$wisteria: #b9a1db;
 
-// A trophy's name on the line that earns it
-$trophy: $sunflower;
+// Surfaces, from the room up toward the lamp
+$bg-color: $walnut;
+$bg-color-alt: $umber-dark;
+$bg-raised: $umber;
+$bg-lit: $umber-light;
+$bg-well: $walnut-black;
 
-// Persona lines, in the Velvet Room's blue
-$velvet: $cornflower;
+// Text
+$text-color: $cream;
+$text-color-alt: $oat;
+$text-label: $stone;
+$text-done: $pebble;
 
-// Stat bars
-$bar-track: $navy;
+// Edges
+$hairline: $umber-line;
+$edge-color: $umber-edge;
+$control-rim: $umber-rim;
 
-// The grey a normal affinity fades its element into
-$affinity-normal: $charcoal;
+// What to do next, and what's on: never a text or data colour
+$lamp: $honey;
+
+// A registered Persona's ribbon
+$registered: $parchment;
+
+// The tags on a Persona from a DLC pack, and on one with a special recipe
+$dlc: $mist;
+$special: $lavender;
+
+// The warning and money flags
+$caution: $coral;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
@@ -80,42 +120,43 @@ $affinity-normal: $charcoal;
 
 // Arcana, keyed as arcana.yaml names them
 $arcana-colors: (
-    "fool": $salmon-pink,
-    "magician": $mustard,
-    "priestess": $teal,
-    "empress": $light-cornflower,
-    "emperor": $orchid,
-    "hierophant": $orange,
-    "lovers": $fern,
-    "chariot": $sky-blue,
-    "justice": $mauve,
-    "hermit": $salmon,
-    "fortune": $olive,
-    "strength": $turquoise,
-    "hanged man": $periwinkle,
-    "death": $bubblegum,
-    "temperance": $amber,
-    "devil": $emerald,
-    "tower": $light-blue,
-    "star": $plum,
+    "fool": $blush,
+    "magician": $sage-green,
+    "priestess": $aqua,
+    "empress": $hyacinth,
+    "emperor": $pink,
+    "hierophant": $brass,
+    "lovers": $jade,
+    "chariot": $steel-blue,
+    "justice": $thistle,
+    "hermit": $terracotta,
+    "fortune": $celadon,
+    "strength": $teal,
+    "hanged man": $iris,
+    "death": $dusty-rose,
+    "temperance": $khaki,
+    "devil": $verdigris,
+    "tower": $powder-blue,
+    "star": $mauve,
     "moon": $peach,
-    "sun": $pistachio,
-    "judgement": $cyan,
-    "aeon": $lavender,
+    "sun": $fern,
+    "judgement": $sky,
+    "aeon": $wisteria,
 );
 
-// Elements, keyed as constants.js names them
+// Elements, keyed as constants.js names them. The physical three share one
+// colour and are told apart by their icons
 $element-colors: (
-    "slash": $cornflower,
-    "strike": $orange,
-    "pierce": $teal,
-    "fire": $scarlet,
-    "ice": $baby-blue,
-    "elec": $lemon,
-    "wind": $light-green,
-    "light": $almond,
-    "dark": $purple,
-    "almighty": $orchid,
+    "slash": $auburn,
+    "strike": $auburn,
+    "pierce": $auburn,
+    "fire": $flame,
+    "ice": $glacier,
+    "elec": $lime,
+    "wind": $mint,
+    "light": $frost,
+    "dark": $amethyst,
+    "almighty": $magenta,
 );
 
 // Skill types, keyed as constants.js names them. A skill of an element
@@ -124,9 +165,9 @@ $skill-type-colors: map.merge(
     $element-colors,
     (
         "ailment": $olive,
-        "recovery": $salmon-pink,
-        "support": $lavender,
-        "passive": $light-steel-blue,
+        "recovery": $rose,
+        "support": $periwinkle,
+        "passive": $taupe,
     )
 );
 
@@ -135,23 +176,32 @@ $skill-type-colors: map.merge(
 $social-stats: academics, charm, courage;
 
 $schedule-color: (
-    "stat": $carnation,
-    "job": $sunflower,
-    "persona": $velvet,
-    "fusion": $velvet,
-    "request": $teal,
-    "linked episode": $rose,
+    "stat": $orchid,
+    "job": $apricot,
+    "persona": $cornflower,
+    "fusion": $cornflower,
+    "request": $seafoam,
+    "linked episode": $sage,
 );
+
+// A line with no type
+$plain: $umber-grey;
+
+// The story's lines
+$story: $lilac;
+
+// A trophy's name on the line that earns it
+$trophy: $straw;
 
 // Flags that colour their line, keyed as constants.js names them
 $flag-color: (
-    "money": $sunflower,
-    "warning": $sunflower,
+    "money": $caution,
+    "warning": $caution,
 );
 
-// Places, keyed as schedule.yaml names them
+// Places, keyed as schedule.yaml names them: each tints its pin
 $location-color: (
-    "dorm": $light-green,
-    "school": $light-steel-blue,
-    "tartarus": $violet,
+    "dorm": $sage,
+    "school": $mist,
+    "tartarus": $lavender,
 );

@@ -1,0 +1,270 @@
+@use "sass:string";
+
+// Every icon is drawn on a 24-unit square and used as a mask, so a colour
+// shows through its shape. A part's opacity sets how strongly it shows
+
+@function replaced($text, $old, $new) {
+    $at: string.index($text, $old);
+
+    @if not $at {
+        @return $text;
+    }
+
+    $before: string.slice($text, 1, $at - 1);
+    $after: string.slice($text, $at + string.length($old));
+
+    @return $before + $new + replaced($after, $old, $new);
+}
+
+// a path drawn by its commands, written in as many pieces as reads well
+@function path($commands, $attributes: "") {
+    $d: "";
+
+    @each $command in $commands {
+        $d: "#{$d} #{$command}";
+    }
+
+    @return "<path #{$attributes} d='#{$d}'/>";
+}
+
+@function circle($x, $y, $radius, $attributes: "") {
+    @return "<circle #{$attributes} cx='#{$x}' cy='#{$y}' r='#{$radius}'/>";
+}
+
+@function turned($degrees) {
+    @return "transform='rotate(#{$degrees} 12 12)'";
+}
+
+@function icon($shapes...) {
+    $svg: "";
+
+    @each $shape in $shapes {
+        $svg: $svg + $shape;
+    }
+
+    $root: "xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'";
+    $round: "stroke-linecap='round' stroke-linejoin='round'";
+
+    $svg: "<svg #{$root} #{$round}>#{$svg}</svg>";
+    $svg: replaced($svg, "<", "%3C");
+    $svg: replaced($svg, ">", "%3E");
+    $svg: replaced($svg, "#", "%23");
+
+    @return url("data:image/svg+xml,#{$svg}");
+}
+
+// drawn as a line rather than filled
+@function line($width: 2.2) {
+    @return "fill='none' stroke='black' stroke-width='#{$width}'";
+}
+
+$ice-arm: ("M12 12V3.2", "M9.4 4.8 12 7.4l2.6-2.6");
+
+// Elements, keyed as constants.js names them
+$element-icons: (
+    // three claw cuts
+    "slash": icon(
+            path(
+                (
+                    "M13.5 2.5Q10.1 10.1 2.5 13.5Q5.9 5.9 13.5 2.5Z",
+                    "M19 5Q14.1 14.1 5 19Q9.9 9.9 19 5Z",
+                    "M21.5 10.5Q18.1 18.1 10.5 21.5Q13.9 13.9 21.5 10.5Z"
+                )
+            )
+        ),
+    // a blunt ball, moving
+    "strike": icon(
+            circle(15, 15, 6.5),
+            path(
+                ("M4.5 4.5 8 8", "M7.3 1.7l3.5 3.5", "M1.7 7.3l3.5 3.5"),
+                line(2.4)
+            )
+        ),
+    // a leaf-headed spear
+    "pierce": icon(
+            path(
+                ("M12 1 15.2 6.6 13.4 10.2V22h-2.8V10.2", "L8.8 6.6Z"),
+                turned(45)
+            )
+        ),
+    // a candle flame, hollow at its heart
+    "fire": icon(
+            path(
+                (
+                    "M12 2C13.2 5.6 18.5 8.6 18.5 14.2",
+                    "18.5 18.3 15.6 21.5 12 21.5S5.5 18.3 5.5 14.2",
+                    "C5.5 11.2 7.2 9.3 8.6 7.6 8.9 9.6 9.8 10.8 11 11.4",
+                    "10.6 8 11.2 4.6 12 2Z",
+                    "M12 19.3c-1.6 0-2.8-1.3-2.8-2.9 0-1.8 1.6-2.8 2.8-4.5",
+                    "1.2 1.7 2.8 2.7 2.8 4.5 0 1.6-1.2 2.9-2.8 2.9Z"
+                ),
+                "fill-rule='evenodd'"
+            )
+        ),
+    // a six-armed crystal
+    "ice": icon(
+            path($ice-arm, line()),
+            path($ice-arm, "#{line()} #{turned(60)}"),
+            path($ice-arm, "#{line()} #{turned(120)}"),
+            path($ice-arm, "#{line()} #{turned(180)}"),
+            path($ice-arm, "#{line()} #{turned(240)}"),
+            path($ice-arm, "#{line()} #{turned(300)}")
+        ),
+    // a spark jumping a gap
+    "elec": icon(
+            circle(5.5, 18.5, 2.5),
+            circle(18.5, 5.5, 2.5),
+            path(
+                ("M7.3 16.7 11.8 15.2 10.3 11.4 14.4 10.1 12.9 6.6 16.7 7.3"),
+                line()
+            )
+        ),
+    // two gusts with curled ends
+    "wind": icon(
+            path(
+                (
+                    "M3 8.5h10a2.75 2.75 0 1 0-2.75-2.75",
+                    "M3 13h15a3 3 0 1 1-3 3",
+                    "M5 17.5h5"
+                ),
+                line()
+            )
+        ),
+    // first light over a horizon
+    "light": icon(
+            path(("M6 17a6 6 0 0 1 12 0Z")),
+            path(
+                (
+                    "M2.5 20.5h19M12 3.5V7",
+                    "M5.3 6.3l2 2M18.7 6.3l-2 2",
+                    "M2.5 12.5h2.6M21.5 12.5h-2.6"
+                ),
+                line()
+            )
+        ),
+    // a heavy crescent
+    "dark": icon(
+            path(
+                (
+                    "M12.25 2.5A9.5 9.5 0 1 0 21.19 14.42",
+                    "7.5 7.5 0 1 1 12.25 2.5Z"
+                )
+            )
+        ),
+    // a ripple
+    "almighty": icon(
+            circle(12, 12, 3),
+            circle(12, 12, 6.75, line(2)),
+            circle(12, 12, 10, line(2))
+        ),
+);
+
+// A weak affinity's bite: a ragged void with tears out to the corners
+$weak-tear: (
+    "M10.2 10.6 7.6 8.6 6.4 5.8 3.4 4.4 1 1",
+    "4.6 3 7.6 4.4 9 7.2 11.4 9.4Z"
+);
+$weak-bite: icon(
+    path(
+        (
+            "M12 7.2 13.4 9.6 16.3 8.2 15.2 11.1 17.6 12.9 14.6 13.7",
+            "15.1 16.8 12.4 15 10.6 17.4 10 14.5 6.9 14.6 8.8 12.2",
+            "6.6 10 9.5 9.9Z"
+        )
+    ),
+    path($weak-tear),
+    path($weak-tear, "transform='matrix(-1 0 0 1 24 0)'"),
+    path($weak-tear, "transform='matrix(1 0 0 -1 0 24)'"),
+    path($weak-tear, "transform='matrix(-1 0 0 -1 24 24)'")
+);
+
+// A resist affinity's wall, cut through the element's icon
+$resist-bricks: icon(
+    path(("M1 8h22M1 16h22", "M12 1v7M6 8v8M18 8v8M12 16v7"), line(1.4))
+);
+$resist-bricks-compact: icon(path(("M1 8h22M1 16h22"), line(2)));
+
+$null-shield: (
+    "M12 1.8 20.4 5v6.8c0 5-3.5 8.9-8.4 10.6",
+    "-4.9-1.7-8.4-5.6-8.4-10.6V5Z"
+);
+$repel-sword: (
+    "M12 1.2l1.7 2.6v11.8h3.1a1 1 0 0 1 0 2H13v2.6",
+    "a1.6 1.6 0 1 1-2 0v-2.6H7.2a1 1 0 0 1 0-2h3.1V3.8Z"
+);
+$drain-comma: ("M12 1.5a10.5 10.5 0 0 1 9.6 12 8.8 8.8 0 0 0-9.6-9Z");
+
+$null-shield-shade: "fill-opacity='0.3' stroke-opacity='0.85'";
+
+// What an affinity lays behind the element's icon: the shield it's held
+// by, the sword that turns it back, the swirl that draws it in
+$affinity-layers: (
+    "null": icon(
+            path(
+                $null-shield,
+                "#{$null-shield-shade} stroke='black' stroke-width='1.4'"
+            )
+        ),
+    "repel": icon(path($repel-sword, "fill-opacity='0.45' #{turned(45)}")),
+    "drain": icon(
+            path($drain-comma, "fill-opacity='0.6'"),
+            path($drain-comma, "fill-opacity='0.6' #{turned(120)}"),
+            path($drain-comma, "fill-opacity='0.6' #{turned(240)}")
+        ),
+);
+
+// The same, small enough for a list's cell
+$affinity-layers-compact: (
+    "null": icon(path($null-shield, line(2))),
+    "repel": icon(path($repel-sword, "fill-opacity='0.5' #{turned(45)}")),
+    "drain": icon(
+            path($drain-comma, "fill-opacity='0.7'"),
+            path($drain-comma, "fill-opacity='0.7' #{turned(120)}"),
+            path($drain-comma, "fill-opacity='0.7' #{turned(240)}")
+        ),
+);
+
+// Skill types without an element, keyed as constants.js names them
+$skill-type-icons: (
+    // a droplet with a bubble
+    "ailment": icon(
+            path(
+                (
+                    "M12 2.5C15.5 7.5 18.5 11 18.5 14.8a6.5 6.5 0 0 1-13 0",
+                    "C5.5 11 8.5 7.5 12 2.5Z",
+                    "M15.7 15.6a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0Z"
+                ),
+                "fill-rule='evenodd'"
+            )
+        ),
+    // a plus
+    "recovery": icon(
+            path(
+                ("M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"),
+                "stroke='black' stroke-width='2'"
+            )
+        ),
+    // two chevrons, rising
+    "support": icon(path(("M6 12.5l6-6 6 6", "M6 18.5l6-6 6 6"), line())),
+    // a ring around a dot
+    "passive": icon(circle(12, 12, 7, line()), circle(12, 12, 2.2)),
+);
+
+// A bookmark ribbon: a Persona registered in the compendium
+$ribbon: ("M7 2.5h10a1 1 0 0 1 1 1V21l-6-4.2L6 21V3.5a1 1 0 0 1 1-1Z");
+$ribbon-filled: icon(path($ribbon));
+$ribbon-outline: icon(path($ribbon, line(1.6)));
+
+// A map pin, before a line's place
+$pin: icon(
+    path(
+        (
+            "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Z",
+            "m0 4.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"
+        ),
+        "fill-rule='evenodd'"
+    )
+);
+
+// A funnel, on a column's filter
+$funnel: icon(path(("M3 4h18l-7 8.5V20l-4-2v-5.5Z")));

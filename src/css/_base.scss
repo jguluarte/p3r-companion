@@ -6,16 +6,31 @@
     min-width: 0;
 }
 
+:root {
+    --page-side-margin: 20px;
+    --sheet-inset: 20px;
+    --sheet-gap: 16px;
+
+    @include phone {
+        --page-side-margin: 14px;
+        --sheet-inset: 16px;
+        --sheet-gap: 12px;
+    }
+}
+
 body {
     color: $text-color;
-    font: 16px/#{$body-line-height} $body-font;
+    font: #{$text-size-body}/#{$body-line-height} $body-font;
+
+    background-image: $lamp-pool;
+    background-repeat: no-repeat;
 
     &:has(save-conflict) {
         overflow: hidden;
     }
 
     // the settings' overlay shows only at phone width
-    @media (width <= $page-width-phone) {
+    @include phone {
         &:has(overlay) {
             overflow: hidden;
         }
@@ -27,26 +42,35 @@ a {
     text-decoration: none;
 }
 
-acronym {
-    text-transform: capitalize;
-}
-
 h2 {
-    @include title;
+    @include page-title;
 }
 
 button {
-    font: 600 15px $body-font;
     min-height: $touch-target;
-    padding: 0 14px;
-    border-radius: 10px;
-    border: $edge;
-    background: $bg-color-alt;
+    padding: 0 16px;
+
+    font: 600 #{$text-size-label} $body-font;
     color: $text-color;
+
+    background: $bg-raised;
+    border: $edge;
+    border-radius: $control-corner-radius;
     cursor: pointer;
+    transition:
+        background-color $hover-ease,
+        scale $hover-ease;
+
+    &:hover {
+        background: $bg-lit;
+    }
+
+    &:active {
+        scale: 0.98;
+    }
 }
 
-$field-inset: 12px;
+$field-inset: 14px;
 
 input[type="search"],
 select {
@@ -57,9 +81,13 @@ select {
     color: $text-color;
 
     appearance: none;
-    background: $bg-color;
-    border: $edge;
-    border-radius: 8px;
+    border-radius: $control-corner-radius;
+
+    @include well;
+
+    &::placeholder {
+        color: $text-label;
+    }
 }
 
 input[type="search"] {
@@ -73,8 +101,8 @@ select {
     padding-right: calc(2 * $field-inset + 2 * $arrow-half);
 
     background-image:
-        linear-gradient(45deg, transparent 50%, $text-color-alt 50%),
-        linear-gradient(-45deg, transparent 50%, $text-color-alt 50%);
+        linear-gradient(45deg, transparent 50%, $text-label 50%),
+        linear-gradient(-45deg, transparent 50%, $text-label 50%);
     background-repeat: no-repeat;
     background-position:
         right calc($field-inset + $arrow-half) center,
@@ -83,6 +111,15 @@ select {
 }
 
 :focus-visible {
-    outline: 2px solid $accent;
+    outline: 2px solid $lamp;
     outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        transition-duration: 0.12s !important;
+        animation-duration: 0.12s !important;
+    }
 }

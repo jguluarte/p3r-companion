@@ -2,14 +2,20 @@
 @use "system" as *;
 
 button.settings {
+    $drawn-size: 40px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    width: $settings-button-size;
-    min-height: $settings-button-size;
+    width: $drawn-size;
+    min-height: $drawn-size;
     padding: 0;
-    background: $bg-color;
+
+    color: $text-color-alt;
+
+    background: transparent;
+    border-color: transparent;
 
     // the touch target reaches past the drawn button
     &::before {
@@ -19,7 +25,8 @@ button.settings {
     }
 
     &[aria-expanded="true"] {
-        border-color: $accent;
+        color: $text-color;
+        background: $bg-lit;
     }
 }
 
@@ -32,19 +39,29 @@ overlay:has(+ settings) {
 
 settings {
     $screen-margin: 8px;
+    $row-height: 52px;
 
     position: absolute;
     z-index: $overlay-layer;
-    top: calc(100% + 6px);
+    top: calc(100% + 8px);
     left: $screen-margin;
-    width: min(440px, 100vw - 2 * $screen-margin);
+    width: min(460px, 100vw - 2 * $screen-margin);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0 16px 14px;
+    padding: 0 20px 18px;
 
     @include raised-surface;
 
-    @media (width <= $page-width-phone) {
+    transition:
+        opacity $panel-rise,
+        translate $panel-rise;
+
+    @starting-style {
+        opacity: 0;
+        translate: 0 $panel-rise-distance;
+    }
+
+    @include phone {
         @include centered-box;
         width: auto;
         max-height: 85dvh;
@@ -56,54 +73,64 @@ settings {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 8px 0 4px;
-        margin-bottom: 4px;
+        padding: 12px 0 8px;
 
-        background: $bg-color-alt;
-        border-bottom: $edge;
+        background: $bg-raised;
     }
 
     h2 {
         margin: 0;
-        font-size: 20px;
+
+        @include sheet-heading;
+    }
+
+    // a quiet word, not a second surface
+    heading button {
+        margin-right: -12px;
+        padding: 0 12px;
+
+        color: $text-color-alt;
+
+        background: transparent;
+        border-color: transparent;
     }
 
     dlc-packs,
     bond-rewards {
         display: block;
+        padding-top: 16px;
 
         header {
-            padding-block: 12px 4px;
-
-            @include subheading;
-            font-size: 12px;
+            @include section-label;
+            margin-bottom: 4px;
         }
 
         label {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            min-height: $touch-target;
+            gap: 16px;
+            min-height: $row-height;
 
-            border-top: $edge;
+            border-top: $hairline-edge;
             cursor: pointer;
         }
     }
 
     last-saved {
         display: block;
-        padding-top: 12px;
+        margin-top: 16px;
+        padding-top: 14px;
 
-        font-size: 13px;
-        color: $text-color-alt;
+        @include field-label;
 
-        border-top: $edge;
+        border-top: $hairline-edge;
     }
 
+    // with no other lamp on this panel, a switch that's on is lit
     [role="switch"] {
-        $track-width: $touch-target;
-        $track-height: 26px;
+        $track-width: 50px;
+        $track-height: 30px;
         $thumb-inset: 3px;
 
         appearance: none;
@@ -113,10 +140,11 @@ settings {
         height: $track-height;
         margin: 0;
 
-        background: $bg-color;
-        border: $edge;
         border-radius: calc($track-height / 2);
         cursor: pointer;
+
+        @include well;
+        transition: background-color $hover-ease;
 
         &::after {
             content: "";
@@ -126,15 +154,18 @@ settings {
 
             background: $text-color-alt;
             border-radius: 50%;
-            transition: translate 0.15s;
+            box-shadow: 0 1px 3px $shadow-near;
+            transition:
+                translate $segment-slide,
+                background-color $segment-slide;
         }
 
         &:checked {
-            @include checked-input;
+            background: $lamp;
 
             &::after {
                 translate: $track-width - $track-height;
-                background: $bg-color;
+                background: $text-color;
             }
         }
     }

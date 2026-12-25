@@ -1,75 +1,135 @@
+@use "sass:map";
 @use "colors" as *;
+@use "icons" as *;
 @use "system" as *;
 
 @each $element, $color in $element-colors {
     [data-element="#{$element}"] {
         --element-color: #{$color};
+        --element-icon: #{map.get($element-icons, $element)};
     }
 }
 
+// The element gives a cell its colour and its icon; the affinity gives the
+// stamp over it, the same on every element: a bite for weak, a wall for
+// resist, a shield for null, a sword for repel, a swirl for drain
 elemental-affinities {
     element {
+        --stamp-size: 36px;
+        --plate-inset: 10px;
+        --plate-tint: 14%;
+        --icon-color: var(--element-color);
+        --icon-scale: 100%;
+        --bricks: #{$resist-bricks};
+
         display: grid;
         grid-template-areas:
             "stamp"
             "element"
             "affinity";
         place-items: center;
+        place-content: start center;
+        row-gap: 4px;
+        padding: var(--plate-inset) 4px 8px;
 
-        // at the foot of the cell, so the words line up across a row
-        // whether or not a stamp sits above them
-        place-content: end center;
+        font: 400 #{$text-size-caption}/#{$label-line-height} $body-font;
+        color: $text-color-alt;
+        text-transform: capitalize;
 
-        color: $text-color;
-        background: tint(var(--element-color), 14%, $bg-color);
+        background: tint(
+            var(--element-color),
+            var(--plate-tint),
+            $bg-color-alt
+        );
+        border-radius: $control-corner-radius;
 
-        // The affinity's stamp, cut from the element's colour
-        &::before {
-            content: "";
+        // the element's icon, over whatever the affinity lays behind it
+        &::before,
+        &::after {
             grid-area: stamp;
-            width: var(--element-stamp-size);
+            width: var(--stamp-size);
             aspect-ratio: 1;
-
-            background: var(--element-color);
-            mask: center / contain no-repeat;
         }
 
-        > name,
-        > acronym {
+        &::before {
+            content: "";
+            z-index: 1;
+
+            background: var(--icon-color);
+            mask: var(--element-icon) center / var(--icon-scale) no-repeat;
+        }
+
+        &::after {
+            background: var(--element-color);
+            mask: var(--affinity-layer) center / contain no-repeat;
+        }
+
+        > name {
             grid-area: element;
         }
 
         affinity {
             grid-area: affinity;
+
+            font: 600 #{$text-size-small}/#{$label-line-height} $rounded-font;
+            color: $text-color;
         }
 
+        // mostly a muted grey, each element still faintly its own
         &[data-affinity="normal"] {
-            color: $text-color-alt;
-            background: tint(var(--element-color), 12%, $affinity-normal);
+            --plate-tint: 6%;
+            --icon-color: #{tint(var(--element-color), 40%, $text-label)};
 
-            &::before {
-                content: none;
+            affinity {
+                color: $text-label;
             }
         }
 
-        &[data-affinity="weak"]::before {
-            mask-image: url("../stamps/broken-star.svg");
+        // the brightest cell, bitten through
+        &[data-affinity="weak"] {
+            --plate-tint: 20%;
+
+            mask:
+                linear-gradient(#000 0 0),
+                $weak-bite 50% var(--plate-inset) / var(--stamp-size) no-repeat;
+            mask-composite: exclude;
+
+            affinity {
+                font-weight: 700;
+            }
         }
 
-        &[data-affinity="resist"]::before {
-            mask-image: url("../stamps/shield.svg");
+        // dimmed, behind a wall
+        &[data-affinity="resist"] {
+            --plate-tint: 10%;
+
+            &::before {
+                opacity: 0.7;
+                mask:
+                    var(--element-icon) center / contain no-repeat,
+                    var(--bricks) center / contain no-repeat;
+                mask-composite: subtract;
+            }
         }
 
-        &[data-affinity="null"]::before {
-            mask-image: url("../stamps/no-sign.svg");
+        @each $affinity, $layer in $affinity-layers {
+            &[data-affinity="#{$affinity}"] {
+                --affinity-layer: #{$layer};
+                --icon-scale: 60%;
+
+                &::after {
+                    content: "";
+                }
+            }
         }
 
-        &[data-affinity="repel"]::before {
-            mask-image: url("../stamps/rebound.svg");
-        }
-
-        &[data-affinity="drain"]::before {
-            mask-image: url("../stamps/heart.svg");
+        // glowing from its centre, drawn in
+        &[data-affinity="drain"] {
+            background: radial-gradient(
+                circle,
+                tint(var(--element-color), 26%, $bg-color-alt),
+                tint(var(--element-color), 10%, $bg-color-alt)
+            );
         }
     }
 }

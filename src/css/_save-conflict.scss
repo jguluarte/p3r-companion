@@ -6,8 +6,8 @@ overlay {
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($bg-color, 50%);
-    backdrop-filter: blur(4px);
+    background: tint($bg-color, 60%);
+    backdrop-filter: blur(6px);
 
     // fixed doesn't cover the page while iOS scrolls it, so on touch
     // screens it reaches far past the bottom instead
@@ -19,36 +19,84 @@ overlay {
     }
 }
 
+// the two saves side by side as equal cards, each over its own button,
+// neither lit: which one is newer is for him to weigh
 save-conflict {
     @include centered-box;
     z-index: $overlay-layer;
-    padding: 20px;
 
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-areas:
+        "question question"
+        "local cloud"
+        "load-local load-cloud";
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
+    width: min(520px, calc(100vw - 2 * #{$page-side-margin}));
+    padding: 24px;
 
     @include raised-surface;
 
-    header,
-    save {
-        flex-basis: 100%;
+    @starting-style {
+        opacity: 0;
+        scale: 0.98;
+    }
+
+    transition:
+        opacity $panel-rise,
+        scale $panel-rise;
+
+    @include phone {
+        grid-template-areas:
+            "question"
+            "local"
+            "load-local"
+            "cloud"
+            "load-cloud";
+        grid-template-columns: 1fr;
     }
 
     header {
-        @include title;
-        margin: 0;
+        grid-area: question;
+        margin-bottom: 8px;
+
+        @include sheet-heading;
     }
 
     save {
-        color: $text-color-alt;
+        min-height: 96px;
+        padding: 16px;
+
+        font-size: $text-size-small;
+        color: $text-label;
+
+        @include well;
+        border-radius: $control-corner-radius;
+
+        &:first-of-type {
+            grid-area: local;
+        }
+
+        &:last-of-type {
+            grid-area: cloud;
+        }
     }
 
     time {
+        display: block;
+        margin-top: 6px;
+
+        font-size: $text-size-reading;
+        font-weight: 600;
+        line-height: 1.35;
         color: $text-color;
     }
 
-    button {
-        flex: 1;
+    button:first-of-type {
+        grid-area: load-local;
+    }
+
+    button:last-of-type {
+        grid-area: load-cloud;
     }
 }

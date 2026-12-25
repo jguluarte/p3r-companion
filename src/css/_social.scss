@@ -3,10 +3,9 @@
 
 bonus {
     display: block;
-    margin: 0 4px $box-gap;
+    max-width: 70ch;
+    margin: -4px 0 $sheet-gap;
 
-    font-size: 14px;
-    font-style: italic;
     color: $text-color-alt;
 }
 
@@ -15,32 +14,61 @@ social-bond-list {
 
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
-    gap: $box-gap;
-    margin-bottom: $box-gap;
+    gap: $sheet-gap;
+    margin-bottom: $sheet-gap;
 }
 
+// a bond's Arcana and rank, its rank lit along a bar, and who it's with
 social-bond {
-    @include box;
+    $segment-size: 6px;
 
+    position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 8px;
+    align-content: start;
+    gap: 10px 12px;
+    min-height: 132px;
 
-    border-left: 3px solid var(--arcana-color);
+    @include sheet;
+
+    // the Arcana's colour, in a rounded bar clear of the card's corners
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 20px auto 20px 0;
+        width: 3px;
+
+        background: var(--arcana-color);
+        border-radius: 0 2px 2px 0;
+    }
 
     arcana {
-        @include tag;
-
-        --tag-color: var(--arcana-color);
-
-        justify-self: start;
-        border-radius: $arcana-corner-radius;
+        @include arcana-mark;
+        font-size: $text-size-label;
     }
 
     rank {
-        @include label;
-        color: $text-color-alt;
+        @include field-label;
+        font-variant-numeric: tabular-nums;
+    }
+
+    bar {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(10, $segment-size);
+        gap: 5px;
+
+        segment {
+            height: $segment-size;
+
+            background: $bg-lit;
+            border-radius: 50%;
+
+            &.lit {
+                background: var(--arcana-color);
+            }
+        }
     }
 
     character,
@@ -49,15 +77,20 @@ social-bond {
     }
 
     character {
-        font-size: 20px;
-        font-weight: 700;
+        font: 700 #{$text-size-name}/#{$heading-line-height} $rounded-font;
     }
 
     reward {
-        font-size: 14px;
+        padding-top: 10px;
+
+        font-size: $text-size-tab;
+        color: $text-color-alt;
+
+        border-top: $hairline-edge;
 
         title {
             display: block;
+            margin-bottom: 2px;
 
             @include field-label;
         }
