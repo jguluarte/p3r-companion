@@ -1,12 +1,3 @@
-import jsyaml from "js-yaml";
-import chartYaml from "@data/arcana_chart.yaml?raw";
-
-import * as schema from "@js/fusion/schema.js";
-
-const ARCANA_CHART = schema.Chart.parse(jsyaml.load(chartYaml));
-
-const mixArcana = (first, second) => ARCANA_CHART[first][second];
-
 const fusionLevel = (first, second) =>
     Math.floor((first.level + second.level) / 2) + 1;
 
@@ -15,16 +6,18 @@ const byLevel = (first, second) => first.level - second.level;
 const hasTwoIngredients = (special) => special.recipe.length === 2;
 
 export class NormalFusion {
+    #chart;
     #personas;
     #results;
     #twoPersonaSpecials;
 
-    constructor(personas) {
+    constructor(chart, personas) {
         const results = personas
             .filter((persona) => !persona.isSpecialFusion)
             .toSorted(byLevel);
         const specials = personas.filter((persona) => persona.isSpecialFusion);
 
+        this.#chart = chart;
         this.#personas = personas;
         this.#results = Map.groupBy(results, (persona) => persona.arcana);
         this.#twoPersonaSpecials = specials.filter(hasTwoIngredients);
@@ -59,7 +52,7 @@ export class NormalFusion {
 
         if (special) return special;
 
-        const arcana = mixArcana(first.arcana, second.arcana);
+        const arcana = this.#chart[first.arcana][second.arcana];
 
         if (!arcana) return null;
 

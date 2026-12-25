@@ -3,7 +3,9 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { NormalFusion } from "@js/fusion/fusion.js";
     import * as fixture from "@js/persona/test/fixtures.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Fusions from "../fusions/Fusions.svelte";
 
@@ -30,10 +32,18 @@
     const game = new Game(personas, { persona: registered });
     const page = { data: { game } };
 
+    async function loadNormalFusion({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const chart = await loadArcanaChartFromYAML();
+
+        data.normalFusion = new NormalFusion(chart, personas);
+    }
+
     const { Story } = defineMeta({
         title: "Personas/Fusions",
         component: Fusions,
         render: inPersona,
+        beforeEach: loadNormalFusion,
         args: { persona: fixture.jackFrost },
         ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });
