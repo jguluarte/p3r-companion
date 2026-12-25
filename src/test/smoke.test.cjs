@@ -59,6 +59,14 @@ test.describe("a new game", () => {
         await expect(page.getByText(noBond)).toBeVisible();
     });
 
+    test("lists the skills on the Skills page", async ({ page }) => {
+        await page.getByRole("link", { name: "Skills" }).click();
+
+        const skills = page.getByRole("list", { name: "Skills" });
+
+        await expect(skills.getByRole("listitem")).not.toHaveCount(0);
+    });
+
     test("lists more Personas with a DLC pack on", async ({ page }) => {
         await page.getByRole("link", { name: "Personas" }).click();
 

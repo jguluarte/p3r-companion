@@ -131,8 +131,15 @@ $unregistered-opacity: 0.7;
     text-underline-offset: $underline-offset;
 }
 
-// a row of a skill's details, in the colour of its type
+// a row of a skill's details, laid on its list's columns, in the colour of
+// its type
 @mixin skill-details {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    row-gap: 2px;
+
     @each $type, $color in $skill-type-colors {
         &[data-type="#{$type}"] {
             --type-color: #{$color};
@@ -290,6 +297,7 @@ button {
 }
 
 input[type="search"] {
+    width: 100%;
     min-height: $touch-target;
     padding: 0 12px;
 
@@ -359,12 +367,6 @@ body {
 
                 &:has([aria-current="page"]) {
                     @include selected-tab;
-                }
-
-                &[aria-disabled="true"] {
-                    place-items: center;
-                    opacity: 0.4;
-                    cursor: default;
                 }
 
                 a {
@@ -1162,12 +1164,6 @@ main {
             grid-template-columns: $columns;
 
             move {
-                grid-column: 1 / -1;
-                display: grid;
-                grid-template-columns: subgrid;
-                align-items: baseline;
-                row-gap: 2px;
-
                 @include skill-details;
             }
 
@@ -1187,6 +1183,11 @@ main {
 section {
     header {
         @include title;
+    }
+
+    none {
+        display: block;
+        margin-block: $box-gap;
     }
 }
 
@@ -1446,6 +1447,33 @@ persona-list {
 
                 border-color: var(--arcana-color);
             }
+        }
+    }
+}
+
+// ===========================
+// Skills
+// ===========================
+
+skill-list {
+    $inset: 10px;
+
+    display: grid;
+    grid-template-columns: [name] auto [type] auto [cost] 1fr;
+    column-gap: 2 * $inset;
+    margin-block: $box-gap;
+    font-size: 14px;
+
+    @include list-box;
+
+    skill {
+        padding: $inset;
+        border-left: 4px solid var(--type-color);
+
+        @include skill-details;
+
+        & + skill {
+            border-top: $edge;
         }
     }
 }
