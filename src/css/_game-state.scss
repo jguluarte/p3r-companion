@@ -17,13 +17,13 @@
 
     font: 13px/1.2 $body-font;
     text-align: left;
-    color: $text-color-alt;
+    color: $text-secondary;
 
-    background: $bg-color;
+    background: $surface-page;
     border-color: transparent;
 
     &:hover {
-        border-color: $border;
+        border-color: $edge;
     }
 
     @media (width >= $page-width-tablet) {
@@ -32,11 +32,11 @@
 
     @media (width < $page-width-tablet) {
         min-height: $bar-button-size;
-        border-color: $border;
+        border-color: $edge;
     }
 
     b {
-        color: $text-color;
+        color: $text-primary;
         font-weight: 600;
     }
 

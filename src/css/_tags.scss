@@ -6,7 +6,7 @@ $arcana-corner-radius: 10px;
 
 // a label boxed in its --tag-color, dim until its value sets one
 @mixin tag {
-    --tag-color: #{$text-color-alt};
+    --tag-color: #{$text-secondary};
 
     padding: 4px 7px 3px;
 

@@ -13,7 +13,7 @@ bonus {
 
     font-size: 14px;
     font-style: italic;
-    color: $text-color-alt;
+    color: $text-secondary;
 }
 
 social-bond-list {
@@ -46,7 +46,7 @@ social-bond {
 
     rank {
         @include label;
-        color: $text-color-alt;
+        color: $text-secondary;
     }
 
     character,

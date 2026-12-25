@@ -10,7 +10,7 @@ section {
 
     none {
         display: block;
-        color: $text-color-alt;
+        color: $text-secondary;
     }
 
     > input[type="search"] {
@@ -24,7 +24,7 @@ section {
             top: var(--header-height);
             z-index: 1;
 
-            box-shadow: 0 0 0 $box-gap $bg-color;
+            box-shadow: 0 0 0 $box-gap $surface-page;
         }
     }
 }

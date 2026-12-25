@@ -76,8 +76,8 @@ persona-list {
         }
 
         @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+        color: $text-secondary;
+        background: $surface-box;
 
         heading {
             grid-column: arcana / level;
@@ -88,7 +88,7 @@ persona-list {
         $pill-edge: 45%;
 
         padding-block: 2px;
-        border-top: $edge;
+        border-top: $hairline;
         border-left-color: var(--arcana-color);
 
         > name {
@@ -104,14 +104,14 @@ persona-list {
         level {
             font: $label-font;
             font-size: 13px;
-            color: $text-color-alt;
+            color: $text-secondary;
         }
 
         arcana,
         tag {
             @include label;
 
-            border: $edge;
+            border: $hairline;
         }
 
         arcana {
@@ -131,7 +131,7 @@ persona-list {
             tag {
                 padding: 2px 5px;
 
-                color: $text-color-alt;
+                color: $text-secondary;
 
                 border-radius: 6px;
 

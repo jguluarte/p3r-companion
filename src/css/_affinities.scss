@@ -23,8 +23,8 @@ elemental-affinities {
         // whether or not a stamp sits above them
         place-content: end center;
 
-        color: $text-color;
-        background: tint(var(--element-color), 14%, $bg-color);
+        color: $text-primary;
+        background: tint(var(--element-color), 14%, $surface-page);
 
         // The affinity's stamp, cut from the element's colour
         &::before {
@@ -47,7 +47,7 @@ elemental-affinities {
         }
 
         &[data-affinity="normal"] {
-            color: $text-color-alt;
+            color: $text-secondary;
             background: tint(var(--element-color), 12%, $affinity-normal);
 
             &::before {

@@ -1,121 +1,144 @@
 @use "sass:map";
 
-// Backgrounds
-$bg-color: #071330;
-$bg-color-alt: #0c1d45;
+// Surfaces, from the deepest well up to what floats over the page
+$surface-sunken: #040d27;
+$surface-page: #071330;
+$surface-box: #0c1d45;
+$surface-raised: #132755;
 
-// Text
-$text-color: #eaf2ff;
-$text-color-alt: #93a6cc;
+// Edges: the hairline between rows, and the stronger rule a head, a day or
+// a row of tabs stands on
+$edge: #1d3266;
+$edge-strong: #354b7e;
 
-// Edges and highlights
-$border: #1d3266;
-$accent: #38d1ff;
+// Text, in steps of ink: words to read, what labels them, and what recedes
+$text-primary: #eaf2ff;
+$text-secondary: #93a6cc;
+$text-tertiary: #7a8cb1;
 
-// Shadows
+// What is live: the game's now, where you are, what is on
+$now: #38d1ff;
+
 $shadow: #0009;
 
 // Palette
-$scarlet: #ff6a50;
-$salmon: #ff9d8a;
-$peach: #ffa371;
-$orange: #f8ab5e;
-$amber: #e9b452;
+$ivory: #f7f4e6;
+$bone: #e2e0d7;
+$parchment: #dec79f;
+$pale-gold: #fff1b8;
+$gold: #fbd44b;
 $sunflower: #ffd166;
-$mustard: #d5be51;
-$lemon: #f3e657;
-$almond: #faeecd;
-$olive: #bec65d;
-$pistachio: #a2ce72;
-$light-green: #8fdc7a;
-$fern: #84d48a;
-$emerald: #64d8a4;
-$teal: #42d9bf;
-$turquoise: #2ad7d7;
-$cyan: #31d4ed;
-$sky-blue: #4fceff;
-$light-blue: #6ec6ff;
-$baby-blue: #9fd3ff;
-$light-cornflower: #92bfff;
-$light-steel-blue: #a9b8d8;
-$slate: #4a5f8f;
-$charcoal: #2e333d;
-$cornflower: #7aa2ff;
-$navy: #13285a;
-$periwinkle: #abb7ff;
-$lavender: #c1adff;
-$violet: #b49bff;
-$purple: #ae6dee;
-$mauve: #d7a6fc;
-$lilac: #e7a8ff;
-$plum: #e9a0eb;
-$orchid: #f79bd5;
+$volt-yellow: #e8f04a;
+$chartreuse: #bce764;
+$olive-drab: #adac68;
+$tawny: #eba448;
+$amber: #ffa31a;
+$auburn: #d08045;
+$ember: #f2783f;
+$flame-red: #ff5b44;
+$crimson: #f14d4f;
+$cherry: #ff3d5f;
+$watermelon: #ff6b8b;
+$dawn-coral: #ff9e8d;
+$hot-pink: #f8719c;
+$rose: #fca7c5;
 $carnation: #ff9ad5;
-$bubblegum: #ff99bc;
-$rose: #ff6b8b;
-$salmon-pink: #ff99a3;
+$magenta: #e666b4;
+$ash-mauve: #b39abf;
+$violet: #b77ff2;
+$amethyst: #a46cff;
+$wisteria: #b49bff;
+$soft-violet: #ad9efe;
+$iris: #bab4f8;
+$silver-lilac: #dddaf7;
+$blue-violet: #818ffe;
+$indigo: #738de9;
+$clear-blue: #5f9dff;
+$light-steel-blue: #a9b8d8;
+$steel: #94b6ce;
+$frost: #b4ebff;
+$pale-aqua: #97e7f3;
+$aqua: #4ff7f2;
+$deep-teal: #48b0b4;
+$jade: #0cd6ac;
+$pale-mint: #98f1c6;
+$spring-green: #5be9a2;
+$leaf-green: #6ace7c;
+$light-green: #8fdc7a;
+
+// Signals: what he can lose, what to take care over, and money
+$missable: $cherry;
+$caution: $amber;
+$money: $sunflower;
+
+// The words on a signal's plate
+$ink-on-signal: $surface-sunken;
+
+// The Dark Hour, and the tower it opens
+$night: $wisteria;
+
+// Persona lines, in the Velvet Room's blue
+$compendium: $blue-violet;
 
 // Tags
-$dlc: $cornflower;
-$story: $lilac;
+$dlc: $text-secondary;
+$story: $text-secondary;
 
 // Schedule entries with no type
-$plain: $slate;
+$plain: $edge-strong;
 
 // A trophy's name on the line that earns it
 $trophy: $sunflower;
 
-// Persona lines, in the Velvet Room's blue
-$velvet: $cornflower;
-
 // Stat bars
-$bar-track: $navy;
+$bar-track: $surface-sunken;
 
 // The grey a normal affinity fades its element into
-$affinity-normal: $charcoal;
+$affinity-normal: $edge-strong;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
 }
 
-// Arcana, keyed as arcana.yaml names them
+// Arcana, keyed as arcana.yaml names them, each for what its card means
 $arcana-colors: (
-    "fool": $salmon-pink,
-    "magician": $mustard,
-    "priestess": $teal,
-    "empress": $light-cornflower,
-    "emperor": $orchid,
-    "hierophant": $orange,
-    "lovers": $fern,
-    "chariot": $sky-blue,
-    "justice": $mauve,
-    "hermit": $salmon,
-    "fortune": $olive,
-    "strength": $turquoise,
-    "hanged man": $periwinkle,
-    "death": $bubblegum,
-    "temperance": $amber,
-    "devil": $emerald,
-    "tower": $light-blue,
-    "star": $plum,
-    "moon": $peach,
-    "sun": $pistachio,
-    "judgement": $cyan,
-    "aeon": $lavender,
+    "fool": $ivory,
+    "magician": $violet,
+    "priestess": $indigo,
+    "empress": $leaf-green,
+    "emperor": $magenta,
+    "hierophant": $parchment,
+    "lovers": $rose,
+    "chariot": $clear-blue,
+    "justice": $steel,
+    "hermit": $olive-drab,
+    "fortune": $chartreuse,
+    "strength": $tawny,
+    "hanged man": $deep-teal,
+    "death": $ash-mauve,
+    "temperance": $iris,
+    "devil": $crimson,
+    "tower": $ember,
+    "star": $pale-aqua,
+    "moon": $silver-lilac,
+    "sun": $gold,
+    "judgement": $dawn-coral,
+    "aeon": $pale-mint,
 );
 
-// Elements, keyed as constants.js names them
+// Elements, keyed as constants.js names them. Slash, strike and pierce
+// share the one auburn, and their icons tell them apart
 $element-colors: (
-    "slash": $cornflower,
-    "strike": $orange,
-    "pierce": $teal,
-    "fire": $scarlet,
-    "ice": $baby-blue,
-    "elec": $lemon,
-    "wind": $light-green,
-    "light": $almond,
-    "dark": $purple,
-    "almighty": $orchid,
+    "slash": $auburn,
+    "strike": $auburn,
+    "pierce": $auburn,
+    "fire": $flame-red,
+    "ice": $frost,
+    "elec": $volt-yellow,
+    "wind": $spring-green,
+    "light": $pale-gold,
+    "dark": $amethyst,
+    "almighty": $bone,
 );
 
 // Skill types, keyed as constants.js names them. A skill of an element
@@ -123,10 +146,10 @@ $element-colors: (
 $skill-type-colors: map.merge(
     $element-colors,
     (
-        "ailment": $olive,
-        "recovery": $salmon-pink,
-        "support": $lavender,
-        "passive": $light-steel-blue,
+        "ailment": $hot-pink,
+        "recovery": $aqua,
+        "support": $soft-violet,
+        "passive": $text-secondary,
     )
 );
 
@@ -137,21 +160,21 @@ $social-stats: academics, charm, courage;
 $schedule-color: (
     "stat": $carnation,
     "job": $sunflower,
-    "persona": $velvet,
-    "fusion": $velvet,
-    "request": $teal,
-    "linked episode": $rose,
+    "persona": $compendium,
+    "fusion": $compendium,
+    "request": $jade,
+    "linked episode": $watermelon,
 );
 
 // Flags that colour their line, keyed as constants.js names them
 $flag-color: (
-    "money": $sunflower,
-    "warning": $sunflower,
+    "money": $money,
+    "warning": $caution,
 );
 
 // Places, keyed as schedule.yaml names them
 $location-color: (
     "dorm": $light-green,
     "school": $light-steel-blue,
-    "tartarus": $violet,
+    "tartarus": $night,
 );

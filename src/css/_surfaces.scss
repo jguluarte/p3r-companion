@@ -1,7 +1,7 @@
 @use "colors" as *;
 @use "screen" as *;
 
-$edge: 1px solid $border;
+$hairline: 1px solid $edge;
 
 $box-gap: 12px;
 $box-inset: 12px;
@@ -11,16 +11,16 @@ $box-corner-radius: 10px;
 @mixin box {
     padding: $box-inset;
 
-    background: $bg-color-alt;
-    border: $edge;
+    background: $surface-box;
+    border: $hairline;
     border-radius: $box-corner-radius;
 }
 
 // the box a list of rows, such as the Persona list, is drawn in, its rows
 // running to its edges
 @mixin list-box {
-    background: $bg-color-alt;
-    border: $edge;
+    background: $surface-box;
+    border: $hairline;
     border-radius: 12px;
     overflow: clip;
 }
@@ -33,8 +33,8 @@ $overlay-layer: $header-layer + 1;
 
 // a surface drawn above the page, such as the settings
 @mixin raised-surface {
-    background: $bg-color-alt;
-    border: $edge;
+    background: $surface-box;
+    border: $hairline;
     border-radius: 14px;
     box-shadow: 0 16px 40px $shadow;
 }

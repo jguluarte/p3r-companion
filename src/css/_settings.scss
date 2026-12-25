@@ -16,7 +16,7 @@ button.settings {
     width: $settings-button-size;
     min-height: $settings-button-size;
     padding: 0;
-    background: $bg-color;
+    background: $surface-page;
 
     // the touch target reaches past the drawn button
     &::before {
@@ -26,7 +26,7 @@ button.settings {
     }
 
     &[aria-expanded="true"] {
-        border-color: $accent;
+        border-color: $now;
     }
 }
 
@@ -66,8 +66,8 @@ settings {
         padding: 8px 0 4px;
         margin-bottom: 4px;
 
-        background: $bg-color-alt;
-        border-bottom: $edge;
+        background: $surface-box;
+        border-bottom: $hairline;
     }
 
     h2 {
@@ -93,7 +93,7 @@ settings {
             gap: 12px;
             min-height: $touch-target;
 
-            border-top: $edge;
+            border-top: $hairline;
             cursor: pointer;
         }
     }
@@ -103,9 +103,9 @@ settings {
         padding-top: 12px;
 
         font-size: 13px;
-        color: $text-color-alt;
+        color: $text-secondary;
 
-        border-top: $edge;
+        border-top: $hairline;
     }
 
     [role="switch"] {
@@ -120,8 +120,8 @@ settings {
         height: $track-height;
         margin: 0;
 
-        background: $bg-color;
-        border: $edge;
+        background: $surface-page;
+        border: $hairline;
         border-radius: calc($track-height / 2);
         cursor: pointer;
 
@@ -131,7 +131,7 @@ settings {
             inset: $thumb-inset auto $thumb-inset $thumb-inset;
             aspect-ratio: 1;
 
-            background: $text-color-alt;
+            background: $text-secondary;
             border-radius: 50%;
             transition: translate 0.15s;
         }
@@ -141,7 +141,7 @@ settings {
 
             &::after {
                 translate: $track-width - $track-height;
-                background: $bg-color;
+                background: $surface-page;
             }
         }
     }

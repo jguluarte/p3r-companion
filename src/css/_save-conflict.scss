@@ -11,7 +11,7 @@ overlay {
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($bg-color, 50%);
+    background: tint($surface-page, 50%);
     backdrop-filter: blur(4px);
 
     // fixed doesn't cover the page while iOS scrolls it, so on touch
@@ -46,11 +46,11 @@ save-conflict {
     }
 
     save {
-        color: $text-color-alt;
+        color: $text-secondary;
     }
 
     time {
-        color: $text-color;
+        color: $text-primary;
     }
 
     button {

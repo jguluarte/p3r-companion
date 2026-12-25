@@ -21,13 +21,13 @@
 
     cost {
         font: 0.8em $mono-font;
-        color: $text-color-alt;
+        color: $text-secondary;
         text-wrap-mode: nowrap;
     }
 
     description {
         font-size: 0.875em;
         font-style: italic;
-        color: $text-color-alt;
+        color: $text-secondary;
     }
 }

@@ -20,12 +20,12 @@ $underline-offset: 3px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: $text-color-alt;
+    color: $text-secondary;
 }
 
 // what a fact is, such as a Persona's level, in plain words by its value
 @mixin field-label {
-    color: $text-color-alt;
+    color: $text-secondary;
 }
 
 @mixin title {
@@ -34,7 +34,7 @@ $underline-offset: 3px;
     font-size: 26px;
     font-weight: 700;
     letter-spacing: $title-tracking;
-    color: $accent;
+    color: $now;
 }
 
 @mixin time-of-day {
@@ -58,6 +58,6 @@ $underline-offset: 3px;
 
 // an activity's words once it is completed
 @mixin completed {
-    color: $text-color-alt;
+    color: $text-secondary;
     text-decoration: line-through;
 }

@@ -19,13 +19,13 @@ main {
         // each tab outlined on the box's edge, and the chosen one filled as
         // the box is
         @mixin page-tab {
-            border-top: $edge;
-            border-inline: $edge;
+            border-top: $hairline;
+            border-inline: $hairline;
             border-start-start-radius: $box-corner-radius;
             border-start-end-radius: $box-corner-radius;
 
             &[aria-selected="true"] {
-                background: $bg-color-alt;
+                background: $surface-box;
             }
         }
 
@@ -106,7 +106,7 @@ main {
         value,
         item {
             font-weight: 700;
-            color: $text-color;
+            color: $text-primary;
         }
 
         value {
@@ -249,7 +249,7 @@ main {
                 align-self: end;
                 height: 1cap;
                 font-size: var(--name-size);
-                box-shadow: inset 0 -1px $border;
+                box-shadow: inset 0 -1px $edge;
 
                 @media (width <= $page-width-phone) {
                     grid-column: 1 / -1;
@@ -382,7 +382,7 @@ main {
             }
 
             &[data-registered="false"] {
-                color: $text-color-alt;
+                color: $text-secondary;
                 opacity: $unregistered-opacity;
             }
         }
@@ -402,7 +402,7 @@ main {
                 display: grid;
                 grid-auto-columns: 1fr;
                 grid-auto-flow: column;
-                border-bottom: $edge;
+                border-bottom: $hairline;
             }
 
             @include one-panel-at-a-time {
@@ -462,14 +462,14 @@ main {
 
                 // a gap of the box's own surface around it, which the rows
                 // scrolling under it go behind
-                box-shadow: 0 0 0 var(--title-gap) $bg-color-alt;
+                box-shadow: 0 0 0 var(--title-gap) $surface-box;
 
                 // where its list is drawn in a box, the rows also scroll
                 // through the box's inset above it, so the surface reaches
                 // that far all round, with as much room under it
                 @include room-for-both-panels {
                     margin-bottom: calc($box-inset - var(--title-gap));
-                    box-shadow: 0 0 0 $box-inset $bg-color-alt;
+                    box-shadow: 0 0 0 $box-inset $surface-box;
                 }
             }
 
@@ -503,7 +503,7 @@ main {
         elemental-affinities {
             display: grid;
             grid-template-columns: repeat(var(--element-columns), 1fr);
-            border: $edge;
+            border: $hairline;
             border-radius: $box-corner-radius;
             overflow: clip;
 
@@ -524,7 +524,7 @@ main {
 
                 text-transform: capitalize;
 
-                border-right: $edge;
+                border-right: $hairline;
 
                 &::before {
                     width: min(var(--element-stamp-size), 100cqi);
@@ -544,7 +544,7 @@ main {
                     }
 
                     &:nth-child(-n + 5) {
-                        border-bottom: $edge;
+                        border-bottom: $hairline;
                     }
                 }
 
@@ -573,7 +573,7 @@ main {
                 acronym {
                     font-size: 13px;
                     font-weight: 600;
-                    color: $text-color-alt;
+                    color: $text-secondary;
                 }
 
                 bar {

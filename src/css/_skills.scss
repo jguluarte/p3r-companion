@@ -53,8 +53,8 @@ skill-list {
         align-items: center;
 
         @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
+        color: $text-secondary;
+        background: $surface-box;
 
         button {
             padding: 0;
@@ -69,7 +69,7 @@ skill-list {
         }
 
         [aria-sort] button {
-            color: $text-color;
+            color: $text-primary;
         }
 
         [aria-sort="ascending"] button::after {
@@ -91,7 +91,7 @@ skill-list {
         align-items: baseline;
         row-gap: 2px;
         padding-block: 10px;
-        border-top: $edge;
+        border-top: $hairline;
         border-left-color: var(--type-color);
 
         @include skill-details;
@@ -113,8 +113,8 @@ skill-list {
         grid-column: 1 / -1;
         padding: 12px var(--cell-inset);
 
-        color: $text-color-alt;
+        color: $text-secondary;
 
-        border-top: $edge;
+        border-top: $hairline;
     }
 }

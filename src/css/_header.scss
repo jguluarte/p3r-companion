@@ -24,8 +24,8 @@ body {
         gap: 0 12px;
         padding-top: 4px;
         padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
-        border-bottom: $edge;
+        background: $surface-box;
+        border-bottom: $hairline;
 
         @media (width < $page-width-tablet) {
             row-gap: 6px;
@@ -44,7 +44,7 @@ body {
             flex: 1 1 400px;
 
             @media (width < $page-width-tablet) {
-                border-top: $edge;
+                border-top: $hairline;
             }
 
             tab {
