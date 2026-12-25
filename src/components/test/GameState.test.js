@@ -3,7 +3,8 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import { april21 } from "@js/schedule/test/fixtures.js";
+import { Timeline } from "@js/schedule/timeline.js";
+import { april21, april22 } from "@js/schedule/test/fixtures.js";
 
 import GameState from "@components/GameState.svelte";
 
@@ -17,8 +18,7 @@ function renderGameState(game) {
 }
 
 describe("the game state button", () => {
-    const schedule = april21.activities;
-    const [firstActivity] = schedule;
+    const { activities: schedule } = new Timeline([april21, april22]);
 
     test("shows the game's date and time of day", () => {
         const button = renderGameState(new Game({ schedule }));
@@ -30,9 +30,9 @@ describe("the game state button", () => {
         const game = new Game({ schedule });
         const button = renderGameState(game);
 
-        game.activities.complete(firstActivity);
+        april21.activities.forEach((line) => game.activities.complete(line));
         flushSync();
 
-        expect(button.textContent).toBe("4/21 ~ Dark Hour");
+        expect(button.textContent).toBe("4/22 ~ Evening");
     });
 });
