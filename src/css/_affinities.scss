@@ -74,8 +74,8 @@ element {
         text-transform: capitalize;
     }
 
-    // Weak is the one he looks for: the only plate that fills its square, and
-    // the only word in the element's colour
+    // Weak is the one the player looks for: the only plate that fills its
+    // square, and the only word in the element's colour
     affinity {
         @include tag-words(10px, 0.12em);
         color: $text;

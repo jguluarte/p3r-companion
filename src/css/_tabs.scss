@@ -32,9 +32,9 @@ tablist {
         &[aria-selected="true"] {
             color: $text-bright;
 
-            background: var(--panel-fill, $card-face);
+            background: $card-face;
             border-color: $edge-strong;
-            border-bottom-color: var(--panel-fill, $card-face);
+            border-bottom-color: $card-face;
             box-shadow: inset 0 2px 0 $on;
         }
     }

@@ -133,13 +133,23 @@ social-bond {
             @include field-label;
         }
 
+        // what the bond gives, each on a line of its own
+        a,
+        item name {
+            display: block;
+            color: $text;
+        }
+
         a {
             font-weight: 600;
-            color: $text;
         }
 
         item {
             display: block;
+
+            name {
+                font-weight: 500;
+            }
         }
     }
 }

@@ -30,7 +30,9 @@
             You can fuse <PersonaLink persona={rewardPersona} />
 
             {#if arcana.rewardItem}
-                <item>You also get the item {arcana.rewardItem}</item>
+                <item>
+                    You also get the item <name>{arcana.rewardItem}</name>
+                </item>
             {/if}
         </reward>
     {/if}

@@ -24,11 +24,20 @@
 }
 
 skill-list {
-    $columns: [name] minmax(140px, 232px) [type] 160px [cost] 64px;
+    --name-widest: 232px;
+    --type-width: 160px;
 
     display: grid;
-    grid-template-columns: $columns [description] 1fr;
+    grid-template-columns:
+        [name] minmax(140px, var(--name-widest)) [type] var(--type-width)
+        [cost] 64px [description] 1fr;
     column-gap: 20px;
+
+    // an iPad upright gives what a skill does more of the row
+    @media (width < $page-width-tablet-landscape) {
+        --name-widest: 200px;
+        --type-width: 132px;
+    }
 
     // on a phone a skill's description runs under its name, type and cost
     @media (width < $page-width-tablet) {
@@ -66,13 +75,17 @@ skill-list {
     columns {
         $sort-arrow-size: 12px;
 
+        // round a sorting column's words, for the keyboard's ring
+        $ring-room: 6px;
+
         @include column-heads;
 
         button {
             display: flex;
             align-items: center;
             gap: 4px;
-            padding: 0;
+            margin-inline: -$ring-room;
+            padding: 0 $ring-room;
 
             font: inherit;
             letter-spacing: inherit;
@@ -81,6 +94,12 @@ skill-list {
 
             background: none;
             border: 0;
+
+            // the button is as tall as the head, so its ring is drawn
+            // inside it, clear of the filters under it
+            &:focus-visible {
+                outline-offset: -2px;
+            }
 
             &::after {
                 content: "";
@@ -127,7 +146,7 @@ skill-list {
 
         @media (width < $page-width-tablet) {
             display: flex;
-            gap: 4px;
+            gap: 12px;
 
             input {
                 flex: 1;

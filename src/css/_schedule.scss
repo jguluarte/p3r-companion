@@ -151,6 +151,11 @@ month {
                 @media (width <= $page-width-phone) {
                     flex-basis: 100%;
                 }
+
+                // a line with no tags starts with its words
+                &:empty {
+                    display: none;
+                }
             }
 
             // A tag's form says what sort of tag it is: a filled chip for
@@ -274,10 +279,6 @@ month {
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             column-gap: 16px;
             padding-left: $line-text-inset;
-
-            @media (width <= $page-width-phone) {
-                padding-left: 0;
-            }
         }
 
         // a Persona to register: the check box that registers it, then its
@@ -376,6 +377,7 @@ month {
 
             // each way through a line that branches, on a row of its own
             branch {
+                position: relative;
                 display: flex;
                 flex-wrap: wrap;
                 flex-basis: 100%;
@@ -384,8 +386,16 @@ month {
                 counter-reset: answer;
             }
 
+            // "or" hangs in the check box's column, so every way's answers
+            // start on one edge
             branch + branch::before {
                 content: "or";
+                position: absolute;
+                inset-block: 0;
+                left: -$line-text-inset;
+                display: grid;
+                place-content: center;
+                width: $check-box-size;
 
                 @include field-label;
             }

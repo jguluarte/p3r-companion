@@ -2,6 +2,7 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 @use "tables" as *;
 @use "tags" as *;
 @use "arcana" as *;
@@ -32,6 +33,7 @@ main {
         $card-width: 264px;
         $fusions-width: 342px;
         $section-gap: 24px;
+        $sign-size: 12px;
 
         display: grid;
         align-content: start;
@@ -417,7 +419,6 @@ main {
         fusions {
             $list-least-width: 320px;
             $list-gap: 24px;
-            $letter-edge: 2px;
             $both-lists-least-width: 2 * $list-least-width + $list-gap;
 
             container: fusions / inline-size;
@@ -426,13 +427,20 @@ main {
             column-gap: $list-gap;
             align-content: start;
 
-            // inside the Fusion panel, the lists' own panel is a step darker
-            @include one-panel-at-a-time {
-                --panel-fill: #{$rail};
-            }
-
             tablist {
                 grid-column: 1 / -1;
+
+                // inside the Fusion panel the lists' tabs stand on a rule,
+                // which the chosen tab breaks
+                @include one-panel-at-a-time {
+                    padding-inline: 0;
+                    margin-bottom: 0;
+                    border-bottom: $strong-edge;
+
+                    [role="tab"] {
+                        margin-bottom: -1px;
+                    }
+                }
             }
 
             // Each list is as tall as its lines, up to the room its row has,
@@ -447,7 +455,18 @@ main {
 
                 @include panel;
                 padding-block: 4px 8px;
-                background: var(--panel-fill, $card-face);
+
+                // Inside the Fusion panel a list has no frame of its own,
+                // so its rows get the panel's width. It scrolls, so it keeps
+                // its search's margin inside its edge
+                @include one-panel-at-a-time {
+                    margin-inline: -$field-margin;
+                    padding-inline: $field-margin;
+
+                    background: none;
+                    border: 0;
+                    border-radius: 0;
+                }
 
                 &[hidden] {
                     display: none;
@@ -459,13 +478,13 @@ main {
             }
 
             // over the rows, which scroll under it: its margin takes the
-            // panel's own fill
+            // panel's fill
             input {
                 position: sticky;
                 top: 0;
                 z-index: 1;
 
-                border-color: var(--panel-fill, $card-face);
+                border-color: $card-face;
             }
 
             // as tall as the search, so the rows start level in both lists
@@ -489,16 +508,10 @@ main {
                     display: none;
                 }
 
-                // a scrolling list clips at its edge, so it keeps a sliver
-                // of its own for the first letter of its name
                 group {
                     grid-row: 1 / -1;
                     grid-column: auto;
-                    margin-inline: -$letter-edge;
-                    padding: 0 $letter-edge;
-
-                    background: none;
-                    border: 0;
+                    padding-block: 0;
 
                     &[hidden] {
                         display: grid;
@@ -514,11 +527,12 @@ main {
             }
         }
 
-        // a recipe is a row of cards: this one and that one
+        // A recipe is a row of cards: this one and that one. The first
+        // half is wider by half the sign, so both names get the same room
         pair,
         fusion {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: calc(50% + $sign-size / 2) minmax(0, 1fr);
             gap: 8px;
             padding-block: 6px;
 
@@ -534,7 +548,7 @@ main {
                 content: "";
                 grid-area: sign;
 
-                @include drawing.drawn(var(--sign), 12px);
+                @include drawing.drawn(var(--sign), $sign-size);
                 color: $text-faint;
             }
         }
@@ -567,7 +581,7 @@ main {
             name {
                 grid-area: name;
 
-                font: 500 15px/1.2 $sans;
+                font: 600 15px/1.2 $sans;
                 overflow-wrap: anywhere;
                 color: $text-bright;
             }
@@ -585,9 +599,15 @@ main {
                 color: $text-dim;
             }
 
-            // which of a recipe's two he holds shows at a glance
+            // Which of a recipe's two the player holds shows at a glance:
+            // its card is filled and its name is brighter and heavier. A
+            // list with none held still reads
             &[data-registered="false"] {
-                name,
+                name {
+                    font-weight: 500;
+                    color: $text-dim;
+                }
+
                 level {
                     color: $text-faint;
                 }

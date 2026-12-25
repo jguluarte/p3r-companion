@@ -41,9 +41,10 @@ button {
     @include button;
 }
 
+// as wide as its column, with its margin outside
 input[type="search"] {
     @include search-field;
-    width: 100%;
+    width: calc(100% + 2 * $field-margin);
 }
 
 select {

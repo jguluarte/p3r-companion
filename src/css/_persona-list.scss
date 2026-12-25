@@ -7,28 +7,33 @@
 @use "arcana" as *;
 
 persona-list {
-    $name-columns: [card] auto [name] auto;
     $tags-column: [tags] minmax(0, 1fr);
     $level-column: [level] 40px;
+    $cell-gap: 12px;
 
-    // one cell for each element's affinity
-    $affinity-cell: 38px;
-    $affinity-cell-upright: 34px;
+    // A phone's columns. Each row lays these out for itself, so a tag
+    // follows its own name
+    $phone-columns: [card] auto [name] auto $tags-column $level-column;
 
+    // The name and Arcana columns are wide enough for the longest of each.
+    // They keep their widths, so no column moves as a search shortens the
+    // list. The affinities get a cell for each element
+    --name-width: 168px;
     --arcana-width: 170px;
-    --affinity-cell: #{$affinity-cell};
+    --affinity-cell: 38px;
 
     // who a Persona is on the left, how it fights on the right, and the
     // slack between them
     display: grid;
     grid-template-columns:
-        $name-columns [arcana] var(--arcana-width) $tags-column
-        $level-column [affinities] auto;
-    column-gap: 12px;
+        [card] auto [name] var(--name-width) [arcana] var(--arcana-width)
+        $tags-column $level-column [affinities] auto;
+    column-gap: $cell-gap;
 
     @include one-panel-at-a-time {
-        --arcana-width: 150px;
-        --affinity-cell: #{$affinity-cell-upright};
+        --name-width: 152px;
+        --arcana-width: 124px;
+        --affinity-cell: 34px;
     }
 
     columns,
@@ -144,7 +149,12 @@ persona-list {
 
     // a phone lists each Persona by its card, name and level
     @media (width < $page-width-tablet) {
-        grid-template-columns: $name-columns $tags-column $level-column;
+        grid-template-columns: $phone-columns;
+
+        persona {
+            grid-template-columns: $phone-columns;
+            column-gap: $cell-gap;
+        }
 
         :is(columns, persona) > :is(arcana, elemental-affinities) {
             display: none;

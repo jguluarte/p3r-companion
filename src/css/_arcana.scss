@@ -109,8 +109,8 @@ index {
 
 // A Persona's card as the Compendium holds it, small enough to lead a row:
 // printed solid once it is registered, and an empty slot until then. It is
-// one thing in both states, so it reads as what he holds and not as a box
-// to tick
+// one thing in both states, so it reads as what the player holds and not as
+// a box to tick
 compendium-card {
     $emblem-size: 14px;
     $slot-color: tint(var(--arcana-color), 65%);

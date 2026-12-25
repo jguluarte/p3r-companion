@@ -102,10 +102,12 @@ $field-margin: calc(($touch-target - $field-height) / 2);
 }
 
 // A text input or a select. Its box is the field's height, inside a clear
-// margin that takes it to a touch target
+// margin that takes it to a touch target. That margin hangs outside the
+// column the field is in, so its box starts on the column's edge
 @mixin field {
     appearance: none;
     height: $touch-target;
+    margin-inline: -$field-margin;
     padding: 0 $field-inset;
 
     font: 400 15px/1 $sans;
