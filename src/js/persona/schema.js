@@ -22,6 +22,8 @@ const bondTypes = Object.values(ARCANA).map((arcana) => [arcana, BondRank]);
 
 const Prerequisite = z.strictObject({
     dlc: z.string().optional(),
+    activity: listify(z.string()).optional(),
+    note: z.string().optional(),
     ...Object.fromEntries(bondTypes),
 });
 
