@@ -382,6 +382,39 @@ describe("a save the game makes", () => {
     });
 });
 
+describe("when the game was last saved", () => {
+    afterEach(() => localStorage.clear());
+    afterEach(() => vi.useRealTimers());
+
+    test("is unknown on a device that has saved nothing", async () => {
+        const game = await Game.load();
+
+        expect(game.lastSaved).toBeUndefined();
+    });
+
+    test("is the time of the save the game loads", async () => {
+        const lastNight = "2026-12-22T23:40:00.000Z";
+
+        Device.write({ last_modified: lastNight });
+
+        const game = await Game.load();
+
+        expect(game.lastSaved).toBe(lastNight);
+    });
+
+    test("is the time of the game's latest save", async () => {
+        const now = new Date(2026, 11, 24, 21, 41);
+
+        vi.useFakeTimers({ now, toFake: ["Date"] });
+
+        const game = await Game.load();
+
+        game.compendium.register(fixture.pixie);
+
+        expect(game.lastSaved).toBe(now.toISOString());
+    });
+});
+
 describe("the game with an account", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
