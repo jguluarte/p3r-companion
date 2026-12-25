@@ -4,7 +4,7 @@ import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
-import { everyDLCPack } from "@js/dlc/pack.js";
+import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -69,6 +69,10 @@ export class Game {
         return ranks;
     });
 
+    availablePersonas = $derived(
+        [...this.personas.values()].filter(this.#isAvailable),
+    );
+
     constructor({ personas, bondRankUps, save, account, conflict } = {}) {
         this.personas = personas ?? new Map();
         this.dlcPacks = everyDLCPack();
@@ -114,6 +118,20 @@ export class Game {
 
         Device.write(save);
         this.#account?.write(save);
+    };
+
+    #isOwned = (dlc) => this.ownedDLC.has(dlcPackWithId(dlc));
+
+    #isReached = ([arcana, rank]) => this.bondRanks.get(arcana) >= rank;
+
+    #isAvailable = (persona) => {
+        if (!persona.hasPrerequisites) return true;
+
+        const { dlc, ...neededRanks } = persona.prerequisites;
+
+        if (dlc && !this.#isOwned(dlc)) return false;
+
+        return Object.entries(neededRanks).every(this.#isReached);
     };
 
     get date() {

@@ -7,6 +7,7 @@ import {
     UnknownTimeOfDay,
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
+import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Device, Account } from "@js/core/storage.js";
@@ -208,6 +209,49 @@ describe("the game's owned DLC", () => {
         ownedDLC.add(pack);
 
         expect(Device.read().owned_dlc).toEqual([pack.id]);
+    });
+});
+
+describe("the game's available Personas", () => {
+    const blackFrost = Persona.fromYAML({
+        ...fixture.raw.blackFrost,
+        prerequisite: { fool: 2 },
+    });
+
+    const { jackFrost, arsene } = fixture;
+    const personas = fixture.byName([jackFrost, arsene, blackFrost]);
+    const bondRankUps = [foolRank1, foolRank2];
+
+    afterEach(() => localStorage.clear());
+
+    test("are the Personas without prerequisites, in a new game", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        expect(game.availablePersonas).toEqual([jackFrost]);
+    });
+
+    test("hold a pack's Personas once the pack is added", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        game.ownedDLC.add(dlcPackWithId("p5r-1"));
+
+        expect(game.availablePersonas).toEqual([jackFrost, arsene]);
+    });
+
+    test("leave out a bond's Persona below the rank it needs", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        game.activities.complete(foolRank1);
+
+        expect(game.availablePersonas).toEqual([jackFrost]);
+    });
+
+    test("hold a bond's Persona once the bond reaches its rank", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        game.activities.complete(foolRank2);
+
+        expect(game.availablePersonas).toEqual([jackFrost, blackFrost]);
     });
 });
 
