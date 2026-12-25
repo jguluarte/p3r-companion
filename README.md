@@ -46,9 +46,26 @@ with an entry that doesn't fit its shape stops the page from loading.
 The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
 (no boss strategies).
 
+The Persona values and each skill's type and cost draw on aqiu384's
+[megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool), and
+some Personas also cite a GameFAQs guide.
+
 ## How it is tested
 
 Most of the page is covered by unit tests that run without a browser. They sit
 in `test/` folders beside what they test, and the data has its own: a name one
 file uses has to be in the file that defines it. Storybook shows each
 component in each of its states, at iPhone, iPad and computer sizes.
+
+## License
+
+The page and its code are under the
+[PolyForm Noncommercial License 1.0.0](LICENSE): you may use and change them
+for any noncommercial purpose.
+
+Required Notice: Copyright 2026 jguluarte
+
+## Not affiliated
+
+This is a fan project, not affiliated with or endorsed by Atlus or Sega. The
+game's name, and the names and text from it, belong to their owners.
