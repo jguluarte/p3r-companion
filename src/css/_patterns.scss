@@ -1,20 +1,100 @@
 @use "colors" as *;
 
+// ===========================
+// Type
+// ===========================
+
+// The page speaks in its body font, in sentence case. A word the game
+// classifies by, such as a time of day, a tag or a skill's type, is in
+// bold monospace capitals instead
+
 $body-font:
     -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
     cantarell, sans-serif;
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
-$label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
 $body-line-height: 1.45;
+
+@mixin game-term($size: 11px) {
+    font: 700 $size $mono-font;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+// a page's own title, such as Personas, or a month on the Schedule
+@mixin page-title {
+    margin: 26px 4px 8px;
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: $title-tracking;
+    color: $accent;
+}
+
+// the title of a panel drawn over the page, such as the settings
+@mixin panel-title {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+    color: $accent;
+}
+
+// a part of a page, such as a Persona's stats, its title followed by a rule
+// that runs to the end of the line
+@mixin section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 17px;
+    font-weight: 700;
+    color: $text-primary;
+
+    &::after {
+        content: "";
+        flex: 1;
+        border-top: $hairline;
+    }
+}
+
+// what a fact is, such as a Persona's level, in plain words by its value
+@mixin field-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: $text-secondary;
+}
+
+// the head of a table's column
+@mixin table-head {
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-tertiary;
+}
+
+// ===========================
+// Shape
+// ===========================
 
 $touch-target: 44px;
 
 $hairline: 1px solid $edge;
+$hairline-strong: 1px solid $edge-strong;
+
+// a small mark such as a tag or a checkbox, a control such as a button or a
+// search field, and a box
+$mark-corner-radius: 5px;
+$control-corner-radius: 8px;
+$box-corner-radius: 12px;
+
+// half the Arcana tag's 20px height, so its ends are fully round
+$arcana-corner-radius: 10px;
 
 $box-gap: 12px;
 $box-inset: 12px;
-$box-corner-radius: 10px;
+
+// the edge a row or card is marked down in its colour, such as its Arcana
+$rail-width: 3px;
 
 // the box each of a Persona's panels and a Social Bond's card is drawn in
 @mixin box {
@@ -30,77 +110,70 @@ $box-corner-radius: 10px;
 @mixin list-box {
     background: $surface-box;
     border: $hairline;
-    border-radius: 12px;
+    border-radius: $box-corner-radius;
     overflow: clip;
-}
-
-$underline-offset: 3px;
-
-// half the Arcana tag's 20px height, so its ends are fully round
-$arcana-corner-radius: 10px;
-
-$unregistered-opacity: 0.7;
-
-@mixin label($tracking: 0.06em) {
-    font: $label-font;
-    letter-spacing: $tracking;
-    text-transform: uppercase;
-}
-
-// a label boxed in its --tag-color, dim until its value sets one
-@mixin tag {
-    --tag-color: #{$text-secondary};
-
-    padding: 4px 7px 3px;
-
-    @include label;
-    line-height: 1;
-    color: var(--tag-color);
-
-    background: tint(var(--tag-color), 16%);
-    border: 1px solid tint(var(--tag-color), 45%);
-    border-radius: 4px;
-}
-
-@mixin subheading {
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: $text-secondary;
-}
-
-// what a fact is, such as a Persona's level, in plain words by its value
-@mixin field-label {
-    color: $text-secondary;
-}
-
-@mixin title {
-    margin: 26px 4px 8px;
-
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: $title-tracking;
-    color: $accent;
 }
 
 // a surface drawn above the page, such as the settings
 @mixin raised-surface {
-    background: $surface-box;
-    border: $hairline;
-    border-radius: 14px;
+    background: $surface-raised;
+    border: $hairline-strong;
+    border-radius: $box-corner-radius;
     box-shadow: 0 16px 40px $shadow;
 }
 
-@mixin time-of-day {
-    @include label(0.05em);
-    line-height: 1.3;
+@mixin rail($color) {
+    border-left: $rail-width solid $color;
+}
+
+// ===========================
+// Tags
+// ===========================
+
+// a game term boxed as a tag, in the plain look of a place or a DLC pack
+@mixin tag {
+    padding: 4px 7px 3px;
+
+    @include game-term;
+    line-height: 1;
+    color: $text-secondary;
+
+    border: $hairline-strong;
+    border-radius: $mark-corner-radius;
+}
+
+// a tag in the colour of its value, such as a line's type
+@mixin coloured-tag($color) {
+    color: $color;
+
+    background: tint($color, 12%);
+    border-color: tint($color, 40%);
+}
+
+// an Arcana's tag, coloured by the data-arcana around it, its ends round
+@mixin arcana-tag {
+    @include coloured-tag(var(--arcana-color));
+    border-radius: $arcana-corner-radius;
+}
+
+// ===========================
+// Names
+// ===========================
+
+$underline-offset: 3px;
+
+// a name that leads to its page, such as a Persona's, underlined in the
+// colour it belongs to
+@mixin name-link($color) {
+    font-weight: 600;
+    color: $text-primary;
+
+    text-decoration: underline 1.5px $color;
+    text-underline-offset: $underline-offset;
 }
 
 @mixin persona-link {
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: tint(var(--arcana-color), 70%);
-    text-underline-offset: $underline-offset;
+    @include name-link(var(--arcana-color));
 }
 
 // an Arcana's name in its colour, such as the one heading a Persona's page
@@ -110,7 +183,7 @@ $unregistered-opacity: 0.7;
     color: var(--arcana-color);
 }
 
-// a skill's name, type, cost and description, in the colour of its type
+// a skill's name, type, cost and description, its type in its colour
 @mixin skill-details {
     @each $type, $color in $skill-type-colors {
         &[data-type="#{$type}"] {
@@ -120,11 +193,14 @@ $unregistered-opacity: 0.7;
 
     name {
         font-weight: 600;
-        color: var(--type-color);
+
+        a {
+            @include name-link(var(--type-color));
+        }
     }
 
     type {
-        @include label;
+        @include game-term;
         color: var(--type-color);
     }
 
@@ -141,14 +217,13 @@ $unregistered-opacity: 0.7;
     }
 }
 
-@mixin checked-input {
-    background: $accent;
-    border-color: $accent;
-}
+// ===========================
+// Controls
+// ===========================
 
 // an activity's words once it is completed
 @mixin completed {
-    color: $text-secondary;
+    color: $text-tertiary;
     text-decoration: line-through;
 }
 
@@ -164,11 +239,12 @@ $unregistered-opacity: 0.7;
     margin: 1px 0 0;
 
     border: 2px solid $text-secondary;
-    border-radius: 6px;
+    border-radius: $mark-corner-radius;
     cursor: pointer;
 
     &:checked {
-        @include checked-input;
+        background: $completed;
+        border-color: $completed;
 
         &::after {
             content: "";
@@ -185,8 +261,8 @@ $unregistered-opacity: 0.7;
 @mixin tab {
     min-height: $touch-target;
 
-    @include label(0.08em);
-    font-size: 12px;
+    font-size: 15px;
+    font-weight: 600;
     color: $text-secondary;
     text-wrap-mode: nowrap;
 

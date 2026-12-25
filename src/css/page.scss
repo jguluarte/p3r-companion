@@ -100,16 +100,16 @@ acronym {
 }
 
 h2 {
-    @include title;
+    @include panel-title;
 }
 
 button {
     font: 600 15px $body-font;
     min-height: $touch-target;
     padding: 0 14px;
-    border-radius: 10px;
-    border: $hairline;
-    background: $surface-box;
+    border-radius: $control-corner-radius;
+    border: $hairline-strong;
+    background: $surface-raised;
     color: $text-primary;
     cursor: pointer;
 }
@@ -125,9 +125,9 @@ select {
     color: $text-primary;
 
     appearance: none;
-    background: $surface-page;
-    border: $hairline;
-    border-radius: 8px;
+    background: $surface-sunken;
+    border: $hairline-strong;
+    border-radius: $control-corner-radius;
 }
 
 input[type="search"] {
@@ -247,7 +247,7 @@ button.settings {
     width: $settings-button-size;
     min-height: $settings-button-size;
     padding: 0;
-    background: $surface-page;
+    color: $text-secondary;
 
     // the touch target reaches past the drawn button
     &::before {
@@ -257,6 +257,7 @@ button.settings {
     }
 
     &[aria-expanded="true"] {
+        color: $accent;
         border-color: $accent;
     }
 }
@@ -297,13 +298,8 @@ settings {
         padding: 8px 0 4px;
         margin-bottom: 4px;
 
-        background: $surface-box;
-        border-bottom: $hairline;
-    }
-
-    h2 {
-        margin: 0;
-        font-size: 20px;
+        background: $surface-raised;
+        border-bottom: $hairline-strong;
     }
 
     dlc-packs,
@@ -311,10 +307,9 @@ settings {
         display: block;
 
         header {
-            padding-block: 12px 4px;
+            padding-block: 16px 4px;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-heading;
         }
 
         label {
@@ -327,16 +322,25 @@ settings {
             border-top: $hairline;
             cursor: pointer;
         }
+
+        // the heading's rule is the first row's top edge
+        header + label {
+            border-top: 0;
+        }
     }
 
     last-saved {
         display: block;
+        margin-top: 12px;
         padding-top: 12px;
 
-        font-size: 13px;
-        color: $text-secondary;
+        @include field-label;
 
         border-top: $hairline;
+
+        time {
+            color: $text-primary;
+        }
     }
 
     [role="switch"] {
@@ -351,8 +355,8 @@ settings {
         height: $track-height;
         margin: 0;
 
-        background: $surface-page;
-        border: $hairline;
+        background: $surface-sunken;
+        border: $hairline-strong;
         border-radius: calc($track-height / 2);
         cursor: pointer;
 
@@ -368,7 +372,8 @@ settings {
         }
 
         &:checked {
-            @include checked-input;
+            background: $accent;
+            border-color: $accent;
 
             &::after {
                 translate: $track-width - $track-height;
@@ -394,12 +399,8 @@ settings {
     text-align: left;
     color: $text-secondary;
 
-    background: $surface-page;
-    border-color: transparent;
-
-    &:hover {
-        border-color: $edge;
-    }
+    background: $surface-sunken;
+    border: $hairline;
 
     @media (width >= $page-width-tablet) {
         font-size: 15px;
@@ -407,16 +408,16 @@ settings {
 
     @media (width < $page-width-tablet) {
         min-height: $bar-button-size;
-        border-color: $edge;
     }
 
     b {
         color: $text-primary;
-        font-weight: 600;
+        font-weight: 700;
     }
 
     time-of-day {
-        @include time-of-day;
+        @include game-term;
+        line-height: 1.3;
 
         @media (width >= $page-width-tablet) {
             font-size: 13px;
@@ -458,29 +459,16 @@ main {
 
     > persona {
         $header-size: 15px;
-        $subheading-size: 12px;
+        $section-heading-size: 17px;
         $level-value-size: 18px;
         $arcana-mark: 10px;
         $segment-gap: 3px;
-
-        // each tab outlined on the box's edge, and the chosen one filled as
-        // the box is
-        @mixin page-tab {
-            border-top: $hairline;
-            border-inline: $hairline;
-            border-start-start-radius: $box-corner-radius;
-            border-start-end-radius: $box-corner-radius;
-
-            &[aria-selected="true"] {
-                background: $surface-box;
-            }
-        }
 
         --header-gap: 14px;
         --header-size: #{$header-size};
         --level-value-size: #{$level-value-size};
         --stat-gap: 12px;
-        --subheading-size: #{$subheading-size};
+        --section-heading-size: #{$section-heading-size};
         --bar-height: 12px;
         --stat-value-size: 18px;
         --title-gap: 10px;
@@ -505,7 +493,7 @@ main {
             --header-size: 13px;
             --level-value-size: 14px;
             --stat-gap: 6px;
-            --subheading-size: 11px;
+            --section-heading-size: 14px;
             --bar-height: 10px;
             --stat-value-size: 15px;
             --title-gap: 6px;
@@ -604,9 +592,9 @@ main {
 
             @media (width <= $page-width-phone) {
                 --header-size: #{shrinks-below($full-size-width, $header-size)};
-                --subheading-size: #{shrinks-below(
+                --section-heading-size: #{shrinks-below(
                         $full-size-width,
-                        $subheading-size
+                        $section-heading-size
                     )};
                 --level-value-size: #{shrinks-below(
                         $full-size-width,
@@ -671,6 +659,7 @@ main {
                 margin-right: auto;
 
                 @include field-label;
+                font-size: var(--header-size);
 
                 value {
                     font-size: var(--level-value-size);
@@ -714,8 +703,6 @@ main {
                     position: relative;
                     min-height: 0;
 
-                    @include page-tab;
-
                     &::before {
                         content: "";
                         position: absolute;
@@ -739,9 +726,9 @@ main {
         battle,
         fusions {
             title {
-                @include subheading;
+                @include section-heading;
                 grid-column: 1 / -1;
-                font-size: var(--subheading-size);
+                font-size: var(--section-heading-size);
             }
         }
 
@@ -802,9 +789,17 @@ main {
         }
 
         prerequisites {
-            date,
-            time-of-day {
+            date {
                 @include field-label;
+            }
+
+            time-of-day {
+                @include game-term;
+                color: $text-secondary;
+
+                &[data-time="dark_hour"] {
+                    color: $night;
+                }
             }
 
             activity.completed {
@@ -829,8 +824,12 @@ main {
             }
 
             &[data-registered="false"] {
-                color: $text-secondary;
-                opacity: $unregistered-opacity;
+                color: $text-tertiary;
+
+                a {
+                    color: $text-tertiary;
+                    text-decoration-color: $edge-strong;
+                }
             }
         }
 
@@ -872,11 +871,6 @@ main {
                 tablist {
                     align-self: end;
                     padding-inline: $box-corner-radius;
-                    border-bottom: 0;
-                }
-
-                [role="tab"] {
-                    @include page-tab;
                 }
 
                 group {
@@ -901,7 +895,7 @@ main {
                 display: none;
             }
 
-            // over the greyed rows, which their opacity lifts to a layer
+            // over the rows that scroll under it
             input {
                 position: sticky;
                 top: 0;
@@ -941,8 +935,9 @@ main {
                     }
                 }
 
+                // a section heading, its rule drawn again
                 title {
-                    display: block;
+                    display: flex;
                 }
             }
         }
@@ -1029,7 +1024,7 @@ main {
                     grid-auto-flow: column;
                     gap: $segment-gap;
                     height: var(--bar-height);
-                    border-radius: 3px;
+                    border-radius: calc(var(--bar-height) / 2);
                     overflow: hidden;
 
                     segment {
@@ -1076,12 +1071,7 @@ main {
 
             innate,
             level {
-                @include tag;
-                text-align: center;
-            }
-
-            innate {
-                --tag-color: var(--arcana-color);
+                @include field-label;
             }
         }
     }
@@ -1094,10 +1084,16 @@ main {
 
         header {
             display: flex;
+            flex-wrap: wrap;
             align-items: baseline;
-            gap: $box-gap;
+            gap: 4px $box-gap;
+            margin: 26px 4px 8px;
 
-            @include title;
+            name {
+                font-size: 40px;
+                font-weight: 700;
+                letter-spacing: -0.01em;
+            }
         }
     }
 
@@ -1114,8 +1110,7 @@ main {
         header {
             grid-column: 1 / -1;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-heading;
         }
     }
 
@@ -1132,8 +1127,12 @@ main {
         }
 
         level {
-            @include tag;
-            text-align: center;
+            @include field-label;
+
+            value {
+                font-weight: 600;
+                color: $text-primary;
+            }
         }
 
         a {
@@ -1149,7 +1148,7 @@ main {
 
 section {
     header {
-        @include title;
+        @include page-title;
     }
 
     none {
@@ -1292,7 +1291,8 @@ persona-list {
         grid-auto-flow: dense;
         place-items: center start;
         padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
+
+        @include rail(transparent);
     }
 
     arcana {
@@ -1330,9 +1330,9 @@ persona-list {
             top: $under-search;
         }
 
-        @include label;
-        color: $text-secondary;
+        @include table-head;
         background: $surface-box;
+        border-bottom: $hairline-strong;
 
         heading {
             grid-column: arcana / level;
@@ -1340,55 +1340,36 @@ persona-list {
     }
 
     persona {
-        $pill-edge: 45%;
-
         padding-block: 2px;
         border-top: $hairline;
         border-left-color: var(--arcana-color);
 
         > name {
             grid-column: name;
-            font-weight: 600;
 
             a {
                 display: block;
                 padding: 12px 0;
+
+                @include persona-link;
             }
         }
 
         level {
-            font: $label-font;
-            font-size: 13px;
-            color: $text-secondary;
-        }
-
-        arcana,
-        tag {
-            @include label;
-
-            border: $hairline;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
         }
 
         arcana {
-            padding: 4px 7px 3px;
-
-            line-height: 1;
-            color: var(--arcana-color);
-
-            background: tint(var(--arcana-color), 16%);
-            border-color: tint(var(--arcana-color), $pill-edge);
-            border-radius: $arcana-corner-radius;
+            @include tag;
+            @include arcana-tag;
         }
 
         tags {
             display: flex;
 
             tag {
-                padding: 2px 5px;
-
-                color: $text-secondary;
-
-                border-radius: 6px;
+                @include tag;
             }
         }
 
@@ -1399,7 +1380,7 @@ persona-list {
             grid-auto-columns: minmax(26px, 1fr);
             gap: 2px;
 
-            font: $label-font;
+            @include game-term;
             line-height: 1.1;
 
             name {
@@ -1409,7 +1390,7 @@ persona-list {
             element {
                 padding: 2px 0;
 
-                border-radius: 5px;
+                border-radius: $mark-corner-radius;
             }
         }
     }
@@ -1455,7 +1436,8 @@ skill-list {
         display: grid;
         grid-template-columns: subgrid;
         padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
+
+        @include rail(transparent);
     }
 
     columns {
@@ -1463,20 +1445,24 @@ skill-list {
         top: var(--header-height);
         align-items: center;
 
-        @include label;
-        color: $text-secondary;
+        @include table-head;
         background: $surface-box;
+        border-bottom: $hairline-strong;
 
         button {
             padding: 0;
 
             font: inherit;
-            letter-spacing: inherit;
-            text-transform: inherit;
             color: inherit;
 
             background: none;
             border: none;
+
+            &::after {
+                margin-left: 4px;
+                font-size: 10px;
+                color: $accent;
+            }
         }
 
         [aria-sort] button {
@@ -1484,11 +1470,11 @@ skill-list {
         }
 
         [aria-sort="ascending"] button::after {
-            content: " ↑" / "";
+            content: "↑" / "";
         }
 
         [aria-sort="descending"] button::after {
-            content: " ↓" / "";
+            content: "↓" / "";
         }
 
         description {
@@ -1506,12 +1492,6 @@ skill-list {
         border-left-color: var(--type-color);
 
         @include skill-details;
-
-        name a {
-            text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 70%);
-            text-underline-offset: $underline-offset;
-        }
 
         description {
             @media (width < $page-width-tablet) {
@@ -1560,20 +1540,22 @@ social-bond {
     align-items: center;
     gap: 8px;
 
-    border-left: 3px solid var(--arcana-color);
+    @include rail(var(--arcana-color));
 
     arcana {
         @include tag;
-
-        --tag-color: var(--arcana-color);
+        @include arcana-tag;
 
         justify-self: start;
-        border-radius: $arcana-corner-radius;
     }
 
     rank {
-        @include label;
-        color: $text-secondary;
+        @include field-label;
+
+        value {
+            font-weight: 600;
+            color: $text-primary;
+        }
     }
 
     character,
@@ -1613,7 +1595,7 @@ month {
     display: block;
 
     > header {
-        @include title;
+        @include page-title;
     }
 
     day {
@@ -1625,7 +1607,7 @@ month {
 
         background: $surface-box;
         border: $hairline;
-        border-radius: 14px;
+        border-radius: $box-corner-radius;
 
         > header {
             min-height: $touch-target;
@@ -1657,7 +1639,8 @@ month {
             }
 
             > header {
-                @include time-of-day;
+                @include game-term(12px);
+                line-height: 1.3;
                 color: $text-secondary;
 
                 @media (width <= $page-width-phone) {
@@ -1673,7 +1656,14 @@ month {
         activities > * {
             display: block;
             margin: 2px 0;
-            border-left: 3px solid var(--schedule-color);
+
+            @include rail(var(--schedule-color));
+
+            // a completed line drains to the page's ink, its rail and tags
+            // too, so what is left to do stands out
+            &:has(> label > input:checked) {
+                --schedule-color: #{$edge};
+            }
 
             &.story {
                 font-style: italic;
@@ -1699,6 +1689,17 @@ month {
 
                 &:checked + text {
                     @include completed;
+
+                    rank,
+                    trophy {
+                        color: inherit;
+                    }
+
+                    tag {
+                        color: $text-tertiary;
+                        background: none;
+                        border-color: $edge-strong;
+                    }
                 }
             }
 
@@ -1721,27 +1722,34 @@ month {
             }
 
             tag {
+                // the story the line belongs to, filled rather than coloured
+                &[data-type="story"] {
+                    color: $text-secondary;
+                    background: $surface-raised;
+                    border-color: transparent;
+                }
+
                 @each $type, $color in $schedule-color {
                     &[data-type="#{$type}"] {
-                        --tag-color: #{$color};
+                        @include coloured-tag($color);
                     }
                 }
 
                 @each $stat in $social-stats {
                     &[data-type="#{$stat}"] {
-                        --tag-color: #{map.get($schedule-color, "stat")};
+                        @include coloured-tag(map.get($schedule-color, "stat"));
                     }
                 }
 
                 @each $place, $color in $location-color {
                     &[data-type="#{$place}"] {
-                        --tag-color: #{$color};
+                        @include coloured-tag($color);
                     }
                 }
 
                 @each $arcana, $color in $arcana-colors {
                     &[data-type="#{$arcana}"] {
-                        --tag-color: #{$color};
+                        @include coloured-tag($color);
 
                         border-radius: $arcana-corner-radius;
                     }
@@ -1749,7 +1757,7 @@ month {
 
                 @each $flag, $color in $flag-color {
                     &[data-type="#{$flag}"] {
-                        --tag-color: #{$color};
+                        @include coloured-tag($color);
                     }
                 }
             }
@@ -1804,10 +1812,11 @@ month {
                 grid-template-columns: 1fr auto;
                 margin: 4px 0;
 
-                background: tint(var(--schedule-color), 6%);
-                border: 1px solid tint(var(--schedule-color), 45%);
-                border-left: 3px solid var(--schedule-color);
-                border-radius: 0 10px 10px 0;
+                background: tint(var(--schedule-color), 5%);
+                border: 1px solid tint(var(--schedule-color), 40%);
+                border-radius: 0 $control-corner-radius $control-corner-radius 0;
+
+                @include rail(var(--schedule-color));
 
                 button {
                     align-self: start;
@@ -1841,7 +1850,8 @@ month {
             grid-template-rows: minmax(0, 1fr);
 
             font-size: 14px;
-            border-left: 3px solid var(--arcana-color);
+
+            @include rail(var(--arcana-color));
 
             // in em, so its text keeps this height as it shrinks
             line-height: $body-line-height * 1em;
@@ -1856,7 +1866,6 @@ month {
                 width: 18px;
                 height: 18px;
                 border-color: var(--arcana-color);
-                border-radius: 5px;
 
                 &:checked + text {
                     font-size: 13px;
@@ -1902,6 +1911,7 @@ month {
             padding: 0 0 6px $line-text-inset;
 
             font-size: 13px;
+            font-style: italic;
             line-height: 1.3;
             color: $text-secondary;
 
@@ -1927,36 +1937,6 @@ month {
         steps {
             display: grid;
             padding-left: $line-text-inset;
-        }
-
-        social-link-event {
-            --schedule-color: var(--arcana-color);
-
-            arcana {
-                --tag-color: var(--arcana-color);
-
-                border-radius: $arcana-corner-radius;
-            }
-
-            answers {
-                display: block;
-                font-size: 13px;
-                line-height: 1.3;
-                color: $text-secondary;
-
-                header {
-                    display: block;
-                }
-
-                choice {
-                    display: block;
-                    padding-left: 1em;
-
-                    &::before {
-                        content: "- ";
-                    }
-                }
-            }
         }
     }
 }
@@ -2000,12 +1980,11 @@ save-conflict {
     }
 
     header {
-        @include title;
-        margin: 0;
+        @include panel-title;
     }
 
     save {
-        color: $text-secondary;
+        @include field-label;
     }
 
     time {
