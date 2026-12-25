@@ -1,0 +1,63 @@
+// An affinity has no icon of its own. It is a plate the element's icon is cut
+// out of: the icon says which element, the plate says which affinity. Normal
+// has no plate. Keyed as constants.js names them: a pane torn in from its
+// corners, a battlement wall, a shield, a shield with a sword behind it, and
+// a drop
+$affinity-plates: (
+    "weak": (
+        "<path d='M3.4 0.8 L7.6 6.4 L9.2 6.6 L8.6 8.2 L6.2 7.8 L0.8 3.6",
+        " V18.2 L5.2 15.6 L6.8 16.6 L8.4 15.4 L8 17.4 L6.6 18 L2.6 22.4",
+        " A2.2 2.2 0 0 0 3 23.2 H19.6 L16.6 18.6 L15 18.2 L15.6 16.4 ",
+        "L17.4 16.8 L18.4 18 L23.2 21 V5.4 L19 8 L17.6 7.4 L16 8.4 ",
+        "L16.4 6.4 L18 5.6 L21.6 1 A2.2 2.2 0 0 0 21 0.8 Z'/>",
+    ),
+    "resist": (
+        "<path fill-rule='evenodd' d='M2.5 22.5 V3.5 H7 V7 H10 V3.5 H14",
+        " V7 H17 V3.5 H21.5 V22.5 Z M2.5 11.6 H5.6 V12.6 H2.5 Z M18.4 ",
+        "11.6 H21.5 V12.6 H18.4 Z M2.5 17 H4.4 V18 H2.5 Z M19.6 17 ",
+        "H21.5 V18 H19.6 Z'/>",
+    ),
+    "null": (
+        "<path d='M3 2.5 H21 V11 C21 16.5 17.6 20.6 12 22.8 C6.4 20.6 3",
+        " 16.5 3 11 Z'/>",
+    ),
+    "repel": (
+        "<path d='M5.6 5.2 H18.4 V12 C18.4 16.4 16 19.8 12 22 C8 19.8 ",
+        "5.6 16.4 5.6 12 Z'/>",
+        "<g transform='rotate(45 12 12)'>",
+        "<path d='M12 -4.2 L13.5 -1.6 V1.6 H10.5 V-1.6 Z'/>",
+        "<path d='M10.6 19.3 H13.4 V21.6 H16.2 a1 1 0 0 1 0 2 H13.2 ",
+        "V25.6 a1.4 1.4 0 1 1 -2.4 0 V23.6 H7.8 a1 1 0 0 1 0 -2 H10.6 ",
+        "Z'/>",
+        "</g>",
+    ),
+    "drain": (
+        "<path d='M12 0.8 C14.5 4.2 20.6 10 20.6 14.6 A8.6 8.6 0 0 1 ",
+        "3.4 14.6 C3.4 10 9.5 4.2 12 0.8 Z'/>",
+    ),
+);
+
+// Where the element's icon is cut from each plate: its share of the plate's
+// width, and its place as a mask position
+$icon-on-plate: (
+    "weak": (
+        "size": 56%,
+        "position": 50% 50%,
+    ),
+    "resist": (
+        "size": 56%,
+        "position": 50% 74.6%,
+    ),
+    "null": (
+        "size": 60%,
+        "position": 50% 39.6%,
+    ),
+    "repel": (
+        "size": 44%,
+        "position": 50% 51.5%,
+    ),
+    "drain": (
+        "size": 56%,
+        "position": 50% 72.7%,
+    ),
+);
