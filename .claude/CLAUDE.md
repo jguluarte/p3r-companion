@@ -107,8 +107,11 @@ From his reviews of the rebuild:
   holding `Element`s, while the data keeps `persona.affinities`.
 - The layout loads each kind of game data once, as a Map by name in the page
   data, not each page on its own.
-- `SaveFile` owns the saved parts (the compendium, completed activities,
-  owned DLC and the settings) and their writing and syncing. `Game` is handed
+- `SaveFile` owns the saved parts and their writing and syncing. Each
+  top-level entry of the save is a part with its own class, such as the
+  compendium, completed activities, owned DLC and the settings: "each
+  top-level entry in the safe file needs its own data manager - otherwise this
+  class will get unruly. They can all be in this file, though." `Game` is handed
   it and follows those parts: "game should be able to rely on the storage
   being stateful, so it just listens to changes on specific cached componets.
   But that other storage object actually manages writing and syncing and
