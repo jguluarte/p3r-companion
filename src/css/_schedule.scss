@@ -87,10 +87,11 @@ month {
                 z-index: -1;
                 inset: 0;
 
-                background: radial-gradient(
-                    ellipse at 0% 50%,
-                    tint($lamp, 14%),
-                    transparent 70%
+                background: linear-gradient(
+                    90deg,
+                    tint($lamp, 13%),
+                    tint($lamp, 5%) 55%,
+                    transparent
                 );
                 border-radius: $control-corner-radius;
                 opacity: 0;
@@ -167,6 +168,11 @@ month {
                 > label > text {
                     color: $text-done;
                     text-decoration: line-through tint($text-done, 60%);
+
+                    rank,
+                    trophy {
+                        color: inherit;
+                    }
                 }
 
                 > label > tags {
@@ -213,13 +219,13 @@ month {
             }
 
             // where the line happens, as a trail of places after a pin in
-            // the first one's colour
+            // the first one's colour. Each is a block, so its first letter
+            // can be raised, with the pin and the arrow beside it
             place {
                 --place-color: #{$text-label};
 
-                display: inline-flex;
-                align-items: baseline;
-                gap: 6px;
+                position: relative;
+                display: block;
 
                 font: 500 #{$text-size-small}/#{$label-line-height} $body-font;
                 color: $text-label;
@@ -233,17 +239,31 @@ month {
                     }
                 }
 
-                &:first-of-type::before {
-                    --icon: #{$pin};
-                    --icon-color: var(--place-color);
-
-                    align-self: center;
-
-                    @include icon(11px);
+                &::before {
+                    position: absolute;
+                    left: 0;
                 }
 
-                + place::before {
-                    content: "›" / "";
+                &:first-of-type {
+                    padding-left: 16px;
+
+                    &::before {
+                        --icon: #{$pin};
+                        --icon-color: var(--place-color);
+
+                        top: calc(50% - 5.5px);
+
+                        @include icon(11px);
+                    }
+                }
+
+                + place {
+                    margin-left: -2px;
+                    padding-left: 12px;
+
+                    &::before {
+                        content: "›" / "";
+                    }
                 }
             }
 
@@ -463,7 +483,7 @@ month {
 // first such day, that day's first such time of day, and there the first
 // open line. Its day's top edge catches the lamp, and the line sits in it
 $line-open: ":has(> label > input:not(:checked))";
-$holds-open-line: ":has(activity#{$line-open})";
+$holds-open-line: ":has(activity > label > input:not(:checked))";
 
 month:nth-child(1 of #{$holds-open-line}) {
     day:nth-child(1 of #{$holds-open-line}) {
@@ -478,8 +498,9 @@ month:nth-child(1 of #{$holds-open-line}) {
                 }
 
                 > label > input {
-                    background: tint($lamp, 12%);
+                    background: tint($lamp, 16%);
                     border-color: $lamp;
+                    box-shadow: 0 0 0 4px tint($lamp, 12%);
                 }
             }
         }
