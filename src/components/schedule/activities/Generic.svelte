@@ -13,7 +13,8 @@
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
 
-    const places = $derived([activity.location, activity.sub_location]);
+    const { location, sub_location } = $derived(activity);
+    const places = $derived([location, sub_location].filter(Boolean));
     const details = $derived(activity.answers ? answers : children);
     const isCompleted = $derived(game.activities.isCompleted(activity));
 

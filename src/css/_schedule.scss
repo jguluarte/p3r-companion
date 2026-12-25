@@ -122,7 +122,7 @@ month {
                 align-items: baseline;
                 column-gap: $line-gap;
                 min-height: $row-height;
-                padding: 12px 0 12px $line-inset;
+                padding: 12px 12px 12px $line-inset;
                 cursor: pointer;
 
                 @include phone {
@@ -219,6 +219,12 @@ month {
                         @include arcana-mark;
                     }
                 }
+            }
+
+            // the trail of places, kept together when the meta wraps
+            places {
+                display: flex;
+                align-items: baseline;
             }
 
             // where the line happens, as a trail of places after a pin in
