@@ -67,8 +67,6 @@ $tick-time: 140ms;
 $settle-time: 220ms;
 $choose-time: 120ms;
 
-$unregistered-opacity: 0.6;
-
 // An upright phone
 @mixin phone {
     @media (width <= $page-width-phone) {

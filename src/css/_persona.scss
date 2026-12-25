@@ -2,6 +2,10 @@
 
 $segment-gap: 3px;
 
+// a recipe's columns: a Persona's name, and the + or → between two
+$name-column: minmax(0, 1fr);
+$sign-column: 24px;
+
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
 :has(> main > persona > battle) {
@@ -352,6 +356,8 @@ main {
             }
 
             group {
+                --sheet: #{$panel};
+
                 grid-column: 1 / -1;
                 display: grid;
                 align-content: start;
@@ -359,6 +365,7 @@ main {
                 overflow: auto;
 
                 @include panel;
+                background: var(--sheet);
 
                 &[hidden] {
                     display: none;
@@ -368,9 +375,12 @@ main {
             @include one-panel-at-a-time {
                 @include panel;
 
-                [role="tab"][aria-selected="true"],
-                group {
+                [role="tab"][aria-selected="true"] {
                     background: $panel-raised;
+                }
+
+                group {
+                    --sheet: #{$panel-raised};
                 }
             }
 
@@ -385,16 +395,16 @@ main {
                 display: none;
             }
 
-            // over the greyed rows, which their opacity lifts to a layer
+            // the list's title clear of the band around it
             input {
                 position: sticky;
                 top: 0;
                 z-index: 1;
-                margin-bottom: 2 * $unit;
+                margin-block: $panel-inset - $unit 2 * $unit;
 
                 // a band of the list's own surface around it, which the
                 // rows scrolling under it go behind
-                box-shadow: 0 0 0 $panel-inset $panel;
+                box-shadow: 0 0 0 $panel-inset var(--sheet);
             }
 
             // as tall as the search, so the rows start level in both lists
@@ -439,13 +449,16 @@ main {
 
             &::before,
             &::after {
+                justify-self: center;
+
+                font-size: 18px;
                 font-weight: 800;
                 color: $ink-done;
             }
         }
 
         pair {
-            grid-template-columns: 1fr auto 1fr;
+            grid-template-columns: $name-column $sign-column $name-column;
 
             &::before {
                 content: "+";
@@ -459,7 +472,7 @@ main {
         }
 
         fusion {
-            grid-template-columns: auto 1fr auto 1fr;
+            grid-template-columns: repeat(2, $sign-column $name-column);
 
             &::before {
                 content: "+";
@@ -485,15 +498,29 @@ main {
             border-top: $rule-edge;
         }
 
+        // its name over its level, so every row is the same two lines
         ingredient,
         result {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
             column-gap: 2 * $unit;
             padding-left: 2 * $unit;
 
             border-left: $unit solid var(--arcana-color);
+
+            name,
+            level {
+                grid-column: 1;
+            }
+
+            name {
+                overflow: hidden;
+
+                font-size: 17px;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
 
             a {
                 @include name-link;
@@ -518,8 +545,11 @@ main {
                 }
             }
 
-            &[data-registered="false"] {
-                opacity: $unregistered-opacity;
+            &[data-registered="true"]::after {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+
+                @include ribbon(10px);
             }
         }
     }
