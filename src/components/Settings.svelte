@@ -4,6 +4,7 @@
 
     import DLCPacks from "@components/settings/DLCPacks.svelte";
     import BondRewards from "@components/settings/BondRewards.svelte";
+    import SourcesLink from "@components/settings/SourcesLink.svelte";
 
     let { game } = $props();
 
@@ -78,4 +79,6 @@
 
     <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
     <BondRewards {game} />
+
+    <SourcesLink />
 </settings>
