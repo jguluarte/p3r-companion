@@ -1,17 +1,20 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
-import {
-    AFFINITY,
-    ELEMENT,
-    AFFINITY_ACRONYM,
-    ELEMENT_ACRONYM,
-} from "@constants";
+import { AFFINITY, ELEMENT } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = new Game()));
+
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderList(personas) {
     const { container } = render(PersonaList, { props: { personas } });
@@ -27,6 +30,10 @@ function piecesOf(element) {
     return new Set([...element.children].map((piece) => piece.localName));
 }
 
+function affinitiesOf(list) {
+    return within(list.querySelector("persona elemental-affinities"));
+}
+
 function affinityLabel(element, affinity) {
     return `${element}: ${affinity}`;
 }
@@ -39,12 +46,12 @@ describe("the Persona list", () => {
         expect(list.querySelectorAll("persona")).toHaveLength(3);
     });
 
-    test("heads the Persona, level and affinity columns", () => {
+    test("heads the Arcana, Persona, level and affinity columns", () => {
         const list = renderList([fixture.pixie]);
         const columns = list.querySelector("columns");
 
         expect(piecesOf(columns)).toEqual(
-            new Set(["heading", "level", "elemental-affinities"]),
+            new Set(["arcana", "heading", "level", "elemental-affinities"]),
         );
     });
 
@@ -114,14 +121,14 @@ describe("a Persona's entry", () => {
 
 describe("a Persona's elemental affinities", () => {
     test("name its affinity to each element", () => {
-        renderList([fixture.pixie]);
+        const affinities = affinitiesOf(renderList([fixture.pixie]));
         const elements = Object.values(ELEMENT);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const elecResist = affinityLabel(ELEMENT.elec, AFFINITY.resist);
 
-        expect(screen.getAllByRole("img")).toHaveLength(elements.length);
-        expect(screen.getByRole("img", { name: iceWeak })).toBeTruthy();
-        expect(screen.getByRole("img", { name: elecResist })).toBeTruthy();
+        expect(affinities.getAllByRole("img")).toHaveLength(elements.length);
+        expect(affinities.getByRole("img", { name: iceWeak })).toBeTruthy();
+        expect(affinities.getByRole("img", { name: elecResist })).toBeTruthy();
     });
 
     test("name an element it's normal to", () => {
@@ -131,16 +138,12 @@ describe("a Persona's elemental affinities", () => {
         expect(screen.getByRole("img", { name: slashNormal })).toBeTruthy();
     });
 
-    test("show the element's acronym and the affinity's", () => {
+    test("name the element and the affinity in their hover text", () => {
         renderList([fixture.pixie]);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const ice = screen.getByRole("img", { name: iceWeak });
 
-        const elementAcronym = ELEMENT_ACRONYM[ELEMENT.ice];
-        const affinityAcronym = AFFINITY_ACRONYM[AFFINITY.weak];
-
-        expect(within(ice).getByText(elementAcronym)).toBeTruthy();
-        expect(within(ice).getByText(affinityAcronym)).toBeTruthy();
+        expect(ice.title).toBe(iceWeak);
     });
 
     test("carry their affinity for the stylesheet to mark", () => {

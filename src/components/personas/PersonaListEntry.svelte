@@ -1,8 +1,15 @@
 <script>
+    import { page } from "$app/state";
+
     import PersonaLink from "./PersonaLink.svelte";
+    import Registration from "./Registration.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
+
+    const { compendium } = page.data.game;
+
+    const isRegistered = $derived(compendium.has(persona));
 
     function _tag(text, className = text.toLowerCase()) {
         return { class: className, text };
@@ -14,9 +21,9 @@
     ].filter(Boolean));
 </script>
 
-<persona data-arcana={persona.arcana}>
+<persona data-arcana={persona.arcana} data-registered={isRegistered}>
     <arcana>{persona.arcana}</arcana>
-    <name><PersonaLink {persona} /></name>
+    <name><Registration {isRegistered} /><PersonaLink {persona} /></name>
     <level>{persona.level}</level>
     <ElementalAffinities {persona} />
 
