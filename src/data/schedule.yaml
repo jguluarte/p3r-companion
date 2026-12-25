@@ -2365,6 +2365,10 @@
       location: tartarus
       sub_location: 143F
       text: Open the chest
+    - id: 9-22_pentagram-stone
+      location: tartarus
+      sub_location: 143F
+      text: Defeat the Isolated Castle for the Pentagram Stone
     - id: 9-22_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -2547,7 +2551,8 @@
 
 - date: 2009-10-05
   evening:
-    - character: shinjiro
+    - id: 10-5_shinjiro-ending
+      character: shinjiro
       episode: ending
       steps:
         - Check his drawer
@@ -3731,7 +3736,8 @@
 
 - date: 2010-01-05
   daytime:
-    - character: koromaru
+    - id: 1-5_koromaru-ending
+      character: koromaru
       episode: ending
   evening:
     - type: stat
@@ -3776,7 +3782,8 @@
       trophy: People Person
       rank: 1
   evening:
-    - character: akihiko
+    - id: 1-8_akihiko-ending
+      character: akihiko
       episode: ending
 
 - date: 2010-01-09
@@ -3858,7 +3865,8 @@
       text: Class question
       answers: [Any]
   after_school:
-    - character: junpei
+    - id: 1-15_junpei-ending
+      character: junpei
       episode: ending
   evening:
     - flags: [hangout]
@@ -3911,7 +3919,8 @@
       rank: 7
       answers: [Any, Any, Any]
   evening:
-    - character: ken
+    - id: 1-19_ken-ending
+      character: ken
       episode: ending
 
 - date: 2010-01-20
@@ -4119,7 +4128,8 @@
 - date: 2010-01-30
   after_school:
     - text: Free time
-    - request: 81
+    - id: 1-30_request-81
+      request: 81
       flags: [deadline]
       text: >-
         The Elizabeth request, if it's open (82 requests done):
