@@ -116,6 +116,9 @@ From his reviews of the rebuild:
   being stateful, so it just listens to changes on specific cached componets.
   But that other storage object actually manages writing and syncing and
   everything."
+- A saved setting lives on the save's `Settings` part and is read as
+  `game.settings.<name>`, never as a field of `Game` or `SaveFile`: "might be
+  better under another object though, `game.settings.foo`".
 - `Game` owns availability: "`game.personas` needs to be an array of personas
   available in the game." A route only narrows that list further, as a search
   does.
