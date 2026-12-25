@@ -58,17 +58,17 @@ export class Game {
 
     #account;
 
-    constructor(personas = new Map(), save, account, conflict = null) {
-        this.personas = personas;
+    constructor({ personas, save, account, conflict } = {}) {
+        this.personas = personas ?? new Map();
         this.dlcPacks = everyDLCPack();
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
         this.ownedDLC = new OwnedDLC(save?.owned_dlc, this.#save);
         this.#account = account;
-        this.conflict = conflict;
+        this.conflict = conflict ?? null;
     }
 
-    static async load(personas) {
+    static async load({ personas } = {}) {
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -76,7 +76,7 @@ export class Game {
         if (isConflict(deviceSave, accountSave)) {
             const conflict = new Conflict(deviceSave, account);
 
-            return new Game(personas, deviceSave, null, conflict);
+            return new Game({ personas, save: deviceSave, conflict });
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
@@ -84,7 +84,7 @@ export class Game {
 
         const save = deviceSave ?? accountSave;
 
-        return new Game(personas, save, account);
+        return new Game({ personas, save, account });
     }
 
     #save = () => {

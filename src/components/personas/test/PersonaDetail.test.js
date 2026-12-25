@@ -51,7 +51,7 @@ let chart;
 beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (chart = await loadArcanaChartFromYAML()));
-beforeEach(() => (page.data.game = new Game(fixture.personas)));
+beforeEach(() => (page.data.game = new Game({ personas: fixture.personas })));
 beforeEach(() => (page.data.normalFusion = new NormalFusion(chart, fusable)));
 
 afterEach(cleanup);

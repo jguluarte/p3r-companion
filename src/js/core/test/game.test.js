@@ -14,7 +14,7 @@ import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
     test("are the ones it loads with", async () => {
-        const game = await Game.load(fixture.personas);
+        const game = await Game.load({ personas: fixture.personas });
 
         expect(game.personas).toBe(fixture.personas);
     });

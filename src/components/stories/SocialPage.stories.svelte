@@ -19,7 +19,7 @@
     const [foolRank1, foolRank2] = timeline.activities.filter(isFoolRankUp);
 
     const gameHaving = (completed) => {
-        const game = new Game(new Map());
+        const game = new Game();
 
         completed.forEach((line) => game.activities.complete(line));
 

@@ -15,7 +15,7 @@
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const personas = new Map(everyPersona.map((p) => [p.name, p]));
-    const game = new Game(personas);
+    const game = new Game({ personas });
     const page = { route: { id: "/" }, data: { game, personas } };
 
     const { Story } = defineMeta({

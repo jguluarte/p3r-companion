@@ -29,7 +29,8 @@
 
     const specialFusion = { persona: fixture.blackFrost };
 
-    const game = new Game(fixture.personas, { persona: registered });
+    const save = { persona: registered };
+    const game = new Game({ personas: fixture.personas, save });
     const page = { data: { game, personas: fixture.personas } };
 
     async function loadNormalFusion({ parameters }) {
