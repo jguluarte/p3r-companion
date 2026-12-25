@@ -128,10 +128,16 @@ export class Conflict {
 
 export class Settings {
     #shouldShowBondRewards;
+    #shouldShowAll;
+    #shouldShowAllPersonas;
+    #shouldShowAllSocial;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#shouldShowAll = $state(saved?.show_all ?? false);
+        this.#shouldShowAllPersonas = $state(saved?.show_all_personas ?? false);
+        this.#shouldShowAllSocial = $state(saved?.show_all_social ?? false);
         this.#save = save;
     }
 
@@ -144,8 +150,40 @@ export class Settings {
         this.#save();
     }
 
+    get shouldShowAll() {
+        return this.#shouldShowAll;
+    }
+
+    set shouldShowAll(shouldShow) {
+        this.#shouldShowAll = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowAllPersonas() {
+        return this.#shouldShowAll || this.#shouldShowAllPersonas;
+    }
+
+    set shouldShowAllPersonas(shouldShow) {
+        this.#shouldShowAllPersonas = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowAllSocial() {
+        return this.#shouldShowAll || this.#shouldShowAllSocial;
+    }
+
+    set shouldShowAllSocial(shouldShow) {
+        this.#shouldShowAllSocial = shouldShow;
+        this.#save();
+    }
+
     get saved() {
-        return { show_bond_rewards: this.#shouldShowBondRewards };
+        return {
+            show_bond_rewards: this.#shouldShowBondRewards,
+            show_all: this.#shouldShowAll,
+            show_all_personas: this.#shouldShowAllPersonas,
+            show_all_social: this.#shouldShowAllSocial,
+        };
     }
 }
 
