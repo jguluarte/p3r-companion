@@ -5,8 +5,9 @@
     // box: a solid shape and lines. Normal has none
     const stamps = new Map([
         [AFFINITY.weak, {
-            line: "M8 8L6 6.5L4.5 3.5L1 1M16 8L18 6L20 4.5L23 1"
-                + "M8 16L6.5 18L3.5 19.5L1 23M16 16L18.5 17.5L19.5 20.5L23 23",
+            line: "M1 1L3 2.4L3.8 4.2L5.2 5.2M23 1L21 2.4L20.2 4.2L18.8 5.2"
+                + "M1 23L2.4 21L4.2 20.2L5.2 18.8"
+                + "M23 23L21.6 21L19.8 20.2L18.8 18.8",
         }],
         [AFFINITY.resist, {
             line: "M0 0.75H24M0 4.75H24M0 8.75H24M0 12.75H24M0 16.75H24"

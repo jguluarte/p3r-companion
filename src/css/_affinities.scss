@@ -77,10 +77,10 @@ elemental-affinities {
             grid-area: affinity;
         }
 
-        // mostly muted grey, its icon faded toward the dimmest ink
+        // the quietest cell: its icon a grey with only a hint of its colour
         &[data-affinity="normal"] {
             element-icon {
-                color: color-mix(in oklab, var(--element-color) 30%, $ink-done);
+                color: color-mix(in oklab, var(--element-color) 15%, $grey-blue);
             }
 
             affinity {
@@ -88,8 +88,8 @@ elemental-affinities {
             }
         }
 
-        // the loudest cell: solid in its colour, the icon a hole in it with
-        // cracks torn out to the corners
+        // the loudest cell: solid in its colour, the icon dark on it, with
+        // cracks in the corners, clear of the icon
         &[data-affinity="weak"] {
             color: $ink-on-signal;
             background: var(--element-color);
@@ -99,32 +99,57 @@ elemental-affinities {
                 color: $ink-on-signal;
             }
 
+            element-icon {
+                scale: 0.66;
+            }
+
             stamp .line {
-                stroke: $ink-on-signal;
+                stroke: $board;
                 stroke-width: 1.5px;
                 vector-effect: non-scaling-stroke;
             }
         }
 
-        // on bricks
+        // inside a wall of bricks, its middle left clear for the icon
         &[data-affinity="resist"] {
-            background: tint(var(--element-color), 22%, $panel);
+            $wall-inside: polygon(
+                evenodd,
+                0 0,
+                100% 0,
+                100% 100%,
+                0 100%,
+                0 0,
+                20.8% 20.8%,
+                20.8% 79.2%,
+                79.2% 79.2%,
+                79.2% 20.8%,
+                20.8% 20.8%
+            );
 
-            element-icon path:not(.line) {
-                stroke: $panel;
-                stroke-width: 2px;
-                paint-order: stroke;
+            background: tint(var(--element-color), 14%, $panel);
+
+            element-icon {
+                scale: 0.58;
+            }
+
+            stamp {
+                clip-path: $wall-inside;
             }
 
             stamp .line {
-                stroke: tint(var(--element-color), 50%);
-                stroke-width: 1.5;
+                stroke: tint(var(--element-color), 40%, $panel);
+                stroke-width: 1px;
+                vector-effect: non-scaling-stroke;
             }
+        }
+
+        &[data-affinity="null"],
+        &[data-affinity="repel"] {
+            background: tint(var(--element-color), 14%, $panel);
         }
 
         // shrunk onto a shield in its colour
         &[data-affinity="null"] {
-            background: $panel;
 
             element-icon {
                 order: 1;
@@ -136,8 +161,6 @@ elemental-affinities {
 
         // ringed by an arrow turning back
         &[data-affinity="repel"] {
-            background: $panel;
-
             element-icon {
                 scale: 0.55;
             }
