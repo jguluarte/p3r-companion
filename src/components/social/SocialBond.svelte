@@ -7,12 +7,20 @@
     let { arcana, rank, rewardPersona } = $props();
 
     const { game } = page.data;
+
+    const isReached = (segment) => segment < rank;
 </script>
 
 <social-bond data-arcana={arcana.name}>
     <arcana>{arcana.name}</arcana>
-    <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
+    <rank>Rank <value>{rank}</value>/{MAX_RANK.SOCIAL}</rank>
     <character>{arcana.character}</character>
+
+    <bar aria-hidden="true">
+        {#each { length: MAX_RANK.SOCIAL }, segment}
+            <segment class:lit={isReached(segment)}></segment>
+        {/each}
+    </bar>
 
     {#if game.shouldShowBondRewards}
         <reward>
