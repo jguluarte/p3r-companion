@@ -18,6 +18,11 @@
     const save = { owned_dlc: ["p5r-1"] };
     const game = new Game({ save, schedule: april21.activities });
 
+    const showingCompleted = new Game({
+        save: { show_completed: true },
+        schedule: april21.activities,
+    });
+
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const savedLastNight = new Game({ save: { last_modified: lastNight } });
 
@@ -27,4 +32,5 @@
 </script>
 
 <Story name="Owned DLC packs" args={{ game }} />
+<Story name="Completed activities shown" args={{ game: showingCompleted }} />
 <Story name="Last saved" args={{ game: savedLastNight }} />

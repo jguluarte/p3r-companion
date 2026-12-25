@@ -41,6 +41,7 @@ export class Conflict {
 export class Game {
     #currentActivity;
     #shouldShowBondRewards;
+    #shouldShowCompleted;
     #lastSaved;
 
     #account;
@@ -60,6 +61,7 @@ export class Game {
         this.activities = new Activities(save?.log, this.#save);
         this.dlc = new OwnedDLC(save?.owned_dlc, this.#save);
         this.#shouldShowBondRewards = $state(save?.show_bond_rewards ?? false);
+        this.#shouldShowCompleted = $state(save?.show_completed ?? false);
         this.#lastSaved = $state(save?.last_modified);
         this.#account = account;
         this.conflict = conflict ?? null;
@@ -102,6 +104,7 @@ export class Game {
             log: this.activities.ids,
             owned_dlc: this.dlc.ids,
             show_bond_rewards: this.shouldShowBondRewards,
+            show_completed: this.shouldShowCompleted,
             last_modified: now(),
         };
 
@@ -166,6 +169,15 @@ export class Game {
 
     set shouldShowBondRewards(shouldShow) {
         this.#shouldShowBondRewards = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowCompleted() {
+        return this.#shouldShowCompleted;
+    }
+
+    set shouldShowCompleted(shouldShow) {
+        this.#shouldShowCompleted = shouldShow;
         this.#save();
     }
 

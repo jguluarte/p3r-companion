@@ -16,8 +16,8 @@
     const [stayAwake] = april21.activities;
     const [karaokeSolo] = april22.activities;
 
-    const gameHaving = (completed) => {
-        const game = new Game({ schedule: timeline.activities });
+    const gameHaving = (completed, save) => {
+        const game = new Game({ schedule: timeline.activities, save });
 
         completed.forEach((line) => game.activities.complete(line));
 
@@ -30,19 +30,16 @@
         return { sveltekit_experimental: { state: { page: schedulePage } } };
     };
 
-    const someCompleted = gameHaving([stayAwake, karaokeSolo]);
+    const completed = [stayAwake, karaokeSolo];
+
+    const completedHidden = gameHaving(completed);
+    const completedShown = gameHaving(completed, { show_completed: true });
 
     const { Story } = defineMeta({
         title: "Schedule page",
         render: onItsPage,
-        ...defaultView(onSchedule(someCompleted)),
+        ...defaultView(),
     });
-
-    async function showCompleted({ canvas, userEvent }) {
-        const name = "Show completed (2)";
-
-        await userEvent.click(canvas.getByRole("button", { name }));
-    }
 </script>
 
 {#snippet onItsPage()}
@@ -53,6 +50,6 @@
     </main>
 {/snippet}
 
-<Story name="Completed hidden" />
+<Story name="Completed hidden" parameters={onSchedule(completedHidden)} />
 
-<Story name="Completed shown" play={showCompleted} />
+<Story name="Completed shown" parameters={onSchedule(completedShown)} />

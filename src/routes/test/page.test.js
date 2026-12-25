@@ -1,3 +1,4 @@
+import { flushSync } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
@@ -53,37 +54,13 @@ describe("the Schedule", () => {
     });
 });
 
-describe("the Schedule's Show completed", () => {
-    test("counts the completed activities", () => {
-        page.data.game.activities.complete(stayAwake);
-        page.data.game.activities.complete(karaokeSolo);
+describe("the Schedule showing completed activities", () => {
+    beforeEach(() => (page.data.game.shouldShowCompleted = true));
 
-        renderSchedule();
-
-        const name = "Show completed (2)";
-
-        expect(screen.getAllByRole("button", { name })).toHaveLength(1);
-    });
-
-    test("reads Hide completed while it shows them", async () => {
-        renderSchedule();
-
-        const name = "Show completed (0)";
-        const hideCompleted = { name: "Hide completed" };
-
-        await fireEvent.click(screen.getByRole("button", { name }));
-
-        expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
-    });
-
-    test("shows a completed activity again, checked off", async () => {
+    test("shows a completed activity, checked off", () => {
         page.data.game.activities.complete(reachFloor);
 
         renderSchedule();
-
-        const name = "Show completed (1)";
-
-        await fireEvent.click(screen.getByRole("button", { name }));
 
         expect(screen.getByRole("checkbox", reachFloorLine).checked).toBe(true);
     });
@@ -95,12 +72,21 @@ describe("the Schedule's Show completed", () => {
 
         renderSchedule();
 
-        const name = "Show completed (1)";
-
-        await fireEvent.click(screen.getByRole("button", { name }));
         await fireEvent.click(screen.getByRole("checkbox", reachFloorLine));
 
         expect(activities.isCompleted(reachFloor)).toBe(false);
+    });
+});
+
+describe("switching completed activities on in Settings", () => {
+    test("shows them on the Schedule", () => {
+        page.data.game.activities.complete(reachFloor);
+
+        renderSchedule();
+        page.data.game.shouldShowCompleted = true;
+        flushSync();
+
+        expect(screen.getAllByRole("checkbox", reachFloorLine)).toHaveLength(1);
     });
 });
 

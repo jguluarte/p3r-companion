@@ -8,8 +8,6 @@ const LEAVE = 300;
 export class CompletedFilter {
     static key = Symbol("CompletedFilter");
 
-    shouldShowCompleted = $state(false);
-
     #game;
     #timeouts = new SvelteMap();
 
@@ -28,14 +26,10 @@ export class CompletedFilter {
         const isUncompleted = !this.#isCompleted(activity);
         const isHeld = this.#timeouts.has(activity);
 
-        return isUncompleted || isHeld || this.shouldShowCompleted;
+        return isUncompleted || isHeld || this.#game.shouldShowCompleted;
     };
 
     hasShownActivity = ({ activities }) => activities.some(this.isShown);
-
-    countCompleted(activities) {
-        return activities.filter(this.#isCompleted).length;
-    }
 
     #isCompleted = (activity) => this.#game.activities.isCompleted(activity);
 }

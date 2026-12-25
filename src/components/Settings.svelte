@@ -5,6 +5,7 @@
     import DLCPacks from "@components/settings/DLCPacks.svelte";
     import LastSaved from "@components/settings/LastSaved.svelte";
     import BondRewards from "@components/settings/BondRewards.svelte";
+    import CompletedActivities from "@components/settings/CompletedActivities.svelte";
 
     let { game } = $props();
 
@@ -78,6 +79,7 @@
     </heading>
 
     <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
+    <CompletedActivities {game} />
     <BondRewards {game} />
 
     <LastSaved {game} />

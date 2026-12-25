@@ -233,6 +233,34 @@ describe("showing bond rewards in the game", () => {
     });
 });
 
+describe("showing completed activities in the game", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is off in a save made before the setting", async () => {
+        Device.write({ persona: ["Pixie"] });
+
+        const game = await Game.load();
+
+        expect(game.shouldShowCompleted).toBe(false);
+    });
+
+    test("is on where the device saved it on", async () => {
+        Device.write({ show_completed: true });
+
+        const game = await Game.load();
+
+        expect(game.shouldShowCompleted).toBe(true);
+    });
+
+    test("saves to the device once switched on", async () => {
+        const game = await Game.load();
+
+        game.shouldShowCompleted = true;
+
+        expect(Device.read().show_completed).toBe(true);
+    });
+});
+
 describe("the game's Personas", () => {
     const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
     const personas = [jackFrost, arsene, blackFrostAtFool2];

@@ -13,16 +13,6 @@
 
     setContext(CompletedFilter.key, filter);
 
-    const onclick = () =>
-        filter.shouldShowCompleted = !filter.shouldShowCompleted;
-
-    const count = $derived(filter.countCompleted(timeline.activities));
-
-    const buttonText = $derived(
-        filter.shouldShowCompleted ? "Hide completed"
-                                   : `Show completed (${count})`
-    );
-
     const months = $derived(
         Map.groupBy(
             timeline.days.filter(filter.hasShownActivity),
@@ -33,12 +23,6 @@
 </script>
 
 <PageTitle name="Schedule" />
-
-<completed-filter>
-    <button aria-expanded={filter.shouldShowCompleted} {onclick}>
-        {buttonText}
-    </button>
-</completed-filter>
 
 {#each months as [month, days] (month)}
     <Month {days} />
