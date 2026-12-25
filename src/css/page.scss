@@ -131,6 +131,13 @@ $unregistered-opacity: 0.7;
     text-underline-offset: $underline-offset;
 }
 
+// an Arcana's name in its colour, such as the one heading a Persona's page
+@mixin arcana-name {
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--arcana-color);
+}
+
 // a skill's name, type, cost and description, in the colour of its type
 @mixin skill-details {
     @each $type, $color in $skill-type-colors {
@@ -693,11 +700,18 @@ main {
             }
         }
 
+        &:has(> prerequisites) {
+            @include tall-screen {
+                grid-template-rows: auto auto minmax(0, 1fr);
+            }
+        }
+
         &:has(> fusions) {
             @include room-for-both-panels {
                 grid-template:
-                    "header fusions" auto
-                    "battle fusions" minmax(0, 1fr);
+                    "header        fusions" auto
+                    "prerequisites fusions" auto
+                    "battle        fusions" minmax(0, 1fr);
                 grid-template-columns: 2fr 1fr;
 
                 // the header holds the space under it, so the fusion tabs
@@ -707,6 +721,11 @@ main {
                 header {
                     grid-area: header;
                     padding-bottom: $box-gap;
+                }
+
+                prerequisites {
+                    grid-area: prerequisites;
+                    margin-bottom: $box-gap;
                 }
 
                 battle {
@@ -817,9 +836,7 @@ main {
             }
 
             arcana {
-                font-weight: 600;
-                text-transform: capitalize;
-                color: var(--arcana-color);
+                @include arcana-name;
 
                 // centred on the capitals
                 &::before {
@@ -906,6 +923,7 @@ main {
         }
 
         // a section's title, such as Stats or Moves
+        prerequisites,
         battle,
         fusions {
             title {
@@ -924,9 +942,9 @@ main {
             }
         }
 
-        // The unmet prerequisites and the affinities each in one long row,
-        // with the stats and the moves side by side under them, reaching the
-        // foot of the screen once the fusion panel sits beside them
+        // The affinities in one long row, with the stats and the moves side
+        // by side under it, reaching the foot of the screen once the fusion
+        // panel sits beside them
         battle {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -939,17 +957,12 @@ main {
 
             @include room-for-both-panels {
                 grid-template-rows: auto 1fr;
-
-                &:has(> prerequisites) {
-                    grid-template-rows: auto auto 1fr;
-                }
             }
 
             @media (width <= $page-width-phone) {
                 grid-template-columns: 1fr;
             }
 
-            prerequisites,
             elemental-affinities {
                 grid-column: 1 / -1;
             }
@@ -985,9 +998,7 @@ main {
             }
 
             arcana {
-                font-weight: 600;
-                text-transform: capitalize;
-                color: var(--arcana-color);
+                @include arcana-name;
             }
         }
 
@@ -1033,7 +1044,8 @@ main {
 
             // The tabs sit in the header's row on the page, as the app
             // header's do, over the box their lists are drawn in, which
-            // starts level with the affinities
+            // starts level with the unmet prerequisites, or the affinities
+            // where there are none
             @include room-for-both-panels {
                 // never wide enough here for both lists, and a container
                 // can't share the Persona's rows
@@ -1055,6 +1067,8 @@ main {
                 }
 
                 group {
+                    grid-row: 2 / -1;
+
                     @include box;
                 }
             }

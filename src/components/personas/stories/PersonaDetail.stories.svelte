@@ -24,7 +24,7 @@
     const registered = [fixture.pixie.name, fixture.omoikane.name];
     const completed = [reachLevel.id];
 
-    const save = { persona: registered, log: completed, owned_dlc: ["p5r-1"] };
+    const save = { persona: registered, log: completed };
     const game = new Game({ save });
     const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
 
@@ -73,11 +73,5 @@
 <Story
     name="Unmet prerequisites"
     args={{ persona: jackFrostWithPrerequisites }}
-    decorators={[defaultViewport]}
-/>
-
-<Story
-    name="Met prerequisites"
-    args={{ persona: fixture.arsene }}
     decorators={[defaultViewport]}
 />

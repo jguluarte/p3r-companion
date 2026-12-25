@@ -493,6 +493,16 @@ describe("a Persona's unmet prerequisites", () => {
         expect(list.getByText("Persona 5 Royal Persona Set 1")).toBeTruthy();
     });
 
+    test("stay shown once the Fusion tab is chosen", async () => {
+        const activity = reachLevel.id;
+
+        renderDetail(jackFrostNeeding({ activity }));
+
+        await chooseTab(fusion);
+
+        expect(screen.getByRole("list", unmet)).toBeTruthy();
+    });
+
     test("are left off once every prerequisite is met", () => {
         page.data.game.dlc.add(dlcPackWithId("p5r-1"));
 

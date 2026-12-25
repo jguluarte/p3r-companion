@@ -57,16 +57,16 @@
         {/if}
     </header>
 
+    {#if !game.hasMetPrerequisites(persona)}
+        <Prerequisites {persona} />
+    {/if}
+
     {#key persona}
         <battle
             role={isFusable ? "tabpanel" : undefined}
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
-            {#if !game.hasMetPrerequisites(persona)}
-                <Prerequisites {persona} />
-            {/if}
-
             <ElementalAffinities {persona} />
 
             <Stats {persona} />

@@ -8,23 +8,24 @@
 
     const { game, timeline } = page.data;
 
-    const { activity = [], bonds = {}, dlc } = $derived(
+    const { activity: activityIds = [], bonds = {}, dlc } = $derived(
         game.unmetPrerequisites(persona)
     );
-
-    const isCompleted = (line) => game.activities.isCompleted(line);
 </script>
 
 <prerequisites role="list" aria-label="Unmet prerequisites">
     <title>Unmet prerequisites</title>
 
-    {#each activity as id (id)}
-        {@const line = timeline.activityWithId(id)}
+    {#each activityIds as id (id)}
+        {@const activity = timeline.activityWithId(id)}
 
-        <activity role="listitem" class:completed={isCompleted(line)}>
-            {line.text}
-            <date>{line.date.toLocaleDateString(LOCALE, MONTH_DAY)}</date>
-            <time-of-day>{TIME_OF_DAY_TEXT[line.time]}</time-of-day>
+        <activity
+            role="listitem"
+            class:completed={game.activities.isCompleted(activity)}
+        >
+            {activity.text}
+            <date>{activity.date.toLocaleDateString(LOCALE, MONTH_DAY)}</date>
+            <time-of-day>{TIME_OF_DAY_TEXT[activity.time]}</time-of-day>
         </activity>
     {/each}
 
