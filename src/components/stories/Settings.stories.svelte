@@ -14,7 +14,7 @@
         ...defaultView(),
     });
 
-    const game = new Game([], { owned_dlc: ["p5r-1"] });
+    const game = new Game(new Map(), { owned_dlc: ["p5r-1"] });
 
     function openSettings({ canvas }) {
         canvas.getByRole("button", { name: "Settings" }).click();

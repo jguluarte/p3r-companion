@@ -19,7 +19,7 @@ beforeEach(() => {
     const lines = [raw.foolStory, raw.foolRank1, raw.kazushi];
 
     data = {
-        game: new Game([]),
+        game: new Game(new Map()),
         timeline: timelineOf(...lines),
         arcana: new Map([
             ["fool", arcana.fool],

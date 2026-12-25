@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { MAX_RANK } from "@constants";
 
 import { Game } from "@js/core/game.svelte.js";
-import { nekomata, pixie } from "@js/persona/test/fixtures.js";
+import { nekomata, personas, pixie } from "@js/persona/test/fixtures.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 
@@ -15,7 +15,7 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-beforeEach(() => (page.data.game = Game.new()));
+beforeEach(() => (page.data.game = new Game(personas)));
 
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
