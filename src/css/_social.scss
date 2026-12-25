@@ -1,74 +1,97 @@
 @use "colors" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 
 bonus {
     display: block;
-    margin: 0 4px $box-gap;
+    margin-bottom: $panel-gap;
 
-    font-size: 14px;
-    font-style: italic;
-    color: $text-color-alt;
+    @include field-label;
 }
 
 social-bond-list {
-    $narrowest-card: 300px;
+    $narrowest-card: 320px;
 
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
-    gap: $box-gap;
-    margin-bottom: $box-gap;
+    gap: $panel-gap;
+    margin-bottom: $panel-gap;
 }
 
+// The character and their rank as a readout, the Arcana, and the rank again
+// as a meter; the rank 10 reward under a rule, its label in a column of its
+// own beside what it gives
 social-bond {
-    @include box;
+    $rank-meter-height: 4px;
+    $reward-label-width: 112px;
 
     display: grid;
     grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 8px;
+    align-items: baseline;
+    gap: 8px 12px;
 
-    border-left: 3px solid var(--arcana-color);
+    @include panel;
+    padding: $panel-inset;
 
-    arcana {
-        @include tag;
+    border-left: $mark-weight solid var(--arcana-color);
 
-        --tag-color: var(--arcana-color);
-
-        justify-self: start;
-        border-radius: $arcana-corner-radius;
+    character {
+        @include heading;
     }
 
     rank {
-        @include label;
-        color: $text-color-alt;
+        @include field-label;
+
+        value {
+            @include heading-type;
+            margin-left: $field-gap;
+            color: $text-value;
+        }
+
+        most {
+            color: $text-engraved;
+        }
     }
 
-    character,
+    arcana {
+        grid-column: 1 / -1;
+
+        @include arcana-tag;
+    }
+
+    bar {
+        grid-column: 1 / -1;
+
+        @include meter($rank-meter-height);
+    }
+
     reward {
         grid-column: 1 / -1;
-    }
+        display: grid;
+        grid-template-columns: $reward-label-width 1fr;
+        gap: 4px 12px;
+        margin-top: 4px;
+        padding-top: 12px;
 
-    character {
-        font-size: 20px;
-        font-weight: 700;
-    }
-
-    reward {
-        font-size: 14px;
+        border-top: $hairline;
 
         title {
             display: block;
+            grid-row: span 2;
 
             @include field-label;
         }
 
-        a {
-            @include persona-link;
+        persona,
+        item {
+            grid-column: 2;
         }
 
-        item {
-            display: block;
+        a {
+            font-weight: 600;
+
+            @include link-in-text;
         }
     }
 }
