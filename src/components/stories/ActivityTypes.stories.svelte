@@ -1,0 +1,111 @@
+<script module>
+    import { defineMeta } from "@storybook/addon-svelte-csf";
+
+    import { defaultView } from "@viewport";
+    import { Game } from "@js/core/game.svelte.js";
+    import { Day } from "@js/schedule/timeline.js";
+    import { raw } from "@js/schedule/test/fixtures.js";
+    import * as fixture from "@js/persona/test/fixtures.js";
+
+    import Month from "../schedule/Month.svelte";
+
+    const { Story } = defineMeta({ title: "Activity types", ...defaultView() });
+
+    const date = new Date("2009-04-21");
+
+    const dayWith = (...evening) => Day.fromYAML({ date, evening });
+
+    const edges = dayWith(
+        raw.stayAwake,
+        raw.buyTakoyaki,
+        raw.storyBattle,
+        raw.goIntoBookworms,
+    );
+    const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
+    const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
+    const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
+    const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
+    const job = dayWith(raw.washDishes);
+    const requests = dayWith(raw.findKey, raw.readRequests);
+    const linkedEpisode = dayWith(raw.junpei);
+    const steps = dayWith(raw.streetMusician);
+
+    const checkOffFirst = (main) => main.querySelector("input").checked = true;
+
+    const showAcquired = (main) =>
+        main.querySelector("activity > button").click();
+
+    const acquired = (...names) => {
+        const save = { persona: names };
+        const game = new Game({ save });
+        const page = { data: { game, personas: fixture.personas } };
+
+        return { sveltekit_experimental: { state: { page } } };
+    };
+</script>
+
+<Story name="Edges" asChild>
+    <main>
+        <Month days={[edges]} />
+    </main>
+</Story>
+
+<Story name="Checked off" asChild>
+    <main {@attach checkOffFirst}>
+        <Month days={[darkHour]} />
+    </main>
+</Story>
+
+<Story name="Rank up" asChild>
+    <main>
+        <Month days={[rankUps]} />
+    </main>
+</Story>
+
+<Story name="Personas" asChild>
+    <main>
+        <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story name="Answers" asChild>
+    <main>
+        <Month days={[answers]} />
+    </main>
+</Story>
+
+<Story name="Part-time job" asChild>
+    <main>
+        <Month days={[job]} />
+    </main>
+</Story>
+
+<Story name="Requests" asChild>
+    <main>
+        <Month days={[requests]} />
+    </main>
+</Story>
+
+<Story name="Linked Episode" asChild>
+    <main>
+        <Month days={[linkedEpisode]} />
+    </main>
+</Story>
+
+<Story name="Steps" asChild>
+    <main>
+        <Month days={[steps]} />
+    </main>
+</Story>
+
+<Story name="Acquired Personas shown" parameters={acquired("Pixie")} asChild>
+    <main {@attach showAcquired}>
+        <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story name="Acquired Personas hidden" parameters={acquired("Pixie")} asChild>
+    <main>
+        <Month days={[personas]} />
+    </main>
+</Story>

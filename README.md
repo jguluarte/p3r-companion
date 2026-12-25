@@ -2,81 +2,53 @@
 
 A single page companion for a Persona 3 Reload playthrough, built to sit next
 to the game on an iPad (or a phone, in a pinch). It's a 100% schedule you check
-off as you go, plus a Persona compendium, a fusion calculator and a builder
-that plans from what you actually have registered. It knows roughly where you
-are in the game, so it hides Personas you can't get yet (you can still show
-them if you're curious, or ignore game state entirely to plan ahead).
+off as you go, plus a Persona compendium that tracks the ones you have
+registered.
+
+The wikis aren't quite good enough to play from, so this puts each day's
+activities in one place and remembers what's done.
 
 The page is one self contained `index.html`, published as a Claude artifact.
 Your progress is saved on the page, so the same link picks up where you left
 off.
 
-## What's in here
+## What the page does
 
-| Path       | What it is                                               |
-| ---------- | -------------------------------------------------------- |
-| `src/`     | The page template, its style sheet and the schedule      |
-| `src/js/`  | The page's script, with unit tests in `src/js/test/`     |
-| `data/`    | Compendium, chart, skills, recipes, DLC and Social Links |
-| `vendor/`  | aqiu384's megaten-fusion-tool P3R data files (read only) |
-| `tools/`   | Builds the compendium blob from `data/` and `vendor/`    |
-| `build.py` | Puts it all together into `dist/index.html`              |
-| `tests/`   | Checks that drive the built page in jsdom and WebKit     |
-| `.config/` | The unit tests' vitest config                            |
+### Schedule
 
-`src/schedule.txt` is one line per time slot (`date|slot|item;item;...`).
-The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
-(no boss strategies).
+The game's year, day by day. Each day lists its activities under the time of
+day they happen in, and each activity has a checkbox. An activity shows what it
+raises, where it happens, and the answers or steps it needs.
+
+### Social
+
+A card for each Social Bond you have formed, with its Arcana and its rank. A
+bond appears once one of its rank ups is checked off in the Schedule.
+
+### Personas
+
+The list of Personas, each with its Arcana, its level, its affinity to each
+element and a checkbox that registers it. A Persona's name opens its page: its
+stats, the moves it learns, and the pairs that fuse into it.
+
+### Settings
+
+A switch for each DLC pack. The Persona list holds a pack's Personas once you
+own it.
 
 ## Where the data comes from
 
-Every fusion rule and every source it came from is in
-[data/rules.md](data/rules.md), with anything the sources disagree on marked
-as unconfirmed. [data/SCHEMA.md](data/SCHEMA.md) covers the compendium files.
-The page itself has a Sources section, too.
+The game's data is YAML in `src/data`: the schedule, the Personas, their
+skills, the Arcana, the fusion chart and the DLC packs. No number or link in it
+is invented, and each Persona lists the pages its values came from. A file
+with an entry that doesn't fit its shape stops the page from loading.
 
-## Building and testing
+The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
+(no boss strategies).
 
-Tooling comes from [devbox](https://www.jetify.com/devbox) and direnv (Python
-and esbuild for the build, Node for the checks, Playwright's WebKit for the
-start-up test).
+## How it is tested
 
-```bash
-make build            # bundles src/js/app.js, then writes dist/index.html
-make unit             # runs src/js/test in vitest: no browser, no build
-make test             # builds, then runs the year replay
-make integration-test # builds, then runs every tests/*.test.js on the page in WebKit
-```
-
-`make integration-test` runs on demand, on a Mac, before a merge and before a
-publish. jsdom runs a page differently from a browser, so a page can pass the
-year replay and still stop at "Loading…" on the iPad.
-
-To publish, put `dist/index.html` up as a new version of the artifact.
-
-## The Playthrough
-
-The Playthrough is your persistent copy of the compendium for one
-playthrough. It holds your registration and what you carry (level, summon
-cost and skills per Persona), the Elizabeth requests you've done, the DLC you
-own, your settings (show locked, ignore game state) and the Fuse tab's last
-inputs. The page hides Personas you can't get yet, judged from your checkoffs,
-and the calculator and builder plan from your registration, with summon
-costs.
-
-## Saving
-
-Progress saves to the browser at once and to the signed-in Claude account
-about a second later (`claude.use("db")`, docs `data/users/<id>/p3r100` and
-`data/users/<id>/p3rpt`). Each save carries a stamp. On open, the page takes
-the account copy if another device saved since; while open, it checks again
-on focus and every minute, and shows a "refresh" bar instead of overwriting
-a newer copy. There is no live sync. `tests/saving.test.js` checks this in
-WebKit, with a stand-in for the account shared by several browsers.
-
-## Open issues
-
-- The year replay is slow (over 10 minutes) and wasn't run on the saving
-  change.
-- In the Fuse tab, the autocomplete list can stay open, and a stale "No
-  Persona named" line can stay after a Plan tap.
+Most of the page is covered by unit tests that run without a browser. They sit
+in `test/` folders beside what they test, and the data has its own: a name one
+file uses has to be in the file that defines it. Storybook shows each
+component in each of its states, at iPhone, iPad and computer sizes.

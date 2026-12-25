@@ -1,0 +1,55 @@
+<script module>
+    import jsyaml from "js-yaml";
+    import scheduleYaml from "@data/schedule.yaml?raw";
+    import { defineMeta } from "@storybook/addon-svelte-csf";
+
+    import { page } from "$app/state";
+
+    import { ARCANA } from "@constants";
+    import { defaultView } from "@viewport";
+    import { Game } from "@js/core/game.svelte.js";
+    import { Timeline } from "@js/schedule/timeline.js";
+
+    import Header from "../Header.svelte";
+    import SocialPage from "../../routes/social/+page.svelte";
+
+    const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+
+    const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
+    const [foolRank1, foolRank2] = timeline.activities.filter(isFoolRankUp);
+
+    const gameHaving = (completed) => {
+        const game = new Game({ bondRankUps: timeline.bondRankUps });
+
+        completed.forEach((line) => game.activities.complete(line));
+
+        return game;
+    };
+
+    const onSocial = (game) => {
+        const socialPage = { route: { id: "/social" }, data: { game } };
+
+        return { sveltekit_experimental: { state: { page: socialPage } } };
+    };
+
+    const noBondFormed = gameHaving([]);
+    const foolFormed = gameHaving([foolRank1, foolRank2]);
+
+    const { Story } = defineMeta({
+        title: "Social page",
+        render: onItsPage,
+        ...defaultView(),
+    });
+</script>
+
+{#snippet onItsPage()}
+    <Header game={page.data.game} showActiveSchedule={() => {}} />
+
+    <main>
+        <SocialPage data={page.data} />
+    </main>
+{/snippet}
+
+<Story name="No bond formed" parameters={onSocial(noBondFormed)} />
+
+<Story name="The Fool" parameters={onSocial(foolFormed)} />

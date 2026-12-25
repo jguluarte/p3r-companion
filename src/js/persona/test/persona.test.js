@@ -1,0 +1,300 @@
+import jsyaml from "js-yaml";
+import { ZodError } from "zod";
+import { describe, expect, test } from "vitest";
+
+import personasYaml from "@data/personas.yaml?raw";
+
+import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
+import { Persona } from "@js/persona/persona.js";
+import * as schema from "@js/persona/schema.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
+
+import * as fixture from "./fixtures.js";
+
+describe("a Persona", () => {
+    test("has a name, a level and its Arcana", () => {
+        expect(fixture.pixie.name).toBe("Pixie");
+        expect(fixture.pixie.level).toBe(2);
+        expect(fixture.pixie.arcana).toBe("lovers");
+    });
+
+    test("throws on an Arcana the game doesn't have", () => {
+        const pixie = { ...fixture.raw.pixie, arcana: "Joker" };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
+    test("throws without a level", () => {
+        const { level, ...pixie } = fixture.raw.pixie;
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
+    test("throws on an unlock line", () => {
+        const unlock = "Pick up an Odd Morsel";
+        const pixie = { ...fixture.raw.pixie, unlock };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+});
+
+describe("a Persona's fusion", () => {
+    test("is normal where the data leaves it unsaid", () => {
+        expect(fixture.jackFrost.fusionType).toBe(FUSION.normal);
+    });
+
+    test("is special where the data gives its recipe", () => {
+        expect(fixture.blackFrost.fusionType).toBe(FUSION.special);
+    });
+});
+
+describe("a Persona's recipe", () => {
+    test("names the Personas its data gives", () => {
+        const names = ["Jack Frost", "Jack-o'-Lantern", "King Frost"];
+
+        expect(fixture.blackFrost.recipe).toEqual(names);
+    });
+
+    test("is refused with one ingredient", () => {
+        const recipe = [fixture.jackFrost.name];
+        const blackFrost = { ...fixture.raw.blackFrost, recipe };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("is refused with an ingredient written twice", () => {
+        const recipe = [fixture.jackFrost.name, fixture.jackFrost.name];
+        const blackFrost = { ...fixture.raw.blackFrost, recipe };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("is refused with its own Persona as an ingredient", () => {
+        const recipe = [fixture.jackFrost.name, fixture.blackFrost.name];
+        const blackFrost = { ...fixture.raw.blackFrost, recipe };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+});
+
+describe("the Personas' YAML", () => {
+    test("is accepted with every ingredient among them", () => {
+        const { jackFrost, jackOLantern, kingFrost, blackFrost } = fixture.raw;
+        const personas = [jackFrost, jackOLantern, kingFrost, blackFrost];
+
+        expect(() => schema.EveryPersona.parse(personas)).not.toThrow();
+    });
+
+    test("is refused with an ingredient that isn't among them", () => {
+        const personas = [fixture.raw.jackFrost, fixture.raw.blackFrost];
+
+        expect(() => schema.EveryPersona.parse(personas)).toThrow(ZodError);
+    });
+});
+
+describe("whether a Persona is a special fusion", () => {
+    test("it is where its fusion is special", () => {
+        expect(fixture.blackFrost.isSpecialFusion).toBe(true);
+    });
+
+    test("it isn't where its fusion is normal", () => {
+        expect(fixture.jackFrost.isSpecialFusion).toBe(false);
+    });
+});
+
+describe("whether a Persona is DLC", () => {
+    test("it is where the data names its pack", () => {
+        expect(fixture.arsene.isDLC).toBe(true);
+    });
+
+    test("it isn't where the data leaves the pack unsaid", () => {
+        expect(fixture.jackFrost.isDLC).toBe(false);
+    });
+});
+
+describe("a Persona's prerequisites", () => {
+    test("are none where the data leaves them unsaid", () => {
+        expect(fixture.jackFrost.prerequisites).toEqual({});
+    });
+
+    test("are refused in a type the game doesn't have", () => {
+        const prerequisite = { dlc_pack: "p5r-1" };
+        const arsene = { ...fixture.raw.arsene, prerequisite };
+
+        expect(() => Persona.fromYAML(arsene)).toThrow(ZodError);
+    });
+
+    test("are refused with an Arcana the game doesn't have", () => {
+        const prerequisite = { bonds: { joker: 10 } };
+        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("are refused with a bond rank of 0", () => {
+        const prerequisite = { bonds: { fool: 0 } };
+        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("are refused with a bond rank past its maximum", () => {
+        const prerequisite = { bonds: { fool: 11 } };
+        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("hold the bond ranks the data gives", () => {
+        const { prerequisites } = fixture.blackFrostAtFool2;
+
+        expect(prerequisites.bonds).toEqual({ fool: 2 });
+    });
+
+    test("name the Schedule activity the data gives", () => {
+        const activity = "4-21_odd-morsel";
+        const prerequisite = { activity };
+        const jackFrost = { ...fixture.raw.jackFrost, prerequisite };
+
+        const { prerequisites } = Persona.fromYAML(jackFrost);
+
+        expect(prerequisites.activity).toEqual([activity]);
+    });
+
+    test("name each Schedule activity the data lists", () => {
+        const activity = ["4-21_level-12", "4-21_odd-morsel"];
+        const prerequisite = { activity };
+        const jackFrost = { ...fixture.raw.jackFrost, prerequisite };
+
+        const { prerequisites } = Persona.fromYAML(jackFrost);
+
+        expect(prerequisites.activity).toEqual(activity);
+    });
+});
+
+describe("a Persona's heart item", () => {
+    test("is the item the data names", () => {
+        expect(fixture.jackFrost.heartItem).toBe("Jacktite");
+    });
+
+    test("is unset where the data leaves it unsaid", () => {
+        expect(fixture.omoikane.heartItem).toBeUndefined();
+    });
+});
+
+describe("a Persona's stats", () => {
+    test("hold the data's value for a stat", () => {
+        const magic = fixture.raw.jackFrost.stats[STAT.magic];
+
+        expect(fixture.jackFrost.stats.get(STAT.magic)).toBe(magic);
+    });
+
+    test("come in the game's order", () => {
+        expect([...fixture.jackFrost.stats.keys()]).toEqual(
+            Object.values(STAT),
+        );
+    });
+
+    test("are refused with one missing", () => {
+        const stats = { ...fixture.raw.pixie.stats };
+        delete stats[STAT.luck];
+        const pixie = { ...fixture.raw.pixie, stats };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
+    test("are refused with one over 99", () => {
+        const stats = { ...fixture.raw.pixie.stats, [STAT.luck]: 100 };
+        const pixie = { ...fixture.raw.pixie, stats };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+});
+
+describe("a Persona's defenses", () => {
+    test("hold only the elements the data names", () => {
+        expect(fixture.jackFrost.defenses).toEqual({
+            [ELEMENT.fire]: AFFINITY.weak,
+            [ELEMENT.ice]: AFFINITY.null,
+        });
+    });
+
+    test("are refused with an element the game doesn't have", () => {
+        const defenses = { sound: AFFINITY.weak };
+        const pixie = { ...fixture.raw.pixie, defenses };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
+    test("are refused with an affinity the game doesn't have", () => {
+        const defenses = { [ELEMENT.ice]: "absorb" };
+        const pixie = { ...fixture.raw.pixie, defenses };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+});
+
+describe("a Persona's affinity to an element", () => {
+    test("is what its defenses say", () => {
+        expect(fixture.jackFrost.affinityTo(ELEMENT.fire)).toBe(AFFINITY.weak);
+        expect(fixture.jackFrost.affinityTo(ELEMENT.ice)).toBe(AFFINITY.null);
+    });
+
+    test("is normal where its defenses leave the element out", () => {
+        expect(fixture.jackFrost.affinityTo(ELEMENT.slash)).toBe(
+            AFFINITY.normal,
+        );
+    });
+});
+
+describe("a Persona's moveset", () => {
+    test("holds the skills it starts with as innate", () => {
+        expect(fixture.jackFrost.moveset.innate).toEqual(["Bufu", "Pulinpa"]);
+    });
+
+    test("holds a lone innate skill as a list of one", () => {
+        expect(fixture.blackFrost.moveset.innate).toEqual(["Bufula"]);
+    });
+
+    test("holds the skill a level unlocks", () => {
+        expect(fixture.jackFrost.moveset.levels.get(10)).toEqual(["Mabufu"]);
+    });
+
+    test("holds every skill a level unlocks", () => {
+        const learned = ["Pulinpa", "Mabufu"];
+        const moveset = { innate: "Bufu", 10: learned };
+        const jackFrost = { ...fixture.raw.jackFrost, moveset };
+        const { levels } = Persona.fromYAML(jackFrost).moveset;
+
+        expect(levels.get(10)).toEqual(learned);
+    });
+
+    test("lists its levels in the order they unlock", () => {
+        const { levels } = fixture.jackFrost.moveset;
+
+        expect([...levels.keys()]).toEqual([10, 11, 12, 13]);
+    });
+
+    test("is refused with a level over 99", () => {
+        const moveset = { innate: "Bufu", 100: "Mabufu" };
+        const jackFrost = { ...fixture.raw.jackFrost, moveset };
+
+        expect(() => Persona.fromYAML(jackFrost)).toThrow(ZodError);
+    });
+});
+
+describe("the Personas loaded from personas.yaml", () => {
+    test("are every Persona in it, by name, in its order", async () => {
+        const names = jsyaml.load(personasYaml).map(({ name }) => name);
+
+        const personas = await loadPersonasFromYAML();
+
+        expect([...personas.keys()]).toEqual(names);
+    });
+
+    test("hold each Persona under its name", async () => {
+        const personas = await loadPersonasFromYAML();
+
+        expect(personas.get("Pixie").name).toBe("Pixie");
+    });
+});

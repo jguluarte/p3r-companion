@@ -1,0 +1,35 @@
+import { SvelteSet } from "svelte/reactivity";
+
+export class Activities {
+    #ids;
+    #save;
+
+    constructor(ids, save) {
+        this.#ids = new SvelteSet(ids);
+        this.#save = save;
+    }
+
+    isCompleted(activity) {
+        return this.#ids.has(activity.id);
+    }
+
+    complete(activity) {
+        this.#ids.add(activity.id);
+        this.#save();
+    }
+
+    uncomplete(activity) {
+        this.#ids.delete(activity.id);
+        this.#save();
+    }
+
+    bondRank(rankUps) {
+        const completed = rankUps.filter((line) => this.isCompleted(line));
+
+        return Math.max(0, ...completed.map(({ rank }) => rank));
+    }
+
+    get ids() {
+        return [...this.#ids];
+    }
+}
