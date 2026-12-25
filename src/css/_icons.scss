@@ -31,6 +31,12 @@
     @return "<circle #{$attributes} cx='#{$x}' cy='#{$y}' r='#{$radius}'/>";
 }
 
+@function rect($x, $y, $width, $height, $radius: 1) {
+    $place: "x='#{$x}' y='#{$y}' rx='#{$radius}'";
+
+    @return "<rect #{$place} width='#{$width}' height='#{$height}'/>";
+}
+
 @function turned($degrees) {
     @return "transform='rotate(#{$degrees} 12 12)'";
 }
@@ -177,19 +183,41 @@ $weak-bite: icon(path($weak-void), path($weak-tears));
 // the bite's torn edge, catching the light
 $weak-rim: icon(path($weak-void, line(2)));
 
-// A resist affinity's wall, cut through the element's icon
+// A resist affinity's wall: courses of bricks across the whole stamp,
+// every other course offset by half a brick
+@function brick-course($y, $height, $widths) {
+    $x: 0.75;
+    $bricks: "";
+
+    @each $width in $widths {
+        $bricks: $bricks + rect($x, $y, $width, $height);
+        $x: $x + $width + 1.5;
+    }
+
+    @return $bricks;
+}
+
 $resist-bricks: icon(
-    path(("M1 8h22M1 16h22", "M12 1v7M6 8v8M18 8v8M12 16v7"), line(1.4))
+    brick-course(0.75, 4.5, (6.5, 6.5, 6.5)),
+    brick-course(6.75, 4.5, (2.5, 6.5, 6.5, 2.5)),
+    brick-course(12.75, 4.5, (6.5, 6.5, 6.5)),
+    brick-course(18.75, 4.5, (2.5, 6.5, 6.5, 2.5))
 );
-$resist-bricks-compact: icon(path(("M1 8h22M1 16h22"), line(2)));
+$resist-bricks-compact: icon(
+    brick-course(0.75, 10.5, (10.5, 10.5)),
+    brick-course(12.75, 10.5, (4.5, 10.5, 4.5))
+);
 
 $null-shield: (
     "M12 1.8 20.4 5v6.8c0 5-3.5 8.9-8.4 10.6",
     "-4.9-1.7-8.4-5.6-8.4-10.6V5Z"
 );
+
+// drawn upright, its tip above the stamp and its pommel below, so turned
+// it runs corner to corner with its hilt at the lower left
 $repel-sword: (
-    "M12 1.2l1.7 2.6v11.8h3.1a1 1 0 0 1 0 2H13v2.6",
-    "a1.6 1.6 0 1 1-2 0v-2.6H7.2a1 1 0 0 1 0-2h3.1V3.8Z"
+    "M12 -3.5 13.6 -0.5V19h3.4a1.1 1.1 0 0 1 0 2.2H13v4.1",
+    "a1.8 1.8 0 1 1-2 0v-4.1H7a1.1 1.1 0 0 1 0-2.2h3.4V-0.5Z"
 );
 $drain-comma: ("M12 1.5a10.5 10.5 0 0 1 9.6 12 8.8 8.8 0 0 0-9.6-9Z");
 

@@ -29,6 +29,7 @@ elemental-affinities {
         --plate-tint: 14%;
         --icon-color: var(--element-color);
         --icon-scale: 100%;
+        --icon-position: center;
         --bricks: #{$resist-bricks};
 
         // its icon's layers stack inside it, never over a sticky head
@@ -71,7 +72,8 @@ elemental-affinities {
             z-index: 1;
 
             background: var(--icon-color);
-            mask: var(--element-icon) center / var(--icon-scale) no-repeat;
+            mask: var(--element-icon) var(--icon-position) / var(--icon-scale)
+                no-repeat;
         }
 
         &::after {
@@ -134,7 +136,7 @@ elemental-affinities {
 
             &::after {
                 content: "";
-                opacity: 0.25;
+                opacity: 0.18;
             }
         }
 
@@ -147,6 +149,12 @@ elemental-affinities {
                     content: "";
                 }
             }
+        }
+
+        // up and to the right along the sword's blade, clear of its hilt
+        &[data-affinity="repel"] {
+            --icon-scale: 66%;
+            --icon-position: 80% 20%;
         }
 
         // glowing from its centre, drawn in
