@@ -4,6 +4,7 @@
     import FusionGroup from "./Group.svelte";
     import Ingredient from "./Ingredient.svelte";
     import PersonaLink from "../PersonaLink.svelte";
+    import RegisteredMark from "../RegisteredMark.svelte";
 
     let   { persona, ...panel } = $props();
 
@@ -26,7 +27,10 @@
                 data-arcana={result.arcana}
                 data-registered={compendium.has(result)}
             >
-                <name><PersonaLink persona={result} /></name>
+                <name>
+                    <PersonaLink persona={result} />
+                    <RegisteredMark persona={result} />
+                </name>
                 <arcana>{result.arcana}</arcana>
                 <level>Lvl {result.level}</level>
             </result>

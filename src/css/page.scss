@@ -1289,6 +1289,33 @@ elemental-affinities {
 }
 
 // ===========================
+// Registered mark
+// ===========================
+
+// The mark sits just after the Persona's name, on its line, and the name's
+// line runs on after it
+name:has(> registered-mark) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+registered-mark {
+    display: flex;
+    flex: none;
+
+    svg {
+        width: 10px;
+        height: 14px;
+        fill: $edge-strong;
+    }
+
+    &[data-registered="true"] svg {
+        fill: $compendium;
+    }
+}
+
+// ===========================
 // Persona list
 // ===========================
 

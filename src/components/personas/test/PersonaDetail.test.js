@@ -571,7 +571,12 @@ describe("a Persona's recipes", () => {
             const link = screen.getByRole("link", { name });
             const silky = link.closest("ingredient");
 
+            const mark = within(silky).getByRole("img", {
+                name: "Not registered",
+            });
+
             expect(silky.dataset.registered).toBe("false");
+            expect(mark).toBeTruthy();
         });
 
         test("mark a registered Persona", async () => {
@@ -581,7 +586,10 @@ describe("a Persona's recipes", () => {
             const link = screen.getByRole("link", { name });
             const pixie = link.closest("ingredient");
 
+            const mark = within(pixie).getByRole("img", { name: "Registered" });
+
             expect(pixie.dataset.registered).toBe("true");
+            expect(mark).toBeTruthy();
         });
     });
 
@@ -643,7 +651,12 @@ describe("a Persona's recipes using it", () => {
             const link = recipes.getByRole("link", { name });
             const jackFrost = link.closest("result");
 
+            const mark = within(jackFrost).getByRole("img", {
+                name: "Not registered",
+            });
+
             expect(jackFrost.dataset.registered).toBe("false");
+            expect(mark).toBeTruthy();
         });
 
         test("mark a registered result", async () => {
@@ -653,7 +666,12 @@ describe("a Persona's recipes using it", () => {
             const link = recipes.getByRole("link", { name });
             const omoikane = link.closest("result");
 
+            const mark = within(omoikane).getByRole("img", {
+                name: "Registered",
+            });
+
             expect(omoikane.dataset.registered).toBe("true");
+            expect(mark).toBeTruthy();
         });
 
         test("mark a partner not registered", async () => {

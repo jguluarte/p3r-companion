@@ -1,12 +1,20 @@
-import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = new Game()));
+
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderList(personas) {
     const { container } = render(PersonaList, { props: { personas } });
@@ -105,16 +113,32 @@ describe("a Persona's entry", () => {
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
     });
+
+    test("marks a Persona not registered", () => {
+        renderEntry(fixture.pixie);
+        const mark = screen.getByRole("img", { name: "Not registered" });
+
+        expect(mark).toBeTruthy();
+    });
+
+    test("marks a registered Persona", () => {
+        page.data.game.compendium.register(fixture.pixie);
+        renderEntry(fixture.pixie);
+        const mark = screen.getByRole("img", { name: "Registered" });
+
+        expect(mark).toBeTruthy();
+    });
 });
 
 describe("a Persona's elemental affinities", () => {
     test("name its affinity to each element", () => {
-        renderList([fixture.pixie]);
+        const entry = renderEntry(fixture.pixie);
+        const affinities = within(entry.querySelector("elemental-affinities"));
         const elements = Object.values(ELEMENT);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const elecResist = affinityLabel(ELEMENT.elec, AFFINITY.resist);
 
-        expect(screen.getAllByRole("img")).toHaveLength(elements.length);
+        expect(affinities.getAllByRole("img")).toHaveLength(elements.length);
         expect(screen.getByRole("img", { name: iceWeak })).toBeTruthy();
         expect(screen.getByRole("img", { name: elecResist })).toBeTruthy();
     });
