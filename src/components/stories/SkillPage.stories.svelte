@@ -37,10 +37,12 @@
     <Header {game} showActiveSchedule={() => {}} />
 
     <main>
-        <SkillPage data={{ skill, game }} />
+        <SkillPage data={{ skill, personas: fixture.personas, game }} />
     </main>
 {/snippet}
 
 <Story name="Learned by Personas" args={{ name: "Zio" }} />
 
 <Story name="Learned by none" args={{ name: "Garu" }} />
+
+<Story name="Some learners hidden" args={{ name: "Agi" }} />

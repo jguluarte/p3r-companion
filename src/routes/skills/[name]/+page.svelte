@@ -15,8 +15,14 @@
     const byLevel = (a, b) => levelLearned(a) - levelLearned(b) || byName(a, b);
 
     const learners = $derived(
+        [...data.personas.values()].filter(isLearner)
+    );
+    const filtered_learners = $derived(
         data.game.personas.filter(isLearner).sort(byLevel)
     );
+
+    const hiddenCount = $derived(learners.length - filtered_learners.length);
+    const learnerWord = (count) => count === 1 ? "learner" : "learners";
 </script>
 
 <PageTitle name={skill.name} />
@@ -34,14 +40,18 @@
 <learners role="list" aria-label="Learned by">
     <header>Learned by</header>
 
-    {#each learners as persona (persona.name)}
+    {#each filtered_learners as persona (persona.name)}
         <persona role="listitem" data-arcana={persona.arcana}>
             <level>Lvl {levelLearned(persona)}</level>
             <name><PersonaLink {persona} /></name>
         </persona>
     {/each}
 
-    {#if !learners.length}
+    {#if !filtered_learners.length}
         <none>None</none>
+    {/if}
+
+    {#if hiddenCount}
+        <hidden>{hiddenCount} {learnerWord(hiddenCount)} hidden.</hidden>
     {/if}
 </learners>

@@ -35,7 +35,7 @@ afterEach(cleanup);
 afterEach(() => localStorage.clear());
 
 function renderSkill(name) {
-    const data = { skill: skills.get(name), game };
+    const data = { skill: skills.get(name), personas: fixture.personas, game };
     const { container } = render(SkillPage, { props: { data } });
 
     return container.querySelector("skill");
@@ -51,6 +51,10 @@ function listedNames() {
     const links = within(learnedBy()).queryAllByRole("link");
 
     return links.map((link) => link.textContent);
+}
+
+function hiddenNote() {
+    return learnedBy().querySelector("hidden");
 }
 
 describe("finding the skill a page names", () => {
@@ -138,5 +142,25 @@ describe("the Personas that learn a skill", () => {
         renderSkill("Agi");
 
         expect(screen.getByText("None")).toBeTruthy();
+    });
+});
+
+describe("the Personas a skill's page hides", () => {
+    test("are counted where the game doesn't have them", () => {
+        renderSkill("Agi");
+
+        expect(hiddenNote().textContent).toBe("2 learners hidden.");
+    });
+
+    test("are counted as one learner where one is hidden", () => {
+        renderSkill("Eiga");
+
+        expect(hiddenNote().textContent).toBe("1 learner hidden.");
+    });
+
+    test("go uncounted where the game has every learner", () => {
+        renderSkill("Zio");
+
+        expect(hiddenNote()).toBeNull();
     });
 });
