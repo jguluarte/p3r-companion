@@ -1,13 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { TIME_OF_DAY } from "@constants";
+import { ARCANA, TIME_OF_DAY } from "@constants";
 import {
     Game,
     Conflict,
     UnknownTimeOfDay,
     DateOutsideSchedule,
 } from "@js/core/game.svelte.js";
-import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Device, Account } from "@js/core/storage.js";
@@ -146,7 +145,7 @@ describe("the game's bond ranks", () => {
         expect(game.bondRanks.get("fool")).toBe(0);
     });
 
-    test("raise a bond once one of its rank-ups is completed", () => {
+    test("raise a rank already read once its rank-up is completed", () => {
         const game = new Game({ bondRankUps: [foolRank1, foolRank2] });
 
         expect(game.bondRanks.get("fool")).toBe(0);
@@ -174,6 +173,13 @@ describe("the game's bond ranks", () => {
         const { bondRanks } = await Game.load({ bondRankUps: [foolRank1] });
 
         expect(bondRanks.get("fool")).toBe(1);
+    });
+
+    test("hold every Arcana the game has", () => {
+        const game = new Game({ bondRankUps: [foolRank1] });
+        const arcana = [...game.bondRanks.keys()];
+
+        expect(arcana).toEqual(Object.values(ARCANA));
     });
 });
 
@@ -213,13 +219,8 @@ describe("the game's owned DLC", () => {
 });
 
 describe("the game's available Personas", () => {
-    const blackFrost = Persona.fromYAML({
-        ...fixture.raw.blackFrost,
-        prerequisite: { fool: 2 },
-    });
-
-    const { jackFrost, arsene } = fixture;
-    const personas = fixture.byName([jackFrost, arsene, blackFrost]);
+    const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
+    const personas = fixture.byName([jackFrost, arsene, blackFrostAtFool2]);
     const bondRankUps = [foolRank1, foolRank2];
 
     afterEach(() => localStorage.clear());
@@ -251,7 +252,7 @@ describe("the game's available Personas", () => {
 
         game.activities.complete(foolRank2);
 
-        expect(game.availablePersonas).toEqual([jackFrost, blackFrost]);
+        expect(game.availablePersonas).toEqual([jackFrost, blackFrostAtFool2]);
     });
 });
 

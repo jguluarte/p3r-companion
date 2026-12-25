@@ -1,9 +1,9 @@
 import { now } from "@js/utils.js";
-import { TIME_OF_DAY } from "@constants";
 import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
+import { ARCANA, TIME_OF_DAY } from "@constants";
 import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
@@ -37,6 +37,8 @@ const isConflict = (deviceSave, accountSave) => {
     return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
 };
 
+const byArcana = ({ arcana }) => arcana;
+
 export class Conflict {
     #account;
 
@@ -57,12 +59,14 @@ export class Game {
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
     #account;
-    #rankUps;
+    #rankUpsByArcana;
 
     bondRanks = $derived.by(() => {
         const ranks = new Map();
 
-        for (const [arcana, rankUps] of this.#rankUps) {
+        for (const arcana of Object.values(ARCANA)) {
+            const rankUps = this.#rankUpsByArcana.get(arcana) ?? [];
+
             ranks.set(arcana, this.activities.bondRank(rankUps));
         }
 
@@ -76,7 +80,7 @@ export class Game {
     constructor({ personas, bondRankUps, save, account, conflict } = {}) {
         this.personas = personas ?? new Map();
         this.dlcPacks = everyDLCPack();
-        this.#rankUps = Map.groupBy(bondRankUps ?? [], ({ arcana }) => arcana);
+        this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
         this.ownedDLC = new OwnedDLC(save?.owned_dlc, this.#save);

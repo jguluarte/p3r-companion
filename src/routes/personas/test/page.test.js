@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { foolRank1, foolRank2 } from "@js/schedule/test/fixtures.js";
 
@@ -13,13 +12,9 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-const blackFrost = Persona.fromYAML({
-    ...fixture.raw.blackFrost,
-    prerequisite: { fool: 2 },
-});
-
 beforeEach(() => {
-    const personas = [fixture.jackFrost, fixture.arsene, blackFrost];
+    const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
+    const personas = [jackFrost, arsene, blackFrostAtFool2];
 
     page.data.game = new Game({
         personas: fixture.byName(personas),
