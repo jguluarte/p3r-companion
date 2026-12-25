@@ -13,12 +13,17 @@
     } from "@viewport";
 
     import PersonaDetail from "../PersonaDetail.svelte";
-    import { page, onItsPage } from "./PersonaDetail.stories.svelte";
+    import {
+        page,
+        onItsPage,
+        loadNormalFusion,
+    } from "./PersonaDetail.stories.svelte";
 
     const { Story } = defineMeta({
         title: "Personas/PersonaDetail/Narrow",
         component: PersonaDetail,
         render: onItsPage,
+        beforeEach: loadNormalFusion,
         args: { persona: fixture.jackFrost },
         decorators: [onOfferedScreen, tabsChooseStories],
         ...defaultView({
