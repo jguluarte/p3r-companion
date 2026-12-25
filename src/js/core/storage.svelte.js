@@ -128,6 +128,7 @@ export class Conflict {
 
 export class Settings {
     #shouldShowBondRewards;
+    #shouldShowCompleted;
     #shouldShowAll;
     #shouldShowAllPersonas;
     #shouldShowAllSocial;
@@ -135,6 +136,7 @@ export class Settings {
 
     constructor(saved, save) {
         this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
         this.#shouldShowAll = $state(saved?.show_all ?? false);
         this.#shouldShowAllPersonas = $state(saved?.show_all_personas ?? false);
         this.#shouldShowAllSocial = $state(saved?.show_all_social ?? false);
@@ -147,6 +149,15 @@ export class Settings {
 
     set shouldShowBondRewards(shouldShow) {
         this.#shouldShowBondRewards = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowCompleted() {
+        return this.#shouldShowCompleted;
+    }
+
+    set shouldShowCompleted(shouldShow) {
+        this.#shouldShowCompleted = shouldShow;
         this.#save();
     }
 
@@ -180,6 +191,7 @@ export class Settings {
     get saved() {
         return {
             show_bond_rewards: this.#shouldShowBondRewards,
+            show_completed: this.#shouldShowCompleted,
             show_all: this.#shouldShowAll,
             show_all_personas: this.#shouldShowAllPersonas,
             show_all_social: this.#shouldShowAllSocial,

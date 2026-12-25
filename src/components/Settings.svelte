@@ -7,6 +7,7 @@
     import Spoilers from "@components/settings/Spoilers.svelte";
     import BondRewards from "@components/settings/BondRewards.svelte";
     import SourcesLink from "@components/settings/SourcesLink.svelte";
+    import CompletedActivities from "@components/settings/CompletedActivities.svelte";
 
     let { game } = $props();
 
@@ -80,6 +81,7 @@
     </heading>
 
     <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
+    <CompletedActivities {game} />
     <BondRewards {game} />
     <Spoilers {game} />
 

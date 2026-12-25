@@ -341,6 +341,34 @@ describe("showing bond rewards in the save file", () => {
     });
 });
 
+describe("showing completed activities in the save file", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is off in a save made before the setting", async () => {
+        device.write({ persona: ["Pixie"] });
+
+        const { settings } = await SaveFile.load();
+
+        expect(settings.shouldShowCompleted).toBe(false);
+    });
+
+    test("is on where the device saved it on", async () => {
+        device.write({ show_completed: true });
+
+        const { settings } = await SaveFile.load();
+
+        expect(settings.shouldShowCompleted).toBe(true);
+    });
+
+    test("saves to the device once switched on", async () => {
+        const { settings } = await SaveFile.load();
+
+        settings.shouldShowCompleted = true;
+
+        expect(device.read().show_completed).toBe(true);
+    });
+});
+
 describe("showing all in the save file", () => {
     afterEach(() => localStorage.clear());
 

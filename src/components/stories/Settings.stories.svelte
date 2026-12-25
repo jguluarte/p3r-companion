@@ -20,6 +20,11 @@
     const saveFile = new SaveFile({ save });
     const game = new Game({ schedule: april21.activities, saveFile });
 
+    const showingCompleted = new Game({
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { show_completed: true } }),
+    });
+
     const showingAll = new Game({
         schedule: april21.activities,
         saveFile: new SaveFile({ save: { show_all: true } }),
@@ -37,5 +42,6 @@
 </script>
 
 <Story name="Owned DLC packs" args={{ game }} />
+<Story name="Completed activities shown" args={{ game: showingCompleted }} />
 <Story name="Last saved" args={{ game: savedLastNight }} />
 <Story name="All spoilers shown" args={{ game: showingAll }} />
