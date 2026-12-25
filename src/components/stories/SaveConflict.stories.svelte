@@ -1,18 +1,22 @@
 <script module>
     import jsyaml from "js-yaml";
     import scheduleYaml from "@data/schedule.yaml?raw";
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { Persona } from "@js/persona/persona.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
     import Header from "../Header.svelte";
     import Month from "../schedule/Month.svelte";
     import SaveConflict from "../SaveConflict.svelte";
 
-    const game = Game.new();
-    const page = { route: { id: "/" }, data: { game } };
+    const everyPersona = Persona.everyFromYAML(personasYaml);
+    const personas = new Map(everyPersona.map((p) => [p.name, p]));
+    const game = new Game(personas);
+    const page = { route: { id: "/" }, data: { game, personas } };
 
     const { Story } = defineMeta({
         title: "Save conflict",

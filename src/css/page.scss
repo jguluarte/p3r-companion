@@ -1028,6 +1028,25 @@ main {
                 position: sticky;
                 top: 0;
                 z-index: 1;
+
+                // a gap of the box's own surface around it, which the rows
+                // scrolling under it go behind
+                box-shadow: 0 0 0 var(--title-gap) $bg-color-alt;
+
+                // where its list is drawn in a box, the rows also scroll
+                // through the box's inset above it, so the surface reaches
+                // that far all round, with as much room under it
+                @include room-for-both-panels {
+                    margin-bottom: calc($box-inset - var(--title-gap));
+                    box-shadow: 0 0 0 $box-inset $bg-color-alt;
+                }
+            }
+
+            // as tall as the search, so the rows start level in both lists
+            intro {
+                display: flex;
+                align-items: center;
+                min-height: $touch-target;
             }
 
             @container fusions (width >= #{$both-lists-least-width}) {

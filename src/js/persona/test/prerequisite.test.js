@@ -9,13 +9,13 @@ describe("a DLC prerequisite", () => {
     const prerequisite = prerequisiteFrom({ dlc: pack.id });
 
     test("is met in a game that owns its pack", () => {
-        const game = new Game([], { owned_dlc: [pack.id] });
+        const game = new Game(new Map(), { owned_dlc: [pack.id] });
 
         expect(prerequisite.isMet(game)).toBe(true);
     });
 
     test("isn't met in a game that owns only another pack", () => {
-        const game = new Game([], { owned_dlc: ["p4g"] });
+        const game = new Game(new Map(), { owned_dlc: ["p4g"] });
 
         expect(prerequisite.isMet(game)).toBe(false);
     });

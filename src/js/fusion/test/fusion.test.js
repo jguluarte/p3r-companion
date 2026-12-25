@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 
 const chart = await loadArcanaChartFromYAML();
 
@@ -134,14 +134,14 @@ describe("the recipes using a Persona", () => {
 });
 
 describe("the base game's recipes", () => {
-    const game = Game.new();
-    const fusable = game.personas.filter((persona) => !persona.isDLC);
-    const fusion = new NormalFusion(chart, fusable);
+    test("are as many as the second site counts without DLC", async () => {
+        const personas = await loadPersonasFromYAML();
+        const fusable = [...personas.values()].filter((p) => !p.isDLC);
+        const fusion = new NormalFusion(chart, fusable);
 
-    const countFor = (persona) =>
-        fusion.recipesFor(game.persona(persona.name)).length;
+        const countFor = (persona) =>
+            fusion.recipesFor(personas.get(persona.name)).length;
 
-    test("are as many as the second site counts without DLC", () => {
         expect(countFor(fixture.pixie)).toBe(1);
         expect(countFor(fixture.omoikane)).toBe(7);
         expect(countFor(fixture.forneus)).toBe(8);
@@ -150,12 +150,15 @@ describe("the base game's recipes", () => {
 });
 
 describe("the base game's special recipes", () => {
-    const game = Game.new();
+    test("use no DLC Persona", async () => {
+        const personas = await loadPersonasFromYAML();
 
-    const specials = game.personas.filter((persona) => persona.isSpecialFusion);
-    const ingredients = specials.flatMap((persona) => persona.recipe);
+        const specials = [...personas.values()].filter(
+            (persona) => persona.isSpecialFusion,
+        );
+        const names = specials.flatMap((persona) => persona.recipe);
+        const ingredients = names.map((name) => personas.get(name));
 
-    test("use no DLC Persona", () => {
         expect(specials).toHaveLength(20);
         expect(ingredients).toHaveLength(81);
         expect(ingredients.filter((persona) => persona.isDLC)).toEqual([]);

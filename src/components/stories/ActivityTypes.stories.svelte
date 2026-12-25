@@ -5,6 +5,7 @@
     import { Game } from "@js/core/game.svelte.js";
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
+    import * as fixture from "@js/persona/test/fixtures.js";
 
     import Month from "../schedule/Month.svelte";
 
@@ -35,8 +36,8 @@
         main.querySelector("activity > button").click();
 
     const acquired = (...names) => {
-        const game = new Game(Game.new().personas, { persona: names });
-        const page = { data: { game } };
+        const game = new Game(fixture.personas, { persona: names });
+        const page = { data: { game, personas: fixture.personas } };
 
         return { sveltekit_experimental: { state: { page } } };
     };

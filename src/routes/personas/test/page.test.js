@@ -13,7 +13,9 @@ const page = vi.hoisted(() => ({ data: {} }));
 vi.mock("$app/state", () => ({ page }));
 
 beforeEach(() => {
-    page.data.game = new Game([fixture.jackFrost, fixture.arsene]);
+    const personas = fixture.byName([fixture.jackFrost, fixture.arsene]);
+
+    page.data.game = new Game(personas);
 });
 
 afterEach(cleanup);
