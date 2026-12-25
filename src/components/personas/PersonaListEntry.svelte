@@ -9,15 +9,10 @@
         return { class: className, text };
     }
 
-    // prettier-ignore
-    const tags = $derived.by(() => {
-        const tags = [];
-
-        if (persona.isDLC)           tags.push( _tag("DLC") );
-        if (persona.isSpecialFusion) tags.push( _tag("Special", "fusion") );
-
-        return tags;
-    });
+    const tags = $derived.by(() => [
+        persona.isDLC && _tag("DLC"),
+        persona.isSpecialFusion && _tag("Special", "fusion"),
+    ].filter(Boolean));
 </script>
 
 <persona data-arcana={persona.arcana}>

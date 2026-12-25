@@ -58,10 +58,6 @@ export class Game {
 
     #account;
 
-    availablePersonas = $derived(
-        [...this.personas.values()].filter((p) => this.#isAvailable(p)),
-    );
-
     constructor(personas = new Map(), save, account, conflict = null) {
         this.personas = personas;
         this.dlcPacks = everyDLCPack();
@@ -102,12 +98,6 @@ export class Game {
         Device.write(save);
         this.#account?.write(save);
     };
-
-    #isAvailable(persona) {
-        return persona.prerequisites.every((prerequisite) =>
-            prerequisite.isMet(this),
-        );
-    }
 
     get date() {
         return this.#date;

@@ -25,7 +25,9 @@ const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
 
 const skillsOf = ({ moveset }) => Object.values(moveset).flat();
 
-const prerequisitesOf = ({ prerequisite }) => prerequisite ?? [];
+const prerequisitesOf = ({ prerequisite }) => prerequisite ?? {};
+
+const prerequisites = personas.map(prerequisitesOf);
 
 describe("arcana.yaml", () => {
     test("holds each Arcana the game has, once", () => {
@@ -71,13 +73,31 @@ describe("personas.yaml", () => {
     });
 
     test("names only DLC packs dlc_packs.yaml has", () => {
-        const prerequisites = personas.flatMap(prerequisitesOf);
-        const named = prerequisites.map((prerequisite) => prerequisite.dlc);
+        const named = prerequisites.flatMap((entry) => entry.dlc ?? []);
         const known = dlc.map(({ id }) => id);
 
         const unknown = missing(named, known);
 
         expect(unknown, "packs dlc_packs.yaml doesn't have").toEqual([]);
+    });
+
+    test("names only bond ranks the Schedule has", () => {
+        const { activities } = Timeline.fromYAML(schedule);
+        const entries = prerequisites.flatMap((entry) => Object.entries(entry));
+
+        const isBond = ([key]) => Object.values(ARCANA).includes(key);
+        const neededRanks = entries.filter(isBond);
+
+        const isUnscheduled = ([arcana, rank]) => {
+            const isOfArcana = (line) => line.arcana === arcana;
+            const lines = activities.filter(isOfArcana);
+
+            return !lines.some((line) => line.rank === rank);
+        };
+
+        const unscheduled = neededRanks.filter(isUnscheduled);
+
+        expect(unscheduled, "bond ranks the Schedule doesn't have").toEqual([]);
     });
 });
 

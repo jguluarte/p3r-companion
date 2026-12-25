@@ -95,6 +95,16 @@ describe("whether a Persona is a special fusion", () => {
     });
 });
 
+describe("whether a Persona has prerequisites", () => {
+    test("it does where the data names one", () => {
+        expect(fixture.arsene.hasPrerequisites).toBe(true);
+    });
+
+    test("it doesn't where the data leaves them unsaid", () => {
+        expect(fixture.jackFrost.hasPrerequisites).toBe(false);
+    });
+});
+
 describe("whether a Persona is DLC", () => {
     test("it is where the data names its pack", () => {
         expect(fixture.arsene.isDLC).toBe(true);
@@ -107,14 +117,35 @@ describe("whether a Persona is DLC", () => {
 
 describe("a Persona's prerequisites", () => {
     test("are none where the data leaves them unsaid", () => {
-        expect(fixture.jackFrost.prerequisites).toEqual([]);
+        expect(fixture.jackFrost.prerequisites).toEqual({});
     });
 
     test("are refused in a type the game doesn't have", () => {
-        const prerequisite = [{ dlc_pack: "p5r-1" }];
+        const prerequisite = { dlc_pack: "p5r-1" };
         const arsene = { ...fixture.raw.arsene, prerequisite };
 
         expect(() => Persona.fromYAML(arsene)).toThrow(ZodError);
+    });
+
+    test("are refused with an Arcana the game doesn't have", () => {
+        const prerequisite = { joker: 10 };
+        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("are refused with a bond rank of 0", () => {
+        const prerequisite = { fool: 0 };
+        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("are refused with a bond rank past its maximum", () => {
+        const prerequisite = { fool: 11 };
+        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
+
+        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 });
 

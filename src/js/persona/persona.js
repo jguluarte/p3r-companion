@@ -2,7 +2,6 @@ import jsyaml from "js-yaml";
 
 import { AFFINITY, FUSION, STAT } from "@constants";
 import * as schema from "@js/persona/schema.js";
-import { DLCPrerequisite, prerequisiteFrom } from "@js/persona/prerequisite.js";
 
 export class Persona {
     stats = new Map();
@@ -13,7 +12,7 @@ export class Persona {
         this.level = data.level;
         this.arcana = data.arcana;
 
-        this.prerequisites = data.prerequisite.map(prerequisiteFrom);
+        this.prerequisites = data.prerequisite;
         this.recipe = data.recipe;
         this.heartItem = data.heart_item;
 
@@ -46,10 +45,12 @@ export class Persona {
         return this.fusionType === FUSION.special;
     }
 
+    get hasPrerequisites() {
+        return Object.keys(this.prerequisites).length > 0;
+    }
+
     get isDLC() {
-        return this.prerequisites.some(
-            (prerequisite) => prerequisite instanceof DLCPrerequisite,
-        );
+        return "dlc" in this.prerequisites;
     }
 
     affinityTo(element) {
