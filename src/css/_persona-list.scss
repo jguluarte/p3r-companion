@@ -1,0 +1,160 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+persona-list {
+    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
+    $affinities-column: [affinities] minmax(min-content, 1fr);
+
+    --cell-inset: 10px;
+
+    display: grid;
+    grid-template-columns: $columns $affinities-column;
+    column-gap: calc(2 * var(--cell-inset));
+    margin-bottom: 12px;
+    font-size: 14px;
+
+    @include list-box;
+
+    @media (width < $page-width-tablet) {
+        --cell-inset: 6px;
+
+        grid-template-columns: $columns;
+    }
+
+    columns,
+    persona {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-auto-flow: dense;
+        place-items: center start;
+        padding-inline: var(--cell-inset);
+        border-left: 4px solid transparent;
+    }
+
+    arcana {
+        grid-column: arcana;
+    }
+
+    tags {
+        grid-column: tags;
+
+        // on a phone a long name wraps, so a tag never runs under the level
+        min-width: min-content;
+    }
+
+    level {
+        grid-column: level;
+    }
+
+    elemental-affinities {
+        display: grid;
+        grid-column: affinities;
+
+        @media (width < $page-width-tablet) {
+            display: none;
+        }
+    }
+
+    columns {
+        $under-search: calc(var(--header-height) + $touch-target + $box-gap);
+
+        position: sticky;
+        top: var(--header-height);
+        padding-block: 8px;
+
+        @include search-stays-in-view {
+            top: $under-search;
+        }
+
+        @include label;
+        color: $text-color-alt;
+        background: $bg-color-alt;
+
+        heading {
+            grid-column: arcana / level;
+        }
+    }
+
+    persona {
+        $pill-edge: 45%;
+
+        padding-block: 2px;
+        border-top: $edge;
+        border-left-color: var(--arcana-color);
+
+        > name {
+            grid-column: name;
+            font-weight: 600;
+
+            a {
+                display: block;
+                padding: 12px 0;
+            }
+        }
+
+        level {
+            font: $label-font;
+            font-size: 13px;
+            color: $text-color-alt;
+        }
+
+        arcana,
+        tag {
+            @include label;
+
+            border: $edge;
+        }
+
+        arcana {
+            padding: 4px 7px 3px;
+
+            line-height: 1;
+            color: var(--arcana-color);
+
+            background: tint(var(--arcana-color), 16%);
+            border-color: tint(var(--arcana-color), $pill-edge);
+            border-radius: $arcana-corner-radius;
+        }
+
+        tags {
+            display: flex;
+
+            tag {
+                padding: 2px 5px;
+
+                color: $text-color-alt;
+
+                border-radius: 6px;
+
+                &.dlc {
+                    color: $dlc;
+                    border-color: tint($dlc, $pill-edge);
+                }
+            }
+        }
+
+        elemental-affinities {
+            --element-stamp-size: 16px;
+
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(26px, 1fr);
+            gap: 2px;
+
+            font: $label-font;
+            line-height: 1.1;
+
+            name {
+                display: none;
+            }
+
+            element {
+                padding: 2px 0;
+
+                border-radius: 5px;
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+@use "colors" as *;
+@use "layout" as *;
+
+$edge: 1px solid $border;
+
+$box-gap: 12px;
+$box-inset: 12px;
+$box-corner-radius: 10px;
+
+// the box each of a Persona's panels and a Social Bond's card is drawn in
+@mixin box {
+    padding: $box-inset;
+
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: $box-corner-radius;
+}
+
+// the box a list of rows, such as the Persona list, is drawn in, its rows
+// running to its edges
+@mixin list-box {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 12px;
+    overflow: clip;
+}
+
+// a surface drawn above the page, such as the settings
+@mixin raised-surface {
+    background: $bg-color-alt;
+    border: $edge;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px $shadow;
+}
+
+// a box centered over the overlay, a page side margin from the screen's edges
+@mixin centered-box {
+    position: fixed;
+    inset: 0 $page-side-margin;
+    height: fit-content;
+    max-width: $page-width-phone;
+    margin: auto;
+}

@@ -1,0 +1,36 @@
+@use "colors" as *;
+@use "layout" as *;
+
+@mixin checked-input {
+    background: $accent;
+    border-color: $accent;
+}
+
+@mixin check-box {
+    $size: calc($touch-target / 2);
+
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: $size;
+    height: $size;
+    margin: 1px 0 0;
+
+    border: 2px solid $text-color-alt;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:checked {
+        @include checked-input;
+
+        &::after {
+            content: "";
+            width: 6px;
+            height: calc($size / 2);
+            border: solid $bg-color;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg) translate(-1px, -1px);
+        }
+    }
+}
