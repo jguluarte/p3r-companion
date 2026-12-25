@@ -1,5 +1,5 @@
 printWidth: 80
 overrides:
-  - files: ["*.js", "*.scss"]
+  - files: ["*.js", "*.cjs", "*.scss"]
     options:
       tabWidth: 4
