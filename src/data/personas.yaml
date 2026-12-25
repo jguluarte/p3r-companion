@@ -220,7 +220,9 @@
     - Okuninushi
     - Shiki-Ouji
     - Kikuri-Hime
-  unlock: Fool Social Link (S.E.E.S.) max rank
+  prerequisite:
+    - bond:
+        - fool: 10
   heart_item: Susano-o's Cloth
   stats:
     strength: 71
@@ -538,7 +540,9 @@
 - name: Futsunushi
   arcana: magician
   level: 74
-  unlock: Magician rank 10 (Handmade Choker)
+  prerequisite:
+    - bond:
+        - magician: 10
   heart_item: Sword God Steel
   stats:
     strength: 62
@@ -777,7 +781,9 @@
 - name: Scathach
   arcana: priestess
   level: 75
-  unlock: Priestess rank 10 (Headphones)
+  prerequisite:
+    - bond:
+        - priestess: 10
   heart_item: Preceptress Silk
   stats:
     strength: 55
@@ -1000,7 +1006,9 @@
 - name: Alilat
   arcana: empress
   level: 84
-  unlock: Empress rank 10 (Motorcycle Key)
+  prerequisite:
+    - bond:
+        - empress: 10
   heart_item: Black Pillar Shard
   stats:
     strength: 51
@@ -1239,7 +1247,9 @@
 - name: Odin
   arcana: emperor
   level: 74
-  unlock: Emperor rank 10
+  prerequisite:
+    - bond:
+        - emperor: 10
   heart_item: Eyepatch of Wisdom
   stats:
     strength: 44
@@ -1432,7 +1442,9 @@
     - Seiryu
     - Suzaku
     - Byakko
-  unlock: Genbu + Seiryu + Suzaku + Byakko; Hierophant rank 10
+  prerequisite:
+    - bond:
+        - hierophant: 10
   heart_item: God Dragon Whiskers
   stats:
     strength: 44
@@ -1690,7 +1702,9 @@
 - name: Cybele
   arcana: lovers
   level: 67
-  unlock: Lovers rank 10
+  prerequisite:
+    - bond:
+        - lovers: 10
   heart_item: Earth Goddess Ring
   stats:
     strength: 39
@@ -1919,7 +1933,9 @@
 - name: Thor
   arcana: chariot
   level: 64
-  unlock: Chariot Social Link max rank (Kazushi)
+  prerequisite:
+    - bond:
+        - chariot: 10
   heart_item: Thunder Whetstone
   stats:
     strength: 54
@@ -2144,7 +2160,9 @@
 - name: Melchizedek
   arcana: justice
   level: 66
-  unlock: Justice Social Link max rank (Chihiro)
+  prerequisite:
+    - bond:
+        - justice: 10
   heart_item: Immortal Angel Core
   stats:
     strength: 54
@@ -2351,7 +2369,10 @@
 - name: Arahabaki
   arcana: hermit
   level: 68
-  unlock: Hermit Social Link max rank (Maya); Screenshot Data
+  unlock: Screenshot Data
+  prerequisite:
+    - bond:
+        - hermit: 10
   heart_item: Clay God Fragment
   stats:
     strength: 47
@@ -2549,7 +2570,9 @@
 - name: Lakshmi
   arcana: fortune
   level: 73
-  unlock: Fortune Social Link max rank (Keisuke)
+  prerequisite:
+    - bond:
+        - fortune: 10
   heart_item: Goddess Water Lily
   stats:
     strength: 39
@@ -2758,7 +2781,9 @@
 - name: Atavaka
   arcana: strength
   level: 72
-  unlock: Strength rank 10 (max Strength Social Link)
+  prerequisite:
+    - bond:
+        - strength: 10
   heart_item: Wisdom King's Locks
   stats:
     strength: 63
@@ -2960,7 +2985,9 @@
 - name: Attis
   arcana: hanged man
   level: 73
-  unlock: Hanged Man rank 10 (max Hanged Man Social Link)
+  prerequisite:
+    - bond:
+        - hanged man: 10
   heart_item: Sacrifice God Wrap
   stats:
     strength: 45
@@ -3146,7 +3173,9 @@
     - Samael
     - Mot
     - Alice
-  unlock: Death rank 10 (max Death Social Link)
+  prerequisite:
+    - bond:
+        - death: 10
   heart_item: Jaw of Death
   stats:
     strength: 52
@@ -3337,7 +3366,9 @@
 - name: Yurlungur
   arcana: temperance
   level: 71
-  unlock: Temperance rank 10 (max Temperance Social Link)
+  prerequisite:
+    - bond:
+        - temperance: 10
   heart_item: Rainbow Snake Scale
   stats:
     strength: 41
@@ -3562,7 +3593,9 @@
     - Lilith
     - Baal Zebul
     - Abaddon
-  unlock: Devil Social Link rank 10
+  prerequisite:
+    - bond:
+        - devil: 10
   heart_item: Lord of Flies Wings
   stats:
     strength: 50
@@ -3809,7 +3842,9 @@
 - name: Chi You
   arcana: tower
   level: 86
-  unlock: Tower Social Link rank 10 (Reserve Tag)
+  prerequisite:
+    - bond:
+        - tower: 10
   heart_item: Bull Warrior Horns
   stats:
     strength: 69
@@ -4053,7 +4088,9 @@
 - name: Helel
   arcana: star
   level: 88
-  unlock: Star Social Link rank 10
+  prerequisite:
+    - bond:
+        - star: 10
   stats:
     strength: 63
     magic: 63
@@ -4270,7 +4307,9 @@
 - name: Sandalphon
   arcana: moon
   level: 80
-  unlock: Moon Social Link rank 10
+  prerequisite:
+    - bond:
+        - moon: 10
   heart_item: Prayer Angel Garland
   stats:
     strength: 53
@@ -4449,9 +4488,9 @@
     - Qitian Dasheng
     - Atavaka
     - Vishnu
-  unlock: >-
-    Sun rank 10; Rakshasa + Girimekhala + Bishamonten + Qitian Dasheng + Atavaka
-    + Vishnu
+  prerequisite:
+    - bond:
+        - sun: 10
   heart_item: Carnage King's Gear
   stats:
     strength: 75
@@ -4611,7 +4650,9 @@
   recipe:
     - Orpheus
     - Thanatos
-  unlock: Judgement rank 10; Orpheus + Thanatos
+  prerequisite:
+    - bond:
+        - judgement: 10
   heart_item: Savior's Augite
   stats:
     strength: 65
@@ -4722,7 +4763,9 @@
     - Raphael
     - Gabriel
     - Michael
-  unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
+  prerequisite:
+    - bond:
+        - aeon: 10
   heart_item: Contract Angel Wing
   stats:
     strength: 60
