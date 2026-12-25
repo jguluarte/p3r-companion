@@ -396,6 +396,21 @@ describe("a Persona's moves", () => {
     });
 });
 
+describe("a Persona's heart item", () => {
+    test("is shown in the header", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const heartItem = fixture.jackFrost.heartItem;
+
+        expect(within(header).getByText(heartItem)).toBeTruthy();
+    });
+
+    test("is left off for a Persona without one", () => {
+        const detail = renderDetail(fixture.omoikane);
+
+        expect(detail.querySelector("heart-item")).toBeNull();
+    });
+});
+
 describe("a Persona's recipes", () => {
     describe("with Pixie and Omoikane registered", () => {
         beforeEach(() => register(fixture.pixie, fixture.omoikane));

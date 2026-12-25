@@ -98,7 +98,7 @@
     - Jack Frost
     - Jack-o'-Lantern
     - King Frost
-  heart_item: Black Frostbite
+  heart_item: Black Frostite
   stats:
     strength: 22
     magic: 34
@@ -327,7 +327,7 @@
 - name: Jack Frost
   arcana: magician
   level: 8
-  heart_item: Frost Cap
+  heart_item: Jacktite
   stats:
     strength: 5
     magic: 9
@@ -514,7 +514,7 @@
   arcana: magician
   level: 60
   unlock: Junpei's Linked Episodes (Baseball Glove)
-  heart_item: Blazing Flame
+  heart_item: Muspell Rock
   stats:
     strength: 43
     magic: 51
@@ -586,7 +586,7 @@
 - name: Unicorn
   arcana: priestess
   level: 11
-  heart_item: Alicorn
+  heart_item: Soul Sea Driblet
   stats:
     strength: 5
     magic: 10
@@ -1827,6 +1827,7 @@
 - name: Oni
   arcana: chariot
   level: 31
+  heart_item: Soul Sea Driblet
   stats:
     strength: 30
     magic: 13
@@ -1919,6 +1920,7 @@
   arcana: chariot
   level: 64
   unlock: Chariot Social Link max rank (Kazushi)
+  heart_item: Thunder Whetstone
   stats:
     strength: 54
     magic: 50
@@ -2071,6 +2073,7 @@
 - name: Dominion
   arcana: justice
   level: 42
+  heart_item: Soul Sea Droplet
   stats:
     strength: 25
     magic: 32
@@ -2142,6 +2145,7 @@
   arcana: justice
   level: 66
   unlock: Justice Social Link max rank (Chihiro)
+  heart_item: Immortal Angel Core
   stats:
     strength: 54
     magic: 47
@@ -2208,6 +2212,7 @@
 - name: Lamia
   arcana: hermit
   level: 25
+  heart_item: Soul Sea Driblet
   stats:
     strength: 15
     magic: 20
@@ -2300,6 +2305,7 @@
   arcana: hermit
   level: 52
   unlock: Marionette (Elizabeth's Request 42)
+  heart_item: Unholy Wooden Doll
   stats:
     strength: 28
     magic: 42
@@ -2346,6 +2352,7 @@
   arcana: hermit
   level: 68
   unlock: Hermit Social Link max rank (Maya); Screenshot Data
+  heart_item: Clay God Fragment
   stats:
     strength: 47
     magic: 52
@@ -2376,6 +2383,7 @@
     - Silky
     - Unicorn
   unlock: "Special fusion: Angel + Silky + Unicorn"
+  heart_item: Soul Sea Driblet
   stats:
     strength: 7
     magic: 17
@@ -2443,6 +2451,7 @@
 - name: Clotho
   arcana: fortune
   level: 37
+  heart_item: Soul Sea Droplet
   stats:
     strength: 20
     magic: 29
@@ -2464,6 +2473,7 @@
 - name: Lachesis
   arcana: fortune
   level: 44
+  heart_item: Soul Sea Droplet
   stats:
     strength: 22
     magic: 37
@@ -2486,6 +2496,7 @@
 - name: Atropos
   arcana: fortune
   level: 56
+  heart_item: Soul Sea Drop
   stats:
     strength: 26
     magic: 45
@@ -2514,6 +2525,7 @@
     - Lachesis
     - Atropos
   unlock: "Special fusion: Clotho + Lachesis + Atropos"
+  heart_item: Second Hand of Fate
   stats:
     strength: 37
     magic: 60
@@ -2538,6 +2550,7 @@
   arcana: fortune
   level: 73
   unlock: Fortune Social Link max rank (Keisuke)
+  heart_item: Goddess Water Lily
   stats:
     strength: 39
     magic: 61
@@ -2697,6 +2710,7 @@
 - name: Siegfried
   arcana: strength
   level: 54
+  heart_item: Nibelung Ore
   stats:
     strength: 44
     magic: 29
@@ -2721,6 +2735,7 @@
 - name: Kali
   arcana: strength
   level: 63
+  heart_item: Soul Sea Drop
   stats:
     strength: 53
     magic: 30
@@ -2744,6 +2759,7 @@
   arcana: strength
   level: 72
   unlock: Strength rank 10 (max Strength Social Link)
+  heart_item: Wisdom King's Locks
   stats:
     strength: 63
     magic: 37
@@ -2789,6 +2805,7 @@
 - name: Take-Minakata
   arcana: hanged man
   level: 20
+  heart_item: Soul Sea Driblet
   stats:
     strength: 14
     magic: 14
@@ -2919,6 +2936,7 @@
   arcana: hanged man
   level: 65
   unlock: Shinjiro's Linked Episodes (Incomplete Form)
+  heart_item: Hell's Muffler
   stats:
     strength: 48
     magic: 51
@@ -2943,6 +2961,7 @@
   arcana: hanged man
   level: 73
   unlock: Hanged Man rank 10 (max Hanged Man Social Link)
+  heart_item: Sacrifice God Wrap
   stats:
     strength: 45
     magic: 53
@@ -3022,6 +3041,7 @@
 - name: Loa
   arcana: death
   level: 33
+  heart_item: Soul Sea Droplet
   stats:
     strength: 21
     magic: 26
@@ -3096,6 +3116,7 @@
     - Lilim
     - Narcissus
     - Titania
+  heart_item: Soul Sea Drop
   stats:
     strength: 35
     magic: 62
@@ -3126,6 +3147,7 @@
     - Mot
     - Alice
   unlock: Death rank 10 (max Death Social Link)
+  heart_item: Jaw of Death
   stats:
     strength: 52
     magic: 66
@@ -3198,6 +3220,7 @@
 - name: Genbu
   arcana: temperance
   level: 30
+  heart_item: Soul Sea Driblet
   stats:
     strength: 18
     magic: 17
@@ -3220,6 +3243,7 @@
 - name: Seiryu
   arcana: temperance
   level: 38
+  heart_item: Soul Sea Droplet
   stats:
     strength: 24
     magic: 31
@@ -3265,6 +3289,7 @@
 - name: Suzaku
   arcana: temperance
   level: 55
+  heart_item: Soul Sea Drop
   stats:
     strength: 31
     magic: 40
@@ -3288,6 +3313,7 @@
   arcana: temperance
   level: 63
   unlock: Koromaru's Linked Episodes (Koromaru's Collar)
+  heart_item: King of Beasts Fang
   stats:
     strength: 45
     magic: 44
@@ -3312,6 +3338,7 @@
   arcana: temperance
   level: 71
   unlock: Temperance rank 10 (max Temperance Social Link)
+  heart_item: Rainbow Snake Scale
   stats:
     strength: 41
     magic: 45
@@ -4390,6 +4417,7 @@
 - name: Vishnu
   arcana: sun
   level: 78
+  heart_item: Preservation Conch
   stats:
     strength: 65
     magic: 55
@@ -4424,6 +4452,7 @@
   unlock: >-
     Sun rank 10; Rakshasa + Girimekhala + Bishamonten + Qitian Dasheng + Atavaka
     + Vishnu
+  heart_item: Carnage King's Gear
   stats:
     strength: 75
     magic: 55
@@ -4495,6 +4524,7 @@
   arcana: judgement
   level: 70
   unlock: Ken's Social Link max (Ken's Silver Key)
+  heart_item: Archangel Wings
   stats:
     strength: 56
     magic: 48
@@ -4553,6 +4583,7 @@
     - Helel
   unlock: >-
     Elizabeth's Request #81; Samael + Abaddon + Beelzebub + Satan + Helel
+  heart_item: Fallen Angel Wing
   stats:
     strength: 70
     magic: 70
@@ -4660,6 +4691,7 @@
 - name: Ananta
   arcana: aeon
   level: 73
+  heart_item: Soul Sea Drop
   stats:
     strength: 51
     magic: 51
@@ -4691,6 +4723,7 @@
     - Gabriel
     - Michael
   unlock: Aeon rank 10; Uriel + Raphael + Gabriel + Michael
+  heart_item: Contract Angel Wing
   stats:
     strength: 60
     magic: 65

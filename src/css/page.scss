@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "sass:math";
 @use "colors" as *;
 
 $body-font:
@@ -7,6 +8,7 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
+$subheading-tracking: 0.12em;
 $body-line-height: 1.45;
 
 $page-width-phone: 520px;
@@ -60,7 +62,7 @@ $unregistered-opacity: 0.7;
 
 @mixin subheading {
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: $subheading-tracking;
     text-transform: uppercase;
     color: $text-color-alt;
 }
@@ -160,6 +162,12 @@ $unregistered-opacity: 0.7;
     @media (height > $page-height-phone) {
         @content;
     }
+}
+
+// $size where the screen is $width wide or wider, and shrinking with the
+// screen below that
+@function shrinks-below($width, $size) {
+    @return min($size, math.div($size, $width) * 100vw);
 }
 
 // A computer or an iPad on its side, the narrowest 1080px wide, with room
@@ -517,6 +525,9 @@ main {
     }
 
     > persona {
+        $header-size: 15px;
+        $subheading-size: 12px;
+        $level-value-size: 18px;
         $arcana-mark: 10px;
         $segment-gap: 3px;
         $box-gap: 12px;
@@ -532,13 +543,24 @@ main {
             border-radius: $box-corner-radius;
         }
 
+        // each tab outlined on the box's edge, and the chosen one filled as
+        // the box is
+        @mixin page-tab {
+            border-top: $edge;
+            border-inline: $edge;
+            border-start-start-radius: $box-corner-radius;
+            border-start-end-radius: $box-corner-radius;
+
+            &[aria-selected="true"] {
+                background: $bg-color-alt;
+            }
+        }
+
         --header-gap: 14px;
-        --header-wrap: wrap;
-        --header-size: 15px;
-        --name-size: 30px;
-        --level-value-size: 18px;
+        --header-size: #{$header-size};
+        --level-value-size: #{$level-value-size};
         --stat-gap: 12px;
-        --subheading-size: 12px;
+        --subheading-size: #{$subheading-size};
         --bar-height: 12px;
         --stat-value-size: 18px;
         --title-gap: 10px;
@@ -554,16 +576,13 @@ main {
         padding-block: $box-gap;
 
         @media (width <= $page-width-phone) {
-            --name-size: 24px;
             --element-columns: 5;
             --element-stamp-size: 30px;
         }
 
         @media (orientation: landscape) and (height <= $page-height-phone) {
             --header-gap: 10px;
-            --header-wrap: nowrap;
             --header-size: 13px;
-            --name-size: 22px;
             --level-value-size: 14px;
             --stat-gap: 6px;
             --subheading-size: 11px;
@@ -610,37 +629,114 @@ main {
             }
         }
 
-        value {
+        value,
+        item {
             font-weight: 700;
-            font-variant-numeric: tabular-nums;
             color: $text-color;
         }
 
+        value {
+            font-variant-numeric: tabular-nums;
+        }
+
         header {
+            // the heart item's label and its item, a step under the
+            // subheadings and a step over the header type
+            $heart-label-size: 11px;
+            $item-size: 16px;
+
+            // between the heart item's label and its item, in the item's cap
+            // heights
+            $heart-item-gap: 0.7;
+
+            // the narrowest upright phone that shows the name's row at its
+            // full sizes; on a narrower one its type shrinks with the screen,
+            // so the heart item keeps its place in the row
+            $full-size-width: 480px;
+
+            // the name's capitals reach from the top of the heart item's
+            // label to the foot of its item, as the label, the gap and the
+            // item add up
+            $item-with-gap: 1 + $heart-item-gap;
+
+            --heart-label-size: #{$heart-label-size};
+            --item-size: #{$item-size};
+            --name-size: calc(
+                var(--heart-label-size) + #{$item-with-gap} * var(--item-size)
+            );
+
             display: flex;
-            flex-wrap: var(--header-wrap);
-            align-items: baseline;
+            align-self: start;
+            align-items: last baseline;
             gap: var(--header-gap);
             font-size: var(--header-size);
-            text-wrap-mode: var(--header-wrap);
+
+            // an upright phone keeps the name, Arcana, level and heart item
+            // in one row, the name wrapping in its own column when it must,
+            // with the tabs in a row under them
+            @media (width <= $page-width-phone) {
+                display: grid;
+                grid-template-columns:
+                    auto max-content max-content
+                    minmax(max-content, 1fr);
+            }
+
+            @media (width <= $page-width-phone) {
+                --header-size: #{shrinks-below($full-size-width, $header-size)};
+                --subheading-size: #{shrinks-below(
+                        $full-size-width,
+                        $subheading-size
+                    )};
+                --level-value-size: #{shrinks-below(
+                        $full-size-width,
+                        $level-value-size
+                    )};
+                --heart-label-size: #{shrinks-below(
+                        $full-size-width,
+                        $heart-label-size
+                    )};
+                --item-size: #{shrinks-below($full-size-width, $item-size)};
+            }
+
+            @media (orientation: landscape) and (height <= $page-height-phone) {
+                --heart-label-size: 10px;
+                --item-size: 14px;
+            }
+
+            // only the name gives up width, wrapping in its own column
+            arcana,
+            level,
+            heart-item,
+            tablist {
+                flex-shrink: 0;
+            }
+
+            // the row's type each runs from the top of its capitals to its
+            // baseline, so the row ends on the baseline
+            name,
+            arcana,
+            level,
+            heart-item > * {
+                text-box: trim-both cap alphabetic;
+            }
 
             name {
                 font-size: var(--name-size);
                 font-weight: 700;
                 letter-spacing: -0.01em;
-                line-height: 1.05;
             }
 
             arcana {
-                display: inline-flex;
-                align-items: center;
-                gap: 7px;
                 font-weight: 600;
                 text-transform: capitalize;
                 color: var(--arcana-color);
 
+                // centred on the capitals
                 &::before {
                     content: "";
+                    display: inline-block;
+                    margin-right: 7px;
+                    vertical-align: calc(0.5cap - $arcana-mark / 2);
                     width: $arcana-mark;
                     height: $arcana-mark;
                     background: var(--arcana-color);
@@ -649,7 +745,11 @@ main {
                 }
             }
 
+            // the row's free space comes after the level, so the heart item
+            // sits just before the tabs, or at the row's right end where they
+            // aren't in it
             level {
+                margin-right: auto;
                 color: $text-color-alt;
 
                 value {
@@ -657,20 +757,56 @@ main {
                 }
             }
 
+            heart-item {
+                display: grid;
+                justify-items: end;
+                row-gap: $heart-item-gap * 1cap;
+                font-size: var(--item-size);
+
+                // the label's last letter ends at the name's right edge, not
+                // its tracking
+                title {
+                    margin-right: -$subheading-tracking;
+                    font-size: var(--heart-label-size);
+                }
+            }
+
+            // at the row's foot, as tall as the name's capitals and so the
+            // heart block, the tabs standing on an edge of their own
             tablist {
                 display: flex;
-                margin-left: auto;
+                align-self: end;
+                height: 1cap;
+                font-size: var(--name-size);
+                box-shadow: inset 0 -1px $border;
 
                 @media (width <= $page-width-phone) {
-                    flex-basis: 100%;
+                    grid-column: 1 / -1;
+                    height: auto;
                 }
 
                 @include room-for-both-panels {
                     display: none;
                 }
 
+                // the chosen one's underline on the name's baseline; their
+                // touch target reaches past the row's top and foot
                 [role="tab"] {
                     flex: 1;
+                    position: relative;
+                    min-height: 0;
+
+                    @include page-tab;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: calc((100% - $touch-target) / 2) 0;
+                    }
+
+                    @media (width <= $page-width-phone) {
+                        min-height: $touch-target;
+                    }
                 }
             }
         }
@@ -793,17 +929,8 @@ main {
                     border-bottom: 0;
                 }
 
-                // each tab outlined on the box's edge, and the chosen one
-                // filled as the box is
                 [role="tab"] {
-                    border-top: $edge;
-                    border-inline: $edge;
-                    border-start-start-radius: $box-corner-radius;
-                    border-start-end-radius: $box-corner-radius;
-
-                    &[aria-selected="true"] {
-                        background: $bg-color-alt;
-                    }
+                    @include page-tab;
                 }
 
                 group {
