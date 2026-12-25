@@ -130,7 +130,7 @@ describe("whether a Persona is available", () => {
     });
 
     test("it is once its bond reaches the rank it needs", () => {
-        const prerequisite = [{ bond: [{ fool: 2 }] }];
+        const prerequisite = [{ fool: 2 }];
         const blackFrost = Persona.fromYAML({
             ...fixture.raw.blackFrost,
             prerequisite,
@@ -139,6 +139,21 @@ describe("whether a Persona is available", () => {
         const bondRanks = new Map([["fool", 2]]);
 
         expect(blackFrost.isAvailable({ bondRanks })).toBe(true);
+    });
+
+    test("it isn't while one of its two bonds is below its rank", () => {
+        const prerequisite = [{ chariot: 3 }, { fool: 2 }];
+        const blackFrost = Persona.fromYAML({
+            ...fixture.raw.blackFrost,
+            prerequisite,
+        });
+
+        const bondRanks = new Map([
+            ["chariot", 3],
+            ["fool", 1],
+        ]);
+
+        expect(blackFrost.isAvailable({ bondRanks })).toBe(false);
     });
 });
 
@@ -154,36 +169,29 @@ describe("a Persona's prerequisites", () => {
         expect(() => Persona.fromYAML(arsene)).toThrow(ZodError);
     });
 
-    test("are refused with a bond of an Arcana the game doesn't have", () => {
-        const prerequisite = [{ bond: [{ joker: 10 }] }];
+    test("are refused with an Arcana the game doesn't have", () => {
+        const prerequisite = [{ joker: 10 }];
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank of 0", () => {
-        const prerequisite = [{ bond: [{ fool: 0 }] }];
+        const prerequisite = [{ fool: 0 }];
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank past its maximum", () => {
-        const prerequisite = [{ bond: [{ fool: 11 }] }];
+        const prerequisite = [{ fool: 11 }];
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
-    test("are refused with a bond that lists no Arcana", () => {
-        const prerequisite = [{ bond: [] }];
-        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
-
-        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
-    });
-
-    test("are refused with two Arcana in one bond entry", () => {
-        const prerequisite = [{ bond: [{ fool: 10, chariot: 10 }] }];
+    test("are refused with two Arcana in one entry", () => {
+        const prerequisite = [{ fool: 10, chariot: 10 }];
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);

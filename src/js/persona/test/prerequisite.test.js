@@ -28,7 +28,7 @@ describe("a DLC prerequisite", () => {
 });
 
 describe("a bond prerequisite", () => {
-    const prerequisite = prerequisiteFrom({ bond: [{ fool: 2 }] });
+    const prerequisite = prerequisiteFrom({ fool: 2 });
 
     test("is met where its bond is at the rank it needs", () => {
         const bondRanks = new Map([["fool", 2]]);
@@ -52,17 +52,5 @@ describe("a bond prerequisite", () => {
         const bondRanks = new Map([["fool", 0]]);
 
         expect(prerequisite.isMet({ bondRanks })).toBe(false);
-    });
-
-    test("isn't met where one of its two bonds is below its rank", () => {
-        const bond = [{ chariot: 3 }, { fool: 2 }];
-        const twoBonds = prerequisiteFrom({ bond });
-
-        const bondRanks = new Map([
-            ["chariot", 3],
-            ["fool", 1],
-        ]);
-
-        expect(twoBonds.isMet({ bondRanks })).toBe(false);
     });
 });

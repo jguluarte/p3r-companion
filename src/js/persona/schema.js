@@ -18,16 +18,13 @@ const Recipe = z.array(z.string())
 
 const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL);
 
-const isOneArcana = (bond) => Object.keys(bond).length === 1;
+const isOneArcana = (entry) => Object.keys(entry).length === 1;
 
 // prettier-ignore
 const NeededRank = z.partialRecord(z.enum(ARCANA), BondRank)
-    .refine(isOneArcana, "each bond entry names one Arcana");
+    .refine(isOneArcana, "a prerequisite entry names one Arcana");
 
-const Prerequisite = z.union([
-    z.strictObject({ dlc: z.string() }),
-    z.strictObject({ bond: z.array(NeededRank).min(1) }),
-]);
+const Prerequisite = z.union([z.strictObject({ dlc: z.string() }), NeededRank]);
 
 function refuseRecipeWithItself(persona, ctx) {
     if (persona.recipe?.includes(persona.name)) {

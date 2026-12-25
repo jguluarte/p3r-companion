@@ -83,8 +83,10 @@ describe("personas.yaml", () => {
 
     test("names only bond ranks the Schedule has", () => {
         const timeline = Timeline.fromYAML(schedule);
-        const bonds = prerequisites.flatMap((entry) => entry.bond ?? []);
-        const neededRanks = bonds.flatMap((bond) => Object.entries(bond));
+        const entries = prerequisites.flatMap((entry) => Object.entries(entry));
+
+        const isBond = ([key]) => Object.values(ARCANA).includes(key);
+        const neededRanks = entries.filter(isBond);
 
         const isUnscheduled = ([arcana, rank]) => {
             const rankUps = timeline.rankUpsOf(arcana);

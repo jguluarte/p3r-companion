@@ -1,3 +1,4 @@
+import { ARCANA } from "@constants";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 
 export class DLCPrerequisite {
@@ -13,20 +14,25 @@ export class DLCPrerequisite {
 }
 
 class BondPrerequisite {
-    #neededRanks;
+    #arcana;
+    #neededRank;
 
     constructor(entry) {
-        this.#neededRanks = entry.bond.flatMap((bond) => Object.entries(bond));
+        const [[arcana, rank]] = Object.entries(entry);
+
+        this.#arcana = arcana;
+        this.#neededRank = rank;
     }
 
     isMet({ bondRanks }) {
-        const isReached = ([arcana, rank]) => bondRanks.get(arcana) >= rank;
-
-        return this.#neededRanks.every(isReached);
+        return bondRanks.get(this.#arcana) >= this.#neededRank;
     }
 }
 
-const TYPES = { dlc: DLCPrerequisite, bond: BondPrerequisite };
+const everyArcana = Object.values(ARCANA);
+const bondTypes = everyArcana.map((arcana) => [arcana, BondPrerequisite]);
+
+const TYPES = { dlc: DLCPrerequisite, ...Object.fromEntries(bondTypes) };
 
 export function prerequisiteFrom(entry) {
     const [type] = Object.keys(entry);

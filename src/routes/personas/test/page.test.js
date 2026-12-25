@@ -16,7 +16,7 @@ vi.mock("$app/state", () => ({ page }));
 
 const blackFrost = Persona.fromYAML({
     ...fixture.raw.blackFrost,
-    prerequisite: [{ bond: [{ fool: 2 }] }],
+    prerequisite: [{ fool: 2 }],
 });
 
 beforeEach(() => {
