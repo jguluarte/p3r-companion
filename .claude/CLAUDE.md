@@ -98,8 +98,12 @@ From his reviews of the rebuild:
 - "Affinity" is a relationship: the component is `ElementalAffinities`,
   holding `Element`s, while the data keeps `persona.affinities`.
 - The layout loads each kind of game data once, as a Map by name in the page
-  data, not each page on its own; `Game` holds the same `personas` Map: "Game
-  can have a pointer to `personas` and it be the same version here."
+  data, not each page on its own.
+- `Game` owns the settings and game progress, so it owns availability:
+  "`game.personas` needs to be an array of personas available in the game.
+  Since the settings and/or game state progress really belong to `Game`...it
+  makes things like the `isAvailable` already belong to that other object."
+  A route only narrows that list further, as a search does.
 - A search or filter shapes the one derived value the page reads, never a
   second value beside it: "it should affect the derived `personas` value that
   is used below. Not into a `listed` like you've done."
