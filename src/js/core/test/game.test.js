@@ -183,9 +183,9 @@ describe("the game's owned DLC", () => {
 
         Device.write(save);
 
-        const { ownedDLC } = await Game.load();
+        const { dlc } = await Game.load();
 
-        expect(ownedDLC.ids).toEqual(save.owned_dlc);
+        expect(dlc.ids).toEqual(save.owned_dlc);
     });
 
     test("stay saved when a Persona is registered", async () => {
@@ -202,9 +202,9 @@ describe("the game's owned DLC", () => {
 
     test("save an added pack to the device", async () => {
         const pack = dlcPackWithId("p5r-1");
-        const { ownedDLC } = await Game.load();
+        const { dlc } = await Game.load();
 
-        ownedDLC.add(pack);
+        dlc.add(pack);
 
         expect(Device.read().owned_dlc).toEqual([pack.id]);
     });
@@ -232,7 +232,7 @@ describe("the game's Personas", () => {
     test("hold a pack's Personas once the pack is added", () => {
         const game = new Game({ personas, bondRankUps });
 
-        game.ownedDLC.add(dlcPackWithId("p5r-1"));
+        game.dlc.add(dlcPackWithId("p5r-1"));
 
         expect(game.personas).toEqual([jackFrost, arsene]);
     });

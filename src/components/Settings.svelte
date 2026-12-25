@@ -75,5 +75,5 @@
         <button bind:this={dismissButton} onclick={closeButton}>Close</button>
     </heading>
 
-    <DLCPacks packs={game.dlcPacks} ownedDLC={game.ownedDLC} />
+    <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
 </settings>

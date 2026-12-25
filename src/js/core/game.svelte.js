@@ -84,7 +84,7 @@ export class Game {
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
-        this.ownedDLC = new OwnedDLC(save?.owned_dlc, this.#save);
+        this.dlc = new OwnedDLC(save?.owned_dlc, this.#save);
         this.#account = account;
         this.conflict = conflict ?? null;
     }
@@ -117,7 +117,7 @@ export class Game {
         const save = {
             persona: this.compendium.registered,
             log: this.activities.ids,
-            owned_dlc: this.ownedDLC.ids,
+            owned_dlc: this.dlc.ids,
             last_modified: now(),
         };
 
@@ -125,7 +125,7 @@ export class Game {
         this.#account?.write(save);
     };
 
-    #isOwned = (dlc) => this.ownedDLC.has(dlcPackWithId(dlc));
+    #isOwned = (dlc) => this.dlc.has(dlcPackWithId(dlc));
 
     #isReached = ([arcana, rank]) => this.bondRanks.get(arcana) >= rank;
 
