@@ -2,6 +2,7 @@
     import { page } from "$app/state";
 
     import PersonaLink from "../PersonaLink.svelte";
+    import RegisteredMark from "../RegisteredMark.svelte";
 
     let { persona } = $props();
 
@@ -12,7 +13,8 @@
     data-arcana={persona.arcana}
     data-registered={compendium.has(persona)}
 >
+    <RegisteredMark {persona} />
     <name><PersonaLink {persona} /></name>
     <arcana>{persona.arcana}</arcana>
-    <level>Lvl {persona.level}</level>
+    <level>Lv {persona.level}</level>
 </ingredient>

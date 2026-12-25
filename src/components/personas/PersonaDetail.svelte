@@ -5,6 +5,7 @@
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import Prerequisites from "./Prerequisites.svelte";
+    import RegisteredMark from "./RegisteredMark.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -24,8 +25,9 @@
 <persona data-arcana={persona.arcana}>
     <header>
         <name>{persona.name}</name>
+        <RegisteredMark {persona} />
         <arcana>{persona.arcana}</arcana>
-        <level>Lvl <value>{persona.level}</value></level>
+        <level>Level <value>{persona.level}</value></level>
 
         {#if persona.heartItem}
             <heart-item>
@@ -63,6 +65,7 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
+            <title>Affinities</title>
             <ElementalAffinities {persona} />
 
             <Stats {persona} />

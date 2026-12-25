@@ -7,11 +7,19 @@
     let   { persona, ...panel } = $props();
 
     const { normalFusion } = page.data;
+
+    const recipes = $derived(normalFusion.recipesFor(persona));
+    const ways = $derived(recipes.length === 1 ? "way" : "ways");
+
+    const count = $derived(
+        `${recipes.length} ${ways} to fuse ${persona.name}`
+    );
 </script>
 
 <FusionGroup
     title="Fuse me"
-    recipes={normalFusion.recipesFor(persona)}
+    intro={recipes.length ? count : undefined}
+    {recipes}
     filterBy={(pair) => pair}
     {...panel}
 >

@@ -509,7 +509,8 @@ describe("a Persona's unmet prerequisites", () => {
         const prerequisites = within(panel);
 
         expect(prerequisites.getByText("fool")).toBeTruthy();
-        expect(prerequisites.getByText("rank 2, now 1")).toBeTruthy();
+        expect(prerequisites.getByText("Rank 2")).toBeTruthy();
+        expect(prerequisites.getByText("now 1")).toBeTruthy();
     });
 });
 
@@ -539,7 +540,7 @@ describe("a Persona's recipes", () => {
             const link = screen.getByRole("link", { name });
             const pixie = within(link.closest("ingredient"));
             const arcana = fixture.pixie.arcana;
-            const level = `Lvl ${fixture.pixie.level}`;
+            const level = `Lv ${fixture.pixie.level}`;
 
             expect(pixie.getByText(arcana)).toBeTruthy();
             expect(pixie.getByText(level)).toBeTruthy();
@@ -585,10 +586,25 @@ describe("a Persona's recipes", () => {
         });
     });
 
+    test("are counted over the list", async () => {
+        const recipes = await renderRecipes(fixture.jackFrost);
+
+        const pairs = recipes.querySelectorAll("pair").length;
+        const count = `${pairs} ways to fuse ${fixture.jackFrost.name}`;
+
+        expect(within(recipes).getByText(count)).toBeTruthy();
+    });
+
     test("are None where no pair makes the Persona", async () => {
         const recipes = within(await renderRecipes(fixture.pixie));
 
         expect(recipes.getByText("None")).toBeTruthy();
+    });
+
+    test("are not counted where no pair makes the Persona", async () => {
+        const recipes = within(await renderRecipes(fixture.pixie));
+
+        expect(recipes.queryByText(/to fuse/)).toBeNull();
     });
 
     test("are not said to need each ingredient", async () => {
@@ -621,7 +637,7 @@ describe("a Persona's recipes using it", () => {
             const link = recipes.getByRole("link", { name });
             const jackFrost = within(link.closest("result"));
             const arcana = fixture.jackFrost.arcana;
-            const level = `Lvl ${fixture.jackFrost.level}`;
+            const level = `Lv ${fixture.jackFrost.level}`;
 
             expect(jackFrost.getByText(arcana)).toBeTruthy();
             expect(jackFrost.getByText(level)).toBeTruthy();
@@ -667,12 +683,29 @@ describe("a Persona's recipes using it", () => {
         });
     });
 
+    test("are counted over the list", async () => {
+        const recipes = await renderRecipesUsing(fixture.omoikane);
+
+        const fusions = recipes.querySelectorAll("fusion").length;
+        const count = `${fixture.omoikane.name} goes into ${fusions} fusions`;
+
+        expect(within(recipes).getByText(count)).toBeTruthy();
+    });
+
     test("are None where the Persona has no partner", async () => {
         page.data.normalFusion = new NormalFusion(chart, [fixture.pixie]);
 
         const recipes = within(await renderRecipesUsing(fixture.pixie));
 
         expect(recipes.getByText("None")).toBeTruthy();
+    });
+
+    test("are not counted where the Persona has no partner", async () => {
+        page.data.normalFusion = new NormalFusion(chart, [fixture.pixie]);
+
+        const recipes = within(await renderRecipesUsing(fixture.pixie));
+
+        expect(recipes.queryByText(/goes into/)).toBeNull();
     });
 
     test("are listed for a special fusion", async () => {
