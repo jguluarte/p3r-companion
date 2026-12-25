@@ -72,7 +72,7 @@ size himself from the toolbar's viewport menu: "just give me the `any size`
 version and allow me to set it myself. That way each entry underneath a section
 is each variation thereof". The page has no browser test; whether Storybook
 makes a smoke test unneeded is open with him: "I think the smoke tests might
-not be needed now that we have storybook?" The jsdom tests stay for now.
+not be needed now that we have storybook?"
 
 The data tests check that every data file fits where it is supposed to, once
 everything is loaded: "The data tests are important now too - it makes sure
