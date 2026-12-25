@@ -28,27 +28,33 @@
 
 <PageTitle name="Social" />
 
-<section>
-    <header>Social</header>
+<bonus>
+    Each Persona you fuse gets bonus EXP from its Arcana's Social Bond, more at
+    higher ranks
+</bonus>
 
-    <bonus>
-        Each Persona you fuse gets bonus EXP from its Arcana's Social Bond, more
-        at higher ranks
-    </bonus>
+<social-bond-list>
+    <columns>
+        <arcana>Arcana</arcana>
+        <character>Character</character>
+        <rank>Rank</rank>
 
-    {#if formed.length}
-        <social-bond-list>
-            {#each formed as arcana (arcana.name)}
-                <SocialBond
-                    {arcana}
-                    rank={rankOf(arcana)}
-                    rewardPersona={rewardPersonaOf(arcana)}
-                />
-            {/each}
-        </social-bond-list>
-    {:else}
+        {#if data.game.shouldShowBondRewards}
+            <reward>Rank {MAX_RANK.SOCIAL} reward</reward>
+        {/if}
+    </columns>
+
+    {#each formed as arcana (arcana.name)}
+        <SocialBond
+            {arcana}
+            rank={rankOf(arcana)}
+            rewardPersona={rewardPersonaOf(arcana)}
+        />
+    {/each}
+
+    {#if !formed.length}
         <p>
             Keep playing to unlock your first social bond!
         </p>
     {/if}
-</section>
+</social-bond-list>

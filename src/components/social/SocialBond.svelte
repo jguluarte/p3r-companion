@@ -11,8 +11,17 @@
 
 <social-bond data-arcana={arcana.name}>
     <arcana>{arcana.name}</arcana>
-    <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
     <character>{arcana.character}</character>
+
+    <rank>
+        <bar>
+            {#each { length: MAX_RANK.SOCIAL }, i}
+                <segment class:lit={i < rank}></segment>
+            {/each}
+        </bar>
+
+        <value>{rank}/{MAX_RANK.SOCIAL}</value>
+    </rank>
 
     {#if game.shouldShowBondRewards}
         <reward>

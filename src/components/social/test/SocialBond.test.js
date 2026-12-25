@@ -31,7 +31,14 @@ describe("a Social Bond's card", () => {
 
         expect(card.querySelector("arcana").textContent).toBe("fool");
         expect(card.querySelector("character").textContent).toBe(character);
-        expect(card.querySelector("rank").textContent).toBe("Rank 2/10");
+        expect(card.querySelector("rank value").textContent).toBe("2/10");
+    });
+
+    test("lights a segment of its bar for each rank it has, out of 10", () => {
+        const card = renderCard(fixture.fool, 2);
+
+        expect(card.querySelectorAll("bar segment")).toHaveLength(10);
+        expect(card.querySelectorAll("bar segment.lit")).toHaveLength(2);
     });
 
     test("carries its Arcana for the stylesheet to colour", () => {
