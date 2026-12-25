@@ -102,16 +102,6 @@ describe("whether a Persona is a special fusion", () => {
     });
 });
 
-describe("whether a Persona has prerequisites", () => {
-    test("it does where the data names one", () => {
-        expect(fixture.arsene.hasPrerequisites).toBe(true);
-    });
-
-    test("it doesn't where the data leaves them unsaid", () => {
-        expect(fixture.jackFrost.hasPrerequisites).toBe(false);
-    });
-});
-
 describe("whether a Persona is DLC", () => {
     test("it is where the data names its pack", () => {
         expect(fixture.arsene.isDLC).toBe(true);
@@ -135,24 +125,30 @@ describe("a Persona's prerequisites", () => {
     });
 
     test("are refused with an Arcana the game doesn't have", () => {
-        const prerequisite = { joker: 10 };
+        const prerequisite = { bonds: { joker: 10 } };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank of 0", () => {
-        const prerequisite = { fool: 0 };
+        const prerequisite = { bonds: { fool: 0 } };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank past its maximum", () => {
-        const prerequisite = { fool: 11 };
+        const prerequisite = { bonds: { fool: 11 } };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
+    });
+
+    test("hold the bond ranks the data gives", () => {
+        const { prerequisites } = fixture.blackFrostAtFool2;
+
+        expect(prerequisites.bonds).toEqual({ fool: 2 });
     });
 
     test("name the Schedule activity the data gives", () => {
@@ -173,16 +169,6 @@ describe("a Persona's prerequisites", () => {
         const { prerequisites } = Persona.fromYAML(jackFrost);
 
         expect(prerequisites.activity).toEqual(activity);
-    });
-
-    test("keep the note the data gives", () => {
-        const note = "Odd Morsel";
-        const prerequisite = { activity: "4-21_odd-morsel", note };
-        const jackFrost = { ...fixture.raw.jackFrost, prerequisite };
-
-        const { prerequisites } = Persona.fromYAML(jackFrost);
-
-        expect(prerequisites.note).toBe(note);
     });
 });
 

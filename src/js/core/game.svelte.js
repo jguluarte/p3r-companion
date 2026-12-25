@@ -4,7 +4,7 @@ import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { Device, Account } from "./storage.js";
-import { everyDLCPack } from "@js/dlc/pack.js";
+import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
 
 const FIRST_DAY = new Date(2009, 3, 8);
 const LAST_DAY = new Date(2010, 2, 4);
@@ -37,6 +37,8 @@ const isConflict = (deviceSave, accountSave) => {
     return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
 };
 
+const byArcana = ({ arcana }) => arcana;
+
 export class Conflict {
     #account;
 
@@ -57,18 +59,21 @@ export class Game {
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
     #account;
+    #rankUpsByArcana;
 
-    constructor(personas = new Map(), save, account, conflict = null) {
-        this.personas = personas;
+    constructor({ personas = [], bondRankUps, save, account, conflict } = {}) {
         this.dlcPacks = everyDLCPack();
+        this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
-        this.ownedDLC = new OwnedDLC(save?.owned_dlc, this.#save);
+        this.dlc = new OwnedDLC(save?.owned_dlc, this.#save);
         this.#account = account;
-        this.conflict = conflict;
+        this.conflict = conflict ?? null;
+
+        this.personas = $derived(personas.filter(this.hasMetPrerequisites));
     }
 
-    static async load(personas) {
+    static async load({ personas, bondRankUps } = {}) {
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -76,7 +81,12 @@ export class Game {
         if (isConflict(deviceSave, accountSave)) {
             const conflict = new Conflict(deviceSave, account);
 
-            return new Game(personas, deviceSave, null, conflict);
+            return new Game({
+                personas,
+                bondRankUps,
+                save: deviceSave,
+                conflict,
+            });
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
@@ -84,19 +94,51 @@ export class Game {
 
         const save = deviceSave ?? accountSave;
 
-        return new Game(personas, save, account);
+        return new Game({ personas, bondRankUps, save, account });
     }
 
     #save = () => {
         const save = {
             persona: this.compendium.registered,
             log: this.activities.ids,
-            owned_dlc: this.ownedDLC.ids,
+            owned_dlc: this.dlc.ids,
             last_modified: now(),
         };
 
         Device.write(save);
         this.#account?.write(save);
+    };
+
+    bond(arcana) {
+        const rankUps = this.#rankUpsByArcana.get(arcana) ?? [];
+
+        return this.activities.bondRank(rankUps);
+    }
+
+    hasDLC = (id) => this.dlc.has(dlcPackWithId(id));
+
+    hasCompletedActivity = (ids) => {
+        const log = this.activities.ids;
+
+        return ids.every((id) => log.includes(id));
+    };
+
+    checkBonds = (ranks) => {
+        const isReached = ([arcana, rank]) => this.bond(arcana) >= rank;
+
+        return Object.entries(ranks).every(isReached);
+    };
+
+    #meets = {
+        dlc: this.hasDLC,
+        activity: this.hasCompletedActivity,
+        bonds: this.checkBonds,
+    };
+
+    hasMetPrerequisites = (persona) => {
+        const isMet = ([type, need]) => this.#meets[type](need);
+
+        return Object.entries(persona.prerequisites).every(isMet);
     };
 
     get date() {

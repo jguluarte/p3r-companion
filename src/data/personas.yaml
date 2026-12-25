@@ -223,7 +223,8 @@
     - Shiki-Ouji
     - Kikuri-Hime
   prerequisite:
-    fool: 10
+    bonds:
+      fool: 10
   heart_item: Susano-o's Cloth
   stats:
     strength: 71
@@ -284,28 +285,29 @@
     - Helel
     - Messiah
   prerequisite:
-    fool: 10
-    magician: 10
-    priestess: 10
-    empress: 10
-    emperor: 10
-    hierophant: 10
-    lovers: 10
-    chariot: 10
-    justice: 10
-    hermit: 10
-    fortune: 10
-    strength: 10
-    hanged man: 10
-    death: 10
-    temperance: 10
-    devil: 10
-    tower: 10
-    star: 10
-    moon: 10
-    sun: 10
-    judgement: 10
-    aeon: 10
+    bonds:
+      fool: 10
+      magician: 10
+      priestess: 10
+      empress: 10
+      emperor: 10
+      hierophant: 10
+      lovers: 10
+      chariot: 10
+      justice: 10
+      hermit: 10
+      fortune: 10
+      strength: 10
+      hanged man: 10
+      death: 10
+      temperance: 10
+      devil: 10
+      tower: 10
+      star: 10
+      moon: 10
+      sun: 10
+      judgement: 10
+      aeon: 10
   stats:
     strength: 63
     magic: 63
@@ -399,8 +401,8 @@
   arcana: magician
   level: 19
   prerequisite:
+    # Small Cheongsam
     activity: 10-12_request-77
-    note: Small Cheongsam
   heart_item: Soul Sea Driblet
   stats:
     strength: 8
@@ -542,8 +544,8 @@
   arcana: magician
   level: 60
   prerequisite:
+    # Baseball Glove
     activity: 1-15_junpei-ending
-    note: Baseball Glove
   heart_item: Muspell Rock
   stats:
     strength: 43
@@ -569,7 +571,8 @@
   arcana: magician
   level: 74
   prerequisite:
-    magician: 10
+    bonds:
+      magician: 10
   heart_item: Sword God Steel
   stats:
     strength: 62
@@ -809,7 +812,8 @@
   arcana: priestess
   level: 75
   prerequisite:
-    priestess: 10
+    bonds:
+      priestess: 10
   heart_item: Preceptress Silk
   stats:
     strength: 55
@@ -1033,7 +1037,8 @@
   arcana: empress
   level: 84
   prerequisite:
-    empress: 10
+    bonds:
+      empress: 10
   heart_item: Black Pillar Shard
   stats:
     strength: 51
@@ -1273,7 +1278,8 @@
   arcana: emperor
   level: 74
   prerequisite:
-    emperor: 10
+    bonds:
+      emperor: 10
   heart_item: Eyepatch of Wisdom
   stats:
     strength: 44
@@ -1466,7 +1472,8 @@
     - Suzaku
     - Byakko
   prerequisite:
-    hierophant: 10
+    bonds:
+      hierophant: 10
   heart_item: God Dragon Whiskers
   stats:
     strength: 44
@@ -1725,7 +1732,8 @@
   arcana: lovers
   level: 67
   prerequisite:
-    lovers: 10
+    bonds:
+      lovers: 10
   heart_item: Earth Goddess Ring
   stats:
     strength: 39
@@ -1955,7 +1963,8 @@
   arcana: chariot
   level: 64
   prerequisite:
-    chariot: 10
+    bonds:
+      chariot: 10
   heart_item: Thunder Whetstone
   stats:
     strength: 54
@@ -2181,7 +2190,8 @@
   arcana: justice
   level: 66
   prerequisite:
-    justice: 10
+    bonds:
+      justice: 10
   heart_item: Immortal Angel Core
   stats:
     strength: 54
@@ -2344,8 +2354,8 @@
   arcana: hermit
   level: 52
   prerequisite:
+    # Marionette
     activity: 8-8_request-49
-    note: Marionette
   heart_item: Unholy Wooden Doll
   stats:
     strength: 28
@@ -2394,7 +2404,8 @@
   arcana: hermit
   level: 68
   prerequisite:
-    hermit: 10
+    bonds:
+      hermit: 10
   heart_item: Clay God Fragment
   stats:
     strength: 47
@@ -2591,7 +2602,8 @@
   arcana: fortune
   level: 73
   prerequisite:
-    fortune: 10
+    bonds:
+      fortune: 10
   heart_item: Goddess Water Lily
   stats:
     strength: 39
@@ -2801,7 +2813,8 @@
   arcana: strength
   level: 72
   prerequisite:
-    strength: 10
+    bonds:
+      strength: 10
   heart_item: Wisdom King's Locks
   stats:
     strength: 63
@@ -2979,8 +2992,8 @@
   arcana: hanged man
   level: 65
   prerequisite:
+    # Incomplete Form
     activity: 10-5_shinjiro-ending
-    note: Incomplete Form
   heart_item: Hell's Muffler
   stats:
     strength: 48
@@ -3006,7 +3019,8 @@
   arcana: hanged man
   level: 73
   prerequisite:
-    hanged man: 10
+    bonds:
+      hanged man: 10
   heart_item: Sacrifice God Wrap
   stats:
     strength: 45
@@ -3193,7 +3207,8 @@
     - Mot
     - Alice
   prerequisite:
-    death: 10
+    bonds:
+      death: 10
   heart_item: Jaw of Death
   stats:
     strength: 52
@@ -3360,8 +3375,8 @@
   arcana: temperance
   level: 63
   prerequisite:
+    # Koromaru's Collar
     activity: 1-5_koromaru-ending
-    note: Koromaru's Collar
   heart_item: King of Beasts Fang
   stats:
     strength: 45
@@ -3387,7 +3402,8 @@
   arcana: temperance
   level: 71
   prerequisite:
-    temperance: 10
+    bonds:
+      temperance: 10
   heart_item: Rainbow Snake Scale
   stats:
     strength: 41
@@ -3613,7 +3629,8 @@
     - Baal Zebul
     - Abaddon
   prerequisite:
-    devil: 10
+    bonds:
+      devil: 10
   heart_item: Lord of Flies Wings
   stats:
     strength: 50
@@ -3861,7 +3878,8 @@
   arcana: tower
   level: 86
   prerequisite:
-    tower: 10
+    bonds:
+      tower: 10
   heart_item: Bull Warrior Horns
   stats:
     strength: 69
@@ -4079,8 +4097,8 @@
   arcana: star
   level: 76
   prerequisite:
+    # Ryoji's Music Box
     activity: 12-31_linked-episodes
-    note: Ryoji's Music Box
   heart_item: Black Sun Candle
   stats:
     strength: 43
@@ -4108,7 +4126,8 @@
   arcana: star
   level: 88
   prerequisite:
-    star: 10
+    bonds:
+      star: 10
   stats:
     strength: 63
     magic: 63
@@ -4326,7 +4345,8 @@
   arcana: moon
   level: 80
   prerequisite:
-    moon: 10
+    bonds:
+      moon: 10
   heart_item: Prayer Angel Garland
   stats:
     strength: 53
@@ -4448,8 +4468,8 @@
   arcana: sun
   level: 67
   prerequisite:
+    # Akihiko's Hand Wraps
     activity: 1-8_akihiko-ending
-    note: Akihiko's Hand Wraps
   heart_item: Eye of Wadjet
   stats:
     strength: 42
@@ -4508,7 +4528,8 @@
     - Atavaka
     - Vishnu
   prerequisite:
-    sun: 10
+    bonds:
+      sun: 10
   heart_item: Carnage King's Gear
   stats:
     strength: 75
@@ -4581,8 +4602,8 @@
   arcana: judgement
   level: 70
   prerequisite:
+    # Ken's Silver Key
     activity: 1-19_ken-ending
-    note: Ken's Silver Key
   heart_item: Archangel Wings
   stats:
     strength: 56
@@ -4671,7 +4692,8 @@
     - Orpheus
     - Thanatos
   prerequisite:
-    judgement: 10
+    bonds:
+      judgement: 10
   heart_item: Savior's Augite
   stats:
     strength: 65
@@ -4783,7 +4805,8 @@
     - Gabriel
     - Michael
   prerequisite:
-    aeon: 10
+    bonds:
+      aeon: 10
   heart_item: Contract Angel Wing
   stats:
     strength: 60

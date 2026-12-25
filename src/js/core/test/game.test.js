@@ -9,16 +9,16 @@ import {
 } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
+import { Persona } from "@js/persona/persona.js";
 import { Device, Account } from "@js/core/storage.js";
-import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
-
-describe("the game's Personas", () => {
-    test("are the ones it loads with", async () => {
-        const game = await Game.load(fixture.personas);
-
-        expect(game.personas).toBe(fixture.personas);
-    });
-});
+import {
+    kazushi,
+    foolRank1,
+    foolRank2,
+    stayAwake,
+    reachLevel,
+    buyTakoyaki,
+} from "@js/schedule/test/fixtures.js";
 
 describe("the game's DLC packs", () => {
     test("are every pack in dlc_packs.yaml", () => {
@@ -130,6 +130,48 @@ describe("the game's activities", () => {
     });
 });
 
+describe("a bond's rank in the game", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is 0 while none of its rank-ups is completed", () => {
+        const game = new Game({ bondRankUps: [foolRank1] });
+
+        expect(game.bond("fool")).toBe(0);
+    });
+
+    test("is the rank of its highest completed rank-up", () => {
+        const game = new Game({ bondRankUps: [foolRank1, foolRank2] });
+
+        game.activities.complete(foolRank1);
+        game.activities.complete(foolRank2);
+
+        expect(game.bond("fool")).toBe(2);
+    });
+
+    test("stays when another bond's rank-up is completed", () => {
+        const game = new Game({ bondRankUps: [foolRank1, kazushi] });
+
+        game.activities.complete(foolRank1);
+        game.activities.complete(kazushi);
+
+        expect(game.bond("fool")).toBe(1);
+    });
+
+    test("is the rank reached in the save the game loads", async () => {
+        Device.write({ log: [foolRank1.id] });
+
+        const game = await Game.load({ bondRankUps: [foolRank1] });
+
+        expect(game.bond("fool")).toBe(1);
+    });
+
+    test("is 0 for a bond the Schedule has no rank-ups for", () => {
+        const game = new Game({ bondRankUps: [foolRank1] });
+
+        expect(game.bond("chariot")).toBe(0);
+    });
+});
+
 describe("the game's owned DLC", () => {
     afterEach(() => localStorage.clear());
 
@@ -138,9 +180,9 @@ describe("the game's owned DLC", () => {
 
         Device.write(save);
 
-        const { ownedDLC } = await Game.load();
+        const { dlc } = await Game.load();
 
-        expect(ownedDLC.ids).toEqual(save.owned_dlc);
+        expect(dlc.ids).toEqual(save.owned_dlc);
     });
 
     test("stay saved when a Persona is registered", async () => {
@@ -157,11 +199,99 @@ describe("the game's owned DLC", () => {
 
     test("save an added pack to the device", async () => {
         const pack = dlcPackWithId("p5r-1");
-        const { ownedDLC } = await Game.load();
+        const { dlc } = await Game.load();
 
-        ownedDLC.add(pack);
+        dlc.add(pack);
 
         expect(Device.read().owned_dlc).toEqual([pack.id]);
+    });
+});
+
+describe("the game's Personas", () => {
+    const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
+    const personas = [jackFrost, arsene, blackFrostAtFool2];
+    const bondRankUps = [foolRank1, foolRank2];
+
+    afterEach(() => localStorage.clear());
+
+    test("come from the Personas the game loads with", async () => {
+        const game = await Game.load({ personas, bondRankUps });
+
+        expect(game.personas).toEqual([jackFrost]);
+    });
+
+    test("are the Personas without prerequisites, in a new game", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        expect(game.personas).toEqual([jackFrost]);
+    });
+
+    test("hold a pack's Personas once the pack is added", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        game.dlc.add(dlcPackWithId("p5r-1"));
+
+        expect(game.personas).toEqual([jackFrost, arsene]);
+    });
+
+    test("leave out a bond's Persona below the rank it needs", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        game.activities.complete(foolRank1);
+
+        expect(game.personas).toEqual([jackFrost]);
+    });
+
+    test("hold a bond's Persona once the bond reaches its rank", () => {
+        const game = new Game({ personas, bondRankUps });
+
+        game.activities.complete(foolRank2);
+
+        expect(game.personas).toEqual([jackFrost, blackFrostAtFool2]);
+    });
+});
+
+describe("the game's Personas that need an activity", () => {
+    const blackFrostNeeding = (prerequisite) => {
+        return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
+    };
+
+    afterEach(() => localStorage.clear());
+
+    test("leave out a Persona until its activity is completed", () => {
+        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const game = new Game({ personas: [blackFrost] });
+
+        expect(game.personas).toEqual([]);
+    });
+
+    test("hold a Persona once its activity is completed", () => {
+        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const game = new Game({ personas: [blackFrost] });
+
+        game.activities.complete(reachLevel);
+
+        expect(game.personas).toEqual([blackFrost]);
+    });
+
+    test("leave out a Persona with one of its two activities completed", () => {
+        const activity = [reachLevel.id, stayAwake.id];
+        const blackFrost = blackFrostNeeding({ activity });
+        const game = new Game({ personas: [blackFrost] });
+
+        game.activities.complete(reachLevel);
+
+        expect(game.personas).toEqual([]);
+    });
+
+    test("leave out a Persona below its rank, its activity completed", () => {
+        const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
+        const blackFrost = blackFrostNeeding(prerequisite);
+        const game = new Game({ personas: [blackFrost] });
+
+        game.activities.complete(reachLevel);
+
+        expect(game.personas).toEqual([]);
     });
 });
 
