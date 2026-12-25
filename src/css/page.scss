@@ -984,6 +984,13 @@ main {
                 border-radius: 8px;
             }
 
+            // as tall as the search, so the rows start level in both lists
+            intro {
+                display: flex;
+                align-items: center;
+                min-height: $touch-target;
+            }
+
             @container fusions (width >= #{$both-lists-least-width}) {
                 tablist {
                     display: none;
