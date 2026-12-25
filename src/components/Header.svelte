@@ -10,7 +10,7 @@
         { route: "/", name: "Schedule" },
         { route: "/social", name: "Social" },
         { route: "/personas", name: "Personas" },
-        { route: "/fuse", name: "Fuse", disabled: true },
+        { route: "/skills", name: "Skills" },
     ];
 
     const topRoute = $derived(
@@ -28,15 +28,11 @@
 
     <nav aria-label="Sections">
         {#each tabs as tab (tab.route)}
-            {#if tab.disabled}
-                <tab role="link" aria-disabled="true">{tab.name}</tab>
-            {:else}
-                <tab>
-                    <a href="#{tab.route}" aria-current={getCurrent(tab)}>
-                        {tab.name}
-                    </a>
-                </tab>
-            {/if}
+            <tab>
+                <a href="#{tab.route}" aria-current={getCurrent(tab)}>
+                    {tab.name}
+                </a>
+            </tab>
         {/each}
     </nav>
 </app-header>

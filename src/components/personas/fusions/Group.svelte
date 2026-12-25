@@ -1,5 +1,5 @@
 <script>
-    import { NameFilter } from "@components/personas/name-filter.svelte.js";
+    import { NameFilter } from "@components/name-filter.svelte.js";
 
     let { title, intro, recipes, row, filterBy, ...panel } = $props();
 
