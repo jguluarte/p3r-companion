@@ -1,7 +1,28 @@
 @use "colors" as *;
+@use "marks" as *;
+@use "type" as *;
 
 @each $arcana, $color in $arcana-colors {
     [data-arcana="#{$arcana}"] {
         --arcana-color: #{$color};
+    }
+}
+
+// An Arcana is always its lozenge and its name, in its colour. Nothing else
+// on the page is led by a lozenge
+arcana {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    font: 600 13px/20px $sans;
+    text-transform: capitalize;
+    white-space: nowrap;
+    color: var(--arcana-color);
+
+    &::before {
+        content: "";
+
+        @include lozenge;
     }
 }

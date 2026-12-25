@@ -1,7 +1,24 @@
 @use "colors" as *;
+@use "icons" as *;
+@use "rules" as *;
 @use "type" as *;
 @use "screen" as *;
-@use "surface" as *;
+
+:root {
+    --page-margin: #{$page-margin};
+    --mark-done: #{drawing($mark-done)};
+    --mark-trophy: #{drawing($mark-trophy)};
+    --mark-registered: #{drawing($mark-registered)};
+    --mark-unregistered: #{drawing($mark-unregistered)};
+
+    @media (width >= $page-width-tablet-landscape) {
+        --page-margin: #{$page-margin-wide};
+    }
+
+    @include phone {
+        --page-margin: #{$page-margin-phone};
+    }
+}
 
 * {
     box-sizing: border-box;
@@ -9,15 +26,19 @@
 }
 
 body {
-    color: $text-color;
-    font: 16px/#{$body-line-height} $body-font;
+    font: 400 #{$body-size}/#{$body-line} $sans;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: $text;
+    background: $page;
+
+    text-size-adjust: 100%;
 
     &:has(save-conflict) {
         overflow: hidden;
     }
 
     // the settings' overlay shows only at phone width
-    @media (width <= $page-width-phone) {
+    @include phone {
         &:has(overlay) {
             overflow: hidden;
         }
@@ -25,62 +46,66 @@ body {
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
-}
-
-acronym {
-    text-transform: capitalize;
-}
-
-h2 {
-    @include title;
+    @include link;
 }
 
 button {
-    font: 600 15px $body-font;
     min-height: $touch-target;
-    padding: 0 14px;
-    border-radius: 10px;
-    border: $edge;
-    background: $bg-color-alt;
-    color: $text-color;
+    padding: 0 16px;
+
+    font: 600 #{$small-size}/#{$small-line} $sans;
+    color: $text;
+
+    background: none;
+    border: $hairline-strong;
+    border-radius: 3px;
     cursor: pointer;
 }
 
-$field-inset: 12px;
-
+// a field is a rule to write on, with no box, its words flush with the
+// column it stands in
 input[type="search"],
 select {
+    appearance: none;
+    width: 100%;
     min-height: $touch-target;
-    padding: 0 $field-inset;
+    padding: 0 2px 0 0;
 
     font: inherit;
-    color: $text-color;
+    color: $text;
 
-    appearance: none;
-    background: $bg-color;
-    border: $edge;
-    border-radius: 8px;
+    background: none;
+    border: 0;
+    border-bottom: $hairline-strong;
+    border-radius: 0;
+
+    &:focus-visible {
+        outline: 0;
+        border-bottom-color: $accent;
+        box-shadow: 0 1px $accent;
+    }
 }
 
-input[type="search"] {
-    width: 100%;
+input[type="search"]::placeholder {
+    font: italic 400 #{$body-size}/#{$body-line} $serif;
+    color: $text-alt;
+    opacity: 1;
 }
 
 // its arrow is two halves of a square, each cut on the diagonal
 select {
     $arrow-half: 5px;
+    $arrow-inset: 3px;
 
-    padding-right: calc(2 * $field-inset + 2 * $arrow-half);
+    padding-right: calc(2 * $arrow-inset + 2 * $arrow-half);
 
     background-image:
-        linear-gradient(45deg, transparent 50%, $text-color-alt 50%),
-        linear-gradient(-45deg, transparent 50%, $text-color-alt 50%);
+        linear-gradient(45deg, transparent 50%, $text-alt 50%),
+        linear-gradient(-45deg, transparent 50%, $text-alt 50%);
     background-repeat: no-repeat;
     background-position:
-        right calc($field-inset + $arrow-half) center,
-        right $field-inset center;
+        right calc($arrow-inset + $arrow-half) center,
+        right $arrow-inset center;
     background-size: $arrow-half $arrow-half;
 }
 

@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "colors" as *;
+@use "marks" as *;
+@use "type" as *;
+
+$skill-type-icon: 16px;
+
+// What kind of skill a row holds, from the row's data-type: the type's name
+// as a classification in the type's colour, led by its element's icon where
+// the type is an element
+@mixin skill-type {
+    @each $type, $color in $skill-type-colors {
+        &[data-type="#{$type}"] {
+            --kind-color: #{$color};
+        }
+    }
+
+    type {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        @include classification;
+    }
+
+    @each $element in map.keys($element-colors) {
+        &[data-type="#{$element}"] type::before {
+            content: "";
+
+            @include mark(var(--element-icon), $skill-type-icon);
+        }
+    }
+}

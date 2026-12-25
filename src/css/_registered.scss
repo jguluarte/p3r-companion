@@ -1,0 +1,15 @@
+@use "colors" as *;
+@use "marks" as *;
+
+// Whether a Persona is registered in the compendium: a ribbon, the marker a
+// reader leaves in a book. Gilt once registered, an empty outline until then
+registered-mark {
+    display: inline-block;
+
+    @include mark(var(--mark-unregistered), $ribbon-size, $rule);
+
+    &[data-registered="true"] {
+        background: $accent;
+        mask-image: var(--mark-registered);
+    }
+}

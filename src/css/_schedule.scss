@@ -1,241 +1,310 @@
 @use "sass:map";
 @use "colors" as *;
+@use "controls" as *;
+@use "marks" as *;
+@use "rules" as *;
 @use "type" as *;
 @use "screen" as *;
-@use "surface" as *;
-@use "controls" as *;
 
 $persona-hold: 2s;
 $persona-leave: 0.3s;
+
+// a day has at most this many times of day
+$times-of-day: 8;
+
+// between a line's box and its words, which start this far into the line
+$line-gap: 12px;
+$line-text-inset: $to-do-box-size + $line-gap;
+
+// above and below a line's words, so a line of one row is a touch target
+$line-inset: calc(($touch-target - $body-line) / 2);
 
 month {
     display: block;
 
     > header {
-        @include title;
+        display: block;
+        margin-top: $section-gap;
+        padding-bottom: 8px;
+
+        @include page-title;
+
+        border-bottom: $title-rule;
     }
 
+    // A day is set as a calendar's: its date in the margin, each time of
+    // day named beside its lines
     day {
-        $line-text-inset: 42px;
+        $date-column: 92px;
+        $date-column-upright: 76px;
+        $time-column: 116px;
+        $time-column-upright: 100px;
 
-        display: block;
-        margin-bottom: 10px;
-        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: $date-column 1fr;
+        padding: 6px 0 10px;
 
-        background: $bg-color-alt;
-        border: $edge;
-        border-radius: 14px;
+        border-top: $hairline;
+
+        @include one-panel-at-a-time {
+            grid-template-columns: $date-column-upright 1fr;
+        }
+
+        @include phone {
+            display: block;
+            padding-top: 10px;
+        }
 
         > header {
-            min-height: $touch-target;
-            align-content: center;
+            grid-row: 1 / span $times-of-day;
+            display: flex;
+            flex-direction: column;
+            padding-top: 9px;
 
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: $title-tracking;
-            color: $text-color;
+            @include phone {
+                flex-direction: row;
+                align-items: baseline;
+                gap: 10px;
+                padding: 0 0 2px;
+            }
+
+            date {
+                @include date;
+            }
 
             weekday {
-                font-size: 14px;
-                font-weight: 600;
-                color: $text-color-alt;
+                @include margin-note;
+            }
+
+            today {
+                font: italic 400 13px/18px $serif;
+                color: $accent;
+
+                @include phone {
+                    margin-left: auto;
+                }
             }
         }
 
+        &[aria-current="date"] > header date {
+            color: $accent;
+        }
+
         time-of-day {
+            grid-column: 2;
             display: grid;
-            grid-template-columns: 112px 1fr;
-            align-items: baseline;
-            gap: 8px;
-            padding: 4px 0;
-            border-top: $edge;
+            grid-template-columns: $time-column 1fr;
 
-            @media (width <= $page-width-phone) {
-                grid-template-columns: 1fr;
-                gap: 0;
+            @include one-panel-at-a-time {
+                grid-template-columns: $time-column-upright 1fr;
             }
 
+            @include phone {
+                display: block;
+            }
+
+            & + time-of-day {
+                border-top: $hairline-faint;
+            }
+
+            // level with the first row of its first line's words
             > header {
-                @include time-of-day;
-                color: $text-color-alt;
+                padding-top: $line-inset;
 
-                @media (width <= $page-width-phone) {
+                @include margin-note;
+                font-size: $body-size;
+                line-height: $body-line;
+
+                @include phone {
                     padding-top: 8px;
-                }
-            }
 
-            &[data-time="dark_hour"] > header {
-                color: map.get($location-color, "tartarus");
+                    font-size: $small-size;
+                    line-height: 18px;
+                }
             }
         }
 
         activities > * {
             display: block;
-            margin: 2px 0;
-            border-left: 3px solid var(--schedule-color);
+        }
 
-            &.story {
-                font-style: italic;
-                color: $text-color-alt;
-
-                rank,
-                trophy {
-                    font-style: normal;
+        // a line: its box, its words, then its notes after the words, so
+        // every line's words start at the same place
+        activity {
+            @each $type, $color in $schedule-color {
+                &[data-type="#{$type}"] {
+                    --kind-color: #{$color};
                 }
             }
 
-            label {
+            > label {
                 display: flex;
-                gap: 10px;
                 align-items: flex-start;
+                gap: $line-gap;
                 min-height: $touch-target;
-                padding: 9px 0 9px 10px;
+                padding: $line-inset 0;
+
                 cursor: pointer;
+
+                > input {
+                    @include to-do-box;
+
+                    margin-top: calc(($body-line - $to-do-box-size) / 2);
+
+                    &:checked + text {
+                        @include completed;
+
+                        a {
+                            text-decoration-color: $rule;
+                        }
+
+                        tags,
+                        trophy {
+                            opacity: $completed-notes-opacity;
+                        }
+                    }
+                }
             }
 
-            input {
-                @include check-box;
-
-                &:checked + text {
-                    @include completed;
-                }
+            &:has(> label > input:checked) answers {
+                opacity: $completed-notes-opacity;
             }
 
             text {
-                // the baseline its time of day's name lines up with
-                align-self: baseline;
-                max-width: 90ch;
                 overflow-wrap: anywhere;
             }
+        }
 
-            tags > * {
-                @include tag;
+        // with the space after each note in the markup, 14px after the
+        // line's words and 8px between two notes, and a note that wraps
+        // starts at the words' edge
+        tags {
+            margin-left: 10px;
 
-                // with the space after each tag in the markup, a 7px gap
-                margin-right: 3px;
-
-                display: inline-block;
-                vertical-align: 2px;
-                white-space: nowrap;
+            > * {
+                margin-right: 4px;
             }
+        }
 
-            tag {
-                &[data-type="story"] {
-                    --tag-color: #{$story};
-                }
+        tag {
+            &.kind {
+                @include classification;
 
-                @each $type, $color in $schedule-color {
-                    &[data-type="#{$type}"] {
-                        --tag-color: #{$color};
-                    }
-                }
-
+                // a stat's name is a stat's colour on any line, a job's too
                 @each $stat in $social-stats {
                     &[data-type="#{$stat}"] {
-                        --tag-color: #{map.get($schedule-color, "stat")};
+                        --kind-color: #{map.get($schedule-color, "stat")};
                     }
+                }
+            }
+
+            &.story {
+                --kind-color: #{$story};
+
+                @include classification;
+            }
+
+            &.flag {
+                @include flag;
+
+                @each $flag, $color in $flag-color {
+                    &[data-type="#{$flag}"] {
+                        --flag-color: #{$color};
+                    }
+                }
+            }
+
+            // where the line happens, and where there after a dot
+            &.place {
+                @include margin-note;
+                text-transform: capitalize;
+                white-space: nowrap;
+
+                &:has(+ .place) {
+                    margin-right: 0;
+                }
+
+                & + .place::before {
+                    content: "· ";
                 }
 
                 @each $place, $color in $location-color {
                     &[data-type="#{$place}"] {
-                        --tag-color: #{$color};
+                        &,
+                        & ~ .place {
+                            color: $color;
+                        }
                     }
                 }
-
-                @each $arcana, $color in $arcana-colors {
-                    &[data-type="#{$arcana}"] {
-                        --tag-color: #{$color};
-
-                        border-radius: $arcana-corner-radius;
-                    }
-                }
-
-                @each $flag, $color in $flag-color {
-                    &[data-type="#{$flag}"] {
-                        --tag-color: #{$color};
-                    }
-                }
-            }
-
-            rank {
-                font-weight: 700;
-                white-space: nowrap;
-                text-transform: capitalize;
-                color: var(--schedule-color);
-            }
-
-            trophy {
-                font-weight: 700;
-                color: $trophy;
             }
         }
 
-        activity {
-            --schedule-color: #{$plain};
+        rank {
+            @include small-data;
+            white-space: nowrap;
+        }
 
-            @each $type, $color in $schedule-color {
-                &[data-type="#{$type}"] {
-                    --schedule-color: #{$color};
+        // the trophy a line earns, led by a cup
+        trophy {
+            margin-left: 10px;
+
+            @include margin-note;
+            white-space: nowrap;
+            color: $trophy;
+
+            &::before {
+                content: "";
+                display: inline-block;
+                margin-right: 5px;
+                vertical-align: -2px;
+
+                @include mark(var(--mark-trophy), 14px);
+            }
+        }
+
+        // A line of Personas to register or to fuse: its own words say what
+        // kind of line it is, over the Personas in columns
+        activity[data-type="persona"],
+        activity[data-type="fusion"] {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+
+            > label {
+                align-items: center;
+                padding: 0;
+
+                > input {
+                    margin-top: 0;
+                }
+
+                text {
+                    @include classification;
+                }
+
+                tags {
+                    display: none;
                 }
             }
 
-            @each $stat in $social-stats {
-                &[data-type="#{$stat}"] {
-                    --schedule-color: #{map.get($schedule-color, "stat")};
-                }
-            }
-
-            @each $arcana, $color in $arcana-colors {
-                &[data-type="#{$arcana}"] {
-                    --schedule-color: #{$color};
-                }
-            }
-
-            @each $flag, $color in $flag-color {
-                &.#{$flag} {
-                    --schedule-color: #{$color};
-                }
-            }
-
-            &.warning {
-                font-style: italic;
-            }
-
-            &[data-type="persona"],
-            &[data-type="fusion"] {
-                display: grid;
-                grid-template-columns: 1fr auto;
-                margin: 4px 0;
-
-                background: tint(var(--schedule-color), 6%);
-                border: 1px solid tint(var(--schedule-color), 45%);
-                border-left: 3px solid var(--schedule-color);
-                border-radius: 0 10px 10px 0;
-
-                button {
-                    align-self: start;
-                    margin-right: 10px;
-                    padding: 0 10px;
-
-                    font-size: 13px;
-                    color: $text-color-alt;
-                    white-space: nowrap;
-
-                    background: transparent;
-                    border-style: dashed;
-                }
+            > button {
+                @include plain-button;
             }
         }
 
         personas {
             grid-column: 1 / -1;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 2px 10px;
-            padding: 0 10px 6px $line-text-inset;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 24px;
+            margin-bottom: 6px;
 
-            @media (width <= $page-width-phone) {
-                padding-left: 10px;
+            @include one-panel-at-a-time {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include phone {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -243,37 +312,53 @@ month {
             display: grid;
             grid-template-rows: minmax(0, 1fr);
 
-            font-size: 14px;
-            border-left: 3px solid var(--arcana-color);
+            > label {
+                display: flex;
+                align-items: center;
+                gap: $line-gap;
+                min-height: $touch-target;
 
-            // in em, so its text keeps this height as it shrinks
-            line-height: $body-line-height * 1em;
-
-            label {
-                gap: 8px;
-                padding: 12px 0 12px 8px;
+                border-top: $hairline-faint;
+                cursor: pointer;
                 transform-origin: top left;
             }
 
             input {
-                width: 18px;
-                height: 18px;
-                border-color: var(--arcana-color);
-                border-radius: 5px;
+                @include to-do-box;
 
                 &:checked + text {
-                    font-size: 13px;
+                    @include completed;
+
+                    &::before {
+                        opacity: $completed-notes-opacity;
+                    }
+
+                    a {
+                        text-decoration-color: $rule;
+                    }
                 }
             }
 
-            a {
-                @include persona-link;
+            // its Arcana's lozenge, its name, and its level at the row's end
+            text {
+                flex: 1;
+                display: flex;
+                align-items: baseline;
+                gap: 8px;
+
+                &::before {
+                    content: "";
+                    align-self: center;
+
+                    @include lozenge;
+                }
             }
 
             level {
-                font-size: 13px;
+                margin-left: auto;
+
+                @include small-data;
                 white-space: nowrap;
-                color: $text-color-alt;
             }
         }
 
@@ -300,66 +385,75 @@ month {
             }
         }
 
+        // what to answer, under the line's words: one answer then the
+        // next, and a branch of other answers after an "or"
         answers {
             display: block;
-            padding: 0 0 6px $line-text-inset;
+            margin: -6px 0 8px $line-text-inset;
 
-            font-size: 13px;
-            line-height: 1.3;
-            color: $text-color-alt;
+            font-size: $small-size;
+            line-height: $small-line;
 
-            header,
-            branch,
-            answer {
+            header {
+                display: inline;
+                margin-right: 8px;
+
+                @include margin-note;
+            }
+
+            branch {
                 display: block;
+
+                &:first-of-type {
+                    display: inline;
+                }
+            }
+
+            answer + answer::before,
+            branch + branch::before {
+                margin-right: 6px;
+
+                @include margin-note;
+            }
+
+            answer + answer::before {
+                content: "then";
+                margin-left: 6px;
             }
 
             branch + branch::before {
                 content: "or";
             }
-
-            answer {
-                padding-left: 1em;
-
-                &::before {
-                    content: "- ";
-                }
-            }
         }
 
         steps {
-            display: grid;
-            padding-left: $line-text-inset;
-        }
+            display: block;
+            margin: -4px 0 8px $line-text-inset;
+            padding-left: 14px;
 
-        social-link-event {
-            --schedule-color: var(--arcana-color);
+            border-left: $hairline;
 
-            arcana {
-                --tag-color: var(--arcana-color);
+            label {
+                display: flex;
+                align-items: center;
+                gap: $line-gap;
+                min-height: $touch-target;
 
-                border-radius: $arcana-corner-radius;
+                cursor: pointer;
             }
 
-            answers {
-                display: block;
-                font-size: 13px;
-                line-height: 1.3;
-                color: $text-color-alt;
+            input {
+                @include to-do-box(16px);
 
-                header {
-                    display: block;
-                }
-
-                choice {
-                    display: block;
-                    padding-left: 1em;
-
-                    &::before {
-                        content: "- ";
-                    }
+                &:checked + text {
+                    @include completed;
                 }
             }
         }
+    }
+
+    // the month's own rule stands over its first day
+    > header + day {
+        border-top: 0;
     }
 }

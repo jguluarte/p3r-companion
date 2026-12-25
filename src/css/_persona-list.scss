@@ -1,160 +1,183 @@
 @use "colors" as *;
+@use "marks" as *;
+@use "rules" as *;
+@use "table" as *;
 @use "type" as *;
 @use "screen" as *;
-@use "surface" as *;
 
+// an affinity's cell in a row, and the gap between two
+$affinity-cell: 26px;
+$affinity-gap: 2px;
+$affinities-width: 10 * $affinity-cell + 9 * $affinity-gap;
+
+// The table packs to the left, so a name sits close to its level and its
+// affinities
 persona-list {
-    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
-    $affinities-column: [affinities] minmax(min-content, 1fr);
+    // prettier-ignore
+    @include table(
+        [mark]       $ribbon-size
+        [arcana]     118px
+        [name]       220px
+        [level]      32px
+        [affinities] $affinities-width
+        [tags]       1fr
+    );
 
-    --cell-inset: 10px;
-
-    display: grid;
-    grid-template-columns: $columns $affinities-column;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: 12px;
-    font-size: 14px;
-
-    @include list-box;
-
-    @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
-        grid-template-columns: $columns;
+    // an upright iPad gives the name the spare width
+    @include one-panel-at-a-time {
+        grid-template-columns:
+            [mark] $ribbon-size [arcana] 110px [name] minmax(110px, 1fr)
+            [level] 32px [affinities] $affinities-width [tags] auto;
     }
 
-    columns,
-    persona {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: subgrid;
-        grid-auto-flow: dense;
-        place-items: center start;
-        padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
+    // a phone has no room for the affinities or the tags
+    @include narrow-table {
+        grid-template-columns:
+            [mark] $ribbon-size [name] minmax(0, 1fr) [arcana] 104px
+            [level] 28px;
     }
 
-    arcana {
+    registered-mark {
+        grid-column: mark;
+    }
+
+    arcana,
+    heading.arcana {
         grid-column: arcana;
     }
 
-    tags {
-        grid-column: tags;
-
-        // on a phone a long name wraps, so a tag never runs under the level
-        min-width: min-content;
+    name,
+    heading.name {
+        grid-column: name;
     }
 
     level {
         grid-column: level;
+
+        @include number-column;
     }
 
+    // In the list a row has only the marks, each element under its icon in
+    // the head
     elemental-affinities {
-        display: grid;
-        grid-column: affinities;
+        --plate-size: 24px;
+        --icon-size: 13px;
+        --normal-icon-size: 14px;
 
-        @media (width < $page-width-tablet) {
+        grid-column: affinities;
+        grid-template-columns: repeat(10, $affinity-cell);
+        gap: $affinity-gap;
+        padding: 0;
+
+        @include narrow-table {
+            display: none;
+        }
+
+        name,
+        affinity {
             display: none;
         }
     }
 
-    columns {
-        $under-search: calc(var(--header-height) + $touch-target + $box-gap);
+    tags {
+        grid-column: tags;
+        display: flex;
+        gap: 10px;
 
-        position: sticky;
-        top: var(--header-height);
-        padding-block: 8px;
-
-        @include search-stays-in-view {
-            top: $under-search;
-        }
-
-        @include label;
-        color: $text-color-alt;
-        background: $bg-color-alt;
-
-        heading {
-            grid-column: arcana / level;
+        @include narrow-table {
+            display: none;
         }
     }
 
+    // The head and the name filter under it stay under the header as the
+    // list scrolls
+    columns,
+    filters {
+        @include head-stays-in-view {
+            position: sticky;
+            z-index: 1;
+        }
+    }
+
+    filters {
+        top: calc(var(--header-height) + $table-head-row);
+
+        @include table-filters;
+
+        name {
+            grid-column: name / -1;
+        }
+    }
+
+    columns {
+        top: var(--header-height);
+
+        @include table-head;
+        grid-auto-flow: dense;
+
+        // each element's icon heads its column of affinities
+        element::before {
+            width: $affinity-cell;
+            height: 20px;
+
+            background: var(--element-color);
+            mask: var(--element-icon) center / 16px no-repeat;
+        }
+    }
+
+    // A row's Arcana is said once: the first row of each Arcana has a rule
+    // over it, and the rows after it leave their Arcana out
     persona {
-        $pill-edge: 45%;
+        @include table-row;
+        grid-auto-flow: dense;
 
-        padding-block: 2px;
-        border-top: $edge;
-        border-left-color: var(--arcana-color);
+        border-top: $hairline;
+        border-bottom: 0;
 
-        > name {
-            grid-column: name;
-            font-weight: 600;
-
-            a {
-                display: block;
-                padding: 12px 0;
-            }
+        &:last-of-type {
+            border-bottom: $hairline-faint;
         }
 
-        level {
-            font: $label-font;
-            font-size: 13px;
-            color: $text-color-alt;
-        }
+        @each $arcana, $color in $arcana-colors {
+            &[data-arcana="#{$arcana}"] + persona[data-arcana="#{$arcana}"] {
+                border-top-color: $rule-faint;
 
-        arcana,
-        tag {
-            @include label;
-
-            border: $edge;
-        }
-
-        arcana {
-            padding: 4px 7px 3px;
-
-            line-height: 1;
-            color: var(--arcana-color);
-
-            background: tint(var(--arcana-color), 16%);
-            border-color: tint(var(--arcana-color), $pill-edge);
-            border-radius: $arcana-corner-radius;
-        }
-
-        tags {
-            display: flex;
-
-            tag {
-                padding: 2px 5px;
-
-                color: $text-color-alt;
-
-                border-radius: 6px;
-
-                &.dlc {
-                    color: $dlc;
-                    border-color: tint($dlc, $pill-edge);
+                arcana {
+                    visibility: hidden;
                 }
             }
         }
 
-        elemental-affinities {
-            --element-stamp-size: 16px;
+        > name {
+            @include row-name;
 
-            grid-auto-flow: column;
-            grid-auto-columns: minmax(26px, 1fr);
-            gap: 2px;
-
-            font: $label-font;
-            line-height: 1.1;
-
-            name {
-                display: none;
-            }
-
-            element {
-                padding: 2px 0;
-
-                border-radius: 5px;
+            // its whole cell is the touch target
+            a {
+                display: block;
+                padding: 11px 0;
             }
         }
+
+        tag {
+            @include margin-note;
+            font-size: 13px;
+
+            &.dlc {
+                color: $dlc;
+            }
+
+            &.fusion {
+                color: $story;
+            }
+        }
+    }
+
+    // the head's own rule stands over the first row
+    columns + persona {
+        border-top: 0;
+    }
+
+    none {
+        grid-column: 1 / -1;
     }
 }

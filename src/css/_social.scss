@@ -1,70 +1,127 @@
 @use "colors" as *;
+@use "marks" as *;
+@use "rules" as *;
+@use "table" as *;
 @use "type" as *;
-@use "surface" as *;
+@use "screen" as *;
 
 bonus {
     display: block;
-    margin: 0 4px $box-gap;
+    padding: 6px 0 14px;
 
-    font-size: 14px;
-    font-style: italic;
-    color: $text-color-alt;
+    font: italic 400 #{$body-size}/#{$body-line} $serif;
+    color: $text-alt;
 }
 
+// The bonds as a ledger: one row to a bond, its rank counted out in the
+// Arcana's lozenges
 social-bond-list {
-    $narrowest-card: 300px;
+    // prettier-ignore
+    @include table(
+        [arcana]    132px
+        [character] minmax(120px, 1fr)
+        [rank]      190px
+        [reward]    minmax(160px, 1.4fr)
+    );
 
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
-    gap: $box-gap;
-    margin-bottom: $box-gap;
+    // a phone sets each bond on three lines, with no head
+    @include phone {
+        grid-template-columns: [arcana character reward] 1fr [rank] auto;
+    }
+
+    columns {
+        @include table-head;
+
+        @include phone {
+            display: none;
+        }
+    }
+
+    @each $column in arcana, character, rank, reward {
+        #{$column},
+        heading.#{$column} {
+            grid-column: $column;
+        }
+    }
 }
 
 social-bond {
-    @include box;
+    @include table-row;
+    grid-auto-flow: dense;
 
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 8px;
+    @include phone {
+        row-gap: 2px;
+        padding: 10px 0;
 
-    border-left: 3px solid var(--arcana-color);
-
-    arcana {
-        @include tag;
-
-        --tag-color: var(--arcana-color);
-
-        justify-self: start;
-        border-radius: $arcana-corner-radius;
-    }
-
-    rank {
-        @include label;
-        color: $text-color-alt;
-    }
-
-    character,
-    reward {
-        grid-column: 1 / -1;
+        border-bottom-color: $rule;
     }
 
     character {
-        font-size: 20px;
-        font-weight: 700;
+        font-weight: 600;
+
+        @include phone {
+            grid-row: 2;
+        }
+    }
+
+    // the ten ranks as lozenges, the ones reached in the Arcana's colour,
+    // then the rank in figures
+    rank {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        @include small-data;
+        white-space: nowrap;
+
+        pips {
+            order: -1;
+            display: inline-flex;
+            gap: 5px;
+            margin-left: 2px;
+        }
+
+        pip {
+            @include lozenge($rule);
+
+            &.reached {
+                background: var(--arcana-color);
+            }
+        }
+
+        // a phone has no pips, and no column head to say "Rank"
+        @include phone {
+            display: block;
+
+            pips {
+                display: none;
+            }
+
+            title {
+                display: inline;
+            }
+        }
     }
 
     reward {
-        font-size: 14px;
+        padding: 6px 0;
 
-        title {
-            display: block;
+        @include description;
 
-            @include field-label;
+        @include phone {
+            grid-row: 3;
+            padding: 0;
         }
 
-        a {
-            @include persona-link;
+        // a phone has no column head to say what the reward is for
+        title {
+            @include phone {
+                display: inline;
+
+                &::after {
+                    content: ":";
+                }
+            }
         }
 
         item {

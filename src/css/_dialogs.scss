@@ -1,13 +1,16 @@
 @use "colors" as *;
+@use "controls" as *;
+@use "rules" as *;
+@use "sheet" as *;
 @use "type" as *;
-@use "surface" as *;
+@use "screen" as *;
 
 overlay {
     position: fixed;
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($bg-color, 50%);
+    background: tint($page, 50%);
     backdrop-filter: blur(4px);
 
     // fixed doesn't cover the page while iOS scrolls it, so on touch
@@ -20,36 +23,50 @@ overlay {
     }
 }
 
+// each save a row of its own, then the two buttons sharing the width
 save-conflict {
-    @include centered-box;
+    @include centered-sheet;
     z-index: $overlay-layer;
-    padding: 20px;
 
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
 
-    @include raised-surface;
+    @include sheet;
 
     header,
     save {
-        flex-basis: 100%;
+        grid-column: 1 / -1;
     }
 
     header {
-        @include title;
-        margin: 0;
+        @include sheet-heading;
+        @include date;
+        line-height: 28px;
     }
 
     save {
-        color: $text-color-alt;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: $touch-target;
+        padding-top: 11px;
+
+        font-weight: 600;
+
+        border-top: $hairline;
     }
 
     time {
-        color: $text-color;
+        @include description;
     }
 
     button {
-        flex: 1;
+        margin-top: 12px;
+
+        &[data-save="device"] {
+            @include filled-button;
+        }
     }
 }

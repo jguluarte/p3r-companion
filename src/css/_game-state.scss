@@ -1,47 +1,21 @@
 @use "colors" as *;
 @use "type" as *;
-@use "screen" as *;
 
-$bar-button-size: 36px;
-
+// where the game is now: its date as the Schedule sets a day's, and its
+// time of day as a note beside it
 .game-state {
-    flex: 1;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    padding: 0 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 0;
 
-    font: 13px/1.2 $body-font;
-    text-align: left;
-    color: $text-color-alt;
+    font: 600 19px/24px $serif;
+    white-space: nowrap;
 
-    background: $bg-color;
-    border-color: transparent;
-
-    &:hover {
-        border-color: $border;
-    }
-
-    @media (width >= $page-width-tablet) {
-        font-size: 15px;
-    }
-
-    @media (width < $page-width-tablet) {
-        min-height: $bar-button-size;
-        border-color: $border;
-    }
-
-    b {
-        color: $text-color;
-        font-weight: 600;
-    }
+    border: 0;
 
     time-of-day {
-        @include time-of-day;
-
-        @media (width >= $page-width-tablet) {
-            font-size: 13px;
-        }
+        font: italic 400 15px/24px $serif;
+        color: $text-alt;
     }
 }

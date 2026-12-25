@@ -1,12 +1,19 @@
 @use "colors" as *;
+@use "rules" as *;
+@use "sheet" as *;
+@use "type" as *;
 @use "screen" as *;
-@use "surface" as *;
-@use "controls" as *;
 
+$header-height: 56px;
+$current-tab-rule: 2px;
+
+// the page's own inset on that side: its margin, or past a notch, and the
+// space beside the page where the screen is wider than it
 @function header-inset($side) {
-    $page-inset: calc((100% - $page-width-desktop) / 2);
+    $margin: max(var(--page-margin), env(safe-area-inset-#{$side}));
+    $beside-page: max(0px, (100% - $page-width-desktop) / 2);
 
-    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
+    @return calc($margin + $beside-page);
 }
 
 body {
@@ -15,47 +22,61 @@ body {
         top: 0;
         z-index: $header-layer;
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0 12px;
-        padding-top: 4px;
+        align-items: stretch;
+        justify-content: space-between;
+        min-height: $header-height;
         padding-inline: header-inset(left) header-inset(right);
-        background: $bg-color-alt;
-        border-bottom: $edge;
 
-        @media (width < $page-width-tablet) {
-            row-gap: 6px;
+        background: $page;
+        border-bottom: $hairline;
+
+        // a phone gives the tabs a row of their own, spread edge to edge
+        @include phone {
+            flex-direction: column;
         }
 
         group {
             display: flex;
-            flex: 2 1 280px;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+
+            @include phone {
+                min-height: 48px;
+            }
         }
 
         nav {
             display: flex;
-            gap: 2px;
-            flex: 1 1 400px;
+            gap: 28px;
 
-            @media (width < $page-width-tablet) {
-                border-top: $edge;
+            @include phone {
+                justify-content: space-between;
+                gap: 0;
+                min-height: $touch-target;
             }
 
             tab {
-                flex: 1;
-                display: grid;
+                display: flex;
+            }
 
-                @include tab;
+            // the current section's rule lies over the header's own
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-width: $touch-target;
+                margin-bottom: -1px;
+                padding-top: $current-tab-rule;
 
-                &:has([aria-current="page"]) {
-                    @include selected-tab;
-                }
+                font: 500 17px/24px $serif;
+                color: $text-alt;
+                text-decoration: none;
 
-                a {
-                    display: grid;
-                    place-items: center;
+                border-bottom: $current-tab-rule solid transparent;
+
+                &[aria-current="page"] {
+                    color: $text;
+                    border-bottom-color: $accent;
                 }
             }
         }

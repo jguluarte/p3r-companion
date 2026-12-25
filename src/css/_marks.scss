@@ -1,0 +1,26 @@
+@use "colors" as *;
+
+// The small marks drawn beside words
+
+$lozenge-size: 7px;
+$ribbon-size: 16px;
+
+// an Arcana's own mark, in its colour unless told another
+@mixin lozenge($color: var(--arcana-color)) {
+    flex: none;
+    width: $lozenge-size;
+    height: $lozenge-size;
+
+    background: $color;
+    rotate: 45deg;
+}
+
+// a mark cut from a colour, such as a ribbon or a trophy's cup
+@mixin mark($drawing, $size, $color: currentcolor) {
+    flex: none;
+    width: $size;
+    height: $size;
+
+    background: $color;
+    mask: $drawing center / contain no-repeat;
+}

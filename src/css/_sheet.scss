@@ -1,0 +1,40 @@
+@use "colors" as *;
+@use "rules" as *;
+@use "screen" as *;
+
+// the header stays over the page as it scrolls, and the overlay covers both.
+// The settings and the save pick are drawn on the overlay's layer, after the
+// overlay they sit on, so each stacks over the one drawn before it
+$header-layer: 5;
+$overlay-layer: $header-layer + 1;
+
+$sheet-width: 420px;
+$sheet-inset: 24px;
+
+// a sheet floating over the page, such as the settings: the one filled
+// surface there is
+@mixin sheet {
+    padding: 8px $sheet-inset $sheet-inset;
+
+    background: $raised;
+    border: $hairline-strong;
+    border-radius: 4px;
+    box-shadow: 0 16px 40px $shadow;
+}
+
+// a sheet's title beside whatever closes it
+@mixin sheet-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+}
+
+// a sheet centered over the overlay, a page margin from the screen's edges
+@mixin centered-sheet {
+    position: fixed;
+    inset: 0 $page-margin-phone;
+    height: fit-content;
+    max-width: $sheet-width;
+    margin: auto;
+}

@@ -1,0 +1,19 @@
+@use "colors" as *;
+
+// Rules and margins set the page where boxes would. The stronger the rule,
+// the bigger the break it marks
+
+// between two rows of a table, and two times of day
+$hairline-faint: 1px solid $rule-faint;
+
+// between two days, under a section's heading, along a row of tabs
+$hairline: 1px solid $rule;
+
+// under a table's head, under a field, round what floats over the page
+$hairline-strong: 1px solid $rule-strong;
+
+// over a table's head
+$table-rule: 2px solid $rule-strong;
+
+// under a month's name
+$title-rule: 3px double $rule-strong;

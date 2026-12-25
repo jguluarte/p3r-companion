@@ -1,13 +1,30 @@
-@use "sass:math";
-
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-tablet-landscape: 1080px;
 $page-width-desktop: 1400px;
 $page-height-phone: 500px;
-$page-side-margin: 12px;
 
 $touch-target: 44px;
+
+// The page's side margins: an iPad on its side, an iPad upright, a phone
+$page-margin-wide: 32px;
+$page-margin: 24px;
+$page-margin-phone: 16px;
+
+// A phone upright
+@mixin phone {
+    @media (width <= $page-width-phone) {
+        @content;
+    }
+}
+
+// Too narrow for every column of a table, so a row's long text runs under
+// the rest of it
+@mixin narrow-table {
+    @media (width < $page-width-tablet) {
+        @content;
+    }
+}
 
 // Taller than a phone on its side, so the top of a Persona's page stays in
 // place and what is under it scrolls
@@ -15,12 +32,6 @@ $touch-target: 44px;
     @media (height > $page-height-phone) {
         @content;
     }
-}
-
-// $size where the screen is $width wide or wider, and shrinking with the
-// screen below that
-@function shrinks-below($width, $size) {
-    @return min($size, math.div($size, $width) * 100vw);
 }
 
 // A computer or an iPad on its side, the narrowest 1080px wide, with room
@@ -39,9 +50,9 @@ $touch-target: 44px;
     }
 }
 
-// An iPad either way up, where a page's search stays over its list as it
-// scrolls. A phone either way up is too short for that
-@mixin search-stays-in-view {
+// An iPad either way up, where a table's head stays over its rows as they
+// scroll. A phone either way up is too short for that
+@mixin head-stays-in-view {
     @media (width >= $page-width-tablet) and (height > $page-height-phone) {
         @content;
     }

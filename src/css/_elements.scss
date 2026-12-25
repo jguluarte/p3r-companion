@@ -1,0 +1,13 @@
+@use "sass:map";
+@use "colors" as *;
+@use "icons" as *;
+
+// An element's colour and its icon, wherever an element is named: on a
+// Persona's affinity to it, and as a skill's type
+@each $element, $color in $element-colors {
+    [data-element="#{$element}"],
+    [data-type="#{$element}"] {
+        --element-color: #{$color};
+        --element-icon: #{drawing(map.get($element-icons, $element))};
+    }
+}

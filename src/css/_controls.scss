@@ -1,60 +1,96 @@
 @use "colors" as *;
+@use "rules" as *;
 @use "type" as *;
 @use "screen" as *;
 
-@mixin checked-input {
-    background: $accent;
-    border-color: $accent;
-}
+$to-do-box-size: 18px;
 
-// an activity's words once it is completed
-@mixin completed {
-    color: $text-color-alt;
-    text-decoration: line-through;
-}
-
-@mixin check-box {
-    $size: calc($touch-target / 2);
-
+// a line's box to tick. Ticked, the tick alone stands in its place, in gilt
+@mixin to-do-box($size: $to-do-box-size) {
     appearance: none;
-    display: grid;
     flex: none;
-    place-items: center;
     width: $size;
     height: $size;
-    margin: 1px 0 0;
+    margin: 0;
 
-    border: 2px solid $text-color-alt;
-    border-radius: 6px;
+    border: 1.5px solid $rule-strong;
+    border-radius: 2px;
     cursor: pointer;
 
     &:checked {
-        @include checked-input;
-
-        &::after {
-            content: "";
-            width: 6px;
-            height: calc($size / 2);
-            border: solid $bg-color;
-            border-width: 0 3px 3px 0;
-            transform: rotate(45deg) translate(-1px, -1px);
-        }
+        background: $accent;
+        border: 0;
+        mask: var(--mark-done) center / contain no-repeat;
     }
 }
 
-// one of a row of tabs, such as the app header's sections
-@mixin tab {
-    min-height: $touch-target;
-
-    @include label(0.08em);
-    font-size: 12px;
-    color: $text-color-alt;
-    text-wrap-mode: nowrap;
-
-    border-bottom: 3px solid transparent;
+// a line's words once it is completed
+@mixin completed {
+    color: $text-done;
 }
 
-@mixin selected-tab {
-    color: $text-color;
-    border-bottom-color: $accent;
+// what a completed line's notes dim to
+$completed-notes-opacity: 0.55;
+
+// a button that sits in a line of text without a box, such as the one that
+// shows a line's completed Personas
+@mixin plain-button {
+    padding: 0 4px;
+
+    font-size: 13px;
+    font-weight: 400;
+    color: $text-alt;
+    text-decoration: underline dotted $rule-strong;
+    text-underline-offset: $underline-offset;
+    white-space: nowrap;
+
+    border: 0;
+}
+
+// the button a dialog would have its reader choose
+@mixin filled-button {
+    color: $page;
+    background: $text;
+    border-color: $text;
+}
+
+// a setting that is on or off
+@mixin switch {
+    $width: 40px;
+    $height: 24px;
+    $thumb: 15px;
+    $edge: 1.5px;
+    $thumb-inset: calc(($height - $thumb) / 2 - $edge);
+
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: $width;
+    height: $height;
+    margin: 0;
+
+    border: $edge solid $rule-strong;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: $thumb-inset auto $thumb-inset $thumb-inset;
+        width: $thumb;
+
+        background: $text-alt;
+        border-radius: 2px;
+        transition: translate 0.15s;
+    }
+
+    &:checked {
+        background: $accent;
+        border-color: $accent;
+
+        &::after {
+            translate: $width - $height;
+            background: $page;
+        }
+    }
 }

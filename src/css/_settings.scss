@@ -1,30 +1,26 @@
 @use "colors" as *;
+@use "controls" as *;
+@use "rules" as *;
+@use "sheet" as *;
 @use "type" as *;
 @use "screen" as *;
-@use "surface" as *;
-@use "controls" as *;
 
-$settings-button-size: 32px;
+$settings-glyph: 20px;
 
+// the glyph alone, its touch target reaching the page's margin
 button.settings {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    width: $settings-button-size;
-    min-height: $settings-button-size;
+    display: grid;
+    place-items: center;
+    width: $touch-target;
+    margin-left: calc(($settings-glyph - $touch-target) / 2);
     padding: 0;
-    background: $bg-color;
 
-    // the touch target reaches past the drawn button
-    &::before {
-        content: "";
-        position: absolute;
-        inset: calc((100% - $touch-target) / 2);
-    }
+    color: $text-alt;
+
+    border: 0;
 
     &[aria-expanded="true"] {
-        border-color: $accent;
+        color: $accent;
     }
 }
 
@@ -36,41 +32,31 @@ overlay:has(+ settings) {
 }
 
 settings {
-    $screen-margin: 8px;
-
     position: absolute;
     z-index: $overlay-layer;
     top: calc(100% + 6px);
-    left: $screen-margin;
-    width: min(440px, 100vw - 2 * $screen-margin);
+    left: var(--page-margin);
+    width: min($sheet-width, 100vw - 2 * var(--page-margin));
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0 16px 14px;
 
-    @include raised-surface;
+    @include sheet;
 
-    @media (width <= $page-width-phone) {
-        @include centered-box;
+    @include phone {
+        @include centered-sheet;
         width: auto;
         max-height: 85dvh;
     }
 
     heading {
-        position: sticky;
-        top: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 8px 0 4px;
-        margin-bottom: 4px;
-
-        background: $bg-color-alt;
-        border-bottom: $edge;
+        @include sheet-heading;
     }
 
     h2 {
         margin: 0;
-        font-size: 20px;
+
+        @include date;
+        line-height: 28px;
     }
 
     dlc-packs,
@@ -78,10 +64,10 @@ settings {
         display: block;
 
         header {
-            padding-block: 12px 4px;
+            margin-top: $section-gap;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-heading;
+            border-bottom-color: $rule-strong;
         }
 
         label {
@@ -91,56 +77,23 @@ settings {
             gap: 12px;
             min-height: $touch-target;
 
-            border-top: $edge;
+            border-bottom: $hairline;
             cursor: pointer;
         }
     }
 
+    heading + dlc-packs header {
+        margin-top: 8px;
+    }
+
     last-saved {
         display: block;
-        padding-top: 12px;
+        margin-top: 16px;
 
-        font-size: 13px;
-        color: $text-color-alt;
-
-        border-top: $edge;
+        @include margin-note;
     }
 
     [role="switch"] {
-        $track-width: $touch-target;
-        $track-height: 26px;
-        $thumb-inset: 3px;
-
-        appearance: none;
-        flex: none;
-        position: relative;
-        width: $track-width;
-        height: $track-height;
-        margin: 0;
-
-        background: $bg-color;
-        border: $edge;
-        border-radius: calc($track-height / 2);
-        cursor: pointer;
-
-        &::after {
-            content: "";
-            position: absolute;
-            inset: $thumb-inset auto $thumb-inset $thumb-inset;
-            aspect-ratio: 1;
-
-            background: $text-color-alt;
-            border-radius: 50%;
-            transition: translate 0.15s;
-        }
-
-        &:checked {
-            @include checked-input;
-
-            &::after {
-                translate: $track-width - $track-height;
-                background: $bg-color;
-            }
-        }
+        @include switch;
     }
 }

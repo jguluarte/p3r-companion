@@ -1,0 +1,193 @@
+@use "sass:math";
+@use "sass:string";
+
+// Every icon is a 24 by 24 drawing in one ink, which a mask cuts from the
+// colour of whatever it marks
+
+$center: 12 12;
+
+@function -replaced($text, $search, $with) {
+    $at: string.index($text, $search);
+
+    @if not $at {
+        @return $text;
+    }
+
+    $before: string.slice($text, 1, $at - 1);
+    $after: string.slice($text, $at + string.length($search));
+
+    @return $before + $with + -replaced($after, $search, $with);
+}
+
+// a filled outline, a hole wherever one of its parts lies inside another
+@function path($parts...) {
+    $d: "";
+
+    @each $part in $parts {
+        $d: $d + $part;
+    }
+
+    @return "<path fill-rule='evenodd' d='#{$d}'/>";
+}
+
+@function rect($x, $y, $width, $height, $corner: 0) {
+    $at: "x='#{$x}' y='#{$y}' width='#{$width}' height='#{$height}'";
+
+    @return "<rect #{$at} rx='#{$corner}'/>";
+}
+
+@function circle($radius) {
+    @return "<circle cx='12' cy='12' r='#{$radius}'/>";
+}
+
+// shapes drawn as lines of the given width, with round ends
+@function stroked($shapes, $width: 2) {
+    $line: "stroke-width='#{$width}' stroke-linecap='round'";
+    $pen: "fill='none' stroke='black' #{$line} stroke-linejoin='round'";
+
+    @return "<g #{$pen}>#{$shapes}</g>";
+}
+
+@function tilted($shapes, $degrees, $about: $center) {
+    @return "<g transform='rotate(#{$degrees} #{$about})'>#{$shapes}</g>";
+}
+
+// shapes repeated round the centre, such as a snowflake's six branches
+@function turned($shapes, $times) {
+    $all: "";
+
+    @for $turn from 0 to $times {
+        $all: $all + tilted($shapes, $turn * math.div(360, $times));
+    }
+
+    @return $all;
+}
+
+// the image a mask cuts a drawing's shapes from
+@function drawing($shapes) {
+    $box: "xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'";
+    $svg: "<svg #{$box}>#{$shapes}</svg>";
+    $svg: -replaced($svg, "<", "%3C");
+    $svg: -replaced($svg, ">", "%3E");
+    $svg: -replaced($svg, "#", "%23");
+
+    @return url("data:image/svg+xml,#{$svg}");
+}
+
+$-claw: path(
+    "M3.2 20.8Q13.8 15.6 20.8 3.2Q10.4 10 3.2 20.8Z",
+    "M2.8 11.8Q8.6 9.2 11.8 2.8Q6.2 6 2.8 11.8Z",
+    "M12.2 21.2Q18 18.6 21.2 12.2Q15.6 15.4 12.2 21.2Z"
+);
+
+$-hammer: rect(5, 2.6, 14, 8.4, 1.8) + rect(10.5, 10, 3, 12, 1.3);
+
+$-arrow-point: path("M12 0.4L17.4 9.6L12 7.8L6.6 9.6Z");
+$-arrow-shaft: rect(10.7, 6.8, 2.6, 12);
+$-arrow-fletching: path("M12 14.6L16 18.6V23L12 19L8 23V18.6Z");
+$-arrow: $-arrow-point + $-arrow-shaft + $-arrow-fletching;
+
+$-flame: path(
+    "M12.4 1.6C13 5.8 18.8 8.4 18.8 14.2C18.8 18.9 15.7 22.4 12 22.4",
+    "C8.3 22.4 5.2 19 5.2 14.6C5.2 12 6.4 10 8 8.5",
+    "C8.3 10.4 9.1 11.5 10.4 11.9C9.7 8.2 10.5 4.3 12.4 1.6Z",
+    "M12 20.2C10.2 20.2 8.9 18.8 8.9 17.1C8.9 15.3 10.4 14.2 12 12",
+    "C13.6 14.2 15.1 15.3 15.1 17.1C15.1 18.8 13.8 20.2 12 20.2Z"
+);
+
+$-snowflake-branch: path("M12 12V2.4M12 6.6L9.3 3.9M12 6.6L14.7 3.9");
+
+$-bolt: path("M14.6 1.4L4.4 13.4H10.6L8.4 22.6L19.6 9.6H13.4Z");
+
+$-gusts: path(
+    "M2.6 8.4H13.4A3 3 0 1 0 10.4 5.4",
+    "M2.6 12.6H18.2A3.2 3.2 0 1 1 15 15.8",
+    "M2.6 16.8H8.6A2.4 2.4 0 1 1 6.2 19.2"
+);
+
+$-sun-ray: path("M19.2 12L22.2 12");
+
+$-crescent: path("M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5A8 8 0 0 0 20.5 14.2Z");
+
+$-pierced-star: path(
+    "M12 1.6L14.14 6.83L19.35 4.65L17.17 9.86L22.4 12L17.17 14.14",
+    "L19.35 19.35L14.14 17.17L12 22.4L9.86 17.17L4.65 19.35L6.83 14.14",
+    "L1.6 12L6.83 9.86L4.65 4.65L9.86 6.83Z",
+    "M12 9.5A2.5 2.5 0 1 0 12 14.5A2.5 2.5 0 1 0 12 9.5Z"
+);
+
+// Elements, keyed as constants.js names them
+$element-icons: (
+    "slash": $-claw,
+    "strike": tilted($-hammer, 45),
+    "pierce": tilted($-arrow, 45),
+    "fire": $-flame,
+    "ice": stroked(turned($-snowflake-branch, 6)),
+    "elec": $-bolt,
+    "wind": stroked($-gusts),
+    "light": circle(4.2) + stroked(turned($-sun-ray, 8)),
+    "dark": $-crescent,
+    "almighty": $-pierced-star,
+);
+
+$-torn-edge: path(
+    "M4.4 1.2H19.6L16.8 4.9L14.8 4.4L13.4 5.7L11.8 4.6L10.2 5.6",
+    "L8.8 4.5L7.2 4.9Z"
+);
+
+$-battlement: path(
+    "M2.4 22V2.4H7.2V5.2H9.6V2.4H14.4V5.2H16.8V2.4H21.6V22Z",
+    "M2.4 10.4H5V11.4H2.4ZM19 10.4H21.6V11.4H19Z",
+    "M2.4 16.2H5V17.2H2.4ZM19 16.2H21.6V17.2H19Z"
+);
+
+$-shield: path(
+    "M12 1.6L21.4 4.4V11.2C21.4 17 17.6 20.9 12 22.8",
+    "C6.4 20.9 2.6 17 2.6 11.2V4.4Z"
+);
+
+$-small-shield: path(
+    "M11.6 4.6L18.8 6.7V11.8C18.8 16.2 15.9 19.3 11.6 20.8",
+    "C7.3 19.3 4.4 16.2 4.4 11.8V6.7Z"
+);
+
+$-arrowhead: path("M23.4 0.6L22.6 6.6L20.2 5.9L19.6 4.3L17.4 3.6Z");
+
+$-arrow-tail: rect(0.8, 18.4, 7.2, 2.2, 1.1) + rect(3.3, 19.6, 2.2, 3.8, 1.1);
+
+$-drop: path(
+    "M12 1.4C12 1.4 20.2 9.2 20.2 14.6A8.2 8.2 0 0 1 3.8 14.6",
+    "C3.8 9.2 12 1.4 12 1.4Z"
+);
+
+// The plate an affinity stamps its element's icon on, keyed as constants.js
+// names the affinities. A normal affinity has none
+$affinity-plates: (
+    "weak": turned($-torn-edge, 4),
+    "resist": $-battlement,
+    "null": $-shield,
+    "repel": $-small-shield + $-arrowhead + tilted($-arrow-tail, 45, 4.4 19.6),
+    "drain": $-drop,
+);
+
+$-ribbon: "M6.5 2.5H17.5V21.5L12 16.6L6.5 21.5Z";
+
+$-cup-bowl: path("M6.5 2.5H17.5V8.5A5.5 5.5 0 0 1 6.5 8.5Z");
+
+$-cup-handles: path(
+    "M6.5 4.6H3.4V6.6A3.6 3.6 0 0 0 7 10.2",
+    "M17.5 4.6H20.6V6.6A3.6 3.6 0 0 1 17 10.2"
+);
+
+$-cup-stem: rect(10.8, 13, 2.4, 5);
+
+$-cup-foot: path(
+    "M7 21.5V20A2.5 2.5 0 0 1 9.5 17.5H14.5A2.5 2.5 0 0 1 17 20V21.5Z"
+);
+
+// The marks a reader leaves: a completed line's tick, the ribbon on a
+// Persona registered in the compendium, and the cup before a trophy's name
+$mark-done: stroked(path("M4.5 12.8L9.6 18L19.5 6.2"), 2.8);
+$mark-registered: path($-ribbon);
+$mark-unregistered: path($-ribbon, "M8.3 4.3V17.5L12 14.2L15.7 17.5V4.3Z");
+$mark-trophy: $-cup-bowl + stroked($-cup-handles, 1.9) + $-cup-stem + $-cup-foot;

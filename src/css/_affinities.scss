@@ -1,74 +1,101 @@
+@use "sass:list";
+@use "sass:map";
 @use "colors" as *;
+@use "icons" as *;
+@use "type" as *;
+@use "screen" as *;
 
-@each $element, $color in $element-colors {
-    [data-element="#{$element}"] {
-        --element-color: #{$color};
+// Where its element's icon sits on each affinity's plate, as a share of the
+// plate's height, and its size against the icon's own
+$icon-seats: (
+    "weak": 50% 0.94,
+    "resist": 64% 1,
+    "null": 38% 1,
+    "repel": 46% 0.84,
+    "drain": 72% 1,
+);
+
+@each $affinity, $plate in $affinity-plates {
+    $seat: map.get($icon-seats, $affinity);
+
+    [data-affinity="#{$affinity}"] {
+        --affinity-plate: #{drawing($plate)};
+        --icon-seat: #{list.nth($seat, 1)};
+        --icon-scale: #{list.nth($seat, 2)};
     }
 }
 
+// An element and a Persona's affinity to it, as one mark. The colour is the
+// element's and the plate is the affinity's: the element's icon is cut out
+// of the plate, and a weak plate is torn open round it. A normal affinity
+// has no plate, only the icon, greyed
+element {
+    display: grid;
+    justify-items: center;
+
+    &::before {
+        $icon-size: calc(var(--icon-size) * var(--icon-scale));
+
+        content: "";
+        width: var(--plate-size);
+        height: var(--plate-size);
+
+        background: var(--element-color);
+        mask-image: var(--affinity-plate), var(--element-icon);
+        mask-repeat: no-repeat;
+        mask-position:
+            center,
+            center var(--icon-seat);
+        mask-size:
+            contain,
+            $icon-size $icon-size;
+        mask-composite: exclude;
+    }
+
+    &[data-affinity="normal"]::before {
+        background: tint(var(--element-color), 28%, $faint);
+        mask: var(--element-icon) center / var(--normal-icon-size) no-repeat;
+    }
+
+    name {
+        margin-top: 4px;
+
+        @include field-label;
+        line-height: 16px;
+        text-transform: capitalize;
+    }
+
+    affinity {
+        @include classification;
+        font-size: 10px;
+        line-height: 14px;
+        color: var(--element-color);
+    }
+
+    // a normal affinity's word is left unsaid, its line kept so the names
+    // stay level
+    &[data-affinity="normal"] affinity {
+        visibility: hidden;
+    }
+}
+
+// A Persona's affinity to each of the ten elements, in a row: each a plate
+// over its element's name and the affinity's word
 elemental-affinities {
+    --plate-size: 44px;
+    --icon-size: 24px;
+    --normal-icon-size: 24px;
+
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    row-gap: 12px;
+    padding: 14px 0 4px;
+
+    @include phone {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
     element {
-        display: grid;
-        grid-template-areas:
-            "stamp"
-            "element"
-            "affinity";
-        place-items: center;
-
-        // at the foot of the cell, so the words line up across a row
-        // whether or not a stamp sits above them
-        place-content: end center;
-
-        color: $text-color;
-        background: tint(var(--element-color), 14%, $bg-color);
-
-        // The affinity's stamp, cut from the element's colour
-        &::before {
-            content: "";
-            grid-area: stamp;
-            width: var(--element-stamp-size);
-            aspect-ratio: 1;
-
-            background: var(--element-color);
-            mask: center / contain no-repeat;
-        }
-
-        > name,
-        > acronym {
-            grid-area: element;
-        }
-
-        affinity {
-            grid-area: affinity;
-        }
-
-        &[data-affinity="normal"] {
-            color: $text-color-alt;
-            background: tint(var(--element-color), 12%, $affinity-normal);
-
-            &::before {
-                content: none;
-            }
-        }
-
-        &[data-affinity="weak"]::before {
-            mask-image: url("../stamps/broken-star.svg");
-        }
-
-        &[data-affinity="resist"]::before {
-            mask-image: url("../stamps/shield.svg");
-        }
-
-        &[data-affinity="null"]::before {
-            mask-image: url("../stamps/no-sign.svg");
-        }
-
-        &[data-affinity="repel"]::before {
-            mask-image: url("../stamps/rebound.svg");
-        }
-
-        &[data-affinity="drain"]::before {
-            mask-image: url("../stamps/heart.svg");
-        }
+        row-gap: 2px;
     }
 }

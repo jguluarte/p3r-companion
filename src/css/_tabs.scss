@@ -1,14 +1,42 @@
-@use "controls" as *;
+@use "colors" as *;
+@use "rules" as *;
+@use "type" as *;
+@use "screen" as *;
 
-// a tab that shows its panel, in the look of the header's sections
+$tab-rule: 2px;
+
+// A page's own tabs, such as a Persona's Battle and Fusion. They stand on a
+// rule that the panel starts at, the chosen one marked on that rule. Sans
+// with a cream rule, where the header's sections are serif with a gilt one
+[role="tablist"] {
+    display: flex;
+    gap: 24px;
+
+    border-bottom: $hairline;
+
+    @include phone {
+        gap: 0;
+    }
+}
+
 [role="tab"] {
-    background: none;
+    min-width: $touch-target;
+    margin-bottom: -1px;
+    padding: 0 2px;
+
+    color: $text-alt;
+    white-space: nowrap;
+
     border: 0;
+    border-bottom: $tab-rule solid transparent;
     border-radius: 0;
 
-    @include tab;
+    @include phone {
+        flex: 1;
+    }
 
     &[aria-selected="true"] {
-        @include selected-tab;
+        color: $text;
+        border-bottom-color: $text;
     }
 }
