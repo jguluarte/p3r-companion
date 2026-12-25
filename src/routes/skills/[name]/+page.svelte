@@ -31,7 +31,10 @@
     <header>
         <name>{skill.name}</name>
         <type>{skill.type}</type>
-        <cost>{skill.cost?.text}</cost>
+
+        {#if skill.cost}
+            <cost><title>Cost</title> {skill.cost.text}</cost>
+        {/if}
     </header>
 
     <description>{skill.description}</description>
@@ -48,7 +51,7 @@
 
         {#each filtered_learners as persona (persona.name)}
             <persona role="listitem" data-arcana={persona.arcana}>
-                <level>Lvl {levelLearned(persona)}</level>
+                <level>Lv {levelLearned(persona)}</level>
                 <name><PersonaLink {persona} /></name>
             </persona>
         {/each}

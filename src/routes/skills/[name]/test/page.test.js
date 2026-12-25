@@ -113,7 +113,7 @@ describe("the Personas that learn a skill", () => {
 
         const [pixie] = learners();
 
-        expect(within(pixie).getByText("Lvl 4")).toBeTruthy();
+        expect(within(pixie).getByText("Lv 4")).toBeTruthy();
     });
 
     test("show a Persona's own level for a skill it starts with", () => {
@@ -121,7 +121,7 @@ describe("the Personas that learn a skill", () => {
 
         const [, omoikane] = learners();
 
-        expect(within(omoikane).getByText("Lvl 7")).toBeTruthy();
+        expect(within(omoikane).getByText("Lv 7")).toBeTruthy();
     });
 
     test("link a Persona to its page", () => {
