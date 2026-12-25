@@ -44,15 +44,14 @@ export class Timeline {
         return this.days.flatMap((day) => day.activities);
     }
 
-    rankUpsOf(arcana) {
-        const rankUps = this.activities.filter((line) => line.hasRankUp);
-
-        return rankUps.filter((line) => line.arcana === arcana);
-    }
-
     bondRanks(activities) {
+        const rankOf = (arcana) => {
+            const isRankUp = (line) => line.arcana === arcana && line.hasRankUp;
+
+            return activities.bondRank(this.activities.filter(isRankUp));
+        };
+
         const everyArcana = Object.values(ARCANA);
-        const rankOf = (arcana) => activities.bondRank(this.rankUpsOf(arcana));
 
         return new Map(everyArcana.map((arcana) => [arcana, rankOf(arcana)]));
     }

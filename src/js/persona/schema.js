@@ -16,15 +16,14 @@ const Recipe = z.array(z.string())
     .min(2)
     .refine(isEachOnce, "an ingredient is written twice");
 
-const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL);
+const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL).optional();
 
-const isOneArcana = (entry) => Object.keys(entry).length === 1;
+const bondTypes = Object.values(ARCANA).map((arcana) => [arcana, BondRank]);
 
-// prettier-ignore
-const NeededRank = z.partialRecord(z.enum(ARCANA), BondRank)
-    .refine(isOneArcana, "a prerequisite entry names one Arcana");
-
-const Prerequisite = z.union([z.strictObject({ dlc: z.string() }), NeededRank]);
+const Prerequisite = z.strictObject({
+    dlc: z.string().optional(),
+    ...Object.fromEntries(bondTypes),
+});
 
 function refuseRecipeWithItself(persona, ctx) {
     if (persona.recipe?.includes(persona.name)) {
@@ -50,7 +49,7 @@ export const Persona = z.object({
     arcana: z.enum(ARCANA),
 
     recipe: Recipe.optional(),
-    prerequisite: z.array(Prerequisite).default([]),
+    prerequisite: Prerequisite.default({}),
     heart_item: z.string().optional(),
 
     stats: z.record(z.enum(STAT), OneTo99),

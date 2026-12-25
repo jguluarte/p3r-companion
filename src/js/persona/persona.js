@@ -3,7 +3,6 @@ import jsyaml from "js-yaml";
 import { roster } from "@js/core/roster.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 import * as schema from "@js/persona/schema.js";
-import { DLCPrerequisite, prerequisiteFrom } from "@js/persona/prerequisite.js";
 
 export class Persona {
     stats = new Map();
@@ -17,7 +16,7 @@ export class Persona {
         this.level = data.level;
         this.arcana = data.arcana;
 
-        this.prerequisites = data.prerequisite.map(prerequisiteFrom);
+        this.prerequisites = data.prerequisite;
         this.#recipeNames = data.recipe;
         this.heartItem = data.heart_item;
 
@@ -57,15 +56,7 @@ export class Persona {
     }
 
     get isDLC() {
-        return this.prerequisites.some(
-            (prerequisite) => prerequisite instanceof DLCPrerequisite,
-        );
-    }
-
-    isAvailable({ ownedDLC, bondRanks }) {
-        return this.prerequisites.every((prerequisite) =>
-            prerequisite.isMet({ ownedDLC, bondRanks }),
-        );
+        return "dlc" in this.prerequisites;
     }
 
     affinityTo(element) {

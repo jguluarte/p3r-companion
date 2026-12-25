@@ -31,24 +31,14 @@ describe("the Timeline", () => {
     });
 });
 
-describe("an Arcana's rank-ups", () => {
-    test("are the Schedule's lines of its Arcana that carry a rank", () => {
-        const timeline = fixture.timelineOf(
-            raw.foolRank1,
-            raw.foolStory,
-            raw.kazushi,
-            raw.wildDuckBurger,
-            raw.foolRank2,
-        );
-
-        const rankUps = timeline.rankUpsOf("fool");
-
-        expect(rankUps).toEqual([fixture.foolRank1, fixture.foolRank2]);
-    });
-});
-
 describe("the bond ranks", () => {
-    const timeline = fixture.timelineOf(raw.foolRank1, raw.foolRank2);
+    const timeline = fixture.timelineOf(
+        raw.foolRank1,
+        raw.foolStory,
+        raw.kazushi,
+        raw.wildDuckBurger,
+        raw.foolRank2,
+    );
 
     test("hold each bond at the highest rank completed", () => {
         const activities = new Activities([fixture.foolRank2.id], vi.fn());
@@ -58,6 +48,19 @@ describe("the bond ranks", () => {
 
     test("hold a bond at 0 while none of its rank-ups is completed", () => {
         const activities = new Activities([], vi.fn());
+
+        expect(timeline.bondRanks(activities).get("fool")).toBe(0);
+    });
+
+    test("leave out the lines that aren't its Arcana's rank-ups", () => {
+        const otherLines = [
+            fixture.foolStory,
+            fixture.kazushi,
+            fixture.wildDuckBurger,
+        ];
+
+        const ids = otherLines.map(({ id }) => id);
+        const activities = new Activities(ids, vi.fn());
 
         expect(timeline.bondRanks(activities).get("fool")).toBe(0);
     });

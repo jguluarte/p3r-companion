@@ -1,9 +1,8 @@
 import { ZodError } from "zod";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { AFFINITY, ELEMENT, FUSION, STAT } from "@constants";
 import { roster } from "@js/core/roster.js";
-import { OwnedDLC } from "@js/core/owned_dlc.js";
 import { Persona } from "@js/persona/persona.js";
 import * as schema from "@js/persona/schema.js";
 
@@ -110,88 +109,34 @@ describe("whether a Persona is DLC", () => {
     });
 });
 
-describe("whether a Persona is available", () => {
-    test("it is where it has no prerequisites", () => {
-        const ownedDLC = new OwnedDLC([], vi.fn());
-
-        expect(fixture.jackFrost.isAvailable({ ownedDLC })).toBe(true);
-    });
-
-    test("it isn't while a prerequisite isn't met", () => {
-        const ownedDLC = new OwnedDLC([], vi.fn());
-
-        expect(fixture.arsene.isAvailable({ ownedDLC })).toBe(false);
-    });
-
-    test("it is once every prerequisite is met", () => {
-        const ownedDLC = new OwnedDLC(["p5r-1"], vi.fn());
-
-        expect(fixture.arsene.isAvailable({ ownedDLC })).toBe(true);
-    });
-
-    test("it is once its bond reaches the rank it needs", () => {
-        const prerequisite = [{ fool: 2 }];
-        const blackFrost = Persona.fromYAML({
-            ...fixture.raw.blackFrost,
-            prerequisite,
-        });
-
-        const bondRanks = new Map([["fool", 2]]);
-
-        expect(blackFrost.isAvailable({ bondRanks })).toBe(true);
-    });
-
-    test("it isn't while one of its two bonds is below its rank", () => {
-        const prerequisite = [{ chariot: 3 }, { fool: 2 }];
-        const blackFrost = Persona.fromYAML({
-            ...fixture.raw.blackFrost,
-            prerequisite,
-        });
-
-        const bondRanks = new Map([
-            ["chariot", 3],
-            ["fool", 1],
-        ]);
-
-        expect(blackFrost.isAvailable({ bondRanks })).toBe(false);
-    });
-});
-
 describe("a Persona's prerequisites", () => {
     test("are none where the data leaves them unsaid", () => {
-        expect(fixture.jackFrost.prerequisites).toEqual([]);
+        expect(fixture.jackFrost.prerequisites).toEqual({});
     });
 
     test("are refused in a type the game doesn't have", () => {
-        const prerequisite = [{ dlc_pack: "p5r-1" }];
+        const prerequisite = { dlc_pack: "p5r-1" };
         const arsene = { ...fixture.raw.arsene, prerequisite };
 
         expect(() => Persona.fromYAML(arsene)).toThrow(ZodError);
     });
 
     test("are refused with an Arcana the game doesn't have", () => {
-        const prerequisite = [{ joker: 10 }];
+        const prerequisite = { joker: 10 };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank of 0", () => {
-        const prerequisite = [{ fool: 0 }];
+        const prerequisite = { fool: 0 };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
     });
 
     test("are refused with a bond rank past its maximum", () => {
-        const prerequisite = [{ fool: 11 }];
-        const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
-
-        expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);
-    });
-
-    test("are refused with two Arcana in one entry", () => {
-        const prerequisite = [{ fool: 10, chariot: 10 }];
+        const prerequisite = { fool: 11 };
         const blackFrost = { ...fixture.raw.blackFrost, prerequisite };
 
         expect(() => Persona.fromYAML(blackFrost)).toThrow(ZodError);

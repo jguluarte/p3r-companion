@@ -47,7 +47,7 @@
   arcana: fool
   level: 23
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 17
     magic: 17
@@ -148,7 +148,7 @@
   arcana: fool
   level: 46
   prerequisite:
-    - dlc: p4g
+    dlc: p4g
   stats:
     strength: 31
     magic: 30
@@ -221,7 +221,7 @@
     - Shiki-Ouji
     - Kikuri-Hime
   prerequisite:
-    - fool: 10
+    fool: 10
   heart_item: Susano-o's Cloth
   stats:
     strength: 71
@@ -249,7 +249,7 @@
   arcana: fool
   level: 89
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 63
     magic: 60
@@ -400,7 +400,7 @@
   arcana: magician
   level: 22
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 13
     magic: 17
@@ -467,7 +467,7 @@
   arcana: magician
   level: 43
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 23
     magic: 31
@@ -540,7 +540,7 @@
   arcana: magician
   level: 74
   prerequisite:
-    - magician: 10
+    magician: 10
   heart_item: Sword God Steel
   stats:
     strength: 62
@@ -635,7 +635,7 @@
   arcana: priestess
   level: 28
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 19
     magic: 19
@@ -732,7 +732,7 @@
   arcana: priestess
   level: 53
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 36
     magic: 39
@@ -780,7 +780,7 @@
   arcana: priestess
   level: 75
   prerequisite:
-    - priestess: 10
+    priestess: 10
   heart_item: Preceptress Silk
   stats:
     strength: 55
@@ -856,7 +856,7 @@
   arcana: empress
   level: 36
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 27
     magic: 24
@@ -900,7 +900,7 @@
   arcana: empress
   level: 54
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 42
     magic: 36
@@ -1004,7 +1004,7 @@
   arcana: empress
   level: 84
   prerequisite:
-    - empress: 10
+    empress: 10
   heart_item: Black Pillar Shard
   stats:
     strength: 51
@@ -1107,7 +1107,7 @@
   arcana: emperor
   level: 27
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 24
     magic: 16
@@ -1173,7 +1173,7 @@
   arcana: emperor
   level: 47
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 40
     magic: 25
@@ -1244,7 +1244,7 @@
   arcana: emperor
   level: 74
   prerequisite:
-    - emperor: 10
+    emperor: 10
   heart_item: Eyepatch of Wisdom
   stats:
     strength: 44
@@ -1438,7 +1438,7 @@
     - Suzaku
     - Byakko
   prerequisite:
-    - hierophant: 10
+    hierophant: 10
   heart_item: God Dragon Whiskers
   stats:
     strength: 44
@@ -1529,7 +1529,7 @@
   arcana: lovers
   level: 19
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 8
     magic: 18
@@ -1625,7 +1625,7 @@
   arcana: lovers
   level: 42
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 22
     magic: 35
@@ -1697,7 +1697,7 @@
   arcana: lovers
   level: 67
   prerequisite:
-    - lovers: 10
+    lovers: 10
   heart_item: Earth Goddess Ring
   stats:
     strength: 39
@@ -1791,7 +1791,7 @@
   arcana: chariot
   level: 18
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 14
     magic: 8
@@ -1856,7 +1856,7 @@
   arcana: chariot
   level: 40
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 30
     magic: 20
@@ -1927,7 +1927,7 @@
   arcana: chariot
   level: 64
   prerequisite:
-    - chariot: 10
+    chariot: 10
   heart_item: Thunder Whetstone
   stats:
     strength: 54
@@ -2060,7 +2060,7 @@
   arcana: justice
   level: 37
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 25
     magic: 27
@@ -2129,7 +2129,7 @@
   arcana: justice
   level: 60
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 44
     magic: 42
@@ -2153,7 +2153,7 @@
   arcana: justice
   level: 66
   prerequisite:
-    - justice: 10
+    justice: 10
   heart_item: Immortal Angel Core
   stats:
     strength: 54
@@ -2362,7 +2362,7 @@
   level: 68
   unlock: Screenshot Data
   prerequisite:
-    - hermit: 10
+    hermit: 10
   heart_item: Clay God Fragment
   stats:
     strength: 47
@@ -2561,7 +2561,7 @@
   arcana: fortune
   level: 73
   prerequisite:
-    - fortune: 10
+    fortune: 10
   heart_item: Goddess Water Lily
   stats:
     strength: 39
@@ -2771,7 +2771,7 @@
   arcana: strength
   level: 72
   prerequisite:
-    - strength: 10
+    strength: 10
   heart_item: Wisdom King's Locks
   stats:
     strength: 63
@@ -2974,7 +2974,7 @@
   arcana: hanged man
   level: 73
   prerequisite:
-    - hanged man: 10
+    hanged man: 10
   heart_item: Sacrifice God Wrap
   stats:
     strength: 45
@@ -3161,7 +3161,7 @@
     - Mot
     - Alice
   prerequisite:
-    - death: 10
+    death: 10
   heart_item: Jaw of Death
   stats:
     strength: 52
@@ -3353,7 +3353,7 @@
   arcana: temperance
   level: 71
   prerequisite:
-    - temperance: 10
+    temperance: 10
   heart_item: Rainbow Snake Scale
   stats:
     strength: 41
@@ -3579,7 +3579,7 @@
     - Baal Zebul
     - Abaddon
   prerequisite:
-    - devil: 10
+    devil: 10
   heart_item: Lord of Flies Wings
   stats:
     strength: 50
@@ -3660,7 +3660,7 @@
   arcana: tower
   level: 50
   prerequisite:
-    - dlc: p4g
+    dlc: p4g
   stats:
     strength: 42
     magic: 39
@@ -3827,7 +3827,7 @@
   arcana: tower
   level: 86
   prerequisite:
-    - tower: 10
+    tower: 10
   heart_item: Bull Warrior Horns
   stats:
     strength: 69
@@ -3900,7 +3900,7 @@
   arcana: star
   level: 36
   prerequisite:
-    - dlc: p5r-1
+    dlc: p5r-1
   stats:
     strength: 25
     magic: 22
@@ -3968,7 +3968,7 @@
   arcana: star
   level: 58
   prerequisite:
-    - dlc: p5r-2
+    dlc: p5r-2
   stats:
     strength: 43
     magic: 38
@@ -4072,7 +4072,7 @@
   arcana: star
   level: 88
   prerequisite:
-    - star: 10
+    star: 10
   stats:
     strength: 63
     magic: 63
@@ -4147,7 +4147,7 @@
   arcana: moon
   level: 34
   prerequisite:
-    - dlc: p4g
+    dlc: p4g
   stats:
     strength: 19
     magic: 32
@@ -4290,7 +4290,7 @@
   arcana: moon
   level: 80
   prerequisite:
-    - moon: 10
+    moon: 10
   heart_item: Prayer Angel Garland
   stats:
     strength: 53
@@ -4470,7 +4470,7 @@
     - Atavaka
     - Vishnu
   prerequisite:
-    - sun: 10
+    sun: 10
   heart_item: Carnage King's Gear
   stats:
     strength: 75
@@ -4631,7 +4631,7 @@
     - Orpheus
     - Thanatos
   prerequisite:
-    - judgement: 10
+    judgement: 10
   heart_item: Savior's Augite
   stats:
     strength: 65
@@ -4743,7 +4743,7 @@
     - Gabriel
     - Michael
   prerequisite:
-    - aeon: 10
+    aeon: 10
   heart_item: Contract Angel Wing
   stats:
     strength: 60

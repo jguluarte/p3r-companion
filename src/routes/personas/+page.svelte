@@ -1,4 +1,6 @@
 <script>
+    import { dlcPackWithId } from "@js/dlc/pack.js";
+
     import PageTitle from "@components/PageTitle.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
 
@@ -9,8 +11,16 @@
 
     const bondRanks = $derived(timeline.bondRanks(activities));
 
+    const isOwned = (dlc) => ownedDLC.has(dlcPackWithId(dlc));
+
+    const isReached = ([arcana, rank]) => bondRanks.get(arcana) >= rank;
+
     const isAvailable = (persona) => {
-        return persona.isAvailable({ ownedDLC, bondRanks });
+        const { dlc, ...neededRanks } = persona.prerequisites;
+
+        if (dlc && !isOwned(dlc)) return false;
+
+        return Object.entries(neededRanks).every(isReached);
     };
 
     const personas = $derived(game.personas.filter(isAvailable));

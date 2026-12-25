@@ -5,6 +5,7 @@
 
     import { page } from "$app/state";
 
+    import { ARCANA } from "@constants";
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
@@ -13,7 +14,9 @@
     import SocialPage from "../../routes/social/+page.svelte";
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
-    const [foolRank1, foolRank2] = timeline.rankUpsOf("fool");
+
+    const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
+    const [foolRank1, foolRank2] = timeline.activities.filter(isFoolRankUp);
 
     const gameHaving = (completed) => {
         const game = new Game([]);
