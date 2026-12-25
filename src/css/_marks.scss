@@ -1,0 +1,49 @@
+@use "colors" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+// The small marks every page shares, wherever their component sits
+
+// whether a Persona is registered in the compendium
+registration {
+    @include lamp;
+
+    &[data-registered="true"] {
+        @include lit-lamp;
+    }
+}
+
+// A skill's type in its own words, led by its element's glyph, or by a square
+// in its colour for a type with no element; a passive skill has neither. In a
+// row it sits on the words' baseline, its glyph or square centred on the tag
+type[data-type] {
+    $square: 8px;
+
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+
+    @include data-tag;
+
+    @each $type, $color in $skill-type-colors {
+        &[data-type="#{$type}"]::before {
+            content: "";
+            align-self: center;
+            width: $square;
+            height: $square;
+
+            background: $color;
+            border-radius: 1px;
+        }
+    }
+
+    svg {
+        flex: none;
+        align-self: center;
+        width: $mark-size;
+        height: $mark-size;
+
+        color: var(--element-color);
+    }
+}
