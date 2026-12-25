@@ -36,19 +36,6 @@ stats, the moves it learns, and the pairs that fuse into it.
 A switch for each DLC pack. The Persona list holds a pack's Personas once you
 own it.
 
-## Running it
-
-devbox provides the tools, and `devbox shell` loads them. From there, `make`
-runs everything:
-
-| Command          | What it does                                   |
-| ---------------- | ---------------------------------------------- |
-| `make start`     | Serves the page on port 8000                   |
-| `make build`     | Writes the page to `dist/index.html`           |
-| `make unit`      | Runs the unit tests                            |
-| `make storybook` | Serves the stories on port 6006                |
-| `make lint`      | Checks the YAML, the formatting and the styles |
-
 ## Where the data comes from
 
 The game's data is YAML in `src/data`: the schedule, the Personas, their
