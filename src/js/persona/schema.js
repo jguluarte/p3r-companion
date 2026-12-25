@@ -43,6 +43,7 @@ export const Persona = z.object({
 
     recipe: Recipe.optional(),
     prerequisite: z.array(Prerequisite).default([]),
+    heart_item: z.string().optional(),
 
     stats: z.record(z.enum(STAT), OneTo99),
     defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
