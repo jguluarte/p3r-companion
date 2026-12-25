@@ -52,6 +52,14 @@ export class Persona {
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }
+
+    levelFor(skill) {
+        if (this.moveset.innate.includes(skill)) return this.level;
+
+        for (const [level, skills] of this.moveset.levels) {
+            if (skills.includes(skill)) return level;
+        }
+    }
 }
 
 class Moveset {
