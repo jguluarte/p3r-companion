@@ -15,11 +15,16 @@
         ...defaultView(),
     });
 
+    const schedule = april21.activities;
+
     const save = { owned_dlc: ["p5r-1"] };
-    const game = new Game({ save, schedule: april21.activities });
+    const game = new Game({ save, schedule });
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
-    const savedLastNight = new Game({ save: { last_modified: lastNight } });
+    const savedLastNight = new Game({
+        save: { last_modified: lastNight },
+        schedule,
+    });
 
     function openSettings({ canvas }) {
         canvas.getByRole("button", { name: "Settings" }).click();
