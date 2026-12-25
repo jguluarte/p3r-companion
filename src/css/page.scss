@@ -804,8 +804,18 @@ main {
                 }
             }
 
+            // only a met line's words are struck through, as on the Schedule
             activity.completed {
-                @include completed;
+                color: $text-tertiary;
+
+                words {
+                    @include completed;
+                }
+
+                date,
+                time-of-day {
+                    color: inherit;
+                }
             }
 
             arcana {
@@ -1771,8 +1781,14 @@ month {
             input {
                 @include check-box;
 
+                // only the line's own words are struck through, never the gaps
+                // between its tags
                 &:checked + text {
-                    @include completed;
+                    color: $text-tertiary;
+
+                    words {
+                        @include completed;
+                    }
 
                     rank,
                     trophy {
@@ -1951,8 +1967,11 @@ month {
                 height: 18px;
                 border-color: var(--arcana-color);
 
+                // all of an entry's text is its own words
                 &:checked + text {
                     font-size: 13px;
+
+                    @include completed;
                 }
             }
 

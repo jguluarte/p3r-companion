@@ -19,7 +19,7 @@
         {@const activity = timeline.activityWithId(id)}
 
         <activity class:completed={game.activities.isCompleted(activity)}>
-            {activity.text}
+            <words>{activity.text}</words>
             <date>{activity.date.toLocaleDateString(LOCALE, MONTH_DAY)}</date>
             <time-of-day data-time={activity.time}>
                 {TIME_OF_DAY_TEXT[activity.time]}

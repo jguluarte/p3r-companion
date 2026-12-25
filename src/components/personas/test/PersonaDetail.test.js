@@ -482,7 +482,8 @@ describe("a Persona's unmet prerequisites", () => {
         page.data.game.activities.complete(reachLevel);
 
         const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
-        const line = within(panel).getByText("Reach level 12");
+        const words = within(panel).getByText("Reach level 12");
+        const line = words.closest("activity");
 
         expect(line.classList.contains("completed")).toBe(true);
     });
@@ -493,7 +494,8 @@ describe("a Persona's unmet prerequisites", () => {
         page.data.game.activities.complete(reachLevel);
 
         const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
-        const line = within(panel).getByText("Stay awake in class");
+        const words = within(panel).getByText("Stay awake in class");
+        const line = words.closest("activity");
 
         expect(line.classList.contains("completed")).toBe(false);
     });
