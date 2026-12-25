@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
@@ -43,5 +43,42 @@ describe("a Day", () => {
         ].map((name) => screen.getByRole("checkbox", { name }));
 
         expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);
+    });
+});
+
+describe("the current day's Show completed", () => {
+    const [stayAwake] = fixture.april21.activities;
+    const stayAwakeLine = { name: "academics school Stay awake in class" };
+    const showCompleted = { name: "Show completed (1)" };
+
+    beforeEach(() => {
+        page.data.game = new Game({ schedule: fixture.april21.activities });
+        page.data.game.activities.complete(stayAwake);
+
+        context = filterContext(page.data.game);
+    });
+
+    test("counts the day's completed activities", () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
+    });
+
+    test("shows them on the day's card, checked off", async () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        expect(screen.getByRole("checkbox", stayAwakeLine).checked).toBe(true);
+    });
+
+    test("reads Hide completed while it shows them", async () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        const hideCompleted = { name: "Hide completed" };
+
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
     });
 });

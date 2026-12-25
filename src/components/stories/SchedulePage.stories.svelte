@@ -42,6 +42,12 @@
         render: onItsPage,
         ...defaultView(),
     });
+
+    async function showCurrentDayCompleted({ canvas, userEvent }) {
+        const name = "Show completed (1)";
+
+        await userEvent.click(canvas.getByRole("button", { name }));
+    }
 </script>
 
 {#snippet onItsPage()}
@@ -55,3 +61,9 @@
 <Story name="Completed hidden" parameters={onSchedule(completedHidden)} />
 
 <Story name="Completed shown" parameters={onSchedule(completedShown)} />
+
+<Story
+    name="Completed shown on the current day"
+    parameters={onSchedule(completedHidden)}
+    play={showCurrentDayCompleted}
+/>

@@ -18,9 +18,11 @@ const [karaokeSolo] = april22.activities;
 
 const reachFloorLine = { name: "tartarus Reach floor 22" };
 
+const timeline = new Timeline([april21, april22, april28]);
+
 beforeEach(() => {
-    page.data.game = new Game();
-    page.data.timeline = new Timeline([april21, april22, april28]);
+    page.data.game = new Game({ schedule: timeline.activities });
+    page.data.timeline = timeline;
 });
 
 afterEach(cleanup);

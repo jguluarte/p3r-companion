@@ -10,6 +10,7 @@ export class CompletedFilter {
 
     #game;
     #timeouts = new SvelteMap();
+    #completedShownOn = $state(null);
 
     constructor(currentGame) {
         this.#game = $derived.by(currentGame);
@@ -25,13 +26,44 @@ export class CompletedFilter {
     isShown = (activity) => {
         const isUncompleted = !this.#isCompleted(activity);
         const isHeld = this.#timeouts.has(activity);
+        const isCompletedShown =
+            this.#game.shouldShowCompleted || this.isShowingCompleted(activity);
 
-        return isUncompleted || isHeld || this.#game.shouldShowCompleted;
+        return isUncompleted || isHeld || isCompletedShown;
     };
 
     hasShownActivity = ({ activities }) => activities.some(this.isShown);
 
+    offersCompleted(day) {
+        const areCompletedHidden = !this.#game.shouldShowCompleted;
+        const hasCompleted = this.countCompleted(day) > 0;
+
+        return (
+            areCompletedHidden && hasCompleted && this.#isCurrentDay(day.date)
+        );
+    }
+
+    countCompleted(day) {
+        return day.activities.filter(this.#isCompleted).length;
+    }
+
+    isShowingCompleted({ date }) {
+        const isShownDay = date.getTime() === this.#completedShownOn;
+
+        return isShownDay && this.#isCurrentDay(date);
+    }
+
+    showCompleted(day) {
+        this.#completedShownOn = day.date.getTime();
+    }
+
+    hideCompleted() {
+        this.#completedShownOn = null;
+    }
+
     #isCompleted = (activity) => this.#game.activities.isCompleted(activity);
+
+    #isCurrentDay = (date) => date.getTime() === this.#game.date.getTime();
 }
 
 export function leave(element) {

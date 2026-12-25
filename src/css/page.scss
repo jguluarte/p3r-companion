@@ -1845,6 +1845,17 @@ month {
             }
         }
 
+        > button {
+            margin-bottom: 6px;
+            padding: 0 10px;
+
+            font-size: 13px;
+            color: $text-color-alt;
+
+            background: transparent;
+            border-style: dashed;
+        }
+
         time-of-day {
             display: grid;
             grid-template-columns: 112px 1fr;
