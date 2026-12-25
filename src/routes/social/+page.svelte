@@ -4,10 +4,7 @@
 
     let { data } = $props();
 
-    const { game, timeline } = $derived(data);
-    const { activities } = $derived(game);
-
-    const bondRanks = $derived(timeline.bondRanks(activities));
+    const { bondRanks } = $derived(data.game);
 
     const rankOf = (arcana) => bondRanks.get(arcana.name);
 

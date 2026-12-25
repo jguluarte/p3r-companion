@@ -57,10 +57,22 @@ export class Game {
     #timeOfDay = $state(TIME_OF_DAY.evening);
 
     #account;
+    #rankUps;
 
-    constructor({ personas, save, account, conflict } = {}) {
+    bondRanks = $derived.by(() => {
+        const ranks = new Map();
+
+        for (const [arcana, rankUps] of this.#rankUps) {
+            ranks.set(arcana, this.activities.bondRank(rankUps));
+        }
+
+        return ranks;
+    });
+
+    constructor({ personas, bondRankUps, save, account, conflict } = {}) {
         this.personas = personas ?? new Map();
         this.dlcPacks = everyDLCPack();
+        this.#rankUps = Map.groupBy(bondRankUps ?? [], ({ arcana }) => arcana);
         this.compendium = new Compendium(save?.persona, this.#save);
         this.activities = new Activities(save?.log, this.#save);
         this.ownedDLC = new OwnedDLC(save?.owned_dlc, this.#save);
@@ -68,7 +80,7 @@ export class Game {
         this.conflict = conflict ?? null;
     }
 
-    static async load({ personas } = {}) {
+    static async load({ personas, bondRankUps } = {}) {
         const deviceSave = Device.read();
         const account = await Account.connect();
         const accountSave = account?.saved;
@@ -76,7 +88,12 @@ export class Game {
         if (isConflict(deviceSave, accountSave)) {
             const conflict = new Conflict(deviceSave, account);
 
-            return new Game({ personas, save: deviceSave, conflict });
+            return new Game({
+                personas,
+                bondRankUps,
+                save: deviceSave,
+                conflict,
+            });
         }
 
         if (!deviceSave && accountSave) Device.write(accountSave);
@@ -84,7 +101,7 @@ export class Game {
 
         const save = deviceSave ?? accountSave;
 
-        return new Game({ personas, save, account });
+        return new Game({ personas, bondRankUps, save, account });
     }
 
     #save = () => {

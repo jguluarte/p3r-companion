@@ -10,7 +10,13 @@ import {
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Device, Account } from "@js/core/storage.js";
-import { buyTakoyaki, stayAwake } from "@js/schedule/test/fixtures.js";
+import {
+    kazushi,
+    foolRank1,
+    foolRank2,
+    stayAwake,
+    buyTakoyaki,
+} from "@js/schedule/test/fixtures.js";
 
 describe("the game's Personas", () => {
     test("are the ones it loads with", async () => {
@@ -127,6 +133,46 @@ describe("the game's activities", () => {
         const reloaded = await Game.load();
 
         expect(reloaded.activities.isCompleted(stayAwake)).toBe(false);
+    });
+});
+
+describe("the game's bond ranks", () => {
+    afterEach(() => localStorage.clear());
+
+    test("hold a bond at 0 while none of its rank-ups is completed", () => {
+        const game = new Game({ bondRankUps: [foolRank1] });
+
+        expect(game.bondRanks.get("fool")).toBe(0);
+    });
+
+    test("raise a bond once one of its rank-ups is completed", () => {
+        const game = new Game({ bondRankUps: [foolRank1, foolRank2] });
+
+        expect(game.bondRanks.get("fool")).toBe(0);
+
+        game.activities.complete(foolRank1);
+
+        expect(game.bondRanks.get("fool")).toBe(1);
+    });
+
+    test("keep a bond's rank when another bond's rank-up is completed", () => {
+        const game = new Game({ bondRankUps: [foolRank1, kazushi] });
+
+        game.activities.complete(foolRank1);
+
+        expect(game.bondRanks.get("fool")).toBe(1);
+
+        game.activities.complete(kazushi);
+
+        expect(game.bondRanks.get("fool")).toBe(1);
+    });
+
+    test("hold the ranks reached in the save the game loads", async () => {
+        Device.write({ log: [foolRank1.id] });
+
+        const { bondRanks } = await Game.load({ bondRankUps: [foolRank1] });
+
+        expect(bondRanks.get("fool")).toBe(1);
     });
 });
 

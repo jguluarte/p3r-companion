@@ -6,10 +6,8 @@
 
     let { data } = $props();
 
-    const { game, timeline } = $derived(data);
-    const { ownedDLC, activities } = $derived(game);
-
-    const bondRanks = $derived(timeline.bondRanks(activities));
+    const { game } = $derived(data);
+    const { ownedDLC, bondRanks } = $derived(game);
 
     const isOwned = (dlc) => ownedDLC.has(dlcPackWithId(dlc));
 

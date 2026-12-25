@@ -1,11 +1,10 @@
 import jsyaml from "js-yaml";
 import { ZodError } from "zod";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import scheduleYaml from "@data/schedule.yaml?raw";
 
-import { ARCANA, TIME_OF_DAY } from "@constants";
-import { Activities } from "@js/core/activities.js";
+import { TIME_OF_DAY } from "@constants";
 import { Day, DuplicateIds, Timeline } from "@js/schedule/timeline.js";
 import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
@@ -31,45 +30,24 @@ describe("the Timeline", () => {
     });
 });
 
-describe("the bond ranks", () => {
-    const timeline = fixture.timelineOf(
-        raw.foolRank1,
-        raw.foolStory,
-        raw.kazushi,
-        raw.wildDuckBurger,
-        raw.foolRank2,
-    );
+describe("the bond rank-ups", () => {
+    test("are the lines that raise a bond's rank", () => {
+        const timeline = fixture.timelineOf(raw.foolRank1, raw.kazushi);
+        const ids = timeline.bondRankUps.map(({ id }) => id);
 
-    test("hold each bond at the highest rank completed", () => {
-        const activities = new Activities([fixture.foolRank2.id], vi.fn());
-
-        expect(timeline.bondRanks(activities).get("fool")).toBe(2);
+        expect(ids).toEqual([fixture.foolRank1.id, fixture.kazushi.id]);
     });
 
-    test("hold a bond at 0 while none of its rank-ups is completed", () => {
-        const activities = new Activities([], vi.fn());
+    test("leave out a bond's line that raises no rank", () => {
+        const timeline = fixture.timelineOf(raw.foolStory);
 
-        expect(timeline.bondRanks(activities).get("fool")).toBe(0);
+        expect(timeline.bondRankUps).toEqual([]);
     });
 
-    test("leave out the lines that aren't its Arcana's rank-ups", () => {
-        const otherLines = [
-            fixture.foolStory,
-            fixture.kazushi,
-            fixture.wildDuckBurger,
-        ];
+    test("leave out a stat's rank-up", () => {
+        const timeline = fixture.timelineOf(raw.wildDuckBurger);
 
-        const ids = otherLines.map(({ id }) => id);
-        const activities = new Activities(ids, vi.fn());
-
-        expect(timeline.bondRanks(activities).get("fool")).toBe(0);
-    });
-
-    test("hold every Arcana the game has", () => {
-        const activities = new Activities([], vi.fn());
-        const arcana = [...timeline.bondRanks(activities).keys()];
-
-        expect(arcana).toEqual(Object.values(ARCANA));
+        expect(timeline.bondRankUps).toEqual([]);
     });
 });
 

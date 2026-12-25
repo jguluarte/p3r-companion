@@ -6,12 +6,7 @@ import { Game } from "@js/core/game.svelte.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
-import {
-    raw,
-    foolRank1,
-    foolRank2,
-    timelineOf,
-} from "@js/schedule/test/fixtures.js";
+import { foolRank1, foolRank2 } from "@js/schedule/test/fixtures.js";
 
 import Personas from "../+page.svelte";
 
@@ -27,8 +22,10 @@ const blackFrost = Persona.fromYAML({
 beforeEach(() => {
     const personas = [fixture.jackFrost, fixture.arsene, blackFrost];
 
-    page.data.game = new Game({ personas: fixture.byName(personas) });
-    page.data.timeline = timelineOf(raw.foolRank1, raw.foolRank2);
+    page.data.game = new Game({
+        personas: fixture.byName(personas),
+        bondRankUps: [foolRank1, foolRank2],
+    });
 });
 
 afterEach(cleanup);

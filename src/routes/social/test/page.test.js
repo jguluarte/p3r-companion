@@ -3,24 +3,15 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
 import * as arcana from "@js/arcana/test/fixtures.js";
-import {
-    raw,
-    kazushi,
-    foolRank1,
-    foolStory,
-    timelineOf,
-} from "@js/schedule/test/fixtures.js";
+import { kazushi, foolRank1, foolStory } from "@js/schedule/test/fixtures.js";
 
 import Social from "../+page.svelte";
 
 let data;
 
 beforeEach(() => {
-    const lines = [raw.foolStory, raw.foolRank1, raw.kazushi];
-
     data = {
-        game: new Game(),
-        timeline: timelineOf(...lines),
+        game: new Game({ bondRankUps: [foolRank1, kazushi] }),
         arcana: new Map([
             ["fool", arcana.fool],
             ["chariot", arcana.chariot],
