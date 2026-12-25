@@ -7,6 +7,7 @@ import { Game } from "@js/core/game.svelte.js";
 import { nekomata, personas, pixie } from "@js/persona/test/fixtures.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
+import { filterContext } from "./filter-context.js";
 
 import Activity from "@components/schedule/activities/Activity.svelte";
 
@@ -126,8 +127,9 @@ describe("completing an activity from its line", () => {
 
     test("completes the activity when it's checked off", async () => {
         const { activities } = page.data.game;
+        const context = filterContext(page.data.game);
 
-        render(Activity, { props: { activity } });
+        render(Activity, { props: { activity }, context });
         await fireEvent.click(screen.getByRole("checkbox", { name }));
 
         expect(activities.isCompleted(activity)).toBe(true);

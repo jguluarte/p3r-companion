@@ -503,6 +503,7 @@ settings {
     }
 
     dlc-packs,
+    completed-activities,
     bond-rewards {
         display: block;
 
@@ -1853,7 +1854,9 @@ month {
     day {
         $line-text-inset: 42px;
 
-        display: block;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 12px;
         margin-bottom: 10px;
         padding: 10px 12px;
 
@@ -1877,7 +1880,19 @@ month {
             }
         }
 
+        > button {
+            justify-self: end;
+            padding: 0;
+
+            font-size: 13px;
+            color: $text-color-alt;
+
+            background: transparent;
+            border: none;
+        }
+
         time-of-day {
+            grid-column: 1 / -1;
             display: grid;
             grid-template-columns: 112px 1fr;
             align-items: baseline;

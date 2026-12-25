@@ -128,10 +128,12 @@ export class Conflict {
 
 export class Settings {
     #shouldShowBondRewards;
+    #shouldShowCompleted;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
         this.#save = save;
     }
 
@@ -144,8 +146,20 @@ export class Settings {
         this.#save();
     }
 
+    get shouldShowCompleted() {
+        return this.#shouldShowCompleted;
+    }
+
+    set shouldShowCompleted(shouldShow) {
+        this.#shouldShowCompleted = shouldShow;
+        this.#save();
+    }
+
     get saved() {
-        return { show_bond_rewards: this.#shouldShowBondRewards };
+        return {
+            show_bond_rewards: this.#shouldShowBondRewards,
+            show_completed: this.#shouldShowCompleted,
+        };
     }
 }
 

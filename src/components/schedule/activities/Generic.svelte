@@ -1,13 +1,16 @@
 <script>
     import { page } from "$app/state";
+    import { getContext } from "svelte";
 
     import Tags from "./Tags.svelte";
     import Steps from "./Steps.svelte";
     import Answers from "./Answers.svelte";
+    import { CompletedFilter, leave } from "../completed-filter.svelte.js";
 
     let   { activity, withTitle, children, ...rest } = $props();
 
     const { game } = page.data;
+    const completedFilter = getContext(CompletedFilter.key);
     const { story, tags, flags, steps, trophy } = $derived(activity);
 
     if (activity.answers && children)
@@ -17,7 +20,11 @@
     const isCompleted = $derived(game.activities.isCompleted(activity));
 
     function onchange(event) {
-        event.currentTarget?.checked
+        const isChecked = event.currentTarget?.checked;
+
+        if (isChecked) completedFilter.hold(activity);
+
+        isChecked
             ? game.activities.complete(activity)
             : game.activities.uncomplete(activity);
     }
@@ -27,7 +34,13 @@
     <Answers answers={activity.answers} />
 {/snippet}
 
-<activity class={flags} class:story data-type={activity.type} {...rest}>
+<activity
+    class={flags}
+    class:story
+    data-type={activity.type}
+    out:leave
+    {...rest}
+>
     <label>
         <input type="checkbox" checked={isCompleted} {onchange} />
 

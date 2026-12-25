@@ -1,6 +1,7 @@
 <script>
     import { LOCALE } from "@constants";
     import Day from "./Day.svelte";
+    import { leave } from "./completed-filter.svelte.js";
 
     let { days }    = $props();
 
@@ -11,10 +12,10 @@
     const header = $derived( monthYear(days[0].date) );
 </script>
 
-<month>
+<month out:leave>
     <header>{header}</header>
 
-    {#each days as day}
+    {#each days as day (day.date)}
         <Day {day} />
     {/each}
 </month>

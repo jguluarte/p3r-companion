@@ -9,5 +9,6 @@ export const Save = z.object({
     log: EmptyArray,
     owned_dlc: EmptyArray,
     show_bond_rewards: z.boolean().optional(),
+    show_completed: z.boolean().optional(),
     last_modified: z.iso.datetime().default(now),
 });
