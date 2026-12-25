@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { april21 } from "@js/schedule/test/fixtures.js";
 
 import Header from "@components/Header.svelte";
 
@@ -12,9 +13,11 @@ vi.mock("$app/state", () => ({ page }));
 afterEach(cleanup);
 
 function renderHeader(route) {
+    const game = new Game({ schedule: april21.activities });
+
     page.route.id = route;
 
-    render(Header, { props: { game: new Game(), showActiveSchedule() {} } });
+    render(Header, { props: { game, showActiveSchedule() {} } });
 }
 
 describe("the tabs in the header", () => {

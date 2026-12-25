@@ -19,13 +19,13 @@
         fixture.jackFrost,
     ];
 
-    const { raw, reachLevel, stayAwake } = schedule;
+    const { raw, april21, reachLevel, stayAwake } = schedule;
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
-    const game = new Game({ save });
+    const game = new Game({ save, schedule: april21.activities });
     const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
 
     const jackFrostWithPrerequisites = Persona.fromYAML({

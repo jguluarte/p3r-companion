@@ -3,6 +3,7 @@
     import { afterNavigate } from "$app/navigation";
 
     import DLCPacks from "@components/settings/DLCPacks.svelte";
+    import LastSaved from "@components/settings/LastSaved.svelte";
     import BondRewards from "@components/settings/BondRewards.svelte";
 
     let { game } = $props();
@@ -52,7 +53,7 @@
     aria-expanded={isOpen}
     onclick={toggle}
 >
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <g stroke="currentColor" stroke-width="2" fill="none">
             <path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke-linecap="round" />
             <circle cx="15" cy="7" r="2.2" />
@@ -78,4 +79,6 @@
 
     <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
     <BondRewards {game} />
+
+    <LastSaved {game} />
 </settings>

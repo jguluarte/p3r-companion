@@ -1697,6 +1697,7 @@
       text: Open the deepest Monad Passage chest
       trophy: Beyond the Darkness
     - id: 8-3_vibrant-feather
+      flags: [missable]
       location: tartarus
       sub_location: 82F
       text: Defeat the Sky Overseer for the Vibrant Feather
@@ -2381,6 +2382,7 @@
       sub_location: 143F
       text: Open the chest
     - id: 9-22_pentagram-stone
+      flags: [missable]
       location: tartarus
       sub_location: 143F
       text: Defeat the Isolated Castle for the Pentagram Stone

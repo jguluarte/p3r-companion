@@ -85,6 +85,27 @@ describe("a skill's cost", () => {
     });
 });
 
+describe("whether a skill is a party member's skill", () => {
+    test("it is where a party member's own resource pays its cost", () => {
+        const skill = Skill.fromYAML("Jack Brothers", jackBrothers);
+
+        expect(skill.isPartyMemberSkill).toBe(true);
+    });
+
+    test("it isn't where its cost is SP", () => {
+        const skill = Skill.fromYAML("Agi", agi);
+
+        expect(skill.isPartyMemberSkill).toBe(false);
+    });
+
+    test("it isn't for a passive, which has no cost", () => {
+        const fireBoost = { type: SKILL_TYPE.passive };
+        const skill = Skill.fromYAML("Fire Boost", fireBoost);
+
+        expect(skill.isPartyMemberSkill).toBe(false);
+    });
+});
+
 describe("a skill's description", () => {
     test("is left out where no source gives it", () => {
         const { description, ...skill } = agi;

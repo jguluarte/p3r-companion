@@ -67,6 +67,15 @@ test.describe("a new game", () => {
         await expect(skills.getByRole("rowheader")).not.toHaveCount(0);
     });
 
+    test("opens a skill's page from the Skills page", async ({ page }) => {
+        await page.getByRole("link", { name: "Skills" }).click();
+        await page.getByRole("link", { name: "Agi", exact: true }).click();
+
+        const learners = page.getByRole("list", { name: "Learned by" });
+
+        await expect(learners.getByRole("link").first()).toHaveText("Orpheus");
+    });
+
     test("lists more Personas with a DLC pack on", async ({ page }) => {
         await page.getByRole("link", { name: "Personas" }).click();
 

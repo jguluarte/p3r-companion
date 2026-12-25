@@ -110,8 +110,8 @@ From his reviews of the rebuild:
 
 ## While he refactors
 
-He is reworking the core design on his own branch, `svelte-activity-router`,
-in the main checkout: "there have been a number of bad designs that I've let
+He reworks the core design himself, on a branch of his own in the main
+checkout: "there have been a number of bad designs that I've let
 slip by and I need to fix them before we can get any farther."
 
 Chat is his personal code agent on that branch. Coder runs cleanups behind
