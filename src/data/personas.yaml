@@ -170,7 +170,8 @@
 - name: Decarabia
   arcana: fool
   level: 54
-  unlock: Pentagram Stone (Tartarus floor 143, Isolated Castle)
+  prerequisite:
+    activity: 9-22_pentagram-stone
   stats:
     strength: 35
     magic: 35
@@ -188,6 +189,7 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-decarabia-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442715
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/tziah-i
 - name: Loki
   arcana: fool
   level: 69
@@ -281,7 +283,29 @@
     - Metatron
     - Helel
     - Messiah
-  unlock: Colorless Mask (all Social Links maxed)
+  prerequisite:
+    fool: 10
+    magician: 10
+    priestess: 10
+    empress: 10
+    emperor: 10
+    hierophant: 10
+    lovers: 10
+    chariot: 10
+    justice: 10
+    hermit: 10
+    fortune: 10
+    strength: 10
+    hanged man: 10
+    death: 10
+    temperance: 10
+    devil: 10
+    tower: 10
+    star: 10
+    moon: 10
+    sun: 10
+    judgement: 10
+    aeon: 10
   stats:
     strength: 63
     magic: 63
@@ -374,7 +398,9 @@
 - name: Hua Po
   arcana: magician
   level: 19
-  unlock: Small Cheongsam (Elizabeth's request)
+  prerequisite:
+    activity: 10-12_request-77
+    note: Small Cheongsam
   heart_item: Soul Sea Driblet
   stats:
     strength: 8
@@ -396,6 +422,7 @@
     - https://megatenwiki.com/wiki/Gameplay:Hua_Po
     - https://game8.co/games/Persona-3-Reload/archives/442722
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Zorro
   arcana: magician
   level: 22
@@ -514,7 +541,9 @@
 - name: Surt
   arcana: magician
   level: 60
-  unlock: Junpei's Linked Episodes (Baseball Glove)
+  prerequisite:
+    activity: 1-15_junpei-ending
+    note: Baseball Glove
   heart_item: Muspell Rock
   stats:
     strength: 43
@@ -1339,7 +1368,6 @@
     - Forneus
     - Berith
     - Eligor
-  unlock: Forneus + Berith + Eligor
   heart_item: Soul Sea Droplet
   stats:
     strength: 27
@@ -2244,7 +2272,8 @@
 - name: Mothman
   arcana: hermit
   level: 31
-  unlock: Vibrant Feather (from defeating Arcanist Decapitator)
+  prerequisite:
+    activity: 8-3_vibrant-feather
   stats:
     strength: 15
     magic: 25
@@ -2267,6 +2296,7 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442795
     - https://samurai-gamers.com/persona-3-reload/p3re-mothman-persona-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/yabbashah-i
 - name: Dakini
   arcana: hermit
   level: 38
@@ -2313,7 +2343,9 @@
 - name: Nebiros
   arcana: hermit
   level: 52
-  unlock: Marionette (Elizabeth's Request 42)
+  prerequisite:
+    activity: 8-8_request-49
+    note: Marionette
   heart_item: Unholy Wooden Doll
   stats:
     strength: 28
@@ -2334,6 +2366,7 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442798
     - https://samurai-gamers.com/persona-3-reload/p3re-nebiros-persona-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Kumbhanda
   arcana: hermit
   level: 61
@@ -2360,7 +2393,6 @@
 - name: Arahabaki
   arcana: hermit
   level: 68
-  unlock: Screenshot Data
   prerequisite:
     hermit: 10
   heart_item: Clay God Fragment
@@ -2393,7 +2425,6 @@
     - Angel
     - Silky
     - Unicorn
-  unlock: "Special fusion: Angel + Silky + Unicorn"
   heart_item: Soul Sea Driblet
   stats:
     strength: 7
@@ -2535,7 +2566,6 @@
     - Clotho
     - Lachesis
     - Atropos
-  unlock: "Special fusion: Clotho + Lachesis + Atropos"
   heart_item: Second Hand of Fate
   stats:
     strength: 37
@@ -2948,7 +2978,9 @@
 - name: Hell Biker
   arcana: hanged man
   level: 65
-  unlock: Shinjiro's Linked Episodes (Incomplete Form)
+  prerequisite:
+    activity: 10-5_shinjiro-ending
+    note: Incomplete Form
   heart_item: Hell's Muffler
   stats:
     strength: 48
@@ -3327,7 +3359,9 @@
 - name: Byakko
   arcana: temperance
   level: 63
-  unlock: Koromaru's Linked Episodes (Koromaru's Collar)
+  prerequisite:
+    activity: 1-5_koromaru-ending
+    note: Koromaru's Collar
   heart_item: King of Beasts Fang
   stats:
     strength: 45
@@ -4044,7 +4078,9 @@
 - name: Saturnus
   arcana: star
   level: 76
-  unlock: Ryoji's Music Box (all Ryoji Linked Episodes)
+  prerequisite:
+    activity: 12-31_linked-episodes
+    note: Ryoji's Music Box
   heart_item: Black Sun Candle
   stats:
     strength: 43
@@ -4411,7 +4447,9 @@
 - name: Horus
   arcana: sun
   level: 67
-  unlock: Akihiko's Linked Episode complete (Akihiko's Hand Wraps)
+  prerequisite:
+    activity: 1-8_akihiko-ending
+    note: Akihiko's Hand Wraps
   heart_item: Eye of Wadjet
   stats:
     strength: 42
@@ -4542,7 +4580,9 @@
 - name: Michael
   arcana: judgement
   level: 70
-  unlock: Ken's Social Link max (Ken's Silver Key)
+  prerequisite:
+    activity: 1-19_ken-ending
+    note: Ken's Silver Key
   heart_item: Archangel Wings
   stats:
     strength: 56
@@ -4600,8 +4640,8 @@
     - Beelzebub
     - Satan
     - Helel
-  unlock: >-
-    Elizabeth's Request #81; Samael + Abaddon + Beelzebub + Satan + Helel
+  prerequisite:
+    activity: 1-30_request-81
   heart_item: Fallen Angel Wing
   stats:
     strength: 70

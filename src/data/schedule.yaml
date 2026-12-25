@@ -417,6 +417,10 @@
     - request: 13
       flags: [missable]
       text: "Junpei: get the handheld game console, finish the request"
+    - request: 5
+      text: Accept the Elizabeth request and create a Persona at level 13+
+    - request: 6
+      text: Accept the Elizabeth request and create a Persona with Kouha
     - flags: [money, optional]
       location: paulownia mall
       sub_location: club escapade
@@ -917,6 +921,8 @@
 
 - date: 2009-06-13
   after_school:
+    - request: 24
+      text: Accept the Elizabeth request and create a Persona at level 23+
     - type: social
       arcana: moon
       text: Nozomi
@@ -1370,6 +1376,8 @@
   after_school:
     - request: 42
       text: Accept the Elizabeth request
+    - request: 34
+      text: Accept the Elizabeth request and create a Persona with Torrent Shot
     - location: paulownia mall
       sub_location: pharmacy
       text: Buy 4 Super Cat Food
@@ -1688,6 +1696,10 @@
       sub_location: 91F
       text: Open the deepest Monad Passage chest
       trophy: Beyond the Darkness
+    - id: 8-3_vibrant-feather
+      location: tartarus
+      sub_location: 82F
+      text: Defeat the Sky Overseer for the Vibrant Feather
     - id: 8-3_theurgy
       location: tartarus
       text: Use a Theurgy with Aigis
@@ -1764,6 +1776,9 @@
 
 - date: 2009-08-08
   daytime:
+    - id: 8-8_request-49
+      request: 49
+      text: Accept the Elizabeth request and create a Persona at level 38+
     - type: social
       arcana: hanged man
       text: Maiko
@@ -2365,6 +2380,10 @@
       location: tartarus
       sub_location: 143F
       text: Open the chest
+    - id: 9-22_pentagram-stone
+      location: tartarus
+      sub_location: 143F
+      text: Defeat the Isolated Castle for the Pentagram Stone
     - id: 9-22_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -2547,7 +2566,8 @@
 
 - date: 2009-10-05
   evening:
-    - character: shinjiro
+    - id: 10-5_shinjiro-ending
+      character: shinjiro
       episode: ending
       steps:
         - Check his drawer
@@ -2651,6 +2671,10 @@
   daytime:
     - location: naganaki shrine
       text: Fortune for Yukari
+    - id: 10-12_request-77
+      request: 77
+      location: paulownia mall
+      text: Accept the Elizabeth request and walk around the mall with her
   evening:
     - type: stat
       stat: academics
@@ -3731,7 +3755,8 @@
 
 - date: 2010-01-05
   daytime:
-    - character: koromaru
+    - id: 1-5_koromaru-ending
+      character: koromaru
       episode: ending
   evening:
     - type: stat
@@ -3776,7 +3801,8 @@
       trophy: People Person
       rank: 1
   evening:
-    - character: akihiko
+    - id: 1-8_akihiko-ending
+      character: akihiko
       episode: ending
 
 - date: 2010-01-09
@@ -3858,7 +3884,8 @@
       text: Class question
       answers: [Any]
   after_school:
-    - character: junpei
+    - id: 1-15_junpei-ending
+      character: junpei
       episode: ending
   evening:
     - flags: [hangout]
@@ -3911,7 +3938,8 @@
       rank: 7
       answers: [Any, Any, Any]
   evening:
-    - character: ken
+    - id: 1-19_ken-ending
+      character: ken
       episode: ending
 
 - date: 2010-01-20
@@ -4119,7 +4147,8 @@
 - date: 2010-01-30
   after_school:
     - text: Free time
-    - request: 81
+    - id: 1-30_request-81
+      request: 81
       flags: [deadline]
       text: >-
         The Elizabeth request, if it's open (82 requests done):

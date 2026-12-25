@@ -99,6 +99,17 @@ describe("personas.yaml", () => {
 
         expect(unscheduled, "bond ranks the Schedule doesn't have").toEqual([]);
     });
+
+    test("names only activities the Schedule has", () => {
+        const { activities } = Timeline.fromYAML(schedule);
+
+        const named = prerequisites.flatMap((entry) => entry.activity ?? []);
+        const known = activities.map(({ id }) => id);
+
+        const unknown = missing(named, known);
+
+        expect(unknown, "activities the Schedule doesn't have").toEqual([]);
+    });
 });
 
 describe("schedule.yaml", () => {
