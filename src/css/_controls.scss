@@ -1,57 +1,138 @@
 @use "colors" as *;
 @use "type" as *;
+@use "surfaces" as *;
+@use "drawing" as *;
+@use "icons" as *;
 
 $touch-target: 44px;
-$bar-button-size: 36px;
-$settings-button-size: 32px;
 
-@mixin checked-input {
-    background: $now;
-    border-color: $now;
-}
+// A box to tick, drawn at half its touch target, which the label round it
+// gives. Once ticked its outline goes and the tick stays
+$check-box-size: calc($touch-target / 2);
 
 @mixin check-box {
-    $size: calc($touch-target / 2);
+    $edge-width: 1.5px;
 
     appearance: none;
-    display: grid;
     flex: none;
-    place-items: center;
-    width: $size;
-    height: $size;
-    margin: 1px 0 0;
+    position: relative;
+    width: $check-box-size;
+    height: $check-box-size;
+    margin: 0;
 
-    border: 2px solid $text-secondary;
-    border-radius: 6px;
+    border: $edge-width solid $text-secondary;
+    border-radius: 5px;
     cursor: pointer;
 
     &:checked {
-        @include checked-input;
+        border-color: transparent;
 
         &::after {
             content: "";
-            width: 6px;
-            height: calc($size / 2);
-            border: solid $surface-page;
-            border-width: 0 3px 3px 0;
-            transform: rotate(45deg) translate(-1px, -1px);
+            position: absolute;
+            inset: -$edge-width;
+
+            background: $completed;
+            mask: image($tick) center / contain no-repeat;
         }
     }
 }
 
-// one of a row of tabs, such as the app header's sections
-@mixin tab {
-    min-height: $touch-target;
+// A field to type in or choose from, sunk into its surface
+$field-inset: 12px;
 
-    @include label(0.08em);
-    font-size: 12px;
-    color: $text-secondary;
-    text-wrap-mode: nowrap;
+@mixin field {
+    height: $touch-target;
+    padding: 0 $field-inset;
 
-    border-bottom: 3px solid transparent;
+    font: inherit;
+
+    @include step("data");
+    color: $text-primary;
+
+    appearance: none;
+    background: $surface-sunken;
+    border: $rule;
+    border-radius: $control-corner-radius;
+
+    &::placeholder {
+        color: $text-tertiary;
+    }
 }
 
-@mixin selected-tab {
+// the only raised control: Close, and the two saves to pick from
+@mixin button {
+    min-height: $touch-target;
+    padding: 0 16px;
+
+    font: inherit;
+
+    @include step("data");
+    font-weight: 600;
+    color: $text-primary;
+
+    background: $surface-raised;
+    border: $rule;
+    border-radius: $control-corner-radius;
+    cursor: pointer;
+}
+
+// One of the header's sections: its word, with a bar under the current one
+$header-tab-bar: 3px;
+
+@mixin header-tab {
+    font-size: 16px;
+    font-weight: 600;
+    color: $text-secondary;
+    white-space: nowrap;
+
+    border-bottom: $header-tab-bar solid transparent;
+}
+
+@mixin current-header-tab {
     color: $text-primary;
     border-bottom-color: $now;
+}
+
+// A row of a page's tabs, standing on the rule that $stands-on draws: its
+// own, or the top edge of the panel that follows it
+$page-tab-gap: 4px;
+$page-tab-inset: 20px;
+
+@mixin page-tabs {
+    display: flex;
+    gap: $page-tab-gap;
+    border-bottom: $rule;
+}
+
+// One of a page's tabs: its word alone until chosen, then in a box open at
+// its foot, filled with the surface of what it $opens, which breaks the
+// rule it stands on
+@mixin page-tab($opens: $surface-page) {
+    min-height: $touch-target;
+    margin-bottom: -1px;
+    padding: 0 $page-tab-inset;
+
+    font: inherit;
+
+    @include step("data");
+    font-weight: 600;
+    color: $text-secondary;
+    white-space: nowrap;
+
+    background: none;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: $control-corner-radius $control-corner-radius 0 0;
+    cursor: pointer;
+
+    // over the rule, whichever element draws it
+    &[aria-selected="true"] {
+        position: relative;
+
+        color: $text-primary;
+
+        background: $opens;
+        border-color: $edge-strong;
+    }
 }

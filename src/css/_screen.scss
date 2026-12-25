@@ -1,11 +1,42 @@
-@use "sass:math";
-
 $page-width-phone: 520px;
 $page-width-tablet: 724px;
 $page-width-tablet-landscape: 1080px;
 $page-width-desktop: 1400px;
 $page-height-phone: 500px;
-$page-side-margin: 12px;
+
+// between a page and the screen's edges
+$page-gutter: 24px;
+$page-gutter-phone: 16px;
+
+// the gutter at one $side of the screen, clear of a phone's notch
+@function gutter($side, $gutter: $page-gutter) {
+    @return max($gutter, env(safe-area-inset-#{$side}));
+}
+
+// where the page starts at one $side of a bar as wide as the screen, which
+// may be wider than the page
+@function page-inset($side) {
+    $beside-the-page: calc((100% - $page-width-desktop) / 2 + $page-gutter);
+
+    @return max(gutter($side), $beside-the-page);
+}
+
+// What holds the page keeps a gutter from the screen's left and right edges
+@mixin page-gutters {
+    padding-inline: gutter(left) gutter(right);
+
+    @include phone {
+        padding-inline: gutter(left, $page-gutter-phone)
+            gutter(right, $page-gutter-phone);
+    }
+}
+
+// An upright phone, where a page is one narrow column
+@mixin phone {
+    @media (width <= $page-width-phone) {
+        @content;
+    }
+}
 
 // Taller than a phone on its side, so the top of a Persona's page stays in
 // place and what is under it scrolls
@@ -13,12 +44,6 @@ $page-side-margin: 12px;
     @media (height > $page-height-phone) {
         @content;
     }
-}
-
-// $size where the screen is $width wide or wider, and shrinking with the
-// screen below that
-@function shrinks-below($width, $size) {
-    @return min($size, math.div($size, $width) * 100vw);
 }
 
 // A computer or an iPad on its side, the narrowest 1080px wide, with room
@@ -33,14 +58,6 @@ $page-side-margin: 12px;
 // Narrower, a Persona's battle and fusion panels take turns behind its tabs
 @mixin one-panel-at-a-time {
     @media (width < $page-width-tablet-landscape) {
-        @content;
-    }
-}
-
-// An iPad either way up, where a page's search stays over its list as it
-// scrolls. A phone either way up is too short for that
-@mixin search-stays-in-view {
-    @media (width >= $page-width-tablet) and (height > $page-height-phone) {
         @content;
     }
 }

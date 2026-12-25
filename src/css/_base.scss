@@ -1,7 +1,6 @@
 @use "colors" as *;
 @use "type" as *;
 @use "screen" as *;
-@use "surfaces" as *;
 @use "controls" as *;
 
 * {
@@ -10,15 +9,18 @@
 }
 
 body {
+    font-family: $font;
+
+    @include step("body");
+    font-variant-numeric: tabular-nums lining-nums;
     color: $text-primary;
-    font: 16px/#{$body-line-height} $body-font;
 
     &:has(save-conflict) {
         overflow: hidden;
     }
 
     // the settings' overlay shows only at phone width
-    @media (width <= $page-width-phone) {
+    @include phone {
         &:has(overlay) {
             overflow: hidden;
         }
@@ -30,39 +32,18 @@ a {
     text-decoration: none;
 }
 
-acronym {
-    text-transform: capitalize;
-}
-
-h2 {
-    @include title;
+// the browser hides a title outside the document's head
+title {
+    display: block;
 }
 
 button {
-    font: 600 15px $body-font;
-    min-height: $touch-target;
-    padding: 0 14px;
-    border-radius: 10px;
-    border: $hairline;
-    background: $surface-box;
-    color: $text-primary;
-    cursor: pointer;
+    @include button;
 }
-
-$field-inset: 12px;
 
 input[type="search"],
 select {
-    min-height: $touch-target;
-    padding: 0 $field-inset;
-
-    font: inherit;
-    color: $text-primary;
-
-    appearance: none;
-    background: $surface-page;
-    border: $hairline;
-    border-radius: 8px;
+    @include field;
 }
 
 input[type="search"] {

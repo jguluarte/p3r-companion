@@ -1,67 +1,110 @@
 @use "colors" as *;
 @use "type" as *;
+@use "screen" as *;
 @use "surfaces" as *;
-@use "tags" as *;
+@use "marks" as *;
+@use "table" as *;
 @use "skill-details" as *;
 
 main {
-    // a skill's own page, headed by its name, type and cost as a page's title
+    // A skill's own page: its name, the facts about it, then what it does
     > skill {
         display: grid;
+        gap: $label-gap;
+        padding-top: $panel-inset;
 
         @include skill-details;
 
         header {
             display: flex;
+            flex-wrap: wrap;
             align-items: baseline;
-            gap: $box-gap;
+            gap: 4px $column-gap;
 
-            @include title;
+            name {
+                flex-basis: 100%;
+
+                @include title;
+            }
+        }
+
+        cost {
+            @include fact;
+        }
+
+        description {
+            max-width: 60ch;
+
+            @include step("body");
+            color: $text-primary;
         }
     }
 
-    // who has the skill: the Personas that learn it, or for a skill no Persona
-    // learns, the party member who uses it
+    // Who has the skill: the Personas that learn it, or for a skill no
+    // Persona learns, the party member who uses it
     > learners,
     > used-by {
-        display: grid;
-        gap: $box-gap;
-        margin-block: $box-gap;
-
-        @include box;
+        margin-bottom: $column-gap;
 
         header {
             grid-column: 1 / -1;
+            margin-block: $section-gap $label-gap;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-label;
         }
     }
 
-    // each Persona by the level it learns the skill at, as a Persona's moves
-    // are listed
+    // each Persona by the level it learns the skill at, as a Persona's
+    // moves are listed, with how many there are at the far end of the rule
     > learners {
-        grid-template-columns: [learned] auto [name] 1fr;
+        @include table([learned] 56px [name] 1fr [arcana] 150px);
+
+        @include phone {
+            grid-template-columns: [learned] 56px [name] 1fr;
+        }
+
+        count {
+            order: 1;
+
+            @include step("data");
+            @include value;
+            letter-spacing: 0;
+        }
 
         persona {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: subgrid;
-            align-items: baseline;
+            @include table-row;
+            @include opens-a-page;
+            @include registered-name;
+
+            @include phone {
+                align-content: center;
+                min-height: $tall-row-height;
+            }
         }
 
         level {
-            @include tag;
-            text-align: center;
+            @include fact;
         }
 
-        a {
-            @include persona-link;
+        name {
+            @include row-name;
+        }
+
+        arcana {
+            @include phone {
+                grid-column: name;
+            }
         }
 
         hidden {
             grid-column: 1 / -1;
-            color: $text-secondary;
+            margin-top: $label-gap;
+
+            @include field-label;
         }
+    }
+
+    > used-by {
+        display: grid;
     }
 }

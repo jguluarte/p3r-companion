@@ -2,82 +2,91 @@
 @use "type" as *;
 @use "screen" as *;
 @use "surfaces" as *;
+@use "controls" as *;
+@use "drawing" as *;
+@use "icons" as *;
+@use "table" as *;
 @use "skill-details" as *;
 
-// ===========================
-// Skills
-// ===========================
-
-search {
-    display: flex;
-    gap: 8px;
-    margin-bottom: $box-gap;
-
-    select {
-        flex: none;
-    }
-}
-
+// The skill list: one table of every skill, sorted from its column heads
+// and filtered from the fields under them
 skill-list {
-    $columns: [name] auto [type] auto;
+    $columns: [name] 240px [type] 180px [cost] 96px;
 
-    --cell-inset: 10px;
+    @include table($columns [description] 1fr);
+    margin-block: $panel-inset $column-gap;
 
-    display: grid;
-    grid-template-columns: $columns [cost] auto [description] 1fr;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: $box-gap;
-    font-size: 14px;
-
-    @include list-box;
-
-    // on a phone a skill's description runs under its name, type and cost
-    @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
-        grid-template-columns: $columns [cost] 1fr;
+    @media (width < $page-width-tablet-landscape) {
+        grid-template-columns:
+            [name] 220px [type] 150px [cost] 88px
+            [description] 1fr;
     }
 
-    columns,
-    skill {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: subgrid;
-        padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
+    // on a phone a skill's effect runs under its name
+    @media (width < $page-width-tablet) {
+        grid-template-columns: [name] 1fr [type] 112px [cost] 72px;
+    }
+
+    list-head {
+        @include table-head;
+    }
+
+    name {
+        grid-column: name;
+    }
+
+    type {
+        grid-column: type;
+    }
+
+    cost {
+        grid-column: cost;
+        justify-self: end;
+    }
+
+    description {
+        grid-column: description;
+
+        @media (width < $page-width-tablet) {
+            grid-column: name / -1;
+        }
     }
 
     columns {
-        position: sticky;
-        top: var(--header-height);
-        align-items: center;
+        @include column-heads;
 
-        @include label;
-        color: $text-secondary;
-        background: $surface-box;
-
+        // a head that sorts is its word and an arrow: both ways until its
+        // column is the sorted one, then the way it runs
         button {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            min-height: $touch-target;
             padding: 0;
 
             font: inherit;
-            letter-spacing: inherit;
-            text-transform: inherit;
             color: inherit;
 
             background: none;
-            border: none;
+            border: 0;
+
+            &::after {
+                content: "";
+
+                @include drawn($sort-arrows, 10px);
+            }
         }
 
         [aria-sort] button {
             color: $text-primary;
-        }
 
-        [aria-sort="ascending"] button::after {
-            content: " ↑" / "";
+            &::after {
+                @include drawn($sort-arrow, 10px, $now);
+            }
         }
 
         [aria-sort="descending"] button::after {
-            content: " ↓" / "";
+            rotate: 180deg;
         }
 
         description {
@@ -87,34 +96,42 @@ skill-list {
         }
     }
 
-    skill {
-        align-items: baseline;
-        row-gap: 2px;
-        padding-block: 10px;
-        border-top: $hairline;
-        border-left-color: var(--type-color);
+    filters {
+        @include filters;
 
-        @include skill-details;
-
-        name a {
-            text-decoration: underline;
-            text-decoration-color: tint(var(--type-color), 70%);
-            text-underline-offset: $underline-offset;
+        // on a phone the type's column is too narrow to read a type in
+        type {
+            @media (width < $page-width-tablet) {
+                grid-column: type / -1;
+            }
         }
 
-        description {
-            @media (width < $page-width-tablet) {
-                grid-column: name / -1;
+        select[data-type] {
+            border-color: $now;
+        }
+
+        // a chosen type shows in its own colour
+        @each $type, $color in $skill-type-colors {
+            select[data-type="#{$type}"] {
+                color: $color;
             }
         }
     }
 
-    none {
-        grid-column: 1 / -1;
-        padding: 12px var(--cell-inset);
+    skill {
+        @include table-row;
+        @include opens-a-page;
+        align-items: baseline;
+        padding-block: $label-gap;
+
+        @include skill-details;
+    }
+
+    // what the page says while no skill is listed
+    & + none {
+        display: block;
+        padding: $column-gap $table-inset;
 
         color: $text-secondary;
-
-        border-top: $hairline;
     }
 }

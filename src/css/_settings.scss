@@ -4,29 +4,24 @@
 @use "surfaces" as *;
 @use "controls" as *;
 
-// ===========================
-// Settings
-// ===========================
-
+// The glyph that opens the settings, in a full touch target with no
+// outline, its drawing on the page's left edge
 button.settings {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    width: $settings-button-size;
-    min-height: $settings-button-size;
-    padding: 0;
-    background: $surface-page;
+    $glyph-size: 20px;
 
-    // the touch target reaches past the drawn button
-    &::before {
-        content: "";
-        position: absolute;
-        inset: calc((100% - $touch-target) / 2);
-    }
+    display: grid;
+    place-items: center;
+    width: $touch-target;
+    margin-left: calc(($glyph-size - $touch-target) / 2);
+    padding: 0;
+
+    color: $text-secondary;
+
+    background: none;
+    border: 0;
 
     &[aria-expanded="true"] {
-        border-color: $now;
+        color: $text-primary;
     }
 }
 
@@ -37,22 +32,27 @@ overlay:has(+ settings) {
     }
 }
 
+// The settings, a sheet of sections with a row for each setting
 settings {
-    $screen-margin: 8px;
+    $sheet-width: 480px;
+    $sheet-inset: 20px;
+    $sheet-gap: 8px;
+    $setting-height: 52px;
 
     position: absolute;
     z-index: $overlay-layer;
-    top: calc(100% + 6px);
-    left: $screen-margin;
-    width: min(440px, 100vw - 2 * $screen-margin);
+    top: calc(100% + $sheet-gap);
+    left: page-inset(left);
+    width: $sheet-width;
+    max-height: calc(100dvh - 100% - 2 * $sheet-gap);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 0 16px 14px;
+    padding: 0 $sheet-inset $sheet-inset;
 
-    @include raised-surface;
+    @include sheet;
 
-    @media (width <= $page-width-phone) {
-        @include centered-box;
+    @include phone {
+        @include centered-sheet($page-width-phone);
         width: auto;
         max-height: 85dvh;
     }
@@ -63,16 +63,15 @@ settings {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 8px 0 4px;
-        margin-bottom: 4px;
+        padding-block: 12px;
 
-        background: $surface-box;
-        border-bottom: $hairline;
+        background: $surface-raised;
     }
 
     h2 {
         margin: 0;
-        font-size: 20px;
+
+        @include date;
     }
 
     dlc-packs,
@@ -80,37 +79,45 @@ settings {
         display: block;
 
         header {
-            padding-block: 12px 4px;
+            margin-block: $label-gap 0;
 
-            @include subheading;
-            font-size: 12px;
+            @include section-label;
         }
 
         label {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            min-height: $touch-target;
+            gap: $label-gap;
+            min-height: $setting-height;
 
-            border-top: $hairline;
+            border-bottom: $hairline;
             cursor: pointer;
         }
     }
 
-    last-saved {
-        display: block;
-        padding-top: 12px;
-
-        font-size: 13px;
-        color: $text-secondary;
-
-        border-top: $hairline;
+    bond-rewards header {
+        margin-top: $column-gap;
     }
 
+    last-saved {
+        display: block;
+        margin-top: $sheet-inset;
+
+        @include field-label;
+
+        time {
+            margin-left: 6px;
+
+            @include step("data");
+            @include value;
+        }
+    }
+
+    // round, as an iPad's own: its thumb slides across once it is on
     [role="switch"] {
-        $track-width: $touch-target;
-        $track-height: 26px;
+        $track-width: 52px;
+        $track-height: 32px;
         $thumb-inset: 3px;
 
         appearance: none;
@@ -120,8 +127,8 @@ settings {
         height: $track-height;
         margin: 0;
 
-        background: $surface-page;
-        border: $hairline;
+        background: $surface-sunken;
+        border: $rule;
         border-radius: calc($track-height / 2);
         cursor: pointer;
 
@@ -137,11 +144,12 @@ settings {
         }
 
         &:checked {
-            @include checked-input;
+            background: $now;
+            border-color: $now;
 
             &::after {
                 translate: $track-width - $track-height;
-                background: $surface-page;
+                background: $surface-sunken;
             }
         }
     }

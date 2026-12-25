@@ -1,0 +1,82 @@
+@use "sass:string";
+
+// A drawing is SVG shapes on a 24 by 24 grid, in one ink. A mask cuts it
+// from its element's colour, so one drawing takes any colour and the page
+// carries no image file
+
+@function -replaced($text, $search, $with) {
+    $at: string.index($text, $search);
+
+    @if not $at {
+        @return $text;
+    }
+
+    $before: string.slice($text, 1, $at - 1);
+    $after: string.slice($text, $at + string.length($search));
+
+    @return $before + $with + -replaced($after, $search, $with);
+}
+
+// a filled outline, said in as many pieces as read well. Where one of its
+// parts lies inside another, the inner one is a hole
+@function path($pieces...) {
+    $d: "";
+
+    @each $piece in $pieces {
+        $d: $d + $piece;
+    }
+
+    @return "<path fill-rule='evenodd' d='#{$d}'/>";
+}
+
+@function rect($x, $y, $width, $height, $corner: 0) {
+    $at: "x='#{$x}' y='#{$y}' width='#{$width}' height='#{$height}'";
+
+    @return "<rect #{$at} rx='#{$corner}'/>";
+}
+
+@function circle($radius) {
+    @return "<circle cx='12' cy='12' r='#{$radius}'/>";
+}
+
+// shapes drawn as lines with round ends, where they would be filled
+@function stroked($shapes, $width: 2.5) {
+    $line: "stroke-width='#{$width}' stroke-linecap='round'";
+    $pen: "fill='none' stroke='black' #{$line} stroke-linejoin='round'";
+
+    @return "<g #{$pen}>#{$shapes}</g>";
+}
+
+// shapes turned about the grid's centre, after an optional move
+@function turned($shapes, $degrees, $moved: 0 0) {
+    $move: "translate(#{$moved}) rotate(#{$degrees} 12 12)";
+
+    @return "<g transform='#{$move}'>#{$shapes}</g>";
+}
+
+// the drawing as the image a mask takes
+@function image($shapes) {
+    $box: "xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'";
+    $svg: "<svg #{$box}>#{$shapes}</svg>";
+    $svg: -replaced($svg, "<", "%3C");
+    $svg: -replaced($svg, ">", "%3E");
+    $svg: -replaced($svg, "#", "%23");
+
+    @return url("data:image/svg+xml,#{$svg}");
+}
+
+// $image cut $size square from a colour: the element's own text colour
+// unless told another
+@mixin cut($image, $size, $color: currentcolor) {
+    flex: none;
+    width: $size;
+    height: $size;
+
+    background: $color;
+    mask: $image center / contain no-repeat;
+}
+
+// a drawing $size square
+@mixin drawn($drawing, $size, $color: currentcolor) {
+    @include cut(image($drawing), $size, $color);
+}

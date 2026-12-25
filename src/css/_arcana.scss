@@ -1,11 +1,15 @@
 @use "colors" as *;
-
-// ===========================
-// Arcana
-// ===========================
+@use "marks" as *;
 
 @each $arcana, $color in $arcana-colors {
     [data-arcana="#{$arcana}"] {
         --arcana-color: #{$color};
     }
+}
+
+// An Arcana reads the same wherever it shows: its diamond, then its name.
+// A column headed Arcana names no Arcana, so it has no colour to take
+[data-arcana] arcana,
+arcana[data-arcana] {
+    @include arcana-label;
 }

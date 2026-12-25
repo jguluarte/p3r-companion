@@ -1,0 +1,81 @@
+@use "colors" as *;
+@use "type" as *;
+@use "screen" as *;
+@use "surfaces" as *;
+
+// A table is one grid: its head and every row sit on the same columns, a
+// table inset in from its edges
+$table-inset: 12px;
+$table-column-gap: 16px;
+
+@mixin table($columns) {
+    display: grid;
+    grid-template-columns: $columns;
+    column-gap: $table-column-gap;
+}
+
+// one line of a table, its cells on the table's columns
+@mixin table-line {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    column-gap: $table-column-gap;
+    align-items: center;
+    padding-inline: $table-inset;
+}
+
+// The band that heads a table: its column heads, then its filters, each
+// under the column it filters. On an iPad it stays under the header as the
+// rows scroll, and on a phone it scrolls away with them
+@mixin table-head {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+
+    background: $surface-box;
+    border-bottom: $rule;
+
+    @media (width > $page-width-phone) and (height > $page-height-phone) {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 1;
+    }
+}
+
+@mixin column-heads {
+    @include table-line;
+    min-height: 40px;
+
+    @include column-head;
+}
+
+// a filter that is set is edged in the colour of what is on
+@mixin filters {
+    @include table-line;
+    padding-bottom: $table-inset;
+
+    input,
+    select {
+        width: 100%;
+    }
+
+    input:not(:placeholder-shown) {
+        border-color: $now;
+    }
+}
+
+// a row, divided from the next by a hairline
+@mixin table-row {
+    @include table-line;
+    min-height: $row-height;
+
+    border-bottom: $hairline;
+}
+
+// what a table says while it has no row
+@mixin no-rows {
+    grid-column: 1 / -1;
+    padding: $column-gap $table-inset;
+
+    color: $text-secondary;
+}

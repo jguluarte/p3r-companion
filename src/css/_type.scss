@@ -1,63 +1,146 @@
+@use "sass:list";
+@use "sass:map";
 @use "colors" as *;
+@use "screen" as *;
 
-$body-font:
-    -apple-system, "BlinkMacSystemFont", "Segoe UI", roboto, oxygen, ubuntu,
-    cantarell, sans-serif;
-$mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
-$label-font: 700 11px $mono-font;
-$title-tracking: 0.01em;
-$body-line-height: 1.45;
+// One face for the whole page. Size, weight, case and colour make each kind
+// of label
+$font:
+    system-ui,
+    -apple-system,
+    "Helvetica Neue",
+    arial,
+    sans-serif;
+
+// The scale: each step's size over its line height
+$type-steps: (
+    "title": 30px 36px,
+    "phone-title": 26px 32px,
+    "date": 22px 28px,
+    "body": 17px 24px,
+    "data": 15px 20px,
+    "label": 13px 18px,
+    "small": 12px 16px,
+    "tag": 11px 14px,
+    "micro": 10px 12px,
+);
 
 $underline-offset: 3px;
 
-@mixin label($tracking: 0.06em) {
-    font: $label-font;
-    letter-spacing: $tracking;
-    text-transform: uppercase;
+@function line-height($step) {
+    @return list.nth(map.get($type-steps, $step), 2);
 }
 
-@mixin subheading {
+@mixin step($name) {
+    font-size: list.nth(map.get($type-steps, $name), 1);
+    line-height: line-height($name);
+}
+
+// what a page is about: a Persona, a skill, the month
+@mixin title {
+    @include step("title");
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: $text-primary;
+
+    @include phone {
+        @include step("phone-title");
+    }
+}
+
+// a day's date, and the title of a sheet drawn over the page
+@mixin date {
+    @include step("date");
+    font-weight: 700;
+    color: $text-primary;
+}
+
+// the name that heads a row, such as a Persona's in the list
+@mixin row-name {
+    @include step("body");
+    font-weight: 600;
+}
+
+// a fact's value, said after its field label
+@mixin value {
+    font-weight: 600;
+    color: $text-primary;
+}
+
+// what a fact is, in a quiet word before its value: "Lvl" before 8
+@mixin field-label {
+    @include step("label");
+    color: $text-secondary;
+}
+
+// a fact about something: its field label, then its value in $value
+$fact-gap: 6px;
+
+@mixin fact($value: "value") {
+    display: inline-flex;
+    align-items: baseline;
+    gap: $fact-gap;
+
+    @include field-label;
+    white-space: nowrap;
+
+    #{$value} {
+        @include step("data");
+        @include value;
+    }
+}
+
+// the capitals that head a section of a page, such as Stats, with a rule
+// running from them to the section's edge
+@mixin section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    @include step("small");
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: $text-secondary;
+
+    &::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid $edge;
+    }
 }
 
-// what a fact is, such as a Persona's level, in plain words by its value
-@mixin field-label {
+// a table's column head, in the band over its rows
+@mixin column-head {
+    @include step("small");
+    font-weight: 600;
+    color: $text-tertiary;
+}
+
+// what kind of thing something is, such as a skill's type, in the kind's
+// colour
+@mixin classification {
+    @include step("tag");
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+// the time of day a group of Schedule lines belongs to
+@mixin time-of-day {
+    @include step("label");
+    font-weight: 600;
     color: $text-secondary;
 }
 
-@mixin title {
-    margin: 26px 4px 8px;
-
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: $title-tracking;
-    color: $now;
-}
-
-@mixin time-of-day {
-    @include label(0.05em);
-    line-height: 1.3;
-}
-
-@mixin persona-link {
+// a name inside a line that opens its page
+@mixin link {
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: tint(var(--arcana-color), 70%);
+    text-decoration: underline 1px $edge-strong;
     text-underline-offset: $underline-offset;
 }
 
-// an Arcana's name in its colour, such as the one heading a Persona's page
-@mixin arcana-name {
-    font-weight: 600;
-    text-transform: capitalize;
-    color: var(--arcana-color);
-}
-
-// an activity's words once it is completed
+// an activity's words once it is completed, and a prerequisite's once met
 @mixin completed {
-    color: $text-secondary;
-    text-decoration: line-through;
+    color: $text-tertiary;
 }

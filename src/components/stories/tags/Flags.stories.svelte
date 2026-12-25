@@ -26,10 +26,21 @@
     const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
 
     const day = dayOf({ date, evening });
+
+    const checkEach = (main) =>
+        main.querySelectorAll("input").forEach((line) => line.checked = true);
 </script>
 
 <Story name="Flags" asChild>
     <main>
+        <month>
+            <Day {day} />
+        </month>
+    </main>
+</Story>
+
+<Story name="Completed" asChild>
+    <main {@attach checkEach}>
         <month>
             <Day {day} />
         </month>

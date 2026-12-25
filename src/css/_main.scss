@@ -1,9 +1,5 @@
 @use "screen" as *;
 
-// ===========================
-// Main
-// ===========================
-
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
 :has(> main > persona > battle) {
@@ -17,8 +13,8 @@
 main {
     max-width: $page-width-desktop;
     margin: auto;
-    padding: 0 max($page-side-margin, env(safe-area-inset-right)) 0
-        max($page-side-margin, env(safe-area-inset-left));
+
+    @include page-gutters;
 
     &:focus-visible {
         outline: none;

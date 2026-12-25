@@ -1,33 +1,53 @@
+@use "sass:map";
 @use "colors" as *;
 @use "type" as *;
+@use "drawing" as *;
+@use "icons" as *;
 
-// a skill's name, type, cost and description, in the colour of its type
-@mixin skill-details {
-    @each $type, $color in $skill-type-colors {
+// A skill carries its type's colour and icon wherever it shows: in the
+// list, on its own page, and as a Persona's move
+@each $type, $color in $skill-type-colors {
+    skill,
+    move {
         &[data-type="#{$type}"] {
             --type-color: #{$color};
+            --type-icon: #{image(map.get($skill-type-icons, $type))};
+        }
+    }
+}
+
+// a skill's name, type, cost and effect. Only its type is in colour: its
+// icon, then its word
+@mixin skill-details {
+    name {
+        @include row-name;
+    }
+
+    // the word keeps the row's baseline, and the icon centres on the word
+    type {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+
+        @include classification;
+        color: var(--type-color);
+
+        &::before {
+            content: "";
+            align-self: center;
+
+            @include cut(var(--type-icon), 16px);
         }
     }
 
-    name {
-        font-weight: 600;
-        color: var(--type-color);
-    }
-
-    type {
-        @include label;
-        color: var(--type-color);
-    }
-
     cost {
-        font: 0.8em $mono-font;
-        color: $text-secondary;
-        text-wrap-mode: nowrap;
+        @include step("data");
+        font-weight: 600;
+        white-space: nowrap;
     }
 
     description {
-        font-size: 0.875em;
-        font-style: italic;
+        @include step("data");
         color: $text-secondary;
     }
 }

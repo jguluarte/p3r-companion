@@ -2,16 +2,12 @@
 @use "type" as *;
 @use "surfaces" as *;
 
-// ===========================
-// Save conflict
-// ===========================
-
 overlay {
     position: fixed;
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($surface-page, 50%);
+    background: tint($surface-sunken, 60%);
     backdrop-filter: blur(4px);
 
     // fixed doesn't cover the page while iOS scrolls it, so on touch
@@ -24,36 +20,42 @@ overlay {
     }
 }
 
+// The pick between two saves. Each save is one choice to press: which save
+// it is, over when it was made, and neither is the stronger
 save-conflict {
-    @include centered-box;
+    $sheet-width: 440px;
+    $sheet-inset: 20px;
+    $choice-height: 72px;
+
+    @include centered-sheet($sheet-width);
     z-index: $overlay-layer;
-    padding: 20px;
+    display: grid;
+    gap: $label-gap;
+    padding: $sheet-inset;
 
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-
-    @include raised-surface;
-
-    header,
-    save {
-        flex-basis: 100%;
-    }
+    @include sheet;
 
     header {
-        @include title;
-        margin: 0;
-    }
-
-    save {
-        color: $text-secondary;
-    }
-
-    time {
-        color: $text-primary;
+        @include date;
     }
 
     button {
-        flex: 1;
+        display: grid;
+        align-content: center;
+        min-height: $choice-height;
+
+        text-align: left;
+    }
+
+    save {
+        @include field-label;
+        font-weight: 400;
+    }
+
+    time {
+        display: block;
+
+        @include row-name;
+        color: $text-primary;
     }
 }

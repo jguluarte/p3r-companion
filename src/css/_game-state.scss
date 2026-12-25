@@ -1,50 +1,31 @@
 @use "colors" as *;
 @use "type" as *;
-@use "screen" as *;
-@use "controls" as *;
 
-// ===========================
-// Game state
-// ===========================
-
+// The game's date and time of day, which opens the Schedule at that day.
+// The time of day is live, so it takes the colour of now
 .game-state {
-    flex: 1;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+    display: grid;
+    grid-auto-flow: column;
+    align-items: baseline;
+    align-content: center;
+    gap: 6px;
     padding: 0 8px;
 
-    font: 13px/1.2 $body-font;
-    text-align: left;
+    font-weight: 400;
     color: $text-secondary;
+    white-space: nowrap;
 
-    background: $surface-page;
-    border-color: transparent;
+    background: none;
+    border: 0;
 
-    &:hover {
-        border-color: $edge;
-    }
-
-    @media (width >= $page-width-tablet) {
-        font-size: 15px;
-    }
-
-    @media (width < $page-width-tablet) {
-        min-height: $bar-button-size;
-        border-color: $edge;
-    }
-
-    b {
+    date {
+        font-size: 20px;
+        font-weight: 700;
         color: $text-primary;
-        font-weight: 600;
     }
 
     time-of-day {
         @include time-of-day;
-
-        @media (width >= $page-width-tablet) {
-            font-size: 13px;
-        }
+        color: $now;
     }
 }

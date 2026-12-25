@@ -52,8 +52,9 @@ $soft-violet: #ad9efe;
 $iris: #bab4f8;
 $silver-lilac: #dddaf7;
 $blue-violet: #818ffe;
+$slate-blue: #5f749e;
 $indigo: #738de9;
-$clear-blue: #5f9dff;
+$sky-blue: #6db3ff;
 $light-steel-blue: #a9b8d8;
 $steel: #94b6ce;
 $frost: #b4ebff;
@@ -66,7 +67,7 @@ $spring-green: #5be9a2;
 $leaf-green: #6ace7c;
 $light-green: #8fdc7a;
 
-// Signals: what he can lose, what to take care over, and money
+// Signals: what can be lost, what to take care over, and money
 $missable: $cherry;
 $caution: $amber;
 $money: $sunflower;
@@ -74,27 +75,17 @@ $money: $sunflower;
 // The words on a signal's plate
 $ink-on-signal: $surface-sunken;
 
+// The tick left on a completed line and a met prerequisite
+$completed: $slate-blue;
+
 // The Dark Hour, and the tower it opens
 $night: $wisteria;
 
 // Persona lines, in the Velvet Room's blue
 $compendium: $blue-violet;
 
-// Tags
-$dlc: $text-secondary;
-$story: $text-secondary;
-
-// Schedule entries with no type
-$plain: $edge-strong;
-
 // A trophy's name on the line that earns it
 $trophy: $sunflower;
-
-// Stat bars
-$bar-track: $surface-sunken;
-
-// The grey a normal affinity fades its element into
-$affinity-normal: $edge-strong;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
@@ -109,7 +100,7 @@ $arcana-colors: (
     "emperor": $magenta,
     "hierophant": $parchment,
     "lovers": $rose,
-    "chariot": $clear-blue,
+    "chariot": $sky-blue,
     "justice": $steel,
     "hermit": $olive-drab,
     "fortune": $chartreuse,
@@ -153,10 +144,10 @@ $skill-type-colors: map.merge(
     )
 );
 
-// Schedule types, keyed as schedule.yaml names them
 // The stats a stat activity raises, all coloured as "stat"
 $social-stats: academics, charm, courage;
 
+// Schedule types, keyed as schedule.yaml names them
 $schedule-color: (
     "stat": $carnation,
     "job": $sunflower,
@@ -166,10 +157,12 @@ $schedule-color: (
     "linked episode": $watermelon,
 );
 
-// Flags that colour their line, keyed as constants.js names them
-$flag-color: (
-    "money": $money,
+// Flags that warn, keyed as constants.js names them, the gravest first
+$signal-colors: (
+    "missable": $missable,
+    "deadline": $caution,
     "warning": $caution,
+    "money": $money,
 );
 
 // Places, keyed as schedule.yaml names them

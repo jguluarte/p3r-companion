@@ -1,28 +1,31 @@
 @use "colors" as *;
 @use "screen" as *;
 
+// A hairline divides one row from the next. A rule is what a table's head,
+// a day or a row of tabs stands on, and the outline of anything boxed
 $hairline: 1px solid $edge;
+$rule: 1px solid $edge-strong;
 
-$box-gap: 12px;
-$box-inset: 12px;
-$box-corner-radius: 10px;
+$panel-corner-radius: 10px;
+$control-corner-radius: 8px;
 
-// the box each of a Persona's panels and a Social Bond's card is drawn in
-@mixin box {
-    padding: $box-inset;
+// between two columns set side by side, and over a section's label
+$column-gap: 24px;
+$section-gap: 32px;
+$label-gap: 12px;
 
+// a row of a table, and one that holds two lines
+$row-height: 48px;
+$tall-row-height: 56px;
+
+// The few things drawn in a box: what is switched between, such as a
+// tabbed panel, and the strip of a Persona's affinities
+$panel-inset: 16px;
+
+@mixin panel {
     background: $surface-box;
-    border: $hairline;
-    border-radius: $box-corner-radius;
-}
-
-// the box a list of rows, such as the Persona list, is drawn in, its rows
-// running to its edges
-@mixin list-box {
-    background: $surface-box;
-    border: $hairline;
-    border-radius: 12px;
-    overflow: clip;
+    border: $rule;
+    border-radius: $panel-corner-radius;
 }
 
 // the header stays over the page as it scrolls, and the overlay covers both.
@@ -31,19 +34,35 @@ $box-corner-radius: 10px;
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
 
-// a surface drawn above the page, such as the settings
-@mixin raised-surface {
-    background: $surface-box;
-    border: $hairline;
-    border-radius: 14px;
+// a sheet drawn over the page, such as the settings
+@mixin sheet {
+    background: $surface-raised;
+    border: $rule;
+    border-radius: $panel-corner-radius;
     box-shadow: 0 16px 40px $shadow;
 }
 
-// a box centered over the overlay, a page side margin from the screen's edges
-@mixin centered-box {
+// a sheet centered over the overlay, a page gutter from the screen's edges
+@mixin centered-sheet($width) {
     position: fixed;
-    inset: 0 $page-side-margin;
+    inset: 0 $page-gutter-phone;
     height: fit-content;
-    max-width: $page-width-phone;
+    max-width: $width;
     margin: auto;
+}
+
+// a row that opens a page: the link in its name is stretched over it, and
+// it darkens while pressed
+@mixin opens-a-page {
+    position: relative;
+
+    &:active {
+        background: $surface-box;
+    }
+
+    name a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
 }

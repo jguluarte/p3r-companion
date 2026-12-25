@@ -1,18 +1,11 @@
 @use "controls" as *;
 
-// ===========================
-// Tabs
-// ===========================
+// A page's tabs, wherever they are: a row standing on a rule, the chosen
+// one boxed and open to what it shows
+tablist {
+    @include page-tabs;
+}
 
-// a tab that shows its panel, in the look of the header's sections
 [role="tab"] {
-    background: none;
-    border: 0;
-    border-radius: 0;
-
-    @include tab;
-
-    &[aria-selected="true"] {
-        @include selected-tab;
-    }
+    @include page-tab;
 }

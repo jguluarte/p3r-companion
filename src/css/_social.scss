@@ -1,79 +1,158 @@
 @use "colors" as *;
 @use "type" as *;
+@use "screen" as *;
 @use "surfaces" as *;
-@use "tags" as *;
+@use "marks" as *;
+@use "table" as *;
 
-// ===========================
-// Social
-// ===========================
-
+// What a Social Bond is for, said once over the bonds
 bonus {
     display: block;
-    margin: 0 4px $box-gap;
+    margin-block: $panel-inset $label-gap;
 
-    font-size: 14px;
-    font-style: italic;
+    @include step("data");
     color: $text-secondary;
 }
 
+// The Social Bonds: a row each, its rank counted in pips of its Arcana's
+// colour. The reward's column is there only while Settings shows rewards
 social-bond-list {
-    $narrowest-card: 300px;
+    $columns: [arcana] 160px [character] 1fr [rank] 240px;
+    $columns-portrait: [arcana] 140px [character] 1fr [rank] 220px;
+    $columns-phone: [character] 1fr [rank] auto;
 
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax($narrowest-card, 1fr));
-    gap: $box-gap;
-    margin-bottom: $box-gap;
-}
+    @include table($columns);
+    margin-bottom: $column-gap;
 
-social-bond {
-    @include box;
+    &:has(reward) {
+        grid-template-columns: $columns [reward] 1fr;
+    }
 
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 8px;
+    // an upright iPad has no room for the reward's column, so the reward
+    // goes under the character
+    @media (width < $page-width-tablet-landscape) {
+        &,
+        &:has(reward) {
+            grid-template-columns: $columns-portrait;
+        }
+    }
 
-    border-left: 3px solid var(--arcana-color);
+    // and on a phone the Arcana does too
+    @include phone {
+        &,
+        &:has(reward) {
+            grid-template-columns: $columns-phone;
+        }
+    }
 
     arcana {
-        @include tag;
+        grid-column: arcana;
 
-        --tag-color: var(--arcana-color);
-
-        justify-self: start;
-        border-radius: $arcana-corner-radius;
-    }
-
-    rank {
-        @include label;
-        color: $text-secondary;
-    }
-
-    character,
-    reward {
-        grid-column: 1 / -1;
+        @include phone {
+            grid-column: 1 / -1;
+        }
     }
 
     character {
-        font-size: 20px;
-        font-weight: 700;
+        grid-column: character;
+    }
+
+    rank {
+        grid-column: rank;
     }
 
     reward {
-        font-size: 14px;
+        grid-column: reward;
 
+        @media (width < $page-width-tablet-landscape) {
+            grid-column: character / -1;
+        }
+
+        @include phone {
+            grid-column: 1 / -1;
+        }
+    }
+
+    columns {
+        @include column-heads;
+
+        background: $surface-box;
+        border-bottom: $rule;
+
+        // each row names its own parts where they are stacked
+        @include phone {
+            display: none;
+        }
+
+        reward {
+            @media (width < $page-width-tablet-landscape) {
+                display: none;
+            }
+        }
+    }
+
+    social-bond {
+        @include table-row;
+        row-gap: 4px;
+        padding-block: $label-gap;
+
+        @include phone {
+            character {
+                grid-row: 1;
+            }
+
+            rank {
+                grid-row: 1;
+            }
+        }
+    }
+
+    social-bond character {
+        @include row-name;
+    }
+
+    social-bond rank {
+        display: flex;
+        align-items: center;
+        gap: $label-gap;
+
+        @include step("data");
+        font-weight: 600;
+
+        bar {
+            @include pips;
+        }
+    }
+
+    social-bond reward {
+        @include step("data");
+
+        // the column's head says what this is, where it has a column
         title {
-            display: block;
+            display: none;
+            margin-right: $fact-gap;
 
             @include field-label;
+
+            @media (width < $page-width-tablet-landscape) {
+                display: inline;
+            }
         }
 
         a {
-            @include persona-link;
+            @include link;
         }
 
         item {
             display: block;
+
+            color: $text-secondary;
         }
+    }
+
+    // what the page says while no bond is formed
+    p {
+        @include no-rows;
+        margin: 0;
     }
 }

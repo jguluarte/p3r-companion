@@ -3,65 +3,69 @@
 @use "surfaces" as *;
 @use "controls" as *;
 
-// ===========================
-// Header
-// ===========================
+// The bar over every page: the settings, the game's date and time of day,
+// and a tab for each section, each as wide as the next so they hold still
+// as the current one changes
+$header-height: 56px;
+$header-height-phone: 48px;
+$header-tab-width: 112px;
 
-@function header-inset($side) {
-    $page-inset: calc((100% - $page-width-desktop) / 2);
+app-header {
+    position: sticky;
+    top: 0;
+    z-index: $header-layer;
+    display: flex;
+    flex-wrap: wrap;
+    padding-inline: page-inset(left) page-inset(right);
 
-    @return max(16px, env(safe-area-inset-#{$side}), $page-inset);
-}
+    background: $surface-box;
+    border-bottom: $hairline;
 
-body {
-    app-header {
-        position: sticky;
-        top: 0;
-        z-index: $header-layer;
+    group {
         display: flex;
-        flex-wrap: wrap;
+        flex: 1;
         align-items: center;
-        gap: 0 12px;
-        padding-top: 4px;
-        padding-inline: header-inset(left) header-inset(right);
-        background: $surface-box;
-        border-bottom: $hairline;
+        min-height: $header-height;
+    }
 
-        @media (width < $page-width-tablet) {
-            row-gap: 6px;
+    nav {
+        display: flex;
+    }
+
+    tab {
+        display: grid;
+        width: $header-tab-width;
+
+        @include header-tab;
+
+        &:has([aria-current="page"]) {
+            @include current-header-tab;
         }
 
+        a {
+            display: grid;
+            place-items: center;
+        }
+    }
+
+    // narrower than an iPad the tabs take a row of their own, in quarters
+    @media (width < $page-width-tablet) {
+        padding-inline: gutter(left, $page-gutter-phone)
+            gutter(right, $page-gutter-phone);
+
         group {
-            display: flex;
-            flex: 2 1 280px;
-            align-items: center;
-            gap: 8px;
+            flex-basis: 100%;
+            min-height: $header-height-phone;
         }
 
         nav {
-            display: flex;
-            gap: 2px;
-            flex: 1 1 400px;
+            flex-basis: 100%;
+        }
 
-            @media (width < $page-width-tablet) {
-                border-top: $hairline;
-            }
-
-            tab {
-                flex: 1;
-                display: grid;
-
-                @include tab;
-
-                &:has([aria-current="page"]) {
-                    @include selected-tab;
-                }
-
-                a {
-                    display: grid;
-                    place-items: center;
-                }
-            }
+        tab {
+            flex: 1;
+            width: auto;
+            min-height: $touch-target;
         }
     }
 }

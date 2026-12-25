@@ -1,78 +1,44 @@
+@use "sass:list";
+@use "sass:map";
 @use "colors" as *;
+@use "drawing" as *;
+@use "icons" as *;
 
-// ===========================
-// Elemental affinities
-// ===========================
-
+// An element carries its colour and its icon wherever it shows
 @each $element, $color in $element-colors {
     [data-element="#{$element}"] {
         --element-color: #{$color};
+        --element-icon: #{image(map.get($element-icons, $element))};
     }
 }
 
-elemental-affinities {
-    element {
-        display: grid;
-        grid-template-areas:
-            "stamp"
-            "element"
-            "affinity";
-        place-items: center;
+// An element is drawn as its icon, in its colour. A Persona's affinity to
+// it cuts that icon out of the affinity's plate, so the plate's shape says
+// the affinity and the hole says the element
+element {
+    &::before {
+        content: "";
+        aspect-ratio: 1;
 
-        // at the foot of the cell, so the words line up across a row
-        // whether or not a stamp sits above them
-        place-content: end center;
+        background: var(--element-color);
+        mask: var(--element-icon) center / contain no-repeat;
+    }
 
-        color: $text-primary;
-        background: tint(var(--element-color), 14%, $surface-page);
+    @each $affinity, $plate in $affinity-plates {
+        &[data-affinity="#{$affinity}"]::before {
+            $seat: map.get($icon-seats, $affinity);
+            $size: list.nth($seat, 1);
+            $height: list.nth($seat, 2);
 
-        // The affinity's stamp, cut from the element's colour
-        &::before {
-            content: "";
-            grid-area: stamp;
-            width: var(--element-stamp-size);
-            aspect-ratio: 1;
-
-            background: var(--element-color);
-            mask: center / contain no-repeat;
+            mask:
+                var(--element-icon) 50% #{$height} / #{$size} no-repeat,
+                image($plate) center / contain no-repeat;
+            mask-composite: exclude;
         }
+    }
 
-        > name,
-        > acronym {
-            grid-area: element;
-        }
-
-        affinity {
-            grid-area: affinity;
-        }
-
-        &[data-affinity="normal"] {
-            color: $text-secondary;
-            background: tint(var(--element-color), 12%, $affinity-normal);
-
-            &::before {
-                content: none;
-            }
-        }
-
-        &[data-affinity="weak"]::before {
-            mask-image: url("../stamps/broken-star.svg");
-        }
-
-        &[data-affinity="resist"]::before {
-            mask-image: url("../stamps/shield.svg");
-        }
-
-        &[data-affinity="null"]::before {
-            mask-image: url("../stamps/no-sign.svg");
-        }
-
-        &[data-affinity="repel"]::before {
-            mask-image: url("../stamps/rebound.svg");
-        }
-
-        &[data-affinity="drain"]::before {
-            mask-image: url("../stamps/heart.svg");
-        }
+    // a wall holds back half of what hits it
+    &[data-affinity="resist"]::before {
+        background: tint(var(--element-color), 50%);
     }
 }

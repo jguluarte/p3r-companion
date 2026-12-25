@@ -2,165 +2,195 @@
 @use "type" as *;
 @use "screen" as *;
 @use "surfaces" as *;
-@use "controls" as *;
-@use "tags" as *;
+@use "marks" as *;
+@use "table" as *;
 
-// ===========================
-// Persona list
-// ===========================
-
+// The Persona list: one table of every Persona, with an affinity to each
+// element in a column of its own
 persona-list {
-    $columns: [arcana] auto [name] auto [tags] 1fr [level] auto;
-    $affinities-column: [affinities] minmax(min-content, 1fr);
+    $elements: 10;
+    $affinity-width: 44px;
+    $affinity-width-portrait: 40px;
+    $plate-size: 20px;
 
-    --cell-inset: 10px;
+    // a name is as wide as its words, so its flags follow it
+    $name-columns: [name] auto [flags] 1fr;
 
     display: grid;
-    grid-template-columns: $columns $affinities-column;
-    column-gap: calc(2 * var(--cell-inset));
-    margin-bottom: 12px;
-    font-size: 14px;
+    margin-block: $panel-inset $column-gap;
 
-    @include list-box;
-
-    @media (width < $page-width-tablet) {
-        --cell-inset: 6px;
-
-        grid-template-columns: $columns;
+    list-head {
+        @include table-head;
     }
 
-    columns,
-    persona {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: subgrid;
-        grid-auto-flow: dense;
-        place-items: center start;
-        padding-inline: var(--cell-inset);
-        border-left: 4px solid transparent;
-    }
+    // Each line sets the same columns for itself, so the name's column is
+    // as wide as that line's name. Every other column is a set width, which
+    // keeps the lines in step
+    @mixin columns-of-its-own {
+        grid-template-columns:
+            $name-columns [arcana] 150px [level] 56px
+            [affinities] $elements * $affinity-width;
 
-    arcana {
-        grid-column: arcana;
-    }
+        // an upright iPad has no room for the Arcana's column, so the
+        // Arcana goes under the name
+        @media (width < $page-width-tablet-landscape) {
+            grid-template-columns:
+                $name-columns [level] 48px
+                [affinities] $elements * $affinity-width-portrait;
+        }
 
-    tags {
-        grid-column: tags;
-
-        // on a phone a long name wraps, so a tag never runs under the level
-        min-width: min-content;
-    }
-
-    level {
-        grid-column: level;
-    }
-
-    elemental-affinities {
-        display: grid;
-        grid-column: affinities;
-
+        // and a phone has none for the affinities
         @media (width < $page-width-tablet) {
-            display: none;
+            grid-template-columns: $name-columns [level] 48px;
         }
     }
 
     columns {
-        $under-search: calc(var(--header-height) + $touch-target + $box-gap);
+        @include column-heads;
+        @include columns-of-its-own;
+    }
 
-        position: sticky;
-        top: var(--header-height);
-        padding-block: 8px;
+    filters {
+        @include filters;
+        @include columns-of-its-own;
 
-        @include search-stays-in-view {
-            top: $under-search;
+        name {
+            grid-column: name / span 2;
+            max-width: 320px;
+        }
+    }
+
+    name {
+        grid-column: name;
+    }
+
+    columns name {
+        grid-column: name / span 2;
+    }
+
+    arcana {
+        grid-column: arcana;
+
+        @media (width < $page-width-tablet-landscape) {
+            grid-column: name / span 2;
+            grid-row: 2;
+        }
+    }
+
+    columns arcana {
+        @media (width < $page-width-tablet-landscape) {
+            display: none;
+        }
+    }
+
+    level {
+        grid-column: level;
+        justify-self: end;
+    }
+
+    elemental-affinities {
+        grid-column: affinities;
+        display: grid;
+        grid-template-columns: repeat($elements, 1fr);
+
+        @media (width < $page-width-tablet) {
+            display: none;
         }
 
-        @include label;
-        color: $text-secondary;
-        background: $surface-box;
+        element {
+            display: grid;
+            place-items: center;
+        }
 
-        heading {
-            grid-column: arcana / level;
+        // with a mouse an icon says its element and affinity when hovered,
+        // so it sits over the link stretched across its row
+        @media (hover: hover) {
+            position: relative;
+        }
+    }
+
+    // an iPad has no hover to name an icon, so each element's head is its
+    // icon over its name
+    columns element {
+        gap: 2px;
+        padding-block: 8px;
+
+        @include step("micro");
+        font-weight: 500;
+        text-transform: capitalize;
+        color: $text-secondary;
+
+        &::before {
+            width: 18px;
         }
     }
 
     persona {
-        $pill-edge: 45%;
+        @include table-row;
+        @include columns-of-its-own;
+        @include opens-a-page;
 
-        padding-block: 2px;
-        border-top: $hairline;
-        border-left-color: var(--arcana-color);
-
-        > name {
-            grid-column: name;
-            font-weight: 600;
-
-            a {
-                display: block;
-                padding: 12px 0;
-            }
+        @media (width < $page-width-tablet-landscape) {
+            align-content: center;
+            min-height: $tall-row-height;
         }
 
-        level {
-            font: $label-font;
-            font-size: 13px;
-            color: $text-secondary;
-        }
+        @include registered-name;
 
-        arcana,
-        tag {
-            @include label;
-
-            border: $hairline;
-        }
-
-        arcana {
-            padding: 4px 7px 3px;
-
-            line-height: 1;
-            color: var(--arcana-color);
-
-            background: tint(var(--arcana-color), 16%);
-            border-color: tint(var(--arcana-color), $pill-edge);
-            border-radius: $arcana-corner-radius;
+        name {
+            @include row-name;
         }
 
         tags {
+            grid-column: flags;
             display: flex;
+            gap: 6px;
 
-            tag {
-                padding: 2px 5px;
+            // on a phone a long name wraps, so a flag never runs under the
+            // level
+            min-width: min-content;
+        }
 
-                color: $text-secondary;
+        tag {
+            @include attribute-flag;
+        }
 
-                border-radius: 6px;
+        level {
+            @include step("data");
+            font-weight: 600;
+        }
 
-                &.dlc {
-                    color: $dlc;
-                    border-color: tint($dlc, $pill-edge);
-                }
+        level,
+        elemental-affinities {
+            @media (width < $page-width-tablet-landscape) {
+                grid-row: 1 / span 2;
             }
         }
 
-        elemental-affinities {
-            --element-stamp-size: 16px;
-
-            grid-auto-flow: column;
-            grid-auto-columns: minmax(26px, 1fr);
-            gap: 2px;
-
-            font: $label-font;
-            line-height: 1.1;
-
-            name {
+        // the words are said by the icon's label
+        element {
+            name,
+            affinity {
                 display: none;
             }
 
-            element {
-                padding: 2px 0;
+            &::before {
+                width: $plate-size;
+            }
 
-                border-radius: 5px;
+            // an element nothing is to be said about is a dot, so the row
+            // reads by its plates
+            &[data-affinity="normal"]::before {
+                width: 4px;
+
+                background: $edge-strong;
+                border-radius: 50%;
+                mask: none;
             }
         }
+    }
+
+    none {
+        @include no-rows;
     }
 }
