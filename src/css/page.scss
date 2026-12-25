@@ -8,7 +8,6 @@ $body-font:
 $mono-font: ui-monospace, "SF Mono", menlo, consolas, monospace;
 $label-font: 700 11px $mono-font;
 $title-tracking: 0.01em;
-$subheading-tracking: 0.12em;
 $body-line-height: 1.45;
 
 $page-width-phone: 520px;
@@ -62,8 +61,13 @@ $unregistered-opacity: 0.7;
 
 @mixin subheading {
     font-weight: 600;
-    letter-spacing: $subheading-tracking;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    color: $text-color-alt;
+}
+
+// what a fact is, such as a Persona's level, in plain words by its value
+@mixin field-label {
     color: $text-color-alt;
 }
 
@@ -750,7 +754,8 @@ main {
             // aren't in it
             level {
                 margin-right: auto;
-                color: $text-color-alt;
+
+                @include field-label;
 
                 value {
                     font-size: var(--level-value-size);
@@ -763,10 +768,8 @@ main {
                 row-gap: $heart-item-gap * 1cap;
                 font-size: var(--item-size);
 
-                // the label's last letter ends at the name's right edge, not
-                // its tracking
                 title {
-                    margin-right: -$subheading-tracking;
+                    @include field-label;
                     font-size: var(--heart-label-size);
                 }
             }
@@ -811,11 +814,19 @@ main {
             }
         }
 
+        // the browser hides a title outside the document's head
         title {
-            @include subheading;
             display: block;
-            grid-column: 1 / -1;
-            font-size: var(--subheading-size);
+        }
+
+        // a section's title, such as Stats or Moves
+        battle,
+        fusions {
+            title {
+                @include subheading;
+                grid-column: 1 / -1;
+                font-size: var(--subheading-size);
+            }
         }
 
         battle[hidden],
