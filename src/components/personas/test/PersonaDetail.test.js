@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import {
+    afterEach,
+    beforeAll,
+    beforeEach,
+    describe,
+    expect,
+    test,
+    vi,
+} from "vitest";
 import {
     cleanup,
     fireEvent,
@@ -10,6 +18,7 @@ import {
 import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
+import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
@@ -33,6 +42,7 @@ const fusion = { name: "Fusion" };
 const fuseMe = { name: "Fuse me" };
 const asAComponent = { name: "As a component" };
 
+beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeEach(() => (page.data.game = new Game(personas)));
 
 afterEach(cleanup);

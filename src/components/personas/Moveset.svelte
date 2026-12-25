@@ -1,5 +1,9 @@
 <script>
+    import { page } from "$app/state";
+
     let { persona } = $props();
+
+    const { skills } = page.data;
 </script>
 
 {#snippet details(skill)}
@@ -12,15 +16,19 @@
 <moveset role="list" aria-label="Moves">
     <title>Moves</title>
 
-    {#each persona.moveset.innate as skill (skill)}
+    {#each persona.moveset.innate as name (name)}
+        {@const skill = skills.get(name)}
+
         <move role="listitem" data-type={skill.type}>
             <innate>Innate</innate>
             {@render details(skill)}
         </move>
     {/each}
 
-    {#each persona.moveset.levels as [level, skills] (level)}
-        {#each skills as skill (skill)}
+    {#each persona.moveset.levels as [level, names] (level)}
+        {#each names as name (name)}
+            {@const skill = skills.get(name)}
+
             <move role="listitem" data-type={skill.type}>
                 <level>Lvl <value>{level}</value></level>
                 {@render details(skill)}

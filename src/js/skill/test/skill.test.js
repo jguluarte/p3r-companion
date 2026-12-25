@@ -1,9 +1,13 @@
+import jsyaml from "js-yaml";
 import { ZodError } from "zod";
 import { describe, expect, test } from "vitest";
 
+import skillsYaml from "@data/skills.yaml?raw";
+
 import { SKILL_TYPE } from "@constants";
+import { Skill } from "@js/skill/skill.js";
 import * as schema from "@js/skill/schema.js";
-import { Skill, skillNamed, UnknownSkill } from "@js/skill/skill.js";
+import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 
 const agi = {
     type: SKILL_TYPE.fire,
@@ -13,20 +17,12 @@ const agi = {
 
 describe("a skill", () => {
     test("has its name, type, cost and description", () => {
-        const skill = skillNamed("Agi");
+        const skill = Skill.fromYAML("Agi", agi);
 
         expect(skill.name).toBe("Agi");
         expect(skill.type).toBe(SKILL_TYPE.fire);
         expect(skill.cost).toBe("3 SP");
         expect(skill.description).toBe("Weak Fire damage to one foe");
-    });
-
-    test("is the one skill of its name", () => {
-        expect(skillNamed("Agi")).toBe(skillNamed("Agi"));
-    });
-
-    test("throws on a name skills.yaml doesn't have", () => {
-        expect(() => skillNamed("Agilaodyne")).toThrow(UnknownSkill);
     });
 
     test("is refused with a type the game doesn't have", () => {
@@ -44,7 +40,9 @@ describe("a skill", () => {
 
 describe("a skill's cost", () => {
     test("is left out for a passive", () => {
-        expect(skillNamed("Fire Boost").cost).toBeUndefined();
+        const fireBoost = { type: SKILL_TYPE.passive };
+
+        expect(Skill.fromYAML("Fire Boost", fireBoost).cost).toBeUndefined();
     });
 
     test("is refused missing from a skill that isn't passive", () => {
@@ -65,5 +63,21 @@ describe("a skill's description", () => {
         const { description, ...skill } = agi;
 
         expect(schema.Skill.parse(skill).description).toBeUndefined();
+    });
+});
+
+describe("the skills loaded from skills.yaml", () => {
+    test("are every skill in it, by name, in its order", async () => {
+        const names = Object.keys(jsyaml.load(skillsYaml));
+
+        const skills = await loadSkillsFromYAML();
+
+        expect([...skills.keys()]).toEqual(names);
+    });
+
+    test("hold each skill under its name", async () => {
+        const skills = await loadSkillsFromYAML();
+
+        expect(skills.get("Agi").name).toBe("Agi");
     });
 });
