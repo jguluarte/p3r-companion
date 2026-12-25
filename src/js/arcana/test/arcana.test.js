@@ -7,15 +7,29 @@ import arcanaYaml from "@data/arcana.yaml?raw";
 import { Arcana } from "@js/arcana/arcana.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 
+import { raw } from "./fixtures.js";
+
 describe("an Arcana", () => {
     test("has its name", () => {
-        expect(Arcana.fromYAML({ name: "magician" }).name).toBe("magician");
+        expect(Arcana.fromYAML(raw.fool).name).toBe("fool");
+    });
+
+    test("holds the character of its Social Bond", () => {
+        const fool = Arcana.fromYAML({ name: "fool", character: "S.E.E.S." });
+
+        expect(fool.character).toBe("S.E.E.S.");
     });
 });
 
 describe("an Arcana's YAML", () => {
     test("throws without a name", () => {
         expect(() => Arcana.fromYAML({})).toThrow(ZodError);
+    });
+
+    test("throws on a misspelled key", () => {
+        const fool = { name: "fool", charcter: "S.E.E.S." };
+
+        expect(() => Arcana.fromYAML(fool)).toThrow(ZodError);
     });
 });
 
@@ -29,10 +43,10 @@ describe("the Arcana loaded from arcana.yaml", () => {
     });
 
     test("hold each Arcana under its name", async () => {
-        const magician = new Arcana({ name: "magician" });
+        const fool = new Arcana(raw.fool);
 
         const arcana = await loadArcanaFromYAML();
 
-        expect(arcana.get("magician")).toEqual(magician);
+        expect(arcana.get("fool")).toEqual(fool);
     });
 });

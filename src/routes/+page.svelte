@@ -1,18 +1,17 @@
 <script>
-    import jsyaml from "js-yaml";
-    import scheduleYaml from "@data/schedule.yaml?raw";
-
-    import { Timeline } from "@js/schedule/timeline.js";
-
     import Month from "@components/schedule/Month.svelte";
     import PageTitle from "@components/PageTitle.svelte";
 
-    const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+    let { data } = $props();
 
-    const months = Map.groupBy(
-        timeline.days,
-        ({ date }) => `${date.getYear()}-${date.getMonth()}`
-    ).values();
+    const timeline = $derived(data.timeline);
+
+    const months = $derived(
+        Map.groupBy(
+            timeline.days,
+            ({ date }) => `${date.getYear()}-${date.getMonth()}`
+        ).values()
+    );
 
 </script>
 

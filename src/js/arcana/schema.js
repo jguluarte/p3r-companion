@@ -1,5 +1,6 @@
 import { z } from "zod";
 
-export const Arcana = z.object({
+export const Arcana = z.strictObject({
     name: z.string(),
+    character: z.string(),
 });
