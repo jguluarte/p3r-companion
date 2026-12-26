@@ -128,6 +128,10 @@ From his reviews of the rebuild:
 - `Game` owns availability: "`game.personas` needs to be an array of personas
   available in the game." A route only narrows that list further, as a search
   does.
+- `Game` wraps the parts' answers together and leaves the work to the part
+  that holds the data: "It is the sort of place where we wrap things
+  together... I think it not owning all of the implementation bits as much
+  helps to make it easier to understand."
 - A search or filter shapes the one derived value the page reads, never a
   second value beside it: "it should affect the derived `personas` value that
   is used below. Not into a `listed` like you've done."
