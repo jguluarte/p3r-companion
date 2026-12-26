@@ -83,7 +83,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
         border-radius: 50%;
         transition-property: translate;
 
-        transition-duration: var(--switch-slide);
+        transition-duration: var(--duration-short);
     }
 
     &:checked {

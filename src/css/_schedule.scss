@@ -19,7 +19,7 @@ $completed-line-size: 0.75;
 @mixin shrinks-when($done) {
     transition-property: zoom, filter;
 
-    transition-duration: var(--completed-line-shrink);
+    transition-duration: var(--duration-long);
 
     &#{$done} {
         zoom: $completed-line-size;
@@ -205,7 +205,7 @@ month {
                 > header {
                     transition-property: padding-top, line-height;
 
-                    transition-duration: var(--completed-line-shrink);
+                    transition-duration: var(--duration-long);
                 }
 
                 &:has(> activities > .completed:first-child) > header {
@@ -408,7 +408,7 @@ month {
                     border-radius: $button-radius;
                     transition-property: inset;
 
-                    transition-duration: var(--completed-line-shrink);
+                    transition-duration: var(--duration-long);
                 }
 
                 // Completed, it is the card's outline alone: turned gray,
@@ -512,7 +512,7 @@ month {
                 label {
                     transition-delay: $persona-hold;
 
-                    transition-duration: var(--persona-leave);
+                    transition-duration: var(--duration-long);
                 }
 
                 label {
