@@ -2,6 +2,11 @@
 @use "colors" as *;
 @use "type" as *;
 
+// FIXME(#237 review): "What is this for? What does this do for us?" A reader
+// can't tell from this file. It prints a time of day's name as a margin
+// note that never wraps, in Tartarus's color for the Dark Hour, for the
+// Schedule's times of day, the header and a Persona's prerequisites
+
 // A time of day's name is a note in the margin, wherever it is printed
 @mixin time-of-day-label {
     @include margin-note;
