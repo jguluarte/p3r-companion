@@ -38,7 +38,7 @@ social-bond {
     display: grid;
 
     // The bond's card, a card's shape exactly, with one fact in each zone:
-    // the index, the emblem, who the bond is with, its Arcana, its rank,
+    // the index, the emblem, its Arcana, who the bond is with, its rank,
     // and the index again
     card {
         $emblem-size: 64px;
@@ -80,12 +80,19 @@ social-bond {
             }
         }
 
-        character {
-            @include card-name;
+        // A card's title is the name of what the card is, and a bond's card
+        // is its Arcana's: the Arcana in its own small capitals, the largest
+        // type on the card. They have no descenders, so its line is shorter
+        // than its type
+        arcana {
+            @include arcana-name(24px, 22px);
+            color: $text-bright;
         }
 
-        arcana {
-            @include arcana-tag(14px);
+        // who the bond is with, the line under the title
+        character {
+            font: 500 14px/1.2 $sans;
+            color: $text;
         }
 
         // "Rank 4/10" over a pip for each rank, filled to the bond's own. A
@@ -112,7 +119,7 @@ social-bond {
                 display: block;
                 width: $ranks * $pip-cell;
                 height: $pip-size;
-                margin: 6px auto 0;
+                margin: 4px auto 0;
 
                 background: linear-gradient(
                     90deg,

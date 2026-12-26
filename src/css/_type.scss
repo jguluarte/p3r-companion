@@ -3,9 +3,9 @@
 @use "layout" as *;
 
 // System faces only: each stack starts with one iPadOS and iOS ship with.
-// Didot is the deck's display face, for a card's name, a page's title and a
-// date. Bodoni 72 Smallcaps is the Arcana's own voice. Avenir Next reads,
-// Avenir Next Condensed labels, and DIN Alternate counts.
+// Didot is the deck's display face, for a page's title and a date. Bodoni 72
+// Smallcaps is the Arcana's own voice. Avenir Next reads, Avenir Next
+// Condensed labels, and DIN Alternate counts.
 $serif: didot, "Bodoni 72", "Bodoni MT", georgia, serif;
 $small-caps: "Bodoni 72 Smallcaps", "Bodoni 72", didot, georgia, serif;
 $sans: "Avenir Next", avenir, "Segoe UI", system-ui, sans-serif;
@@ -35,12 +35,6 @@ $underline-offset: 4px;
 // heads a tray or a dialog
 @mixin tray-title {
     font: 700 24px/1.2 $serif;
-    color: $text-bright;
-}
-
-// the name printed on a card
-@mixin card-name {
-    font: 700 19px/1.2 $serif;
     color: $text-bright;
 }
 

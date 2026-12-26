@@ -60,18 +60,23 @@ $numeral-gap: 10px;
     color: var(--arcana-color);
 }
 
-// An Arcana's name in small capitals, led by its emblem in its colour. The
-// only label with an emblem. Bodoni 72 Smallcaps draws lowercase letters as
-// small capitals, so the name is set in title case
+// An Arcana's name in its own voice, small capitals. Bodoni 72 Smallcaps
+// draws lowercase letters as small capitals, so the name is set in title case
+@mixin arcana-name($size, $line-height: 1) {
+    font: 400 list.slash($size, $line-height) $small-caps;
+    letter-spacing: 0.05em;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+// An Arcana's name led by its emblem in its colour. The only label with an
+// emblem
 @mixin arcana-tag($size: 16px) {
     display: inline-flex;
     align-items: baseline;
     gap: $tag-gap;
 
-    font: 400 list.slash($size, 1) $small-caps;
-    letter-spacing: 0.05em;
-    text-transform: capitalize;
-    white-space: nowrap;
+    @include arcana-name($size);
     color: $text;
 
     // the name keeps the baseline of the line the tag is in

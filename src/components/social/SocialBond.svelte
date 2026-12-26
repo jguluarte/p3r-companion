@@ -13,8 +13,8 @@
     <card>
         <index aria-hidden="true"></index>
         <emblem aria-hidden="true"></emblem>
-        <character>{arcana.character}</character>
         <arcana>{arcana.name}</arcana>
+        <character>{arcana.character}</character>
 
         <rank data-rank={rank}>
             Rank <value>{rank}</value>/{MAX_RANK.SOCIAL}
