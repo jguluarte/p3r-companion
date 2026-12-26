@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { Compendium } from "@js/core/compendium.js";
+import { NormalFusion } from "@js/fusion/fusion.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import {
     pixie,
@@ -12,7 +13,7 @@ import {
     jackOLantern,
 } from "@js/persona/test/fixtures.js";
 
-const arcanaChart = await loadArcanaChartFromYAML();
+const normalFusion = new NormalFusion(await loadArcanaChartFromYAML());
 
 describe("the compendium", () => {
     test("has the Personas registered in it", () => {
@@ -84,45 +85,45 @@ describe("the compendium, asked about a line's Personas", () => {
     });
 });
 
-describe("the compendium's recipes for a Persona", () => {
+describe("the compendium's formula for a Persona", () => {
     test("pair the unlocked Personas that fuse into it", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => unlocked);
+        compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.recipesFor(jackFrost)).toEqual([[pixie, omoikane]]);
+        expect(compendium.formulaFor(jackFrost)).toEqual([[pixie, omoikane]]);
     });
 
     test("leave out a pair with a Persona that isn't unlocked", () => {
         const unlocked = [pixie, nekomata, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => unlocked);
+        compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.recipesFor(jackFrost)).toEqual([]);
+        expect(compendium.formulaFor(jackFrost)).toEqual([]);
     });
 
     test("pair the Personas given in place of the unlocked ones", () => {
         const fusable = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => [pixie, jackFrost]);
+        compendium.fuseFrom(normalFusion, () => [pixie, jackFrost]);
 
-        expect(compendium.recipesFor(jackFrost, fusable)).toEqual([
+        expect(compendium.formulaFor(jackFrost, fusable)).toEqual([
             [pixie, omoikane],
         ]);
     });
 });
 
-describe("the compendium's recipe for a special fusion", () => {
+describe("the compendium's formula for a special fusion", () => {
     test("is its ingredients", () => {
         const unlocked = [jackFrost, jackOLantern, kingFrost, blackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => unlocked);
+        compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.recipesFor(blackFrost)).toEqual([
+        expect(compendium.formulaFor(blackFrost)).toEqual([
             [jackFrost, jackOLantern, kingFrost],
         ]);
     });
@@ -131,18 +132,18 @@ describe("the compendium's recipe for a special fusion", () => {
         const unlocked = [jackFrost, jackOLantern, blackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => unlocked);
+        compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.recipesFor(blackFrost)).toEqual([]);
+        expect(compendium.formulaFor(blackFrost)).toEqual([]);
     });
 
     test("is its ingredients among the Personas given", () => {
         const fusable = [jackFrost, jackOLantern, kingFrost, blackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => [blackFrost]);
+        compendium.fuseFrom(normalFusion, () => [blackFrost]);
 
-        expect(compendium.recipesFor(blackFrost, fusable)).toEqual([
+        expect(compendium.formulaFor(blackFrost, fusable)).toEqual([
             [jackFrost, jackOLantern, kingFrost],
         ]);
     });
@@ -153,7 +154,7 @@ describe("the compendium's recipes using a Persona", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => unlocked);
+        compendium.fuseFrom(normalFusion, () => unlocked);
 
         expect(compendium.recipesUsing(pixie)).toEqual([
             { partner: omoikane, result: jackFrost },
@@ -164,7 +165,7 @@ describe("the compendium's recipes using a Persona", () => {
         const fusable = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(arcanaChart, () => [pixie]);
+        compendium.fuseFrom(normalFusion, () => [pixie]);
 
         expect(compendium.recipesUsing(pixie, fusable)).toEqual([
             { partner: omoikane, result: jackFrost },

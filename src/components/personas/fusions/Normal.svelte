@@ -11,7 +11,7 @@
 
 <FusionGroup
     title="Fuse me"
-    recipes={compendium.recipesFor(persona)}
+    recipes={compendium.formulaFor(persona)}
     filterBy={(pair) => pair}
     {...panel}
 >

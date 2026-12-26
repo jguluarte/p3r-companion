@@ -1,7 +1,6 @@
 import { SvelteSet } from "svelte/reactivity";
-import { NormalFusion } from "@js/fusion/fusion.js";
 
-const specialRecipes = (special, fusable) => {
+const specialFormula = (special, fusable) => {
     const named = (name) => fusable.find((persona) => persona.name === name);
     const ingredients = special.recipe.map(named);
     const isEachFusable = !ingredients.includes(undefined);
@@ -13,7 +12,7 @@ export class Compendium {
     #personas;
     #save;
 
-    #chart;
+    #normalFusion;
     #unlocked;
 
     constructor(personas, save) {
@@ -21,8 +20,8 @@ export class Compendium {
         this.#save = save;
     }
 
-    fuseFrom(chart, unlocked) {
-        this.#chart = chart;
+    fuseFrom(normalFusion, unlocked) {
+        this.#normalFusion = normalFusion;
         this.#unlocked = unlocked;
     }
 
@@ -48,14 +47,14 @@ export class Compendium {
         return names.filter((name) => this.#personas.has(name)).length;
     }
 
-    recipesFor(persona, fusable = this.#unlocked()) {
-        if (persona.isSpecialFusion) return specialRecipes(persona, fusable);
+    formulaFor(persona, fusable = this.#unlocked()) {
+        if (persona.isSpecialFusion) return specialFormula(persona, fusable);
 
-        return new NormalFusion(this.#chart, fusable).recipesFor(persona);
+        return this.#normalFusion.formulaFor(persona, fusable);
     }
 
     recipesUsing(persona, fusable = this.#unlocked()) {
-        return new NormalFusion(this.#chart, fusable).recipesUsing(persona);
+        return this.#normalFusion.recipesUsing(persona, fusable);
     }
 
     get personas() {

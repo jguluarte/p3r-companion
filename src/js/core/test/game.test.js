@@ -200,7 +200,7 @@ describe("the game's compendium", () => {
     test("leaves out a recipe with a Persona the game doesn't have", () => {
         const game = new Game({ personas, arcanaChart });
 
-        expect(game.compendium.recipesFor(jackFrost)).toEqual([]);
+        expect(game.compendium.formulaFor(jackFrost)).toEqual([]);
     });
 
     test("holds a recipe once the game has its Personas", () => {
@@ -208,7 +208,7 @@ describe("the game's compendium", () => {
 
         game.activities.complete(reachLevel);
 
-        expect(game.compendium.recipesFor(jackFrost)).toEqual([
+        expect(game.compendium.formulaFor(jackFrost)).toEqual([
             [pixie, omoikane],
         ]);
     });

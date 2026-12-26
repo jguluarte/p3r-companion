@@ -12,7 +12,7 @@
 <FusionGroup
     title="Fuse me"
     intro="To fuse, you need the following:"
-    recipes={compendium.recipesFor(persona)}
+    recipes={compendium.formulaFor(persona)}
     {...panel}
 >
 
