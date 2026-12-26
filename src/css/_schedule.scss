@@ -156,9 +156,25 @@ month {
             transition-property: zoom, filter;
             transition-duration: $completed-line-shrink;
 
+            // a completed line shrinks and goes grey, its words crossed out.
+            // Set apart from the words as blocks, its notes stay uncrossed
+            // and readable
             &.completed {
                 zoom: $completed-line-size;
                 filter: grayscale(1);
+
+                > label > text {
+                    @include completed;
+
+                    a {
+                        text-decoration-color: $rule;
+                    }
+
+                    tags,
+                    trophy {
+                        display: inline-block;
+                    }
+                }
             }
 
             @each $type, $color in $schedule-color {
@@ -180,24 +196,7 @@ month {
                     @include to-do-box;
 
                     margin-top: calc(($body-line - $to-do-box-size) / 2);
-
-                    &:checked + text {
-                        @include completed;
-
-                        a {
-                            text-decoration-color: $rule;
-                        }
-
-                        tags,
-                        trophy {
-                            opacity: $completed-notes-opacity;
-                        }
-                    }
                 }
-            }
-
-            &:has(> label > input:checked) answers {
-                opacity: $completed-notes-opacity;
             }
 
             text {

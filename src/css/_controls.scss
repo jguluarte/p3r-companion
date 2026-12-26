@@ -31,12 +31,13 @@ $to-do-box-size: 18px;
     }
 }
 
-// a line's words once it is completed
+// a line's words once it is completed, grey and crossed out
 @mixin completed {
     color: $text-done;
+    text-decoration-line: line-through;
 }
 
-// what a completed line's notes dim to
+// what a registered Persona's Arcana mark dims to, on a line of Personas
 $completed-notes-opacity: 0.55;
 
 // a button that sits in a line of text without a box, such as the one that
