@@ -1,8 +1,9 @@
 <script module>
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import * as fixture from "@js/persona/test/fixtures.js";
+    import { Persona } from "@js/persona/persona.js";
 
     import PersonaList from "../PersonaList.svelte";
 
@@ -13,13 +14,27 @@
         ...defaultView(),
     });
 
-    const personas = [
-        fixture.arsene,
-        fixture.blackFrost,
-        fixture.nekomata,
-        fixture.jackFrost,
-        fixture.pixie,
+    // between them they show every affinity on every element the data has
+    const names = [
+        "Onmoraki",
+        "Thunderbird",
+        "Black Frost",
+        "Ganesha",
+        "Nebiros",
+        "Byakko",
+        "Thor",
+        "Hell Biker",
+        "Melchizedek",
+        "Arahabaki",
+        "Houou",
+        "Michael",
+        "Futsunushi",
+        "Abaddon",
     ];
+
+    const everyPersona = Persona.everyFromYAML(personasYaml);
+    const personaNamed = new Map(everyPersona.map((p) => [p.name, p]));
+    const personas = names.map((name) => personaNamed.get(name));
 </script>
 
 {#snippet inMain(args)}
