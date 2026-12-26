@@ -22,6 +22,13 @@ $to-do-box-size: 18px;
         border: 0;
         mask: var(--mark-done) center / contain no-repeat;
     }
+
+    // a box the page ticks on its own, such as a line of Personas the
+    // compendium completes
+    &:disabled {
+        border-style: dashed;
+        cursor: default;
+    }
 }
 
 // a line's words once it is completed
@@ -33,7 +40,7 @@ $to-do-box-size: 18px;
 $completed-notes-opacity: 0.55;
 
 // a button that sits in a line of text without a box, such as the one that
-// shows a line's completed Personas
+// shows a day's completed lines
 @mixin plain-button {
     padding: 0 4px;
 

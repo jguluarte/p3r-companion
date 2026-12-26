@@ -296,6 +296,10 @@ month {
                     margin-top: 0;
                 }
 
+                &:has(> input:disabled) {
+                    cursor: default;
+                }
+
                 text {
                     @include classification;
                 }
@@ -303,10 +307,6 @@ month {
                 tags {
                     display: none;
                 }
-            }
-
-            > button {
-                @include plain-button;
             }
         }
 
