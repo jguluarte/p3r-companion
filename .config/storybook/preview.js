@@ -11,7 +11,6 @@ import {
 import { storyFor } from "./routes.js";
 import { Game } from "@js/core/game.svelte.js";
 import { init } from "../../src/hooks.client.js";
-import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 import CompletedFilterContext from "./CompletedFilterContext.svelte";
@@ -63,13 +62,6 @@ export default {
     },
 
     decorators: [() => ({ Component: CompletedFilterContext })],
-
-    argTypes: {
-        persona: {
-            mapping: Object.fromEntries(fixture.personas),
-            if: { arg: "persona", exists: true },
-        },
-    },
 
     parameters: {
         layout: "fullscreen",

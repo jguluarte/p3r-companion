@@ -20,7 +20,7 @@ describe("the story a link opens", () => {
 
         expect(story).toEqual({
             id: "personas-personadetail--default",
-            args: { persona: "Jack Frost" },
+            args: { name: "Jack Frost" },
         });
     });
 

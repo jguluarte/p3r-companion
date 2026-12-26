@@ -1,17 +1,16 @@
 export class StoryRoute {
-    constructor(route, storyId, argsOf = () => ({})) {
+    constructor(route, storyId) {
         const segments = route.replace(/\[(\w+)\]/g, "(?<$1>[^/]+)");
 
         this.pattern = new RegExp(`^#${segments}$`);
         this.storyId = storyId;
-        this.argsOf = argsOf;
     }
 
     storyFor(href) {
         const match = href.match(this.pattern);
         if (!match) return;
 
-        return { id: this.storyId, args: this.argsOf(match.groups) };
+        return { id: this.storyId, args: { ...match.groups } };
     }
 }
 
@@ -22,16 +21,8 @@ export const storyRoutes = [
     new StoryRoute("/skills", "skills-page--every-skill"),
     new StoryRoute("/sources", "sources-page--every-source"),
 
-    new StoryRoute(
-        "/personas/[name]",
-        "personas-personadetail--default",
-        ({ name }) => ({ persona: name }),
-    ),
-    new StoryRoute(
-        "/skills/[name]",
-        "skill-page--learned-by-personas",
-        ({ name }) => ({ name }),
-    ),
+    new StoryRoute("/personas/[name]", "personas-personadetail--default"),
+    new StoryRoute("/skills/[name]", "skill-page--learned-by-personas"),
 ];
 
 export const storyFor = (href) =>
