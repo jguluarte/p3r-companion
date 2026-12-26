@@ -12,10 +12,12 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
+const schedule = fixture.april21.activities;
+
 let context;
 
 beforeEach(() => (page.data.personas = personas));
-beforeEach(() => (page.data.game = new Game()));
+beforeEach(() => (page.data.game = new Game({ schedule })));
 beforeEach(() => (context = filterContext(page.data.game)));
 
 afterEach(cleanup);
@@ -82,6 +84,30 @@ describe("the current day's Show completed", () => {
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
         expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
+    });
+});
+
+describe("a completed line ahead of the current time of day", () => {
+    const [, reachFloor] = fixture.april21.activities;
+    const reachFloorLine = { name: "tartarus Reach floor 22" };
+
+    beforeEach(() => {
+        page.data.game = new Game({ schedule: fixture.april21.activities });
+        page.data.game.activities.complete(reachFloor);
+
+        context = filterContext(page.data.game);
+    });
+
+    test("stays on the day's card, completed", () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        expect(screen.getByRole("checkbox", reachFloorLine).checked).toBe(true);
+    });
+
+    test("isn't offered by the day's Show completed", () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        expect(screen.queryByRole("button")).toBeNull();
     });
 });
 

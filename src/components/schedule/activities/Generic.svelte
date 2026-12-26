@@ -19,6 +19,9 @@
     const details = $derived(activity.answers ? answers : children);
     const isCompleted = $derived(game.isCompleted(activity));
 
+    // a line with its own box disabled is completed by the boxes under it
+    const shouldShowDetails = $derived(!isCompleted || disabled);
+
     function onchange(event) {
         const isChecked = event.currentTarget?.checked;
 
@@ -37,6 +40,7 @@
 <activity
     class={flags}
     class:story
+    class:completed={isCompleted}
     data-type={activity.type}
     data-arcana={activity.arcana}
     out:leave
@@ -56,7 +60,9 @@
         </text>
     </label>
 
-    {@render details?.()}
+    {#if shouldShowDetails}
+        {@render details?.()}
 
-    {#if steps} <Steps {steps} /> {/if}
+        {#if steps} <Steps {steps} /> {/if}
+    {/if}
 </activity>
