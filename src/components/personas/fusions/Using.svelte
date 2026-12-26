@@ -7,13 +7,12 @@
 
     let   { persona, ...panel } = $props();
 
-    const { normalFusion } = page.data;
     const { compendium } = page.data.game;
 </script>
 
 <FusionGroup
     title="As a component"
-    recipes={normalFusion.recipesUsing(persona)}
+    recipes={compendium.recipesUsing(persona)}
     filterBy={({ partner, result }) => [partner, result]}
     {...panel}
 >
