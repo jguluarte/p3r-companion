@@ -80,7 +80,11 @@
         <button bind:this={dismissButton} onclick={closeButton}>Close</button>
     </heading>
 
-    <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
+    <DLCPacks
+        packs={game.dlcPacks}
+        ownedDLC={game.dlc}
+        settings={game.settings}
+    />
     <CompletedActivities {game} />
     <BondRewards {game} />
     <Spoilers spoilers={game.settings.spoilers} />

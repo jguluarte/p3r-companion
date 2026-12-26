@@ -178,11 +178,13 @@ export class SpoilerSettings {
 export class Settings {
     #shouldShowBondRewards;
     #shouldShowCompleted;
+    #shouldShowDLCPersonas;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
         this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
+        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
         this.spoilers = new SpoilerSettings(saved, save);
         this.#save = save;
     }
@@ -205,10 +207,20 @@ export class Settings {
         this.#save();
     }
 
+    get shouldShowDLCPersonas() {
+        return this.#shouldShowDLCPersonas;
+    }
+
+    set shouldShowDLCPersonas(shouldShow) {
+        this.#shouldShowDLCPersonas = shouldShow;
+        this.#save();
+    }
+
     get saved() {
         return {
             show_bond_rewards: this.#shouldShowBondRewards,
             show_completed: this.#shouldShowCompleted,
+            show_dlc_personas: this.#shouldShowDLCPersonas,
             ...this.spoilers.saved,
         };
     }

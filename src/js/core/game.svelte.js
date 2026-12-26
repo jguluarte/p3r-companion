@@ -77,11 +77,14 @@ export class Game {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 
         if (shouldShowAllPersonas) return this.#hasRequiredDLC(persona);
+        if (persona.isDLC) return this.#hasRequiredDLC(persona);
 
         return this.hasMetPrerequisites(persona);
     };
 
     #hasRequiredDLC = (persona) => {
+        if (this.settings.shouldShowDLCPersonas) return true;
+
         return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
 
