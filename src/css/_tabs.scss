@@ -1,0 +1,45 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+// from a panel's corner to the first of its tabs
+$tab-row-inset: 12px;
+
+// a row of page tabs, each a box open at its foot
+tablist {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 4px;
+
+    [role="tab"] {
+        min-height: $touch-target;
+        padding: 0 $button-inset;
+
+        font: 600 14px/1 $sans;
+        color: $text-dim;
+
+        background: $table;
+        border: $hairline;
+        border-bottom-color: $edge-strong;
+        border-radius: $button-radius $button-radius 0 0;
+
+        // the panel's fill, so the panel's top edge breaks under it
+        &[aria-selected="true"] {
+            color: $text-bright;
+
+            background: $card-face;
+            border-color: $edge-strong;
+            border-bottom-color: $card-face;
+            box-shadow: inset 0 2px 0 $on;
+        }
+    }
+}
+
+// The row joined to the panel under it: each tab is part of the panel's
+// outline, so there is no gap for one to float over
+@mixin joined-to-its-panel {
+    padding-inline: $tab-row-inset;
+    margin-bottom: -$line-width;
+}

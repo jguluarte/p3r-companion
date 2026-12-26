@@ -16,6 +16,13 @@
 <moveset role="list" aria-label="Moves">
     <title>Moves</title>
 
+    <columns>
+        <level>Lvl</level>
+        <name>Skill</name>
+        <cost>Cost</cost>
+        <description>Effect</description>
+    </columns>
+
     {#each persona.moveset.innate as name (name)}
         {@const skill = skills.get(name)}
 
@@ -30,7 +37,7 @@
             {@const skill = skills.get(name)}
 
             <move role="listitem" data-type={skill.type}>
-                <level>Lvl <value>{level}</value></level>
+                <level>{level}</level>
                 {@render details(skill)}
             </move>
         {/each}

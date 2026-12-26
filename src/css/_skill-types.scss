@@ -1,0 +1,31 @@
+@use "sass:map";
+@use "colors" as *;
+@use "type" as *;
+@use "drawings/drawing";
+@use "drawings/skill-types" as drawings;
+
+// A skill carries its type as data-type, which gives it the type's color
+// and icon
+@each $type, $color in $skill-type-colors {
+    $icon: map.get(drawings.$skill-type-icons, $type);
+
+    [data-type="#{$type}"] {
+        --type-color: #{$color};
+        --type-icon: #{drawing.image($icon)};
+    }
+}
+
+// a skill type's icon in its color, $size square
+@mixin skill-type-icon($size: 16px) {
+    content: "";
+
+    @include drawing.drawn(var(--type-icon), $size);
+    color: var(--type-color);
+}
+
+// a number of SP or HP
+@mixin skill-cost {
+    @include figures($compact-size);
+    color: $text;
+    white-space: nowrap;
+}
