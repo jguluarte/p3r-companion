@@ -2,6 +2,7 @@
 @use "colors" as *;
 @use "layout" as *;
 @use "type" as *;
+@use "surfaces" as *;
 @use "drawings/drawing";
 @use "drawings/elements" as drawings;
 
@@ -23,68 +24,129 @@ $affinity-stamps: (
     "drain": "heart",
 );
 
-// a normal affinity's icon, as a share of the stamp another would have
-$normal-icon-share: 0.72;
+$icon-size: 16px;
 
-// An element under an affinity: the affinity's stamp, cut from the element's
-// colour. --stamp-size is set by whatever lists the affinities
+// a stamp's width, and a card's corner, as shares of the card's width
+$stamp-share: 0.72;
+$card-corner-share: 0.12;
+
+// from a card to the element's name over it and the affinity's word under it
+$card-gap: 6px;
+
+// How much of its element's color a card takes: barely any with no stamp,
+// and under a raised stamp little enough to set the stamp off
+$ground-unstamped: 9%;
+$ground-under-a-stamp: 24%;
+$edge-round-a-stamp: 55%;
+
+// an element's icon in its color
+@mixin element-icon {
+    content: "";
+
+    @include drawing.drawn(var(--element-icon), $icon-size);
+    color: var(--element-color);
+}
+
+// An element under an affinity is a small card of the deck. Its ground is
+// the element's color, and the affinity's stamp marks it as a seal marks a
+// card. --card-width is set by whatever lists the affinities
 element {
+    $stamp-size: calc(var(--card-width) * $stamp-share);
+
     display: grid;
+    grid-template-areas: "name" "card" "affinity";
     justify-items: center;
 
-    &::before {
-        content: "";
-        width: var(--stamp-size);
-        aspect-ratio: 1;
-
-        background: var(--element-color);
-        mask: center / contain no-repeat;
+    // a raised stamp lies on its card
+    &::before,
+    &::after {
+        grid-area: card;
+        place-self: center;
     }
 
     @each $affinity, $stamp in $affinity-stamps {
-        &[data-affinity="#{$affinity}"]::before {
-            mask-image: url("../stamps/#{$stamp}.svg");
+        &[data-affinity="#{$affinity}"] {
+            --stamp: url("../stamps/#{$stamp}.svg");
+        }
+    }
+
+    // The card. Normal has no stamp: its card lies unlit, so it recedes
+    &[data-affinity]::before {
+        content: "";
+        box-sizing: border-box;
+        width: var(--card-width);
+
+        @include card-shape;
+
+        background: tint(var(--element-color), $ground-unstamped);
+        border: 1px solid transparent;
+        border-radius: calc(var(--card-width) * $card-corner-share);
+    }
+
+    // Weak is the one the player looks for, and the only stamp cut through
+    // its card: the ground is the element's color in full, and the broken
+    // star is a hole in it
+    &[data-affinity="weak"]::before {
+        background: var(--element-color);
+
+        mask:
+            var(--stamp) center / $stamp-size no-repeat,
+            linear-gradient(black, black);
+        mask-composite: exclude;
+    }
+
+    // Every other stamp is a defense and stands on its card: raised in the
+    // element's color, over a deep shade of it
+    &:is(
+        [data-affinity="resist"],
+        [data-affinity="null"],
+        [data-affinity="repel"],
+        [data-affinity="drain"]
+    ) {
+        &::before {
+            background: tint(var(--element-color), $ground-under-a-stamp);
+            border-color: tint(var(--element-color), $edge-round-a-stamp);
+        }
+
+        &::after {
+            content: "";
+            width: $stamp-size;
+            aspect-ratio: 1;
+
+            background: var(--element-color);
+            mask: var(--stamp) center / contain no-repeat;
         }
     }
 
     // with no affinity to show, the element's icon alone, as a column's head
     &:not([data-affinity])::before {
-        mask-image: var(--element-icon);
+        @include element-icon;
     }
 
-    // no stamp: the element's icon, smaller and greyed, so it recedes
-    &[data-affinity="normal"]::before {
-        margin: calc((1 - $normal-icon-share) / 2 * var(--stamp-size));
-        width: calc($normal-icon-share * var(--stamp-size));
-
-        background: tint(var(--element-color), 25%, $edge-strong);
-        mask-image: var(--element-icon);
-    }
-
-    // the only dimmed stamp
-    &[data-affinity="resist"]::before {
-        background: tint(var(--element-color), 62%);
-    }
-
+    // over its card an element is named, under its icon
     name {
+        grid-area: name;
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        margin-bottom: $card-gap;
+
         @include field-label;
         font-size: 11px;
         text-transform: capitalize;
+
+        &::before {
+            @include element-icon;
+        }
     }
 
-    // Weak is the one the player looks for: the only word in the element's
-    // colour
+    // an affinity's word is its element's color, whichever affinity it is
     affinity {
+        grid-area: affinity;
+        margin-top: $card-gap;
+
         @include tag-words(10px, 0.12em);
-        color: $text;
-    }
-
-    &[data-affinity="weak"] affinity {
         color: var(--element-color);
-    }
-
-    &[data-affinity="resist"] affinity {
-        color: $text-dim;
     }
 
     &[data-affinity="normal"] affinity {
@@ -92,22 +154,16 @@ element {
     }
 }
 
-// A Persona's affinities: a row of ten cells, each the affinity's stamp, the
-// element's name and the affinity's word. A phone lays them five to a row
+// A Persona's affinities: a row of ten cards, each under its element's icon
+// and name and over its affinity's word. A phone lays them five to a row
 elemental-affinities {
-    --stamp-size: 36px;
+    --card-width: 40px;
 
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
 
     @media (width <= $page-width-phone) {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        row-gap: 12px;
-    }
-
-    element {
-        align-content: start;
-        gap: 5px;
-        padding-block: 4px;
+        row-gap: 16px;
     }
 }
