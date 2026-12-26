@@ -12,6 +12,7 @@ export class Game {
 
     constructor({
         personas = [],
+        arcana = [],
         arcanaChart,
         bondRankUps,
         schedule,
@@ -29,6 +30,8 @@ export class Game {
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),
         );
+
+        this.socialBonds = $derived(arcana.filter((a) => this.hasBond(a.name)));
 
         this.compendium.fuseFrom(
             new NormalFusion(arcanaChart),

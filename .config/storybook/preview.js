@@ -57,6 +57,7 @@ export default {
 
         data.game = new Game({
             personas: [...data.personas.values()],
+            arcana: [...data.arcana.values()],
             bondRankUps: data.timeline.bondRankUps,
             schedule: data.timeline.activities,
         });

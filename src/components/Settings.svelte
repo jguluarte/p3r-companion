@@ -77,7 +77,10 @@
         settings={game.settings}
     />
     <CompletedActivities {game} />
-    <Spoilers spoilers={game.settings.spoilers} />
+    <Spoilers
+        spoilers={game.settings.spoilers}
+        hasSocialBond={game.socialBonds.length > 0}
+    />
 
     <SourcesLink />
     <LastSaved {game} />

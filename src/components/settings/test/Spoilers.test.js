@@ -103,7 +103,7 @@ describe("switching spoilers in Settings", () => {
     test("on shows rank 10 Social Bond rewards", async () => {
         const { spoilers } = new SaveFile().settings;
 
-        render(Spoilers, { props: { spoilers } });
+        render(Spoilers, { props: { spoilers, hasSocialBond: true } });
         await fireEvent.click(screen.getByRole("switch", bondRewards));
 
         expect(spoilers.shouldShowBondRewards).toBe(true);
@@ -118,5 +118,23 @@ describe("switching spoilers in Settings", () => {
 
         expect(screen.getByRole("switch", allPersonas).checked).toBe(false);
         expect(screen.getByRole("switch", allSocial).checked).toBe(true);
+    });
+});
+
+describe("the rank 10 reward switch", () => {
+    test("can't be switched while no Social Bond is shown", () => {
+        const { spoilers } = new SaveFile().settings;
+
+        render(Spoilers, { props: { spoilers, hasSocialBond: false } });
+
+        expect(screen.getByRole("switch", bondRewards).disabled).toBe(true);
+    });
+
+    test("can be switched once a Social Bond is shown", () => {
+        const { spoilers } = new SaveFile().settings;
+
+        render(Spoilers, { props: { spoilers, hasSocialBond: true } });
+
+        expect(screen.getByRole("switch", bondRewards).disabled).toBe(false);
     });
 });
