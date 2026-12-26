@@ -6,23 +6,20 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
-@use "motion" as *;
 @use "tags" as *;
 @use "arcana" as *;
 @use "time-of-day" as *;
 
 $persona-hold: 2s;
-$persona-leave: 0.3s;
 
 // a completed line on the Schedule, shrunk to this share of its size
 $completed-line-size: 0.75;
-$completed-line-shrink: 0.3s;
 
 // a Schedule line, or an answer under it, shrinks and grays once done
 @mixin shrinks-when($done) {
     transition-property: zoom, filter;
 
-    @include duration($completed-line-shrink);
+    transition-duration: var(--duration-long);
 
     &#{$done} {
         zoom: $completed-line-size;
@@ -208,7 +205,7 @@ month {
                 > header {
                     transition-property: padding-top, line-height;
 
-                    @include duration($completed-line-shrink);
+                    transition-duration: var(--duration-long);
                 }
 
                 &:has(> activities > .completed:first-child) > header {
@@ -411,7 +408,7 @@ month {
                     border-radius: $button-radius;
                     transition-property: inset;
 
-                    @include duration($completed-line-shrink);
+                    transition-duration: var(--duration-long);
                 }
 
                 // Completed, it is the card's outline alone: turned gray,
@@ -515,7 +512,7 @@ month {
                 label {
                     transition-delay: $persona-hold;
 
-                    @include duration($persona-leave);
+                    transition-duration: var(--duration-long);
                 }
 
                 label {

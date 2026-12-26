@@ -19,6 +19,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+        <!-- FIXME(#237 review): "Do we actually have a theme for light?" No:
+             the page is dark only (`color-scheme: dark`), and the light
+             line gives a device set to light the same dark bar. Two
+             theme-color lines read as two themes where there is one -->
         <!-- the header's ground: $rail in src/css/_colors.scss -->
         <meta name="theme-color" content="#11182c" media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content="#11182c" media="(prefers-color-scheme: light)" />
