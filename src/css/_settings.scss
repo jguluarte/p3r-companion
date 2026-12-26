@@ -1,0 +1,176 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
+
+$tray-width: 380px;
+
+// over a group's label, and over the link that follows the groups
+$group-gap: 16px;
+
+// The settings: their button in the header, and the tray it opens
+app-header {
+    // Three sliders, not a gear, so no round, spoked icon sits beside Fortune's
+    // wheel and the Sun. The button hangs past the bar's end by the room round
+    // its drawing, so the drawing starts on the page's edge
+    button.settings {
+        $drawing-size: 22px;
+        $sliders: drawing.image(chrome.$settings);
+
+        display: grid;
+        place-items: center;
+        width: $touch-target;
+        margin-left: calc(($drawing-size - $touch-target) / 2);
+        padding: 0;
+
+        color: $text-dim;
+
+        background: none;
+        border: 0;
+
+        &::before {
+            content: "";
+
+            @include drawing.drawn($sliders, $drawing-size);
+        }
+
+        &:hover,
+        &[aria-expanded="true"] {
+            color: $text-bright;
+        }
+    }
+
+    // wider than a phone the settings have no overlay under them
+    overlay:has(+ settings) {
+        @include wider-than-a-phone {
+            display: none;
+        }
+    }
+
+    // A tray, hung under the header at every width. It is no taller than the
+    // screen has room for under the header, and scrolls inside past that. A
+    // setting is the reader's own mark, so its switch is gilt when on
+    settings {
+        $screen-margin: 8px;
+        $header-gap: 6px;
+
+        // the tray's percentages are of the header it hangs from
+        $header-height: 100%;
+        $room-under-header: calc(100dvh - $header-height - $header-gap);
+
+        position: absolute;
+        z-index: $overlay-layer;
+        top: calc($header-height + $header-gap);
+        left: $screen-margin;
+        width: min($tray-width, 100vw - 2 * $screen-margin);
+        max-height: calc($room-under-header - $screen-margin);
+        padding: 0 $tray-inset $tray-inset;
+        overflow: auto;
+        overscroll-behavior: contain;
+
+        @include tray;
+
+        // over the switches, which scroll under it
+        heading {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+
+            background: $card-face;
+
+            button {
+                padding: 0 8px;
+
+                @include quiet-button;
+            }
+        }
+
+        h2 {
+            margin: 0;
+
+            @include tray-title;
+        }
+
+        dlc-packs,
+        completed-activities,
+        spoilers {
+            display: block;
+
+            header {
+                margin-top: $group-gap;
+
+                @include section-label;
+            }
+
+            label {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                min-height: $row-height;
+                padding-block: $row-inset;
+
+                border-bottom: $hairline;
+                cursor: pointer;
+
+                // A switch "Show all" holds on is dimmed alone: its words and
+                // the row's line stay readable
+                &:has(:disabled) {
+                    cursor: default;
+                    color: $text-faint;
+                }
+            }
+        }
+
+        // the switches that "Show all" turns on with it, hung from it on a rail
+        spoilers label + label {
+            $rail-inset: 6px;
+
+            margin-left: $rail-inset;
+            padding-left: $panel-inset - $rail-inset;
+            border-left: $hairline;
+        }
+
+        // The one link in the tray, a row like the others. It belongs to no
+        // group, so it stands as far under the last as a group's label would
+        a {
+            display: flex;
+            align-items: center;
+            min-height: $row-height;
+            margin-top: $group-gap;
+
+            @include quiet-button;
+            @include page-link;
+
+            // a rule only where Last saved follows it
+            &:not(:last-child) {
+                border-bottom: $hairline;
+            }
+        }
+
+        last-saved {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            padding-top: 16px;
+
+            @include field-label;
+
+            time {
+                @include figures($compact-size);
+                color: $text;
+            }
+        }
+
+        [role="switch"] {
+            @include switch;
+        }
+    }
+}

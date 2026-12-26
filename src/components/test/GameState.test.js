@@ -22,7 +22,7 @@ describe("the game state button", () => {
     test("shows the game's date and time of day", () => {
         const button = renderGameState(new Game({ schedule }));
 
-        expect(button.textContent).toBe("4/21 ~ Afternoon");
+        expect(button.textContent).toBe("4/21 Afternoon");
     });
 
     test("follows the game as its day moves on", () => {
@@ -32,6 +32,6 @@ describe("the game state button", () => {
         april21.activities.forEach((line) => game.activities.complete(line));
         flushSync();
 
-        expect(button.textContent).toBe("4/22 ~ Evening");
+        expect(button.textContent).toBe("4/22 Evening");
     });
 });

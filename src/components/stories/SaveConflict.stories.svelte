@@ -40,9 +40,9 @@
 </script>
 
 {#snippet overSchedule(args)}
-    <Header {game} showActiveSchedule={() => {}} />
+    <Header {game} showActiveSchedule={() => {}} inert />
 
-    <main>
+    <main inert>
         <Month days={april} />
     </main>
 

@@ -1,0 +1,23 @@
+@use "sass:map";
+@use "colors" as *;
+@use "type" as *;
+
+// A time of day's name is a note in the margin, wherever it is printed
+@mixin time-of-day-label {
+    @include margin-note;
+    white-space: nowrap;
+}
+
+// the Dark Hour is Tartarus's, and takes its color
+@mixin dark-hour-label {
+    color: map.get($location-color, "tartarus");
+}
+
+// a <time-of-day> that holds its name alone, as beside a date
+@mixin time-of-day-name {
+    @include time-of-day-label;
+
+    &[data-time="dark_hour"] {
+        @include dark-hour-label;
+    }
+}

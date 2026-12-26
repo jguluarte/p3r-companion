@@ -1,0 +1,63 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+$dialog-width: 560px;
+
+// The two saves are two things of one shape, so the choice is between two
+// times and not two button labels
+save-conflict {
+    @include centered-box($dialog-width);
+    z-index: $overlay-layer;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    padding: $tray-inset;
+
+    @include tray;
+
+    @include phone-upright {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        grid-column: 1 / -1;
+
+        @include tray-title;
+    }
+
+    // its button at its foot, level with the other's whatever the times'
+    // lengths
+    save {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        gap: 12px;
+        padding: 14px;
+
+        background: $rail;
+        border: $box-border;
+        border-radius: $card-radius;
+    }
+
+    // a time stays on one line, so the two saves keep one shape
+    last-saved {
+        display: grid;
+        align-content: start;
+        gap: 6px;
+
+        @include field-label;
+
+        time {
+            @include figures(20px);
+            white-space: nowrap;
+            color: $text-bright;
+        }
+    }
+
+    button {
+        @include primary-button;
+    }
+}
