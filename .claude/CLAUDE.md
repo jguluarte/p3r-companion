@@ -119,6 +119,11 @@ is each variation thereof". `make integration-test` is the page's smoke test in
 a real browser; whether Storybook makes it unneeded is open with him: "I think the smoke tests might
 not be needed now that we have storybook?"
 
+A story that renders a page's full content shows the page's header above it,
+as the Persona detail stories do; a story of a single component doesn't. His
+words: "If the content being rendered out is in full page context, it should
+have the header".
+
 The data tests check that every data file fits where it is supposed to, once
 everything is loaded: "The data tests are important now too - it makes sure
 everything fits where it is supposed to - provided everything is loaded."
