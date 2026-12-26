@@ -27,7 +27,7 @@ export class CompletedFilter {
         const isUncompleted = !this.#isCompleted(activity);
         const isHeld = this.#timeouts.has(activity);
 
-        return isUncompleted || isHeld || this.#isCompletedShown(activity);
+        return isUncompleted || isHeld || this.isCompletedShown(activity);
     };
 
     hasShownActivity = ({ activities }) => activities.some(this.isShown);
@@ -42,7 +42,9 @@ export class CompletedFilter {
     }
 
     countCompleted(day) {
-        return day.activities.filter(this.#isCompleted).length;
+        const counts = day.activities.map(this.#countCompletedIn);
+
+        return counts.reduce((total, count) => total + count, 0);
     }
 
     get isShowingCompleted() {
@@ -57,14 +59,23 @@ export class CompletedFilter {
         this.#completedShownOn = null;
     }
 
-    #isCompletedShown = (activity) => {
+    isCompletedShown = (activity) => {
         const isOnShownDay =
             this.isShowingCompleted && this.#isCurrentDay(activity.date);
 
         return this.#game.settings.shouldShowCompleted || isOnShownDay;
     };
 
-    #isCompleted = (activity) => this.#game.activities.isCompleted(activity);
+    #isCompleted = (activity) => this.#game.isCompleted(activity);
+
+    #countCompletedIn = (activity) => {
+        if (this.#isCompleted(activity)) return 1;
+
+        const { personas = [] } = activity;
+        const { registered } = this.#game.compendium;
+
+        return personas.filter((p) => registered.includes(p)).length;
+    };
 
     #isCurrentDay = (date) => date.getTime() === this.#currentDay;
 

@@ -73,6 +73,12 @@ export class Game {
         return Object.fromEntries(unmet);
     };
 
+    isCompleted = (activity) => {
+        const isLogged = this.activities.isCompleted(activity);
+
+        return isLogged || this.#hasRegisteredAll(activity);
+    };
+
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 
@@ -85,7 +91,15 @@ export class Game {
         return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
 
-    #isUncompleted = (activity) => !this.activities.isCompleted(activity);
+    #isUncompleted = (activity) => !this.isCompleted(activity);
+
+    #hasRegisteredAll = ({ personas }) => {
+        if (!personas) return false;
+
+        const { registered } = this.compendium;
+
+        return personas.every((p) => registered.includes(p));
+    };
 
     get date() {
         return this.#currentActivity.date;

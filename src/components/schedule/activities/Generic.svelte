@@ -17,7 +17,7 @@
         throw new Error(`"${activity.text}" has answers and children`);
 
     const details = $derived(activity.answers ? answers : children);
-    const isCompleted = $derived(game.activities.isCompleted(activity));
+    const isCompleted = $derived(game.isCompleted(activity));
 
     function onchange(event) {
         const isChecked = event.currentTarget?.checked;
@@ -27,6 +27,9 @@
         isChecked
             ? game.activities.complete(activity)
             : game.activities.uncomplete(activity);
+
+        // a line whose Personas are all registered stays completed
+        event.currentTarget.checked = isCompleted;
     }
 </script>
 
