@@ -9,8 +9,9 @@ description: >-
 
 # deploy
 
-1. Start on an up-to-date main (`git pull --ff-only jguluarte main`), with a
-   clean tree.
+1. Start on the up-to-date integration branch, which `.claude/CLAUDE.md`
+   names under "Main and the integration branch"
+   (`git pull --ff-only jguluarte design-8-night-deck`), with a clean tree.
 2. Run `make unit`, `make lint` and `make build`; the environment comes from
    direnv. If any fails, stop and report the failures; publish nothing.
 3. Read the claude-artifacts guide's `pages` topic if not yet read this
