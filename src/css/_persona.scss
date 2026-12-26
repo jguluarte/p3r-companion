@@ -7,6 +7,7 @@
 @use "tags" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
+@use "time-of-day" as *;
 @use "drawings/drawing";
 @use "drawings/chrome";
 
@@ -524,6 +525,7 @@ main {
             bond {
                 display: flex;
                 flex-wrap: wrap;
+                align-items: center;
                 gap: 2px 10px;
                 padding-block: 10px;
 
@@ -534,17 +536,30 @@ main {
                 }
             }
 
-            activity.completed {
-                @include completed;
-            }
-
-            date,
-            time-of-day {
-                @include field-label;
-            }
-
+            // when it happens: the date in figures, and the time of day
+            // with its dial, as the Schedule names one
             date {
                 margin-left: auto;
+
+                @include figures(14px);
+                color: $text-dim;
+            }
+
+            time-of-day {
+                @include time-of-day-label;
+
+                &[data-time="dark_hour"] {
+                    @include dark-hour-label;
+                }
+            }
+
+            activity.completed {
+                @include completed;
+
+                date,
+                time-of-day {
+                    color: $text-faint;
+                }
             }
 
             arcana {
