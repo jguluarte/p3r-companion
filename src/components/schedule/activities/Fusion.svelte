@@ -5,14 +5,10 @@
 
     let { activity } = $props();
 
-    const { game, normalFusion } = page.data;
-    const { compendium } = game;
+    const { compendium } = page.data.game;
 
-    function canRegister(persona) {
-        const isRegistered = compendium.has(persona);
-
-        return isRegistered || normalFusion.canFuse(persona, compendium);
-    }
+    const canRegister = (persona) =>
+        compendium.has(persona) || compendium.hasIngredientsFor(persona);
 </script>
 
 <Compendium {activity} {canRegister} />

@@ -13,6 +13,7 @@
     import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { personas } from "@js/persona/test/fixtures.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         april22,
         april28,
@@ -63,7 +64,6 @@
     const completedHidden = gameHaving(fixtureDays, completed);
     const completedShown = gameHaving(fixtureDays, completed, shown);
     const registered = gameHaving(fixtureDays, [], pixieAndNekomata);
-    const waitingOnPixie = gameHaving(fixtureDays, [], omoikane);
 
     const { activities } = earliestDays.timeline;
     const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
@@ -76,6 +76,19 @@
     const storyEventAhead = gameHaving(earliestDays, [storyEvent]);
     const answersAhead = gameHaving(earliestDays, [answersLine]);
     const registeredAhead = gameHaving(earliestDays, [], personasOnLine);
+
+    async function loadGameWaitingOnPixie({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: omoikane });
+        const arcanaChart = await loadArcanaChartFromYAML();
+
+        data.game = new Game({
+            personas: [...personas.values()],
+            arcanaChart,
+            schedule: fixtureDays.timeline.activities,
+            saveFile,
+        });
+    }
 
     const { Story } = defineMeta({
         title: "Schedule page",
@@ -137,5 +150,6 @@
 
 <Story
     name="A fusion waiting on one ingredient"
-    parameters={onSchedule(waitingOnPixie, fixtureDays)}
+    parameters={onSchedule(null, fixtureDays)}
+    beforeEach={loadGameWaitingOnPixie}
 />

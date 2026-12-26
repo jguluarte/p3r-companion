@@ -8,6 +8,7 @@
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Month from "../schedule/Month.svelte";
 
@@ -58,6 +59,25 @@
 
         return { sveltekit_experimental: { state: { page } } };
     };
+
+    const onFuseLine = (save) => {
+        const page = { data: { personas: byName } };
+
+        return { save, sveltekit_experimental: { state: { page } } };
+    };
+
+    async function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: parameters.save });
+        const arcanaChart = await loadArcanaChartFromYAML();
+
+        data.game = new Game({
+            personas: everyPersona,
+            arcanaChart,
+            schedule: fusion.activities,
+            saveFile,
+        });
+    }
 </script>
 
 <Story name="Edges" asChild>
@@ -84,7 +104,12 @@
     </main>
 </Story>
 
-<Story name="Fusion" asChild>
+<Story
+    name="Fusion"
+    parameters={onFuseLine()}
+    beforeEach={loadGame}
+    asChild
+>
     <main>
         <Month days={[fusion]} />
     </main>
@@ -92,7 +117,8 @@
 
 <Story
     name="Fusion with its ingredients registered"
-    parameters={acquired(ingredientsRegistered)}
+    parameters={onFuseLine(ingredientsRegistered)}
+    beforeEach={loadGame}
     asChild
 >
     <main>

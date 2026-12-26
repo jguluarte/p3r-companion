@@ -1,18 +1,9 @@
-import {
-    afterEach,
-    beforeAll,
-    beforeEach,
-    describe,
-    expect,
-    test,
-    vi,
-} from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { MAX_RANK } from "@constants";
 
 import { Game } from "@js/core/game.svelte.js";
-import { NormalFusion } from "@js/fusion/fusion.js";
 import { personas, pixie } from "@js/persona/test/fixtures.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import * as model from "@js/schedule/activity.js";
@@ -23,6 +14,7 @@ import { CompletedFilter } from "../completed-filter.svelte.js";
 import Activity from "@components/schedule/activities/Activity.svelte";
 
 const schedule = fixture.april21.activities;
+const arcanaChart = await loadArcanaChartFromYAML();
 
 const page = vi.hoisted(() => ({ data: {} }));
 
@@ -323,15 +315,17 @@ describe("a compendium's line", () => {
 
 describe("a fusion's line", () => {
     const activity = fixture.fuseOmoikane;
-    const fusable = [...personas.values()].filter((p) => !p.isDLC);
 
     const jackFrostOnLine = () =>
         screen.getByRole("checkbox", { name: "Jack Frost Lv 8" });
 
-    beforeAll(async () => {
-        const chart = await loadArcanaChartFromYAML();
-
-        page.data.normalFusion = new NormalFusion(chart, fusable);
+    beforeEach(() => {
+        page.data.game = new Game({
+            personas: [...personas.values()],
+            arcanaChart,
+            schedule,
+        });
+        context = filterContext(page.data.game);
     });
 
     test("is checked off by its tag and words", () => {

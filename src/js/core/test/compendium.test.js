@@ -149,6 +149,44 @@ describe("the compendium's formula for a special fusion", () => {
     });
 });
 
+describe("the compendium, asked if it has a Persona's ingredients", () => {
+    test("has them once a recipe's ingredients are registered", () => {
+        const unlocked = [pixie, nekomata, omoikane, jackFrost];
+        const compendium = new Compendium(["Pixie", "Omoikane"], vi.fn());
+
+        compendium.fuseFrom(normalFusion, () => unlocked);
+
+        expect(compendium.hasIngredientsFor(jackFrost)).toBe(true);
+    });
+
+    test("has a special fusion's once its recipe is registered", () => {
+        const unlocked = [jackFrost, jackOLantern, kingFrost, blackFrost];
+        const compendium = new Compendium(blackFrost.recipe, vi.fn());
+
+        compendium.fuseFrom(normalFusion, () => unlocked);
+
+        expect(compendium.hasIngredientsFor(blackFrost)).toBe(true);
+    });
+
+    test("doesn't have them while nothing is registered", () => {
+        const unlocked = [pixie, nekomata, omoikane, jackFrost];
+        const compendium = new Compendium([], vi.fn());
+
+        compendium.fuseFrom(normalFusion, () => unlocked);
+
+        expect(compendium.hasIngredientsFor(jackFrost)).toBe(false);
+    });
+
+    test("doesn't have them while an ingredient isn't unlocked", () => {
+        const unlocked = [pixie, nekomata, jackFrost];
+        const compendium = new Compendium(["Pixie", "Omoikane"], vi.fn());
+
+        compendium.fuseFrom(normalFusion, () => unlocked);
+
+        expect(compendium.hasIngredientsFor(jackFrost)).toBe(false);
+    });
+});
+
 describe("the compendium's recipes using a Persona", () => {
     test("hold each unlocked partner with their result", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
