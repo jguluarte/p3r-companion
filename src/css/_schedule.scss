@@ -12,6 +12,10 @@
 $persona-hold: 2s;
 $persona-leave: 0.3s;
 
+// a completed line on the Schedule, shrunk to this share of its size
+$completed-line-size: 0.75;
+$completed-line-shrink: 0.3s;
+
 // the tags of these types, as one selector's choices
 @function typed($types) {
     $choices: ();
@@ -135,15 +139,11 @@ month {
             input {
                 @include check-box;
 
-                // A done line steps back: its words are struck, and its tags
-                // and what it raises fade whole
+                // a completed line's words are struck, and what it raises
+                // fades with them
                 &:checked + text {
                     words {
                         @include completed;
-                    }
-
-                    tags {
-                        opacity: 0.5;
                     }
 
                     rank {
@@ -252,6 +252,16 @@ month {
         activity {
             --schedule-color: #{$text-dim};
 
+            // A completed line steps back whole, smaller and grey. Its tags
+            // keep their strength, so they still read at that size
+            transition-property: zoom, filter;
+            transition-duration: $completed-line-shrink;
+
+            &.completed {
+                zoom: $completed-line-size;
+                filter: grayscale(1);
+            }
+
             @each $stat in $social-stats {
                 &[data-type="#{$stat}"] {
                     --schedule-color: #{map.get($schedule-color, "stat")};
@@ -275,11 +285,6 @@ month {
                 }
             }
 
-            // a done line's answers step back with it
-            &:has(> label > input:checked) answers {
-                color: $text-dim;
-            }
-
             // the Personas a line asks for, under it
             &[data-type="persona"],
             &[data-type="fusion"] {
@@ -297,7 +302,7 @@ month {
         personas {
             grid-column: 1 / -1;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             column-gap: 16px;
             padding-left: $line-text-inset;
         }
