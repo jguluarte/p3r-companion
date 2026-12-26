@@ -48,6 +48,10 @@ $index-emblem-size: 18px;
 // where an Arcana with no numeral prints a diamond
 $numeral-diamond-size: 7px;
 
+// from a tag's emblem to its name, and from a numeral to the tag it leads
+$tag-gap: 6px;
+$numeral-gap: 10px;
+
 // An Arcana's emblem in its colour, $size square
 @mixin arcana-emblem($size) {
     content: "";
@@ -62,7 +66,7 @@ $numeral-diamond-size: 7px;
 @mixin arcana-tag($size: 16px) {
     display: inline-flex;
     align-items: baseline;
-    gap: 6px;
+    gap: $tag-gap;
 
     font: 400 list.slash($size, 1) $small-caps;
     letter-spacing: 0.05em;
@@ -75,6 +79,35 @@ $numeral-diamond-size: 7px;
         align-self: center;
 
         @include arcana-emblem($size - 1px);
+    }
+}
+
+// Aeon's number in the game isn't known, so a diamond stands where its
+// numeral would
+@mixin numeral-diamond {
+    content: "";
+    width: $numeral-diamond-size;
+    height: $numeral-diamond-size;
+
+    background: var(--arcana-color);
+    rotate: 45deg;
+}
+
+// The tag led by its Arcana's numeral, for where there is no card with a
+// corner to hold an index. The emblem has the tag's first place, so the
+// numeral is drawn after the name and ordered before both
+@mixin numbered-arcana-tag($size: 16px) {
+    @include arcana-tag($size);
+
+    &::after {
+        content: var(--arcana-numeral);
+        order: -1;
+        margin-right: $numeral-gap - $tag-gap;
+
+        font: 700 list.slash($size + 1px, 1) $serif;
+        font-variant-numeric: lining-nums;
+        letter-spacing: 0;
+        color: var(--arcana-color);
     }
 }
 
@@ -98,13 +131,9 @@ index {
 }
 
 [data-arcana="aeon"] index::before {
-    content: "";
-    width: $numeral-diamond-size;
-    height: $numeral-diamond-size;
     margin-block: 3px 4px;
 
-    background: var(--arcana-color);
-    rotate: 45deg;
+    @include numeral-diamond;
 }
 
 // A Persona's card as the Compendium holds it, small enough to lead a row:

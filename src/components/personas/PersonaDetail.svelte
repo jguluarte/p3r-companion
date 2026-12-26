@@ -26,13 +26,13 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <card>
+    <identity>
         <header>
             <index aria-hidden="true"></index>
             <name>{persona.name}</name>
-            <arcana>{persona.arcana}</arcana>
 
             <facts>
+                <arcana>{persona.arcana}</arcana>
                 <level>Level <value>{persona.level}</value></level>
 
                 {#if persona.heartItem}
@@ -41,16 +41,16 @@
                         <item>{persona.heartItem}</item>
                     </heart-item>
                 {/if}
-            </facts>
 
-            <registered>
-                <CompendiumCard {persona} aria-hidden="true" />
-                {isRegistered ? "Registered" : "Not registered"}
-            </registered>
+                <registered>
+                    <CompendiumCard {persona} aria-hidden="true" />
+                    {isRegistered ? "Registered" : "Not registered"}
+                </registered>
+            </facts>
         </header>
 
         <Stats {persona} />
-    </card>
+    </identity>
 
     {#if isFusable}
         <tablist role="tablist">

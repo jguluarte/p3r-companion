@@ -39,7 +39,8 @@ $overlay-layer: $header-layer + 1;
 
 // With room for both panels and taller than a phone on its side, a
 // Persona's card and panels keep to the screen, and what is in a panel
-// scrolls. Narrower, the panels stack under the card and the page scrolls
+// scrolls. Narrower, no card is dealt: the panels stack under the Persona's
+// name and the page scrolls
 @mixin holds-a-persona {
     @include room-for-both-panels {
         @media (height > $page-height-phone) {

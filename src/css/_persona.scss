@@ -46,16 +46,16 @@ main {
             grid-template-rows: auto auto minmax(0, 1fr);
         }
 
-        // A computer or an iPad on its side: the card, then the Persona in
-        // battle, then its fusions, side by side
+        // A computer or an iPad on its side: who it is, dealt as a card, then
+        // the Persona in battle, then its fusions, side by side
         @include room-for-both-panels {
             grid-template:
-                "card battle fusions" minmax(0, 1fr)
+                "identity battle fusions" minmax(0, 1fr)
                 / #{$card-width} minmax(0, 1fr) #{$fusions-width};
             column-gap: $column-gap;
 
-            > card {
-                grid-area: card;
+            > identity {
+                grid-area: identity;
             }
 
             > battle {
@@ -74,70 +74,30 @@ main {
         }
 
         // ===========================
-        // The Persona's card
+        // Who the Persona is
         // ===========================
 
-        // The Persona's own card: its Arcana's index, its name as the
-        // page's title, what it is, and its stats
-        > card {
-            $emblem-size: 120px;
+        // Who the Persona is: its name as the page's title, the facts under
+        // it, and its stats
+        > identity {
+            $line-gap: 8px;
 
             display: grid;
             align-content: start;
             align-self: start;
-            gap: 20px 32px;
-            padding: 18px 20px 20px;
-            overflow: clip;
-
-            @include card;
-
-            // at least a card's shape, and as much taller as its stats need
-            @include room-for-both-panels {
-                min-height: calc($card-width * $card-tall / $card-wide);
-
-                // its emblem again, large and faint, bleeding off the corner
-                &::after {
-                    position: absolute;
-                    top: -16px;
-                    right: -24px;
-                    opacity: 0.1;
-
-                    @include arcana-emblem($emblem-size);
-                }
-            }
-
-            // an iPad upright: who it is beside its stats. A phone: who it
-            // is over them
-            @include one-panel-at-a-time {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            }
-
-            @media (width <= $page-width-phone) {
-                grid-template-columns: 1fr;
-            }
 
             header {
                 display: grid;
                 align-content: start;
-                justify-items: start;
-                gap: 10px;
             }
 
             name {
-                margin-top: 6px;
-
                 @include page-title;
-            }
-
-            arcana {
-                @include arcana-tag;
             }
 
             facts {
                 display: flex;
                 flex-wrap: wrap;
-                align-items: baseline;
-                gap: 4px 18px;
             }
 
             level {
@@ -168,6 +128,142 @@ main {
                 gap: 8px;
                 font-size: 14px;
             }
+
+            // With room for both panels it is dealt as a card: its Arcana's
+            // index in the corner, then a line for each fact
+            @include room-for-both-panels {
+                $emblem-size: 120px;
+                $fact-gap: 10px;
+                $wrapped-fact-gap: 4px;
+
+                gap: 20px;
+                padding: 18px 20px 20px;
+                overflow: clip;
+
+                // at least a card's shape, and as much taller as its stats
+                // need
+                min-height: calc($card-width * $card-tall / $card-wide);
+
+                @include card;
+
+                // its emblem again, large and faint, bleeding off the corner
+                &::after {
+                    position: absolute;
+                    top: -16px;
+                    right: -24px;
+                    opacity: 0.1;
+
+                    @include arcana-emblem($emblem-size);
+                }
+
+                header {
+                    gap: $fact-gap;
+                }
+
+                name {
+                    margin-top: 6px;
+                }
+
+                // the level and a heart item share a line where both fit
+                facts {
+                    align-items: baseline;
+                    gap: $wrapped-fact-gap 18px;
+                }
+
+                // The Arcana and the registered state keep a line each, as
+                // far from the level's as the Arcana's is from the name
+                arcana,
+                registered {
+                    flex-basis: 100%;
+                }
+
+                arcana {
+                    margin-bottom: $fact-gap - $wrapped-fact-gap;
+
+                    @include arcana-tag;
+                }
+
+                registered {
+                    margin-top: $fact-gap - $wrapped-fact-gap;
+                }
+            }
+
+            // Narrower, a frame round it would be a wide box and not a card,
+            // so it lies on the table as a skill's page does: its name, then
+            // one line for its Arcana, its level and whether it is registered
+            @include one-panel-at-a-time {
+                margin-bottom: $section-gap;
+
+                // there is no corner for an index, so the numeral leads the
+                // Arcana's tag
+                index {
+                    display: none;
+                }
+
+                header {
+                    row-gap: $line-gap;
+                }
+
+                name {
+                    overflow-wrap: break-word;
+                }
+
+                facts {
+                    align-items: center;
+                    gap: $line-gap 16px;
+                }
+
+                arcana {
+                    @include numbered-arcana-tag(15px);
+                }
+
+                // a heart item gets the line after to itself, as tall as
+                // the level's figures
+                heart-item {
+                    order: 1;
+                    flex-basis: 100%;
+                    line-height: 1.2;
+                }
+
+                // a phone: who it is, then its stats
+                @media (width < $page-width-tablet) {
+                    row-gap: 2 * $line-gap;
+                }
+
+                // An iPad upright: its stats beside who it is. Both keep the
+                // same two rows, so the Stats label stands on the name's line
+                // and the stats beside the Arcana's
+                @media (width >= $page-width-tablet) {
+                    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+                    gap: $line-gap 32px;
+
+                    header,
+                    stats {
+                        grid-row: span 2;
+                        grid-template-rows: subgrid;
+                        row-gap: inherit;
+                    }
+
+                    name,
+                    stats title {
+                        align-self: baseline;
+                    }
+
+                    stats attribute {
+                        align-self: start;
+                    }
+                }
+            }
+        }
+
+        // Aeon's number isn't known: its tag is led by the diamond its index
+        // prints
+        @include one-panel-at-a-time {
+            &[data-arcana="aeon"] > identity arcana::after {
+                align-self: center;
+
+                @include numeral-diamond;
+            }
         }
 
         stats {
@@ -175,11 +271,11 @@ main {
             align-content: start;
             gap: 10px;
 
-            // on a phone the stats go across in one row, so the affinities
-            // come up onto the first screen
-            @media (width <= $page-width-phone) {
+            // Off the card the stats go across in one row, so what follows
+            // them comes up the screen
+            @include one-panel-at-a-time {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
-                gap: 8px 12px;
+                column-gap: 12px;
             }
 
             title {
@@ -188,7 +284,7 @@ main {
 
                 @include section-label;
 
-                @media (width <= $page-width-phone) {
+                @include one-panel-at-a-time {
                     margin-bottom: 0;
                 }
             }
@@ -200,7 +296,7 @@ main {
                 gap: 10px;
 
                 // its name and value over its bar
-                @media (width <= $page-width-phone) {
+                @include one-panel-at-a-time {
                     grid-template:
                         "acronym value" auto
                         "bar bar" auto
@@ -258,8 +354,6 @@ main {
         // ===========================
 
         > tablist {
-            margin-top: $section-gap;
-
             @include room-for-both-panels {
                 display: none;
             }
