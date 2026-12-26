@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <!-- a column sorted ascending -->
+    <path d="M12 4 L19 13 H5 Z" />
+    <path opacity=".28" d="M12 22 L5 15.6 H19 Z" />
+</svg>

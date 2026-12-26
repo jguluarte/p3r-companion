@@ -1,5 +1,6 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
@@ -40,7 +41,7 @@ body {
         gap: 0 8px;
         padding-inline: header-inset(left) header-inset(right);
 
-        @include phone-upright {
+        @include narrower-than(WIDTHS.$phone) {
             padding-inline: header-inset(left, $page-inset-phone)
                 header-inset(right, $page-inset-phone);
         }
@@ -54,7 +55,7 @@ body {
             gap: 8px;
             min-height: $bar-height;
 
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 min-height: $bar-height-narrow;
             }
         }
@@ -83,7 +84,7 @@ body {
             gap: 4px;
             margin-inline: auto (-$tab-inset);
 
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 flex: 1 0 100%;
                 justify-content: space-between;
                 margin-inline: -$tab-inset-narrow;
@@ -101,8 +102,6 @@ body {
                 font: italic 700 20px/1 $serif;
                 letter-spacing: 0.01em;
                 color: $text-dim;
-
-                @include focus-ring-inside;
 
                 // a tab brightens, and is never underlined
                 &:hover,
@@ -127,7 +126,7 @@ body {
                     }
                 }
 
-                @include narrower-than-a-tablet {
+                @include narrower-than(WIDTHS.$tablet) {
                     height: $tabs-height-narrow;
                     padding: 0 $tab-inset-narrow;
                     font-size: 19px;
@@ -154,7 +153,11 @@ body {
             }
 
             time-of-day {
-                @include time-of-day-name;
+                @include time-of-day-label;
+
+                &[data-time="dark_hour"] {
+                    @include dark-hour-label;
+                }
             }
         }
     }

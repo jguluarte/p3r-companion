@@ -1,10 +1,19 @@
-@use "sass:list";
-@use "sass:map";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
-@use "drawings/drawing";
-@use "drawings/elements" as drawings;
+@use "icons" as *;
+
+// An element is its color and its icon. The icon is the file
+// src/icons/elements/ named as constants.js names the element: a flat
+// silhouette, or for ice and wind a few strokes, so it holds at 16px. The
+// three physical elements share a color and differ by shape
+@each $element, $color in $element-colors {
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+        --element-icon: #{icon-file("elements/#{$element}")};
+    }
+}
 
 // the stamp that says which affinity
 $affinity-stamps: (
@@ -24,32 +33,16 @@ $stamp-overhang-share: 0.25;
 // the paper left around the stamp, as a share of the stamp
 $stamp-clearance-share: 0.12;
 
-// The icon with a round socket cut from its corner for the stamp to sit in,
-// so the two never touch. Measured on the icon's own grid
-@function -socketed($icon) {
-    $grid: drawing.$grid;
-    $stamp: $grid * $stamp-share;
-    $center: $grid + $stamp * ($stamp-overhang-share - 0.5);
-    $radius: $stamp * (0.5 + $stamp-clearance-share);
-
-    $paper: "<rect width='#{$grid}' height='#{$grid}' fill='white'/>";
-    $hole: "<circle cx='#{$center}' cy='#{$center}' r='#{$radius}'/>";
-    $socket: "<mask id='socket'>#{$paper}#{$hole}</mask>";
-
-    $opening: ($socket, "<g mask='url(#socket)'>");
-
-    @return list.join($opening, list.append($icon, "</g>"));
-}
-
-@each $element, $color in $element-colors {
-    $icon: map.get(drawings.$element-icons, $element);
-
-    [data-element="#{$element}"] {
-        --element-color: #{$color};
-        --element-icon: #{drawing.image($icon)};
-        --element-socketed-icon: #{drawing.image(-socketed($icon))};
-    }
-}
+// The round socket cut from the icon's corner for the stamp to sit in, so
+// the two never touch: a mask layer, clear inside the circle round the
+// stamp's center and opaque outside it
+$-socket-center: calc(100% - var(--stamp-size) / 2);
+$-socket-radius: calc(var(--stamp-size) * #{0.5 + $stamp-clearance-share});
+$socket: radial-gradient(
+    circle at $-socket-center $-socket-center,
+    transparent $-socket-radius,
+    black $-socket-radius
+);
 
 // An element's cell: the element's icon, with the affinity's stamp set on
 // its corner. --icon-size is set by whatever lists the affinities
@@ -84,7 +77,10 @@ element {
     @each $affinity, $stamp in $affinity-stamps {
         &[data-affinity="#{$affinity}"] {
             &::before {
-                mask-image: var(--element-socketed-icon);
+                mask:
+                    $socket,
+                    var(--element-icon) center / var(--icon-size) no-repeat;
+                mask-composite: intersect;
             }
 
             &::after {
@@ -128,7 +124,7 @@ elemental-affinities {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
 
-    @media (width <= $page-width-phone) {
+    @include narrower-than(WIDTHS.$phone) {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         row-gap: 12px;
     }

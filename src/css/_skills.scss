@@ -1,13 +1,13 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "tables" as *;
 @use "controls" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
-@use "drawings/drawing";
-@use "drawings/chrome";
+@use "icons" as *;
 
 // a skill's type, as its icon and its name, both in the type's color
 @mixin skill-type($icon-size: 16px) {
@@ -41,7 +41,7 @@ skill-list {
     column-gap: 20px;
 
     // an iPad upright gives what a skill does more of the row
-    @media (width < $page-width-tablet-landscape) {
+    @include narrower-than(WIDTHS.$tablet-wide) {
         --name-widest: 200px;
         --type-width: 132px;
     }
@@ -49,7 +49,7 @@ skill-list {
     // Narrower than a tablet a skill's description runs under its name, type
     // and cost. The type's column is as wide as the longest type behind its
     // icon, so no column moves as a filter shortens the list
-    @include narrower-than-a-tablet {
+    @include narrower-than(WIDTHS.$tablet) {
         --type-width: 84px;
 
         grid-template-columns: [name] 1fr $type-column $cost-column;
@@ -87,17 +87,21 @@ skill-list {
     columns {
         $sort-arrow-size: 12px;
 
-        // round a sorting column's words, for the keyboard's ring
-        $ring-room: 6px;
-
+        // FIXME(#237 review): this kinda sucks too. Reading `column-heads`
+        // here, nothing says it makes this row stick under the header as the
+        // page scrolls, gives it the label type and the table's background,
+        // and rules its bottom only where the search scrolls away
         @include column-heads;
 
         button {
             display: flex;
             align-items: center;
             gap: 4px;
-            margin-inline: -$ring-room;
-            padding: 0 $ring-room;
+
+            // room round a sorting column's words, for the keyboard's
+            // highlight
+            margin-inline: calc(-3 * $highlight);
+            padding: 0 calc(3 * $highlight);
 
             font: inherit;
             letter-spacing: inherit;
@@ -107,15 +111,10 @@ skill-list {
             background: none;
             border: 0;
 
-            @include focus-ring-inside;
-
             &::after {
                 content: "";
 
-                @include drawing.drawn(
-                    drawing.image(chrome.$sort-none),
-                    $sort-arrow-size
-                );
+                @include icon(icon-file("sort-none"), $sort-arrow-size);
             }
         }
 
@@ -124,15 +123,15 @@ skill-list {
         }
 
         [aria-sort="ascending"] button::after {
-            mask-image: drawing.image(chrome.$sort-asc);
+            mask-image: icon-file("sort-asc");
         }
 
         [aria-sort="descending"] button::after {
-            mask-image: drawing.image(chrome.$sort-desc);
+            mask-image: icon-file("sort-desc");
         }
 
         description {
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 display: none;
             }
         }
@@ -156,7 +155,7 @@ skill-list {
             text-transform: capitalize;
         }
 
-        @include narrower-than-a-tablet {
+        @include narrower-than(WIDTHS.$tablet) {
             display: flex;
             gap: 12px;
 
@@ -190,7 +189,7 @@ skill-list {
         description {
             @include description;
 
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 grid-column: name / -1;
             }
         }
@@ -273,7 +272,7 @@ main {
         column-gap: 12px;
 
         // on a phone the card alone carries the Arcana
-        @include phone-upright {
+        @include narrower-than(WIDTHS.$phone) {
             grid-template-columns: $level-column [card] auto [name] 1fr;
 
             arcana {
@@ -328,7 +327,7 @@ main {
 
                 padding: 0;
 
-                @include quiet-button;
+                @include text-button;
             }
         }
     }
