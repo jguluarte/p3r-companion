@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
     <path
+        transform="translate(4 4.5) scale(0.92)"
         fill-rule="evenodd"
         d="M50 19 C46 11 39 6 30 6 C16 6 4 17 4 33 C4 53 21 69 47 92
             Q50 95 53 92 C79 70 96 54 96 34 C96 18 85 7 71 7
