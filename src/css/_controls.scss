@@ -80,7 +80,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
         border-radius: 50%;
         transition-property: translate;
 
-        @include lasts(0.15s);
+        @include duration(0.15s);
     }
 
     &:checked {
