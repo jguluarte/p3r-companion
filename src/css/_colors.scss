@@ -48,9 +48,9 @@ $flame-red: #ff5b44;
 $ice-blue: #58d2f8;
 $bolt-yellow: #e8f04a;
 $gust-green: #5be9a2;
-$pale-light: #ccf8fd;
-$dusk-purple: #a46cff;
 $bone: #e2e0d7;
+$dusk-purple: #a46cff;
+$hot-rose: #fd498e;
 
 $orchid: #dd7eca;
 $soft-pink: #feaeb7;
@@ -141,9 +141,9 @@ $element-colors: (
     "ice": $ice-blue,
     "elec": $bolt-yellow,
     "wind": $gust-green,
-    "light": $pale-light,
+    "light": $bone,
     "dark": $dusk-purple,
-    "almighty": $bone,
+    "almighty": $hot-rose,
 );
 
 // Skill types, keyed as constants.js names them. A skill of an element
