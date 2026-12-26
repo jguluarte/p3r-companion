@@ -46,9 +46,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
-// FIXME(#237 review): "what is a `switch`?" The name doesn't tell a reader
-// what this control is
-@mixin switch {
+@mixin toggle-switch {
     $track-width: $touch-target;
     $track-height: 26px;
     $thumb-inset: 3px;
