@@ -84,26 +84,9 @@ element {
         border-radius: calc(var(--card-width) * $card-corner-share);
     }
 
-    // Weak is the one the player looks for, and the only stamp cut through
-    // its card: the ground is the element's color in full, and the broken
-    // star is a hole in it
-    &[data-affinity="weak"]::before {
-        background: var(--element-color);
-
-        mask:
-            var(--stamp) center / $stamp-size no-repeat,
-            linear-gradient(black, black);
-        mask-composite: exclude;
-    }
-
-    // Every other stamp is a defense and stands on its card: raised in the
-    // element's color, over a deep shade of it
-    &:is(
-        [data-affinity="resist"],
-        [data-affinity="null"],
-        [data-affinity="repel"],
-        [data-affinity="drain"]
-    ) {
+    // A stamp stands on its card: raised in the element's color, over a deep
+    // shade of it
+    &[data-affinity]:not([data-affinity="normal"]) {
         &::before {
             background: tint(var(--element-color), $ground-under-a-stamp);
             border-color: tint(var(--element-color), $edge-round-a-stamp);
