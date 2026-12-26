@@ -6,7 +6,7 @@
 
     let { arcana, rank, rewardPersona } = $props();
 
-    const { game } = page.data;
+    const { settings } = page.data.game;
 </script>
 
 <social-bond data-arcana={arcana.name}>
@@ -14,7 +14,7 @@
     <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
     <character>{arcana.character}</character>
 
-    {#if game.settings.spoilers.shouldShowBondRewards}
+    {#if settings.spoilers.shouldShowBondRewards}
         <reward>
             <title>Rank {MAX_RANK.SOCIAL} reward</title>
 
