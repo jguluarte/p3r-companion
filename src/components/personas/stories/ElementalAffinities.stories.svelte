@@ -91,7 +91,7 @@
     </main>
 </Story>
 
-<Story name="Each stamp as drawn and as refined" asChild>
+{#snippet stampProofs({ element })}
     <main>
         <stamp-proofs>
             {#each proofs as proof (proof.heading)}
@@ -99,10 +99,19 @@
                     <heading>{proof.heading}</heading>
 
                     {#each stamped as affinity (affinity)}
-                        <Element element={ELEMENT.fire} {affinity} />
+                        <Element {element} {affinity} />
                     {/each}
                 </proof>
             {/each}
         </stamp-proofs>
     </main>
-</Story>
+{/snippet}
+
+<Story
+    name="Each stamp as drawn and as refined"
+    template={stampProofs}
+    args={{ element: ELEMENT.fire }}
+    argTypes={{
+        element: { control: "select", options: Object.values(ELEMENT) },
+    }}
+/>
