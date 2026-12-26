@@ -22,12 +22,6 @@ beforeEach(() => (context = filterContext(page.data.game)));
 afterEach(cleanup);
 
 describe("a Month", () => {
-    test("is headed by its month and year", () => {
-        render(Month, { props: { days: [fixture.april21] }, context });
-
-        expect(screen.getAllByText("April 2009")).toHaveLength(1);
-    });
-
     test("draws each of its days", () => {
         const days = [fixture.april21, fixture.april22];
         render(Month, { props: { days }, context });

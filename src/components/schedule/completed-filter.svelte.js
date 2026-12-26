@@ -41,10 +41,11 @@ export class CompletedFilter {
         const areCompletedHidden = !this.#game.settings.shouldShowCompleted;
         const hasCompleted = this.countCompleted(day) > 0;
 
-        return (
-            areCompletedHidden && hasCompleted && this.#isCurrentDay(day.date)
-        );
+        return areCompletedHidden && hasCompleted && this.isCurrentDay(day);
     }
+
+    // asked of a day, and of an activity for the day it is on
+    isCurrentDay = ({ date }) => date.getTime() === this.#currentDay;
 
     countCompleted(day) {
         const counts = day.activities.map(this.#countCompletedIn);
@@ -66,7 +67,7 @@ export class CompletedFilter {
 
     shouldShowCompleted = (activity) => {
         const isOnShownDay =
-            this.isShowingCompleted && this.#isCurrentDay(activity.date);
+            this.isShowingCompleted && this.isCurrentDay(activity);
 
         return this.#game.settings.shouldShowCompleted || isOnShownDay;
     };
@@ -95,8 +96,6 @@ export class CompletedFilter {
 
         return this.#game.compendium.countOf(personas);
     };
-
-    #isCurrentDay = (date) => date.getTime() === this.#currentDay;
 
     // the day shown keeps its place while hiding a line just checked off
     // on it is delayed, so the whole day leaves together

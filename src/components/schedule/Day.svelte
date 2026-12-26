@@ -16,6 +16,8 @@
     const date = $derived(day.date.toLocaleDateString(LOCALE, MONTH_DAY));
     const weekday = $derived(day.date.toLocaleDateString(LOCALE, weekdayOnly));
 
+    const isToday = $derived(filter.isCurrentDay(day));
+
     const times = $derived(day.times.filter(hasActivityToShow));
     const activitiesToShow = ({ activities }) => activities.filter(shouldShow);
 
@@ -32,14 +34,21 @@
 
 </script>
 
-<day out:leave>
-    <header>{date} <weekday>{weekday}</weekday></header>
+<day aria-current={isToday ? "date" : undefined} out:leave>
+    <header>
+        <date>{date}</date>
+        <weekday>{weekday}</weekday>
 
-    {#if filter.shouldOfferShowCompleted(day)}
-        <button aria-expanded={isShowingCompleted} {onclick}>
-            {buttonText}
-        </button>
-    {/if}
+        {#if isToday}
+            <today>today</today>
+        {/if}
+
+        {#if filter.shouldOfferShowCompleted(day)}
+            <button aria-expanded={isShowingCompleted} {onclick}>
+                {buttonText}
+            </button>
+        {/if}
+    </header>
 
     {#each times as section (section.time)}
         <DaySlice timeOfDay={section.time}>

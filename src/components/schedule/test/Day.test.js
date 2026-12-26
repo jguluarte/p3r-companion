@@ -48,6 +48,18 @@ describe("a Day", () => {
 
         expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);
     });
+
+    test("is marked as today on the game's date", () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        expect(screen.getAllByText("today")).toHaveLength(1);
+    });
+
+    test("is left unmarked on any other date", () => {
+        render(Day, { props: { day: fixture.april22 }, context });
+
+        expect(screen.queryByText("today")).toBeNull();
+    });
 });
 
 describe("the current day's Show completed", () => {

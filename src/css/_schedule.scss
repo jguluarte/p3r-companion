@@ -1,0 +1,425 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "motion" as *;
+@use "tags" as *;
+@use "arcana" as *;
+@use "time-of-day" as *;
+
+// a completed line on the Schedule, shrunk to this share of its size
+$completed-line-size: 0.75;
+$completed-line-shrink: 0.3s;
+
+// a Schedule line, or an answer under it, shrinks and grays once done
+@mixin shrinks-when($done) {
+    transition-property: zoom, filter;
+
+    @include lasts($completed-line-shrink);
+
+    &#{$done} {
+        zoom: $completed-line-size;
+        filter: grayscale(1);
+    }
+}
+
+// the tags of these types, as one selector's choices
+@function typed($types) {
+    $choices: ();
+
+    @each $type in $types {
+        $choices: list.append($choices, '[data-type="#{$type}"]', comma);
+    }
+
+    @return $choices;
+}
+
+// a line that raises a social stat, and the tag that names the stat
+$stats: typed($social-stats);
+$stat-color: map.get($schedule-color, "stat");
+
+// a day has at most this many times of day
+$times-of-day: 8;
+
+// The Schedule is a calendar: a day's date stands in the margin, and each
+// time of day is named beside its lines. The days run on from one month into
+// the next
+month {
+    display: block;
+
+    // the page's first day starts under the bar, with no rule of its own
+    &:first-of-type > day:first-of-type {
+        border-top: 0;
+    }
+
+    day {
+        // wide enough for "completed" and a count of two figures, clear of
+        // the times of day
+        $date-column: 108px;
+        $time-column: 124px;
+        $time-column-upright: 108px;
+
+        // from a line's edge to its text, past its check box
+        $line-gap: 10px;
+        $line-text-inset: $check-box-size + $line-gap;
+
+        // above and below a line's first row, so a line of one row is a
+        // touch target
+        $line-inset: calc(($touch-target - $check-box-size) / 2);
+
+        // from a dealt line's frame in to its check box, and between the
+        // frames of two dealt lines
+        $dealt-inset: 10px;
+        $dealt-gap: 4px;
+
+        // a completed line is drawn smaller, so its frame is set this much
+        // further out and ends where an open line's does
+        $completed-dealt-inset: math.div($dealt-inset, $completed-line-size);
+
+        display: grid;
+        grid-template-columns: $date-column minmax(0, 1fr);
+        padding-block: 6px 14px;
+
+        border-top: $hairline;
+
+        // a phone has no margin: the date heads the day in a row of its own
+        @include phone-upright {
+            grid-template-columns: minmax(0, 1fr);
+            padding-top: 8px;
+        }
+
+        // The margin: the date, its weekday under it, "today" on the game's
+        // own day, and Show completed where the day has lines put away. A
+        // phone sets them in one row
+        > header {
+            grid-row: 1 / span $times-of-day;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 2px;
+            padding-top: 7px;
+
+            @include phone-upright {
+                grid-row: 1;
+                flex-direction: row;
+                align-items: baseline;
+                gap: 10px;
+            }
+
+            date {
+                @include date;
+            }
+
+            weekday {
+                @include margin-note;
+            }
+
+            today {
+                @include margin-note;
+                color: $gilt;
+            }
+        }
+
+        &[aria-current="date"] > header date {
+            color: $gilt;
+        }
+
+        // The next thing to do is the first line not completed on the
+        // game's own day: in that day's first time of day with a line still
+        // open, the first open line. Its check box is edged in gilt
+        &[aria-current="date"] {
+            $open-line: ":has(> label > input:not(:checked))";
+            $holds-open-line: ":has(activity > label > input:not(:checked))";
+
+            time-of-day:nth-child(1 of #{$holds-open-line}) {
+                activities > :nth-child(1 of #{$open-line}) > label > input {
+                    border-color: $gilt;
+                }
+            }
+        }
+
+        // Shows or hides the day's completed lines: small text in the margin
+        // under the date, wrapped to the margin's width. On a phone it ends
+        // the date's row
+        > header button {
+            margin-top: 4px;
+            padding: 4px 0;
+
+            @include quiet-button;
+
+            font-size: 12px;
+            line-height: 1.25;
+            text-align: left;
+            text-wrap: balance;
+
+            // one line on the date's baseline
+            @include phone-upright {
+                min-height: 0;
+                margin: 0 0 0 auto;
+                padding: 0;
+
+                font-size: 13px;
+                white-space: nowrap;
+
+                @include reaches-a-touch-target;
+            }
+        }
+
+        time-of-day {
+            grid-column: 2;
+            display: grid;
+            grid-template-columns: $time-column minmax(0, 1fr);
+
+            @include one-panel-at-a-time {
+                grid-template-columns: $time-column-upright minmax(0, 1fr);
+            }
+
+            // on a phone a time of day's name sits above its lines
+            @include phone-upright {
+                grid-column: 1 / -1;
+                display: block;
+            }
+
+            & + time-of-day {
+                border-top: 1px solid $edge-faint;
+            }
+
+            // level with the first row of its first line
+            > header {
+                padding-top: $line-inset;
+
+                @include time-of-day-label;
+                line-height: $check-box-size;
+
+                @include phone-upright {
+                    padding-top: 8px;
+                }
+            }
+
+            // a completed first line is smaller, and so is its first row
+            @include wider-than-a-phone {
+                > header {
+                    transition-property: padding-top, line-height;
+
+                    @include lasts($completed-line-shrink);
+                }
+
+                &:has(> activities > .completed:first-child) > header {
+                    padding-top: calc($line-inset * $completed-line-size);
+                    line-height: $check-box-size * $completed-line-size;
+                }
+            }
+
+            &[data-time="dark_hour"] > header {
+                @include dark-hour-label;
+            }
+        }
+
+        // A time of day's lines stand in from its edges by a dealt line's
+        // inset, so that line's frame ends on them and every check box is in
+        // one column
+        activities {
+            display: block;
+            padding-inline: $dealt-inset;
+        }
+
+        // A line: its check box, its tags, its text. The tags carry the
+        // color
+        activities > * {
+            display: block;
+
+            @include shrinks-when(".completed");
+
+            label {
+                display: flex;
+                gap: $line-gap;
+                align-items: flex-start;
+                min-height: $touch-target;
+                padding-block: $line-inset;
+                cursor: pointer;
+
+                // a line of Personas is completed by the compendium alone
+                &:has(> input:disabled) {
+                    cursor: default;
+                }
+            }
+
+            input {
+                @include check-box;
+
+                // A done line steps back: its words are struck and what it
+                // raises fades. Its tags keep their full ink, so they still
+                // read in the gray and the size a completed line turns
+                &:checked + text {
+                    header {
+                        @include completed;
+                    }
+
+                    rank {
+                        color: $text-faint;
+                    }
+                }
+            }
+
+            text {
+                flex: 1;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 4px 8px;
+
+                line-height: $check-box-size;
+                overflow-wrap: anywhere;
+            }
+
+            // centered on the check box, in a row of their own or beside
+            // the line's words
+            tags {
+                align-self: center;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+                min-height: $check-box-size;
+
+                // on a phone a line's tags are its first row
+                @include phone-upright {
+                    flex-basis: 100%;
+                }
+
+                // a line with no tags starts with its words
+                &:empty {
+                    display: none;
+                }
+            }
+
+            // A tag's form says what sort of tag it is: a filled chip for
+            // what the line is, a pennant for a flag on it, an outline for
+            // where it happens. Its color says which one. A bond's line
+            // names its Arcana as every Arcana is named, in no shape
+            tag {
+                $types: list.join(map.keys($schedule-color), $social-stats);
+                $arcana: typed(map.keys($arcana-colors));
+
+                &:not(#{$arcana}) {
+                    @include tag;
+                }
+
+                @each $type, $color in $schedule-color {
+                    &[data-type="#{$type}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &:is(#{$stats}) {
+                    --tag-color: #{$stat-color};
+                }
+
+                @each $flag, $color in $flag-color {
+                    &[data-type="#{$flag}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                @each $place, $color in $location-color {
+                    &[data-type="#{$place}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &:is(#{typed($types)}) {
+                    @include filled-tag;
+                }
+
+                &:is(#{typed(map.keys($flag-color))}) {
+                    @include pennant-tag;
+                }
+
+                &:is(#{typed(map.keys($location-color))}) {
+                    @include place-tag;
+                }
+
+                &:is(#{$arcana}) {
+                    @include arcana-tag($compact-size);
+                }
+            }
+
+            // What the line raises, at its right end: it takes the room its
+            // row has left and stands at the end of it
+            rank {
+                flex-grow: 1;
+
+                font: 500 14px/#{$check-box-size} $sans;
+                text-align: right;
+                text-transform: capitalize;
+                white-space: nowrap;
+                color: var(--rank-color);
+            }
+
+            trophy {
+                font-weight: 600;
+                color: $trophy;
+            }
+
+            // the trophy a rank earns ends the row beside it, or the row
+            // under it where it wraps
+            rank + trophy {
+                margin-left: auto;
+            }
+        }
+
+        // a rank is in the color of what it is a rank of: a stat's, or a
+        // bond's Arcana's
+        activity {
+            --rank-color: #{$text-dim};
+
+            &:is(#{$stats}) {
+                --rank-color: #{$stat-color};
+            }
+
+            &[data-arcana] {
+                --rank-color: var(--arcana-color);
+            }
+
+            // A bond's line is dealt as a card of its Arcana on the day it
+            // raises the bond's rank, the one framed thing in a day. On any
+            // other day it lies flat with the rest. The frame is drawn behind
+            // the line and takes no room, so a dealt line lies where a flat
+            // one would
+            &[data-arcana]:has(rank) {
+                $frame: tint(var(--arcana-color), 60%, $card-face);
+                $completed-frame: tint(var(--arcana-color), 25%, $card-face);
+
+                position: relative;
+                isolation: isolate;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    z-index: -1;
+                    inset: calc($dealt-gap / 2) (-$dealt-inset);
+
+                    background: $card-face;
+                    border: 1px solid $frame;
+                    border-radius: $button-radius;
+                    transition-property: inset;
+
+                    @include lasts($completed-line-shrink);
+                }
+
+                // Completed, it is the card's outline alone: turned gray,
+                // its face would be a paper the page doesn't have
+                &.completed::before {
+                    inset-inline: -$completed-dealt-inset;
+
+                    background: none;
+                    border-color: $completed-frame;
+                }
+            }
+        }
+    }
+}

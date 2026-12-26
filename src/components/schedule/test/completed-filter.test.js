@@ -22,6 +22,16 @@ beforeEach(() => {
     filter = new CompletedFilter(() => game);
 });
 
+describe("the current day", () => {
+    test("is the game's own day", () => {
+        expect(filter.isCurrentDay(april21)).toBe(true);
+    });
+
+    test("isn't a later day", () => {
+        expect(filter.isCurrentDay(april22)).toBe(false);
+    });
+});
+
 describe("the current day's Show completed", () => {
     test("is offered while the day has completed activities hidden", () => {
         game.activities.complete(stayAwake);
@@ -88,6 +98,20 @@ describe("the shown completed, as hiding the last line is delayed", () => {
         vi.advanceTimersByTime(HIDING_DELAY);
 
         expect(april21.activities.filter(filter.shouldShow)).toHaveLength(0);
+    });
+
+    test("stay on the current day until the delay ends", () => {
+        vi.advanceTimersByTime(HIDING_DELAY - 1);
+
+        expect(filter.isCurrentDay(april21)).toBe(true);
+        expect(filter.isCurrentDay(april22)).toBe(false);
+    });
+
+    test("leave the next day as the current one when it ends", () => {
+        vi.advanceTimersByTime(HIDING_DELAY);
+
+        expect(filter.isCurrentDay(april21)).toBe(false);
+        expect(filter.isCurrentDay(april22)).toBe(true);
     });
 });
 
