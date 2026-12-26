@@ -26,8 +26,9 @@ $affinity-stamps: (
 // a normal affinity's icon, as a share of the stamp another would have
 $normal-icon-share: 0.72;
 
-// An element under an affinity: the affinity's stamp, cut from the element's
-// colour. --stamp-size is set by whatever lists the affinities
+// An element under an affinity: the affinity's stamp in place of the
+// element's icon, in the element's color. --stamp-size is set by whatever
+// lists the affinities
 element {
     display: grid;
     justify-items: center;
@@ -59,11 +60,6 @@ element {
 
         background: tint(var(--element-color), 25%, $edge-strong);
         mask-image: var(--element-icon);
-    }
-
-    // the only dimmed stamp
-    &[data-affinity="resist"]::before {
-        background: tint(var(--element-color), 62%);
     }
 
     name {
