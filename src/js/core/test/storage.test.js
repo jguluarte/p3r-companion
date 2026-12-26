@@ -266,7 +266,7 @@ describe("the save file's activities", () => {
         expect(reloaded.activities.isCompleted(stayAwake)).toBe(true);
     });
 
-    test("leave out an uncompleted activity on the next load", async () => {
+    test("leave out an incomplete activity on the next load", async () => {
         const { activities } = await SaveFile.load();
 
         activities.complete(stayAwake);

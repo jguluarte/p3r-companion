@@ -137,7 +137,7 @@ describe("completing an activity from its line", () => {
         expect(activities.isCompleted(activity)).toBe(true);
     });
 
-    test("leaves the activity uncompleted when it's cleared", async () => {
+    test("leaves the activity incomplete when it's cleared", async () => {
         const { activities } = page.data.game;
 
         activities.complete(activity);

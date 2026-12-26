@@ -24,10 +24,10 @@ export class CompletedFilter {
     };
 
     shouldShow = (activity) => {
-        const isUncompleted = !this.#isCompleted(activity);
+        const isIncomplete = !this.#isCompleted(activity);
         const isDelayed = this.#timeouts.has(activity);
 
-        return isUncompleted || isDelayed || this.shouldShowCompleted(activity);
+        return isIncomplete || isDelayed || this.shouldShowCompleted(activity);
     };
 
     hasActivityToShow = ({ activities }) => activities.some(this.shouldShow);
