@@ -4,3 +4,34 @@ body {
     color-scheme: dark;
     background: $table;
 }
+
+// The affinity stamps as they were first drawn, for the story that sets
+// them beside the refined ones
+$original-stamps: (
+    "weak": "broken-star",
+    "resist": "shield",
+    "null": "no-sign",
+    "repel": "rebound",
+    "drain": "heart",
+);
+
+original-stamps {
+    display: contents;
+
+    @each $affinity, $stamp in $original-stamps {
+        element[data-affinity="#{$affinity}"] {
+            --stamp: url("../../src/stamps/original/#{$stamp}.svg");
+        }
+    }
+}
+
+// large enough to see what a refinement changed in a drawing
+enlarged-stamps {
+    --card-width: 84px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    margin-block: 16px;
+}
