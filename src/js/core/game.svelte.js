@@ -81,6 +81,8 @@ export class Game {
         return this.activities.isCompleted(activity);
     };
 
+    hasReached = (activity) => !activity.isAfter(this.#currentActivity);
+
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 

@@ -9,6 +9,10 @@
 $persona-hold: 2s;
 $persona-leave: 0.3s;
 
+// a completed line on the Schedule, shrunk to this share of its size
+$completed-line-size: 0.75;
+$completed-line-shrink: 0.3s;
+
 // a day has at most this many times of day
 $times-of-day: 8;
 
@@ -149,6 +153,14 @@ month {
         // a line: its box, its words, then its notes after the words, so
         // every line's words start at the same place
         activity {
+            transition-property: zoom, filter;
+            transition-duration: $completed-line-shrink;
+
+            &.completed {
+                zoom: $completed-line-size;
+                filter: grayscale(1);
+            }
+
             @each $type, $color in $schedule-color {
                 &[data-type="#{$type}"] {
                     --kind-color: #{$color};

@@ -27,7 +27,12 @@ export class CompletedFilter {
         const isIncomplete = !this.#isCompleted(activity);
         const isDelayed = this.#timeouts.has(activity);
 
-        return isIncomplete || isDelayed || this.shouldShowCompleted(activity);
+        return (
+            isIncomplete ||
+            isDelayed ||
+            this.#shouldStayInPlace(activity) ||
+            this.shouldShowCompleted(activity)
+        );
     };
 
     hasActivityToShow = ({ activities }) => activities.some(this.shouldShow);
@@ -68,7 +73,22 @@ export class CompletedFilter {
 
     #isCompleted = (activity) => this.#game.isCompleted(activity);
 
+    #shouldStayInPlace = (activity) => {
+        const isAhead = !this.#hasReached(activity);
+
+        return isAhead && !activity.personas;
+    };
+
+    // nothing past a line whose hiding is delayed moves until the delay ends
+    #hasReached = (activity) => {
+        const delayed = [...this.#timeouts.keys()];
+        const isAfterDelayed = delayed.some((line) => activity.isAfter(line));
+
+        return this.#game.hasReached(activity) && !isAfterDelayed;
+    };
+
     #countCompletedIn = (activity) => {
+        if (this.#shouldStayInPlace(activity)) return 0;
         if (this.#isCompleted(activity)) return 1;
 
         const { personas = [] } = activity;

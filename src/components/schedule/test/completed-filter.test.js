@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Game } from "@js/core/game.svelte.js";
-import { april21, april22 } from "@js/schedule/test/fixtures.js";
+import { nekomata, pixie } from "@js/persona/test/fixtures.js";
+import {
+    april21,
+    april22,
+    april21WithPersonas,
+} from "@js/schedule/test/fixtures.js";
 
 import { CompletedFilter, HIDING_DELAY } from "../completed-filter.svelte.js";
 
@@ -91,5 +96,126 @@ describe("another day's Show completed", () => {
         game.activities.complete(karaokeSolo);
 
         expect(filter.shouldOfferShowCompleted(april22)).toBe(false);
+    });
+});
+
+describe("a completed line on a day before the current one", () => {
+    beforeEach(() => {
+        april21.activities.forEach((line) => game.activities.complete(line));
+    });
+
+    test("hides", () => {
+        expect(filter.shouldShow(stayAwake)).toBe(false);
+    });
+
+    test("shows while Settings shows completed activities", () => {
+        game.settings.shouldShowCompleted = true;
+
+        expect(filter.shouldShow(stayAwake)).toBe(true);
+    });
+});
+
+describe("a completed line at the current time of day", () => {
+    beforeEach(() => {
+        game.activities.complete(stayAwake);
+        game.activities.complete(reachFloor);
+    });
+
+    test("collapses into its day", () => {
+        expect(filter.shouldShow(reachFloor)).toBe(false);
+    });
+
+    test("is counted by its day's Show completed", () => {
+        expect(filter.countCompleted(april21)).toBe(2);
+    });
+});
+
+describe("a completed line at an earlier time of the current day", () => {
+    test("collapses into its day", () => {
+        game.activities.complete(stayAwake);
+
+        expect(filter.shouldShow(stayAwake)).toBe(false);
+    });
+});
+
+describe("a completed line ahead of the current time of day", () => {
+    test("stays in place at a later time of the current day", () => {
+        game.activities.complete(reachFloor);
+
+        expect(filter.shouldShow(reachFloor)).toBe(true);
+    });
+
+    test("stays in place on a later day", () => {
+        game.activities.complete(karaokeSolo);
+
+        expect(filter.shouldShow(karaokeSolo)).toBe(true);
+    });
+
+    test("isn't counted by its day's Show completed", () => {
+        game.activities.complete(reachFloor);
+
+        expect(filter.countCompleted(april21)).toBe(0);
+    });
+});
+
+describe("a line of Personas registered ahead of its time of day", () => {
+    const personasLine = april21WithPersonas.activities.at(-1);
+
+    beforeEach(() => {
+        game = new Game({ schedule: april21WithPersonas.activities });
+        filter = new CompletedFilter(() => game);
+
+        game.compendium.register(pixie);
+        game.compendium.register(nekomata);
+    });
+
+    test("hides", () => {
+        expect(filter.shouldShow(personasLine)).toBe(false);
+    });
+
+    test("shows while Settings shows completed activities", () => {
+        game.settings.shouldShowCompleted = true;
+
+        expect(filter.shouldShow(personasLine)).toBe(true);
+    });
+});
+
+describe("a completed line, as its hiding is delayed", () => {
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    const completeWithDelay = (line) => {
+        filter.delayHiding(line);
+        game.activities.complete(line);
+    };
+
+    test("at the current time of day collapses when the delay ends", () => {
+        completeWithDelay(stayAwake);
+        vi.advanceTimersByTime(HIDING_DELAY);
+
+        expect(filter.shouldShow(stayAwake)).toBe(false);
+    });
+
+    test("ahead of the current time of day stays when it ends", () => {
+        completeWithDelay(karaokeSolo);
+        vi.advanceTimersByTime(HIDING_DELAY);
+
+        expect(filter.shouldShow(karaokeSolo)).toBe(true);
+    });
+
+    test("keeps a completed line after it in place until it ends", () => {
+        game.activities.complete(reachFloor);
+        completeWithDelay(stayAwake);
+        vi.advanceTimersByTime(HIDING_DELAY - 1);
+
+        expect(filter.shouldShow(reachFloor)).toBe(true);
+    });
+
+    test("lets that line collapse when it ends", () => {
+        game.activities.complete(reachFloor);
+        completeWithDelay(stayAwake);
+        vi.advanceTimersByTime(HIDING_DELAY);
+
+        expect(filter.shouldShow(reachFloor)).toBe(false);
     });
 });

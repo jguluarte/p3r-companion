@@ -101,6 +101,30 @@ describe("the current day's Show completed", () => {
     });
 });
 
+describe("a completed line ahead of the current time of day", () => {
+    const [, reachFloor] = fixture.april21.activities;
+    const reachFloorLine = { name: "Reach floor 22 tartarus" };
+
+    beforeEach(() => {
+        page.data.game = new Game({ schedule: fixture.april21.activities });
+        page.data.game.activities.complete(reachFloor);
+
+        context = filterContext(page.data.game);
+    });
+
+    test("stays on the day's card, completed", () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        expect(screen.getByRole("checkbox", reachFloorLine).checked).toBe(true);
+    });
+
+    test("isn't offered by the day's Show completed", () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+});
+
 describe("a day's line of Personas to register", () => {
     const day = fixture.april21WithPersonas;
 
