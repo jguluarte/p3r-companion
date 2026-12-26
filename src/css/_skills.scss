@@ -87,9 +87,6 @@ skill-list {
     columns {
         $sort-arrow-size: 12px;
 
-        // round a sorting column's words, for the keyboard's highlight
-        $highlight-room: 6px;
-
         // FIXME(#237 review): this kinda sucks too. Reading `column-heads`
         // here, nothing says it makes this row stick under the header as the
         // page scrolls, gives it the label type and the table's background,
@@ -100,8 +97,11 @@ skill-list {
             display: flex;
             align-items: center;
             gap: 4px;
-            margin-inline: -$highlight-room;
-            padding: 0 $highlight-room;
+
+            // room round a sorting column's words, for the keyboard's
+            // highlight
+            margin-inline: calc(-3 * $highlight);
+            padding: 0 calc(3 * $highlight);
 
             font: inherit;
             letter-spacing: inherit;

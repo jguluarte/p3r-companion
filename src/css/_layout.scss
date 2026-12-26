@@ -45,11 +45,11 @@ $touch-target: 44px;
     }
 }
 
-// Makes a line of text, such as a button that is only its words, easy for a
-// finger to press: an unseen area round the words is a touch target tall,
-// and a touch target wide where the words are narrower. The text itself
-// stays the size of its words, so the keyboard's highlight hugs the words,
-// not the larger area
+// FIXME(#237 review): "What does this even mean?" The problem is the name of
+// this mixin. The name and its comment get fixed together in a later pass
+// One line of text that is pressed: a finger reaches it a touch target tall,
+// past its line, and as wide where its words are shorter than that. The
+// keyboard's ring stays round its words
 @mixin reaches-a-touch-target {
     position: relative;
 
