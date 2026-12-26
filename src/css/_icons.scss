@@ -1,0 +1,9 @@
+// Paints $image, an icon, in the element's own text color, $size square
+@mixin icon($image, $size) {
+    flex: none;
+    width: $size;
+    aspect-ratio: 1;
+
+    background: currentcolor;
+    mask: $image center / contain no-repeat;
+}

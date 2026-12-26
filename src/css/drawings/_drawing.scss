@@ -57,15 +57,3 @@ $-escapes: (
 
     @return url("data:image/svg+xml,#{$svg}");
 }
-
-// FIXME(#237 review): `drawn` doesn't say what it does where it is used. It
-// could be `icon(...)`, or another name that is more descriptive
-// Paints $image in the element's own text color, $size square
-@mixin drawn($image, $size) {
-    flex: none;
-    width: $size;
-    aspect-ratio: 1;
-
-    background: currentcolor;
-    mask: $image center / contain no-repeat;
-}

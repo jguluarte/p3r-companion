@@ -3,6 +3,7 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
+@use "icons" as *;
 @use "drawings/drawing";
 @use "drawings/chrome";
 
@@ -34,7 +35,7 @@ app-header {
         &::before {
             content: "";
 
-            @include drawing.drawn($sliders, $drawing-size);
+            @include icon($sliders, $drawing-size);
         }
 
         &:hover,

@@ -6,6 +6,7 @@
 @use "controls" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
+@use "icons" as *;
 @use "drawings/drawing";
 @use "drawings/chrome";
 
@@ -116,7 +117,7 @@ skill-list {
             &::after {
                 content: "";
 
-                @include drawing.drawn(
+                @include icon(
                     drawing.image(chrome.$sort-none),
                     $sort-arrow-size
                 );
