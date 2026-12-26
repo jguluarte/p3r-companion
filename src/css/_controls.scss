@@ -48,14 +48,14 @@ $field-margin: calc(($touch-target - $field-height) / 2);
         background: $on;
         border-color: $on;
 
-        // the tick keeps its share of the box at any size
+        // the check keeps its share of the box at any size
         &::after {
             content: "";
             position: absolute;
             inset: 0;
             margin: auto;
 
-            @include icon(icon-file("tick"), calc($size * 7 / 11));
+            @include icon(icon-file("check"), calc($size * 7 / 11));
             color: $on-ink;
         }
     }
