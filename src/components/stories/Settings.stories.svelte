@@ -3,8 +3,9 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { fool } from "@js/arcana/test/fixtures.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
-    import { april21 } from "@js/schedule/test/fixtures.js";
+    import { april21, foolRank1 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
 
@@ -35,6 +36,13 @@
         saveFile: new SaveFile({ save: { show_all: true } }),
     });
 
+    const foolFormed = new Game({
+        arcana: [fool],
+        bondRankUps: [foolRank1],
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { log: [foolRank1.id] } }),
+    });
+
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const savedLastNight = new Game({
         schedule: april21.activities,
@@ -51,3 +59,4 @@
 <Story name="Last saved" args={{ game: savedLastNight }} />
 <Story name="DLC Personas shown" args={{ game: showingDLCPersonas }} />
 <Story name="All spoilers shown" args={{ game: showingAll }} />
+<Story name="A Social Bond formed" args={{ game: foolFormed }} />
