@@ -1,5 +1,6 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "tables" as *;
@@ -30,7 +31,7 @@ persona-list {
         $tags-column $level-column [affinities] auto;
     column-gap: $cell-gap;
 
-    @include one-panel-at-a-time {
+    @include narrower-than(WIDTHS.$tablet-wide) {
         --name-width: 152px;
         --arcana-width: 124px;
         --affinity-cell: 34px;
@@ -75,7 +76,7 @@ persona-list {
         input {
             grid-column: card / span 3;
 
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 grid-column: 1 / -1;
             }
         }
@@ -147,7 +148,7 @@ persona-list {
 
     // narrower than a tablet each Persona is listed by its card, name and
     // level
-    @include narrower-than-a-tablet {
+    @include narrower-than(WIDTHS.$tablet) {
         grid-template-columns: $narrow-columns;
 
         persona {

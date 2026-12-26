@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path
+        fill-rule="evenodd"
+        d="M12 2.6 a9.4 9.4 0 1 0 0.01 0 Z M12 5.2 a6.8 6.8 0 1 0 0.01 0 Z"
+    />
+    <circle cx="12" cy="12" r="2.5" />
+    <path transform="rotate(0 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+    <path transform="rotate(45 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+    <path transform="rotate(90 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+    <path transform="rotate(135 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+    <path transform="rotate(180 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+    <path transform="rotate(225 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+    <path transform="rotate(270 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+    <path transform="rotate(315 12 12)" d="M11.1 0.4 H12.9 V10 H11.1 Z" />
+</svg>

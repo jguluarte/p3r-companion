@@ -3,26 +3,24 @@
 @use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
-@use "motion" as *;
 @use "tags" as *;
 @use "arcana" as *;
 @use "time-of-day" as *;
 
 $persona-hold: 2s;
-$persona-leave: 0.3s;
 
 // a completed line on the Schedule, shrunk to this share of its size
 $completed-line-size: 0.75;
-$completed-line-shrink: 0.3s;
 
 // a Schedule line, or an answer under it, shrinks and grays once done
 @mixin shrinks-when($done) {
     transition-property: zoom, filter;
 
-    @include lasts($completed-line-shrink);
+    transition-duration: var(--duration-long);
 
     &#{$done} {
         zoom: $completed-line-size;
@@ -90,7 +88,7 @@ month {
         border-top: $hairline;
 
         // a phone has no margin: the date heads the day in a row of its own
-        @include phone-upright {
+        @include narrower-than(WIDTHS.$phone) {
             grid-template-columns: minmax(0, 1fr);
             padding-top: 8px;
         }
@@ -106,7 +104,7 @@ month {
             gap: 2px;
             padding-top: 7px;
 
-            @include phone-upright {
+            @include narrower-than(WIDTHS.$phone) {
                 grid-row: 1;
                 flex-direction: row;
                 align-items: baseline;
@@ -152,7 +150,7 @@ month {
             margin-top: 4px;
             padding: 4px 0;
 
-            @include quiet-button;
+            @include text-button;
 
             font-size: 12px;
             line-height: 1.25;
@@ -160,7 +158,7 @@ month {
             text-wrap: balance;
 
             // one line on the date's baseline
-            @include phone-upright {
+            @include narrower-than(WIDTHS.$phone) {
                 min-height: 0;
                 margin: 0 0 0 auto;
                 padding: 0;
@@ -177,12 +175,12 @@ month {
             display: grid;
             grid-template-columns: $time-column minmax(0, 1fr);
 
-            @include one-panel-at-a-time {
+            @include narrower-than(WIDTHS.$tablet-wide) {
                 grid-template-columns: $time-column-upright minmax(0, 1fr);
             }
 
             // on a phone a time of day's name sits above its lines
-            @include phone-upright {
+            @include narrower-than(WIDTHS.$phone) {
                 grid-column: 1 / -1;
                 display: block;
             }
@@ -198,17 +196,17 @@ month {
                 @include time-of-day-label;
                 line-height: $check-box-size;
 
-                @include phone-upright {
+                @include narrower-than(WIDTHS.$phone) {
                     padding-top: 8px;
                 }
             }
 
             // a completed first line is smaller, and so is its first row
-            @include wider-than-a-phone {
+            @include wider-than(WIDTHS.$phone) {
                 > header {
                     transition-property: padding-top, line-height;
 
-                    @include lasts($completed-line-shrink);
+                    transition-duration: var(--duration-long);
                 }
 
                 &:has(> activities > .completed:first-child) > header {
@@ -290,7 +288,7 @@ month {
                 min-height: $check-box-size;
 
                 // on a phone a line's tags are its first row
-                @include phone-upright {
+                @include narrower-than(WIDTHS.$phone) {
                     flex-basis: 100%;
                 }
 
@@ -411,7 +409,7 @@ month {
                     border-radius: $button-radius;
                     transition-property: inset;
 
-                    @include lasts($completed-line-shrink);
+                    transition-duration: var(--duration-long);
                 }
 
                 // Completed, it is the card's outline alone: turned gray,
@@ -433,7 +431,7 @@ month {
                 button {
                     padding: 0 8px;
 
-                    @include quiet-button;
+                    @include text-button;
                     font-size: 14px;
                     white-space: nowrap;
                 }
@@ -515,7 +513,7 @@ month {
                 label {
                     transition-delay: $persona-hold;
 
-                    @include lasts($persona-leave);
+                    transition-duration: var(--duration-long);
                 }
 
                 label {
