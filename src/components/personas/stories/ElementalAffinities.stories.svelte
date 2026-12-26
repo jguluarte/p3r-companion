@@ -9,6 +9,17 @@
     import PersonaList from "../PersonaList.svelte";
     import ElementalAffinities from "../ElementalAffinities.svelte";
 
+    import heart from "../../../stamps/heart.svg?raw";
+    import shield from "../../../stamps/shield.svg?raw";
+    import noSign from "../../../stamps/no-sign.svg?raw";
+    import rebound from "../../../stamps/rebound.svg?raw";
+    import brokenStar from "../../../stamps/broken-star.svg?raw";
+    import firstHeart from "../../../stamps/originals/heart.svg?raw";
+    import firstShield from "../../../stamps/originals/shield.svg?raw";
+    import firstNoSign from "../../../stamps/originals/no-sign.svg?raw";
+    import firstRebound from "../../../stamps/originals/rebound.svg?raw";
+    import firstBrokenStar from "../../../stamps/originals/broken-star.svg?raw";
+
     const { Story } = defineMeta({
         title: "Personas/ElementalAffinities",
         component: ElementalAffinities,
@@ -29,6 +40,16 @@
     };
 
     const pixies = Object.values(AFFINITY).map(pixieWith);
+
+    const stamps = {
+        [AFFINITY.weak]: { firstDrawn: firstBrokenStar, refined: brokenStar },
+        [AFFINITY.resist]: { firstDrawn: firstShield, refined: shield },
+        [AFFINITY.null]: { firstDrawn: firstNoSign, refined: noSign },
+        [AFFINITY.repel]: { firstDrawn: firstRebound, refined: rebound },
+        [AFFINITY.drain]: { firstDrawn: firstHeart, refined: heart },
+    };
+
+    const sizes = ["list", "page", "large"];
 </script>
 
 {#snippet inBattle(args)}
@@ -63,3 +84,32 @@
         <PersonaList personas={pixies} />
     </main>
 </Story>
+
+{#snippet drawn(svg)}
+    <drawing>
+        {#each sizes as size (size)}
+            <stamp data-size={size}>{@html svg}</stamp>
+        {/each}
+    </drawing>
+{/snippet}
+
+{#snippet bothDrawings(args)}
+    <main>
+        <stamp-drawings data-element={args.element}>
+            <heading>As first drawn</heading>
+            <heading>Refined</heading>
+
+            {#each Object.entries(stamps) as [affinity, stamp] (affinity)}
+                <affinity>{affinity}</affinity>
+                {@render drawn(stamp.firstDrawn)}
+                {@render drawn(stamp.refined)}
+            {/each}
+        </stamp-drawings>
+    </main>
+{/snippet}
+
+<Story
+    name="Each stamp as first drawn and refined"
+    template={bothDrawings}
+    args={{ element: ELEMENT.strike }}
+/>

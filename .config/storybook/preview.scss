@@ -1,6 +1,76 @@
 @use "../../src/css/colors" as *;
+@use "../../src/css/type" as *;
+@use "../../src/css/layout" as *;
 
 body {
     color-scheme: dark;
     background: $table;
+}
+
+// Each stamp as first drawn beside the page's own, at a list row's size, a
+// Persona page's, and large enough to see the drawing
+stamp-drawings {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    align-items: center;
+    gap: 20px 56px;
+    padding: 24px;
+
+    // a phone keeps both drawings of a stamp on one line
+    @include narrower-than-a-tablet {
+        column-gap: 16px;
+        padding-inline: $page-inset-phone;
+    }
+
+    heading {
+        @include column-label;
+    }
+
+    heading:first-of-type {
+        grid-column: 2;
+    }
+
+    affinity {
+        @include tag-words(11px, 0.12em);
+        color: var(--element-color);
+    }
+
+    drawing {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+
+        @include narrower-than-a-tablet {
+            gap: 12px;
+        }
+    }
+
+    stamp {
+        display: block;
+        flex: none;
+        fill: var(--element-color);
+
+        &[data-size="list"] {
+            width: 22px;
+        }
+
+        &[data-size="page"] {
+            width: 36px;
+        }
+
+        &[data-size="large"] {
+            width: 96px;
+
+            @include narrower-than-a-tablet {
+                width: 52px;
+            }
+        }
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
 }
