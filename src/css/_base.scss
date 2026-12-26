@@ -1,0 +1,95 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    font: #{$body-size}/#{$body-line-height} $sans;
+    color: $text;
+    background: $table;
+    -webkit-font-smoothing: antialiased;
+
+    // a link answers a touch itself
+    -webkit-tap-highlight-color: transparent;
+
+    &:has(save-conflict) {
+        overflow: hidden;
+    }
+
+    // the settings' overlay shows only at phone width
+    @include phone-upright {
+        &:has(overlay) {
+            overflow: hidden;
+        }
+    }
+}
+
+// Dims the page under a prompt or a tray. It covers the screen, and the page
+// under it doesn't scroll
+overlay {
+    position: fixed;
+    z-index: $overlay-layer;
+    inset: 0;
+
+    background: tint($table, 50%);
+    backdrop-filter: blur(4px);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+// the browser hides a title outside the document's head
+title {
+    display: block;
+}
+
+main {
+    max-width: $page-width-desktop;
+    margin: auto;
+    padding: 0 max($page-inset, env(safe-area-inset-right)) $page-inset
+        max($page-inset, env(safe-area-inset-left));
+
+    @include phone-upright {
+        padding-inline: max($page-inset-phone, env(safe-area-inset-left))
+            max($page-inset-phone, env(safe-area-inset-right));
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+
+    a {
+        @include page-link;
+    }
+}
+
+section {
+    > header {
+        margin-block: $page-inset 12px;
+
+        @include page-title;
+    }
+
+    // what a page lists, in a line under its title
+    > intro {
+        display: block;
+        margin-bottom: 20px;
+
+        @include description;
+    }
+}
+
+// said where a list has nothing in it, or a page can't be shown
+none,
+message {
+    display: block;
+    padding-block: 12px;
+    color: $text-dim;
+}
