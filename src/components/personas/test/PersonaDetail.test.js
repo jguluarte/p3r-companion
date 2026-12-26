@@ -24,6 +24,7 @@ import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
+import { nameInHeaderContext } from "@components/test/header-context.js";
 
 const page = vi.hoisted(() => ({ data: {} }));
 
@@ -57,8 +58,14 @@ beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
 
 afterEach(cleanup);
 
+function renderPage(persona) {
+    const context = nameInHeaderContext();
+
+    return render(PersonaDetail, { props: { persona }, context });
+}
+
 function renderDetail(persona) {
-    const { container } = render(PersonaDetail, { props: { persona } });
+    const { container } = renderPage(persona);
 
     return container.querySelector("persona");
 }
@@ -200,8 +207,7 @@ describe("a Persona's panels", () => {
     });
 
     test("open the next Persona's Battle at its top", async () => {
-        const props = { persona: fixture.jackFrost };
-        const { rerender } = render(PersonaDetail, { props });
+        const { rerender } = renderPage(fixture.jackFrost);
 
         screen.getByRole("tabpanel", battle).scrollTop = 100;
         await rerender({ persona: fixture.omoikane });
@@ -809,8 +815,7 @@ describe("a Persona's fusion recipes", () => {
         });
 
         test("start empty on the next Persona's page", async () => {
-            const props = { persona: fixture.jackFrost };
-            const { rerender } = render(PersonaDetail, { props });
+            const { rerender } = renderPage(fixture.jackFrost);
 
             await chooseTab(fusion);
 

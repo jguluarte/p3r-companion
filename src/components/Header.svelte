@@ -3,10 +3,12 @@
 
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
+    import { arrive } from "@components/name-in-header.svelte.js";
 
     let {
         game,
         showActiveSchedule,
+        pageName,
         isBehindPrompt,
         height = $bindable(),
     } = $props();
@@ -32,6 +34,10 @@
         <Settings {game} />
         <GameState {game} onclick={showActiveSchedule} />
     </group>
+
+    {#if pageName}
+        <page-name aria-hidden="true" transition:arrive>{pageName}</page-name>
+    {/if}
 
     <nav aria-label="Sections">
         {#each tabs as tab (tab.route)}

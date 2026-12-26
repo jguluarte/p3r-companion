@@ -13,6 +13,7 @@ import { Game } from "@js/core/game.svelte.js";
 import { init } from "../../src/hooks.client.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
+import NameInHeaderContext from "./NameInHeaderContext.svelte";
 import CompletedFilterContext from "./CompletedFilterContext.svelte";
 import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
@@ -61,7 +62,10 @@ export default {
         });
     },
 
-    decorators: [() => ({ Component: CompletedFilterContext })],
+    decorators: [
+        () => ({ Component: NameInHeaderContext }),
+        () => ({ Component: CompletedFilterContext }),
+    ],
 
     parameters: {
         layout: "fullscreen",

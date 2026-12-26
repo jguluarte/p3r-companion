@@ -59,6 +59,21 @@ body {
             }
         }
 
+        // The name of what the page is about, once the page's own has
+        // scrolled under the bar. It takes the room between the date and the
+        // tabs and is cut short where that isn't enough
+        page-name {
+            flex: 1;
+            margin-left: 8px;
+            overflow: hidden;
+
+            font: 700 18px/1.3 $serif;
+            letter-spacing: 0.005em;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: $text-bright;
+        }
+
         // The sections' tabs look the same at every size: italic, mixed
         // case, in no box. Only their spacing moves. The row hangs past the
         // bar's ends by a tab's inset, so the words of the tab at an end
