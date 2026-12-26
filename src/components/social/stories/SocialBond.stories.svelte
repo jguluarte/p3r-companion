@@ -35,6 +35,8 @@
     const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
     const showingRewards = new Game({ saveFile });
 
+    // FIXME(#237 review): `hidingItsCharacter` still reads backwards. Name it
+    // `arcanaHiddenCharacter`
     const hidingItsCharacter = ({ name }) => ({ name, character: "A friend" });
     const eachRankInTurn = (index) => (index % MAX_RANK.SOCIAL) + 1;
 

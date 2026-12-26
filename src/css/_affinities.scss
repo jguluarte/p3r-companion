@@ -1,17 +1,18 @@
-@use "sass:map";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
-@use "drawings/drawing";
-@use "drawings/elements" as drawings;
+@use "icons" as *;
 
+// An element is its color and its icon. The icon is the file
+// src/icons/elements/ named as constants.js names the element: a flat
+// silhouette, or for ice and wind a few strokes, so it holds at 16px. The
+// three physical elements share a color and differ by shape
 @each $element, $color in $element-colors {
-    $icon: map.get(drawings.$element-icons, $element);
-
     [data-element="#{$element}"] {
         --element-color: #{$color};
-        --element-icon: #{drawing.image($icon)};
+        --element-icon: #{icon-file("elements/#{$element}")};
     }
 }
 
@@ -104,7 +105,7 @@ elemental-affinities {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
 
-    @media (width <= $page-width-phone) {
+    @include narrower-than(WIDTHS.$phone) {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         row-gap: 20px;
     }

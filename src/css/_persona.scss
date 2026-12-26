@@ -1,6 +1,8 @@
 @use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
+@use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
@@ -10,25 +12,28 @@
 @use "arcana" as *;
 @use "skill-types" as *;
 @use "time-of-day" as *;
-@use "drawings/drawing";
-@use "drawings/chrome";
+@use "icons" as *;
 
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
 :has(> main > persona > battle) {
-    @include holds-a-persona {
-        display: flex;
-        flex-direction: column;
-        height: 100dvh;
+    @include wider-than(WIDTHS.$tablet-wide) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+        }
     }
 }
 
 main {
     &:has(> persona > battle) {
-        @include holds-a-persona {
-            flex: 1;
-            width: 100%;
-            min-height: 0;
+        @include wider-than(WIDTHS.$tablet-wide) {
+            @include taller-than(HEIGHTS.$phone-wide) {
+                flex: 1;
+                width: 100%;
+                min-height: 0;
+            }
         }
     }
 
@@ -44,14 +49,16 @@ main {
 
         // the card and each panel keep to the screen, and what is in a panel
         // scrolls
-        @include holds-a-persona {
-            height: 100%;
-            grid-template-rows: auto auto minmax(0, 1fr);
+        @include wider-than(WIDTHS.$tablet-wide) {
+            @include taller-than(HEIGHTS.$phone-wide) {
+                height: 100%;
+                grid-template-rows: auto auto minmax(0, 1fr);
+            }
         }
 
         // A computer or an iPad on its side: who it is, dealt as a card, then
         // the Persona in battle, then its fusions, side by side
-        @include room-for-both-panels {
+        @include wider-than(WIDTHS.$tablet-wide) {
             grid-template:
                 "identity battle fusions" minmax(0, 1fr)
                 / #{$card-width} minmax(0, 1fr) #{$fusions-width};
@@ -137,7 +144,7 @@ main {
             // With room for both panels it is dealt as a card: its name
             // beside its Arcana's index in the top right corner, then a line
             // for each fact
-            @include room-for-both-panels {
+            @include wider-than(WIDTHS.$tablet-wide) {
                 $head-inset: 18px;
                 $side-inset: 20px;
                 $emblem-size: 120px;
@@ -221,7 +228,7 @@ main {
             // Narrower, a frame round it would be a wide box and not a card,
             // so it lies on the table as a skill's page does: its name, then
             // one line for its Arcana, its level and whether it is registered
-            @include one-panel-at-a-time {
+            @include narrower-than(WIDTHS.$tablet-wide) {
                 margin-bottom: $section-gap;
 
                 // there is no corner for an index, so the numeral leads the
@@ -256,14 +263,14 @@ main {
                 }
 
                 // narrower than a tablet: who it is, then its stats
-                @include narrower-than-a-tablet {
+                @include narrower-than(WIDTHS.$tablet) {
                     row-gap: 2 * $line-gap;
                 }
 
                 // An iPad upright: its stats beside who it is. Both keep the
                 // same two rows, so the Stats label stands on the name's line
                 // and the stats beside the Arcana's
-                @include tablet-or-wider {
+                @include wider-than(WIDTHS.$tablet) {
                     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
                     gap: $line-gap 32px;
 
@@ -288,7 +295,7 @@ main {
 
         // Aeon's number isn't known: its tag is led by the diamond its index
         // prints
-        @include one-panel-at-a-time {
+        @include narrower-than(WIDTHS.$tablet-wide) {
             &[data-arcana="aeon"] > identity arcana::after {
                 align-self: center;
 
@@ -303,7 +310,7 @@ main {
 
             // Off the card the stats go across in one row, so what follows
             // them comes up the screen
-            @include one-panel-at-a-time {
+            @include narrower-than(WIDTHS.$tablet-wide) {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
                 column-gap: 12px;
             }
@@ -314,7 +321,7 @@ main {
 
                 @include section-label($gap: null);
 
-                @include room-for-both-panels {
+                @include wider-than(WIDTHS.$tablet-wide) {
                     margin-bottom: $section-label-gap;
                 }
             }
@@ -330,7 +337,7 @@ main {
                 gap: 10px;
 
                 // its name and value over its bar
-                @include one-panel-at-a-time {
+                @include narrower-than(WIDTHS.$tablet-wide) {
                     grid-template:
                         "acronym value" auto
                         "bar bar" auto
@@ -390,7 +397,7 @@ main {
         > tablist {
             @include joined-to-its-panel;
 
-            @include room-for-both-panels {
+            @include wider-than(WIDTHS.$tablet-wide) {
                 display: none;
             }
         }
@@ -400,7 +407,7 @@ main {
         > prerequisites[hidden] {
             display: none;
 
-            @include room-for-both-panels {
+            @include wider-than(WIDTHS.$tablet-wide) {
                 display: grid;
             }
         }
@@ -410,7 +417,7 @@ main {
         // holds
         > battle,
         > fusions {
-            @include one-panel-at-a-time {
+            @include narrower-than(WIDTHS.$tablet-wide) {
                 padding: $panel-inset;
 
                 @include panel;
@@ -422,8 +429,10 @@ main {
             align-content: start;
             gap: 12px;
 
-            @include holds-a-persona {
-                overflow: auto;
+            @include wider-than(WIDTHS.$tablet-wide) {
+                @include taller-than(HEIGHTS.$phone-wide) {
+                    overflow: auto;
+                }
             }
 
             > title {
@@ -448,7 +457,7 @@ main {
             column-gap: 14px;
 
             // on a phone what a move does runs under its name
-            @include phone-upright {
+            @include narrower-than(WIDTHS.$phone) {
                 grid-template-columns: $learned [name effect] 1fr [cost] auto;
             }
 
@@ -491,7 +500,7 @@ main {
                 @include column-label;
                 border-bottom: $rule;
 
-                @include phone-upright {
+                @include narrower-than(WIDTHS.$phone) {
                     description {
                         display: none;
                     }
@@ -555,10 +564,12 @@ main {
 
             @include panel;
 
-            @include holds-a-persona {
-                align-self: start;
-                max-height: 100%;
-                overflow: auto;
+            @include wider-than(WIDTHS.$tablet-wide) {
+                @include taller-than(HEIGHTS.$phone-wide) {
+                    align-self: start;
+                    max-height: 100%;
+                    overflow: auto;
+                }
             }
 
             title {
@@ -586,7 +597,11 @@ main {
             }
 
             time-of-day {
-                @include time-of-day-name;
+                @include time-of-day-label;
+
+                &[data-time="dark_hour"] {
+                    @include dark-hour-label;
+                }
             }
 
             activity.completed {
@@ -624,13 +639,13 @@ main {
                 grid-column: 1 / -1;
 
                 // with room for both panels each list is a panel
-                @include room-for-both-panels {
+                @include wider-than(WIDTHS.$tablet-wide) {
                     @include joined-to-its-panel;
                 }
 
                 // inside the Fusion panel the lists' tabs stand on a rule,
                 // which the chosen tab breaks
-                @include one-panel-at-a-time {
+                @include narrower-than(WIDTHS.$tablet-wide) {
                     border-bottom: $box-border;
 
                     [role="tab"] {
@@ -650,7 +665,7 @@ main {
                 overflow: auto;
 
                 // with room for both panels a list is a panel of its own
-                @include room-for-both-panels {
+                @include wider-than(WIDTHS.$tablet-wide) {
                     padding: $list-inset $panel-inset $list-foot;
 
                     @include panel;
@@ -659,7 +674,7 @@ main {
                 // Inside the Fusion panel a list has no frame of its own,
                 // so its rows get the panel's width. It scrolls, so it keeps
                 // its search's margin inside its edge
-                @include one-panel-at-a-time {
+                @include narrower-than(WIDTHS.$tablet-wide) {
                     margin-inline: -$field-margin;
                     padding: $list-inset $field-margin $list-foot;
                 }
@@ -737,17 +752,17 @@ main {
                 content: "";
                 grid-area: sign;
 
-                @include drawing.drawn(var(--sign), $sign-size);
+                @include icon(var(--sign), $sign-size);
                 color: $text-faint;
             }
         }
 
         pair {
-            --sign: #{drawing.image(chrome.$plus)};
+            --sign: #{icon-file("plus")};
         }
 
         fusion {
-            --sign: #{drawing.image(chrome.$arrow-right)};
+            --sign: #{icon-file("arrow-right")};
         }
 
         // A Persona's card beside its name, with its level under the name:
