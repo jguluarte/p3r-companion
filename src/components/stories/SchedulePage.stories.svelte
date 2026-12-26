@@ -1,15 +1,18 @@
 <script module>
+    import jsyaml from "js-yaml";
+    import scheduleYaml from "@data/schedule.yaml?raw";
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
 
+    import { ARCANA } from "@constants";
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { Persona } from "@js/persona/persona.js";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { NormalFusion } from "@js/fusion/fusion.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { personas } from "@js/persona/test/fixtures.js";
-    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         april22,
         april28,
@@ -19,12 +22,23 @@
     import Header from "../Header.svelte";
     import SchedulePage from "../../routes/+page.svelte";
 
-    const timeline = new Timeline([april21WithFusions, april22, april28]);
+    const fixtureDays = {
+        timeline: new Timeline([april21WithFusions, april22, april28]),
+        personas,
+    };
+
+    const { days } = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+    const everyPersona = Persona.everyFromYAML(personasYaml);
+
+    const earliestDays = {
+        timeline: new Timeline(days.slice(0, 5)),
+        personas: new Map(everyPersona.map((p) => [p.name, p])),
+    };
 
     const [stayAwake] = april21WithFusions.activities;
     const [karaokeSolo] = april22.activities;
 
-    const gameHaving = (completed, save) => {
+    const gameHaving = ({ timeline }, completed, save) => {
         const saveFile = new SaveFile({ save });
         const game = new Game({ schedule: timeline.activities, saveFile });
 
@@ -33,7 +47,7 @@
         return game;
     };
 
-    const onSchedule = (game) => {
+    const onSchedule = (game, { timeline, personas }) => {
         const data = { game, timeline, personas };
         const schedulePage = { route: { id: "/" }, data };
 
@@ -42,24 +56,30 @@
 
     const completed = [stayAwake, karaokeSolo];
 
-    const completedHidden = gameHaving(completed);
-    const completedShown = gameHaving(completed, { show_completed: true });
+    const shown = { show_completed: true };
+    const pixieAndNekomata = { persona: ["Pixie", "Nekomata"] };
+    const omoikane = { persona: ["Omoikane"] };
 
-    const registered = gameHaving([], { persona: ["Pixie", "Nekomata"] });
-    const waitingOnPixie = gameHaving([], { persona: ["Omoikane"] });
+    const completedHidden = gameHaving(fixtureDays, completed);
+    const completedShown = gameHaving(fixtureDays, completed, shown);
+    const registered = gameHaving(fixtureDays, [], pixieAndNekomata);
+    const waitingOnPixie = gameHaving(fixtureDays, [], omoikane);
 
-    async function loadNormalFusion({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const chart = await loadArcanaChartFromYAML();
-        const fusable = [...data.personas.values()].filter((p) => !p.isDLC);
+    const { activities } = earliestDays.timeline;
+    const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
 
-        data.normalFusion = new NormalFusion(chart, fusable);
-    }
+    const storyEvent = activities.find(isFoolRankUp);
+    const answersLine = activities.findLast(({ answers }) => answers);
+    const personasLine = activities.find(({ personas }) => personas);
+    const personasOnLine = { persona: personasLine.personas };
+
+    const storyEventAhead = gameHaving(earliestDays, [storyEvent]);
+    const answersAhead = gameHaving(earliestDays, [answersLine]);
+    const registeredAhead = gameHaving(earliestDays, [], personasOnLine);
 
     const { Story } = defineMeta({
         title: "Schedule page",
         render: onItsPage,
-        beforeEach: loadNormalFusion,
         ...defaultView(),
     });
 
@@ -78,23 +98,44 @@
     </main>
 {/snippet}
 
-<Story name="Completed hidden" parameters={onSchedule(completedHidden)} />
+<Story
+    name="Completed hidden"
+    parameters={onSchedule(completedHidden, fixtureDays)}
+/>
 
-<Story name="Completed shown" parameters={onSchedule(completedShown)} />
+<Story
+    name="Completed shown"
+    parameters={onSchedule(completedShown, fixtureDays)}
+/>
 
 <Story
     name="Completed shown on the current day"
-    parameters={onSchedule(completedHidden)}
+    parameters={onSchedule(completedHidden, fixtureDays)}
     play={showCurrentDayCompleted}
 />
 
 <Story
     name="Completed by registering, shown on the current day"
-    parameters={onSchedule(registered)}
+    parameters={onSchedule(registered, fixtureDays)}
     play={showCurrentDayCompleted}
 />
 
 <Story
+    name="A story event completed ahead"
+    parameters={onSchedule(storyEventAhead, earliestDays)}
+/>
+
+<Story
+    name="A line with answers completed ahead"
+    parameters={onSchedule(answersAhead, earliestDays)}
+/>
+
+<Story
+    name="Personas registered ahead"
+    parameters={onSchedule(registeredAhead, earliestDays)}
+/>
+
+<Story
     name="A fusion waiting on one ingredient"
-    parameters={onSchedule(waitingOnPixie)}
+    parameters={onSchedule(waitingOnPixie, fixtureDays)}
 />

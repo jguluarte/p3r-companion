@@ -147,7 +147,7 @@ describe("completing an activity from its line", () => {
         expect(activities.isCompleted(activity)).toBe(true);
     });
 
-    test("leaves the activity uncompleted when it's cleared", async () => {
+    test("leaves the activity incomplete when it's cleared", async () => {
         const { activities } = page.data.game;
 
         activities.complete(activity);
@@ -159,13 +159,20 @@ describe("completing an activity from its line", () => {
 });
 
 describe("an activity's answers", () => {
-    test("show under their own heading, one per line, in order", () => {
-        render(Activity, { props: { activity: fixture.kazushi } });
+    test("are grouped under their line for a screen reader", () => {
+        const line = fixture.firstWithSeveralAnswers;
+        render(Activity, { props: { activity: line } });
 
-        const answers = screen.getByText("Answers").parentElement;
-        const texts = [...answers.children].map((e) => e.textContent);
+        const name = `Answers for ${line.text}`;
 
-        expect(texts).toEqual(["Answers", "2", "1"]);
+        expect(screen.getAllByRole("group", { name })).toHaveLength(1);
+    });
+
+    test("are each a checkbox named by its words", () => {
+        const line = fixture.firstWithSeveralAnswers;
+        render(Activity, { props: { activity: line } });
+
+        expect(screen.getAllByRole("checkbox", { name: "1" })).toHaveLength(2);
     });
 
     test("in branches show each branch's answers under one heading", () => {
@@ -182,12 +189,6 @@ describe("an activity's answers", () => {
         ]);
     });
 
-    test("have no checkbox of their own", () => {
-        render(Activity, { props: { activity: fixture.kazushi } });
-
-        expect(screen.getAllByRole("checkbox")).toHaveLength(1);
-    });
-
     test("can't share a line with the Personas its view draws", () => {
         const havePixie = { ...fixture.havePixie, answers: [2, 1] };
         const activity = new model.Compendium(havePixie);
@@ -197,6 +198,75 @@ describe("an activity's answers", () => {
         };
 
         expect(renderLine).toThrow('"Personas" has answers and children');
+    });
+});
+
+describe("a completed line", () => {
+    test("shows its first row", () => {
+        page.data.game.activities.complete(fixture.kazushi);
+        render(Activity, { props: { activity: fixture.kazushi } });
+
+        const name = "chariot Kazushi → chariot 3";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("hides its answers", () => {
+        page.data.game.activities.complete(fixture.kazushi);
+        render(Activity, { props: { activity: fixture.kazushi } });
+
+        expect(screen.queryByText("Answers")).toBeNull();
+    });
+
+    test("hides its steps", () => {
+        page.data.game.activities.complete(fixture.streetMusician);
+        render(Activity, { props: { activity: fixture.streetMusician } });
+
+        expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    });
+});
+
+describe("giving an answer from its line", () => {
+    const line = fixture.firstWithSeveralAnswers;
+    const [answer] = line.answers;
+
+    const answersOnLine = () => screen.getAllByRole("checkbox", { name: "1" });
+
+    test("is marked once the answer is given", () => {
+        page.data.game.answers.give(answer);
+        render(Activity, { props: { activity: line } });
+
+        expect(answersOnLine()[0].checked).toBe(true);
+    });
+
+    test("gives the answer when it's marked", async () => {
+        render(Activity, { props: { activity: line } });
+        await fireEvent.click(answersOnLine()[0]);
+
+        expect(page.data.game.answers.isGiven(answer)).toBe(true);
+    });
+
+    test("leaves the next answer with the same words unmarked", async () => {
+        render(Activity, { props: { activity: line } });
+        await fireEvent.click(answersOnLine()[0]);
+
+        expect(answersOnLine()[1].checked).toBe(false);
+    });
+
+    test("ungives the answer when it's cleared", async () => {
+        page.data.game.answers.give(answer);
+        render(Activity, { props: { activity: line } });
+        await fireEvent.click(answersOnLine()[0]);
+
+        expect(page.data.game.answers.isGiven(answer)).toBe(false);
+    });
+
+    test("leaves the line incomplete once every answer is given", async () => {
+        render(Activity, { props: { activity: line } });
+
+        for (const checkbox of answersOnLine()) await fireEvent.click(checkbox);
+
+        expect(page.data.game.isCompleted(line)).toBe(false);
     });
 });
 

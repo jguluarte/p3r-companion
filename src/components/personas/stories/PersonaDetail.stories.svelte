@@ -6,7 +6,6 @@
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
-    import { NormalFusion } from "@js/fusion/fusion.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
@@ -24,7 +23,6 @@
 
     const save = { persona: registered, log: completed };
     const saveFile = new SaveFile({ save });
-    const game = new Game({ schedule: april21.activities, saveFile });
     const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
 
     const jackFrostWithPrerequisites = Persona.fromYAML({
@@ -37,16 +35,21 @@
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
-        data: { game, timeline },
+        data: { timeline },
     };
-    export { onItsPage, onPage, loadNormalFusion, jackFrostWithPrerequisites };
+    export { onItsPage, onPage, loadGame, jackFrostWithPrerequisites };
 
-    async function loadNormalFusion({ parameters }) {
+    async function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
-        const chart = await loadArcanaChartFromYAML();
+        const arcanaChart = await loadArcanaChartFromYAML();
         const personas = fusable.map((name) => data.personas.get(name));
 
-        data.normalFusion = new NormalFusion(chart, personas);
+        data.game = new Game({
+            personas,
+            arcanaChart,
+            schedule: april21.activities,
+            saveFile,
+        });
     }
 
     const { Story } = defineMeta({
@@ -55,12 +58,12 @@
             "personaPage",
             "onItsPage",
             "onPage",
-            "loadNormalFusion",
+            "loadGame",
             "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
         render: onItsPage,
-        beforeEach: loadNormalFusion,
+        beforeEach: loadGame,
         args: { name: "Jack Frost" },
         ...defaultView({
             sveltekit_experimental: { state: { page: personaPage } },
@@ -73,7 +76,7 @@
 {/snippet}
 
 {#snippet onPage(persona)}
-    <Header {game} showActiveSchedule={() => {}} />
+    <Header game={page.data.game} showActiveSchedule={() => {}} />
 
     <main>
         <PersonaDetail {persona} />

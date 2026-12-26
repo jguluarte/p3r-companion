@@ -3,6 +3,7 @@ import * as schema from "./schema.js";
 import { OwnedDLC } from "./owned_dlc.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
+import { SvelteSet } from "svelte/reactivity";
 
 // A save stored by an earlier version of the page names its fields
 // registered, completed and savedAt
@@ -22,9 +23,10 @@ const isSameSet = (list, other) => {
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
     const isSameCompleted = isSameSet(save.log, other.log);
+    const isSameGiven = isSameSet(save.given_answers, other.given_answers);
     const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
 
-    return isSameCompendium && isSameCompleted && isSameOwnedDLC;
+    return isSameCompendium && isSameCompleted && isSameGiven && isSameOwnedDLC;
 };
 
 const isConflict = (deviceSave, accountSave) => {
@@ -123,6 +125,34 @@ export class Conflict {
     async resolve(save) {
         new Device().write(save);
         await this.#account.write(save);
+    }
+}
+
+export class GivenAnswers {
+    #ids;
+    #save;
+
+    constructor(ids, save) {
+        this.#ids = new SvelteSet(ids);
+        this.#save = save;
+    }
+
+    isGiven(answer) {
+        return this.#ids.has(answer.id);
+    }
+
+    give(answer) {
+        this.#ids.add(answer.id);
+        this.#save();
+    }
+
+    ungive(answer) {
+        this.#ids.delete(answer.id);
+        this.#save();
+    }
+
+    get ids() {
+        return [...this.#ids];
     }
 }
 
@@ -235,6 +265,7 @@ export class SaveFile {
     constructor({ save, device, account, conflict } = {}) {
         this.compendium = new Compendium(save?.persona, this.#write);
         this.activities = new Activities(save?.log, this.#write);
+        this.answers = new GivenAnswers(save?.given_answers, this.#write);
         this.dlc = new OwnedDLC(save?.owned_dlc, this.#write);
         this.settings = new Settings(save, this.#write);
         this.#lastSaved = $state(save?.last_modified);
@@ -267,6 +298,7 @@ export class SaveFile {
         const save = {
             persona: this.compendium.personas,
             log: this.activities.ids,
+            given_answers: this.answers.ids,
             owned_dlc: this.dlc.ids,
             ...this.settings.saved,
             last_modified: now(),

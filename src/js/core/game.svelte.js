@@ -1,5 +1,6 @@
 import { SaveFile } from "./storage.svelte.js";
 import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
+import { NormalFusion } from "@js/fusion/fusion.js";
 
 const byArcana = ({ arcana }) => arcana;
 
@@ -11,6 +12,7 @@ export class Game {
 
     constructor({
         personas = [],
+        arcanaChart,
         bondRankUps,
         schedule,
         saveFile = new SaveFile(),
@@ -19,12 +21,18 @@ export class Game {
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = saveFile.compendium;
         this.activities = saveFile.activities;
+        this.answers = saveFile.answers;
         this.dlc = saveFile.dlc;
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),
+        );
+
+        this.compendium.fuseFrom(
+            new NormalFusion(arcanaChart),
+            () => this.personas,
         );
 
         this.#currentActivity = $derived(
@@ -80,6 +88,8 @@ export class Game {
 
         return this.activities.isCompleted(activity);
     };
+
+    hasReached = (activity) => !activity.isAfter(this.#currentActivity);
 
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;

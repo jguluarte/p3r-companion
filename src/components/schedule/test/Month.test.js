@@ -11,9 +11,12 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
+const { april21, april22 } = fixture;
+const schedule = [...april21.activities, ...april22.activities];
+
 let context;
 
-beforeEach(() => (page.data.game = new Game()));
+beforeEach(() => (page.data.game = new Game({ schedule })));
 beforeEach(() => (context = filterContext(page.data.game)));
 
 afterEach(cleanup);

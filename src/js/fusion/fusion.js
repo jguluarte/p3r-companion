@@ -5,60 +5,54 @@ const byLevel = (first, second) => first.level - second.level;
 
 const hasTwoIngredients = (special) => special.recipe.length === 2;
 
-const namesIn = (pair) => pair.map((persona) => persona.name);
+const resultsAmong = (personas) => {
+    const results = personas
+        .filter((persona) => !persona.isSpecialFusion)
+        .toSorted(byLevel);
+    const specials = personas.filter((persona) => persona.isSpecialFusion);
+
+    return {
+        byArcana: Map.groupBy(results, (persona) => persona.arcana),
+        twoPersonaSpecials: specials.filter(hasTwoIngredients),
+    };
+};
 
 export class NormalFusion {
     #chart;
-    #personas;
-    #results;
-    #twoPersonaSpecials;
 
-    constructor(chart, personas) {
-        const results = personas
-            .filter((persona) => !persona.isSpecialFusion)
-            .toSorted(byLevel);
-        const specials = personas.filter((persona) => persona.isSpecialFusion);
-
+    constructor(chart) {
         this.#chart = chart;
-        this.#personas = personas;
-        this.#results = Map.groupBy(results, (persona) => persona.arcana);
-        this.#twoPersonaSpecials = specials.filter(hasTwoIngredients);
     }
 
-    recipesFor(persona) {
-        return this.#pairs().filter(
-            ([first, second]) => this.#fuse(first, second) === persona,
+    formulaFor(persona, personas) {
+        const results = resultsAmong(personas);
+
+        return this.#pairs(personas).filter(
+            ([first, second]) => this.#fuse(first, second, results) === persona,
         );
     }
 
-    canFuse(persona, compendium) {
-        const recipes = persona.isSpecialFusion
-            ? [persona.recipe]
-            : this.recipesFor(persona).map(namesIn);
-
-        return recipes.some((names) => compendium.hasEvery(names));
-    }
-
-    recipesUsing(persona) {
+    recipesUsing(persona, personas) {
+        const results = resultsAmong(personas);
         const partnerIn = (pair) => pair.find((other) => other !== persona);
 
-        return this.#pairs()
+        return this.#pairs(personas)
             .filter((pair) => pair.includes(persona))
             .map((pair) => ({
                 partner: partnerIn(pair),
-                result: this.#fuse(...pair),
+                result: this.#fuse(...pair, results),
             }))
             .filter(({ result }) => result);
     }
 
-    #pairs() {
-        return this.#personas.flatMap((first, i) =>
-            this.#personas.slice(i + 1).map((second) => [first, second]),
+    #pairs(personas) {
+        return personas.flatMap((first, i) =>
+            personas.slice(i + 1).map((second) => [first, second]),
         );
     }
 
-    #fuse(first, second) {
-        const special = this.#specialMadeBy(first, second);
+    #fuse(first, second, results) {
+        const special = this.#specialMadeBy(first, second, results);
 
         if (special) return special;
 
@@ -68,7 +62,7 @@ export class NormalFusion {
 
         const level = fusionLevel(first, second);
         const isIngredient = (persona) => [first, second].includes(persona);
-        const candidates = (this.#results.get(arcana) ?? []).filter(
+        const candidates = (results.byArcana.get(arcana) ?? []).filter(
             (persona) => !isIngredient(persona),
         );
 
@@ -82,11 +76,11 @@ export class NormalFusion {
         return reached ?? highest;
     }
 
-    #specialMadeBy(first, second) {
+    #specialMadeBy(first, second, results) {
         const names = [first.name, second.name];
         const isMadeBy = ({ recipe }) =>
             recipe.every((name) => names.includes(name));
 
-        return this.#twoPersonaSpecials.find(isMadeBy);
+        return results.twoPersonaSpecials.find(isMadeBy);
     }
 }

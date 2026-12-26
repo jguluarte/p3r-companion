@@ -1,8 +1,17 @@
+import jsyaml from "js-yaml";
+import scheduleYaml from "@data/schedule.yaml?raw";
+
 import { Day, Timeline } from "@js/schedule/timeline.js";
 
 import * as raw from "./fixtures/raw_data.js";
 
 export { raw };
+
+const { activities: schedule } = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+
+const hasSeveralAnswers = ({ answers }) => answers?.length > 1;
+
+export const firstWithSeveralAnswers = schedule.find(hasSeveralAnswers);
 
 const date = new Date("2009-04-21");
 

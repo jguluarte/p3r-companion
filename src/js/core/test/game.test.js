@@ -7,6 +7,7 @@ import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import {
     kazushi,
     april21,
@@ -17,7 +18,10 @@ import {
     reachLevel,
     april21WithPersonas,
     havePixieAndNekomata,
+    firstWithSeveralAnswers,
 } from "@js/schedule/test/fixtures.js";
+
+const arcanaChart = await loadArcanaChartFromYAML();
 
 describe("the game's DLC packs", () => {
     test("are every pack in dlc_packs.yaml", () => {
@@ -188,6 +192,29 @@ describe("the game's Personas that need an activity", () => {
     });
 });
 
+describe("the game's compendium", () => {
+    const { raw, pixie, jackFrost } = fixture;
+    const prerequisite = { activity: reachLevel.id };
+    const omoikane = Persona.fromYAML({ ...raw.omoikane, prerequisite });
+    const personas = [pixie, omoikane, jackFrost];
+
+    test("leaves out a recipe with a Persona the game doesn't have", () => {
+        const game = new Game({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(jackFrost)).toEqual([]);
+    });
+
+    test("holds a recipe once the game has its Personas", () => {
+        const game = new Game({ personas, arcanaChart });
+
+        game.activities.complete(reachLevel);
+
+        expect(game.compendium.formulaFor(jackFrost)).toEqual([
+            [pixie, omoikane],
+        ]);
+    });
+});
+
 describe("a Persona's unmet prerequisites in the game", () => {
     const bondRankUps = [foolRank1, foolRank2];
 
@@ -327,6 +354,59 @@ describe("the game's date and time of day", () => {
     });
 });
 
+describe("an activity the game has reached", () => {
+    const { activities: schedule } = new Timeline([april21, april22]);
+    const [stayAwake, , reachLevel] = april21.activities;
+
+    test("is at the game's time of day", () => {
+        const game = new Game({ schedule });
+
+        expect(game.hasReached(stayAwake)).toBe(true);
+    });
+
+    test("is listed later at the game's time of day", () => {
+        const game = new Game({ schedule });
+
+        game.activities.complete(stayAwake);
+
+        expect(game.hasReached(reachLevel)).toBe(true);
+    });
+
+    test("is at an earlier time of the game's day", () => {
+        const game = new Game({ schedule });
+
+        game.activities.complete(stayAwake);
+
+        expect(game.hasReached(stayAwake)).toBe(true);
+    });
+
+    test("is on a day before the game's", () => {
+        const game = new Game({ schedule });
+
+        april21.activities.forEach((line) => game.activities.complete(line));
+
+        expect(game.hasReached(stayAwake)).toBe(true);
+    });
+});
+
+describe("an activity the game hasn't reached", () => {
+    const { activities: schedule } = new Timeline([april21, april22]);
+    const [, reachFloor] = april21.activities;
+    const [karaokeSolo] = april22.activities;
+
+    test("is at a later time of the game's day", () => {
+        const game = new Game({ schedule });
+
+        expect(game.hasReached(reachFloor)).toBe(false);
+    });
+
+    test("is on a day after the game's", () => {
+        const game = new Game({ schedule });
+
+        expect(game.hasReached(karaokeSolo)).toBe(false);
+    });
+});
+
 describe("an activity listing Personas, in the game", () => {
     const { pixie, nekomata } = fixture;
 
@@ -381,5 +461,15 @@ describe("the game's date on a day listing Personas", () => {
         game.compendium.register(pixie);
 
         expect(game.date).toEqual(new Date(2009, 3, 21));
+    });
+});
+
+describe("an answer in the game", () => {
+    test("is given where the game's save holds it", () => {
+        const [answer] = firstWithSeveralAnswers.answers;
+        const saveFile = new SaveFile({ save: { given_answers: [answer.id] } });
+        const game = new Game({ saveFile });
+
+        expect(game.answers.isGiven(answer)).toBe(true);
     });
 });

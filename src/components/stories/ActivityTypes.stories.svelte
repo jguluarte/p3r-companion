@@ -1,34 +1,32 @@
 <script module>
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { Persona } from "@js/persona/persona.js";
     import { Day } from "@js/schedule/timeline.js";
-    import { NormalFusion } from "@js/fusion/fusion.js";
     import { raw } from "@js/schedule/test/fixtures.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
-    import * as fixture from "@js/persona/test/fixtures.js";
-    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Month from "../schedule/Month.svelte";
 
-    async function loadNormalFusion({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const chart = await loadArcanaChartFromYAML();
-        const fusable = [...data.personas.values()].filter((p) => !p.isDLC);
-
-        data.normalFusion = new NormalFusion(chart, fusable);
-    }
-
-    const { Story } = defineMeta({
-        title: "Activity types",
-        beforeEach: loadNormalFusion,
-        ...defaultView(),
-    });
+    const { Story } = defineMeta({ title: "Activity types", ...defaultView() });
 
     const date = new Date("2009-04-21");
 
     const dayWith = (...evening) => Day.fromYAML({ date, evening });
+
+    const everyPersona = Persona.everyFromYAML(personasYaml);
+    const byName = new Map(everyPersona.map((p) => [p.name, p]));
+
+    const haveTen = {
+        personas: everyPersona
+            .filter((p) => Object.keys(p.prerequisites).length === 0)
+            .toSorted((a, b) => a.level - b.level)
+            .slice(0, 10)
+            .map((p) => p.name),
+    };
 
     const edges = dayWith(
         raw.stayAwake,
@@ -40,7 +38,7 @@
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
     const personas = dayWith(raw.havePixie);
     const fusion = dayWith(raw.fuseOmoikane);
-    const registering = dayWith(raw.havePixieAndNekomata, raw.fuseOmoikane);
+    const registering = dayWith(haveTen, raw.fuseOmoikane);
     const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
     const job = dayWith(raw.washDishes);
     const requests = dayWith(raw.findKey, raw.readRequests);
@@ -56,7 +54,7 @@
     const acquired = (save) => {
         const saveFile = new SaveFile({ save });
         const game = new Game({ saveFile, schedule: registering.activities });
-        const page = { data: { game, personas: fixture.personas } };
+        const page = { data: { game, personas: byName } };
 
         return { sveltekit_experimental: { state: { page } } };
     };

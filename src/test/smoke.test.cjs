@@ -19,7 +19,8 @@ test.describe("a new game", () => {
 
     test("keeps a completed activity after a reload", async ({ page }) => {
         const firstActivity = page.locator("activity").first();
-        const checkbox = firstActivity.getByRole("checkbox");
+        const ownLabel = firstActivity.locator(":scope > label");
+        const checkbox = ownLabel.getByRole("checkbox");
         const showCompleted = { name: "Show completed activities" };
 
         await checkbox.check();

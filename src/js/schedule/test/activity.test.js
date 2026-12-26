@@ -59,7 +59,9 @@ describe("an activity", () => {
     });
 
     test("holds its answers, in order", () => {
-        expect(fixture.kazushi.answers).toEqual([2, 1]);
+        const texts = fixture.kazushi.answers.map(({ text }) => text);
+
+        expect(texts).toEqual([2, 1]);
     });
 
     test("holds each of its answer branches, in order", () => {
@@ -215,6 +217,14 @@ describe("an activity's id", () => {
 
     test("is the one written in its entry, when it has one", () => {
         expect(fixture.reachLevel.id).toBe("4-21_level-12");
+    });
+});
+
+describe("an answer's id", () => {
+    test("is its line's id, then its place among the line's answers", () => {
+        const [, second] = fixture.firstWithSeveralAnswers.answers;
+
+        expect(second.id).toBe("4-23_after-school_strength_answer-2");
     });
 });
 
@@ -422,5 +432,26 @@ describe("an activity's entry", () => {
         const buyTakoyaki = { ...fixture.raw.buyTakoyaki, location: "octopia" };
 
         expect(() => schema.ActivityTypes.parse(buyTakoyaki)).toThrow(ZodError);
+    });
+});
+
+describe("an activity, against another", () => {
+    const [stayAwake, reachFloor, reachLevel] = fixture.april21.activities;
+    const [karaokeSolo] = fixture.april22.activities;
+
+    test("is after one on an earlier day", () => {
+        expect(karaokeSolo.isAfter(reachLevel)).toBe(true);
+    });
+
+    test("isn't after one on a later day", () => {
+        expect(reachLevel.isAfter(karaokeSolo)).toBe(false);
+    });
+
+    test("is after one at an earlier time of the same day", () => {
+        expect(reachFloor.isAfter(stayAwake)).toBe(true);
+    });
+
+    test("isn't after one listed before it at the same time of day", () => {
+        expect(reachLevel.isAfter(reachFloor)).toBe(false);
     });
 });

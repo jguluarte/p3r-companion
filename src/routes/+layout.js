@@ -1,5 +1,4 @@
 import { Game } from "@js/core/game.svelte.js";
-import { NormalFusion } from "@js/fusion/fusion.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
@@ -20,13 +19,11 @@ export async function load() {
     const saveFile = await SaveFile.load();
     const game = new Game({
         personas: everyPersona,
+        arcanaChart,
         bondRankUps,
         schedule,
         saveFile,
     });
 
-    const fusable = everyPersona.filter((p) => !p.isDLC);
-    const normalFusion = new NormalFusion(arcanaChart, fusable);
-
-    return { game, saveFile, personas, timeline, arcana, skills, normalFusion };
+    return { game, saveFile, personas, timeline, arcana, skills };
 }

@@ -2,7 +2,11 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import * as fixture from "@js/persona/test/fixtures.js";
-import { stayAwake, buyTakoyaki } from "@js/schedule/test/fixtures.js";
+import {
+    stayAwake,
+    buyTakoyaki,
+    firstWithSeveralAnswers,
+} from "@js/schedule/test/fixtures.js";
 import {
     Device,
     Account,
@@ -15,6 +19,8 @@ const snapshot = (data, metadata = { fromCache: false }) => {
 };
 
 const device = new Device();
+
+const [answer] = firstWithSeveralAnswers.answers;
 
 let db, doc;
 
@@ -47,6 +53,7 @@ describe("a save stored under its earlier field names", () => {
         expect(device.read()).toEqual({
             persona: ["Pixie"],
             log: [stayAwake.id],
+            given_answers: [],
             owned_dlc: [],
             last_modified: lastNight,
         });
@@ -65,7 +72,11 @@ describe("a save stored before it named owned_dlc", () => {
 
         device.write(save);
 
-        expect(device.read()).toEqual({ ...save, owned_dlc: [] });
+        expect(device.read()).toEqual({
+            ...save,
+            given_answers: [],
+            owned_dlc: [],
+        });
     });
 });
 
@@ -76,6 +87,7 @@ describe("the account", () => {
         const save = {
             persona: ["Pixie"],
             log: [],
+            given_answers: [],
             owned_dlc: [],
             last_modified: "2026-12-22T23:40:00.000Z",
         };
@@ -266,7 +278,7 @@ describe("the save file's activities", () => {
         expect(reloaded.activities.isCompleted(stayAwake)).toBe(true);
     });
 
-    test("leave out an uncompleted activity on the next load", async () => {
+    test("leave out an incomplete activity on the next load", async () => {
         const { activities } = await SaveFile.load();
 
         activities.complete(stayAwake);
@@ -275,6 +287,47 @@ describe("the save file's activities", () => {
         const reloaded = await SaveFile.load();
 
         expect(reloaded.activities.isCompleted(stayAwake)).toBe(false);
+    });
+});
+
+describe("the save file's given answers", () => {
+    afterEach(() => localStorage.clear());
+
+    test("are none in a save made before them", async () => {
+        device.write({ persona: ["Pixie"] });
+
+        const { answers } = await SaveFile.load();
+
+        expect(answers.ids).toEqual([]);
+    });
+
+    test("save a given answer to the device", async () => {
+        const { answers } = await SaveFile.load();
+
+        answers.give(answer);
+
+        expect(device.read().given_answers).toEqual([answer.id]);
+    });
+
+    test("keep a given answer on the next load", async () => {
+        const { answers } = await SaveFile.load();
+
+        answers.give(answer);
+
+        const reloaded = await SaveFile.load();
+
+        expect(reloaded.answers.isGiven(answer)).toBe(true);
+    });
+
+    test("leave out an ungiven answer on the next load", async () => {
+        const { answers } = await SaveFile.load();
+
+        answers.give(answer);
+        answers.ungive(answer);
+
+        const reloaded = await SaveFile.load();
+
+        expect(reloaded.answers.isGiven(answer)).toBe(false);
     });
 });
 
@@ -583,6 +636,7 @@ describe("the save file with an account", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
+        given_answers: [],
         owned_dlc: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
@@ -614,6 +668,16 @@ describe("the save file with an account", () => {
         const save = expect.objectContaining({ log: [buyTakoyaki.id] });
 
         activities.complete(buyTakoyaki);
+
+        expect(account.write).toHaveBeenCalledWith(save);
+    });
+
+    test("saves a given answer to the account", async () => {
+        const account = connectAccountHolding(null);
+        const { answers } = await SaveFile.load();
+        const save = expect.objectContaining({ given_answers: [answer.id] });
+
+        answers.give(answer);
 
         expect(account.write).toHaveBeenCalledWith(save);
     });
@@ -682,6 +746,18 @@ describe("the save file with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
+    test("holds both saves when given answers differ", async () => {
+        const savedOnDevice = { ...accountSave, given_answers: [answer.id] };
+
+        connectAccountHolding(accountSave);
+
+        device.write(savedOnDevice);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
     test("holds both saves when owned DLC differs", async () => {
         const savedOnDevice = { ...accountSave, owned_dlc: ["p5r-1"] };
 
@@ -731,6 +807,7 @@ describe("a conflict between saves", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
         log: [],
+        given_answers: [],
         owned_dlc: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };

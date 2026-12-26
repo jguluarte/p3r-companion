@@ -4,13 +4,12 @@
 
     let { persona } = $props();
 
-    function _tag(text, className = text.toLowerCase()) {
-        return { class: className, text };
+    function _tag(text) {
+        return { class: text.toLowerCase(), text };
     }
 
     const tags = $derived.by(() => [
         persona.isDLC && _tag("DLC"),
-        persona.isSpecialFusion && _tag("Special", "fusion"),
     ].filter(Boolean));
 </script>
 
