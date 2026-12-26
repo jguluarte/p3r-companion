@@ -4,6 +4,7 @@
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
+    import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
@@ -22,40 +23,52 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <header>
-        <name>{persona.name}</name>
-        <arcana>{persona.arcana}</arcana>
-        <level>Lvl <value>{persona.level}</value></level>
+    <identity>
+        <header>
+            <index aria-hidden="true"></index>
+            <name>{persona.name}</name>
 
-        {#if persona.heartItem}
-            <heart-item>
-                <title>Heart item</title>
-                <item>{persona.heartItem}</item>
-            </heart-item>
-        {/if}
+            <facts>
+                <arcana>{persona.arcana}</arcana>
+                <level>Level <value>{persona.level}</value></level>
 
-        {#if isFusable}
-            <tablist role="tablist">
-                <button
-                    id="{id}-battle"
-                    role="tab"
-                    aria-selected={!isFusionChosen}
-                    onclick={showBattle}
-                >
-                    Battle
-                </button>
+                {#if persona.heartItem}
+                    <heart-item>
+                        <title>Heart item</title>
+                        <item>{persona.heartItem}</item>
+                    </heart-item>
+                {/if}
 
-                <button
-                    id="{id}-fusion"
-                    role="tab"
-                    aria-selected={isFusionChosen}
-                    onclick={showFusion}
-                >
-                    Fusion
-                </button>
-            </tablist>
-        {/if}
-    </header>
+                <registered>
+                    <CompendiumCard {persona} shouldShowLabel />
+                </registered>
+            </facts>
+        </header>
+
+        <Stats {persona} />
+    </identity>
+
+    {#if isFusable}
+        <tablist role="tablist">
+            <button
+                id="{id}-battle"
+                role="tab"
+                aria-selected={!isFusionChosen}
+                onclick={showBattle}
+            >
+                Battle
+            </button>
+
+            <button
+                id="{id}-fusion"
+                role="tab"
+                aria-selected={isFusionChosen}
+                onclick={showFusion}
+            >
+                Fusion
+            </button>
+        </tablist>
+    {/if}
 
     {#key persona}
         <battle
@@ -64,8 +77,6 @@
             hidden={isFusionChosen}
         >
             <ElementalAffinities {persona} />
-
-            <Stats {persona} />
 
             <Moveset {persona} />
         </battle>

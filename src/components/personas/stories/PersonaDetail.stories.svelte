@@ -33,6 +33,9 @@
         },
     });
 
+    const rawPixie = fixture.raw.pixie;
+    const pixieOf = (arcana) => Persona.fromYAML({ ...rawPixie, arcana });
+
     export const personaPage = {
         route: { id: "/personas/[name]" },
         data: { timeline },
@@ -87,4 +90,14 @@
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render onPage(jackFrostWithPrerequisites)}
+</Story>
+
+<Story name="Every Arcana" decorators={[defaultViewport]} asChild>
+    <Header game={page.data.game} showActiveSchedule={() => {}} />
+
+    <main>
+        {#each page.data.arcana.keys() as arcana (arcana)}
+            <PersonaDetail persona={pixieOf(arcana)} />
+        {/each}
+    </main>
 </Story>

@@ -45,6 +45,8 @@ const fusion = { name: "Fusion" };
 const fuseMe = { name: "Fuse me" };
 const asAComponent = { name: "As a component" };
 
+const emptySlot = { name: "Not registered" };
+
 let arcanaChart;
 
 beforeAll(() => (page.data.personas = fixture.personas));
@@ -520,6 +522,28 @@ describe("a Persona's heart item", () => {
         const detail = renderDetail(fixture.omoikane);
 
         expect(detail.querySelector("heart-item")).toBeNull();
+    });
+});
+
+describe("a Persona's registered state", () => {
+    test("is said in the header once the Persona is registered", () => {
+        register(fixture.jackFrost);
+
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+
+        expect(within(header).getByText("Registered")).toBeTruthy();
+    });
+
+    test("is said in the header until it is registered", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+
+        expect(within(header).getByText("Not registered")).toBeTruthy();
+    });
+
+    test("is read aloud from its words alone, not from its card too", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+
+        expect(within(header).queryByRole("img", emptySlot)).toBeNull();
     });
 });
 

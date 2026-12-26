@@ -9,15 +9,17 @@
     const { Story } = defineMeta({
         title: "Personas/Stats",
         component: Stats,
-        render: inPersona,
+        render: inIdentity,
         ...defaultView(),
     });
 </script>
 
-{#snippet inPersona(args)}
+{#snippet inIdentity(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
-            <Stats {...args} />
+            <identity>
+                <Stats {...args} />
+            </identity>
         </persona>
     </main>
 {/snippet}
