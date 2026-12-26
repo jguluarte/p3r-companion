@@ -1,6 +1,7 @@
 @use "../../src/css/colors" as *;
 @use "../../src/css/type" as *;
 @use "../../src/css/layout" as *;
+@use "../../src/css/widths" as WIDTHS;
 
 body {
     color-scheme: dark;
@@ -18,7 +19,7 @@ stamp-drawings {
     padding: 24px;
 
     // a phone keeps both drawings of a stamp on one line
-    @include narrower-than-a-tablet {
+    @include narrower-than(WIDTHS.$tablet) {
         column-gap: 16px;
         padding-inline: $page-inset-phone;
     }
@@ -41,7 +42,7 @@ stamp-drawings {
         align-items: center;
         gap: 28px;
 
-        @include narrower-than-a-tablet {
+        @include narrower-than(WIDTHS.$tablet) {
             gap: 12px;
         }
     }
@@ -62,7 +63,7 @@ stamp-drawings {
         &[data-size="large"] {
             width: 96px;
 
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 width: 52px;
             }
         }

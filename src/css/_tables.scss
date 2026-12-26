@@ -1,11 +1,18 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
+@use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
 
 // A table lies flat on the table: no box round it, a rule under its head
 // and a hairline under each row
 
+// FIXME(#237 review): "the term is usually "header" - why can't we use
+// that?" The element `<header>` is taken: it is every section's title, and
+// the app's top bar is `Header`. The mixin name is free: no mixin is called
+// `column-headers`, and the Skills table's cells already carry
+// `role="columnheader"`
 // The head's first tier: what each column is. It stays under the app header
 // as the rows scroll. Where the filters scroll away, or the table has none,
 // the table's rule is under this tier, so it stays over the rows
@@ -19,12 +26,14 @@
     @include column-label;
     background: $table;
 
-    @include search-scrolls-away {
-        border-bottom: $rule;
-    }
+    border-bottom: $rule;
 
-    &:not(:has(+ search)) {
-        border-bottom: $rule;
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            &:has(+ search) {
+                border-bottom: none;
+            }
+        }
     }
 }
 
@@ -35,16 +44,17 @@
     align-items: center;
     background: $table;
 
-    @include search-stays-in-view {
-        position: sticky;
-        top: calc(var(--header-height) + $touch-target);
-        z-index: 1;
+    order: -1;
 
-        border-bottom: $rule;
-    }
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            order: 0;
+            position: sticky;
+            top: calc(var(--header-height) + $touch-target);
+            z-index: 1;
 
-    @include search-scrolls-away {
-        order: -1;
+            border-bottom: $rule;
+        }
     }
 }
 
@@ -69,6 +79,10 @@
     }
 }
 
+// FIXME(#237 review): "both too specific and too vague at the same time."
+// The name and comment don't say what this does: it needs a link inside the
+// row's `<name>`, stretches that link over the whole row, and lights the
+// row while it is pressed (`:active`, not hover)
 // A row that stands for one thing opens that thing's page wherever it is
 // pressed. The link in its name reaches over the whole row, and stays the
 // one link a keyboard or a screen reader finds. The row lights while pressed

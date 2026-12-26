@@ -1,9 +1,9 @@
 @use "sass:map";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
-@use "drawings/drawing";
-@use "drawings/elements" as drawings;
+@use "icons" as *;
 
 // The physical elements share one auburn. Here a stamp's color alone names
 // its element, so each takes its own shade of it: slash lighter, strike the
@@ -13,12 +13,13 @@ $physical-shades: (
     "pierce": tint($auburn, 85%, $table),
 );
 
+// An element is its color and its icon. The icon is the file
+// src/icons/elements/ named as constants.js names the element: a flat
+// silhouette, or for ice and wind a few strokes, so it holds at 16px
 @each $element, $color in map.merge($element-colors, $physical-shades) {
-    $icon: map.get(drawings.$element-icons, $element);
-
     [data-element="#{$element}"] {
         --element-color: #{$color};
-        --element-icon: #{drawing.image($icon)};
+        --element-icon: #{icon-file("elements/#{$element}")};
     }
 }
 
@@ -96,7 +97,7 @@ elemental-affinities {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
 
-    @media (width <= $page-width-phone) {
+    @include narrower-than(WIDTHS.$phone) {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         row-gap: 12px;
     }

@@ -6,4 +6,7 @@ import { aliases } from "./vite.aliases.js";
 export default defineConfig({
     resolve: { alias: aliases },
     plugins: [sveltekit()],
+
+    // the page ships as one file, so every asset is written into it
+    build: { assetsInlineLimit: Infinity },
 });

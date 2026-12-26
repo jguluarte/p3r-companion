@@ -1,6 +1,7 @@
 @use "sass:list";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 
 // System faces only: each stack starts with one iPadOS and iOS ship with.
 // Didot is the display face, for a card's name, a page's title and a date.
@@ -33,7 +34,7 @@ $underline-offset: 4px;
     letter-spacing: 0.005em;
     color: $text-bright;
 
-    @include phone-upright {
+    @include narrower-than(WIDTHS.$phone) {
         font-size: 28px;
     }
 }
@@ -51,6 +52,8 @@ $underline-offset: 4px;
     color: $text-bright;
 }
 
+// TODO(#237 review): weigh a class in place of this mixin. It has three
+// includes: the Schedule's weekday and today, and `time-of-day-label`
 // A note in the margin beside what it is about, such as a weekday or a time
 // of day. The header's tabs are the only other italic
 @mixin margin-note($size: $compact-size) {
