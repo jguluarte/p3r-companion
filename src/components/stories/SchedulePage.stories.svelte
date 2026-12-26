@@ -67,10 +67,12 @@
     const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
 
     const storyEvent = activities.find(isFoolRankUp);
+    const answersLine = activities.findLast(({ answers }) => answers);
     const personasLine = activities.find(({ personas }) => personas);
     const personasOnLine = { persona: personasLine.personas };
 
     const storyEventAhead = gameHaving(earliestDays, [storyEvent]);
+    const answersAhead = gameHaving(earliestDays, [answersLine]);
     const registeredAhead = gameHaving(earliestDays, [], personasOnLine);
 
     const { Story } = defineMeta({
@@ -119,6 +121,11 @@
 <Story
     name="A story event completed ahead"
     parameters={onSchedule(storyEventAhead, earliestDays)}
+/>
+
+<Story
+    name="A line with answers completed ahead"
+    parameters={onSchedule(answersAhead, earliestDays)}
 />
 
 <Story

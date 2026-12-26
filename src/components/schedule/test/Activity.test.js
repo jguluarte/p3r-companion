@@ -190,6 +190,31 @@ describe("an activity's answers", () => {
     });
 });
 
+describe("a completed line", () => {
+    test("shows its first row", () => {
+        page.data.game.activities.complete(fixture.kazushi);
+        render(Activity, { props: { activity: fixture.kazushi } });
+
+        const name = "chariot Kazushi → chariot 3";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("hides its answers", () => {
+        page.data.game.activities.complete(fixture.kazushi);
+        render(Activity, { props: { activity: fixture.kazushi } });
+
+        expect(screen.queryByText("Answers")).toBeNull();
+    });
+
+    test("hides its steps", () => {
+        page.data.game.activities.complete(fixture.streetMusician);
+        render(Activity, { props: { activity: fixture.streetMusician } });
+
+        expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    });
+});
+
 describe("a line's steps", () => {
     test("are each checked off by their words, in order", () => {
         render(Activity, { props: { activity: fixture.streetMusician } });
