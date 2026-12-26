@@ -50,7 +50,7 @@ element {
     --stamp-size: calc(var(--icon-size) * #{$stamp-share});
     --stamp-overhang: calc(var(--stamp-size) * #{$stamp-overhang-share});
 
-    // what the cell is drawn and written in
+    // what the element's icon and the affinity's word are drawn in
     --ink: var(--element-color);
 
     display: grid;
@@ -63,17 +63,22 @@ element {
         grid-area: 1 / 1;
         width: calc(var(--icon-size) + 2 * var(--stamp-overhang));
         aspect-ratio: 1;
-
-        background: var(--ink);
     }
 
     // the element's icon
     &::before {
         content: "";
+
+        background: var(--ink);
         mask: var(--element-icon) center / var(--icon-size) no-repeat;
     }
 
-    // the affinity's stamp, on the icon's corner
+    // The affinity's stamp, on the icon's corner, in the page's text color so
+    // it stands apart from the lit icon it sits on, down to the list's size
+    &::after {
+        background: $text;
+    }
+
     @each $affinity, $stamp in $affinity-stamps {
         &[data-affinity="#{$affinity}"] {
             &::before {
