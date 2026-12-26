@@ -7,7 +7,6 @@
     import { defaultView } from "@viewport";
     import { Skill } from "@js/skill/skill.js";
     import { Game } from "@js/core/game.svelte.js";
-    import { april21 } from "@js/schedule/test/fixtures.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
