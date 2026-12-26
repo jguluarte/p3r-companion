@@ -1,0 +1,229 @@
+@use "sass:math";
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "arcana" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
+
+// a bond's ranks, each a pip
+$ranks: 10;
+$pip-size: 7px;
+$pip-gap: 4px;
+$pip-cell: $pip-size + $pip-gap;
+
+// A pip for each rank, filled to the bond's own. Their row is no wider than
+// $widest: where that is less than they need, they stand closer
+@mixin pips($widest) {
+    $cell: min($pip-cell, calc($widest / $ranks));
+
+    content: "";
+    width: calc($ranks * $cell);
+    height: $pip-size;
+
+    background: linear-gradient(
+        90deg,
+        var(--arcana-color) var(--filled),
+        $edge var(--filled)
+    );
+    mask: drawing.image(chrome.$pip) left / $cell 100% repeat-x;
+}
+
+// A card's least width. Every bond's reward and title fit on one line each
+// from 165px wide: this is wider, which leaves the emblem room over a reward
+$bond-width: 200px;
+
+// The bonds dealt as cards, as many across as fit at a card's least width.
+// A phone, too narrow for two of those, still deals two across
+social-bond-list {
+    $gap: 16px;
+
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min($bond-width, calc(50% - $gap / 2)), 1fr)
+    );
+    gap: 20px $gap;
+
+    @include phone-upright {
+        gap: 16px 12px;
+    }
+
+    // Before the first bond, one card lies face down where the first bond's
+    // card will be dealt, so that bond turns it over
+    card-back {
+        position: relative;
+
+        @include card-shape;
+        @include card-back(8px, $edge);
+        border-radius: $card-radius;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: $frame-inset;
+
+            border: $box-border;
+            border-radius: $frame-radius;
+        }
+    }
+
+    // under the one card lying face down, the list's width
+    none {
+        grid-column: 1 / -1;
+    }
+}
+
+// A bond's card, a card's shape whatever it holds. Its first zone takes the
+// room the rest leaves, and holds the index in its corner and the emblem.
+// Under it, a row each: the Arcana as the card's title, who the bond is
+// with, its rank and, where Settings shows it, its rank 10 reward. Where a
+// card's shape would leave the emblem less than its least size, as a
+// phone's card with a reward does, the card is that much taller
+social-bond {
+    $padding: 12px;
+    $gap: 6px;
+    $largest-emblem: 128px;
+    $least-emblem: 3 * $index-emblem-size;
+
+    // from the card's edge past the index turned in its far corner
+    $corner: $index-emblem-size + 8px;
+
+    // the index's numeral, which the emblem lies under
+    $numeral-row: $index-numeral-size + $index-gap;
+
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax($least-emblem + $numeral-row, 1fr);
+    justify-items: center;
+    gap: $gap;
+    padding: $padding;
+
+    @include card-shape;
+
+    text-align: center;
+
+    @include card;
+
+    index:first-child {
+        grid-area: 1 / 1;
+        place-self: start;
+    }
+
+    // The far corner repeats the emblem, turned as a card's is. A turned
+    // numeral would read as another Arcana's
+    index:last-child {
+        position: absolute;
+        right: $padding;
+        bottom: $padding;
+        rotate: 180deg;
+
+        &::before {
+            content: none;
+        }
+    }
+
+    // The emblem is as large as its zone is tall under the index's numeral,
+    // which can be wider than the index's emblem, and clear of that emblem
+    // beside it. A reward's room comes out of it
+    emblem {
+        grid-area: 1 / 1;
+        place-self: stretch;
+        display: grid;
+        place-items: center;
+        container-type: size;
+        padding-top: $numeral-row;
+
+        &::before {
+            @include arcana-emblem(
+                min(100cqb, 100cqi - 2 * $corner, $largest-emblem)
+            );
+        }
+    }
+
+    arcana {
+        @include arcana-name(22px);
+        color: $text-bright;
+    }
+
+    character {
+        font: 500 14px/1.3 $sans;
+        white-space: nowrap;
+        color: $text-dim;
+    }
+
+    // "Rank 4/10" over its pips, filled to the bond's own and clear of the
+    // index in the far corner. A bond shown before it is formed has rank 0,
+    // and no pip filled
+    rank {
+        @include field-label;
+
+        @for $rank from 0 through $ranks {
+            &[data-rank="#{$rank}"] {
+                --filled: #{math.percentage(math.div($rank, $ranks))};
+            }
+        }
+
+        title {
+            display: inline;
+        }
+
+        value {
+            @include figures;
+            color: $text;
+        }
+
+        &::after {
+            display: block;
+            margin: 6px auto 0;
+
+            @include pips(calc(100cqi - 2 * $corner));
+        }
+    }
+
+    // The reward is printed across the card's foot under a dashed line,
+    // clear of the far corner: its title, then a line each for what you can
+    // fuse, its name, what you also get, and its name. A bond that gives no
+    // item keeps the item's two lines, so every card's rows stand level
+    reward {
+        $line-height: 16px;
+
+        justify-self: stretch;
+        display: grid;
+        grid-template-rows: auto repeat(4, $line-height);
+        margin-top: 2px;
+        padding: 7px $corner 0 0;
+
+        font: 400 12px / #{$line-height} $sans;
+        text-align: left;
+        white-space: nowrap;
+        color: $text-dim;
+
+        border-top: 1px dashed tint(var(--arcana-color), 45%, $card-face);
+
+        title {
+            margin-bottom: 2px;
+
+            @include field-label;
+        }
+
+        a,
+        item name {
+            display: block;
+
+            font-weight: 600;
+            font-size: 13px;
+            color: $text;
+        }
+
+        a {
+            @include reaches-a-touch-target;
+        }
+
+        item {
+            grid-row: span 2;
+        }
+    }
+}

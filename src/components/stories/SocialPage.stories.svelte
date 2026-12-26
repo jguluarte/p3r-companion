@@ -18,6 +18,12 @@
     const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
     const [foolRank1, foolRank2] = timeline.activities.filter(isFoolRankUp);
 
+    // a Date counts its months from 0
+    const april = 3;
+
+    const inApril = ({ date }) => date.getMonth() === april;
+    const aprilRankUps = timeline.bondRankUps.filter(inApril);
+
     const gameHaving = (completed) => {
         const game = new Game({
             bondRankUps: timeline.bondRankUps,
@@ -37,6 +43,7 @@
 
     const noBondFormed = gameHaving([]);
     const foolFormed = gameHaving([foolRank1, foolRank2]);
+    const aprilBondsFormed = gameHaving(aprilRankUps);
 
     const { Story } = defineMeta({
         title: "Social page",
@@ -56,3 +63,5 @@
 <Story name="No bond formed" parameters={onSocial(noBondFormed)} />
 
 <Story name="The Fool" parameters={onSocial(foolFormed)} />
+
+<Story name="April's bonds" parameters={onSocial(aprilBondsFormed)} />
