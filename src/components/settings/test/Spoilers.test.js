@@ -8,6 +8,7 @@ import Spoilers from "@components/settings/Spoilers.svelte";
 const all = { name: "Show all" };
 const allPersonas = { name: "Show all Personas" };
 const allSocial = { name: "Show all Social Bonds" };
+const bondRewards = { name: "Show rank 10 Social Bond rewards" };
 
 afterEach(cleanup);
 
@@ -20,16 +21,22 @@ describe("the spoiler switches in Settings", () => {
         expect(screen.getByRole("switch", all).checked).toBe(false);
         expect(screen.getByRole("switch", allPersonas).checked).toBe(false);
         expect(screen.getByRole("switch", allSocial).checked).toBe(false);
+        expect(screen.getByRole("switch", bondRewards).checked).toBe(false);
     });
 
     test("are on where the save shows each", () => {
-        const save = { show_all_personas: true, show_all_social: true };
+        const save = {
+            show_all_personas: true,
+            show_all_social: true,
+            show_bond_rewards: true,
+        };
         const { spoilers } = new SaveFile({ save }).settings;
 
         render(Spoilers, { props: { spoilers } });
 
         expect(screen.getByRole("switch", allPersonas).checked).toBe(true);
         expect(screen.getByRole("switch", allSocial).checked).toBe(true);
+        expect(screen.getByRole("switch", bondRewards).checked).toBe(true);
     });
 });
 
@@ -44,22 +51,24 @@ describe("the spoiler switches with all shown", () => {
         expect(screen.getByRole("switch", all).checked).toBe(true);
     });
 
-    test("show all Personas and Social Bonds as on", () => {
+    test("show the others as on", () => {
         const { spoilers } = new SaveFile({ save }).settings;
 
         render(Spoilers, { props: { spoilers } });
 
         expect(screen.getByRole("switch", allPersonas).checked).toBe(true);
         expect(screen.getByRole("switch", allSocial).checked).toBe(true);
+        expect(screen.getByRole("switch", bondRewards).checked).toBe(true);
     });
 
-    test("can't switch all Personas or Social Bonds", () => {
+    test("can't switch the others", () => {
         const { spoilers } = new SaveFile({ save }).settings;
 
         render(Spoilers, { props: { spoilers } });
 
         expect(screen.getByRole("switch", allPersonas).disabled).toBe(true);
         expect(screen.getByRole("switch", allSocial).disabled).toBe(true);
+        expect(screen.getByRole("switch", bondRewards).disabled).toBe(true);
     });
 });
 
@@ -89,6 +98,15 @@ describe("switching spoilers in Settings", () => {
         await fireEvent.click(screen.getByRole("switch", allSocial));
 
         expect(spoilers.shouldShowAllSocial).toBe(true);
+    });
+
+    test("on shows rank 10 Social Bond rewards", async () => {
+        const { spoilers } = new SaveFile().settings;
+
+        render(Spoilers, { props: { spoilers } });
+        await fireEvent.click(screen.getByRole("switch", bondRewards));
+
+        expect(spoilers.shouldShowBondRewards).toBe(true);
     });
 
     test("all off returns the others to their own switches", async () => {

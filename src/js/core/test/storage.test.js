@@ -366,34 +366,6 @@ describe("the save file's owned DLC", () => {
     });
 });
 
-describe("showing bond rewards in the save file", () => {
-    afterEach(() => localStorage.clear());
-
-    test("is off in a save made before the setting", async () => {
-        device.write({ persona: ["Pixie"] });
-
-        const { settings } = await SaveFile.load();
-
-        expect(settings.shouldShowBondRewards).toBe(false);
-    });
-
-    test("is on where the device saved it on", async () => {
-        device.write({ show_bond_rewards: true });
-
-        const { settings } = await SaveFile.load();
-
-        expect(settings.shouldShowBondRewards).toBe(true);
-    });
-
-    test("saves to the device once switched on", async () => {
-        const { settings } = await SaveFile.load();
-
-        settings.shouldShowBondRewards = true;
-
-        expect(device.read().show_bond_rewards).toBe(true);
-    });
-});
-
 describe("showing completed activities in the save file", () => {
     afterEach(() => localStorage.clear());
 
@@ -568,6 +540,48 @@ describe("the spoiler settings in the save file", () => {
             settings.spoilers.shouldShowAll = true;
 
             expect(device.read().show_all_social).toBe(false);
+        });
+    });
+
+    describe("showing rank 10 Social Bond rewards", () => {
+        test("is off in a save made before the setting", async () => {
+            device.write({ persona: ["Pixie"] });
+
+            const { settings } = await SaveFile.load();
+
+            expect(settings.spoilers.shouldShowBondRewards).toBe(false);
+        });
+
+        test("is on where the device saved it on", async () => {
+            device.write({ show_bond_rewards: true });
+
+            const { settings } = await SaveFile.load();
+
+            expect(settings.spoilers.shouldShowBondRewards).toBe(true);
+        });
+
+        test("is on while showing all is on", async () => {
+            device.write({ show_all: true });
+
+            const { settings } = await SaveFile.load();
+
+            expect(settings.spoilers.shouldShowBondRewards).toBe(true);
+        });
+
+        test("saves to the device once switched on", async () => {
+            const { settings } = await SaveFile.load();
+
+            settings.spoilers.shouldShowBondRewards = true;
+
+            expect(device.read().show_bond_rewards).toBe(true);
+        });
+
+        test("saves its own switch while showing all is on", async () => {
+            const { settings } = await SaveFile.load();
+
+            settings.spoilers.shouldShowAll = true;
+
+            expect(device.read().show_bond_rewards).toBe(false);
         });
     });
 });
