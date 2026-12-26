@@ -64,6 +64,12 @@ values of all parameters at a specific point in time or computation`.
 Which....kinda makes the name redundant." Every object holds values at a
 point in time. A name says which values, and for what.
 
+The same fault came back as `compendium.registered`, the Personas the player
+has registered (PR #229). The owner: "the persona in the compendium _are the
+registered persona_ -- so "registered" is kinda redundant". It became
+`compendium.personas`. Where the container already says it, the name doesn't
+repeat it.
+
 ### The page's word, everywhere
 
 The page says "checked off" for an item the player has done, never "ticked".

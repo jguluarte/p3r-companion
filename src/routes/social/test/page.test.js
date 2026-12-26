@@ -29,7 +29,6 @@ beforeEach(() => {
 });
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function shownBonds() {
     const cards = document.querySelectorAll("social-bond");
@@ -73,6 +72,14 @@ describe("the Social page", () => {
         expect(shownBonds()).toEqual([]);
     });
 
+    test("shows every bond with all Social Bonds shown", () => {
+        data.game.settings.spoilers.shouldShowAllSocial = true;
+
+        render(Social, { props: { data } });
+
+        expect(shownBonds()).toEqual(["fool", "chariot"]);
+    });
+
     test("links the Persona needing only its bond, at rank 10", () => {
         const pixie = needingBonds(persona.raw.pixie, { fool: 10 });
         const jackFrost = needingBonds(persona.raw.jackFrost, { chariot: 10 });
@@ -82,7 +89,7 @@ describe("the Social page", () => {
             ["Pixie", pixie],
         ]);
         data.game.activities.complete(foolRank1);
-        data.game.shouldShowBondRewards = true;
+        data.game.settings.shouldShowBondRewards = true;
 
         render(Social, { props: { data } });
 
@@ -100,7 +107,7 @@ describe("the Social page", () => {
             ["Pixie", pixie],
         ]);
         data.game.activities.complete(foolRank1);
-        data.game.shouldShowBondRewards = true;
+        data.game.settings.shouldShowBondRewards = true;
 
         render(Social, { props: { data } });
 

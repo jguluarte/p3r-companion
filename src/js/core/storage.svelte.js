@@ -1,0 +1,284 @@
+import { now } from "@js/utils.js";
+import * as schema from "./schema.js";
+import { OwnedDLC } from "./owned_dlc.js";
+import { Compendium } from "./compendium.js";
+import { Activities } from "./activities.js";
+
+// A save stored by an earlier version of the page names its fields
+// registered, completed and savedAt
+const parseSave = ({ registered, completed, savedAt, ...save }) => {
+    return schema.Save.parse({
+        persona: registered,
+        log: completed,
+        last_modified: savedAt,
+        ...save,
+    });
+};
+
+const isSameSet = (list, other) => {
+    return new Set(list).symmetricDifference(new Set(other)).size === 0;
+};
+
+const isSameSave = (save, other) => {
+    const isSameCompendium = isSameSet(save.persona, other.persona);
+    const isSameCompleted = isSameSet(save.log, other.log);
+    const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
+
+    return isSameCompendium && isSameCompleted && isSameOwnedDLC;
+};
+
+const isConflict = (deviceSave, accountSave) => {
+    return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
+};
+
+export class Device {
+    static #key = "p3r-companion";
+
+    read() {
+        const saved = JSON.parse(localStorage.getItem(Device.#key));
+
+        return saved ? parseSave(saved) : null;
+    }
+
+    write(save) {
+        localStorage.setItem(Device.#key, JSON.stringify(save));
+    }
+}
+
+export class Account {
+    static #name = "p3r-companion";
+    static #timeLimit = 10_000;
+
+    #document;
+    #lastWrite = Promise.resolve();
+
+    constructor(document, saved) {
+        this.#document = document;
+        this.saved = saved;
+    }
+
+    static async connect() {
+        let timer;
+
+        const answered = Account.#read().catch(() => null);
+
+        const timeUp = new Promise((resolve) => {
+            timer = setTimeout(() => resolve(null), Account.#timeLimit);
+        });
+
+        try {
+            return await Promise.race([answered, timeUp]);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    static async #read() {
+        const document = await Account.#playerDocument();
+
+        if (!document) return null;
+
+        const snapshot = await document.get();
+
+        if (snapshot.metadata.fromCache) return null;
+
+        const saved = snapshot.exists ? parseSave(snapshot.data()) : null;
+
+        return new Account(document, saved);
+    }
+
+    static async #playerDocument() {
+        if (!window.claude) return null;
+
+        const [db, user] = await Promise.all([
+            window.claude.use("db"),
+            window.claude.use("user"),
+        ]);
+
+        if (!db || !user) return null;
+
+        const id = await user.id();
+
+        return db.doc(`data/users/${id}/${Account.#name}`);
+    }
+
+    write(save) {
+        const send = () => this.#document.set(save);
+
+        this.#lastWrite = this.#lastWrite.then(send).catch(console.error);
+
+        return this.#lastWrite;
+    }
+}
+
+export class Conflict {
+    #account;
+
+    constructor(deviceSave, account) {
+        this.deviceSave = deviceSave;
+        this.accountSave = account.saved;
+        this.#account = account;
+    }
+
+    async resolve(save) {
+        new Device().write(save);
+        await this.#account.write(save);
+    }
+}
+
+export class SpoilerSettings {
+    #shouldShowAll;
+    #shouldShowAllPersonas;
+    #shouldShowAllSocial;
+    #save;
+
+    constructor(saved, save) {
+        this.#shouldShowAll = $state(saved?.show_all ?? false);
+        this.#shouldShowAllPersonas = $state(saved?.show_all_personas ?? false);
+        this.#shouldShowAllSocial = $state(saved?.show_all_social ?? false);
+        this.#save = save;
+    }
+
+    get shouldShowAll() {
+        return this.#shouldShowAll;
+    }
+
+    set shouldShowAll(shouldShow) {
+        this.#shouldShowAll = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowAllPersonas() {
+        return this.#shouldShowAll || this.#shouldShowAllPersonas;
+    }
+
+    set shouldShowAllPersonas(shouldShow) {
+        this.#shouldShowAllPersonas = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowAllSocial() {
+        return this.#shouldShowAll || this.#shouldShowAllSocial;
+    }
+
+    set shouldShowAllSocial(shouldShow) {
+        this.#shouldShowAllSocial = shouldShow;
+        this.#save();
+    }
+
+    get saved() {
+        return {
+            show_all: this.#shouldShowAll,
+            show_all_personas: this.#shouldShowAllPersonas,
+            show_all_social: this.#shouldShowAllSocial,
+        };
+    }
+}
+
+export class Settings {
+    #shouldShowBondRewards;
+    #shouldShowCompleted;
+    #shouldShowDLCPersonas;
+    #save;
+
+    constructor(saved, save) {
+        this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
+        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
+        this.spoilers = new SpoilerSettings(saved, save);
+        this.#save = save;
+    }
+
+    get shouldShowBondRewards() {
+        return this.#shouldShowBondRewards;
+    }
+
+    set shouldShowBondRewards(shouldShow) {
+        this.#shouldShowBondRewards = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowCompleted() {
+        return this.#shouldShowCompleted;
+    }
+
+    set shouldShowCompleted(shouldShow) {
+        this.#shouldShowCompleted = shouldShow;
+        this.#save();
+    }
+
+    get shouldShowDLCPersonas() {
+        return this.#shouldShowDLCPersonas;
+    }
+
+    set shouldShowDLCPersonas(shouldShow) {
+        this.#shouldShowDLCPersonas = shouldShow;
+        this.#save();
+    }
+
+    get saved() {
+        return {
+            show_bond_rewards: this.#shouldShowBondRewards,
+            show_completed: this.#shouldShowCompleted,
+            show_dlc_personas: this.#shouldShowDLCPersonas,
+            ...this.spoilers.saved,
+        };
+    }
+}
+
+export class SaveFile {
+    #lastSaved;
+
+    #device;
+    #account;
+
+    constructor({ save, device, account, conflict } = {}) {
+        this.compendium = new Compendium(save?.persona, this.#write);
+        this.activities = new Activities(save?.log, this.#write);
+        this.dlc = new OwnedDLC(save?.owned_dlc, this.#write);
+        this.settings = new Settings(save, this.#write);
+        this.#lastSaved = $state(save?.last_modified);
+        this.#device = device;
+        this.#account = account;
+        this.conflict = conflict ?? null;
+    }
+
+    static async load() {
+        const device = new Device();
+        const deviceSave = device.read();
+        const account = await Account.connect();
+        const accountSave = account?.saved;
+
+        if (isConflict(deviceSave, accountSave)) {
+            const conflict = new Conflict(deviceSave, account);
+
+            return new SaveFile({ save: deviceSave, device, conflict });
+        }
+
+        if (!deviceSave && accountSave) device.write(accountSave);
+        if (deviceSave && !accountSave) account?.write(deviceSave);
+
+        const save = deviceSave ?? accountSave;
+
+        return new SaveFile({ save, device, account });
+    }
+
+    #write = () => {
+        const save = {
+            persona: this.compendium.registered,
+            log: this.activities.ids,
+            owned_dlc: this.dlc.ids,
+            ...this.settings.saved,
+            last_modified: now(),
+        };
+
+        this.#device?.write(save);
+        this.#account?.write(save);
+
+        this.#lastSaved = save.last_modified;
+    };
+
+    get lastSaved() {
+        return this.#lastSaved;
+    }
+}

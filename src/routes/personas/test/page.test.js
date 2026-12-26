@@ -23,7 +23,6 @@ beforeEach(() => {
 });
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function listedNames() {
     return screen.getAllByRole("link").map((link) => link.textContent);

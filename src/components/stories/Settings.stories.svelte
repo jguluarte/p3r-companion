@@ -3,6 +3,7 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
@@ -15,15 +16,29 @@
         ...defaultView(),
     });
 
-    const schedule = april21.activities;
-
     const save = { owned_dlc: ["p5r-1"] };
-    const game = new Game({ save, schedule });
+    const saveFile = new SaveFile({ save });
+    const game = new Game({ schedule: april21.activities, saveFile });
+
+    const showingCompleted = new Game({
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { show_completed: true } }),
+    });
+
+    const showingDLCPersonas = new Game({
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { show_dlc_personas: true } }),
+    });
+
+    const showingAll = new Game({
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { show_all: true } }),
+    });
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const savedLastNight = new Game({
-        save: { last_modified: lastNight },
-        schedule,
+        schedule: april21.activities,
+        saveFile: new SaveFile({ save: { last_modified: lastNight } }),
     });
 
     function openSettings({ canvas }) {
@@ -32,4 +47,7 @@
 </script>
 
 <Story name="Owned DLC packs" args={{ game }} />
+<Story name="Completed activities shown" args={{ game: showingCompleted }} />
 <Story name="Last saved" args={{ game: savedLastNight }} />
+<Story name="DLC Personas shown" args={{ game: showingDLCPersonas }} />
+<Story name="All spoilers shown" args={{ game: showingAll }} />

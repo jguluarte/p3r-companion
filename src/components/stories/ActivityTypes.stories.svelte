@@ -5,6 +5,7 @@
     import { Game } from "@js/core/game.svelte.js";
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import Month from "../schedule/Month.svelte";
@@ -38,7 +39,8 @@
 
     const acquired = (...names) => {
         const save = { persona: names };
-        const game = new Game({ save, schedule: personas.activities });
+        const saveFile = new SaveFile({ save });
+        const game = new Game({ saveFile, schedule: personas.activities });
         const page = { data: { game, personas: fixture.personas } };
 
         return { sveltekit_experimental: { state: { page } } };

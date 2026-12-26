@@ -1,0 +1,77 @@
+- data: The Schedule and its Linked Episode days
+  sources:
+    - https://www.powerpyx.com/persona-3-reload-100-walkthrough/
+
+- data: Which social stat a Schedule activity raises
+  sources:
+    - https://megatenwiki.com/wiki/Social_Stat
+    - https://dexerto.com/gaming/persona-3-reload-every-arcade-game-schedule-stat-boost-2553715
+    - https://dexerto.com/gaming/persona-3-reload-how-to-increase-every-social-stat-2550673
+    - https://rpgsite.net/guide/15441-persona-3-reload-social-stats-guide-how-to-increase-courage-charm-academics-fast
+    - https://ecruteakforest.com/p3rsoft
+    - https://gamerant.com/persona-3-reload-p3r-shared-computer-guide/
+
+- data: Elizabeth's requests
+  sources:
+    - https://www.powerpyx.com/persona-3-reload-elizabeth-request-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/439673
+    - https://samurai-gamers.com/persona-3-reload/p3re-elizabeth-request-17-guide/
+
+- data: Each Social Bond's character, rank 10 Persona and item
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-social-link-list-and-guide/
+    - https://game8.co/games/Persona-3-Reload/archives/435602
+
+- data: >-
+    Persona levels, stats, affinities, moves, heart items and special fusions,
+    and each skill's type and cost
+  sources:
+    - https://github.com/aqiu384/megaten-fusion-tool
+
+- data: The Persona values, checked against
+  sources:
+    - https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r
+    - https://arcanafuse.com/p3-reload/personas/
+
+- data: Each Arcana's Personas and their base levels
+  sources:
+    - https://dotesports.com/persona/guides/all-personas-and-arcanas-in-persona-3-reload
+
+- data: Fusion rules
+  sources:
+    - https://game8.co/games/Persona-3-Reload/archives/439718
+    - https://steamcommunity.com/sharedfiles/filedetails/?id=3210082034
+    - https://megatenwiki.com/wiki/Fusion
+    - https://samurai-gamers.com/?p=319296
+
+- data: Heart items
+  sources:
+    - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
+    - https://primagames.com/tips/what-are-persona-heart-items-in-persona-3-reload-answered-p3r
+    - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
+
+- data: Personas a request or Tartarus opens up
+  sources:
+    - https://gamerant.com/persona-3-reload-p3r-complete-compendium-guide-fusion-chart/
+    - https://www.rpgsite.net/guide/15324-persona-3-reload-elizabeth-requests-guide-solutions-rewards-for-every-quest
+    - https://www.thegamer.com/persona-3-reload-p3r-complete-persona-fusion-guide-compendium-100/
+
+- data: Personas a Linked Episode opens up
+  sources:
+    - https://samurai-gamers.com/persona-3-reload/p3re-linked-episode-list-and-guide
+    - https://game8.co/games/Persona-3-Reload/archives/435645
+    - https://escapistmagazine.com/persona-3-reload-linked-episodes-rewards-dates
+
+- data: DLC Personas
+  sources:
+    - https://primagames.com/gaming/all-dlc-personas-in-persona-3-reload
+    - https://store.steampowered.com/sub/981711
+    - https://game8.co/games/Persona-3-Reload/archives/443506
+
+- data: Skill descriptions
+  sources:
+    - https://megatenwiki.com/wiki/Skills_in_Persona_3_Reload
+    - https://samurai-gamers.com/persona-3-reload/p3re-passive-skill-list/
+    - https://game8.co/games/Persona-3-Reload/archives/444510
+    - https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r

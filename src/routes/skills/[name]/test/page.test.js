@@ -38,7 +38,6 @@ beforeEach(() => {
 });
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 
 function renderPage(skill) {
     const data = { skill, personas: fixture.personas, game };
