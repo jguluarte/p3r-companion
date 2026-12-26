@@ -1,8 +1,4 @@
-$page-width-phone: 520px;
-$page-width-tablet: 724px;
-$page-width-tablet-landscape: 1080px;
 $page-width-desktop: 1400px;
-$page-height-phone: 500px;
 
 // from the screen's edges to the page, and between a page's columns
 $page-inset: 24px;
@@ -11,36 +7,26 @@ $column-gap: 24px;
 
 $touch-target: 44px;
 
-// TODO(#237 review): walk up the devices and their rotations in real use,
-// with names that aren't a maker's: phone, phone wide, tablet, tablet wide
-// and any. Tighten the names here so they are consistent and accurate,
-// even where that means saying the same thing more than one way so it
-// makes sense where it is used. That needs a look at the overall design,
-// as follow-up work
-// A phone held upright, the widest 520px wide: the page is one narrow column
-@mixin phone-upright {
-    @media (width <= $page-width-phone) {
+@mixin narrower-than($width) {
+    @media (width < $width) {
         @content;
     }
 }
 
-@mixin wider-than-a-phone {
-    @media (width > $page-width-phone) {
+@mixin wider-than($width) {
+    @media (width >= $width) {
         @content;
     }
 }
 
-// Narrower than an iPad held upright, 724px wide: a phone held upright, or
-// a window given part of a screen. The header's tabs get a row of their own,
-// and a table keeps only the columns it has room for
-@mixin narrower-than-a-tablet {
-    @media (width < $page-width-tablet) {
+@mixin shorter-than($height) {
+    @media (height < $height) {
         @content;
     }
 }
 
-@mixin tablet-or-wider {
-    @media (width >= $page-width-tablet) {
+@mixin taller-than($height) {
+    @media (height >= $height) {
         @content;
     }
 }
@@ -74,70 +60,3 @@ $row-inset: 6px;
 // overlay they sit on, so each stacks over the one drawn before it
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
-
-// TODO(#237 review): these names are very specific to where they are used,
-// and "one panel at a time" doesn't say the right thing where it is read.
-// Put four widths, $phone, $phone-wide, $tablet and $tablet-wide, in a
-// file of their own, and use two mixins in place of these:
-//     @mixin narrower-than($size) {
-//         @media (width < $size) {
-//             @content;
-//         }
-//     }
-//     @mixin wider-than($size) {
-//         @media (width >= $size) {
-//             @content;
-//         }
-//     }
-// Then each use says what it means where it is:
-// `@include wider-than(dimensions.$tablet-wide);`
-// A computer or an iPad on its side, the narrowest 1080px wide, with room
-// for a Persona's battle and fusion panels side by side. It goes by width,
-// since Storybook fits a tall canvas to the space it has
-@mixin room-for-both-panels {
-    @media (width >= $page-width-tablet-landscape) {
-        @content;
-    }
-}
-
-// Narrower, a Persona's battle and fusion panels take turns behind its tabs
-@mixin one-panel-at-a-time {
-    @media (width < $page-width-tablet-landscape) {
-        @content;
-    }
-}
-
-// TODO(#237 review): heights follow the same pattern, with
-// `shorter-than($height)` and `taller-than($height)` mixins. The size
-// modules then become something like `WIDTHS.` and `HEIGHTS.`, each with
-// $phone, $phone-wide, $tablet and $tablet-wide, so the pattern is the
-// same where sizes are defined and where they are used
-// With room for both panels and taller than a phone on its side, a
-// Persona's card and panels keep to the screen, and what is in a panel
-// scrolls. Narrower, no card is dealt: the panels stack under the Persona's
-// name and the page scrolls
-@mixin holds-a-persona {
-    @include room-for-both-panels {
-        @media (height > $page-height-phone) {
-            @content;
-        }
-    }
-}
-
-// FIXME(#237 review): these two feel wrong. Express them where they are
-// needed, as a combination of the width and height mixins. The review
-// asked how many places use them
-// An iPad either way up, where a page's search stays over its list as it
-// scrolls. A phone either way up is too short for that
-@mixin search-stays-in-view {
-    @media (width >= $page-width-tablet) and (height > $page-height-phone) {
-        @content;
-    }
-}
-
-// a phone either way up, where a page's search scrolls away with the page
-@mixin search-scrolls-away {
-    @media (width < $page-width-tablet), (height <= $page-height-phone) {
-        @content;
-    }
-}

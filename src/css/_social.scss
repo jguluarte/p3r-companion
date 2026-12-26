@@ -1,6 +1,7 @@
 @use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "arcana" as *;
@@ -45,7 +46,7 @@ social-bond-list {
     );
     gap: 20px $gap;
 
-    @include phone-upright {
+    @include narrower-than(WIDTHS.$phone) {
         gap: 16px 12px;
     }
 

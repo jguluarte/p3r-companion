@@ -1,5 +1,6 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "tables" as *;
@@ -40,7 +41,7 @@ skill-list {
     column-gap: 20px;
 
     // an iPad upright gives what a skill does more of the row
-    @media (width < $page-width-tablet-landscape) {
+    @include narrower-than(WIDTHS.$tablet-wide) {
         --name-widest: 200px;
         --type-width: 132px;
     }
@@ -48,7 +49,7 @@ skill-list {
     // Narrower than a tablet a skill's description runs under its name, type
     // and cost. The type's column is as wide as the longest type behind its
     // icon, so no column moves as a filter shortens the list
-    @include narrower-than-a-tablet {
+    @include narrower-than(WIDTHS.$tablet) {
         --type-width: 84px;
 
         grid-template-columns: [name] 1fr $type-column $cost-column;
@@ -132,7 +133,7 @@ skill-list {
         }
 
         description {
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 display: none;
             }
         }
@@ -156,7 +157,7 @@ skill-list {
             text-transform: capitalize;
         }
 
-        @include narrower-than-a-tablet {
+        @include narrower-than(WIDTHS.$tablet) {
             display: flex;
             gap: 12px;
 
@@ -190,7 +191,7 @@ skill-list {
         description {
             @include description;
 
-            @include narrower-than-a-tablet {
+            @include narrower-than(WIDTHS.$tablet) {
                 grid-column: name / -1;
             }
         }
@@ -273,7 +274,7 @@ main {
         column-gap: 12px;
 
         // on a phone the card alone carries the Arcana
-        @include phone-upright {
+        @include narrower-than(WIDTHS.$phone) {
             grid-template-columns: $level-column [card] auto [name] 1fr;
 
             arcana {

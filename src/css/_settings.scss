@@ -1,5 +1,6 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
@@ -44,7 +45,7 @@ app-header {
 
     // wider than a phone the settings have no overlay under them
     overlay:has(+ settings) {
-        @include wider-than-a-phone {
+        @include wider-than(WIDTHS.$phone) {
             display: none;
         }
     }

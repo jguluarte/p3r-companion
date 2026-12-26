@@ -1,5 +1,7 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
+@use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
 
@@ -24,12 +26,14 @@
     @include column-label;
     background: $table;
 
-    @include search-scrolls-away {
-        border-bottom: $rule;
-    }
+    border-bottom: $rule;
 
-    &:not(:has(+ search)) {
-        border-bottom: $rule;
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            &:has(+ search) {
+                border-bottom: none;
+            }
+        }
     }
 }
 
@@ -40,16 +44,17 @@
     align-items: center;
     background: $table;
 
-    @include search-stays-in-view {
-        position: sticky;
-        top: calc(var(--header-height) + $touch-target);
-        z-index: 1;
+    order: -1;
 
-        border-bottom: $rule;
-    }
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            order: 0;
+            position: sticky;
+            top: calc(var(--header-height) + $touch-target);
+            z-index: 1;
 
-    @include search-scrolls-away {
-        order: -1;
+            border-bottom: $rule;
+        }
     }
 }
 
