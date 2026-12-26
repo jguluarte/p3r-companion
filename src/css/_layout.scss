@@ -21,14 +21,6 @@ $dense-row-height: 44px;
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
 
-// Taller than a phone on its side and wider than an upright one, so a
-// Persona's card stays in place and what is under it scrolls
-@mixin holds-a-persona {
-    @media (height > $page-height-phone) and (width > $page-width-phone) {
-        @content;
-    }
-}
-
 // A computer or an iPad on its side, the narrowest 1080px wide, with room
 // for a Persona's battle and fusion panels side by side. It goes by width,
 // since Storybook fits a tall canvas to the space it has
@@ -42,6 +34,17 @@ $overlay-layer: $header-layer + 1;
 @mixin one-panel-at-a-time {
     @media (width < $page-width-tablet-landscape) {
         @content;
+    }
+}
+
+// With room for both panels and taller than a phone on its side, a
+// Persona's card and panels keep to the screen, and what is in a panel
+// scrolls. Narrower, the panels stack under the card and the page scrolls
+@mixin holds-a-persona {
+    @include room-for-both-panels {
+        @media (height > $page-height-phone) {
+            @content;
+        }
     }
 }
 

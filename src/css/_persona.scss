@@ -277,14 +277,11 @@ main {
 
         // With room for both, the Persona in battle lies on the table.
         // Otherwise it is the panel its tab is joined to, as tall as what it
-        // holds up to the room it has
+        // holds
         > battle,
         > fusions,
         > prerequisites {
             @include one-panel-at-a-time {
-                align-self: start;
-                max-height: 100%;
-
                 @include panel;
             }
         }
