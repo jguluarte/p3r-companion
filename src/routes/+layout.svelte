@@ -7,6 +7,10 @@
 
     import Header from "@components/Header.svelte";
     import SaveConflict from "@components/SaveConflict.svelte";
+
+    // FIXME(#237 review): "haaaate this." The review rejects the layout
+    // building `NameInHeader` from the header's height and setting it as
+    // context for the pages. What replaces it is not decided
     import { NameInHeader } from "@components/name-in-header.svelte.js";
 
     let { data, children } = $props();

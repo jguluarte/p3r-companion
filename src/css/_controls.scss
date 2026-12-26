@@ -16,6 +16,8 @@ $disabled-opacity: 0.45;
 $focus-ring-width: 2px;
 $focus-ring-offset: 2px;
 
+// FIXME(#237 review): "wut?" Neither this comment nor
+// `focus-ring-inside` tells a reader what this is for
 // Something as tall as the bar or the table's head it is in has no room
 // round it, so its ring is drawn inside it
 @mixin focus-ring-inside {
@@ -54,6 +56,8 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
+// FIXME(#237 review): "what is a `switch`?" The name doesn't tell a reader
+// what this control is
 @mixin switch {
     $track-width: $touch-target;
     $track-height: 26px;
@@ -80,7 +84,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
         border-radius: 50%;
         transition-property: translate;
 
-        @include lasts(0.15s);
+        @include duration(0.15s);
     }
 
     &:checked {
@@ -98,6 +102,8 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
+// FIXME(#237 review): is this a general button? If something describes it
+// more accurately, without being weirdly verbose, name it that
 @mixin button {
     min-height: $touch-target;
     padding: 0 $button-inset;
@@ -111,6 +117,8 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     cursor: pointer;
 }
 
+// TODO(#237 review): check how `primary-button` is used. The name may be
+// okay, depending on its uses
 // the one a tray or a dialog is there for
 @mixin primary-button {
     color: $on-ink;
@@ -118,6 +126,8 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     border-color: $on;
 }
 
+// FIXME(#237 review): "I don't understand". This comment and
+// `quiet-button` don't tell a reader what this button is
 // A button with no box, for what is beside the point of its line. What is
 // drawn as one sets its own inset
 @mixin quiet-button {
@@ -130,6 +140,10 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     border: 0;
 }
 
+// FIXME(#237 review): `field` is still very generic. Name what is special
+// about these; the review offered `selectable`, `interactable` and
+// `clickable` ("click" is antiquated, but as a term it has intended
+// meaning)
 // A text input or a select. Its box is the field's height, inside a clear
 // margin that takes it to a touch target. That margin hangs outside the
 // column the field is in, so its box starts on the column's edge
@@ -159,6 +173,9 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
+// TODO(#237 review): the SCSS comments stay for this pass. In the focused
+// quality pass across the app, remove them all, with names and intention
+// across the system that make them unneeded
 // led by a magnifier, and cleared by a cross once it holds text
 @mixin search-field {
     $icon-space: calc(2 * $field-inset + $field-icon-size);
@@ -179,6 +196,9 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
+// FIXME(#237 review): the review proposed `@mixin dropdown` here with this
+// comment, ending in "??": the comment and the name `select-field` don't
+// make clear to a reader what this is
 // always prints what it is set to, then a chevron
 @mixin select-field {
     $chevron-size: 12px;

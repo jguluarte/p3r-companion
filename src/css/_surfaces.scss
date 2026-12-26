@@ -4,6 +4,9 @@
 
 $line-width: 1px;
 
+// TODO(#237 review): these variables stay, but their names need more
+// scrutiny in the quality naming pass. `$card-wide` and `$card-tall`, for
+// one, read as sizes, and are the two sides of the card's 5:7 ratio
 // between rows
 $hairline: $line-width solid $edge;
 
@@ -35,6 +38,14 @@ $tray-inset: 20px;
 $card-wide: 5;
 $card-tall: 7;
 
+// TODO(#237 review): "card" here is the tarot card of this design, never a
+// general container. `card` frames the Persona page's card and the Social
+// Link card in their Arcana's color; `card-shape`, `small-card` and
+// `card-back` are that card's ratio, its small size and its back. The names
+// can stay, and may sit better in an SCSS module for the tarot card. Outside
+// that card, `$card-face` and `$card-radius` also dress panels, trays, tabs,
+// the settings and the save conflict dialog: there "card" is the general
+// term, and gets renamed
 @mixin card-shape {
     aspect-ratio: #{$card-wide} / #{$card-tall};
 }
@@ -83,6 +94,8 @@ $small-card-width: 20px;
     border: $box-border;
 }
 
+// TODO(#237 review): `panel`, `tray` and `centered-box` may be fine. In the
+// quality naming pass, check that each is the right name
 // What a row of page tabs is joined to. What is drawn as one sets its own
 // inset
 @mixin panel {

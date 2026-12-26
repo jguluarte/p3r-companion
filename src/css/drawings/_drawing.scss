@@ -1,5 +1,11 @@
+// TODO(#237 review): once each drawing is a file of its own, they are
+// imported as some kind of `svg_icon`, and this file could become `svg_grid`
+
 @use "sass:string";
 
+// FIXME(#237 review): "what is the reason for this?" The comment below
+// doesn't tell a reader why the drawings are SVG built here in SCSS, with no
+// image file
 // A drawing is a list of SVG shapes on a 24 by 24 grid: an icon or an
 // emblem. The page paints it through a mask, so one drawing takes any color
 // and no image file is needed.
@@ -52,6 +58,8 @@ $-escapes: (
     @return url("data:image/svg+xml,#{$svg}");
 }
 
+// FIXME(#237 review): `drawn` doesn't say what it does where it is used. It
+// could be `icon(...)`, or another name that is more descriptive
 // Paints $image in the element's own text color, $size square
 @mixin drawn($image, $size) {
     flex: none;

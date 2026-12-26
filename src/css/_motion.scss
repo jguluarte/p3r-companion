@@ -2,7 +2,9 @@
 // transition, so whatever waits for one to end still hears it end
 $at-once: 1ms;
 
-@mixin lasts($duration) {
+// FIXME(#237 review): why does this need a mixin? Find a way to set
+// this in precisely one place, so no mixin is needed
+@mixin duration($duration) {
     transition-duration: $duration;
 
     @media (prefers-reduced-motion: reduce) {

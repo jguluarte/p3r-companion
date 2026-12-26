@@ -21,10 +21,8 @@
     const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
     const [foolRank1, foolRank2] = timeline.activities.filter(isFoolRankUp);
 
-    // a Date counts its months from 0
-    const april = 3;
-
-    const inApril = ({ date }) => date.getMonth() === april;
+    // `getMonth` is zero indexed (Jan ... Dec)
+    const inApril = ({ date }) => date.getMonth() === 3;
     const aprilRankUps = timeline.bondRankUps.filter(inApril);
 
     const gameHaving = (completed) => {
