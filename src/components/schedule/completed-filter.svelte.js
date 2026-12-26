@@ -9,7 +9,7 @@ export class CompletedFilter {
     static key = Symbol("CompletedFilter");
 
     #game;
-    #delays = new SvelteMap();
+    #timeouts = new SvelteMap();
     #completedShownOn = $state(null);
 
     constructor(currentGame) {
@@ -17,15 +17,15 @@ export class CompletedFilter {
     }
 
     delayHiding = (activity) => {
-        const endDelay = () => this.#delays.delete(activity);
+        const endDelay = () => this.#timeouts.delete(activity);
 
-        clearTimeout(this.#delays.get(activity));
-        this.#delays.set(activity, setTimeout(endDelay, HIDING_DELAY));
+        clearTimeout(this.#timeouts.get(activity));
+        this.#timeouts.set(activity, setTimeout(endDelay, HIDING_DELAY));
     };
 
     shouldShow = (activity) => {
         const isUncompleted = !this.#isCompleted(activity);
-        const isDelayed = this.#delays.has(activity);
+        const isDelayed = this.#timeouts.has(activity);
 
         return isUncompleted || isDelayed || this.shouldShowCompleted(activity);
     };
@@ -84,13 +84,13 @@ export class CompletedFilter {
         const shownOn = this.#completedShownOn;
         const gameDay = this.#game.date.getTime();
 
-        return this.#isHidingDelayedOn(shownOn) ? shownOn : gameDay;
+        return this.#isHiding(shownOn) ? shownOn : gameDay;
     }
 
-    #isHidingDelayedOn = (day) => {
+    #isHiding = (day) => {
         const isOnThatDay = (activity) => activity.date.getTime() === day;
 
-        return [...this.#delays.keys()].some(isOnThatDay);
+        return [...this.#timeouts.keys()].some(isOnThatDay);
     };
 }
 
