@@ -35,6 +35,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
 @mixin check-box($size: $check-box-size) {
     appearance: none;
     flex: none;
+    position: relative;
     width: $size;
     height: $size;
     margin: 0;
@@ -43,11 +44,20 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     border-radius: $check-box-radius;
     cursor: pointer;
 
-    // the tick keeps its share of the box at any size
     &:checked {
-        background: $on drawing.image(chrome.$check, $on-ink) center /
-            calc($size * 7 / 11) no-repeat;
+        background: $on;
         border-color: $on;
+
+        // the tick keeps its share of the box at any size
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            margin: auto;
+
+            @include icon(icon-file("tick"), calc($size * 7 / 11));
+            color: $on-ink;
+        }
     }
 
     &:disabled {
