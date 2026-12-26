@@ -1,5 +1,5 @@
 <script>
-    let { spoilers } = $props();
+    let { spoilers, hasSocialBond } = $props();
 </script>
 
 <spoilers>
@@ -43,7 +43,7 @@
         <input
             type="checkbox"
             role="switch"
-            disabled={spoilers.shouldShowAll}
+            disabled={spoilers.shouldShowAll || !hasSocialBond}
             bind:checked={spoilers.shouldShowBondRewards}
         />
     </label>

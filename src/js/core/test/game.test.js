@@ -7,6 +7,7 @@ import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
+import { fool, chariot } from "@js/arcana/test/fixtures.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import {
     kazushi,
@@ -303,6 +304,33 @@ describe("a bond in the game", () => {
         game.settings.spoilers.shouldShowAllSocial = true;
 
         expect(game.hasBond("fool")).toBeTruthy();
+    });
+});
+
+describe("the game's Social Bonds", () => {
+    const arcana = [fool, chariot];
+    const bondRankUps = [foolRank1, kazushi];
+
+    test("are none in a new game", () => {
+        const game = new Game({ arcana, bondRankUps });
+
+        expect(game.socialBonds).toEqual([]);
+    });
+
+    test("are the Arcana whose rank 1 is completed", () => {
+        const game = new Game({ arcana, bondRankUps });
+
+        game.activities.complete(foolRank1);
+
+        expect(game.socialBonds).toEqual([fool]);
+    });
+
+    test("are every Arcana with all Social Bonds shown", () => {
+        const game = new Game({ arcana, bondRankUps });
+
+        game.settings.spoilers.shouldShowAllSocial = true;
+
+        expect(game.socialBonds).toEqual([fool, chariot]);
     });
 });
 

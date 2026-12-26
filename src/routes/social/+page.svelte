@@ -8,10 +8,6 @@
 
     const rankOf = (arcana) => data.game.bond(arcana.name);
 
-    const hasBond = (arcana) => data.game.hasBond(arcana.name);
-
-    const available = $derived([...data.arcana.values()].filter(hasBond));
-
     const isMax = (rank) => rank === MAX_RANK.SOCIAL;
 
     const rewardPersonaOf = (arcana) => {
@@ -36,9 +32,9 @@
         at higher ranks
     </bonus>
 
-    {#if available.length}
+    {#if data.game.socialBonds.length}
         <social-bond-list>
-            {#each available as arcana (arcana.name)}
+            {#each data.game.socialBonds as arcana (arcana.name)}
                 <SocialBond
                     {arcana}
                     rank={rankOf(arcana)}
