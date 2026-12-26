@@ -23,7 +23,9 @@ export class Game {
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
-        this.personas = $derived(personas.filter(this.hasMetPrerequisites));
+        this.personas = $derived(
+            personas.filter(this.#hasPersonaPrerequisites),
+        );
 
         this.#currentActivity = $derived(
             schedule.find(this.#isUncompleted) ?? schedule.at(-1),
@@ -35,6 +37,8 @@ export class Game {
 
         return this.activities.bondRank(rankUps);
     }
+
+    hasBond = (a) => this.bond(a) || this.settings.spoilers.shouldShowAllSocial;
 
     hasDLC = (id) => this.dlc.has(dlcPackWithId(id));
 
@@ -67,6 +71,18 @@ export class Game {
         const unmet = Object.entries(persona.prerequisites).filter(isUnmet);
 
         return Object.fromEntries(unmet);
+    };
+
+    #hasPersonaPrerequisites = (persona) => {
+        const { shouldShowAllPersonas } = this.settings.spoilers;
+
+        if (shouldShowAllPersonas) return this.#hasRequiredDLC(persona);
+
+        return this.hasMetPrerequisites(persona);
+    };
+
+    #hasRequiredDLC = (persona) => {
+        return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
 
     #isUncompleted = (activity) => !this.activities.isCompleted(activity);

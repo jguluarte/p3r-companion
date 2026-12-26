@@ -60,6 +60,7 @@ $persona-hold: 2s;
 $persona-leave: 0.3s;
 
 $unregistered-opacity: 0.7;
+$disabled-opacity: 0.45;
 
 @mixin label($tracking: 0.06em) {
     font: $label-font;
@@ -504,7 +505,8 @@ settings {
 
     dlc-packs,
     completed-activities,
-    bond-rewards {
+    bond-rewards,
+    spoilers {
         display: block;
 
         header {
@@ -523,6 +525,11 @@ settings {
 
             border-top: $edge;
             cursor: pointer;
+
+            &:has(:disabled) {
+                cursor: default;
+                opacity: $disabled-opacity;
+            }
         }
     }
 
