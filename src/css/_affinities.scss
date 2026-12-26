@@ -76,21 +76,13 @@ element {
         text-transform: capitalize;
     }
 
-    // Weak is the one the player looks for: the only word in the element's
-    // colour
+    // the affinity's word, in its element's color like its stamp
     affinity {
-        @include tag-words(10px, 0.12em);
-        color: $text;
-    }
-
-    &[data-affinity="weak"] affinity {
+        @include tag-words(11px, 0.12em);
         color: var(--element-color);
     }
 
-    &[data-affinity="resist"] affinity {
-        color: $text-dim;
-    }
-
+    // a normal affinity is quiet: its word keeps its place, unseen
     &[data-affinity="normal"] affinity {
         visibility: hidden;
     }
