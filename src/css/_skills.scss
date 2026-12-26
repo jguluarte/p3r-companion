@@ -3,6 +3,7 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "tables" as *;
+@use "controls" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
 @use "drawings/drawing";
@@ -307,6 +308,16 @@ main {
 
                 @include card-back(4px, $edge-strong);
                 border-radius: $small-card-radius;
+            }
+
+            // turning them over is beside the point of the list, so its
+            // words sit where a learner's name would
+            button {
+                grid-column: name / -1;
+                justify-self: start;
+
+                @include quiet-button;
+                padding-inline: 0;
             }
         }
     }

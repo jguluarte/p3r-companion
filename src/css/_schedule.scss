@@ -125,6 +125,11 @@ month {
                 min-height: $touch-target;
                 padding-block: calc(($touch-target - $check-box-size) / 2);
                 cursor: pointer;
+
+                // a line of Personas is completed by the compendium alone
+                &:has(> input:disabled) {
+                    cursor: default;
+                }
             }
 
             input {

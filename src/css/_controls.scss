@@ -7,6 +7,9 @@
 
 $check-box-size: 22px;
 
+// a control set by something else, there only to show its state
+$disabled-opacity: 0.45;
+
 // A field is drawn shorter than the target a finger gets
 $field-height: 36px;
 $field-inset: 10px;
@@ -28,6 +31,11 @@ $field-margin: calc(($touch-target - $field-height) / 2);
         background: $on drawing.image(chrome.$check, $on-ink) center / 14px
             no-repeat;
         border-color: $on;
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: $disabled-opacity;
     }
 }
 
