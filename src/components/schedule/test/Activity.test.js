@@ -232,16 +232,12 @@ describe("a compendium's line", () => {
         expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
     });
 
-    test("can't be cleared while its Personas are registered", async () => {
-        page.data.game.compendium.register(pixie);
-
+    test("can't be checked off by hand", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const line = screen.getByRole("checkbox", { name: "persona Personas" });
+        const name = "persona Personas";
 
-        await fireEvent.click(line);
-
-        expect(line.checked).toBe(true);
+        expect(screen.getByRole("checkbox", { name }).disabled).toBe(true);
     });
 });
 

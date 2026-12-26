@@ -74,9 +74,11 @@ export class Game {
     };
 
     isCompleted = (activity) => {
-        const isLogged = this.activities.isCompleted(activity);
+        const { personas } = activity;
 
-        return isLogged || this.#hasEveryPersona(activity);
+        if (personas) return this.compendium.hasEvery(personas);
+
+        return this.activities.isCompleted(activity);
     };
 
     #hasPersonaPrerequisites = (persona) => {
@@ -92,12 +94,6 @@ export class Game {
     };
 
     #isUncompleted = (activity) => !this.isCompleted(activity);
-
-    #hasEveryPersona = ({ personas }) => {
-        if (!personas) return false;
-
-        return this.compendium.hasEvery(personas);
-    };
 
     get date() {
         return this.#currentActivity.date;

@@ -20,7 +20,7 @@
 </script>
 
 
-<GenericActivity {activity}>
+<GenericActivity {activity} disabled>
     <personas class:show-acquired={shouldShowCompleted(activity)} {onchange}>
         {#each personas as persona (persona.name)}
             <Persona {persona} />

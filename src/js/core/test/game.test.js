@@ -324,6 +324,14 @@ describe("an activity listing Personas, in the game", () => {
 
         expect(game.isCompleted(havePixieAndNekomata)).toBe(false);
     });
+
+    test("isn't completed by being checked off in the save", () => {
+        const game = new Game();
+
+        game.activities.complete(havePixieAndNekomata);
+
+        expect(game.isCompleted(havePixieAndNekomata)).toBe(false);
+    });
 });
 
 describe("the game's date on a day listing Personas", () => {

@@ -7,7 +7,7 @@
     import Answers from "./Answers.svelte";
     import { CompletedFilter, leave } from "../completed-filter.svelte.js";
 
-    let   { activity, withTitle, children, ...rest } = $props();
+    let   { activity, withTitle, children, disabled, ...rest } = $props();
 
     const { game } = page.data;
     const completedFilter = getContext(CompletedFilter.key);
@@ -27,9 +27,6 @@
         isChecked
             ? game.activities.complete(activity)
             : game.activities.uncomplete(activity);
-
-        // a line whose Personas are all registered stays completed
-        event.currentTarget.checked = isCompleted;
     }
 </script>
 
@@ -45,7 +42,7 @@
     {...rest}
 >
     <label>
-        <input type="checkbox" checked={isCompleted} {onchange} />
+        <input type="checkbox" checked={isCompleted} {disabled} {onchange} />
 
         <text>
             {#if tags} <Tags {tags} /> {/if}
