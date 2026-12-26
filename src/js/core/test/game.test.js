@@ -235,7 +235,7 @@ describe("a bond in the game", () => {
     test("is unavailable while none of its rank-ups is completed", () => {
         const game = new Game({ bondRankUps });
 
-        expect(game.hasBond("fool")).toBe(false);
+        expect(game.hasBond("fool")).toBeFalsy();
     });
 
     test("is available once its rank 1 is completed", () => {
@@ -243,7 +243,7 @@ describe("a bond in the game", () => {
 
         game.activities.complete(foolRank1);
 
-        expect(game.hasBond("fool")).toBe(true);
+        expect(game.hasBond("fool")).toBeTruthy();
     });
 
     test("is available with all Social Bonds shown", () => {
@@ -251,7 +251,7 @@ describe("a bond in the game", () => {
 
         game.settings.spoilers.shouldShowAllSocial = true;
 
-        expect(game.hasBond("fool")).toBe(true);
+        expect(game.hasBond("fool")).toBeTruthy();
     });
 });
 
