@@ -14,32 +14,27 @@
         ...defaultView(),
     });
 
-    const byLevel = (first, second) => first.level - second.level;
-
-    // a Persona's defenses hold only the affinities that aren't normal
-    const affinitiesShownBy = (persona) =>
-        Object.entries(persona.defenses).map(
-            ([element, affinity]) => `${element} ${affinity}`,
-        );
-
-    function earliestShowingEveryAffinity(personas) {
-        const unseen = new Set(personas.flatMap(affinitiesShownBy));
-        const earliest = [];
-
-        for (const persona of personas.toSorted(byLevel)) {
-            const affinities = affinitiesShownBy(persona);
-            if (!affinities.some((a) => unseen.has(a))) continue;
-
-            earliest.push(persona);
-            affinities.forEach((a) => unseen.delete(a));
-        }
-
-        return earliest;
-    }
+    // between them they show every affinity on every element the data has
+    const names = [
+        "Onmoraki",
+        "Thunderbird",
+        "Black Frost",
+        "Ganesha",
+        "Nebiros",
+        "Byakko",
+        "Thor",
+        "Hell Biker",
+        "Melchizedek",
+        "Arahabaki",
+        "Houou",
+        "Michael",
+        "Futsunushi",
+        "Abaddon",
+    ];
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
-    const baseGame = everyPersona.filter((p) => !p.isDLC);
-    const personas = earliestShowingEveryAffinity(baseGame);
+    const personaNamed = new Map(everyPersona.map((p) => [p.name, p]));
+    const personas = names.map((name) => personaNamed.get(name));
 </script>
 
 {#snippet inMain(args)}
