@@ -34,7 +34,7 @@
 </script>
 
 {#snippet answers()}
-    <Answers answers={activity.answers} />
+    <Answers {activity} />
 {/snippet}
 
 <activity

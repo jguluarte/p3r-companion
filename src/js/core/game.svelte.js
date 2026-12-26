@@ -21,6 +21,7 @@ export class Game {
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = saveFile.compendium;
         this.activities = saveFile.activities;
+        this.answers = saveFile.answers;
         this.dlc = saveFile.dlc;
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;

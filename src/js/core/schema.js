@@ -7,6 +7,7 @@ const EmptyArray = z.array(z.string()).default([]);
 export const Save = z.object({
     persona: EmptyArray,
     log: EmptyArray,
+    given_answers: EmptyArray,
     owned_dlc: EmptyArray,
     show_bond_rewards: z.boolean().optional(),
     show_completed: z.boolean().optional(),

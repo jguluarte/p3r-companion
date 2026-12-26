@@ -18,6 +18,7 @@ import {
     reachLevel,
     april21WithPersonas,
     havePixieAndNekomata,
+    firstWithSeveralAnswers,
 } from "@js/schedule/test/fixtures.js";
 
 const arcanaChart = await loadArcanaChartFromYAML();
@@ -460,5 +461,15 @@ describe("the game's date on a day listing Personas", () => {
         game.compendium.register(pixie);
 
         expect(game.date).toEqual(new Date(2009, 3, 21));
+    });
+});
+
+describe("an answer in the game", () => {
+    test("is given where the game's save holds it", () => {
+        const [answer] = firstWithSeveralAnswers.answers;
+        const saveFile = new SaveFile({ save: { given_answers: [answer.id] } });
+        const game = new Game({ saveFile });
+
+        expect(game.answers.isGiven(answer)).toBe(true);
     });
 });

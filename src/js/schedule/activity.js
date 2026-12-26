@@ -15,14 +15,32 @@ const hyphenated = (part) => String(part).replace(/[\s_]+/g, "-");
 
 const dayOrder = Object.keys(TIME_OF_DAY);
 
+export class Answer {
+    #activity;
+    #place;
+
+    constructor(activity, place, text) {
+        this.#activity = activity;
+        this.#place = place;
+        this.text = text;
+    }
+
+    get id() {
+        return `${this.#activity.id}_answer-${this.#place + 1}`;
+    }
+}
+
 class BaseActivity {
     #id;
     flags = [];
 
-    constructor({ id, ...data }) {
+    constructor({ id, answers, ...data }) {
+        const asAnswer = (text, place) => new Answer(this, place, text);
+
         Object.assign(this, data);
 
         this.#id = id;
+        this.answers = answers?.map(asAnswer);
     }
 
     get id() {
