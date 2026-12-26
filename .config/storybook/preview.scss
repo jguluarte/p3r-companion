@@ -1,6 +1,36 @@
 @use "../../src/css/colors" as *;
+@use "../../src/css/type" as *;
 
 body {
     color-scheme: dark;
     background: $table;
+}
+
+// The stamps story: each stamp as drawn beside its refinement, printed on a
+// proof card at a large size and at a list's sizes
+stamp-sheet {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    align-items: center;
+    gap: 16px 32px;
+    padding-block: 32px;
+
+    heading,
+    affinity {
+        @include group-label;
+    }
+
+    heading:first-of-type {
+        grid-column: 2;
+    }
+
+    proof {
+        display: flex;
+        align-items: end;
+        gap: 20px;
+        padding: 12px 16px;
+
+        background: $text;
+        border-radius: 6px;
+    }
 }
