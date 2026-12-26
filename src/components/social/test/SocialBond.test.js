@@ -51,7 +51,7 @@ describe("a Social Bond's rank 10 reward", () => {
     test("shows once Settings switches rank 10 rewards on", async () => {
         const card = renderCard(fixture.fool);
 
-        page.data.game.settings.shouldShowBondRewards = true;
+        page.data.game.settings.spoilers.shouldShowBondRewards = true;
         await tick();
 
         expect(card.querySelector("reward")).not.toBeNull();

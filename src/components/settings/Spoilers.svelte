@@ -36,4 +36,15 @@
             bind:checked={spoilers.shouldShowAllSocial}
         />
     </label>
+
+    <label>
+        Show rank 10 Social Bond rewards
+
+        <input
+            type="checkbox"
+            role="switch"
+            disabled={spoilers.shouldShowAll}
+            bind:checked={spoilers.shouldShowBondRewards}
+        />
+    </label>
 </spoilers>

@@ -14,7 +14,7 @@
     <rank>Rank {rank}/{MAX_RANK.SOCIAL}</rank>
     <character>{arcana.character}</character>
 
-    {#if game.settings.shouldShowBondRewards}
+    {#if game.settings.spoilers.shouldShowBondRewards}
         <reward>
             <title>Rank {MAX_RANK.SOCIAL} reward</title>
 

@@ -160,12 +160,14 @@ export class SpoilerSettings {
     #shouldShowAll;
     #shouldShowAllPersonas;
     #shouldShowAllSocial;
+    #shouldShowBondRewards;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowAll = $state(saved?.show_all ?? false);
         this.#shouldShowAllPersonas = $state(saved?.show_all_personas ?? false);
         this.#shouldShowAllSocial = $state(saved?.show_all_social ?? false);
+        this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
         this.#save = save;
     }
 
@@ -196,36 +198,35 @@ export class SpoilerSettings {
         this.#save();
     }
 
-    get saved() {
-        return {
-            show_all: this.#shouldShowAll,
-            show_all_personas: this.#shouldShowAllPersonas,
-            show_all_social: this.#shouldShowAllSocial,
-        };
-    }
-}
-
-export class Settings {
-    #shouldShowBondRewards;
-    #shouldShowCompleted;
-    #shouldShowDLCPersonas;
-    #save;
-
-    constructor(saved, save) {
-        this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
-        this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
-        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
-        this.spoilers = new SpoilerSettings(saved, save);
-        this.#save = save;
-    }
-
     get shouldShowBondRewards() {
-        return this.#shouldShowBondRewards;
+        return this.#shouldShowAll || this.#shouldShowBondRewards;
     }
 
     set shouldShowBondRewards(shouldShow) {
         this.#shouldShowBondRewards = shouldShow;
         this.#save();
+    }
+
+    get saved() {
+        return {
+            show_all: this.#shouldShowAll,
+            show_all_personas: this.#shouldShowAllPersonas,
+            show_all_social: this.#shouldShowAllSocial,
+            show_bond_rewards: this.#shouldShowBondRewards,
+        };
+    }
+}
+
+export class Settings {
+    #shouldShowCompleted;
+    #shouldShowDLCPersonas;
+    #save;
+
+    constructor(saved, save) {
+        this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
+        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
+        this.spoilers = new SpoilerSettings(saved, save);
+        this.#save = save;
     }
 
     get shouldShowCompleted() {
@@ -248,7 +249,6 @@ export class Settings {
 
     get saved() {
         return {
-            show_bond_rewards: this.#shouldShowBondRewards,
             show_completed: this.#shouldShowCompleted,
             show_dlc_personas: this.#shouldShowDLCPersonas,
             ...this.spoilers.saved,
