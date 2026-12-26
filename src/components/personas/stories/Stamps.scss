@@ -78,7 +78,7 @@ stamp-comparison {
     }
 
     @each $affinity, $stamp in $original-stamps {
-        [data-from="original"] [data-affinity="#{$affinity}"]::after {
+        [data-version="original"] [data-affinity="#{$affinity}"]::after {
             mask-image: url("../../../stamps/original/#{$stamp}.svg");
         }
     }

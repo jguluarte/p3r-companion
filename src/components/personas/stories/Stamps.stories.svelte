@@ -18,10 +18,7 @@
     const STAMPED = Object.values(AFFINITY).filter(hasStamp);
 
     // src/stamps/original keeps each stamp as it was before it was refined
-    const DRAWINGS = [
-        { from: "original", heading: "Original" },
-        { from: "refined", heading: "Refined" },
-    ];
+    const VERSIONS = ["original", "refined"];
 
     // where the page draws a stamp at each size
     const SIZES = ["list", "page", "enlarged"];
@@ -42,9 +39,9 @@
                 <stamp>
                     <header>{affinity}</header>
 
-                    {#each DRAWINGS as drawing (drawing.from)}
-                        <drawing data-from={drawing.from}>
-                            <heading>{drawing.heading}</heading>
+                    {#each VERSIONS as version (version)}
+                        <drawing data-version={version}>
+                            <heading>{version}</heading>
 
                             {#each SIZES as size (size)}
                                 <samples data-size={size}>
