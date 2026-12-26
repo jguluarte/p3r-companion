@@ -1,5 +1,6 @@
 <script>
     import PersonaLink from "./PersonaLink.svelte";
+    import CompendiumCard from "./CompendiumCard.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -14,14 +15,16 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <arcana>{persona.arcana}</arcana>
+    <CompendiumCard {persona} />
     <name><PersonaLink {persona} /></name>
-    <level>{persona.level}</level>
-    <ElementalAffinities {persona} />
+    <arcana>{persona.arcana}</arcana>
 
     <tags>
         {#each tags as tag (tag.class)}
             <tag class={tag.class}>{tag.text}</tag>
         {/each}
     </tags>
+
+    <level>{persona.level}</level>
+    <ElementalAffinities {persona} />
 </persona>

@@ -16,11 +16,13 @@
 <section>
     <header>Personas</header>
 
-    <input
-        type="search"
-        placeholder="Filter by name"
-        bind:value={filter.text}
-    />
-
-    <PersonaList {personas} />
+    <PersonaList {personas}>
+        {#snippet search()}
+            <input
+                type="search"
+                placeholder="Filter by name"
+                bind:value={filter.text}
+            />
+        {/snippet}
+    </PersonaList>
 </section>

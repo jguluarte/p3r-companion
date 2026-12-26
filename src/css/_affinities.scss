@@ -1,0 +1,113 @@
+@use "sass:map";
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "drawings/drawing";
+@use "drawings/elements" as drawings;
+
+@each $element, $color in $element-colors {
+    $icon: map.get(drawings.$element-icons, $element);
+
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+        --element-icon: #{drawing.image($icon)};
+    }
+}
+
+// the stamp that says which affinity
+$affinity-stamps: (
+    "weak": "broken-star",
+    "resist": "shield",
+    "null": "no-sign",
+    "repel": "rebound",
+    "drain": "heart",
+);
+
+// a normal affinity's icon, as a share of the stamp another would have
+$normal-icon-share: 0.72;
+
+// An element under an affinity: the affinity's stamp, cut from the element's
+// colour. --stamp-size is set by whatever lists the affinities
+element {
+    display: grid;
+    justify-items: center;
+
+    &::before {
+        content: "";
+        width: var(--stamp-size);
+        aspect-ratio: 1;
+
+        background: var(--element-color);
+        mask: center / contain no-repeat;
+    }
+
+    @each $affinity, $stamp in $affinity-stamps {
+        &[data-affinity="#{$affinity}"]::before {
+            mask-image: url("../stamps/#{$stamp}.svg");
+        }
+    }
+
+    // with no affinity to show, the element's icon alone, as a column's head
+    &:not([data-affinity])::before {
+        mask-image: var(--element-icon);
+    }
+
+    // no stamp: the element's icon, smaller and greyed, so it recedes
+    &[data-affinity="normal"]::before {
+        margin: calc((1 - $normal-icon-share) / 2 * var(--stamp-size));
+        width: calc($normal-icon-share * var(--stamp-size));
+
+        background: tint(var(--element-color), 25%, $edge-strong);
+        mask-image: var(--element-icon);
+    }
+
+    // the only dimmed stamp
+    &[data-affinity="resist"]::before {
+        background: tint(var(--element-color), 62%);
+    }
+
+    name {
+        @include field-label;
+        font-size: 11px;
+        text-transform: capitalize;
+    }
+
+    // Weak is the one the player looks for: the only word in the element's
+    // colour
+    affinity {
+        @include tag-words(10px, 0.12em);
+        color: $text;
+    }
+
+    &[data-affinity="weak"] affinity {
+        color: var(--element-color);
+    }
+
+    &[data-affinity="resist"] affinity {
+        color: $text-dim;
+    }
+
+    &[data-affinity="normal"] affinity {
+        visibility: hidden;
+    }
+}
+
+// A Persona's affinities: a row of ten cells, each the affinity's stamp, the
+// element's name and the affinity's word. A phone lays them five to a row
+elemental-affinities {
+    --stamp-size: 36px;
+
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+
+    @media (width <= $page-width-phone) {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        row-gap: 12px;
+    }
+
+    element {
+        align-content: start;
+        gap: 5px;
+        padding-block: 4px;
+    }
+}

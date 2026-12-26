@@ -1,0 +1,87 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+// A table lies flat on the table: no box round it, a rule under its head
+// and a hairline under each row
+
+// The head's first tier: what each column is. It stays under the app header
+// as the rows scroll. Where the filters scroll away, or the table has none,
+// the table's rule is under this tier, so it stays over the rows
+@mixin column-heads {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 1;
+    align-items: center;
+    min-height: $touch-target;
+
+    @include column-label;
+    background: $table;
+
+    @include search-scrolls-away {
+        border-bottom: $rule;
+    }
+
+    &:not(:has(+ search)) {
+        border-bottom: $rule;
+    }
+}
+
+// The head's second tier: a filter under the column it narrows, so the
+// filters are inside the head and its rule runs under them. Where they
+// scroll away they stand over the first tier instead
+@mixin column-filters {
+    align-items: center;
+    background: $table;
+
+    @include search-stays-in-view {
+        position: sticky;
+        top: calc(var(--header-height) + $touch-target);
+        z-index: 1;
+
+        border-bottom: $rule;
+    }
+
+    @include search-scrolls-away {
+        order: -1;
+    }
+}
+
+// as tall as a finger needs, with its words in its middle
+@mixin row($height) {
+    align-items: center;
+    min-height: $height;
+}
+
+@mixin table-row($height: $row-height) {
+    @include row($height);
+    border-bottom: $hairline;
+}
+
+// a row of a list that ends where its panel does, so no rule is under its
+// last
+@mixin list-row {
+    @include row($row-height);
+
+    &:not(:last-child) {
+        border-bottom: $hairline;
+    }
+}
+
+// A row that stands for one thing opens that thing's page wherever it is
+// pressed. The link in its name reaches over the whole row, and stays the
+// one link a keyboard or a screen reader finds. The row lights while pressed
+@mixin opens-its-page($lit: $rail) {
+    position: relative;
+
+    name a::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    &:has(a:active) {
+        background: $lit;
+    }
+}

@@ -5,6 +5,7 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
@@ -24,6 +25,17 @@
     const header = $state({ height: 0 });
 
     const personasPage = { route: { id: "/personas" }, data: { game } };
+
+    const save = { persona: [fixture.pixie.name] };
+    const saveFile = new SaveFile({ save });
+
+    const withPixie = new Game({
+        personas,
+        saveFile,
+        schedule: april21.activities,
+    });
+
+    const pixieRegistered = { data: { game: withPixie } };
 
     const { Story } = defineMeta({
         title: "Personas page",
@@ -51,5 +63,12 @@
 {/snippet}
 
 <Story name="Every Persona" />
+
+<Story
+    name="Pixie registered"
+    parameters={{
+        sveltekit_experimental: { state: { page: pixieRegistered } },
+    }}
+/>
 
 <Story name="Searched by name" play={searchFrost} />

@@ -1,0 +1,170 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "tables" as *;
+@use "tags" as *;
+@use "arcana" as *;
+
+persona-list {
+    $tags-column: [tags] minmax(0, 1fr);
+    $level-column: [level] 40px;
+    $cell-gap: 12px;
+
+    // The columns narrower than a tablet. Each row lays these out for itself,
+    // so a tag follows its own name
+    $narrow-columns: [card] auto [name] auto $tags-column $level-column;
+
+    // The name and Arcana columns are wide enough for the longest of each.
+    // They keep their widths, so no column moves as a search shortens the
+    // list. The affinities get a cell for each element
+    --name-width: 168px;
+    --arcana-width: 170px;
+    --affinity-cell: 38px;
+
+    // who a Persona is on the left, how it fights on the right, and the
+    // slack between them
+    display: grid;
+    grid-template-columns:
+        [card] auto [name] var(--name-width) [arcana] var(--arcana-width)
+        $tags-column $level-column [affinities] auto;
+    column-gap: $cell-gap;
+
+    @include one-panel-at-a-time {
+        --name-width: 152px;
+        --arcana-width: 124px;
+        --affinity-cell: 34px;
+    }
+
+    columns,
+    search,
+    persona {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    arcana {
+        grid-column: arcana;
+    }
+
+    level {
+        grid-column: level;
+        justify-self: end;
+    }
+
+    // a cell for each element
+    elemental-affinities {
+        grid-column: affinities;
+        grid-template-columns: repeat(10, var(--affinity-cell));
+
+        element {
+            padding: 0;
+        }
+    }
+
+    columns {
+        @include column-heads;
+
+        // over a Persona's card and name
+        heading {
+            grid-column: card / span 2;
+        }
+
+        elemental-affinities {
+            --stamp-size: 16px;
+        }
+    }
+
+    search {
+        @include column-filters;
+
+        // under the columns that say who a Persona is
+        input {
+            grid-column: card / span 3;
+
+            @include narrower-than-a-tablet {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    persona {
+        @include table-row;
+        @include opens-its-page;
+
+        // A row is a layer of its own: a stamp lifted over the row's link
+        // stays under the list's head as the row scrolls beneath it
+        isolation: isolate;
+
+        > name {
+            grid-column: name;
+
+            @include row-name;
+
+            a {
+                display: block;
+            }
+        }
+
+        tags {
+            grid-column: tags;
+            display: flex;
+            gap: 6px;
+
+            // narrower than a tablet a long name wraps, so a tag never runs
+            // under the level
+            min-width: min-content;
+
+            tag {
+                @include tag;
+
+                &.dlc {
+                    @include dlc-tag;
+                }
+            }
+        }
+
+        arcana {
+            @include arcana-tag(14px);
+        }
+
+        level {
+            @include figures;
+        }
+
+        // in a row an affinity is its stamp alone, named by its hover text
+        elemental-affinities {
+            --stamp-size: 22px;
+
+            name,
+            affinity {
+                display: none;
+            }
+
+            // where a pointer hovers, a stamp lies over the row's link, so
+            // its hover text still shows
+            @media (hover: hover) {
+                element {
+                    position: relative;
+                    z-index: 1;
+                }
+            }
+        }
+    }
+
+    // narrower than a tablet each Persona is listed by its card, name and
+    // level
+    @include narrower-than-a-tablet {
+        grid-template-columns: $narrow-columns;
+
+        persona {
+            grid-template-columns: $narrow-columns;
+            column-gap: $cell-gap;
+        }
+
+        :is(columns, persona) > :is(arcana, elemental-affinities) {
+            display: none;
+        }
+    }
+}
