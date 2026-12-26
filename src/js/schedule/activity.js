@@ -1,4 +1,10 @@
-import { ACTIVITY_TYPES, JOB, MAX_RANK, SOCIAL_STAT } from "@constants";
+import {
+    ACTIVITY_TYPES,
+    JOB,
+    MAX_RANK,
+    SOCIAL_STAT,
+    TIME_OF_DAY,
+} from "@constants";
 
 export const activityFactory = (data) => {
     const klass = _MAP.get(data.type) ?? Activity;
@@ -6,6 +12,8 @@ export const activityFactory = (data) => {
 };
 
 const hyphenated = (part) => String(part).replace(/[\s_]+/g, "-");
+
+const dayOrder = Object.keys(TIME_OF_DAY);
 
 class BaseActivity {
     #id;
@@ -49,6 +57,14 @@ class BaseActivity {
             this.location,
             this.sub_location,
         ];
+    }
+
+    isAfter(other) {
+        const isSameDay = this.date.getTime() === other.date.getTime();
+
+        if (!isSameDay) return this.date > other.date;
+
+        return dayOrder.indexOf(this.time) > dayOrder.indexOf(other.time);
     }
 }
 

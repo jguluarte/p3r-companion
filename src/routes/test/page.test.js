@@ -30,7 +30,8 @@ afterEach(cleanup);
 const renderSchedule = () => render(Schedule, { props: { data: page.data } });
 
 describe("the Schedule", () => {
-    test("leaves out a completed activity", () => {
+    test("leaves out a completed activity at the current time of day", () => {
+        page.data.game.activities.complete(stayAwake);
         page.data.game.activities.complete(reachFloor);
 
         renderSchedule();
@@ -47,11 +48,21 @@ describe("the Schedule", () => {
     });
 
     test("leaves out a day with nothing left", () => {
+        const { activities } = page.data.game;
+
+        april21.activities.forEach((line) => activities.complete(line));
+
+        renderSchedule();
+
+        expect(screen.queryByText("4/21")).toBeNull();
+    });
+
+    test("keeps a later day's completed activity in place", () => {
         page.data.game.activities.complete(karaokeSolo);
 
         renderSchedule();
 
-        expect(screen.queryByText("4/22")).toBeNull();
+        expect(screen.getAllByText("4/22")).toHaveLength(1);
     });
 });
 
@@ -96,6 +107,7 @@ describe("with reduced motion, an activity checked off on the Schedule", () => {
 
     beforeEach(() => (device.prefersReducedMotion = "reduce"));
     beforeEach(() => vi.useFakeTimers());
+    beforeEach(() => page.data.game.activities.complete(stayAwake));
 
     afterEach(async () => {
         await vi.runAllTimersAsync();

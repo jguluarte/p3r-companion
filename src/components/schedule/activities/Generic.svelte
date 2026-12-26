@@ -37,6 +37,7 @@
 <activity
     class={flags}
     class:story
+    class:completed={isCompleted}
     data-type={activity.type}
     out:leave
     {...rest}
