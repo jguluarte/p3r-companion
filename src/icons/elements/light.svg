@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <circle cx="12" cy="4.2" r="2.7" />
+    <path d="M11.1 9 h1.8 l0.9 13.5 h-3.6 z" />
+    <path d="M11.1 9 h1.8 l0.9 12.5 h-3.6 z" transform="rotate(25 12 4.2)" />
+    <path d="M11.1 9 h1.8 l0.9 12.5 h-3.6 z" transform="rotate(-25 12 4.2)" />
+    <path d="M11.1 9 h1.8 l0.9 10.5 h-3.6 z" transform="rotate(50 12 4.2)" />
+    <path d="M11.1 9 h1.8 l0.9 10.5 h-3.6 z" transform="rotate(-50 12 4.2)" />
+</svg>
