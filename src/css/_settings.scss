@@ -9,6 +9,9 @@
 $tray-width: 380px;
 $disabled-opacity: 0.45;
 
+// over a group's label, and over the link that follows the groups
+$group-gap: 16px;
+
 // Three sliders, not a gear, so no round, spoked icon sits beside Fortune's
 // wheel and the Sun
 button.settings {
@@ -90,7 +93,7 @@ settings {
         display: block;
 
         header {
-            margin-block: 16px 4px;
+            margin-block: $group-gap 4px;
 
             @include section-label;
         }
@@ -127,11 +130,13 @@ settings {
         border-left: $hairline;
     }
 
-    // the one link in the tray, a row like the others
+    // The one link in the tray, a row like the others. It belongs to no
+    // group, so it stands as far under the last as a group's label would
     a {
         display: flex;
         align-items: center;
         min-height: $row-height;
+        margin-top: $group-gap;
 
         @include quiet-button;
         padding: 0;
