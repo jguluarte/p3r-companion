@@ -46,6 +46,23 @@ Changes to `.claude/` are committed straight to main, with no PR, and never
 ride inside a code PR. In his words: "keep .claude directory changes separate
 moving forward. I think you can maintain those without a PR moving forward."
 
+## Merging
+
+His review comes first. Then a PR merges only once two checks pass on its
+latest commit: the full suite (unit, lint, build, smoke) run locally on it
+merged with current main, run again if the PR or main changes; and a real
+run of CI's Lint job.
+
+CI's Lint job skips a draft PR, and marking the PR ready runs it: "Marking a
+PR ready is what fires the job." A green or skipped Lint on a draft means CI
+hasn't linted it: "A skipped lint run doesn't count as a pass, even though
+GitHub reports it as one."
+
+A ruleset on main requires the Lint check, with the repository admin on the
+bypass list so `.claude/` changes still go straight to main. Agents push and
+merge as his account, so the ruleset never stops their merges, and a skipped
+run satisfies it: the rule above is what holds a merge.
+
 ## Page comments
 
 Justin's comments on the published page come to chat from the watcher. Chat,
@@ -99,11 +116,31 @@ From his reviews of the rebuild:
   holding `Element`s, while the data keeps `persona.affinities`.
 - The layout loads each kind of game data once, as a Map by name in the page
   data, not each page on its own.
-- `Game` owns the settings and game progress, so it owns availability:
-  "`game.personas` needs to be an array of personas available in the game.
-  Since the settings and/or game state progress really belong to `Game`...it
-  makes things like the `isAvailable` already belong to that other object."
-  A route only narrows that list further, as a search does.
+- `SaveFile` owns the saved parts and their writing and syncing. Each
+  top-level entry of the save is a part with its own class, such as the
+  compendium, completed activities, owned DLC and the settings: "each
+  top-level entry in the safe file needs its own data manager - otherwise this
+  class will get unruly. They can all be in this file, though." `Game` is handed
+  it and follows those parts: "game should be able to rely on the storage
+  being stateful, so it just listens to changes on specific cached componets.
+  But that other storage object actually manages writing and syncing and
+  everything."
+- A saved setting lives on the save's `Settings` part and is read as
+  `game.settings.<name>`, never as a field of `Game` or `SaveFile`: "might be
+  better under another object though, `game.settings.foo`".
+- Settings that belong together, such as ones with a switch that turns them
+  all on, are a nested part of `Settings`, and the Settings page shows them
+  through a component of their own: "I think this should probably be a nested
+  setting component, too. Since there is a way to turn all on with a different
+  toggle. Similarly, that sub-setting pane should have its own component that
+  Settings uses (that way we can keep grouped settings together neatly, too."
+- `Game` owns availability: "`game.personas` needs to be an array of personas
+  available in the game." A route only narrows that list further, as a search
+  does.
+- `Game` wraps the parts' answers together and leaves the work to the part
+  that holds the data: "It is the sort of place where we wrap things
+  together... I think it not owning all of the implementation bits as much
+  helps to make it easier to understand."
 - A search or filter shapes the one derived value the page reads, never a
   second value beside it: "it should affect the derived `personas` value that
   is used below. Not into a `listed` like you've done."

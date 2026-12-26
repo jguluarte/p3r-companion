@@ -11,7 +11,7 @@
         <input
             type="checkbox"
             role="switch"
-            bind:checked={game.shouldShowBondRewards}
+            bind:checked={game.settings.shouldShowBondRewards}
         />
     </label>
 </bond-rewards>

@@ -7,6 +7,7 @@
 @use "drawings/chrome";
 
 $tray-width: 380px;
+$disabled-opacity: 0.45;
 
 // Three sliders, not a gear, so no round, spoked icon sits beside Fortune's
 // wheel and the Sun
@@ -83,7 +84,9 @@ settings {
     }
 
     dlc-packs,
-    bond-rewards {
+    completed-activities,
+    bond-rewards,
+    spoilers {
         display: block;
 
         header {
@@ -101,7 +104,32 @@ settings {
 
             border-bottom: $hairline;
             cursor: pointer;
+
+            &:has(:disabled) {
+                cursor: default;
+                opacity: $disabled-opacity;
+            }
         }
+    }
+
+    // the switches that "Show all" turns on with it, hung from it on a rail
+    spoilers label + label {
+        $rail-inset: 6px;
+
+        margin-left: $rail-inset;
+        padding-left: $panel-inset - $rail-inset;
+        border-left: $hairline;
+    }
+
+    // the one link in the tray, a row like the others
+    a {
+        display: flex;
+        align-items: center;
+        min-height: $row-height;
+
+        @include quiet-button;
+        padding: 0;
+        border-bottom: $hairline;
     }
 
     last-saved {

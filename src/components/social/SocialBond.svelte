@@ -23,7 +23,7 @@
         <index aria-hidden="true"></index>
     </card>
 
-    {#if game.shouldShowBondRewards}
+    {#if game.settings.shouldShowBondRewards}
         <reward>
             <title>Rank {MAX_RANK.SOCIAL} reward</title>
 

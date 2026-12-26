@@ -104,6 +104,12 @@ $underline-offset: 4px;
     color: $text-dim;
 }
 
+// an activity's words once it is completed
+@mixin completed {
+    color: $text-faint;
+    text-decoration: line-through;
+}
+
 // Text that opens a page keeps the look of what it names: every name is a
 // link, so an underline at rest would mark nothing. It is underlined under a
 // pointer, the keyboard's focus or a finger. A finger reaches it a touch

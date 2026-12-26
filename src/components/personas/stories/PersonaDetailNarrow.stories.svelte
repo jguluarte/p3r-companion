@@ -17,6 +17,7 @@
         page,
         onItsPage,
         loadNormalFusion,
+        jackFrostWithPrerequisites,
     } from "./PersonaDetail.stories.svelte";
 
     const { Story } = defineMeta({
@@ -25,7 +26,7 @@
         render: onItsPage,
         beforeEach: loadNormalFusion,
         args: { persona: fixture.jackFrost },
-        decorators: [onOfferedScreen, tabsChooseStories],
+        decorators: [onOfferedScreen],
         ...defaultView({
             sveltekit_experimental: { state: { page } },
             viewport: { options: { iPhone, iPadPortrait, iPhoneLandscape } },
@@ -51,5 +52,11 @@
     }
 </script>
 
-<Story name="Battle" />
-<Story name="Fusion" play={chooseFusion} />
+<Story name="Battle" decorators={[tabsChooseStories]} />
+<Story name="Fusion" play={chooseFusion} decorators={[tabsChooseStories]} />
+
+<Story
+    name="Unmet prerequisites, Fusion"
+    args={{ persona: jackFrostWithPrerequisites }}
+    play={chooseFusion}
+/>

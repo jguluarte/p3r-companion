@@ -3,18 +3,19 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { SaveFile } from "@js/core/storage.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import LastSaved from "@components/settings/LastSaved.svelte";
 
 afterEach(cleanup);
-afterEach(() => localStorage.clear());
 afterEach(() => vi.useRealTimers());
 
 describe("when the game was last saved, in Settings", () => {
     test("shows the time of the game's save", () => {
         const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
-        const game = new Game({ save: { last_modified: lastNight } });
+        const saveFile = new SaveFile({ save: { last_modified: lastNight } });
+        const game = new Game({ saveFile });
 
         render(LastSaved, { props: { game } });
 

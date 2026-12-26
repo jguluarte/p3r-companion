@@ -8,9 +8,9 @@
 
     const rankOf = (arcana) => data.game.bond(arcana.name);
 
-    const isFormed = (arcana) => rankOf(arcana) >= 1;
+    const hasBond = (arcana) => data.game.hasBond(arcana.name);
 
-    const formed = $derived([...data.arcana.values()].filter(isFormed));
+    const available = $derived([...data.arcana.values()].filter(hasBond));
 
     const isMax = (rank) => rank === MAX_RANK.SOCIAL;
 
@@ -37,7 +37,7 @@
     </bonus>
 
     <social-bond-list>
-        {#each formed as arcana (arcana.name)}
+        {#each available as arcana (arcana.name)}
             <SocialBond
                 {arcana}
                 rank={rankOf(arcana)}
@@ -48,7 +48,7 @@
         {/each}
     </social-bond-list>
 
-    {#if !formed.length}
+    {#if !available.length}
         <p>
             Keep playing to unlock your first social bond!
         </p>

@@ -1,0 +1,47 @@
+@use "colors" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+// The Sources page: what its list is, then each kind of data over the sites
+// it was read from
+section {
+    > intro {
+        display: block;
+        margin-bottom: 20px;
+
+        @include description;
+    }
+
+    > ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li {
+            padding-block: 10px;
+            border-bottom: $hairline;
+
+            @include row-name;
+        }
+
+        // the sites, side by side under their data
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        // a site, underlined at rest since it leaves the page
+        a {
+            display: inline-block;
+            padding-block: 6px;
+
+            @include description;
+            text-decoration: underline 1px $edge-strong;
+            text-underline-offset: $underline-offset;
+        }
+    }
+}

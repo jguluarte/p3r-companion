@@ -47,10 +47,15 @@ month {
         // box stays in their column
         $dealt-inset: 10px;
 
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
         margin-bottom: 32px;
 
+        // the date's rule runs under the button that shows its completed
+        // lines, at the row's end
         > header {
+            grid-row: 1;
+            grid-column: 1 / -1;
             display: flex;
             align-items: baseline;
             gap: 12px;
@@ -69,7 +74,19 @@ month {
             }
         }
 
+        > button {
+            grid-row: 1;
+            grid-column: 2;
+            align-self: end;
+            margin-bottom: 1px;
+
+            @include quiet-button;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
         time-of-day {
+            grid-column: 1 / -1;
             display: grid;
             grid-template-columns: $gutter 1fr;
             padding-block: 4px;
@@ -117,8 +134,7 @@ month {
                 // and what it raises fade whole
                 &:checked + text {
                     words {
-                        color: $text-faint;
-                        text-decoration: line-through;
+                        @include completed;
                     }
 
                     tags {
@@ -407,8 +423,7 @@ month {
 
             // a step is its words alone
             input:checked + text {
-                color: $text-faint;
-                text-decoration: line-through;
+                @include completed;
             }
         }
     }

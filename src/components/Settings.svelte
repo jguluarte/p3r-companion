@@ -4,7 +4,10 @@
 
     import DLCPacks from "@components/settings/DLCPacks.svelte";
     import LastSaved from "@components/settings/LastSaved.svelte";
+    import Spoilers from "@components/settings/Spoilers.svelte";
     import BondRewards from "@components/settings/BondRewards.svelte";
+    import SourcesLink from "@components/settings/SourcesLink.svelte";
+    import CompletedActivities from "@components/settings/CompletedActivities.svelte";
 
     let { game } = $props();
 
@@ -69,8 +72,15 @@
         <button bind:this={dismissButton} onclick={closeButton}>Close</button>
     </heading>
 
-    <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
+    <DLCPacks
+        packs={game.dlcPacks}
+        ownedDLC={game.dlc}
+        settings={game.settings}
+    />
+    <CompletedActivities {game} />
     <BondRewards {game} />
+    <Spoilers spoilers={game.settings.spoilers} />
 
+    <SourcesLink />
     <LastSaved {game} />
 </settings>

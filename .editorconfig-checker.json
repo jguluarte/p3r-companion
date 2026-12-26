@@ -3,6 +3,7 @@
     "devbox\\.json$",
     "devbox\\.lock$",
     "storybook\\.lock$",
-    "^src/app\\.html$"
+    "^src/app\\.html$",
+    "^LICENSE$"
   ]
 }

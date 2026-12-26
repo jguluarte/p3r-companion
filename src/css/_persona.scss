@@ -62,7 +62,8 @@ main {
                 grid-area: battle;
             }
 
-            > fusions {
+            > fusions,
+            > prerequisites {
                 grid-area: fusions;
             }
         }
@@ -265,7 +266,8 @@ main {
         }
 
         > battle[hidden],
-        > fusions[hidden] {
+        > fusions[hidden],
+        > prerequisites[hidden] {
             display: none;
 
             @include room-for-both-panels {
@@ -277,7 +279,8 @@ main {
         // Otherwise it is the panel its tab is joined to, as tall as what it
         // holds up to the room it has
         > battle,
-        > fusions {
+        > fusions,
+        > prerequisites {
             @include one-panel-at-a-time {
                 align-self: start;
                 max-height: 100%;
@@ -413,6 +416,50 @@ main {
         // ===========================
         // Fusions
         // ===========================
+
+        // Until it can be fused, what it waits on: each activity on its own
+        // row with when it happens, then each bond with the rank it needs
+        > prerequisites {
+            display: grid;
+            align-content: start;
+
+            title {
+                margin-bottom: 4px;
+
+                @include section-label;
+            }
+
+            activity,
+            bond {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2px 10px;
+                padding-block: 10px;
+
+                @include table-row;
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+            }
+
+            activity.completed {
+                @include completed;
+            }
+
+            date,
+            time-of-day {
+                @include field-label;
+            }
+
+            date {
+                margin-left: auto;
+            }
+
+            arcana {
+                @include arcana-tag(15px);
+            }
+        }
 
         // Two lists, each behind its tab: the pairs that make this Persona,
         // and what it makes with a partner

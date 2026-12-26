@@ -122,6 +122,20 @@ one record per thing with its sources. The Social Link facts went first
 reads it from there. Starting the next game's tool, the data is what gets
 replaced, and the code can be carried over.
 
+## The object that ties things together owns no implementation
+
+`Game` answers what the page asks about the player's game, from the parts of
+the save it is handed. In PR #229 an activity listing Personas counts as
+completed once every one is registered. "Has every one of these Personas"
+went onto `Compendium`, which holds them, and `Game.isCompleted(activity)`
+only wraps the parts' answers together. The owner: "It is the sort of place
+where we wrap things together. This object is looking better though. I think
+it not owning all of the implementation bits as much helps to make it easier
+to understand. Learn from this."
+
+A sign of drift: a method on the tying object that loops over another part's
+data, instead of asking that part.
+
 ## Noticing the drift
 
 Describe the piece in one sentence. If the sentence needs "and" between two
