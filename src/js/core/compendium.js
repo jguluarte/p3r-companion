@@ -56,7 +56,7 @@ export class Compendium {
         return isEachFusable ? [ingredients] : [];
     }
 
-    hasIngredientsFor(persona) {
+    canFuse(persona) {
         const hasEach = (recipe) => recipe.every((p) => this.has(p));
 
         return this.formulaFor(persona).some(hasEach);

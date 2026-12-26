@@ -156,7 +156,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
 
         compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.hasIngredientsFor(jackFrost)).toBe(true);
+        expect(compendium.canFuse(jackFrost)).toBe(true);
     });
 
     test("has a special fusion's once its recipe is registered", () => {
@@ -165,7 +165,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
 
         compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.hasIngredientsFor(blackFrost)).toBe(true);
+        expect(compendium.canFuse(blackFrost)).toBe(true);
     });
 
     test("doesn't have them while nothing is registered", () => {
@@ -174,7 +174,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
 
         compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.hasIngredientsFor(jackFrost)).toBe(false);
+        expect(compendium.canFuse(jackFrost)).toBe(false);
     });
 
     test("doesn't have them while an ingredient isn't unlocked", () => {
@@ -183,7 +183,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
 
         compendium.fuseFrom(normalFusion, () => unlocked);
 
-        expect(compendium.hasIngredientsFor(jackFrost)).toBe(false);
+        expect(compendium.canFuse(jackFrost)).toBe(false);
     });
 });
 

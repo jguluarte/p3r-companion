@@ -8,7 +8,7 @@
     const { compendium } = page.data.game;
 
     const canRegister = (persona) =>
-        compendium.has(persona) || compendium.hasIngredientsFor(persona);
+        compendium.has(persona) || compendium.canFuse(persona);
 </script>
 
 <Compendium {activity} {canRegister} />
