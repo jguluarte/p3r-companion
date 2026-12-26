@@ -46,12 +46,40 @@ Changes to `.claude/` are committed straight to main, with no PR, and never
 ride inside a code PR. In his words: "keep .claude directory changes separate
 moving forward. I think you can maintain those without a PR moving forward."
 
+## Main and the integration branch
+
+Main holds only work that meets his quality bar: "I am trying to keep the
+concept of `main` as sacred as I can, especially with llms involved." It is
+how he balances working with agents against keeping quality.
+
+A large body of work that is usable but below that bar lives on an
+integration branch. Here that is `design-8-night-deck`, the redesign in #237:
+"The quality of this work is not up to snuff - as such cannot merge to main.
+But I can't keep this single PR open like this to get it all fixed. So....we
+treat it as the integration branch."
+
+Cleanups, follow-ups, design picks and the fixes from his review land there
+as PRs into the integration branch. Each spot he comments on in review is
+marked in the code with a FIXME or TODO until its fix lands. It merges to
+main only when he says its quality is there.
+
+The published page is built from the integration branch: "I want it deployed
+because, well, its interface is dope and I think it is usable enough."
+
+His saved data has to survive the move to main: "Make sure we have something
+in place such that when we roll over into main...that my saved data
+transitions correctly." Any change to the save's shape on the integration
+branch carries its migration in the same PR.
+
 ## Merging
+
+These checks hold for a PR into main and for one into the integration
+branch; its base is the branch it merges into.
 
 His review comes first. Then a PR merges only once two checks pass on its
 latest commit: the full suite (unit, lint, build, smoke) run locally on it
-merged with current main, run again if the PR or main changes; and a real
-run of CI's Lint job.
+merged with its current base, run again if the PR or its base changes; and a
+real run of CI's Lint job.
 
 CI's Lint job skips a draft PR, and marking the PR ready runs it: "Marking a
 PR ready is what fires the job." A green or skipped Lint on a draft means CI

@@ -14,11 +14,13 @@ export async function load() {
     const personas = await loadPersonasFromYAML();
 
     const everyPersona = [...personas.values()];
+    const everyArcana = [...arcana.values()];
     const { bondRankUps, activities: schedule } = timeline;
 
     const saveFile = await SaveFile.load();
     const game = new Game({
         personas: everyPersona,
+        arcana: everyArcana,
         arcanaChart,
         bondRankUps,
         schedule,
