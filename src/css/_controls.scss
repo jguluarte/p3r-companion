@@ -16,16 +16,6 @@ $disabled-opacity: 0.45;
 $focus-ring-width: 2px;
 $focus-ring-offset: 2px;
 
-// FIXME(#237 review): "wut?" Neither this comment nor
-// `focus-ring-inside` tells a reader what this is for
-// Something as tall as the bar or the table's head it is in has no room
-// round it, so its ring is drawn inside it
-@mixin focus-ring-inside {
-    &:focus-visible {
-        outline-offset: -$focus-ring-width;
-    }
-}
-
 // A field is drawn shorter than the target a finger gets
 $field-height: 36px;
 $field-inset: 10px;

@@ -111,7 +111,10 @@ skill-list {
             background: none;
             border: 0;
 
-            @include focus-ring-inside;
+            // as tall as the row of heads, so its ring is drawn inside it
+            &:focus-visible {
+                outline-offset: -$focus-ring-width;
+            }
 
             &::after {
                 content: "";
