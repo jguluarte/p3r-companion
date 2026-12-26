@@ -12,9 +12,9 @@ $check-box-size: 22px;
 // a control set by something else, there only to show its state
 $disabled-opacity: 0.45;
 
-// the keyboard's ring, and how far it stands off what it is round
-$focus-ring-width: 2px;
-$focus-ring-offset: 2px;
+// the keyboard's highlight, and how far it stands off what it is round
+$highlight: 2px;
+$highlight-offset: 2px;
 
 // A field is drawn shorter than the target a finger gets
 $field-height: 36px;
@@ -134,7 +134,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
 
     // round its box, not its margin
     &:focus-visible {
-        outline-offset: calc($focus-ring-offset - $field-margin);
+        outline-offset: calc($highlight-offset - $field-margin);
     }
 
     &::placeholder {

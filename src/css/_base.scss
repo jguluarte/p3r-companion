@@ -71,8 +71,8 @@ select {
 }
 
 :focus-visible {
-    outline: $focus-ring-width solid $focus;
-    outline-offset: $focus-ring-offset;
+    outline: $highlight solid $focus;
+    outline-offset: $highlight-offset;
 }
 
 // the browser hides a title outside the document's head

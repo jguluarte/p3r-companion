@@ -47,7 +47,7 @@ $touch-target: 44px;
 
 // One line of text that is pressed: a finger reaches it a touch target tall,
 // past its line, and as wide where its words are shorter than that. The
-// keyboard's ring stays round its words
+// keyboard's highlight stays round its words
 @mixin reaches-a-touch-target {
     position: relative;
 

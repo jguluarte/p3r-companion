@@ -102,9 +102,9 @@ body {
                 letter-spacing: 0.01em;
                 color: $text-dim;
 
-                // a tab fills the bar, so its ring is drawn inside it
+                // a tab fills the bar, so its highlight is drawn inside it
                 &:focus-visible {
-                    outline-offset: -$focus-ring-width;
+                    outline-offset: -$highlight;
                 }
 
                 // a tab brightens, and is never underlined
