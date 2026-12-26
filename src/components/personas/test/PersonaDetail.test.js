@@ -18,7 +18,6 @@ import {
 import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
-import { NormalFusion } from "@js/fusion/fusion.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import * as schedule from "@js/schedule/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
@@ -41,20 +40,17 @@ const personas = [
     fixture.arsene,
 ];
 
-const fusable = personas.filter((persona) => !persona.isDLC);
-
 const battle = { name: "Battle" };
 const fusion = { name: "Fusion" };
 const fuseMe = { name: "Fuse me" };
 const asAComponent = { name: "As a component" };
 
-let chart;
+let arcanaChart;
 
 beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
-beforeAll(async () => (chart = await loadArcanaChartFromYAML()));
-beforeEach(() => (page.data.game = new Game()));
-beforeEach(() => (page.data.normalFusion = new NormalFusion(chart, fusable)));
+beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
+beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
 
 afterEach(cleanup);
 
@@ -667,7 +663,9 @@ describe("a Persona's recipes using it", () => {
     });
 
     test("are None where the Persona has no partner", async () => {
-        page.data.normalFusion = new NormalFusion(chart, [fixture.pixie]);
+        const personas = [fixture.pixie];
+
+        page.data.game = new Game({ personas, arcanaChart });
 
         const recipes = within(await renderRecipesUsing(fixture.pixie));
 

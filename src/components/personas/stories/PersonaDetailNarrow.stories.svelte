@@ -16,7 +16,7 @@
         onPage,
         onItsPage,
         personaPage,
-        loadNormalFusion,
+        loadGame,
         jackFrostWithPrerequisites,
     } from "./PersonaDetail.stories.svelte";
 
@@ -24,7 +24,7 @@
         title: "Personas/PersonaDetail/Narrow",
         component: PersonaDetail,
         render: onItsPage,
-        beforeEach: loadNormalFusion,
+        beforeEach: loadGame,
         args: { name: "Jack Frost" },
         decorators: [onOfferedScreen],
         ...defaultView({

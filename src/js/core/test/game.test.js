@@ -7,6 +7,7 @@ import { dlcPackWithId } from "@js/dlc/pack.js";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import {
     kazushi,
     april21,
@@ -19,6 +20,8 @@ import {
     havePixieAndNekomata,
     firstWithSeveralAnswers,
 } from "@js/schedule/test/fixtures.js";
+
+const arcanaChart = await loadArcanaChartFromYAML();
 
 describe("the game's DLC packs", () => {
     test("are every pack in dlc_packs.yaml", () => {
@@ -186,6 +189,29 @@ describe("the game's Personas that need an activity", () => {
         game.activities.complete(reachLevel);
 
         expect(game.personas).toEqual([]);
+    });
+});
+
+describe("the game's compendium", () => {
+    const { raw, pixie, jackFrost } = fixture;
+    const prerequisite = { activity: reachLevel.id };
+    const omoikane = Persona.fromYAML({ ...raw.omoikane, prerequisite });
+    const personas = [pixie, omoikane, jackFrost];
+
+    test("leaves out a recipe with a Persona the game doesn't have", () => {
+        const game = new Game({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(jackFrost)).toEqual([]);
+    });
+
+    test("holds a recipe once the game has its Personas", () => {
+        const game = new Game({ personas, arcanaChart });
+
+        game.activities.complete(reachLevel);
+
+        expect(game.compendium.formulaFor(jackFrost)).toEqual([
+            [pixie, omoikane],
+        ]);
     });
 });
 
