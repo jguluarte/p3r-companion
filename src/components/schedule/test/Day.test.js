@@ -2,13 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import {
-    jackFrost,
-    nekomata,
-    omoikane,
-    personas,
-    pixie,
-} from "@js/persona/test/fixtures.js";
+import { nekomata, personas, pixie } from "@js/persona/test/fixtures.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
 
@@ -141,47 +135,6 @@ describe("a day's line of Personas to register", () => {
         render(Day, { props: { day }, context });
 
         expect(screen.queryByRole("checkbox", line)).toBeNull();
-        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
-    });
-});
-
-describe("a day's line of Personas to fuse", () => {
-    const day = fixture.april21WithFusions;
-
-    const jackFrostOnLine = { name: "fusion Jack Frost Lv 8" };
-    const omoikaneOnLine = { name: "fusion Omoikane Lv 7" };
-    const showCompleted = { name: "Show completed (1)" };
-
-    const isHidden = (checkbox) => {
-        const persona = checkbox.closest("persona");
-
-        return persona.matches("activity:not(.show-acquired) > .acquired");
-    };
-
-    beforeEach(() => {
-        page.data.game = new Game({ schedule: day.activities });
-        context = filterContext(page.data.game);
-    });
-
-    test("hides a registered Persona's row and keeps the other's", () => {
-        page.data.game.compendium.register(jackFrost);
-
-        render(Day, { props: { day }, context });
-
-        const jackFrostRow = screen.getByRole("checkbox", jackFrostOnLine);
-        const omoikaneRow = screen.getByRole("checkbox", omoikaneOnLine);
-
-        expect(isHidden(jackFrostRow)).toBe(true);
-        expect(isHidden(omoikaneRow)).toBe(false);
-    });
-
-    test("is completed once its Personas are all registered", () => {
-        page.data.game.compendium.register(jackFrost);
-        page.data.game.compendium.register(omoikane);
-
-        render(Day, { props: { day }, context });
-
-        expect(screen.queryByRole("checkbox", jackFrostOnLine)).toBeNull();
         expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
     });
 });

@@ -5,6 +5,8 @@ const byLevel = (first, second) => first.level - second.level;
 
 const hasTwoIngredients = (special) => special.recipe.length === 2;
 
+const namesIn = (pair) => pair.map((persona) => persona.name);
+
 export class NormalFusion {
     #chart;
     #personas;
@@ -27,6 +29,14 @@ export class NormalFusion {
         return this.#pairs().filter(
             ([first, second]) => this.#fuse(first, second) === persona,
         );
+    }
+
+    canFuse(persona, compendium) {
+        const recipes = persona.isSpecialFusion
+            ? [persona.recipe]
+            : this.recipesFor(persona).map(namesIn);
+
+        return recipes.some((names) => compendium.hasEvery(names));
     }
 
     recipesUsing(persona) {

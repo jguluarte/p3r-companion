@@ -1,10 +1,20 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import {
+    afterEach,
+    beforeAll,
+    beforeEach,
+    describe,
+    expect,
+    test,
+    vi,
+} from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { MAX_RANK } from "@constants";
 
 import { Game } from "@js/core/game.svelte.js";
+import { NormalFusion } from "@js/fusion/fusion.js";
 import { personas, pixie } from "@js/persona/test/fixtures.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
@@ -243,42 +253,58 @@ describe("a compendium's line", () => {
 
 describe("a fusion's line", () => {
     const activity = fixture.fuseOmoikane;
+    const fusable = [...personas.values()].filter((p) => !p.isDLC);
 
-    const checkbox = (name) => screen.getByRole("checkbox", { name });
-    const linkName = (link) => link.textContent;
+    const jackFrostOnLine = () =>
+        screen.getByRole("checkbox", { name: "Jack Frost Lv 8" });
 
-    test("is a row per Persona to fuse, checked off by its tag and name", () => {
-        render(Activity, { props: { activity }, context });
+    beforeAll(async () => {
+        const chart = await loadArcanaChartFromYAML();
 
-        expect(screen.getAllByRole("checkbox")).toEqual([
-            checkbox("fusion Jack Frost Lv 8"),
-            checkbox("fusion Omoikane Lv 7"),
-        ]);
+        page.data.normalFusion = new NormalFusion(chart, fusable);
     });
 
-    test("links each Persona to its page", () => {
+    test("is checked off by its tag and words", () => {
         render(Activity, { props: { activity }, context });
 
-        const omoikane = screen.getByRole("link", { name: "Omoikane" });
+        const name = "fusion Personas to Fuse";
 
-        expect(omoikane.getAttribute("href")).toBe("#/personas/Omoikane");
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("links only the Personas to fuse, with no recipe", () => {
+    test("checks off each Persona to fuse by its name and level", () => {
         render(Activity, { props: { activity }, context });
 
-        const links = screen.getAllByRole("link").map(linkName);
+        const jackFrost = { name: "Jack Frost Lv 8" };
+        const omoikane = { name: "Omoikane Lv 7" };
 
-        expect(links).toEqual(["Jack Frost", "Omoikane"]);
+        expect(screen.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
+        expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
     });
 
-    test("is completed once its Personas are registered from it", async () => {
+    test("can't register a Persona without its ingredients", () => {
         render(Activity, { props: { activity }, context });
 
-        await fireEvent.click(checkbox("fusion Jack Frost Lv 8"));
-        await fireEvent.click(checkbox("fusion Omoikane Lv 7"));
+        expect(jackFrostOnLine().disabled).toBe(true);
+    });
 
-        expect(page.data.game.isCompleted(activity)).toBe(true);
+    test("can register a Persona whose ingredients are registered", () => {
+        const { compendium } = page.data.game;
+
+        compendium.register(personas.get("Pixie"));
+        compendium.register(personas.get("Omoikane"));
+        render(Activity, { props: { activity }, context });
+
+        expect(jackFrostOnLine().disabled).toBe(false);
+    });
+
+    test("keeps a registered Persona checked without its ingredients", () => {
+        page.data.game.compendium.register(personas.get("Jack Frost"));
+
+        render(Activity, { props: { activity }, context });
+
+        expect(jackFrostOnLine().checked).toBe(true);
+        expect(jackFrostOnLine().disabled).toBe(false);
     });
 });
 

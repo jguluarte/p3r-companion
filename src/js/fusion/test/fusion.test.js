@@ -1,7 +1,8 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { Persona } from "@js/persona/persona.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
+import { Compendium } from "@js/core/compendium.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
@@ -130,6 +131,37 @@ describe("the recipes using a Persona", () => {
         expect(fusion.recipesUsing(blackFrost)).toEqual([
             { partner: jackFrost, result: omoikane },
         ]);
+    });
+});
+
+describe("whether a Persona can be fused", () => {
+    const { pixie, nekomata, omoikane, jackFrost, blackFrost } = fixture;
+    const personas = [pixie, nekomata, omoikane, jackFrost];
+    const fusion = new NormalFusion(chart, personas);
+
+    test("is yes once a recipe's ingredients are registered", () => {
+        const compendium = new Compendium(["Pixie", "Omoikane"], vi.fn());
+
+        expect(fusion.canFuse(jackFrost, compendium)).toBe(true);
+    });
+
+    test("is no while one of each recipe's ingredients isn't", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        expect(fusion.canFuse(jackFrost, compendium)).toBe(false);
+    });
+
+    test("for a special fusion is yes once its recipe is registered", () => {
+        const compendium = new Compendium(blackFrost.recipe, vi.fn());
+
+        expect(fusion.canFuse(blackFrost, compendium)).toBe(true);
+    });
+
+    test("for a special fusion is no while one ingredient isn't", () => {
+        const [, ...others] = blackFrost.recipe;
+        const compendium = new Compendium(others, vi.fn());
+
+        expect(fusion.canFuse(blackFrost, compendium)).toBe(false);
     });
 });
 

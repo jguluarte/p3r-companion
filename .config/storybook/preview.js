@@ -11,10 +11,12 @@ import {
 import { storyFor } from "./routes.js";
 import { Game } from "@js/core/game.svelte.js";
 import { init } from "../../src/hooks.client.js";
+import { NormalFusion } from "@js/fusion/fusion.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 import CompletedFilterContext from "./CompletedFilterContext.svelte";
 import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 
 init();
@@ -59,6 +61,11 @@ export default {
             bondRankUps: data.timeline.bondRankUps,
             schedule: data.timeline.activities,
         });
+
+        const chart = await loadArcanaChartFromYAML();
+        const fusable = [...data.personas.values()].filter((p) => !p.isDLC);
+
+        data.normalFusion = new NormalFusion(chart, fusable);
     },
 
     decorators: [() => ({ Component: CompletedFilterContext })],

@@ -4,13 +4,27 @@
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Day } from "@js/schedule/timeline.js";
+    import { NormalFusion } from "@js/fusion/fusion.js";
     import { raw } from "@js/schedule/test/fixtures.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Month from "../schedule/Month.svelte";
 
-    const { Story } = defineMeta({ title: "Activity types", ...defaultView() });
+    async function loadNormalFusion({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const chart = await loadArcanaChartFromYAML();
+        const fusable = [...data.personas.values()].filter((p) => !p.isDLC);
+
+        data.normalFusion = new NormalFusion(chart, fusable);
+    }
+
+    const { Story } = defineMeta({
+        title: "Activity types",
+        beforeEach: loadNormalFusion,
+        ...defaultView(),
+    });
 
     const date = new Date("2009-04-21");
 
@@ -37,6 +51,7 @@
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
+    const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
 
     const acquired = (save) => {
         const saveFile = new SaveFile({ save });
@@ -72,6 +87,16 @@
 </Story>
 
 <Story name="Fusion" asChild>
+    <main>
+        <Month days={[fusion]} />
+    </main>
+</Story>
+
+<Story
+    name="Fusion with its ingredients registered"
+    parameters={acquired(ingredientsRegistered)}
+    asChild
+>
     <main>
         <Month days={[fusion]} />
     </main>

@@ -6,8 +6,10 @@
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
+    import { NormalFusion } from "@js/fusion/fusion.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { personas } from "@js/persona/test/fixtures.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         april22,
         april28,
@@ -44,10 +46,20 @@
     const completedShown = gameHaving(completed, { show_completed: true });
 
     const registered = gameHaving([], { persona: ["Pixie", "Nekomata"] });
+    const waitingOnPixie = gameHaving([], { persona: ["Omoikane"] });
+
+    async function loadNormalFusion({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const chart = await loadArcanaChartFromYAML();
+        const fusable = [...data.personas.values()].filter((p) => !p.isDLC);
+
+        data.normalFusion = new NormalFusion(chart, fusable);
+    }
 
     const { Story } = defineMeta({
         title: "Schedule page",
         render: onItsPage,
+        beforeEach: loadNormalFusion,
         ...defaultView(),
     });
 
@@ -80,4 +92,9 @@
     name="Completed by registering, shown on the current day"
     parameters={onSchedule(registered)}
     play={showCurrentDayCompleted}
+/>
+
+<Story
+    name="A fusion waiting on one ingredient"
+    parameters={onSchedule(waitingOnPixie)}
 />

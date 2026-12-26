@@ -1,33 +1,18 @@
 <script>
     import { page } from "$app/state";
-    import { getContext } from "svelte";
 
-    import Tags from "./Tags.svelte";
-    import Persona from "./Persona.svelte";
-    import { CompletedFilter, leave } from "../completed-filter.svelte.js";
+    import Compendium from "./Compendium.svelte";
 
     let { activity } = $props();
 
-    const completedFilter = getContext(CompletedFilter.key);
-    const { delayHiding, shouldShowCompleted } = completedFilter;
+    const { game, normalFusion } = page.data;
+    const { compendium } = game;
 
-    const byName = (p) => page.data.personas.get(p);
+    function canRegister(persona) {
+        const isRegistered = compendium.has(persona);
 
-    const personas = $derived(activity.personas.map( byName ));
-
-    const onchange = () => delayHiding(activity);
+        return isRegistered || normalFusion.canFuse(persona, compendium);
+    }
 </script>
 
-
-<activity
-    data-type={activity.type}
-    class:show-acquired={shouldShowCompleted(activity)}
-    out:leave
-    {onchange}
->
-    {#each personas as persona (persona.name)}
-        <Persona {persona}>
-            <Tags tags={activity.tags} />
-        </Persona>
-    {/each}
-</activity>
+<Compendium {activity} {canRegister} />
