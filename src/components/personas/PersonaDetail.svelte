@@ -47,7 +47,7 @@
                 {/if}
 
                 <registered>
-                    <CompendiumCard {persona} shouldShowLabel />
+                    <CompendiumCard {persona} showLabel />
                 </registered>
             </facts>
         </header>

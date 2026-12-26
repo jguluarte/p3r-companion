@@ -4,8 +4,7 @@
 @use "colors" as *;
 @use "type" as *;
 @use "surfaces" as *;
-@use "drawings/drawing";
-@use "drawings/arcana" as drawings;
+@use "icons" as *;
 
 // The Arcana's numerals, 0 to XX in the order arcana.yaml lists them. Aeon's
 // number in the game isn't known, so it has none
@@ -33,13 +32,14 @@ $arcana-numerals: (
     "judgement": "XX",
 );
 
-// An Arcana is a suit of the deck: its color, its emblem and its numeral
+// An Arcana is a suit of the deck: its color, its emblem and its numeral. The
+// emblem is the file src/icons/arcana/ named as arcana.yaml names the Arcana:
+// the plainest object its card is known by, as one flat silhouette that holds
+// at 14px
 @each $arcana, $color in $arcana-colors {
-    $emblem: map.get(drawings.$arcana-emblems, $arcana);
-
     [data-arcana="#{$arcana}"] {
         --arcana-color: #{$color};
-        --arcana-emblem: #{drawing.image($emblem)};
+        --arcana-emblem: #{icon-file("arcana/#{$arcana}")};
         --arcana-numeral: "#{map.get($arcana-numerals, $arcana)}";
     }
 }
@@ -61,7 +61,7 @@ $numeral-gap: 10px;
 @mixin arcana-emblem($size) {
     content: "";
 
-    @include drawing.drawn(var(--arcana-emblem), $size);
+    @include icon(var(--arcana-emblem), $size);
     color: var(--arcana-color);
 }
 
@@ -170,7 +170,7 @@ compendium-card {
     &::before {
         content: "";
 
-        @include drawing.drawn(var(--arcana-emblem), $emblem-size);
+        @include icon(var(--arcana-emblem), $emblem-size);
     }
 
     &[data-registered="true"] {

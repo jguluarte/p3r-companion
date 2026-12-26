@@ -42,6 +42,8 @@
 {#snippet overSchedule(args)}
     <Header {game} showActiveSchedule={() => {}} inert />
 
+    <!-- FIXME(#237 review): "What does this mean?" A reader can't tell from
+         here what `inert` does to the schedule behind the dialog, or why -->
     <main inert>
         <Month days={april} />
     </main>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M11.1 9 H12.9 V22.6 H11.1 Z" />
+    <path
+        transform="translate(12 7.8) rotate(0) scale(1.0)"
+        d="M0 0 C2.3 -1.6 2.5 -4.6 0 -7 C-2.5 -4.6 -2.3 -1.6 0 0 Z"
+    />
+    <path
+        transform="translate(11.4 11.4) rotate(-42) scale(1.0)"
+        d="M0 0 C2.3 -1.6 2.5 -4.6 0 -7 C-2.5 -4.6 -2.3 -1.6 0 0 Z"
+    />
+    <path
+        transform="translate(12.6 11.4) rotate(42) scale(1.0)"
+        d="M0 0 C2.3 -1.6 2.5 -4.6 0 -7 C-2.5 -4.6 -2.3 -1.6 0 0 Z"
+    />
+    <path
+        transform="translate(11.4 15.4) rotate(-42) scale(1.0)"
+        d="M0 0 C2.3 -1.6 2.5 -4.6 0 -7 C-2.5 -4.6 -2.3 -1.6 0 0 Z"
+    />
+    <path
+        transform="translate(12.6 15.4) rotate(42) scale(1.0)"
+        d="M0 0 C2.3 -1.6 2.5 -4.6 0 -7 C-2.5 -4.6 -2.3 -1.6 0 0 Z"
+    />
+    <path
+        transform="translate(11.4 19.4) rotate(-42) scale(1.0)"
+        d="M0 0 C2.3 -1.6 2.5 -4.6 0 -7 C-2.5 -4.6 -2.3 -1.6 0 0 Z"
+    />
+    <path
+        transform="translate(12.6 19.4) rotate(42) scale(1.0)"
+        d="M0 0 C2.3 -1.6 2.5 -4.6 0 -7 C-2.5 -4.6 -2.3 -1.6 0 0 Z"
+    />
+</svg>

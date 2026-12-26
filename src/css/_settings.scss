@@ -1,10 +1,10 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
-@use "drawings/drawing";
-@use "drawings/chrome";
+@use "icons" as *;
 
 $tray-width: 380px;
 
@@ -18,7 +18,7 @@ app-header {
     // its drawing, so the drawing starts on the page's edge
     button.settings {
         $drawing-size: 22px;
-        $sliders: drawing.image(chrome.$settings);
+        $icon: icon-file("settings");
 
         display: grid;
         place-items: center;
@@ -34,7 +34,7 @@ app-header {
         &::before {
             content: "";
 
-            @include drawing.drawn($sliders, $drawing-size);
+            @include icon($icon, $drawing-size);
         }
 
         &:hover,
@@ -45,7 +45,7 @@ app-header {
 
     // wider than a phone the settings have no overlay under them
     overlay:has(+ settings) {
-        @include wider-than-a-phone {
+        @include wider-than(WIDTHS.$phone) {
             display: none;
         }
     }
@@ -88,7 +88,7 @@ app-header {
             button {
                 padding: 0 8px;
 
-                @include quiet-button;
+                @include text-button;
             }
         }
 
@@ -146,7 +146,7 @@ app-header {
             min-height: $row-height;
             margin-top: $group-gap;
 
-            @include quiet-button;
+            @include text-button;
             @include page-link;
 
             // a rule only where Last saved follows it
@@ -170,7 +170,7 @@ app-header {
         }
 
         [role="switch"] {
-            @include switch;
+            @include toggle-switch;
         }
     }
 }

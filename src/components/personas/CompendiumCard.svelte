@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona, shouldShowLabel = false, ...attributes } = $props();
+    let { persona, showLabel = false, ...attributes } = $props();
 
     const { compendium } = page.data.game;
 
@@ -15,12 +15,14 @@
     data-arcana={persona.arcana}
     data-registered={isRegistered}
     aria-label={label}
-    aria-hidden={shouldShowLabel || undefined}
+    aria-hidden={showLabel || undefined}
     title={label}
     role="img"
     {...attributes}
 ></compendium-card>
 
-{#if shouldShowLabel}
+<!-- FIXME(#237 review): "What is this?" A reader can't tell what the words
+     printed after the card are, or why they only show with `showLabel` -->
+{#if showLabel}
     {label}
 {/if}

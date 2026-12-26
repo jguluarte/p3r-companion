@@ -34,7 +34,7 @@ function affinityLabel(element, affinity) {
     return `${element}: ${affinity}`;
 }
 
-function affinitiesOf(persona) {
+function findAffinities(persona) {
     return within(renderEntry(persona).querySelector("elemental-affinities"));
 }
 
@@ -170,7 +170,7 @@ describe("a Persona's entry", () => {
 
 describe("a Persona's elemental affinities", () => {
     test("name its affinity to each element", () => {
-        const affinities = affinitiesOf(fixture.pixie);
+        const affinities = findAffinities(fixture.pixie);
         const elements = Object.values(ELEMENT);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const elecResist = affinityLabel(ELEMENT.elec, AFFINITY.resist);

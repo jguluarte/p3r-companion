@@ -1,17 +1,18 @@
 @use "sass:map";
 @use "colors" as *;
 @use "type" as *;
-@use "drawings/drawing";
-@use "drawings/skill-types" as drawings;
+@use "icons" as *;
 
 // A skill carries its type as data-type, which gives it the type's color
-// and icon
+// and icon. A skill of an element takes its element's icon; the other four
+// types have a file in src/icons/skill-types/, named as constants.js names the
+// type
 @each $type, $color in $skill-type-colors {
-    $icon: map.get(drawings.$skill-type-icons, $type);
+    $folder: if(map.has-key($element-colors, $type), "elements", "skill-types");
 
     [data-type="#{$type}"] {
         --type-color: #{$color};
-        --type-icon: #{drawing.image($icon)};
+        --type-icon: #{icon-file("#{$folder}/#{$type}")};
     }
 }
 
@@ -19,7 +20,7 @@
 @mixin skill-type-icon($size: 16px) {
     content: "";
 
-    @include drawing.drawn(var(--type-icon), $size);
+    @include icon(var(--type-icon), $size);
     color: var(--type-color);
 }
 

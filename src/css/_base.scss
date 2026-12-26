@@ -1,5 +1,7 @@
+@use "sass:list";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
@@ -23,7 +25,7 @@ body {
     }
 
     // the settings' overlay shows only at phone width
-    @include phone-upright {
+    @include narrower-than(WIDTHS.$phone) {
         &:has(overlay) {
             overflow: hidden;
         }
@@ -47,7 +49,16 @@ a {
 }
 
 button {
-    @include button;
+    min-height: $touch-target;
+    padding: 0 $button-inset;
+
+    font: 600 list.slash($compact-size, 1) $sans;
+    color: $text-bright;
+
+    background: $raised;
+    border: $box-border;
+    border-radius: $button-radius;
+    cursor: pointer;
 }
 
 // as wide as its column, with its margin outside
@@ -57,12 +68,18 @@ input[type="search"] {
 }
 
 select {
-    @include select-field;
+    @include dropdown;
 }
 
 :focus-visible {
-    outline: $focus-ring-width solid $focus;
-    outline-offset: $focus-ring-offset;
+    outline: $highlight solid $focus;
+    outline-offset: $highlight;
+}
+
+// A tab fills the header's bar, and a sort button the table's row of heads,
+// so their highlight is drawn inside them
+:is(nav a, columns button):focus-visible {
+    outline-offset: -$highlight;
 }
 
 // the browser hides a title outside the document's head
@@ -76,7 +93,7 @@ main {
     padding: 0 max($page-inset, env(safe-area-inset-right)) $page-inset
         max($page-inset, env(safe-area-inset-left));
 
-    @include phone-upright {
+    @include narrower-than(WIDTHS.$phone) {
         padding-inline: max($page-inset-phone, env(safe-area-inset-left))
             max($page-inset-phone, env(safe-area-inset-right));
     }
