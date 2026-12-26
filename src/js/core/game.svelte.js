@@ -96,9 +96,7 @@ export class Game {
     #hasRegisteredAll = ({ personas }) => {
         if (!personas) return false;
 
-        const { registered } = this.compendium;
-
-        return personas.every((p) => registered.includes(p));
+        return personas.every((p) => this.compendium.personas.includes(p));
     };
 
     get date() {

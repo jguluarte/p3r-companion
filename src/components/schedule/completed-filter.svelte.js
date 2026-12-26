@@ -72,9 +72,9 @@ export class CompletedFilter {
         if (this.#isCompleted(activity)) return 1;
 
         const { personas = [] } = activity;
-        const { registered } = this.#game.compendium;
+        const { compendium } = this.#game;
 
-        return personas.filter((p) => registered.includes(p)).length;
+        return personas.filter((p) => compendium.personas.includes(p)).length;
     };
 
     #isCurrentDay = (date) => date.getTime() === this.#currentDay;
