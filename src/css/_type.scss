@@ -1,6 +1,7 @@
 @use "sass:list";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 
 // System faces only: each stack starts with one iPadOS and iOS ship with.
 // Didot is the display face, for a card's name, a page's title and a date.
@@ -33,7 +34,7 @@ $underline-offset: 4px;
     letter-spacing: 0.005em;
     color: $text-bright;
 
-    @include phone-upright {
+    @include narrower-than(WIDTHS.$phone) {
         font-size: 28px;
     }
 }

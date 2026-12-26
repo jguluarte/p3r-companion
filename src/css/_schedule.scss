@@ -3,6 +3,7 @@
 @use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
@@ -90,7 +91,7 @@ month {
         border-top: $hairline;
 
         // a phone has no margin: the date heads the day in a row of its own
-        @include phone-upright {
+        @include narrower-than(WIDTHS.$phone) {
             grid-template-columns: minmax(0, 1fr);
             padding-top: 8px;
         }
@@ -106,7 +107,7 @@ month {
             gap: 2px;
             padding-top: 7px;
 
-            @include phone-upright {
+            @include narrower-than(WIDTHS.$phone) {
                 grid-row: 1;
                 flex-direction: row;
                 align-items: baseline;
@@ -160,7 +161,7 @@ month {
             text-wrap: balance;
 
             // one line on the date's baseline
-            @include phone-upright {
+            @include narrower-than(WIDTHS.$phone) {
                 min-height: 0;
                 margin: 0 0 0 auto;
                 padding: 0;
@@ -177,12 +178,12 @@ month {
             display: grid;
             grid-template-columns: $time-column minmax(0, 1fr);
 
-            @include one-panel-at-a-time {
+            @include narrower-than(WIDTHS.$tablet-wide) {
                 grid-template-columns: $time-column-upright minmax(0, 1fr);
             }
 
             // on a phone a time of day's name sits above its lines
-            @include phone-upright {
+            @include narrower-than(WIDTHS.$phone) {
                 grid-column: 1 / -1;
                 display: block;
             }
@@ -198,13 +199,13 @@ month {
                 @include time-of-day-label;
                 line-height: $check-box-size;
 
-                @include phone-upright {
+                @include narrower-than(WIDTHS.$phone) {
                     padding-top: 8px;
                 }
             }
 
             // a completed first line is smaller, and so is its first row
-            @include wider-than-a-phone {
+            @include wider-than(WIDTHS.$phone) {
                 > header {
                     transition-property: padding-top, line-height;
 
@@ -290,7 +291,7 @@ month {
                 min-height: $check-box-size;
 
                 // on a phone a line's tags are its first row
-                @include phone-upright {
+                @include narrower-than(WIDTHS.$phone) {
                     flex-basis: 100%;
                 }
 

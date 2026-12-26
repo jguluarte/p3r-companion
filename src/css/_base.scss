@@ -1,5 +1,6 @@
 @use "colors" as *;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
@@ -23,7 +24,7 @@ body {
     }
 
     // the settings' overlay shows only at phone width
-    @include phone-upright {
+    @include narrower-than(WIDTHS.$phone) {
         &:has(overlay) {
             overflow: hidden;
         }
@@ -76,7 +77,7 @@ main {
     padding: 0 max($page-inset, env(safe-area-inset-right)) $page-inset
         max($page-inset, env(safe-area-inset-left));
 
-    @include phone-upright {
+    @include narrower-than(WIDTHS.$phone) {
         padding-inline: max($page-inset-phone, env(safe-area-inset-left))
             max($page-inset-phone, env(safe-area-inset-right));
     }
