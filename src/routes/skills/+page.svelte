@@ -64,21 +64,21 @@
 <section>
     <header>Skills</header>
 
-    <search>
-        <input
-            type="search"
-            placeholder="Filter by name"
-            bind:value={filter.text}
-        />
+    <SkillList {skills} bind:sort>
+        {#snippet search()}
+            <input
+                type="search"
+                placeholder="Filter by name"
+                bind:value={filter.text}
+            />
 
-        <select aria-label="Type" onchange={chooseType}>
-            <option value="">All types</option>
+            <select aria-label="Type" onchange={chooseType}>
+                <option value="">All types</option>
 
-            {#each skillTypes as skillType (skillType)}
-                <option value={skillType}>{skillType.toUpperCase()}</option>
-            {/each}
-        </select>
-    </search>
-
-    <SkillList {skills} bind:sort />
+                {#each skillTypes as skillType (skillType)}
+                    <option value={skillType}>{skillType}</option>
+                {/each}
+            </select>
+        {/snippet}
+    </SkillList>
 </section>

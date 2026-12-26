@@ -1,0 +1,341 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "tables" as *;
+@use "controls" as *;
+@use "arcana" as *;
+@use "skill-types" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
+
+// a skill's type, as its icon and its name, both in the type's color
+@mixin skill-type($icon-size: 16px) {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+
+    font: 500 14px/1.3 $sans;
+    text-transform: capitalize;
+    color: var(--type-color);
+
+    // the name keeps the baseline of the line the type is in
+    &::before {
+        align-self: center;
+
+        @include skill-type-icon($icon-size);
+    }
+}
+
+skill-list {
+    $type-column: [type] var(--type-width);
+    $cost-column: [cost] 64px;
+
+    --name-widest: 232px;
+    --type-width: 160px;
+
+    display: grid;
+    grid-template-columns:
+        [name] minmax(140px, var(--name-widest)) $type-column
+        $cost-column [description] 1fr;
+    column-gap: 20px;
+
+    // an iPad upright gives what a skill does more of the row
+    @media (width < $page-width-tablet-landscape) {
+        --name-widest: 200px;
+        --type-width: 132px;
+    }
+
+    // Narrower than a tablet a skill's description runs under its name, type
+    // and cost. The type's column is as wide as the longest type behind its
+    // icon, so no column moves as a filter shortens the list
+    @include narrower-than-a-tablet {
+        --type-width: 84px;
+
+        grid-template-columns: [name] 1fr $type-column $cost-column;
+        column-gap: 12px;
+    }
+
+    columns,
+    search,
+    filters,
+    skill {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    name {
+        grid-column: name;
+    }
+
+    type {
+        grid-column: type;
+    }
+
+    cost {
+        grid-column: cost;
+        justify-self: end;
+    }
+
+    description {
+        grid-column: description;
+    }
+
+    // A column that sorts is a button with an arrow: the sorted one bright,
+    // with which way it runs
+    columns {
+        $sort-arrow-size: 12px;
+
+        // round a sorting column's words, for the keyboard's ring
+        $ring-room: 6px;
+
+        @include column-heads;
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-inline: -$ring-room;
+            padding: 0 $ring-room;
+
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: inherit;
+
+            background: none;
+            border: 0;
+
+            @include focus-ring-inside;
+
+            &::after {
+                content: "";
+
+                @include drawing.drawn(
+                    drawing.image(chrome.$sort-none),
+                    $sort-arrow-size
+                );
+            }
+        }
+
+        [aria-sort] button {
+            color: $text-bright;
+        }
+
+        [aria-sort="ascending"] button::after {
+            mask-image: drawing.image(chrome.$sort-asc);
+        }
+
+        [aria-sort="descending"] button::after {
+            mask-image: drawing.image(chrome.$sort-desc);
+        }
+
+        description {
+            @include narrower-than-a-tablet {
+                display: none;
+            }
+        }
+    }
+
+    search {
+        @include column-filters;
+    }
+
+    // Each filter under the column it narrows. Narrower than a tablet the two
+    // share the row, the search taking what the Type leaves
+    filters {
+        align-items: center;
+
+        input {
+            grid-column: name;
+        }
+
+        select {
+            grid-column: type;
+            text-transform: capitalize;
+        }
+
+        @include narrower-than-a-tablet {
+            display: flex;
+            gap: 12px;
+
+            input {
+                flex: 1;
+            }
+        }
+    }
+
+    skill {
+        padding-block: $row-inset;
+
+        @include table-row;
+        @include opens-its-page;
+
+        name {
+            @include row-name;
+        }
+
+        type {
+            @include skill-type;
+        }
+
+        // a cost of two words breaks between them, inside its column
+        cost {
+            @include skill-cost;
+            text-align: right;
+            white-space: normal;
+        }
+
+        description {
+            @include description;
+
+            @include narrower-than-a-tablet {
+                grid-column: name / -1;
+            }
+        }
+    }
+}
+
+main {
+    // A skill's own page: the skill, then who has it in a table as wide as
+    // the page
+    &:has(> skill) {
+        display: grid;
+        gap: 28px;
+        padding-top: $page-inset;
+    }
+
+    // headed by its name as the page's title, then its type and its cost
+    > skill {
+        display: grid;
+        gap: 14px;
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 10px 18px;
+        }
+
+        name {
+            flex-basis: 100%;
+
+            @include page-title;
+        }
+
+        type {
+            @include skill-type(18px);
+            font-size: $body-size;
+        }
+
+        cost {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+
+            @include skill-cost;
+
+            term {
+                @include field-label;
+            }
+        }
+
+        description {
+            max-width: 60ch;
+            font-size: 17px;
+        }
+    }
+
+    // who has the skill: the Personas that learn it, or for a skill no Persona
+    // learns, the party member who uses it
+    > learners,
+    > used-by {
+        display: grid;
+
+        header {
+            grid-column: 1 / -1;
+
+            @include section-label;
+        }
+    }
+
+    // Each Persona by the level it learns the skill at, as a Persona's moves
+    // are listed: the level, its card and name, then its Arcana. The rows run
+    // the page's width
+    > learners {
+        $level-column: [level] 56px;
+        $name-width: 280px;
+
+        grid-template-columns:
+            $level-column [card] auto [name] $name-width
+            [arcana] minmax(0, 1fr);
+        column-gap: 12px;
+
+        // on a phone the card alone carries the Arcana
+        @include phone-upright {
+            grid-template-columns: $level-column [card] auto [name] 1fr;
+
+            arcana {
+                @include unseen;
+            }
+        }
+
+        persona,
+        hidden {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: subgrid;
+
+            @include table-row;
+        }
+
+        persona {
+            @include opens-its-page;
+        }
+
+        name {
+            @include row-name;
+        }
+
+        arcana {
+            @include arcana-tag(14px);
+            color: $text-dim;
+        }
+
+        level {
+            @include figures($compact-size);
+            color: $text-dim;
+        }
+
+        // the learners the page hides lie face down
+        hidden {
+            color: $text-dim;
+
+            &::before {
+                content: "";
+                grid-column: card;
+
+                @include small-card;
+                @include card-back(4px, $edge-strong);
+            }
+
+            // turning them over is beside the point of the list, so its
+            // words sit where a learner's name would
+            button {
+                grid-column: name / -1;
+                justify-self: start;
+
+                padding: 0;
+
+                @include quiet-button;
+            }
+        }
+    }
+
+    > used-by party-member {
+        display: flex;
+
+        @include table-row;
+    }
+}

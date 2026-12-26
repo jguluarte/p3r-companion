@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { SKILL_TYPE } from "@constants";
 import { Skill } from "@js/skill/skill.js";
@@ -71,7 +77,7 @@ describe("the Skills page", () => {
     test("carries a skill's type for the stylesheet to colour", () => {
         render(Skills, { props: { data } });
 
-        const [heads, agi] = screen.getAllByRole("row");
+        const [heads, filters, agi] = screen.getAllByRole("row");
 
         expect(agi.dataset.type).toBe(SKILL_TYPE.fire);
     });
@@ -154,6 +160,15 @@ describe("sorting the Skills page", () => {
 });
 
 describe("filtering the Skills page", () => {
+    test("is done from a row of the table, under its heads", () => {
+        render(Skills, { props: { data } });
+
+        const [, filters] = screen.getAllByRole("row");
+
+        expect(within(filters).getAllByRole("searchbox")).toHaveLength(1);
+        expect(within(filters).getAllByRole("combobox")).toHaveLength(1);
+    });
+
     test("lists only the skills of the type chosen", async () => {
         render(Skills, { props: { data } });
 
