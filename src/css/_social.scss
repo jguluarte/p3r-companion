@@ -4,8 +4,7 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "arcana" as *;
-@use "drawings/drawing";
-@use "drawings/chrome";
+@use "icons" as *;
 
 // a bond's ranks, each a pip
 $ranks: 10;
@@ -27,7 +26,7 @@ $pip-cell: $pip-size + $pip-gap;
         var(--arcana-color) var(--filled),
         $edge var(--filled)
     );
-    mask: drawing.image(chrome.$pip) left / $cell 100% repeat-x;
+    mask: icon-file("pip") left / $cell 100% repeat-x;
 }
 
 // A card's least width. Every bond's reward and title fit on one line each

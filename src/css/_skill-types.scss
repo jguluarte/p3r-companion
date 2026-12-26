@@ -1,6 +1,7 @@
 @use "sass:map";
 @use "colors" as *;
 @use "type" as *;
+@use "icons" as *;
 @use "drawings/drawing";
 @use "drawings/skill-types" as drawings;
 
@@ -19,7 +20,7 @@
 @mixin skill-type-icon($size: 16px) {
     content: "";
 
-    @include drawing.drawn(var(--type-icon), $size);
+    @include icon(var(--type-icon), $size);
     color: var(--type-color);
 }
 

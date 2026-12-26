@@ -3,6 +3,7 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "icons" as *;
 @use "drawings/drawing";
 @use "drawings/chrome";
 
@@ -189,7 +190,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     &::-webkit-search-cancel-button {
         appearance: none;
 
-        @include drawing.drawn(drawing.image(chrome.$close), $field-icon-size);
+        @include icon(icon-file("close"), $field-icon-size);
         color: $text-dim;
         cursor: pointer;
     }

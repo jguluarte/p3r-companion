@@ -10,8 +10,7 @@
 @use "arcana" as *;
 @use "skill-types" as *;
 @use "time-of-day" as *;
-@use "drawings/drawing";
-@use "drawings/chrome";
+@use "icons" as *;
 
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
@@ -737,17 +736,17 @@ main {
                 content: "";
                 grid-area: sign;
 
-                @include drawing.drawn(var(--sign), $sign-size);
+                @include icon(var(--sign), $sign-size);
                 color: $text-faint;
             }
         }
 
         pair {
-            --sign: #{drawing.image(chrome.$plus)};
+            --sign: #{icon-file("plus")};
         }
 
         fusion {
-            --sign: #{drawing.image(chrome.$arrow-right)};
+            --sign: #{icon-file("arrow-right")};
         }
 
         // A Persona's card beside its name, with its level under the name:

@@ -4,6 +4,7 @@
 @use "colors" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "icons" as *;
 @use "drawings/drawing";
 @use "drawings/arcana" as drawings;
 
@@ -61,7 +62,7 @@ $numeral-gap: 10px;
 @mixin arcana-emblem($size) {
     content: "";
 
-    @include drawing.drawn(var(--arcana-emblem), $size);
+    @include icon(var(--arcana-emblem), $size);
     color: var(--arcana-color);
 }
 
@@ -170,7 +171,7 @@ compendium-card {
     &::before {
         content: "";
 
-        @include drawing.drawn(var(--arcana-emblem), $emblem-size);
+        @include icon(var(--arcana-emblem), $emblem-size);
     }
 
     &[data-registered="true"] {
