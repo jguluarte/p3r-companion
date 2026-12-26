@@ -65,4 +65,4 @@ when we roll over into main...that my saved data transitions correctly."
 ## Where it stops
 
 Ordinary PRs still go straight to main. The integration branch is for a body
-of work too large to fix inside one review, and there is one at a time.
+of work too large to fix inside one review.
