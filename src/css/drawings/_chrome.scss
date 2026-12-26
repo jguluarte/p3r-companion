@@ -1,19 +1,13 @@
-// TODO(#237 review): each icon here is an SVG. Make each one a real .svg
-// file of its own, in a folder, imported and maintained as one
-
-// The controls' own icons
+// The icons inside a text field and a select, drawn here as SVG so each can
+// be painted as the field's background, in a color given there. An icon
+// file in src/icons is painted through a mask on a pseudo-element, and a
+// text input or a select can't hold one
 
 // a magnifier, leading a name filter
 $search: (
     "<path fill-rule='evenodd' d='M10.2 2.2 a8 8 0 1 0 0.01 0 Z ",
     "M10.2 4.8 a5.4 5.4 0 1 0 0.01 0 Z'/>",
     "<path d='M14.6 16.6 L16.6 14.6 L22.2 20.2 L20.2 22.2 Z'/>"
-);
-
-// the tick in a checked box
-$check: (
-    "<path d='M9.2 20.2 L2.4 13.4 L4.6 11.2 L9.2 15.8 L19.4 4.4 ",
-    "L21.8 6.4 Z'/>"
 );
 
 // a select
