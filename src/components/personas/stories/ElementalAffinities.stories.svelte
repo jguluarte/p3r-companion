@@ -49,6 +49,7 @@
         <persona data-arcana={pixie.arcana}>
             <battle>
                 {#each pixies as persona (persona.name)}
+                    <title>{persona.name}</title>
                     <ElementalAffinities {persona} />
                 {/each}
             </battle>

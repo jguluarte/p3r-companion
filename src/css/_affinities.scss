@@ -2,6 +2,7 @@
 @use "colors" as *;
 @use "layout" as *;
 @use "type" as *;
+@use "surfaces" as *;
 @use "drawings/drawing";
 @use "drawings/elements" as drawings;
 
@@ -23,47 +24,55 @@ $affinity-stamps: (
     "drain": "heart",
 );
 
-// a normal affinity's icon, as a share of the stamp another would have
-$normal-icon-share: 0.72;
+// the mark that holds a stamp's place, as a share of the stamp
+$normal-mark-share: 0.22;
 
-// An element under an affinity: the affinity's stamp, cut from the element's
-// colour. --stamp-size is set by whatever lists the affinities
+// An element under an affinity. The element gives the colour and its icon;
+// the affinity gives the stamp, cut from that colour, and its word.
+// Whatever lists the affinities sets --icon-size and --stamp-size
 element {
     display: grid;
     justify-items: center;
 
-    &::before {
+    &::before,
+    &::after {
         content: "";
-        width: var(--stamp-size);
         aspect-ratio: 1;
 
         background: var(--element-color);
         mask: center / contain no-repeat;
     }
 
+    // the element's icon
+    &::before {
+        width: var(--icon-size);
+        mask-image: var(--element-icon);
+    }
+
+    // the affinity's stamp
+    &::after {
+        width: var(--stamp-size);
+    }
+
     @each $affinity, $stamp in $affinity-stamps {
-        &[data-affinity="#{$affinity}"]::before {
+        &[data-affinity="#{$affinity}"]::after {
             mask-image: url("../stamps/#{$stamp}.svg");
         }
     }
 
-    // with no affinity to show, the element's icon alone, as a column's head
-    &:not([data-affinity])::before {
-        mask-image: var(--element-icon);
+    // with no affinity to show, as a column's head, nothing is stamped
+    &:not([data-affinity])::after {
+        display: none;
     }
 
-    // no stamp: the element's icon, smaller and greyed, so it recedes
-    &[data-affinity="normal"]::before {
-        margin: calc((1 - $normal-icon-share) / 2 * var(--stamp-size));
-        width: calc($normal-icon-share * var(--stamp-size));
+    // normal has no stamp: a small grey diamond holds its place
+    &[data-affinity="normal"]::after {
+        $reach: $normal-mark-share * 50%;
+        $near: 50% - $reach;
+        $far: 50% + $reach;
 
-        background: tint(var(--element-color), 25%, $edge-strong);
-        mask-image: var(--element-icon);
-    }
-
-    // the only dimmed stamp
-    &[data-affinity="resist"]::before {
-        background: tint(var(--element-color), 62%);
+        background: $edge-strong;
+        clip-path: polygon(50% $near, $far 50%, 50% $far, $near 50%);
     }
 
     name {
@@ -72,19 +81,12 @@ element {
         text-transform: capitalize;
     }
 
-    // Weak is the one the player looks for: the only word in the element's
-    // colour
+    // under its stamp, in the element's colour as the stamp is
     affinity {
+        order: 1;
+
         @include tag-words(10px, 0.12em);
-        color: $text;
-    }
-
-    &[data-affinity="weak"] affinity {
         color: var(--element-color);
-    }
-
-    &[data-affinity="resist"] affinity {
-        color: $text-dim;
     }
 
     &[data-affinity="normal"] affinity {
@@ -92,9 +94,11 @@ element {
     }
 }
 
-// A Persona's affinities: a row of ten cells, each the affinity's stamp, the
-// element's name and the affinity's word. A phone lays them five to a row
+// A Persona's affinities, as a table of one row: each element heads its
+// column with its icon and name, and under the head's rule is the stamp and
+// word of the Persona's affinity to it. A phone lays them five to a row
 elemental-affinities {
+    --icon-size: 18px;
     --stamp-size: 36px;
 
     display: grid;
@@ -102,12 +106,24 @@ elemental-affinities {
 
     @media (width <= $page-width-phone) {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        row-gap: 12px;
+        row-gap: 20px;
     }
 
     element {
         align-content: start;
-        gap: 5px;
-        padding-block: 4px;
+    }
+
+    // The columns touch, so their heads' rules run on as one
+    name {
+        justify-self: stretch;
+        margin-block: 5px 10px;
+        padding-bottom: 7px;
+
+        text-align: center;
+        border-bottom: $rule;
+    }
+
+    affinity {
+        margin-top: 6px;
     }
 }
