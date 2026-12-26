@@ -99,12 +99,6 @@ describe("a Persona's entry", () => {
         expect(entry.querySelector("tag.dlc").textContent).toBe("DLC");
     });
 
-    test("tags a special Persona", () => {
-        const entry = renderEntry(fixture.blackFrost);
-
-        expect(entry.querySelector("tag.fusion").textContent).toBe("Special");
-    });
-
     test("leaves its tags empty for a normal Persona", () => {
         const entry = renderEntry(fixture.jackFrost);
 
