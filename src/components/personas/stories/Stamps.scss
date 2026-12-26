@@ -1,0 +1,85 @@
+@use "../../../css/layout" as *;
+@use "../../../css/type" as *;
+
+// each affinity's stamp as src/stamps/original keeps it
+$original-stamps: (
+    "weak": "broken-star",
+    "resist": "shield",
+    "null": "no-sign",
+    "repel": "rebound",
+    "drain": "heart",
+);
+
+// the sizes Stamps.stories.svelte names: the Persona list's, a Persona's
+// page's, and one large enough to see how a stamp is cut
+$stamp-sizes: (
+    "list": 22px,
+    "page": 36px,
+    "enlarged": 96px,
+);
+
+stamp-comparison {
+    $sample-gap: 10px;
+
+    display: grid;
+    padding-block: $page-inset;
+
+    note {
+        @include field-label;
+    }
+
+    stamp {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 48px;
+        padding-block: 20px;
+    }
+
+    header {
+        flex-basis: 100%;
+
+        @include section-label;
+    }
+
+    drawing {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        align-items: center;
+        gap: 12px 24px;
+    }
+
+    heading {
+        grid-column: 1 / -1;
+
+        @include column-label;
+    }
+
+    samples {
+        display: flex;
+        align-items: center;
+        gap: $sample-gap;
+    }
+
+    @each $size, $width in $stamp-sizes {
+        samples[data-size="#{$size}"] {
+            --stamp-size: #{$width};
+        }
+    }
+
+    // enlarged, one color shows the cut
+    samples[data-size="enlarged"] element:not(:first-child) {
+        display: none;
+    }
+
+    // a sample is a stamp alone
+    element::before,
+    element > * {
+        display: none;
+    }
+
+    @each $affinity, $stamp in $original-stamps {
+        [data-from="original"] [data-affinity="#{$affinity}"]::after {
+            mask-image: url("../../../stamps/original/#{$stamp}.svg");
+        }
+    }
+}
