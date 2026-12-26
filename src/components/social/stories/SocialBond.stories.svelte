@@ -35,7 +35,10 @@
     const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
     const showingRewards = new Game({ saveFile });
 
-    const arcanaHiddenCharacter =({ name }) => ({ name, character: "A friend" });
+    const arcanaHiddenCharacter = ({ name }) => ({
+        name,
+        character: "A friend",
+    });
     const eachRankInTurn = (index) => (index % MAX_RANK.SOCIAL) + 1;
 
     const everyArcana = () => [...page.data.arcana.values()];
