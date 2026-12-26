@@ -54,6 +54,15 @@ $section-gap: 28px;
     letter-spacing: $small-capitals-tracking;
 }
 
+// a page's own note under its title, such as the Social page's bonus
+@mixin page-note {
+    display: block;
+    padding: 6px 0 14px;
+
+    font: italic 400 #{$body-size}/#{$body-line} $serif;
+    color: $text-alt;
+}
+
 // a section's heading, standing on a rule
 @mixin section-heading {
     display: block;

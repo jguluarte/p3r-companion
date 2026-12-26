@@ -6,11 +6,7 @@
 @use "screen" as *;
 
 bonus {
-    display: block;
-    padding: 6px 0 14px;
-
-    font: italic 400 #{$body-size}/#{$body-line} $serif;
-    color: $text-alt;
+    @include page-note;
 }
 
 // The bonds as a ledger: one row to a bond, its rank counted out in the

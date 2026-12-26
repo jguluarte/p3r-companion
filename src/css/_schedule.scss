@@ -12,6 +12,9 @@ $persona-leave: 0.3s;
 // a day has at most this many times of day
 $times-of-day: 8;
 
+// its Show completed, then each time of day
+$day-rows: $times-of-day + 1;
+
 // between a line's box and its words, which start this far into the line
 $line-gap: 12px;
 $line-text-inset: $to-do-box-size + $line-gap;
@@ -56,7 +59,7 @@ month {
         }
 
         > header {
-            grid-row: 1 / span $times-of-day;
+            grid-row: 1 / span $day-rows;
             display: flex;
             flex-direction: column;
             padding-top: 9px;
@@ -88,6 +91,21 @@ month {
 
         &[aria-current="date"] > header date {
             color: $accent;
+        }
+
+        // shows or hides the day's completed lines, at the end of a row
+        // over them
+        > button {
+            grid-column: 2;
+            justify-self: end;
+            min-height: $touch-target;
+
+            @include plain-button;
+
+            @include phone {
+                display: block;
+                margin-left: auto;
+            }
         }
 
         time-of-day {

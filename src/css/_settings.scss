@@ -1,11 +1,21 @@
 @use "colors" as *;
 @use "controls" as *;
+@use "header" as *;
 @use "rules" as *;
 @use "sheet" as *;
 @use "type" as *;
 @use "screen" as *;
 
 $settings-glyph: 20px;
+
+// between the header and the settings hanging under it, and between the
+// settings and the bottom of the screen
+$settings-drop: 6px;
+
+// a setting that another one decides, such as Show all Personas under the
+// Spoilers' Show all
+$nested-setting-inset: 20px;
+$disabled-setting-opacity: 0.45;
 
 // the glyph alone, its touch target reaching the page's margin
 button.settings {
@@ -34,9 +44,10 @@ overlay:has(+ settings) {
 settings {
     position: absolute;
     z-index: $overlay-layer;
-    top: calc(100% + 6px);
+    top: calc(100% + $settings-drop);
     left: var(--page-margin);
     width: min($sheet-width, 100vw - 2 * var(--page-margin));
+    max-height: calc(100dvh - $header-height - 2 * $settings-drop);
     overflow: auto;
     overscroll-behavior: contain;
 
@@ -60,7 +71,9 @@ settings {
     }
 
     dlc-packs,
-    bond-rewards {
+    completed-activities,
+    bond-rewards,
+    spoilers {
         display: block;
 
         header {
@@ -79,7 +92,28 @@ settings {
 
             border-bottom: $hairline;
             cursor: pointer;
+
+            &:has(:disabled) {
+                cursor: default;
+                opacity: $disabled-setting-opacity;
+            }
         }
+    }
+
+    // Show all, then the settings it turns on together, set under it
+    spoilers label + label {
+        margin-left: $nested-setting-inset;
+    }
+
+    // the way to the Sources page, a row of its own under the settings
+    a {
+        display: flex;
+        align-items: center;
+        min-height: $touch-target;
+
+        @include link;
+
+        border-bottom: $hairline;
     }
 
     heading + dlc-packs header {

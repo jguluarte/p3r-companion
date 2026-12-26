@@ -1,0 +1,63 @@
+@use "rules" as *;
+@use "type" as *;
+@use "screen" as *;
+
+$source-gap: 12px;
+
+// above and below a site's name, so its touch target reaches past its line
+$source-inset: calc(($touch-target - $small-line) / 2);
+
+intro {
+    @include page-note;
+}
+
+// The Sources page as a ledger: what the data holds, then the sites it was
+// read from, a row each
+intro + ul {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    border-bottom: $hairline;
+
+    > li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: 24px;
+        padding: $source-gap 0;
+
+        border-top: $hairline;
+
+        @include phone {
+            display: block;
+        }
+    }
+
+    // the sites, a dot between each two, so a line that wraps starts with
+    // a site
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+
+        list-style: none;
+
+        @include margin-note;
+
+        li:not(:last-child)::after {
+            content: "·";
+            padding: 0 8px;
+        }
+    }
+
+    a {
+        display: inline-block;
+        margin-block: calc(-1 * $source-inset);
+        padding-block: $source-inset;
+
+        @include link;
+    }
+}
