@@ -11,15 +11,15 @@
     import {
         april22,
         april28,
-        april21WithPersonas,
+        april21WithFusions,
     } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
     import SchedulePage from "../../routes/+page.svelte";
 
-    const timeline = new Timeline([april21WithPersonas, april22, april28]);
+    const timeline = new Timeline([april21WithFusions, april22, april28]);
 
-    const [stayAwake] = april21WithPersonas.activities;
+    const [stayAwake] = april21WithFusions.activities;
     const [karaokeSolo] = april22.activities;
 
     const gameHaving = (completed, save) => {

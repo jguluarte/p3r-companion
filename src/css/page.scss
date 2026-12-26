@@ -2058,8 +2058,7 @@ month {
                 font-style: italic;
             }
 
-            &[data-type="persona"],
-            &[data-type="fusion"] {
+            &[data-type="persona"] {
                 display: grid;
                 grid-template-columns: 1fr auto;
                 margin: 4px 0;
@@ -2094,33 +2093,38 @@ month {
             @media (width <= $page-width-phone) {
                 padding-left: 10px;
             }
+
+            persona {
+                font-size: 14px;
+                border-left: 3px solid var(--arcana-color);
+
+                label {
+                    gap: 8px;
+                    padding: 12px 0 12px 8px;
+                }
+
+                input {
+                    width: 18px;
+                    height: 18px;
+                    border-color: var(--arcana-color);
+                    border-radius: 5px;
+
+                    &:checked + text {
+                        font-size: 13px;
+                    }
+                }
+            }
         }
 
         persona {
             display: grid;
             grid-template-rows: minmax(0, 1fr);
 
-            font-size: 14px;
-            border-left: 3px solid var(--arcana-color);
-
             // in em, so its text keeps this height as it shrinks
             line-height: $body-line-height * 1em;
 
             label {
-                gap: 8px;
-                padding: 12px 0 12px 8px;
                 transform-origin: top left;
-            }
-
-            input {
-                width: 18px;
-                height: 18px;
-                border-color: var(--arcana-color);
-                border-radius: 5px;
-
-                &:checked + text {
-                    font-size: 13px;
-                }
             }
 
             a {
@@ -2134,7 +2138,8 @@ month {
             }
         }
 
-        personas:not(.show-acquired) persona {
+        personas:not(.show-acquired) persona,
+        activity:not(.show-acquired) > persona {
             &.acquired:has(input:checked) {
                 display: none;
             }

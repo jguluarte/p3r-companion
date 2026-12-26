@@ -4,7 +4,7 @@
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import Compendium from "@components/personas/Compendium.svelte";
 
-    let { persona } = $props();
+    let { persona, children } = $props();
 
     const { compendium } = page.data.game;
 
@@ -28,6 +28,7 @@
         <Compendium {persona} />
 
         <text>
+            {@render children?.()}
             <PersonaLink {persona} />
             <level>Lv {persona.level}</level>
         </text>

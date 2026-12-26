@@ -24,7 +24,8 @@
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
-    const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
+    const personas = dayWith(raw.havePixie);
+    const fusion = dayWith(raw.fuseOmoikane);
     const registering = dayWith(raw.havePixieAndNekomata, raw.fuseOmoikane);
     const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
     const job = dayWith(raw.washDishes);
@@ -67,6 +68,12 @@
 <Story name="Personas" asChild>
     <main>
         <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story name="Fusion" asChild>
+    <main>
+        <Month days={[fusion]} />
     </main>
 </Story>
 
