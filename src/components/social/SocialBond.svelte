@@ -16,7 +16,7 @@
         <character>{arcana.character}</character>
         <arcana>{arcana.name}</arcana>
 
-        <rank style:--rank={rank}>
+        <rank data-rank={rank}>
             Rank <value>{rank}</value>/{MAX_RANK.SOCIAL}
         </rank>
 

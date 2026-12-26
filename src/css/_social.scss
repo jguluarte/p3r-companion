@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
 @use "type" as *;
@@ -6,6 +7,8 @@
 @use "drawings/drawing";
 @use "drawings/chrome";
 
+// a bond's ranks, each a pip on its card
+$ranks: 10;
 $pip-size: 7px;
 
 bonus {
@@ -85,13 +88,19 @@ social-bond {
             @include arcana-tag(14px);
         }
 
-        // "Rank 4/10" over ten pips, filled to the rank
+        // "Rank 4/10" over a pip for each rank, filled to the bond's own. A
+        // bond shown before it is formed has rank 0, and no pip filled
         rank {
             $pip-gap: 4px;
             $pip-cell: $pip-size + $pip-gap;
-            $filled: calc(var(--rank) * 10%);
 
             @include field-label;
+
+            @for $rank from 0 through $ranks {
+                &[data-rank="#{$rank}"] {
+                    --filled: #{math.percentage(math.div($rank, $ranks))};
+                }
+            }
 
             value {
                 @include figures;
@@ -101,14 +110,14 @@ social-bond {
             &::after {
                 content: "";
                 display: block;
-                width: 10 * $pip-cell;
+                width: $ranks * $pip-cell;
                 height: $pip-size;
                 margin: 6px auto 0;
 
                 background: linear-gradient(
                     90deg,
-                    var(--arcana-color) $filled,
-                    $edge $filled
+                    var(--arcana-color) var(--filled),
+                    $edge var(--filled)
                 );
                 mask: drawing.image(chrome.$pip) left / $pip-cell 100% repeat-x;
             }
