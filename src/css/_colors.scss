@@ -41,7 +41,9 @@ $gold: #fbd44b;
 $dawn-coral: #ff9e8d;
 $pale-mint: #98f1c6;
 
+$auburn-pale: #f7a656;
 $auburn: #e38d46;
+$auburn-deep: #c96d35;
 $flame-red: #ff5b44;
 $ice-blue: #58d2f8;
 $bolt-yellow: #e8f04a;
@@ -129,12 +131,12 @@ $arcana-colors: (
     "aeon": $pale-mint,
 );
 
-// Elements, keyed as constants.js names them. The three physical ones share
-// one auburn and are told apart by their icons
+// Elements, keyed as constants.js names them. The three physical ones are
+// one auburn in three shades, paler to deeper in the order they are listed
 $element-colors: (
-    "slash": $auburn,
+    "slash": $auburn-pale,
     "strike": $auburn,
-    "pierce": $auburn,
+    "pierce": $auburn-deep,
     "fire": $flame-red,
     "ice": $ice-blue,
     "elec": $bolt-yellow,
