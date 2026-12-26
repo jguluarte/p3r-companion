@@ -1,37 +1,27 @@
 <script>
     import { page } from "$app/state";
+    import { getContext } from "svelte";
 
     import Persona from "./Persona.svelte";
     import GenericActivity from "./Generic.svelte";
+    import { CompletedFilter } from "../completed-filter.svelte.js";
 
     let { activity } = $props();
 
-    const { game } = page.data;
-
-    let showAcquired = $state(false);
-    const onclick = () => showAcquired = !showAcquired;
+    const completedFilter = getContext(CompletedFilter.key);
+    const { delayHiding, shouldShowCompleted } = completedFilter;
 
     // Objects here really need to be backed by the compendium
     const byName = (p) => page.data.personas.get(p);
-    const inCompendium = (p) => game.compendium.has(p);
 
     const personas = $derived(activity.personas.map( byName ));
-    const count    = $derived(personas.filter( inCompendium ).length);
 
-    const buttonText = $derived(
-        showAcquired ? "Hide completed"
-                     : `Show completed (${count})`
-    );
+    const onchange = () => delayHiding(activity);
 </script>
 
 
-<GenericActivity {activity}>
-
-    {#if count}
-        <button aria-expanded={showAcquired} {onclick}>{buttonText}</button>
-    {/if}
-
-    <personas class:show-acquired={showAcquired}>
+<GenericActivity {activity} disabled>
+    <personas class:show-acquired={shouldShowCompleted(activity)} {onchange}>
         {#each personas as persona (persona.name)}
             <Persona {persona} />
         {/each}

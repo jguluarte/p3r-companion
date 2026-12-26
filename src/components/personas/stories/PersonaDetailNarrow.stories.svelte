@@ -3,7 +3,6 @@
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import * as fixture from "@js/persona/test/fixtures.js";
     import {
         iPhone,
         iPadPortrait,
@@ -14,8 +13,9 @@
 
     import PersonaDetail from "../PersonaDetail.svelte";
     import {
-        page,
+        onPage,
         onItsPage,
+        personaPage,
         loadNormalFusion,
         jackFrostWithPrerequisites,
     } from "./PersonaDetail.stories.svelte";
@@ -25,10 +25,10 @@
         component: PersonaDetail,
         render: onItsPage,
         beforeEach: loadNormalFusion,
-        args: { persona: fixture.jackFrost },
+        args: { name: "Jack Frost" },
         decorators: [onOfferedScreen],
         ...defaultView({
-            sveltekit_experimental: { state: { page } },
+            sveltekit_experimental: { state: { page: personaPage } },
             viewport: { options: { iPhone, iPadPortrait, iPhoneLandscape } },
         }),
     });
@@ -55,8 +55,6 @@
 <Story name="Battle" decorators={[tabsChooseStories]} />
 <Story name="Fusion" play={chooseFusion} decorators={[tabsChooseStories]} />
 
-<Story
-    name="Unmet prerequisites, Fusion"
-    args={{ persona: jackFrostWithPrerequisites }}
-    play={chooseFusion}
-/>
+<Story name="Unmet prerequisites, Fusion" play={chooseFusion} asChild>
+    {@render onPage(jackFrostWithPrerequisites)}
+</Story>

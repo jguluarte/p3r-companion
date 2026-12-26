@@ -37,6 +37,12 @@
             sveltekit_experimental: { state: { page: skillPage } },
         }),
     });
+
+    async function showHidden({ canvas, userEvent }) {
+        const name = "1 learner hidden.";
+
+        await userEvent.click(canvas.getByRole("button", { name }));
+    }
 </script>
 
 {#snippet onItsPage(args)}
@@ -54,6 +60,8 @@
 <Story name="Learned by Personas" args={{ name: "Zio" }} />
 
 <Story name="Some learners hidden" args={{ name: "Agi" }} />
+
+<Story name="Hidden learners shown" args={{ name: "Agi" }} play={showHidden} />
 
 <Story name="Used by a party member" asChild>
     {@render onPage(partyMemberSkill)}

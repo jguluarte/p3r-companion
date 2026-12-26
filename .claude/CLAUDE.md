@@ -141,6 +141,12 @@ From his reviews of the rebuild:
   that holds the data: "It is the sort of place where we wrap things
   together... I think it not owning all of the implementation bits as much
   helps to make it easier to understand."
+- The compendium owns fusion: "fusions belong to both persona and the
+  compendium", but "A persona shoudln't know the chart." A Persona knows its
+  special recipe, and "the compendium can still get that from the persona
+  when asked. then it can respect if I have unlocked them or not." What's
+  hidden by default can be shown on one page by a parameter, "kinda like the
+  skill detail page where I can show hidden recipes".
 - A search or filter shapes the one derived value the page reads, never a
   second value beside it: "it should affect the derived `personas` value that
   is used below. Not into a `listed` like you've done."

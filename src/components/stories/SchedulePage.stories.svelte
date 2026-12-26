@@ -7,14 +7,19 @@
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
-    import { april21, april22, april28 } from "@js/schedule/test/fixtures.js";
+    import { personas } from "@js/persona/test/fixtures.js";
+    import {
+        april22,
+        april28,
+        april21WithPersonas,
+    } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
     import SchedulePage from "../../routes/+page.svelte";
 
-    const timeline = new Timeline([april21, april22, april28]);
+    const timeline = new Timeline([april21WithPersonas, april22, april28]);
 
-    const [stayAwake] = april21.activities;
+    const [stayAwake] = april21WithPersonas.activities;
     const [karaokeSolo] = april22.activities;
 
     const gameHaving = (completed, save) => {
@@ -27,7 +32,8 @@
     };
 
     const onSchedule = (game) => {
-        const schedulePage = { route: { id: "/" }, data: { game, timeline } };
+        const data = { game, timeline, personas };
+        const schedulePage = { route: { id: "/" }, data };
 
         return { sveltekit_experimental: { state: { page: schedulePage } } };
     };
@@ -36,6 +42,8 @@
 
     const completedHidden = gameHaving(completed);
     const completedShown = gameHaving(completed, { show_completed: true });
+
+    const registered = gameHaving([], { persona: ["Pixie", "Nekomata"] });
 
     const { Story } = defineMeta({
         title: "Schedule page",
@@ -65,5 +73,11 @@
 <Story
     name="Completed shown on the current day"
     parameters={onSchedule(completedHidden)}
+    play={showCurrentDayCompleted}
+/>
+
+<Story
+    name="Completed by registering, shown on the current day"
+    parameters={onSchedule(registered)}
     play={showCurrentDayCompleted}
 />

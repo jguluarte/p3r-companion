@@ -12,7 +12,7 @@
     const { game } = page.data;
 
     const filter = getContext(CompletedFilter.key);
-    const { isShown, hasShownActivity } = filter;
+    const { shouldShow, hasActivityToShow } = filter;
 
     const weekdayOnly = { weekday: "short" };
 
@@ -21,7 +21,8 @@
 
     const isToday = $derived(day.date.getTime() === game.date.getTime());
 
-    const times = $derived(day.times.filter(hasShownActivity));
+    const times = $derived(day.times.filter(hasActivityToShow));
+    const activitiesToShow = ({ activities }) => activities.filter(shouldShow);
 
     const isShowingCompleted = $derived(filter.isShowingCompleted);
     const count = $derived(filter.countCompleted(day));
@@ -46,7 +47,7 @@
         {/if}
     </header>
 
-    {#if filter.canShowCompleted(day)}
+    {#if filter.shouldOfferShowCompleted(day)}
         <button aria-expanded={isShowingCompleted} {onclick}>
             {buttonText}
         </button>
@@ -54,7 +55,7 @@
 
     {#each times as section (section.time)}
         <DaySlice timeOfDay={section.time}>
-            {#each section.activities.filter(isShown) as activity (activity.id)}
+            {#each activitiesToShow(section) as activity (activity.id)}
                 <Activity {activity} />
             {/each}
         </DaySlice>

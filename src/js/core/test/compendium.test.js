@@ -50,3 +50,25 @@ describe("the compendium", () => {
         expect(save).toHaveBeenCalledTimes(1);
     });
 });
+
+describe("the compendium, asked about a line's Personas", () => {
+    const names = ["Pixie", "Nekomata"];
+
+    test("has every one once each is registered", () => {
+        const compendium = new Compendium(names, vi.fn());
+
+        expect(compendium.hasEvery(names)).toBe(true);
+    });
+
+    test("doesn't have every one while one isn't registered", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        expect(compendium.hasEvery(names)).toBe(false);
+    });
+
+    test("counts the ones registered", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        expect(compendium.countOf(names)).toBe(1);
+    });
+});

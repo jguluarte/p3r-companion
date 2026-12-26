@@ -9,7 +9,7 @@ export default defineConfig({
 
     test: {
         environment: "happy-dom",
-        include: ["src/**/test/*.test.js"],
+        include: ["src/**/test/*.test.js", ".config/storybook/test/*.test.js"],
         setupFiles: ["src/js/test/setup.js"],
     },
 });
