@@ -48,13 +48,20 @@ moving forward. I think you can maintain those without a PR moving forward."
 
 ## Merging
 
-The GitHub Actions minutes are used up until January 1, so CI's Lint job
-doesn't run on PRs. Merges are done from this machine, gated by a local
-check: before merging, the full suite (unit, lint, build, smoke) runs on the
-PR's latest commit merged with current main, and the PR merges only if all of
-it passes. If the PR or main changes after the check, it runs again. A GitHub
-Lint run that is missing, skipped or failed for lack of minutes doesn't block
-the merge. His review still comes first, as always.
+His review comes first. Then a PR merges only once two checks pass on its
+latest commit: the full suite (unit, lint, build, smoke) run locally on it
+merged with current main, run again if the PR or main changes; and a real
+run of CI's Lint job.
+
+CI's Lint job skips a draft PR, and marking the PR ready runs it: "Marking a
+PR ready is what fires the job." A green or skipped Lint on a draft means CI
+hasn't linted it: "A skipped lint run doesn't count as a pass, even though
+GitHub reports it as one."
+
+A ruleset on main requires the Lint check, with the repository admin on the
+bypass list so `.claude/` changes still go straight to main. Agents push and
+merge as his account, so the ruleset never stops their merges, and a skipped
+run satisfies it: the rule above is what holds a merge.
 
 ## Page comments
 
