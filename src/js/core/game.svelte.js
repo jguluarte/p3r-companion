@@ -11,6 +11,7 @@ export class Game {
 
     constructor({
         personas = [],
+        arcanaChart,
         bondRankUps,
         schedule,
         saveFile = new SaveFile(),
@@ -26,6 +27,8 @@ export class Game {
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),
         );
+
+        this.compendium.fuseFrom(arcanaChart, () => this.personas);
 
         this.#currentActivity = $derived(
             schedule.find((a) => !this.isCompleted(a)) ?? schedule.at(-1),

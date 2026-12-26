@@ -6,20 +6,20 @@
 
     let   { persona, ...panel } = $props();
 
-    const { personas } = page.data;
+    const { compendium } = page.data.game;
 </script>
 
 <FusionGroup
     title="Fuse me"
     intro="To fuse, you need the following:"
-    recipes={[persona.recipe]}
+    recipes={compendium.recipesFor(persona)}
     {...panel}
 >
 
     {#snippet row(recipe)}
         <special-recipe>
-            {#each recipe as name (name)}
-                <Ingredient persona={personas.get(name)} />
+            {#each recipe as ingredient (ingredient.name)}
+                <Ingredient persona={ingredient} />
             {/each}
         </special-recipe>
     {/snippet}
