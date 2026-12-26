@@ -76,7 +76,7 @@ export class Game {
     isCompleted = (activity) => {
         const isLogged = this.activities.isCompleted(activity);
 
-        return isLogged || this.#hasRegisteredAll(activity);
+        return isLogged || this.#hasEveryPersona(activity);
     };
 
     #hasPersonaPrerequisites = (persona) => {
@@ -93,10 +93,10 @@ export class Game {
 
     #isUncompleted = (activity) => !this.isCompleted(activity);
 
-    #hasRegisteredAll = ({ personas }) => {
+    #hasEveryPersona = ({ personas }) => {
         if (!personas) return false;
 
-        return personas.every((p) => this.compendium.personas.includes(p));
+        return this.compendium.hasEvery(personas);
     };
 
     get date() {

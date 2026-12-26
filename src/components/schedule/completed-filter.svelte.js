@@ -2,37 +2,37 @@ import { slide } from "svelte/transition";
 import { SvelteMap } from "svelte/reactivity";
 import { prefersReducedMotion } from "svelte/motion";
 
-export const HOLD = 2_000;
+export const HIDING_DELAY = 2_000;
 const LEAVE = 300;
 
 export class CompletedFilter {
     static key = Symbol("CompletedFilter");
 
     #game;
-    #timeouts = new SvelteMap();
+    #delays = new SvelteMap();
     #completedShownOn = $state(null);
 
     constructor(currentGame) {
         this.#game = $derived.by(currentGame);
     }
 
-    hold = (activity) => {
-        const release = () => this.#timeouts.delete(activity);
+    delayHiding = (activity) => {
+        const endDelay = () => this.#delays.delete(activity);
 
-        clearTimeout(this.#timeouts.get(activity));
-        this.#timeouts.set(activity, setTimeout(release, HOLD));
+        clearTimeout(this.#delays.get(activity));
+        this.#delays.set(activity, setTimeout(endDelay, HIDING_DELAY));
     };
 
-    isShown = (activity) => {
+    shouldShow = (activity) => {
         const isUncompleted = !this.#isCompleted(activity);
-        const isHeld = this.#timeouts.has(activity);
+        const isDelayed = this.#delays.has(activity);
 
-        return isUncompleted || isHeld || this.isCompletedShown(activity);
+        return isUncompleted || isDelayed || this.shouldShowCompleted(activity);
     };
 
-    hasShownActivity = ({ activities }) => activities.some(this.isShown);
+    hasActivityToShow = ({ activities }) => activities.some(this.shouldShow);
 
-    canShowCompleted(day) {
+    shouldOfferShowCompleted(day) {
         const areCompletedHidden = !this.#game.settings.shouldShowCompleted;
         const hasCompleted = this.countCompleted(day) > 0;
 
@@ -59,7 +59,7 @@ export class CompletedFilter {
         this.#completedShownOn = null;
     }
 
-    isCompletedShown = (activity) => {
+    shouldShowCompleted = (activity) => {
         const isOnShownDay =
             this.isShowingCompleted && this.#isCurrentDay(activity.date);
 
@@ -72,26 +72,25 @@ export class CompletedFilter {
         if (this.#isCompleted(activity)) return 1;
 
         const { personas = [] } = activity;
-        const { compendium } = this.#game;
 
-        return personas.filter((p) => compendium.personas.includes(p)).length;
+        return this.#game.compendium.countOf(personas);
     };
 
     #isCurrentDay = (date) => date.getTime() === this.#currentDay;
 
-    // the day shown keeps its place while a line just checked off on it
-    // is held, so the whole day leaves together
+    // the day shown keeps its place while hiding a line just checked off
+    // on it is delayed, so the whole day leaves together
     get #currentDay() {
         const shownOn = this.#completedShownOn;
         const gameDay = this.#game.date.getTime();
 
-        return this.#hasLineHeldOn(shownOn) ? shownOn : gameDay;
+        return this.#isHidingDelayedOn(shownOn) ? shownOn : gameDay;
     }
 
-    #hasLineHeldOn = (day) => {
+    #isHidingDelayedOn = (day) => {
         const isOnThatDay = (activity) => activity.date.getTime() === day;
 
-        return [...this.#timeouts.keys()].some(isOnThatDay);
+        return [...this.#delays.keys()].some(isOnThatDay);
     };
 }
 

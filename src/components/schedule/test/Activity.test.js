@@ -304,7 +304,7 @@ describe("registering a Persona from its line", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
         await fireEvent.click(pixieOnLine());
 
-        expect(completedFilter.isShown(fixture.havePixie)).toBe(true);
+        expect(completedFilter.shouldShow(fixture.havePixie)).toBe(true);
     });
 
     test("unregisters the Persona when it's cleared", async () => {

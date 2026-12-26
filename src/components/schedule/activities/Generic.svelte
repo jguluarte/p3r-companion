@@ -22,7 +22,7 @@
     function onchange(event) {
         const isChecked = event.currentTarget?.checked;
 
-        if (isChecked) completedFilter.hold(activity);
+        if (isChecked) completedFilter.delayHiding(activity);
 
         isChecked
             ? game.activities.complete(activity)

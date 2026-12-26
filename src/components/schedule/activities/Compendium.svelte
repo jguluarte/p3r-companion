@@ -8,19 +8,20 @@
 
     let { activity } = $props();
 
-    const { hold, isCompletedShown } = getContext(CompletedFilter.key);
+    const completedFilter = getContext(CompletedFilter.key);
+    const { delayHiding, shouldShowCompleted } = completedFilter;
 
     // Objects here really need to be backed by the compendium
     const byName = (p) => page.data.personas.get(p);
 
     const personas = $derived(activity.personas.map( byName ));
 
-    const onchange = () => hold(activity);
+    const onchange = () => delayHiding(activity);
 </script>
 
 
 <GenericActivity {activity}>
-    <personas class:show-acquired={isCompletedShown(activity)} {onchange}>
+    <personas class:show-acquired={shouldShowCompleted(activity)} {onchange}>
         {#each personas as persona (persona.name)}
             <Persona {persona} />
         {/each}

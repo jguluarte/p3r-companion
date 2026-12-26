@@ -23,6 +23,14 @@ export class Compendium {
         this.#save();
     }
 
+    hasEvery(names) {
+        return names.every((name) => this.#personas.has(name));
+    }
+
+    countOf(names) {
+        return names.filter((name) => this.#personas.has(name)).length;
+    }
+
     get personas() {
         return [...this.#personas];
     }
