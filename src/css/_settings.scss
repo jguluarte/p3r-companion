@@ -4,8 +4,6 @@
 @use "surfaces" as *;
 @use "controls" as *;
 @use "icons" as *;
-@use "drawings/drawing";
-@use "drawings/chrome";
 
 $tray-width: 380px;
 
@@ -19,7 +17,7 @@ app-header {
     // its drawing, so the drawing starts on the page's edge
     button.settings {
         $drawing-size: 22px;
-        $sliders: drawing.image(chrome.$settings);
+        $sliders: icon-file("settings");
 
         display: grid;
         place-items: center;

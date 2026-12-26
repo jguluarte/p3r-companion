@@ -191,7 +191,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     &::-webkit-search-cancel-button {
         appearance: none;
 
-        @include icon(drawing.image(chrome.$close), $field-icon-size);
+        @include icon(icon-file("close"), $field-icon-size);
         color: $text-dim;
         cursor: pointer;
     }
