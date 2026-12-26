@@ -186,6 +186,17 @@ $disabled-opacity: 0.45;
     text-decoration: line-through;
 }
 
+// a Schedule line, or an answer under it, shrinks and greys once done
+@mixin shrinks-when($done) {
+    transition-property: zoom, filter;
+    transition-duration: $completed-line-shrink;
+
+    &#{$done} {
+        zoom: $completed-line-size;
+        filter: grayscale(1);
+    }
+}
+
 @mixin check-box {
     $size: calc($touch-target / 2);
 
@@ -2034,13 +2045,7 @@ month {
         activity {
             --schedule-color: #{$plain};
 
-            transition-property: zoom, filter;
-            transition-duration: $completed-line-shrink;
-
-            &.completed {
-                zoom: $completed-line-size;
-                filter: grayscale(1);
-            }
+            @include shrinks-when(".completed");
 
             @each $type, $color in $schedule-color {
                 &[data-type="#{$type}"] {
@@ -2188,6 +2193,14 @@ month {
             }
 
             answer {
+                @include shrinks-when(":has(input:checked)");
+
+                label {
+                    align-items: center;
+                }
+            }
+
+            branch answer {
                 padding-left: 1em;
 
                 &::before {
