@@ -3,7 +3,6 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
-@use "motion" as *;
 @use "drawings/drawing";
 @use "drawings/chrome";
 
@@ -84,7 +83,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
         border-radius: 50%;
         transition-property: translate;
 
-        @include duration(0.15s);
+        transition-duration: var(--switch-slide);
     }
 
     &:checked {
