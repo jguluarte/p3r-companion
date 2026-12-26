@@ -424,3 +424,24 @@ describe("an activity's entry", () => {
         expect(() => schema.ActivityTypes.parse(buyTakoyaki)).toThrow(ZodError);
     });
 });
+
+describe("an activity, against another", () => {
+    const [stayAwake, reachFloor, reachLevel] = fixture.april21.activities;
+    const [karaokeSolo] = fixture.april22.activities;
+
+    test("is after one on an earlier day", () => {
+        expect(karaokeSolo.isAfter(reachLevel)).toBe(true);
+    });
+
+    test("isn't after one on a later day", () => {
+        expect(reachLevel.isAfter(karaokeSolo)).toBe(false);
+    });
+
+    test("is after one at an earlier time of the same day", () => {
+        expect(reachFloor.isAfter(stayAwake)).toBe(true);
+    });
+
+    test("isn't after one listed before it at the same time of day", () => {
+        expect(reachLevel.isAfter(reachFloor)).toBe(false);
+    });
+});

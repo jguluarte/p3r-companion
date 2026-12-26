@@ -327,6 +327,59 @@ describe("the game's date and time of day", () => {
     });
 });
 
+describe("an activity the game has reached", () => {
+    const { activities: schedule } = new Timeline([april21, april22]);
+    const [stayAwake, , reachLevel] = april21.activities;
+
+    test("is at the game's time of day", () => {
+        const game = new Game({ schedule });
+
+        expect(game.hasReached(stayAwake)).toBe(true);
+    });
+
+    test("is listed later at the game's time of day", () => {
+        const game = new Game({ schedule });
+
+        game.activities.complete(stayAwake);
+
+        expect(game.hasReached(reachLevel)).toBe(true);
+    });
+
+    test("is at an earlier time of the game's day", () => {
+        const game = new Game({ schedule });
+
+        game.activities.complete(stayAwake);
+
+        expect(game.hasReached(stayAwake)).toBe(true);
+    });
+
+    test("is on a day before the game's", () => {
+        const game = new Game({ schedule });
+
+        april21.activities.forEach((line) => game.activities.complete(line));
+
+        expect(game.hasReached(stayAwake)).toBe(true);
+    });
+});
+
+describe("an activity the game hasn't reached", () => {
+    const { activities: schedule } = new Timeline([april21, april22]);
+    const [, reachFloor] = april21.activities;
+    const [karaokeSolo] = april22.activities;
+
+    test("is at a later time of the game's day", () => {
+        const game = new Game({ schedule });
+
+        expect(game.hasReached(reachFloor)).toBe(false);
+    });
+
+    test("is on a day after the game's", () => {
+        const game = new Game({ schedule });
+
+        expect(game.hasReached(karaokeSolo)).toBe(false);
+    });
+});
+
 describe("an activity listing Personas, in the game", () => {
     const { pixie, nekomata } = fixture;
 
