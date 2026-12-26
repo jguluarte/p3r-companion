@@ -28,6 +28,6 @@
     </main>
 {/snippet}
 
-<Story name="Normal and DLC" args={{ personas }} />
+<Story name="Default" args={{ personas }} />
 
 <Story name="No Persona" args={{ personas: [] }} />
