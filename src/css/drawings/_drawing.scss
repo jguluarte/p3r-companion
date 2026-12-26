@@ -1,0 +1,63 @@
+@use "sass:string";
+
+// A drawing is a list of SVG shapes on a 24 by 24 grid: an icon or an
+// emblem. The page paints it through a mask, so one drawing takes any color
+// and no image file is needed.
+
+$grid: 24;
+
+@function -replaced($text, $search, $replacement) {
+    $at: string.index($text, $search);
+
+    @if not $at {
+        @return $text;
+    }
+
+    $before: string.slice($text, 1, $at - 1);
+    $after: string.slice($text, $at + string.length($search));
+
+    @return $before + $replacement + -replaced($after, $search, $replacement);
+}
+
+@function -joined($shapes) {
+    $svg: "";
+
+    @each $shape in $shapes {
+        $svg: $svg + $shape;
+    }
+
+    @return $svg;
+}
+
+// what a data URI can't hold as written
+$-escapes: (
+    "%": "%25",
+    "#": "%23",
+    "<": "%3C",
+    ">": "%3E",
+);
+
+// The drawing as an image. A mask takes it as it is; a background needs the
+// $color to paint it in
+@function image($shapes, $color: black) {
+    $namespace: "xmlns='http://www.w3.org/2000/svg'";
+    $view: "viewBox='0 0 #{$grid} #{$grid}'";
+    $paint: "fill='currentColor' color='#{$color}'";
+    $svg: "<svg #{$namespace} #{$view} #{$paint}>#{-joined($shapes)}</svg>";
+
+    @each $character, $code in $-escapes {
+        $svg: -replaced($svg, $character, $code);
+    }
+
+    @return url("data:image/svg+xml,#{$svg}");
+}
+
+// Paints $image in the element's own text color, $size square
+@mixin drawn($image, $size) {
+    flex: none;
+    width: $size;
+    aspect-ratio: 1;
+
+    background: currentcolor;
+    mask: $image center / contain no-repeat;
+}

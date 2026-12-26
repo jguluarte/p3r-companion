@@ -2,6 +2,7 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 
 * {
     box-sizing: border-box;
@@ -43,6 +44,25 @@ overlay {
 a {
     color: inherit;
     text-decoration: none;
+}
+
+button {
+    @include button;
+}
+
+// as wide as its column, with its margin outside
+input[type="search"] {
+    @include search-field;
+    width: calc(100% + 2 * $field-margin);
+}
+
+select {
+    @include select-field;
+}
+
+:focus-visible {
+    outline: $focus-ring-width solid $focus;
+    outline-offset: $focus-ring-offset;
 }
 
 // the browser hides a title outside the document's head
