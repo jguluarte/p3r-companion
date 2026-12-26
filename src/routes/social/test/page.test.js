@@ -16,14 +16,12 @@ vi.mock("$app/state", () => ({ page }));
 let data;
 
 beforeEach(() => {
-    data = {
-        game: new Game({ bondRankUps: [foolRank1, kazushi] }),
-        personas: new Map(),
-        arcana: new Map([
-            ["fool", arcana.fool],
-            ["chariot", arcana.chariot],
-        ]),
-    };
+    const game = new Game({
+        arcana: [arcana.fool, arcana.chariot],
+        bondRankUps: [foolRank1, kazushi],
+    });
+
+    data = { game, personas: new Map() };
 
     page.data = data;
 });
