@@ -157,10 +157,11 @@ body {
             }
 
             time-of-day {
-                // FIXME(#237 review): "This is not knowable." Name it the
-                // way `narrower-than-a-tablet` is named above: just
-                // descriptive enough to say what it means
-                @include time-of-day-name;
+                @include time-of-day-label;
+
+                &[data-time="dark_hour"] {
+                    @include dark-hour-label;
+                }
             }
         }
     }

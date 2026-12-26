@@ -17,12 +17,3 @@
 @mixin dark-hour-label {
     color: map.get($location-color, "tartarus");
 }
-
-// a <time-of-day> that holds its name alone, as beside a date
-@mixin time-of-day-name {
-    @include time-of-day-label;
-
-    &[data-time="dark_hour"] {
-        @include dark-hour-label;
-    }
-}
