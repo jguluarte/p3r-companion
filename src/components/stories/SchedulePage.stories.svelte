@@ -13,17 +13,18 @@
     import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { personas } from "@js/persona/test/fixtures.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         april22,
         april28,
-        april21WithPersonas,
+        april21WithFusions,
     } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
     import SchedulePage from "../../routes/+page.svelte";
 
     const fixtureDays = {
-        timeline: new Timeline([april21WithPersonas, april22, april28]),
+        timeline: new Timeline([april21WithFusions, april22, april28]),
         personas,
     };
 
@@ -35,7 +36,7 @@
         personas: new Map(everyPersona.map((p) => [p.name, p])),
     };
 
-    const [stayAwake] = april21WithPersonas.activities;
+    const [stayAwake] = april21WithFusions.activities;
     const [karaokeSolo] = april22.activities;
 
     const gameHaving = ({ timeline }, completed, save) => {
@@ -58,6 +59,7 @@
 
     const shown = { show_completed: true };
     const pixieAndNekomata = { persona: ["Pixie", "Nekomata"] };
+    const omoikane = { persona: ["Omoikane"] };
 
     const completedHidden = gameHaving(fixtureDays, completed);
     const completedShown = gameHaving(fixtureDays, completed, shown);
@@ -74,6 +76,19 @@
     const storyEventAhead = gameHaving(earliestDays, [storyEvent]);
     const answersAhead = gameHaving(earliestDays, [answersLine]);
     const registeredAhead = gameHaving(earliestDays, [], personasOnLine);
+
+    async function loadGameWaitingOnPixie({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: omoikane });
+        const arcanaChart = await loadArcanaChartFromYAML();
+
+        data.game = new Game({
+            personas: [...personas.values()],
+            arcanaChart,
+            schedule: fixtureDays.timeline.activities,
+            saveFile,
+        });
+    }
 
     const { Story } = defineMeta({
         title: "Schedule page",
@@ -131,4 +146,10 @@
 <Story
     name="Personas registered ahead"
     parameters={onSchedule(registeredAhead, earliestDays)}
+/>
+
+<Story
+    name="A fusion waiting on one ingredient"
+    parameters={onSchedule(null, fixtureDays)}
+    beforeEach={loadGameWaitingOnPixie}
 />

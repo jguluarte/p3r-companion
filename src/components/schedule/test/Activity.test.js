@@ -5,6 +5,7 @@ import { MAX_RANK } from "@constants";
 
 import { Game } from "@js/core/game.svelte.js";
 import { personas, pixie } from "@js/persona/test/fixtures.js";
+import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import * as model from "@js/schedule/activity.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
@@ -13,6 +14,7 @@ import { CompletedFilter } from "../completed-filter.svelte.js";
 import Activity from "@components/schedule/activities/Activity.svelte";
 
 const schedule = fixture.april21.activities;
+const arcanaChart = await loadArcanaChartFromYAML();
 
 const page = vi.hoisted(() => ({ data: {} }));
 
@@ -314,6 +316,18 @@ describe("a compendium's line", () => {
 describe("a fusion's line", () => {
     const activity = fixture.fuseOmoikane;
 
+    const jackFrostOnLine = () =>
+        screen.getByRole("checkbox", { name: "Jack Frost Lv 8" });
+
+    beforeEach(() => {
+        page.data.game = new Game({
+            personas: [...personas.values()],
+            arcanaChart,
+            schedule,
+        });
+        context = filterContext(page.data.game);
+    });
+
     test("is checked off by its tag and words", () => {
         render(Activity, { props: { activity }, context });
 
@@ -330,6 +344,31 @@ describe("a fusion's line", () => {
 
         expect(screen.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
         expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
+    });
+
+    test("can't register a Persona without its ingredients", () => {
+        render(Activity, { props: { activity }, context });
+
+        expect(jackFrostOnLine().disabled).toBe(true);
+    });
+
+    test("can register a Persona whose ingredients are registered", () => {
+        const { compendium } = page.data.game;
+
+        compendium.register(personas.get("Pixie"));
+        compendium.register(personas.get("Omoikane"));
+        render(Activity, { props: { activity }, context });
+
+        expect(jackFrostOnLine().disabled).toBe(false);
+    });
+
+    test("keeps a registered Persona checked without its ingredients", () => {
+        page.data.game.compendium.register(personas.get("Jack Frost"));
+
+        render(Activity, { props: { activity }, context });
+
+        expect(jackFrostOnLine().checked).toBe(true);
+        expect(jackFrostOnLine().disabled).toBe(false);
     });
 });
 

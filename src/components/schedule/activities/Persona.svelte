@@ -4,7 +4,7 @@
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import Compendium from "@components/personas/Compendium.svelte";
 
-    let { persona } = $props();
+    let { persona, disabled } = $props();
 
     const { compendium } = page.data.game;
 
@@ -25,7 +25,7 @@
     ontransitionend={acquire}
 >
     <label>
-        <Compendium {persona} />
+        <Compendium {persona} {disabled} />
 
         <text>
             <PersonaLink {persona} />

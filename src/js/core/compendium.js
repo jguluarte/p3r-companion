@@ -56,6 +56,12 @@ export class Compendium {
         return isEachFusable ? [ingredients] : [];
     }
 
+    canFuse(persona) {
+        const hasEach = (recipe) => recipe.every((p) => this.has(p));
+
+        return this.formulaFor(persona).some(hasEach);
+    }
+
     recipesUsing(persona, fusable = this.#unlocked()) {
         return this.#normalFusion.recipesUsing(persona, fusable);
     }

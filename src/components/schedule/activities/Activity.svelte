@@ -9,7 +9,7 @@
         [model.Social,     view.Stat],
         [model.Branched,   view.Branched],
         [model.Compendium, view.Compendium],
-        [model.Fusion,     view.Compendium],
+        [model.Fusion,     view.Fusion],
     ]);
 
     const View = $derived(

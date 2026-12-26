@@ -8,6 +8,7 @@
     import { Day } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Month from "../schedule/Month.svelte";
 
@@ -36,7 +37,8 @@
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
-    const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
+    const personas = dayWith(raw.havePixie);
+    const fusion = dayWith(raw.fuseOmoikane);
     const registering = dayWith(haveTen, raw.fuseOmoikane);
     const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
     const job = dayWith(raw.washDishes);
@@ -48,6 +50,7 @@
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
+    const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
 
     const acquired = (save) => {
         const saveFile = new SaveFile({ save });
@@ -56,6 +59,25 @@
 
         return { sveltekit_experimental: { state: { page } } };
     };
+
+    const onFuseLine = (save) => {
+        const page = { data: { personas: byName } };
+
+        return { save, sveltekit_experimental: { state: { page } } };
+    };
+
+    async function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: parameters.save });
+        const arcanaChart = await loadArcanaChartFromYAML();
+
+        data.game = new Game({
+            personas: everyPersona,
+            arcanaChart,
+            schedule: fusion.activities,
+            saveFile,
+        });
+    }
 </script>
 
 <Story name="Edges" asChild>
@@ -79,6 +101,28 @@
 <Story name="Personas" asChild>
     <main>
         <Month days={[personas]} />
+    </main>
+</Story>
+
+<Story
+    name="Fusion"
+    parameters={onFuseLine()}
+    beforeEach={loadGame}
+    asChild
+>
+    <main>
+        <Month days={[fusion]} />
+    </main>
+</Story>
+
+<Story
+    name="Fusion with its ingredients registered"
+    parameters={onFuseLine(ingredientsRegistered)}
+    beforeEach={loadGame}
+    asChild
+>
+    <main>
+        <Month days={[fusion]} />
     </main>
 </Story>
 

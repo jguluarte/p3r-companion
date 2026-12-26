@@ -2148,6 +2148,23 @@ month {
                 white-space: nowrap;
                 color: $text-color-alt;
             }
+
+            // a Persona to fuse whose ingredients aren't all registered
+            &:has(input:disabled) {
+                label {
+                    cursor: default;
+                }
+
+                input {
+                    border-color: $text-color-alt;
+                    border-style: dashed;
+                }
+
+                a {
+                    color: $text-color-alt;
+                    text-decoration-style: dashed;
+                }
+            }
         }
 
         personas:not(.show-acquired) persona {
