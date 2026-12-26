@@ -15,9 +15,9 @@
         Pages read to build and check the game data, by what each was used for
     </intro>
 
-    <ul>
+    <source-list role="list">
         {#each data.credits as credit (credit.data)}
-            <li>
+            <credit role="listitem">
                 {credit.data}
 
                 <ul>
@@ -25,7 +25,7 @@
                         <li><a href={url}>{siteOf(url)}</a></li>
                     {/each}
                 </ul>
-            </li>
+            </credit>
         {/each}
-    </ul>
+    </source-list>
 </section>

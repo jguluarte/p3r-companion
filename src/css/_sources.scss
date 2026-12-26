@@ -1,0 +1,39 @@
+@use "colors" as *;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+// The Sources page's list: each kind of data over the sites it was read from
+source-list {
+    display: block;
+
+    credit {
+        display: block;
+        padding-top: 10px;
+        border-bottom: $hairline;
+
+        @include row-name;
+    }
+
+    // the sites, side by side under their data
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 20px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    // A site, underlined at rest since it leaves the page, and as tall as a
+    // finger needs
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: $touch-target;
+
+        @include description;
+        text-decoration: underline 1px $edge-strong;
+        text-underline-offset: $underline-offset;
+    }
+}
