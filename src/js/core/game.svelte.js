@@ -28,7 +28,7 @@ export class Game {
         );
 
         this.#currentActivity = $derived(
-            schedule.find(this.#isUncompleted) ?? schedule.at(-1),
+            schedule.find((a) => !this.isCompleted(a)) ?? schedule.at(-1),
         );
     }
 
@@ -92,8 +92,6 @@ export class Game {
     #hasRequiredDLC = (persona) => {
         return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
-
-    #isUncompleted = (activity) => !this.isCompleted(activity);
 
     get date() {
         return this.#currentActivity.date;
