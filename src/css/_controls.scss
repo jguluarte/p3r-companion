@@ -97,11 +97,9 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     border-color: $on;
 }
 
-// FIXME(#237 review): "I don't understand". This comment and
-// `quiet-button` don't tell a reader what this button is
-// A button with no box, for what is beside the point of its line. What is
-// drawn as one sets its own inset
-@mixin quiet-button {
+// Only its words, dim and underlined, for an action beside the point of
+// its line. What is drawn as one sets its own inset
+@mixin text-button {
     font-weight: 500;
     color: $text-dim;
     text-decoration: underline 1px $edge-strong;

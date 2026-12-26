@@ -152,7 +152,7 @@ month {
             margin-top: 4px;
             padding: 4px 0;
 
-            @include quiet-button;
+            @include text-button;
 
             font-size: 12px;
             line-height: 1.25;
@@ -433,7 +433,7 @@ month {
                 button {
                     padding: 0 8px;
 
-                    @include quiet-button;
+                    @include text-button;
                     font-size: 14px;
                     white-space: nowrap;
                 }
