@@ -3,11 +3,15 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 @use "tables" as *;
 @use "tabs" as *;
 @use "tags" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
+@use "time-of-day" as *;
+@use "drawings/drawing";
+@use "drawings/chrome";
 
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
@@ -32,6 +36,7 @@ main {
         $card-width: 264px;
         $fusions-width: 342px;
         $section-gap: 24px;
+        $sign-size: 12px;
 
         display: grid;
         align-content: start;
@@ -526,6 +531,289 @@ main {
 
                 description {
                     @include description;
+                }
+            }
+        }
+
+        // ===========================
+        // Fusions
+        // ===========================
+
+        // Until it can be fused, what it waits on: each activity on its own
+        // row with when it happens, then each bond with the rank it needs.
+        // It is a panel where the fusion lists would be: as tall as its
+        // rows, up to the room it has, and scrolls inside past that
+        > prerequisites {
+            display: grid;
+            align-content: start;
+            padding: $panel-inset;
+
+            @include panel;
+
+            @include holds-a-persona {
+                align-self: start;
+                max-height: 100%;
+                overflow: auto;
+            }
+
+            title {
+                @include section-label;
+            }
+
+            activity,
+            bond {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 2px 10px;
+                padding-block: 10px;
+
+                @include list-row;
+            }
+
+            // when it happens: the date in figures, and the time of day as
+            // the Schedule names one
+            date {
+                margin-left: auto;
+
+                @include figures(14px);
+                color: $text-dim;
+            }
+
+            time-of-day {
+                @include time-of-day-name;
+            }
+
+            activity.completed {
+                @include completed;
+
+                date,
+                time-of-day {
+                    color: $text-faint;
+                }
+            }
+
+            arcana {
+                @include arcana-tag($compact-size);
+            }
+        }
+
+        // Two lists, each behind its tab: the pairs that make this Persona,
+        // and what it makes with a partner
+        fusions {
+            $list-least-width: 320px;
+            $list-gap: 24px;
+            $both-lists-least-width: 2 * $list-least-width + $list-gap;
+
+            // a list's air over its first line, and under its last
+            $list-inset: 4px;
+            $list-foot: 8px;
+
+            container: fusions / inline-size;
+            display: grid;
+            grid-template: auto minmax(0, 1fr) / 1fr 1fr;
+            column-gap: $list-gap;
+            align-content: start;
+
+            tablist {
+                grid-column: 1 / -1;
+
+                // with room for both panels each list is a panel
+                @include room-for-both-panels {
+                    @include joined-to-its-panel;
+                }
+
+                // inside the Fusion panel the lists' tabs stand on a rule,
+                // which the chosen tab breaks
+                @include one-panel-at-a-time {
+                    border-bottom: $box-border;
+
+                    [role="tab"] {
+                        margin-bottom: -$line-width;
+                    }
+                }
+            }
+
+            // Each list is as tall as its lines, up to the room its row has,
+            // and scrolls inside past that
+            group {
+                grid-column: 1 / -1;
+                display: grid;
+                align-content: start;
+                align-self: start;
+                max-height: 100%;
+                overflow: auto;
+
+                // with room for both panels a list is a panel of its own
+                @include room-for-both-panels {
+                    padding: $list-inset $panel-inset $list-foot;
+
+                    @include panel;
+                }
+
+                // Inside the Fusion panel a list has no frame of its own,
+                // so its rows get the panel's width. It scrolls, so it keeps
+                // its search's margin inside its edge
+                @include one-panel-at-a-time {
+                    margin-inline: -$field-margin;
+                    padding: $list-inset $field-margin $list-foot;
+                }
+
+                &[hidden] {
+                    display: none;
+                }
+            }
+
+            title {
+                display: none;
+            }
+
+            // Over the rows, which scroll under it: its margin takes the
+            // panel's fill. It stays against the list's edge, over the
+            // list's inset, so no row shows above it
+            input[type="search"] {
+                position: sticky;
+                top: -$list-inset;
+                z-index: 1;
+
+                border-color: $card-face;
+            }
+
+            // as tall as the search, so the rows start level in both lists
+            intro {
+                display: flex;
+                align-items: center;
+                min-height: $touch-target;
+
+                @include description;
+            }
+
+            // wide enough for both lists, they lie side by side on the
+            // Fusion panel under their names
+            @container fusions (width >= #{$both-lists-least-width}) {
+                tablist {
+                    display: none;
+                }
+
+                group {
+                    grid-row: 1 / -1;
+                    grid-column: auto;
+                    padding-block: 0;
+
+                    &[hidden] {
+                        display: grid;
+                    }
+                }
+
+                input[type="search"] {
+                    top: 0;
+                }
+
+                title {
+                    @include section-label;
+                }
+            }
+        }
+
+        // A recipe is a row of cards: this one and that one. The first
+        // half is wider by half the sign, so both names get the same room
+        pair,
+        fusion {
+            display: grid;
+            grid-template-columns: calc(50% + $sign-size / 2) minmax(0, 1fr);
+            gap: 8px;
+            padding-block: $row-inset;
+
+            @include list-row;
+
+            // what stands between the two: a plus for two ingredients, an
+            // arrow for what a partner makes
+            > :first-child::after {
+                content: "";
+                grid-area: sign;
+
+                @include drawing.drawn(var(--sign), $sign-size);
+                color: $text-faint;
+            }
+        }
+
+        pair {
+            --sign: #{drawing.image(chrome.$plus)};
+        }
+
+        fusion {
+            --sign: #{drawing.image(chrome.$arrow-right)};
+        }
+
+        // A Persona's card beside its name, with its level under the name:
+        // half a row is too narrow for a long name and a level on one line
+        ingredient,
+        result {
+            display: grid;
+            grid-template:
+                "card name" auto
+                "card level" auto
+                / auto minmax(0, 1fr);
+            align-content: center;
+            align-items: center;
+            gap: 2px 8px;
+
+            @include opens-its-page($raised);
+
+            compendium-card {
+                grid-area: card;
+            }
+
+            name {
+                grid-area: name;
+
+                @include row-name($compact-size, 1.2);
+                overflow-wrap: anywhere;
+            }
+
+            // the card carries the Arcana's color and emblem
+            arcana {
+                @include unseen;
+            }
+
+            level {
+                grid-area: level;
+
+                @include figures(12px);
+                line-height: 1;
+                color: $text-dim;
+            }
+
+            // which of a recipe's two the player holds shows at a glance:
+            // the level of one not registered steps back with its name
+            compendium-card[data-registered="false"] ~ level {
+                color: $text-faint;
+            }
+        }
+
+        // the first of a row holds the sign after it
+        pair > ingredient:first-child,
+        fusion > ingredient:first-child {
+            grid-template:
+                "card name sign" auto
+                "card level sign" auto
+                / auto minmax(0, 1fr) auto;
+        }
+
+        // A special recipe lists one ingredient to a row, with room for its
+        // level at the row's end
+        special-recipe {
+            display: grid;
+
+            ingredient {
+                grid-template:
+                    "card name level" auto
+                    / auto minmax(0, 1fr) auto;
+
+                @include list-row;
+
+                level {
+                    @include figures(14px);
                 }
             }
         }

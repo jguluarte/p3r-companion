@@ -21,7 +21,9 @@
         <activity class:completed={game.isCompleted(activity)}>
             {activity.text}
             <date>{activity.date.toLocaleDateString(LOCALE, MONTH_DAY)}</date>
-            <time-of-day>{TIME_OF_DAY_TEXT[activity.time]}</time-of-day>
+            <time-of-day data-time={activity.time}>
+                {TIME_OF_DAY_TEXT[activity.time]}
+            </time-of-day>
         </activity>
     {/each}
 
