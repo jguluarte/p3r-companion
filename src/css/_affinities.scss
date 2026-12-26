@@ -5,7 +5,15 @@
 @use "drawings/drawing";
 @use "drawings/elements" as drawings;
 
-@each $element, $color in $element-colors {
+// The physical elements share one auburn. Here a stamp's color alone names
+// its element, so each takes its own shade of it: slash lighter, strike the
+// auburn itself, pierce deeper
+$physical-shades: (
+    "slash": tint($auburn, 65%, $text-bright),
+    "pierce": tint($auburn, 85%, $table),
+);
+
+@each $element, $color in map.merge($element-colors, $physical-shades) {
     $icon: map.get(drawings.$element-icons, $element);
 
     [data-element="#{$element}"] {
