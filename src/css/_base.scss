@@ -75,6 +75,12 @@ select {
     outline-offset: $highlight-offset;
 }
 
+// A tab fills the header's bar, and a sort button the table's row of heads,
+// so their highlight is drawn inside them
+:is(nav a, columns button):focus-visible {
+    outline-offset: -$highlight;
+}
+
 // the browser hides a title outside the document's head
 title {
     display: block;

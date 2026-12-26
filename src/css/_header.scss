@@ -102,11 +102,6 @@ body {
                 letter-spacing: 0.01em;
                 color: $text-dim;
 
-                // a tab fills the bar, so its highlight is drawn inside it
-                &:focus-visible {
-                    outline-offset: -$highlight;
-                }
-
                 // a tab brightens, and is never underlined
                 &:hover,
                 &:focus-visible,
