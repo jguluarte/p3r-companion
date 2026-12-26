@@ -17,7 +17,7 @@ app-header {
     // its drawing, so the drawing starts on the page's edge
     button.settings {
         $drawing-size: 22px;
-        $sliders: icon-file("settings");
+        $icon: icon-file("settings");
 
         display: grid;
         place-items: center;
@@ -33,7 +33,7 @@ app-header {
         &::before {
             content: "";
 
-            @include icon($sliders, $drawing-size);
+            @include icon($icon, $drawing-size);
         }
 
         &:hover,
