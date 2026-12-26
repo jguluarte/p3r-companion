@@ -597,7 +597,11 @@ main {
             }
 
             time-of-day {
-                @include time-of-day-name;
+                @include time-of-day-label;
+
+                &[data-time="dark_hour"] {
+                    @include dark-hour-label;
+                }
             }
 
             activity.completed {

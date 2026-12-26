@@ -12,19 +12,8 @@ $check-box-size: 22px;
 // a control set by something else, there only to show its state
 $disabled-opacity: 0.45;
 
-// the keyboard's ring, and how far it stands off what it is round
-$focus-ring-width: 2px;
-$focus-ring-offset: 2px;
-
-// FIXME(#237 review): "wut?" Neither this comment nor
-// `focus-ring-inside` tells a reader what this is for
-// Something as tall as the bar or the table's head it is in has no room
-// round it, so its ring is drawn inside it
-@mixin focus-ring-inside {
-    &:focus-visible {
-        outline-offset: -$focus-ring-width;
-    }
-}
+// the keyboard's highlight, which stands off what it is round by its own width
+$highlight: 2px;
 
 // A field is drawn shorter than the target a finger gets
 $field-height: 36px;
@@ -66,9 +55,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
-// FIXME(#237 review): "what is a `switch`?" The name doesn't tell a reader
-// what this control is
-@mixin switch {
+@mixin toggle-switch {
     $track-width: $touch-target;
     $track-height: 26px;
     $thumb-inset: 3px;
@@ -112,23 +99,6 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
-// FIXME(#237 review): is this a general button? If something describes it
-// more accurately, without being weirdly verbose, name it that
-@mixin button {
-    min-height: $touch-target;
-    padding: 0 $button-inset;
-
-    font: 600 list.slash($compact-size, 1) $sans;
-    color: $text-bright;
-
-    background: $raised;
-    border: $box-border;
-    border-radius: $button-radius;
-    cursor: pointer;
-}
-
-// TODO(#237 review): check how `primary-button` is used. The name may be
-// okay, depending on its uses
 // the one a tray or a dialog is there for
 @mixin primary-button {
     color: $on-ink;
@@ -136,11 +106,9 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     border-color: $on;
 }
 
-// FIXME(#237 review): "I don't understand". This comment and
-// `quiet-button` don't tell a reader what this button is
-// A button with no box, for what is beside the point of its line. What is
-// drawn as one sets its own inset
-@mixin quiet-button {
+// Only its words, dim and underlined, for an action beside the point of
+// its line. What is drawn as one sets its own inset
+@mixin text-button {
     font-weight: 500;
     color: $text-dim;
     text-decoration: underline 1px $edge-strong;
@@ -175,7 +143,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
 
     // round its box, not its margin
     &:focus-visible {
-        outline-offset: calc($focus-ring-offset - $field-margin);
+        outline-offset: calc($highlight - $field-margin);
     }
 
     &::placeholder {
@@ -206,11 +174,8 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
-// FIXME(#237 review): the review proposed `@mixin dropdown` here with this
-// comment, ending in "??": the comment and the name `select-field` don't
-// make clear to a reader what this is
 // always prints what it is set to, then a chevron
-@mixin select-field {
+@mixin dropdown {
     $chevron-size: 12px;
 
     @include field;

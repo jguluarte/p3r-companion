@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "colors" as *;
 @use "layout" as *;
 @use "widths" as WIDTHS;
@@ -48,7 +49,16 @@ a {
 }
 
 button {
-    @include button;
+    min-height: $touch-target;
+    padding: 0 $button-inset;
+
+    font: 600 list.slash($compact-size, 1) $sans;
+    color: $text-bright;
+
+    background: $raised;
+    border: $box-border;
+    border-radius: $button-radius;
+    cursor: pointer;
 }
 
 // as wide as its column, with its margin outside
@@ -58,12 +68,18 @@ input[type="search"] {
 }
 
 select {
-    @include select-field;
+    @include dropdown;
 }
 
 :focus-visible {
-    outline: $focus-ring-width solid $focus;
-    outline-offset: $focus-ring-offset;
+    outline: $highlight solid $focus;
+    outline-offset: $highlight;
+}
+
+// A tab fills the header's bar, and a sort button the table's row of heads,
+// so their highlight is drawn inside them
+:is(nav a, columns button):focus-visible {
+    outline-offset: -$highlight;
 }
 
 // the browser hides a title outside the document's head

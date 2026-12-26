@@ -103,11 +103,6 @@ body {
                 letter-spacing: 0.01em;
                 color: $text-dim;
 
-                // FIXME(#237 review): "This is not knowable in this location
-                // like this." Name it the way `narrower-than-a-tablet` is
-                // named above: just descriptive enough to say what it means
-                @include focus-ring-inside;
-
                 // a tab brightens, and is never underlined
                 &:hover,
                 &:focus-visible,
@@ -158,10 +153,11 @@ body {
             }
 
             time-of-day {
-                // FIXME(#237 review): "This is not knowable." Name it the
-                // way `narrower-than-a-tablet` is named above: just
-                // descriptive enough to say what it means
-                @include time-of-day-name;
+                @include time-of-day-label;
+
+                &[data-time="dark_hour"] {
+                    @include dark-hour-label;
+                }
             }
         }
     }

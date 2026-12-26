@@ -5,7 +5,12 @@
 // FIXME(#237 review): "What is this for? What does this do for us?" A reader
 // can't tell from this file. It prints a time of day's name as a margin
 // note that never wraps, in Tartarus's color for the Dark Hour, for the
-// Schedule's times of day, the header and a Persona's prerequisites
+// Schedule's times of day, the header and a Persona's prerequisites.
+// The fix, in a later pass: "Why aren't shared things up at a higher level
+// such that it appropriately cascades?" is one top-level `time-of-day` rule.
+// The Schedule's markup changes first: there `<time-of-day>` holds the name
+// and the activities, so the rule's font, color and no-wrap would pass down
+// into the lines
 
 // A time of day's name is a note in the margin, wherever it is printed
 @mixin time-of-day-label {
@@ -16,13 +21,4 @@
 // the Dark Hour is Tartarus's, and takes its color
 @mixin dark-hour-label {
     color: map.get($location-color, "tartarus");
-}
-
-// a <time-of-day> that holds its name alone, as beside a date
-@mixin time-of-day-name {
-    @include time-of-day-label;
-
-    &[data-time="dark_hour"] {
-        @include dark-hour-label;
-    }
 }
