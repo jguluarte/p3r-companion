@@ -165,11 +165,8 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
-// FIXME(#237 review): the review proposed `@mixin dropdown` here with this
-// comment, ending in "??": the comment and the name `select-field` don't
-// make clear to a reader what this is
 // always prints what it is set to, then a chevron
-@mixin select-field {
+@mixin dropdown {
     $chevron-size: 12px;
 
     @include field;

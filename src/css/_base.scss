@@ -67,7 +67,7 @@ input[type="search"] {
 }
 
 select {
-    @include select-field;
+    @include dropdown;
 }
 
 :focus-visible {
