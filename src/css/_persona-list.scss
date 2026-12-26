@@ -72,7 +72,7 @@ persona-list {
         }
 
         elemental-affinities {
-            --stamp-size: 16px;
+            --icon-size: 16px;
         }
     }
 
@@ -93,7 +93,7 @@ persona-list {
         @include table-row;
         @include opens-its-page;
 
-        // A row is a layer of its own: a stamp lifted over the row's link
+        // A row is a layer of its own: a tile lifted over the row's link
         // stays under the list's head as the row scrolls beneath it
         isolation: isolate;
 
@@ -133,16 +133,16 @@ persona-list {
             @include figures;
         }
 
-        // in a row an affinity is its stamp alone, named by its hover text
+        // in a row an affinity is its tile alone, named by its hover text
         elemental-affinities {
-            --stamp-size: 22px;
+            --tile-size: 26px;
 
             name,
             affinity {
                 display: none;
             }
 
-            // where a pointer hovers, a stamp lies over the row's link, so
+            // where a pointer hovers, a tile lies over the row's link, so
             // its hover text still shows
             @media (hover: hover) {
                 element {

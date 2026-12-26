@@ -23,47 +23,75 @@ $affinity-stamps: (
     "drain": "heart",
 );
 
-// a normal affinity's icon, as a share of the stamp another would have
-$normal-icon-share: 0.72;
+// Every stamp is printed in one ink, the table's own color, on whichever
+// element's tile it lands
+$stamp-ink: $table;
 
-// An element under an affinity: the affinity's stamp, cut from the element's
-// colour. --stamp-size is set by whatever lists the affinities
+// how round a tile's corners are, and how much of it a stamp covers, each as
+// a share of the tile
+$tile-corner-share: 0.2;
+$stamp-share: 0.66;
+
+// An unstamped tile keeps a wash of its element's color and the element's
+// own icon, smaller than a stamp and faint
+$unstamped-wash: 10%;
+$unstamped-icon-tint: 45%;
+$unstamped-icon-share: 0.5;
+
+// An element under an affinity: a tile in the element's color, stamped with
+// the affinity in one ink. --tile-size is set by whatever lists the
+// affinities
 element {
     display: grid;
     justify-items: center;
 
-    &::before {
-        content: "";
-        width: var(--stamp-size);
+    tile {
+        display: grid;
+        place-items: center;
+        width: var(--tile-size);
         aspect-ratio: 1;
 
         background: var(--element-color);
-        mask: center / contain no-repeat;
+        border-radius: calc($tile-corner-share * var(--tile-size));
+
+        &::before {
+            content: "";
+            width: calc($stamp-share * var(--tile-size));
+            aspect-ratio: 1;
+
+            background: $stamp-ink;
+            mask: center / contain no-repeat;
+        }
     }
 
     @each $affinity, $stamp in $affinity-stamps {
-        &[data-affinity="#{$affinity}"]::before {
+        &[data-affinity="#{$affinity}"] tile::before {
             mask-image: url("../stamps/#{$stamp}.svg");
         }
     }
 
-    // with no affinity to show, the element's icon alone, as a column's head
+    // Normal: the element's tile as it is before an affinity stamps it, quiet
+    // beside the stamped ones
+    &[data-affinity="normal"] tile {
+        background: tint(var(--element-color), $unstamped-wash);
+
+        &::before {
+            width: calc($unstamped-icon-share * var(--tile-size));
+
+            background: tint(var(--element-color), $unstamped-icon-tint);
+            mask-image: var(--element-icon);
+        }
+    }
+
+    // with no affinity to show, the element's icon in its color, as a
+    // column's head. --icon-size is set by the head
     &:not([data-affinity])::before {
-        mask-image: var(--element-icon);
-    }
+        content: "";
+        width: var(--icon-size);
+        aspect-ratio: 1;
 
-    // no stamp: the element's icon, smaller and greyed, so it recedes
-    &[data-affinity="normal"]::before {
-        margin: calc((1 - $normal-icon-share) / 2 * var(--stamp-size));
-        width: calc($normal-icon-share * var(--stamp-size));
-
-        background: tint(var(--element-color), 25%, $edge-strong);
-        mask-image: var(--element-icon);
-    }
-
-    // the only dimmed stamp
-    &[data-affinity="resist"]::before {
-        background: tint(var(--element-color), 62%);
+        background: var(--element-color);
+        mask: var(--element-icon) center / contain no-repeat;
     }
 
     name {
@@ -72,19 +100,10 @@ element {
         text-transform: capitalize;
     }
 
-    // Weak is the one the player looks for: the only word in the element's
-    // colour
+    // every affinity's word in one style: its element's color
     affinity {
         @include tag-words(10px, 0.12em);
-        color: $text;
-    }
-
-    &[data-affinity="weak"] affinity {
         color: var(--element-color);
-    }
-
-    &[data-affinity="resist"] affinity {
-        color: $text-dim;
     }
 
     &[data-affinity="normal"] affinity {
@@ -92,10 +111,10 @@ element {
     }
 }
 
-// A Persona's affinities: a row of ten cells, each the affinity's stamp, the
-// element's name and the affinity's word. A phone lays them five to a row
+// A Persona's affinities: a row of ten cells, each the element's tile, its
+// name and the affinity's word. A phone lays them five to a row
 elemental-affinities {
-    --stamp-size: 36px;
+    --tile-size: 40px;
 
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -107,7 +126,7 @@ elemental-affinities {
 
     element {
         align-content: start;
-        gap: 5px;
+        gap: 6px;
         padding-block: 4px;
     }
 }

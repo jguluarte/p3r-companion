@@ -11,6 +11,7 @@
     title={label}
     role="img"
 >
+    <tile></tile>
     <name>{element}</name>
     <affinity>{affinity}</affinity>
 </element>
