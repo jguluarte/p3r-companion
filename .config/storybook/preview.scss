@@ -1,6 +1,58 @@
 @use "../../src/css/colors" as *;
+@use "../../src/css/type" as *;
 
 body {
     color-scheme: dark;
     background: $table;
+}
+
+// A sheet that sets each affinity's stamp as it was drawn beside the refined
+// one the page draws, large, then at a Persona page's and the list's sizes
+stamp-proofs {
+    $as-drawn: (
+        "weak": "broken-star",
+        "resist": "shield",
+        "null": "no-sign",
+        "repel": "rebound",
+        "drain": "heart",
+    );
+
+    display: grid;
+    gap: 20px;
+    padding: 32px;
+
+    proof {
+        display: grid;
+        grid-template-columns: 160px repeat(5, 120px);
+        align-items: end;
+    }
+
+    [data-size="large"] {
+        --icon-size: 96px;
+    }
+
+    [data-size="page"] {
+        --icon-size: 36px;
+    }
+
+    [data-size="list"] {
+        --icon-size: 24px;
+    }
+
+    [data-as-drawn="true"] {
+        @each $affinity, $stamp in $as-drawn {
+            element[data-affinity="#{$affinity}"]::after {
+                mask-image: url("./stamps-as-drawn/#{$stamp}.svg");
+            }
+        }
+    }
+
+    heading {
+        @include field-label;
+        align-self: center;
+    }
+
+    element name {
+        display: none;
+    }
 }
