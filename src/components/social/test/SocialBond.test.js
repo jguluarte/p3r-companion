@@ -67,11 +67,25 @@ describe("a Social Bond's shown rank 10 reward", () => {
         page.data.game = new Game({ saveFile });
     });
 
+    test("is printed inside the card", () => {
+        const bond = renderCard(fixture.fool);
+
+        expect(bond.querySelector("card > reward")).not.toBeNull();
+    });
+
     test("is titled as the rank 10 reward", () => {
         const card = renderCard(fixture.fool);
         const title = card.querySelector("reward title");
 
         expect(title.textContent).toBe("Rank 10 reward");
+    });
+
+    test("says its Social Bond lets you fuse a Persona", () => {
+        const card = renderCard(fixture.fool);
+
+        expect(card.querySelector("reward persona").textContent).toBe(
+            `You can fuse ${blackFrost.name}`,
+        );
     });
 
     test("links the Persona its Social Bond lets you fuse", () => {

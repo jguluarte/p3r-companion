@@ -21,6 +21,8 @@ $tray-radius: 12px;
 // a card's printed inner frame line, this far in from its edge
 $frame-inset: 5px;
 $frame-radius: 6px;
+$frame-line-width: 1px;
+$frame-line-color: tint(var(--arcana-color), 30%, $card-face);
 
 $panel-inset: 16px;
 $tray-inset: 20px;
@@ -47,7 +49,7 @@ $card-tall: 7;
         position: absolute;
         inset: $frame-inset;
 
-        border: 1px solid tint(var(--arcana-color), 30%, $card-face);
+        border: $frame-line-width solid $frame-line-color;
         border-radius: $frame-radius;
         pointer-events: none;
     }

@@ -20,20 +20,24 @@
             Rank <value>{rank}</value>/{MAX_RANK.SOCIAL}
         </rank>
 
+        {#if game.settings.shouldShowBondRewards}
+            <reward>
+                <title>Rank {MAX_RANK.SOCIAL} reward</title>
+
+                <persona>
+                    <aloud>You can</aloud> fuse
+                    <PersonaLink persona={rewardPersona} />
+                </persona>
+
+                {#if arcana.rewardItem}
+                    <item>
+                        <aloud>You also get the</aloud> item
+                        <name>{arcana.rewardItem}</name>
+                    </item>
+                {/if}
+            </reward>
+        {/if}
+
         <index aria-hidden="true"></index>
     </card>
-
-    {#if game.settings.shouldShowBondRewards}
-        <reward>
-            <title>Rank {MAX_RANK.SOCIAL} reward</title>
-
-            You can fuse <PersonaLink persona={rewardPersona} />
-
-            {#if arcana.rewardItem}
-                <item>
-                    You also get the item <name>{arcana.rewardItem}</name>
-                </item>
-            {/if}
-        </reward>
-    {/if}
 </social-bond>

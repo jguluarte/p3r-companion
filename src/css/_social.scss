@@ -11,6 +11,10 @@
 $ranks: 10;
 $pip-size: 7px;
 
+// The phone's card, and the narrowest that holds a bond's reward at a card's
+// shape. No wider screen deals one narrower
+$bond-width: 173px;
+
 bonus {
     display: block;
     margin-bottom: 20px;
@@ -20,13 +24,9 @@ bonus {
 
 social-bond-list {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax($bond-width, 1fr));
     align-items: start;
     gap: 20px 16px;
-
-    @include one-panel-at-a-time {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
 
     @media (width <= $page-width-phone) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -35,19 +35,42 @@ social-bond-list {
 }
 
 social-bond {
-    display: grid;
+    display: block;
 
-    // The bond's card, a card's shape exactly, with one fact in each zone:
-    // the index, the emblem, its Arcana, who the bond is with, its rank,
-    // and the index again
+    // its width is its card's, which the card's emblem grows by
+    container-type: inline-size;
+
+    // The bond's card, a card's shape exactly. Its first zone takes the room
+    // the rest leaves and holds the index and the emblem. Under it, a row
+    // each: its Arcana, who the bond is with, its rank, its rank 10 reward
+    // once Settings shows it, and the index again
     card {
+        $padding: 12px;
+
+        // The emblem's size, and its size over a reward, whose room comes
+        // out of the emblem. It grows to twice its size, or over a reward to
+        // the size that still clears the widest numeral beside it
         $emblem-size: 64px;
+        $emblem-size-over-reward: 44px;
+        $largest-emblem: 2 * $emblem-size;
+        $largest-emblem-over-reward: 96px;
+
+        // A card dealt wider than this is taller than its rows need, and its
+        // emblem takes the height the card gains
+        $emblem-grows-past: 190px;
+        $height-gained: calc(
+            math.div($card-tall, $card-wide) * (100cqi - $emblem-grows-past)
+        );
+
+        @function grown-with-the-card($size, $largest) {
+            @return clamp($size, calc($size + $height-gained), $largest);
+        }
 
         display: grid;
-        grid-template-rows: auto 1fr auto auto auto auto;
+        grid-template-rows: 1fr;
         justify-items: center;
         gap: 6px;
-        padding: 12px;
+        padding: $padding;
 
         @include card-shape;
 
@@ -57,6 +80,12 @@ social-bond {
 
         index {
             justify-self: start;
+
+            // in the zone's top corner, clear of the emblem
+            &:first-child {
+                grid-area: 1 / 1;
+                align-self: start;
+            }
 
             // The far corner repeats the emblem, turned as a card's is. A
             // turned numeral would read as another Arcana's
@@ -70,14 +99,26 @@ social-bond {
             }
         }
 
+        // at the zone's foot, over the title
         emblem {
-            align-self: center;
+            grid-area: 1 / 1;
+            align-self: end;
 
             &::before {
                 display: block;
 
-                @include arcana-emblem($emblem-size);
+                @include arcana-emblem(
+                    grown-with-the-card($emblem-size, $largest-emblem)
+                );
             }
+        }
+
+        // the card keeps its shape with a reward on it
+        &:has(reward) emblem::before {
+            width: grown-with-the-card(
+                $emblem-size-over-reward,
+                $largest-emblem-over-reward
+            );
         }
 
         // A card's title is the name of what the card is, and a bond's card
@@ -129,39 +170,78 @@ social-bond {
                 mask: drawing.image(chrome.$pip) left / $pip-cell 100% repeat-x;
             }
         }
-    }
 
-    // The rank 10 reward hangs under the card as a stub, so the card keeps
-    // its shape
-    reward {
-        display: block;
-        margin-inline: 10px;
-        padding: 8px 10px 10px;
+        // The rank 10 reward is the card's foot: under the rank it belongs
+        // to, as wide as the frame's line
+        reward {
+            $line-height: 17px;
 
-        font: 400 13px/1.35 $sans;
-        color: $text-dim;
+            justify-self: stretch;
+            margin: 2px (-($padding - $frame-inset - $frame-line-width)) 0;
 
-        border: $hairline;
-        border-top: 1px dashed $edge-strong;
-        border-radius: 0 0 $frame-radius $frame-radius;
+            // its label is set on a rule that is the frame's own line,
+            // crossing the card
+            title {
+                margin-bottom: 6px;
 
-        title {
-            @include field-label;
-        }
+                @include section-label;
+                gap: 8px;
 
-        // what the bond gives, each on a line of its own
-        a,
-        item name {
-            display: block;
-            color: $text;
-        }
+                &::before {
+                    content: "";
+                    flex: 1;
+                    height: $frame-line-width;
+                }
 
-        a {
-            font-weight: 600;
-        }
+                &::before,
+                &::after {
+                    background: $frame-line-color;
+                }
+            }
 
-        item {
-            display: block;
+            // What the bond gives, a line each: a word for what it is,
+            // then its name. The name goes under the word on a card too
+            // narrow for both
+            persona,
+            item {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                justify-content: center;
+                column-gap: 6px;
+
+                @include field-label;
+                line-height: $line-height;
+                text-transform: capitalize;
+                white-space: nowrap;
+            }
+
+            // a bond that gives no item keeps an item's room, so every
+            // card's rows stand level with the next card's
+            persona:last-child {
+                margin-bottom: $line-height;
+            }
+
+            // the rest of each sentence, read aloud and not drawn: a card
+            // has no room for it
+            aloud {
+                @include unseen;
+            }
+
+            a,
+            name {
+                color: $text;
+                text-transform: none;
+            }
+
+            a {
+                font-weight: 600;
+
+                // a short name is still a finger wide
+                &::before {
+                    inset-inline: -10px;
+                }
+            }
 
             name {
                 font-weight: 500;
