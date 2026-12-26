@@ -27,8 +27,8 @@ $affinity-stamps: (
 // the mark that holds a stamp's place, as a share of the stamp
 $normal-mark-share: 0.22;
 
-// An element under an affinity. The element gives the colour and its icon;
-// the affinity gives the stamp, cut from that colour, and its word.
+// An element under an affinity. The element gives the color and its icon;
+// the affinity gives the stamp, cut from that color, and its word.
 // Whatever lists the affinities sets --icon-size and --stamp-size
 element {
     display: grid;
@@ -65,7 +65,7 @@ element {
         display: none;
     }
 
-    // normal has no stamp: a small grey diamond holds its place
+    // normal has no stamp: a small gray diamond holds its place
     &[data-affinity="normal"]::after {
         $reach: $normal-mark-share * 50%;
         $near: 50% - $reach;
@@ -81,7 +81,7 @@ element {
         text-transform: capitalize;
     }
 
-    // under its stamp, in the element's colour as the stamp is
+    // under its stamp, in the element's color as the stamp is
     affinity {
         order: 1;
 
