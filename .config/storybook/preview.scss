@@ -6,6 +6,22 @@ body {
     background: $table;
 }
 
+// The other way round from the page: where an element has an affinity, its
+// icon is drawn in the element's shade and the stamp in the element's color
+shaded-icons {
+    display: contents;
+
+    element[data-affinity]:not([data-affinity="normal"]) {
+        &::before {
+            background: var(--element-shade);
+        }
+
+        &::after {
+            background: var(--element-color);
+        }
+    }
+}
+
 // A sheet that sets each affinity's stamp as it was drawn beside the refined
 // one the page draws, large, then at a Persona page's and the list's sizes
 stamp-proofs {

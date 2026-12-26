@@ -1,16 +1,35 @@
+@use "sass:color";
 @use "colors" as *;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
 @use "icons" as *;
 
-// An element is its color and its icon. The icon is the file
+// An element's shade is its color a step deeper in OKLCH: darker, and more
+// saturated, so the palest elements keep their tint
+$shade-lightness: -10%;
+$shade-chroma: 0.03;
+
+@function -shade($color) {
+    $shade: color.adjust(
+        $color,
+        $lightness: $shade-lightness,
+        $chroma: $shade-chroma,
+        $space: oklch
+    );
+    $shown: color.to-gamut($shade, $space: rgb, $method: local-minde);
+
+    @return color.to-space($shown, rgb);
+}
+
+// An element is its color, its shade and its icon. The icon is the file
 // src/icons/elements/ named as constants.js names the element: a flat
 // silhouette, or for ice and wind a few strokes, so it holds at 16px. The
 // three physical elements share a color and differ by shape
 @each $element, $color in $element-colors {
     [data-element="#{$element}"] {
         --element-color: #{$color};
+        --element-shade: #{-shade($color)};
         --element-icon: #{icon-file("elements/#{$element}")};
     }
 }
@@ -73,10 +92,10 @@ element {
         mask: var(--element-icon) center / var(--icon-size) no-repeat;
     }
 
-    // The affinity's stamp, on the icon's corner, in the page's text color so
-    // it stands apart from the lit icon it sits on, down to the list's size
+    // The affinity's stamp, on the icon's corner, in the element's shade so
+    // it stands apart from the icon it sits on, down to the list's size
     &::after {
-        background: $text;
+        background: var(--element-shade);
     }
 
     @each $affinity, $stamp in $affinity-stamps {

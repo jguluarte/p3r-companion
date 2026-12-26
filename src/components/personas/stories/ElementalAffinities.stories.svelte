@@ -80,6 +80,17 @@
     </main>
 </Story>
 
+<Story
+    name="Each affinity on every element, in the list, with a shaded icon"
+    asChild
+>
+    <main>
+        <shaded-icons>
+            <PersonaList personas={pixies} />
+        </shaded-icons>
+    </main>
+</Story>
+
 <Story name="Each stamp as drawn and as refined" asChild>
     <main>
         <stamp-proofs>
