@@ -105,9 +105,15 @@ settings {
             border-bottom: $hairline;
             cursor: pointer;
 
+            // A switch "Show all" holds on is dimmed alone: its words and
+            // the row's line stay readable
             &:has(:disabled) {
                 cursor: default;
-                opacity: $disabled-opacity;
+                color: $text-faint;
+
+                [role="switch"] {
+                    opacity: $disabled-opacity;
+                }
             }
         }
     }
