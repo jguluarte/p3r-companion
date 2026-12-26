@@ -90,8 +90,6 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
-// TODO(#237 review): check how `primary-button` is used. The name may be
-// okay, depending on its uses
 // the one a tray or a dialog is there for
 @mixin primary-button {
     color: $on-ink;
