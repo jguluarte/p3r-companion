@@ -45,9 +45,11 @@ $touch-target: 44px;
     }
 }
 
-// One line of text that is pressed: a finger reaches it a touch target tall,
-// past its line, and as wide where its words are shorter than that. The
-// keyboard's highlight stays round its words
+// Makes a line of text, such as a button that is only its words, easy for a
+// finger to press: an unseen area round the words is a touch target tall,
+// and a touch target wide where the words are narrower. The text itself
+// stays the size of its words, so the keyboard's highlight hugs the words,
+// not the larger area
 @mixin reaches-a-touch-target {
     position: relative;
 
