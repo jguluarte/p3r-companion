@@ -21,6 +21,8 @@
     {...attributes}
 ></compendium-card>
 
+<!-- FIXME(#237 review): "What is this?" A reader can't tell what the words
+     printed after the card are, or why they only show with `showLabel` -->
 {#if showLabel}
     {label}
 {/if}

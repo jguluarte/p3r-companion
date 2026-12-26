@@ -90,6 +90,10 @@ skill-list {
         // round a sorting column's words, for the keyboard's ring
         $ring-room: 6px;
 
+        // FIXME(#237 review): this kinda sucks too. Reading `column-heads`
+        // here, nothing says it makes this row stick under the header as the
+        // page scrolls, gives it the label type and the table's background,
+        // and rules its bottom only where the search scrolls away
         @include column-heads;
 
         button {
