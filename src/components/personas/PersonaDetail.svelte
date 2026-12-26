@@ -1,8 +1,7 @@
 <script>
-    import { getContext } from "svelte";
     import { page } from "$app/state";
 
-    import { NameInHeader } from "@components/name-in-header.svelte.js";
+    import PageName from "@components/PageName.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
@@ -14,8 +13,6 @@
     let { persona } = $props();
 
     const { game } = page.data;
-
-    const nameInHeader = getContext(NameInHeader.key);
 
     const id = $props.id();
 
@@ -31,9 +28,7 @@
     <identity>
         <header>
             <index aria-hidden="true"></index>
-            <name {@attach nameInHeader.whenOutOfView(persona.name)}>
-                {persona.name}
-            </name>
+            <PageName name={persona.name} />
 
             <facts>
                 <arcana>{persona.arcana}</arcana>
