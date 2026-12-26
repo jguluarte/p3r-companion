@@ -15,7 +15,7 @@
 
     const months = $derived(
         Map.groupBy(
-            timeline.days.filter(filter.hasShownActivity),
+            timeline.days.filter(filter.hasActivityToShow),
             ({ date }) => `${date.getYear()}-${date.getMonth()}`
         )
     );

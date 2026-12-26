@@ -8,7 +8,13 @@ import {
     test,
     vi,
 } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { SKILL_TYPE } from "@constants";
 import { Skill } from "@js/skill/skill.js";
@@ -68,6 +74,12 @@ function listedNames() {
 
 function hiddenNote() {
     return learnedBy().querySelector("hidden");
+}
+
+const hiddenCountButton = () => within(learnedBy()).queryByRole("button");
+
+async function showHidden() {
+    await fireEvent.click(hiddenCountButton());
 }
 
 describe("finding the skill a page names", () => {
@@ -177,6 +189,39 @@ describe("the Personas a skill's page hides", () => {
         const lines = [...learnedBy().children].map((line) => line.localName);
 
         expect(lines).toEqual(["header", "hidden"]);
+    });
+
+    test("join the list by level once the count is pressed", async () => {
+        game = new Game({ personas: [fixture.jackOLantern] });
+        renderSkill("Agi");
+
+        await showHidden();
+
+        expect(listedNames()).toEqual(["Nekomata", "Jack-o'-Lantern"]);
+    });
+
+    test("take the count away once they are listed", async () => {
+        renderSkill("Agi");
+
+        await showHidden();
+
+        expect(hiddenCountButton()).toBeNull();
+    });
+
+    test("are hidden again on a fresh page", async () => {
+        renderSkill("Agi");
+        await showHidden();
+        cleanup();
+
+        renderSkill("Agi");
+
+        expect(listedNames()).toEqual([]);
+    });
+
+    test("offer nothing to press where the game has every learner", () => {
+        renderSkill("Zio");
+
+        expect(hiddenCountButton()).toBeNull();
     });
 });
 

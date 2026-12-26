@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { nekomata, personas, pixie } from "@js/persona/test/fixtures.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
 
@@ -13,6 +14,7 @@ vi.mock("$app/state", () => ({ page }));
 
 let context;
 
+beforeEach(() => (page.data.personas = personas));
 beforeEach(() => (page.data.game = new Game()));
 beforeEach(() => (context = filterContext(page.data.game)));
 
@@ -80,5 +82,59 @@ describe("the current day's Show completed", () => {
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
         expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
+    });
+});
+
+describe("a day's line of Personas to register", () => {
+    const day = fixture.april21WithPersonas;
+
+    const line = { name: "persona Personas" };
+    const pixieOnLine = { name: "Pixie Lv 2" };
+    const showCompleted = { name: "Show completed (1)" };
+
+    const isHidden = (checkbox) => {
+        const persona = checkbox.closest("persona");
+
+        return persona.matches("personas:not(.show-acquired) .acquired");
+    };
+
+    beforeEach(() => {
+        page.data.game = new Game({ schedule: day.activities });
+        context = filterContext(page.data.game);
+    });
+
+    test("hides a registered Persona", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Day, { props: { day }, context });
+
+        expect(isHidden(screen.getByRole("checkbox", pixieOnLine))).toBe(true);
+    });
+
+    test("offers Show completed for a registered Persona on it", () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Day, { props: { day }, context });
+
+        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
+    });
+
+    test("shows a registered Persona while completed are shown", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Day, { props: { day }, context });
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        expect(isHidden(screen.getByRole("checkbox", pixieOnLine))).toBe(false);
+    });
+
+    test("is completed once its Personas are all registered", () => {
+        page.data.game.compendium.register(pixie);
+        page.data.game.compendium.register(nekomata);
+
+        render(Day, { props: { day }, context });
+
+        expect(screen.queryByRole("checkbox", line)).toBeNull();
+        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
     });
 });

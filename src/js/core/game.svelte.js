@@ -28,7 +28,7 @@ export class Game {
         );
 
         this.#currentActivity = $derived(
-            schedule.find(this.#isUncompleted) ?? schedule.at(-1),
+            schedule.find((a) => !this.isCompleted(a)) ?? schedule.at(-1),
         );
     }
 
@@ -73,6 +73,14 @@ export class Game {
         return Object.fromEntries(unmet);
     };
 
+    isCompleted = (activity) => {
+        const { personas } = activity;
+
+        if (personas) return this.compendium.hasEvery(personas);
+
+        return this.activities.isCompleted(activity);
+    };
+
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 
@@ -87,8 +95,6 @@ export class Game {
 
         return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
-
-    #isUncompleted = (activity) => !this.activities.isCompleted(activity);
 
     get date() {
         return this.#currentActivity.date;

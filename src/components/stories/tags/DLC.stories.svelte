@@ -7,7 +7,7 @@
     import PersonaList from "../../personas/PersonaList.svelte";
 
     const { Story } = defineMeta({
-        title: "Tags/DLC and Special",
+        title: "Tags/DLC",
         component: PersonaList,
         render: inMain,
         ...defaultView(),
@@ -22,4 +22,3 @@
 
 <Story name="All" args={{ personas: [arsene, blackFrost] }} />
 <Story name="DLC" args={{ personas: [arsene] }} />
-<Story name="Special" args={{ personas: [blackFrost] }} />

@@ -1,11 +1,18 @@
 <script>
     import { LOCALE } from "@constants";
+    import { afterNavigate } from "$app/navigation";
 
     import PageTitle from "@components/PageTitle.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
     let { data } = $props();
+
+    let shouldShowHidden = $state(false);
+
+    const showHidden = () => (shouldShowHidden = true);
+
+    afterNavigate(() => (shouldShowHidden = false));
 
     const skill = $derived(data.skill);
 
@@ -15,11 +22,14 @@
     const byName = (a, b) => a.name.localeCompare(b.name, LOCALE);
     const byLevel = (a, b) => levelLearned(a) - levelLearned(b) || byName(a, b);
 
+    const personas = $derived(
+        shouldShowHidden ? [...data.personas.values()] : data.game.personas
+    );
     const learners = $derived(
         [...data.personas.values()].filter(isLearner)
     );
     const filtered_learners = $derived(
-        data.game.personas.filter(isLearner).sort(byLevel)
+        personas.filter(isLearner).sort(byLevel)
     );
 
     const hiddenCount = $derived(learners.length - filtered_learners.length);
@@ -57,7 +67,11 @@
         {/each}
 
         {#if hiddenCount}
-            <hidden>{hiddenCount} {learnerWord(hiddenCount)} hidden.</hidden>
+            <hidden>
+                <button onclick={showHidden}>
+                    {hiddenCount} {learnerWord(hiddenCount)} hidden.
+                </button>
+            </hidden>
         {/if}
     </learners>
 {/if}

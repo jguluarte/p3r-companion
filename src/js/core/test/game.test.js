@@ -15,6 +15,8 @@ import {
     foolRank2,
     stayAwake,
     reachLevel,
+    april21WithPersonas,
+    havePixieAndNekomata,
 } from "@js/schedule/test/fixtures.js";
 
 describe("the game's DLC packs", () => {
@@ -322,5 +324,62 @@ describe("the game's date and time of day", () => {
 
         expect(game.date).toEqual(new Date(2009, 3, 21));
         expect(game.timeOfDay).toBe(TIME_OF_DAY.dark_hour);
+    });
+});
+
+describe("an activity listing Personas, in the game", () => {
+    const { pixie, nekomata } = fixture;
+
+    test("is completed once every Persona it lists is registered", () => {
+        const game = new Game();
+
+        game.compendium.register(pixie);
+        game.compendium.register(nekomata);
+
+        expect(game.isCompleted(havePixieAndNekomata)).toBe(true);
+    });
+
+    test("isn't completed while one of its Personas isn't registered", () => {
+        const game = new Game();
+
+        game.compendium.register(pixie);
+
+        expect(game.isCompleted(havePixieAndNekomata)).toBe(false);
+    });
+
+    test("isn't completed by being checked off in the save", () => {
+        const game = new Game();
+
+        game.activities.complete(havePixieAndNekomata);
+
+        expect(game.isCompleted(havePixieAndNekomata)).toBe(false);
+    });
+});
+
+describe("the game's date on a day listing Personas", () => {
+    const { pixie, nekomata } = fixture;
+    const days = [april21WithPersonas, april22];
+    const { activities: schedule } = new Timeline(days);
+
+    const lines = april21WithPersonas.activities;
+    const linesWithoutPersonas = lines.filter(({ personas }) => !personas);
+
+    test("moves past the day once its Personas are all registered", () => {
+        const game = new Game({ schedule });
+
+        linesWithoutPersonas.forEach((line) => game.activities.complete(line));
+        game.compendium.register(pixie);
+        game.compendium.register(nekomata);
+
+        expect(game.date).toEqual(new Date(2009, 3, 22));
+    });
+
+    test("stays on the day while one of its Personas isn't registered", () => {
+        const game = new Game({ schedule });
+
+        linesWithoutPersonas.forEach((line) => game.activities.complete(line));
+        game.compendium.register(pixie);
+
+        expect(game.date).toEqual(new Date(2009, 3, 21));
     });
 });

@@ -184,6 +184,11 @@ export const april21 = {
     dark_hour: [reachFloor, reachLevel],
 };
 
+export const april21WithPersonas = {
+    ...april21,
+    dark_hour: [reachFloor, reachLevel, havePixieAndNekomata],
+};
+
 export const april22 = {
     date: new Date("2009-04-22"),
     evening: [karaokeSolo],

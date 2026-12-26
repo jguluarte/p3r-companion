@@ -192,7 +192,7 @@ describe("the save file's compendium", () => {
     test("is empty on a device that has saved nothing", async () => {
         const { compendium } = await SaveFile.load();
 
-        expect(compendium.registered).toEqual([]);
+        expect(compendium.personas).toEqual([]);
     });
 
     test("holds the Personas the device saved", async () => {
@@ -266,7 +266,7 @@ describe("the save file's activities", () => {
         expect(reloaded.activities.isCompleted(stayAwake)).toBe(true);
     });
 
-    test("leave out an uncompleted activity on the next load", async () => {
+    test("leave out an incomplete activity on the next load", async () => {
         const { activities } = await SaveFile.load();
 
         activities.complete(stayAwake);
