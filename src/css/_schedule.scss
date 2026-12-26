@@ -11,6 +11,9 @@
 @use "arcana" as *;
 @use "time-of-day" as *;
 
+$persona-hold: 2s;
+$persona-leave: 0.3s;
+
 // a completed line on the Schedule, shrunk to this share of its size
 $completed-line-size: 0.75;
 $completed-line-shrink: 0.3s;
@@ -419,6 +422,221 @@ month {
                     background: none;
                     border-color: $completed-frame;
                 }
+            }
+
+            // the Personas a line asks for, under it
+            &[data-type="persona"],
+            &[data-type="fusion"] {
+                display: grid;
+                grid-template-columns: 1fr auto;
+
+                button {
+                    padding: 0 8px;
+
+                    @include quiet-button;
+                    font-size: 14px;
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        // Columns a Persona wide, as many as fit, so the Personas of one line
+        // stand under those of the line before
+        personas {
+            // its check box and card, then a name of ten letters with its
+            // level beside it
+            $persona-least-width: 184px;
+
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax($persona-least-width, 1fr)
+            );
+            column-gap: 12px;
+            padding-left: $line-text-inset;
+        }
+
+        // a Persona to register: the check box that registers it, then its
+        // card, which fills as the box is ticked
+        persona {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
+
+            label {
+                align-items: center;
+                transform-origin: top left;
+            }
+
+            text {
+                font-size: $compact-size;
+            }
+
+            a {
+                font-weight: 600;
+                color: $text-bright;
+
+                @include reaches-a-touch-target;
+            }
+
+            level {
+                @include field-label;
+                white-space: nowrap;
+            }
+
+            // A Persona to fuse that waits for its ingredients: its box
+            // can't be ticked yet, so its edge is broken and its name steps
+            // back
+            &:has(input:disabled) {
+                label {
+                    cursor: default;
+                }
+
+                input {
+                    border-style: dashed;
+                }
+
+                a {
+                    color: $text-dim;
+                }
+            }
+        }
+
+        personas:not(.show-acquired) persona {
+            &.acquired:has(input:checked) {
+                display: none;
+            }
+
+            &:not(.acquired):has(input:checked) {
+                grid-template-rows: minmax(0, 0fr);
+                transition-property: grid-template-rows;
+
+                &,
+                label {
+                    transition-delay: $persona-hold;
+
+                    @include lasts($persona-leave);
+                }
+
+                label {
+                    opacity: 0;
+                    scale: 0;
+                    transition-property: opacity, scale;
+                }
+            }
+        }
+
+        // What to answer, in the order asked: one answer to a row under the
+        // word that names them, each with a box to tick once it is given
+        answers {
+            // an answer's box, drawn a step smaller than its line's, and the
+            // one gap above each answer, under the label or the answer before
+            $answer-box-size: calc($check-box-size * 0.8);
+            $answer-gap: calc($answer-box-size / 2);
+
+            display: grid;
+            row-gap: $answer-gap;
+            padding: 0 0 10px $line-text-inset;
+
+            font: 500 14px $sans;
+            color: $text;
+
+            // names the answers under it, from their left edge
+            header {
+                @include group-label;
+            }
+
+            // a row as tall as its box, so the rows lie as close as their gap
+            answer {
+                line-height: $answer-box-size;
+
+                // its touch target reaches halfway to the next answer
+                label {
+                    position: relative;
+                    align-items: center;
+                    min-height: $answer-box-size;
+                    padding-block: 0;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: calc($answer-gap / -2) 0;
+                    }
+                }
+
+                // Given, its box and its words shrink where they are. The
+                // row stays as tall, so its touch target and the answers
+                // under it stay put
+                label > * {
+                    @include shrinks-when(":is(:checked, :checked + text)");
+                }
+
+                input {
+                    @include check-box($answer-box-size);
+
+                    // a given answer is struck as a done line's words are
+                    &:checked + text {
+                        @include completed;
+                    }
+                }
+
+                // centered on its box, where a line's words sit on a baseline
+                text {
+                    align-self: center;
+                    line-height: inherit;
+                }
+            }
+
+            // each way through a line that branches is a run of rows of its
+            // own, numbered from one
+            branch {
+                display: grid;
+                row-gap: inherit;
+                counter-reset: answer;
+            }
+
+            // an answer of a way has no box: it is led by its number in a
+            // ring the size of a box
+            branch answer {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                counter-increment: answer;
+
+                &::before {
+                    content: counter(answer);
+                    display: inline-grid;
+                    flex: none;
+                    place-items: center;
+                    width: $answer-box-size;
+                    height: $answer-box-size;
+
+                    @include figures(10px);
+                    font-weight: 700;
+                    line-height: 1;
+                    color: $text-dim;
+
+                    border-radius: 50%;
+                    box-shadow: inset 0 0 0 1px $edge-strong;
+                }
+            }
+
+            // "or" stands over each way after the first, as "Answers" stands
+            // over them all, with a gap more above it
+            or {
+                margin-top: $answer-gap;
+
+                @include group-label;
+            }
+        }
+
+        steps {
+            display: grid;
+            padding-left: $line-text-inset;
+
+            // a step is its words alone
+            input:checked + text {
+                @include completed;
             }
         }
     }

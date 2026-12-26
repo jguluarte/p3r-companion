@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { MAX_RANK } from "@constants";
 
@@ -179,6 +185,18 @@ describe("an activity's answers", () => {
             ["1", "Any"],
             ["2", "1", "Any"],
         ]);
+    });
+
+    test('in branches say "or" between one branch and the next', () => {
+        const activity = fixture.practiceWithTeammate;
+        render(Activity, { props: { activity } });
+
+        const answers = screen.getByText("Answers").parentElement;
+        const [first, second] = answers.querySelectorAll("branch");
+        const or = within(answers).getByText("or");
+
+        expect(first.nextElementSibling).toBe(or);
+        expect(or.nextElementSibling).toBe(second);
     });
 
     test("can't share a line with the Personas its view draws", () => {
