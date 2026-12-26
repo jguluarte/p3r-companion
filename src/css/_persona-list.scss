@@ -65,7 +65,7 @@ persona-list {
     }
 
     columns {
-        @include column-heads;
+        @include column-headers;
 
         // over a Persona's card and name
         heading {

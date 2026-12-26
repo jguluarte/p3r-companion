@@ -87,11 +87,11 @@ skill-list {
     columns {
         $sort-arrow-size: 12px;
 
-        // FIXME(#237 review): this kinda sucks too. Reading `column-heads`
+        // FIXME(#237 review): this kinda sucks too. Reading `column-headers`
         // here, nothing says it makes this row stick under the header as the
         // page scrolls, gives it the label type and the table's background,
         // and rules its bottom only where the search scrolls away
-        @include column-heads;
+        @include column-headers;
 
         button {
             display: flex;
