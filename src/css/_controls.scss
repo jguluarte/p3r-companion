@@ -90,21 +90,6 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     }
 }
 
-// FIXME(#237 review): is this a general button? If something describes it
-// more accurately, without being weirdly verbose, name it that
-@mixin button {
-    min-height: $touch-target;
-    padding: 0 $button-inset;
-
-    font: 600 list.slash($compact-size, 1) $sans;
-    color: $text-bright;
-
-    background: $raised;
-    border: $box-border;
-    border-radius: $button-radius;
-    cursor: pointer;
-}
-
 // TODO(#237 review): check how `primary-button` is used. The name may be
 // okay, depending on its uses
 // the one a tray or a dialog is there for
