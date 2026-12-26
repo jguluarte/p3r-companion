@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
 import { Timeline } from "@js/schedule/timeline.js";
-import { HOLD } from "@components/schedule/completed-filter.svelte.js";
+import { HIDING_DELAY } from "@components/schedule/completed-filter.svelte.js";
 import { april21, april22, april28 } from "@js/schedule/test/fixtures.js";
 
 import Schedule from "../+page.svelte";
@@ -104,7 +104,7 @@ describe("with reduced motion, an activity checked off on the Schedule", () => {
         device.prefersReducedMotion = "no-preference";
     });
 
-    test("stays, checked off, as its hold starts", async () => {
+    test("stays, checked off, as its hiding is delayed", async () => {
         renderSchedule();
 
         await fireEvent.click(screen.getByRole("checkbox", reachFloorLine));
@@ -112,37 +112,37 @@ describe("with reduced motion, an activity checked off on the Schedule", () => {
         expect(screen.getByRole("checkbox", reachFloorLine).checked).toBe(true);
     });
 
-    test("leaves at once when its hold is over", async () => {
+    test("leaves at once when the delay is over", async () => {
         renderSchedule();
 
         await fireEvent.click(screen.getByRole("checkbox", reachFloorLine));
-        await vi.advanceTimersByTimeAsync(HOLD);
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
 
         expect(screen.queryByRole("checkbox", reachFloorLine)).toBeNull();
     });
 
-    test("stays when it's cleared during its hold", async () => {
+    test("stays when it's cleared during the delay", async () => {
         renderSchedule();
 
         const reachFloorBox = screen.getByRole("checkbox", reachFloorLine);
 
         await fireEvent.click(reachFloorBox);
         await fireEvent.click(reachFloorBox);
-        await vi.advanceTimersByTimeAsync(HOLD);
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
 
         expect(screen.getAllByRole("checkbox", reachFloorLine)).toHaveLength(1);
     });
 
-    test("stays a whole hold once it's checked off again", async () => {
+    test("stays a whole delay once it's checked off again", async () => {
         renderSchedule();
 
         const reachFloorBox = screen.getByRole("checkbox", reachFloorLine);
 
         await fireEvent.click(reachFloorBox);
-        await vi.advanceTimersByTimeAsync(HOLD / 2);
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY / 2);
         await fireEvent.click(reachFloorBox);
         await fireEvent.click(reachFloorBox);
-        await vi.advanceTimersByTimeAsync(HOLD - 1);
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
 
         expect(screen.getAllByRole("checkbox", reachFloorLine)).toHaveLength(1);
     });

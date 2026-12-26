@@ -265,7 +265,7 @@ export class SaveFile {
 
     #write = () => {
         const save = {
-            persona: this.compendium.registered,
+            persona: this.compendium.personas,
             log: this.activities.ids,
             owned_dlc: this.dlc.ids,
             ...this.settings.saved,

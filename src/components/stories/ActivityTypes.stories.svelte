@@ -25,6 +25,7 @@
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
     const personas = dayWith(raw.havePixie, raw.fuseOmoikane);
+    const registering = dayWith(raw.havePixieAndNekomata, raw.fuseOmoikane);
     const answers = dayWith(raw.kazushi, raw.practiceWithTeammate);
     const job = dayWith(raw.washDishes);
     const requests = dayWith(raw.findKey, raw.readRequests);
@@ -33,13 +34,12 @@
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 
-    const showAcquired = (main) =>
-        main.querySelector("activity > button").click();
+    const pixieRegistered = { persona: ["Pixie"] };
+    const pixieShown = { ...pixieRegistered, show_completed: true };
 
-    const acquired = (...names) => {
-        const save = { persona: names };
+    const acquired = (save) => {
         const saveFile = new SaveFile({ save });
-        const game = new Game({ saveFile });
+        const game = new Game({ saveFile, schedule: registering.activities });
         const page = { data: { game, personas: fixture.personas } };
 
         return { sveltekit_experimental: { state: { page } } };
@@ -100,14 +100,18 @@
     </main>
 </Story>
 
-<Story name="Acquired Personas shown" parameters={acquired("Pixie")} asChild>
-    <main {@attach showAcquired}>
-        <Month days={[personas]} />
+<Story name="Acquired Personas shown" parameters={acquired(pixieShown)} asChild>
+    <main>
+        <Month days={[registering]} />
     </main>
 </Story>
 
-<Story name="Acquired Personas hidden" parameters={acquired("Pixie")} asChild>
+<Story
+    name="Acquired Personas hidden"
+    parameters={acquired(pixieRegistered)}
+    asChild
+>
     <main>
-        <Month days={[personas]} />
+        <Month days={[registering]} />
     </main>
 </Story>

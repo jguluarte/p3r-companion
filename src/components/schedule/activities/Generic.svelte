@@ -7,7 +7,7 @@
     import Answers from "./Answers.svelte";
     import { CompletedFilter, leave } from "../completed-filter.svelte.js";
 
-    let   { activity, withTitle, children, ...rest } = $props();
+    let   { activity, withTitle, children, disabled, ...rest } = $props();
 
     const { game } = page.data;
     const completedFilter = getContext(CompletedFilter.key);
@@ -17,12 +17,12 @@
         throw new Error(`"${activity.text}" has answers and children`);
 
     const details = $derived(activity.answers ? answers : children);
-    const isCompleted = $derived(game.activities.isCompleted(activity));
+    const isCompleted = $derived(game.isCompleted(activity));
 
     function onchange(event) {
         const isChecked = event.currentTarget?.checked;
 
-        if (isChecked) completedFilter.hold(activity);
+        if (isChecked) completedFilter.delayHiding(activity);
 
         isChecked
             ? game.activities.complete(activity)
@@ -42,7 +42,7 @@
     {...rest}
 >
     <label>
-        <input type="checkbox" checked={isCompleted} {onchange} />
+        <input type="checkbox" checked={isCompleted} {disabled} {onchange} />
 
         <text>
             {#if tags} <Tags {tags} /> {/if}

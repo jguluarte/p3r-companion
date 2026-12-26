@@ -192,7 +192,7 @@ describe("the save file's compendium", () => {
     test("is empty on a device that has saved nothing", async () => {
         const { compendium } = await SaveFile.load();
 
-        expect(compendium.registered).toEqual([]);
+        expect(compendium.personas).toEqual([]);
     });
 
     test("holds the Personas the device saved", async () => {
