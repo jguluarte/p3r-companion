@@ -18,9 +18,6 @@
 
     <PersonaList {personas}>
         {#snippet search()}
-            <!-- FIXME(#237 review): a signature or a condition stays on one
-                 line, and this `<input>` is spread over five. Prettier wraps
-                 it: on one line it is 89 columns, over its 80 -->
             <input
                 type="search"
                 placeholder="Filter by name"
