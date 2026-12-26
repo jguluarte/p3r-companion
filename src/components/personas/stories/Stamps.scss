@@ -19,8 +19,6 @@ $stamp-sizes: (
 );
 
 stamp-comparison {
-    $sample-gap: 10px;
-
     display: grid;
     padding-block: $page-inset;
 
@@ -57,7 +55,7 @@ stamp-comparison {
     samples {
         display: flex;
         align-items: center;
-        gap: $sample-gap;
+        gap: 10px;
     }
 
     @each $size, $width in $stamp-sizes {
