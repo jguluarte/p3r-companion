@@ -1,6 +1,6 @@
 // An icon is an SVG file in src/icons, drawn on a 24 by 24 grid. The page
-// paints it through a mask, so one file takes any color. Vite writes a file
-// under its 4 KB limit into the page itself, so the page needs no other file
+// paints it through a mask, so one file takes any color. Vite writes each
+// file into the page itself, so the page needs no other file
 
 // the file src/icons/$name.svg, as an image
 @function icon-file($name) {
