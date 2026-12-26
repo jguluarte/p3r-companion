@@ -1,18 +1,10 @@
+@use "sass:list";
 @use "sass:map";
 @use "colors" as *;
 @use "layout" as *;
 @use "type" as *;
 @use "drawings/drawing";
 @use "drawings/elements" as drawings;
-
-@each $element, $color in $element-colors {
-    $icon: map.get(drawings.$element-icons, $element);
-
-    [data-element="#{$element}"] {
-        --element-color: #{$color};
-        --element-icon: #{drawing.image($icon)};
-    }
-}
 
 // the stamp that says which affinity
 $affinity-stamps: (
@@ -23,47 +15,85 @@ $affinity-stamps: (
     "drain": "heart",
 );
 
-// a normal affinity's icon, as a share of the stamp another would have
-$normal-icon-share: 0.72;
+// the stamp's size, as a share of the element's icon it is set on
+$stamp-share: 0.6;
 
-// An element under an affinity: the affinity's stamp, cut from the element's
-// colour. --stamp-size is set by whatever lists the affinities
+// how far the stamp hangs past the icon's corner, as a share of the stamp
+$stamp-overhang-share: 0.25;
+
+// the paper left around the stamp, as a share of the stamp
+$stamp-clearance-share: 0.12;
+
+// The icon with a round socket cut from its corner for the stamp to sit in,
+// so the two never touch. Measured on the icon's own grid
+@function -socketed($icon) {
+    $grid: drawing.$grid;
+    $stamp: $grid * $stamp-share;
+    $center: $grid + $stamp * ($stamp-overhang-share - 0.5);
+    $radius: $stamp * (0.5 + $stamp-clearance-share);
+
+    $paper: "<rect width='#{$grid}' height='#{$grid}' fill='white'/>";
+    $hole: "<circle cx='#{$center}' cy='#{$center}' r='#{$radius}'/>";
+    $socket: "<mask id='socket'>#{$paper}#{$hole}</mask>";
+
+    $opening: ($socket, "<g mask='url(#socket)'>");
+
+    @return list.join($opening, list.append($icon, "</g>"));
+}
+
+@each $element, $color in $element-colors {
+    $icon: map.get(drawings.$element-icons, $element);
+
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+        --element-icon: #{drawing.image($icon)};
+        --element-socketed-icon: #{drawing.image(-socketed($icon))};
+    }
+}
+
+// An element's cell: the element's icon, with the affinity's stamp set on
+// its corner. --icon-size is set by whatever lists the affinities
 element {
+    --stamp-size: calc(var(--icon-size) * #{$stamp-share});
+    --stamp-overhang: calc(var(--stamp-size) * #{$stamp-overhang-share});
+
+    // what the cell is drawn and written in
+    --ink: var(--element-color);
+
     display: grid;
     justify-items: center;
 
-    &::before {
-        content: "";
-        width: var(--stamp-size);
+    // The icon and its stamp share one box, with room on each side for the
+    // stamp to hang past the icon, so every cell's icon stands in one place
+    &::before,
+    &::after {
+        grid-area: 1 / 1;
+        width: calc(var(--icon-size) + 2 * var(--stamp-overhang));
         aspect-ratio: 1;
 
-        background: var(--element-color);
-        mask: center / contain no-repeat;
+        background: var(--ink);
     }
 
+    // the element's icon
+    &::before {
+        content: "";
+        mask: var(--element-icon) center / var(--icon-size) no-repeat;
+    }
+
+    // the affinity's stamp, on the icon's corner
     @each $affinity, $stamp in $affinity-stamps {
-        &[data-affinity="#{$affinity}"]::before {
-            mask-image: url("../stamps/#{$stamp}.svg");
+        &[data-affinity="#{$affinity}"] {
+            &::before {
+                mask-image: var(--element-socketed-icon);
+            }
+
+            &::after {
+                $drawing: url("../stamps/#{$stamp}.svg");
+
+                content: "";
+                mask: $drawing right bottom / var(--stamp-size) no-repeat;
+            }
         }
-    }
-
-    // with no affinity to show, the element's icon alone, as a column's head
-    &:not([data-affinity])::before {
-        mask-image: var(--element-icon);
-    }
-
-    // no stamp: the element's icon, smaller and greyed, so it recedes
-    &[data-affinity="normal"]::before {
-        margin: calc((1 - $normal-icon-share) / 2 * var(--stamp-size));
-        width: calc($normal-icon-share * var(--stamp-size));
-
-        background: tint(var(--element-color), 25%, $edge-strong);
-        mask-image: var(--element-icon);
-    }
-
-    // the only dimmed stamp
-    &[data-affinity="resist"]::before {
-        background: tint(var(--element-color), 62%);
     }
 
     name {
@@ -72,30 +102,28 @@ element {
         text-transform: capitalize;
     }
 
-    // Weak is the one the player looks for: the only word in the element's
-    // colour
+    // every affinity's word in one style, in the cell's ink
     affinity {
         @include tag-words(10px, 0.12em);
-        color: $text;
+        color: var(--ink);
     }
 
-    &[data-affinity="weak"] affinity {
-        color: var(--element-color);
-    }
+    // A normal affinity has no stamp and no word, and its icon grays, so it
+    // recedes. Its hover text still names it
+    &[data-affinity="normal"] {
+        --ink: #{tint(var(--element-color), 22%, $text-faint)};
 
-    &[data-affinity="resist"] affinity {
-        color: $text-dim;
-    }
-
-    &[data-affinity="normal"] affinity {
-        visibility: hidden;
+        affinity {
+            visibility: hidden;
+        }
     }
 }
 
-// A Persona's affinities: a row of ten cells, each the affinity's stamp, the
-// element's name and the affinity's word. A phone lays them five to a row
+// A Persona's affinities: a row of ten cells, each the element's icon and
+// the affinity's stamp, the element's name and the affinity's word. A phone
+// lays them five to a row
 elemental-affinities {
-    --stamp-size: 36px;
+    --icon-size: 36px;
 
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
