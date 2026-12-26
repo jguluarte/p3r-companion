@@ -5,7 +5,18 @@
 @use "drawings/drawing";
 @use "drawings/elements" as drawings;
 
-@each $element, $color in $element-colors {
+// The physical elements share the auburn. Each takes its own step of it,
+// lightest to deepest in the order their columns run, so the three stay one
+// family and still differ side by side
+$physical-auburns: (
+    "slash": tint($auburn, 62%, $text-bright),
+    "strike": $auburn,
+    "pierce": tint($auburn, 88%, black),
+);
+
+$tile-colors: map.merge($element-colors, $physical-auburns);
+
+@each $element, $color in $tile-colors {
     $icon: map.get(drawings.$element-icons, $element);
 
     [data-element="#{$element}"] {
