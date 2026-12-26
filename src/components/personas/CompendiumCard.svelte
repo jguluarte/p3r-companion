@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona, shouldShowLabel = false, ...attributes } = $props();
+    let { persona, showLabel = false, ...attributes } = $props();
 
     const { compendium } = page.data.game;
 
@@ -15,12 +15,12 @@
     data-arcana={persona.arcana}
     data-registered={isRegistered}
     aria-label={label}
-    aria-hidden={shouldShowLabel || undefined}
+    aria-hidden={showLabel || undefined}
     title={label}
     role="img"
     {...attributes}
 ></compendium-card>
 
-{#if shouldShowLabel}
+{#if showLabel}
     {label}
 {/if}
