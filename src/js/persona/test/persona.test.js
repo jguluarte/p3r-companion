@@ -226,6 +226,13 @@ describe("a Persona's defenses", () => {
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
     });
 
+    test("are refused with an affinity to almighty", () => {
+        const defenses = { [ELEMENT.almighty]: AFFINITY.normal };
+        const pixie = { ...fixture.raw.pixie, defenses };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
     test("are refused with an affinity the game doesn't have", () => {
         const defenses = { [ELEMENT.ice]: "absorb" };
         const pixie = { ...fixture.raw.pixie, defenses };
