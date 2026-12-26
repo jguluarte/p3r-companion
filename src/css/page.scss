@@ -20,6 +20,7 @@ $page-side-margin: 12px;
 $touch-target: 44px;
 $bar-button-size: 36px;
 $settings-button-size: 32px;
+$check-box-size: calc($touch-target / 2);
 
 $edge: 1px solid $border;
 
@@ -197,9 +198,7 @@ $disabled-opacity: 0.45;
     }
 }
 
-@mixin check-box {
-    $size: calc($touch-target / 2);
-
+@mixin check-box($size: $check-box-size) {
     appearance: none;
     display: grid;
     flex: none;
@@ -2175,6 +2174,9 @@ month {
         }
 
         answers {
+            // an answer's row and box, drawn a step smaller than its line's
+            $answer-scale: 0.8;
+
             display: block;
             padding: 0 0 6px $line-text-inset;
 
@@ -2197,6 +2199,17 @@ month {
 
                 label {
                     align-items: center;
+                    min-height: calc($touch-target * $answer-scale);
+                    padding-block: 0;
+                }
+
+                input {
+                    @include check-box(calc($check-box-size * $answer-scale));
+                }
+
+                // centered on its box, where a line's words sit on a baseline
+                text {
+                    align-self: center;
                 }
             }
 
