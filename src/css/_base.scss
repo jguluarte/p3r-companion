@@ -72,7 +72,7 @@ select {
 
 :focus-visible {
     outline: $highlight solid $focus;
-    outline-offset: $highlight-offset;
+    outline-offset: $highlight;
 }
 
 // A tab fills the header's bar, and a sort button the table's row of heads,
