@@ -101,10 +101,9 @@ $input-margin: calc(($touch-target - $input-height) / 2);
 }
 
 @mixin text-button {
+    @include underline;
     font-weight: 500;
     color: COLOR.$text-dim;
-    text-decoration: underline 1px COLOR.$line-strong;
-    text-underline-offset: $underline-offset;
 
     background: none;
     border: 0;
