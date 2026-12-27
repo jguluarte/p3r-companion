@@ -11,6 +11,9 @@ persona-list {
     $tags-column: [tags] minmax(0, 1fr);
     $cell-gap: 12px;
 
+    $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
+        [affinities] auto;
+
     --name-width: 168px;
     --arcana-width: 170px;
     --affinity-cell: 38px;
@@ -121,6 +124,74 @@ persona-list {
                 element {
                     pointer-events: auto;
                 }
+            }
+        }
+    }
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        $name-backdrop: color-mix(
+            in oklab,
+            var(--row-surface),
+            transparent 30%
+        );
+
+        grid-template-columns: $narrow-columns;
+
+        persona {
+            --row-surface: #{COLOR.$background};
+
+            display: flex;
+            column-gap: $cell-gap;
+
+            &:has(a:active) {
+                --row-surface: #{COLOR.$app-header};
+            }
+
+            > name,
+            tags {
+                align-self: stretch;
+                align-items: center;
+            }
+
+            > name {
+                display: grid;
+                padding-right: $cell-gap;
+                margin-right: -$cell-gap;
+
+                background: $name-backdrop;
+            }
+
+            tags {
+                padding-right: var(--affinity-cell);
+                margin-right: calc(-1 * var(--affinity-cell));
+
+                background: linear-gradient(
+                    to left,
+                    transparent,
+                    $name-backdrop var(--affinity-cell)
+                );
+            }
+        }
+
+        :is(columns, persona) > arcana,
+        columns elemental-affinities,
+        persona element[data-affinity="normal"] {
+            display: none;
+        }
+
+        persona elemental-affinities {
+            position: absolute;
+            inset: 0 0 0 ($small-card-width + $cell-gap);
+            z-index: -1;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+
+            overflow: clip;
+
+            element {
+                flex: none;
+                width: var(--affinity-cell);
             }
         }
     }
