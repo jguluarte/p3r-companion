@@ -33,8 +33,12 @@
         },
     });
 
-    const rawPixie = fixture.raw.pixie;
-    const pixieOf = (arcana) => Persona.fromYAML({ ...rawPixie, arcana });
+    const byLevel = (first, second) => first.level - second.level;
+
+    const earliestOf = (arcana) =>
+        [...page.data.personas.values()]
+            .filter((persona) => persona.arcana === arcana)
+            .toSorted(byLevel)[0];
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
@@ -93,7 +97,7 @@
 <Story name="Every Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
-            <PersonaDetail persona={pixieOf(arcana)} />
+            <PersonaDetail persona={earliestOf(arcana)} />
         {/each}
     </Layout>
 </Story>
