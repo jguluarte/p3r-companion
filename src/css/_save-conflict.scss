@@ -1,0 +1,63 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+$dialog-width: 560px;
+
+save-conflict {
+    position: fixed;
+    inset: 0 $page-inset-phone;
+    height: fit-content;
+    max-width: $dialog-width;
+    margin: auto;
+    z-index: $overlay-layer;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    padding: $tray-inset;
+
+    @include tray;
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        grid-column: 1 / -1;
+
+        @include tray-title;
+    }
+
+    save {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        gap: 12px;
+        padding: 14px;
+
+        background: COLOR.$app-header;
+        border: $box-border;
+        border-radius: $panel-radius;
+    }
+
+    last-saved {
+        display: grid;
+        align-content: start;
+        gap: 6px;
+
+        @include field-label;
+
+        time {
+            @include figures(20px);
+            white-space: nowrap;
+            color: COLOR.$text-bright;
+        }
+    }
+
+    button {
+        @include primary-button;
+    }
+}
