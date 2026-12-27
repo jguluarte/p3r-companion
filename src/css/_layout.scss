@@ -31,12 +31,9 @@ $touch-target: 44px;
     }
 }
 
-// FIXME(#237 review): "What does this even mean?" The problem is the name of
-// this mixin. The name and its comment get fixed together in a later pass
-// One line of text that is pressed: a finger reaches it a touch target tall,
-// past its line, and as wide where its words are shorter than that. The
-// keyboard's ring stays round its words
-@mixin reaches-a-touch-target {
+// A finger presses one line of words anywhere in a touch target round them.
+// The words and their highlight keep their size
+@mixin finger-sized {
     position: relative;
 
     &::before {

@@ -219,7 +219,7 @@ social-bond {
         }
 
         a {
-            @include reaches-a-touch-target;
+            @include finger-sized;
         }
 
         item {
