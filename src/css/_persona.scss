@@ -429,6 +429,12 @@ main {
             }
 
             @include narrower-than(WIDTHS.$phone) {
+                position: sticky;
+                top: var(--header-height);
+                z-index: $stuck-tabs-layer;
+
+                background: $table;
+
                 @include across-its-panel;
             }
         }
