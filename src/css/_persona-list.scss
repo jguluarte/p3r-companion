@@ -57,7 +57,7 @@ persona-list {
     // a cell for each element
     elemental-affinities {
         grid-column: affinities;
-        grid-template-columns: repeat(10, var(--affinity-cell));
+        grid-auto-columns: var(--affinity-cell);
 
         element {
             padding: 0;
@@ -65,8 +65,6 @@ persona-list {
     }
 
     columns {
-        @include column-heads;
-
         // over a Persona's card and name
         heading {
             grid-column: card / span 2;

@@ -76,8 +76,6 @@ select {
     outline-offset: $highlight;
 }
 
-// A tab fills the header's bar, and a sort button the table's row of heads,
-// so their highlight is drawn inside them
 :is(nav a, columns button):focus-visible {
     outline-offset: -$highlight;
 }

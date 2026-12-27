@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT } from "@constants";
+import { AFFINITY, ELEMENT, RESISTIBLE_ELEMENT } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -58,10 +58,18 @@ describe("the Persona list", () => {
     test("heads each affinity column with its element", () => {
         const list = renderList([fixture.pixie]);
         const columns = within(list.querySelector("columns"));
-        const elements = Object.values(ELEMENT);
+        const elements = Object.values(RESISTIBLE_ELEMENT);
         const heads = columns.getAllByRole("img");
 
         expect(heads.map((head) => head.dataset.element)).toEqual(elements);
+    });
+
+    test("heads no affinity column with almighty", () => {
+        const list = renderList([fixture.pixie]);
+        const columns = within(list.querySelector("columns"));
+        const almighty = columns.queryByRole("img", { name: ELEMENT.almighty });
+
+        expect(almighty).toBeNull();
     });
 
     test("names an affinity column's element in hover text", () => {
@@ -171,13 +179,21 @@ describe("a Persona's entry", () => {
 describe("a Persona's elemental affinities", () => {
     test("name its affinity to each element", () => {
         const affinities = findAffinities(fixture.pixie);
-        const elements = Object.values(ELEMENT);
+        const elements = Object.values(RESISTIBLE_ELEMENT);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);
         const elecResist = affinityLabel(ELEMENT.elec, AFFINITY.resist);
 
         expect(affinities.getAllByRole("img")).toHaveLength(elements.length);
         expect(affinities.getByRole("img", { name: iceWeak })).toBeTruthy();
         expect(affinities.getByRole("img", { name: elecResist })).toBeTruthy();
+    });
+
+    test("leave out almighty", () => {
+        const affinities = findAffinities(fixture.pixie);
+        const label = affinityLabel(ELEMENT.almighty, AFFINITY.normal);
+        const almighty = affinities.queryByRole("img", { name: label });
+
+        expect(almighty).toBeNull();
     });
 
     test("name an element it's normal to", () => {
