@@ -1,5 +1,5 @@
 @use "sass:color";
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -39,7 +39,7 @@ $tint-share: 0.2;
     );
 }
 
-@each $element, $color in $element-colors {
+@each $element, $color in COLOR.$element-colors {
     [data-element="#{$element}"] {
         --element-color: #{$color};
         --element-tint: #{-tint($color)};
@@ -127,7 +127,7 @@ element {
     }
 
     &[data-affinity="normal"] {
-        --ink: #{tint(var(--element-color), 22%, $color-text-faint)};
+        --ink: #{COLOR.tint(var(--element-color), 22%, COLOR.$text-faint)};
 
         affinity {
             visibility: hidden;

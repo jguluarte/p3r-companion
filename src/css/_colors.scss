@@ -72,28 +72,28 @@ $muted: 65%;
 $soft: 80%;
 $bright: 90%;
 
-$color-page: $midnight;
-$color-app-header: $deep-navy;
+$background: $midnight;
+$app-header: $deep-navy;
 
-$color-panel: $navy;
-$color-card-face: $navy;
-$color-button: $dusk-navy;
+$panel: $navy;
+$card-face: $navy;
+$button: $dusk-navy;
 
-$color-line-faint: $dusk-navy;
-$color-line: $slate-blue;
-$color-line-strong: $storm-gray;
+$line-faint: $dusk-navy;
+$line: $slate-blue;
+$line-strong: $storm-gray;
 
-$color-text-faint: $pewter;
-$color-text-dim: $stone;
-$color-text: $cream;
-$color-text-bright: $bone-white;
+$text-faint: $pewter;
+$text-dim: $stone;
+$text: $cream;
+$text-bright: $bone-white;
 
-$color-accent: $gilt;
-$color-focus: $gilt;
+$accent: $gilt;
+$focus: $gilt;
 
-$color-text-on-fill: $color-page;
+$text-on-fill: $background;
 
-$color-shadow: $half-black;
+$shadow: $half-black;
 
 $arcana-colors: (
     "fool": $bone-white,
@@ -163,13 +163,13 @@ $flag-color: (
     "optional": $blue-gray,
 );
 
-$color-location: $light-green;
+$location: $light-green;
 
 $location-color: (
     "school": $light-steel-blue,
     "tartarus": $night-violet,
 );
 
-$color-dlc: $pale-cyan;
+$dlc: $pale-cyan;
 
-$color-trophy: $sunflower;
+$trophy: $sunflower;

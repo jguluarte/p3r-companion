@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -114,7 +114,7 @@ persona-list {
         elemental-affinities {
             --icon-size: 24px;
 
-            opacity: $muted;
+            opacity: COLOR.$muted;
             pointer-events: none;
 
             name,
@@ -140,13 +140,13 @@ persona-list {
         grid-template-columns: $narrow-columns;
 
         persona {
-            --row-surface: #{$color-page};
+            --row-surface: #{COLOR.$background};
 
             display: flex;
             column-gap: $cell-gap;
 
             &:has(a:active) {
-                --row-surface: #{$color-app-header};
+                --row-surface: #{COLOR.$app-header};
             }
 
             > name,

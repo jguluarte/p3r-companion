@@ -1,5 +1,5 @@
 @use "sass:math";
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "heights" as HEIGHTS;
@@ -102,7 +102,7 @@ main {
 
         value,
         item {
-            color: $color-text;
+            color: COLOR.$text;
         }
 
         > identity {
@@ -374,7 +374,7 @@ main {
                     height: 4px;
                     overflow: hidden;
 
-                    background: $color-line;
+                    background: COLOR.$line;
                     border-radius: 2px;
 
                     segment.lit {
@@ -391,7 +391,7 @@ main {
                 &.highest {
                     acronym,
                     value {
-                        color: $color-text-bright;
+                        color: COLOR.$text-bright;
                     }
 
                     value {
@@ -413,7 +413,7 @@ main {
                 top: var(--header-height);
                 z-index: $sticky-tab-layer;
 
-                background: $color-page;
+                background: COLOR.$background;
 
                 @include full-width-tabs;
             }
@@ -529,12 +529,12 @@ main {
 
                 level {
                     @include figures($compact-size);
-                    color: $color-text-dim;
+                    color: COLOR.$text-dim;
                 }
 
                 innate {
                     @include tag-words(10px);
-                    color: $color-text-dim;
+                    color: COLOR.$text-dim;
                 }
 
                 name {
@@ -597,7 +597,7 @@ main {
                 margin-left: auto;
 
                 @include figures(14px);
-                color: $color-text-dim;
+                color: COLOR.$text-dim;
             }
 
             activity.completed {
@@ -605,7 +605,7 @@ main {
 
                 date,
                 time-of-day {
-                    color: $color-text-faint;
+                    color: COLOR.$text-faint;
                 }
             }
 
@@ -666,7 +666,7 @@ main {
                 z-index: 1;
 
                 input {
-                    border-color: $color-panel;
+                    border-color: COLOR.$panel;
                 }
             }
 

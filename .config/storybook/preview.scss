@@ -1,9 +1,9 @@
-@use "../../src/css/colors" as *;
+@use "../../src/css/colors" as COLOR;
 @use "../../src/css/type" as *;
 
 body {
     color-scheme: dark;
-    background: $color-page;
+    background: COLOR.$background;
 }
 
 // A sheet that sets each affinity's stamp as it was drawn beside the refined

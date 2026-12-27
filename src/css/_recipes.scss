@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "type" as *;
 @use "tables" as *;
@@ -20,7 +20,7 @@ fusion {
         grid-area: sign;
 
         @include icon(var(--sign), $sign-size);
-        color: $color-text-faint;
+        color: COLOR.$text-faint;
     }
 }
 
@@ -44,7 +44,7 @@ result {
     gap: 2px 8px;
 
     &:has(a:active) {
-        background: $color-button;
+        background: COLOR.$button;
     }
 
     compendium-card {
@@ -67,11 +67,11 @@ result {
 
         @include figures(12px);
         line-height: 1;
-        color: $color-text-dim;
+        color: COLOR.$text-dim;
     }
 
     compendium-card[data-registered="false"] ~ level {
-        color: $color-text-faint;
+        color: COLOR.$text-faint;
     }
 }
 
