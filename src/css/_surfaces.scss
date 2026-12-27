@@ -7,6 +7,7 @@ $hairline: $line-width solid COLOR.$line;
 $rule: 2px solid COLOR.$line-strong;
 
 $box-border: $line-width solid COLOR.$line-strong;
+$inset-box-border: inset 0 0 0 $line-width COLOR.$line-strong;
 
 $tag-radius: 2px;
 $check-box-radius: 4px;

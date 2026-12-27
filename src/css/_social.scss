@@ -159,7 +159,6 @@ social-bond {
 
     reward {
         $line-height: 16px;
-        $border-color: COLOR.tint(var(--arcana-color), 45%, COLOR.$card-face);
 
         justify-self: stretch;
         display: grid;
@@ -172,7 +171,8 @@ social-bond {
         white-space: nowrap;
         color: COLOR.$text-dim;
 
-        border-top: 1px dashed $border-color;
+        border-top: $line-width dashed
+            COLOR.tint(var(--arcana-color), 45%, COLOR.$card-face);
 
         title {
             margin-bottom: 2px;

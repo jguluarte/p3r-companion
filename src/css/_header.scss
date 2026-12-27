@@ -13,7 +13,6 @@ $diamond-size: 7px;
 $diamond-rise: 9px;
 $diamond-rise-narrow: 4px;
 
-$tab-inset: $button-inset;
 $tab-inset-narrow: 8px;
 
 $title-rise: 6px;
@@ -83,7 +82,7 @@ body {
         nav {
             display: flex;
             gap: 4px;
-            margin-inline: auto (-$tab-inset);
+            margin-inline: auto (-$button-inset);
 
             @include narrower-than(WIDTHS.$tablet) {
                 flex: 1 0 100%;
@@ -98,7 +97,7 @@ body {
                 display: grid;
                 place-items: center;
                 height: $bar-height;
-                padding: 0 $tab-inset;
+                padding: 0 $button-inset;
 
                 font: italic 700 20px/1 $serif;
                 letter-spacing: 0.01em;
