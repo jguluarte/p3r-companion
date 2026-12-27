@@ -49,6 +49,12 @@ describe("a Social Bond's card", () => {
         expect(card.querySelector("character").textContent).toBe(character);
         expect(card.querySelector("spoiler")).toBeNull();
     });
+
+    test("carries its Arcana for the stylesheet to colour", () => {
+        const card = renderCard(fixture.fool);
+
+        expect(card.dataset.arcana).toBe("fool");
+    });
 });
 
 describe("a Social Bond's card not started yet", () => {
@@ -61,7 +67,7 @@ describe("a Social Bond's card not started yet", () => {
 
     test("keeps its character from being read aloud", () => {
         const card = renderCard(fixture.chariot, 0);
-        const spoiler = card.querySelector("spoiler");
+        const spoiler = card.querySelector("character spoiler");
 
         expect(isInaccessible(spoiler)).toBe(true);
     });
@@ -72,12 +78,6 @@ describe("a Social Bond's card not started yet", () => {
 
         expect(standIn.textContent).toBe("Not met yet");
         expect(isInaccessible(standIn)).toBe(false);
-    });
-
-    test("carries its Arcana for the stylesheet to colour", () => {
-        const card = renderCard(fixture.fool);
-
-        expect(card.dataset.arcana).toBe("fool");
     });
 });
 
