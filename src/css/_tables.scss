@@ -1,0 +1,50 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+
+:is(persona-list, skill-list) columns {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 1;
+    align-items: center;
+    min-height: $touch-target;
+
+    @include column-label;
+    background: COLOR.$background;
+
+    border-bottom: $rule;
+}
+
+@mixin row($height) {
+    align-items: center;
+    min-height: $height;
+}
+
+@mixin table-row($height: $row-height) {
+    @include row($height);
+    border-bottom: $hairline;
+}
+
+@mixin list-row {
+    @include row($row-height);
+
+    &:not(:last-child) {
+        border-bottom: $hairline;
+    }
+}
+
+:has(> name a) {
+    position: relative;
+
+    > name a::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    &:has(a:active) {
+        background: COLOR.$app-header;
+    }
+}

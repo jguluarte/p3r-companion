@@ -1,0 +1,113 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "tables" as *;
+@use "tags" as *;
+@use "arcana" as *;
+
+persona-list {
+    $tags-column: [tags] minmax(0, 1fr);
+    $cell-gap: 12px;
+
+    --name-width: 168px;
+    --arcana-width: 170px;
+    --affinity-cell: 38px;
+
+    display: grid;
+    grid-template-columns:
+        [card] auto [name] minmax(min-content, var(--name-width))
+        [arcana] minmax(max-content, var(--arcana-width)) $tags-column
+        [affinities] max-content;
+    column-gap: $cell-gap;
+
+    @include narrower-than(WIDTHS.$tablet-wide) {
+        --name-width: 152px;
+        --arcana-width: 124px;
+        --affinity-cell: 34px;
+    }
+
+    columns,
+    persona {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    arcana {
+        grid-column: arcana;
+    }
+
+    elemental-affinities {
+        grid-column: affinities;
+        grid-auto-columns: var(--affinity-cell);
+
+        element {
+            padding: 0;
+        }
+    }
+
+    columns {
+        heading {
+            grid-column: card / span 2;
+        }
+
+        elemental-affinities {
+            --icon-size: 16px;
+        }
+    }
+
+    persona {
+        @include table-row;
+
+        isolation: isolate;
+
+        > name {
+            grid-column: name;
+
+            @include row-name;
+
+            a {
+                display: block;
+            }
+        }
+
+        tags {
+            grid-column: tags;
+            display: flex;
+            gap: 6px;
+
+            tag {
+                @include tag;
+
+                &.dlc {
+                    @include dlc-tag;
+                }
+            }
+        }
+
+        arcana {
+            @include arcana-name(14px);
+            color: var(--arcana-color);
+        }
+
+        elemental-affinities {
+            --icon-size: 24px;
+
+            opacity: COLOR.$muted;
+            pointer-events: none;
+
+            name,
+            affinity {
+                display: none;
+            }
+
+            @media (hover: hover) {
+                element {
+                    pointer-events: auto;
+                }
+            }
+        }
+    }
+}

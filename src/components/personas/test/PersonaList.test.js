@@ -1,12 +1,26 @@
-import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT, RESISTIBLE_ELEMENT } from "@constants";
+import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import PersonaList from "@components/personas/PersonaList.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
+beforeEach(() => (page.data.game = new Game()));
+
 afterEach(cleanup);
+afterEach(() => localStorage.clear());
 
 function renderList(personas) {
     const { container } = render(PersonaList, { props: { personas } });
@@ -38,13 +52,38 @@ describe("the Persona list", () => {
         expect(list.querySelectorAll("persona")).toHaveLength(3);
     });
 
-    test("heads the Persona, level and affinity columns", () => {
+    test("heads the Persona, Arcana and affinity columns", () => {
         const list = renderList([fixture.pixie]);
         const columns = list.querySelector("columns");
 
         expect(piecesOf(columns)).toEqual(
-            new Set(["heading", "level", "elemental-affinities"]),
+            new Set(["heading", "arcana", "elemental-affinities"]),
         );
+    });
+
+    test("heads each affinity column with its element", () => {
+        const list = renderList([fixture.pixie]);
+        const columns = within(list.querySelector("columns"));
+        const elements = Object.values(RESISTIBLE_ELEMENT);
+        const heads = columns.getAllByRole("img");
+
+        expect(heads.map((head) => head.dataset.element)).toEqual(elements);
+    });
+
+    test("heads no affinity column with almighty", () => {
+        const list = renderList([fixture.pixie]);
+        const columns = within(list.querySelector("columns"));
+        const almighty = columns.queryByRole("img", { name: ELEMENT.almighty });
+
+        expect(almighty).toBeNull();
+    });
+
+    test("names an affinity column's element in hover text", () => {
+        const list = renderList([fixture.pixie]);
+        const columns = within(list.querySelector("columns"));
+        const ice = columns.getByRole("img", { name: ELEMENT.ice });
+
+        expect(ice.title).toBe(ELEMENT.ice);
     });
 
     test("shows None while it has no Persona", () => {
@@ -55,12 +94,17 @@ describe("the Persona list", () => {
 });
 
 describe("a Persona's entry", () => {
-    test("shows its Arcana, name and level", () => {
+    test("shows its Arcana and name", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(entry.querySelector("arcana").textContent).toBe("lovers");
         expect(entry.querySelector("name").textContent).toBe("Pixie");
-        expect(entry.querySelector("level").textContent).toBe("2");
+    });
+
+    test("names its Arcana with no card beside it", () => {
+        const arcana = renderEntry(fixture.pixie).querySelector("arcana");
+
+        expect(arcana.children).toHaveLength(0);
     });
 
     test("links its name to its page", () => {
@@ -72,18 +116,58 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("has its Arcana, name, level, affinities and tags", () => {
+    test("has its card, Arcana, name, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
             new Set([
+                "compendium-card",
                 "arcana",
                 "name",
-                "level",
                 "elemental-affinities",
                 "tags",
             ]),
         );
+    });
+
+    test("shows an empty slot for a Persona not registered", () => {
+        const entry = within(renderEntry(fixture.pixie));
+        const card = entry.getByRole("img", { name: "Not registered" });
+
+        expect(card.dataset.registered).toBe("false");
+    });
+
+    test("shows its card once the Persona is registered", () => {
+        page.data.game.compendium.register(fixture.pixie);
+
+        const entry = within(renderEntry(fixture.pixie));
+        const card = entry.getByRole("img", { name: "Registered" });
+
+        expect(card.dataset.registered).toBe("true");
+    });
+
+    test("leaves the Persona unregistered when its card is pressed", async () => {
+        const entry = within(renderEntry(fixture.pixie));
+        const card = entry.getByRole("img", { name: "Not registered" });
+
+        await fireEvent.click(card);
+
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
+    });
+
+    test("says whether it is registered in its card's hover text", () => {
+        const entry = within(renderEntry(fixture.pixie));
+        const card = entry.getByRole("img", { name: "Not registered" });
+
+        expect(card.title).toBe("Not registered");
+    });
+
+    test("carries its Arcana on its card for the stylesheet to draw", () => {
+        const card = renderEntry(fixture.pixie).querySelector(
+            "compendium-card",
+        );
+
+        expect(card.dataset.arcana).toBe(fixture.pixie.arcana);
     });
 
     test("carries its Arcana for the stylesheet to colour", () => {
