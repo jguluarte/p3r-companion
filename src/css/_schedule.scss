@@ -266,6 +266,12 @@ month {
                     }
                 }
 
+                &.location {
+                    --tag-color: #{$location};
+
+                    @include place-tag;
+                }
+
                 @each $place, $color in $location-color {
                     &[data-type="#{$place}"] {
                         --tag-color: #{$color};
@@ -278,10 +284,6 @@ month {
 
                 &:is(#{typed(map.keys($flag-color))}) {
                     @include pennant-tag;
-                }
-
-                &:is(#{typed(map.keys($location-color))}) {
-                    @include place-tag;
                 }
 
                 &:is(#{$arcana}) {
