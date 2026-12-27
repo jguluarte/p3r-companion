@@ -6,11 +6,11 @@
 
     import { page } from "$app/state";
 
-    import { ARCANA } from "@constants";
     import { defaultView } from "@viewport";
     import { Arcana } from "@js/arcana/arcana.js";
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
+    import { SaveFile } from "@js/core/storage.svelte.js";
 
     import SocialPage from "../+page.svelte";
     import Layout from "../../+layout.svelte";
@@ -18,18 +18,26 @@
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
 
-    const isFoolRankUp = (a) => a.arcana === ARCANA.fool && a.hasRankUp;
-    const [foolRank1, foolRank2] = timeline.activities.filter(isFoolRankUp);
+    const { bondRankUps } = timeline;
 
     // `getMonth` is zero indexed (Jan ... Dec)
     const inApril = ({ date }) => date.getMonth() === 3;
-    const aprilRankUps = timeline.bondRankUps.filter(inApril);
+    const aprilRankUps = bondRankUps.filter(inApril);
 
-    const gameHaving = (completed) => {
+    const arcanasMet = [...new Set(bondRankUps.map(({ arcana }) => arcana))];
+
+    const rankUpsFormingBonds = (count) => {
+        const isNextBond = ({ arcana }) => arcana === arcanasMet[count];
+
+        return bondRankUps.slice(0, bondRankUps.findIndex(isNextBond));
+    };
+
+    const gameHaving = (completed, save) => {
         const game = new Game({
             arcana,
-            bondRankUps: timeline.bondRankUps,
+            bondRankUps,
             schedule: timeline.activities,
+            saveFile: new SaveFile({ save }),
         });
 
         completed.forEach((line) => game.activities.complete(line));
@@ -43,12 +51,19 @@
         return { sveltekit_experimental: { state: { page: socialPage } } };
     };
 
-    const noBondFormed = gameHaving([]);
-    const foolFormed = gameHaving([foolRank1, foolRank2]);
+    const showingAll = { show_all_social: true };
+    const showingRewards = { show_bond_rewards: true };
+
+    const empty = gameHaving([]);
+    const oneBond = gameHaving(rankUpsFormingBonds(1));
+    const everyBondShown = gameHaving([], showingAll);
+    const twoBonds = gameHaving(rankUpsFormingBonds(2));
+    const twoBondsRewarded = gameHaving(rankUpsFormingBonds(2), showingRewards);
+    const allMaxed = gameHaving(bondRankUps, showingRewards);
     const aprilBondsFormed = gameHaving(aprilRankUps);
 
     const { Story } = defineMeta({
-        title: "Social/SocialPage",
+        title: "socialBonds",
         render: onItsPage,
         ...defaultView(),
     });
@@ -60,8 +75,25 @@
     </Layout>
 {/snippet}
 
-<Story name="Default" parameters={onSocial(noBondFormed)} />
+<Story name="Empty" parameters={onSocial(empty)} />
 
-<Story name="Fool's bond formed" parameters={onSocial(foolFormed)} />
+<Story name="One bond visible" parameters={onSocial(oneBond)} />
+
+<Story
+    name="settings.spoilers.shouldShowAllSocial = true;"
+    parameters={onSocial(everyBondShown)}
+/>
+
+<Story name="Two bonds visible" parameters={onSocial(twoBonds)} />
+
+<Story
+    name="settings.spoilers.shouldShowBondRewards = true;"
+    parameters={onSocial(twoBondsRewarded)}
+/>
+
+<Story
+    name="All bonds maxed, rewards visible"
+    parameters={onSocial(allMaxed)}
+/>
 
 <Story name="April's bonds formed" parameters={onSocial(aprilBondsFormed)} />

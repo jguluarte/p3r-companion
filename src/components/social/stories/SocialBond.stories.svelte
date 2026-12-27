@@ -12,7 +12,7 @@
     import SocialBond from "../SocialBond.svelte";
 
     const { Story } = defineMeta({
-        title: "Social/SocialBond",
+        title: "socialBonds/socialBond",
         component: SocialBond,
         render: inList,
         args: {
@@ -48,7 +48,7 @@
 <Story name="Default" parameters={inGame(newGame)} />
 
 <Story
-    name="settings.spoilers.shouldShowBondRewards = true"
+    name="settings.spoilers.shouldShowBondRewards = true;"
     parameters={inGame(showingRewards)}
 />
 

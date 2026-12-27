@@ -91,8 +91,8 @@ export default {
                         ],
                         "text",
                     ],
-                    "Social",
-                    ["SocialPage", "SocialBond"],
+                    "socialBonds",
+                    ["socialBond"],
                     "Personas",
                     [
                         "PersonasPage",
