@@ -7,7 +7,7 @@
     import { april21, april22 } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
-    import Header from "../../Header.svelte";
+    import Layout from "../../../routes/+layout.svelte";
 
     const schedulePage = { route: { id: "/" } };
 
@@ -22,11 +22,9 @@
 </script>
 
 {#snippet onItsPage(args)}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
+    <Layout data={page.data}>
         <Month {...args} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="Month" args={{ days: [april21, april22] }} />

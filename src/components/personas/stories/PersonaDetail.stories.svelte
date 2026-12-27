@@ -11,8 +11,8 @@
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
-    import Header from "../../Header.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
+    import Layout from "../../../routes/+layout.svelte";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -32,8 +32,6 @@
             bonds: { fool: 2 },
         },
     });
-
-    const header = $state({ height: 0 });
 
     const rawPixie = fixture.raw.pixie;
     const pixieOf = (arcana) => Persona.fromYAML({ ...rawPixie, arcana });
@@ -81,15 +79,9 @@
 {/snippet}
 
 {#snippet onPage(persona)}
-    <Header
-        game={page.data.game}
-        showActiveSchedule={() => {}}
-        bind:height={header.height}
-    />
-
-    <main style:--header-height="{header.height}px">
+    <Layout data={page.data}>
         <PersonaDetail {persona} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="Default" decorators={[defaultViewport]} />
@@ -99,11 +91,9 @@
 </Story>
 
 <Story name="Every Arcana" decorators={[defaultViewport]} asChild>
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
+    <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
             <PersonaDetail persona={pixieOf(arcana)} />
         {/each}
-    </main>
+    </Layout>
 </Story>

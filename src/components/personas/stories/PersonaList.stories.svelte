@@ -7,8 +7,8 @@
     import { defaultView } from "@viewport";
     import { Persona } from "@js/persona/persona.js";
 
-    import Header from "../../Header.svelte";
     import PersonaList from "../PersonaList.svelte";
+    import Layout from "../../../routes/+layout.svelte";
 
     const personasPage = { route: { id: "/personas" } };
 
@@ -20,8 +20,6 @@
             sveltekit_experimental: { state: { page: personasPage } },
         }),
     });
-
-    const header = $state({ height: 0 });
 
     // between them they show every affinity on every element the data has
     const names = [
@@ -49,15 +47,9 @@
 </script>
 
 {#snippet onItsPage(args)}
-    <Header
-        game={page.data.game}
-        showActiveSchedule={() => {}}
-        bind:height={header.height}
-    />
-
-    <main style:--header-height="{header.height}px">
+    <Layout data={page.data}>
         <PersonaList {...args} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="Default" args={{ personas }} />

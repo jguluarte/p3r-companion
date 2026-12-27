@@ -10,7 +10,7 @@
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import Header from "../Header.svelte";
+    import Layout from "../../routes/+layout.svelte";
     import SkillPage from "../../routes/skills/[name]/+page.svelte";
 
     const personas = [
@@ -23,14 +23,12 @@
 
     const game = new Game({ personas, schedule: april21.activities });
 
-    const header = $state({ height: 0 });
-
     const partyMemberSkill = Skill.fromYAML("Practice Swing", {
         type: SKILL_TYPE.almighty,
         cost: "Theurgy gauge",
     });
 
-    const skillPage = { route: { id: "/skills/[name]" } };
+    const skillPage = { route: { id: "/skills/[name]" }, data: { game } };
 
     const { Story } = defineMeta({
         title: "Skill page",
@@ -52,15 +50,9 @@
 {/snippet}
 
 {#snippet onPage(skill)}
-    <Header
-        {game}
-        showActiveSchedule={() => {}}
-        bind:height={header.height}
-    />
-
-    <main style:--header-height="{header.height}px">
+    <Layout data={page.data}>
         <SkillPage data={{ skill, personas: fixture.personas, game }} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="Learned by Personas" args={{ name: "Zio" }} />

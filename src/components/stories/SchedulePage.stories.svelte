@@ -20,7 +20,7 @@
         april21WithFusions,
     } from "@js/schedule/test/fixtures.js";
 
-    import Header from "../Header.svelte";
+    import Layout from "../../routes/+layout.svelte";
     import SchedulePage from "../../routes/+page.svelte";
 
     const fixtureDays = {
@@ -104,11 +104,9 @@
 </script>
 
 {#snippet onItsPage()}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
+    <Layout data={page.data}>
         <SchedulePage data={page.data} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story
