@@ -10,16 +10,21 @@
     import Header from "../Header.svelte";
     import {
         onPage,
-        loadGame,
         personaPage,
+        loadGame as loadPersonaGame,
     } from "../personas/stories/PersonaDetail.stories.svelte";
 
-    const game = new Game({ schedule: april21.activities });
+    function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+
+        data.game = new Game({ schedule: april21.activities });
+    }
 
     const { Story } = defineMeta({
         title: "header",
         component: Header,
-        args: { game, showActiveSchedule() {} },
+        render: withItsGame,
+        args: { showActiveSchedule() {} },
         ...defaultView(),
     });
 
@@ -39,12 +44,16 @@
     }
 </script>
 
-<Story name="Default" parameters={onRoute("/")} />
+{#snippet withItsGame(args)}
+    <Header {...args} game={page.data.game} />
+{/snippet}
+
+<Story name="Default" parameters={onRoute("/")} beforeEach={loadGame} />
 
 <Story
     name="Persona"
     parameters={onPersonaPage}
-    beforeEach={loadGame}
+    beforeEach={loadPersonaGame}
     decorators={[onOfferedScreen]}
     asChild
 >

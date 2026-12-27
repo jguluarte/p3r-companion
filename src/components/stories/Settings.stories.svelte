@@ -1,6 +1,8 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { page } from "$app/state";
+
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { fool } from "@js/arcana/test/fixtures.js";
@@ -9,69 +11,67 @@
 
     import Header from "../Header.svelte";
 
+    function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: parameters.save });
+
+        data.game = new Game({
+            arcana: parameters.arcana,
+            bondRankUps: parameters.bondRankUps,
+            schedule: april21.activities,
+            saveFile,
+        });
+    }
+
     const { Story } = defineMeta({
         title: "settings",
         component: Header,
+        render: withItsGame,
+        beforeEach: loadGame,
         args: { showActiveSchedule() {} },
         play: openSettings,
         ...defaultView(),
     });
 
-    const freshGame = new Game({
-        schedule: april21.activities,
-        saveFile: new SaveFile(),
-    });
+    const showingCompleted = { save: { show_completed: true } };
+    const showingDLCPersonas = { save: { show_dlc_personas: true } };
+    const showingAll = { save: { show_all: true } };
 
-    const showingCompleted = new Game({
-        schedule: april21.activities,
-        saveFile: new SaveFile({ save: { show_completed: true } }),
-    });
-
-    const showingDLCPersonas = new Game({
-        schedule: april21.activities,
-        saveFile: new SaveFile({ save: { show_dlc_personas: true } }),
-    });
-
-    const showingAll = new Game({
-        schedule: april21.activities,
-        saveFile: new SaveFile({ save: { show_all: true } }),
-    });
-
-    const foolFormed = new Game({
+    const foolFormed = {
         arcana: [fool],
         bondRankUps: [foolRank1],
-        schedule: april21.activities,
-        saveFile: new SaveFile({ save: { log: [foolRank1.id] } }),
-    });
+        save: { log: [foolRank1.id] },
+    };
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
-    const savedLastNight = new Game({
-        schedule: april21.activities,
-        saveFile: new SaveFile({ save: { last_modified: lastNight } }),
-    });
+    const savedLastNight = { save: { last_modified: lastNight } };
 
     function openSettings({ canvas }) {
         canvas.getByRole("button", { name: "Settings" }).click();
     }
 </script>
 
-<Story name="Default" args={{ game: freshGame }} />
+{#snippet withItsGame(args)}
+    <Header {...args} game={page.data.game} />
+{/snippet}
+
+<Story name="Default" />
 
 <Story
     name="settings.shouldShowCompleted = true;"
-    args={{ game: showingCompleted }}
+    parameters={showingCompleted}
 />
 
-<Story name="Last saved" args={{ game: savedLastNight }} />
+<Story name="Last saved" parameters={savedLastNight} />
 
 <Story
     name="settings.spoilers.shouldShowDLCPersonas = true;"
-    args={{ game: showingDLCPersonas }}
+    parameters={showingDLCPersonas}
 />
 
 <Story
     name="settings.spoilers.shouldShowAll = true;"
-    args={{ game: showingAll }}
+    parameters={showingAll}
 />
 
-<Story name="Social Bond formed" args={{ game: foolFormed }} />
+<Story name="Social Bond formed" parameters={foolFormed} />

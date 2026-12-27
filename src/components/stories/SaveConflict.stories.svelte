@@ -4,6 +4,8 @@
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { page } from "$app/state";
+
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
@@ -25,23 +27,33 @@
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const personas = new Map(everyPersona.map((p) => [p.name, p]));
-    const saveFile = new SaveFile({ conflict });
-    const game = new Game({ schedule: timeline.activities, saveFile });
 
-    const data = { game, saveFile, personas };
-    const page = { route: { id: "/" }, data };
+    function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+
+        data.saveFile = new SaveFile({ conflict });
+        data.game = new Game({
+            schedule: timeline.activities,
+            saveFile: data.saveFile,
+        });
+    }
+
+    const schedulePage = { route: { id: "/" }, data: { personas } };
 
     const { Story } = defineMeta({
         title: "schedule/saveConflict",
         render: overSchedule,
-        ...defaultView({ sveltekit_experimental: { state: { page } } }),
+        beforeEach: loadGame,
+        ...defaultView({
+            sveltekit_experimental: { state: { page: schedulePage } },
+        }),
     });
 
     const april = timeline.days.filter(({ date }) => date.getMonth() === 3);
 </script>
 
 {#snippet overSchedule()}
-    <Layout {data}>
+    <Layout data={page.data}>
         <Month days={april} />
     </Layout>
 {/snippet}
