@@ -96,11 +96,24 @@ main {
                 / minmax(0, 1fr);
 
             @include wider-than(WIDTHS.$phone-wide) {
+                > tablist {
+                    grid-area: heart-item;
+                    place-self: last baseline end;
+                }
+
                 column-gap: $header-gap;
                 grid-template:
-                    "nameplate profile tabs" auto
-                    "panel panel panel" minmax(0, 1fr)
-                    / auto minmax(min-content, 1fr) auto;
+                    "nameplate arcana" auto
+                    "nameplate level" auto
+                    "heart-item heart-item" auto
+                    "panel panel" minmax(0, 1fr) / 1fr auto;
+
+                @include wider-than(WIDTHS.$tablet) {
+                    grid-template:
+                        "nameplate arcana level" auto
+                        "heart-item heart-item heart-item" auto
+                        "panel panel panel" minmax(0, 1fr) / 1fr auto auto;
+                }
             }
         }
 
@@ -308,22 +321,59 @@ main {
                     $item-size: 18px;
                     $label-size: 15px;
 
-                    arcana {
-                        @include arcana-tag($item-size);
+                    profile {
+                        display: contents;
                     }
 
+                    nameplate,
                     level,
-                    heart-item title {
-                        font-size: $label-size;
+                    heart-item {
+                        align-self: last baseline;
                     }
 
-                    level value,
-                    heart-item item {
-                        font-size: $item-size;
+                    arcana {
+                        grid-area: arcana;
+                        place-self: start end;
+
+                        @include arcana-tag($compact-size);
+                    }
+
+                    level {
+                        grid-area: level;
+                        justify-self: end;
+
+                        value {
+                            font-size: $compact-size;
+                        }
                     }
 
                     heart-item {
-                        margin-inline-start: auto;
+                        grid-area: heart-item;
+                        justify-self: start;
+
+                        title {
+                            font-size: $label-size;
+                        }
+
+                        item {
+                            font-size: $item-size;
+                        }
+                    }
+
+                    @include wider-than(WIDTHS.$tablet) {
+                        arcana {
+                            align-self: last baseline;
+
+                            @include arcana-tag($item-size);
+                        }
+
+                        level {
+                            font-size: $label-size;
+
+                            value {
+                                font-size: $item-size;
+                            }
+                        }
                     }
                 }
             }

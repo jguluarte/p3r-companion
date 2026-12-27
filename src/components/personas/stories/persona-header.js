@@ -3,14 +3,18 @@ import {
     FitsInside,
     ShowsWhole,
     StaysApart,
+    StaysBeside,
     StaysInWidth,
     StaysOnOneLine,
     DropsFlushRight,
+    StartsLevelWith,
     MatchesLineHeight,
     WrapsBetweenWords,
     StartsDirectlyBelow,
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
+
+export const rowLayoutWidths = [520, 600, 680, 768, 834, 960, 1079];
 
 class PersonaHeader {
     #root;
@@ -39,8 +43,15 @@ class PersonaHeader {
     get failures() {
         const { name } = this.#persona;
         const failures = this.checks.map((check) => check.failure);
+        const onThisScreen = `${name} at ${innerWidth}px`;
 
-        return failures.filter(Boolean).map((failure) => `${name}: ${failure}`);
+        return failures
+            .filter(Boolean)
+            .map((failure) => `${onThisScreen}: ${failure}`);
+    }
+
+    get profileParts() {
+        return [this.arcana, this.level, this.heartItem].filter(Boolean);
     }
 
     get checks() {
@@ -50,17 +61,22 @@ class PersonaHeader {
             new StaysInWidth(this.name),
 
             new FitsInside(this.name, this.detail),
-            new FitsInside(this.profile, this.detail),
-
             new ShowsWhole(this.name),
-            new ShowsWhole(this.profile),
 
-            new StaysApart(this.name, this.profile),
+            ...this.profileParts.flatMap((part) => this.#partChecks(part)),
 
             new StaysOnOneLine(this.arcana),
             new StaysOnOneLine(this.level),
 
             new MatchesLineHeight(this.card, this.name),
+        ];
+    }
+
+    #partChecks(part) {
+        return [
+            new FitsInside(part, this.detail),
+            new ShowsWhole(part),
+            new StaysApart(this.name, part),
         ];
     }
 
@@ -82,13 +98,7 @@ class HeaderWiderThanTabletWide extends PersonaHeader {
     }
 }
 
-// FIXME: checked at 834 only: from 520 to 768 the longest heart item takes
-// two or three lines, and up to 640 the longest word breaks mid-word
-class HeaderNarrowerThanTabletWide extends PersonaHeader {
-    static get screen() {
-        return narrowerThan("--tablet-wide");
-    }
-
+class HeaderAboveTabs extends PersonaHeader {
     get checks() {
         return [
             ...super.checks,
@@ -101,10 +111,12 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
     get #tabChecks() {
         if (!this.tabs) return [];
 
+        const apartFromTabs = (part) => new StaysApart(part, this.tabs);
+
         return [
             new FitsInside(this.tabs, this.detail),
             new StaysApart(this.name, this.tabs),
-            new StaysApart(this.profile, this.tabs),
+            ...this.profileParts.map(apartFromTabs),
         ];
     }
 
@@ -115,7 +127,7 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
     }
 }
 
-class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
+class HeaderNarrowerThanPhoneWide extends HeaderAboveTabs {
     static get screen() {
         return narrowerThan("--phone-wide");
     }
@@ -133,8 +145,63 @@ class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
     }
 }
 
+class HeaderNarrowerThanTablet extends HeaderAboveTabs {
+    static get screen() {
+        return narrowerThan("--tablet");
+    }
+
+    get checks() {
+        return [
+            ...super.checks,
+            ...this.besideTheName,
+            ...this.#heartItemRowChecks,
+        ];
+    }
+
+    get besideTheName() {
+        return [
+            new StartsLevelWith(this.arcana, this.name),
+            new StaysBeside(this.level, this.name),
+            new SharesBaselineBeside(this.level, this.name),
+        ];
+    }
+
+    get #heartItemRowChecks() {
+        if (!this.tabs) return [];
+
+        const tabsAtTheRight = new DropsFlushRight(this.tabs, {
+            below: this.name,
+            within: this.detail,
+        });
+
+        if (!this.heartItem) return [tabsAtTheRight];
+
+        return [
+            tabsAtTheRight,
+            new StaysBeside(this.heartItem, this.tabs),
+            new SharesBaselineBeside(this.heartItem, this.tabs),
+        ];
+    }
+}
+
+class HeaderNarrowerThanTabletWide extends HeaderNarrowerThanTablet {
+    static get screen() {
+        return narrowerThan("--tablet-wide");
+    }
+
+    get besideTheName() {
+        return [
+            new StaysBeside(this.arcana, this.name),
+            new StaysBeside(this.level, this.name),
+            new SharesBaselineBeside(this.arcana, this.name),
+            new SharesBaselineBeside(this.level, this.name),
+        ];
+    }
+}
+
 const narrowestFirst = [
     HeaderNarrowerThanPhoneWide,
+    HeaderNarrowerThanTablet,
     HeaderNarrowerThanTabletWide,
     HeaderWiderThanTabletWide,
 ];

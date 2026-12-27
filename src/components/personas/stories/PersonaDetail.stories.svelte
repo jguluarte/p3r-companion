@@ -5,7 +5,7 @@
 
     import { page } from "$app/state";
 
-    import { defaultView, defaultViewport } from "@viewport";
+    import { defaultView, defaultViewport, atEachScreenWidth } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
@@ -16,7 +16,7 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { headerOnThisScreen } from "./persona-header.js";
+    import { headerOnThisScreen, rowLayoutWidths } from "./persona-header.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -67,9 +67,15 @@
         await document.fonts.ready;
 
         const persona = page.data.personas.get(args.name);
-        const header = headerOnThisScreen(canvasElement, persona);
+        const failuresOnThisScreen = () =>
+            headerOnThisScreen(canvasElement, persona).failures;
 
-        await expect(header.failures).toEqual([]);
+        const failures = failuresOnThisScreen();
+        const lookAgain = () => failures.push(...failuresOnThisScreen());
+
+        await atEachScreenWidth(rowLayoutWidths, lookAgain);
+
+        await expect(failures).toEqual([]);
     }
 
     export const personaPage = {
@@ -180,6 +186,19 @@
     name="The longest name with no heart item"
     tags={["!dev"]}
     args={{ name: longestNameWithNoHeartItem.name }}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<!--
+From 520 to 1080 wide, Arcana and Level sit at the top right beside the name,
+stacked up to 724 and side by side from there, so the name keeps the most
+width. The heart item has the row under the name to itself, with the tabs at
+its right end.
+-->
+<Story
+    name="Profile split around the name"
+    decorators={[defaultViewport]}
+    args={{ name: longestName.name }}
     play={headerPassesItsLayoutChecks}
 />
 

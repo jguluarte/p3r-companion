@@ -214,6 +214,28 @@ export class SharesBaselineBeside extends LayoutCheck {
     }
 }
 
+export class StaysBeside extends LayoutCheck {
+    failureOf(box, other) {
+        const isBeside = box.top < other.bottom && other.top < box.bottom;
+
+        if (isBeside) return;
+
+        return `${box.name} isn't beside ${other.name}`;
+    }
+}
+
+export class StartsLevelWith extends LayoutCheck {
+    failureOf(box, other) {
+        const offset = box.top - other.top;
+
+        if (Math.abs(offset) <= HALF_PIXEL) return;
+
+        const side = offset > 0 ? "below" : "above";
+
+        return `${box.name} starts ${px(offset)} ${side} ${other.name}'s top`;
+    }
+}
+
 export class DropsFlushRight extends LayoutCheck {
     constructor(box, { below, within }) {
         super(box, below, within);

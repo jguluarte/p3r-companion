@@ -21,6 +21,19 @@ export const menuScreens = {
 
 export const testScreens = { iPhone, iPadPortrait, computer };
 
+const isStoryTest = () => Boolean(globalThis.__vitest_browser__);
+
+export async function atEachScreenWidth(widths, look) {
+    if (!isStoryTest()) return;
+
+    const { page } = await import("vitest/browser");
+
+    for (const width of widths) {
+        await page.viewport(width, innerHeight);
+        look();
+    }
+}
+
 export const defaultView = (parameters) => ({
     parameters: { viewport: { options: menuScreens }, ...parameters },
 });
