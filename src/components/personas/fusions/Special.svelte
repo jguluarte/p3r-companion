@@ -2,7 +2,7 @@
     import { page } from "$app/state";
 
     import FusionGroup from "./Group.svelte";
-    import Ingredient from "./Ingredient.svelte";
+    import SpecialRecipe from "./SpecialRecipe.svelte";
 
     let   { persona, ...panel } = $props();
 
@@ -17,11 +17,7 @@
 >
 
     {#snippet row(recipe)}
-        <special-recipe>
-            {#each recipe as ingredient (ingredient.name)}
-                <Ingredient persona={ingredient} />
-            {/each}
-        </special-recipe>
+        <SpecialRecipe ingredients={recipe} />
     {/snippet}
 
 </FusionGroup>
