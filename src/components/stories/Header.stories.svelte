@@ -7,7 +7,7 @@
     import { jackFrost, jackOLantern } from "@js/persona/test/fixtures.js";
 
     import Header from "../Header.svelte";
-    import PageName from "../PageName.svelte";
+    import SmallScreenTitle from "../SmallScreenTitle.svelte";
 
     const game = new Game({ schedule: april21.activities });
 
@@ -28,7 +28,7 @@
 {#snippet onPageScrolledPast(name)}
     <Header {game} showActiveSchedule={() => {}}>
         <main style:height="200vh">
-            <PageName {name} />
+            <SmallScreenTitle {name} />
         </main>
     </Header>
 {/snippet}

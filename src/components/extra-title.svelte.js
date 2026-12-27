@@ -1,32 +1,37 @@
 import { fly } from "svelte/transition";
 import { prefersReducedMotion } from "svelte/motion";
 
-// The name of what a page is about, repeated in the header while the page's
-// own copy of it is scrolled out of view
-export class NameInHeader {
-    static key = Symbol("NameInHeader");
+export class ExtraTitle {
+    static key = Symbol("ExtraTitle");
 
-    #name = $state();
+    #currentText = $state();
+    #isPageTitleOutOfView = $state(false);
     #headerHeight;
 
     constructor(currentHeaderHeight) {
         this.#headerHeight = $derived.by(currentHeaderHeight);
     }
 
-    get current() {
-        return this.#name;
+    get text() {
+        return this.#currentText();
     }
 
-    // Attached to the element that shows the page's name. Under the header
-    // is out of view, so the header's height is left out of what is watched
-    whenOutOfView = (name) => (element) => {
+    repeat(currentText) {
+        this.#currentText = currentText;
+    }
+
+    shouldRender() {
+        return this.#isPageTitleOutOfView;
+    }
+
+    whenOutOfView = (element) => {
         if (this.#headerHeight === undefined) return;
 
         const underHeader = `-${this.#headerHeight}px 0px 0px 0px`;
 
         const observer = new IntersectionObserver(
             ([{ isIntersecting }]) => {
-                this.#name = isIntersecting ? undefined : name;
+                this.#isPageTitleOutOfView = !isIntersecting;
             },
             { rootMargin: underHeader },
         );
@@ -36,7 +41,7 @@ export class NameInHeader {
         return () => {
             observer.disconnect();
 
-            this.#name = undefined;
+            this.#isPageTitleOutOfView = false;
         };
     };
 }

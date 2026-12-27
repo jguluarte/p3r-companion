@@ -2,9 +2,9 @@
     import { LOCALE } from "@constants";
     import { afterNavigate } from "$app/navigation";
 
-    import PageName from "@components/PageName.svelte";
     import PageTitle from "@components/PageTitle.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
     import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
     let { data } = $props();
@@ -41,7 +41,7 @@
 
 <skill data-type={skill.type}>
     <header>
-        <PageName name={skill.name} />
+        <SmallScreenTitle name={skill.name} />
         <type>{skill.type}</type>
 
         {#if skill.cost}

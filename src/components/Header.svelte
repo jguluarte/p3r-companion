@@ -4,7 +4,7 @@
 
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
-    import { NameInHeader, arrive } from "@components/name-in-header.svelte.js";
+    import { ExtraTitle, arrive } from "@components/extra-title.svelte.js";
 
     let {
         game,
@@ -14,11 +14,9 @@
         children,
     } = $props();
 
-    const nameInHeader = new NameInHeader(() => height);
+    const extraTitle = new ExtraTitle(() => height);
 
-    setContext(NameInHeader.key, nameInHeader);
-
-    const pageName = $derived(nameInHeader.current);
+    setContext(ExtraTitle.key, extraTitle);
 
     const tabs = [
         { route: "/", name: "Schedule" },
@@ -42,8 +40,10 @@
         <GameState {game} onclick={showActiveSchedule} />
     </group>
 
-    {#if pageName}
-        <page-name aria-hidden="true" transition:arrive>{pageName}</page-name>
+    {#if extraTitle.shouldRender()}
+        <extra-title aria-hidden="true" transition:arrive>
+            {extraTitle.text}
+        </extra-title>
     {/if}
 
     <nav aria-label="Sections">

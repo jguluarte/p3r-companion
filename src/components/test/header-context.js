@@ -1,8 +1,8 @@
-import { NameInHeader } from "../name-in-header.svelte.js";
+import { ExtraTitle } from "../extra-title.svelte.js";
 
-export const nameInHeaderContext = () => {
+export const extraTitleContext = () => {
     const headerHeight = 0;
-    const nameInHeader = new NameInHeader(() => headerHeight);
+    const extraTitle = new ExtraTitle(() => headerHeight);
 
-    return new Map([[NameInHeader.key, nameInHeader]]);
+    return new Map([[ExtraTitle.key, extraTitle]]);
 };

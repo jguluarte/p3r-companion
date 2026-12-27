@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import { jackFrost } from "@js/persona/test/fixtures.js";
+import { jackFrost, pixie } from "@js/persona/test/fixtures.js";
 import { april21 } from "@js/schedule/test/fixtures.js";
 
 import PageUnderHeader from "./PageUnderHeader.svelte";
@@ -62,7 +62,7 @@ class Observer {
 
 const { device } = window.happyDOM.settings;
 
-let header, leavePage;
+let header, openPage, leavePage;
 
 beforeEach(() => {
     vi.stubGlobal("IntersectionObserver", Observer);
@@ -78,6 +78,7 @@ beforeEach(() => {
     const { container, rerender } = render(PageUnderHeader, { props });
 
     header = container.querySelector("app-header");
+    openPage = (persona) => rerender({ name: persona.name });
     leavePage = () => rerender({ isPageOpen: false });
 });
 
@@ -92,30 +93,30 @@ async function scrollNameTo(top) {
     await tick();
 }
 
-const nameInHeader = () => header.querySelector("page-name");
+const extraTitle = () => header.querySelector("extra-title");
 
-describe("the name in the header", () => {
+describe("the extra title", () => {
     test("is not shown while the page's own name is in view", () => {
-        expect(nameInHeader()).toBeNull();
+        expect(extraTitle()).toBeNull();
     });
 
     test("is the page's name once that scrolls out of view", async () => {
         await scrollNameTo(OFF_SCREEN);
 
-        expect(nameInHeader().textContent).toBe(jackFrost.name);
+        expect(extraTitle().textContent).toBe(jackFrost.name);
     });
 
     test("is not a second heading for a screen reader", async () => {
         await scrollNameTo(OFF_SCREEN);
 
-        expect(nameInHeader().getAttribute("aria-hidden")).toBe("true");
+        expect(extraTitle().getAttribute("aria-hidden")).toBe("true");
     });
 
     test("goes once the page's name scrolls back into view", async () => {
         await scrollNameTo(OFF_SCREEN);
         await scrollNameTo(IN_VIEW);
 
-        expect(nameInHeader()).toBeNull();
+        expect(extraTitle()).toBeNull();
     });
 
     test("goes once the page is left", async () => {
@@ -123,12 +124,20 @@ describe("the name in the header", () => {
 
         await leavePage();
 
-        expect(nameInHeader()).toBeNull();
+        expect(extraTitle()).toBeNull();
     });
 
     test("is the page's name while that is under the header", async () => {
         await scrollNameTo(UNDER_HEADER);
 
-        expect(nameInHeader().textContent).toBe(jackFrost.name);
+        expect(extraTitle().textContent).toBe(jackFrost.name);
+    });
+
+    test("is the new name once the page shows another Persona", async () => {
+        await scrollNameTo(OFF_SCREEN);
+
+        await openPage(pixie);
+
+        expect(extraTitle().textContent).toBe(pixie.name);
     });
 });

@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import PageName from "@components/PageName.svelte";
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
@@ -29,7 +29,7 @@
     <identity>
         <header>
             <index aria-hidden="true"></index>
-            <PageName name={persona.name} />
+            <SmallScreenTitle name={persona.name} />
 
             <facts>
                 <arcana>{persona.arcana}</arcana>

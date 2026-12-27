@@ -22,7 +22,7 @@ import { Game } from "@js/core/game.svelte.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
-import { nameInHeaderContext } from "@components/test/header-context.js";
+import { extraTitleContext } from "@components/test/header-context.js";
 
 import { load } from "../+page.js";
 import SkillPage from "../+page.svelte";
@@ -54,7 +54,7 @@ afterEach(cleanup);
 
 function renderPage(skill) {
     const data = { skill, personas: fixture.personas, game };
-    const context = nameInHeaderContext();
+    const context = extraTitleContext();
 
     const { container } = render(SkillPage, { props: { data }, context });
 

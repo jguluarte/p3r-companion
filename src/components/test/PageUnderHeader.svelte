@@ -1,6 +1,6 @@
 <script>
     import Header from "@components/Header.svelte";
-    import PageName from "@components/PageName.svelte";
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     let { game, name, isPageOpen = true } = $props();
 </script>
@@ -8,7 +8,7 @@
 <Header {game} showActiveSchedule={() => {}}>
     <main>
         {#if isPageOpen}
-            <PageName {name} />
+            <SmallScreenTitle {name} />
         {/if}
     </main>
 </Header>
