@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -21,7 +21,7 @@ app-header {
         margin-left: calc(($drawing-size - $touch-target) / 2);
         padding: 0;
 
-        color: $text-dim;
+        color: COLOR.$text-dim;
 
         background: none;
         border: 0;
@@ -34,7 +34,7 @@ app-header {
 
         &:hover,
         &[aria-expanded="true"] {
-            color: $text-bright;
+            color: COLOR.$text-bright;
         }
     }
 
@@ -116,7 +116,7 @@ app-header {
 
                 &:has(:disabled) {
                     cursor: default;
-                    color: $text-faint;
+                    color: COLOR.$text-faint;
                 }
             }
         }
@@ -153,7 +153,7 @@ app-header {
 
             time {
                 @include figures($compact-size);
-                color: $text;
+                color: COLOR.$text;
             }
         }
 

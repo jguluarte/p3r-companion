@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
@@ -29,7 +29,7 @@ citations {
         min-height: $touch-target;
 
         @include description;
-        text-decoration: underline 1px $edge-strong;
+        text-decoration: underline 1px COLOR.$line-strong;
         text-underline-offset: $underline-offset;
     }
 }

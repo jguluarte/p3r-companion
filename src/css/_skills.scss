@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -103,7 +103,7 @@ skill-list {
         }
 
         [aria-sort] button {
-            color: $text-bright;
+            color: COLOR.$text-bright;
         }
 
         [aria-sort="ascending"] button::after {
@@ -269,23 +269,23 @@ main {
 
         arcana {
             @include arcana-tag(14px);
-            color: $text-dim;
+            color: COLOR.$text-dim;
         }
 
         level {
             @include figures($compact-size);
-            color: $text-dim;
+            color: COLOR.$text-dim;
         }
 
         hidden {
-            color: $text-dim;
+            color: COLOR.$text-dim;
 
             &::before {
                 content: "";
                 grid-column: card;
 
                 @include small-card;
-                @include card-back(4px, $edge-strong);
+                @include card-back(4px, COLOR.$line-strong);
             }
 
             button {

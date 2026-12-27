@@ -1,10 +1,10 @@
 @use "sass:map";
-@use "colors" as *;
+@use "colors" as COLOR;
 
 time-of-day {
     white-space: nowrap;
 
     &[data-time="dark_hour"] {
-        color: map.get($location-color, "tartarus");
+        color: map.get(COLOR.$location-color, "tartarus");
     }
 }
