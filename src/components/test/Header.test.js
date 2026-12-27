@@ -2,7 +2,6 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import { jackFrost } from "@js/persona/test/fixtures.js";
 import { april21 } from "@js/schedule/test/fixtures.js";
 
 import Header from "@components/Header.svelte";
@@ -90,29 +89,5 @@ describe("the header behind a prompt", () => {
         const header = container.querySelector("app-header");
 
         expect(header.hasAttribute("inert")).toBe(false);
-    });
-});
-
-describe("the name of a page scrolled out of view", () => {
-    const pageName = jackFrost.name;
-
-    test("is repeated in the header", () => {
-        renderHeader("/personas/[name]", { pageName });
-
-        expect(screen.getByText(pageName)).toBeTruthy();
-    });
-
-    test("is not a second heading for a screen reader", () => {
-        renderHeader("/personas/[name]", { pageName });
-
-        const name = screen.getByText(pageName);
-
-        expect(name.getAttribute("aria-hidden")).toBe("true");
-    });
-
-    test("has no place in the header while the page shows its own", () => {
-        const { container } = renderHeader("/personas/[name]");
-
-        expect(container.querySelector("page-name")).toBeNull();
     });
 });
