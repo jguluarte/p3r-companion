@@ -107,6 +107,51 @@ test.describe("back and forward", () => {
         await expect(search).toHaveValue("");
     });
 
+    test("returns to the Skills filters it left", async ({ page }) => {
+        const search = page.getByRole("searchbox");
+        const type = page.getByRole("combobox", { name: "Type" });
+        const cost = page.getByRole("columnheader", { name: "Cost" });
+        const names = page.locator("skill-list > skill > name");
+
+        await page.getByRole("link", { name: "Skills" }).click();
+        await search.fill("Agi");
+        await type.selectOption("fire");
+        await cost.getByRole("button").click();
+        await cost.getByRole("button").click();
+        const listed = await names.allTextContents();
+        await page.getByRole("link", { name: "Agi", exact: true }).click();
+        await expect(page).toHaveTitle(/^Agi/);
+
+        await page.goBack();
+
+        await expect(search).toHaveValue("Agi");
+        await expect(type).toHaveValue("fire");
+        await expect(cost).toHaveAttribute("aria-sort", "descending");
+        await expect(names).toHaveText(listed);
+    });
+
+    test("opens the Skills tab with its filters cleared", async ({ page }) => {
+        const skills = page.getByRole("link", { name: "Skills" });
+        const search = page.getByRole("searchbox");
+        const type = page.getByRole("combobox", { name: "Type" });
+        const cost = page.getByRole("columnheader", { name: "Cost" });
+        const skill = page.getByRole("columnheader", { name: "Skill" });
+
+        await skills.click();
+        await search.fill("Agi");
+        await type.selectOption("fire");
+        await cost.getByRole("button").click();
+        await page.getByRole("link", { name: "Personas" }).click();
+        await expect(page).toHaveTitle(/^Personas/);
+
+        await skills.click();
+
+        await expect(page).toHaveTitle(/^Skills/);
+        await expect(search).toHaveValue("");
+        await expect(type).toHaveValue("");
+        await expect(skill).toHaveAttribute("aria-sort", "ascending");
+    });
+
     test("goes back twice along the recipes it followed", async ({ page }) => {
         const fusionTab = page.getByRole("tab", { name: "Fusion" });
         const fusion = page.getByRole("tabpanel", { name: "Fusion" });

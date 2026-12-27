@@ -23,6 +23,18 @@
     const chooseType = (event) => (type = event.target.value);
     const typeFilter = (skill) => !type || skill.type === type;
 
+    // Keeps the search, type and sort when the browser's back or forward
+    // returns to this page, since the page's component is recreated on each
+    // visit.
+    export const snapshot = {
+        capture: () => ({ text: filter.text, type, sort }),
+        restore: (saved) => {
+            filter.text = saved.text;
+            type = saved.type;
+            sort = saved.sort;
+        },
+    };
+
     const skillTypes = Object.values(SKILL_TYPE);
     const resources = Object.values(RESOURCE);
 
@@ -75,7 +87,7 @@
             </search-field>
 
             <dropdown>
-                <select aria-label="Type" onchange={chooseType}>
+                <select aria-label="Type" value={type} onchange={chooseType}>
                     <option value="">All types</option>
 
                     {#each skillTypes as skillType (skillType)}
