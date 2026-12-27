@@ -5,7 +5,7 @@
     import { defaultView } from "@viewport";
     import { Day } from "@js/schedule/timeline.js";
 
-    import DayEntry from "../../Day.svelte";
+    import DayEntry from "@components/schedule/Day.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags/flags",

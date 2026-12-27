@@ -1,3 +1,3 @@
-import { init } from "../../hooks.client.js";
+import { init } from "@hooks";
 
 init();

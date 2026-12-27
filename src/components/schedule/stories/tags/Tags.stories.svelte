@@ -5,7 +5,7 @@
     import { ACTIVITY_TYPES } from "@constants";
     import { dayOfFirst } from "@js/schedule/test/fixtures.js";
 
-    import Day from "../../Day.svelte";
+    import Day from "@components/schedule/Day.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags",

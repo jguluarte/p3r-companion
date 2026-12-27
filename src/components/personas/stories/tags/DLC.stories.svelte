@@ -4,7 +4,7 @@
     import { defaultView } from "@viewport";
     import { arsene, blackFrost } from "@js/persona/test/fixtures.js";
 
-    import PersonaList from "../../PersonaList.svelte";
+    import PersonaList from "@components/personas/PersonaList.svelte";
 
     const { Story } = defineMeta({
         title: "personas/listView/list",
