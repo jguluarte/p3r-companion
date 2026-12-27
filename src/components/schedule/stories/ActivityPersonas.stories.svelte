@@ -5,34 +5,36 @@
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
-    import { Day, Timeline } from "@js/schedule/timeline.js";
-    import { raw } from "@js/schedule/test/fixtures.js";
+    import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
+    import {
+        dayOf,
+        firstLine,
+        dayOfFirst,
+        scheduleLines,
+    } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
 
     const { Story } = defineMeta({
-        title: "schedule/ActivityTypes/Personas",
+        title: "schedule/activity/personas",
         ...defaultView(),
     });
-
-    const date = new Date("2009-04-21");
-
-    const dayWith = (...evening) => Day.fromYAML({ date, evening });
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const byName = new Map(everyPersona.map((p) => [p.name, p]));
 
-    const haveTen = {
-        personas: everyPersona
-            .filter((p) => Object.keys(p.prerequisites).length === 0)
-            .toSorted((a, b) => a.level - b.level)
-            .slice(0, 10)
-            .map((p) => p.name),
-    };
+    const isPersonasLine = (line) => "personas" in line;
+    const isCompendiumLine = (line) => isPersonasLine(line) || "fusions" in line;
 
-    const personas = dayWith(raw.havePixie);
-    const registering = dayWith(haveTen, raw.fuseOmoikane);
+    const personas = dayOfFirst(isPersonasLine);
+
+    const { date } = firstLine(isPersonasLine);
+    const isOnThatNight = (entry) =>
+        entry.date.getTime() === date.getTime() &&
+        isCompendiumLine(entry.line);
+
+    const registering = dayOf(...scheduleLines.filter(isOnThatNight));
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
@@ -54,7 +56,7 @@
 </Story>
 
 <Story
-    name="Acquired, settings.shouldShowCompleted = true"
+    name="Pixie registered, settings.shouldShowCompleted = true;"
     parameters={acquired(pixieShown)}
     asChild
 >
@@ -63,7 +65,7 @@
     </main>
 </Story>
 
-<Story name="Acquired, hidden" parameters={acquired(pixieRegistered)} asChild>
+<Story name="Pixie registered" parameters={acquired(pixieRegistered)} asChild>
     <main>
         <Month days={[registering]} />
     </main>

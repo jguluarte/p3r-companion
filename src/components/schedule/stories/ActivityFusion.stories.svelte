@@ -1,44 +1,45 @@
 <script module>
-    import jsyaml from "js-yaml";
-    import scheduleYaml from "@data/schedule.yaml?raw";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
-    import { Day, Timeline } from "@js/schedule/timeline.js";
-    import { raw } from "@js/schedule/test/fixtures.js";
+    import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
+    import {
+        dayOf,
+        firstLine,
+        dayOfFirst,
+        scheduleLines,
+    } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
 
     const { Story } = defineMeta({
-        title: "schedule/ActivityTypes/Fusion",
+        title: "schedule/activity/fusion",
         ...defaultView(),
     });
-
-    const date = new Date("2009-04-21");
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const byName = new Map(everyPersona.map((p) => [p.name, p]));
 
-    const fusion = Day.fromYAML({ date, evening: [raw.fuseOmoikane] });
-
     const isFusionLine = (line) => "fusions" in line;
-    const hasFusionAtNight = ({ dark_hour }) => dark_hour?.some(isFusionLine);
 
-    const firstFusionDay = jsyaml.load(scheduleYaml).find(hasFusionAtNight);
-    const firstFusionNight = Day.fromYAML({
-        date: firstFusionDay.date,
-        dark_hour: firstFusionDay.dark_hour,
-    });
+    const fusion = dayOfFirst(isFusionLine);
+
+    const { date, time } = firstLine(isFusionLine);
+    const isOnFusionNight = (entry) =>
+        entry.date.getTime() === date.getTime() && entry.time === time;
+
+    const fusionNight = dayOf(...scheduleLines.filter(isOnFusionNight));
 
     const showFirstIngredients = (main) =>
         main.querySelector('input[aria-disabled="true"]').click();
 
     const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
+    const omoikaneRegistered = { persona: ["Omoikane"] };
 
     const onFuseLine = ({ save, day = fusion } = {}) => {
         const timeline = new Timeline([day]);
@@ -73,22 +74,23 @@
 </Story>
 
 <Story
-    name="Persona's ingredients shown"
-    parameters={onFuseLine({ day: firstFusionNight })}
-    beforeEach={loadGame}
->
-    <main {@attach showFirstIngredients}>
-        <Month days={[firstFusionNight]} />
-    </main>
-</Story>
-
-<Story
-    name="Ingredients registered"
+    name="Has required ingredients"
     parameters={onFuseLine({ save: ingredientsRegistered })}
     beforeEach={loadGame}
     asChild
 >
     <main>
         <Month days={[fusion]} />
+    </main>
+</Story>
+
+<Story
+    name="Jack Frost needs 'Pixie' to fuse"
+    parameters={onFuseLine({ save: omoikaneRegistered, day: fusionNight })}
+    beforeEach={loadGame}
+    asChild
+>
+    <main {@attach showFirstIngredients}>
+        <Month days={[fusionNight]} />
     </main>
 </Story>
