@@ -40,10 +40,9 @@
 </script>
 
 <Story name="Default" parameters={onRoute("/")} />
-<Story name="On the Personas page" parameters={onRoute("/personas")} />
 
 <Story
-    name="Scrolled past a Persona's name"
+    name="Persona"
     parameters={onPersonaPage}
     beforeEach={loadGame}
     decorators={[onOfferedScreen]}
