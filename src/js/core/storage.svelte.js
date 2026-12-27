@@ -1,6 +1,6 @@
 import { now } from "@js/utils.js";
 import * as schema from "./schema.js";
-import { OwnedDLC } from "./owned_dlc.js";
+import { OwnedDLC } from "./owned_dlc.svelte.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { SvelteSet } from "svelte/reactivity";
@@ -20,11 +20,15 @@ const isSameSet = (list, other) => {
     return new Set(list).symmetricDifference(new Set(other)).size === 0;
 };
 
+const hasAllDLC = (save) => save.has_all_dlc ?? false;
+
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
     const isSameCompleted = isSameSet(save.log, other.log);
     const isSameGiven = isSameSet(save.given_answers, other.given_answers);
-    const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
+    const isSameOwnedDLC =
+        isSameSet(save.owned_dlc, other.owned_dlc) &&
+        hasAllDLC(save) === hasAllDLC(other);
 
     return isSameCompendium && isSameCompleted && isSameGiven && isSameOwnedDLC;
 };
@@ -161,6 +165,7 @@ export class SpoilerSettings {
     #shouldShowAllPersonas;
     #shouldShowAllSocial;
     #shouldShowBondRewards;
+    #shouldShowDLCPersonas;
     #save;
 
     constructor(saved, save) {
@@ -168,6 +173,7 @@ export class SpoilerSettings {
         this.#shouldShowAllPersonas = $state(saved?.show_all_personas ?? false);
         this.#shouldShowAllSocial = $state(saved?.show_all_social ?? false);
         this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
         this.#save = save;
     }
 
@@ -207,24 +213,32 @@ export class SpoilerSettings {
         this.#save();
     }
 
+    get shouldShowDLCPersonas() {
+        return this.#shouldShowDLCPersonas;
+    }
+
+    set shouldShowDLCPersonas(shouldShow) {
+        this.#shouldShowDLCPersonas = shouldShow;
+        this.#save();
+    }
+
     get saved() {
         return {
             show_all: this.#shouldShowAll,
             show_all_personas: this.#shouldShowAllPersonas,
             show_all_social: this.#shouldShowAllSocial,
             show_bond_rewards: this.#shouldShowBondRewards,
+            show_dlc_personas: this.#shouldShowDLCPersonas,
         };
     }
 }
 
 export class Settings {
     #shouldShowCompleted;
-    #shouldShowDLCPersonas;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
-        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
         this.spoilers = new SpoilerSettings(saved, save);
         this.#save = save;
     }
@@ -238,19 +252,9 @@ export class Settings {
         this.#save();
     }
 
-    get shouldShowDLCPersonas() {
-        return this.#shouldShowDLCPersonas;
-    }
-
-    set shouldShowDLCPersonas(shouldShow) {
-        this.#shouldShowDLCPersonas = shouldShow;
-        this.#save();
-    }
-
     get saved() {
         return {
             show_completed: this.#shouldShowCompleted,
-            show_dlc_personas: this.#shouldShowDLCPersonas,
             ...this.spoilers.saved,
         };
     }
@@ -266,7 +270,7 @@ export class SaveFile {
         this.compendium = new Compendium(save?.persona, this.#write);
         this.activities = new Activities(save?.log, this.#write);
         this.answers = new GivenAnswers(save?.given_answers, this.#write);
-        this.dlc = new OwnedDLC(save?.owned_dlc, this.#write);
+        this.dlc = new OwnedDLC(save, this.#write);
         this.settings = new Settings(save, this.#write);
         this.#lastSaved = $state(save?.last_modified);
         this.#device = device;
@@ -299,7 +303,7 @@ export class SaveFile {
             persona: this.compendium.personas,
             log: this.activities.ids,
             given_answers: this.answers.ids,
-            owned_dlc: this.dlc.ids,
+            ...this.dlc.saved,
             ...this.settings.saved,
             last_modified: now(),
         };

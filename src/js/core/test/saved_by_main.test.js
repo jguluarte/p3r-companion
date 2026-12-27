@@ -43,11 +43,22 @@ describe("a save written by main at 4644bed3", () => {
         expect(dlc.ids, lost).toEqual(["p5r-1"]);
     });
 
+    test("holds its owned DLC without all owned", async () => {
+        const { dlc } = await SaveFile.load();
+
+        expect(dlc.hasAll, lost).toBe(false);
+    });
+
     test("holds its settings", async () => {
         const { settings } = await SaveFile.load();
 
         expect(settings.shouldShowCompleted, lost).toBe(true);
-        expect(settings.shouldShowDLCPersonas, lost).toBe(true);
+    });
+
+    test("holds its switch for showing DLC Personas", async () => {
+        const { spoilers } = (await SaveFile.load()).settings;
+
+        expect(spoilers.shouldShowDLCPersonas, lost).toBe(true);
     });
 
     test("holds its switch for showing all spoilers", async () => {

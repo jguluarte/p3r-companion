@@ -1,5 +1,5 @@
 <script>
-    let { spoilers, hasSocialBond } = $props();
+    let { spoilers, hasSocialBond, hasEveryDLC } = $props();
 </script>
 
 <spoilers>
@@ -47,4 +47,18 @@
             bind:checked={spoilers.shouldShowBondRewards}
         />
     </label>
+
+    {#if !hasEveryDLC}
+        <dlc-personas>
+            <label>
+                Show DLC Personas
+
+                <input
+                    type="checkbox"
+                    role="switch"
+                    bind:checked={spoilers.shouldShowDLCPersonas}
+                />
+            </label>
+        </dlc-personas>
+    {/if}
 </spoilers>
