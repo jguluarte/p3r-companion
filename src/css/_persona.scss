@@ -675,8 +675,8 @@ main {
                 // so its rows get the panel's width. It scrolls, so it keeps
                 // its search's margin inside its edge
                 @include narrower-than(WIDTHS.$tablet-wide) {
-                    margin-inline: -$field-margin;
-                    padding: $list-inset $field-margin $list-foot;
+                    margin-inline: -$value-box-margin;
+                    padding: $list-inset $value-box-margin $list-foot;
                 }
 
                 &[hidden] {
