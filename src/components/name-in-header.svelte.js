@@ -1,12 +1,6 @@
 import { fly } from "svelte/transition";
 import { prefersReducedMotion } from "svelte/motion";
 
-// TODO(#237 review): a `PageName` component, used the way `PageTitle` is
-// (`<PageName name={persona.name} />`), draws the name and watches it. It
-// takes the place of each page's `getContext` plus
-// `{@attach nameInHeader.whenOutOfView(name)}`, in
-// `personas/PersonaDetail.svelte` and `routes/skills/[name]/+page.svelte`
-
 // The name of what a page is about, repeated in the header while the page's
 // own copy of it is scrolled out of view
 export class NameInHeader {
