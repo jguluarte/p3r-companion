@@ -119,6 +119,22 @@ is each variation thereof". `make integration-test` is the page's smoke test in
 a real browser; whether Storybook makes it unneeded is open with him: "I think the smoke tests might
 not be needed now that we have storybook?"
 
+Every Storybook story passes. A story is a test, so a PR that touches stories
+isn't ready while any story fails, in Storybook or under the story tests:
+"also the stories aren't passing - please also make sure they do (that's
+definingly part of the point, right)?"
+
+A story's name says what is unique about it, as literally as the condition
+that makes it, such as "setting.showCompleted = true;". A section needn't open
+with a Default story: "I think it also doesn't have to start with
+"default"....just describing what is unique about that test". Where a
+component has several kinds of story, they group into nested folders: "also
+probably use more folders...?"
+
+A story earns its place by showing something that looks different; a check
+that only proves logic is a unit test. Of the Schedule stories: "it definitely
+doesn't pass the ((stoned knowability)) test. So. Improvements are required".
+
 Any check an agent would otherwise repeat by hand, such as a QA pass looking
 at a view, is a test instead, and a new kind of check gets written as a test
 when it turns out to be needed. His words: "agents doing QA pass on everything
