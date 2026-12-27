@@ -1,8 +1,7 @@
 <script>
-    import { getContext } from "svelte";
     import { page } from "$app/state";
 
-    import { NameInHeader } from "@components/name-in-header.svelte.js";
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
@@ -14,8 +13,6 @@
     let { persona } = $props();
 
     const { game } = page.data;
-
-    const nameInHeader = getContext(NameInHeader.key);
 
     const id = $props.id();
 
@@ -33,10 +30,7 @@
             <index aria-hidden="true"></index>
             <nameplate>
                 <CompendiumCard {persona} />
-
-                <name {@attach nameInHeader.whenOutOfView(persona.name)}>
-                    {persona.name}
-                </name>
+                <SmallScreenTitle name={persona.name} />
             </nameplate>
 
             <facts>

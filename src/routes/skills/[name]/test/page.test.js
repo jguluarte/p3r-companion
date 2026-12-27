@@ -22,7 +22,6 @@ import { Game } from "@js/core/game.svelte.js";
 import { dlcPackWithId } from "@js/dlc/pack.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
-import { nameInHeaderContext } from "@components/test/header-context.js";
 
 import { load } from "../+page.js";
 import SkillPage from "../+page.svelte";
@@ -54,9 +53,8 @@ afterEach(cleanup);
 
 function renderPage(skill) {
     const data = { skill, personas: fixture.personas, game };
-    const context = nameInHeaderContext();
 
-    const { container } = render(SkillPage, { props: { data }, context });
+    const { container } = render(SkillPage, { props: { data } });
 
     return container.querySelector("skill");
 }
@@ -103,8 +101,9 @@ describe("finding the skill a page names", () => {
 describe("a skill's page", () => {
     test("is headed by the skill's name", () => {
         const header = renderSkill("Zio").querySelector("header");
+        const name = header.querySelector("name");
 
-        expect(within(header).getByText("Zio")).toBeTruthy();
+        expect(name.textContent).toBe("Zio");
     });
 
     test("shows the skill's type, cost and description", () => {

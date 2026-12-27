@@ -3,13 +3,6 @@
 
 @use "sass:string";
 
-// FIXME(#237 review): "what is the reason for this?" The comment below
-// doesn't tell a reader why the drawings are SVG built here in SCSS, with no
-// image file
-// A drawing is a list of SVG shapes on a 24 by 24 grid: an icon or an
-// emblem. The page paints it through a mask, so one drawing takes any color
-// and no image file is needed.
-
 $grid: 24;
 
 @function -replaced($text, $search, $replacement) {
@@ -43,9 +36,7 @@ $-escapes: (
     ">": "%3E",
 );
 
-// The drawing as an image. A mask takes it as it is; a background needs the
-// $color to paint it in
-@function image($shapes, $color: black) {
+@function solid($shapes, $color) {
     $namespace: "xmlns='http://www.w3.org/2000/svg'";
     $view: "viewBox='0 0 #{$grid} #{$grid}'";
     $paint: "fill='currentColor' color='#{$color}'";

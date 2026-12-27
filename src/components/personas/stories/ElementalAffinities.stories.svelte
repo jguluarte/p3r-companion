@@ -6,6 +6,7 @@
     import { Persona } from "@js/persona/persona.js";
     import { pixie, blackFrost, raw } from "@js/persona/test/fixtures.js";
 
+    import Element from "../Element.svelte";
     import PersonaList from "../PersonaList.svelte";
     import ElementalAffinities from "../ElementalAffinities.svelte";
 
@@ -29,6 +30,21 @@
     };
 
     const pixies = Object.values(AFFINITY).map(pixieWith);
+
+    const stamped = Object.values(AFFINITY).filter(
+        (affinity) => affinity !== AFFINITY.normal,
+    );
+
+    // each stamp as drawn and as refined, large, then at the sizes the page
+    // draws it
+    const proofs = [
+        { size: "large", isAsDrawn: true, heading: "As drawn, large" },
+        { size: "large", isAsDrawn: false, heading: "Refined, large" },
+        { size: "page", isAsDrawn: true, heading: "As drawn, on a page" },
+        { size: "page", isAsDrawn: false, heading: "Refined, on a page" },
+        { size: "list", isAsDrawn: true, heading: "As drawn, in the list" },
+        { size: "list", isAsDrawn: false, heading: "Refined, in the list" },
+    ];
 </script>
 
 {#snippet inBattle(args)}
@@ -63,3 +79,31 @@
         <PersonaList personas={pixies} />
     </main>
 </Story>
+
+{#snippet stampProofs({ element })}
+    <main>
+        <stamp-proofs>
+            {#each proofs as proof (proof.heading)}
+                <proof data-size={proof.size} data-as-drawn={proof.isAsDrawn}>
+                    <heading>{proof.heading}</heading>
+
+                    {#each stamped as affinity (affinity)}
+                        <Element {element} {affinity} />
+                    {/each}
+                </proof>
+            {/each}
+        </stamp-proofs>
+    </main>
+{/snippet}
+
+<Story
+    name="Each stamp as drawn and as refined"
+    template={stampProofs}
+    args={{ element: RESISTIBLE_ELEMENT.fire }}
+    argTypes={{
+        element: {
+            control: "select",
+            options: Object.values(RESISTIBLE_ELEMENT),
+        },
+    }}
+/>

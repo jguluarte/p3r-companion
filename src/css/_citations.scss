@@ -1,16 +1,13 @@
-// TODO(#237 review): in a future pass, rename "sources" to "citations"
-// across the app, not only in this file
-
 @use "colors" as *;
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
 
-// The Sources page's list: each kind of data over the sites it was read from
-source-list {
+// The Citations page's list: each kind of data over the sites it was read from
+citations {
     display: block;
 
-    credit {
+    citation {
         display: block;
         padding-top: 10px;
         border-bottom: $hairline;
