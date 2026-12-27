@@ -32,11 +32,11 @@
     const pixies = Object.values(AFFINITY).map(pixieWith);
 
     const stamped = {
-        [ELEMENT.fire]: AFFINITY.weak,
-        [ELEMENT.ice]: AFFINITY.resist,
-        [ELEMENT.elec]: AFFINITY.null,
-        [ELEMENT.wind]: AFFINITY.repel,
-        [ELEMENT.light]: AFFINITY.drain,
+        [RESISTIBLE_ELEMENT.fire]: AFFINITY.weak,
+        [RESISTIBLE_ELEMENT.ice]: AFFINITY.resist,
+        [RESISTIBLE_ELEMENT.elec]: AFFINITY.null,
+        [RESISTIBLE_ELEMENT.wind]: AFFINITY.repel,
+        [RESISTIBLE_ELEMENT.light]: AFFINITY.drain,
     };
 
     const stamps = Object.entries(stamped).map(
