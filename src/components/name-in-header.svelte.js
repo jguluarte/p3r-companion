@@ -20,6 +20,8 @@ export class NameInHeader {
     // Attached to the element that shows the page's name. Under the header
     // is out of view, so the header's height is left out of what is watched
     whenOutOfView = (name) => (element) => {
+        if (this.#headerHeight === undefined) return;
+
         const underHeader = `-${this.#headerHeight}px 0px 0px 0px`;
 
         const observer = new IntersectionObserver(

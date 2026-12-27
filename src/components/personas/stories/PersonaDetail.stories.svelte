@@ -79,11 +79,11 @@
 {/snippet}
 
 {#snippet onPage(persona)}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
-        <PersonaDetail {persona} />
-    </main>
+    <Header game={page.data.game} showActiveSchedule={() => {}}>
+        <main>
+            <PersonaDetail {persona} />
+        </main>
+    </Header>
 {/snippet}
 
 <Story name="Default" decorators={[defaultViewport]} />
@@ -93,11 +93,11 @@
 </Story>
 
 <Story name="Every Arcana" decorators={[defaultViewport]} asChild>
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
-        {#each page.data.arcana.keys() as arcana (arcana)}
-            <PersonaDetail persona={pixieOf(arcana)} />
-        {/each}
-    </main>
+    <Header game={page.data.game} showActiveSchedule={() => {}}>
+        <main>
+            {#each page.data.arcana.keys() as arcana (arcana)}
+                <PersonaDetail persona={pixieOf(arcana)} />
+            {/each}
+        </main>
+    </Header>
 </Story>

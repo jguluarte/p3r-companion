@@ -50,11 +50,11 @@
 {/snippet}
 
 {#snippet onPage(skill)}
-    <Header {game} showActiveSchedule={() => {}} />
-
-    <main>
-        <SkillPage data={{ skill, personas: fixture.personas, game }} />
-    </main>
+    <Header {game} showActiveSchedule={() => {}}>
+        <main>
+            <SkillPage data={{ skill, personas: fixture.personas, game }} />
+        </main>
+    </Header>
 {/snippet}
 
 <Story name="Learned by Personas" args={{ name: "Zio" }} />

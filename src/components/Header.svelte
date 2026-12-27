@@ -1,17 +1,24 @@
 <script>
+    import { setContext } from "svelte";
     import { page } from "$app/state";
 
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
-    import { arrive } from "@components/name-in-header.svelte.js";
+    import { NameInHeader, arrive } from "@components/name-in-header.svelte.js";
 
     let {
         game,
         showActiveSchedule,
-        pageName,
         isBehindPrompt,
         height = $bindable(),
+        children,
     } = $props();
+
+    const nameInHeader = new NameInHeader(() => height);
+
+    setContext(NameInHeader.key, nameInHeader);
+
+    const pageName = $derived(nameInHeader.current);
 
     const tabs = [
         { route: "/", name: "Schedule" },
@@ -49,3 +56,5 @@
         {/each}
     </nav>
 </app-header>
+
+{@render children?.()}

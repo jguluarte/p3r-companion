@@ -1,10 +1,16 @@
+import { tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 
+import { Game } from "@js/core/game.svelte.js";
 import { jackFrost } from "@js/persona/test/fixtures.js";
+import { april21 } from "@js/schedule/test/fixtures.js";
 
-import PageName from "../PageName.svelte";
-import { NameInHeader } from "../name-in-header.svelte.js";
+import PageUnderHeader from "./PageUnderHeader.svelte";
+
+const page = vi.hoisted(() => ({ route: { id: "/personas/[name]" } }));
+
+vi.mock("$app/state", () => ({ page }));
 
 const HEADER_HEIGHT = 60;
 
@@ -27,6 +33,8 @@ class Observer {
     constructor(report, { rootMargin }) {
         this.#report = report;
         this.#topEdge = -parseInt(rootMargin);
+
+        if (Number.isNaN(this.#topEdge)) throw new SyntaxError(rootMargin);
 
         Observer.watching = this;
     }
@@ -52,51 +60,75 @@ class Observer {
     }
 }
 
-let nameInHeader, leavePage;
+const { device } = window.happyDOM.settings;
+
+let header, leavePage;
 
 beforeEach(() => {
     vi.stubGlobal("IntersectionObserver", Observer);
 
-    nameInHeader = new NameInHeader(() => HEADER_HEIGHT);
+    const offsetHeight = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get");
+    offsetHeight.mockReturnValue(HEADER_HEIGHT);
 
-    const props = { name: jackFrost.name };
-    const context = new Map([[NameInHeader.key, nameInHeader]]);
+    device.prefersReducedMotion = "reduce";
 
-    ({ unmount: leavePage } = render(PageName, { props, context }));
+    const game = new Game({ schedule: april21.activities });
+    const props = { game, name: jackFrost.name };
+
+    const { container, rerender } = render(PageUnderHeader, { props });
+
+    header = container.querySelector("app-header");
+    leavePage = () => rerender({ isPageOpen: false });
 });
 
 afterEach(cleanup);
 afterEach(() => vi.unstubAllGlobals());
+afterEach(() => vi.restoreAllMocks());
+afterEach(() => (device.prefersReducedMotion = "no-preference"));
+
+async function scrollNameTo(top) {
+    Observer.watching.scrollNameTo(top);
+
+    await tick();
+}
+
+const nameInHeader = () => header.querySelector("page-name");
 
 describe("the name in the header", () => {
     test("is not shown while the page's own name is in view", () => {
-        expect(nameInHeader.current).toBeUndefined();
+        expect(nameInHeader()).toBeNull();
     });
 
-    test("is the page's name once that scrolls out of view", () => {
-        Observer.watching.scrollNameTo(OFF_SCREEN);
+    test("is the page's name once that scrolls out of view", async () => {
+        await scrollNameTo(OFF_SCREEN);
 
-        expect(nameInHeader.current).toBe(jackFrost.name);
+        expect(nameInHeader().textContent).toBe(jackFrost.name);
     });
 
-    test("goes once the page's name scrolls back into view", () => {
-        Observer.watching.scrollNameTo(OFF_SCREEN);
-        Observer.watching.scrollNameTo(IN_VIEW);
+    test("is not a second heading for a screen reader", async () => {
+        await scrollNameTo(OFF_SCREEN);
 
-        expect(nameInHeader.current).toBeUndefined();
+        expect(nameInHeader().getAttribute("aria-hidden")).toBe("true");
     });
 
-    test("goes once the page is left", () => {
-        Observer.watching.scrollNameTo(OFF_SCREEN);
+    test("goes once the page's name scrolls back into view", async () => {
+        await scrollNameTo(OFF_SCREEN);
+        await scrollNameTo(IN_VIEW);
 
-        leavePage();
-
-        expect(nameInHeader.current).toBeUndefined();
+        expect(nameInHeader()).toBeNull();
     });
 
-    test("is the page's name while that is under the header", () => {
-        Observer.watching.scrollNameTo(UNDER_HEADER);
+    test("goes once the page is left", async () => {
+        await scrollNameTo(OFF_SCREEN);
 
-        expect(nameInHeader.current).toBe(jackFrost.name);
+        await leavePage();
+
+        expect(nameInHeader()).toBeNull();
+    });
+
+    test("is the page's name while that is under the header", async () => {
+        await scrollNameTo(UNDER_HEADER);
+
+        expect(nameInHeader().textContent).toBe(jackFrost.name);
     });
 });

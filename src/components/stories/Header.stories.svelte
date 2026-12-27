@@ -7,6 +7,7 @@
     import { jackFrost, jackOLantern } from "@js/persona/test/fixtures.js";
 
     import Header from "../Header.svelte";
+    import PageName from "../PageName.svelte";
 
     const game = new Game({ schedule: april21.activities });
 
@@ -20,19 +21,35 @@
     const onRoute = (id) => ({
         sveltekit_experimental: { state: { page: { route: { id } } } },
     });
+
+    const scrollNameAway = () => scrollTo({ top: innerHeight });
 </script>
+
+{#snippet onPageScrolledPast(name)}
+    <Header {game} showActiveSchedule={() => {}}>
+        <main style:height="200vh">
+            <PageName {name} />
+        </main>
+    </Header>
+{/snippet}
 
 <Story name="On the Schedule" parameters={onRoute("/")} />
 <Story name="On Personas" parameters={onRoute("/personas")} />
 
 <Story
     name="Carrying a Persona's name"
-    args={{ pageName: jackFrost.name }}
     parameters={onRoute("/personas/[name]")}
-/>
+    play={scrollNameAway}
+    asChild
+>
+    {@render onPageScrolledPast(jackFrost.name)}
+</Story>
 
 <Story
     name="Carrying a long name"
-    args={{ pageName: jackOLantern.name }}
     parameters={onRoute("/personas/[name]")}
-/>
+    play={scrollNameAway}
+    asChild
+>
+    {@render onPageScrolledPast(jackOLantern.name)}
+</Story>
