@@ -20,8 +20,6 @@
     </main>
 {/snippet}
 
-<Story name="Default" args={{ personas: [arsene] }} />
-
 <Story
     name="Beside a Persona from the base game"
     args={{ personas: [arsene, blackFrost] }}
