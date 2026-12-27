@@ -73,15 +73,11 @@ $card-ratio-height: 7;
 
 // a card small enough to lead a row, its edge inside its size
 $small-card-width: 20px;
-$small-card-height: math.div(
-    $small-card-width * $card-ratio-height,
-    $card-ratio-width
-);
 
 @mixin small-card {
     box-sizing: border-box;
     width: $small-card-width;
-    height: $small-card-height;
+    height: math.div($small-card-width * $card-ratio-height, $card-ratio-width);
 
     border-radius: $card-radius-small;
 }
