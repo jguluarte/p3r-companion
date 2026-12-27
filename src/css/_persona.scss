@@ -1,0 +1,293 @@
+@use "sass:math";
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "arcana" as *;
+
+main {
+    > persona {
+        $card-width: 264px;
+        $fusions-width: 342px;
+        $header-gap: 16px;
+
+        display: grid;
+        align-content: start;
+        padding-top: $page-inset;
+
+        @include narrower-than(WIDTHS.$phone-wide) {
+            padding-top: 0;
+        }
+
+        @include wider-than(WIDTHS.$tablet-wide) {
+            grid-template:
+                "identity battle fusions" minmax(0, 1fr)
+                / #{$card-width} minmax(0, 1fr) #{$fusions-width};
+            column-gap: $column-gap;
+
+            > identity {
+                grid-area: identity;
+            }
+
+            > battle {
+                grid-area: battle;
+
+                > stats {
+                    display: none;
+                }
+            }
+
+            > fusions,
+            > prerequisites {
+                grid-area: fusions;
+            }
+        }
+
+        value,
+        item {
+            color: COLOR.$text;
+        }
+
+        > identity {
+            $gap: 8px;
+
+            display: grid;
+            align-content: start;
+            align-self: start;
+
+            header {
+                display: grid;
+                align-content: start;
+            }
+
+            nameplate {
+                grid-area: nameplate;
+                display: flex;
+                align-items: start;
+                gap: 12px;
+
+                @include page-title;
+
+                compendium-card {
+                    width: auto;
+                    height: 1lh;
+                    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
+                }
+            }
+
+            name {
+                overflow-wrap: break-word;
+            }
+
+            profile {
+                grid-area: profile;
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            level {
+                @include field-label;
+
+                value {
+                    @include figures;
+                }
+            }
+
+            heart-item {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+
+                title {
+                    flex-shrink: 0;
+
+                    @include field-label;
+                    white-space: nowrap;
+                }
+
+                item {
+                    font-weight: 500;
+                }
+            }
+
+            @include wider-than(WIDTHS.$tablet-wide) {
+                $head-inset: 18px;
+                $side-inset: 20px;
+                $emblem-size: 120px;
+                $row-gap: 10px;
+                $wrapped-row-gap: 4px;
+
+                $emblem-drop: 23px;
+
+                $name-minimum-size: 26px;
+
+                grid-template-rows: 1fr auto;
+                gap: 20px;
+                padding: $head-inset $side-inset $side-inset;
+                overflow: clip;
+
+                min-height: calc(
+                    $card-width * $card-ratio-height / $card-ratio-width
+                );
+
+                @include card;
+
+                &::after {
+                    position: absolute;
+                    top: $head-inset + $index-height + $emblem-drop;
+                    right: math.div(-$emblem-size, 4);
+                    opacity: 0.1;
+
+                    @include arcana-emblem($emblem-size);
+                }
+
+                header {
+                    gap: $row-gap 12px;
+                    grid-template:
+                        "nameplate index" auto
+                        "profile profile" auto
+                        / minmax(0, 1fr) auto;
+                }
+
+                nameplate {
+                    font-size: $name-minimum-size;
+                }
+
+                index {
+                    grid-area: index;
+                    align-self: start;
+                }
+
+                profile {
+                    align-items: baseline;
+                    gap: $wrapped-row-gap 18px;
+                }
+
+                arcana {
+                    flex-basis: 100%;
+                    margin-bottom: $row-gap - $wrapped-row-gap;
+
+                    @include arcana-tag;
+                }
+            }
+        }
+
+        stats {
+            display: grid;
+            align-content: start;
+            gap: 10px;
+
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                column-gap: 12px;
+            }
+
+            title {
+                grid-column: 1 / -1;
+
+                @include section-label($gap: null);
+
+                @include wider-than(WIDTHS.$tablet-wide) {
+                    margin-bottom: $section-label-gap;
+                }
+            }
+
+            attribute {
+                $name-width: 24px;
+                $value-width: 20px;
+
+                display: grid;
+                grid-template-columns: $name-width 1fr $value-width;
+                align-items: center;
+                gap: 10px;
+
+                @include narrower-than(WIDTHS.$tablet-wide) {
+                    grid-template:
+                        "acronym value" auto
+                        "bar bar" auto
+                        / 1fr auto;
+                    align-items: baseline;
+                    gap: 5px 0;
+
+                    bar {
+                        grid-area: bar;
+                    }
+                }
+
+                acronym {
+                    @include field-label;
+                    text-transform: capitalize;
+                }
+
+                bar {
+                    display: grid;
+                    grid-auto-columns: 1fr;
+                    grid-auto-flow: column;
+                    height: 4px;
+                    overflow: hidden;
+
+                    background: COLOR.$line;
+                    border-radius: 2px;
+
+                    segment.lit {
+                        background: var(--arcana-color);
+                    }
+                }
+
+                value {
+                    justify-self: end;
+
+                    @include figures($compact-size);
+                }
+
+                &.highest {
+                    acronym,
+                    value {
+                        color: COLOR.$text-bright;
+                    }
+
+                    value {
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+
+        > tablist {
+            @include wider-than(WIDTHS.$tablet-wide) {
+                display: none;
+            }
+        }
+
+        > battle[hidden],
+        > fusions[hidden],
+        > prerequisites[hidden] {
+            display: none;
+
+            @include wider-than(WIDTHS.$tablet-wide) {
+                display: grid;
+            }
+        }
+
+        > battle,
+        > fusions {
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                padding: $panel-inset;
+
+                @include panel;
+            }
+        }
+
+        > battle {
+            display: grid;
+            align-content: start;
+            gap: 12px;
+        }
+
+        > battle > stats,
+        elemental-affinities {
+            margin-bottom: 12px;
+        }
+    }
+}

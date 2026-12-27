@@ -33,6 +33,11 @@
         },
     });
 
+    const header = $state({ height: 0 });
+
+    const rawPixie = fixture.raw.pixie;
+    const pixieOf = (arcana) => Persona.fromYAML({ ...rawPixie, arcana });
+
     export const personaPage = {
         route: { id: "/personas/[name]" },
         data: { timeline },
@@ -76,9 +81,13 @@
 {/snippet}
 
 {#snippet onPage(persona)}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
+    <Header
+        game={page.data.game}
+        showActiveSchedule={() => {}}
+        bind:height={header.height}
+    />
 
-    <main>
+    <main style:--header-height="{header.height}px">
         <PersonaDetail {persona} />
     </main>
 {/snippet}
@@ -87,4 +96,14 @@
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render onPage(jackFrostWithPrerequisites)}
+</Story>
+
+<Story name="Every Arcana" decorators={[defaultViewport]} asChild>
+    <Header game={page.data.game} showActiveSchedule={() => {}} />
+
+    <main>
+        {#each page.data.arcana.keys() as arcana (arcana)}
+            <PersonaDetail persona={pixieOf(arcana)} />
+        {/each}
+    </main>
 </Story>
