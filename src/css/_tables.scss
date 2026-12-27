@@ -1,6 +1,7 @@
 @use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
+@use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
 
@@ -15,6 +16,32 @@
     background: COLOR.$background;
 
     border-bottom: $rule;
+
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            &:has(+ search) {
+                border-bottom: none;
+            }
+        }
+    }
+}
+
+@mixin column-filters {
+    align-items: center;
+    background: COLOR.$background;
+
+    order: -1;
+
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            order: 0;
+            position: sticky;
+            top: calc(var(--header-height) + $touch-target);
+            z-index: 1;
+
+            border-bottom: $rule;
+        }
+    }
 }
 
 @mixin row($height) {

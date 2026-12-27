@@ -29,6 +29,7 @@ persona-list {
     }
 
     columns,
+    search,
     persona {
         grid-column: 1 / -1;
         display: grid;
@@ -55,6 +56,19 @@ persona-list {
 
         elemental-affinities {
             --icon-size: 16px;
+        }
+    }
+
+    search {
+        @include column-filters;
+
+        search-field {
+            grid-column: card / tags;
+            contain: inline-size;
+
+            @include narrower-than(WIDTHS.$phone-wide) {
+                grid-column: 1 / -1;
+            }
         }
     }
 

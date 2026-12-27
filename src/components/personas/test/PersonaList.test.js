@@ -86,6 +86,12 @@ describe("the Persona list", () => {
         expect(ice.title).toBe(ELEMENT.ice);
     });
 
+    test("has no search row unless it is handed a search", () => {
+        const list = renderList([fixture.pixie]);
+
+        expect(list.querySelector("search")).toBeNull();
+    });
+
     test("shows None while it has no Persona", () => {
         const list = renderList([]);
 
