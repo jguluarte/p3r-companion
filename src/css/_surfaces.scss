@@ -10,7 +10,7 @@ $line-width: 1px;
 // between rows
 $hairline: $line-width solid $edge;
 
-// under a table's column heads
+// under a table's column headers
 $rule: 2px solid $edge-strong;
 
 // round a control, a panel or a tray
@@ -19,7 +19,7 @@ $box-border: $line-width solid $edge-strong;
 $tag-radius: 2px;
 $small-card-radius: 3px;
 $check-box-radius: 4px;
-$field-radius: 6px;
+$input-radius: 6px;
 $button-radius: 8px;
 
 // either side of the words of a button or a tab

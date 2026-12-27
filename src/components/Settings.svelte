@@ -5,7 +5,7 @@
     import DLCPacks from "@components/settings/DLCPacks.svelte";
     import LastSaved from "@components/settings/LastSaved.svelte";
     import Spoilers from "@components/settings/Spoilers.svelte";
-    import SourcesLink from "@components/settings/SourcesLink.svelte";
+    import CitationsLink from "@components/settings/CitationsLink.svelte";
     import CompletedActivities from "@components/settings/CompletedActivities.svelte";
 
     let { game } = $props();
@@ -82,6 +82,6 @@
         hasSocialBond={game.socialBonds.length > 0}
     />
 
-    <SourcesLink />
+    <CitationsLink />
     <LastSaved {game} />
 </settings>

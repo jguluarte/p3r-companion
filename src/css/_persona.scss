@@ -11,7 +11,6 @@
 @use "tags" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
-@use "time-of-day" as *;
 @use "icons" as *;
 
 // Whatever holds the page, the app's body or a story's root, gives the
@@ -587,21 +586,11 @@ main {
                 @include list-row;
             }
 
-            // when it happens: the date in figures, and the time of day as
-            // the Schedule names one
             date {
                 margin-left: auto;
 
                 @include figures(14px);
                 color: $text-dim;
-            }
-
-            time-of-day {
-                @include time-of-day-label;
-
-                &[data-time="dark_hour"] {
-                    @include dark-hour-label;
-                }
             }
 
             activity.completed {
@@ -632,26 +621,11 @@ main {
             container: fusions / inline-size;
             display: grid;
             grid-template: auto minmax(0, 1fr) / 1fr 1fr;
-            column-gap: $list-gap;
+            gap: 12px $list-gap;
             align-content: start;
 
             tablist {
                 grid-column: 1 / -1;
-
-                // with room for both panels each list is a panel
-                @include wider-than(WIDTHS.$tablet-wide) {
-                    @include joined-to-its-panel;
-                }
-
-                // inside the Fusion panel the lists' tabs stand on a rule,
-                // which the chosen tab breaks
-                @include narrower-than(WIDTHS.$tablet-wide) {
-                    border-bottom: $box-border;
-
-                    [role="tab"] {
-                        margin-bottom: -$line-width;
-                    }
-                }
             }
 
             // Each list is as tall as its lines, up to the room its row has,
@@ -675,8 +649,8 @@ main {
                 // so its rows get the panel's width. It scrolls, so it keeps
                 // its search's margin inside its edge
                 @include narrower-than(WIDTHS.$tablet-wide) {
-                    margin-inline: -$field-margin;
-                    padding: $list-inset $field-margin $list-foot;
+                    margin-inline: -$input-margin;
+                    padding: $list-inset $input-margin $list-foot;
                 }
 
                 &[hidden] {
@@ -778,7 +752,9 @@ main {
             align-items: center;
             gap: 2px 8px;
 
-            @include opens-its-page($raised);
+            &:has(a:active) {
+                background: $raised;
+            }
 
             compendium-card {
                 grid-area: card;

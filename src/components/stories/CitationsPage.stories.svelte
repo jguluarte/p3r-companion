@@ -6,15 +6,15 @@
     import { defaultView } from "@viewport";
 
     import Header from "@components/Header.svelte";
-    import { load } from "../../routes/sources/+page.js";
-    import SourcesPage from "../../routes/sources/+page.svelte";
+    import { load } from "../../routes/citations/+page.js";
+    import CitationsPage from "../../routes/citations/+page.svelte";
 
-    const onSources = { state: { page: { route: { id: "/sources" } } } };
+    const onCitations = { state: { page: { route: { id: "/citations" } } } };
 
     const { Story } = defineMeta({
-        title: "Sources page",
+        title: "Citations page",
         render: onItsPage,
-        ...defaultView({ sveltekit_experimental: onSources }),
+        ...defaultView({ sveltekit_experimental: onCitations }),
     });
 </script>
 
@@ -22,8 +22,8 @@
     <Header game={page.data.game} showActiveSchedule={() => {}} />
 
     <main>
-        <SourcesPage data={load()} />
+        <CitationsPage data={load()} />
     </main>
 {/snippet}
 
-<Story name="Every source" />
+<Story name="Every citation" />
