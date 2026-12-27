@@ -8,10 +8,7 @@
 // A table lies flat on the table: no box round it, a rule under its head
 // and a hairline under each row
 
-// The head's first tier, its column headers: what each column is. They stay
-// under the app header as the rows scroll. Where the filters scroll away, or
-// the table has none, the table's rule is under them, so it stays over the
-// rows
+// This styles the first entry as a table header
 :is(persona-list, skill-list) columns {
     position: sticky;
     top: var(--header-height);
