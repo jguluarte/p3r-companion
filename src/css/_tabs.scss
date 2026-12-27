@@ -1,0 +1,55 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+$tab-row-inset: 12px;
+
+tablist {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 4px;
+
+    [role="tab"] {
+        min-height: $touch-target;
+        padding: 0 $button-inset;
+
+        font: 600 14px/1 $sans;
+        color: COLOR.$text-dim;
+
+        background: COLOR.$background;
+        border: $hairline;
+        border-bottom-color: COLOR.$line-strong;
+        border-radius: $button-radius $button-radius 0 0;
+
+        &[aria-selected="true"] {
+            color: COLOR.$text-bright;
+
+            background: COLOR.$panel;
+            border-color: COLOR.$line-strong;
+            border-bottom-width: 0;
+            padding-bottom: $line-width;
+            box-shadow: inset 0 2px 0 COLOR.$accent;
+        }
+    }
+}
+
+@mixin joined-to-its-panel {
+    padding-inline: $tab-row-inset;
+    margin-bottom: -$line-width;
+}
+
+@mixin full-width-tabs {
+    padding-inline: 0;
+
+    [role="tab"] {
+        flex: 1;
+    }
+
+    & ~ [role="tabpanel"] {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+}
