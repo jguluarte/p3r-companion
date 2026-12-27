@@ -65,31 +65,35 @@ app-header {
         z-index: $overlay-layer;
         top: calc($header-height + $header-gap);
         left: $screen-margin;
+        display: flex;
+        flex-direction: column;
         width: min($tray-width, 100vw - 2 * $screen-margin);
         max-height: calc($room-under-header - $screen-margin);
-        padding: 0 $tray-inset $tray-inset;
-        overflow: auto;
-        overscroll-behavior: contain;
 
         @include tray;
 
-        // over the switches, which scroll under it
+        &[hidden] {
+            display: none;
+        }
+
         heading {
-            position: sticky;
-            top: 0;
-            z-index: 1;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-top: 12px;
-
-            background: $surface;
+            padding: 12px $tray-inset 0;
 
             button {
                 padding: 0 8px;
 
                 @include text-button;
             }
+        }
+
+        contents {
+            display: block;
+            padding: 0 $tray-inset $tray-inset;
+            overflow: auto;
+            overscroll-behavior: contain;
         }
 
         h2 {

@@ -1,3 +1,7 @@
 $phone-wide: 520px;
 $tablet: 724px;
 $tablet-wide: 1080px;
+
+:root {
+    --tablet-wide: #{$tablet-wide};
+}
