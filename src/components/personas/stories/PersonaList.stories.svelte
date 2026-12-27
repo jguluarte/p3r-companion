@@ -13,7 +13,7 @@
     const personasPage = { route: { id: "/personas" } };
 
     const { Story } = defineMeta({
-        title: "personas/list",
+        title: "personas/listView/list",
         component: PersonaList,
         render: onItsPage,
         ...defaultView({

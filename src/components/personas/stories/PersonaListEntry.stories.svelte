@@ -8,7 +8,7 @@
     import PersonaListEntry from "../PersonaListEntry.svelte";
 
     const { Story } = defineMeta({
-        title: "personas/list",
+        title: "personas/listView/list",
         component: PersonaListEntry,
         render: inList,
         ...defaultView(),

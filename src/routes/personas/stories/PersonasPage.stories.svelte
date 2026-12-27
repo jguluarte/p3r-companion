@@ -27,7 +27,7 @@
     }
 
     const { Story } = defineMeta({
-        title: "personas",
+        title: "personas/listView",
         excludeStories: ["personasPage", "onItsPage", "loadGame"],
         render: onItsPage,
         beforeEach: loadGame,

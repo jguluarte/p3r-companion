@@ -16,7 +16,7 @@
     } from "./PersonasPage.stories.svelte";
 
     const { Story } = defineMeta({
-        title: "personas/narrow",
+        title: "personas/listView/narrow",
         render: onItsPage,
         beforeEach: loadGame,
         decorators: [onOfferedScreen],

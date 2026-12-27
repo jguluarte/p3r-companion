@@ -88,9 +88,8 @@ export default {
                     ["card"],
                     "personas",
                     [
-                        "narrow",
-                        "list",
-                        ["dlc"],
+                        "listView",
+                        ["narrow", "list", ["dlc"]],
                         "detail",
                         ["narrow", "elementalAffinities", "moveset", "fusions"],
                     ],
