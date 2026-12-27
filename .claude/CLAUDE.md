@@ -103,16 +103,17 @@ PR ready is what fires the job." A green or skipped Lint on a draft means CI
 hasn't linted it: "A skipped lint run doesn't count as a pass, even though
 GitHub reports it as one."
 
-A ruleset on main requires three checks: `lint`, from CI's Lint workflow, and
+A ruleset on main requires four checks: `lint`, from CI's Lint workflow;
 `test-unit` and `test-integration`, which CI's Test workflow runs as parallel
-jobs on a ready PR. GitHub blocks a PR's merge until all three pass on its
-head.
+jobs on a ready PR; and `test-story`, which CI doesn't run. GitHub blocks a
+PR's merge until all four pass on its head.
 
-The story tests (`make test-story`) run only locally, on his Mac, in the full
-suite before every merge. That run is the only story check, so it is never
-skipped. The stories' layout checks hold only with his Mac's fonts, and CI's
-Mac runners kept being cancelled for capacity: "yeah just make those a local
-run. if it needs to run on my browser, that's fine."
+The story tests run only on his Mac, since the stories' layout checks hold
+only with his Mac's fonts: "yeah just make those a local run. if it needs to
+run on my browser, that's fine." `make test-story-with-gh-report` runs them
+and, on a pass, posts `test-story` to the PR's head commit; a story failure
+posts nothing. So a PR can't merge until a local story run has passed on its
+head.
 
 The repository admin is on the bypass list so `.claude/`
 changes go straight to main. Agents never use `--admin` or any other bypass to
