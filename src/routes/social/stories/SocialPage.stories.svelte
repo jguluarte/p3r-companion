@@ -12,8 +12,8 @@
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
-    import Layout from "../../routes/+layout.svelte";
-    import SocialPage from "../../routes/social/+page.svelte";
+    import SocialPage from "../+page.svelte";
+    import Layout from "../../+layout.svelte";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));

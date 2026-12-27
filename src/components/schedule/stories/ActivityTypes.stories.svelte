@@ -12,7 +12,7 @@
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
-    import Month from "../schedule/Month.svelte";
+    import Month from "../Month.svelte";
 
     const { Story } = defineMeta({ title: "Activity types", ...defaultView() });
 

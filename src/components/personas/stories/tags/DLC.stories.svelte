@@ -4,7 +4,7 @@
     import { defaultView } from "@viewport";
     import { arsene, blackFrost } from "@js/persona/test/fixtures.js";
 
-    import PersonaList from "../../personas/PersonaList.svelte";
+    import PersonaList from "../../PersonaList.svelte";
 
     const { Story } = defineMeta({
         title: "Tags/DLC",

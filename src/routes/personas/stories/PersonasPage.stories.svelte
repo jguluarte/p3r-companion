@@ -9,8 +9,8 @@
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import Layout from "../../routes/+layout.svelte";
-    import PersonasPage from "../../routes/personas/+page.svelte";
+    import Layout from "../../+layout.svelte";
+    import PersonasPage from "../+page.svelte";
 
     const personas = [
         fixture.pixie,

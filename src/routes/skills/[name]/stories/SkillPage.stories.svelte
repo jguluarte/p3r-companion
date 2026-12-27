@@ -10,8 +10,8 @@
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import Layout from "../../routes/+layout.svelte";
-    import SkillPage from "../../routes/skills/[name]/+page.svelte";
+    import SkillPage from "../+page.svelte";
+    import Layout from "../../../+layout.svelte";
 
     const personas = [
         fixture.pixie,

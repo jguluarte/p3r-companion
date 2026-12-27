@@ -5,9 +5,9 @@
 
     import { defaultView } from "@viewport";
 
-    import Layout from "../../routes/+layout.svelte";
-    import { load } from "../../routes/citations/+page.js";
-    import CitationsPage from "../../routes/citations/+page.svelte";
+    import { load } from "../+page.js";
+    import Layout from "../../+layout.svelte";
+    import CitationsPage from "../+page.svelte";
 
     const onCitations = { state: { page: { route: { id: "/citations" } } } };
 

@@ -20,8 +20,8 @@
         april21WithFusions,
     } from "@js/schedule/test/fixtures.js";
 
-    import Layout from "../../routes/+layout.svelte";
-    import SchedulePage from "../../routes/+page.svelte";
+    import Layout from "../+layout.svelte";
+    import SchedulePage from "../+page.svelte";
 
     const fixtureDays = {
         timeline: new Timeline([april21WithFusions, april22, april28]),

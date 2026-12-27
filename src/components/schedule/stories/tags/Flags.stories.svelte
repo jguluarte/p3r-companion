@@ -6,7 +6,7 @@
     import { Timeline } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
 
-    import Day from "../../schedule/Day.svelte";
+    import Day from "../../Day.svelte";
 
     const { Story } = defineMeta({ title: "Tags/Flags", ...defaultView() });
 

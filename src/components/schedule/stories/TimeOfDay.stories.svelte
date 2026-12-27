@@ -5,7 +5,7 @@
     import { TIME_OF_DAY } from "@constants";
     import * as model from "@js/schedule/timeline.js";
 
-    import Day from "../schedule/Day.svelte";
+    import Day from "../Day.svelte";
 
     const { Story } = defineMeta({ title: "Time of day", ...defaultView() });
 
