@@ -266,7 +266,7 @@ export class SaveFile {
         this.compendium = new Compendium(save?.persona, this.#write);
         this.activities = new Activities(save?.log, this.#write);
         this.answers = new GivenAnswers(save?.given_answers, this.#write);
-        this.dlc = new OwnedDLC(save?.owned_dlc, this.#write);
+        this.dlc = new OwnedDLC(save, this.#write);
         this.settings = new Settings(save, this.#write);
         this.#lastSaved = $state(save?.last_modified);
         this.#device = device;
@@ -299,7 +299,7 @@ export class SaveFile {
             persona: this.compendium.personas,
             log: this.activities.ids,
             given_answers: this.answers.ids,
-            owned_dlc: this.dlc.ids,
+            ...this.dlc.saved,
             ...this.settings.saved,
             last_modified: now(),
         };

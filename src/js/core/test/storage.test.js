@@ -364,6 +364,14 @@ describe("the save file's owned DLC", () => {
 
         expect(device.read().owned_dlc).toEqual([pack.id]);
     });
+
+    test("save all owned to the device", async () => {
+        const { dlc } = await SaveFile.load();
+
+        dlc.hasAll = true;
+
+        expect(device.read().has_all_dlc).toBe(true);
+    });
 });
 
 describe("showing completed activities in the save file", () => {
