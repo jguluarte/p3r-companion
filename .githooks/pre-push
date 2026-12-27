@@ -1,5 +1,24 @@
 #!/usr/bin/env bash
 set -e
 
-make lint < /dev/null
-git lfs pre-push "$@"
+pushed_refs=$(cat)
+
+devbox run -- make lint < /dev/null
+echo "$pushed_refs" | git lfs pre-push "$@"
+
+log_folder=$(git rev-parse --path-format=absolute --git-common-dir)
+report_script="$(dirname "$0")/report-story-tests"
+
+while read -r _ local_sha remote_ref _; do
+    [[ $local_sha =~ ^0+$ ]] && continue
+    [[ $remote_ref == refs/heads/* ]] || continue
+
+    branch=${remote_ref#refs/heads/}
+    pr_state=$(gh pr view "$branch" -R jguluarte/p3r-companion \
+        --json state --jq .state 2> /dev/null) || continue
+    [[ $pr_state == OPEN ]] || continue
+
+    log="$log_folder/story-report-${local_sha:0:7}.log"
+    nohup "$report_script" "$local_sha" > "$log" 2>&1 < /dev/null &
+    echo "Story report running in the background: tail -f $log"
+done <<< "$pushed_refs"

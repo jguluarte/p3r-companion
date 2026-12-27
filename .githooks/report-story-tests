@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+sha=$1
+commit_url=repos/jguluarte/p3r-companion/commits/$sha
+
+for _ in {1..30}; do
+    if gh api "$commit_url" --silent 2> /dev/null; then
+        exec devbox run -- make test-story-with-gh-report SHA="$sha"
+    fi
+    sleep 2
+done
+
+echo "$sha did not reach GitHub within a minute"
