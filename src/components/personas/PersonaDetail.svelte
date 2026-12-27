@@ -2,6 +2,7 @@
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
 
+    import { widerThan } from "@js/widths.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
@@ -17,9 +18,7 @@
 
     const id = $props.id();
 
-    const tabletWide = getComputedStyle(document.documentElement)
-        .getPropertyValue("--tablet-wide");
-    const cardLayout = new MediaQuery(`width >= ${tabletWide}`);
+    const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
 
     const isFusable = $derived(!persona.isDLC);

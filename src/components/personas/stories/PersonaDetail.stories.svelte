@@ -1,5 +1,6 @@
 <script module>
     import { expect } from "storybook/test";
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -15,6 +16,7 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { headerOnThisScreen } from "./persona-header.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -41,6 +43,34 @@
         [...page.data.personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
+
+    const everyPersona = Persona.everyFromYAML(personasYaml);
+
+    const longest = (personas, lengthOf) =>
+        personas.reduce((one, other) =>
+            lengthOf(other) > lengthOf(one) ? other : one);
+
+    const nameLength = ({ name }) => name.length;
+    const wordLength = ({ name }) =>
+        Math.max(...name.split(/\s|-/).map((word) => word.length));
+    const heartItemLength = ({ heartItem = "" }) => heartItem.length;
+    const hasNoHeartItem = ({ heartItem }) => !heartItem;
+
+    const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
+
+    const longestName = longest(everyPersona, nameLength);
+    const longestWord = longest(everyPersona, wordLength);
+    const longestHeartItem = longest(everyPersona, heartItemLength);
+    const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
+
+    async function headerPassesItsLayoutChecks({ canvasElement, args }) {
+        await document.fonts.ready;
+
+        const persona = page.data.personas.get(args.name);
+        const header = headerOnThisScreen(canvasElement, persona);
+
+        await expect(header.failures).toEqual([]);
+    }
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
@@ -119,7 +149,39 @@
     </main>
 {/snippet}
 
-<Story name="Default" decorators={[defaultViewport]} />
+<Story
+    name="Default"
+    decorators={[defaultViewport]}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<Story
+    name="The longest name"
+    tags={["!dev"]}
+    args={{ name: longestName.name }}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<Story
+    name="The longest word"
+    tags={["!dev"]}
+    args={{ name: longestWord.name }}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<Story
+    name="The longest heart item"
+    tags={["!dev"]}
+    args={{ name: longestHeartItem.name }}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<Story
+    name="The longest name with no heart item"
+    tags={["!dev"]}
+    args={{ name: longestNameWithNoHeartItem.name }}
+    play={headerPassesItsLayoutChecks}
+/>
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render onPage(jackFrostWithPrerequisites)}
