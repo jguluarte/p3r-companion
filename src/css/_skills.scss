@@ -33,10 +33,10 @@ skill-list {
     --type-width: 160px;
 
     display: grid;
+    column-gap: 20px;
     grid-template-columns:
         [name] minmax(140px, var(--name-widest)) $type-column
         $cost-column [description] 1fr;
-    column-gap: 20px;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
         --name-widest: 200px;
@@ -241,10 +241,10 @@ main {
         $level-column: [level] 56px;
         $name-width: 280px;
 
+        column-gap: 12px;
         grid-template-columns:
             $level-column [card] auto [name] $name-width
             [arcana] minmax(0, 1fr);
-        column-gap: 12px;
 
         @include narrower-than(WIDTHS.$phone-wide) {
             grid-template-columns: $level-column [card] auto [name] 1fr;

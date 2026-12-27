@@ -457,12 +457,12 @@ month {
 
             grid-column: 1 / -1;
             display: grid;
+            column-gap: 12px;
+            padding-left: $line-text-inset;
             grid-template-columns: repeat(
                 auto-fill,
                 minmax($persona-least-width, 1fr)
             );
-            column-gap: 12px;
-            padding-left: $line-text-inset;
         }
 
         persona {

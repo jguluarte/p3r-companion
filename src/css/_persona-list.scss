@@ -20,11 +20,11 @@ persona-list {
     --affinity-cell: 38px;
 
     display: grid;
+    column-gap: $cell-gap;
     grid-template-columns:
         [card] auto [name] minmax(min-content, var(--name-width))
         [arcana] minmax(max-content, var(--arcana-width)) $tags-column
         [affinities] max-content;
-    column-gap: $cell-gap;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
         --name-width: 152px;
