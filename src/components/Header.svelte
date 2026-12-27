@@ -25,8 +25,6 @@
     const getCurrent = (tab) => tab.route === topRoute ? "page" : undefined;
 </script>
 
-<!-- Behind a prompt the header is out of reach. A custom element's attribute
-     is written as text, so one that is off is left out -->
 <app-header inert={isBehindPrompt || null} bind:offsetHeight={height}>
     <group>
         <Settings {game} />

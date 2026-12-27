@@ -21,8 +21,7 @@
         }),
     });
 
-    // between them they show every affinity on every element the data has
-    const names = [
+    const namesWithEveryAffinity = [
         "Onmoraki",
         "Thunderbird",
         "Black Frost",
@@ -43,7 +42,9 @@
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
     const personaNamed = new Map(everyPersona.map((p) => [p.name, p]));
-    const personas = names.map((name) => personaNamed.get(name));
+    const personas = namesWithEveryAffinity.map(
+        (name) => personaNamed.get(name),
+    );
 </script>
 
 {#snippet onItsPage(args)}
