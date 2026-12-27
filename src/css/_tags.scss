@@ -21,7 +21,7 @@ $pennant-notch: 6px;
 
 @mixin filled-tag {
     color: $on-ink;
-    background: var(--tag-color);
+    background: tint(var(--tag-color), $muted);
     box-shadow: none;
 }
 
