@@ -28,15 +28,15 @@
     const [withAnswers] = answers.days[0].activities;
     const [firstAnswer] = withAnswers.answers;
 
-    const savedAs = (save) => {
-        const saveFile = new SaveFile({ save });
+    function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: parameters.save });
         const schedule = answers.days[0].activities;
-        const page = { data: { game: new Game({ saveFile, schedule }) } };
 
-        return { sveltekit_experimental: { state: { page } } };
-    };
+        data.game = new Game({ saveFile, schedule });
+    }
 
-    const firstAnswerGiven = savedAs({ given_answers: [firstAnswer.id] });
+    const firstAnswerGiven = { save: { given_answers: [firstAnswer.id] } };
 
     const date = new Date("2009-04-21");
     const stepsDay = Day.fromYAML({ date, evening: [raw.streetMusician] });
@@ -46,5 +46,10 @@
 <Story name="Default" args={plain} />
 <Story name="Rank up" args={rankUp} />
 <Story name="Answers" args={answers} />
-<Story name="An answer given" args={answers} parameters={firstAnswerGiven} />
+<Story
+    name="An answer given"
+    args={answers}
+    parameters={firstAnswerGiven}
+    beforeEach={loadGame}
+/>
 <Story name="Steps" args={steps} />

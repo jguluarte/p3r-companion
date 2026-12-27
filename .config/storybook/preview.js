@@ -62,9 +62,11 @@ function startNewGame({ parameters }) {
     });
 }
 
-function endGame() {
-    delete data.saveFile;
-    delete data.game;
+function endGame({ parameters }) {
+    const { page } = parameters.sveltekit_experimental.state;
+
+    delete page.data.saveFile;
+    delete page.data.game;
 }
 
 const scrollToTop = () => window.scrollTo(0, 0);

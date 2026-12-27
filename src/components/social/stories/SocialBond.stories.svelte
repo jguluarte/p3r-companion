@@ -4,15 +4,14 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import * as arcana from "@js/arcana/test/fixtures.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as persona from "@js/persona/test/fixtures.js";
 
     import SocialBond from "../SocialBond.svelte";
     import {
         arcana as everyArcana,
         aprilBondsFormed,
+        loadGame,
     } from "@routes/social/stories/SocialPage.stories.svelte";
 
     const arcanaByName = Object.fromEntries(
@@ -23,6 +22,7 @@
         title: "socialBonds/card",
         component: SocialBond,
         render: inList,
+        beforeEach: loadGame,
         args: {
             arcana: "fool",
             rank: 2,
@@ -38,16 +38,8 @@
         ...defaultView(),
     });
 
-    const inGame = (game) => {
-        const page = { data: { game } };
-
-        return { sveltekit_experimental: { state: { page } } };
-    };
-
-    const gameSaved = (save) => new Game({ saveFile: new SaveFile({ save }) });
-
-    const showingRewards = gameSaved({ show_bond_rewards: true });
-    const showingAll = gameSaved({ show_all_social: true });
+    const showingRewards = { save: { show_bond_rewards: true } };
+    const showingAll = { save: { show_all_social: true } };
 
     const withoutRankControl = { rank: { table: { disable: true } } };
 </script>
@@ -70,23 +62,23 @@
     name="Default"
     template={atItsRank}
     argTypes={withoutRankControl}
-    parameters={inGame(aprilBondsFormed)}
+    parameters={aprilBondsFormed}
 />
 
 <Story
     name="settings.spoilers.shouldShowBondRewards = true;"
-    parameters={inGame(showingRewards)}
+    parameters={showingRewards}
 />
 
 <Story
     name="Reward with an item"
     args={{ arcana: arcana.magician, rewardPersona: persona.jackFrost }}
-    parameters={inGame(showingRewards)}
+    parameters={showingRewards}
 />
 
 <Story
     name="settings.spoilers.shouldShowAllSocial = true;"
-    parameters={inGame(showingAll)}
+    parameters={showingAll}
     asChild
 >
     <main>
