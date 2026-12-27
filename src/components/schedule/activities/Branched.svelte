@@ -14,7 +14,7 @@
             {/if}
 
             <branch>
-                {#each branch as answer}
+                {#each branch as answer, position (position)}
                     <answer>{answer}</answer>
                 {/each}
             </branch>

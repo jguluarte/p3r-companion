@@ -3,7 +3,7 @@
 </script>
 
 <steps>
-    {#each steps as step}
+    {#each steps as step (step)}
         <step>
             <label>
                 <input type="checkbox" />
