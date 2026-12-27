@@ -30,6 +30,30 @@ describe("the game's DLC packs", () => {
 
         expect(game.dlcPacks).toHaveLength(3);
     });
+
+    test("aren't every one owned while a pack is unowned", () => {
+        const game = new Game();
+
+        game.dlc.add(dlcPackWithId("p5r-1"));
+
+        expect(game.hasEveryDLC).toBe(false);
+    });
+
+    test("are every one owned once each is added", () => {
+        const game = new Game();
+
+        game.dlcPacks.forEach((pack) => game.dlc.add(pack));
+
+        expect(game.hasEveryDLC).toBe(true);
+    });
+
+    test("are every one owned with all owned", () => {
+        const game = new Game();
+
+        game.dlc.hasAll = true;
+
+        expect(game.hasEveryDLC).toBe(true);
+    });
 });
 
 describe("a bond's rank in the game", () => {

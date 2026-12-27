@@ -72,15 +72,12 @@
     </heading>
 
     <contents>
-        <DLCPacks
-            packs={game.dlcPacks}
-            ownedDLC={game.dlc}
-            settings={game.settings}
-        />
+        <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
         <CompletedActivities {game} />
         <Spoilers
             spoilers={game.settings.spoilers}
             hasSocialBond={game.socialBonds.length > 0}
+            hasEveryDLC={game.hasEveryDLC}
         />
 
         <CitationsLink />

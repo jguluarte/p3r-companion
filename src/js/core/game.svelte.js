@@ -120,4 +120,8 @@ export class Game {
     get lastSaved() {
         return this.#saveFile.lastSaved;
     }
+
+    get hasEveryDLC() {
+        return this.dlcPacks.every((pack) => this.dlc.has(pack));
+    }
 }

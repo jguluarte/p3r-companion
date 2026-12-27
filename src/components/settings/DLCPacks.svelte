@@ -1,7 +1,5 @@
 <script>
-    let { packs, ownedDLC, settings } = $props();
-
-    const isUnowned = (pack) => !ownedDLC.has(pack);
+    let { packs, ownedDLC } = $props();
 
     function switchPack(event, pack) {
         event.currentTarget.checked
@@ -36,17 +34,5 @@
                 />
             </label>
         {/each}
-    {/if}
-
-    {#if packs.some(isUnowned)}
-        <label>
-            Show DLC Personas
-
-            <input
-                type="checkbox"
-                role="switch"
-                bind:checked={settings.spoilers.shouldShowDLCPersonas}
-            />
-        </label>
     {/if}
 </dlc-packs>
