@@ -37,7 +37,7 @@
 
     const arcanaHiddenCharacter = ({ name }) => ({
         name,
-        character: "A friend",
+        character: arcana.fool.character,
     });
     const eachRankInTurn = (index) => (index % MAX_RANK.SOCIAL) + 1;
 
