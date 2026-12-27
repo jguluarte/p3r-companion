@@ -3,13 +3,13 @@
     import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
 
     let { timeOfDay, children } = $props();
-    const header = $derived( TIME_OF_DAY_TEXT[timeOfDay] );
+    const timeOfDayText = $derived(TIME_OF_DAY_TEXT[timeOfDay]);
 </script>
 
-<time-of-day data-time={timeOfDay} out:leave>
-    <header>{header}</header>
+<day-slice out:leave>
+    <time-of-day data-time={timeOfDay}>{timeOfDayText}</time-of-day>
 
     <activities>
         {@render children?.()}
     </activities>
-</time-of-day>
+</day-slice>

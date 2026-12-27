@@ -11,7 +11,6 @@
 @use "tags" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
-@use "time-of-day" as *;
 @use "icons" as *;
 
 // Whatever holds the page, the app's body or a story's root, gives the
@@ -587,21 +586,11 @@ main {
                 @include list-row;
             }
 
-            // when it happens: the date in figures, and the time of day as
-            // the Schedule names one
             date {
                 margin-left: auto;
 
                 @include figures(14px);
                 color: $text-dim;
-            }
-
-            time-of-day {
-                @include time-of-day-label;
-
-                &[data-time="dark_hour"] {
-                    @include dark-hour-label;
-                }
             }
 
             activity.completed {
