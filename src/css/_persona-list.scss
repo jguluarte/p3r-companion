@@ -11,11 +11,11 @@ persona-list {
     $tags-column: [tags] minmax(0, 1fr);
     $cell-gap: 12px;
 
-    // The columns narrower than a tablet. Each row lays these out for itself,
-    // so a tag follows its own name
-    $narrow-columns: [card] auto [name] auto $tags-column;
+    $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
+        [affinities] auto;
 
-    $page-width-affinity-columns: 750px;
+    $page-width-arcana-column: 650px;
+    $page-width-affinity-columns: 575px;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -76,7 +76,7 @@ persona-list {
         input {
             grid-column: card / span 3;
 
-            @include narrower-than(WIDTHS.$tablet) {
+            @include narrower-than($page-width-affinity-columns) {
                 grid-column: 1 / -1;
             }
         }
@@ -138,7 +138,13 @@ persona-list {
         }
     }
 
-    @include narrower-than(WIDTHS.$tablet) {
+    @include narrower-than($page-width-arcana-column) {
+        :is(columns, persona) > arcana {
+            display: none;
+        }
+    }
+
+    @include narrower-than($page-width-affinity-columns) {
         grid-template-columns: $narrow-columns;
 
         persona {
@@ -146,16 +152,18 @@ persona-list {
             column-gap: $cell-gap;
         }
 
-        :is(columns, persona) > :is(arcana, elemental-affinities) {
+        columns elemental-affinities,
+        persona element[data-affinity="normal"] {
             display: none;
         }
-    }
 
-    @include wider-than(WIDTHS.$tablet) {
-        @include narrower-than($page-width-affinity-columns) {
-            columns elemental-affinities,
-            persona element[data-affinity="normal"] {
-                display: none;
+        persona elemental-affinities {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: end;
+
+            element {
+                width: var(--affinity-cell);
             }
         }
     }
