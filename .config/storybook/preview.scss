@@ -1,6 +1,6 @@
-@use "../../src/css/colors" as *;
+@use "../../src/css/colors" as COLOR;
 
 body {
     color-scheme: dark;
-    background: $table;
+    background: COLOR.$background;
 }

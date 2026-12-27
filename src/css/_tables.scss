@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "heights" as HEIGHTS;
@@ -13,7 +13,7 @@
     min-height: $touch-target;
 
     @include column-label;
-    background: $table;
+    background: COLOR.$background;
 
     border-bottom: $rule;
 
@@ -28,7 +28,7 @@
 
 @mixin column-filters {
     align-items: center;
-    background: $table;
+    background: COLOR.$background;
 
     order: -1;
 
@@ -72,6 +72,6 @@
     }
 
     &:has(a:active) {
-        background: $rail;
+        background: COLOR.$app-header;
     }
 }

@@ -1,10 +1,14 @@
 @use "sass:map";
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "type" as *;
 @use "icons" as *;
 
-@each $type, $color in $skill-type-colors {
-    $folder: if(map.has-key($element-colors, $type), "elements", "skill-types");
+@each $type, $color in COLOR.$skill-type-colors {
+    $folder: if(
+        map.has-key(COLOR.$element-colors, $type),
+        "elements",
+        "skill-types"
+    );
 
     [data-type="#{$type}"] {
         --type-color: #{$color};
@@ -21,6 +25,6 @@
 
 @mixin skill-cost {
     @include figures($compact-size);
-    color: $text;
+    color: COLOR.$text;
     white-space: nowrap;
 }
