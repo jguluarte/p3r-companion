@@ -36,7 +36,7 @@ $-escapes: (
     ">": "%3E",
 );
 
-@function painted($shapes, $color) {
+@function solid($shapes, $color) {
     $namespace: "xmlns='http://www.w3.org/2000/svg'";
     $view: "viewBox='0 0 #{$grid} #{$grid}'";
     $paint: "fill='currentColor' color='#{$color}'";
