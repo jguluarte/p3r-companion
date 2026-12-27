@@ -52,21 +52,14 @@ const opensItsSite = {
 function startNewGame({ parameters }) {
     const { page } = parameters.sveltekit_experimental.state;
 
-    page.data.saveFile ??= new SaveFile();
-    page.data.game ??= new Game({
+    page.data.saveFile = new SaveFile();
+    page.data.game = new Game({
         personas: [...data.personas.values()],
         arcana: [...data.arcana.values()],
         bondRankUps: data.timeline.bondRankUps,
         schedule: data.timeline.activities,
         saveFile: page.data.saveFile,
     });
-}
-
-function endGame({ parameters }) {
-    const { page } = parameters.sveltekit_experimental.state;
-
-    delete page.data.saveFile;
-    delete page.data.game;
 }
 
 const scrollToTop = () => window.scrollTo(0, 0);
@@ -80,7 +73,6 @@ export default {
     },
 
     beforeEach: [startNewGame, scrollToTop],
-    afterEach: endGame,
 
     decorators: [() => ({ Component: CompletedFilterContext })],
 

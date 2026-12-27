@@ -34,32 +34,33 @@
 
     function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
-        const { completed = [], save } = parameters;
+        const saveFile = new SaveFile({ save: parameters.save });
 
         data.game = new Game({
             arcana,
             bondRankUps,
             schedule: timeline.activities,
-            saveFile: new SaveFile({ save }),
+            saveFile,
         });
-
-        completed.forEach((line) => data.game.activities.complete(line));
     }
 
     const socialPage = { route: { id: "/social" } };
 
-    const showingAll = { show_all_social: true };
-    const showingRewards = { show_bond_rewards: true };
+    const logOf = (rankUps) => rankUps.map(({ id }) => id);
 
-    const oneBond = { completed: rankUpsFormingBonds(1) };
-    const everyBondShown = { save: showingAll };
-    const twoBonds = { completed: rankUpsFormingBonds(2) };
+    const oneBond = { save: { log: logOf(rankUpsFormingBonds(1)) } };
+    const everyBondShown = { save: { show_all_social: true } };
+    const twoBonds = { save: { log: logOf(rankUpsFormingBonds(2)) } };
     const twoBondsRewarded = {
-        completed: rankUpsFormingBonds(2),
-        save: showingRewards,
+        save: {
+            log: logOf(rankUpsFormingBonds(2)),
+            show_bond_rewards: true,
+        },
     };
-    const allMaxed = { completed: bondRankUps, save: showingRewards };
-    const aprilBondsFormed = { completed: aprilRankUps };
+    const allMaxed = {
+        save: { log: logOf(bondRankUps), show_bond_rewards: true },
+    };
+    const aprilBondsFormed = { save: { log: logOf(aprilRankUps) } };
 
     export { arcana, aprilBondsFormed, loadGame };
 
