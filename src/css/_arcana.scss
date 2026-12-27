@@ -57,7 +57,7 @@ $numeral-diamond-size: 7px;
 $tag-gap: 6px;
 $numeral-gap: 10px;
 
-$small-card-radius: 3px;
+$card-radius-small: 3px;
 $card-radius: 10px;
 
 // a card's printed inner frame line, this far in from its edge
@@ -83,7 +83,7 @@ $small-card-height: math.div(
     width: $small-card-width;
     height: $small-card-height;
 
-    border-radius: $small-card-radius;
+    border-radius: $card-radius-small;
 }
 
 // A card of the deck: its face, a frame in its Arcana's color and a printed
