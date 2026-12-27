@@ -80,7 +80,7 @@ main {
         @include narrower-than(WIDTHS.$tablet-wide) {
             > tablist {
                 grid-area: tabs;
-                align-self: end;
+                align-self: last baseline;
             }
 
             > battle,
@@ -98,9 +98,9 @@ main {
             @include wider-than(WIDTHS.$phone-wide) {
                 column-gap: $header-gap;
                 grid-template:
-                    "nameplate profile tabs" auto
-                    "panel panel panel" minmax(0, 1fr)
-                    / auto minmax(min-content, 1fr) auto;
+                    "nameplate nameplate" auto
+                    "profile tabs" auto
+                    "panel panel" minmax(0, 1fr) / minmax(0, 1fr) auto;
             }
         }
 
@@ -247,7 +247,6 @@ main {
                 }
 
                 nameplate {
-                    align-self: baseline;
                     margin-bottom: $gap;
                 }
 
@@ -256,7 +255,7 @@ main {
                 }
 
                 profile {
-                    align-self: baseline;
+                    align-self: last baseline;
                     align-items: baseline;
                     gap: $gap $header-gap;
                     margin-bottom: $gap;
@@ -287,8 +286,7 @@ main {
                         font-size: 35px;
                     }
 
-                    nameplate,
-                    profile {
+                    nameplate {
                         align-self: last baseline;
                     }
 
@@ -322,8 +320,8 @@ main {
                         font-size: $item-size;
                     }
 
-                    heart-item {
-                        margin-inline-start: auto;
+                    nameplate {
+                        font-size: 40px;
                     }
                 }
             }

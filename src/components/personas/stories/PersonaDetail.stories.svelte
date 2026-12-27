@@ -72,6 +72,19 @@
         await expect(header.failures).toEqual([]);
     }
 
+    const rowLayoutWidths = [520, 600, 680, 768, 834, 960, 1079];
+
+    async function headerPassesItsLayoutChecksAtEveryRowWidth(context) {
+        const vitest = await import("vitest/browser");
+
+        await headerPassesItsLayoutChecks(context);
+
+        for (const width of rowLayoutWidths) {
+            await vitest.page.viewport(width, innerHeight);
+            await headerPassesItsLayoutChecks(context);
+        }
+    }
+
     export const personaPage = {
         route: { id: "/personas/[name]" },
         data: { timeline },
@@ -155,32 +168,51 @@
     play={headerPassesItsLayoutChecks}
 />
 
+<!--
+    The name has its own row, as large as it reads well. Under it one strip
+    holds the Arcana, the Level and the heart item, with the tabs at its
+    right end; where the strip is too tight, the heart item drops to its own
+    line under the Arcana and Level.
+-->
+<Story
+    name="Name over a profile strip"
+    decorators={[defaultViewport]}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<Story
+    name="An ordinary name"
+    tags={["!dev"]}
+    args={{ name: "Jack Frost" }}
+    play={headerPassesItsLayoutChecksAtEveryRowWidth}
+/>
+
 <Story
     name="The longest name"
     tags={["!dev"]}
     args={{ name: longestName.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAtEveryRowWidth}
 />
 
 <Story
     name="The longest word"
     tags={["!dev"]}
     args={{ name: longestWord.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAtEveryRowWidth}
 />
 
 <Story
     name="The longest heart item"
     tags={["!dev"]}
     args={{ name: longestHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAtEveryRowWidth}
 />
 
 <Story
     name="The longest name with no heart item"
     tags={["!dev"]}
     args={{ name: longestNameWithNoHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAtEveryRowWidth}
 />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>

@@ -244,6 +244,16 @@ export class StartsDirectlyBelow extends LayoutCheck {
     }
 }
 
+export class StartsBelow extends LayoutCheck {
+    failureOf(box, above) {
+        const overlap = above.bottom - box.top;
+
+        if (overlap <= HALF_PIXEL) return;
+
+        return `${box.name} starts ${px(overlap)} above ${above.name}'s bottom`;
+    }
+}
+
 export class MatchesLineHeight extends LayoutCheck {
     failureOf(box, text) {
         const { lineHeight } = getComputedStyle(text.element);

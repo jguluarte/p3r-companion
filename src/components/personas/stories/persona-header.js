@@ -3,6 +3,7 @@ import {
     FitsInside,
     ShowsWhole,
     StaysApart,
+    StartsBelow,
     StaysInWidth,
     StaysOnOneLine,
     DropsFlushRight,
@@ -38,9 +39,12 @@ class PersonaHeader {
 
     get failures() {
         const { name } = this.#persona;
+        const where = `${name} at ${innerWidth}px`;
         const failures = this.checks.map((check) => check.failure);
 
-        return failures.filter(Boolean).map((failure) => `${name}: ${failure}`);
+        return failures
+            .filter(Boolean)
+            .map((failure) => `${where}: ${failure}`);
     }
 
     get checks() {
@@ -82,8 +86,6 @@ class HeaderWiderThanTabletWide extends PersonaHeader {
     }
 }
 
-// FIXME: checked at 834 only: from 520 to 768 the longest heart item takes
-// two or three lines, and up to 640 the longest word breaks mid-word
 class HeaderNarrowerThanTabletWide extends PersonaHeader {
     static get screen() {
         return narrowerThan("--tablet-wide");
@@ -133,9 +135,32 @@ class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
     }
 }
 
+class HeaderWiderThanPhoneWide extends HeaderNarrowerThanTabletWide {
+    static get screen() {
+        return `${super.screen} and ${widerThan("--phone-wide")}`;
+    }
+
+    get checks() {
+        return [
+            ...super.checks,
+            new StartsBelow(this.profile, this.name),
+            ...this.#tabRowChecks,
+        ];
+    }
+
+    get #tabRowChecks() {
+        if (!this.tabs) return [];
+
+        return [
+            new StartsBelow(this.tabs, this.name),
+            new SharesBaselineBeside(this.profile, this.tabs),
+        ];
+    }
+}
+
 const narrowestFirst = [
     HeaderNarrowerThanPhoneWide,
-    HeaderNarrowerThanTabletWide,
+    HeaderWiderThanPhoneWide,
     HeaderWiderThanTabletWide,
 ];
 
