@@ -13,8 +13,6 @@
 @use "skill-types" as *;
 @use "icons" as *;
 
-// Whatever holds the page, the app's body or a story's root, gives the
-// headers their height and a Persona the rest of the screen
 :has(> main > persona > battle) {
     @include wider-than(WIDTHS.$tablet-wide) {
         @include taller-than(HEIGHTS.$phone-wide) {
@@ -46,8 +44,6 @@ main {
         align-content: start;
         padding-top: $page-inset;
 
-        // the card and each panel keep to the screen, and what is in a panel
-        // scrolls
         @include wider-than(WIDTHS.$tablet-wide) {
             @include taller-than(HEIGHTS.$phone-wide) {
                 height: 100%;
@@ -55,8 +51,6 @@ main {
             }
         }
 
-        // A computer or an iPad on its side: who it is, dealt as a card, then
-        // the Persona in battle, then its fusions, side by side
         @include wider-than(WIDTHS.$tablet-wide) {
             grid-template:
                 "identity battle fusions" minmax(0, 1fr)
@@ -82,12 +76,6 @@ main {
             color: $text;
         }
 
-        // ===========================
-        // Who the Persona is
-        // ===========================
-
-        // Who the Persona is: its name as the page's title, the facts under
-        // it, and its stats
         > identity {
             $line-gap: 8px;
 
@@ -117,7 +105,6 @@ main {
                 }
             }
 
-            // its label keeps one line, and a long item's name wraps beside it
             heart-item {
                 display: flex;
                 align-items: baseline;
@@ -140,9 +127,6 @@ main {
                 font-size: 14px;
             }
 
-            // With room for both panels it is dealt as a card: its name
-            // beside its Arcana's index in the top right corner, then a line
-            // for each fact
             @include wider-than(WIDTHS.$tablet-wide) {
                 $head-inset: 18px;
                 $side-inset: 20px;
@@ -150,29 +134,19 @@ main {
                 $fact-gap: 10px;
                 $wrapped-fact-gap: 4px;
 
-                // from the index's foot to the head of the emblem under it
                 $emblem-drop: 23px;
 
-                // the largest at which every Persona's name stays whole on the
-                // card, or breaks only between its words or at its hyphen
                 $name-size: 26px;
 
-                // Who it is at the card's head and its stats at its foot.
-                // What height a card's shape leaves over lies between them
                 grid-template-rows: 1fr auto;
                 gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
 
-                // at least a card's shape, and as much taller as its stats
-                // need
                 min-height: calc($card-width * $card-tall / $card-wide);
 
                 @include card;
 
-                // Its emblem again, large and faint, a quarter of it bleeding
-                // off the card's side under its index, clear of it and above
-                // the stats
                 &::after {
                     position: absolute;
                     top: $head-inset + $index-height + $emblem-drop;
@@ -182,7 +156,6 @@ main {
                     @include arcana-emblem($emblem-size);
                 }
 
-                // the name wraps in its own column, clear of the index
                 header {
                     grid-template-columns: minmax(0, 1fr) auto;
                     gap: $fact-gap 12px;
@@ -199,15 +172,12 @@ main {
                     align-self: start;
                 }
 
-                // the level and a heart item share a line where both fit
                 facts {
                     grid-column: 1 / -1;
                     align-items: baseline;
                     gap: $wrapped-fact-gap 18px;
                 }
 
-                // The Arcana and the registered state keep a line each, as
-                // far from the level's as the Arcana's is from the name
                 arcana,
                 registered {
                     flex-basis: 100%;
@@ -224,14 +194,9 @@ main {
                 }
             }
 
-            // Narrower, a frame round it would be a wide box and not a card,
-            // so it lies on the table as a skill's page does: its name, then
-            // one line for its Arcana, its level and whether it is registered
             @include narrower-than(WIDTHS.$tablet-wide) {
                 margin-bottom: $section-gap;
 
-                // there is no corner for an index, so the numeral leads the
-                // Arcana's tag
                 index {
                     display: none;
                 }
@@ -253,22 +218,16 @@ main {
                     @include numbered-arcana-tag($compact-size);
                 }
 
-                // a heart item gets the line after to itself, as tall as
-                // the level's figures
                 heart-item {
                     order: 1;
                     flex-basis: 100%;
                     line-height: 1.2;
                 }
 
-                // narrower than a tablet: who it is, then its stats
                 @include narrower-than(WIDTHS.$tablet) {
                     row-gap: 2 * $line-gap;
                 }
 
-                // An iPad upright: its stats beside who it is. Both keep the
-                // same two rows, so the Stats label stands on the name's line
-                // and the stats beside the Arcana's
                 @include wider-than(WIDTHS.$tablet) {
                     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
                     gap: $line-gap 32px;
@@ -292,8 +251,6 @@ main {
             }
         }
 
-        // Aeon's number isn't known: its tag is led by the diamond its index
-        // prints
         @include narrower-than(WIDTHS.$tablet-wide) {
             &[data-arcana="aeon"] > identity arcana::after {
                 align-self: center;
@@ -307,14 +264,11 @@ main {
             align-content: start;
             gap: 10px;
 
-            // Off the card the stats go across in one row, so what follows
-            // them comes up the screen
             @include narrower-than(WIDTHS.$tablet-wide) {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
                 column-gap: 12px;
             }
 
-            // on the card the label stands off the stats, which go down it
             title {
                 grid-column: 1 / -1;
 
@@ -325,7 +279,6 @@ main {
                 }
             }
 
-            // a stat's short name, its bar, and its value in two figures
             attribute {
                 $name-width: 24px;
                 $value-width: 20px;
@@ -335,7 +288,6 @@ main {
                 align-items: center;
                 gap: 10px;
 
-                // its name and value over its bar
                 @include narrower-than(WIDTHS.$tablet-wide) {
                     grid-template:
                         "acronym value" auto
@@ -354,7 +306,6 @@ main {
                     text-transform: capitalize;
                 }
 
-                // ten segments drawn as one bar
                 bar {
                     display: grid;
                     grid-auto-columns: 1fr;
@@ -389,10 +340,6 @@ main {
             }
         }
 
-        // ===========================
-        // Battle and Fusion, each behind its tab
-        // ===========================
-
         > tablist {
             @include joined-to-its-panel;
 
@@ -411,9 +358,6 @@ main {
             }
         }
 
-        // With room for both, the Persona in battle lies on the table.
-        // Otherwise it is the panel its tab is joined to, as tall as what it
-        // holds
         > battle,
         > fusions {
             @include narrower-than(WIDTHS.$tablet-wide) {
@@ -443,10 +387,6 @@ main {
             margin-bottom: 12px;
         }
 
-        // ===========================
-        // Moves
-        // ===========================
-
         moveset {
             $learned: [learned] 40px;
             $told: [cost] auto [effect] 1fr;
@@ -455,7 +395,6 @@ main {
             grid-template-columns: $learned [name] auto $told;
             column-gap: 14px;
 
-            // on a phone what a move does runs under its name
             @include narrower-than(WIDTHS.$phone) {
                 grid-template-columns: $learned [name effect] 1fr [cost] auto;
             }
@@ -521,7 +460,6 @@ main {
                     color: $text-dim;
                 }
 
-                // the skill, as its type's icon and its name
                 name {
                     display: flex;
                     align-items: center;
@@ -548,14 +486,6 @@ main {
             }
         }
 
-        // ===========================
-        // Fusions
-        // ===========================
-
-        // Until it can be fused, what it waits on: each activity on its own
-        // row with when it happens, then each bond with the rank it needs.
-        // It is a panel where the fusion lists would be: as tall as its
-        // rows, up to the room it has, and scrolls inside past that
         > prerequisites {
             display: grid;
             align-content: start;
@@ -607,14 +537,11 @@ main {
             }
         }
 
-        // Two lists, each behind its tab: the pairs that make this Persona,
-        // and what it makes with a partner
         fusions {
             $list-least-width: 320px;
             $list-gap: 24px;
             $both-lists-least-width: 2 * $list-least-width + $list-gap;
 
-            // a list's air over its first line, and under its last
             $list-inset: 4px;
             $list-foot: 8px;
 
@@ -628,8 +555,6 @@ main {
                 grid-column: 1 / -1;
             }
 
-            // Each list is as tall as its lines, up to the room its row has,
-            // and scrolls inside past that
             group {
                 grid-column: 1 / -1;
                 display: grid;
@@ -638,16 +563,12 @@ main {
                 max-height: 100%;
                 overflow: auto;
 
-                // with room for both panels a list is a panel of its own
                 @include wider-than(WIDTHS.$tablet-wide) {
                     padding: $list-inset $panel-inset $list-foot;
 
                     @include panel;
                 }
 
-                // Inside the Fusion panel a list has no frame of its own,
-                // so its rows get the panel's width. It scrolls, so it keeps
-                // its search's margin inside its edge
                 @include narrower-than(WIDTHS.$tablet-wide) {
                     margin-inline: -$input-margin;
                     padding: $list-inset $input-margin $list-foot;
@@ -662,9 +583,6 @@ main {
                 display: none;
             }
 
-            // Over the rows, which scroll under it: its margin takes the
-            // panel's fill. It stays against the list's edge, over the
-            // list's inset, so no row shows above it
             input[type="search"] {
                 position: sticky;
                 top: -$list-inset;
@@ -673,7 +591,6 @@ main {
                 border-color: $card-face;
             }
 
-            // as tall as the search, so the rows start level in both lists
             intro {
                 display: flex;
                 align-items: center;
@@ -682,8 +599,6 @@ main {
                 @include description;
             }
 
-            // wide enough for both lists, they lie side by side on the
-            // Fusion panel under their names
             @container fusions (width >= #{$both-lists-least-width}) {
                 tablist {
                     display: none;
@@ -709,8 +624,6 @@ main {
             }
         }
 
-        // A recipe is a row of cards: this one and that one. The first
-        // half is wider by half the sign, so both names get the same room
         pair,
         fusion {
             display: grid;
@@ -720,8 +633,6 @@ main {
 
             @include list-row;
 
-            // what stands between the two: a plus for two ingredients, an
-            // arrow for what a partner makes
             > :first-child::after {
                 content: "";
                 grid-area: sign;
@@ -739,8 +650,6 @@ main {
             --sign: #{icon-file("arrow-right")};
         }
 
-        // A Persona's card beside its name, with its level under the name:
-        // half a row is too narrow for a long name and a level on one line
         ingredient,
         result {
             display: grid;
@@ -767,7 +676,6 @@ main {
                 overflow-wrap: anywhere;
             }
 
-            // the card carries the Arcana's color and emblem
             arcana {
                 @include unseen;
             }
@@ -780,14 +688,11 @@ main {
                 color: $text-dim;
             }
 
-            // which of a recipe's two the player holds shows at a glance:
-            // the level of one not registered steps back with its name
             compendium-card[data-registered="false"] ~ level {
                 color: $text-faint;
             }
         }
 
-        // the first of a row holds the sign after it
         pair > ingredient:first-child,
         fusion > ingredient:first-child {
             grid-template:
@@ -796,8 +701,6 @@ main {
                 / auto minmax(0, 1fr) auto;
         }
 
-        // A special recipe lists one ingredient to a row, with room for its
-        // level at the row's end
         special-recipe {
             display: grid;
 
