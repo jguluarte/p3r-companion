@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <path
+        fill="none"
+        stroke="black"
+        stroke-width="18"
+        d="M47 10 L19 50 L47 90 M85 10 L57 50 L85 90"
+    />
+</svg>
