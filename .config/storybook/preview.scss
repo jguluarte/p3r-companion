@@ -6,8 +6,6 @@ body {
     background: $table;
 }
 
-// A sheet that sets each affinity's stamp as it was drawn beside the refined
-// one the page draws, large, then at a Persona page's and the list's sizes
 stamp-proofs {
     $as-drawn: (
         "weak": "broken-star",

@@ -2,8 +2,6 @@
     --duration-long: 0.3s;
     --duration-short: 0.15s;
 
-    // A reader who asks for less motion gets each change at once. It is
-    // still a transition, so whatever waits for one to end still hears it end
     @media (prefers-reduced-motion: reduce) {
         --duration-long: 1ms;
         --duration-short: 1ms;
