@@ -43,6 +43,10 @@ main {
         align-content: start;
         padding-top: $page-inset;
 
+        @include narrower-than(WIDTHS.$phone-wide) {
+            padding-top: $page-inset-phone;
+        }
+
         @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
                 height: 100%;
@@ -276,6 +280,10 @@ main {
                         display: flex;
                         flex-wrap: wrap;
                         column-gap: $header-gap;
+                    }
+
+                    nameplate {
+                        font-size: 33px;
                     }
 
                     nameplate,
