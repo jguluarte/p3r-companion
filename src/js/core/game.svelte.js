@@ -104,7 +104,7 @@ export class Game {
     };
 
     #hasRequiredDLC = (persona) => {
-        if (this.settings.shouldShowDLCPersonas) return true;
+        if (this.settings.spoilers.shouldShowDLCPersonas) return true;
 
         return !persona.isDLC || this.hasDLC(persona.prerequisites.dlc);
     };
@@ -119,5 +119,9 @@ export class Game {
 
     get lastSaved() {
         return this.#saveFile.lastSaved;
+    }
+
+    get hasEveryDLC() {
+        return this.dlcPacks.every((pack) => this.dlc.has(pack));
     }
 }

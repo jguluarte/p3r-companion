@@ -9,6 +9,7 @@ export const Save = z.object({
     log: EmptyArray,
     given_answers: EmptyArray,
     owned_dlc: EmptyArray,
+    has_all_dlc: z.boolean().optional(),
     show_bond_rewards: z.boolean().optional(),
     show_completed: z.boolean().optional(),
     show_dlc_personas: z.boolean().optional(),

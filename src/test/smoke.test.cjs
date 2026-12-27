@@ -103,7 +103,8 @@ test.describe("a new game", () => {
 
         await page.getByRole("button", { name: "Settings" }).click();
         const settings = page.getByRole("dialog", { name: "Settings" });
-        await settings.getByRole("switch").first().check();
+        const pack = { name: "Persona 5 Royal Persona Set 1" };
+        await settings.getByRole("switch", pack).check();
 
         await expect.poll(() => personas.count()).toBeGreaterThan(withoutDLC);
     });

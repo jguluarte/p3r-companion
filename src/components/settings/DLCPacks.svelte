@@ -1,7 +1,5 @@
 <script>
-    let { packs, ownedDLC, settings } = $props();
-
-    const isUnowned = (pack) => !ownedDLC.has(pack);
+    let { packs, ownedDLC } = $props();
 
     function switchPack(event, pack) {
         event.currentTarget.checked
@@ -13,28 +11,28 @@
 <dlc-packs>
     <header>Owned DLC packs</header>
 
-    {#each packs as pack (pack.id)}
-        <label>
-            {pack.name}
+    <label>
+        All Owned
 
-            <input
-                type="checkbox"
-                role="switch"
-                checked={ownedDLC.has(pack)}
-                onchange={(event) => switchPack(event, pack)}
-            />
-        </label>
-    {/each}
+        <input
+            type="checkbox"
+            role="switch"
+            bind:checked={ownedDLC.hasAll}
+        />
+    </label>
 
-    {#if packs.some(isUnowned)}
-        <label>
-            Show DLC Personas
+    {#if !ownedDLC.hasAll}
+        {#each packs as pack (pack.id)}
+            <label>
+                {pack.name}
 
-            <input
-                type="checkbox"
-                role="switch"
-                bind:checked={settings.shouldShowDLCPersonas}
-            />
-        </label>
+                <input
+                    type="checkbox"
+                    role="switch"
+                    checked={ownedDLC.has(pack)}
+                    onchange={(event) => switchPack(event, pack)}
+                />
+            </label>
+        {/each}
     {/if}
 </dlc-packs>
