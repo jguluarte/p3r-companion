@@ -8,15 +8,8 @@
 // A table lies flat on the table: no box round it, a rule under its head
 // and a hairline under each row
 
-// FIXME(#237 review): "the term is usually "header" - why can't we use
-// that?" The element `<header>` is taken: it is every section's title, and
-// the app's top bar is `Header`. The mixin name is free: no mixin is called
-// `column-headers`, and the Skills table's cells already carry
-// `role="columnheader"`
-// The head's first tier: what each column is. It stays under the app header
-// as the rows scroll. Where the filters scroll away, or the table has none,
-// the table's rule is under this tier, so it stays over the rows
-@mixin column-heads {
+// This styles the first entry as a table header
+:is(persona-list, skill-list) columns {
     position: sticky;
     top: var(--header-height);
     z-index: 1;
