@@ -1,4 +1,9 @@
-import { cleanup, render, screen } from "@testing-library/svelte";
+import {
+    cleanup,
+    render,
+    screen,
+    isInaccessible,
+} from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { tick } from "svelte";
 
@@ -32,12 +37,47 @@ describe("a Social Bond's card", () => {
         expect(card.querySelector("arcana").textContent).toBe("fool");
         expect(card.querySelector("character").textContent).toBe(character);
         expect(card.querySelector("rank").textContent).toBe("Rank 2/10");
+        expect(card.querySelector("spoiler")).toBeNull();
+    });
+
+    test("names its character once Settings shows every Social Bond", () => {
+        page.data.game.settings.spoilers.shouldShowAllSocial = true;
+
+        const card = renderCard(fixture.chariot, 0);
+        const { character } = fixture.chariot;
+
+        expect(card.querySelector("character").textContent).toBe(character);
+        expect(card.querySelector("spoiler")).toBeNull();
     });
 
     test("carries its Arcana for the stylesheet to colour", () => {
         const card = renderCard(fixture.fool);
 
         expect(card.dataset.arcana).toBe("fool");
+    });
+});
+
+describe("a Social Bond's card not started yet", () => {
+    test("holds its character as a spoiler", () => {
+        const card = renderCard(fixture.chariot, 0);
+        const spoiler = card.querySelector("character spoiler");
+
+        expect(spoiler.textContent).toBe(fixture.chariot.character);
+    });
+
+    test("keeps its character from being read aloud", () => {
+        const card = renderCard(fixture.chariot, 0);
+        const spoiler = card.querySelector("character spoiler");
+
+        expect(isInaccessible(spoiler)).toBe(true);
+    });
+
+    test("is read aloud as not met yet", () => {
+        renderCard(fixture.chariot, 0);
+
+        const notMetYet = screen.getByText("Not met yet");
+
+        expect(isInaccessible(notMetYet)).toBe(false);
     });
 });
 

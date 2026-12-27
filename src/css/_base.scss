@@ -39,6 +39,15 @@ overlay {
     backdrop-filter: blur(4px);
 }
 
+spoiler {
+    filter: blur(4px);
+    user-select: none;
+}
+
+hint {
+    @include unseen;
+}
+
 a {
     color: inherit;
     text-decoration: none;
