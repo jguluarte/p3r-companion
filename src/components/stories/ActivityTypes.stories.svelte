@@ -149,7 +149,6 @@
     name="Fusion with a Persona's ingredients shown"
     parameters={onFuseLine({ day: firstFusionNight })}
     beforeEach={loadGame}
-    asChild
 >
     <main {@attach showFirstIngredients}>
         <Month days={[firstFusionNight]} />
