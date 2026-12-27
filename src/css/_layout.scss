@@ -31,7 +31,7 @@ $touch-target: 44px;
     }
 }
 
-@mixin finger-sized {
+@mixin finger-pressable {
     position: relative;
 
     &::before {

@@ -166,7 +166,7 @@ month {
                 font-size: 13px;
                 white-space: nowrap;
 
-                @include finger-sized;
+                @include finger-pressable;
             }
         }
 
@@ -474,7 +474,7 @@ month {
                 font-weight: 600;
                 color: $text-bright;
 
-                @include finger-sized;
+                @include finger-pressable;
             }
 
             level {

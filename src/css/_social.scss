@@ -219,7 +219,7 @@ social-bond {
         }
 
         a {
-            @include finger-sized;
+            @include finger-pressable;
         }
 
         item {
