@@ -42,6 +42,15 @@ describe("a Social Bond's card", () => {
         expect(card.textContent).not.toContain(character);
     });
 
+    test("names its character once Settings shows every Social Bond", () => {
+        page.data.game.settings.spoilers.shouldShowAllSocial = true;
+
+        const card = renderCard(fixture.chariot, 0);
+        const { character } = fixture.chariot;
+
+        expect(card.querySelector("character").textContent).toBe(character);
+    });
+
     test("carries its Arcana for the stylesheet to colour", () => {
         const card = renderCard(fixture.fool);
 

@@ -8,7 +8,9 @@
 
     const { settings } = page.data.game;
 
-    const hasMet = $derived(rank > 0);
+    const shouldShowCharacter = $derived(
+        rank > 0 || settings.spoilers.shouldShowAllSocial,
+    );
 </script>
 
 <social-bond data-arcana={arcana.name}>
@@ -16,7 +18,7 @@
     <emblem aria-hidden="true"></emblem>
 
     <arcana>{arcana.name}</arcana>
-    <character>{hasMet ? arcana.character : "Not met yet"}</character>
+    <character>{shouldShowCharacter ? arcana.character : "Not met yet"}</character>
 
     <rank data-rank={rank}>
         <title>Rank</title> <value>{rank}</value>/{MAX_RANK.SOCIAL}
