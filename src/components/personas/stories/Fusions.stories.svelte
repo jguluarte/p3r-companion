@@ -60,4 +60,4 @@
 
 <Story name="Default" />
 
-<Story name="A special fusion" args={specialFusion} />
+<Story name="Special fusion" args={specialFusion} />

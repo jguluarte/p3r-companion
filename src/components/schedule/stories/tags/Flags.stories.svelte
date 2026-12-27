@@ -31,7 +31,7 @@
     const day = dayOf({ date, evening });
 </script>
 
-<Story name="Flags" asChild>
+<Story name="Every flag" asChild>
     <main>
         <month>
             <Day {day} />

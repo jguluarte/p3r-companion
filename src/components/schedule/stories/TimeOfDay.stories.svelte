@@ -20,7 +20,7 @@
     const day = model.Day.fromYAML({ date, ...Object.fromEntries(times) });
 </script>
 
-<Story name="In a day" asChild>
+<Story name="Every time of day" asChild>
     <main>
         <month>
             <Day {day} />

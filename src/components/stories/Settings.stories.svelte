@@ -59,4 +59,4 @@
 <Story name="Last saved" args={{ game: savedLastNight }} />
 <Story name="DLC Personas shown" args={{ game: showingDLCPersonas }} />
 <Story name="All spoilers shown" args={{ game: showingAll }} />
-<Story name="A Social Bond formed" args={{ game: foolFormed }} />
+<Story name="Social Bond formed" args={{ game: foolFormed }} />

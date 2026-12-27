@@ -62,6 +62,6 @@
 
 <Story name="No bond formed" parameters={onSocial(noBondFormed)} />
 
-<Story name="The Fool" parameters={onSocial(foolFormed)} />
+<Story name="Fool's bond formed" parameters={onSocial(foolFormed)} />
 
-<Story name="April's bonds" parameters={onSocial(aprilBondsFormed)} />
+<Story name="April's bonds formed" parameters={onSocial(aprilBondsFormed)} />

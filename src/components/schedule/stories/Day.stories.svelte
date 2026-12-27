@@ -22,5 +22,5 @@
     </main>
 {/snippet}
 
-<Story name="Activities" args={{ day: april21 }} />
+<Story name="Default" args={{ day: april21 }} />
 <Story name="Social Link" args={{ day: april28 }} />

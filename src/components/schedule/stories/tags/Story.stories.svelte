@@ -19,7 +19,7 @@
     const day = dayOf({ date, evening });
 </script>
 
-<Story name="Story" asChild>
+<Story name="Default" asChild>
     <main>
         <month>
             <Day {day} />

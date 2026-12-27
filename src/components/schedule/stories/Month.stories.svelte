@@ -27,4 +27,4 @@
     </Layout>
 {/snippet}
 
-<Story name="Month" args={{ days: [april21, april22] }} />
+<Story name="Default" args={{ days: [april21, april22] }} />

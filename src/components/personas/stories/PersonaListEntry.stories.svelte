@@ -21,4 +21,4 @@
     </main>
 {/snippet}
 
-<Story name="Normal" args={{ persona: fixture.jackFrost }} />
+<Story name="Default" args={{ persona: fixture.jackFrost }} />

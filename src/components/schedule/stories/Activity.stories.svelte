@@ -58,7 +58,7 @@
     </main>
 {/snippet}
 
-<Story name="Plain" args={{ activity: raw.buyTakoyaki }} />
+<Story name="Default" args={{ activity: raw.buyTakoyaki }} />
 <Story name="Story" args={{ activity: raw.storyBattle }} />
 <Story name="Money" args={{ activity: raw.sellMaterials }} />
 <Story name="Warning" args={{ activity: raw.buyWeapons }} />

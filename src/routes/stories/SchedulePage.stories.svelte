@@ -137,12 +137,12 @@
 />
 
 <Story
-    name="A story event completed ahead"
+    name="Story event completed ahead"
     parameters={onSchedule(storyEventAhead, earliestDays)}
 />
 
 <Story
-    name="A line with answers completed ahead"
+    name="Line with answers completed ahead"
     parameters={onSchedule(answersAhead, earliestDays)}
 />
 
@@ -152,7 +152,7 @@
 />
 
 <Story
-    name="A fusion waiting on one ingredient"
+    name="Fusion waiting on one ingredient"
     parameters={onSchedule(null, fixtureDays)}
     beforeEach={loadGameWaitingOnPixie}
 />
