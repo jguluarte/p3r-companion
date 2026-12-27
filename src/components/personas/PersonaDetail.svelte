@@ -36,6 +36,11 @@
                 {persona.name}
             </name>
 
+            <registered>
+                <CompendiumCard {persona} aria-hidden="true" />
+                {isRegistered ? "Registered" : "Not registered"}
+            </registered>
+
             <facts>
                 <arcana>{persona.arcana}</arcana>
                 <level>Level <value>{persona.level}</value></level>
@@ -46,15 +51,8 @@
                         <item>{persona.heartItem}</item>
                     </heart-item>
                 {/if}
-
-                <registered>
-                    <CompendiumCard {persona} aria-hidden="true" />
-                    {isRegistered ? "Registered" : "Not registered"}
-                </registered>
             </facts>
         </header>
-
-        <Stats {persona} />
     </identity>
 
     {#if isFusable}
@@ -85,6 +83,8 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
+            <Stats {persona} />
+
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 

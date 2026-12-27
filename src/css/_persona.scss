@@ -40,7 +40,6 @@ main {
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
-        $section-gap: 24px;
         $sign-size: 12px;
 
         display: grid;
@@ -78,6 +77,26 @@ main {
             }
         }
 
+        @include narrower-than(WIDTHS.$tablet-wide) {
+            grid-template:
+                "name registered" auto
+                "facts tabs" auto
+                "panel panel" auto
+                / minmax(0, 1fr) auto;
+            column-gap: 16px;
+
+            > tablist {
+                grid-area: tabs;
+                align-self: end;
+            }
+
+            > battle,
+            > fusions,
+            > prerequisites {
+                grid-area: panel;
+            }
+        }
+
         value,
         item {
             color: $text;
@@ -87,8 +106,6 @@ main {
         // Who the Persona is
         // ===========================
 
-        // Who the Persona is: its name as the page's title, the facts under
-        // it, and its stats
         > identity {
             $line-gap: 8px;
 
@@ -102,10 +119,13 @@ main {
             }
 
             name {
+                grid-area: name;
+
                 @include page-title;
             }
 
             facts {
+                grid-area: facts;
                 display: flex;
                 flex-wrap: wrap;
             }
@@ -125,6 +145,8 @@ main {
                 gap: 6px;
 
                 title {
+                    flex-shrink: 0;
+
                     @include field-label;
                     white-space: nowrap;
                 }
@@ -135,6 +157,7 @@ main {
             }
 
             registered {
+                grid-area: registered;
                 display: flex;
                 align-items: center;
                 gap: 8px;
@@ -158,16 +181,8 @@ main {
                 // card, or breaks only between its words or at its hyphen
                 $name-size: 26px;
 
-                // Who it is at the card's head and its stats at its foot.
-                // What height a card's shape leaves over lies between them
-                grid-template-rows: 1fr auto;
-                gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
-
-                // at least a card's shape, and as much taller as its stats
-                // need
-                min-height: calc($card-width * $card-tall / $card-wide);
 
                 @include card;
 
@@ -183,53 +198,44 @@ main {
                     @include arcana-emblem($emblem-size);
                 }
 
-                // the name wraps in its own column, clear of the index
                 header {
-                    grid-template-columns: minmax(0, 1fr) auto;
+                    grid-template:
+                        "name index" auto
+                        "facts facts" auto
+                        "registered registered" auto
+                        / minmax(0, 1fr) auto;
                     gap: $fact-gap 12px;
                 }
 
                 name {
-                    grid-area: 1 / 1;
                     font-size: $name-size;
                     overflow-wrap: break-word;
                 }
 
                 index {
-                    grid-area: 1 / 2;
+                    grid-area: index;
                     align-self: start;
                 }
 
                 // the level and a heart item share a line where both fit
                 facts {
-                    grid-column: 1 / -1;
                     align-items: baseline;
                     gap: $wrapped-fact-gap 18px;
                 }
 
-                // The Arcana and the registered state keep a line each, as
-                // far from the level's as the Arcana's is from the name
-                arcana,
-                registered {
-                    flex-basis: 100%;
-                }
-
                 arcana {
+                    flex-basis: 100%;
                     margin-bottom: $fact-gap - $wrapped-fact-gap;
 
                     @include arcana-tag;
                 }
-
-                registered {
-                    margin-top: $fact-gap - $wrapped-fact-gap;
-                }
             }
 
-            // Narrower, a frame round it would be a wide box and not a card,
-            // so it lies on the table as a skill's page does: its name, then
-            // one line for its Arcana, its level and whether it is registered
             @include narrower-than(WIDTHS.$tablet-wide) {
-                margin-bottom: $section-gap;
+                &,
+                header {
+                    display: contents;
+                }
 
                 // there is no corner for an index, so the numeral leads the
                 // Arcana's tag
@@ -237,17 +243,25 @@ main {
                     display: none;
                 }
 
-                header {
-                    row-gap: $line-gap;
+                name,
+                registered {
+                    align-self: baseline;
                 }
 
                 name {
+                    margin-bottom: $line-gap;
                     overflow-wrap: break-word;
                 }
 
+                registered {
+                    justify-self: end;
+                }
+
                 facts {
+                    align-self: center;
                     align-items: center;
                     gap: $line-gap 16px;
+                    margin-bottom: $line-gap;
                 }
 
                 arcana {
@@ -257,38 +271,8 @@ main {
                 // a heart item gets the line after to itself, as tall as
                 // the level's figures
                 heart-item {
-                    order: 1;
                     flex-basis: 100%;
                     line-height: 1.2;
-                }
-
-                // narrower than a tablet: who it is, then its stats
-                @include narrower-than(WIDTHS.$tablet) {
-                    row-gap: 2 * $line-gap;
-                }
-
-                // An iPad upright: its stats beside who it is. Both keep the
-                // same two rows, so the Stats label stands on the name's line
-                // and the stats beside the Arcana's
-                @include wider-than(WIDTHS.$tablet) {
-                    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-                    gap: $line-gap 32px;
-
-                    header,
-                    stats {
-                        grid-row: span 2;
-                        grid-template-rows: subgrid;
-                        row-gap: inherit;
-                    }
-
-                    name,
-                    stats title {
-                        align-self: baseline;
-                    }
-
-                    stats attribute {
-                        align-self: start;
-                    }
                 }
             }
         }
@@ -305,50 +289,24 @@ main {
 
         stats {
             display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             align-content: start;
-            gap: 10px;
+            gap: 10px 12px;
 
-            // Off the card the stats go across in one row, so what follows
-            // them comes up the screen
-            @include narrower-than(WIDTHS.$tablet-wide) {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-                column-gap: 12px;
-            }
-
-            // on the card the label stands off the stats, which go down it
             title {
                 grid-column: 1 / -1;
 
                 @include section-label($gap: null);
-
-                @include wider-than(WIDTHS.$tablet-wide) {
-                    margin-bottom: $section-label-gap;
-                }
             }
 
-            // a stat's short name, its bar, and its value in two figures
             attribute {
-                $name-width: 24px;
-                $value-width: 20px;
-
                 display: grid;
-                grid-template-columns: $name-width 1fr $value-width;
-                align-items: center;
-                gap: 10px;
-
-                // its name and value over its bar
-                @include narrower-than(WIDTHS.$tablet-wide) {
-                    grid-template:
-                        "acronym value" auto
-                        "bar bar" auto
-                        / 1fr auto;
-                    align-items: baseline;
-                    gap: 5px 0;
-
-                    bar {
-                        grid-area: bar;
-                    }
-                }
+                grid-template:
+                    "acronym value" auto
+                    "bar bar" auto
+                    / 1fr auto;
+                align-items: baseline;
+                gap: 5px 0;
 
                 acronym {
                     @include field-label;
@@ -357,6 +315,7 @@ main {
 
                 // ten segments drawn as one bar
                 bar {
+                    grid-area: bar;
                     display: grid;
                     grid-auto-columns: 1fr;
                     grid-auto-flow: column;
@@ -440,6 +399,7 @@ main {
             }
         }
 
+        stats,
         elemental-affinities {
             margin-bottom: 12px;
         }

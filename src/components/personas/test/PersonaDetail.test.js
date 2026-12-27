@@ -231,6 +231,15 @@ describe("a Persona's panels", () => {
 });
 
 describe("a Persona's stats", () => {
+    test("are shown in the Battle panel", () => {
+        renderDetail(fixture.jackFrost);
+
+        const panel = within(screen.getByRole("tabpanel", battle));
+        const label = statLabel(fixture.jackFrost, STAT.magic);
+
+        expect(panel.getByRole("img", { name: label })).toBeTruthy();
+    });
+
     test("name a stat with its value", () => {
         renderDetail(fixture.jackFrost);
 
@@ -552,6 +561,15 @@ describe("a Persona's registered state", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
         expect(within(header).getByText("Not registered")).toBeTruthy();
+    });
+
+    test("stands beside the Persona's name", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const name = header.querySelector("name");
+
+        const words = within(header).getByText("Not registered");
+
+        expect(name.nextElementSibling).toBe(words);
     });
 
     test("is read aloud from its words alone, not from its card too", () => {
