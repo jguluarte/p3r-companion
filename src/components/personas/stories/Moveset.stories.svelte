@@ -8,7 +8,7 @@
     import Moveset from "../Moveset.svelte";
 
     const { Story } = defineMeta({
-        title: "Personas/Moveset",
+        title: "personas/detail/moveset",
         component: Moveset,
         render: inBattle,
         ...defaultView(),
@@ -35,5 +35,5 @@
     </main>
 {/snippet}
 
-<Story name="Innate and learned" args={{ persona: fixture.jackFrost }} />
-<Story name="Every type" args={{ persona: everyType }} />
+<Story name="Default" args={{ persona: fixture.jackFrost }} />
+<Story name="All types" args={{ persona: everyType }} />

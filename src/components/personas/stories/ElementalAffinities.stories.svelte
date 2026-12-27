@@ -10,7 +10,7 @@
     import ElementalAffinities from "../ElementalAffinities.svelte";
 
     const { Story } = defineMeta({
-        title: "Personas/ElementalAffinities",
+        title: "personas/detail/elementalAffinities",
         component: ElementalAffinities,
         render: inBattle,
         ...defaultView(),
@@ -41,7 +41,7 @@
     </main>
 {/snippet}
 
-<Story name="Weak and resist" args={{ persona: pixie }} />
+<Story name="Default" args={{ persona: pixie }} />
 <Story name="Null, drain, weak and repel" args={{ persona: blackFrost }} />
 
 {#snippet everyAffinity()}

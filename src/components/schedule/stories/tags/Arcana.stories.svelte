@@ -7,10 +7,10 @@
     import { ACTIVITY_TYPES } from "@constants";
     import { Timeline } from "@js/schedule/timeline.js";
 
-    import Day from "../../schedule/Day.svelte";
+    import Day from "../../Day.svelte";
 
     const { Story } = defineMeta({
-        title: "Tags/Arcana",
+        title: "schedule/tags/arcana",
         render: inDay,
         ...defaultView(),
     });

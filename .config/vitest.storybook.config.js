@@ -4,14 +4,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 import { aliases } from "./vite.aliases.js";
-import {
-    iPhone,
-    computer,
-    smallPhone,
-    iPadPortrait,
-} from "./storybook/viewport.js";
-
-const screens = { smallPhone, iPhone, iPadPortrait, computer };
+import { testScreens } from "./storybook/viewport.js";
 
 const storiesOn = (screen) => ({
     extends: true,
@@ -46,5 +39,5 @@ export default defineConfig({
         ],
     },
 
-    test: { projects: Object.keys(screens).map(storiesOn) },
+    test: { projects: Object.keys(testScreens).map(storiesOn) },
 });
