@@ -2,6 +2,7 @@
 @use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -12,7 +13,7 @@
 
 $persona-hold: 2s;
 
-$completed-line-size: 0.75;
+$completed-line-zoom: 0.75;
 
 @mixin shrinks-when($done) {
     transition-property: zoom, filter;
@@ -20,7 +21,7 @@ $completed-line-size: 0.75;
     transition-duration: var(--duration-long);
 
     &#{$done} {
-        zoom: $completed-line-size;
+        zoom: $completed-line-zoom;
         filter: grayscale(1);
     }
 }
@@ -35,7 +36,9 @@ $completed-line-size: 0.75;
     @return $choices;
 }
 
-$stats: typed(COLOR.$social-stats);
+$social-stats: academics, charm, courage;
+
+$stats: typed($social-stats);
 $stat-color: map.get(COLOR.$schedule-color, "stat");
 
 $times-of-day: 8;
@@ -64,7 +67,7 @@ month {
         $dealt-inset: 10px;
         $dealt-gap: 4px;
 
-        $completed-dealt-inset: math.div($dealt-inset, $completed-line-size);
+        $completed-dealt-inset: math.div($dealt-inset, $completed-line-zoom);
 
         display: grid;
         padding-block: 6px 14px;
@@ -113,12 +116,12 @@ month {
             }
 
             today {
-                color: COLOR.$gilt;
+                color: COLOR.$accent;
             }
         }
 
         &[aria-current="date"] > header date {
-            color: COLOR.$gilt;
+            color: COLOR.$accent;
         }
 
         &[aria-current="date"] {
@@ -127,7 +130,7 @@ month {
 
             time-slot:nth-child(1 of #{$holds-open-line}) {
                 activities > :nth-child(1 of #{$open-line}) > label > input {
-                    border-color: COLOR.$gilt;
+                    border-color: COLOR.$accent;
                 }
             }
         }
@@ -177,7 +180,7 @@ month {
             }
 
             & + time-slot {
-                border-top: 1px solid COLOR.$line-faint;
+                border-top: $line-width solid COLOR.$line-faint;
             }
 
             > header {
@@ -236,8 +239,8 @@ month {
 
                 &:has(> activities > .completed:first-child) {
                     > header > time-of-day {
-                        padding-top: calc($line-inset * $completed-line-size);
-                        line-height: $check-box-size * $completed-line-size;
+                        padding-top: calc($line-inset * $completed-line-zoom);
+                        line-height: $check-box-size * $completed-line-zoom;
                     }
                 }
             }
@@ -311,7 +314,7 @@ month {
             tag {
                 $types: list.join(
                     map.keys(COLOR.$schedule-color),
-                    COLOR.$social-stats
+                    $social-stats
                 );
                 $arcana: typed(map.keys(COLOR.$arcana-colors));
 
@@ -356,7 +359,7 @@ month {
                 }
 
                 &:is(#{$arcana}) {
-                    opacity: COLOR.$bright;
+                    opacity: OPACITY.$bright;
 
                     @include arcana-tag($body-size);
                     font-family: $note-serif;
@@ -395,7 +398,10 @@ month {
             }
 
             &[data-arcana] {
-                --rank-color: #{COLOR.tint(var(--arcana-color), COLOR.$bright)};
+                --rank-color: #{COLOR.tint(
+                        var(--arcana-color),
+                        OPACITY.$bright
+                    )};
             }
 
             &[data-arcana]:has(rank) {
@@ -416,7 +422,7 @@ month {
                     inset: calc($dealt-gap / 2) (-$dealt-inset);
 
                     background: COLOR.$card-face;
-                    border: 1px solid $frame;
+                    border: $line-width solid $frame;
                     border-radius: $button-radius;
                     transition-property: inset;
 
@@ -632,7 +638,7 @@ month {
                     color: COLOR.$text-dim;
 
                     border-radius: 50%;
-                    box-shadow: inset 0 0 0 1px COLOR.$line-strong;
+                    box-shadow: $inset-box-border;
                 }
             }
 
