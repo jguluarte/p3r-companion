@@ -12,17 +12,6 @@ const asSelf = (x) => [x, x];
 const frozenMap = (map) => Object.freeze(Object.fromEntries(map));
 const constantFromList = (names) => frozenMap(names.map(asSelf));
 
-function constantWithAcronyms(names, overrides = {}) {
-    const constant = constantFromList(names);
-
-    return [constant, withAcronyms(constant, overrides)];
-}
-
-function withAcronyms(constant, overrides = {}) {
-    const acronymOf = (name) => [name, overrides[name] ?? name.slice(0, 2)];
-    return frozenMap(Object.keys(constant).map(acronymOf));
-}
-
 // Time of day
 // prettier-ignore
 export const TIME_OF_DAY = constantFromList(strList(`
@@ -34,7 +23,7 @@ export const TIME_OF_DAY = constantFromList(strList(`
     dark_hour
 `));
 
-export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
+export const STAT = constantFromList(
     strList("strength magic endurance agility luck"),
 );
 
