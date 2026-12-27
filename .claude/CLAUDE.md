@@ -103,10 +103,13 @@ PR ready is what fires the job." A green or skipped Lint on a draft means CI
 hasn't linted it: "A skipped lint run doesn't count as a pass, even though
 GitHub reports it as one."
 
-A ruleset on main requires the Lint check, with the repository admin on the
-bypass list so `.claude/` changes still go straight to main. Agents push and
-merge as his account, so the ruleset never stops their merges, and a skipped
-run satisfies it: the rule above is what holds a merge.
+A ruleset on main requires four checks: `lint`, from CI's Lint workflow, and
+`test-unit`, `test-integration` and `test-story`, which CI's Test workflow
+runs as parallel jobs on a ready PR. GitHub blocks a PR's merge until all four
+pass on its head: "`test-story` is not passing. github should block merges on
+failed builds." The repository admin is on the bypass list so `.claude/`
+changes go straight to main. Agents never use `--admin` or any other bypass to
+merge a PR: a PR merges only when GitHub lets it through.
 
 ## Page comments
 

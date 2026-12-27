@@ -5,7 +5,7 @@
     import Tags from "./Tags.svelte";
     import Steps from "./Steps.svelte";
     import Answers from "./Answers.svelte";
-    import { CompletedFilter, leave } from "../completed-filter.svelte.js";
+    import { CompletedFilter, collapse } from "../completed-filter.svelte.js";
 
     let   { activity, withTitle, children, disabled, ...rest } = $props();
 
@@ -43,7 +43,7 @@
     class:completed={isCompleted}
     data-type={activity.type}
     data-arcana={activity.arcana}
-    out:leave
+    out:collapse
     {...rest}
 >
     <label>
