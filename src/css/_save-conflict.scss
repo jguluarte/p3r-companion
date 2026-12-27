@@ -10,7 +10,11 @@ $dialog-width: 560px;
 // The two saves are two things of one shape, so the choice is between two
 // times and not two button labels
 save-conflict {
-    @include centered-box($dialog-width);
+    position: fixed;
+    inset: 0 $page-inset-phone;
+    height: fit-content;
+    max-width: $dialog-width;
+    margin: auto;
     z-index: $overlay-layer;
 
     display: grid;

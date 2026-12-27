@@ -1,5 +1,4 @@
 @use "colors" as *;
-@use "layout" as *;
 
 $line-width: 1px;
 
@@ -24,8 +23,6 @@ $tray-radius: 12px;
 $panel-inset: 16px;
 $tray-inset: 20px;
 
-// TODO(#237 review): `panel`, `tray` and `centered-box` may be fine. In the
-// quality naming pass, check that each is the right name
 // What a row of page tabs is joined to. What is drawn as one sets its own
 // inset
 @mixin panel {
@@ -41,13 +38,4 @@ $tray-inset: 20px;
     border: $box-border;
     border-radius: $tray-radius;
     box-shadow: 0 24px 60px $shadow;
-}
-
-// a box centered over the overlay, a page inset from the screen's edges
-@mixin centered-box($widest) {
-    position: fixed;
-    inset: 0 $page-inset-phone;
-    height: fit-content;
-    max-width: $widest;
-    margin: auto;
 }
