@@ -1,3 +1,4 @@
+import { narrowerThan, widerThan } from "@js/widths.js";
 import {
     FitsInside,
     ShowsWhole,
@@ -10,15 +11,6 @@ import {
     WrapsBetweenWords,
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
-
-const widthOf = (breakpoint) => {
-    const { documentElement } = document;
-
-    return getComputedStyle(documentElement).getPropertyValue(breakpoint);
-};
-
-const narrowerThan = (breakpoint) => `(width < ${widthOf(breakpoint)})`;
-const widerThan = (breakpoint) => `(width >= ${widthOf(breakpoint)})`;
 
 class PersonaHeader {
     #root;
