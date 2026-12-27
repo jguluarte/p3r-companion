@@ -4,7 +4,7 @@ import { cleanup, render } from "@testing-library/svelte";
 import { jackFrost } from "@js/persona/test/fixtures.js";
 
 import PageName from "../PageName.svelte";
-import { NameInHeader } from "../name-in-header.svelte.js";
+import { nameInHeader } from "../name-in-header.svelte.js";
 
 const HEADER_HEIGHT = 60;
 
@@ -52,17 +52,23 @@ class Observer {
     }
 }
 
-let nameInHeader, leavePage;
+const nextFrame = () => new Promise(requestAnimationFrame);
 
-beforeEach(() => {
+let leavePage;
+
+beforeEach(async () => {
+    const nameStyle = document.createElement("name").style;
+
+    nameStyle.setProperty("--header-height", `${HEADER_HEIGHT}px`);
+
+    vi.stubGlobal("getComputedStyle", () => nameStyle);
     vi.stubGlobal("IntersectionObserver", Observer);
 
-    nameInHeader = new NameInHeader(() => HEADER_HEIGHT);
-
     const props = { name: jackFrost.name };
-    const context = new Map([[NameInHeader.key, nameInHeader]]);
 
-    ({ unmount: leavePage } = render(PageName, { props, context }));
+    ({ unmount: leavePage } = render(PageName, { props }));
+
+    await nextFrame();
 });
 
 afterEach(cleanup);

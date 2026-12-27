@@ -28,6 +28,8 @@
         cost: "Theurgy gauge",
     });
 
+    const header = $state({ height: 0 });
+
     const skillPage = { route: { id: "/skills/[name]" } };
 
     const { Story } = defineMeta({
@@ -50,9 +52,13 @@
 {/snippet}
 
 {#snippet onPage(skill)}
-    <Header {game} showActiveSchedule={() => {}} />
+    <Header
+        {game}
+        showActiveSchedule={() => {}}
+        bind:height={header.height}
+    />
 
-    <main>
+    <main style:--header-height="{header.height}px">
         <SkillPage data={{ skill, personas: fixture.personas, game }} />
     </main>
 {/snippet}

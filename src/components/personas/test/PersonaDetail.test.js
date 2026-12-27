@@ -31,7 +31,6 @@ import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
-import { nameInHeaderContext } from "@components/test/header-context.js";
 
 const page = vi.hoisted(() => ({ data: {} }));
 
@@ -66,9 +65,7 @@ beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
 afterEach(cleanup);
 
 function renderPage(persona) {
-    const context = nameInHeaderContext();
-
-    return render(PersonaDetail, { props: { persona }, context });
+    return render(PersonaDetail, { props: { persona } });
 }
 
 function renderDetail(persona) {

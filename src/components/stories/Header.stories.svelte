@@ -7,6 +7,7 @@
     import { jackFrost, jackOLantern } from "@js/persona/test/fixtures.js";
 
     import Header from "../Header.svelte";
+    import { nameInHeader } from "../name-in-header.svelte.js";
 
     const game = new Game({ schedule: april21.activities });
 
@@ -20,6 +21,12 @@
     const onRoute = (id) => ({
         sveltekit_experimental: { state: { page: { route: { id } } } },
     });
+
+    const carrying = (name) => () => {
+        nameInHeader.current = name;
+
+        return () => (nameInHeader.current = undefined);
+    };
 </script>
 
 <Story name="On the Schedule" parameters={onRoute("/")} />
@@ -27,12 +34,12 @@
 
 <Story
     name="Carrying a Persona's name"
-    args={{ pageName: jackFrost.name }}
+    beforeEach={carrying(jackFrost.name)}
     parameters={onRoute("/personas/[name]")}
 />
 
 <Story
     name="Carrying a long name"
-    args={{ pageName: jackOLantern.name }}
+    beforeEach={carrying(jackOLantern.name)}
     parameters={onRoute("/personas/[name]")}
 />

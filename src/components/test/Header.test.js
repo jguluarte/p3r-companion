@@ -6,6 +6,7 @@ import { jackFrost } from "@js/persona/test/fixtures.js";
 import { april21 } from "@js/schedule/test/fixtures.js";
 
 import Header from "@components/Header.svelte";
+import { nameInHeader } from "@components/name-in-header.svelte.js";
 
 const page = vi.hoisted(() => ({ route: { id: null } }));
 
@@ -96,14 +97,20 @@ describe("the header behind a prompt", () => {
 describe("the name of a page scrolled out of view", () => {
     const pageName = jackFrost.name;
 
+    afterEach(() => (nameInHeader.current = undefined));
+
     test("is repeated in the header", () => {
-        renderHeader("/personas/[name]", { pageName });
+        nameInHeader.current = pageName;
+
+        renderHeader("/personas/[name]");
 
         expect(screen.getByText(pageName)).toBeTruthy();
     });
 
     test("is not a second heading for a screen reader", () => {
-        renderHeader("/personas/[name]", { pageName });
+        nameInHeader.current = pageName;
+
+        renderHeader("/personas/[name]");
 
         const name = screen.getByText(pageName);
 
