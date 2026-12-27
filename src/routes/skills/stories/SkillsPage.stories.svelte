@@ -8,7 +8,7 @@
     import { defaultView } from "@viewport";
 
     import SkillsPage from "../+page.svelte";
-    import Layout from "../../+layout.svelte";
+    import Layout from "@routes/+layout.svelte";
 
     const onSkills = { state: { page: { route: { id: "/skills" } } } };
 

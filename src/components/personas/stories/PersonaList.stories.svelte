@@ -6,7 +6,7 @@
     import { defaultView } from "@viewport";
 
     import PersonaList from "../PersonaList.svelte";
-    import Layout from "../../../routes/+layout.svelte";
+    import Layout from "@routes/+layout.svelte";
 
     const personasPage = { route: { id: "/personas" } };
 

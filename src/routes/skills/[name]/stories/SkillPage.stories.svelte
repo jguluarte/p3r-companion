@@ -12,7 +12,7 @@
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import SkillPage from "../+page.svelte";
-    import Layout from "../../../+layout.svelte";
+    import Layout from "@routes/+layout.svelte";
 
     const personas = [
         fixture.pixie,

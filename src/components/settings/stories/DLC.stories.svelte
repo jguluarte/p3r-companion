@@ -6,7 +6,7 @@
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import Header from "../../Header.svelte";
+    import Header from "@components/Header.svelte";
 
     const { Story } = defineMeta({
         title: "settings/ownedDLC",

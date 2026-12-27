@@ -13,7 +13,7 @@
     import { SaveFile } from "@js/core/storage.svelte.js";
 
     import SocialPage from "../+page.svelte";
-    import Layout from "../../+layout.svelte";
+    import Layout from "@routes/+layout.svelte";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));

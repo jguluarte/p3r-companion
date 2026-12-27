@@ -11,7 +11,7 @@
     import { SaveFile } from "@js/core/storage.svelte.js";
 
     import Month from "../schedule/Month.svelte";
-    import Layout from "../../routes/+layout.svelte";
+    import Layout from "@routes/+layout.svelte";
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const thisMorning = new Date(2026, 11, 23, 8, 5).toISOString();
