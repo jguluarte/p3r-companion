@@ -56,11 +56,13 @@
         canvas.getByRole("tab", { name: "Fusion", hidden: true }).click();
     }
 
-    function chooseFusionAsAComponent(context) {
+    async function chooseFusionAsAComponent(context) {
         chooseFusion(context);
 
-        const { canvas } = context;
-        canvas.getByRole("tab", { name: "As a component" }).click();
+        const name = "As a component";
+        const tab = await context.canvas.findByRole("tab", { name, hidden: true });
+
+        tab.click();
     }
 
     const inEachOthersRecipes = [
