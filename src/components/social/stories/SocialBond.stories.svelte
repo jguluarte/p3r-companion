@@ -31,8 +31,10 @@
 
     const newGame = new Game();
 
-    const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
-    const showingRewards = new Game({ saveFile });
+    const gameSaved = (save) => new Game({ saveFile: new SaveFile({ save }) });
+
+    const showingRewards = gameSaved({ show_bond_rewards: true });
+    const showingAll = gameSaved({ show_all_social: true });
 
     const everyArcana = () => [...page.data.arcana.values()];
 </script>
@@ -58,7 +60,11 @@
     parameters={inGame(showingRewards)}
 />
 
-<Story name="Not started" parameters={inGame(newGame)} asChild>
+<Story
+    name="settings.spoilers.shouldShowAllSocial = true;"
+    parameters={inGame(showingAll)}
+    asChild
+>
     <main>
         <social-bond-list>
             <SocialBond arcana={arcana.fool} rank={2} />
