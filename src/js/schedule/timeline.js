@@ -59,9 +59,9 @@ export class Day {
     constructor(data) {
         this.date = data.date;
 
-        this.times = Object.keys(TIME_OF_DAY)
+        this.timeSlots = Object.keys(TIME_OF_DAY)
             .filter((time) => data[time])
-            .map((time) => new DaySlice(this.date, time, data[time]));
+            .map((time) => new TimeSlot(this.date, time, data[time]));
     }
 
     static fromYAML(yaml) {
@@ -69,11 +69,11 @@ export class Day {
     }
 
     get activities() {
-        return this.times.flatMap((slice) => slice.activities);
+        return this.timeSlots.flatMap((slot) => slot.activities);
     }
 }
 
-class DaySlice {
+class TimeSlot {
     constructor(date, time, activities) {
         this.time = time;
         this.activities = activities.map((data) =>
