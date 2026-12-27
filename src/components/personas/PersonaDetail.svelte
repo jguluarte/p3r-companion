@@ -19,6 +19,7 @@
 
     const id = $props.id();
 
+    const isRegistered = $derived(game.compendium.has(persona));
     const isFusable = $derived(!persona.isDLC);
 
     let isFusionChosen = $state(false);
@@ -47,7 +48,8 @@
                 {/if}
 
                 <registered>
-                    <CompendiumCard {persona} showLabel />
+                    <CompendiumCard {persona} aria-hidden="true" />
+                    {isRegistered ? "Registered" : "Not registered"}
                 </registered>
             </facts>
         </header>
