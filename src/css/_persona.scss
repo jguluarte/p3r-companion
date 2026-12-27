@@ -2,6 +2,7 @@
 @use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
+@use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
@@ -12,7 +13,27 @@
 @use "skill-types" as *;
 @use "icons" as *;
 
+:has(> main > persona > battle) {
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+        }
+    }
+}
+
 main {
+    &:has(> persona > battle) {
+        @include wider-than(WIDTHS.$tablet) {
+            @include taller-than(HEIGHTS.$phone-wide) {
+                flex: 1;
+                width: 100%;
+                min-height: 0;
+            }
+        }
+    }
+
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
@@ -24,6 +45,12 @@ main {
 
         @include narrower-than(WIDTHS.$phone-wide) {
             padding-top: 0;
+        }
+
+        @include wider-than(WIDTHS.$tablet) {
+            @include taller-than(HEIGHTS.$phone-wide) {
+                height: 100%;
+            }
         }
 
         @include wider-than(WIDTHS.$tablet-wide) {
@@ -429,6 +456,12 @@ main {
             align-content: start;
             gap: 12px;
 
+            @include wider-than(WIDTHS.$tablet) {
+                @include taller-than(HEIGHTS.$phone-wide) {
+                    overflow: auto;
+                }
+            }
+
             > title {
                 @include section-label($gap: null);
             }
@@ -545,6 +578,14 @@ main {
             padding: $panel-inset;
 
             @include panel;
+
+            @include wider-than(WIDTHS.$tablet) {
+                @include taller-than(HEIGHTS.$phone-wide) {
+                    align-self: start;
+                    max-height: 100%;
+                    overflow: auto;
+                }
+            }
 
             title {
                 @include section-label;
