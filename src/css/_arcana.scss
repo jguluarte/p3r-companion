@@ -162,3 +162,36 @@ index {
 
     @include numeral-diamond;
 }
+
+compendium-card {
+    $emblem-size: 14px;
+    $slot-color: COLOR.tint(var(--arcana-color), COLOR.$muted);
+
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+
+    @include small-card;
+
+    color: $slot-color;
+
+    border: 1px dashed $slot-color;
+
+    &::before {
+        content: "";
+
+        @include icon(var(--arcana-emblem), $emblem-size);
+    }
+
+    &[data-registered="true"] {
+        color: COLOR.$text-on-fill;
+
+        background: var(--arcana-color);
+        border-color: transparent;
+    }
+
+    &[data-registered="false"] + name {
+        font-weight: 500;
+        color: COLOR.$text;
+    }
+}
