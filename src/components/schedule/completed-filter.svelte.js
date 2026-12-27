@@ -3,7 +3,7 @@ import { SvelteMap } from "svelte/reactivity";
 import { prefersReducedMotion } from "svelte/motion";
 
 export const HIDING_DELAY = 2_000;
-const LEAVE = 300;
+const COLLAPSE_DURATION = 300;
 
 export class CompletedFilter {
     static key = Symbol("CompletedFilter");
@@ -112,8 +112,8 @@ export class CompletedFilter {
     };
 }
 
-export function leave(element) {
+export function collapse(element) {
     if (prefersReducedMotion.current) return { duration: 0 };
 
-    return slide(element, { duration: LEAVE });
+    return slide(element, { duration: COLLAPSE_DURATION });
 }

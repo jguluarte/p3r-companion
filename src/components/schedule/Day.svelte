@@ -4,7 +4,7 @@
 
     import TimeSlot from "./TimeSlot.svelte";
     import Activity from "./activities/Activity.svelte";
-    import { CompletedFilter, leave } from "./completed-filter.svelte.js";
+    import { CompletedFilter, collapse } from "./completed-filter.svelte.js";
 
     let { day } = $props();
 
@@ -42,7 +42,7 @@
     {/if}
 {/snippet}
 
-<day aria-current={isToday ? "date" : undefined} out:leave>
+<day aria-current={isToday ? "date" : undefined} out:collapse>
     <header>
         <date>{date}</date>
         <weekday>{weekday}</weekday>
