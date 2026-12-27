@@ -4,6 +4,7 @@ import {
     ShowsWhole,
     StaysApart,
     StaysInWidth,
+    DropsFlushLeft,
     StaysOnOneLine,
     DropsFlushRight,
     MatchesLineHeight,
@@ -37,10 +38,12 @@ class PersonaHeader {
     }
 
     get failures() {
-        const { name } = this.#persona;
+        const onThisScreen = `${this.#persona.name} at ${innerWidth}px`;
         const failures = this.checks.map((check) => check.failure);
 
-        return failures.filter(Boolean).map((failure) => `${name}: ${failure}`);
+        return failures
+            .filter(Boolean)
+            .map((failure) => `${onThisScreen}: ${failure}`);
     }
 
     get checks() {
@@ -82,8 +85,8 @@ class HeaderWiderThanTabletWide extends PersonaHeader {
     }
 }
 
-// FIXME: checked at 834 only: from 520 to 768 the longest heart item takes
-// two or three lines, and up to 640 the longest word breaks mid-word
+export const rowWidths = [520, 600, 680, 768, 834, 960, 1079];
+
 class HeaderNarrowerThanTabletWide extends PersonaHeader {
     static get screen() {
         return narrowerThan("--tablet-wide");
@@ -95,7 +98,16 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
             ...this.#tabChecks,
             ...this.#heartItemChecks,
             new WrapsBetweenWords(this.name),
+            new SharesBaselineBeside(this.profile, this.name),
+            this.profileUnderTheName,
         ];
+    }
+
+    get profileUnderTheName() {
+        return new DropsFlushLeft(this.profile, {
+            below: this.name,
+            within: this.header,
+        });
     }
 
     get #tabChecks() {
@@ -124,12 +136,14 @@ class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
         return [
             ...super.checks,
             new StartsDirectlyBelow(this.header, this.bar),
-            new SharesBaselineBeside(this.profile, this.name),
-            new DropsFlushRight(this.profile, {
-                below: this.name,
-                within: this.header,
-            }),
         ];
+    }
+
+    get profileUnderTheName() {
+        return new DropsFlushRight(this.profile, {
+            below: this.name,
+            within: this.header,
+        });
     }
 }
 

@@ -16,7 +16,7 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { headerOnThisScreen } from "./persona-header.js";
+    import { rowWidths, headerOnThisScreen } from "./persona-header.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -70,6 +70,18 @@
         const header = headerOnThisScreen(canvasElement, persona);
 
         await expect(header.failures).toEqual([]);
+    }
+
+    async function headerPassesItsLayoutChecksAcrossTheRow(context) {
+        const { page: browser } = await import("vitest/browser");
+        const height = window.innerHeight;
+
+        await headerPassesItsLayoutChecks(context);
+
+        for (const width of rowWidths) {
+            await browser.viewport(width, height);
+            await headerPassesItsLayoutChecks(context);
+        }
     }
 
     export const personaPage = {
@@ -156,31 +168,43 @@
 />
 
 <Story
+    name="Tabs beside the name"
+    args={{ name: longestName.name }}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<Story
+    name="An ordinary name"
+    tags={["!dev"]}
+    play={headerPassesItsLayoutChecksAcrossTheRow}
+/>
+
+<Story
     name="The longest name"
     tags={["!dev"]}
     args={{ name: longestName.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAcrossTheRow}
 />
 
 <Story
     name="The longest word"
     tags={["!dev"]}
     args={{ name: longestWord.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAcrossTheRow}
 />
 
 <Story
     name="The longest heart item"
     tags={["!dev"]}
     args={{ name: longestHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAcrossTheRow}
 />
 
 <Story
     name="The longest name with no heart item"
     tags={["!dev"]}
     args={{ name: longestNameWithNoHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
+    play={headerPassesItsLayoutChecksAcrossTheRow}
 />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>

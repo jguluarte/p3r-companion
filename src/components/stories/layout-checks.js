@@ -214,7 +214,7 @@ export class SharesBaselineBeside extends LayoutCheck {
     }
 }
 
-export class DropsFlushRight extends LayoutCheck {
+class DropsFlush extends LayoutCheck {
     constructor(box, { below, within }) {
         super(box, below, within);
     }
@@ -224,11 +224,29 @@ export class DropsFlushRight extends LayoutCheck {
 
         if (!isBelow) return;
 
-        const gap = frame.right - box.right;
+        const gap = this.gapBetween(box, frame);
 
         if (Math.abs(gap) <= HALF_PIXEL) return;
 
-        return `${box.name} under ${above.name} ends ${px(gap)} off the right`;
+        const offset = `${px(gap)} off the ${this.side}`;
+
+        return `${box.name} under ${above.name} is ${offset}`;
+    }
+}
+
+export class DropsFlushLeft extends DropsFlush {
+    side = "left";
+
+    gapBetween(box, frame) {
+        return box.left - frame.left;
+    }
+}
+
+export class DropsFlushRight extends DropsFlush {
+    side = "right";
+
+    gapBetween(box, frame) {
+        return frame.right - box.right;
     }
 }
 
