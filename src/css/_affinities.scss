@@ -10,25 +10,50 @@
 $shade-lightness: -10%;
 $shade-chroma: 0.03;
 
-@function -shade($color) {
-    $shade: color.adjust(
-        $color,
-        $lightness: $shade-lightness,
-        $chroma: $shade-chroma,
-        $space: oklch
-    );
-    $shown: color.to-gamut($shade, $space: rgb, $method: local-minde);
+// An element's tint is its color a step lighter in OKLCH, its lightness
+// moved this share of the way to white and its chroma kept. The step
+// shrinks as the color nears white: a deep color lifts most, a pale one
+// barely
+$tint-share: 0.2;
+
+// $color brought into the colors a screen shows
+@function -on-screen($color) {
+    $shown: color.to-gamut($color, $space: rgb, $method: local-minde);
 
     @return color.to-space($shown, rgb);
 }
 
-// An element is its color, its shade and its icon. The icon is the file
-// src/icons/elements/ named as constants.js names the element: a flat
+@function -shade($color) {
+    @return -on-screen(
+        color.adjust(
+            $color,
+            $lightness: $shade-lightness,
+            $chroma: $shade-chroma,
+            $space: oklch
+        )
+    );
+}
+
+@function -tint($color) {
+    $lightness: color.channel($color, "lightness", $space: oklch);
+
+    @return -on-screen(
+        color.change(
+            $color,
+            $lightness: $lightness + (100% - $lightness) * $tint-share,
+            $space: oklch
+        )
+    );
+}
+
+// An element is its color, its tint, its shade and its icon. The icon is the
+// file src/icons/elements/ named as constants.js names the element: a flat
 // silhouette, or for ice and wind a few strokes, so it holds at 16px. The
 // three physical elements share a color and differ by shape
 @each $element, $color in $element-colors {
     [data-element="#{$element}"] {
         --element-color: #{$color};
+        --element-tint: #{-tint($color)};
         --element-shade: #{-shade($color)};
         --element-icon: #{icon-file("elements/#{$element}")};
     }
@@ -98,9 +123,12 @@ element {
         background: var(--element-shade);
     }
 
+    // An affinity with a stamp: the icon, in the element's tint and with the
+    // socket cut from it, and the stamp
     @each $affinity, $stamp in $affinity-stamps {
         &[data-affinity="#{$affinity}"] {
             &::before {
+                background: var(--element-tint);
                 mask:
                     $socket,
                     var(--element-icon) center / var(--icon-size) no-repeat;
