@@ -1,6 +1,6 @@
-const ROUNDING = 0.5;
+const HALF_PIXEL = 0.5;
 
-const px = (length) => `${Math.round(Math.abs(length) * 10) / 10}px`;
+const px = (length) => `${Math.abs(length).toFixed(1)}px`;
 
 function* textsIn(element) {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -55,7 +55,7 @@ class LayoutCheck {
     get failure() {
         const boxes = this.#elements.map((element) => new Box(element));
 
-        return this.failureOf(...boxes) ?? null;
+        return this.failureOf(...boxes);
     }
 }
 
@@ -74,7 +74,7 @@ export class FitsInside extends LayoutCheck {
     failureOf(box, frame) {
         const reach = Math.max(frame.left - box.left, box.right - frame.right);
 
-        if (reach <= ROUNDING) return;
+        if (reach <= HALF_PIXEL) return;
 
         return `${box.name} runs ${px(reach)} past ${frame.name}`;
     }
@@ -87,7 +87,9 @@ export class ShowsWhole extends LayoutCheck {
         const cuts = clips.map((clip) => this.#cutInto(box, new Box(clip)));
         const cut = Math.max(0, ...cuts);
 
-        if (cut > ROUNDING) return `${box.name} is cut by ${px(cut)}`;
+        if (cut <= HALF_PIXEL) return;
+
+        return `${box.name} is cut by ${px(cut)}`;
     }
 
     *#ancestorsOf(element) {
@@ -122,7 +124,7 @@ export class StaysApart extends LayoutCheck {
         const width = right - Math.max(box.left, other.left);
         const height = bottom - Math.max(box.top, other.top);
 
-        if (width <= ROUNDING || height <= ROUNDING) return;
+        if (width <= HALF_PIXEL || height <= HALF_PIXEL) return;
 
         const area = `${px(width)} × ${px(height)}`;
 
@@ -134,7 +136,9 @@ export class StaysOnOneLine extends LayoutCheck {
     failureOf(box) {
         const lines = this.#linesOf(box.element);
 
-        if (lines > 1) return `${box.name} takes ${lines} lines`;
+        if (lines <= 1) return;
+
+        return `${box.name} takes ${lines} lines`;
     }
 
     #linesOf(element) {
@@ -149,26 +153,32 @@ export class StaysOnOneLine extends LayoutCheck {
     }
 }
 
+const WORD_WITH_ITS_HYPHEN = /[^\s-]+-?/g;
+
 export class WrapsBetweenWords extends LayoutCheck {
     failureOf(box) {
         const texts = [...textsIn(box.element)];
         const [brokenWord] = texts.flatMap((text) => this.#brokenWordsIn(text));
 
-        if (brokenWord) return `${box.name} breaks inside "${brokenWord}"`;
+        if (!brokenWord) return;
+
+        return `${box.name} breaks inside "${brokenWord}"`;
     }
 
     #brokenWordsIn(text) {
         const range = document.createRange();
-        const words = [...text.data.matchAll(/[^\s-]+-?/g)];
+        const matches = [...text.data.matchAll(WORD_WITH_ITS_HYPHEN)];
 
-        const isBroken = ({ index, 0: word }) => {
-            range.setStart(text, index);
-            range.setEnd(text, index + word.length);
+        const isBroken = (match) => {
+            const [word] = match;
+
+            range.setStart(text, match.index);
+            range.setEnd(text, match.index + word.length);
 
             return countLines(rectsOf(range)) > 1;
         };
 
-        return words.filter(isBroken).map(String);
+        return matches.filter(isBroken).map(([word]) => word);
     }
 }
 
@@ -182,7 +192,7 @@ export class SharesBaselineBeside extends LayoutCheck {
         const otherBaseline = this.#lastBaselineOf(other.element);
         const offset = baseline - otherBaseline;
 
-        if (Math.abs(offset) <= ROUNDING) return;
+        if (Math.abs(offset) <= HALF_PIXEL) return;
 
         const side = offset > 0 ? "below" : "above";
 
@@ -210,23 +220,23 @@ export class DropsFlushRight extends LayoutCheck {
     }
 
     failureOf(box, above, frame) {
-        const isBelow = box.top > above.bottom - ROUNDING;
+        const isBelow = box.top > above.bottom - HALF_PIXEL;
 
         if (!isBelow) return;
 
         const gap = frame.right - box.right;
 
-        if (Math.abs(gap) <= ROUNDING) return;
+        if (Math.abs(gap) <= HALF_PIXEL) return;
 
         return `${box.name} under ${above.name} ends ${px(gap)} off the right`;
     }
 }
 
-export class StartsRightBelow extends LayoutCheck {
+export class StartsDirectlyBelow extends LayoutCheck {
     failureOf(box, above) {
         const gap = box.top - above.bottom;
 
-        if (Math.abs(gap) <= ROUNDING) return;
+        if (Math.abs(gap) <= HALF_PIXEL) return;
 
         const side = gap > 0 ? "below" : "above";
 
@@ -239,7 +249,7 @@ export class MatchesLineHeight extends LayoutCheck {
         const { lineHeight } = getComputedStyle(text.element);
         const offset = box.height - parseFloat(lineHeight);
 
-        if (Math.abs(offset) <= ROUNDING) return;
+        if (Math.abs(offset) <= HALF_PIXEL) return;
 
         const size = offset > 0 ? "taller" : "shorter";
 

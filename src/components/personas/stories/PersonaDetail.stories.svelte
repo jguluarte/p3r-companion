@@ -16,11 +16,7 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
-    import {
-        HeaderWiderThanTabletWide,
-        HeaderNarrowerThanPhoneWide,
-        HeaderNarrowerThanTabletWide,
-    } from "./persona-header.js";
+    import { headerOnThisScreen } from "./persona-header.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -67,18 +63,11 @@
     const longestHeartItem = longest(everyPersona, heartItemLength);
     const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
 
-    const headers = [
-        HeaderNarrowerThanPhoneWide,
-        HeaderNarrowerThanTabletWide,
-        HeaderWiderThanTabletWide,
-    ];
-
     async function headerPassesItsLayoutChecks({ canvasElement, args }) {
         await document.fonts.ready;
 
         const persona = page.data.personas.get(args.name);
-        const Header = headers.find(({ screen }) => matchMedia(screen).matches);
-        const header = new Header(canvasElement, persona);
+        const header = headerOnThisScreen(canvasElement, persona);
 
         await expect(header.failures).toEqual([]);
     }

@@ -6,9 +6,9 @@ import {
     StaysInWidth,
     StaysOnOneLine,
     DropsFlushRight,
-    StartsRightBelow,
     MatchesLineHeight,
     WrapsBetweenWords,
+    StartsDirectlyBelow,
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
 
@@ -22,7 +22,7 @@ class PersonaHeader {
 
         const { isDLC, heartItem } = persona;
 
-        this.page = document.documentElement;
+        this.document = document.documentElement;
         this.bar = this.#find("app-header");
         this.detail = this.#find("main > persona");
         this.header = this.#find("identity > header");
@@ -45,7 +45,7 @@ class PersonaHeader {
 
     get checks() {
         return [
-            new StaysInWidth(this.page),
+            new StaysInWidth(this.document),
             new StaysInWidth(this.detail),
             new StaysInWidth(this.name),
 
@@ -73,15 +73,18 @@ class PersonaHeader {
     }
 }
 
-// FIXME: in the card the longest word breaks mid-word, and the longest
-// heart item takes two lines
-export class HeaderWiderThanTabletWide extends PersonaHeader {
+// FIXME: WrapsBetweenWords on the name and StaysOnOneLine on the heart item
+// are left out: in the card the longest word breaks mid-word, and the
+// longest heart item takes two lines
+class HeaderWiderThanTabletWide extends PersonaHeader {
     static get screen() {
         return widerThan("--tablet-wide");
     }
 }
 
-export class HeaderNarrowerThanTabletWide extends PersonaHeader {
+// FIXME: checked at 834 only: from 520 to 768 the longest heart item takes
+// two or three lines, and up to 640 the longest word breaks mid-word
+class HeaderNarrowerThanTabletWide extends PersonaHeader {
     static get screen() {
         return narrowerThan("--tablet-wide");
     }
@@ -89,13 +92,13 @@ export class HeaderNarrowerThanTabletWide extends PersonaHeader {
     get checks() {
         return [
             ...super.checks,
-            ...this.#withTabs,
-            ...this.#withAHeartItem,
+            ...this.#tabChecks,
+            ...this.#heartItemChecks,
             new WrapsBetweenWords(this.name),
         ];
     }
 
-    get #withTabs() {
+    get #tabChecks() {
         if (!this.tabs) return [];
 
         return [
@@ -105,14 +108,14 @@ export class HeaderNarrowerThanTabletWide extends PersonaHeader {
         ];
     }
 
-    get #withAHeartItem() {
+    get #heartItemChecks() {
         if (!this.heartItem) return [];
 
         return [new StaysOnOneLine(this.heartItem)];
     }
 }
 
-export class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
+class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
     static get screen() {
         return narrowerThan("--phone-wide");
     }
@@ -120,7 +123,7 @@ export class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
     get checks() {
         return [
             ...super.checks,
-            new StartsRightBelow(this.header, this.bar),
+            new StartsDirectlyBelow(this.header, this.bar),
             new SharesBaselineBeside(this.profile, this.name),
             new DropsFlushRight(this.profile, {
                 below: this.name,
@@ -128,4 +131,18 @@ export class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
             }),
         ];
     }
+}
+
+const narrowestFirst = [
+    HeaderNarrowerThanPhoneWide,
+    HeaderNarrowerThanTabletWide,
+    HeaderWiderThanTabletWide,
+];
+
+const fitsThisScreen = (Header) => matchMedia(Header.screen).matches;
+
+export function headerOnThisScreen(root, persona) {
+    const Header = narrowestFirst.find(fitsThisScreen);
+
+    return new Header(root, persona);
 }
