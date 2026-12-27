@@ -119,6 +119,12 @@ is each variation thereof". `make integration-test` is the page's smoke test in
 a real browser; whether Storybook makes it unneeded is open with him: "I think the smoke tests might
 not be needed now that we have storybook?"
 
+How a view lays out at a given width is checked by a browser test, not by
+eye: a long name that wraps or clips, elements that overlap, a row that should
+stay on one line. The test asserts each at the widths that matter. His words:
+"write tests for this! There should be a way to programatically determine most
+things are rendering correctly."
+
 A story that renders a page's full content shows the page's header above it,
 as the Persona detail stories do; a story of a single component doesn't. His
 words: "If the content being rendered out is in full page context, it should
