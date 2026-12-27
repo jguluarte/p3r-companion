@@ -37,6 +37,7 @@ main {
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
+        $header-gap: 16px;
 
         display: grid;
         align-content: start;
@@ -92,7 +93,7 @@ main {
                 / minmax(0, 1fr);
 
             @include wider-than(WIDTHS.$phone-wide) {
-                column-gap: 32px;
+                column-gap: $header-gap;
                 grid-template:
                     "nameplate profile tabs" auto
                     "panel panel panel" minmax(0, 1fr)
@@ -254,7 +255,7 @@ main {
                 profile {
                     align-self: baseline;
                     align-items: baseline;
-                    gap: $gap 16px;
+                    gap: $gap $header-gap;
                     margin-bottom: $gap;
                 }
 
@@ -401,6 +402,10 @@ main {
                 background: $table;
 
                 @include full-width-tabs;
+            }
+
+            @include wider-than(WIDTHS.$phone-wide) {
+                padding-inline-start: 0;
             }
         }
 
