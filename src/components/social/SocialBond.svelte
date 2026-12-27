@@ -23,7 +23,7 @@
             {arcana.character}
         {:else}
             <spoiler aria-hidden="true">{arcana.character}</spoiler>
-            <span>Not met yet</span>
+            <hint>Not met yet</hint>
         {/if}
     </character>
 

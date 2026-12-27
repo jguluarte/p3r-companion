@@ -48,6 +48,10 @@ spoiler {
     user-select: none;
 }
 
+hint {
+    @include unseen;
+}
+
 a {
     color: inherit;
     text-decoration: none;

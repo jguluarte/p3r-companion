@@ -152,10 +152,6 @@ social-bond {
         font: 500 14px/1.3 $sans;
         white-space: nowrap;
         color: $text-dim;
-
-        span {
-            @include unseen;
-        }
     }
 
     // "Rank 4/10" over its pips, filled to the bond's own and clear of the
