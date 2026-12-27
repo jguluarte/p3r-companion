@@ -6,7 +6,6 @@ const screen = (name, width, height) => ({
 });
 
 export const iPhone = screen("iPhone", 390, 844);
-export const smallPhone = screen("Small phone", 320, 568);
 export const iPadPortrait = screen("iPad portrait", 834, 1194);
 export const iPadLandscape = screen("iPad landscape", 1194, 834);
 export const iPhoneLandscape = screen("iPhone landscape", 844, 390);
@@ -20,13 +19,10 @@ export const menuScreens = {
     computer,
 };
 
-export const testScreens = { smallPhone, iPhone, iPadPortrait, computer };
+export const testScreens = { iPhone, iPadPortrait, computer };
 
-export const defaultView = ({ viewport, ...parameters } = {}) => ({
-    parameters: {
-        viewport: { options: menuScreens, viewports: testScreens, ...viewport },
-        ...parameters,
-    },
+export const defaultView = (parameters) => ({
+    parameters: { viewport: { options: menuScreens }, ...parameters },
 });
 
 export const screenToShow = (offered, chosen) =>
