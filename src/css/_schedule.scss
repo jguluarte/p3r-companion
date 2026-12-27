@@ -291,8 +291,7 @@ month {
 
             // A tag's form says what sort of tag it is: a filled chip for
             // what the line is, a pennant for a flag on it, an outline for
-            // where it happens. Its color says which one. A bond's line
-            // names its Arcana as every Arcana is named, in no shape
+            // where it happens. Its color says which one
             tag {
                 $types: list.join(map.keys($schedule-color), $social-stats);
                 $arcana: typed(map.keys($arcana-colors));
@@ -337,6 +336,7 @@ month {
 
                 &:is(#{$arcana}) {
                     @include arcana-tag($compact-size);
+                    color: var(--arcana-color);
                 }
             }
 
