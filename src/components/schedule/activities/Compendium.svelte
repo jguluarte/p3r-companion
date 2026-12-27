@@ -23,7 +23,7 @@
 <GenericActivity {activity} disabled>
     <personas class:show-acquired={shouldShowCompleted(activity)} {onchange}>
         {#each personas as persona (persona.name)}
-            <Persona {persona} disabled={!canRegister(persona)} />
+            <Persona {persona} canRegister={canRegister(persona)} />
         {/each}
     </personas>
 </GenericActivity>

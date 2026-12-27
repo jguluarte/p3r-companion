@@ -50,6 +50,9 @@
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 
+    const showFirstIngredients = (main) =>
+        main.querySelector('input[aria-disabled="true"]').click();
+
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
     const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
@@ -125,6 +128,17 @@
     asChild
 >
     <main>
+        <Month days={[fusion]} />
+    </main>
+</Story>
+
+<Story
+    name="Fusion with a Persona's ingredients shown"
+    parameters={onFuseLine()}
+    beforeEach={loadGame}
+    asChild
+>
+    <main {@attach showFirstIngredients}>
         <Month days={[fusion]} />
     </main>
 </Story>
