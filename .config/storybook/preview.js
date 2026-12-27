@@ -74,7 +74,7 @@ export default {
         options: {
             storySort: {
                 order: [
-                    "Header",
+                    "header",
                     "schedule",
                     [
                         "saveConflict",
@@ -101,10 +101,10 @@ export default {
                         "detail",
                         ["narrow", "elementalAffinities", "moveset", "fusions"],
                     ],
-                    "Skills",
-                    ["SkillsPage", "SkillPage"],
-                    "Settings",
-                    ["Settings", "CitationsPage"],
+                    "skills",
+                    ["detail"],
+                    "settings",
+                    ["citations"],
                 ],
             },
         },

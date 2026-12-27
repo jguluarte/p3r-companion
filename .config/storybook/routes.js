@@ -18,11 +18,11 @@ export const storyRoutes = [
     new StoryRoute("/", "schedule--default"),
     new StoryRoute("/social", "socialbonds--empty"),
     new StoryRoute("/personas", "personas--default"),
-    new StoryRoute("/skills", "skills-skillspage--default"),
-    new StoryRoute("/citations", "settings-citationspage--default"),
+    new StoryRoute("/skills", "skills--default"),
+    new StoryRoute("/citations", "settings-citations--default"),
 
     new StoryRoute("/personas/[name]", "personas-detail--default"),
-    new StoryRoute("/skills/[name]", "skills-skillpage--default"),
+    new StoryRoute("/skills/[name]", "skills-detail--default"),
 ];
 
 export const storyFor = (href) =>

@@ -28,7 +28,7 @@ describe("the story a link opens", () => {
         const story = storyFor("#/skills/Agi");
 
         expect(story).toEqual({
-            id: "skills-skillpage--default",
+            id: "skills-detail--default",
             args: { name: "Agi" },
         });
     });

@@ -12,7 +12,7 @@
     const onCitations = { state: { page: { route: { id: "/citations" } } } };
 
     const { Story } = defineMeta({
-        title: "Settings/CitationsPage",
+        title: "settings/citations",
         render: onItsPage,
         ...defaultView({ sveltekit_experimental: onCitations }),
     });

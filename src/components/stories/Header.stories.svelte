@@ -17,7 +17,7 @@
     const game = new Game({ schedule: april21.activities });
 
     const { Story } = defineMeta({
-        title: "Header/Header",
+        title: "header",
         component: Header,
         args: { game, showActiveSchedule() {} },
         ...defaultView(),
@@ -40,10 +40,10 @@
 </script>
 
 <Story name="Default" parameters={onRoute("/")} />
-<Story name="On Personas" parameters={onRoute("/personas")} />
+<Story name="On the Personas page" parameters={onRoute("/personas")} />
 
 <Story
-    name="Scrolled, with a Persona's name"
+    name="Scrolled past a Persona's name"
     parameters={onPersonaPage}
     beforeEach={loadGame}
     decorators={[onOfferedScreen]}

@@ -10,11 +10,16 @@
     import Header from "../Header.svelte";
 
     const { Story } = defineMeta({
-        title: "Settings/Settings",
+        title: "settings",
         component: Header,
         args: { showActiveSchedule() {} },
         play: openSettings,
         ...defaultView(),
+    });
+
+    const freshGame = new Game({
+        schedule: april21.activities,
+        saveFile: new SaveFile(),
     });
 
     const save = { owned_dlc: ["p5r-1"] };
@@ -54,22 +59,24 @@
     }
 </script>
 
+<Story name="Default" args={{ game: freshGame }} />
+
 <Story name="Owned DLC packs" args={{ game }} />
 
 <Story
-    name="settings.shouldShowCompleted = true"
+    name="settings.shouldShowCompleted = true;"
     args={{ game: showingCompleted }}
 />
 
 <Story name="Last saved" args={{ game: savedLastNight }} />
 
 <Story
-    name="settings.shouldShowDLCPersonas = true"
+    name="settings.shouldShowDLCPersonas = true;"
     args={{ game: showingDLCPersonas }}
 />
 
 <Story
-    name="settings.spoilers.shouldShowAll = true"
+    name="settings.spoilers.shouldShowAll = true;"
     args={{ game: showingAll }}
 />
 
