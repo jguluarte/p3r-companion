@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import arcanaYaml from "@data/arcana.yaml?raw";
 import skillsYaml from "@data/skills.yaml?raw";
-import dlcYaml from "@data/dlc_packs.yaml?raw";
+import dlcYaml from "@data/dlc.yaml?raw";
 import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
 
@@ -72,13 +72,13 @@ describe("personas.yaml", () => {
         expect(repeated, "names more than one Persona has").toEqual([]);
     });
 
-    test("names only DLC packs dlc_packs.yaml has", () => {
+    test("names only DLC dlc.yaml has", () => {
         const named = prerequisites.flatMap((entry) => entry.dlc ?? []);
         const known = dlc.map(({ id }) => id);
 
         const unknown = missing(named, known);
 
-        expect(unknown, "packs dlc_packs.yaml doesn't have").toEqual([]);
+        expect(unknown, "DLC dlc.yaml doesn't have").toEqual([]);
     });
 
     test("names only bond ranks the Schedule has", () => {

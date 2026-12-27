@@ -1,5 +1,5 @@
 import { SaveFile } from "./storage.svelte.js";
-import { everyDLCPack, dlcPackWithId } from "@js/dlc/pack.js";
+import { everyDLC, dlcWithId } from "@js/dlc/dlc.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 
 const byArcana = ({ arcana }) => arcana;
@@ -18,7 +18,7 @@ export class Game {
         schedule,
         saveFile = new SaveFile(),
     } = {}) {
-        this.dlcPacks = everyDLCPack();
+        this.allDLC = everyDLC();
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = saveFile.compendium;
         this.activities = saveFile.activities;
@@ -51,7 +51,7 @@ export class Game {
 
     hasBond = (a) => this.bond(a) || this.settings.spoilers.shouldShowAllSocial;
 
-    hasDLC = (id) => this.dlc.has(dlcPackWithId(id));
+    hasDLC = (id) => this.dlc.has(dlcWithId(id));
 
     hasCompletedActivity = (ids) => {
         const log = this.activities.ids;
@@ -122,6 +122,6 @@ export class Game {
     }
 
     get hasEveryDLC() {
-        return this.dlcPacks.every((pack) => this.dlc.has(pack));
+        return this.allDLC.every((dlc) => this.dlc.has(dlc));
     }
 }
