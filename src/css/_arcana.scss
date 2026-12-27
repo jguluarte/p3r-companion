@@ -155,7 +155,7 @@ index {
 // a box to tick
 compendium-card {
     $emblem-size: 14px;
-    $slot-color: tint(var(--arcana-color), 65%);
+    $slot-color: tint(var(--arcana-color), $muted);
 
     display: inline-grid;
     flex: none;
