@@ -383,8 +383,8 @@ month {
             // the line and takes no room, so a dealt line lies where a flat
             // one would
             &[data-arcana]:has(rank) {
-                $frame: tint(var(--arcana-color), 60%, $card-face);
-                $completed-frame: tint(var(--arcana-color), 25%, $card-face);
+                $frame: tint(var(--arcana-color), 60%, $surface);
+                $completed-frame: tint(var(--arcana-color), 25%, $surface);
 
                 position: relative;
                 isolation: isolate;
@@ -395,7 +395,7 @@ month {
                     z-index: -1;
                     inset: calc($dealt-gap / 2) (-$dealt-inset);
 
-                    background: $card-face;
+                    background: $surface;
                     border: 1px solid $frame;
                     border-radius: $button-radius;
                     transition-property: inset;

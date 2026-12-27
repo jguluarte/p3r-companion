@@ -201,7 +201,7 @@ social-bond {
         white-space: nowrap;
         color: $text-dim;
 
-        border-top: 1px dashed tint(var(--arcana-color), 45%, $card-face);
+        border-top: 1px dashed tint(var(--arcana-color), 45%, $surface);
 
         title {
             margin-bottom: 2px;
