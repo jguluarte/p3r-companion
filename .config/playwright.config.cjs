@@ -1,9 +1,11 @@
 const path = require("node:path");
 const { createHash } = require("node:crypto");
+const { spawnSync } = require("node:child_process");
 const { devices, defineConfig } = require("@playwright/test");
 
 const checkout = path.resolve(__dirname, "..");
-const port = portOf(checkout);
+process.env.SMOKE_TEST_PORT ??= String(freePortOf(checkout));
+const port = Number(process.env.SMOKE_TEST_PORT);
 
 module.exports = defineConfig({
     testDir: "../src/test",
@@ -18,8 +20,26 @@ module.exports = defineConfig({
     },
 });
 
-function portOf(checkout) {
-    const hash = createHash("sha256").update(checkout).digest();
+function freePortOf(checkout) {
+    const ports = [1, 2, 3, 4, 5].map((attempt) => portOf(checkout, attempt));
+    const port = ports.find(isFree);
+
+    if (port === undefined) {
+        throw new Error(`${checkout}: ports ${ports.join(", ")} are all taken`);
+    }
+
+    return port;
+}
+
+function portOf(checkout, attempt) {
+    const hash = createHash("sha256").update(`${checkout}#${attempt}`).digest();
 
     return 10000 + (hash.readUInt16BE() % 20000);
+}
+
+function isFree(port) {
+    const bind = `import socket; socket.create_server(('127.0.0.1', ${port}))`;
+    const { status } = spawnSync("python3", ["-c", bind]);
+
+    return status === 0;
 }
