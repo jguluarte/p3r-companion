@@ -114,12 +114,7 @@ month {
                 @include date;
             }
 
-            weekday {
-                @include margin-note;
-            }
-
             today {
-                @include margin-note;
                 color: $gilt;
             }
         }
