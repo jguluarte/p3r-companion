@@ -89,7 +89,6 @@ export default {
                             "socialStats",
                             "story",
                         ],
-                        "text",
                     ],
                     "socialBonds",
                     ["socialBond"],
