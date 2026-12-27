@@ -1,3 +1,4 @@
+import { availableParallelism } from "node:os";
 import { defineConfig } from "vitest/config";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { playwright } from "@vitest/browser-playwright";
@@ -5,6 +6,14 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 import { aliases } from "./vite.aliases.js";
 import { testScreens } from "./storybook/viewport.js";
+
+const screens = Object.keys(testScreens);
+
+// every screen runs its own WebKit at the same time, so they share the cores
+const filesPerScreen = Math.max(
+    1,
+    Math.floor(availableParallelism() / screens.length),
+);
 
 const storiesOn = (screen) => ({
     extends: true,
@@ -17,6 +26,7 @@ const storiesOn = (screen) => ({
 
     test: {
         name: screen,
+        maxWorkers: filesPerScreen,
         browser: {
             enabled: true,
             headless: true,
@@ -39,5 +49,5 @@ export default defineConfig({
         ],
     },
 
-    test: { projects: Object.keys(testScreens).map(storiesOn) },
+    test: { projects: screens.map(storiesOn) },
 });
