@@ -161,7 +161,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     @include field;
     padding-left: $icon-space;
 
-    background-image: drawing.image(chrome.$search, $text-faint);
+    background-image: drawing.solid(chrome.$search, $text-faint);
     background-position: $field-inset center;
     background-size: $field-icon-size;
 
@@ -181,7 +181,7 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     @include field;
     padding-right: calc(2 * $field-inset + $chevron-size);
 
-    background-image: drawing.image(chrome.$chevron-down, $text-dim);
+    background-image: drawing.solid(chrome.$chevron-down, $text-dim);
     background-position: right $field-inset center;
     background-size: $chevron-size;
     cursor: pointer;
