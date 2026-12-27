@@ -1,0 +1,101 @@
+const { test, expect } = require("@playwright/test");
+
+test.describe("back and forward", () => {
+    test.beforeEach(async ({ page }) => {
+        await page.goto("index.html");
+    });
+
+    test("goes back through the tabs it visited", async ({ page }) => {
+        const social = page.getByRole("link", { name: "Social" });
+        const personas = page.getByRole("link", { name: "Personas" });
+        const skills = page.getByRole("link", { name: "Skills" });
+
+        await social.click();
+        await expect(social).toHaveAttribute("aria-current", "page");
+        await personas.click();
+        await expect(personas).toHaveAttribute("aria-current", "page");
+        await skills.click();
+        await expect(skills).toHaveAttribute("aria-current", "page");
+
+        await page.goBack();
+        await expect(personas).toHaveAttribute("aria-current", "page");
+
+        await page.goBack();
+        await expect(social).toHaveAttribute("aria-current", "page");
+    });
+
+    test("goes forward to the tab it went back from", async ({ page }) => {
+        const social = page.getByRole("link", { name: "Social" });
+        const personas = page.getByRole("link", { name: "Personas" });
+
+        await social.click();
+        await expect(social).toHaveAttribute("aria-current", "page");
+        await personas.click();
+        await expect(personas).toHaveAttribute("aria-current", "page");
+        await page.goBack();
+        await expect(social).toHaveAttribute("aria-current", "page");
+
+        await page.goForward();
+
+        await expect(personas).toHaveAttribute("aria-current", "page");
+    });
+
+    test("adds no back step for the open Schedule tab", async ({ page }) => {
+        await page.getByRole("link", { name: "Schedule" }).click();
+        await expect(page).toHaveURL(/#\/$/);
+
+        await page.goBack();
+
+        await expect(page).toHaveURL("about:blank");
+    });
+
+    test("goes back to a Persona from the timeline", async ({ page }) => {
+        await page.getByRole("link", { name: "Personas" }).click();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+        await expect(page).toHaveTitle(/^Jack Frost/);
+        await page.getByRole("button", { name: "Go to your timeline" }).click();
+        await expect(page).toHaveURL(/#\/$/);
+
+        await page.goBack();
+
+        await expect(page).toHaveTitle(/^Jack Frost/);
+    });
+
+    test("returns to the Personas list's scroll spot", async ({ page }) => {
+        await page.getByRole("link", { name: "Personas" }).click();
+
+        const row = page.locator("persona-list > persona").nth(40);
+        await row.scrollIntoViewIfNeeded();
+        const scrolledTo = await page.evaluate(() => scrollY);
+        await row.getByRole("link").click();
+        await expect(page).not.toHaveTitle(/^Personas/);
+
+        await page.goBack();
+
+        await expect(page).toHaveTitle(/^Personas/);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolledTo);
+    });
+
+    test("goes back twice along the recipes it followed", async ({ page }) => {
+        const fusionTab = page.getByRole("tab", { name: "Fusion" });
+        const fusion = page.getByRole("tabpanel", { name: "Fusion" });
+        const firstPair = fusion.locator("pair").first();
+        const firstIngredient = firstPair.getByRole("link").first();
+
+        await page.getByRole("link", { name: "Personas" }).click();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+        await fusionTab.click();
+        await firstIngredient.click();
+        await expect(page).not.toHaveTitle(/^Jack Frost/);
+        const ingredientTitle = await page.title();
+        await fusionTab.click();
+        await firstIngredient.click();
+        await expect(page).not.toHaveTitle(ingredientTitle);
+
+        await page.goBack();
+        await expect(page).toHaveTitle(ingredientTitle);
+
+        await page.goBack();
+        await expect(page).toHaveTitle(/^Jack Frost/);
+    });
+});

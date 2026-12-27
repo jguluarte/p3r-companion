@@ -18,7 +18,7 @@
     let headerHeight = $state();
 
     const showActiveSchedule = () => {
-        if (page.route.id !== "/") goto("#/", { replaceState: true });
+        if (page.route.id !== "/") goto("#/");
     };
 
     const load = async (save) => {
