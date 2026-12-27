@@ -30,7 +30,11 @@
             <index aria-hidden="true"></index>
             <nameplate>
                 <CompendiumCard {persona} />
-                <SmallScreenTitle name={persona.name} />
+                <SmallScreenTitle name={persona.name}>
+                    {#snippet icon()}
+                        <CompendiumCard {persona} />
+                    {/snippet}
+                </SmallScreenTitle>
             </nameplate>
 
             <facts>

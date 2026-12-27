@@ -560,6 +560,17 @@ describe("a Persona's registered state", () => {
         );
     });
 
+    test("leads its name in the small screen title too", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const smallScreenTitle = header.querySelector("small-screen-title");
+        const card = within(smallScreenTitle).getByRole("img", {
+            ...emptySlot,
+            hidden: true,
+        });
+
+        expect(smallScreenTitle.firstElementChild).toBe(card);
+    });
+
     test("leaves the Arcana to lead the facts", () => {
         const facts = renderDetail(fixture.jackFrost).querySelector("facts");
 
