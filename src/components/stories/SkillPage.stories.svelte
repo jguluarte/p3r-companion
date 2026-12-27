@@ -23,6 +23,8 @@
 
     const game = new Game({ personas, schedule: april21.activities });
 
+    const header = $state({ height: 0 });
+
     const partyMemberSkill = Skill.fromYAML("Practice Swing", {
         type: SKILL_TYPE.almighty,
         cost: "Theurgy gauge",
@@ -50,9 +52,13 @@
 {/snippet}
 
 {#snippet onPage(skill)}
-    <Header {game} showActiveSchedule={() => {}} />
+    <Header
+        {game}
+        showActiveSchedule={() => {}}
+        bind:height={header.height}
+    />
 
-    <main>
+    <main style:--header-height="{header.height}px">
         <SkillPage data={{ skill, personas: fixture.personas, game }} />
     </main>
 {/snippet}

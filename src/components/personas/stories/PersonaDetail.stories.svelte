@@ -33,6 +33,8 @@
         },
     });
 
+    const header = $state({ height: 0 });
+
     const rawPixie = fixture.raw.pixie;
     const pixieOf = (arcana) => Persona.fromYAML({ ...rawPixie, arcana });
 
@@ -79,9 +81,13 @@
 {/snippet}
 
 {#snippet onPage(persona)}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
+    <Header
+        game={page.data.game}
+        showActiveSchedule={() => {}}
+        bind:height={header.height}
+    />
 
-    <main>
+    <main style:--header-height="{header.height}px">
         <PersonaDetail {persona} />
     </main>
 {/snippet}

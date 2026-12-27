@@ -55,6 +55,20 @@ test.describe("a new game", () => {
         await expect(recipes.first()).toBeVisible();
     });
 
+    test("shows a scrolled-away name in the header", async ({ page }) => {
+        await page.getByRole("link", { name: "Personas" }).click();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+
+        const moves = page.getByRole("list", { name: "Moves" });
+        const nameInHeader = page.locator("name-in-header");
+
+        await expect(nameInHeader).toBeHidden();
+
+        await moves.scrollIntoViewIfNeeded();
+
+        await expect(nameInHeader).toBeVisible();
+    });
+
     test("has formed no Social Bond yet", async ({ page }) => {
         await page.getByRole("link", { name: "Social" }).click();
 
