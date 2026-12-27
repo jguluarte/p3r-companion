@@ -49,22 +49,36 @@ const opensItsSite = {
     callback: (href) => top.location.assign(href),
 };
 
+function startNewGame({ parameters }) {
+    const { page } = parameters.sveltekit_experimental.state;
+
+    page.data.saveFile ??= new SaveFile();
+    page.data.game ??= new Game({
+        personas: [...data.personas.values()],
+        arcana: [...data.arcana.values()],
+        bondRankUps: data.timeline.bondRankUps,
+        schedule: data.timeline.activities,
+        saveFile: page.data.saveFile,
+    });
+}
+
+function endGame() {
+    delete data.saveFile;
+    delete data.game;
+}
+
+const scrollToTop = () => window.scrollTo(0, 0);
+
 export default {
     async beforeAll() {
         data.arcana = await loadArcanaFromYAML();
         data.skills = await loadSkillsFromYAML();
         data.timeline = await loadTimelineFromYAML();
         data.personas = await loadPersonasFromYAML();
-        data.saveFile = new SaveFile();
-
-        data.game = new Game({
-            personas: [...data.personas.values()],
-            arcana: [...data.arcana.values()],
-            bondRankUps: data.timeline.bondRankUps,
-            schedule: data.timeline.activities,
-            saveFile: data.saveFile,
-        });
     },
+
+    beforeEach: [startNewGame, scrollToTop],
+    afterEach: endGame,
 
     decorators: [() => ({ Component: CompletedFilterContext })],
 

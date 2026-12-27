@@ -26,6 +26,7 @@ const storiesOn = (screen) => ({
 
     test: {
         name: screen,
+        isolate: false,
         maxWorkers: filesPerScreen,
         browser: {
             enabled: true,
