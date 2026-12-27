@@ -264,7 +264,7 @@ main {
 
                 @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
-                        @include numbered-arcana-tag($compact-size);
+                        @include arcana-tag($compact-size);
                     }
 
                     heart-item item {
@@ -277,7 +277,7 @@ main {
                     $label-size: 15px;
 
                     arcana {
-                        @include numbered-arcana-tag($item-size);
+                        @include arcana-tag($item-size);
                     }
 
                     level,
@@ -290,14 +290,6 @@ main {
                         font-size: $item-size;
                     }
                 }
-            }
-        }
-
-        @include narrower-than(WIDTHS.$tablet-wide) {
-            &[data-arcana="aeon"] > identity arcana::after {
-                align-self: center;
-
-                @include numeral-diamond;
             }
         }
 

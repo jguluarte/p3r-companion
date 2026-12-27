@@ -46,7 +46,6 @@ $index-height: $index-numeral-size + $index-gap + $index-emblem-size;
 $numeral-diamond-size: 7px;
 
 $tag-gap: 6px;
-$numeral-gap: 10px;
 
 $card-radius-small: 3px;
 $card-radius: 10px;
@@ -136,21 +135,6 @@ $small-card-width: 20px;
 
     background: var(--arcana-color);
     rotate: 45deg;
-}
-
-@mixin numbered-arcana-tag($size: 16px) {
-    @include arcana-tag($size);
-
-    &::after {
-        content: var(--arcana-numeral);
-        order: -1;
-        margin-right: $numeral-gap - $tag-gap;
-
-        font: 700 list.slash($size + 1px, 1) $serif;
-        font-variant-numeric: lining-nums;
-        letter-spacing: 0;
-        color: var(--arcana-color);
-    }
 }
 
 index {
