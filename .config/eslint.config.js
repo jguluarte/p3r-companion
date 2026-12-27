@@ -34,10 +34,15 @@ export default defineConfig([
         rules: {
             "no-restricted-imports": ["error", { patterns: [twoFoldersUp] }],
             "no-unused-vars": ["error", { ignoreRestSiblings: true }],
+            "svelte/no-raw-special-elements": "off",
         },
     },
     {
         files: gameDataMaps,
         rules: { "svelte/prefer-svelte-reactivity": "off" },
+    },
+    {
+        files: ["src/components/schedule/activities/Tags.svelte"],
+        rules: { "svelte/no-useless-mustaches": "off" },
     },
 ]);
