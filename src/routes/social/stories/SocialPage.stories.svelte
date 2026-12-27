@@ -62,9 +62,12 @@
     const allMaxed = gameHaving(bondRankUps, showingRewards);
     const aprilBondsFormed = gameHaving(aprilRankUps);
 
+    export { arcana, aprilBondsFormed };
+
     const { Story } = defineMeta({
         title: "socialBonds",
         render: onItsPage,
+        excludeStories: ["arcana", "aprilBondsFormed"],
         ...defaultView(),
     });
 </script>

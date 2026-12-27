@@ -10,15 +10,30 @@
     import * as persona from "@js/persona/test/fixtures.js";
 
     import SocialBond from "../SocialBond.svelte";
+    import {
+        arcana as everyArcana,
+        aprilBondsFormed,
+    } from "../../../routes/social/stories/SocialPage.stories.svelte";
+
+    const arcanaByName = Object.fromEntries(
+        everyArcana.map((arcana) => [arcana.name, arcana]),
+    );
 
     const { Story } = defineMeta({
         title: "socialBonds/card",
         component: SocialBond,
         render: inList,
         args: {
-            arcana: arcana.fool,
+            arcana: "fool",
             rank: 2,
             rewardPersona: persona.blackFrost,
+        },
+        argTypes: {
+            arcana: {
+                control: "select",
+                options: Object.keys(arcanaByName),
+                mapping: arcanaByName,
+            },
         },
         ...defaultView(),
     });
@@ -29,15 +44,19 @@
         return { sveltekit_experimental: { state: { page } } };
     };
 
-    const newGame = new Game();
-
     const gameSaved = (save) => new Game({ saveFile: new SaveFile({ save }) });
 
     const showingRewards = gameSaved({ show_bond_rewards: true });
     const showingAll = gameSaved({ show_all_social: true });
 
-    const everyArcana = () => [...page.data.arcana.values()];
+    const withoutRankControl = { rank: { table: { disable: true } } };
 </script>
+
+{#snippet atItsRank(args)}
+    {@const rank = page.data.game.bond(args.arcana.name)}
+
+    {@render inList({ ...args, rank })}
+{/snippet}
 
 {#snippet inList(args)}
     <main>
@@ -47,7 +66,12 @@
     </main>
 {/snippet}
 
-<Story name="Default" parameters={inGame(newGame)} />
+<Story
+    name="Default"
+    template={atItsRank}
+    argTypes={withoutRankControl}
+    parameters={inGame(aprilBondsFormed)}
+/>
 
 <Story
     name="settings.spoilers.shouldShowBondRewards = true;"
@@ -69,16 +93,6 @@
         <social-bond-list>
             <SocialBond arcana={arcana.fool} rank={2} />
             <SocialBond arcana={arcana.chariot} rank={0} />
-        </social-bond-list>
-    </main>
-</Story>
-
-<Story name="All Arcana" parameters={inGame(newGame)} asChild>
-    <main>
-        <social-bond-list>
-            {#each everyArcana() as arcana (arcana.name)}
-                <SocialBond {arcana} rank={0} />
-            {/each}
         </social-bond-list>
     </main>
 </Story>
