@@ -15,11 +15,10 @@ $disabled-opacity: 0.45;
 // the keyboard's highlight, which stands off what it is round by its own width
 $highlight: 2px;
 
-// A field is drawn shorter than the target a finger gets
-$field-height: 36px;
-$field-inset: 10px;
-$field-icon-size: 14px;
-$field-margin: calc(($touch-target - $field-height) / 2);
+$input-height: 36px;
+$input-inset: 10px;
+$input-icon-size: 14px;
+$input-margin: calc(($touch-target - $input-height) / 2);
 
 @mixin check-box($size: $check-box-size) {
     appearance: none;
@@ -118,18 +117,11 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     border: 0;
 }
 
-// FIXME(#237 review): `field` is still very generic. Name what is special
-// about these; the review offered `selectable`, `interactable` and
-// `clickable` ("click" is antiquated, but as a term it has intended
-// meaning)
-// A text input or a select. Its box is the field's height, inside a clear
-// margin that takes it to a touch target. That margin hangs outside the
-// column the field is in, so its box starts on the column's edge
-@mixin field {
+@mixin input-box {
     appearance: none;
     height: $touch-target;
-    margin-inline: -$field-margin;
-    padding: 0 $field-inset;
+    margin-inline: -$input-margin;
+    padding: 0 $input-inset;
 
     font: 400 list.slash($compact-size, 1) $sans;
     color: $text;
@@ -137,13 +129,13 @@ $field-margin: calc(($touch-target - $field-height) / 2);
     background-color: $table;
     background-clip: padding-box;
     background-repeat: no-repeat;
-    border: $field-margin solid transparent;
-    border-radius: calc($field-radius + $field-margin);
+    border: $input-margin solid transparent;
+    border-radius: calc($input-radius + $input-margin);
     box-shadow: inset 0 0 0 1px $edge-strong;
 
     // round its box, not its margin
     &:focus-visible {
-        outline-offset: calc($highlight - $field-margin);
+        outline-offset: calc($highlight - $input-margin);
     }
 
     &::placeholder {
@@ -156,19 +148,19 @@ $field-margin: calc(($touch-target - $field-height) / 2);
 // across the system that make them unneeded
 // led by a magnifier, and cleared by a cross once it holds text
 @mixin search-field {
-    $icon-space: calc(2 * $field-inset + $field-icon-size);
+    $icon-space: calc(2 * $input-inset + $input-icon-size);
 
-    @include field;
+    @include input-box;
     padding-left: $icon-space;
 
     background-image: drawing.solid(chrome.$search, $text-faint);
-    background-position: $field-inset center;
-    background-size: $field-icon-size;
+    background-position: $input-inset center;
+    background-size: $input-icon-size;
 
     &::-webkit-search-cancel-button {
         appearance: none;
 
-        @include icon(icon-file("close"), $field-icon-size);
+        @include icon(icon-file("close"), $input-icon-size);
         color: $text-dim;
         cursor: pointer;
     }
@@ -178,11 +170,11 @@ $field-margin: calc(($touch-target - $field-height) / 2);
 @mixin dropdown {
     $chevron-size: 12px;
 
-    @include field;
-    padding-right: calc(2 * $field-inset + $chevron-size);
+    @include input-box;
+    padding-right: calc(2 * $input-inset + $chevron-size);
 
     background-image: drawing.solid(chrome.$chevron-down, $text-dim);
-    background-position: right $field-inset center;
+    background-position: right $input-inset center;
     background-size: $chevron-size;
     cursor: pointer;
 }
