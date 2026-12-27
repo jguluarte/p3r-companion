@@ -72,6 +72,8 @@ $pale-cyan: #87cedf;
     @return color-mix(in oklab, $color $amount, $base);
 }
 
+$muted: 65%;
+
 // The table is one dark paper, and what lies on it is a step lighter for each
 // surface that sits higher, so a card reads as lifted without a shadow
 $table: $midnight;

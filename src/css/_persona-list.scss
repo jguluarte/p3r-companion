@@ -120,28 +120,65 @@ persona-list {
         elemental-affinities {
             --icon-size: 24px;
 
+            opacity: $muted;
+            pointer-events: none;
+
             name,
             affinity {
                 display: none;
             }
 
-            // where a pointer hovers, a stamp lies over the row's link, so
-            // its hover text still shows
             @media (hover: hover) {
                 element {
-                    position: relative;
-                    z-index: 1;
+                    pointer-events: auto;
                 }
             }
         }
     }
 
     @include narrower-than(WIDTHS.$phone-wide) {
+        $name-backdrop: color-mix(
+            in oklab,
+            var(--row-surface),
+            transparent 30%
+        );
+
         grid-template-columns: $narrow-columns;
 
         persona {
+            --row-surface: #{$table};
+
             display: flex;
             column-gap: $cell-gap;
+
+            &:has(a:active) {
+                --row-surface: #{$rail};
+            }
+
+            > name,
+            tags {
+                align-self: stretch;
+                align-items: center;
+            }
+
+            > name {
+                display: grid;
+                padding-right: $cell-gap;
+                margin-right: -$cell-gap;
+
+                background: $name-backdrop;
+            }
+
+            tags {
+                padding-right: var(--affinity-cell);
+                margin-right: calc(-1 * var(--affinity-cell));
+
+                background: linear-gradient(
+                    to left,
+                    transparent,
+                    $name-backdrop var(--affinity-cell)
+                );
+            }
         }
 
         :is(columns, persona) > arcana,
@@ -151,18 +188,14 @@ persona-list {
         }
 
         persona elemental-affinities {
-            display: flex;
-            flex: 1;
-            justify-content: end;
-            margin-left: calc(-1 * var(--affinity-cell));
+            position: absolute;
+            inset: 0 0 0 ($small-card-width + $cell-gap);
             z-index: -1;
+            display: flex;
+            justify-content: end;
+            align-items: center;
 
-            contain: inline-size;
-            mask-image: linear-gradient(
-                to right,
-                transparent,
-                black var(--affinity-cell)
-            );
+            overflow: clip;
 
             element {
                 flex: none;
