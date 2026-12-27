@@ -86,6 +86,13 @@ that branch as a PR, and it merges as a merge commit that keeps them.
 These checks hold for a PR into main and for one into an integration
 branch; its base is the branch it merges into.
 
+A PR reaches his review only when its diff on GitHub, against its base, holds
+only its own change. While GitHub shows other work in it (a PR retargeted to a
+base that hasn't caught up, a stale base, a stacked base not yet merged), it
+stays draft and off his list. #309, retargeted to main before the integration
+branch merged, showed him 200+ files: "..... god damnit. do NOT give me PRs
+when they're in that state".
+
 His review comes first. Then a PR merges only once two checks pass on its
 latest commit: the full suite (unit, lint, build, smoke) run locally on it
 merged with its current base, run again if the PR or its base changes; and a
