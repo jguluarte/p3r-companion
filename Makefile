@@ -1,5 +1,5 @@
 .PHONY: build start storybook npm lint lint-css lint-js clean
-.PHONY: test test-unit test-integration test-story
+.PHONY: test test-unit test-integration test-story test-story-status
 
 build: npm
 	npx vite build --config .config/vite.config.js
@@ -21,6 +21,16 @@ test-integration: build
 
 test-story: npm
 	npx vitest run --config .config/vitest.storybook.config.js
+
+SHA = $(shell git rev-parse HEAD)
+
+test-story-status:
+	@gh api repos/jguluarte/p3r-companion/commits/$(SHA) --silent 2>/dev/null \
+		|| (echo "$(SHA) is not on GitHub: push it first"; exit 1)
+	$(MAKE) test-story
+	gh api repos/jguluarte/p3r-companion/statuses/$(SHA) --silent \
+		-f state=success -f context=test-story \
+		-f description="Story tests passed on a Mac"
 
 npm: .make-timestamp.npm
 .make-timestamp.npm: package.json package-lock.json
