@@ -18,9 +18,6 @@ persona-list {
 
     $page-width-affinity-columns: 750px;
 
-    // The name and Arcana columns are wide enough for the longest of each.
-    // They keep their widths, so no column moves as a search shortens the
-    // list. The affinities get a cell for each element
     --name-width: 168px;
     --arcana-width: 170px;
     --affinity-cell: 38px;
@@ -29,8 +26,9 @@ persona-list {
     // slack between them
     display: grid;
     grid-template-columns:
-        [card] auto [name] var(--name-width) [arcana] var(--arcana-width)
-        $tags-column $level-column [affinities] auto;
+        [card] auto [name] var(--name-width)
+        [arcana] minmax(max-content, var(--arcana-width)) $tags-column
+        $level-column [affinities] max-content;
     column-gap: $cell-gap;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
