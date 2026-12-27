@@ -114,7 +114,8 @@ persona-list {
         }
 
         arcana {
-            @include arcana-tag(14px);
+            @include arcana-name(14px);
+            color: var(--arcana-color);
         }
 
         // in a row an affinity is its icon and stamp, named by its hover text

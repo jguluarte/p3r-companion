@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT, RESISTIBLE_ELEMENT } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
@@ -101,6 +107,12 @@ describe("a Persona's entry", () => {
         expect(entry.querySelector("name").textContent).toBe("Pixie");
     });
 
+    test("names its Arcana with no card beside it", () => {
+        const arcana = renderEntry(fixture.pixie).querySelector("arcana");
+
+        expect(arcana.children).toHaveLength(0);
+    });
+
     test("links its name to its page", () => {
         renderEntry(fixture.jackFrost);
 
@@ -138,6 +150,15 @@ describe("a Persona's entry", () => {
         const card = entry.getByRole("img", { name: "Registered" });
 
         expect(card.dataset.registered).toBe("true");
+    });
+
+    test("leaves the Persona unregistered when its card is pressed", async () => {
+        const entry = within(renderEntry(fixture.pixie));
+        const card = entry.getByRole("img", { name: "Not registered" });
+
+        await fireEvent.click(card);
+
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
     });
 
     test("says whether it is registered in its card's hover text", () => {
