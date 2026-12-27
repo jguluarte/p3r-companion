@@ -31,8 +31,4 @@ export default defineConfig([
             "svelte/no-raw-special-elements": "off",
         },
     },
-    {
-        files: ["src/components/schedule/activities/Tags.svelte"],
-        rules: { "svelte/no-useless-mustaches": "off" },
-    },
 ]);

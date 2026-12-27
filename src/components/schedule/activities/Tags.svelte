@@ -6,6 +6,6 @@
 
 <tags>
     {#each tags as tag (tag)}
-        <tag data-type={tag} class:location={tag in LOCATION}>{tag}</tag>{" "}
+        <tag data-type={tag} class:location={tag in LOCATION}>{tag}</tag>
     {/each}
 </tags>
