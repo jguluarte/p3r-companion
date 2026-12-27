@@ -4,6 +4,7 @@
 @use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 
 * {
     box-sizing: border-box;
@@ -54,6 +55,23 @@ button {
     border: $box-border;
     border-radius: $button-radius;
     cursor: pointer;
+}
+
+search-field {
+    @include search-field;
+}
+
+dropdown {
+    @include dropdown;
+}
+
+:focus-visible {
+    outline: $highlight solid COLOR.$focus;
+    outline-offset: $highlight;
+}
+
+:is(nav a, columns button):focus-visible {
+    outline-offset: -$highlight;
 }
 
 title {
