@@ -57,6 +57,64 @@ $numeral-diamond-size: 7px;
 $tag-gap: 6px;
 $numeral-gap: 10px;
 
+$small-card-radius: 3px;
+$card-radius: 10px;
+
+// a card's printed inner frame line, this far in from its edge
+$frame-inset: 5px;
+$frame-radius: 6px;
+
+$card-ratio-width: 5;
+$card-ratio-height: 7;
+
+@mixin card-shape {
+    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
+}
+
+// a card small enough to lead a row, its edge inside its size
+$small-card-width: 20px;
+
+@mixin small-card {
+    box-sizing: border-box;
+    width: $small-card-width;
+    height: math.div($small-card-width * $card-ratio-height, $card-ratio-width);
+
+    border-radius: $small-card-radius;
+}
+
+// A card of the deck: its face, a frame in its Arcana's color and a printed
+// frame line inside that. Only what belongs to an Arcana is a card
+@mixin card {
+    position: relative;
+
+    background: $surface;
+    border: 1px solid tint(var(--arcana-color), 60%, $surface);
+    border-radius: $card-radius;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: $frame-inset;
+
+        border: 1px solid tint(var(--arcana-color), 30%, $surface);
+        border-radius: $frame-radius;
+        pointer-events: none;
+    }
+}
+
+// A card's back: two crossed sets of lines $spacing apart. What the page
+// hides, or doesn't have yet, lies face down
+@mixin card-back($spacing, $line) {
+    $lines:
+        $line 0 1px,
+        transparent 1px $spacing;
+
+    background:
+        repeating-linear-gradient(45deg, $lines),
+        repeating-linear-gradient(-45deg, $lines), $rail;
+    border: $box-border;
+}
+
 // An Arcana's emblem in its color, $size square
 @mixin arcana-emblem($size) {
     content: "";
