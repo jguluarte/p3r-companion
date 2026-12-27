@@ -31,8 +31,6 @@ $touch-target: 44px;
     }
 }
 
-// A finger presses one line of words anywhere in a touch target round them.
-// The words and their highlight keep their size
 @mixin finger-sized {
     position: relative;
 
