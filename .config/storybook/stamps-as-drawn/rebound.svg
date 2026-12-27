@@ -1,14 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <!-- Drawn on a 24-unit grid: one unit is one pixel at 24px. -->
-    <g transform="scale(4.16667)">
-        <path d="M19 5 H23 V21 H19 Z"/>
-        <path d="
-            M3 0.8 L10 5 V8.2 L3 4 Z
-            M12 6.2 L19 10.4 V13.6 L12 9.4 Z
-        "/>
-        <path d="
-            M19 13.6 V17.3 L9.5 20.4 L10.3 22.9 L1 21.4 L7.6 14.7
-            L8.4 17.1 Z
-        "/>
-    </g>
+    <path
+        d="M78 4 L95 4 L95 96 L78 96 Z M6 50 L60 6 L60 29 L34.5 50 L60 71
+            L60 94 Z"
+    />
 </svg>
