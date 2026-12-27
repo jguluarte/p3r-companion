@@ -8,7 +8,7 @@ $tab-row-inset: 12px;
 
 tablist {
     position: relative;
-    z-index: 1;
+    z-index: $tab-layer;
     display: flex;
     gap: 4px;
 

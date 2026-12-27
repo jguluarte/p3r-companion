@@ -35,13 +35,13 @@ fusion {
 ingredient,
 result {
     display: grid;
+    align-content: center;
+    align-items: center;
+    gap: 2px 8px;
     grid-template:
         "card name" auto
         "card level" auto
         / auto minmax(0, 1fr);
-    align-content: center;
-    align-items: center;
-    gap: 2px 8px;
 
     &:has(a:active) {
         background: COLOR.$button;

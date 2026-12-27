@@ -54,10 +54,10 @@ main {
         }
 
         @include wider-than(WIDTHS.$tablet-wide) {
+            column-gap: $column-gap;
             grid-template:
                 "identity battle fusions" minmax(0, 1fr)
                 / #{$card-width} minmax(0, 1fr) #{$fusions-width};
-            column-gap: $column-gap;
 
             > identity {
                 grid-area: identity;
@@ -359,12 +359,12 @@ main {
                 gap: 10px;
 
                 @include narrower-than(WIDTHS.$tablet-wide) {
+                    align-items: baseline;
+                    gap: 5px 0;
                     grid-template:
                         "acronym value" auto
                         "bar bar" auto
                         / 1fr auto;
-                    align-items: baseline;
-                    gap: 5px 0;
 
                     bar {
                         grid-area: bar;
@@ -633,9 +633,9 @@ main {
 
             container: fusions / inline-size;
             display: grid;
-            grid-template: auto minmax(0, 1fr) / 1fr 1fr;
             gap: 12px $list-gap;
             align-content: start;
+            grid-template: auto minmax(0, 1fr) / 1fr 1fr;
 
             tablist {
                 grid-column: 1 / -1;
@@ -672,7 +672,7 @@ main {
             search-field {
                 position: sticky;
                 top: -$list-inset;
-                z-index: 1;
+                z-index: $sticky-layer;
 
                 input {
                     border-color: COLOR.$panel;

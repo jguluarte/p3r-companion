@@ -418,7 +418,7 @@ month {
                 &::before {
                     content: "";
                     position: absolute;
-                    z-index: -1;
+                    z-index: $backdrop-layer;
                     inset: calc($dealt-gap / 2) (-$dealt-inset);
 
                     background: COLOR.$card-face;
@@ -457,12 +457,12 @@ month {
 
             grid-column: 1 / -1;
             display: grid;
+            column-gap: 12px;
+            padding-left: $line-text-inset;
             grid-template-columns: repeat(
                 auto-fill,
                 minmax($persona-least-width, 1fr)
             );
-            column-gap: 12px;
-            padding-left: $line-text-inset;
         }
 
         persona {
