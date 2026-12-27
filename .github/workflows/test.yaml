@@ -14,15 +14,13 @@ jobs:
   test:
     if: github.event_name == 'push' || !github.event.pull_request.draft
     name: ${{ matrix.target }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - target: test-unit
-            runner: ubuntu-latest
           - target: test-integration
-            runner: ubuntu-latest
           - target: test-story
             runner: macos-latest
     steps:
