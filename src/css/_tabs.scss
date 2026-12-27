@@ -30,7 +30,7 @@ tablist {
         &[aria-selected="true"] {
             color: $text-bright;
 
-            background: $surface;
+            background: $panel-fill;
             border-color: $edge-strong;
             border-bottom-width: 0;
             padding-bottom: $line-width;

@@ -26,7 +26,7 @@ $tray-inset: 20px;
 // What a row of page tabs is joined to. What is drawn as one sets its own
 // inset
 @mixin panel {
-    background: $surface;
+    background: $panel-fill;
     border: $box-border;
     border-radius: $panel-radius;
 }
@@ -34,7 +34,7 @@ $tray-inset: 20px;
 // A surface drawn above the page, such as the settings. What is drawn as one
 // sets its own inset
 @mixin tray {
-    background: $surface;
+    background: $panel-fill;
     border: $box-border;
     border-radius: $tray-radius;
     box-shadow: 0 24px 60px $shadow;

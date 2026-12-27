@@ -91,8 +91,8 @@ $small-card-height: math.div(
 @mixin card {
     position: relative;
 
-    background: $surface;
-    border: 1px solid tint(var(--arcana-color), 60%, $surface);
+    background: $card-face;
+    border: 1px solid tint(var(--arcana-color), 60%, $card-face);
     border-radius: $card-radius;
 
     &::before {
@@ -100,7 +100,7 @@ $small-card-height: math.div(
         position: absolute;
         inset: $frame-inset;
 
-        border: 1px solid tint(var(--arcana-color), 30%, $surface);
+        border: 1px solid tint(var(--arcana-color), 30%, $card-face);
         border-radius: $frame-radius;
         pointer-events: none;
     }
