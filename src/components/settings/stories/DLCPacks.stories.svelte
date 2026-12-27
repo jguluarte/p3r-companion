@@ -9,7 +9,7 @@
     import Header from "../../Header.svelte";
 
     const { Story } = defineMeta({
-        title: "Settings/Owned DLC",
+        title: "settings/ownedDLC",
         component: Header,
         args: { showActiveSchedule() {} },
         play: openSettings,
