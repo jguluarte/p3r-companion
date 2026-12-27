@@ -15,9 +15,9 @@
         Pages read to build and check the game data, by what each was used for
     </intro>
 
-    <ul>
+    <citations role="list">
         {#each data.citations as citation (citation.data)}
-            <li>
+            <citation role="listitem">
                 {citation.data}
 
                 <ul>
@@ -25,7 +25,7 @@
                         <li><a href={url}>{siteOf(url)}</a></li>
                     {/each}
                 </ul>
-            </li>
+            </citation>
         {/each}
-    </ul>
+    </citations>
 </section>
