@@ -18,7 +18,14 @@
     <emblem aria-hidden="true"></emblem>
 
     <arcana>{arcana.name}</arcana>
-    <character>{shouldShowCharacter ? arcana.character : "Not met yet"}</character>
+    <character>
+        {#if shouldShowCharacter}
+            {arcana.character}
+        {:else}
+            <spoiler aria-hidden="true">{arcana.character}</spoiler>
+            <stand-in>Not met yet</stand-in>
+        {/if}
+    </character>
 
     <rank data-rank={rank}>
         <title>Rank</title> <value>{rank}</value>/{MAX_RANK.SOCIAL}
