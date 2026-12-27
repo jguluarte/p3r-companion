@@ -14,11 +14,17 @@ jobs:
   test:
     if: github.event_name == 'push' || !github.event.pull_request.draft
     name: ${{ matrix.target }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
-        target: [test-unit, test-integration, test-story]
+        include:
+          - target: test-unit
+            runner: ubuntu-latest
+          - target: test-integration
+            runner: ubuntu-latest
+          - target: test-story
+            runner: macos-latest
     steps:
       # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
