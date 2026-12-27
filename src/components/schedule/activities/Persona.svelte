@@ -6,7 +6,7 @@
     import Compendium from "@components/personas/Compendium.svelte";
     import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
-    let { persona, canRegister } = $props();
+    let { persona, canRegister, recipesFor } = $props();
 
     const { compendium } = page.data.game;
 
@@ -50,5 +50,9 @@
 </persona>
 
 {#if !canRegister}
-    <FusionIngredients {persona} bind:this={fusionIngredients} />
+    <FusionIngredients
+        {persona}
+        recipes={recipesFor(persona)}
+        bind:this={fusionIngredients}
+    />
 {/if}

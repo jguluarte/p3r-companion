@@ -1,15 +1,12 @@
 <script>
-    import { page } from "$app/state";
-
     import { FUSION } from "@constants";
 
     import Pair from "@components/personas/fusions/Pair.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import SpecialRecipe from "@components/personas/fusions/SpecialRecipe.svelte";
 
-    let { persona } = $props();
+    let { persona, recipes } = $props();
 
-    const { compendium } = page.data.game;
     const id = $props.id();
 
     const _map = new Map([
@@ -18,7 +15,6 @@
     ]);
 
     const Recipe = $derived(_map.get(persona.fusionType));
-    const recipes = $derived(compendium.formulaFor(persona));
 
     let popover;
 

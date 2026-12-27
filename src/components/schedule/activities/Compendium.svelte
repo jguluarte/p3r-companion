@@ -6,7 +6,7 @@
     import GenericActivity from "./Generic.svelte";
     import { CompletedFilter } from "../completed-filter.svelte.js";
 
-    let { activity, canRegister = () => true } = $props();
+    let { activity, canRegister = () => true, recipesFor } = $props();
 
     const completedFilter = getContext(CompletedFilter.key);
     const { delayHiding, shouldShowCompleted } = completedFilter;
@@ -23,7 +23,11 @@
 <GenericActivity {activity} disabled>
     <personas class:show-acquired={shouldShowCompleted(activity)} {onchange}>
         {#each personas as persona (persona.name)}
-            <Persona {persona} canRegister={canRegister(persona)} />
+            <Persona
+                {persona}
+                canRegister={canRegister(persona)}
+                {recipesFor}
+            />
         {/each}
     </personas>
 </GenericActivity>

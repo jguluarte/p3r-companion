@@ -13,6 +13,7 @@ import { Game } from "@js/core/game.svelte.js";
 import { personas, pixie } from "@js/persona/test/fixtures.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import * as model from "@js/schedule/activity.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
 import { CompletedFilter } from "../completed-filter.svelte.js";
@@ -341,7 +342,8 @@ describe("a compendium's line", () => {
 });
 
 describe("a fusion's line", () => {
-    const activity = fixture.fuseOmoikane;
+    const timeline = new Timeline([fixture.april21WithFusions]);
+    const activity = timeline.activities.at(-1);
 
     const jackFrostOnLine = () =>
         screen.getByRole("checkbox", { name: "Jack Frost Lv 8" });
@@ -349,6 +351,7 @@ describe("a fusion's line", () => {
     let showPopover;
 
     beforeEach(() => {
+        page.data.timeline = timeline;
         page.data.game = gameWith([...personas.keys()]);
         context = filterContext(page.data.game);
     });
@@ -430,14 +433,20 @@ describe("a fusion's line", () => {
 });
 
 describe("the ingredients of a Persona to fuse", () => {
-    const activity = fixture.fuseOmoikane;
+    const { date } = fixture.raw.april21;
+    const haveOmoikaneAndSilky = { personas: ["Omoikane", "Silky"] };
+    const darkHour = [haveOmoikaneAndSilky, fixture.raw.fuseOmoikane];
+
+    const timeline = Timeline.fromYAML([{ date, dark_hour: darkHour }]);
+    const activity = timeline.activities.at(-1);
 
     beforeEach(() => {
+        page.data.timeline = timeline;
         page.data.game = gameWith([...personas.keys()]);
         context = filterContext(page.data.game);
     });
 
-    test("are the recipes from its unlocked Personas", () => {
+    test("are its suggested recipes, led by the Personas line before", () => {
         render(Activity, { props: { activity }, context });
 
         const pairs = ingredientsOf("Jack Frost").querySelectorAll("pair");
@@ -445,9 +454,9 @@ describe("the ingredients of a Persona to fuse", () => {
             [...pair.querySelectorAll("a")].map((a) => a.textContent);
 
         expect([...pairs].map(namesIn)).toEqual([
+            ["Omoikane", "Silky"],
             ["Pixie", "Omoikane"],
             ["Nekomata", "Jack-o'-Lantern"],
-            ["Omoikane", "Silky"],
         ]);
     });
 

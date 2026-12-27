@@ -1,10 +1,12 @@
-import { TIME_OF_DAY } from "@constants";
+import { ACTIVITY_TYPES, TIME_OF_DAY } from "@constants";
 import * as schema from "@js/schedule/schema.js";
 import { activityFactory } from "@js/schedule/activity.js";
 
 const byDate = (first, second) => first.date - second.date;
 
 const isBondRankUp = (line) => line.arcana && line.hasRankUp;
+
+const isPersonasLine = (line) => line.type === ACTIVITY_TYPES.PERSONA;
 
 const describeActivity = ({ date, time, text = "" }) => {
     const day = `${date.getMonth() + 1}/${date.getDate()}`;
@@ -48,6 +50,13 @@ export class Timeline {
 
     activityWithId(id) {
         return this.activities.find((activity) => activity.id === id);
+    }
+
+    personasLineBefore(activity) {
+        const { activities } = this;
+        const before = activities.slice(0, activities.indexOf(activity));
+
+        return before.findLast(isPersonasLine);
     }
 
     get bondRankUps() {
