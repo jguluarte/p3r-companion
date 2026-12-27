@@ -55,18 +55,18 @@ test.describe("a new game", () => {
         await expect(recipes.first()).toBeVisible();
     });
 
-    test("shows a scrolled-away name in the header", async ({ page }) => {
+    test("shows the small screen title after a scroll", async ({ page }) => {
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();
 
         const moves = page.getByRole("list", { name: "Moves" });
-        const nameInHeader = page.locator("name-in-header");
+        const smallScreenTitle = page.locator("small-screen-title");
 
-        await expect(nameInHeader).toBeHidden();
+        await expect(smallScreenTitle).toBeHidden();
 
         await moves.scrollIntoViewIfNeeded();
 
-        await expect(nameInHeader).toBeVisible();
+        await expect(smallScreenTitle).toBeVisible();
     });
 
     test("has formed no Social Bond yet", async ({ page }) => {

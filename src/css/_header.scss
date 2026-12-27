@@ -20,7 +20,7 @@ $diamond-rise-narrow: 4px;
 $tab-inset: $button-inset;
 $tab-inset-narrow: 8px;
 
-$name-rise: 6px;
+$title-rise: 6px;
 
 // The bar's ends are the page's: the page's inset from the screen's edge,
 // and from the edge of the widest page on a screen wider than that
@@ -30,24 +30,24 @@ $name-rise: 6px;
     @return max($inset, env(safe-area-inset-#{$side}), $widest-page-edge);
 }
 
-@property --is-page-name-under-header {
+@property --is-title-under-header {
     syntax: "<integer>";
     inherits: false;
     initial-value: 0;
 }
 
-@keyframes page-name-under-header {
+@keyframes title-under-header {
     from {
-        --is-page-name-under-header: 0;
+        --is-title-under-header: 0;
     }
 
     to {
-        --is-page-name-under-header: 1;
+        --is-title-under-header: 1;
     }
 }
 
 body {
-    timeline-scope: --page-name;
+    timeline-scope: --title;
 
     // The bar is ink, and gilt marks the tab of the page it is on
     app-header {
@@ -79,12 +79,12 @@ body {
             }
         }
 
-        page-name-room {
+        extra-title {
             flex: 1;
             align-self: stretch;
             margin-left: 8px;
 
-            anchor-name: --page-name-room;
+            anchor-name: --extra-title;
         }
 
         // The sections' tabs look the same at every size: italic, mixed
@@ -166,23 +166,23 @@ body {
         }
     }
 
-    page-name {
+    titles {
         display: contents;
 
-        animation: page-name-under-header step-end both;
-        animation-timeline: --page-name;
+        animation: title-under-header step-end both;
+        animation-timeline: --title;
 
         name {
-            view-timeline: --page-name;
+            view-timeline: --title;
             view-timeline-inset: var(--header-height) 0;
         }
     }
 
-    name-in-header {
+    small-screen-title {
         position: fixed;
         z-index: $header-layer;
         inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-        position-anchor: --page-name-room;
+        position-anchor: --extra-title;
         align-content: center;
         overflow: hidden;
 
@@ -193,7 +193,7 @@ body {
         color: $text-bright;
 
         opacity: 0;
-        translate: 0 $name-rise;
+        translate: 0 $title-rise;
         visibility: hidden;
 
         transition-property: opacity, translate, visibility;
@@ -201,15 +201,15 @@ body {
         transition-timing-function: ease-out;
     }
 
-    @container style(--is-page-name-under-header: 1) {
-        name-in-header {
+    @container style(--is-title-under-header: 1) {
+        small-screen-title {
             opacity: 1;
             translate: none;
             visibility: visible;
         }
     }
 
-    &:has(overlay) name-in-header {
+    &:has(overlay) small-screen-title {
         display: none;
     }
 }

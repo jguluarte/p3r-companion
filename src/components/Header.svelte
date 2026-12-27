@@ -33,7 +33,7 @@
         <GameState {game} onclick={showActiveSchedule} />
     </group>
 
-    <page-name-room></page-name-room>
+    <extra-title></extra-title>
 
     <nav aria-label="Sections">
         {#each tabs as tab (tab.route)}

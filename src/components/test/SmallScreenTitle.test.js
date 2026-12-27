@@ -3,14 +3,14 @@ import { cleanup, render } from "@testing-library/svelte";
 
 import { jackFrost } from "@js/persona/test/fixtures.js";
 
-import PageName from "@components/PageName.svelte";
+import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
 let container;
 
 beforeEach(() => {
     const props = { name: jackFrost.name };
 
-    ({ container } = render(PageName, { props }));
+    ({ container } = render(SmallScreenTitle, { props }));
 });
 
 afterEach(cleanup);
@@ -22,15 +22,15 @@ describe("a page's name", () => {
         expect(name.textContent).toBe(jackFrost.name);
     });
 
-    test("is repeated for the header", () => {
-        const nameInHeader = container.querySelector("name-in-header");
+    test("is repeated as the small screen title", () => {
+        const smallScreenTitle = container.querySelector("small-screen-title");
 
-        expect(nameInHeader.textContent).toBe(jackFrost.name);
+        expect(smallScreenTitle.textContent).toBe(jackFrost.name);
     });
 
     test("is not a second heading for a screen reader", () => {
-        const nameInHeader = container.querySelector("name-in-header");
+        const smallScreenTitle = container.querySelector("small-screen-title");
 
-        expect(nameInHeader.getAttribute("aria-hidden")).toBe("true");
+        expect(smallScreenTitle.getAttribute("aria-hidden")).toBe("true");
     });
 });
