@@ -134,6 +134,12 @@ function statLabel(persona, stat) {
     return `${stat}: ${persona.stats.get(stat)}`;
 }
 
+function renderStat(persona, stat) {
+    const card = within(renderDetail(persona).querySelector("identity"));
+
+    return card.getByRole("img", { name: statLabel(persona, stat) });
+}
+
 function affinityLabel(element, affinity) {
     return `${element}: ${affinity}`;
 }
@@ -229,7 +235,15 @@ describe("a Persona's panels", () => {
 });
 
 describe("a Persona's stats", () => {
-    test("are shown in the Battle panel", () => {
+    test("are shown on the Persona's card, for the wide layout", () => {
+        const detail = renderDetail(fixture.jackFrost);
+        const card = within(detail.querySelector("identity"));
+        const label = statLabel(fixture.jackFrost, STAT.magic);
+
+        expect(card.getByRole("img", { name: label })).toBeTruthy();
+    });
+
+    test("are shown in the Battle panel, where the tabs are", () => {
         renderDetail(fixture.jackFrost);
 
         const panel = within(screen.getByRole("tabpanel", battle));
@@ -238,66 +252,40 @@ describe("a Persona's stats", () => {
         expect(panel.getByRole("img", { name: label })).toBeTruthy();
     });
 
-    test("name a stat with its value", () => {
-        renderDetail(fixture.jackFrost);
-
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-
-        expect(screen.getByRole("img", { name: label })).toBeTruthy();
-    });
-
     test("show a stat's acronym", () => {
-        renderDetail(fixture.jackFrost);
-
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-        const magic = screen.getByRole("img", { name: label });
+        const magic = renderStat(fixture.jackFrost, STAT.magic);
 
         expect(within(magic).getByText(STAT_ACRONYM[STAT.magic])).toBeTruthy();
     });
 
     test("show a stat's value", () => {
-        renderDetail(fixture.jackFrost);
-
+        const magic = renderStat(fixture.jackFrost, STAT.magic);
         const value = fixture.jackFrost.stats.get(STAT.magic);
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-        const magic = screen.getByRole("img", { name: label });
 
         expect(within(magic).getByText(value)).toBeTruthy();
     });
 
     test("light a bar for its share of the highest rounded up to ten", () => {
-        renderDetail(fixture.blackFrost);
-
-        const label = statLabel(fixture.blackFrost, STAT.luck);
-        const luck = screen.getByRole("img", { name: label });
+        const luck = renderStat(fixture.blackFrost, STAT.luck);
 
         expect(luck.querySelectorAll("segment")).toHaveLength(10);
         expect(luck.querySelectorAll("segment.lit")).toHaveLength(5);
     });
 
     test("light a segment the stat reaches only part of", () => {
-        renderDetail(fixture.blackFrost);
-
-        const label = statLabel(fixture.blackFrost, STAT.agility);
-        const agility = screen.getByRole("img", { name: label });
+        const agility = renderStat(fixture.blackFrost, STAT.agility);
 
         expect(agility.querySelectorAll("segment.lit")).toHaveLength(7);
     });
 
     test("mark the highest", () => {
-        renderDetail(fixture.jackFrost);
-
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-        const magic = screen.getByRole("img", { name: label });
+        const magic = renderStat(fixture.jackFrost, STAT.magic);
 
         expect(magic.classList.contains("highest")).toBe(true);
     });
 
     test("leave a lower stat unmarked", () => {
-        renderDetail(fixture.jackFrost);
-
-        const label = statLabel(fixture.jackFrost, STAT.strength);
-        const strength = screen.getByRole("img", { name: label });
+        const strength = renderStat(fixture.jackFrost, STAT.strength);
 
         expect(strength.classList.contains("highest")).toBe(false);
     });

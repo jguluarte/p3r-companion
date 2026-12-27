@@ -45,6 +45,8 @@
                 {/if}
             </facts>
         </header>
+
+        <Stats {persona} />
     </identity>
 
     {#if isFusable}

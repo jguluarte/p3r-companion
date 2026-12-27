@@ -68,6 +68,10 @@ main {
 
             > battle {
                 grid-area: battle;
+
+                > stats {
+                    display: none;
+                }
             }
 
             > fusions,
@@ -189,8 +193,16 @@ main {
                 // card, or breaks only between its words or at its hyphen
                 $name-size: 26px;
 
+                // Who it is at the card's head and its stats at its foot.
+                // What height a card's shape leaves over lies between them
+                grid-template-rows: 1fr auto;
+                gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
+
+                // at least a card's shape, and as much taller as its stats
+                // need
+                min-height: calc($card-width * $card-tall / $card-wide);
 
                 @include card;
 
@@ -253,6 +265,10 @@ main {
                     display: none;
                 }
 
+                stats {
+                    display: none;
+                }
+
                 nameplate {
                     margin-bottom: $line-gap;
 
@@ -298,24 +314,50 @@ main {
 
         stats {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
             align-content: start;
-            gap: 10px 12px;
+            gap: 10px;
 
+            // Off the card the stats go across in one row, so what follows
+            // them comes up the screen
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                column-gap: 12px;
+            }
+
+            // on the card the label stands off the stats, which go down it
             title {
                 grid-column: 1 / -1;
 
                 @include section-label($gap: null);
+
+                @include wider-than(WIDTHS.$tablet-wide) {
+                    margin-bottom: $section-label-gap;
+                }
             }
 
+            // a stat's short name, its bar, and its value in two figures
             attribute {
+                $name-width: 24px;
+                $value-width: 20px;
+
                 display: grid;
-                grid-template:
-                    "acronym value" auto
-                    "bar bar" auto
-                    / 1fr auto;
-                align-items: baseline;
-                gap: 5px 0;
+                grid-template-columns: $name-width 1fr $value-width;
+                align-items: center;
+                gap: 10px;
+
+                // its name and value over its bar
+                @include narrower-than(WIDTHS.$tablet-wide) {
+                    grid-template:
+                        "acronym value" auto
+                        "bar bar" auto
+                        / 1fr auto;
+                    align-items: baseline;
+                    gap: 5px 0;
+
+                    bar {
+                        grid-area: bar;
+                    }
+                }
 
                 acronym {
                     @include field-label;
@@ -324,7 +366,6 @@ main {
 
                 // ten segments drawn as one bar
                 bar {
-                    grid-area: bar;
                     display: grid;
                     grid-auto-columns: 1fr;
                     grid-auto-flow: column;
@@ -416,7 +457,7 @@ main {
             }
         }
 
-        stats,
+        > battle > stats,
         elemental-affinities {
             margin-bottom: 12px;
         }
