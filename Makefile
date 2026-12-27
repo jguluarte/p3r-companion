@@ -1,5 +1,5 @@
 .PHONY: build start storybook npm lint lint-css clean
-.PHONY: test-unit test-integration test-story
+.PHONY: test test-unit test-integration test-story
 
 build: npm
 	npx vite build --config .config/vite.config.js
@@ -9,6 +9,8 @@ start: npm
 
 storybook: npm
 	npx storybook dev -c .config/storybook -p 6006 --host 0.0.0.0 --no-open
+
+test: test-unit test-integration test-story
 
 test-unit: npm
 	npx vitest run --config .config/vitest.config.js
