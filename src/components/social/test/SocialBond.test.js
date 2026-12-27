@@ -73,11 +73,11 @@ describe("a Social Bond's card not started yet", () => {
     });
 
     test("is read aloud as not met yet", () => {
-        const card = renderCard(fixture.chariot, 0);
-        const standIn = card.querySelector("character stand-in");
+        renderCard(fixture.chariot, 0);
 
-        expect(standIn.textContent).toBe("Not met yet");
-        expect(isInaccessible(standIn)).toBe(false);
+        const notMetYet = screen.getByText("Not met yet");
+
+        expect(isInaccessible(notMetYet)).toBe(false);
     });
 });
 

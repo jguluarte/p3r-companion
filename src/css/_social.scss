@@ -153,7 +153,7 @@ social-bond {
         white-space: nowrap;
         color: $text-dim;
 
-        stand-in {
+        span {
             @include unseen;
         }
     }
