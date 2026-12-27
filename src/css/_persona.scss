@@ -672,7 +672,7 @@ main {
             search-field {
                 position: sticky;
                 top: -$list-inset;
-                z-index: 1;
+                z-index: $sticky-layer;
 
                 input {
                     border-color: COLOR.$panel;

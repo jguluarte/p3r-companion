@@ -8,7 +8,7 @@
 :is(persona-list, skill-list) columns {
     position: sticky;
     top: var(--header-height);
-    z-index: 1;
+    z-index: $sticky-layer;
     align-items: center;
     min-height: $touch-target;
 
@@ -37,7 +37,7 @@
             order: 0;
             position: sticky;
             top: calc(var(--header-height) + $touch-target);
-            z-index: 1;
+            z-index: $sticky-layer;
 
             border-bottom: $rule;
         }
