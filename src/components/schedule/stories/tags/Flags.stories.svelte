@@ -32,7 +32,7 @@
     </main>
 {/snippet}
 
-<Story name="Every flag" args={{ flags: Object.values(FLAG) }} />
+<Story name="All" args={{ flags: Object.values(FLAG) }} />
 <Story name="Hangout" args={{ flags: [FLAG.hangout] }} />
 <Story name="Optional" args={{ flags: [FLAG.optional] }} />
 <Story name="Missable" args={{ flags: [FLAG.missable] }} />

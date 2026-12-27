@@ -125,7 +125,7 @@
     {@render onPage(jackFrostWithPrerequisites)}
 </Story>
 
-<Story name="Every Arcana" decorators={[defaultViewport]} asChild>
+<Story name="All Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
             <PersonaDetail persona={earliestOf(arcana)} />

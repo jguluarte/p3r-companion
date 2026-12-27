@@ -32,7 +32,7 @@
     </main>
 {/snippet}
 
-<Story name="Every location" args={{ places }} />
+<Story name="All" args={{ places }} />
 <Story name="Dorm" args={{ places: [LOCATION.dorm] }} />
 <Story name="School" args={{ places: [LOCATION.school] }} />
 <Story name="Tartarus" args={{ places: [LOCATION.tartarus] }} />

@@ -67,7 +67,7 @@
     </main>
 </Story>
 
-<Story name="Every Arcana" parameters={inGame(newGame)} asChild>
+<Story name="All Arcana" parameters={inGame(newGame)} asChild>
     <main>
         <social-bond-list>
             {#each everyArcana() as arcana (arcana.name)}
