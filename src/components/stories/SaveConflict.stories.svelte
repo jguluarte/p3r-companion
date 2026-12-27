@@ -30,14 +30,11 @@
 
     const data = { game, saveFile, personas };
     const page = { route: { id: "/" }, data };
-    const firstLoad = { afterNavigate: { type: "enter" } };
 
     const { Story } = defineMeta({
         title: "Save conflict",
         render: overSchedule,
-        ...defaultView({
-            sveltekit_experimental: { state: { page }, navigation: firstLoad },
-        }),
+        ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });
 
     const april = timeline.days.filter(({ date }) => date.getMonth() === 3);

@@ -6,7 +6,7 @@
     import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
 
-    import Header from "@components/Header.svelte";
+    import Layout from "../../routes/+layout.svelte";
     import SkillsPage from "../../routes/skills/+page.svelte";
 
     const onSkills = { state: { page: { route: { id: "/skills" } } } };
@@ -36,11 +36,9 @@
 </script>
 
 {#snippet onItsPage()}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
+    <Layout data={page.data}>
         <SkillsPage data={page.data} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="Every skill" />

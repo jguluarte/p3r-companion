@@ -5,7 +5,7 @@
 
     import { defaultView } from "@viewport";
 
-    import Header from "@components/Header.svelte";
+    import Layout from "../../routes/+layout.svelte";
     import { load } from "../../routes/citations/+page.js";
     import CitationsPage from "../../routes/citations/+page.svelte";
 
@@ -19,11 +19,9 @@
 </script>
 
 {#snippet onItsPage()}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
+    <Layout data={page.data}>
         <CitationsPage data={load()} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="Every citation" />

@@ -12,7 +12,7 @@
     import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
 
-    import Header from "../Header.svelte";
+    import Layout from "../../routes/+layout.svelte";
     import SocialPage from "../../routes/social/+page.svelte";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
@@ -55,11 +55,9 @@
 </script>
 
 {#snippet onItsPage()}
-    <Header game={page.data.game} showActiveSchedule={() => {}} />
-
-    <main>
+    <Layout data={page.data}>
         <SocialPage data={page.data} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="No bond formed" parameters={onSocial(noBondFormed)} />
