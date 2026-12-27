@@ -1,3 +1,5 @@
+@use "sass:map";
+
 $midnight: #0c1222;
 $deep-navy: #11182c;
 $navy: #161d33;
@@ -129,6 +131,16 @@ $element-colors: (
     "light": $bone,
     "dark": $dusk-purple,
     "almighty": $hot-rose,
+);
+
+$skill-type-colors: map.merge(
+    $element-colors,
+    (
+        "ailment": $orchid,
+        "recovery": $soft-pink,
+        "support": $periwinkle,
+        "passive": $blue-gray,
+    )
 );
 
 $social-stats: academics, charm, courage;

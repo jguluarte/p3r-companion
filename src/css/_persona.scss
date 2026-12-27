@@ -4,8 +4,10 @@
 @use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
+@use "tables" as *;
 @use "tabs" as *;
 @use "arcana" as *;
+@use "skill-types" as *;
 
 main {
     > persona {
@@ -423,11 +425,115 @@ main {
             display: grid;
             align-content: start;
             gap: 12px;
+
+            > title {
+                @include section-label($gap: null);
+            }
         }
 
         > battle > stats,
         elemental-affinities {
             margin-bottom: 12px;
+        }
+
+        moveset {
+            $learned: [learned] 40px;
+            $told: [cost] auto [effect] 1fr;
+
+            display: grid;
+            grid-template-columns: $learned [name] auto $told;
+            column-gap: 14px;
+
+            @include narrower-than(WIDTHS.$phone-wide) {
+                grid-template-columns: $learned [name effect] 1fr [cost] auto;
+            }
+
+            title {
+                grid-column: 1 / -1;
+
+                @include section-label($gap: null);
+            }
+
+            columns,
+            move {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: subgrid;
+            }
+
+            level,
+            innate {
+                grid-column: learned;
+                justify-self: end;
+            }
+
+            name {
+                grid-column: name;
+            }
+
+            cost {
+                grid-column: cost;
+                justify-self: end;
+            }
+
+            description {
+                grid-column: effect;
+            }
+
+            columns {
+                align-items: center;
+                min-height: $dense-head-height;
+
+                @include column-label;
+                border-bottom: $rule;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    description {
+                        display: none;
+                    }
+                }
+            }
+
+            move {
+                position: relative;
+                padding-block: $row-inset;
+
+                @include table-row($dense-row-height);
+
+                level {
+                    @include figures($compact-size);
+                    color: COLOR.$text-dim;
+                }
+
+                innate {
+                    @include tag-words(10px);
+                    color: COLOR.$text-dim;
+                }
+
+                name {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    @include row-name($compact-size);
+
+                    &::before {
+                        @include skill-type-icon;
+                    }
+                }
+
+                type {
+                    @include unseen;
+                }
+
+                cost {
+                    @include skill-cost;
+                }
+
+                description {
+                    @include description;
+                }
+            }
         }
     }
 }

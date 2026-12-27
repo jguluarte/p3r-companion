@@ -12,7 +12,7 @@
     const { Story } = defineMeta({
         title: "Personas/ElementalAffinities",
         component: ElementalAffinities,
-        render: inPersona,
+        render: inBattle,
         ...defaultView(),
     });
 
@@ -31,10 +31,12 @@
     const pixies = Object.values(AFFINITY).map(pixieWith);
 </script>
 
-{#snippet inPersona(args)}
+{#snippet inBattle(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
-            <ElementalAffinities {...args} />
+            <battle>
+                <ElementalAffinities {...args} />
+            </battle>
         </persona>
     </main>
 {/snippet}
@@ -44,11 +46,13 @@
 
 {#snippet everyAffinity()}
     <main>
-        {#each pixies as persona (persona.name)}
-            <persona data-arcana={persona.arcana}>
-                <ElementalAffinities {persona} />
-            </persona>
-        {/each}
+        <persona data-arcana={pixie.arcana}>
+            <battle>
+                {#each pixies as persona (persona.name)}
+                    <ElementalAffinities {persona} />
+                {/each}
+            </battle>
+        </persona>
     </main>
 {/snippet}
 

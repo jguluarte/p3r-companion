@@ -87,6 +87,7 @@
                 <Stats {persona} />
             {/if}
 
+            <title>Affinities</title>
             <ElementalAffinities {persona} />
 
             <Moveset {persona} />
