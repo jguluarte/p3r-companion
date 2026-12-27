@@ -1,6 +1,4 @@
 <script>
-    import { STAT_ACRONYM } from "@constants";
-
     let { persona } = $props();
 
     const segments = 10;
@@ -8,6 +6,7 @@
     const bestStat = $derived(Math.max(...persona.stats.values()));
     const scale = $derived(Math.ceil(bestStat / segments) * segments);
 
+    const acronym = (stat) => stat.slice(0, 2);
     const isBest = (stat) => bestStat === stat;
 
     const maxSegment = (v) => Math.ceil( (v / scale) * segments );
@@ -18,7 +17,7 @@
     {@const label = `${stat}: ${value}`}
 
     <attribute class:highest={ isBest(value) } aria-label={label} role="img">
-        <acronym>{STAT_ACRONYM[stat]}</acronym>
+        <acronym>{acronym(stat)}</acronym>
 
         <bar>
             {#each { length: segments }, i}
