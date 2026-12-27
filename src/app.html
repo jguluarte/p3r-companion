@@ -39,6 +39,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
                 min-height: -webkit-fill-available;
             }
         </style>
+        <script>
+            if (!location.hash) history.replaceState(null, "", "#/");
+        </script>
         %sveltekit.head%
     </head>
     <body>
