@@ -12,17 +12,21 @@ export const iPadLandscape = screen("iPad landscape", 1194, 834);
 export const iPhoneLandscape = screen("iPhone landscape", 844, 390);
 export const computer = screen("Computer", 1440, 900);
 
-export const all = {
+export const menuScreens = {
     iPhone,
-    smallPhone,
     iPadPortrait,
     iPhoneLandscape,
     iPadLandscape,
     computer,
 };
 
-export const defaultView = (parameters) => ({
-    parameters: { viewport: { options: all }, ...parameters },
+export const testScreens = { smallPhone, iPhone, iPadPortrait, computer };
+
+export const defaultView = ({ viewport, ...parameters } = {}) => ({
+    parameters: {
+        viewport: { options: menuScreens, viewports: testScreens, ...viewport },
+        ...parameters,
+    },
 });
 
 export const screenToShow = (offered, chosen) =>
