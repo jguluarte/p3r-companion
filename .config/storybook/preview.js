@@ -71,6 +71,36 @@ export default {
     parameters: {
         layout: "fullscreen",
 
+        options: {
+            storySort: {
+                order: [
+                    "header",
+                    "schedule",
+                    [
+                        "saveConflict",
+                        "day",
+                        "activity",
+                        ["bond", "stat", "fusion", "personas"],
+                        "tags",
+                        ["arcana", "flags", "locations", "socialStats"],
+                    ],
+                    "socialBonds",
+                    ["card"],
+                    "personas",
+                    [
+                        "listView",
+                        ["narrow", "list"],
+                        "detail",
+                        ["narrow", "elementalAffinities", "moveset", "fusions"],
+                    ],
+                    "skills",
+                    ["detail"],
+                    "settings",
+                    ["ownedDLC"],
+                ],
+            },
+        },
+
         sveltekit_experimental: {
             state: { page: { data } },
             navigation: firstLoad,

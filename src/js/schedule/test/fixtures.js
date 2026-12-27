@@ -1,13 +1,41 @@
 import jsyaml from "js-yaml";
 import scheduleYaml from "@data/schedule.yaml?raw";
 
+import { TIME_OF_DAY } from "@constants";
 import { Day, Timeline } from "@js/schedule/timeline.js";
 
 import * as raw from "./fixtures/raw_data.js";
 
 export { raw };
 
-const { activities: schedule } = Timeline.fromYAML(jsyaml.load(scheduleYaml));
+const scheduleDays = jsyaml.load(scheduleYaml);
+
+export const timeline = Timeline.fromYAML(scheduleDays);
+
+const { activities: schedule } = timeline;
+
+const linesOn = (day) =>
+    Object.keys(TIME_OF_DAY).flatMap((time) =>
+        (day[time] ?? []).map((line) => ({ date: day.date, time, line })),
+    );
+
+export const scheduleLines = scheduleDays.flatMap(linesOn);
+
+export const firstLine = (isWanted) =>
+    scheduleLines.find(({ line }) => isWanted(line));
+
+export const dayOf = (...entries) => {
+    const [{ date }] = entries;
+    const byTime = Map.groupBy(entries, ({ time }) => time);
+    const lines = [...byTime].map(([time, group]) => [
+        time,
+        group.map(({ line }) => line),
+    ]);
+
+    return Day.fromYAML({ date, ...Object.fromEntries(lines) });
+};
+
+export const dayOfFirst = (isWanted) => dayOf(firstLine(isWanted));
 
 const hasSeveralAnswers = ({ answers }) => answers?.length > 1;
 

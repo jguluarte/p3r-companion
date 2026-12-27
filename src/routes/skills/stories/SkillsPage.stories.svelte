@@ -1,4 +1,5 @@
 <script module>
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -6,31 +7,31 @@
     import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
 
-    import Layout from "../../routes/+layout.svelte";
-    import SkillsPage from "../../routes/skills/+page.svelte";
+    import SkillsPage from "../+page.svelte";
+    import Layout from "../../+layout.svelte";
 
     const onSkills = { state: { page: { route: { id: "/skills" } } } };
 
     const { Story } = defineMeta({
-        title: "Skills page",
+        title: "skills",
         render: onItsPage,
         ...defaultView({ sveltekit_experimental: onSkills }),
     });
 
-    async function sortByCostDearestFirst({ canvas, userEvent }) {
+    async function sortByCostDearestFirst({ canvas }) {
         const cost = canvas.getByRole("button", { name: "Cost" });
 
         await userEvent.click(cost);
         await userEvent.click(cost);
     }
 
-    async function showFireSkills({ canvas, userEvent }) {
+    async function showFireSkills({ canvas }) {
         const type = canvas.getByRole("combobox", { name: "Type" });
 
         await userEvent.selectOptions(type, SKILL_TYPE.fire);
     }
 
-    async function searchForNothing({ canvas, userEvent }) {
+    async function searchForNothing({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Fireball");
     }
 </script>
@@ -41,7 +42,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Every skill" />
+<Story name="Default" />
 
 <Story name="Sorted by cost, dearest first" play={sortByCostDearestFirst} />
 

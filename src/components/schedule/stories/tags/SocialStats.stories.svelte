@@ -5,10 +5,10 @@
     import { Timeline } from "@js/schedule/timeline.js";
     import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
 
-    import Day from "../../schedule/Day.svelte";
+    import Day from "../../Day.svelte";
 
     const { Story } = defineMeta({
-        title: "Tags/Stats",
+        title: "schedule/tags/socialStats",
         render: inDay,
         ...defaultView(),
     });

@@ -9,7 +9,7 @@
     import Header from "../../Header.svelte";
 
     const { Story } = defineMeta({
-        title: "Settings/Owned DLC",
+        title: "settings/ownedDLC",
         component: Header,
         args: { showActiveSchedule() {} },
         play: openSettings,
@@ -33,5 +33,5 @@
     }
 </script>
 
-<Story name="dlc.hasAll = false" args={{ game: someOwned }} />
-<Story name="dlc.hasAll = true" args={{ game: allOwned }} />
+<Story name="dlc.hasAll = false;" args={{ game: someOwned }} />
+<Story name="dlc.hasAll = true;" args={{ game: allOwned }} />

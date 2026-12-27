@@ -1,4 +1,5 @@
 <script module>
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -10,8 +11,8 @@
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import Layout from "../../routes/+layout.svelte";
-    import SkillPage from "../../routes/skills/[name]/+page.svelte";
+    import SkillPage from "../+page.svelte";
+    import Layout from "../../../+layout.svelte";
 
     const personas = [
         fixture.pixie,
@@ -31,14 +32,14 @@
     const skillPage = { route: { id: "/skills/[name]" }, data: { game } };
 
     const { Story } = defineMeta({
-        title: "Skill page",
+        title: "skills/detail",
         render: onItsPage,
         ...defaultView({
             sveltekit_experimental: { state: { page: skillPage } },
         }),
     });
 
-    async function showHidden({ canvas, userEvent }) {
+    async function showHidden({ canvas }) {
         const name = "1 learner hidden.";
 
         await userEvent.click(canvas.getByRole("button", { name }));
@@ -55,7 +56,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Learned by Personas" args={{ name: "Zio" }} />
+<Story name="Default" args={{ name: "Zio" }} />
 
 <Story name="Some learners hidden" args={{ name: "Agi" }} />
 
