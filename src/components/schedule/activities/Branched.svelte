@@ -8,13 +8,13 @@
     <answers>
         <header>Answers</header>
 
-        {#each activity.answer_branches as branch, index}
-            {#if index > 0}
+        {#each activity.answer_branches as branch, i (i)}
+            {#if i > 0}
                 <or>or</or>
             {/if}
 
             <branch>
-                {#each branch as answer, position (position)}
+                {#each branch as answer, i (i)}
                     <answer>{answer}</answer>
                 {/each}
             </branch>
