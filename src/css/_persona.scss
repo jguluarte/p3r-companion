@@ -629,12 +629,14 @@ main {
                 display: none;
             }
 
-            input[type="search"] {
+            search-field {
                 position: sticky;
                 top: -$list-inset;
                 z-index: 1;
 
-                border-color: $panel-fill;
+                input {
+                    border-color: $panel-fill;
+                }
             }
 
             intro {
@@ -660,7 +662,7 @@ main {
                     }
                 }
 
-                input[type="search"] {
+                search-field {
                     top: 0;
                 }
 
