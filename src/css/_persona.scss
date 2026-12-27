@@ -44,7 +44,7 @@ main {
         padding-top: $page-inset;
 
         @include narrower-than(WIDTHS.$phone-wide) {
-            padding-top: $page-inset-phone;
+            padding-top: 0;
         }
 
         @include wider-than(WIDTHS.$tablet) {
@@ -283,7 +283,8 @@ main {
                     }
 
                     nameplate {
-                        font-size: 33px;
+                        gap: 4px;
+                        font-size: 35px;
                     }
 
                     nameplate,
