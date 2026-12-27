@@ -285,9 +285,9 @@ month {
                 }
 
                 &:is(#{$arcana}) {
-                    @include arcana-tag($compact-size);
-                    font-family: $serif;
-                    font-weight: 700;
+                    @include arcana-tag($body-size);
+                    font-family: $sans;
+                    font-weight: 600;
                     letter-spacing: 0;
                     color: var(--arcana-color);
                 }
