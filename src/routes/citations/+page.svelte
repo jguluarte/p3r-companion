@@ -6,22 +6,22 @@
     const siteOf = (url) => new URL(url).hostname.replace(/^www\./, "");
 </script>
 
-<PageTitle name="Sources" />
+<PageTitle name="Citations" />
 
 <section>
-    <header>Sources</header>
+    <header>Citations</header>
 
     <intro>
         Pages read to build and check the game data, by what each was used for
     </intro>
 
     <ul>
-        {#each data.credits as credit (credit.data)}
+        {#each data.citations as citation (citation.data)}
             <li>
-                {credit.data}
+                {citation.data}
 
                 <ul>
-                    {#each credit.sources as url (url)}
+                    {#each citation.sources as url (url)}
                         <li><a href={url}>{siteOf(url)}</a></li>
                     {/each}
                 </ul>
