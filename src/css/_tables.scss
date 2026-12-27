@@ -72,23 +72,18 @@
     }
 }
 
-// FIXME(#237 review): "both too specific and too vague at the same time."
-// The name and comment don't say what this does: it needs a link inside the
-// row's `<name>`, stretches that link over the whole row, and lights the
-// row while it is pressed (`:active`, not hover)
-// A row that stands for one thing opens that thing's page wherever it is
-// pressed. The link in its name reaches over the whole row, and stays the
-// one link a keyboard or a screen reader finds. The row lights while pressed
-@mixin opens-its-page($lit: $rail) {
+// Any row whose <name> holds a link opens that page wherever it is pressed.
+// This matches every such row in the app, wanted or not
+:has(> name a) {
     position: relative;
 
-    name a::before {
+    > name a::before {
         content: "";
         position: absolute;
         inset: 0;
     }
 
     &:has(a:active) {
-        background: $lit;
+        background: $rail;
     }
 }
