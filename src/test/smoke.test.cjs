@@ -113,6 +113,34 @@ test.describe("a new game", () => {
     test.describe("on a phone", () => {
         test.use({ viewport: devices["iPhone 15"].viewport });
 
+        function recordTitleOpacity() {
+            window.titleOpacities = [];
+
+            const record = () => {
+                const title = document.querySelector("small-screen-title");
+
+                if (title) titleOpacities.push(getComputedStyle(title).opacity);
+                requestAnimationFrame(record);
+            };
+
+            requestAnimationFrame(record);
+        }
+
+        test("opens a Persona with no small screen title", async ({ page }) => {
+            await page.getByRole("link", { name: "Personas" }).click();
+            await page.evaluate(recordTitleOpacity);
+            await page.getByRole("link", { name: "Jack Frost" }).click();
+
+            const opacities = () => page.evaluate(() => titleOpacities);
+            const frames = async () => (await opacities()).length;
+
+            await expect.poll(frames).toBeGreaterThan(30);
+
+            const shown = (await opacities()).filter((opacity) => opacity > 0);
+
+            expect(shown).toEqual([]);
+        });
+
         test("shows the small screen title once scrolled", async ({ page }) => {
             await page.getByRole("link", { name: "Personas" }).click();
             await page.getByRole("link", { name: "Jack Frost" }).click();

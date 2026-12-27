@@ -155,7 +155,7 @@ body {
     titles {
         display: contents;
 
-        animation: show-small-screen-title step-end both;
+        animation: show-small-screen-title 1s step-end both;
         animation-timeline: --show-small-screen-title;
 
         name {
