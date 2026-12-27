@@ -6,6 +6,7 @@ import {
     describe,
     expect,
     test,
+    vi,
 } from "vitest";
 import {
     cleanup,
@@ -25,6 +26,10 @@ import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { load } from "../+page.js";
 import SkillPage from "../+page.svelte";
 
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
+
 let skills;
 let game;
 
@@ -41,12 +46,14 @@ beforeEach(() => {
     const { omoikane, pixie, arsene } = fixture;
 
     game = new Game({ personas: [omoikane, pixie, arsene] });
+    page.data.game = game;
 });
 
 afterEach(cleanup);
 
 function renderPage(skill) {
     const data = { skill, personas: fixture.personas, game };
+
     const { container } = render(SkillPage, { props: { data } });
 
     return container.querySelector("skill");
@@ -105,6 +112,18 @@ describe("a skill's page", () => {
         expect(zio.getByText(SKILL_TYPE.elec)).toBeTruthy();
         expect(zio.getByText("4 SP")).toBeTruthy();
         expect(zio.getByText(description)).toBeTruthy();
+    });
+
+    test("says its cost is a cost", () => {
+        const cost = renderSkill("Zio").querySelector("cost");
+
+        expect(cost.textContent).toMatch(/^\s*Cost\s+4 SP\s*$/);
+    });
+
+    test("says nothing of a cost for a skill with none", () => {
+        const resistFreeze = within(renderSkill("Resist Freeze"));
+
+        expect(resistFreeze.queryByText("Cost")).toBeNull();
     });
 
     test("carries the skill's type for the stylesheet to colour", () => {
