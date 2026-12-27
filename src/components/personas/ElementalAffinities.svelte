@@ -1,5 +1,5 @@
 <script>
-    import { ELEMENT } from "@constants";
+    import { RESISTIBLE_ELEMENT } from "@constants";
 
     import Element from "./Element.svelte";
 
@@ -7,7 +7,7 @@
 </script>
 
 <elemental-affinities>
-    {#each Object.values(ELEMENT) as element (element)}
+    {#each Object.values(RESISTIBLE_ELEMENT) as element (element)}
         <Element {element} affinity={persona.affinityTo(element)} />
     {/each}
 </elemental-affinities>

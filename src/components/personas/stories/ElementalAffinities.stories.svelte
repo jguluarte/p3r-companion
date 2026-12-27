@@ -2,7 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { AFFINITY, ELEMENT } from "@constants";
+    import { AFFINITY, RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
     import { pixie, blackFrost, raw } from "@js/persona/test/fixtures.js";
 
@@ -18,7 +18,7 @@
     });
 
     const pixieWith = (affinity) => {
-        const defenses = Object.values(ELEMENT).map(
+        const defenses = Object.values(RESISTIBLE_ELEMENT).map(
             (element) => [element, affinity],
         );
 
@@ -99,8 +99,11 @@
 <Story
     name="Each stamp as drawn and as refined"
     template={stampProofs}
-    args={{ element: ELEMENT.fire }}
+    args={{ element: RESISTIBLE_ELEMENT.fire }}
     argTypes={{
-        element: { control: "select", options: Object.values(ELEMENT) },
+        element: {
+            control: "select",
+            options: Object.values(RESISTIBLE_ELEMENT),
+        },
     }}
 />
