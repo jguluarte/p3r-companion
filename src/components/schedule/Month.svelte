@@ -1,11 +1,11 @@
 <script>
     import Day from "./Day.svelte";
-    import { leave } from "./completed-filter.svelte.js";
+    import { collapse } from "./completed-filter.svelte.js";
 
     let { days } = $props();
 </script>
 
-<month out:leave>
+<month out:collapse>
     {#each days as day (day.date)}
         <Day {day} />
     {/each}

@@ -1,4 +1,5 @@
 import adapter from "@sveltejs/adapter-static";
+import { execSync } from "node:child_process";
 
 import { aliases } from "./.config/vite.aliases.js";
 
@@ -7,5 +8,6 @@ export default {
         adapter: adapter({ pages: aliases["@dist"] }),
         router: { type: "hash" },
         output: { bundleStrategy: "inline" },
+        version: { name: execSync("git rev-parse HEAD").toString().trim() },
     },
 };
