@@ -25,6 +25,5 @@
         {/each}
     </tags>
 
-    <level>{persona.level}</level>
     <ElementalAffinities {persona} />
 </persona>

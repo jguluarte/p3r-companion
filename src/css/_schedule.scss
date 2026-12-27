@@ -471,7 +471,7 @@ month {
             // A Persona to fuse that waits for its ingredients: its box
             // can't be ticked yet, so its edge is broken and its name steps
             // back
-            &:has(input:disabled) {
+            &:has(input[aria-disabled="true"]) {
                 label {
                     cursor: default;
                 }
@@ -483,6 +483,40 @@ month {
                 a {
                     color: $text-dim;
                 }
+            }
+        }
+
+        fusion-ingredients {
+            width: min(320px, 100vw - 2 * $page-inset-phone);
+            max-height: 100%;
+            margin: 4px 0 0;
+            padding: 0 $panel-inset $row-inset;
+
+            color: $text;
+
+            position-area: block-end span-inline-end;
+            position-try:
+                most-height flip-inline,
+                flip-block,
+                flip-block flip-inline;
+
+            @include tray;
+
+            &:focus-visible {
+                outline: none;
+            }
+
+            header {
+                padding-block: $panel-inset $row-inset;
+
+                @include tray-title;
+            }
+
+            none {
+                display: block;
+                padding-bottom: $row-inset;
+
+                @include description;
             }
         }
 
