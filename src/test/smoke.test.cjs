@@ -55,20 +55,6 @@ test.describe("a new game", () => {
         await expect(recipes.first()).toBeVisible();
     });
 
-    test("shows the small screen title after a scroll", async ({ page }) => {
-        await page.getByRole("link", { name: "Personas" }).click();
-        await page.getByRole("link", { name: "Jack Frost" }).click();
-
-        const moves = page.getByRole("list", { name: "Moves" });
-        const smallScreenTitle = page.locator("small-screen-title");
-
-        await expect(smallScreenTitle).toBeHidden();
-
-        await moves.scrollIntoViewIfNeeded();
-
-        await expect(smallScreenTitle).toBeVisible();
-    });
-
     test("has formed no Social Bond yet", async ({ page }) => {
         await page.getByRole("link", { name: "Social" }).click();
 
@@ -121,6 +107,25 @@ test.describe("a new game", () => {
 
             await expect(battle).toBeVisible();
             await expect(fusion).toBeVisible();
+        });
+    });
+
+    test.describe("on a phone", () => {
+        test.use({ viewport: devices["iPhone 15"].viewport });
+
+        test("shows the small screen title once scrolled", async ({ page }) => {
+            await page.getByRole("link", { name: "Personas" }).click();
+            await page.getByRole("link", { name: "Jack Frost" }).click();
+
+            const moves = page.getByRole("list", { name: "Moves" });
+            const smallScreenTitle = page.locator("small-screen-title");
+
+            await expect(moves).toBeVisible();
+            await expect(smallScreenTitle).toBeHidden();
+
+            await moves.scrollIntoViewIfNeeded();
+
+            await expect(smallScreenTitle).toBeVisible();
         });
     });
 });
