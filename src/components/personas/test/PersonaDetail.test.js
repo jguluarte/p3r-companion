@@ -15,7 +15,14 @@ import {
     within,
 } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT, SKILL_TYPE, STAT, STAT_ACRONYM } from "@constants";
+import {
+    AFFINITY,
+    ELEMENT,
+    RESISTIBLE_ELEMENT,
+    SKILL_TYPE,
+    STAT,
+    STAT_ACRONYM,
+} from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
@@ -294,7 +301,7 @@ describe("a Persona's affinities", () => {
         const persona = renderDetail(fixture.jackFrost);
         const row = persona.querySelector("elemental-affinities");
         const affinities = within(row);
-        const elements = Object.values(ELEMENT);
+        const elements = Object.values(RESISTIBLE_ELEMENT);
         const fireWeak = affinityLabel(ELEMENT.fire, AFFINITY.weak);
         const iceNull = affinityLabel(ELEMENT.ice, AFFINITY.null);
 

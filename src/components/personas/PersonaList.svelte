@@ -1,5 +1,5 @@
 <script>
-    import { ELEMENT } from "@constants";
+    import { RESISTIBLE_ELEMENT } from "@constants";
 
     import Persona from "./PersonaListEntry.svelte";
 
@@ -13,7 +13,7 @@
         <level>Lvl</level>
 
         <elemental-affinities>
-            {#each Object.values(ELEMENT) as element (element)}
+            {#each Object.values(RESISTIBLE_ELEMENT) as element (element)}
                 <element
                     data-element={element}
                     aria-label={element}

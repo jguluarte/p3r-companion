@@ -1,7 +1,13 @@
 import { z } from "zod";
 
 import { listify } from "@js/utils.js";
-import { AFFINITY, ARCANA, ELEMENT, MAX_RANK, STAT } from "@constants";
+import {
+    AFFINITY,
+    ARCANA,
+    MAX_RANK,
+    RESISTIBLE_ELEMENT,
+    STAT,
+} from "@constants";
 
 const OneTo99 = z.int().min(1).max(99);
 
@@ -52,7 +58,7 @@ export const Persona = z.strictObject({
     heart_item: z.string().optional(),
 
     stats: z.record(z.enum(STAT), OneTo99),
-    defenses: z.partialRecord(z.enum(ELEMENT), z.enum(AFFINITY)),
+    defenses: z.partialRecord(z.enum(RESISTIBLE_ELEMENT), z.enum(AFFINITY)),
 
     moveset: z.record(InnateOrLevel, SkillNames),
 
