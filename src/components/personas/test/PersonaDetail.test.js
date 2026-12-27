@@ -163,8 +163,9 @@ function renderMoves(persona) {
 describe("a Persona's detail", () => {
     test("is headed by the Persona's name", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const name = header.querySelector("name");
 
-        expect(within(header).getByText(fixture.jackFrost.name)).toBeTruthy();
+        expect(name.textContent).toBe(fixture.jackFrost.name);
     });
 
     test("is headed by the Persona's Arcana", () => {
@@ -580,6 +581,17 @@ describe("a Persona's registered state", () => {
         expect(nameplate.querySelector("name").textContent).toBe(
             fixture.jackFrost.name,
         );
+    });
+
+    test("leads its name in the small screen title too", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const smallScreenTitle = header.querySelector("small-screen-title");
+        const card = within(smallScreenTitle).getByRole("img", {
+            ...emptySlot,
+            hidden: true,
+        });
+
+        expect(smallScreenTitle.firstElementChild).toBe(card);
     });
 
     test("is read from its card alone, with no words printed", () => {

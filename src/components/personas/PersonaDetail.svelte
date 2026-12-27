@@ -2,6 +2,8 @@
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
 
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
+
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
@@ -34,7 +36,11 @@
             <index aria-hidden="true"></index>
             <nameplate>
                 <CompendiumCard {persona} />
-                <name>{persona.name}</name>
+                <SmallScreenTitle name={persona.name}>
+                    {#snippet card()}
+                        <CompendiumCard {persona} />
+                    {/snippet}
+                </SmallScreenTitle>
             </nameplate>
 
             <profile>

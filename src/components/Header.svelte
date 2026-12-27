@@ -31,6 +31,8 @@
         <GameState {game} onclick={showActiveSchedule} />
     </group>
 
+    <extra-title></extra-title>
+
     <nav aria-label="Sections">
         {#each tabs as tab (tab.route)}
             <tab>

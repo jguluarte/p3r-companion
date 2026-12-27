@@ -101,8 +101,9 @@ describe("finding the skill a page names", () => {
 describe("a skill's page", () => {
     test("is headed by the skill's name", () => {
         const header = renderSkill("Zio").querySelector("header");
+        const name = header.querySelector("name");
 
-        expect(within(header).getByText("Zio")).toBeTruthy();
+        expect(name.textContent).toBe("Zio");
     });
 
     test("shows the skill's type, cost and description", () => {

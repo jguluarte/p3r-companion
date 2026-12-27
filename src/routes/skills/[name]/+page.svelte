@@ -3,6 +3,7 @@
     import { afterNavigate } from "$app/navigation";
 
     import PageTitle from "@components/PageTitle.svelte";
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
@@ -40,7 +41,7 @@
 
 <skill data-type={skill.type}>
     <header>
-        <name>{skill.name}</name>
+        <SmallScreenTitle name={skill.name} />
         <type>{skill.type}</type>
 
         {#if skill.cost}
