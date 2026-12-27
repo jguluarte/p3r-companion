@@ -8,12 +8,11 @@
     const { timeline, game } = page.data;
     const { compendium } = game;
 
-    const gathered = $derived(
-        timeline.personasLineBefore(activity)?.personas ?? []
-    );
+    const a = $derived(timeline.personasLineBefore(activity));
+    const recentlyAcquiredPersona = $derived(a?.personas ?? []);
 
     const canRegister = (persona) =>
         compendium.has(persona) || compendium.canFuse(persona);
 </script>
 
-<Compendium {activity} {canRegister} {gathered} />
+<Compendium {activity} {canRegister} {recentlyAcquiredPersona} />

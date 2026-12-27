@@ -6,13 +6,17 @@
     import Compendium from "@components/personas/Compendium.svelte";
     import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
-    let { persona, canRegister, gathered } = $props();
+    let { persona, canRegister, recentlyAcquiredPersona } = $props();
 
     const { compendium } = page.data.game;
 
     // svelte-ignore state_referenced_locally
     let isAcquired = $state(compendium.has(persona));
     let fusionIngredients = $state();
+
+    const recipes = $derived(
+        compendium.suggestedRecipesFor(persona, recentlyAcquiredPersona)
+    );
 
     const onchange = () => isAcquired = false;
 
@@ -52,7 +56,7 @@
 {#if !canRegister}
     <FusionIngredients
         {persona}
-        recipes={compendium.suggestedRecipesFor(persona, gathered)}
+        {recipes}
         bind:this={fusionIngredients}
     />
 {/if}
