@@ -45,7 +45,7 @@
         component: Fusions,
         render: inPersona,
         beforeEach: loadGame,
-        args: { persona: fixture.jackFrost },
+        args: { persona: fixture.jackFrost, role: "tabpanel" },
         ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });
 </script>

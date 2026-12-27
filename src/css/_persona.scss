@@ -632,26 +632,11 @@ main {
             container: fusions / inline-size;
             display: grid;
             grid-template: auto minmax(0, 1fr) / 1fr 1fr;
-            column-gap: $list-gap;
+            gap: 12px $list-gap;
             align-content: start;
 
             tablist {
                 grid-column: 1 / -1;
-
-                // with room for both panels each list is a panel
-                @include wider-than(WIDTHS.$tablet-wide) {
-                    @include joined-to-its-panel;
-                }
-
-                // inside the Fusion panel the lists' tabs stand on a rule,
-                // which the chosen tab breaks
-                @include narrower-than(WIDTHS.$tablet-wide) {
-                    border-bottom: $box-border;
-
-                    [role="tab"] {
-                        margin-bottom: -$line-width;
-                    }
-                }
             }
 
             // Each list is as tall as its lines, up to the room its row has,
