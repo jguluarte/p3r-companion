@@ -46,34 +46,44 @@ Changes to `.claude/` are committed straight to main, with no PR, and never
 ride inside a code PR. In his words: "keep .claude directory changes separate
 moving forward. I think you can maintain those without a PR moving forward."
 
-## Main and the integration branch
+## Main and integration branches
 
 Main holds only work that meets his quality bar: "I am trying to keep the
 concept of `main` as sacred as I can, especially with llms involved." It is
 how he balances working with agents against keeping quality.
 
-A large body of work that is usable but below that bar lives on an
-integration branch. Here that is `design-8-night-deck`, the redesign in #237:
-"The quality of this work is not up to snuff - as such cannot merge to main.
-But I can't keep this single PR open like this to get it all fixed. So....we
-treat it as the integration branch."
+Main is the base for all work, and the published page is built from it. No
+integration branch is open.
 
-Cleanups, follow-ups, design picks and the fixes from his review land there
-as PRs into the integration branch. Each spot he comments on in review is
-marked in the code with a FIXME or TODO until its fix lands. It merges to
-main only when he says its quality is there.
+A change to the save's shape carries its migration in the same PR, so his
+saved data survives every change.
 
-The published page is built from the integration branch: "I want it deployed
-because, well, its interface is dope and I think it is usable enough."
+### When a body of work is below the bar
 
-His saved data has to survive the move to main: "Make sure we have something
-in place such that when we roll over into main...that my saved data
-transitions correctly." Any change to the save's shape on the integration
-branch carries its migration in the same PR.
+A large body of work that is usable but below his bar lives on an
+integration branch, as the redesign did: "The quality of this work is not up
+to snuff - as such cannot merge to main. But I can't keep this single PR open
+like this to get it all fixed. So....we treat it as the integration branch."
+
+While one is open, this file names it, and:
+
+- Cleanups, follow-ups, design picks and the fixes from his review land as
+  PRs into it.
+- Each spot he comments on in review is marked in the code with a FIXME or
+  TODO until its fix lands.
+- The published page is built from it: "I want it deployed because, well,
+  its interface is dope and I think it is usable enough."
+- His saved data has to survive the move to main: "Make sure we have
+  something in place such that when we roll over into main...that my saved
+  data transitions correctly."
+
+It merges to main only when he says its quality is there. Before that, its
+work is retold as intentional commits on a fresh branch from main. He reads
+that branch as a PR, and it merges as a merge commit that keeps them.
 
 ## Merging
 
-These checks hold for a PR into main and for one into the integration
+These checks hold for a PR into main and for one into an integration
 branch; its base is the branch it merges into.
 
 His review comes first. Then a PR merges only once two checks pass on its

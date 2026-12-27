@@ -33,6 +33,11 @@ TODO, so what is left to fix can be found by searching the branch.
 
 It merges to main once, when he says the quality is there.
 
+Before that merge its work is retold as intentional commits, so main's
+history reads as the steps of the finished work, not the fixes it took to
+get there. He reads the retold branch as one PR, and it merges as a merge
+commit that keeps those commits.
+
 His saved data survives that merge. The published page already writes saves
 in the integration branch's shape, so any change to that shape carries its
 migration in the same PR, and the move to main loses nothing.
@@ -52,6 +57,14 @@ his review went into it as their own PRs, and main stayed as it was. He
 asked for one more thing: "Make sure we have something in place such that
 when we roll over into main...that my saved data transitions correctly."
 
+When he said the quality was there, an agent retold the branch as 37
+intentional commits on a fresh branch from main. Each commit passed lint,
+the unit tests and the build, and the finished tree was checked identical to
+the integration branch's. PRs that merged into the integration branch after
+that point were appended as one commit each. He read the result as a PR, and
+it merged as a merge commit, d7f0af9c, keeping all 48 commits. The page is
+published from main again, and his save came through the move.
+
 ## How to notice drifting
 
 - A PR is merged to main because the work is useful, with its cleanup
@@ -61,6 +74,8 @@ when we roll over into main...that my saved data transitions correctly."
 - The save's shape changes on the integration branch with no migration.
 - The integration branch is treated as a second main: work lands on it
   unreviewed, or nobody is closing the gap to his bar.
+- The integration branch reaches main squashed into one commit, or with its
+  working commits as they were.
 
 ## Where it stops
 
