@@ -1,5 +1,6 @@
 @use "sass:list";
 @use "colors" as COLOR;
+@use "surfaces" as *;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 
@@ -19,8 +20,6 @@ $date-size: 28px;
 $compact-size: 15px;
 $description-size: 14px;
 $field-label-size: 13px;
-
-$underline-offset: 4px;
 
 @mixin page-title {
     font: 700 34px/1.1 $serif;
@@ -106,12 +105,16 @@ $section-label-gap: 4px;
     text-decoration: line-through;
 }
 
+@mixin underline {
+    text-decoration: underline $line-width COLOR.$line-strong;
+    text-underline-offset: 4px;
+}
+
 @mixin page-link {
     &:hover,
     &:focus-visible,
     &:active {
-        text-decoration: underline 1px COLOR.$line-strong;
-        text-underline-offset: $underline-offset;
+        @include underline;
     }
 
     &:active {
