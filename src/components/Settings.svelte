@@ -71,17 +71,19 @@
         <button bind:this={dismissButton} onclick={closeButton}>Close</button>
     </heading>
 
-    <DLCPacks
-        packs={game.dlcPacks}
-        ownedDLC={game.dlc}
-        settings={game.settings}
-    />
-    <CompletedActivities {game} />
-    <Spoilers
-        spoilers={game.settings.spoilers}
-        hasSocialBond={game.socialBonds.length > 0}
-    />
+    <contents>
+        <DLCPacks
+            packs={game.dlcPacks}
+            ownedDLC={game.dlc}
+            settings={game.settings}
+        />
+        <CompletedActivities {game} />
+        <Spoilers
+            spoilers={game.settings.spoilers}
+            hasSocialBond={game.socialBonds.length > 0}
+        />
 
-    <CitationsLink />
-    <LastSaved {game} />
+        <CitationsLink />
+        <LastSaved {game} />
+    </contents>
 </settings>

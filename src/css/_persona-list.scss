@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
 @use "widths" as WIDTHS;
@@ -9,16 +10,11 @@
 
 persona-list {
     $tags-column: [tags] minmax(0, 1fr);
-    $level-column: [level] 40px;
     $cell-gap: 12px;
 
-    // The columns narrower than a tablet. Each row lays these out for itself,
-    // so a tag follows its own name
-    $narrow-columns: [card] auto [name] auto $tags-column $level-column;
+    $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
+        [affinities] auto;
 
-    // The name and Arcana columns are wide enough for the longest of each.
-    // They keep their widths, so no column moves as a search shortens the
-    // list. The affinities get a cell for each element
     --name-width: 168px;
     --arcana-width: 170px;
     --affinity-cell: 38px;
@@ -27,8 +23,9 @@ persona-list {
     // slack between them
     display: grid;
     grid-template-columns:
-        [card] auto [name] var(--name-width) [arcana] var(--arcana-width)
-        $tags-column $level-column [affinities] auto;
+        [card] auto [name] minmax(min-content, var(--name-width))
+        [arcana] minmax(max-content, var(--arcana-width)) $tags-column
+        [affinities] max-content;
     column-gap: $cell-gap;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
@@ -47,11 +44,6 @@ persona-list {
 
     arcana {
         grid-column: arcana;
-    }
-
-    level {
-        grid-column: level;
-        justify-self: end;
     }
 
     // a cell for each element
@@ -80,9 +72,10 @@ persona-list {
 
         // under the columns that say who a Persona is
         input {
-            grid-column: card / span 3;
+            grid-column: card / tags;
+            contain: inline-size;
 
-            @include narrower-than(WIDTHS.$tablet) {
+            @include narrower-than(WIDTHS.$phone) {
                 grid-column: 1 / -1;
             }
         }
@@ -110,10 +103,6 @@ persona-list {
             display: flex;
             gap: 6px;
 
-            // narrower than a tablet a long name wraps, so a tag never runs
-            // under the level
-            min-width: min-content;
-
             tag {
                 @include tag;
 
@@ -124,11 +113,8 @@ persona-list {
         }
 
         arcana {
-            @include arcana-tag(14px);
-        }
-
-        level {
-            @include figures;
+            @include arcana-name(14px);
+            color: var(--arcana-color);
         }
 
         // in a row an affinity is its icon and stamp, named by its hover text
@@ -151,18 +137,48 @@ persona-list {
         }
     }
 
-    // narrower than a tablet each Persona is listed by its card, name and
-    // level
-    @include narrower-than(WIDTHS.$tablet) {
+    @include narrower-than(WIDTHS.$phone) {
         grid-template-columns: $narrow-columns;
 
         persona {
-            grid-template-columns: $narrow-columns;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
             column-gap: $cell-gap;
+            padding-block: 6px;
+            padding-left: $small-card-width + $cell-gap;
+
+            compendium-card {
+                position: absolute;
+                inset-block: math.div(
+                    $row-height - $line-width - $small-card-height,
+                    2
+                );
+                right: calc(100% - $small-card-width);
+                width: auto;
+                height: auto;
+                max-height: 1.6 * $small-card-height;
+                margin-block: auto;
+
+                @include card-shape;
+            }
         }
 
-        :is(columns, persona) > :is(arcana, elemental-affinities) {
+        :is(columns, persona) > arcana,
+        columns elemental-affinities,
+        persona element[data-affinity="normal"] {
             display: none;
+        }
+
+        persona elemental-affinities {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: end;
+            margin-left: auto;
+
+            element {
+                width: var(--affinity-cell);
+            }
         }
     }
 }

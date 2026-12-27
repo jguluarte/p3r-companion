@@ -57,3 +57,4 @@ $row-inset: 6px;
 // overlay they sit on, so each stacks over the one drawn before it
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
+$sticky-tab-layer: $header-layer - 1;

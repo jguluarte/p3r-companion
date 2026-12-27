@@ -1,5 +1,6 @@
 <script>
     import { page } from "$app/state";
+    import { MediaQuery } from "svelte/reactivity";
 
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
@@ -16,7 +17,11 @@
 
     const id = $props.id();
 
-    const isRegistered = $derived(game.compendium.has(persona));
+    const tabletWide = getComputedStyle(document.documentElement)
+        .getPropertyValue("--tablet-wide");
+    const cardLayout = new MediaQuery(`width >= ${tabletWide}`);
+    const useWideLayout = $derived(cardLayout.current);
+
     const isFusable = $derived(!persona.isDLC);
 
     let isFusionChosen = $state(false);
@@ -29,7 +34,14 @@
     <identity>
         <header>
             <index aria-hidden="true"></index>
-            <SmallScreenTitle name={persona.name} />
+            <nameplate>
+                <CompendiumCard {persona} />
+                <SmallScreenTitle name={persona.name}>
+                    {#snippet icon()}
+                        <CompendiumCard {persona} />
+                    {/snippet}
+                </SmallScreenTitle>
+            </nameplate>
 
             <facts>
                 <arcana>{persona.arcana}</arcana>
@@ -41,15 +53,12 @@
                         <item>{persona.heartItem}</item>
                     </heart-item>
                 {/if}
-
-                <registered>
-                    <CompendiumCard {persona} aria-hidden="true" />
-                    {isRegistered ? "Registered" : "Not registered"}
-                </registered>
             </facts>
         </header>
 
-        <Stats {persona} />
+        {#if useWideLayout}
+            <Stats {persona} />
+        {/if}
     </identity>
 
     {#if isFusable}
@@ -80,6 +89,10 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
+            {#if !useWideLayout}
+                <Stats {persona} />
+            {/if}
+
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 

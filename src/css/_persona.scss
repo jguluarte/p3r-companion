@@ -16,7 +16,7 @@
 // Whatever holds the page, the app's body or a story's root, gives the
 // headers their height and a Persona the rest of the screen
 :has(> main > persona > battle) {
-    @include wider-than(WIDTHS.$tablet-wide) {
+    @include wider-than(WIDTHS.$tablet) {
         @include taller-than(HEIGHTS.$phone-wide) {
             display: flex;
             flex-direction: column;
@@ -27,7 +27,7 @@
 
 main {
     &:has(> persona > battle) {
-        @include wider-than(WIDTHS.$tablet-wide) {
+        @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
                 flex: 1;
                 width: 100%;
@@ -39,19 +39,14 @@ main {
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
-        $section-gap: 24px;
-        $sign-size: 12px;
 
         display: grid;
         align-content: start;
         padding-top: $page-inset;
 
-        // the card and each panel keep to the screen, and what is in a panel
-        // scrolls
-        @include wider-than(WIDTHS.$tablet-wide) {
+        @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
                 height: 100%;
-                grid-template-rows: auto auto minmax(0, 1fr);
             }
         }
 
@@ -69,11 +64,43 @@ main {
 
             > battle {
                 grid-area: battle;
+
+                > stats {
+                    display: none;
+                }
             }
 
             > fusions,
             > prerequisites {
                 grid-area: fusions;
+            }
+        }
+
+        @include narrower-than(WIDTHS.$tablet-wide) {
+            > tablist {
+                grid-area: tabs;
+                align-self: end;
+            }
+
+            > battle,
+            > fusions,
+            > prerequisites {
+                grid-area: panel;
+            }
+
+            grid-template:
+                "nameplate" auto
+                "facts" auto
+                "tabs" auto
+                "panel" auto
+                / minmax(0, 1fr);
+
+            @include wider-than(WIDTHS.$phone) {
+                column-gap: 32px;
+                grid-template:
+                    "nameplate facts tabs" auto
+                    "panel panel panel" minmax(0, 1fr)
+                    / auto minmax(min-content, 1fr) auto;
             }
         }
 
@@ -86,10 +113,8 @@ main {
         // Who the Persona is
         // ===========================
 
-        // Who the Persona is: its name as the page's title, the facts under
-        // it, and its stats
         > identity {
-            $line-gap: 8px;
+            $gap: 8px;
 
             display: grid;
             align-content: start;
@@ -100,11 +125,27 @@ main {
                 align-content: start;
             }
 
-            name {
+            nameplate {
+                grid-area: nameplate;
+                display: flex;
+                align-items: start;
+                gap: 12px;
+
                 @include page-title;
+
+                compendium-card {
+                    width: auto;
+                    height: 1lh;
+                    aspect-ratio: #{$card-wide} / #{$card-tall};
+                }
+            }
+
+            name {
+                overflow-wrap: break-word;
             }
 
             facts {
+                grid-area: facts;
                 display: flex;
                 flex-wrap: wrap;
             }
@@ -124,6 +165,8 @@ main {
                 gap: 6px;
 
                 title {
+                    flex-shrink: 0;
+
                     @include field-label;
                     white-space: nowrap;
                 }
@@ -131,13 +174,6 @@ main {
                 item {
                     font-weight: 500;
                 }
-            }
-
-            registered {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                font-size: 14px;
             }
 
             // With room for both panels it is dealt as a card: its name
@@ -180,53 +216,42 @@ main {
                     @include arcana-emblem($emblem-size);
                 }
 
-                // the name wraps in its own column, clear of the index
                 header {
-                    grid-template-columns: minmax(0, 1fr) auto;
                     gap: $fact-gap 12px;
+                    grid-template:
+                        "nameplate index" auto
+                        "facts facts" auto
+                        / minmax(0, 1fr) auto;
                 }
 
-                name {
-                    grid-area: 1 / 1;
+                nameplate {
                     font-size: $name-minimum-size;
-                    overflow-wrap: break-word;
                 }
 
                 index {
-                    grid-area: 1 / 2;
+                    grid-area: index;
                     align-self: start;
                 }
 
                 // the level and a heart item share a line where both fit
                 facts {
-                    grid-column: 1 / -1;
                     align-items: baseline;
                     gap: $wrapped-fact-gap 18px;
                 }
 
-                // The Arcana and the registered state keep a line each, as
-                // far from the level's as the Arcana's is from the name
-                arcana,
-                registered {
-                    flex-basis: 100%;
-                }
-
                 arcana {
+                    flex-basis: 100%;
                     margin-bottom: $fact-gap - $wrapped-fact-gap;
 
                     @include arcana-tag;
                 }
-
-                registered {
-                    margin-top: $fact-gap - $wrapped-fact-gap;
-                }
             }
 
-            // Narrower, a frame round it would be a wide box and not a card,
-            // so it lies on the table as a skill's page does: its name, then
-            // one line for its Arcana, its level and whether it is registered
             @include narrower-than(WIDTHS.$tablet-wide) {
-                margin-bottom: $section-gap;
+                &,
+                header {
+                    display: contents;
+                }
 
                 // there is no corner for an index, so the numeral leads the
                 // Arcana's tag
@@ -234,57 +259,56 @@ main {
                     display: none;
                 }
 
-                header {
-                    row-gap: $line-gap;
+                stats {
+                    display: none;
+                }
+
+                nameplate {
+                    align-self: baseline;
+                    margin-bottom: $gap;
                 }
 
                 name {
-                    overflow-wrap: break-word;
+                    align-self: baseline;
                 }
 
                 facts {
-                    align-items: center;
-                    gap: $line-gap 16px;
+                    align-self: baseline;
+                    align-items: baseline;
+                    gap: $gap 16px;
+                    margin-bottom: $gap;
                 }
 
-                arcana {
-                    @include numbered-arcana-tag($compact-size);
-                }
-
-                // a heart item gets the line after to itself, as tall as
-                // the level's figures
                 heart-item {
-                    order: 1;
-                    flex-basis: 100%;
                     line-height: 1.2;
                 }
 
-                // narrower than a tablet: who it is, then its stats
-                @include narrower-than(WIDTHS.$tablet) {
-                    row-gap: 2 * $line-gap;
+                @include narrower-than(WIDTHS.$phone) {
+                    arcana {
+                        @include numbered-arcana-tag($compact-size);
+                    }
+
+                    heart-item item {
+                        font-size: $description-size;
+                    }
                 }
 
-                // An iPad upright: its stats beside who it is. Both keep the
-                // same two rows, so the Stats label stands on the name's line
-                // and the stats beside the Arcana's
-                @include wider-than(WIDTHS.$tablet) {
-                    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-                    gap: $line-gap 32px;
+                @include wider-than(WIDTHS.$phone) {
+                    $item-size: 18px;
+                    $label-size: 15px;
 
-                    header,
-                    stats {
-                        grid-row: span 2;
-                        grid-template-rows: subgrid;
-                        row-gap: inherit;
+                    arcana {
+                        @include numbered-arcana-tag($item-size);
                     }
 
-                    name,
-                    stats title {
-                        align-self: baseline;
+                    level,
+                    heart-item title {
+                        font-size: $label-size;
                     }
 
-                    stats attribute {
-                        align-self: start;
+                    level value,
+                    heart-item item {
+                        font-size: $item-size;
                     }
                 }
             }
@@ -397,6 +421,16 @@ main {
             @include wider-than(WIDTHS.$tablet-wide) {
                 display: none;
             }
+
+            @include narrower-than(WIDTHS.$phone) {
+                position: sticky;
+                top: var(--header-height);
+                z-index: $sticky-tab-layer;
+
+                background: $table;
+
+                @include full-width-tabs;
+            }
         }
 
         > battle[hidden],
@@ -426,7 +460,7 @@ main {
             align-content: start;
             gap: 12px;
 
-            @include wider-than(WIDTHS.$tablet-wide) {
+            @include wider-than(WIDTHS.$tablet) {
                 @include taller-than(HEIGHTS.$phone-wide) {
                     overflow: auto;
                 }
@@ -437,6 +471,7 @@ main {
             }
         }
 
+        > battle > stats,
         elemental-affinities {
             margin-bottom: 12px;
         }
@@ -505,6 +540,7 @@ main {
             }
 
             move {
+                position: relative;
                 padding-block: $row-inset;
 
                 @include table-row($dense-row-height);
@@ -561,7 +597,7 @@ main {
 
             @include panel;
 
-            @include wider-than(WIDTHS.$tablet-wide) {
+            @include wider-than(WIDTHS.$tablet) {
                 @include taller-than(HEIGHTS.$phone-wide) {
                     align-self: start;
                     max-height: 100%;
@@ -703,111 +739,6 @@ main {
 
                 title {
                     @include section-label;
-                }
-            }
-        }
-
-        // A recipe is a row of cards: this one and that one. The first
-        // half is wider by half the sign, so both names get the same room
-        pair,
-        fusion {
-            display: grid;
-            grid-template-columns: calc(50% + $sign-size / 2) minmax(0, 1fr);
-            gap: 8px;
-            padding-block: $row-inset;
-
-            @include list-row;
-
-            // what stands between the two: a plus for two ingredients, an
-            // arrow for what a partner makes
-            > :first-child::after {
-                content: "";
-                grid-area: sign;
-
-                @include icon(var(--sign), $sign-size);
-                color: $text-faint;
-            }
-        }
-
-        pair {
-            --sign: #{icon-file("plus")};
-        }
-
-        fusion {
-            --sign: #{icon-file("arrow-right")};
-        }
-
-        // A Persona's card beside its name, with its level under the name:
-        // half a row is too narrow for a long name and a level on one line
-        ingredient,
-        result {
-            display: grid;
-            grid-template:
-                "card name" auto
-                "card level" auto
-                / auto minmax(0, 1fr);
-            align-content: center;
-            align-items: center;
-            gap: 2px 8px;
-
-            &:has(a:active) {
-                background: $raised;
-            }
-
-            compendium-card {
-                grid-area: card;
-            }
-
-            name {
-                grid-area: name;
-
-                @include row-name($compact-size, 1.2);
-                overflow-wrap: anywhere;
-            }
-
-            // the card carries the Arcana's color and emblem
-            arcana {
-                @include unseen;
-            }
-
-            level {
-                grid-area: level;
-
-                @include figures(12px);
-                line-height: 1;
-                color: $text-dim;
-            }
-
-            // which of a recipe's two the player holds shows at a glance:
-            // the level of one not registered steps back with its name
-            compendium-card[data-registered="false"] ~ level {
-                color: $text-faint;
-            }
-        }
-
-        // the first of a row holds the sign after it
-        pair > ingredient:first-child,
-        fusion > ingredient:first-child {
-            grid-template:
-                "card name sign" auto
-                "card level sign" auto
-                / auto minmax(0, 1fr) auto;
-        }
-
-        // A special recipe lists one ingredient to a row, with room for its
-        // level at the row's end
-        special-recipe {
-            display: grid;
-
-            ingredient {
-                grid-template:
-                    "card name level" auto
-                    / auto minmax(0, 1fr) auto;
-
-                @include list-row;
-
-                level {
-                    @include figures(14px);
                 }
             }
         }

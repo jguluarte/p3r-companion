@@ -1,8 +1,8 @@
 <script>
     import { page } from "$app/state";
 
+    import Pair from "./Pair.svelte";
     import FusionGroup from "./Group.svelte";
-    import Ingredient from "./Ingredient.svelte";
 
     let   { persona, ...panel } = $props();
 
@@ -17,11 +17,7 @@
 >
 
     {#snippet row(pair)}
-        <pair>
-            {#each pair as ingredient (ingredient.name)}
-                <Ingredient persona={ingredient} />
-            {/each}
-        </pair>
+        <Pair ingredients={pair} />
     {/snippet}
 
 </FusionGroup>
