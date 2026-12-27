@@ -6,10 +6,10 @@
     const siteOf = (url) => new URL(url).hostname.replace(/^www\./, "");
 </script>
 
-<PageTitle name="Sources" />
+<PageTitle name="Citations" />
 
 <section>
-    <header>Sources</header>
+    <header>Citations</header>
 
     <intro>
         Pages read to build and check the game data, by what each was used for

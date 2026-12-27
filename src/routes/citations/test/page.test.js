@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/svelte";
 
 import { load } from "../+page.js";
-import Sources from "../+page.svelte";
+import Citations from "../+page.svelte";
 
 const data = load();
 
@@ -10,9 +10,9 @@ afterEach(cleanup);
 
 const hrefsOf = (links) => links.map((link) => link.getAttribute("href"));
 
-describe("the Sources page", () => {
+describe("the Citations page", () => {
     test("lists each credit with the links to its sources", () => {
-        render(Sources, { props: { data } });
+        render(Citations, { props: { data } });
 
         const [credits] = screen.getAllByRole("list");
         const items = [...credits.children];
@@ -28,7 +28,7 @@ describe("the Sources page", () => {
     });
 
     test("shows a source by its site's name", () => {
-        render(Sources, { props: { data } });
+        render(Citations, { props: { data } });
 
         const [walkthrough] = screen.getAllByRole("link");
 

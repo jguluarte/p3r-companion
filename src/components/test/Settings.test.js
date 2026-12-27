@@ -13,13 +13,13 @@ const bondRewards = { name: "Show rank 10 Social Bond rewards" };
 afterEach(cleanup);
 
 describe("the Settings", () => {
-    test("link to the Sources page", async () => {
+    test("link to the Citations page", async () => {
         render(Settings, { props: { game: new Game() } });
         await fireEvent.click(screen.getByRole("button", { name: "Settings" }));
 
-        const sources = screen.getByRole("link", { name: "Sources" });
+        const citations = screen.getByRole("link", { name: "Citations" });
 
-        expect(sources.getAttribute("href")).toBe("#/sources");
+        expect(citations.getAttribute("href")).toBe("#/citations");
     });
 });
 

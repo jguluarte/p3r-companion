@@ -1,1 +1,1 @@
-<a href="#/sources">Sources</a>
+<a href="#/citations">Citations</a>
