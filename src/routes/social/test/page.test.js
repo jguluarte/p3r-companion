@@ -111,12 +111,29 @@ describe("the Social page", () => {
 
         expect(linkedPersonas()).toEqual(["Pixie"]);
     });
+});
 
-    test("says to keep playing, while no bond is formed", () => {
+describe("the Social page before the first bond", () => {
+    const keepPlaying = "Keep playing to unlock your first social bond!";
+
+    test("says to keep playing", () => {
         render(Social, { props: { data } });
 
-        expect(document.querySelector("p").textContent).toBe(
-            "Keep playing to unlock your first social bond!",
-        );
+        expect(screen.getAllByText(keepPlaying)).toHaveLength(1);
+    });
+
+    test("lays one card face down where the first bond will be dealt", () => {
+        render(Social, { props: { data } });
+
+        expect(document.querySelectorAll("card-back")).toHaveLength(1);
+    });
+
+    test("gives way to the first bond's card", () => {
+        data.game.activities.complete(foolRank1);
+
+        render(Social, { props: { data } });
+
+        expect(document.querySelectorAll("card-back")).toHaveLength(0);
+        expect(screen.queryByText(keepPlaying)).toBeNull();
     });
 });
