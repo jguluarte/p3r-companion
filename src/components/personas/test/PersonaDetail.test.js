@@ -631,9 +631,9 @@ describe("a Persona's recipes", () => {
 
             const name = fixture.silky.name;
             const link = screen.getByRole("link", { name });
-            const silky = link.closest("ingredient");
+            const silky = within(link.closest("ingredient"));
 
-            expect(silky.dataset.registered).toBe("false");
+            expect(silky.getAllByRole("img", emptySlot)).toHaveLength(1);
         });
 
         test("mark a registered Persona", async () => {
@@ -641,9 +641,9 @@ describe("a Persona's recipes", () => {
 
             const name = fixture.pixie.name;
             const link = screen.getByRole("link", { name });
-            const pixie = link.closest("ingredient");
+            const pixie = within(link.closest("ingredient"));
 
-            expect(pixie.dataset.registered).toBe("true");
+            expect(pixie.getAllByRole("img", filledCard)).toHaveLength(1);
         });
     });
 
@@ -703,9 +703,9 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.jackFrost.name;
             const link = recipes.getByRole("link", { name });
-            const jackFrost = link.closest("result");
+            const jackFrost = within(link.closest("result"));
 
-            expect(jackFrost.dataset.registered).toBe("false");
+            expect(jackFrost.getAllByRole("img", emptySlot)).toHaveLength(1);
         });
 
         test("mark a registered result", async () => {
@@ -713,9 +713,9 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.omoikane.name;
             const link = recipes.getByRole("link", { name });
-            const omoikane = link.closest("result");
+            const omoikane = within(link.closest("result"));
 
-            expect(omoikane.dataset.registered).toBe("true");
+            expect(omoikane.getAllByRole("img", filledCard)).toHaveLength(1);
         });
 
         test("mark a partner not registered", async () => {
@@ -723,9 +723,9 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.silky.name;
             const link = recipes.getByRole("link", { name });
-            const silky = link.closest("ingredient");
+            const silky = within(link.closest("ingredient"));
 
-            expect(silky.dataset.registered).toBe("false");
+            expect(silky.getAllByRole("img", emptySlot)).toHaveLength(1);
         });
     });
 
@@ -908,9 +908,9 @@ describe("a special fusion's recipe", () => {
 
         const name = fixture.kingFrost.name;
         const link = screen.getByRole("link", { name });
-        const kingFrost = link.closest("ingredient");
+        const kingFrost = within(link.closest("ingredient"));
 
-        expect(kingFrost.dataset.registered).toBe("false");
+        expect(kingFrost.getAllByRole("img", emptySlot)).toHaveLength(1);
     });
 
     test("marks a registered ingredient", async () => {
@@ -918,8 +918,8 @@ describe("a special fusion's recipe", () => {
 
         const name = fixture.jackFrost.name;
         const link = screen.getByRole("link", { name });
-        const jackFrost = link.closest("ingredient");
+        const jackFrost = within(link.closest("ingredient"));
 
-        expect(jackFrost.dataset.registered).toBe("true");
+        expect(jackFrost.getAllByRole("img", filledCard)).toHaveLength(1);
     });
 });

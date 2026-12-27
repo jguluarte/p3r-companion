@@ -4,10 +4,13 @@
 @use "widths" as WIDTHS;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 @use "tables" as *;
 @use "tabs" as *;
+@use "tags" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
+@use "icons" as *;
 
 main {
     > persona {
@@ -532,6 +535,138 @@ main {
 
                 description {
                     @include description;
+                }
+            }
+        }
+
+        > prerequisites {
+            display: grid;
+            align-content: start;
+            padding: $panel-inset;
+
+            @include panel;
+
+            title {
+                @include section-label;
+            }
+
+            activity,
+            bond {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 2px 10px;
+                padding-block: 10px;
+
+                @include list-row;
+            }
+
+            date {
+                margin-left: auto;
+
+                @include figures(14px);
+                color: COLOR.$text-dim;
+            }
+
+            activity.completed {
+                @include completed;
+
+                date,
+                time-of-day {
+                    color: COLOR.$text-faint;
+                }
+            }
+
+            arcana {
+                @include arcana-tag($compact-size);
+            }
+        }
+
+        fusions {
+            $list-least-width: 320px;
+            $list-gap: 24px;
+            $both-lists-least-width: 2 * $list-least-width + $list-gap;
+
+            $list-inset: 4px;
+            $list-foot: 8px;
+
+            container: fusions / inline-size;
+            display: grid;
+            grid-template: auto minmax(0, 1fr) / 1fr 1fr;
+            gap: 12px $list-gap;
+            align-content: start;
+
+            tablist {
+                grid-column: 1 / -1;
+            }
+
+            group {
+                grid-column: 1 / -1;
+                display: grid;
+                align-content: start;
+                align-self: start;
+                max-height: 100%;
+                overflow: auto;
+
+                @include wider-than(WIDTHS.$tablet-wide) {
+                    padding: $list-inset $panel-inset $list-foot;
+
+                    @include panel;
+                }
+
+                @include narrower-than(WIDTHS.$tablet-wide) {
+                    margin-inline: -$input-margin;
+                    padding: $list-inset $input-margin $list-foot;
+                }
+
+                &[hidden] {
+                    display: none;
+                }
+            }
+
+            title {
+                display: none;
+            }
+
+            search-field {
+                position: sticky;
+                top: -$list-inset;
+                z-index: 1;
+
+                input {
+                    border-color: COLOR.$panel;
+                }
+            }
+
+            intro {
+                display: flex;
+                align-items: center;
+                min-height: $touch-target;
+
+                @include description;
+            }
+
+            @container fusions (width >= #{$both-lists-least-width}) {
+                tablist {
+                    display: none;
+                }
+
+                group {
+                    grid-row: 1 / -1;
+                    grid-column: auto;
+                    padding-block: 0;
+
+                    &[hidden] {
+                        display: grid;
+                    }
+                }
+
+                search-field {
+                    top: 0;
+                }
+
+                title {
+                    @include section-label;
                 }
             }
         }

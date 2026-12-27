@@ -36,6 +36,31 @@ tablist {
     }
 }
 
+[role="tabpanel"] tablist {
+    gap: 0;
+    padding: 2 * $highlight;
+
+    background: COLOR.$background;
+    border: $box-border;
+    border-radius: calc($touch-target / 2 + 2 * $highlight + $line-width);
+
+    [role="tab"] {
+        flex: 1;
+
+        background: none;
+        border: 0;
+        border-radius: calc($touch-target / 2);
+
+        &[aria-selected="true"] {
+            padding-bottom: 0;
+            color: COLOR.$text-on-fill;
+
+            background: COLOR.$accent;
+            box-shadow: none;
+        }
+    }
+}
+
 @mixin joined-to-its-panel {
     padding-inline: $tab-row-inset;
     margin-bottom: -$line-width;
