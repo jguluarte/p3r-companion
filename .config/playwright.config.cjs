@@ -1,6 +1,9 @@
+const path = require("node:path");
+const { createHash } = require("node:crypto");
 const { devices, defineConfig } = require("@playwright/test");
 
-const port = 8830;
+const checkout = path.resolve(__dirname, "..");
+const port = portOf(checkout);
 
 module.exports = defineConfig({
     testDir: "../src/test",
@@ -15,3 +18,9 @@ module.exports = defineConfig({
         stderr: "ignore",
     },
 });
+
+function portOf(checkout) {
+    const hash = createHash("sha256").update(checkout).digest();
+
+    return 10000 + (hash.readUInt16BE() % 20000);
+}
