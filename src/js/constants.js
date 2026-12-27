@@ -38,14 +38,12 @@ export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
     strList("strength magic endurance agility luck"),
 );
 
-export const [ELEMENT, ELEMENT_ACRONYM] = constantWithAcronyms(
+export const ELEMENT = constantFromList(
     strList("slash strike pierce fire ice elec wind light dark almighty"),
-    { strike: "stk" },
 );
 
-export const [AFFINITY, AFFINITY_ACRONYM] = constantWithAcronyms(
+export const AFFINITY = constantFromList(
     strList("normal weak resist null repel drain"),
-    { normal: "·", weak: "wk", resist: "rs", repel: "rp" },
 );
 
 export const SKILL_TYPE = constantFromList([
