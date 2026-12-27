@@ -11,7 +11,7 @@
     } from "@js/schedule/test/fixtures.js";
 
     import DayEntry from "../Day.svelte";
-    import DaySlice from "../DaySlice.svelte";
+    import TimeSlot from "../TimeSlot.svelte";
     import Activity from "../activities/Activity.svelte";
 
     const { Story } = defineMeta({
@@ -50,9 +50,9 @@
     <main>
         <month>
             <day>
-                <DaySlice timeOfDay={args.activity.time}>
+                <TimeSlot timeOfDay={args.activity.time}>
                     <Activity {...args} />
-                </DaySlice>
+                </TimeSlot>
             </day>
         </month>
     </main>
