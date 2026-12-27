@@ -1,0 +1,127 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+$bar-height: 60px;
+$bar-height-narrow: 56px;
+$tabs-height-narrow: 46px;
+
+$diamond-size: 7px;
+$diamond-rise: 9px;
+$diamond-rise-narrow: 4px;
+
+$tab-inset: $button-inset;
+$tab-inset-narrow: 8px;
+
+@function header-inset($side, $inset: $page-inset) {
+    $widest-page-edge: calc((100% - $page-width-desktop) / 2 + $inset);
+
+    @return max($inset, env(safe-area-inset-#{$side}), $widest-page-edge);
+}
+
+body {
+    app-header {
+        position: sticky;
+        top: 0;
+        z-index: $header-layer;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 8px;
+        padding-inline: header-inset(left) header-inset(right);
+
+        @include narrower-than(WIDTHS.$phone-wide) {
+            padding-inline: header-inset(left, $page-inset-phone)
+                header-inset(right, $page-inset-phone);
+        }
+
+        background: COLOR.$app-header;
+        border-bottom: $hairline;
+
+        group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: $bar-height;
+
+            @include narrower-than(WIDTHS.$tablet) {
+                min-height: $bar-height-narrow;
+            }
+        }
+
+        nav {
+            display: flex;
+            gap: 4px;
+            margin-inline: auto (-$tab-inset);
+
+            @include narrower-than(WIDTHS.$tablet) {
+                flex: 1 0 100%;
+                justify-content: space-between;
+                margin-inline: -$tab-inset-narrow;
+            }
+
+            a {
+                $current: '[aria-current="page"]';
+
+                position: relative;
+                display: grid;
+                place-items: center;
+                height: $bar-height;
+                padding: 0 $tab-inset;
+
+                font: italic 700 20px/1 $serif;
+                letter-spacing: 0.01em;
+                color: COLOR.$text-dim;
+
+                &:hover,
+                &:focus-visible,
+                &:active {
+                    color: COLOR.$text-bright;
+                }
+
+                &#{$current} {
+                    color: COLOR.$text-bright;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        bottom: $diamond-rise;
+                        left: calc(50% - $diamond-size / 2);
+                        width: $diamond-size;
+                        height: $diamond-size;
+
+                        background: COLOR.$accent;
+                        rotate: 45deg;
+                    }
+                }
+
+                @include narrower-than(WIDTHS.$tablet) {
+                    height: $tabs-height-narrow;
+                    padding: 0 $tab-inset-narrow;
+                    font-size: 19px;
+
+                    &#{$current}::after {
+                        bottom: $diamond-rise-narrow;
+                    }
+                }
+            }
+        }
+
+        .game-state {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px;
+
+            background: none;
+            border-color: COLOR.$line;
+
+            date {
+                @include date(22px);
+            }
+        }
+    }
+}
