@@ -32,7 +32,7 @@
     </main>
 {/snippet}
 
-<Story name="Default" asChild>
+<Story name="Every Arcana" asChild>
     {@render inDay({ arcanas: [...page.data.arcana.keys()] })}
 </Story>
 <Story name="Fool" args={{ arcanas: ["fool"] }} />

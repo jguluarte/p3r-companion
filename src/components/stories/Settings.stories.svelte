@@ -54,9 +54,23 @@
     }
 </script>
 
-<Story name="Default" args={{ game }} />
-<Story name="Show completed setting on" args={{ game: showingCompleted }} />
+<Story name="Owned DLC packs" args={{ game }} />
+
+<Story
+    name="settings.shouldShowCompleted = true"
+    args={{ game: showingCompleted }}
+/>
+
 <Story name="Last saved" args={{ game: savedLastNight }} />
-<Story name="DLC Personas shown" args={{ game: showingDLCPersonas }} />
-<Story name="All spoilers shown" args={{ game: showingAll }} />
+
+<Story
+    name="settings.shouldShowDLCPersonas = true"
+    args={{ game: showingDLCPersonas }}
+/>
+
+<Story
+    name="settings.spoilers.shouldShowAll = true"
+    args={{ game: showingAll }}
+/>
+
 <Story name="Social Bond formed" args={{ game: foolFormed }} />

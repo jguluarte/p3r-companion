@@ -101,7 +101,7 @@
     }
 </script>
 
-<Story name="Default" asChild>
+<Story name="Plain, stat, story and Social Link" asChild>
     <main>
         <Month days={[edges]} />
     </main>
@@ -200,7 +200,7 @@
 </Story>
 
 <Story
-    name="Acquired Personas, Show completed setting on"
+    name="Acquired Personas, settings.shouldShowCompleted = true"
     parameters={acquired(pixieShown)}
     asChild
 >

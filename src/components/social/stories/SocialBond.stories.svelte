@@ -47,7 +47,10 @@
 
 <Story name="Default" parameters={inGame(newGame)} />
 
-<Story name="Reward shown" parameters={inGame(showingRewards)} />
+<Story
+    name="settings.spoilers.shouldShowBondRewards = true"
+    parameters={inGame(showingRewards)}
+/>
 
 <Story
     name="Reward with an item"
