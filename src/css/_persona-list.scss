@@ -140,7 +140,7 @@ persona-list {
         $name-backdrop: color-mix(
             in oklab,
             var(--row-surface),
-            transparent 20%
+            transparent 30%
         );
 
         grid-template-columns: $narrow-columns;
