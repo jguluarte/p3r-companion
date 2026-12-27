@@ -166,7 +166,9 @@ main {
 
                 // at least a card's shape, and as much taller as its stats
                 // need
-                min-height: calc($card-width * $card-tall / $card-wide);
+                min-height: calc(
+                    $card-width * $card-ratio-height / $card-ratio-width
+                );
 
                 @include card;
 

@@ -4,10 +4,6 @@
 
 $line-width: 1px;
 
-// TODO(#237 review): these variables stay, but their names need more
-// scrutiny in the quality naming pass. `$card-wide` and `$card-tall`, for
-// one, read as sizes, and are the two sides of the card's 5:7 ratio
-// between rows
 $hairline: $line-width solid $edge;
 
 // under a table's column headers
@@ -34,9 +30,8 @@ $frame-radius: 6px;
 $panel-inset: 16px;
 $tray-inset: 20px;
 
-// Five wide to seven tall, as a playing card is
-$card-wide: 5;
-$card-tall: 7;
+$card-ratio-width: 5;
+$card-ratio-height: 7;
 
 // TODO(#237 review): "card" here is the tarot card of this design, never a
 // general container. `card` frames the Persona page's card and the Social
@@ -47,7 +42,7 @@ $card-tall: 7;
 // the settings and the save conflict dialog: there "card" is the general
 // term, and gets renamed
 @mixin card-shape {
-    aspect-ratio: #{$card-wide} / #{$card-tall};
+    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
 }
 
 // a card small enough to lead a row, its edge inside its size
@@ -56,7 +51,7 @@ $small-card-width: 20px;
 @mixin small-card {
     box-sizing: border-box;
     width: $small-card-width;
-    height: math.div($small-card-width * $card-tall, $card-wide);
+    height: math.div($small-card-width * $card-ratio-height, $card-ratio-width);
 
     border-radius: $small-card-radius;
 }
