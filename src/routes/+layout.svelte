@@ -12,7 +12,6 @@
     const game = $derived(data.game);
     const saveFile = $derived(data.saveFile);
 
-    // the page behind the prompt of a save conflict is out of reach
     const isBehindPrompt = $derived(Boolean(saveFile.conflict));
 
     let main;

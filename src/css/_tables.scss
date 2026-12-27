@@ -5,7 +5,6 @@
 @use "type" as *;
 @use "surfaces" as *;
 
-// This styles the first entry as a table header
 :is(persona-list, skill-list) columns {
     position: sticky;
     top: var(--header-height);
@@ -63,8 +62,6 @@
     }
 }
 
-// Any row whose <name> holds a link opens that page wherever it is pressed.
-// This matches every such row in the app, wanted or not
 :has(> name a) {
     position: relative;
 
