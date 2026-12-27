@@ -87,7 +87,7 @@ month {
         border-top: $hairline;
 
         // a phone has no margin: the date heads the day in a row of its own
-        @include narrower-than(WIDTHS.$phone) {
+        @include narrower-than(WIDTHS.$phone-wide) {
             grid-template-columns: minmax(0, 1fr);
             padding-top: 8px;
         }
@@ -103,7 +103,7 @@ month {
             gap: 2px;
             padding-top: 7px;
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-row: 1;
                 flex-direction: row;
                 align-items: baseline;
@@ -152,7 +152,7 @@ month {
             text-wrap: balance;
 
             // one line on the date's baseline
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 min-height: 0;
                 margin: 0 0 0 auto;
                 padding: 0;
@@ -173,7 +173,7 @@ month {
                 grid-template-columns: $time-column-upright minmax(0, 1fr);
             }
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-column: 1 / -1;
                 display: block;
             }
@@ -187,12 +187,12 @@ month {
                 padding-top: $line-inset;
                 line-height: $check-box-size;
 
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     padding-top: 8px;
                 }
             }
 
-            @include wider-than(WIDTHS.$phone) {
+            @include wider-than(WIDTHS.$phone-wide) {
                 > time-of-day {
                     transition-property: padding-top, line-height;
 
@@ -274,7 +274,7 @@ month {
                 min-height: $check-box-size;
 
                 // on a phone a line's tags are its first row
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     flex-basis: 100%;
                 }
 

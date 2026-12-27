@@ -34,7 +34,7 @@ $underline-offset: 4px;
     letter-spacing: 0.005em;
     color: $text-bright;
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         font-size: 28px;
     }
 }

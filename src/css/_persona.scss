@@ -458,7 +458,7 @@ main {
             column-gap: 14px;
 
             // on a phone what a move does runs under its name
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-template-columns: $learned [name effect] 1fr [cost] auto;
             }
 
@@ -501,7 +501,7 @@ main {
                 @include column-label;
                 border-bottom: $rule;
 
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     description {
                         display: none;
                     }

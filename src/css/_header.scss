@@ -60,7 +60,7 @@ body {
         gap: 0 8px;
         padding-inline: header-inset(left) header-inset(right);
 
-        @include narrower-than(WIDTHS.$phone) {
+        @include narrower-than(WIDTHS.$phone-wide) {
             padding-inline: header-inset(left, $page-inset-phone)
                 header-inset(right, $page-inset-phone);
         }

@@ -24,7 +24,7 @@ save-conflict {
 
     @include tray;
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         grid-template-columns: 1fr;
     }
 
