@@ -68,10 +68,6 @@ $pale-cyan: #87cedf;
     @return color-mix(in oklab, $color $amount, $base);
 }
 
-$muted: 65%;
-$soft: 80%;
-$bright: 90%;
-
 $background: $midnight;
 $app-header: $deep-navy;
 
