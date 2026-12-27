@@ -74,7 +74,7 @@ persona-list {
             grid-column: card / tags;
             contain: inline-size;
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-column: 1 / -1;
             }
         }
@@ -136,7 +136,7 @@ persona-list {
         }
     }
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         $name-backdrop: color-mix(
             in oklab,
             var(--row-surface),

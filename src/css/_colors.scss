@@ -78,6 +78,10 @@ $muted: 65%;
 // surface that sits higher, so a card reads as lifted without a shadow
 $table: $midnight;
 $rail: $deep-navy;
+
+// TODO(#237 review): the role colors, these two with `$table`, `$rail` and
+// `$raised`, get `color-` names, such as `$color-card-face`
+$panel-fill: $navy;
 $card-face: $navy;
 $raised: $dusk-navy;
 

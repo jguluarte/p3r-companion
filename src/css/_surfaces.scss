@@ -1,13 +1,7 @@
-@use "sass:math";
 @use "colors" as *;
-@use "layout" as *;
 
 $line-width: 1px;
 
-// TODO(#237 review): these variables stay, but their names need more
-// scrutiny in the quality naming pass. `$card-wide` and `$card-tall`, for
-// one, read as sizes, and are the two sides of the card's 5:7 ratio
-// between rows
 $hairline: $line-width solid $edge;
 
 // under a table's column headers
@@ -17,107 +11,31 @@ $rule: 2px solid $edge-strong;
 $box-border: $line-width solid $edge-strong;
 
 $tag-radius: 2px;
-$small-card-radius: 3px;
 $check-box-radius: 4px;
 $input-radius: 6px;
 $button-radius: 8px;
 
 // either side of the words of a button or a tab
 $button-inset: 18px;
-$card-radius: 10px;
+$panel-radius: 10px;
 $tray-radius: 12px;
-
-// a card's printed inner frame line, this far in from its edge
-$frame-inset: 5px;
-$frame-radius: 6px;
 
 $panel-inset: 16px;
 $tray-inset: 20px;
 
-// Five wide to seven tall, as a playing card is
-$card-wide: 5;
-$card-tall: 7;
-
-// TODO(#237 review): "card" here is the tarot card of this design, never a
-// general container. `card` frames the Persona page's card and the Social
-// Link card in their Arcana's color; `card-shape`, `small-card` and
-// `card-back` are that card's ratio, its small size and its back. The names
-// can stay, and may sit better in an SCSS module for the tarot card. Outside
-// that card, `$card-face` and `$card-radius` also dress panels, trays, tabs,
-// the settings and the save conflict dialog: there "card" is the general
-// term, and gets renamed
-@mixin card-shape {
-    aspect-ratio: #{$card-wide} / #{$card-tall};
-}
-
-// a card small enough to lead a row, its edge inside its size
-$small-card-width: 20px;
-
-@mixin small-card {
-    box-sizing: border-box;
-    width: $small-card-width;
-    height: math.div($small-card-width * $card-tall, $card-wide);
-
-    border-radius: $small-card-radius;
-}
-
-// A card of the deck: its face, a frame in its Arcana's color and a printed
-// frame line inside that. Only what belongs to an Arcana is a card
-@mixin card {
-    position: relative;
-
-    background: $card-face;
-    border: 1px solid tint(var(--arcana-color), 60%, $card-face);
-    border-radius: $card-radius;
-
-    &::before {
-        content: "";
-        position: absolute;
-        inset: $frame-inset;
-
-        border: 1px solid tint(var(--arcana-color), 30%, $card-face);
-        border-radius: $frame-radius;
-        pointer-events: none;
-    }
-}
-
-// A card's back: two crossed sets of lines $spacing apart. What the page
-// hides, or doesn't have yet, lies face down
-@mixin card-back($spacing, $line) {
-    $lines:
-        $line 0 1px,
-        transparent 1px $spacing;
-
-    background:
-        repeating-linear-gradient(45deg, $lines),
-        repeating-linear-gradient(-45deg, $lines), $rail;
-    border: $box-border;
-}
-
-// TODO(#237 review): `panel`, `tray` and `centered-box` may be fine. In the
-// quality naming pass, check that each is the right name
 // What a row of page tabs is joined to. What is drawn as one sets its own
 // inset
 @mixin panel {
-    background: $card-face;
+    background: $panel-fill;
     border: $box-border;
-    border-radius: $card-radius;
+    border-radius: $panel-radius;
 }
 
 // A surface drawn above the page, such as the settings. What is drawn as one
 // sets its own inset
 @mixin tray {
-    background: $card-face;
+    background: $panel-fill;
     border: $box-border;
     border-radius: $tray-radius;
     box-shadow: 0 24px 60px $shadow;
-}
-
-// a box centered over the overlay, a page inset from the screen's edges
-@mixin centered-box($widest) {
-    position: fixed;
-    inset: 0 $page-inset-phone;
-    height: fit-content;
-    max-width: $widest;
-    margin: auto;
 }

@@ -95,7 +95,7 @@ main {
                 "panel" auto
                 / minmax(0, 1fr);
 
-            @include wider-than(WIDTHS.$phone) {
+            @include wider-than(WIDTHS.$phone-wide) {
                 column-gap: 32px;
                 grid-template:
                     "nameplate profile tabs" auto
@@ -136,7 +136,7 @@ main {
                 compendium-card {
                     width: auto;
                     height: 1lh;
-                    aspect-ratio: #{$card-wide} / #{$card-tall};
+                    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
                 }
             }
 
@@ -199,7 +199,9 @@ main {
 
                 // at least a card's shape, and as much taller as its stats
                 // need
-                min-height: calc($card-width * $card-tall / $card-wide);
+                min-height: calc(
+                    $card-width * $card-ratio-height / $card-ratio-width
+                );
 
                 @include card;
 
@@ -282,7 +284,7 @@ main {
                     line-height: 1.2;
                 }
 
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
                         @include numbered-arcana-tag($compact-size);
                     }
@@ -292,7 +294,7 @@ main {
                     }
                 }
 
-                @include wider-than(WIDTHS.$phone) {
+                @include wider-than(WIDTHS.$phone-wide) {
                     $item-size: 18px;
                     $label-size: 15px;
 
@@ -421,7 +423,7 @@ main {
                 display: none;
             }
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 position: sticky;
                 top: var(--header-height);
                 z-index: $sticky-tab-layer;
@@ -488,7 +490,7 @@ main {
             column-gap: 14px;
 
             // on a phone what a move does runs under its name
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-template-columns: $learned [name effect] 1fr [cost] auto;
             }
 
@@ -531,7 +533,7 @@ main {
                 @include column-label;
                 border-bottom: $rule;
 
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     description {
                         display: none;
                     }
@@ -703,7 +705,7 @@ main {
                 top: -$list-inset;
                 z-index: 1;
 
-                border-color: $card-face;
+                border-color: $panel-fill;
             }
 
             // as tall as the search, so the rows start level in both lists

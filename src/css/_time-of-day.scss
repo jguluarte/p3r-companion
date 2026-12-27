@@ -1,9 +1,7 @@
 @use "sass:map";
 @use "colors" as *;
-@use "type" as *;
 
 time-of-day {
-    @include margin-note;
     white-space: nowrap;
 
     &[data-time="dark_hour"] {

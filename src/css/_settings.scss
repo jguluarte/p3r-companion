@@ -45,7 +45,7 @@ app-header {
 
     // wider than a phone the settings have no overlay under them
     overlay:has(+ settings) {
-        @include wider-than(WIDTHS.$phone) {
+        @include wider-than(WIDTHS.$phone-wide) {
             display: none;
         }
     }
