@@ -55,6 +55,31 @@ test.describe("a new game", () => {
         await expect(recipes.first()).toBeVisible();
     });
 
+    test.describe("on a phone", () => {
+        test.use({ viewport: devices["iPhone 13"].viewport });
+
+        test("carries a Persona's name under the header", async ({ page }) => {
+            await page.getByRole("link", { name: "Personas" }).click();
+            await page.getByRole("link", { name: "Jack Frost" }).click();
+
+            const main = page.getByRole("main");
+            const header = page.locator("app-header");
+            const nameInHeader = header.locator("page-name");
+            const name = main.getByText("Jack Frost").first();
+
+            const footOf = (element) => element.getBoundingClientRect().bottom;
+            const headerFoot = await header.evaluate(footOf);
+            const nameFoot = await name.evaluate(footOf);
+            const scrollPageBy = (y) => page.evaluate((y) => scrollBy(0, y), y);
+
+            await scrollPageBy(nameFoot - headerFoot + 2);
+            await expect(nameInHeader).toHaveText("Jack Frost");
+
+            await scrollPageBy(-4);
+            await expect(nameInHeader).toHaveCount(0);
+        });
+    });
+
     test("has formed no Social Bond yet", async ({ page }) => {
         await page.getByRole("link", { name: "Social" }).click();
 

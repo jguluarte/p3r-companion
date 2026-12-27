@@ -153,3 +153,12 @@ body {
         }
     }
 }
+
+name:has(> header-edge) {
+    position: relative;
+}
+
+header-edge {
+    position: absolute;
+    bottom: var(--header-height);
+}

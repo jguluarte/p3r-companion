@@ -6,31 +6,15 @@ import { prefersReducedMotion } from "svelte/motion";
 class NameInHeader {
     current = $state();
 
-    // Attached to the element that shows the page's name. Under the header
-    // is out of view, so the header's height is left out of what is watched
     whenOutOfView = (name) => (element) => {
-        let observer;
+        const observer = new IntersectionObserver(([{ isIntersecting }]) => {
+            this.current = isIntersecting ? undefined : name;
+        });
 
-        const watch = () => {
-            const style = getComputedStyle(element);
-            const headerHeight = style.getPropertyValue("--header-height");
-            const underHeader = `-${headerHeight} 0px 0px 0px`;
-
-            observer = new IntersectionObserver(
-                ([{ isIntersecting }]) => {
-                    this.current = isIntersecting ? undefined : name;
-                },
-                { rootMargin: underHeader },
-            );
-
-            observer.observe(element);
-        };
-
-        const frame = requestAnimationFrame(watch);
+        observer.observe(element);
 
         return () => {
-            cancelAnimationFrame(frame);
-            observer?.disconnect();
+            observer.disconnect();
 
             this.current = undefined;
         };

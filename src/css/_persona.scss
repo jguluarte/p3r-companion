@@ -162,7 +162,7 @@ main {
                 grid-template-rows: 1fr auto;
                 gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
-                overflow: clip;
+                overflow-x: clip;
 
                 // at least a card's shape, and as much taller as its stats
                 // need
