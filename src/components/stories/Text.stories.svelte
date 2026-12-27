@@ -8,7 +8,7 @@
     import Month from "../schedule/Month.svelte";
     import PersonaList from "../personas/PersonaList.svelte";
 
-    const { Story } = defineMeta({ title: "Text", ...defaultView() });
+    const { Story } = defineMeta({ title: "Schedule/Text", ...defaultView() });
 </script>
 
 <Story name="Titles" asChild>

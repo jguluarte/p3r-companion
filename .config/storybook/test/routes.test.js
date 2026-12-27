@@ -6,13 +6,16 @@ describe("the story a link opens", () => {
     test("a header tab opens its page's story", () => {
         const story = storyFor("#/social");
 
-        expect(story).toEqual({ id: "social-page--no-bond-formed", args: {} });
+        expect(story).toEqual({
+            id: "social-socialpage--no-bond-formed",
+            args: {},
+        });
     });
 
     test("the Schedule tab opens the Schedule page's story", () => {
         const story = storyFor("#/");
 
-        expect(story.id).toBe("schedule-page--completed-hidden");
+        expect(story.id).toBe("schedule-schedulepage--completed-hidden");
     });
 
     test("a Persona's link opens the Persona page showing that Persona", () => {
@@ -28,7 +31,7 @@ describe("the story a link opens", () => {
         const story = storyFor("#/skills/Agi");
 
         expect(story).toEqual({
-            id: "skill-page--learned-by-personas",
+            id: "skills-skillpage--learned-by-personas",
             args: { name: "Agi" },
         });
     });
@@ -36,6 +39,6 @@ describe("the story a link opens", () => {
     test("the Personas tab opens the list of Personas", () => {
         const story = storyFor("#/personas");
 
-        expect(story.id).toBe("personas-page--every-persona");
+        expect(story.id).toBe("personas-personaspage--every-persona");
     });
 });

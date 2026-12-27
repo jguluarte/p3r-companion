@@ -14,7 +14,10 @@
 
     import Month from "../Month.svelte";
 
-    const { Story } = defineMeta({ title: "Activity types", ...defaultView() });
+    const { Story } = defineMeta({
+        title: "Schedule/ActivityTypes",
+        ...defaultView(),
+    });
 
     const date = new Date("2009-04-21");
 

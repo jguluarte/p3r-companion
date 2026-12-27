@@ -6,7 +6,10 @@
 
     import Day from "../../Day.svelte";
 
-    const { Story } = defineMeta({ title: "Tags/Story", ...defaultView() });
+    const { Story } = defineMeta({
+        title: "Schedule/Tags/Story",
+        ...defaultView(),
+    });
 
     const date = new Date("2009-04-21");
     const evening = [{ story: true, text: "A story event" }];

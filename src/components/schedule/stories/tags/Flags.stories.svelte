@@ -8,7 +8,10 @@
 
     import Day from "../../Day.svelte";
 
-    const { Story } = defineMeta({ title: "Tags/Flags", ...defaultView() });
+    const { Story } = defineMeta({
+        title: "Schedule/Tags/Flags",
+        ...defaultView(),
+    });
 
     const date = new Date("2009-04-21");
 

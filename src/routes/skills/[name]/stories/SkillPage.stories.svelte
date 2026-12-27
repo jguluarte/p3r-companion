@@ -31,7 +31,7 @@
     const skillPage = { route: { id: "/skills/[name]" }, data: { game } };
 
     const { Story } = defineMeta({
-        title: "Skill page",
+        title: "Skills/SkillPage",
         render: onItsPage,
         ...defaultView({
             sveltekit_experimental: { state: { page: skillPage } },

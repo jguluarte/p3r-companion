@@ -10,7 +10,7 @@
     const game = new Game({ schedule: april21.activities });
 
     const { Story } = defineMeta({
-        title: "Header",
+        title: "Header/Header",
         component: Header,
         args: { game, showActiveSchedule() {} },
         ...defaultView(),

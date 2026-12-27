@@ -7,7 +7,10 @@
 
     import Day from "../Day.svelte";
 
-    const { Story } = defineMeta({ title: "Time of day", ...defaultView() });
+    const { Story } = defineMeta({
+        title: "Schedule/TimeOfDay",
+        ...defaultView(),
+    });
 
     const date = new Date("2009-04-21");
     const activities = [{ text: "An activity" }];

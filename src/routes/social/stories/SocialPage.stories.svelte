@@ -48,7 +48,7 @@
     const aprilBondsFormed = gameHaving(aprilRankUps);
 
     const { Story } = defineMeta({
-        title: "Social page",
+        title: "Social/SocialPage",
         render: onItsPage,
         ...defaultView(),
     });

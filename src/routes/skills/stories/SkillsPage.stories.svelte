@@ -12,7 +12,7 @@
     const onSkills = { state: { page: { route: { id: "/skills" } } } };
 
     const { Story } = defineMeta({
-        title: "Skills page",
+        title: "Skills/SkillsPage",
         render: onItsPage,
         ...defaultView({ sveltekit_experimental: onSkills }),
     });

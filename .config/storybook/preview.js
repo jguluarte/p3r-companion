@@ -71,6 +71,44 @@ export default {
     parameters: {
         layout: "fullscreen",
 
+        options: {
+            storySort: {
+                order: [
+                    "Header",
+                    "Schedule",
+                    [
+                        "SchedulePage",
+                        "SaveConflict",
+                        "Month",
+                        "Day",
+                        "TimeOfDay",
+                        "Activity",
+                        "ActivityTypes",
+                        "Tags",
+                        "Text",
+                    ],
+                    "Social",
+                    ["SocialPage", "SocialBond"],
+                    "Personas",
+                    [
+                        "PersonasPage",
+                        "PersonaList",
+                        "PersonaListEntry",
+                        "Tags",
+                        "PersonaDetail",
+                        "Stats",
+                        "ElementalAffinities",
+                        "Moveset",
+                        "Fusions",
+                    ],
+                    "Skills",
+                    ["SkillsPage", "SkillPage"],
+                    "Settings",
+                    ["Settings", "CitationsPage"],
+                ],
+            },
+        },
+
         sveltekit_experimental: {
             state: { page: { data } },
             navigation: firstLoad,

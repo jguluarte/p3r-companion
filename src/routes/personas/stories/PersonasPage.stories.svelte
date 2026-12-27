@@ -36,7 +36,7 @@
     const pixieRegistered = { data: { game: withPixie } };
 
     const { Story } = defineMeta({
-        title: "Personas page",
+        title: "Personas/PersonasPage",
         render: onItsPage,
         ...defaultView({
             sveltekit_experimental: { state: { page: personasPage } },

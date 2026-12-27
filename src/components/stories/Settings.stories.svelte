@@ -10,7 +10,7 @@
     import Header from "../Header.svelte";
 
     const { Story } = defineMeta({
-        title: "Settings",
+        title: "Settings/Settings",
         component: Header,
         args: { showActiveSchedule() {} },
         play: openSettings,

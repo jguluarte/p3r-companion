@@ -91,7 +91,7 @@
     }
 
     const { Story } = defineMeta({
-        title: "Schedule page",
+        title: "Schedule/SchedulePage",
         render: onItsPage,
         ...defaultView(),
     });
