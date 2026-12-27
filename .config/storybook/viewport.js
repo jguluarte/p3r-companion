@@ -14,8 +14,8 @@ export const computer = screen("Computer", 1440, 900);
 export const all = {
     iPhone,
     iPadPortrait,
-    iPadLandscape,
     iPhoneLandscape,
+    iPadLandscape,
     computer,
 };
 
