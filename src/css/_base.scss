@@ -121,6 +121,7 @@ message {
 }
 
 weekday,
+today,
 time-of-day {
     font: italic 400 list.slash($compact-size, 1.2) $note-serif;
     color: COLOR.$text-dim;

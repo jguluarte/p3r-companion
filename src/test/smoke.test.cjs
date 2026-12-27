@@ -5,10 +5,10 @@ test.describe("a new game", () => {
         await page.goto("index.html");
     });
 
-    test("opens on the first month without an error", async ({ page }) => {
-        const firstMonth = page.locator("month > header").first();
+    test("opens on the first day without an error", async ({ page }) => {
+        const firstDay = page.locator("month day date").first();
 
-        await expect(firstMonth).toHaveText("April 2009");
+        await expect(firstDay).toHaveText("4/8");
 
         const logged = await page.consoleMessages();
         const errors = logged.filter((message) => message.type() === "error");

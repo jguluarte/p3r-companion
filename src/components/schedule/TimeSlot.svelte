@@ -2,14 +2,17 @@
     import { leave } from "./completed-filter.svelte.js";
     import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
 
-    let { timeOfDay, children } = $props();
-    const header = $derived( TIME_OF_DAY_TEXT[timeOfDay] );
+    let { timeOfDay, control, children } = $props();
+    const timeOfDayText = $derived(TIME_OF_DAY_TEXT[timeOfDay]);
 </script>
 
-<time-of-day data-time={timeOfDay} out:leave>
-    <header>{header}</header>
+<time-slot out:leave>
+    <header>
+        <time-of-day data-time={timeOfDay}>{timeOfDayText}</time-of-day>
+        {@render control?.()}
+    </header>
 
     <activities>
         {@render children?.()}
     </activities>
-</time-of-day>
+</time-slot>

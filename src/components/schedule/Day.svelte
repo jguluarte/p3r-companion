@@ -16,6 +16,8 @@
     const date = $derived(day.date.toLocaleDateString(LOCALE, MONTH_DAY));
     const weekday = $derived(day.date.toLocaleDateString(LOCALE, weekdayOnly));
 
+    const isToday = $derived(filter.isCurrentDay(day));
+
     const timeSlots = $derived(day.timeSlots.filter(hasActivityToShow));
     const activitiesToShow = ({ activities }) => activities.filter(shouldShow);
 
@@ -32,17 +34,28 @@
 
 </script>
 
-<day out:leave>
-    <header>{date} <weekday>{weekday}</weekday></header>
-
+{#snippet showCompleted()}
     {#if filter.shouldOfferShowCompleted(day)}
         <button aria-expanded={isShowingCompleted} {onclick}>
             {buttonText}
         </button>
     {/if}
+{/snippet}
 
-    {#each timeSlots as timeSlot (timeSlot.time)}
-        <TimeSlot timeOfDay={timeSlot.time}>
+<day aria-current={isToday ? "date" : undefined} out:leave>
+    <header>
+        <date>{date}</date>
+        <weekday>{weekday}</weekday>
+
+        {#if isToday}
+            <today>today</today>
+        {/if}
+    </header>
+
+    {#each timeSlots as timeSlot, i (timeSlot.time)}
+        {@const control = i === 0 ? showCompleted : undefined}
+
+        <TimeSlot timeOfDay={timeSlot.time} {control}>
             {#each activitiesToShow(timeSlot) as activity (activity.id)}
                 <Activity {activity} />
             {/each}
