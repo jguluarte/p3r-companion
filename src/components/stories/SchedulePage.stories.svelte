@@ -128,6 +128,11 @@
 />
 
 <Story
+    name="Completed by registering, hidden"
+    parameters={onSchedule(registered, fixtureDays)}
+/>
+
+<Story
     name="Completed by registering, shown on the current day"
     parameters={onSchedule(registered, fixtureDays)}
     play={showCurrentDayCompleted}

@@ -15,6 +15,7 @@ $figures: "DIN Alternate", "Avenir Next Condensed", system-ui, sans-serif;
 $body-size: 16px;
 $body-line-height: 1.45;
 
+$date-size: 28px;
 $compact-size: 15px;
 $description-size: 14px;
 $field-label-size: 13px;
@@ -36,7 +37,7 @@ $underline-offset: 4px;
     color: $text-bright;
 }
 
-@mixin date($size: 28px) {
+@mixin date($size: $date-size) {
     font: 700 list.slash($size, 1) $serif;
     font-variant-numeric: lining-nums;
     color: $text-bright;

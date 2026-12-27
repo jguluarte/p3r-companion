@@ -34,6 +34,14 @@
 
 </script>
 
+{#snippet showCompleted()}
+    {#if filter.shouldOfferShowCompleted(day)}
+        <button aria-expanded={isShowingCompleted} {onclick}>
+            {buttonText}
+        </button>
+    {/if}
+{/snippet}
+
 <day aria-current={isToday ? "date" : undefined} out:leave>
     <header>
         <date>{date}</date>
@@ -42,16 +50,12 @@
         {#if isToday}
             <today>today</today>
         {/if}
-
-        {#if filter.shouldOfferShowCompleted(day)}
-            <button aria-expanded={isShowingCompleted} {onclick}>
-                {buttonText}
-            </button>
-        {/if}
     </header>
 
-    {#each timeSlots as timeSlot (timeSlot.time)}
-        <TimeSlot timeOfDay={timeSlot.time}>
+    {#each timeSlots as timeSlot, i (timeSlot.time)}
+        {@const control = i === 0 ? showCompleted : undefined}
+
+        <TimeSlot timeOfDay={timeSlot.time} {control}>
             {#each activitiesToShow(timeSlot) as activity (activity.id)}
                 <Activity {activity} />
             {/each}
