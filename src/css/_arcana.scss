@@ -75,7 +75,8 @@ $small-card-width: 20px;
     position: relative;
 
     background: COLOR.$card-face;
-    border: 1px solid COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+    border: $line-width solid
+        COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
     border-radius: $card-radius;
 
     &::before {
@@ -83,7 +84,8 @@ $small-card-width: 20px;
         position: absolute;
         inset: $frame-inset;
 
-        border: 1px solid COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
+        border: $line-width solid
+            COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
         border-radius: $frame-radius;
         pointer-events: none;
     }
@@ -176,7 +178,7 @@ compendium-card {
 
     color: $slot-color;
 
-    border: 1px dashed $slot-color;
+    border: $line-width dashed $slot-color;
 
     &::before {
         content: "";

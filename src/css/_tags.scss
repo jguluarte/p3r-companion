@@ -39,12 +39,12 @@ $pennant-notch: 6px;
     $place-color: COLOR.tint(var(--tag-color), STRENGTH.$soft);
 
     color: $place-color;
-    box-shadow: inset 0 0 0 1px COLOR.tint($place-color, 70%);
+    box-shadow: inset 0 0 0 $line-width COLOR.tint($place-color, 70%);
 }
 
 @mixin dlc-tag {
     color: COLOR.$dlc;
     box-shadow: none;
-    outline: 1px dashed COLOR.$dlc;
-    outline-offset: -1px;
+    outline: $line-width dashed COLOR.$dlc;
+    outline-offset: -$line-width;
 }

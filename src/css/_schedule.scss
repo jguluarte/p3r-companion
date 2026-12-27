@@ -180,7 +180,7 @@ month {
             }
 
             & + time-slot {
-                border-top: 1px solid COLOR.$line-faint;
+                border-top: $line-width solid COLOR.$line-faint;
             }
 
             > header {
@@ -422,7 +422,7 @@ month {
                     inset: calc($dealt-gap / 2) (-$dealt-inset);
 
                     background: COLOR.$card-face;
-                    border: 1px solid $frame;
+                    border: $line-width solid $frame;
                     border-radius: $button-radius;
                     transition-property: inset;
 
