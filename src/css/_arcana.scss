@@ -2,7 +2,7 @@
 @use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
-@use "strengths" as STRENGTH;
+@use "opacities" as OPACITY;
 @use "type" as *;
 @use "surfaces" as *;
 @use "icons" as *;
@@ -168,7 +168,7 @@ index {
 
 compendium-card {
     $emblem-size: 14px;
-    $slot-color: COLOR.tint(var(--arcana-color), STRENGTH.$muted);
+    $slot-color: COLOR.tint(var(--arcana-color), OPACITY.$muted);
 
     display: inline-grid;
     flex: none;

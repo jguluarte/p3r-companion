@@ -2,7 +2,7 @@
 @use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
-@use "strengths" as STRENGTH;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -359,7 +359,7 @@ month {
                 }
 
                 &:is(#{$arcana}) {
-                    opacity: STRENGTH.$bright;
+                    opacity: OPACITY.$bright;
 
                     @include arcana-tag($body-size);
                     font-family: $note-serif;
@@ -400,7 +400,7 @@ month {
             &[data-arcana] {
                 --rank-color: #{COLOR.tint(
                         var(--arcana-color),
-                        STRENGTH.$bright
+                        OPACITY.$bright
                     )};
             }
 

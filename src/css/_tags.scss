@@ -1,5 +1,5 @@
 @use "colors" as COLOR;
-@use "strengths" as STRENGTH;
+@use "opacities" as OPACITY;
 @use "type" as *;
 @use "surfaces" as *;
 
@@ -23,7 +23,7 @@ $pennant-notch: 6px;
 
 @mixin filled-tag {
     color: COLOR.$text-on-fill;
-    background: COLOR.tint(var(--tag-color), STRENGTH.$soft);
+    background: COLOR.tint(var(--tag-color), OPACITY.$soft);
     box-shadow: none;
 }
 
@@ -37,7 +37,7 @@ $pennant-notch: 6px;
 }
 
 @mixin place-tag {
-    $place-color: COLOR.tint(var(--tag-color), STRENGTH.$soft);
+    $place-color: COLOR.tint(var(--tag-color), OPACITY.$soft);
 
     color: $place-color;
     box-shadow: inset 0 0 0 $line-width COLOR.tint($place-color, 70%);

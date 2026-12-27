@@ -1,5 +1,5 @@
 @use "colors" as COLOR;
-@use "strengths" as STRENGTH;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -113,7 +113,7 @@ persona-list {
         elemental-affinities {
             --icon-size: 24px;
 
-            opacity: STRENGTH.$muted;
+            opacity: OPACITY.$muted;
             pointer-events: none;
 
             name,
