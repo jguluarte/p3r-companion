@@ -33,5 +33,5 @@
     }
 </script>
 
-<Story name="dlc.hasAll = false" args={{ game: someOwned }} />
-<Story name="dlc.hasAll = true" args={{ game: allOwned }} />
+<Story name="dlc.hasAll = false;" args={{ game: someOwned }} />
+<Story name="dlc.hasAll = true;" args={{ game: allOwned }} />
