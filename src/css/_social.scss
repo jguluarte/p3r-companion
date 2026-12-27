@@ -7,14 +7,11 @@
 @use "arcana" as *;
 @use "icons" as *;
 
-// a bond's ranks, each a pip
 $ranks: 10;
 $pip-size: 7px;
 $pip-gap: 4px;
 $pip-cell: $pip-size + $pip-gap;
 
-// A pip for each rank, filled to the bond's own. Their row is no wider than
-// $widest: where that is less than they need, they stand closer
 @mixin pips($widest) {
     $cell: min($pip-cell, calc($widest / $ranks));
 
@@ -30,12 +27,8 @@ $pip-cell: $pip-size + $pip-gap;
     mask: icon-file("pip") left / $cell 100% repeat-x;
 }
 
-// A card's least width. Every bond's reward and title fit on one line each
-// from 165px wide: this is wider, which leaves the emblem room over a reward
 $bond-width: 200px;
 
-// The bonds dealt as cards, as many across as fit at a card's least width.
-// A phone, too narrow for two of those, still deals two across
 social-bond-list {
     $gap: 16px;
 
@@ -50,8 +43,6 @@ social-bond-list {
         gap: 16px 12px;
     }
 
-    // Before the first bond, one card lies face down where the first bond's
-    // card will be dealt, so that bond turns it over
     card-back {
         position: relative;
 
@@ -69,28 +60,19 @@ social-bond-list {
         }
     }
 
-    // under the one card lying face down, the list's width
     none {
         grid-column: 1 / -1;
     }
 }
 
-// A bond's card, a card's shape whatever it holds. Its first zone takes the
-// room the rest leaves, and holds the index in its corner and the emblem.
-// Under it, a row each: the Arcana as the card's title, who the bond is
-// with, its rank and, where Settings shows it, its rank 10 reward. Where a
-// card's shape would leave the emblem less than its least size, as a
-// phone's card with a reward does, the card is that much taller
 social-bond {
     $padding: 12px;
     $gap: 6px;
     $largest-emblem: 128px;
     $least-emblem: 3 * $index-emblem-size;
 
-    // from the card's edge past the index turned in its far corner
     $corner: $index-emblem-size + 8px;
 
-    // the index's numeral, which the emblem lies under
     $numeral-row: $index-numeral-size + $index-gap;
 
     container-type: inline-size;
@@ -112,8 +94,6 @@ social-bond {
         place-self: start;
     }
 
-    // The far corner repeats the emblem, turned as a card's is. A turned
-    // numeral would read as another Arcana's
     index:last-child {
         position: absolute;
         right: $padding;
@@ -125,9 +105,6 @@ social-bond {
         }
     }
 
-    // The emblem is as large as its zone is tall under the index's numeral,
-    // which can be wider than the index's emblem, and clear of that emblem
-    // beside it. A reward's room comes out of it
     emblem {
         grid-area: 1 / 1;
         place-self: stretch;
@@ -154,9 +131,6 @@ social-bond {
         color: $text-dim;
     }
 
-    // "Rank 4/10" over its pips, filled to the bond's own and clear of the
-    // index in the far corner. A bond shown before it is formed has rank 0,
-    // and no pip filled
     rank {
         @include field-label;
 
@@ -183,10 +157,6 @@ social-bond {
         }
     }
 
-    // The reward is printed across the card's foot under a dashed line,
-    // clear of the far corner: its title, then a line each for what you can
-    // fuse, its name, what you also get, and its name. A bond that gives no
-    // item keeps the item's two lines, so every card's rows stand level
     reward {
         $line-height: 16px;
 

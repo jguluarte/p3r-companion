@@ -9,7 +9,6 @@
 @use "skill-types" as *;
 @use "icons" as *;
 
-// a skill's type, as its icon and its name, both in the type's color
 @mixin skill-type($icon-size: 16px) {
     display: flex;
     align-items: baseline;
@@ -19,7 +18,6 @@
     text-transform: capitalize;
     color: var(--type-color);
 
-    // the name keeps the baseline of the line the type is in
     &::before {
         align-self: center;
 
@@ -40,15 +38,11 @@ skill-list {
         $cost-column [description] 1fr;
     column-gap: 20px;
 
-    // an iPad upright gives what a skill does more of the row
     @include narrower-than(WIDTHS.$tablet-wide) {
         --name-widest: 200px;
         --type-width: 132px;
     }
 
-    // Narrower than a tablet a skill's description runs under its name, type
-    // and cost. The type's column is as wide as the longest type behind its
-    // icon, so no column moves as a filter shortens the list
     @include narrower-than(WIDTHS.$tablet) {
         --type-width: 84px;
 
@@ -82,8 +76,6 @@ skill-list {
         grid-column: description;
     }
 
-    // A column that sorts is a button with an arrow: the sorted one bright,
-    // with which way it runs
     columns {
         $sort-arrow-size: 12px;
 
@@ -92,8 +84,6 @@ skill-list {
             align-items: center;
             gap: 4px;
 
-            // room round a sorting column's words, for the keyboard's
-            // highlight
             margin-inline: calc(-3 * $highlight);
             padding: 0 calc(3 * $highlight);
 
@@ -135,8 +125,6 @@ skill-list {
         @include column-filters;
     }
 
-    // Each filter under the column it narrows. Narrower than a tablet the two
-    // share the row, the search taking what the Type leaves
     filters {
         align-items: center;
 
@@ -172,7 +160,6 @@ skill-list {
             @include skill-type;
         }
 
-        // a cost of two words breaks between them, inside its column
         cost {
             @include skill-cost;
             text-align: right;
@@ -190,15 +177,12 @@ skill-list {
 }
 
 main {
-    // A skill's own page: the skill, then who has it in a table as wide as
-    // the page
     &:has(> skill) {
         display: grid;
         gap: 28px;
         padding-top: $page-inset;
     }
 
-    // headed by its name as the page's title, then its type and its cost
     > skill {
         display: grid;
         gap: 14px;
@@ -239,8 +223,6 @@ main {
         }
     }
 
-    // who has the skill: the Personas that learn it, or for a skill no Persona
-    // learns, the party member who uses it
     > learners,
     > used-by {
         display: grid;
@@ -252,9 +234,6 @@ main {
         }
     }
 
-    // Each Persona by the level it learns the skill at, as a Persona's moves
-    // are listed: the level, its card and name, then its Arcana. The rows run
-    // the page's width
     > learners {
         $level-column: [level] 56px;
         $name-width: 280px;
@@ -264,7 +243,6 @@ main {
             [arcana] minmax(0, 1fr);
         column-gap: 12px;
 
-        // on a phone the card alone carries the Arcana
         @include narrower-than(WIDTHS.$phone) {
             grid-template-columns: $level-column [card] auto [name] 1fr;
 
@@ -296,7 +274,6 @@ main {
             color: $text-dim;
         }
 
-        // the learners the page hides lie face down
         hidden {
             color: $text-dim;
 
@@ -308,8 +285,6 @@ main {
                 @include card-back(4px, $edge-strong);
             }
 
-            // turning them over is beside the point of the list, so its
-            // words sit where a learner's name would
             button {
                 grid-column: name / -1;
                 justify-self: start;

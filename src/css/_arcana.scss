@@ -6,8 +6,6 @@
 @use "surfaces" as *;
 @use "icons" as *;
 
-// The Arcana's numerals, 0 to XX in the order arcana.yaml lists them. Aeon's
-// number in the game isn't known, so it has none
 $arcana-numerals: (
     "fool": "0",
     "magician": "I",
@@ -32,10 +30,6 @@ $arcana-numerals: (
     "judgement": "XX",
 );
 
-// An Arcana is a suit of the deck: its color, its emblem and its numeral. The
-// emblem is the file src/icons/arcana/ named as arcana.yaml names the Arcana:
-// the plainest object its card is known by, as one flat silhouette that holds
-// at 14px
 @each $arcana, $color in $arcana-colors {
     [data-arcana="#{$arcana}"] {
         --arcana-color: #{$color};
@@ -44,20 +38,16 @@ $arcana-numerals: (
     }
 }
 
-// a card's corner index: its numeral's size, the gap under it, its emblem
 $index-numeral-size: 14px;
 $index-gap: 3px;
 $index-emblem-size: 18px;
 $index-height: $index-numeral-size + $index-gap + $index-emblem-size;
 
-// where an Arcana with no numeral prints a diamond
 $numeral-diamond-size: 7px;
 
-// from a tag's emblem to its name, and from a numeral to the tag it leads
 $tag-gap: 6px;
 $numeral-gap: 10px;
 
-// An Arcana's emblem in its color, $size square
 @mixin arcana-emblem($size) {
     content: "";
 
@@ -65,8 +55,6 @@ $numeral-gap: 10px;
     color: var(--arcana-color);
 }
 
-// An Arcana's name in its own small capitals. Bodoni 72 Smallcaps draws
-// lowercase letters as small capitals, so the name is set in title case
 @mixin arcana-name($size) {
     font: 400 list.slash($size, 1) $small-caps;
     letter-spacing: 0.05em;
@@ -75,8 +63,6 @@ $numeral-gap: 10px;
     color: $text;
 }
 
-// An Arcana's name led by its emblem in its color. The only label with an
-// emblem
 @mixin arcana-tag($size: 16px) {
     display: inline-flex;
     align-items: baseline;
@@ -84,7 +70,6 @@ $numeral-gap: 10px;
 
     @include arcana-name($size);
 
-    // the name keeps the baseline of the line the tag is in
     &::before {
         align-self: center;
 
@@ -92,8 +77,6 @@ $numeral-gap: 10px;
     }
 }
 
-// Aeon's number in the game isn't known, so a diamond stands where its
-// numeral would
 @mixin numeral-diamond {
     content: "";
     width: $numeral-diamond-size;
@@ -103,9 +86,6 @@ $numeral-gap: 10px;
     rotate: 45deg;
 }
 
-// The tag led by its Arcana's numeral, for where there is no card with a
-// corner to hold an index. The emblem has the tag's first place, so the
-// numeral is drawn after the name and ordered before both
 @mixin numbered-arcana-tag($size: 16px) {
     @include arcana-tag($size);
 
@@ -121,7 +101,6 @@ $numeral-gap: 10px;
     }
 }
 
-// A card's corner index: its Arcana's numeral over its emblem
 index {
     display: grid;
     justify-items: center;
@@ -140,7 +119,6 @@ index {
     }
 }
 
-// the diamond in the middle of a numeral's height, its odd pixel under it
 [data-arcana="aeon"] index::before {
     $air: math.div($index-numeral-size - $numeral-diamond-size, 2);
 
@@ -149,10 +127,6 @@ index {
     @include numeral-diamond;
 }
 
-// A Persona's card as the Compendium holds it, small enough to lead a row:
-// printed solid once it is registered, and an empty slot until then. It is
-// one thing in both states, so it reads as what the player holds and not as
-// a box to tick
 compendium-card {
     $emblem-size: 14px;
     $slot-color: tint(var(--arcana-color), 65%);
@@ -180,8 +154,6 @@ compendium-card {
         border-color: transparent;
     }
 
-    // The empty slot says a Persona isn't registered yet. The name beside
-    // it is only plainer, so a list with none registered still reads
     &[data-registered="false"] + name {
         font-weight: 500;
         color: $text;

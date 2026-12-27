@@ -3,10 +3,6 @@
 @use "type" as *;
 @use "icons" as *;
 
-// A skill carries its type as data-type, which gives it the type's color
-// and icon. A skill of an element takes its element's icon; the other four
-// types have a file in src/icons/skill-types/, named as constants.js names the
-// type
 @each $type, $color in $skill-type-colors {
     $folder: if(map.has-key($element-colors, $type), "elements", "skill-types");
 
@@ -16,7 +12,6 @@
     }
 }
 
-// a skill type's icon in its color, $size square
 @mixin skill-type-icon($size: 16px) {
     content: "";
 
@@ -24,7 +19,6 @@
     color: var(--type-color);
 }
 
-// a number of SP or HP
 @mixin skill-cost {
     @include figures($compact-size);
     color: $text;

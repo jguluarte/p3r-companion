@@ -5,18 +5,11 @@
 @use "type" as *;
 @use "icons" as *;
 
-// An element's shade is its color a step deeper in OKLCH: darker, and more
-// saturated, so the palest elements keep their tint
 $shade-lightness: -10%;
 $shade-chroma: 0.03;
 
-// An element's tint is its color a step lighter in OKLCH, its lightness
-// moved this share of the way to white and its chroma kept. The step
-// shrinks as the color nears white: a deep color lifts most, a pale one
-// barely
 $tint-share: 0.2;
 
-// $color brought into the colors a screen shows
 @function -on-screen($color) {
     $shown: color.to-gamut($color, $space: rgb, $method: local-minde);
 
@@ -46,10 +39,6 @@ $tint-share: 0.2;
     );
 }
 
-// An element is its color, its tint, its shade and its icon. The icon is the
-// file src/icons/elements/ named as constants.js names the element: a flat
-// silhouette, or for ice and wind a few strokes, so it holds at 16px. The
-// three physical elements share a color and differ by shape
 @each $element, $color in $element-colors {
     [data-element="#{$element}"] {
         --element-color: #{$color};
@@ -59,7 +48,6 @@ $tint-share: 0.2;
     }
 }
 
-// the stamp that says which affinity
 $affinity-stamps: (
     "weak": "broken-star",
     "resist": "shield",
@@ -68,18 +56,12 @@ $affinity-stamps: (
     "drain": "heart",
 );
 
-// the stamp's size, as a share of the element's icon it is set on
 $stamp-share: 0.6;
 
-// how far the stamp hangs past the icon's corner, as a share of the stamp
 $stamp-overhang-share: 0.25;
 
-// the paper left around the stamp, as a share of the stamp
 $stamp-clearance-share: 0.12;
 
-// The round socket cut from the icon's corner for the stamp to sit in, so
-// the two never touch: a mask layer, clear inside the circle round the
-// stamp's center and opaque outside it
 $-socket-center: calc(100% - var(--stamp-size) / 2);
 $-socket-radius: calc(var(--stamp-size) * #{0.5 + $stamp-clearance-share});
 $socket: radial-gradient(
@@ -88,20 +70,14 @@ $socket: radial-gradient(
     black $-socket-radius
 );
 
-// An element's cell: the element's icon, with the affinity's stamp set on
-// its corner. --icon-size is set by whatever lists the affinities
 element {
     --stamp-size: calc(var(--icon-size) * #{$stamp-share});
     --stamp-overhang: calc(var(--stamp-size) * #{$stamp-overhang-share});
-
-    // what the element's icon and the affinity's word are drawn in
     --ink: var(--element-color);
 
     display: grid;
     justify-items: center;
 
-    // The icon and its stamp share one box, with room on each side for the
-    // stamp to hang past the icon, so every cell's icon stands in one place
     &::before,
     &::after {
         grid-area: 1 / 1;
@@ -109,7 +85,6 @@ element {
         aspect-ratio: 1;
     }
 
-    // the element's icon
     &::before {
         content: "";
 
@@ -117,14 +92,10 @@ element {
         mask: var(--element-icon) center / var(--icon-size) no-repeat;
     }
 
-    // The affinity's stamp, on the icon's corner, in the element's shade so
-    // it stands apart from the icon it sits on, down to the list's size
     &::after {
         background: var(--element-shade);
     }
 
-    // An affinity with a stamp: the icon, in the element's tint and with the
-    // socket cut from it, and the stamp
     @each $affinity, $stamp in $affinity-stamps {
         &[data-affinity="#{$affinity}"] {
             &::before {
@@ -150,14 +121,11 @@ element {
         text-transform: capitalize;
     }
 
-    // every affinity's word in one style, in the cell's ink
     affinity {
         @include tag-words(10px, 0.12em);
         color: var(--ink);
     }
 
-    // A normal affinity has no stamp and no word, and its icon grays, so it
-    // recedes. Its hover text still names it
     &[data-affinity="normal"] {
         --ink: #{tint(var(--element-color), 22%, $text-faint)};
 
@@ -167,9 +135,6 @@ element {
     }
 }
 
-// A Persona's affinities: a row of cells, each the element's icon and the
-// affinity's stamp, the element's name and the affinity's word. A phone lays
-// them five to a row
 elemental-affinities {
     --icon-size: 36px;
 
