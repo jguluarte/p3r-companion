@@ -30,24 +30,24 @@ $title-rise: 6px;
     @return max($inset, env(safe-area-inset-#{$side}), $widest-page-edge);
 }
 
-@property --is-title-under-header {
+@property --is-small-screen-title-visible {
     syntax: "<integer>";
     inherits: false;
     initial-value: 0;
 }
 
-@keyframes title-under-header {
+@keyframes show-small-screen-title {
     from {
-        --is-title-under-header: 0;
+        --is-small-screen-title-visible: 0;
     }
 
     to {
-        --is-title-under-header: 1;
+        --is-small-screen-title-visible: 1;
     }
 }
 
 body {
-    timeline-scope: --title;
+    timeline-scope: --show-small-screen-title;
 
     // The bar is ink, and gilt marks the tab of the page it is on
     app-header {
@@ -169,11 +169,11 @@ body {
     titles {
         display: contents;
 
-        animation: title-under-header step-end both;
-        animation-timeline: --title;
+        animation: show-small-screen-title step-end both;
+        animation-timeline: --show-small-screen-title;
 
         name {
-            view-timeline: --title;
+            view-timeline: --show-small-screen-title;
             view-timeline-inset: var(--header-height) 0;
         }
     }
@@ -201,7 +201,7 @@ body {
         transition-timing-function: ease-out;
     }
 
-    @container style(--is-title-under-header: 1) {
+    @container style(--is-small-screen-title-visible: 1) {
         small-screen-title {
             opacity: 1;
             translate: none;
