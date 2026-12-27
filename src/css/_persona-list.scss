@@ -65,7 +65,7 @@ persona-list {
     search {
         @include column-filters;
 
-        input {
+        search-field {
             grid-column: card / tags;
             contain: inline-size;
 

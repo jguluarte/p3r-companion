@@ -66,12 +66,11 @@ button {
     cursor: pointer;
 }
 
-input[type="search"] {
+search-field {
     @include search-field;
-    width: calc(100% + 2 * $input-margin);
 }
 
-select {
+dropdown {
     @include dropdown;
 }
 

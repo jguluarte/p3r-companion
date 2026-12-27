@@ -128,12 +128,15 @@ skill-list {
     filters {
         align-items: center;
 
-        input {
+        search-field {
             grid-column: name;
         }
 
-        select {
+        dropdown {
             grid-column: type;
+        }
+
+        select {
             text-transform: capitalize;
         }
 
@@ -141,7 +144,7 @@ skill-list {
             display: flex;
             gap: 12px;
 
-            input {
+            search-field {
                 flex: 1;
             }
         }

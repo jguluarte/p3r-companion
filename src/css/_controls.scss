@@ -4,8 +4,6 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "icons" as *;
-@use "drawings/drawing";
-@use "drawings/chrome";
 
 $check-box-size: 22px;
 
@@ -137,33 +135,62 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
+@mixin icon-field($icon, $size) {
+    display: grid;
+
+    > *,
+    &::after {
+        grid-area: 1 / 1;
+    }
+
+    &::after {
+        content: "";
+        align-self: center;
+
+        @include icon(icon-file($icon), $size);
+        pointer-events: none;
+    }
+}
+
 @mixin search-field {
     $icon-space: calc(2 * $input-inset + $input-icon-size);
 
-    @include input-box;
-    padding-left: $icon-space;
+    @include icon-field("search", $input-icon-size);
 
-    background-image: drawing.solid(chrome.$search, $text-faint);
-    background-position: $input-inset center;
-    background-size: $input-icon-size;
+    &::after {
+        margin-left: $input-inset;
+        color: $text-faint;
+    }
 
-    &::-webkit-search-cancel-button {
-        appearance: none;
+    input {
+        @include input-box;
+        width: calc(100% + 2 * $input-margin);
+        padding-left: $icon-space;
 
-        @include icon(icon-file("close"), $input-icon-size);
-        color: $text-dim;
-        cursor: pointer;
+        &::-webkit-search-cancel-button {
+            appearance: none;
+
+            @include icon(icon-file("close"), $input-icon-size);
+            color: $text-dim;
+            cursor: pointer;
+        }
     }
 }
 
 @mixin dropdown {
     $chevron-size: 12px;
 
-    @include input-box;
-    padding-right: calc(2 * $input-inset + $chevron-size);
+    @include icon-field("chevron-down", $chevron-size);
 
-    background-image: drawing.solid(chrome.$chevron-down, $text-dim);
-    background-position: right $input-inset center;
-    background-size: $chevron-size;
-    cursor: pointer;
+    &::after {
+        justify-self: end;
+        margin-right: $input-inset;
+        color: $text-dim;
+    }
+
+    select {
+        @include input-box;
+        padding-right: calc(2 * $input-inset + $chevron-size);
+        cursor: pointer;
+    }
 }

@@ -16,11 +16,13 @@
     <title>{title}</title>
 
     {#if filterBy}
-        <input
-            type="search"
-            placeholder="Filter by name"
-            bind:value={filter.text}
-        />
+        <search-field>
+            <input
+                type="search"
+                placeholder="Filter by name"
+                bind:value={filter.text}
+            />
+        </search-field>
     {/if}
 
     {#if intro}
