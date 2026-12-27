@@ -78,8 +78,6 @@ persona-list {
     persona {
         @include table-row;
 
-        // A row is a layer of its own: a stamp lifted over the row's link
-        // stays under the list's head as the row scrolls beneath it
         isolation: isolate;
 
         > name {
