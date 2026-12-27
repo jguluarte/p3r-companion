@@ -135,7 +135,7 @@ test.describe("back and forward", () => {
 
         test("returns to the recipe list's scroll spot", async ({ page }) => {
             const recipes = page.getByRole("tabpanel", { name: "Fuse me" });
-            const pair = recipes.locator("pair").nth(15);
+            const pair = recipes.locator("pair").last();
             const scrollTop = () => recipes.evaluate((list) => list.scrollTop);
 
             await page.getByRole("link", { name: "Personas" }).click();
