@@ -1,0 +1,200 @@
+@use "sass:math";
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "arcana" as *;
+@use "icons" as *;
+
+$ranks: 10;
+$pip-size: 7px;
+$pip-gap: 4px;
+$pip-cell: $pip-size + $pip-gap;
+
+@mixin pips($widest) {
+    $cell: min($pip-cell, calc($widest / $ranks));
+
+    content: "";
+    width: calc($ranks * $cell);
+    height: $pip-size;
+
+    background: linear-gradient(
+        90deg,
+        var(--arcana-color) var(--filled),
+        COLOR.$line var(--filled)
+    );
+    mask: icon-file("pip") left / $cell 100% repeat-x;
+}
+
+$bond-width: 200px;
+
+social-bond-list {
+    $gap: 16px;
+
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min($bond-width, calc(50% - $gap / 2)), 1fr)
+    );
+    gap: 20px $gap;
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        gap: 16px 12px;
+    }
+
+    card-back {
+        position: relative;
+
+        @include card-shape;
+        @include card-back(8px, COLOR.$line);
+        border-radius: $card-radius;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: $frame-inset;
+
+            border: $box-border;
+            border-radius: $frame-radius;
+        }
+    }
+
+    none {
+        grid-column: 1 / -1;
+    }
+}
+
+social-bond {
+    $padding: 12px;
+    $gap: 6px;
+    $largest-emblem: 128px;
+    $least-emblem: 3 * $index-emblem-size;
+
+    $corner: $index-emblem-size + 8px;
+
+    $numeral-row: $index-numeral-size + $index-gap;
+
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax($least-emblem + $numeral-row, 1fr);
+    justify-items: center;
+    gap: $gap;
+    padding: $padding;
+
+    @include card-shape;
+
+    text-align: center;
+
+    @include card;
+
+    index:first-child {
+        grid-area: 1 / 1;
+        place-self: start;
+    }
+
+    index:last-child {
+        position: absolute;
+        right: $padding;
+        bottom: $padding;
+        rotate: 180deg;
+
+        &::before {
+            content: none;
+        }
+    }
+
+    emblem {
+        grid-area: 1 / 1;
+        place-self: stretch;
+        display: grid;
+        place-items: center;
+        container-type: size;
+        padding-top: $numeral-row;
+
+        &::before {
+            @include arcana-emblem(
+                min(100cqb, 100cqi - 2 * $corner, $largest-emblem)
+            );
+        }
+    }
+
+    arcana {
+        @include arcana-name(22px);
+        color: COLOR.$text-bright;
+    }
+
+    character {
+        font: 500 14px/1.3 $sans;
+        white-space: nowrap;
+        color: COLOR.$text-dim;
+    }
+
+    rank {
+        @include field-label;
+
+        @for $rank from 0 through $ranks {
+            &[data-rank="#{$rank}"] {
+                --filled: #{math.percentage(math.div($rank, $ranks))};
+            }
+        }
+
+        title {
+            display: inline;
+        }
+
+        value {
+            @include figures;
+            color: COLOR.$text;
+        }
+
+        &::after {
+            display: block;
+            margin: 6px auto 0;
+
+            @include pips(calc(100cqi - 2 * $corner));
+        }
+    }
+
+    reward {
+        $line-height: 16px;
+
+        justify-self: stretch;
+        display: grid;
+        grid-template-rows: auto repeat(4, $line-height);
+        margin-top: 2px;
+        padding: 7px $corner 0 0;
+
+        font: 400 12px / #{$line-height} $sans;
+        text-align: left;
+        white-space: nowrap;
+        color: COLOR.$text-dim;
+
+        border-top: $line-width dashed
+            COLOR.tint(var(--arcana-color), 45%, COLOR.$card-face);
+
+        title {
+            margin-bottom: 2px;
+
+            @include field-label;
+        }
+
+        a,
+        item name {
+            display: block;
+
+            font-weight: 600;
+            font-size: 13px;
+            color: COLOR.$text;
+        }
+
+        a {
+            @include finger-pressable;
+        }
+
+        item {
+            grid-row: span 2;
+        }
+    }
+}

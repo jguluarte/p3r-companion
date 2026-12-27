@@ -1,9 +1,13 @@
 <script>
     import { page } from "$app/state";
+    import { MediaQuery } from "svelte/reactivity";
+
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
+    import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
@@ -12,6 +16,11 @@
     const { game } = page.data;
 
     const id = $props.id();
+
+    const tabletWide = getComputedStyle(document.documentElement)
+        .getPropertyValue("--tablet-wide");
+    const cardLayout = new MediaQuery(`width >= ${tabletWide}`);
+    const useWideLayout = $derived(cardLayout.current);
 
     const isFusable = $derived(!persona.isDLC);
 
@@ -22,40 +31,57 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <header>
-        <name>{persona.name}</name>
-        <arcana>{persona.arcana}</arcana>
-        <level>Lvl <value>{persona.level}</value></level>
+    <identity>
+        <header>
+            <index aria-hidden="true"></index>
+            <nameplate>
+                <CompendiumCard {persona} />
+                <SmallScreenTitle name={persona.name}>
+                    {#snippet card()}
+                        <CompendiumCard {persona} />
+                    {/snippet}
+                </SmallScreenTitle>
+            </nameplate>
 
-        {#if persona.heartItem}
-            <heart-item>
-                <title>Heart item</title>
-                <item>{persona.heartItem}</item>
-            </heart-item>
+            <profile>
+                <arcana>{persona.arcana}</arcana>
+                <level>Level <value>{persona.level}</value></level>
+
+                {#if persona.heartItem}
+                    <heart-item>
+                        <title>Heart item</title>
+                        <item>{persona.heartItem}</item>
+                    </heart-item>
+                {/if}
+            </profile>
+        </header>
+
+        {#if useWideLayout}
+            <Stats {persona} />
         {/if}
+    </identity>
 
-        {#if isFusable}
-            <tablist role="tablist">
-                <button
-                    id="{id}-battle"
-                    role="tab"
-                    aria-selected={!isFusionChosen}
-                    onclick={showBattle}
-                >
-                    Battle
-                </button>
+    {#if isFusable}
+        <tablist role="tablist">
+            <button
+                id="{id}-battle"
+                role="tab"
+                aria-selected={!isFusionChosen}
+                onclick={showBattle}
+            >
+                Battle
+            </button>
 
-                <button
-                    id="{id}-fusion"
-                    role="tab"
-                    aria-selected={isFusionChosen}
-                    onclick={showFusion}
-                >
-                    Fusion
-                </button>
-            </tablist>
-        {/if}
-    </header>
+            <button
+                id="{id}-fusion"
+                role="tab"
+                aria-selected={isFusionChosen}
+                onclick={showFusion}
+            >
+                Fusion
+            </button>
+        </tablist>
+    {/if}
 
     {#key persona}
         <battle
@@ -63,9 +89,12 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
-            <ElementalAffinities {persona} />
+            {#if !useWideLayout}
+                <Stats {persona} />
+            {/if}
 
-            <Stats {persona} />
+            <title>Affinities</title>
+            <ElementalAffinities {persona} />
 
             <Moveset {persona} />
         </battle>

@@ -5,10 +5,10 @@ test.describe("a new game", () => {
         await page.goto("index.html");
     });
 
-    test("opens on the first month without an error", async ({ page }) => {
-        const firstMonth = page.locator("month > header").first();
+    test("opens on the first day without an error", async ({ page }) => {
+        const firstDay = page.locator("month day date").first();
 
-        await expect(firstMonth).toHaveText("April 2009");
+        await expect(firstDay).toHaveText("4/8");
 
         const logged = await page.consoleMessages();
         const errors = logged.filter((message) => message.type() === "error");
@@ -55,6 +55,20 @@ test.describe("a new game", () => {
         await expect(recipes.first()).toBeVisible();
     });
 
+    test("shows the small screen title after a scroll", async ({ page }) => {
+        await page.getByRole("link", { name: "Personas" }).click();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+
+        const moves = page.getByRole("list", { name: "Moves" });
+        const smallScreenTitle = page.locator("small-screen-title");
+
+        await expect(smallScreenTitle).toBeHidden();
+
+        await moves.scrollIntoViewIfNeeded();
+
+        await expect(smallScreenTitle).toBeVisible();
+    });
+
     test("has formed no Social Bond yet", async ({ page }) => {
         await page.getByRole("link", { name: "Social" }).click();
 
@@ -80,7 +94,7 @@ test.describe("a new game", () => {
         await expect(learners.getByRole("link").first()).toHaveText("Orpheus");
     });
 
-    test("lists more Personas with a DLC pack on", async ({ page }) => {
+    test("lists more Personas with a DLC on", async ({ page }) => {
         await page.getByRole("link", { name: "Personas" }).click();
 
         const personas = page.locator("persona-list > persona");
@@ -89,7 +103,8 @@ test.describe("a new game", () => {
 
         await page.getByRole("button", { name: "Settings" }).click();
         const settings = page.getByRole("dialog", { name: "Settings" });
-        await settings.getByRole("switch").first().check();
+        const dlc = { name: "Persona 5 Royal Persona Set 1" };
+        await settings.getByRole("switch", dlc).check();
 
         await expect.poll(() => personas.count()).toBeGreaterThan(withoutDLC);
     });

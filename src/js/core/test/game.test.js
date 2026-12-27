@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { TIME_OF_DAY } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
-import { dlcPackWithId } from "@js/dlc/pack.js";
+import { dlcWithId } from "@js/dlc/dlc.js";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
@@ -24,11 +24,35 @@ import {
 
 const arcanaChart = await loadArcanaChartFromYAML();
 
-describe("the game's DLC packs", () => {
-    test("are every pack in dlc_packs.yaml", () => {
+describe("the game's DLC", () => {
+    test("are every DLC in dlc.yaml", () => {
         const game = new Game();
 
-        expect(game.dlcPacks).toHaveLength(3);
+        expect(game.allDLC).toHaveLength(3);
+    });
+
+    test("aren't every one owned while a DLC is unowned", () => {
+        const game = new Game();
+
+        game.dlc.add(dlcWithId("p5r-1"));
+
+        expect(game.hasEveryDLC).toBe(false);
+    });
+
+    test("are every one owned once each is added", () => {
+        const game = new Game();
+
+        game.allDLC.forEach((dlc) => game.dlc.add(dlc));
+
+        expect(game.hasEveryDLC).toBe(true);
+    });
+
+    test("are every one owned with all owned", () => {
+        const game = new Game();
+
+        game.dlc.hasAll = true;
+
+        expect(game.hasEveryDLC).toBe(true);
     });
 });
 
@@ -82,10 +106,10 @@ describe("the game's Personas", () => {
         expect(game.personas).toEqual([jackFrost]);
     });
 
-    test("hold a pack's Personas once the pack is added", () => {
+    test("hold a DLC's Personas once the DLC is added", () => {
         const game = new Game({ personas, bondRankUps });
 
-        game.dlc.add(dlcPackWithId("p5r-1"));
+        game.dlc.add(dlcWithId("p5r-1"));
 
         expect(game.personas).toEqual([jackFrost, arsene]);
     });
@@ -111,7 +135,7 @@ describe("the game's Personas with all Personas shown", () => {
     const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
     const personas = [jackFrost, arsene, blackFrostAtFool2];
 
-    test("hold every Persona except an unowned pack's", () => {
+    test("hold every Persona except an unowned DLC's", () => {
         const game = new Game({ personas });
 
         game.settings.spoilers.shouldShowAllPersonas = true;
@@ -119,11 +143,11 @@ describe("the game's Personas with all Personas shown", () => {
         expect(game.personas).toEqual([jackFrost, blackFrostAtFool2]);
     });
 
-    test("hold a pack's Personas once the pack is added", () => {
+    test("hold a DLC's Personas once the DLC is added", () => {
         const game = new Game({ personas });
 
         game.settings.spoilers.shouldShowAllPersonas = true;
-        game.dlc.add(dlcPackWithId("p5r-1"));
+        game.dlc.add(dlcWithId("p5r-1"));
 
         expect(game.personas).toEqual([jackFrost, arsene, blackFrostAtFool2]);
     });
@@ -133,10 +157,10 @@ describe("the game's Personas with DLC Personas shown", () => {
     const { jackFrost, arsene, blackFrostAtFool2 } = fixture;
     const personas = [jackFrost, arsene, blackFrostAtFool2];
 
-    test("hold an unowned pack's Personas", () => {
+    test("hold an unowned DLC's Personas", () => {
         const game = new Game({ personas });
 
-        game.settings.shouldShowDLCPersonas = true;
+        game.settings.spoilers.shouldShowDLCPersonas = true;
 
         expect(game.personas).toEqual([jackFrost, arsene]);
     });
@@ -144,7 +168,7 @@ describe("the game's Personas with DLC Personas shown", () => {
     test("hold every Persona with all Personas shown", () => {
         const game = new Game({ personas });
 
-        game.settings.shouldShowDLCPersonas = true;
+        game.settings.spoilers.shouldShowDLCPersonas = true;
         game.settings.spoilers.shouldShowAllPersonas = true;
 
         expect(game.personas).toEqual([jackFrost, arsene, blackFrostAtFool2]);
@@ -219,7 +243,7 @@ describe("the game's compendium", () => {
 describe("a Persona's unmet prerequisites in the game", () => {
     const bondRankUps = [foolRank1, foolRank2];
 
-    test("name a pack not owned", () => {
+    test("name a DLC not owned", () => {
         const game = new Game();
 
         const unmet = game.unmetPrerequisites(fixture.arsene);

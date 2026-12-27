@@ -1,0 +1,195 @@
+@use "sass:list";
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "icons" as *;
+
+$check-box-size: 22px;
+
+$disabled-opacity: 0.45;
+
+$highlight: 2px;
+
+$input-height: 36px;
+$input-inset: 10px;
+$input-icon-size: 14px;
+$input-margin: calc(($touch-target - $input-height) / 2);
+
+@mixin check-box($size: $check-box-size) {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: $size;
+    height: $size;
+    margin: 0;
+
+    border: 1.5px solid COLOR.$line-strong;
+    border-radius: $check-box-radius;
+    cursor: pointer;
+
+    &:checked {
+        background: COLOR.$accent;
+        border-color: COLOR.$accent;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            margin: auto;
+
+            @include icon(icon-file("check"), calc($size * 7 / 11));
+            color: COLOR.$text-on-fill;
+        }
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        cursor: default;
+        opacity: $disabled-opacity;
+    }
+}
+
+@mixin toggle-switch {
+    $track-width: $touch-target;
+    $track-height: 26px;
+    $thumb-inset: 3px;
+
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: $track-width;
+    height: $track-height;
+    margin: 0;
+
+    background: COLOR.$line;
+    border-radius: calc($track-height / 2);
+    cursor: pointer;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: $thumb-inset auto $thumb-inset $thumb-inset;
+        aspect-ratio: 1;
+
+        background: COLOR.$text-dim;
+        border-radius: 50%;
+        transition-property: translate;
+
+        transition-duration: var(--duration-short);
+    }
+
+    &:checked {
+        background: COLOR.$accent;
+
+        &::after {
+            translate: $track-width - $track-height;
+            background: COLOR.$text-on-fill;
+        }
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: $disabled-opacity;
+    }
+}
+
+@mixin primary-button {
+    color: COLOR.$text-on-fill;
+    background: COLOR.$accent;
+    border-color: COLOR.$accent;
+}
+
+@mixin text-button {
+    @include underline;
+    font-weight: 500;
+    color: COLOR.$text-dim;
+
+    background: none;
+    border: 0;
+}
+
+@mixin input-box {
+    appearance: none;
+    height: $touch-target;
+    margin-inline: -$input-margin;
+    padding: 0 $input-inset;
+
+    font: 400 list.slash($compact-size, 1) $sans;
+    color: COLOR.$text;
+
+    background-color: COLOR.$background;
+    background-clip: padding-box;
+    background-repeat: no-repeat;
+    border: $input-margin solid transparent;
+    border-radius: calc($input-radius + $input-margin);
+    box-shadow: $inset-box-border;
+
+    &:focus-visible {
+        outline-offset: calc($highlight - $input-margin);
+    }
+
+    &::placeholder {
+        color: COLOR.$text-faint;
+    }
+}
+
+@mixin icon-field($icon, $size) {
+    display: grid;
+
+    > *,
+    &::after {
+        grid-area: 1 / 1;
+    }
+
+    &::after {
+        content: "";
+        align-self: center;
+
+        @include icon(icon-file($icon), $size);
+        pointer-events: none;
+    }
+}
+
+@mixin search-field {
+    $icon-space: calc(2 * $input-inset + $input-icon-size);
+
+    @include icon-field("search", $input-icon-size);
+
+    &::after {
+        margin-left: $input-inset;
+        color: COLOR.$text-faint;
+    }
+
+    input {
+        @include input-box;
+        width: calc(100% + 2 * $input-margin);
+        padding-left: $icon-space;
+
+        &::-webkit-search-cancel-button {
+            appearance: none;
+
+            @include icon(icon-file("close"), $input-icon-size);
+            color: COLOR.$text-dim;
+            cursor: pointer;
+        }
+    }
+}
+
+@mixin dropdown {
+    $chevron-size: 12px;
+
+    @include icon-field("chevron-down", $chevron-size);
+
+    &::after {
+        justify-self: end;
+        margin-right: $input-inset;
+        color: COLOR.$text-dim;
+    }
+
+    select {
+        @include input-box;
+        padding-right: calc(2 * $input-inset + $chevron-size);
+        cursor: pointer;
+    }
+}

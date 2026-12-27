@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from "vitest";
 import { Compendium } from "@js/core/compendium.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import {
     pixie,
     omoikane,
@@ -14,6 +15,7 @@ import {
 } from "@js/persona/test/fixtures.js";
 
 const normalFusion = new NormalFusion(await loadArcanaChartFromYAML());
+const everyPersona = await loadPersonasFromYAML();
 
 describe("the compendium", () => {
     test("has the Personas registered in it", () => {
@@ -207,6 +209,91 @@ describe("the compendium's recipes using a Persona", () => {
 
         expect(compendium.recipesUsing(pixie, fusable)).toEqual([
             { partner: omoikane, result: jackFrost },
+        ]);
+    });
+});
+
+describe("the compendium's suggested recipes for a Persona", () => {
+    const unlocked = [
+        "Pixie",
+        "Ara Mitama",
+        "Forneus",
+        "Silky",
+        "Apsaras",
+        "Angel",
+        "Omoikane",
+        "Nekomata",
+        "Jack Frost",
+    ].map((name) => everyPersona.get(name));
+
+    const compendiumHaving = (registered) => {
+        const compendium = new Compendium(registered, vi.fn());
+
+        compendium.fuseFrom(normalFusion, () => unlocked);
+
+        return compendium;
+    };
+
+    const namesIn = (recipes) =>
+        recipes.map((recipe) => recipe.map(({ name }) => name));
+
+    const jackFrost = everyPersona.get("Jack Frost");
+
+    const jackFrostFor = (compendium, gathered) =>
+        namesIn(compendium.suggestedRecipesFor(jackFrost, gathered));
+
+    test("put two gathered ingredients before one", () => {
+        const gathered = ["Ara Mitama", "Angel", "Pixie"];
+
+        expect(jackFrostFor(compendiumHaving([]), gathered)).toEqual([
+            ["Ara Mitama", "Angel"],
+            ["Pixie", "Omoikane"],
+            ["Silky", "Apsaras"],
+        ]);
+    });
+
+    test("put one gathered ingredient before none", () => {
+        const gathered = ["Omoikane"];
+
+        expect(jackFrostFor(compendiumHaving([]), gathered)).toEqual([
+            ["Pixie", "Omoikane"],
+            ["Silky", "Omoikane"],
+            ["Silky", "Apsaras"],
+        ]);
+    });
+
+    test("break a tie by the ingredients registered", () => {
+        const compendium = compendiumHaving(["Angel"]);
+
+        expect(jackFrostFor(compendium, [])).toEqual([
+            ["Ara Mitama", "Angel"],
+            ["Silky", "Apsaras"],
+            ["Pixie", "Omoikane"],
+        ]);
+    });
+
+    test("break a tie by the lower total level", () => {
+        const gathered = ["Silky"];
+
+        expect(jackFrostFor(compendiumHaving([]), gathered)).toEqual([
+            ["Silky", "Apsaras"],
+            ["Silky", "Omoikane"],
+            ["Pixie", "Omoikane"],
+        ]);
+    });
+
+    test("are three at most", () => {
+        const compendium = compendiumHaving([]);
+
+        expect(compendium.formulaFor(jackFrost)).toHaveLength(4);
+        expect(jackFrostFor(compendium, [])).toHaveLength(3);
+    });
+
+    test("with nothing gathered, go by the tie-breakers alone", () => {
+        expect(jackFrostFor(compendiumHaving([]), [])).toEqual([
+            ["Silky", "Apsaras"],
+            ["Pixie", "Omoikane"],
+            ["Ara Mitama", "Angel"],
         ]);
     });
 });

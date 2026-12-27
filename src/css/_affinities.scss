@@ -1,0 +1,156 @@
+@use "sass:color";
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "icons" as *;
+
+$shade-lightness: -10%;
+$shade-chroma: 0.03;
+
+$tint-share: 0.2;
+
+@function -on-screen($color) {
+    $shown: color.to-gamut($color, $space: rgb, $method: local-minde);
+
+    @return color.to-space($shown, rgb);
+}
+
+@function -shade($color) {
+    @return -on-screen(
+        color.adjust(
+            $color,
+            $lightness: $shade-lightness,
+            $chroma: $shade-chroma,
+            $space: oklch
+        )
+    );
+}
+
+@function -tint($color) {
+    $lightness: color.channel($color, "lightness", $space: oklch);
+
+    @return -on-screen(
+        color.change(
+            $color,
+            $lightness: $lightness + (100% - $lightness) * $tint-share,
+            $space: oklch
+        )
+    );
+}
+
+@each $element, $color in COLOR.$element-colors {
+    [data-element="#{$element}"] {
+        --element-color: #{$color};
+        --element-tint: #{-tint($color)};
+        --element-shade: #{-shade($color)};
+        --element-icon: #{icon-file("elements/#{$element}")};
+    }
+}
+
+$affinity-stamps: (
+    "weak": "broken-star",
+    "resist": "shield",
+    "null": "no-sign",
+    "repel": "u-turn",
+    "drain": "heart",
+);
+
+$stamp-share: 0.6;
+
+$stamp-overhang-share: 0.25;
+
+$stamp-clearance-share: 0.12;
+
+$-socket-center: calc(100% - var(--stamp-size) / 2);
+$-socket-radius: calc(var(--stamp-size) * #{0.5 + $stamp-clearance-share});
+$socket: radial-gradient(
+    circle at $-socket-center $-socket-center,
+    transparent $-socket-radius,
+    black $-socket-radius
+);
+
+element {
+    --stamp-size: calc(var(--icon-size) * #{$stamp-share});
+    --stamp-overhang: calc(var(--stamp-size) * #{$stamp-overhang-share});
+    --ink: var(--element-color);
+
+    display: grid;
+    justify-items: center;
+
+    &::before,
+    &::after {
+        grid-area: 1 / 1;
+        width: calc(var(--icon-size) + 2 * var(--stamp-overhang));
+        aspect-ratio: 1;
+    }
+
+    &::before {
+        content: "";
+
+        background: var(--ink);
+        mask: var(--element-icon) center / var(--icon-size) no-repeat;
+    }
+
+    &::after {
+        background: var(--element-shade);
+    }
+
+    @each $affinity, $stamp in $affinity-stamps {
+        &[data-affinity="#{$affinity}"] {
+            &::before {
+                background: var(--element-tint);
+                mask:
+                    $socket,
+                    var(--element-icon) center / var(--icon-size) no-repeat;
+                mask-composite: intersect;
+            }
+
+            &::after {
+                $drawing: url("../stamps/#{$stamp}.svg");
+
+                content: "";
+                mask: $drawing right bottom / var(--stamp-size) no-repeat;
+            }
+        }
+    }
+
+    name {
+        @include field-label;
+        font-size: 11px;
+        text-transform: capitalize;
+    }
+
+    affinity {
+        @include tag-words(10px, 0.12em);
+        color: var(--ink);
+    }
+
+    &[data-affinity="normal"] {
+        --ink: #{COLOR.tint(var(--element-color), 22%, COLOR.$text-faint)};
+
+        affinity {
+            visibility: hidden;
+        }
+    }
+}
+
+elemental-affinities {
+    --icon-size: 36px;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        row-gap: 12px;
+    }
+
+    element {
+        align-content: start;
+        gap: 5px;
+        padding-block: 4px;
+    }
+}

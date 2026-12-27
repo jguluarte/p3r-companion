@@ -2,7 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { AFFINITY, ELEMENT } from "@constants";
+    import { AFFINITY, RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
     import { pixie, blackFrost, raw } from "@js/persona/test/fixtures.js";
 
@@ -10,14 +10,14 @@
     import ElementalAffinities from "../ElementalAffinities.svelte";
 
     const { Story } = defineMeta({
-        title: "Personas/ElementalAffinities",
+        title: "personas/detail/elementalAffinities",
         component: ElementalAffinities,
-        render: inPersona,
+        render: inBattle,
         ...defaultView(),
     });
 
     const pixieWith = (affinity) => {
-        const defenses = Object.values(ELEMENT).map(
+        const defenses = Object.values(RESISTIBLE_ELEMENT).map(
             (element) => [element, affinity],
         );
 
@@ -31,24 +31,28 @@
     const pixies = Object.values(AFFINITY).map(pixieWith);
 </script>
 
-{#snippet inPersona(args)}
+{#snippet inBattle(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
-            <ElementalAffinities {...args} />
+            <battle>
+                <ElementalAffinities {...args} />
+            </battle>
         </persona>
     </main>
 {/snippet}
 
-<Story name="Weak and resist" args={{ persona: pixie }} />
+<Story name="Default" args={{ persona: pixie }} />
 <Story name="Null, drain, weak and repel" args={{ persona: blackFrost }} />
 
 {#snippet everyAffinity()}
     <main>
-        {#each pixies as persona (persona.name)}
-            <persona data-arcana={persona.arcana}>
-                <ElementalAffinities {persona} />
-            </persona>
-        {/each}
+        <persona data-arcana={pixie.arcana}>
+            <battle>
+                {#each pixies as persona (persona.name)}
+                    <ElementalAffinities {persona} />
+                {/each}
+            </battle>
+        </persona>
     </main>
 {/snippet}
 

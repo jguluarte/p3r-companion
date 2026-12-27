@@ -56,6 +56,25 @@ export class Compendium {
         return isEachFusable ? [ingredients] : [];
     }
 
+    suggestedRecipesFor(persona, gathered) {
+        const namesIn = (recipe) => recipe.map(({ name }) => name);
+        const isGathered = (name) => gathered.includes(name);
+
+        const gatheredIn = (recipe) =>
+            namesIn(recipe).filter(isGathered).length;
+        const registeredIn = (recipe) => this.countOf(namesIn(recipe));
+        const levelOf = (recipe) => recipe.reduce((sum, p) => sum + p.level, 0);
+        const nameOf = (recipe) => namesIn(recipe).join();
+
+        const byLikelihood = (first, second) =>
+            gatheredIn(second) - gatheredIn(first) ||
+            registeredIn(second) - registeredIn(first) ||
+            levelOf(first) - levelOf(second) ||
+            nameOf(first).localeCompare(nameOf(second));
+
+        return this.formulaFor(persona).toSorted(byLikelihood).slice(0, 3);
+    }
+
     canFuse(persona) {
         const hasEach = (recipe) => recipe.every((p) => this.has(p));
 

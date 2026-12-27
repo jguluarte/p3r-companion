@@ -8,7 +8,11 @@
     <answers>
         <header>Answers</header>
 
-        {#each activity.answer_branches as branch}
+        {#each activity.answer_branches as branch, index}
+            {#if index > 0}
+                <or>or</or>
+            {/if}
+
             <branch>
                 {#each branch as answer}
                     <answer>{answer}</answer>

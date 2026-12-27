@@ -6,6 +6,7 @@ import {
     describe,
     expect,
     test,
+    vi,
 } from "vitest";
 import {
     cleanup,
@@ -18,12 +19,16 @@ import {
 import { SKILL_TYPE } from "@constants";
 import { Skill } from "@js/skill/skill.js";
 import { Game } from "@js/core/game.svelte.js";
-import { dlcPackWithId } from "@js/dlc/pack.js";
+import { dlcWithId } from "@js/dlc/dlc.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 
 import { load } from "../+page.js";
 import SkillPage from "../+page.svelte";
+
+const page = vi.hoisted(() => ({ data: {} }));
+
+vi.mock("$app/state", () => ({ page }));
 
 let skills;
 let game;
@@ -41,12 +46,14 @@ beforeEach(() => {
     const { omoikane, pixie, arsene } = fixture;
 
     game = new Game({ personas: [omoikane, pixie, arsene] });
+    page.data.game = game;
 });
 
 afterEach(cleanup);
 
 function renderPage(skill) {
     const data = { skill, personas: fixture.personas, game };
+
     const { container } = render(SkillPage, { props: { data } });
 
     return container.querySelector("skill");
@@ -94,8 +101,9 @@ describe("finding the skill a page names", () => {
 describe("a skill's page", () => {
     test("is headed by the skill's name", () => {
         const header = renderSkill("Zio").querySelector("header");
+        const name = header.querySelector("name");
 
-        expect(within(header).getByText("Zio")).toBeTruthy();
+        expect(name.textContent).toBe("Zio");
     });
 
     test("shows the skill's type, cost and description", () => {
@@ -105,6 +113,18 @@ describe("a skill's page", () => {
         expect(zio.getByText(SKILL_TYPE.elec)).toBeTruthy();
         expect(zio.getByText("4 SP")).toBeTruthy();
         expect(zio.getByText(description)).toBeTruthy();
+    });
+
+    test("says its cost is a cost", () => {
+        const cost = renderSkill("Zio").querySelector("cost");
+
+        expect(cost.textContent).toMatch(/^\s*Cost\s+4 SP\s*$/);
+    });
+
+    test("says nothing of a cost for a skill with none", () => {
+        const resistFreeze = within(renderSkill("Resist Freeze"));
+
+        expect(resistFreeze.queryByText("Cost")).toBeNull();
     });
 
     test("carries the skill's type for the stylesheet to colour", () => {
@@ -143,14 +163,14 @@ describe("the Personas that learn a skill", () => {
         expect(pixie.getAttribute("href")).toBe("#/personas/Pixie");
     });
 
-    test("leave out a Persona whose DLC pack isn't owned", () => {
+    test("leave out a Persona whose DLC isn't owned", () => {
         renderSkill("Eiga");
 
         expect(listedNames()).toEqual([]);
     });
 
-    test("list a DLC Persona once its pack is owned", () => {
-        game.dlc.add(dlcPackWithId("p5r-1"));
+    test("list a DLC Persona once its DLC is owned", () => {
+        game.dlc.add(dlcWithId("p5r-1"));
 
         renderSkill("Eiga");
 

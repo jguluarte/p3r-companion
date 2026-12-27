@@ -1,0 +1,34 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+
+citations {
+    display: block;
+
+    citation {
+        display: block;
+        padding-top: 10px;
+        border-bottom: $hairline;
+
+        @include row-name;
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 20px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: $touch-target;
+
+        @include description;
+        @include underline;
+    }
+}

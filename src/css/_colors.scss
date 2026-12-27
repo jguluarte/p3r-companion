@@ -1,157 +1,168 @@
 @use "sass:map";
 
-// Backgrounds
-$bg-color: #071330;
-$bg-color-alt: #0c1d45;
+$midnight: #0c1222;
+$deep-navy: #11182c;
+$navy: #161d33;
+$dusk-navy: #1e2640;
+$slate-blue: #323b57;
+$storm-gray: #6f7488;
 
-// Text
-$text-color: #eaf2ff;
-$text-color-alt: #93a6cc;
+$pewter: #85868b;
+$stone: #a3a29d;
+$cream: #ece7da;
+$bone-white: #f7f3e9;
 
-// Edges and highlights
-$border: #1d3266;
-$accent: #38d1ff;
+$gilt: #e0b25c;
+$half-black: #00000080;
 
-// Shadows
-$shadow: #0009;
+$violet: #b77ff2;
+$indigo: #738de9;
+$leaf-green: #6ace7c;
+$magenta: #e666b4;
+$parchment: #dec79f;
+$rose: #fca7c5;
+$azure: #4fc5fc;
+$steel: #94b6ce;
+$olive-drab: #adac68;
+$chartreuse: #bce764;
+$tawny: #eba448;
+$deep-teal: #48b0b4;
+$ash-mauve: #b39abf;
+$iris: #bab4f8;
+$crimson: #f14d4f;
+$ember: #f2783f;
+$pale-aqua: #97e7f3;
+$silver-lilac: #dddaf7;
+$gold: #fbd44b;
+$dawn-coral: #ff9e8d;
+$pale-mint: #98f1c6;
 
-// Palette
-$scarlet: #ff6a50;
-$salmon: #ff9d8a;
-$peach: #ffa371;
-$orange: #f8ab5e;
-$amber: #e9b452;
-$sunflower: #ffd166;
-$mustard: #d5be51;
-$lemon: #f3e657;
-$almond: #faeecd;
-$olive: #bec65d;
-$pistachio: #a2ce72;
-$light-green: #8fdc7a;
-$fern: #84d48a;
-$emerald: #64d8a4;
-$teal: #42d9bf;
-$turquoise: #2ad7d7;
-$cyan: #31d4ed;
-$sky-blue: #4fceff;
-$light-blue: #6ec6ff;
-$baby-blue: #9fd3ff;
-$light-cornflower: #92bfff;
-$light-steel-blue: #a9b8d8;
-$slate: #4a5f8f;
-$charcoal: #2e333d;
-$cornflower: #7aa2ff;
-$navy: #13285a;
-$periwinkle: #abb7ff;
-$lavender: #c1adff;
-$violet: #b49bff;
-$purple: #ae6dee;
-$mauve: #d7a6fc;
+$auburn: #e38d46;
+$flame-red: #ff5b44;
+$ice-blue: #58d2f8;
+$bolt-yellow: #e8f04a;
+$gust-green: #5be9a2;
+$bone: #e2e0d7;
+$dusk-purple: #a46cff;
+$hot-rose: #fd498e;
+
+$orchid: #dd7eca;
+$soft-pink: #feaeb7;
+$periwinkle: #97acfa;
+$blue-gray: #a3aabe;
+
 $lilac: #e7a8ff;
-$plum: #e9a0eb;
-$orchid: #f79bd5;
 $carnation: #ff9ad5;
-$bubblegum: #ff99bc;
-$rose: #ff6b8b;
-$salmon-pink: #ff99a3;
-
-// Tags
-$dlc: $cornflower;
-$story: $lilac;
-
-// Schedule entries with no type
-$plain: $slate;
-
-// A trophy's name on the line that earns it
-$trophy: $sunflower;
-
-// Persona lines, in the Velvet Room's blue
-$velvet: $cornflower;
-
-// Stat bars
-$bar-track: $navy;
-
-// The grey a normal affinity fades its element into
-$affinity-normal: $charcoal;
+$sunflower: #ffd166;
+$teal: #42d9bf;
+$cornflower: #7aa2ff;
+$rose-red: #ff6b8b;
+$tangerine: #f2994a;
+$vermilion: #ff7f6e;
+$light-green: #8fdc7a;
+$night-violet: #b49bff;
+$pale-cyan: #87cedf;
 
 @function tint($color, $amount, $base: transparent) {
     @return color-mix(in oklab, $color $amount, $base);
 }
 
-// Arcana, keyed as arcana.yaml names them
+$background: $midnight;
+$app-header: $deep-navy;
+
+$panel: $navy;
+$card-face: $navy;
+$button: $dusk-navy;
+
+$line-faint: $dusk-navy;
+$line: $slate-blue;
+$line-strong: $storm-gray;
+
+$text-faint: $pewter;
+$text-dim: $stone;
+$text: $cream;
+$text-bright: $bone-white;
+
+$accent: $gilt;
+$focus: $gilt;
+
+$text-on-fill: $background;
+
+$shadow: $half-black;
+
 $arcana-colors: (
-    "fool": $salmon-pink,
-    "magician": $mustard,
-    "priestess": $teal,
-    "empress": $light-cornflower,
-    "emperor": $orchid,
-    "hierophant": $orange,
-    "lovers": $fern,
-    "chariot": $sky-blue,
-    "justice": $mauve,
-    "hermit": $salmon,
-    "fortune": $olive,
-    "strength": $turquoise,
-    "hanged man": $periwinkle,
-    "death": $bubblegum,
-    "temperance": $amber,
-    "devil": $emerald,
-    "tower": $light-blue,
-    "star": $plum,
-    "moon": $peach,
-    "sun": $pistachio,
-    "judgement": $cyan,
-    "aeon": $lavender,
+    "fool": $bone-white,
+    "magician": $violet,
+    "priestess": $indigo,
+    "empress": $leaf-green,
+    "emperor": $magenta,
+    "hierophant": $parchment,
+    "lovers": $rose,
+    "chariot": $azure,
+    "justice": $steel,
+    "hermit": $olive-drab,
+    "fortune": $chartreuse,
+    "strength": $tawny,
+    "hanged man": $deep-teal,
+    "death": $ash-mauve,
+    "temperance": $iris,
+    "devil": $crimson,
+    "tower": $ember,
+    "star": $pale-aqua,
+    "moon": $silver-lilac,
+    "sun": $gold,
+    "judgement": $dawn-coral,
+    "aeon": $pale-mint,
 );
 
-// Elements, keyed as constants.js names them
 $element-colors: (
-    "slash": $cornflower,
-    "strike": $orange,
-    "pierce": $teal,
-    "fire": $scarlet,
-    "ice": $baby-blue,
-    "elec": $lemon,
-    "wind": $light-green,
-    "light": $almond,
-    "dark": $purple,
-    "almighty": $orchid,
+    "slash": $auburn,
+    "strike": $auburn,
+    "pierce": $auburn,
+    "fire": $flame-red,
+    "ice": $ice-blue,
+    "elec": $bolt-yellow,
+    "wind": $gust-green,
+    "light": $bone,
+    "dark": $dusk-purple,
+    "almighty": $hot-rose,
 );
 
-// Skill types, keyed as constants.js names them. A skill of an element
-// takes its element's colour.
 $skill-type-colors: map.merge(
     $element-colors,
     (
-        "ailment": $olive,
-        "recovery": $salmon-pink,
-        "support": $lavender,
-        "passive": $light-steel-blue,
+        "ailment": $orchid,
+        "recovery": $soft-pink,
+        "support": $periwinkle,
+        "passive": $blue-gray,
     )
 );
 
-// Schedule types, keyed as schedule.yaml names them
-// The stats a stat activity raises, all coloured as "stat"
-$social-stats: academics, charm, courage;
-
 $schedule-color: (
+    "story": $lilac,
     "stat": $carnation,
     "job": $sunflower,
-    "persona": $velvet,
-    "fusion": $velvet,
     "request": $teal,
-    "linked episode": $rose,
+    "persona": $cornflower,
+    "fusion": $cornflower,
+    "linked episode": $rose-red,
 );
 
-// Flags that colour their line, keyed as constants.js names them
 $flag-color: (
-    "money": $sunflower,
-    "warning": $sunflower,
+    "money": $tangerine,
+    "warning": $bolt-yellow,
+    "deadline": $tangerine,
+    "missable": $vermilion,
+    "optional": $blue-gray,
 );
 
-// Places, keyed as schedule.yaml names them
+$location: $light-green;
+
 $location-color: (
-    "dorm": $light-green,
-    "school": $light-steel-blue,
-    "tartarus": $violet,
+    "school": $azure,
+    "tartarus": $night-violet,
 );
+
+$dlc: $pale-cyan;
+
+$trophy: $sunflower;

@@ -1,6 +1,8 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { page } from "$app/state";
+
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import * as arcana from "@js/arcana/test/fixtures.js";
@@ -8,15 +10,30 @@
     import * as persona from "@js/persona/test/fixtures.js";
 
     import SocialBond from "../SocialBond.svelte";
+    import {
+        arcana as everyArcana,
+        aprilBondsFormed,
+    } from "@routes/social/stories/SocialPage.stories.svelte";
+
+    const arcanaByName = Object.fromEntries(
+        everyArcana.map((arcana) => [arcana.name, arcana]),
+    );
 
     const { Story } = defineMeta({
-        title: "Social/SocialBond",
+        title: "socialBonds/card",
         component: SocialBond,
         render: inList,
         args: {
-            arcana: arcana.fool,
+            arcana: "fool",
             rank: 2,
             rewardPersona: persona.blackFrost,
+        },
+        argTypes: {
+            arcana: {
+                control: "select",
+                options: Object.keys(arcanaByName),
+                mapping: arcanaByName,
+            },
         },
         ...defaultView(),
     });
@@ -27,11 +44,19 @@
         return { sveltekit_experimental: { state: { page } } };
     };
 
-    const newGame = new Game();
+    const gameSaved = (save) => new Game({ saveFile: new SaveFile({ save }) });
 
-    const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
-    const showingRewards = new Game({ saveFile });
+    const showingRewards = gameSaved({ show_bond_rewards: true });
+    const showingAll = gameSaved({ show_all_social: true });
+
+    const withoutRankControl = { rank: { table: { disable: true } } };
 </script>
+
+{#snippet atItsRank(args)}
+    {@const rank = page.data.game.bond(args.arcana.name)}
+
+    {@render inList({ ...args, rank })}
+{/snippet}
 
 {#snippet inList(args)}
     <main>
@@ -41,12 +66,33 @@
     </main>
 {/snippet}
 
-<Story name="Reward hidden" parameters={inGame(newGame)} />
+<Story
+    name="Default"
+    template={atItsRank}
+    argTypes={withoutRankControl}
+    parameters={inGame(aprilBondsFormed)}
+/>
 
-<Story name="Reward shown" parameters={inGame(showingRewards)} />
+<Story
+    name="settings.spoilers.shouldShowBondRewards = true;"
+    parameters={inGame(showingRewards)}
+/>
 
 <Story
     name="Reward with an item"
     args={{ arcana: arcana.magician, rewardPersona: persona.jackFrost }}
     parameters={inGame(showingRewards)}
 />
+
+<Story
+    name="settings.spoilers.shouldShowAllSocial = true;"
+    parameters={inGame(showingAll)}
+    asChild
+>
+    <main>
+        <social-bond-list>
+            <SocialBond arcana={arcana.fool} rank={2} />
+            <SocialBond arcana={arcana.chariot} rank={0} />
+        </social-bond-list>
+    </main>
+</Story>

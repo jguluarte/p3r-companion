@@ -2,7 +2,7 @@
     import { getContext } from "svelte";
     import { LOCALE, MONTH_DAY } from "@constants";
 
-    import DaySlice from "./DaySlice.svelte";
+    import TimeSlot from "./TimeSlot.svelte";
     import Activity from "./activities/Activity.svelte";
     import { CompletedFilter, leave } from "./completed-filter.svelte.js";
 
@@ -16,7 +16,9 @@
     const date = $derived(day.date.toLocaleDateString(LOCALE, MONTH_DAY));
     const weekday = $derived(day.date.toLocaleDateString(LOCALE, weekdayOnly));
 
-    const times = $derived(day.times.filter(hasActivityToShow));
+    const isToday = $derived(filter.isCurrentDay(day));
+
+    const timeSlots = $derived(day.timeSlots.filter(hasActivityToShow));
     const activitiesToShow = ({ activities }) => activities.filter(shouldShow);
 
     const isShowingCompleted = $derived(filter.isShowingCompleted);
@@ -32,20 +34,31 @@
 
 </script>
 
-<day out:leave>
-    <header>{date} <weekday>{weekday}</weekday></header>
-
+{#snippet showCompleted()}
     {#if filter.shouldOfferShowCompleted(day)}
         <button aria-expanded={isShowingCompleted} {onclick}>
             {buttonText}
         </button>
     {/if}
+{/snippet}
 
-    {#each times as section (section.time)}
-        <DaySlice timeOfDay={section.time}>
-            {#each activitiesToShow(section) as activity (activity.id)}
+<day aria-current={isToday ? "date" : undefined} out:leave>
+    <header>
+        <date>{date}</date>
+        <weekday>{weekday}</weekday>
+
+        {#if isToday}
+            <today>today</today>
+        {/if}
+    </header>
+
+    {#each timeSlots as timeSlot, i (timeSlot.time)}
+        {@const control = i === 0 ? showCompleted : undefined}
+
+        <TimeSlot timeOfDay={timeSlot.time} {control}>
+            {#each activitiesToShow(timeSlot) as activity (activity.id)}
                 <Activity {activity} />
             {/each}
-        </DaySlice>
+        </TimeSlot>
     {/each}
 </day>

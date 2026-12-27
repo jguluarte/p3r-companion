@@ -103,11 +103,11 @@ describe("whether a Persona is a special fusion", () => {
 });
 
 describe("whether a Persona is DLC", () => {
-    test("it is where the data names its pack", () => {
+    test("it is where the data names its DLC", () => {
         expect(fixture.arsene.isDLC).toBe(true);
     });
 
-    test("it isn't where the data leaves the pack unsaid", () => {
+    test("it isn't where the data leaves the DLC unsaid", () => {
         expect(fixture.jackFrost.isDLC).toBe(false);
     });
 });
@@ -221,6 +221,13 @@ describe("a Persona's defenses", () => {
 
     test("are refused with an element the game doesn't have", () => {
         const defenses = { sound: AFFINITY.weak };
+        const pixie = { ...fixture.raw.pixie, defenses };
+
+        expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);
+    });
+
+    test("are refused with an affinity to almighty", () => {
+        const defenses = { [ELEMENT.almighty]: AFFINITY.normal };
         const pixie = { ...fixture.raw.pixie, defenses };
 
         expect(() => Persona.fromYAML(pixie)).toThrow(ZodError);

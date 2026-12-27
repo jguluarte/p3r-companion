@@ -1,4 +1,4 @@
-import "../../src/css/page.scss";
+import "@css/page.scss";
 import "./preview.scss";
 
 import { addons } from "storybook/preview-api";
@@ -10,7 +10,8 @@ import {
 
 import { storyFor } from "./routes.js";
 import { Game } from "@js/core/game.svelte.js";
-import { init } from "../../src/hooks.client.js";
+import { init } from "@hooks";
+import { SaveFile } from "@js/core/storage.svelte.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 import CompletedFilterContext from "./CompletedFilterContext.svelte";
@@ -20,6 +21,7 @@ import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 init();
 
 const data = {};
+const firstLoad = { afterNavigate: { type: "enter" } };
 
 // The preview's own URL carries the id of the story it shows
 const isOpen = (storyId) =>
@@ -53,12 +55,14 @@ export default {
         data.skills = await loadSkillsFromYAML();
         data.timeline = await loadTimelineFromYAML();
         data.personas = await loadPersonasFromYAML();
+        data.saveFile = new SaveFile();
 
         data.game = new Game({
             personas: [...data.personas.values()],
             arcana: [...data.arcana.values()],
             bondRankUps: data.timeline.bondRankUps,
             schedule: data.timeline.activities,
+            saveFile: data.saveFile,
         });
     },
 
@@ -67,8 +71,39 @@ export default {
     parameters: {
         layout: "fullscreen",
 
+        options: {
+            storySort: {
+                order: [
+                    "header",
+                    "schedule",
+                    [
+                        "saveConflict",
+                        "day",
+                        "activity",
+                        ["bond", "stat", "fusion", "personas"],
+                        "tags",
+                        ["arcana", "flags", "locations", "socialStats"],
+                    ],
+                    "socialBonds",
+                    ["card"],
+                    "personas",
+                    [
+                        "listView",
+                        ["narrow", "list"],
+                        "detail",
+                        ["narrow", "elementalAffinities", "moveset", "fusions"],
+                    ],
+                    "skills",
+                    ["detail"],
+                    "settings",
+                    ["ownedDLC"],
+                ],
+            },
+        },
+
         sveltekit_experimental: {
             state: { page: { data } },
+            navigation: firstLoad,
 
             hrefs: { "^#/": opensItsStory, "^https?://": opensItsSite },
         },

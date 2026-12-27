@@ -1,0 +1,661 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "colors" as COLOR;
+@use "opacities" as OPACITY;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "tags" as *;
+@use "arcana" as *;
+
+$persona-hold: 2s;
+
+$completed-line-zoom: 0.75;
+
+@mixin shrinks-when($done) {
+    transition-property: zoom, filter;
+
+    transition-duration: var(--duration-long);
+
+    &#{$done} {
+        zoom: $completed-line-zoom;
+        filter: grayscale(1);
+    }
+}
+
+@function typed($types) {
+    $choices: ();
+
+    @each $type in $types {
+        $choices: list.append($choices, '[data-type="#{$type}"]', comma);
+    }
+
+    @return $choices;
+}
+
+$social-stats: academics, charm, courage;
+
+$stats: typed($social-stats);
+$stat-color: map.get(COLOR.$schedule-color, "stat");
+
+$times-of-day: 8;
+
+month {
+    display: block;
+
+    &:first-of-type > day:first-of-type {
+        border-top: 0;
+    }
+
+    day {
+        $date-column: 108px;
+        $time-column: 124px;
+        $time-column-upright: 108px;
+
+        $heading-gap: 10px;
+        $heading-to-list-gap: 12px;
+        $beside-date-line-height: math.div($date-size, 2);
+
+        $line-gap: 10px;
+        $line-text-inset: $check-box-size + $line-gap;
+
+        $line-inset: calc(($touch-target - $check-box-size) / 2);
+
+        $dealt-inset: 10px;
+        $dealt-gap: 4px;
+
+        $completed-dealt-inset: math.div($dealt-inset, $completed-line-zoom);
+
+        display: grid;
+        padding-block: 6px 14px;
+
+        border-top: $hairline;
+        grid-template-columns: $date-column minmax(0, 1fr);
+
+        @include narrower-than(WIDTHS.$phone-wide) {
+            column-gap: $heading-gap;
+            padding-top: 15px;
+            grid-template-columns: repeat(3, auto) minmax(0, 1fr);
+        }
+
+        > header {
+            grid-row: 1 / span $times-of-day;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 2px;
+            padding-top: 7px;
+
+            @include narrower-than(WIDTHS.$phone-wide) {
+                display: contents;
+
+                date {
+                    grid-area: 1 / 1;
+                }
+
+                weekday {
+                    grid-area: 1 / 2;
+                }
+
+                today {
+                    grid-area: 1 / 3;
+                }
+
+                weekday,
+                today {
+                    align-self: baseline;
+                    line-height: $beside-date-line-height;
+                }
+            }
+
+            date {
+                @include date;
+            }
+
+            today {
+                color: COLOR.$accent;
+            }
+        }
+
+        &[aria-current="date"] > header date {
+            color: COLOR.$accent;
+        }
+
+        &[aria-current="date"] {
+            $open-line: ":has(> label > input:not(:checked))";
+            $holds-open-line: ":has(activity > label > input:not(:checked))";
+
+            time-slot:nth-child(1 of #{$holds-open-line}) {
+                activities > :nth-child(1 of #{$open-line}) > label > input {
+                    border-color: COLOR.$accent;
+                }
+            }
+        }
+
+        time-slot {
+            grid-column: 2;
+            display: grid;
+            grid-template-columns: $time-column minmax(0, 1fr);
+
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                grid-template-columns: $time-column-upright minmax(0, 1fr);
+            }
+
+            @include narrower-than(WIDTHS.$phone-wide) {
+                grid-column: 1 / -1;
+                display: block;
+
+                &:first-of-type {
+                    grid-row: 1;
+                    display: grid;
+                    grid-template-rows: repeat(2, $beside-date-line-height);
+                    grid-template-columns: subgrid;
+
+                    &:has(> header > button) {
+                        align-self: baseline;
+                    }
+
+                    > header {
+                        display: contents;
+
+                        time-of-day {
+                            grid-row: 2;
+                            grid-column: 2 / -1;
+                            padding-top: 0;
+                            line-height: $beside-date-line-height;
+                        }
+
+                        button {
+                            grid-area: 1 / -2;
+                        }
+                    }
+
+                    > activities {
+                        grid-row: 3;
+                    }
+                }
+            }
+
+            & + time-slot {
+                border-top: $line-width solid COLOR.$line-faint;
+            }
+
+            > header {
+                display: contents;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    display: flex;
+                }
+
+                time-of-day {
+                    align-self: baseline;
+                    padding-top: $line-inset;
+                    line-height: $check-box-size;
+
+                    @include narrower-than(WIDTHS.$phone-wide) {
+                        padding-top: 8px;
+                    }
+                }
+
+                button {
+                    grid-column: 2;
+                    place-self: baseline start;
+                    min-height: 0;
+                    margin-left: $dealt-inset;
+                    padding: 0;
+
+                    @include text-button;
+
+                    font-size: 13px;
+                    white-space: nowrap;
+
+                    @include finger-pressable;
+
+                    @include narrower-than(WIDTHS.$phone-wide) {
+                        margin-left: auto;
+                    }
+                }
+            }
+
+            > activities {
+                grid-column: 2;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            @include wider-than(WIDTHS.$phone-wide) {
+                row-gap: $heading-to-list-gap;
+
+                > header > time-of-day {
+                    transition-property: padding-top, line-height;
+
+                    transition-duration: var(--duration-long);
+                }
+
+                &:has(> activities > .completed:first-child) {
+                    > header > time-of-day {
+                        padding-top: calc($line-inset * $completed-line-zoom);
+                        line-height: $check-box-size * $completed-line-zoom;
+                    }
+                }
+            }
+        }
+
+        activities {
+            display: block;
+            padding-inline: $dealt-inset;
+        }
+
+        activities > * {
+            display: block;
+
+            @include shrinks-when(".completed");
+
+            label {
+                display: flex;
+                gap: $line-gap;
+                align-items: flex-start;
+                min-height: $touch-target;
+                padding-block: $line-inset;
+                cursor: pointer;
+
+                &:has(> input:disabled) {
+                    cursor: default;
+                }
+            }
+
+            input {
+                @include check-box;
+
+                &:checked + text {
+                    header {
+                        @include completed;
+                    }
+
+                    rank {
+                        color: COLOR.$text-faint;
+                    }
+                }
+            }
+
+            text {
+                flex: 1;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 4px 8px;
+
+                line-height: $check-box-size;
+                overflow-wrap: anywhere;
+            }
+
+            tags {
+                align-self: center;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+                min-height: $check-box-size;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    flex-basis: 100%;
+                }
+
+                &:empty {
+                    display: none;
+                }
+            }
+
+            tag {
+                $types: list.join(
+                    map.keys(COLOR.$schedule-color),
+                    $social-stats
+                );
+                $arcana: typed(map.keys(COLOR.$arcana-colors));
+
+                &:not(#{$arcana}) {
+                    @include tag;
+                }
+
+                @each $type, $color in COLOR.$schedule-color {
+                    &[data-type="#{$type}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &:is(#{$stats}) {
+                    --tag-color: #{$stat-color};
+                }
+
+                @each $flag, $color in COLOR.$flag-color {
+                    &[data-type="#{$flag}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &.location {
+                    --tag-color: #{COLOR.$location};
+
+                    @include place-tag;
+                }
+
+                @each $place, $color in COLOR.$location-color {
+                    &[data-type="#{$place}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &:is(#{typed($types)}) {
+                    @include filled-tag;
+                }
+
+                &:is(#{typed(map.keys(COLOR.$flag-color))}) {
+                    @include pennant-tag;
+                }
+
+                &:is(#{$arcana}) {
+                    opacity: OPACITY.$bright;
+
+                    @include arcana-tag($body-size);
+                    font-family: $note-serif;
+                    font-style: italic;
+                    font-weight: 600;
+                    letter-spacing: 0;
+                    color: var(--arcana-color);
+                }
+            }
+
+            rank {
+                flex-grow: 1;
+
+                font: 500 14px/#{$check-box-size} $sans;
+                text-align: right;
+                text-transform: capitalize;
+                white-space: nowrap;
+                color: var(--rank-color);
+            }
+
+            trophy {
+                font-weight: 600;
+                color: COLOR.$trophy;
+            }
+
+            rank + trophy {
+                margin-left: auto;
+            }
+        }
+
+        activity {
+            --rank-color: #{COLOR.$text-dim};
+
+            &:is(#{$stats}) {
+                --rank-color: #{$stat-color};
+            }
+
+            &[data-arcana] {
+                --rank-color: #{COLOR.tint(
+                        var(--arcana-color),
+                        OPACITY.$bright
+                    )};
+            }
+
+            &[data-arcana]:has(rank) {
+                $frame: COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+                $completed-frame: COLOR.tint(
+                    var(--arcana-color),
+                    25%,
+                    COLOR.$card-face
+                );
+
+                position: relative;
+                isolation: isolate;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    z-index: -1;
+                    inset: calc($dealt-gap / 2) (-$dealt-inset);
+
+                    background: COLOR.$card-face;
+                    border: $line-width solid $frame;
+                    border-radius: $button-radius;
+                    transition-property: inset;
+
+                    transition-duration: var(--duration-long);
+                }
+
+                &.completed::before {
+                    inset-inline: -$completed-dealt-inset;
+
+                    background: none;
+                    border-color: $completed-frame;
+                }
+            }
+
+            &[data-type="persona"],
+            &[data-type="fusion"] {
+                display: grid;
+                grid-template-columns: 1fr auto;
+
+                button {
+                    padding: 0 8px;
+
+                    @include text-button;
+                    font-size: 14px;
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        personas {
+            $persona-least-width: 184px;
+
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax($persona-least-width, 1fr)
+            );
+            column-gap: 12px;
+            padding-left: $line-text-inset;
+        }
+
+        persona {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
+
+            label {
+                align-items: center;
+                transform-origin: top left;
+            }
+
+            text {
+                font-size: $compact-size;
+            }
+
+            a {
+                font-weight: 600;
+                color: COLOR.$text-bright;
+
+                @include finger-pressable;
+            }
+
+            level {
+                @include field-label;
+                white-space: nowrap;
+            }
+
+            &:has(input[aria-disabled="true"]) {
+                label {
+                    cursor: default;
+                }
+
+                input {
+                    border-style: dashed;
+                }
+
+                a {
+                    color: COLOR.$text-dim;
+                }
+            }
+        }
+
+        fusion-ingredients {
+            width: min(320px, 100vw - 2 * $page-inset-phone);
+            max-height: 100%;
+            margin: 4px 0 0;
+            padding: 0 $panel-inset $row-inset;
+
+            color: COLOR.$text;
+
+            position-area: block-end span-inline-end;
+            position-try:
+                most-height flip-inline,
+                flip-block,
+                flip-block flip-inline;
+
+            @include tray;
+
+            &:focus-visible {
+                outline: none;
+            }
+
+            header {
+                padding-block: $panel-inset $row-inset;
+
+                @include tray-title;
+            }
+
+            none {
+                display: block;
+                padding-bottom: $row-inset;
+
+                @include description;
+            }
+        }
+
+        personas:not(.show-acquired) persona {
+            &.acquired:has(input:checked) {
+                display: none;
+            }
+
+            &:not(.acquired):has(input:checked) {
+                grid-template-rows: minmax(0, 0fr);
+                transition-property: grid-template-rows;
+
+                &,
+                label {
+                    transition-delay: $persona-hold;
+
+                    transition-duration: var(--duration-long);
+                }
+
+                label {
+                    opacity: 0;
+                    scale: 0;
+                    transition-property: opacity, scale;
+                }
+            }
+        }
+
+        answers {
+            $answer-box-size: calc($check-box-size * 0.8);
+            $answer-gap: calc($answer-box-size / 2);
+
+            display: grid;
+            row-gap: $answer-gap;
+            padding: 0 0 10px $line-text-inset;
+
+            font: 500 14px $sans;
+            color: COLOR.$text;
+
+            header {
+                @include group-label;
+            }
+
+            answer {
+                line-height: $answer-box-size;
+
+                label {
+                    position: relative;
+                    align-items: center;
+                    min-height: $answer-box-size;
+                    padding-block: 0;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: calc($answer-gap / -2) 0;
+                    }
+                }
+
+                label > * {
+                    @include shrinks-when(":is(:checked, :checked + text)");
+                }
+
+                input {
+                    @include check-box($answer-box-size);
+
+                    &:checked + text {
+                        @include completed;
+                    }
+                }
+
+                text {
+                    align-self: center;
+                    line-height: inherit;
+                }
+            }
+
+            branch {
+                display: grid;
+                row-gap: inherit;
+                counter-reset: answer;
+            }
+
+            branch answer {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                counter-increment: answer;
+
+                &::before {
+                    content: counter(answer);
+                    display: inline-grid;
+                    flex: none;
+                    place-items: center;
+                    width: $answer-box-size;
+                    height: $answer-box-size;
+
+                    @include figures(10px);
+                    font-weight: 700;
+                    line-height: 1;
+                    color: COLOR.$text-dim;
+
+                    border-radius: 50%;
+                    box-shadow: $inset-box-border;
+                }
+            }
+
+            or {
+                margin-top: $answer-gap;
+
+                @include group-label;
+            }
+        }
+
+        steps {
+            display: grid;
+            padding-left: $line-text-inset;
+
+            input:checked + text {
+                @include completed;
+            }
+        }
+    }
+}

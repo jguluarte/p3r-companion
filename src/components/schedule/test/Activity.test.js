@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/svelte";
 
 import { MAX_RANK } from "@constants";
 
@@ -7,6 +13,7 @@ import { Game } from "@js/core/game.svelte.js";
 import { personas, pixie } from "@js/persona/test/fixtures.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import * as model from "@js/schedule/activity.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
 import { CompletedFilter } from "../completed-filter.svelte.js";
@@ -33,6 +40,15 @@ const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
 const isAcquired = (checkbox) =>
     checkbox.closest("persona").matches(".acquired");
 
+const ingredientsOf = (name) => screen.getByRole("dialog", { name });
+
+const gameWith = (names) =>
+    new Game({
+        personas: names.map((name) => personas.get(name)),
+        arcanaChart,
+        schedule,
+    });
+
 describe("an activity's line", () => {
     test("is checked off by its tags and words", () => {
         render(Activity, { props: { activity: fixture.buyTakoyaki } });
@@ -46,6 +62,13 @@ describe("an activity's line", () => {
         render(Activity, { props: { activity: fixture.findKey } });
 
         expect(screen.getByText("request").dataset.type).toBe("request");
+    });
+
+    test("marks its location apart from the place within it", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        expect(screen.getByText("strip mall").matches(".location")).toBe(true);
+        expect(screen.getByText("octopia").matches(".location")).toBe(false);
     });
 
     test("carries its flags for the stylesheet to style the line", () => {
@@ -83,6 +106,24 @@ describe("an activity's line", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
+    });
+
+    test("for a Social Link carries its Arcana for the stylesheet", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
+
+        const name = "chariot Kazushi → chariot 3";
+        const line = screen.getByRole("checkbox", { name }).closest("activity");
+
+        expect(line.dataset.arcana).toBe("chariot");
+    });
+
+    test("for anything but a Social Link carries no Arcana", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        const name = "strip mall octopia Buy Weird Takoyaki";
+        const line = screen.getByRole("checkbox", { name }).closest("activity");
+
+        expect(line.hasAttribute("data-arcana")).toBe(false);
     });
 
     test("for a Social Link at a stat's top rank shows the rank", () => {
@@ -179,6 +220,18 @@ describe("an activity's answers", () => {
             ["1", "Any"],
             ["2", "1", "Any"],
         ]);
+    });
+
+    test('in branches say "or" between one branch and the next', () => {
+        const activity = fixture.practiceWithTeammate;
+        render(Activity, { props: { activity } });
+
+        const answers = screen.getByText("Answers").parentElement;
+        const [first, second] = answers.querySelectorAll("branch");
+        const or = within(answers).getByText("or");
+
+        expect(first.nextElementSibling).toBe(or);
+        expect(or.nextElementSibling).toBe(second);
     });
 
     test("can't share a line with the Personas its view draws", () => {
@@ -314,19 +367,26 @@ describe("a compendium's line", () => {
 });
 
 describe("a fusion's line", () => {
-    const activity = fixture.fuseOmoikane;
+    const timeline = new Timeline([fixture.april21WithFusions]);
+    const activity = timeline.activities.at(-1);
 
     const jackFrostOnLine = () =>
         screen.getByRole("checkbox", { name: "Jack Frost Lv 8" });
 
+    let showPopover;
+
     beforeEach(() => {
-        page.data.game = new Game({
-            personas: [...personas.values()],
-            arcanaChart,
-            schedule,
-        });
+        page.data.timeline = timeline;
+        page.data.game = gameWith([...personas.keys()]);
         context = filterContext(page.data.game);
     });
+
+    beforeEach(() => {
+        showPopover = vi.fn();
+        HTMLElement.prototype.showPopover = showPopover;
+    });
+
+    afterEach(() => delete HTMLElement.prototype.showPopover);
 
     test("is checked off by its tag and words", () => {
         render(Activity, { props: { activity }, context });
@@ -346,20 +406,24 @@ describe("a fusion's line", () => {
         expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
     });
 
-    test("can't register a Persona without its ingredients", () => {
-        render(Activity, { props: { activity }, context });
+    test("can't register a Persona without its ingredients", async () => {
+        const { compendium } = page.data.game;
 
-        expect(jackFrostOnLine().disabled).toBe(true);
+        render(Activity, { props: { activity }, context });
+        await fireEvent.click(jackFrostOnLine());
+
+        expect(compendium.has(personas.get("Jack Frost"))).toBe(false);
     });
 
-    test("can register a Persona whose ingredients are registered", () => {
+    test("can register a Persona whose ingredients are registered", async () => {
         const { compendium } = page.data.game;
 
         compendium.register(personas.get("Pixie"));
         compendium.register(personas.get("Omoikane"));
         render(Activity, { props: { activity }, context });
+        await fireEvent.click(jackFrostOnLine());
 
-        expect(jackFrostOnLine().disabled).toBe(false);
+        expect(compendium.has(personas.get("Jack Frost"))).toBe(true);
     });
 
     test("keeps a registered Persona checked without its ingredients", () => {
@@ -368,7 +432,76 @@ describe("a fusion's line", () => {
         render(Activity, { props: { activity }, context });
 
         expect(jackFrostOnLine().checked).toBe(true);
-        expect(jackFrostOnLine().disabled).toBe(false);
+        expect(jackFrostOnLine().getAttribute("aria-disabled")).toBe("false");
+    });
+
+    test("shows a Persona's ingredients when it can't register it", async () => {
+        render(Activity, { props: { activity }, context });
+        await fireEvent.click(jackFrostOnLine());
+
+        const ingredients = ingredientsOf("Jack Frost");
+
+        expect(showPopover.mock.contexts).toEqual([ingredients]);
+    });
+
+    test("has no ingredients to show for a Persona it can register", () => {
+        const { compendium } = page.data.game;
+
+        compendium.register(personas.get("Pixie"));
+        compendium.register(personas.get("Omoikane"));
+        render(Activity, { props: { activity }, context });
+
+        const name = "Jack Frost";
+
+        expect(screen.queryByRole("dialog", { name })).toBeNull();
+    });
+});
+
+describe("the ingredients of a Persona to fuse", () => {
+    const { date } = fixture.raw.april21;
+    const haveOmoikaneAndSilky = { personas: ["Omoikane", "Silky"] };
+    const darkHour = [haveOmoikaneAndSilky, fixture.raw.fuseOmoikane];
+
+    const timeline = Timeline.fromYAML([{ date, dark_hour: darkHour }]);
+    const activity = timeline.activities.at(-1);
+
+    beforeEach(() => {
+        page.data.timeline = timeline;
+        page.data.game = gameWith([...personas.keys()]);
+        context = filterContext(page.data.game);
+    });
+
+    test("are its suggested recipes, led by the Personas line before", () => {
+        render(Activity, { props: { activity }, context });
+
+        const pairs = ingredientsOf("Jack Frost").querySelectorAll("pair");
+        const namesIn = (pair) =>
+            [...pair.querySelectorAll("a")].map((a) => a.textContent);
+
+        expect([...pairs].map(namesIn)).toEqual([
+            ["Omoikane", "Silky"],
+            ["Pixie", "Omoikane"],
+            ["Nekomata", "Jack-o'-Lantern"],
+        ]);
+    });
+
+    test("are headed by a link to the Persona's page", () => {
+        render(Activity, { props: { activity }, context });
+
+        const header = ingredientsOf("Jack Frost").querySelector("header");
+        const link = within(header).getByRole("link", { name: "Jack Frost" });
+
+        expect(link.getAttribute("href")).toBe("#/personas/Jack Frost");
+    });
+
+    test("say so when no unlocked Personas make it yet", () => {
+        page.data.game = gameWith(["Jack Frost", "Omoikane"]);
+        render(Activity, { props: { activity }, context });
+
+        const none = "No recipe yet with the Personas you've unlocked";
+        const ingredients = within(ingredientsOf("Jack Frost"));
+
+        expect(ingredients.getAllByText(none)).toHaveLength(1);
     });
 });
 

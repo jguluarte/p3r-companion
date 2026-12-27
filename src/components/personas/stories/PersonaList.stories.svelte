@@ -1,33 +1,29 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
+    import { page } from "$app/state";
+
     import { defaultView } from "@viewport";
-    import * as fixture from "@js/persona/test/fixtures.js";
 
     import PersonaList from "../PersonaList.svelte";
+    import Layout from "@routes/+layout.svelte";
+
+    const personasPage = { route: { id: "/personas" } };
 
     const { Story } = defineMeta({
-        title: "Personas/PersonaList",
+        title: "personas/listView/list",
         component: PersonaList,
-        render: inMain,
-        ...defaultView(),
+        render: onItsPage,
+        ...defaultView({
+            sveltekit_experimental: { state: { page: personasPage } },
+        }),
     });
-
-    const personas = [
-        fixture.arsene,
-        fixture.blackFrost,
-        fixture.nekomata,
-        fixture.jackFrost,
-        fixture.pixie,
-    ];
 </script>
 
-{#snippet inMain(args)}
-    <main>
+{#snippet onItsPage(args)}
+    <Layout data={page.data}>
         <PersonaList {...args} />
-    </main>
+    </Layout>
 {/snippet}
-
-<Story name="Default" args={{ personas }} />
 
 <Story name="No Persona" args={{ personas: [] }} />

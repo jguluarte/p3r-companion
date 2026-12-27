@@ -1,0 +1,200 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "colors" as COLOR;
+@use "opacities" as OPACITY;
+@use "type" as *;
+@use "surfaces" as *;
+@use "icons" as *;
+
+$arcana-numerals: (
+    "fool": "0",
+    "magician": "I",
+    "priestess": "II",
+    "empress": "III",
+    "emperor": "IV",
+    "hierophant": "V",
+    "lovers": "VI",
+    "chariot": "VII",
+    "justice": "VIII",
+    "hermit": "IX",
+    "fortune": "X",
+    "strength": "XI",
+    "hanged man": "XII",
+    "death": "XIII",
+    "temperance": "XIV",
+    "devil": "XV",
+    "tower": "XVI",
+    "star": "XVII",
+    "moon": "XVIII",
+    "sun": "XIX",
+    "judgement": "XX",
+);
+
+@each $arcana, $color in COLOR.$arcana-colors {
+    [data-arcana="#{$arcana}"] {
+        --arcana-color: #{$color};
+        --arcana-emblem: #{icon-file("arcana/#{$arcana}")};
+        --arcana-numeral: "#{map.get($arcana-numerals, $arcana)}";
+    }
+}
+
+$index-numeral-size: 14px;
+$index-gap: 3px;
+$index-emblem-size: 18px;
+$index-height: $index-numeral-size + $index-gap + $index-emblem-size;
+
+$numeral-diamond-size: 7px;
+
+$tag-gap: 6px;
+
+$card-radius-small: 3px;
+$card-radius: 10px;
+
+$frame-inset: 5px;
+$frame-radius: 6px;
+
+$card-ratio-width: 5;
+$card-ratio-height: 7;
+
+@mixin card-shape {
+    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
+}
+
+$small-card-width: 20px;
+
+@mixin small-card {
+    box-sizing: border-box;
+    width: $small-card-width;
+    height: math.div($small-card-width * $card-ratio-height, $card-ratio-width);
+
+    border-radius: $card-radius-small;
+}
+
+@mixin card {
+    position: relative;
+
+    background: COLOR.$card-face;
+    border: $line-width solid
+        COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+    border-radius: $card-radius;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: $frame-inset;
+
+        border: $line-width solid
+            COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
+        border-radius: $frame-radius;
+        pointer-events: none;
+    }
+}
+
+@mixin card-back($spacing, $line) {
+    $lines:
+        $line 0 1px,
+        transparent 1px $spacing;
+
+    background:
+        repeating-linear-gradient(45deg, $lines),
+        repeating-linear-gradient(-45deg, $lines), COLOR.$app-header;
+    border: $box-border;
+}
+
+@mixin arcana-emblem($size) {
+    content: "";
+
+    @include icon(var(--arcana-emblem), $size);
+    color: var(--arcana-color);
+}
+
+@mixin arcana-name($size) {
+    font: 400 list.slash($size, 1) $small-caps;
+    letter-spacing: 0.05em;
+    text-transform: capitalize;
+    white-space: nowrap;
+    color: COLOR.$text;
+}
+
+@mixin arcana-tag($size: 16px) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: $tag-gap;
+
+    @include arcana-name($size);
+
+    &::before {
+        align-self: center;
+
+        @include arcana-emblem($size - 1px);
+    }
+}
+
+@mixin numeral-diamond {
+    content: "";
+    width: $numeral-diamond-size;
+    height: $numeral-diamond-size;
+
+    background: var(--arcana-color);
+    rotate: 45deg;
+}
+
+index {
+    display: grid;
+    justify-items: center;
+    gap: $index-gap;
+    width: fit-content;
+
+    font: 700 list.slash($index-numeral-size, 1) $serif;
+    color: var(--arcana-color);
+
+    &::before {
+        content: var(--arcana-numeral);
+    }
+
+    &::after {
+        @include arcana-emblem($index-emblem-size);
+    }
+}
+
+[data-arcana="aeon"] index::before {
+    $air: math.div($index-numeral-size - $numeral-diamond-size, 2);
+
+    margin-block: math.floor($air) math.ceil($air);
+
+    @include numeral-diamond;
+}
+
+compendium-card {
+    $emblem-size: 14px;
+    $slot-color: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+
+    @include small-card;
+
+    color: $slot-color;
+
+    border: $line-width dashed $slot-color;
+
+    &::before {
+        content: "";
+
+        @include icon(var(--arcana-emblem), $emblem-size);
+    }
+
+    &[data-registered="true"] {
+        color: COLOR.$text-on-fill;
+
+        background: var(--arcana-color);
+        border-color: transparent;
+    }
+
+    &[data-registered="false"] + name {
+        font-weight: 500;
+        color: COLOR.$text;
+    }
+}

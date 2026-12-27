@@ -1,0 +1,12 @@
+@function icon-file($name) {
+    @return url("../icons/#{$name}.svg");
+}
+
+@mixin icon($image, $size) {
+    flex: none;
+    width: $size;
+    aspect-ratio: 1;
+
+    background: currentcolor;
+    mask: $image center / contain no-repeat;
+}

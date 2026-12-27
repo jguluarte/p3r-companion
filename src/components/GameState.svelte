@@ -9,5 +9,6 @@
 </script>
 
 <button class="game-state" aria-label="Go to your timeline" {onclick}>
-    <b>{dateText}</b> ~ <time-of-day>{timeOfDayText}</time-of-day>
+    <date>{dateText}</date>
+    <time-of-day data-time={game.timeOfDay}>{timeOfDayText}</time-of-day>
 </button>

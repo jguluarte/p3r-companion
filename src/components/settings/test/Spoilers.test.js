@@ -9,6 +9,7 @@ const all = { name: "Show all" };
 const allPersonas = { name: "Show all Personas" };
 const allSocial = { name: "Show all Social Bonds" };
 const bondRewards = { name: "Show rank 10 Social Bond rewards" };
+const dlcPersonas = { name: "Show DLC Personas" };
 
 afterEach(cleanup);
 
@@ -136,5 +137,44 @@ describe("the rank 10 reward switch", () => {
         render(Spoilers, { props: { spoilers, hasSocialBond: true } });
 
         expect(screen.getByRole("switch", bondRewards).disabled).toBe(false);
+    });
+});
+
+describe("the DLC Personas switch in Settings", () => {
+    test("is offered while a DLC is unowned", () => {
+        const { spoilers } = new SaveFile().settings;
+
+        render(Spoilers, { props: { spoilers, hasEveryDLC: false } });
+
+        expect(screen.getByRole("switch", dlcPersonas).checked).toBe(false);
+    });
+
+    test("is left out once every DLC is owned", () => {
+        const { spoilers } = new SaveFile().settings;
+
+        render(Spoilers, { props: { spoilers, hasEveryDLC: true } });
+
+        expect(screen.queryByRole("switch", dlcPersonas)).toBeNull();
+    });
+
+    test("stays off and switchable while all are shown", () => {
+        const save = { show_all: true };
+        const { spoilers } = new SaveFile({ save }).settings;
+
+        render(Spoilers, { props: { spoilers, hasEveryDLC: false } });
+
+        const dlcPersonasSwitch = screen.getByRole("switch", dlcPersonas);
+
+        expect(dlcPersonasSwitch.checked).toBe(false);
+        expect(dlcPersonasSwitch.disabled).toBe(false);
+    });
+
+    test("switched on shows DLC Personas", async () => {
+        const { spoilers } = new SaveFile().settings;
+
+        render(Spoilers, { props: { spoilers, hasEveryDLC: false } });
+        await fireEvent.click(screen.getByRole("switch", dlcPersonas));
+
+        expect(spoilers.shouldShowDLCPersonas).toBe(true);
     });
 });

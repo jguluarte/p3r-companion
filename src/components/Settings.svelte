@@ -2,10 +2,10 @@
     import { tick } from "svelte";
     import { afterNavigate } from "$app/navigation";
 
-    import DLCPacks from "@components/settings/DLCPacks.svelte";
+    import DLC from "@components/settings/DLC.svelte";
     import LastSaved from "@components/settings/LastSaved.svelte";
     import Spoilers from "@components/settings/Spoilers.svelte";
-    import SourcesLink from "@components/settings/SourcesLink.svelte";
+    import CitationsLink from "@components/settings/CitationsLink.svelte";
     import CompletedActivities from "@components/settings/CompletedActivities.svelte";
 
     let { game } = $props();
@@ -54,15 +54,7 @@
     aria-label="Settings"
     aria-expanded={isOpen}
     onclick={toggle}
->
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <g stroke="currentColor" stroke-width="2" fill="none">
-            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke-linecap="round" />
-            <circle cx="15" cy="7" r="2.2" />
-            <circle cx="9" cy="17" r="2.2" />
-        </g>
-    </svg>
-</button>
+></button>
 
 {#if isOpen}
     <overlay></overlay>
@@ -79,17 +71,16 @@
         <button bind:this={dismissButton} onclick={closeButton}>Close</button>
     </heading>
 
-    <DLCPacks
-        packs={game.dlcPacks}
-        ownedDLC={game.dlc}
-        settings={game.settings}
-    />
-    <CompletedActivities {game} />
-    <Spoilers
-        spoilers={game.settings.spoilers}
-        hasSocialBond={game.socialBonds.length > 0}
-    />
+    <contents>
+        <CompletedActivities {game} />
+        <Spoilers
+            spoilers={game.settings.spoilers}
+            hasSocialBond={game.socialBonds.length > 0}
+            hasEveryDLC={game.hasEveryDLC}
+        />
+        <DLC allDLC={game.allDLC} ownedDLC={game.dlc} />
 
-    <SourcesLink />
-    <LastSaved {game} />
+        <CitationsLink />
+        <LastSaved {game} />
+    </contents>
 </settings>

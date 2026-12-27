@@ -48,6 +48,18 @@ describe("a Day", () => {
 
         expect(screen.getAllByRole("checkbox")).toEqual(checkboxes);
     });
+
+    test("is marked as today on the game's date", () => {
+        render(Day, { props: { day: fixture.april21 }, context });
+
+        expect(screen.getAllByText("today")).toHaveLength(1);
+    });
+
+    test("is left unmarked on any other date", () => {
+        render(Day, { props: { day: fixture.april22 }, context });
+
+        expect(screen.queryByText("today")).toBeNull();
+    });
 });
 
 describe("the current day's Show completed", () => {
@@ -162,5 +174,15 @@ describe("a day's line of Personas to register", () => {
 
         expect(screen.queryByRole("checkbox", line)).toBeNull();
         expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
+    });
+
+    test("shows, completed, on pressing Show completed", async () => {
+        page.data.game.compendium.register(pixie);
+        page.data.game.compendium.register(nekomata);
+
+        render(Day, { props: { day }, context });
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        expect(screen.getByRole("checkbox", line).checked).toBe(true);
     });
 });

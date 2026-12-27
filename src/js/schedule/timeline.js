@@ -1,4 +1,4 @@
-import { TIME_OF_DAY } from "@constants";
+import { ACTIVITY_TYPES, TIME_OF_DAY } from "@constants";
 import * as schema from "@js/schedule/schema.js";
 import { activityFactory } from "@js/schedule/activity.js";
 
@@ -50,6 +50,13 @@ export class Timeline {
         return this.activities.find((activity) => activity.id === id);
     }
 
+    personasLineBefore(activity) {
+        const { activities } = this;
+        const before = activities.slice(0, activities.indexOf(activity));
+
+        return before.findLast(({ type }) => type === ACTIVITY_TYPES.PERSONA);
+    }
+
     get bondRankUps() {
         return this.activities.filter(isBondRankUp);
     }
@@ -59,9 +66,9 @@ export class Day {
     constructor(data) {
         this.date = data.date;
 
-        this.times = Object.keys(TIME_OF_DAY)
+        this.timeSlots = Object.keys(TIME_OF_DAY)
             .filter((time) => data[time])
-            .map((time) => new DaySlice(this.date, time, data[time]));
+            .map((time) => new TimeSlot(this.date, time, data[time]));
     }
 
     static fromYAML(yaml) {
@@ -69,11 +76,11 @@ export class Day {
     }
 
     get activities() {
-        return this.times.flatMap((slice) => slice.activities);
+        return this.timeSlots.flatMap((slot) => slot.activities);
     }
 }
 
-class DaySlice {
+class TimeSlot {
     constructor(date, time, activities) {
         this.time = time;
         this.activities = activities.map((data) =>

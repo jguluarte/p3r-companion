@@ -1,0 +1,100 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "type" as *;
+@use "tables" as *;
+@use "icons" as *;
+
+$sign-size: 12px;
+
+pair,
+fusion {
+    display: grid;
+    grid-template-columns: calc(50% + $sign-size / 2) minmax(0, 1fr);
+    gap: 8px;
+    padding-block: $row-inset;
+
+    @include list-row;
+
+    > :first-child::after {
+        content: "";
+        grid-area: sign;
+
+        @include icon(var(--sign), $sign-size);
+        color: COLOR.$text-faint;
+    }
+}
+
+pair {
+    --sign: #{icon-file("plus")};
+}
+
+fusion {
+    --sign: #{icon-file("arrow-right")};
+}
+
+ingredient,
+result {
+    display: grid;
+    grid-template:
+        "card name" auto
+        "card level" auto
+        / auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 2px 8px;
+
+    &:has(a:active) {
+        background: COLOR.$button;
+    }
+
+    compendium-card {
+        grid-area: card;
+    }
+
+    name {
+        grid-area: name;
+
+        @include row-name($compact-size, 1.2);
+        overflow-wrap: anywhere;
+    }
+
+    arcana {
+        @include unseen;
+    }
+
+    level {
+        grid-area: level;
+
+        @include figures(12px);
+        line-height: 1;
+        color: COLOR.$text-dim;
+    }
+
+    compendium-card[data-registered="false"] ~ level {
+        color: COLOR.$text-faint;
+    }
+}
+
+pair > ingredient:first-child,
+fusion > ingredient:first-child {
+    grid-template:
+        "card name sign" auto
+        "card level sign" auto
+        / auto minmax(0, 1fr) auto;
+}
+
+special-recipe {
+    display: grid;
+
+    ingredient {
+        grid-template:
+            "card name level" auto
+            / auto minmax(0, 1fr) auto;
+
+        @include list-row;
+
+        level {
+            @include figures(14px);
+        }
+    }
+}

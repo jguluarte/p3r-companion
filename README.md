@@ -33,13 +33,12 @@ stats, the moves it learns, and the pairs that fuse into it.
 
 ### Settings
 
-A switch for each DLC pack. The Persona list holds a pack's Personas once you
-own it.
+A switch for each DLC. The Persona list holds a DLC's Personas once you own it.
 
 ## Where the data comes from
 
 The game's data is YAML in `src/data`: the schedule, the Personas, their
-skills, the Arcana, the fusion chart and the DLC packs. No number or link in it
+skills, the Arcana, the fusion chart and the DLC. No number or link in it
 is invented, and each Persona lists the pages its values came from. A file
 with an entry that doesn't fit its shape stops the page from loading.
 

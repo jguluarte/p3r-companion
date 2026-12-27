@@ -1,0 +1,132 @@
+@use "sass:list";
+@use "colors" as COLOR;
+@use "surfaces" as *;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+
+$serif: didot, "Bodoni 72", "Bodoni MT", georgia, serif;
+$note-serif: ui-serif, "New York", "Iowan Old Style", palatino, georgia, serif;
+$small-caps: "Bodoni 72 Smallcaps", "Bodoni 72", didot, georgia, serif;
+$sans: "Avenir Next", avenir, "Segoe UI", system-ui, sans-serif;
+$condensed:
+    "Avenir Next Condensed", "DIN Condensed", "Arial Narrow", system-ui,
+    sans-serif;
+$figures: "DIN Alternate", "Avenir Next Condensed", system-ui, sans-serif;
+
+$body-size: 16px;
+$body-line-height: 1.45;
+
+$date-size: 28px;
+$compact-size: 15px;
+$description-size: 14px;
+$field-label-size: 13px;
+
+@mixin page-title {
+    font: 700 34px/1.1 $serif;
+    letter-spacing: 0.005em;
+    color: COLOR.$text-bright;
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        font-size: 28px;
+    }
+}
+
+@mixin tray-title {
+    font: 700 24px/1.2 $serif;
+    color: COLOR.$text-bright;
+}
+
+@mixin date($size: $date-size) {
+    font: 700 list.slash($size, 1) $serif;
+    font-variant-numeric: lining-nums;
+    color: COLOR.$text-bright;
+}
+
+@mixin group-label {
+    font: 600 11px/1 $sans;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: COLOR.$text-dim;
+}
+
+$section-label-gap: 4px;
+
+@mixin section-label($gap: $section-label-gap) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: $gap;
+
+    @include group-label;
+
+    &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: COLOR.$line;
+    }
+}
+
+@mixin field-label {
+    font: 400 list.slash($field-label-size, 1.2) $sans;
+    color: COLOR.$text-faint;
+}
+
+@mixin figures($size: $body-size) {
+    font: 500 list.slash($size, 1.2) $figures;
+    font-variant-numeric: tabular-nums;
+}
+
+@mixin column-label {
+    font: 600 12px/1 $condensed;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: COLOR.$text-dim;
+}
+
+@mixin tag-words($size: 11px, $tracking: 0.07em) {
+    font: 700 list.slash($size, 1) $condensed;
+    letter-spacing: $tracking;
+    text-transform: uppercase;
+}
+
+@mixin row-name($size: $body-size, $line-height: 1.3) {
+    font: 600 list.slash($size, $line-height) $sans;
+    color: COLOR.$text-bright;
+}
+
+@mixin description {
+    font: 400 list.slash($description-size, 1.3) $sans;
+    color: COLOR.$text-dim;
+}
+
+@mixin completed {
+    color: COLOR.$text-faint;
+    text-decoration: line-through;
+}
+
+@mixin underline {
+    text-decoration: underline $line-width COLOR.$line-strong;
+    text-underline-offset: 4px;
+}
+
+@mixin page-link {
+    &:hover,
+    &:focus-visible,
+    &:active {
+        @include underline;
+    }
+
+    &:active {
+        color: COLOR.$text-bright;
+    }
+}
+
+@mixin unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

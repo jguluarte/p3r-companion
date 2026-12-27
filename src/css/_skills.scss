@@ -1,0 +1,307 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "tables" as *;
+@use "controls" as *;
+@use "arcana" as *;
+@use "skill-types" as *;
+@use "icons" as *;
+
+@mixin skill-type($icon-size: 16px) {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+
+    font: 500 14px/1.3 $sans;
+    text-transform: capitalize;
+    color: var(--type-color);
+
+    &::before {
+        align-self: center;
+
+        @include skill-type-icon($icon-size);
+    }
+}
+
+skill-list {
+    $type-column: [type] var(--type-width);
+    $cost-column: [cost] 64px;
+
+    --name-widest: 232px;
+    --type-width: 160px;
+
+    display: grid;
+    grid-template-columns:
+        [name] minmax(140px, var(--name-widest)) $type-column
+        $cost-column [description] 1fr;
+    column-gap: 20px;
+
+    @include narrower-than(WIDTHS.$tablet-wide) {
+        --name-widest: 200px;
+        --type-width: 132px;
+    }
+
+    @include narrower-than(WIDTHS.$tablet) {
+        --type-width: 84px;
+
+        grid-template-columns: [name] 1fr $type-column $cost-column;
+        column-gap: 12px;
+    }
+
+    columns,
+    search,
+    filters,
+    skill {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    name {
+        grid-column: name;
+    }
+
+    type {
+        grid-column: type;
+    }
+
+    cost {
+        grid-column: cost;
+        justify-self: end;
+    }
+
+    description {
+        grid-column: description;
+    }
+
+    columns {
+        $sort-arrow-size: 12px;
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            margin-inline: calc(-3 * $highlight);
+            padding: 0 calc(3 * $highlight);
+
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: inherit;
+
+            background: none;
+            border: 0;
+
+            &::after {
+                content: "";
+
+                @include icon(icon-file("sort-none"), $sort-arrow-size);
+            }
+        }
+
+        [aria-sort] button {
+            color: COLOR.$text-bright;
+        }
+
+        [aria-sort="ascending"] button::after {
+            mask-image: icon-file("sort-asc");
+        }
+
+        [aria-sort="descending"] button::after {
+            mask-image: icon-file("sort-desc");
+        }
+
+        description {
+            @include narrower-than(WIDTHS.$tablet) {
+                display: none;
+            }
+        }
+    }
+
+    search {
+        @include column-filters;
+    }
+
+    filters {
+        align-items: center;
+
+        search-field {
+            grid-column: name;
+        }
+
+        dropdown {
+            grid-column: type;
+        }
+
+        select {
+            text-transform: capitalize;
+        }
+
+        @include narrower-than(WIDTHS.$tablet) {
+            display: flex;
+            gap: 12px;
+
+            search-field {
+                flex: 1;
+            }
+        }
+    }
+
+    skill {
+        padding-block: $row-inset;
+
+        @include table-row;
+
+        name {
+            @include row-name;
+        }
+
+        type {
+            @include skill-type;
+        }
+
+        cost {
+            @include skill-cost;
+            text-align: right;
+            white-space: normal;
+        }
+
+        description {
+            @include description;
+
+            @include narrower-than(WIDTHS.$tablet) {
+                grid-column: name / -1;
+            }
+        }
+    }
+}
+
+main {
+    &:has(> skill) {
+        display: grid;
+        gap: 28px;
+        padding-top: $page-inset;
+    }
+
+    > skill {
+        display: grid;
+        gap: 14px;
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 10px 18px;
+        }
+
+        name {
+            flex-basis: 100%;
+
+            @include page-title;
+        }
+
+        type {
+            @include skill-type(18px);
+            font-size: $body-size;
+        }
+
+        cost {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+
+            @include skill-cost;
+
+            term {
+                @include field-label;
+            }
+        }
+
+        description {
+            max-width: 60ch;
+            font-size: 17px;
+        }
+    }
+
+    > learners,
+    > used-by {
+        display: grid;
+
+        header {
+            grid-column: 1 / -1;
+
+            @include section-label;
+        }
+    }
+
+    > learners {
+        $level-column: [level] 56px;
+        $name-width: 280px;
+
+        grid-template-columns:
+            $level-column [card] auto [name] $name-width
+            [arcana] minmax(0, 1fr);
+        column-gap: 12px;
+
+        @include narrower-than(WIDTHS.$phone-wide) {
+            grid-template-columns: $level-column [card] auto [name] 1fr;
+
+            arcana {
+                @include unseen;
+            }
+        }
+
+        persona,
+        hidden {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: subgrid;
+
+            @include table-row;
+        }
+
+        name {
+            @include row-name;
+        }
+
+        arcana {
+            @include arcana-tag(14px);
+            color: COLOR.$text-dim;
+        }
+
+        level {
+            @include figures($compact-size);
+            color: COLOR.$text-dim;
+        }
+
+        hidden {
+            color: COLOR.$text-dim;
+
+            &::before {
+                content: "";
+                grid-column: card;
+
+                @include small-card;
+                @include card-back(4px, COLOR.$line-strong);
+            }
+
+            button {
+                grid-column: name / -1;
+                justify-self: start;
+
+                padding: 0;
+
+                @include text-button;
+            }
+        }
+    }
+
+    > used-by party-member {
+        display: flex;
+
+        @include table-row;
+    }
+}

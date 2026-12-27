@@ -1,0 +1,35 @@
+@use "colors" as COLOR;
+
+$line-width: 1px;
+
+$hairline: $line-width solid COLOR.$line;
+
+$rule: 2px solid COLOR.$line-strong;
+
+$box-border: $line-width solid COLOR.$line-strong;
+$inset-box-border: inset 0 0 0 $line-width COLOR.$line-strong;
+
+$tag-radius: 2px;
+$check-box-radius: 4px;
+$input-radius: 6px;
+$button-radius: 8px;
+
+$button-inset: 18px;
+$panel-radius: 10px;
+$tray-radius: 12px;
+
+$panel-inset: 16px;
+$tray-inset: 20px;
+
+@mixin panel {
+    background: COLOR.$panel;
+    border: $box-border;
+    border-radius: $panel-radius;
+}
+
+@mixin tray {
+    background: COLOR.$panel;
+    border: $box-border;
+    border-radius: $tray-radius;
+    box-shadow: 0 24px 60px COLOR.$shadow;
+}

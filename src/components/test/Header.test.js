@@ -12,12 +12,14 @@ vi.mock("$app/state", () => ({ page }));
 
 afterEach(cleanup);
 
-function renderHeader(route) {
+function renderHeader(route, props) {
     const game = new Game({ schedule: april21.activities });
 
     page.route.id = route;
 
-    render(Header, { props: { game, showActiveSchedule() {} } });
+    return render(Header, {
+        props: { game, showActiveSchedule() {}, ...props },
+    });
 }
 
 describe("the tabs in the header", () => {
@@ -65,5 +67,27 @@ describe("the tabs in the header", () => {
         const schedule = screen.getByRole("link", { name: "Schedule" });
 
         expect(schedule.hasAttribute("aria-current")).toBe(false);
+    });
+});
+
+describe("the header behind a prompt", () => {
+    const behindPrompt = { isBehindPrompt: true };
+
+    test("is out of reach", () => {
+        const { container } = renderHeader("/", behindPrompt);
+
+        const header = container.querySelector("app-header");
+
+        expect(header.hasAttribute("inert")).toBe(true);
+    });
+
+    test("is in reach again once the prompt is gone", async () => {
+        const { container, rerender } = renderHeader("/", behindPrompt);
+
+        await rerender({ isBehindPrompt: false });
+
+        const header = container.querySelector("app-header");
+
+        expect(header.hasAttribute("inert")).toBe(false);
     });
 });

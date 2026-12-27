@@ -1,4 +1,5 @@
-.PHONY: build start storybook unit integration-test npm lint lint-css clean
+.PHONY: build start storybook npm lint lint-css clean
+.PHONY: test test-unit test-integration test-story
 
 build: npm
 	npx vite build --config .config/vite.config.js
@@ -9,11 +10,16 @@ start: npm
 storybook: npm
 	npx storybook dev -c .config/storybook -p 6006 --host 0.0.0.0 --no-open
 
-unit: npm
+test: test-unit test-integration test-story
+
+test-unit: npm
 	npx vitest run --config .config/vitest.config.js
 
-integration-test: build
+test-integration: build
 	playwright test --config .config/playwright.config.cjs
+
+test-story: npm
+	npx vitest run --config .config/vitest.storybook.config.js
 
 npm: .make-timestamp.npm
 .make-timestamp.npm: package.json package-lock.json

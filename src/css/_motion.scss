@@ -1,0 +1,9 @@
+:root {
+    --duration-long: 0.3s;
+    --duration-short: 0.15s;
+
+    @media (prefers-reduced-motion: reduce) {
+        --duration-long: 1ms;
+        --duration-short: 1ms;
+    }
+}
