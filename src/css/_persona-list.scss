@@ -140,8 +140,19 @@ persona-list {
         grid-template-columns: $narrow-columns;
 
         persona {
-            grid-template-columns: $narrow-columns;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
             column-gap: $cell-gap;
+            padding-block: 6px;
+            padding-left: $small-card-width + $cell-gap;
+
+            compendium-card {
+                position: absolute;
+                left: 0;
+                top: 50%;
+                translate: 0 -50%;
+            }
         }
 
         :is(columns, persona) > arcana,
@@ -154,6 +165,7 @@ persona-list {
             display: flex;
             flex-wrap: wrap;
             justify-content: end;
+            margin-left: auto;
 
             element {
                 width: var(--affinity-cell);
