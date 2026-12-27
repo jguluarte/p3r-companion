@@ -64,6 +64,13 @@ describe("an activity's line", () => {
         expect(screen.getByText("request").dataset.type).toBe("request");
     });
 
+    test("marks its location apart from the place within it", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        expect(screen.getByText("strip mall").matches(".location")).toBe(true);
+        expect(screen.getByText("octopia").matches(".location")).toBe(false);
+    });
+
     test("carries its flags for the stylesheet to style the line", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
