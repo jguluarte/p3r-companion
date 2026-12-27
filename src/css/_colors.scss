@@ -92,3 +92,28 @@ $focus: $gilt;
 $text-on-fill: $background;
 
 $shadow: $half-black;
+
+$arcana-colors: (
+    "fool": $bone-white,
+    "magician": $violet,
+    "priestess": $indigo,
+    "empress": $leaf-green,
+    "emperor": $magenta,
+    "hierophant": $parchment,
+    "lovers": $rose,
+    "chariot": $azure,
+    "justice": $steel,
+    "hermit": $olive-drab,
+    "fortune": $chartreuse,
+    "strength": $tawny,
+    "hanged man": $deep-teal,
+    "death": $ash-mauve,
+    "temperance": $iris,
+    "devil": $crimson,
+    "tower": $ember,
+    "star": $pale-aqua,
+    "moon": $silver-lilac,
+    "sun": $gold,
+    "judgement": $dawn-coral,
+    "aeon": $pale-mint,
+);
