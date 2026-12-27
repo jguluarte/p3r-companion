@@ -22,7 +22,7 @@
 
                 <ul>
                     {#each citation.sources as url (url)}
-                        <li><a href={url}>{siteOf(url)}</a></li>
+                        <li><a href={url} rel="external">{siteOf(url)}</a></li>
                     {/each}
                 </ul>
             </citation>

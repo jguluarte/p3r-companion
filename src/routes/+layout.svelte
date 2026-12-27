@@ -2,6 +2,7 @@
     import "../css/page.scss";
 
     import { page } from "$app/state";
+    import { resolve } from "$app/paths";
     import { goto, afterNavigate, invalidateAll } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
@@ -18,7 +19,7 @@
     let headerHeight = $state();
 
     const showActiveSchedule = () => {
-        if (page.route.id !== "/") goto("#/");
+        if (page.route.id !== "/") goto(resolve("/"));
     };
 
     const load = async (save) => {
