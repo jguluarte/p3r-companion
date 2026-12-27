@@ -97,7 +97,11 @@ describe("the header behind a prompt", () => {
 describe("the name of a page scrolled out of view", () => {
     const pageName = jackFrost.name;
 
-    afterEach(() => (nameInHeader.current = undefined));
+    afterEach(() => {
+        cleanup();
+
+        nameInHeader.current = undefined;
+    });
 
     test("is repeated in the header", () => {
         nameInHeader.current = pageName;
