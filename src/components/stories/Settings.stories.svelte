@@ -65,7 +65,7 @@
 <Story name="Last saved" args={{ game: savedLastNight }} />
 
 <Story
-    name="settings.shouldShowDLCPersonas = true;"
+    name="settings.spoilers.shouldShowDLCPersonas = true;"
     args={{ game: showingDLCPersonas }}
 />
 
