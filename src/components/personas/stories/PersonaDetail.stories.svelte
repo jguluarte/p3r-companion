@@ -3,7 +3,9 @@
 
     import { page } from "$app/state";
 
-    import { defaultView, defaultViewport } from "@viewport";
+    import "./phone-header-tuning.scss";
+
+    import { defaultView, defaultViewport, onOfferedScreen } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
@@ -35,6 +37,48 @@
 
     const header = $state({ height: 0 });
 
+    const phoneHeader = $state({});
+
+    const phoneHeaderAsShipped = {
+        name: "Jack Frost",
+        isHeartItemShown: true,
+        nameSize: 33,
+        nameAlignment: "last baseline",
+        cardGap: 12,
+        headerGap: 16,
+        topSpace: 16,
+        arcanaAndLevelScale: 100,
+        heartItemScale: 100,
+        stackLineGap: 8,
+    };
+
+    const alignments = {
+        "last baseline": "Last baseline",
+        center: "Center",
+        start: "Top",
+    };
+
+    const pixels = (min, max) => ({ control: { type: "range", min, max } });
+    const percent = { control: { type: "range", min: 70, max: 130, step: 5 } };
+
+    const phoneHeaderControls = {
+        name: {
+            control: "select",
+            options: ["Jack Frost", "Pixie", "Ara Mitama", "Omoikane"],
+        },
+        nameSize: pixels(24, 48),
+        nameAlignment: {
+            control: { type: "select", labels: alignments },
+            options: Object.keys(alignments),
+        },
+        cardGap: pixels(4, 24),
+        headerGap: pixels(4, 32),
+        topSpace: pixels(0, 32),
+        arcanaAndLevelScale: percent,
+        heartItemScale: percent,
+        stackLineGap: pixels(0, 16),
+    };
+
     const rawPixie = fixture.raw.pixie;
     const pixieOf = (arcana) => Persona.fromYAML({ ...rawPixie, arcana });
 
@@ -55,6 +99,59 @@
             schedule: april21.activities,
             saveFile,
         });
+    }
+
+    const px = (length) => `${length.toFixed(1)}px`;
+
+    function seenSize(element) {
+        const { fontSize } = getComputedStyle(element);
+
+        return px(parseFloat(fontSize) * element.currentCSSZoom);
+    }
+
+    function measuresPhoneHeader(bench) {
+        const find = (selector) => bench.querySelector(selector);
+        const style = (selector) => getComputedStyle(find(selector));
+
+        const measure = () => {
+            const bar = find("app-header").getBoundingClientRect();
+            const name = find("persona nameplate").getBoundingClientRect();
+            const stack = find("persona profile").getBoundingClientRect();
+            const heartItem = find("persona heart-item item");
+
+            Object.assign(phoneHeader, {
+                nameSize: style("persona nameplate").fontSize,
+                nameHeight: px(name.height),
+                nameTop: px(name.top - bar.bottom),
+
+                stackHeight: px(stack.height),
+                stackTop: px(stack.top - bar.bottom),
+                isStackBeside: stack.top < name.bottom,
+
+                arcanaSize: seenSize(find("persona profile arcana")),
+                levelSize: seenSize(find("persona profile level value")),
+                heartItemSize: heartItem ? seenSize(heartItem) : "none",
+
+                alignment: style("persona nameplate").alignSelf,
+                cardGap: style("persona nameplate").columnGap,
+                headerGap: style("persona header").columnGap,
+                topSpace: style("persona").paddingTop,
+                lineGap: style("persona profile").rowGap,
+            });
+        };
+
+        const resized = new ResizeObserver(measure);
+        const changed = new MutationObserver(measure);
+
+        resized.observe(bench);
+        changed.observe(bench, { attributes: true });
+        changed.observe(find("main"), { subtree: true, childList: true });
+        measure();
+
+        return () => {
+            resized.disconnect();
+            changed.disconnect();
+        };
     }
 
     const { Story } = defineMeta({
@@ -93,6 +190,56 @@
 {/snippet}
 
 <Story name="Default" decorators={[defaultViewport]} />
+
+{#snippet phoneHeaderTuning(args)}
+    <phone-header-tuning
+        data-heart-item={args.isHeartItemShown}
+        style:--name-size="{args.nameSize}px"
+        style:--name-alignment={args.nameAlignment}
+        style:--card-gap="{args.cardGap}px"
+        style:--header-gap="{args.headerGap}px"
+        style:--top-space="{args.topSpace}px"
+        style:--arcana-and-level-scale={args.arcanaAndLevelScale / 100}
+        style:--heart-item-scale={args.heartItemScale / 100}
+        style:--stack-line-gap="{args.stackLineGap}px"
+        {@attach measuresPhoneHeader}
+    >
+        {@render onItsPage(args)}
+
+        <readout>
+            <reading>
+                Name {phoneHeader.nameSize}: box {phoneHeader.nameHeight} tall,
+                top {phoneHeader.nameTop} under the bar
+            </reading>
+            <reading>
+                Stack: box {phoneHeader.stackHeight} tall,
+                top {phoneHeader.stackTop} under the bar
+            </reading>
+            <reading>
+                Arcana {phoneHeader.arcanaSize}, Level {phoneHeader.levelSize},
+                heart item {phoneHeader.heartItemSize}
+            </reading>
+            <reading>
+                Top space {phoneHeader.topSpace}, name to stack
+                {phoneHeader.headerGap}, card gap {phoneHeader.cardGap}, line
+                gap {phoneHeader.lineGap}, aligned {phoneHeader.alignment}
+            </reading>
+            <fit>
+                {phoneHeader.isStackBeside
+                    ? "Stack beside the name"
+                    : "Stack dropped under the name"}
+            </fit>
+        </readout>
+    </phone-header-tuning>
+{/snippet}
+
+<Story
+    name="Phone header tuning"
+    template={phoneHeaderTuning}
+    args={phoneHeaderAsShipped}
+    argTypes={phoneHeaderControls}
+    decorators={[onOfferedScreen]}
+/>
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render onPage(jackFrostWithPrerequisites)}
