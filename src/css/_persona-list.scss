@@ -65,8 +65,6 @@ persona-list {
     }
 
     columns {
-        @include column-headers;
-
         // over a Persona's card and name
         heading {
             grid-column: card / span 2;
