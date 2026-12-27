@@ -1,5 +1,14 @@
+import path from "path";
+
+import { aliases } from "../vite.aliases.js";
+
+const storiesIn = (alias) => {
+    const folder = path.relative(import.meta.dirname, aliases[alias]);
+    return `${folder}/**/*.stories.svelte`;
+};
+
 export default {
-    stories: ["../../src/**/*.stories.svelte"],
+    stories: [storiesIn("@components"), storiesIn("@routes")],
     addons: ["@storybook/addon-links", "@storybook/addon-svelte-csf"],
 
     framework: {

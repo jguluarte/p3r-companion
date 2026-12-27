@@ -9,7 +9,7 @@
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { timeline } from "@js/schedule/test/fixtures.js";
 
-    import Layout from "../../+layout.svelte";
+    import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
 
     export const personasPage = { route: { id: "/personas" } };

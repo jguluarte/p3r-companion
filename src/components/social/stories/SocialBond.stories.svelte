@@ -13,7 +13,7 @@
     import {
         arcana as everyArcana,
         aprilBondsFormed,
-    } from "../../../routes/social/stories/SocialPage.stories.svelte";
+    } from "@routes/social/stories/SocialPage.stories.svelte";
 
     const arcanaByName = Object.fromEntries(
         everyArcana.map((arcana) => [arcana.name, arcana]),

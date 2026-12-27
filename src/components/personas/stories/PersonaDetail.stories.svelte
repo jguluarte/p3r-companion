@@ -14,7 +14,7 @@
 
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
-    import Layout from "../../../routes/+layout.svelte";
+    import Layout from "@routes/+layout.svelte";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 

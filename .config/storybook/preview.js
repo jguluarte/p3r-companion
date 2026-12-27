@@ -1,4 +1,4 @@
-import "../../src/css/page.scss";
+import "@css/page.scss";
 import "./preview.scss";
 
 import { addons } from "storybook/preview-api";
@@ -10,7 +10,7 @@ import {
 
 import { storyFor } from "./routes.js";
 import { Game } from "@js/core/game.svelte.js";
-import { init } from "../../src/hooks.client.js";
+import { init } from "@hooks";
 import { SaveFile } from "@js/core/storage.svelte.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
