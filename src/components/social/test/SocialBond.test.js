@@ -34,6 +34,14 @@ describe("a Social Bond's card", () => {
         expect(card.querySelector("rank").textContent).toBe("Rank 2/10");
     });
 
+    test("names no one for a bond not started yet", () => {
+        const card = renderCard(fixture.chariot, 0);
+        const { character } = fixture.chariot;
+
+        expect(card.querySelector("character").textContent).toBe("Not met yet");
+        expect(card.textContent).not.toContain(character);
+    });
+
     test("carries its Arcana for the stylesheet to colour", () => {
         const card = renderCard(fixture.fool);
 

@@ -7,6 +7,8 @@
     let { arcana, rank, rewardPersona } = $props();
 
     const { settings } = page.data.game;
+
+    const hasMet = $derived(rank > 0);
 </script>
 
 <social-bond data-arcana={arcana.name}>
@@ -14,7 +16,7 @@
     <emblem aria-hidden="true"></emblem>
 
     <arcana>{arcana.name}</arcana>
-    <character>{arcana.character}</character>
+    <character>{hasMet ? arcana.character : "Not met yet"}</character>
 
     <rank data-rank={rank}>
         <title>Rank</title> <value>{rank}</value>/{MAX_RANK.SOCIAL}

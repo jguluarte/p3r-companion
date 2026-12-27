@@ -153,7 +153,7 @@ main {
                 // from the index's foot to the head of the emblem under it
                 $emblem-drop: 23px;
 
-                $fits-every-name: 26px;
+                $name-minimum-size: 26px;
 
                 // Who it is at the card's head and its stats at its foot.
                 // What height a card's shape leaves over lies between them
@@ -188,7 +188,7 @@ main {
 
                 name {
                     grid-area: 1 / 1;
-                    font-size: $fits-every-name;
+                    font-size: $name-minimum-size;
                     overflow-wrap: break-word;
                 }
 
