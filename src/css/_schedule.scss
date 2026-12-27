@@ -290,7 +290,8 @@ month {
                     opacity: $bright;
 
                     @include arcana-tag($body-size);
-                    font-family: $sans;
+                    font-family: $note-serif;
+                    font-style: italic;
                     font-weight: 600;
                     letter-spacing: 0;
                     color: var(--arcana-color);
