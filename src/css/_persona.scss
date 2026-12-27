@@ -408,11 +408,7 @@ main {
             }
 
             @include narrower-than(WIDTHS.$phone) {
-                padding-inline: 0;
-
-                [role="tab"] {
-                    flex: 1;
-                }
+                @include across-its-panel;
             }
         }
 

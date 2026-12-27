@@ -32,7 +32,8 @@ tablist {
 
             background: $card-face;
             border-color: $edge-strong;
-            border-bottom-color: $card-face;
+            border-bottom-width: 0;
+            padding-bottom: $line-width;
             box-shadow: inset 0 2px 0 $on;
         }
     }
@@ -54,6 +55,7 @@ tablist {
         border-radius: calc($touch-target / 2);
 
         &[aria-selected="true"] {
+            padding-bottom: 0;
             color: $on-ink;
 
             background: $on;
@@ -67,4 +69,17 @@ tablist {
 @mixin joined-to-its-panel {
     padding-inline: $tab-row-inset;
     margin-bottom: -$line-width;
+}
+
+@mixin across-its-panel {
+    padding-inline: 0;
+
+    [role="tab"] {
+        flex: 1;
+    }
+
+    & ~ [role="tabpanel"] {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
 }
