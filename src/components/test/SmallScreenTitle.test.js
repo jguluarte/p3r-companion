@@ -1,19 +1,31 @@
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { cleanup, render } from "@testing-library/svelte";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { cleanup, fireEvent, render } from "@testing-library/svelte";
+import { createRawSnippet } from "svelte";
 
 import { jackFrost } from "@js/persona/test/fixtures.js";
 
 import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
+const icon = createRawSnippet(() => ({
+    render: () => "<compendium-card></compendium-card>",
+}));
+
 let container;
 
+const asksForLessMotion = (matches) =>
+    vi.stubGlobal("matchMedia", () => ({ matches }));
+
 beforeEach(() => {
-    const props = { name: jackFrost.name };
+    const props = { name: jackFrost.name, icon };
 
     ({ container } = render(SmallScreenTitle, { props }));
 });
 
+beforeEach(() => vi.spyOn(window, "scrollTo").mockImplementation(() => {}));
+
 afterEach(cleanup);
+afterEach(() => vi.unstubAllGlobals());
+afterEach(() => vi.restoreAllMocks());
 
 describe("a page's name", () => {
     test("is shown on the page", () => {
@@ -32,5 +44,45 @@ describe("a page's name", () => {
         const smallScreenTitle = container.querySelector("small-screen-title");
 
         expect(smallScreenTitle.getAttribute("aria-hidden")).toBe("true");
+    });
+});
+
+describe("the small screen title", () => {
+    test("is led by the page's icon, kept off the page's own name", () => {
+        const smallScreenTitle = container.querySelector("small-screen-title");
+        const icons = container.querySelectorAll("compendium-card");
+
+        expect(icons).toHaveLength(1);
+        expect(smallScreenTitle.firstElementChild).toBe(icons[0]);
+    });
+
+    test("scrolls the page to its top when pressed", async () => {
+        asksForLessMotion(false);
+
+        await fireEvent.click(container.querySelector("small-screen-title"));
+
+        expect(window.scrollTo).toHaveBeenCalledWith({
+            top: 0,
+            behavior: "smooth",
+        });
+    });
+
+    test("jumps to the top for a reader who asks for less motion", async () => {
+        asksForLessMotion(true);
+
+        await fireEvent.click(container.querySelector("small-screen-title"));
+
+        expect(window.scrollTo).toHaveBeenCalledWith({
+            top: 0,
+            behavior: "instant",
+        });
+    });
+
+    test("leaves the page where it is when its name is pressed", async () => {
+        asksForLessMotion(false);
+
+        await fireEvent.click(container.querySelector("name"));
+
+        expect(window.scrollTo).not.toHaveBeenCalled();
     });
 });
