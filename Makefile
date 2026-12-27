@@ -27,7 +27,7 @@ npm: .make-timestamp.npm
 	npm install --silent
 	@touch $@
 
-lint: lint-css
+lint: lint-css lint-js
 	yamllint --strict .
 	prettier --check .
 	editorconfig-checker

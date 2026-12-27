@@ -29,7 +29,7 @@
         <intro>{intro}</intro>
     {/if}
 
-    {#each listed as recipe}
+    {#each listed as recipe (recipe)}
         {@render row(recipe)}
     {/each}
 
