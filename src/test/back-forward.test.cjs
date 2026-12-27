@@ -76,6 +76,37 @@ test.describe("back and forward", () => {
         await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolledTo);
     });
 
+    test("returns to the Personas search it left", async ({ page }) => {
+        const search = page.getByRole("searchbox");
+        const names = page.locator("persona-list > persona > name");
+
+        await page.getByRole("link", { name: "Personas" }).click();
+        await search.fill("Jack");
+        const listed = await names.allTextContents();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+        await expect(page).toHaveTitle(/^Jack Frost/);
+
+        await page.goBack();
+
+        await expect(search).toHaveValue("Jack");
+        await expect(names).toHaveText(listed);
+    });
+
+    test("opens the Personas tab with an empty search", async ({ page }) => {
+        const personas = page.getByRole("link", { name: "Personas" });
+        const search = page.getByRole("searchbox");
+
+        await personas.click();
+        await search.fill("Jack");
+        await page.getByRole("link", { name: "Skills" }).click();
+        await expect(page).toHaveTitle(/^Skills/);
+
+        await personas.click();
+
+        await expect(page).toHaveTitle(/^Personas/);
+        await expect(search).toHaveValue("");
+    });
+
     test("goes back twice along the recipes it followed", async ({ page }) => {
         const fusionTab = page.getByRole("tab", { name: "Fusion" });
         const fusion = page.getByRole("tabpanel", { name: "Fusion" });

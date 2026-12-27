@@ -8,6 +8,11 @@
     const filter = new NameFilter();
     const searchFilter = (persona) => filter.matchesAny(persona);
 
+    export const snapshot = {
+        capture: () => filter.text,
+        restore: (text) => (filter.text = text),
+    };
+
     const personas = $derived(data.game.personas.filter(searchFilter));
 </script>
 
