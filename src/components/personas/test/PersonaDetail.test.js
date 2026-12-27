@@ -21,7 +21,6 @@ import {
     RESISTIBLE_ELEMENT,
     SKILL_TYPE,
     STAT,
-    STAT_ACRONYM,
 } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
@@ -264,7 +263,7 @@ describe("a Persona's stats", () => {
     test("show a stat's acronym", () => {
         const magic = renderStat(fixture.jackFrost, STAT.magic);
 
-        expect(within(magic).getByText(STAT_ACRONYM[STAT.magic])).toBeTruthy();
+        expect(within(magic).getByText("ma")).toBeTruthy();
     });
 
     test("show a stat's value", () => {
