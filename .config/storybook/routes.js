@@ -15,14 +15,14 @@ export class StoryRoute {
 }
 
 export const storyRoutes = [
-    new StoryRoute("/", "schedule-page--completed-hidden"),
-    new StoryRoute("/social", "social-page--no-bond-formed"),
-    new StoryRoute("/personas", "personas-page--every-persona"),
-    new StoryRoute("/skills", "skills-page--every-skill"),
-    new StoryRoute("/citations", "citations-page--every-citation"),
+    new StoryRoute("/", "schedule--default"),
+    new StoryRoute("/social", "socialbonds--empty"),
+    new StoryRoute("/personas", "personas-listview--default"),
+    new StoryRoute("/skills", "skills--default"),
+    new StoryRoute("/citations", "settings--citations"),
 
-    new StoryRoute("/personas/[name]", "personas-personadetail--default"),
-    new StoryRoute("/skills/[name]", "skill-page--learned-by-personas"),
+    new StoryRoute("/personas/[name]", "personas-detail--default"),
+    new StoryRoute("/skills/[name]", "skills-detail--default"),
 ];
 
 export const storyFor = (href) =>

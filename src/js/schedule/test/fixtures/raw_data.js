@@ -142,6 +142,7 @@ export const practiceWithTeammate = {
 };
 
 export const streetMusician = {
+    type: ACTIVITY_TYPES.SOCIAL,
     arcana: "magician",
     text: "Street musician",
     rank: 1,

@@ -1,4 +1,5 @@
 <script module>
+    import { expect } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -11,6 +12,7 @@
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
+    import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "../../../routes/+layout.svelte";
 
@@ -59,8 +61,23 @@
         });
     }
 
+    async function showsEveryStat({ canvas, canvasElement }) {
+        const persona = canvasElement.querySelector("persona");
+        const { right } = persona.getBoundingClientRect();
+        const attributes = canvas.getAllByRole("img");
+
+        await expect(attributes).toHaveLength(5);
+
+        for (const attribute of attributes) {
+            const bar = attribute.querySelector("bar").getBoundingClientRect();
+
+            await expect(bar.width).toBeGreaterThan(0);
+            await expect(bar.right).toBeLessThanOrEqual(right);
+        }
+    }
+
     const { Story } = defineMeta({
-        title: "Personas/PersonaDetail",
+        title: "personas/detail",
         excludeStories: [
             "personaPage",
             "onItsPage",
@@ -88,16 +105,38 @@
     </Layout>
 {/snippet}
 
+{#snippet statsOf(persona)}
+    <main>
+        <persona data-arcana={persona.arcana}>
+            <identity>
+                <Stats {persona} />
+            </identity>
+
+            <battle>
+                <Stats {persona} />
+            </battle>
+        </persona>
+    </main>
+{/snippet}
+
 <Story name="Default" decorators={[defaultViewport]} />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render onPage(jackFrostWithPrerequisites)}
 </Story>
 
-<Story name="Every Arcana" decorators={[defaultViewport]} asChild>
+<Story name="All Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
             <PersonaDetail persona={earliestOf(arcana)} />
         {/each}
     </Layout>
+</Story>
+
+<Story name="Stats" play={showsEveryStat} asChild>
+    {@render statsOf(fixture.pixie)}
+</Story>
+
+<Story name="Stats with scale of 20" play={showsEveryStat} asChild>
+    {@render statsOf(fixture.arsene)}
 </Story>
