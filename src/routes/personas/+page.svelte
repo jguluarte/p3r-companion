@@ -8,6 +8,8 @@
     const filter = new NameFilter();
     const searchFilter = (persona) => filter.matchesAny(persona);
 
+    // Keeps the search text when the browser's back or forward returns to
+    // this page, since the page's component is recreated on each visit.
     export const snapshot = {
         capture: () => filter.text,
         restore: (text) => (filter.text = text),
