@@ -115,7 +115,7 @@
 />
 
 <Story
-    name="Completed shown in Settings"
+    name="Show completed setting on"
     parameters={onSchedule(completedShown, fixtureDays)}
 />
 

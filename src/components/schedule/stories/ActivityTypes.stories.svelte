@@ -199,7 +199,11 @@
     </main>
 </Story>
 
-<Story name="Acquired Personas shown" parameters={acquired(pixieShown)} asChild>
+<Story
+    name="Acquired Personas, Show completed setting on"
+    parameters={acquired(pixieShown)}
+    asChild
+>
     <main>
         <Month days={[registering]} />
     </main>

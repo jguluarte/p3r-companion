@@ -55,7 +55,7 @@
 </script>
 
 <Story name="Default" args={{ game }} />
-<Story name="Completed activities shown" args={{ game: showingCompleted }} />
+<Story name="Show completed setting on" args={{ game: showingCompleted }} />
 <Story name="Last saved" args={{ game: savedLastNight }} />
 <Story name="DLC Personas shown" args={{ game: showingDLCPersonas }} />
 <Story name="All spoilers shown" args={{ game: showingAll }} />
