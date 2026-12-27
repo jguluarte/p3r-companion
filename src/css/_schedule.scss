@@ -35,7 +35,9 @@ $completed-line-size: 0.75;
     @return $choices;
 }
 
-$stats: typed(COLOR.$social-stats);
+$social-stats: academics, charm, courage;
+
+$stats: typed($social-stats);
 $stat-color: map.get(COLOR.$schedule-color, "stat");
 
 $times-of-day: 8;
@@ -311,7 +313,7 @@ month {
             tag {
                 $types: list.join(
                     map.keys(COLOR.$schedule-color),
-                    COLOR.$social-stats
+                    $social-stats
                 );
                 $arcana: typed(map.keys(COLOR.$arcana-colors));
 
