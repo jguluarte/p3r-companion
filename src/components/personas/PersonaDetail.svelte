@@ -31,16 +31,16 @@
     <identity>
         <header>
             <index aria-hidden="true"></index>
-            <name {@attach nameInHeader.whenOutOfView(persona.name)}>
-                {persona.name}
-            </name>
+            <nameplate>
+                <CompendiumCard {persona} />
+
+                <name {@attach nameInHeader.whenOutOfView(persona.name)}>
+                    {persona.name}
+                </name>
+            </nameplate>
 
             <facts>
-                <compendium-entry>
-                    <CompendiumCard {persona} />
-                    <arcana>{persona.arcana}</arcana>
-                </compendium-entry>
-
+                <arcana>{persona.arcana}</arcana>
                 <level>Level <value>{persona.level}</value></level>
 
                 {#if persona.heartItem}

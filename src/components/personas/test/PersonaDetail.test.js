@@ -563,12 +563,17 @@ describe("a Persona's registered state", () => {
         expect(within(header).getByRole("img", emptySlot)).toBeTruthy();
     });
 
-    test("leads the Arcana's line", () => {
-        const facts = renderDetail(fixture.jackFrost).querySelector("facts");
-        const card = within(facts).getByRole("img", emptySlot);
+    test("stands before the Persona's name", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const card = within(header).getByRole("img", emptySlot);
 
-        expect(card.previousElementSibling).toBeNull();
-        expect(card.nextElementSibling).toBe(facts.querySelector("arcana"));
+        expect(card.nextElementSibling).toBe(header.querySelector("name"));
+    });
+
+    test("leaves the Arcana to lead the facts", () => {
+        const facts = renderDetail(fixture.jackFrost).querySelector("facts");
+
+        expect(facts.firstElementChild).toBe(facts.querySelector("arcana"));
     });
 
     test("is read from its card alone, with no words printed", () => {
