@@ -130,11 +130,7 @@ persona-list {
     }
 
     @include narrower-than(WIDTHS.$phone-wide) {
-        $name-backdrop: color-mix(
-            in oklab,
-            var(--row-surface),
-            transparent 30%
-        );
+        $name-backdrop: COLOR.tint(var(--row-surface), 70%);
 
         grid-template-columns: $narrow-columns;
 
