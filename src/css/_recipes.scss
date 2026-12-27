@@ -20,7 +20,7 @@ fusion {
         grid-area: sign;
 
         @include icon(var(--sign), $sign-size);
-        color: $text-faint;
+        color: $color-text-faint;
     }
 }
 
@@ -44,7 +44,7 @@ result {
     gap: 2px 8px;
 
     &:has(a:active) {
-        background: $raised;
+        background: $color-button;
     }
 
     compendium-card {
@@ -67,11 +67,11 @@ result {
 
         @include figures(12px);
         line-height: 1;
-        color: $text-dim;
+        color: $color-text-dim;
     }
 
     compendium-card[data-registered="false"] ~ level {
-        color: $text-faint;
+        color: $color-text-faint;
     }
 }
 

@@ -17,21 +17,21 @@ tablist {
         padding: 0 $button-inset;
 
         font: 600 14px/1 $sans;
-        color: $text-dim;
+        color: $color-text-dim;
 
-        background: $table;
+        background: $color-page;
         border: $hairline;
-        border-bottom-color: $edge-strong;
+        border-bottom-color: $color-line-strong;
         border-radius: $button-radius $button-radius 0 0;
 
         &[aria-selected="true"] {
-            color: $text-bright;
+            color: $color-text-bright;
 
-            background: $panel-fill;
-            border-color: $edge-strong;
+            background: $color-panel;
+            border-color: $color-line-strong;
             border-bottom-width: 0;
             padding-bottom: $line-width;
-            box-shadow: inset 0 2px 0 $on;
+            box-shadow: inset 0 2px 0 $color-accent;
         }
     }
 }
@@ -40,7 +40,7 @@ tablist {
     gap: 0;
     padding: 2 * $highlight;
 
-    background: $table;
+    background: $color-page;
     border: $box-border;
     border-radius: calc($touch-target / 2 + 2 * $highlight + $line-width);
 
@@ -53,9 +53,9 @@ tablist {
 
         &[aria-selected="true"] {
             padding-bottom: 0;
-            color: $on-ink;
+            color: $color-text-on-fill;
 
-            background: $on;
+            background: $color-accent;
             box-shadow: none;
         }
     }

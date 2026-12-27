@@ -21,6 +21,6 @@
 
 @mixin skill-cost {
     @include figures($compact-size);
-    color: $text;
+    color: $color-text;
     white-space: nowrap;
 }

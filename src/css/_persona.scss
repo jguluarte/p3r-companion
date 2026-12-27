@@ -102,7 +102,7 @@ main {
 
         value,
         item {
-            color: $text;
+            color: $color-text;
         }
 
         > identity {
@@ -374,7 +374,7 @@ main {
                     height: 4px;
                     overflow: hidden;
 
-                    background: $edge;
+                    background: $color-line;
                     border-radius: 2px;
 
                     segment.lit {
@@ -391,7 +391,7 @@ main {
                 &.highest {
                     acronym,
                     value {
-                        color: $text-bright;
+                        color: $color-text-bright;
                     }
 
                     value {
@@ -413,7 +413,7 @@ main {
                 top: var(--header-height);
                 z-index: $sticky-tab-layer;
 
-                background: $table;
+                background: $color-page;
 
                 @include full-width-tabs;
             }
@@ -529,12 +529,12 @@ main {
 
                 level {
                     @include figures($compact-size);
-                    color: $text-dim;
+                    color: $color-text-dim;
                 }
 
                 innate {
                     @include tag-words(10px);
-                    color: $text-dim;
+                    color: $color-text-dim;
                 }
 
                 name {
@@ -597,7 +597,7 @@ main {
                 margin-left: auto;
 
                 @include figures(14px);
-                color: $text-dim;
+                color: $color-text-dim;
             }
 
             activity.completed {
@@ -605,7 +605,7 @@ main {
 
                 date,
                 time-of-day {
-                    color: $text-faint;
+                    color: $color-text-faint;
                 }
             }
 
@@ -666,7 +666,7 @@ main {
                 z-index: 1;
 
                 input {
-                    border-color: $panel-fill;
+                    border-color: $color-panel;
                 }
             }
 

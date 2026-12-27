@@ -2,11 +2,11 @@
 
 $line-width: 1px;
 
-$hairline: $line-width solid $edge;
+$hairline: $line-width solid $color-line;
 
-$rule: 2px solid $edge-strong;
+$rule: 2px solid $color-line-strong;
 
-$box-border: $line-width solid $edge-strong;
+$box-border: $line-width solid $color-line-strong;
 
 $tag-radius: 2px;
 $check-box-radius: 4px;
@@ -21,14 +21,14 @@ $panel-inset: 16px;
 $tray-inset: 20px;
 
 @mixin panel {
-    background: $panel-fill;
+    background: $color-panel;
     border: $box-border;
     border-radius: $panel-radius;
 }
 
 @mixin tray {
-    background: $panel-fill;
+    background: $color-panel;
     border: $box-border;
     border-radius: $tray-radius;
-    box-shadow: 0 24px 60px $shadow;
+    box-shadow: 0 24px 60px $color-shadow;
 }

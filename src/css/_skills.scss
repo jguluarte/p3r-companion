@@ -103,7 +103,7 @@ skill-list {
         }
 
         [aria-sort] button {
-            color: $text-bright;
+            color: $color-text-bright;
         }
 
         [aria-sort="ascending"] button::after {
@@ -269,23 +269,23 @@ main {
 
         arcana {
             @include arcana-tag(14px);
-            color: $text-dim;
+            color: $color-text-dim;
         }
 
         level {
             @include figures($compact-size);
-            color: $text-dim;
+            color: $color-text-dim;
         }
 
         hidden {
-            color: $text-dim;
+            color: $color-text-dim;
 
             &::before {
                 content: "";
                 grid-column: card;
 
                 @include small-card;
-                @include card-back(4px, $edge-strong);
+                @include card-back(4px, $color-line-strong);
             }
 
             button {

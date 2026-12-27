@@ -127,7 +127,7 @@ element {
     }
 
     &[data-affinity="normal"] {
-        --ink: #{tint(var(--element-color), 22%, $text-faint)};
+        --ink: #{tint(var(--element-color), 22%, $color-text-faint)};
 
         affinity {
             visibility: hidden;

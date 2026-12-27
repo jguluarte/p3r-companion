@@ -13,8 +13,8 @@
 
 body {
     font: #{$body-size}/#{$body-line-height} $sans;
-    color: $text;
-    background: $table;
+    color: $color-text;
+    background: $color-page;
     -webkit-font-smoothing: antialiased;
 
     -webkit-tap-highlight-color: transparent;
@@ -35,7 +35,7 @@ overlay {
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($table, 50%);
+    background: tint($color-page, 50%);
     backdrop-filter: blur(4px);
 }
 
@@ -58,9 +58,9 @@ button {
     padding: 0 $button-inset;
 
     font: 600 list.slash($compact-size, 1) $sans;
-    color: $text-bright;
+    color: $color-text-bright;
 
-    background: $raised;
+    background: $color-button;
     border: $box-border;
     border-radius: $button-radius;
     cursor: pointer;
@@ -75,7 +75,7 @@ dropdown {
 }
 
 :focus-visible {
-    outline: $highlight solid $focus;
+    outline: $highlight solid $color-focus;
     outline-offset: $highlight;
 }
 
@@ -127,12 +127,12 @@ none,
 message {
     display: block;
     padding-block: 12px;
-    color: $text-dim;
+    color: $color-text-dim;
 }
 
 weekday,
 today,
 time-of-day {
     font: italic 400 list.slash($compact-size, 1.2) $note-serif;
-    color: $text-dim;
+    color: $color-text-dim;
 }

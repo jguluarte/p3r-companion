@@ -29,7 +29,7 @@ citations {
         min-height: $touch-target;
 
         @include description;
-        text-decoration: underline 1px $edge-strong;
+        text-decoration: underline 1px $color-line-strong;
         text-underline-offset: $underline-offset;
     }
 }

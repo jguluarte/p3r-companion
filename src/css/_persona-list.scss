@@ -140,13 +140,13 @@ persona-list {
         grid-template-columns: $narrow-columns;
 
         persona {
-            --row-surface: #{$table};
+            --row-surface: #{$color-page};
 
             display: flex;
             column-gap: $cell-gap;
 
             &:has(a:active) {
-                --row-surface: #{$rail};
+                --row-surface: #{$color-app-header};
             }
 
             > name,

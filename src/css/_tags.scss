@@ -13,14 +13,14 @@ $pennant-notch: 6px;
 
     @include tag-words;
     white-space: nowrap;
-    color: $text-dim;
+    color: $color-text-dim;
 
     border-radius: $tag-radius;
-    box-shadow: inset 0 0 0 1px $edge-strong;
+    box-shadow: inset 0 0 0 1px $color-line-strong;
 }
 
 @mixin filled-tag {
-    color: $on-ink;
+    color: $color-text-on-fill;
     background: tint(var(--tag-color), $soft);
     box-shadow: none;
 }
@@ -42,8 +42,8 @@ $pennant-notch: 6px;
 }
 
 @mixin dlc-tag {
-    color: $dlc;
+    color: $color-dlc;
     box-shadow: none;
-    outline: 1px dashed $dlc;
+    outline: 1px dashed $color-dlc;
     outline-offset: -1px;
 }

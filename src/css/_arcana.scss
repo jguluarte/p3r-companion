@@ -73,8 +73,8 @@ $small-card-width: 20px;
 @mixin card {
     position: relative;
 
-    background: $card-face;
-    border: 1px solid tint(var(--arcana-color), 60%, $card-face);
+    background: $color-card-face;
+    border: 1px solid tint(var(--arcana-color), 60%, $color-card-face);
     border-radius: $card-radius;
 
     &::before {
@@ -82,7 +82,7 @@ $small-card-width: 20px;
         position: absolute;
         inset: $frame-inset;
 
-        border: 1px solid tint(var(--arcana-color), 30%, $card-face);
+        border: 1px solid tint(var(--arcana-color), 30%, $color-card-face);
         border-radius: $frame-radius;
         pointer-events: none;
     }
@@ -95,7 +95,7 @@ $small-card-width: 20px;
 
     background:
         repeating-linear-gradient(45deg, $lines),
-        repeating-linear-gradient(-45deg, $lines), $rail;
+        repeating-linear-gradient(-45deg, $lines), $color-app-header;
     border: $box-border;
 }
 
@@ -111,7 +111,7 @@ $small-card-width: 20px;
     letter-spacing: 0.05em;
     text-transform: capitalize;
     white-space: nowrap;
-    color: $text;
+    color: $color-text;
 }
 
 @mixin arcana-tag($size: 16px) {
@@ -184,7 +184,7 @@ compendium-card {
     }
 
     &[data-registered="true"] {
-        color: $on-ink;
+        color: $color-text-on-fill;
 
         background: var(--arcana-color);
         border-color: transparent;
@@ -192,6 +192,6 @@ compendium-card {
 
     &[data-registered="false"] + name {
         font-weight: 500;
-        color: $text;
+        color: $color-text;
     }
 }

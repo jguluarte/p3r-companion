@@ -72,30 +72,28 @@ $muted: 65%;
 $soft: 80%;
 $bright: 90%;
 
-$table: $midnight;
-$rail: $deep-navy;
+$color-page: $midnight;
+$color-app-header: $deep-navy;
 
-// TODO(#237 review): the role colors, these two with `$table`, `$rail` and
-// `$raised`, get `color-` names, such as `$color-card-face`
-$panel-fill: $navy;
-$card-face: $navy;
-$raised: $dusk-navy;
+$color-panel: $navy;
+$color-card-face: $navy;
+$color-button: $dusk-navy;
 
-$edge-faint: $dusk-navy;
-$edge: $slate-blue;
-$edge-strong: $storm-gray;
+$color-line-faint: $dusk-navy;
+$color-line: $slate-blue;
+$color-line-strong: $storm-gray;
 
-$text-faint: $pewter;
-$text-dim: $stone;
-$text: $cream;
-$text-bright: $bone-white;
+$color-text-faint: $pewter;
+$color-text-dim: $stone;
+$color-text: $cream;
+$color-text-bright: $bone-white;
 
-$on: $gilt;
-$focus: $gilt;
+$color-accent: $gilt;
+$color-focus: $gilt;
 
-$on-ink: $table;
+$color-text-on-fill: $color-page;
 
-$shadow: $half-black;
+$color-shadow: $half-black;
 
 $arcana-colors: (
     "fool": $bone-white,
@@ -165,13 +163,13 @@ $flag-color: (
     "optional": $blue-gray,
 );
 
-$location: $light-green;
+$color-location: $light-green;
 
 $location-color: (
     "school": $light-steel-blue,
     "tartarus": $night-violet,
 );
 
-$dlc: $pale-cyan;
+$color-dlc: $pale-cyan;
 
-$trophy: $sunflower;
+$color-trophy: $sunflower;

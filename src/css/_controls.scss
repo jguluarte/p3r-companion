@@ -24,13 +24,13 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     height: $size;
     margin: 0;
 
-    border: 1.5px solid $edge-strong;
+    border: 1.5px solid $color-line-strong;
     border-radius: $check-box-radius;
     cursor: pointer;
 
     &:checked {
-        background: $on;
-        border-color: $on;
+        background: $color-accent;
+        border-color: $color-accent;
 
         &::after {
             content: "";
@@ -39,7 +39,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
             margin: auto;
 
             @include icon(icon-file("check"), calc($size * 7 / 11));
-            color: $on-ink;
+            color: $color-text-on-fill;
         }
     }
 
@@ -62,7 +62,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     height: $track-height;
     margin: 0;
 
-    background: $edge;
+    background: $color-line;
     border-radius: calc($track-height / 2);
     cursor: pointer;
 
@@ -72,7 +72,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
         inset: $thumb-inset auto $thumb-inset $thumb-inset;
         aspect-ratio: 1;
 
-        background: $text-dim;
+        background: $color-text-dim;
         border-radius: 50%;
         transition-property: translate;
 
@@ -80,11 +80,11 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 
     &:checked {
-        background: $on;
+        background: $color-accent;
 
         &::after {
             translate: $track-width - $track-height;
-            background: $on-ink;
+            background: $color-text-on-fill;
         }
     }
 
@@ -95,15 +95,15 @@ $input-margin: calc(($touch-target - $input-height) / 2);
 }
 
 @mixin primary-button {
-    color: $on-ink;
-    background: $on;
-    border-color: $on;
+    color: $color-text-on-fill;
+    background: $color-accent;
+    border-color: $color-accent;
 }
 
 @mixin text-button {
     font-weight: 500;
-    color: $text-dim;
-    text-decoration: underline 1px $edge-strong;
+    color: $color-text-dim;
+    text-decoration: underline 1px $color-line-strong;
     text-underline-offset: $underline-offset;
 
     background: none;
@@ -117,21 +117,21 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     padding: 0 $input-inset;
 
     font: 400 list.slash($compact-size, 1) $sans;
-    color: $text;
+    color: $color-text;
 
-    background-color: $table;
+    background-color: $color-page;
     background-clip: padding-box;
     background-repeat: no-repeat;
     border: $input-margin solid transparent;
     border-radius: calc($input-radius + $input-margin);
-    box-shadow: inset 0 0 0 1px $edge-strong;
+    box-shadow: inset 0 0 0 1px $color-line-strong;
 
     &:focus-visible {
         outline-offset: calc($highlight - $input-margin);
     }
 
     &::placeholder {
-        color: $text-faint;
+        color: $color-text-faint;
     }
 }
 
@@ -159,7 +159,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
 
     &::after {
         margin-left: $input-inset;
-        color: $text-faint;
+        color: $color-text-faint;
     }
 
     input {
@@ -171,7 +171,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
             appearance: none;
 
             @include icon(icon-file("close"), $input-icon-size);
-            color: $text-dim;
+            color: $color-text-dim;
             cursor: pointer;
         }
     }
@@ -185,7 +185,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     &::after {
         justify-self: end;
         margin-right: $input-inset;
-        color: $text-dim;
+        color: $color-text-dim;
     }
 
     select {
