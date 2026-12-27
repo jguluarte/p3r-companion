@@ -2,7 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { AFFINITY, RESISTIBLE_ELEMENT } from "@constants";
+    import { AFFINITY, ELEMENT, RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
     import { pixie, blackFrost, raw } from "@js/persona/test/fixtures.js";
 
