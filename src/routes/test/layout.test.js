@@ -22,7 +22,10 @@ const schedule = createRawSnippet(() => ({
     render: () => "<month></month>",
 }));
 
-afterEach(cleanup);
+afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+});
 
 function renderLayout(saveFile) {
     const game = new Game({ schedule: april21.activities, saveFile });
@@ -48,5 +51,19 @@ describe("the page", () => {
         const main = renderLayout(new SaveFile());
 
         expect(main.hasAttribute("inert")).toBe(false);
+    });
+
+    test("is given the header's height to sit below", () => {
+        const offsetHeight = vi.spyOn(
+            HTMLElement.prototype,
+            "offsetHeight",
+            "get",
+        );
+
+        offsetHeight.mockReturnValue(64);
+
+        const main = renderLayout(new SaveFile());
+
+        expect(main.style.getPropertyValue("--header-height")).toBe("64px");
     });
 });

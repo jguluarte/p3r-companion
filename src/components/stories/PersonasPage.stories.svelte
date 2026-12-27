@@ -9,7 +9,7 @@
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import Header from "../Header.svelte";
+    import Layout from "../../routes/+layout.svelte";
     import PersonasPage from "../../routes/personas/+page.svelte";
 
     const personas = [
@@ -21,8 +21,6 @@
     ];
 
     const game = new Game({ personas, schedule: april21.activities });
-
-    const header = $state({ height: 0 });
 
     const personasPage = { route: { id: "/personas" }, data: { game } };
 
@@ -51,15 +49,9 @@
 </script>
 
 {#snippet onItsPage()}
-    <Header
-        game={page.data.game}
-        showActiveSchedule={() => {}}
-        bind:height={header.height}
-    />
-
-    <main style:--header-height="{header.height}px">
+    <Layout data={page.data}>
         <PersonasPage data={page.data} />
-    </main>
+    </Layout>
 {/snippet}
 
 <Story name="Every Persona" />
