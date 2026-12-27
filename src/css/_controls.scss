@@ -9,10 +9,8 @@
 
 $check-box-size: 22px;
 
-// a control set by something else, there only to show its state
 $disabled-opacity: 0.45;
 
-// the keyboard's highlight, which stands off what it is round by its own width
 $highlight: 2px;
 
 $input-height: 36px;
@@ -36,7 +34,6 @@ $input-margin: calc(($touch-target - $input-height) / 2);
         background: $on;
         border-color: $on;
 
-        // the check keeps its share of the box at any size
         &::after {
             content: "";
             position: absolute;
@@ -98,15 +95,12 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
-// the one a tray or a dialog is there for
 @mixin primary-button {
     color: $on-ink;
     background: $on;
     border-color: $on;
 }
 
-// Only its words, dim and underlined, for an action beside the point of
-// its line. What is drawn as one sets its own inset
 @mixin text-button {
     font-weight: 500;
     color: $text-dim;
@@ -133,7 +127,6 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     border-radius: calc($input-radius + $input-margin);
     box-shadow: inset 0 0 0 1px $edge-strong;
 
-    // round its box, not its margin
     &:focus-visible {
         outline-offset: calc($highlight - $input-margin);
     }
@@ -143,10 +136,6 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
-// TODO(#237 review): the SCSS comments stay for this pass. In the focused
-// quality pass across the app, remove them all, with names and intention
-// across the system that make them unneeded
-// led by a magnifier, and cleared by a cross once it holds text
 @mixin search-field {
     $icon-space: calc(2 * $input-inset + $input-icon-size);
 
@@ -166,7 +155,6 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
-// always prints what it is set to, then a chevron
 @mixin dropdown {
     $chevron-size: 12px;
 

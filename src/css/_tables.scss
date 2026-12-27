@@ -5,9 +5,6 @@
 @use "type" as *;
 @use "surfaces" as *;
 
-// A table lies flat on the table: no box round it, a rule under its head
-// and a hairline under each row
-
 // This styles the first entry as a table header
 :is(persona-list, skill-list) columns {
     position: sticky;
@@ -30,9 +27,6 @@
     }
 }
 
-// The head's second tier: a filter under the column it narrows, so the
-// filters are inside the head and its rule runs under them. Where they
-// scroll away they stand over the first tier instead
 @mixin column-filters {
     align-items: center;
     background: $table;
@@ -51,7 +45,6 @@
     }
 }
 
-// as tall as a finger needs, with its words in its middle
 @mixin row($height) {
     align-items: center;
     min-height: $height;
@@ -62,8 +55,6 @@
     border-bottom: $hairline;
 }
 
-// a row of a list that ends where its panel does, so no rule is under its
-// last
 @mixin list-row {
     @include row($row-height);
 

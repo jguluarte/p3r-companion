@@ -4,10 +4,8 @@
 @use "surfaces" as *;
 @use "controls" as *;
 
-// from a panel's corner to the first of its tabs
 $tab-row-inset: 12px;
 
-// a row of page tabs, each a box open at its foot
 tablist {
     position: relative;
     z-index: 1;
@@ -26,7 +24,6 @@ tablist {
         border-bottom-color: $edge-strong;
         border-radius: $button-radius $button-radius 0 0;
 
-        // the panel's fill, so the panel's top edge breaks under it
         &[aria-selected="true"] {
             color: $text-bright;
 
@@ -62,8 +59,6 @@ tablist {
     }
 }
 
-// The row joined to the panel under it: each tab is part of the panel's
-// outline, so there is no gap for one to float over
 @mixin joined-to-its-panel {
     padding-inline: $tab-row-inset;
     margin-bottom: -$line-width;
