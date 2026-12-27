@@ -6,68 +6,45 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
-    import { personas } from "@js/persona/test/fixtures.js";
+    import { timeline } from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
-    import {
-        april22,
-        april28,
-        april21WithFusions,
-    } from "@js/schedule/test/fixtures.js";
 
     import Layout from "../+layout.svelte";
     import SchedulePage from "../+page.svelte";
 
-    const fixtureDays = {
-        timeline: new Timeline([april21WithFusions, april22, april28]),
-        personas,
-    };
+    const [firstDay, secondDay] = timeline.days;
+    const isStory = ({ story }) => story;
 
-    const [stayAwake] = april21WithFusions.activities;
-    const [karaokeSolo] = april22.activities;
+    const completed = [
+        ...firstDay.activities,
+        secondDay.activities.find(isStory),
+    ];
+    const log = completed.map(({ id }) => id);
 
-    const gameHaving = ({ timeline }, completed, save) => {
-        const saveFile = new SaveFile({ save });
-        const game = new Game({ schedule: timeline.activities, saveFile });
+    const schedulePage = { route: { id: "/" }, data: { timeline } };
 
-        completed.forEach((line) => game.activities.complete(line));
-
-        return game;
-    };
-
-    const onSchedule = (game, { timeline, personas }) => {
-        const data = { game, timeline, personas };
-        const schedulePage = { route: { id: "/" }, data };
-
-        return { sveltekit_experimental: { state: { page: schedulePage } } };
-    };
-
-    const completed = [stayAwake, karaokeSolo];
-
-    const shown = { show_completed: true };
-    const omoikane = { persona: ["Omoikane"] };
-
-    const completedHidden = gameHaving(fixtureDays, completed);
-    const completedShown = gameHaving(fixtureDays, completed, shown);
-
-    async function loadGameWaitingOnPixie({ parameters }) {
+    async function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: omoikane });
+        const saveFile = new SaveFile({ save: parameters.save });
         const arcanaChart = await loadArcanaChartFromYAML();
 
         data.game = new Game({
-            personas: [...personas.values()],
+            personas: [...data.personas.values()],
             arcanaChart,
-            schedule: fixtureDays.timeline.activities,
+            schedule: timeline.activities,
             saveFile,
         });
     }
 
     const { Story } = defineMeta({
-        title: "Schedule/SchedulePage",
+        title: "schedule",
         render: onItsPage,
-        ...defaultView(),
+        beforeEach: loadGame,
+        ...defaultView({
+            save: { log },
+            sveltekit_experimental: { state: { page: schedulePage } },
+        }),
     });
 
     async function showCurrentDayCompleted({ canvas }) {
@@ -83,24 +60,14 @@
     </Layout>
 {/snippet}
 
+<Story name="Default" />
+
 <Story
-    name="Default"
-    parameters={onSchedule(completedHidden, fixtureDays)}
+    name="settings.shouldShowCompleted = true;"
+    parameters={{ save: { log, show_completed: true } }}
 />
 
 <Story
-    name="settings.shouldShowCompleted = true"
-    parameters={onSchedule(completedShown, fixtureDays)}
-/>
-
-<Story
-    name="Completed shown on the current day"
-    parameters={onSchedule(completedHidden, fixtureDays)}
+    name="Showing completed activities on current day"
     play={showCurrentDayCompleted}
-/>
-
-<Story
-    name="Fusion waiting on one ingredient"
-    parameters={onSchedule(null, fixtureDays)}
-    beforeEach={loadGameWaitingOnPixie}
 />

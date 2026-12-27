@@ -15,7 +15,7 @@ export class StoryRoute {
 }
 
 export const storyRoutes = [
-    new StoryRoute("/", "schedule-schedulepage--default"),
+    new StoryRoute("/", "schedule--default"),
     new StoryRoute("/social", "social-socialpage--default"),
     new StoryRoute("/personas", "personas-personaspage--default"),
     new StoryRoute("/skills", "skills-skillspage--default"),

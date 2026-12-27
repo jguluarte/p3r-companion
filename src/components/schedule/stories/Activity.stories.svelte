@@ -15,7 +15,7 @@
     import Activity from "../activities/Activity.svelte";
 
     const { Story } = defineMeta({
-        title: "Schedule/Activity",
+        title: "schedule/Activity",
         component: Activity,
         render: inDay,
         ...defaultView(),

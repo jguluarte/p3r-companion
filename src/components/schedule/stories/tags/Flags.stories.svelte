@@ -9,7 +9,7 @@
     import Day from "../../Day.svelte";
 
     const { Story } = defineMeta({
-        title: "Schedule/Tags/Flags",
+        title: "schedule/Tags/Flags",
         ...defaultView(),
     });
 

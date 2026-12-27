@@ -12,7 +12,7 @@ describe("the story a link opens", () => {
     test("the Schedule tab opens the Schedule page's story", () => {
         const story = storyFor("#/");
 
-        expect(story.id).toBe("schedule-schedulepage--default");
+        expect(story.id).toBe("schedule--default");
     });
 
     test("a Persona's link opens the Persona page showing that Persona", () => {

@@ -8,7 +8,7 @@
     import Day from "../../Day.svelte";
 
     const { Story } = defineMeta({
-        title: "Schedule/Tags/SocialStats",
+        title: "schedule/Tags/SocialStats",
         render: inDay,
         ...defaultView(),
     });

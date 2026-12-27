@@ -75,13 +75,10 @@ export default {
             storySort: {
                 order: [
                     "Header",
-                    "Schedule",
+                    "schedule",
                     [
-                        "SchedulePage",
-                        "SaveConflict",
-                        "Month",
-                        "Day",
-                        "TimeOfDay",
+                        "saveConflict",
+                        "day",
                         "Activity",
                         "ActivityTypes",
                         "Tags",

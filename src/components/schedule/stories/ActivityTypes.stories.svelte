@@ -8,7 +8,7 @@
     import Month from "../Month.svelte";
 
     const { Story } = defineMeta({
-        title: "Schedule/ActivityTypes",
+        title: "schedule/ActivityTypes",
         ...defaultView(),
     });
 

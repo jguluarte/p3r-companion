@@ -32,7 +32,7 @@
     const page = { route: { id: "/" }, data };
 
     const { Story } = defineMeta({
-        title: "Schedule/SaveConflict",
+        title: "schedule/saveConflict",
         render: overSchedule,
         ...defaultView({ sveltekit_experimental: { state: { page } } }),
     });

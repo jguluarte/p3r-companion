@@ -10,7 +10,7 @@
     import Day from "../../Day.svelte";
 
     const { Story } = defineMeta({
-        title: "Schedule/Tags/Arcana",
+        title: "schedule/Tags/Arcana",
         render: inDay,
         ...defaultView(),
     });
