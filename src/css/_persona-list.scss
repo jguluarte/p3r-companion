@@ -8,7 +8,11 @@
 @use "arcana" as *;
 
 persona-list {
+    $card-column: [card] auto;
+    $name-column: [name] minmax(min-content, var(--name-width));
+    $arcana-column: [arcana] minmax(max-content, var(--arcana-width));
     $tags-column: [tags] minmax(0, 1fr);
+    $affinities-column: [affinities] max-content;
     $cell-gap: 12px;
 
     $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
@@ -24,9 +28,8 @@ persona-list {
     // slack between them
     display: grid;
     grid-template-columns:
-        [card] auto [name] minmax(min-content, var(--name-width))
-        [arcana] minmax(max-content, var(--arcana-width)) $tags-column
-        [affinities] max-content;
+        $card-column $name-column $arcana-column $tags-column
+        $affinities-column;
     column-gap: $cell-gap;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
@@ -73,7 +76,7 @@ persona-list {
 
         // under the columns that say who a Persona is
         input {
-            grid-column: card / span 3;
+            grid-column: card / tags;
             contain: inline-size;
 
             @include narrower-than(WIDTHS.$phone) {
@@ -139,7 +142,7 @@ persona-list {
     }
 
     @include narrower-than($page-width-arcana-column) {
-        --arcana-width: 0;
+        grid-template-columns: $card-column $name-column $tags-column $affinities-column;
 
         :is(columns, persona) > arcana {
             display: none;
