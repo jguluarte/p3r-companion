@@ -1,5 +1,5 @@
 .PHONY: build start storybook npm lint lint-css lint-js clean
-.PHONY: test test-unit test-integration test-story test-story-status
+.PHONY: test test-unit test-integration test-story test-story-with-gh-report
 
 build: npm
 	npx vite build --config .config/vite.config.js
@@ -24,7 +24,7 @@ test-story: npm
 
 SHA = $(shell git rev-parse HEAD)
 
-test-story-status:
+test-story-with-gh-report:
 	@gh api repos/jguluarte/p3r-companion/commits/$(SHA) --silent 2>/dev/null \
 		|| (echo "$(SHA) is not on GitHub: push it first"; exit 1)
 	$(MAKE) test-story
