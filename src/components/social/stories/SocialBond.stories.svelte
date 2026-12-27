@@ -12,7 +12,7 @@
     import SocialBond from "../SocialBond.svelte";
 
     const { Story } = defineMeta({
-        title: "socialBonds/socialBond",
+        title: "socialBonds/card",
         component: SocialBond,
         render: inList,
         args: {

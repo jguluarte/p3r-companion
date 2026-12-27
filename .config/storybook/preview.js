@@ -85,7 +85,7 @@ export default {
                         ["arcana", "flags", "locations", "socialStats"],
                     ],
                     "socialBonds",
-                    ["socialBond"],
+                    ["card"],
                     "personas",
                     [
                         "narrow",
