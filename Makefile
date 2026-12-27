@@ -1,4 +1,4 @@
-.PHONY: build start storybook npm lint lint-css clean
+.PHONY: build start storybook npm lint lint-css lint-js clean
 .PHONY: test test-unit test-integration test-story
 
 build: npm
@@ -34,6 +34,9 @@ lint: lint-css
 
 lint-css: npm
 	npx stylelint --config .config/stylelintrc.json src/css/
+
+lint-js: npm
+	npx eslint --config .config/eslint.config.js src/ .config/
 
 clean:
 	-rm -rf dist/ .svelte-kit/ .make-timestamp*
