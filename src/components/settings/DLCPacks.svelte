@@ -13,6 +13,16 @@
 <dlc-packs>
     <header>Owned DLC packs</header>
 
+    <label>
+        All Owned
+
+        <input
+            type="checkbox"
+            role="switch"
+            bind:checked={ownedDLC.hasAll}
+        />
+    </label>
+
     {#if !ownedDLC.hasAll}
         {#each packs as pack (pack.id)}
             <label>
@@ -27,16 +37,6 @@
             </label>
         {/each}
     {/if}
-
-    <label>
-        All
-
-        <input
-            type="checkbox"
-            role="switch"
-            bind:checked={ownedDLC.hasAll}
-        />
-    </label>
 
     {#if packs.some(isUnowned)}
         <label>

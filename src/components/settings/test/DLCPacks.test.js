@@ -9,13 +9,13 @@ import DLCPacks from "@components/settings/DLCPacks.svelte";
 
 const pack = dlcPackWithId("p5r-1");
 const packs = [pack, dlcPackWithId("p4g")];
-const all = { name: "All" };
+const allOwned = { name: "All Owned" };
 const dlcPersonas = { name: "Show DLC Personas" };
 
 afterEach(cleanup);
 
 describe("the DLC packs in Settings", () => {
-    test("have each pack's switch, then All, then DLC Personas", () => {
+    test("have All Owned, each pack's switch, then DLC Personas", () => {
         const ownedDLC = new OwnedDLC({}, vi.fn());
         const settings = new Settings({}, vi.fn());
 
@@ -24,12 +24,12 @@ describe("the DLC packs in Settings", () => {
         const switches = packs.map(({ name }) => {
             return screen.getByRole("switch", { name });
         });
-        const allSwitch = screen.getByRole("switch", all);
+        const allOwnedSwitch = screen.getByRole("switch", allOwned);
         const dlcPersonasSwitch = screen.getByRole("switch", dlcPersonas);
 
         expect(screen.getAllByRole("switch")).toEqual([
+            allOwnedSwitch,
             ...switches,
-            allSwitch,
             dlcPersonasSwitch,
         ]);
     });
@@ -82,16 +82,16 @@ describe("switching a DLC pack in Settings", () => {
 describe("the DLC packs in Settings with all owned", () => {
     const saved = { owned_dlc: [pack.id], has_all_dlc: true };
 
-    test("have only All, switched on", () => {
+    test("have only All Owned, switched on", () => {
         const ownedDLC = new OwnedDLC(saved, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
 
-        const allSwitch = screen.getByRole("switch", all);
+        const allOwnedSwitch = screen.getByRole("switch", allOwned);
 
-        expect(screen.getAllByRole("switch")).toEqual([allSwitch]);
-        expect(allSwitch.checked).toBe(true);
+        expect(screen.getAllByRole("switch")).toEqual([allOwnedSwitch]);
+        expect(allOwnedSwitch.checked).toBe(true);
     });
 });
 
@@ -101,7 +101,7 @@ describe("switching all DLC packs in Settings", () => {
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
-        await fireEvent.click(screen.getByRole("switch", all));
+        await fireEvent.click(screen.getByRole("switch", allOwned));
 
         expect(screen.queryByRole("switch", { name: pack.name })).toBeNull();
     });
@@ -112,7 +112,7 @@ describe("switching all DLC packs in Settings", () => {
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
-        await fireEvent.click(screen.getByRole("switch", all));
+        await fireEvent.click(screen.getByRole("switch", allOwned));
 
         const [packSwitch, otherSwitch] = packs.map(({ name }) => {
             return screen.getByRole("switch", { name });
