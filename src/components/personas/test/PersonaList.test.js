@@ -219,6 +219,14 @@ describe("a Persona's elemental affinities", () => {
         expect(ice.dataset.affinity).toBe(AFFINITY.weak);
     });
 
+    test("carry a normal affinity for the stylesheet to leave out", () => {
+        renderList([fixture.pixie]);
+        const slashNormal = affinityLabel(ELEMENT.slash, AFFINITY.normal);
+        const slash = screen.getByRole("img", { name: slashNormal });
+
+        expect(slash.dataset.affinity).toBe(AFFINITY.normal);
+    });
+
     test("carry their element for the stylesheet to colour", () => {
         renderList([fixture.pixie]);
         const iceWeak = affinityLabel(ELEMENT.ice, AFFINITY.weak);

@@ -16,6 +16,8 @@ persona-list {
     // so a tag follows its own name
     $narrow-columns: [card] auto [name] auto $tags-column $level-column;
 
+    $page-width-affinity-columns: 750px;
+
     // The name and Arcana columns are wide enough for the longest of each.
     // They keep their widths, so no column moves as a search shortens the
     // list. The affinities get a cell for each element
@@ -163,6 +165,15 @@ persona-list {
 
         :is(columns, persona) > :is(arcana, elemental-affinities) {
             display: none;
+        }
+    }
+
+    @include wider-than(WIDTHS.$tablet) {
+        @include narrower-than($page-width-affinity-columns) {
+            columns elemental-affinities,
+            persona element[data-affinity="normal"] {
+                display: none;
+            }
         }
     }
 }
