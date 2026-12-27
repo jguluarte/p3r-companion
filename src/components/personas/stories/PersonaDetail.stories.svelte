@@ -16,7 +16,11 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { PersonaHeader } from "../test/persona-header.js";
+    import {
+        HeaderWiderThanTabletWide,
+        HeaderNarrowerThanPhoneWide,
+        HeaderNarrowerThanTabletWide,
+    } from "./persona-header.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -63,13 +67,20 @@
     const longestHeartItem = longest(everyPersona, heartItemLength);
     const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
 
-    async function headerKeepsItsGuarantees({ canvasElement, args }) {
+    const headers = [
+        HeaderNarrowerThanPhoneWide,
+        HeaderNarrowerThanTabletWide,
+        HeaderWiderThanTabletWide,
+    ];
+
+    async function headerPassesItsLayoutChecks({ canvasElement, args }) {
         await document.fonts.ready;
 
         const persona = page.data.personas.get(args.name);
-        const personaHeader = new PersonaHeader(canvasElement, persona);
+        const Header = headers.find(({ screen }) => matchMedia(screen).matches);
+        const header = new Header(canvasElement, persona);
 
-        await expect(personaHeader.breaches).toEqual([]);
+        await expect(header.failures).toEqual([]);
     }
 
     export const personaPage = {
@@ -152,35 +163,35 @@
 <Story
     name="Default"
     decorators={[defaultViewport]}
-    play={headerKeepsItsGuarantees}
+    play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name"
     tags={["!dev"]}
     args={{ name: longestName.name }}
-    play={headerKeepsItsGuarantees}
+    play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest word"
     tags={["!dev"]}
     args={{ name: longestWord.name }}
-    play={headerKeepsItsGuarantees}
+    play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest heart item"
     tags={["!dev"]}
     args={{ name: longestHeartItem.name }}
-    play={headerKeepsItsGuarantees}
+    play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name with no heart item"
     tags={["!dev"]}
     args={{ name: longestNameWithNoHeartItem.name }}
-    play={headerKeepsItsGuarantees}
+    play={headerPassesItsLayoutChecks}
 />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>

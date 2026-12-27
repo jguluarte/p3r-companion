@@ -45,22 +45,22 @@ class Box {
     }
 }
 
-class Guarantee {
+class LayoutCheck {
     #elements;
 
     constructor(...elements) {
         this.#elements = elements;
     }
 
-    get breach() {
+    get failure() {
         const boxes = this.#elements.map((element) => new Box(element));
 
-        return this.breachOf(...boxes) ?? null;
+        return this.failureOf(...boxes) ?? null;
     }
 }
 
-export class StaysInWidth extends Guarantee {
-    breachOf(box) {
+export class StaysInWidth extends LayoutCheck {
+    failureOf(box) {
         const { scrollWidth, clientWidth } = box.element;
         const overflow = scrollWidth - clientWidth;
 
@@ -70,8 +70,8 @@ export class StaysInWidth extends Guarantee {
     }
 }
 
-export class FitsInside extends Guarantee {
-    breachOf(box, frame) {
+export class FitsInside extends LayoutCheck {
+    failureOf(box, frame) {
         const reach = Math.max(frame.left - box.left, box.right - frame.right);
 
         if (reach <= ROUNDING) return;
@@ -80,8 +80,8 @@ export class FitsInside extends Guarantee {
     }
 }
 
-export class ShowsWhole extends Guarantee {
-    breachOf(box) {
+export class ShowsWhole extends LayoutCheck {
+    failureOf(box) {
         const ancestors = [...this.#ancestorsOf(box.element)];
         const clips = ancestors.filter(this.#isClipping);
         const cuts = clips.map((clip) => this.#cutInto(box, new Box(clip)));
@@ -115,8 +115,8 @@ export class ShowsWhole extends Guarantee {
     }
 }
 
-export class StaysApart extends Guarantee {
-    breachOf(box, other) {
+export class StaysApart extends LayoutCheck {
+    failureOf(box, other) {
         const right = Math.min(box.right, other.right);
         const bottom = Math.min(box.bottom, other.bottom);
         const width = right - Math.max(box.left, other.left);
@@ -130,8 +130,8 @@ export class StaysApart extends Guarantee {
     }
 }
 
-export class StaysOnOneLine extends Guarantee {
-    breachOf(box) {
+export class StaysOnOneLine extends LayoutCheck {
+    failureOf(box) {
         const lines = this.#linesOf(box.element);
 
         if (lines > 1) return `${box.name} takes ${lines} lines`;
@@ -149,8 +149,8 @@ export class StaysOnOneLine extends Guarantee {
     }
 }
 
-export class WrapsBetweenWords extends Guarantee {
-    breachOf(box) {
+export class WrapsBetweenWords extends LayoutCheck {
+    failureOf(box) {
         const texts = [...textsIn(box.element)];
         const [brokenWord] = texts.flatMap((text) => this.#brokenWordsIn(text));
 
@@ -172,8 +172,8 @@ export class WrapsBetweenWords extends Guarantee {
     }
 }
 
-export class SharesBaselineBeside extends Guarantee {
-    breachOf(box, other) {
+export class SharesBaselineBeside extends LayoutCheck {
+    failureOf(box, other) {
         const isBeside = box.top < other.bottom && other.top < box.bottom;
 
         if (!isBeside) return;
@@ -204,12 +204,12 @@ export class SharesBaselineBeside extends Guarantee {
     }
 }
 
-export class DropsFlushRight extends Guarantee {
+export class DropsFlushRight extends LayoutCheck {
     constructor(box, { below, within }) {
         super(box, below, within);
     }
 
-    breachOf(box, above, frame) {
+    failureOf(box, above, frame) {
         const isBelow = box.top > above.bottom - ROUNDING;
 
         if (!isBelow) return;
@@ -222,8 +222,8 @@ export class DropsFlushRight extends Guarantee {
     }
 }
 
-export class StartsRightBelow extends Guarantee {
-    breachOf(box, above) {
+export class StartsRightBelow extends LayoutCheck {
+    failureOf(box, above) {
         const gap = box.top - above.bottom;
 
         if (Math.abs(gap) <= ROUNDING) return;
@@ -234,8 +234,8 @@ export class StartsRightBelow extends Guarantee {
     }
 }
 
-export class MatchesLineHeight extends Guarantee {
-    breachOf(box, text) {
+export class MatchesLineHeight extends LayoutCheck {
+    failureOf(box, text) {
         const { lineHeight } = getComputedStyle(text.element);
         const offset = box.height - parseFloat(lineHeight);
 
