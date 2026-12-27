@@ -119,11 +119,16 @@ is each variation thereof". `make integration-test` is the page's smoke test in
 a real browser; whether Storybook makes it unneeded is open with him: "I think the smoke tests might
 not be needed now that we have storybook?"
 
-How a view lays out at a given width is checked by a browser test, not by
-eye: a long name that wraps or clips, elements that overlap, a row that should
-stay on one line. The test asserts each at the widths that matter. His words:
-"write tests for this! There should be a way to programatically determine most
-things are rendering correctly."
+Any check an agent would otherwise repeat by hand, such as a QA pass looking
+at a view, is a test instead, and a new kind of check gets written as a test
+when it turns out to be needed. His words: "agents doing QA pass on everything
+is so time intensive....that's one of the biggest reasons we make tests! When
+we figure out we need another one, we make it. That way it isn't "manually
+checking things"" How a view lays out at a given width is one such check, made
+by a browser test, not by eye: a long name that wraps or clips, elements that
+overlap, a row that should stay on one line. The test asserts each at the
+widths that matter: "write tests for this! There should be a way to
+programatically determine most things are rendering correctly."
 
 A story that renders a page's full content shows the page's header above it,
 as the Persona detail stories do; a story of a single component doesn't. His
