@@ -10,8 +10,8 @@ start: npm
 storybook: npm
 	npx storybook dev -c .config/storybook -p 6006 --host 0.0.0.0 --no-open
 
-test:
-	$(MAKE) -j3 --keep-going --output-sync test-unit test-integration test-story
+test: test-unit
+	$(MAKE) -j2 --keep-going --output-sync test-integration test-story
 
 test-unit: npm
 	npx vitest run --config .config/vitest.config.js
