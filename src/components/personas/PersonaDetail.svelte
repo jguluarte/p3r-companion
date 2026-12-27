@@ -43,7 +43,7 @@
                 </SmallScreenTitle>
             </nameplate>
 
-            <facts>
+            <profile>
                 <arcana>{persona.arcana}</arcana>
                 <level>Level <value>{persona.level}</value></level>
 
@@ -53,7 +53,7 @@
                         <item>{persona.heartItem}</item>
                     </heart-item>
                 {/if}
-            </facts>
+            </profile>
         </header>
 
         {#if useWideLayout}
