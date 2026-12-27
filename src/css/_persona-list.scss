@@ -9,10 +9,10 @@
 
 persona-list {
     $tags-column: [tags] minmax(0, 1fr);
-    $level-column: [level] 40px;
     $cell-gap: 12px;
 
-    $narrow-columns: [card] auto [name] auto $tags-column $level-column;
+    $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
+        [affinities] auto;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -20,8 +20,9 @@ persona-list {
 
     display: grid;
     grid-template-columns:
-        [card] auto [name] var(--name-width) [arcana] var(--arcana-width)
-        $tags-column $level-column [affinities] auto;
+        [card] auto [name] minmax(min-content, var(--name-width))
+        [arcana] minmax(max-content, var(--arcana-width)) $tags-column
+        [affinities] max-content;
     column-gap: $cell-gap;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
@@ -40,11 +41,6 @@ persona-list {
 
     arcana {
         grid-column: arcana;
-    }
-
-    level {
-        grid-column: level;
-        justify-self: end;
     }
 
     elemental-affinities {
@@ -70,9 +66,10 @@ persona-list {
         @include column-filters;
 
         input {
-            grid-column: card / span 3;
+            grid-column: card / tags;
+            contain: inline-size;
 
-            @include narrower-than(WIDTHS.$tablet) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-column: 1 / -1;
             }
         }
@@ -100,8 +97,6 @@ persona-list {
             display: flex;
             gap: 6px;
 
-            min-width: min-content;
-
             tag {
                 @include tag;
 
@@ -112,15 +107,15 @@ persona-list {
         }
 
         arcana {
-            @include arcana-tag(14px);
-        }
-
-        level {
-            @include figures;
+            @include arcana-name(14px);
+            color: var(--arcana-color);
         }
 
         elemental-affinities {
             --icon-size: 24px;
+
+            opacity: $muted;
+            pointer-events: none;
 
             name,
             affinity {
@@ -129,23 +124,77 @@ persona-list {
 
             @media (hover: hover) {
                 element {
-                    position: relative;
-                    z-index: 1;
+                    pointer-events: auto;
                 }
             }
         }
     }
 
-    @include narrower-than(WIDTHS.$tablet) {
+    @include narrower-than(WIDTHS.$phone-wide) {
+        $name-backdrop: color-mix(
+            in oklab,
+            var(--row-surface),
+            transparent 30%
+        );
+
         grid-template-columns: $narrow-columns;
 
         persona {
-            grid-template-columns: $narrow-columns;
+            --row-surface: #{$table};
+
+            display: flex;
             column-gap: $cell-gap;
+
+            &:has(a:active) {
+                --row-surface: #{$rail};
+            }
+
+            > name,
+            tags {
+                align-self: stretch;
+                align-items: center;
+            }
+
+            > name {
+                display: grid;
+                padding-right: $cell-gap;
+                margin-right: -$cell-gap;
+
+                background: $name-backdrop;
+            }
+
+            tags {
+                padding-right: var(--affinity-cell);
+                margin-right: calc(-1 * var(--affinity-cell));
+
+                background: linear-gradient(
+                    to left,
+                    transparent,
+                    $name-backdrop var(--affinity-cell)
+                );
+            }
         }
 
-        :is(columns, persona) > :is(arcana, elemental-affinities) {
+        :is(columns, persona) > arcana,
+        columns elemental-affinities,
+        persona element[data-affinity="normal"] {
             display: none;
+        }
+
+        persona elemental-affinities {
+            position: absolute;
+            inset: 0 0 0 ($small-card-width + $cell-gap);
+            z-index: -1;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+
+            overflow: clip;
+
+            element {
+                flex: none;
+                width: var(--affinity-cell);
+            }
         }
     }
 }

@@ -39,7 +39,7 @@ social-bond-list {
     );
     gap: 20px $gap;
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         gap: 16px 12px;
     }
 

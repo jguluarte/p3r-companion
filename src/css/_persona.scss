@@ -14,7 +14,7 @@
 @use "icons" as *;
 
 :has(> main > persona > battle) {
-    @include wider-than(WIDTHS.$tablet-wide) {
+    @include wider-than(WIDTHS.$tablet) {
         @include taller-than(HEIGHTS.$phone-wide) {
             display: flex;
             flex-direction: column;
@@ -25,7 +25,7 @@
 
 main {
     &:has(> persona > battle) {
-        @include wider-than(WIDTHS.$tablet-wide) {
+        @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
                 flex: 1;
                 width: 100%;
@@ -37,17 +37,14 @@ main {
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
-        $section-gap: 24px;
-        $sign-size: 12px;
 
         display: grid;
         align-content: start;
         padding-top: $page-inset;
 
-        @include wider-than(WIDTHS.$tablet-wide) {
+        @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
                 height: 100%;
-                grid-template-rows: auto auto minmax(0, 1fr);
             }
         }
 
@@ -63,11 +60,43 @@ main {
 
             > battle {
                 grid-area: battle;
+
+                > stats {
+                    display: none;
+                }
             }
 
             > fusions,
             > prerequisites {
                 grid-area: fusions;
+            }
+        }
+
+        @include narrower-than(WIDTHS.$tablet-wide) {
+            > tablist {
+                grid-area: tabs;
+                align-self: end;
+            }
+
+            > battle,
+            > fusions,
+            > prerequisites {
+                grid-area: panel;
+            }
+
+            grid-template:
+                "nameplate" auto
+                "profile" auto
+                "tabs" auto
+                "panel" auto
+                / minmax(0, 1fr);
+
+            @include wider-than(WIDTHS.$phone-wide) {
+                column-gap: 32px;
+                grid-template:
+                    "nameplate profile tabs" auto
+                    "panel panel panel" minmax(0, 1fr)
+                    / auto minmax(min-content, 1fr) auto;
             }
         }
 
@@ -77,7 +106,7 @@ main {
         }
 
         > identity {
-            $line-gap: 8px;
+            $gap: 8px;
 
             display: grid;
             align-content: start;
@@ -88,11 +117,27 @@ main {
                 align-content: start;
             }
 
-            name {
+            nameplate {
+                grid-area: nameplate;
+                display: flex;
+                align-items: start;
+                gap: 12px;
+
                 @include page-title;
+
+                compendium-card {
+                    width: auto;
+                    height: 1lh;
+                    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
+                }
             }
 
-            facts {
+            name {
+                overflow-wrap: break-word;
+            }
+
+            profile {
+                grid-area: profile;
                 display: flex;
                 flex-wrap: wrap;
             }
@@ -111,6 +156,8 @@ main {
                 gap: 6px;
 
                 title {
+                    flex-shrink: 0;
+
                     @include field-label;
                     white-space: nowrap;
                 }
@@ -120,30 +167,25 @@ main {
                 }
             }
 
-            registered {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                font-size: 14px;
-            }
-
             @include wider-than(WIDTHS.$tablet-wide) {
                 $head-inset: 18px;
                 $side-inset: 20px;
                 $emblem-size: 120px;
-                $fact-gap: 10px;
-                $wrapped-fact-gap: 4px;
+                $row-gap: 10px;
+                $wrapped-row-gap: 4px;
 
                 $emblem-drop: 23px;
 
-                $name-size: 26px;
+                $name-minimum-size: 26px;
 
                 grid-template-rows: 1fr auto;
                 gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
 
-                min-height: calc($card-width * $card-tall / $card-wide);
+                min-height: calc(
+                    $card-width * $card-ratio-height / $card-ratio-width
+                );
 
                 @include card;
 
@@ -157,95 +199,95 @@ main {
                 }
 
                 header {
-                    grid-template-columns: minmax(0, 1fr) auto;
-                    gap: $fact-gap 12px;
+                    gap: $row-gap 12px;
+                    grid-template:
+                        "nameplate index" auto
+                        "profile profile" auto
+                        / minmax(0, 1fr) auto;
                 }
 
-                name {
-                    grid-area: 1 / 1;
-                    font-size: $name-size;
-                    overflow-wrap: break-word;
+                nameplate {
+                    font-size: $name-minimum-size;
                 }
 
                 index {
-                    grid-area: 1 / 2;
+                    grid-area: index;
                     align-self: start;
                 }
 
-                facts {
-                    grid-column: 1 / -1;
+                profile {
                     align-items: baseline;
-                    gap: $wrapped-fact-gap 18px;
-                }
-
-                arcana,
-                registered {
-                    flex-basis: 100%;
+                    gap: $wrapped-row-gap 18px;
                 }
 
                 arcana {
-                    margin-bottom: $fact-gap - $wrapped-fact-gap;
+                    flex-basis: 100%;
+                    margin-bottom: $row-gap - $wrapped-row-gap;
 
                     @include arcana-tag;
-                }
-
-                registered {
-                    margin-top: $fact-gap - $wrapped-fact-gap;
                 }
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
-                margin-bottom: $section-gap;
+                &,
+                header {
+                    display: contents;
+                }
 
                 index {
                     display: none;
                 }
 
-                header {
-                    row-gap: $line-gap;
+                stats {
+                    display: none;
+                }
+
+                nameplate {
+                    align-self: baseline;
+                    margin-bottom: $gap;
                 }
 
                 name {
-                    overflow-wrap: break-word;
+                    align-self: baseline;
                 }
 
-                facts {
-                    align-items: center;
-                    gap: $line-gap 16px;
-                }
-
-                arcana {
-                    @include numbered-arcana-tag($compact-size);
+                profile {
+                    align-self: baseline;
+                    align-items: baseline;
+                    gap: $gap 16px;
+                    margin-bottom: $gap;
                 }
 
                 heart-item {
-                    order: 1;
-                    flex-basis: 100%;
                     line-height: 1.2;
                 }
 
-                @include narrower-than(WIDTHS.$tablet) {
-                    row-gap: 2 * $line-gap;
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    arcana {
+                        @include numbered-arcana-tag($compact-size);
+                    }
+
+                    heart-item item {
+                        font-size: $description-size;
+                    }
                 }
 
-                @include wider-than(WIDTHS.$tablet) {
-                    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-                    gap: $line-gap 32px;
+                @include wider-than(WIDTHS.$phone-wide) {
+                    $item-size: 18px;
+                    $label-size: 15px;
 
-                    header,
-                    stats {
-                        grid-row: span 2;
-                        grid-template-rows: subgrid;
-                        row-gap: inherit;
+                    arcana {
+                        @include numbered-arcana-tag($item-size);
                     }
 
-                    name,
-                    stats title {
-                        align-self: baseline;
+                    level,
+                    heart-item title {
+                        font-size: $label-size;
                     }
 
-                    stats attribute {
-                        align-self: start;
+                    level value,
+                    heart-item item {
+                        font-size: $item-size;
                     }
                 }
             }
@@ -346,6 +388,16 @@ main {
             @include wider-than(WIDTHS.$tablet-wide) {
                 display: none;
             }
+
+            @include narrower-than(WIDTHS.$phone-wide) {
+                position: sticky;
+                top: var(--header-height);
+                z-index: $sticky-tab-layer;
+
+                background: $table;
+
+                @include full-width-tabs;
+            }
         }
 
         > battle[hidden],
@@ -372,7 +424,7 @@ main {
             align-content: start;
             gap: 12px;
 
-            @include wider-than(WIDTHS.$tablet-wide) {
+            @include wider-than(WIDTHS.$tablet) {
                 @include taller-than(HEIGHTS.$phone-wide) {
                     overflow: auto;
                 }
@@ -383,6 +435,7 @@ main {
             }
         }
 
+        > battle > stats,
         elemental-affinities {
             margin-bottom: 12px;
         }
@@ -395,7 +448,7 @@ main {
             grid-template-columns: $learned [name] auto $told;
             column-gap: 14px;
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-template-columns: $learned [name effect] 1fr [cost] auto;
             }
 
@@ -438,7 +491,7 @@ main {
                 @include column-label;
                 border-bottom: $rule;
 
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     description {
                         display: none;
                     }
@@ -446,6 +499,7 @@ main {
             }
 
             move {
+                position: relative;
                 padding-block: $row-inset;
 
                 @include table-row($dense-row-height);
@@ -493,7 +547,7 @@ main {
 
             @include panel;
 
-            @include wider-than(WIDTHS.$tablet-wide) {
+            @include wider-than(WIDTHS.$tablet) {
                 @include taller-than(HEIGHTS.$phone-wide) {
                     align-self: start;
                     max-height: 100%;
@@ -588,7 +642,7 @@ main {
                 top: -$list-inset;
                 z-index: 1;
 
-                border-color: $card-face;
+                border-color: $panel-fill;
             }
 
             intro {
@@ -620,99 +674,6 @@ main {
 
                 title {
                     @include section-label;
-                }
-            }
-        }
-
-        pair,
-        fusion {
-            display: grid;
-            grid-template-columns: calc(50% + $sign-size / 2) minmax(0, 1fr);
-            gap: 8px;
-            padding-block: $row-inset;
-
-            @include list-row;
-
-            > :first-child::after {
-                content: "";
-                grid-area: sign;
-
-                @include icon(var(--sign), $sign-size);
-                color: $text-faint;
-            }
-        }
-
-        pair {
-            --sign: #{icon-file("plus")};
-        }
-
-        fusion {
-            --sign: #{icon-file("arrow-right")};
-        }
-
-        ingredient,
-        result {
-            display: grid;
-            grid-template:
-                "card name" auto
-                "card level" auto
-                / auto minmax(0, 1fr);
-            align-content: center;
-            align-items: center;
-            gap: 2px 8px;
-
-            &:has(a:active) {
-                background: $raised;
-            }
-
-            compendium-card {
-                grid-area: card;
-            }
-
-            name {
-                grid-area: name;
-
-                @include row-name($compact-size, 1.2);
-                overflow-wrap: anywhere;
-            }
-
-            arcana {
-                @include unseen;
-            }
-
-            level {
-                grid-area: level;
-
-                @include figures(12px);
-                line-height: 1;
-                color: $text-dim;
-            }
-
-            compendium-card[data-registered="false"] ~ level {
-                color: $text-faint;
-            }
-        }
-
-        pair > ingredient:first-child,
-        fusion > ingredient:first-child {
-            grid-template:
-                "card name sign" auto
-                "card level sign" auto
-                / auto minmax(0, 1fr) auto;
-        }
-
-        special-recipe {
-            display: grid;
-
-            ingredient {
-                grid-template:
-                    "card name level" auto
-                    / auto minmax(0, 1fr) auto;
-
-                @include list-row;
-
-                level {
-                    @include figures(14px);
                 }
             }
         }

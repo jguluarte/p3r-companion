@@ -48,6 +48,58 @@ $numeral-diamond-size: 7px;
 $tag-gap: 6px;
 $numeral-gap: 10px;
 
+$card-radius-small: 3px;
+$card-radius: 10px;
+
+$frame-inset: 5px;
+$frame-radius: 6px;
+
+$card-ratio-width: 5;
+$card-ratio-height: 7;
+
+@mixin card-shape {
+    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
+}
+
+$small-card-width: 20px;
+
+@mixin small-card {
+    box-sizing: border-box;
+    width: $small-card-width;
+    height: math.div($small-card-width * $card-ratio-height, $card-ratio-width);
+
+    border-radius: $card-radius-small;
+}
+
+@mixin card {
+    position: relative;
+
+    background: $card-face;
+    border: 1px solid tint(var(--arcana-color), 60%, $card-face);
+    border-radius: $card-radius;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: $frame-inset;
+
+        border: 1px solid tint(var(--arcana-color), 30%, $card-face);
+        border-radius: $frame-radius;
+        pointer-events: none;
+    }
+}
+
+@mixin card-back($spacing, $line) {
+    $lines:
+        $line 0 1px,
+        transparent 1px $spacing;
+
+    background:
+        repeating-linear-gradient(45deg, $lines),
+        repeating-linear-gradient(-45deg, $lines), $rail;
+    border: $box-border;
+}
+
 @mixin arcana-emblem($size) {
     content: "";
 
@@ -129,7 +181,7 @@ index {
 
 compendium-card {
     $emblem-size: 14px;
-    $slot-color: tint(var(--arcana-color), 65%);
+    $slot-color: tint(var(--arcana-color), $muted);
 
     display: inline-grid;
     flex: none;

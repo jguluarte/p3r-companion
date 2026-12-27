@@ -26,7 +26,7 @@ $underline-offset: 4px;
     letter-spacing: 0.005em;
     color: $text-bright;
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         font-size: 28px;
     }
 }
@@ -40,13 +40,6 @@ $underline-offset: 4px;
     font: 700 list.slash($size, 1) $serif;
     font-variant-numeric: lining-nums;
     color: $text-bright;
-}
-
-// TODO(#237 review): weigh a class in place of this mixin. It has three
-// includes: the Schedule's weekday and today, and `time-of-day`
-@mixin margin-note($size: $compact-size) {
-    font: italic 400 list.slash($size, 1.2) $note-serif;
-    color: $text-dim;
 }
 
 @mixin group-label {

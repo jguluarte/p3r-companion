@@ -8,7 +8,11 @@
 $dialog-width: 560px;
 
 save-conflict {
-    @include centered-box($dialog-width);
+    position: fixed;
+    inset: 0 $page-inset-phone;
+    height: fit-content;
+    max-width: $dialog-width;
+    margin: auto;
     z-index: $overlay-layer;
 
     display: grid;
@@ -18,7 +22,7 @@ save-conflict {
 
     @include tray;
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         grid-template-columns: 1fr;
     }
 
@@ -36,7 +40,7 @@ save-conflict {
 
         background: $rail;
         border: $box-border;
-        border-radius: $card-radius;
+        border-radius: $panel-radius;
     }
 
     last-saved {

@@ -68,8 +68,14 @@ $pale-cyan: #87cedf;
     @return color-mix(in oklab, $color $amount, $base);
 }
 
+$muted: 65%;
+
 $table: $midnight;
 $rail: $deep-navy;
+
+// TODO(#237 review): the role colors, these two with `$table`, `$rail` and
+// `$raised`, get `color-` names, such as `$color-card-face`
+$panel-fill: $navy;
 $card-face: $navy;
 $raised: $dusk-navy;
 

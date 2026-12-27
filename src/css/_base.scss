@@ -23,7 +23,7 @@ body {
         overflow: hidden;
     }
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         &:has(overlay) {
             overflow: hidden;
         }
@@ -37,6 +37,15 @@ overlay {
 
     background: tint($table, 50%);
     backdrop-filter: blur(4px);
+}
+
+spoiler {
+    filter: blur(4px);
+    user-select: none;
+}
+
+hint {
+    @include unseen;
 }
 
 a {
@@ -86,7 +95,7 @@ main {
     padding: 0 max($page-inset, env(safe-area-inset-right)) $page-inset
         max($page-inset, env(safe-area-inset-left));
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         padding-inline: max($page-inset-phone, env(safe-area-inset-left))
             max($page-inset-phone, env(safe-area-inset-right));
     }
@@ -119,5 +128,12 @@ none,
 message {
     display: block;
     padding-block: 12px;
+    color: $text-dim;
+}
+
+weekday,
+today,
+time-of-day {
+    font: italic 400 list.slash($compact-size, 1.2) $note-serif;
     color: $text-dim;
 }

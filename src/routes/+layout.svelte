@@ -1,17 +1,11 @@
 <script>
     import "../css/page.scss";
 
-    import { setContext } from "svelte";
     import { page } from "$app/state";
     import { goto, afterNavigate, invalidateAll } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
     import SaveConflict from "@components/SaveConflict.svelte";
-
-    // FIXME(#237 review): "haaaate this." The review rejects the layout
-    // building `NameInHeader` from the header's height and setting it as
-    // context for the pages. What replaces it is not decided
-    import { NameInHeader } from "@components/name-in-header.svelte.js";
 
     let { data, children } = $props();
 
@@ -23,10 +17,6 @@
 
     let main;
     let headerHeight = $state();
-
-    const nameInHeader = new NameInHeader(() => headerHeight);
-
-    setContext(NameInHeader.key, nameInHeader);
 
     const showActiveSchedule = () => {
         if (page.route.id !== "/") goto("#/", { replaceState: true });
@@ -45,7 +35,6 @@
 <Header
     {game}
     {showActiveSchedule}
-    pageName={nameInHeader.current}
     {isBehindPrompt}
     bind:height={headerHeight}
 />

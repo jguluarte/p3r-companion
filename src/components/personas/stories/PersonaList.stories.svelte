@@ -39,6 +39,8 @@
         "Michael",
         "Futsunushi",
         "Abaddon",
+        "Yamata-no-Orochi",
+        "Orpheus Telos",
     ];
 
     const everyPersona = Persona.everyFromYAML(personasYaml);

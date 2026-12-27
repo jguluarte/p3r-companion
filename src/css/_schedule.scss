@@ -68,7 +68,7 @@ month {
 
         border-top: $hairline;
 
-        @include narrower-than(WIDTHS.$phone) {
+        @include narrower-than(WIDTHS.$phone-wide) {
             grid-template-columns: minmax(0, 1fr);
             padding-top: 8px;
         }
@@ -81,7 +81,7 @@ month {
             gap: 2px;
             padding-top: 7px;
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-row: 1;
                 flex-direction: row;
                 align-items: baseline;
@@ -92,12 +92,7 @@ month {
                 @include date;
             }
 
-            weekday {
-                @include margin-note;
-            }
-
             today {
-                @include margin-note;
                 color: $gilt;
             }
         }
@@ -128,7 +123,7 @@ month {
             text-align: left;
             text-wrap: balance;
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 min-height: 0;
                 margin: 0 0 0 auto;
                 padding: 0;
@@ -149,7 +144,7 @@ month {
                 grid-template-columns: $time-column-upright minmax(0, 1fr);
             }
 
-            @include narrower-than(WIDTHS.$phone) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-column: 1 / -1;
                 display: block;
             }
@@ -163,12 +158,12 @@ month {
                 padding-top: $line-inset;
                 line-height: $check-box-size;
 
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     padding-top: 8px;
                 }
             }
 
-            @include wider-than(WIDTHS.$phone) {
+            @include wider-than(WIDTHS.$phone-wide) {
                 > time-of-day {
                     transition-property: padding-top, line-height;
 
@@ -238,7 +233,7 @@ month {
                 gap: 6px;
                 min-height: $check-box-size;
 
-                @include narrower-than(WIDTHS.$phone) {
+                @include narrower-than(WIDTHS.$phone-wide) {
                     flex-basis: 100%;
                 }
 
@@ -291,6 +286,7 @@ month {
 
                 &:is(#{$arcana}) {
                     @include arcana-tag($compact-size);
+                    color: var(--arcana-color);
                 }
             }
 
@@ -407,7 +403,7 @@ month {
                 white-space: nowrap;
             }
 
-            &:has(input:disabled) {
+            &:has(input[aria-disabled="true"]) {
                 label {
                     cursor: default;
                 }
@@ -419,6 +415,40 @@ month {
                 a {
                     color: $text-dim;
                 }
+            }
+        }
+
+        fusion-ingredients {
+            width: min(320px, 100vw - 2 * $page-inset-phone);
+            max-height: 100%;
+            margin: 4px 0 0;
+            padding: 0 $panel-inset $row-inset;
+
+            color: $text;
+
+            position-area: block-end span-inline-end;
+            position-try:
+                most-height flip-inline,
+                flip-block,
+                flip-block flip-inline;
+
+            @include tray;
+
+            &:focus-visible {
+                outline: none;
+            }
+
+            header {
+                padding-block: $panel-inset $row-inset;
+
+                @include tray-title;
+            }
+
+            none {
+                display: block;
+                padding-bottom: $row-inset;
+
+                @include description;
             }
         }
 

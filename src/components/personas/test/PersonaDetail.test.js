@@ -31,7 +31,6 @@ import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
-import { nameInHeaderContext } from "@components/test/header-context.js";
 
 const page = vi.hoisted(() => ({ data: {} }));
 
@@ -62,13 +61,19 @@ beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
+beforeEach(() => usesTheWideLayout(false));
 
 afterEach(cleanup);
+afterEach(() => vi.unstubAllGlobals());
+
+function usesTheWideLayout(matches) {
+    const query = { matches, addEventListener() {}, removeEventListener() {} };
+
+    vi.stubGlobal("matchMedia", () => query);
+}
 
 function renderPage(persona) {
-    const context = nameInHeaderContext();
-
-    return render(PersonaDetail, { props: { persona }, context });
+    return render(PersonaDetail, { props: { persona } });
 }
 
 function renderDetail(persona) {
@@ -137,6 +142,12 @@ function statLabel(persona, stat) {
     return `${stat}: ${persona.stats.get(stat)}`;
 }
 
+function renderStat(persona, stat) {
+    const detail = within(renderDetail(persona));
+
+    return detail.getByRole("img", { name: statLabel(persona, stat) });
+}
+
 function affinityLabel(element, affinity) {
     return `${element}: ${affinity}`;
 }
@@ -152,8 +163,9 @@ function renderMoves(persona) {
 describe("a Persona's detail", () => {
     test("is headed by the Persona's name", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const name = header.querySelector("name");
 
-        expect(within(header).getByText(fixture.jackFrost.name)).toBeTruthy();
+        expect(name.textContent).toBe(fixture.jackFrost.name);
     });
 
     test("is headed by the Persona's Arcana", () => {
@@ -231,66 +243,58 @@ describe("a Persona's panels", () => {
 });
 
 describe("a Persona's stats", () => {
-    test("name a stat with its value", () => {
-        renderDetail(fixture.jackFrost);
+    test("are shown once, on the Persona's card, in the wide layout", () => {
+        usesTheWideLayout(true);
 
-        const label = statLabel(fixture.jackFrost, STAT.magic);
+        const detail = renderDetail(fixture.jackFrost);
+        const stats = detail.querySelectorAll("stats");
 
-        expect(screen.getByRole("img", { name: label })).toBeTruthy();
+        expect(stats).toHaveLength(1);
+        expect(stats[0].parentElement.tagName).toBe("IDENTITY");
+    });
+
+    test("are shown once, in the Battle panel, outside the wide layout", () => {
+        const detail = renderDetail(fixture.jackFrost);
+        const stats = detail.querySelectorAll("stats");
+
+        expect(stats).toHaveLength(1);
+        expect(stats[0].parentElement.tagName).toBe("BATTLE");
     });
 
     test("show a stat's acronym", () => {
-        renderDetail(fixture.jackFrost);
-
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-        const magic = screen.getByRole("img", { name: label });
+        const magic = renderStat(fixture.jackFrost, STAT.magic);
 
         expect(within(magic).getByText(STAT_ACRONYM[STAT.magic])).toBeTruthy();
     });
 
     test("show a stat's value", () => {
-        renderDetail(fixture.jackFrost);
-
+        const magic = renderStat(fixture.jackFrost, STAT.magic);
         const value = fixture.jackFrost.stats.get(STAT.magic);
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-        const magic = screen.getByRole("img", { name: label });
 
         expect(within(magic).getByText(value)).toBeTruthy();
     });
 
     test("light a bar for its share of the highest rounded up to ten", () => {
-        renderDetail(fixture.blackFrost);
-
-        const label = statLabel(fixture.blackFrost, STAT.luck);
-        const luck = screen.getByRole("img", { name: label });
+        const luck = renderStat(fixture.blackFrost, STAT.luck);
 
         expect(luck.querySelectorAll("segment")).toHaveLength(10);
         expect(luck.querySelectorAll("segment.lit")).toHaveLength(5);
     });
 
     test("light a segment the stat reaches only part of", () => {
-        renderDetail(fixture.blackFrost);
-
-        const label = statLabel(fixture.blackFrost, STAT.agility);
-        const agility = screen.getByRole("img", { name: label });
+        const agility = renderStat(fixture.blackFrost, STAT.agility);
 
         expect(agility.querySelectorAll("segment.lit")).toHaveLength(7);
     });
 
     test("mark the highest", () => {
-        renderDetail(fixture.jackFrost);
-
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-        const magic = screen.getByRole("img", { name: label });
+        const magic = renderStat(fixture.jackFrost, STAT.magic);
 
         expect(magic.classList.contains("highest")).toBe(true);
     });
 
     test("leave a lower stat unmarked", () => {
-        renderDetail(fixture.jackFrost);
-
-        const label = statLabel(fixture.jackFrost, STAT.strength);
-        const strength = screen.getByRole("img", { name: label });
+        const strength = renderStat(fixture.jackFrost, STAT.strength);
 
         expect(strength.classList.contains("highest")).toBe(false);
     });
@@ -540,24 +544,47 @@ describe("a Persona's heart item", () => {
 });
 
 describe("a Persona's registered state", () => {
-    test("is said in the header once the Persona is registered", () => {
+    test("is shown by its card once the Persona is registered", () => {
         register(fixture.jackFrost);
 
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).getByText("Registered")).toBeTruthy();
+        expect(within(header).getByRole("img", filledCard)).toBeTruthy();
     });
 
-    test("is said in the header until it is registered", () => {
+    test("is shown by its card until it is registered", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).getByText("Not registered")).toBeTruthy();
+        expect(within(header).getByRole("img", emptySlot)).toBeTruthy();
     });
 
-    test("is read aloud from its words alone, not from its card too", () => {
+    test("stands before the Persona's name, in its nameplate", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const nameplate = header.querySelector("nameplate");
+        const card = within(header).getByRole("img", emptySlot);
+
+        expect(nameplate.firstElementChild).toBe(card);
+        expect(nameplate.querySelector("name").textContent).toBe(
+            fixture.jackFrost.name,
+        );
+    });
+
+    test("leads its name in the small screen title too", () => {
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        const smallScreenTitle = header.querySelector("small-screen-title");
+        const card = within(smallScreenTitle).getByRole("img", {
+            ...emptySlot,
+            hidden: true,
+        });
+
+        expect(smallScreenTitle.firstElementChild).toBe(card);
+    });
+
+    test("is read from its card alone, with no words printed", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).queryByRole("img", emptySlot)).toBeNull();
+        expect(within(header).getAllByRole("img", emptySlot)).toHaveLength(1);
+        expect(within(header).queryByText("Not registered")).toBeNull();
     });
 });
 

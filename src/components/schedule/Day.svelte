@@ -2,7 +2,7 @@
     import { getContext } from "svelte";
     import { LOCALE, MONTH_DAY } from "@constants";
 
-    import DaySlice from "./DaySlice.svelte";
+    import TimeSlot from "./TimeSlot.svelte";
     import Activity from "./activities/Activity.svelte";
     import { CompletedFilter, leave } from "./completed-filter.svelte.js";
 
@@ -18,7 +18,7 @@
 
     const isToday = $derived(filter.isCurrentDay(day));
 
-    const times = $derived(day.times.filter(hasActivityToShow));
+    const timeSlots = $derived(day.timeSlots.filter(hasActivityToShow));
     const activitiesToShow = ({ activities }) => activities.filter(shouldShow);
 
     const isShowingCompleted = $derived(filter.isShowingCompleted);
@@ -50,11 +50,11 @@
         {/if}
     </header>
 
-    {#each times as section (section.time)}
-        <DaySlice timeOfDay={section.time}>
-            {#each activitiesToShow(section) as activity (activity.id)}
+    {#each timeSlots as timeSlot (timeSlot.time)}
+        <TimeSlot timeOfDay={timeSlot.time}>
+            {#each activitiesToShow(timeSlot) as activity (activity.id)}
                 <Activity {activity} />
             {/each}
-        </DaySlice>
+        </TimeSlot>
     {/each}
 </day>

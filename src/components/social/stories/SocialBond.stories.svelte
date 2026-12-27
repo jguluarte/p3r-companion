@@ -3,7 +3,6 @@
 
     import { page } from "$app/state";
 
-    import { MAX_RANK } from "@constants";
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import * as arcana from "@js/arcana/test/fixtures.js";
@@ -35,12 +34,6 @@
     const saveFile = new SaveFile({ save: { show_bond_rewards: true } });
     const showingRewards = new Game({ saveFile });
 
-    const arcanaHiddenCharacter = ({ name }) => ({
-        name,
-        character: "A friend",
-    });
-    const eachRankInTurn = (index) => (index % MAX_RANK.SOCIAL) + 1;
-
     const everyArcana = () => [...page.data.arcana.values()];
 </script>
 
@@ -62,14 +55,20 @@
     parameters={inGame(showingRewards)}
 />
 
+<Story name="Not started" parameters={inGame(newGame)} asChild>
+    <main>
+        <social-bond-list>
+            <SocialBond arcana={arcana.fool} rank={2} />
+            <SocialBond arcana={arcana.chariot} rank={0} />
+        </social-bond-list>
+    </main>
+</Story>
+
 <Story name="Every Arcana" parameters={inGame(newGame)} asChild>
     <main>
         <social-bond-list>
-            {#each everyArcana() as arcana, index (arcana.name)}
-                <SocialBond
-                    arcana={arcanaHiddenCharacter(arcana)}
-                    rank={eachRankInTurn(index)}
-                />
+            {#each everyArcana() as arcana (arcana.name)}
+                <SocialBond {arcana} rank={0} />
             {/each}
         </social-bond-list>
     </main>

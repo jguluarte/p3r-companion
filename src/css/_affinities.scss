@@ -52,7 +52,7 @@ $affinity-stamps: (
     "weak": "broken-star",
     "resist": "shield",
     "null": "no-sign",
-    "repel": "rebound",
+    "repel": "u-turn",
     "drain": "heart",
 );
 
@@ -142,7 +142,7 @@ elemental-affinities {
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
 
-    @include narrower-than(WIDTHS.$phone) {
+    @include narrower-than(WIDTHS.$phone-wide) {
         grid-auto-flow: row;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         row-gap: 12px;

@@ -1,16 +1,13 @@
 <script>
-    import { getContext } from "svelte";
     import { LOCALE } from "@constants";
     import { afterNavigate } from "$app/navigation";
 
     import PageTitle from "@components/PageTitle.svelte";
-    import { NameInHeader } from "@components/name-in-header.svelte.js";
+    import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
     import PersonaLink from "@components/personas/PersonaLink.svelte";
     import CompendiumCard from "@components/personas/CompendiumCard.svelte";
 
     let { data } = $props();
-
-    const nameInHeader = getContext(NameInHeader.key);
 
     let shouldShowHidden = $state(false);
 
@@ -44,9 +41,7 @@
 
 <skill data-type={skill.type}>
     <header>
-        <name {@attach nameInHeader.whenOutOfView(skill.name)}>
-            {skill.name}
-        </name>
+        <SmallScreenTitle name={skill.name} />
         <type>{skill.type}</type>
 
         {#if skill.cost}

@@ -243,7 +243,7 @@ main {
             [arcana] minmax(0, 1fr);
         column-gap: 12px;
 
-        @include narrower-than(WIDTHS.$phone) {
+        @include narrower-than(WIDTHS.$phone-wide) {
             grid-template-columns: $level-column [card] auto [name] 1fr;
 
             arcana {
