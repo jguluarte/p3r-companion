@@ -165,6 +165,7 @@ export class SpoilerSettings {
     #shouldShowAllPersonas;
     #shouldShowAllSocial;
     #shouldShowBondRewards;
+    #shouldShowDLCPersonas;
     #save;
 
     constructor(saved, save) {
@@ -172,6 +173,7 @@ export class SpoilerSettings {
         this.#shouldShowAllPersonas = $state(saved?.show_all_personas ?? false);
         this.#shouldShowAllSocial = $state(saved?.show_all_social ?? false);
         this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
+        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
         this.#save = save;
     }
 
@@ -211,24 +213,32 @@ export class SpoilerSettings {
         this.#save();
     }
 
+    get shouldShowDLCPersonas() {
+        return this.#shouldShowDLCPersonas;
+    }
+
+    set shouldShowDLCPersonas(shouldShow) {
+        this.#shouldShowDLCPersonas = shouldShow;
+        this.#save();
+    }
+
     get saved() {
         return {
             show_all: this.#shouldShowAll,
             show_all_personas: this.#shouldShowAllPersonas,
             show_all_social: this.#shouldShowAllSocial,
             show_bond_rewards: this.#shouldShowBondRewards,
+            show_dlc_personas: this.#shouldShowDLCPersonas,
         };
     }
 }
 
 export class Settings {
     #shouldShowCompleted;
-    #shouldShowDLCPersonas;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
-        this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
         this.spoilers = new SpoilerSettings(saved, save);
         this.#save = save;
     }
@@ -242,19 +252,9 @@ export class Settings {
         this.#save();
     }
 
-    get shouldShowDLCPersonas() {
-        return this.#shouldShowDLCPersonas;
-    }
-
-    set shouldShowDLCPersonas(shouldShow) {
-        this.#shouldShowDLCPersonas = shouldShow;
-        this.#save();
-    }
-
     get saved() {
         return {
             show_completed: this.#shouldShowCompleted,
-            show_dlc_personas: this.#shouldShowDLCPersonas,
             ...this.spoilers.saved,
         };
     }

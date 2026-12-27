@@ -410,7 +410,7 @@ describe("showing DLC Personas in the save file", () => {
 
         const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowDLCPersonas).toBe(false);
+        expect(settings.spoilers.shouldShowDLCPersonas).toBe(false);
     });
 
     test("is on where the device saved it on", async () => {
@@ -418,7 +418,7 @@ describe("showing DLC Personas in the save file", () => {
 
         const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowDLCPersonas).toBe(true);
+        expect(settings.spoilers.shouldShowDLCPersonas).toBe(true);
     });
 
     test("stays off while showing all is on", async () => {
@@ -426,13 +426,13 @@ describe("showing DLC Personas in the save file", () => {
 
         const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowDLCPersonas).toBe(false);
+        expect(settings.spoilers.shouldShowDLCPersonas).toBe(false);
     });
 
     test("saves to the device once switched on", async () => {
         const { settings } = await SaveFile.load();
 
-        settings.shouldShowDLCPersonas = true;
+        settings.spoilers.shouldShowDLCPersonas = true;
 
         expect(device.read().show_dlc_personas).toBe(true);
     });

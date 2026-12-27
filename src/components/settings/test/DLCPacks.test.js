@@ -150,6 +150,6 @@ describe("the DLC Personas switch in Settings", () => {
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
         await fireEvent.click(screen.getByRole("switch", dlcPersonas));
 
-        expect(settings.shouldShowDLCPersonas).toBe(true);
+        expect(settings.spoilers.shouldShowDLCPersonas).toBe(true);
     });
 });

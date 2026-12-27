@@ -136,7 +136,7 @@ describe("the game's Personas with DLC Personas shown", () => {
     test("hold an unowned pack's Personas", () => {
         const game = new Game({ personas });
 
-        game.settings.shouldShowDLCPersonas = true;
+        game.settings.spoilers.shouldShowDLCPersonas = true;
 
         expect(game.personas).toEqual([jackFrost, arsene]);
     });
@@ -144,7 +144,7 @@ describe("the game's Personas with DLC Personas shown", () => {
     test("hold every Persona with all Personas shown", () => {
         const game = new Game({ personas });
 
-        game.settings.shouldShowDLCPersonas = true;
+        game.settings.spoilers.shouldShowDLCPersonas = true;
         game.settings.spoilers.shouldShowAllPersonas = true;
 
         expect(game.personas).toEqual([jackFrost, arsene, blackFrostAtFool2]);

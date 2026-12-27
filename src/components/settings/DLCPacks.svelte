@@ -45,7 +45,7 @@
             <input
                 type="checkbox"
                 role="switch"
-                bind:checked={settings.shouldShowDLCPersonas}
+                bind:checked={settings.spoilers.shouldShowDLCPersonas}
             />
         </label>
     {/if}

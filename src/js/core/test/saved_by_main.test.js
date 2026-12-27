@@ -53,7 +53,12 @@ describe("a save written by main at 4644bed3", () => {
         const { settings } = await SaveFile.load();
 
         expect(settings.shouldShowCompleted, lost).toBe(true);
-        expect(settings.shouldShowDLCPersonas, lost).toBe(true);
+    });
+
+    test("holds its switch for showing DLC Personas", async () => {
+        const { spoilers } = (await SaveFile.load()).settings;
+
+        expect(spoilers.shouldShowDLCPersonas, lost).toBe(true);
     });
 
     test("holds its switch for showing all spoilers", async () => {
