@@ -1,11 +1,13 @@
 <script module>
+    import jsyaml from "js-yaml";
+    import scheduleYaml from "@data/schedule.yaml?raw";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
-    import { Day } from "@js/schedule/timeline.js";
+    import { Day, Timeline } from "@js/schedule/timeline.js";
     import { raw } from "@js/schedule/test/fixtures.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -48,7 +50,19 @@
     const linkedEpisode = dayWith(raw.junpei);
     const steps = dayWith(raw.streetMusician);
 
+    const isFusionLine = (line) => "fusions" in line;
+    const hasFusionAtNight = ({ dark_hour }) => dark_hour?.some(isFusionLine);
+
+    const firstFusionDay = jsyaml.load(scheduleYaml).find(hasFusionAtNight);
+    const firstFusionNight = Day.fromYAML({
+        date: firstFusionDay.date,
+        dark_hour: firstFusionDay.dark_hour,
+    });
+
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
+
+    const showFirstIngredients = (main) =>
+        main.querySelector('input[aria-disabled="true"]').click();
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
@@ -57,13 +71,15 @@
     const acquired = (save) => {
         const saveFile = new SaveFile({ save });
         const game = new Game({ saveFile, schedule: registering.activities });
-        const page = { data: { game, personas: byName } };
+        const timeline = new Timeline([registering]);
+        const page = { data: { game, timeline, personas: byName } };
 
         return { sveltekit_experimental: { state: { page } } };
     };
 
-    const onFuseLine = (save) => {
-        const page = { data: { personas: byName } };
+    const onFuseLine = ({ save, day = fusion } = {}) => {
+        const timeline = new Timeline([day]);
+        const page = { data: { timeline, personas: byName } };
 
         return { save, sveltekit_experimental: { state: { page } } };
     };
@@ -76,7 +92,7 @@
         data.game = new Game({
             personas: everyPersona,
             arcanaChart,
-            schedule: fusion.activities,
+            schedule: data.timeline.activities,
             saveFile,
         });
     }
@@ -130,8 +146,18 @@
 </Story>
 
 <Story
+    name="Fusion with a Persona's ingredients shown"
+    parameters={onFuseLine({ day: firstFusionNight })}
+    beforeEach={loadGame}
+>
+    <main {@attach showFirstIngredients}>
+        <Month days={[firstFusionNight]} />
+    </main>
+</Story>
+
+<Story
     name="Fusion with its ingredients registered"
-    parameters={onFuseLine(ingredientsRegistered)}
+    parameters={onFuseLine({ save: ingredientsRegistered })}
     beforeEach={loadGame}
     asChild
 >
