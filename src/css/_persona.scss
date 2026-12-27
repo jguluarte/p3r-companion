@@ -85,6 +85,15 @@ main {
                 / minmax(0, 1fr) auto;
             column-gap: 16px;
 
+            @include wider-than(WIDTHS.$phone) {
+                grid-template:
+                    "name facts registered" auto
+                    "name facts tabs" auto
+                    "panel panel panel" auto
+                    / auto minmax(min-content, 1fr) auto;
+                column-gap: 32px;
+            }
+
             > tablist {
                 grid-area: tabs;
                 align-self: end;
@@ -255,6 +264,18 @@ main {
 
                 registered {
                     justify-self: end;
+                }
+
+                @include wider-than(WIDTHS.$phone) {
+                    name,
+                    facts {
+                        align-self: center;
+                    }
+
+                    registered {
+                        align-self: start;
+                        margin-bottom: $line-gap;
+                    }
                 }
 
                 facts {
