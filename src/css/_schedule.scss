@@ -52,6 +52,8 @@ month {
         $time-column: 124px;
         $time-column-upright: 108px;
 
+        $heading-gap: 10px;
+
         $line-gap: 10px;
         $line-text-inset: $check-box-size + $line-gap;
 
@@ -63,14 +65,16 @@ month {
         $completed-dealt-inset: math.div($dealt-inset, $completed-line-size);
 
         display: grid;
-        grid-template-columns: $date-column minmax(0, 1fr);
         padding-block: 6px 14px;
 
         border-top: $hairline;
+        grid-template-columns: $date-column minmax(0, 1fr);
 
         @include narrower-than(WIDTHS.$phone-wide) {
-            grid-template-columns: minmax(0, 1fr);
+            align-items: baseline;
+            column-gap: $heading-gap;
             padding-top: 8px;
+            grid-template-columns: auto minmax(0, 1fr);
         }
 
         > header {
@@ -82,10 +86,10 @@ month {
             padding-top: 7px;
 
             @include narrower-than(WIDTHS.$phone-wide) {
-                grid-row: 1;
+                grid-area: 1 / 1;
                 flex-direction: row;
                 align-items: baseline;
-                gap: 10px;
+                gap: $heading-gap;
             }
 
             date {
@@ -112,29 +116,6 @@ month {
             }
         }
 
-        > header button {
-            margin-top: 4px;
-            padding: 4px 0;
-
-            @include text-button;
-
-            font-size: 12px;
-            line-height: 1.25;
-            text-align: left;
-            text-wrap: balance;
-
-            @include narrower-than(WIDTHS.$phone-wide) {
-                min-height: 0;
-                margin: 0 0 0 auto;
-                padding: 0;
-
-                font-size: 13px;
-                white-space: nowrap;
-
-                @include finger-pressable;
-            }
-        }
-
         time-slot {
             grid-column: 2;
             display: grid;
@@ -147,32 +128,74 @@ month {
             @include narrower-than(WIDTHS.$phone-wide) {
                 grid-column: 1 / -1;
                 display: block;
+
+                &:first-of-type {
+                    grid-row: 1;
+                    display: grid;
+                    grid-template-columns: subgrid;
+                }
             }
 
             & + time-slot {
                 border-top: 1px solid $edge-faint;
             }
 
-            > time-of-day {
-                display: block;
-                padding-top: $line-inset;
-                line-height: $check-box-size;
+            > header {
+                display: contents;
 
                 @include narrower-than(WIDTHS.$phone-wide) {
-                    padding-top: 8px;
+                    grid-column: 2;
+                    display: flex;
+                    flex-wrap: wrap;
+                    column-gap: $heading-gap;
+                }
+
+                time-of-day {
+                    align-self: baseline;
+                    padding-top: $line-inset;
+                    line-height: $check-box-size;
+
+                    @include narrower-than(WIDTHS.$phone-wide) {
+                        padding-top: 8px;
+                    }
+                }
+
+                button {
+                    grid-column: 2;
+                    align-self: baseline;
+                    min-height: 0;
+                    margin-left: auto;
+                    padding: 0;
+
+                    @include text-button;
+
+                    font-size: 13px;
+                    white-space: nowrap;
+
+                    @include finger-pressable;
+                }
+            }
+
+            > activities {
+                grid-column: 2;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    grid-column: 1 / -1;
                 }
             }
 
             @include wider-than(WIDTHS.$phone-wide) {
-                > time-of-day {
+                > header > time-of-day {
                     transition-property: padding-top, line-height;
 
                     transition-duration: var(--duration-long);
                 }
 
-                &:has(> activities > .completed:first-child) > time-of-day {
-                    padding-top: calc($line-inset * $completed-line-size);
-                    line-height: $check-box-size * $completed-line-size;
+                &:has(> activities > .completed:first-child) {
+                    > header > time-of-day {
+                        padding-top: calc($line-inset * $completed-line-size);
+                        line-height: $check-box-size * $completed-line-size;
+                    }
                 }
             }
         }
