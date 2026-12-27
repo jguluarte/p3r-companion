@@ -19,7 +19,7 @@ import {
 import { SKILL_TYPE } from "@constants";
 import { Skill } from "@js/skill/skill.js";
 import { Game } from "@js/core/game.svelte.js";
-import { dlcPackWithId } from "@js/dlc/pack.js";
+import { dlcWithId } from "@js/dlc/dlc.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 
@@ -163,14 +163,14 @@ describe("the Personas that learn a skill", () => {
         expect(pixie.getAttribute("href")).toBe("#/personas/Pixie");
     });
 
-    test("leave out a Persona whose DLC pack isn't owned", () => {
+    test("leave out a Persona whose DLC isn't owned", () => {
         renderSkill("Eiga");
 
         expect(listedNames()).toEqual([]);
     });
 
-    test("list a DLC Persona once its pack is owned", () => {
-        game.dlc.add(dlcPackWithId("p5r-1"));
+    test("list a DLC Persona once its DLC is owned", () => {
+        game.dlc.add(dlcWithId("p5r-1"));
 
         renderSkill("Eiga");
 

@@ -94,7 +94,7 @@ test.describe("a new game", () => {
         await expect(learners.getByRole("link").first()).toHaveText("Orpheus");
     });
 
-    test("lists more Personas with a DLC pack on", async ({ page }) => {
+    test("lists more Personas with a DLC on", async ({ page }) => {
         await page.getByRole("link", { name: "Personas" }).click();
 
         const personas = page.locator("persona-list > persona");
@@ -103,8 +103,8 @@ test.describe("a new game", () => {
 
         await page.getByRole("button", { name: "Settings" }).click();
         const settings = page.getByRole("dialog", { name: "Settings" });
-        const pack = { name: "Persona 5 Royal Persona Set 1" };
-        await settings.getByRole("switch", pack).check();
+        const dlc = { name: "Persona 5 Royal Persona Set 1" };
+        await settings.getByRole("switch", dlc).check();
 
         await expect.poll(() => personas.count()).toBeGreaterThan(withoutDLC);
     });

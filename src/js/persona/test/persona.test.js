@@ -103,11 +103,11 @@ describe("whether a Persona is a special fusion", () => {
 });
 
 describe("whether a Persona is DLC", () => {
-    test("it is where the data names its pack", () => {
+    test("it is where the data names its DLC", () => {
         expect(fixture.arsene.isDLC).toBe(true);
     });
 
-    test("it isn't where the data leaves the pack unsaid", () => {
+    test("it isn't where the data leaves the DLC unsaid", () => {
         expect(fixture.jackFrost.isDLC).toBe(false);
     });
 });

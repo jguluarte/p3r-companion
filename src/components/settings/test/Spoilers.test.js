@@ -141,7 +141,7 @@ describe("the rank 10 reward switch", () => {
 });
 
 describe("the DLC Personas switch in Settings", () => {
-    test("is offered while a pack is unowned", () => {
+    test("is offered while a DLC is unowned", () => {
         const { spoilers } = new SaveFile().settings;
 
         render(Spoilers, { props: { spoilers, hasEveryDLC: false } });
@@ -149,7 +149,7 @@ describe("the DLC Personas switch in Settings", () => {
         expect(screen.getByRole("switch", dlcPersonas).checked).toBe(false);
     });
 
-    test("is left out once every pack is owned", () => {
+    test("is left out once every DLC is owned", () => {
         const { spoilers } = new SaveFile().settings;
 
         render(Spoilers, { props: { spoilers, hasEveryDLC: true } });
