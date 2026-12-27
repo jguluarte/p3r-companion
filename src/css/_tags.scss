@@ -4,13 +4,14 @@
 @use "surfaces" as *;
 
 $tag-height: 18px;
+$tag-inset: 6px;
 $pennant-notch: 6px;
 
 @mixin tag {
     display: inline-flex;
     align-items: center;
     height: $tag-height;
-    padding: 0 6px;
+    padding: 0 $tag-inset;
 
     @include tag-words;
     white-space: nowrap;
@@ -30,7 +31,7 @@ $pennant-notch: 6px;
     $notch: calc(100% - $pennant-notch);
 
     @include filled-tag;
-    padding-right: 6px + $pennant-notch;
+    padding-right: $tag-inset + $pennant-notch;
     border-radius: 0;
     clip-path: polygon(0 0, 100% 0, $notch 50%, 100% 100%, 0 100%);
 }
