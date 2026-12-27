@@ -2,7 +2,7 @@
     import { tick } from "svelte";
     import { afterNavigate } from "$app/navigation";
 
-    import DLCPacks from "@components/settings/DLCPacks.svelte";
+    import DLC from "@components/settings/DLC.svelte";
     import LastSaved from "@components/settings/LastSaved.svelte";
     import Spoilers from "@components/settings/Spoilers.svelte";
     import CitationsLink from "@components/settings/CitationsLink.svelte";
@@ -78,7 +78,7 @@
             hasSocialBond={game.socialBonds.length > 0}
             hasEveryDLC={game.hasEveryDLC}
         />
-        <DLCPacks packs={game.dlcPacks} ownedDLC={game.dlc} />
+        <DLC allDLC={game.allDLC} ownedDLC={game.dlc} />
 
         <CitationsLink />
         <LastSaved {game} />

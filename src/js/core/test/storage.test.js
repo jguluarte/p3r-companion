@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { dlcPackWithId } from "@js/dlc/pack.js";
+import { dlcWithId } from "@js/dlc/dlc.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import {
     stayAwake,
@@ -334,7 +334,7 @@ describe("the save file's given answers", () => {
 describe("the save file's owned DLC", () => {
     afterEach(() => localStorage.clear());
 
-    test("hold the packs the device saved", async () => {
+    test("hold the DLC the device saved", async () => {
         const save = { owned_dlc: ["p5r-1"] };
 
         device.write(save);
@@ -356,13 +356,13 @@ describe("the save file's owned DLC", () => {
         expect(device.read().owned_dlc).toEqual(save.owned_dlc);
     });
 
-    test("save an added pack to the device", async () => {
-        const pack = dlcPackWithId("p5r-1");
+    test("save an added DLC to the device", async () => {
+        const added = dlcWithId("p5r-1");
         const { dlc } = await SaveFile.load();
 
-        dlc.add(pack);
+        dlc.add(added);
 
-        expect(device.read().owned_dlc).toEqual([pack.id]);
+        expect(device.read().owned_dlc).toEqual([added.id]);
     });
 
     test("save all owned to the device", async () => {

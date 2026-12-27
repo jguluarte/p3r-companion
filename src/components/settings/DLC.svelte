@@ -1,15 +1,15 @@
 <script>
-    let { packs, ownedDLC } = $props();
+    let { allDLC, ownedDLC } = $props();
 
-    function switchPack(event, pack) {
+    function switchDLC(event, dlc) {
         event.currentTarget.checked
-            ? ownedDLC.add(pack)
-            : ownedDLC.remove(pack);
+            ? ownedDLC.add(dlc)
+            : ownedDLC.remove(dlc);
     }
 </script>
 
-<dlc-packs>
-    <header>Owned DLC packs</header>
+<dlc>
+    <header>Owned DLC</header>
 
     <label>
         All Owned
@@ -22,17 +22,17 @@
     </label>
 
     {#if !ownedDLC.hasAll}
-        {#each packs as pack (pack.id)}
+        {#each allDLC as dlc (dlc.id)}
             <label>
-                {pack.name}
+                {dlc.name}
 
                 <input
                     type="checkbox"
                     role="switch"
-                    checked={ownedDLC.has(pack)}
-                    onchange={(event) => switchPack(event, pack)}
+                    checked={ownedDLC.has(dlc)}
+                    onchange={(event) => switchDLC(event, dlc)}
                 />
             </label>
         {/each}
     {/if}
-</dlc-packs>
+</dlc>

@@ -1,7 +1,7 @@
-import dlcPacksYaml from "@data/dlc_packs.yaml?raw";
+import dlcYaml from "@data/dlc.yaml?raw";
 
-import { loadDLCPacks } from "@js/dlc/pack.js";
+import { loadDLC } from "@js/dlc/dlc.js";
 
 export function init() {
-    loadDLCPacks(dlcPacksYaml);
+    loadDLC(dlcYaml);
 }

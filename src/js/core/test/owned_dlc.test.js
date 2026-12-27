@@ -1,93 +1,93 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { dlcPackWithId } from "@js/dlc/pack.js";
+import { dlcWithId } from "@js/dlc/dlc.js";
 import { OwnedDLC } from "@js/core/owned_dlc.svelte.js";
 
-const pack = dlcPackWithId("p5r-1");
-const otherPack = dlcPackWithId("p4g");
+const dlc = dlcWithId("p5r-1");
+const otherDLC = dlcWithId("p4g");
 
 describe("the owned DLC", () => {
-    test("have the packs the player owns", () => {
-        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] });
+    test("have the DLC the player owns", () => {
+        const ownedDLC = new OwnedDLC({ owned_dlc: [dlc.id] });
 
-        expect(ownedDLC.has(pack)).toBe(true);
+        expect(ownedDLC.has(dlc)).toBe(true);
     });
 
-    test("don't have a pack the player doesn't own", () => {
-        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] });
+    test("don't have a DLC the player doesn't own", () => {
+        const ownedDLC = new OwnedDLC({ owned_dlc: [dlc.id] });
 
-        expect(ownedDLC.has(otherPack)).toBe(false);
+        expect(ownedDLC.has(otherDLC)).toBe(false);
     });
 
-    test("have a pack once it's added", () => {
+    test("have a DLC once it's added", () => {
         const ownedDLC = new OwnedDLC({}, vi.fn());
 
-        ownedDLC.add(pack);
+        ownedDLC.add(dlc);
 
-        expect(ownedDLC.has(pack)).toBe(true);
+        expect(ownedDLC.has(dlc)).toBe(true);
     });
 
-    test("let a pack go once it's removed", () => {
-        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] }, vi.fn());
+    test("let a DLC go once it's removed", () => {
+        const ownedDLC = new OwnedDLC({ owned_dlc: [dlc.id] }, vi.fn());
 
-        ownedDLC.remove(pack);
+        ownedDLC.remove(dlc);
 
-        expect(ownedDLC.has(pack)).toBe(false);
+        expect(ownedDLC.has(dlc)).toBe(false);
     });
 
-    test("are saved when a pack is added", () => {
+    test("are saved when a DLC is added", () => {
         const save = vi.fn();
         const ownedDLC = new OwnedDLC({}, save);
 
-        ownedDLC.add(pack);
+        ownedDLC.add(dlc);
 
         expect(save).toHaveBeenCalledTimes(1);
     });
 
-    test("are saved when a pack is removed", () => {
+    test("are saved when a DLC is removed", () => {
         const save = vi.fn();
-        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] }, save);
+        const ownedDLC = new OwnedDLC({ owned_dlc: [dlc.id] }, save);
 
-        ownedDLC.remove(pack);
+        ownedDLC.remove(dlc);
 
         expect(save).toHaveBeenCalledTimes(1);
     });
 });
 
 describe("the owned DLC with all owned", () => {
-    const saved = { owned_dlc: [pack.id], has_all_dlc: true };
+    const saved = { owned_dlc: [dlc.id], has_all_dlc: true };
 
-    test("have every pack", () => {
+    test("have every DLC", () => {
         const ownedDLC = new OwnedDLC(saved);
 
-        expect(ownedDLC.has(pack)).toBe(true);
-        expect(ownedDLC.has(otherPack)).toBe(true);
+        expect(ownedDLC.has(dlc)).toBe(true);
+        expect(ownedDLC.has(otherDLC)).toBe(true);
     });
 
-    test("keep each pack's own switch", () => {
+    test("keep each DLC's own switch", () => {
         const ownedDLC = new OwnedDLC(saved);
 
-        expect(ownedDLC.ids).toEqual([pack.id]);
+        expect(ownedDLC.ids).toEqual([dlc.id]);
     });
 
-    test("have each pack by its own switch once all is off", () => {
+    test("have each DLC by its own switch once all is off", () => {
         const ownedDLC = new OwnedDLC(saved, vi.fn());
 
         ownedDLC.hasAll = false;
 
-        expect(ownedDLC.has(pack)).toBe(true);
-        expect(ownedDLC.has(otherPack)).toBe(false);
+        expect(ownedDLC.has(dlc)).toBe(true);
+        expect(ownedDLC.has(otherDLC)).toBe(false);
     });
 });
 
 describe("switching all owned DLC", () => {
-    test("on has every pack", () => {
+    test("on has every DLC", () => {
         const ownedDLC = new OwnedDLC({}, vi.fn());
 
         ownedDLC.hasAll = true;
 
-        expect(ownedDLC.has(pack)).toBe(true);
-        expect(ownedDLC.has(otherPack)).toBe(true);
+        expect(ownedDLC.has(dlc)).toBe(true);
+        expect(ownedDLC.has(otherDLC)).toBe(true);
     });
 
     test("is saved", () => {
@@ -102,7 +102,7 @@ describe("switching all owned DLC", () => {
 
 describe("owned DLC saved before all could be owned", () => {
     test("don't have all", () => {
-        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] });
+        const ownedDLC = new OwnedDLC({ owned_dlc: [dlc.id] });
 
         expect(ownedDLC.hasAll).toBe(false);
     });
