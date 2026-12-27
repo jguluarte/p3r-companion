@@ -116,12 +116,12 @@ month {
             }
 
             today {
-                color: COLOR.$gilt;
+                color: COLOR.$accent;
             }
         }
 
         &[aria-current="date"] > header date {
-            color: COLOR.$gilt;
+            color: COLOR.$accent;
         }
 
         &[aria-current="date"] {
@@ -130,7 +130,7 @@ month {
 
             time-slot:nth-child(1 of #{$holds-open-line}) {
                 activities > :nth-child(1 of #{$open-line}) > label > input {
-                    border-color: COLOR.$gilt;
+                    border-color: COLOR.$accent;
                 }
             }
         }
