@@ -20,6 +20,7 @@
     const tabletWide = getComputedStyle(document.documentElement)
         .getPropertyValue("--tablet-wide");
     const cardLayout = new MediaQuery(`width >= ${tabletWide}`);
+    const useWideLayout = $derived(cardLayout.current);
 
     const isFusable = $derived(!persona.isDLC);
 
@@ -55,7 +56,7 @@
             </facts>
         </header>
 
-        {#if cardLayout.current}
+        {#if useWideLayout}
             <Stats {persona} />
         {/if}
     </identity>
@@ -88,7 +89,7 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
-            {#if !cardLayout.current}
+            {#if !useWideLayout}
                 <Stats {persona} />
             {/if}
 

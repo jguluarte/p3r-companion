@@ -61,12 +61,12 @@ beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
-beforeEach(() => showsTheCardLayout(false));
+beforeEach(() => usesTheWideLayout(false));
 
 afterEach(cleanup);
 afterEach(() => vi.unstubAllGlobals());
 
-function showsTheCardLayout(matches) {
+function usesTheWideLayout(matches) {
     const query = { matches, addEventListener() {}, removeEventListener() {} };
 
     vi.stubGlobal("matchMedia", () => query);
@@ -243,8 +243,8 @@ describe("a Persona's panels", () => {
 });
 
 describe("a Persona's stats", () => {
-    test("are shown once, on the Persona's card, in the card layout", () => {
-        showsTheCardLayout(true);
+    test("are shown once, on the Persona's card, in the wide layout", () => {
+        usesTheWideLayout(true);
 
         const detail = renderDetail(fixture.jackFrost);
         const stats = detail.querySelectorAll("stats");
@@ -253,7 +253,7 @@ describe("a Persona's stats", () => {
         expect(stats[0].parentElement.tagName).toBe("IDENTITY");
     });
 
-    test("are shown once, in the Battle panel, without the card", () => {
+    test("are shown once, in the Battle panel, outside the wide layout", () => {
         const detail = renderDetail(fixture.jackFrost);
         const stats = detail.querySelectorAll("stats");
 

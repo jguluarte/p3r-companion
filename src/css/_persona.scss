@@ -296,21 +296,21 @@ main {
                 }
 
                 @include wider-than(WIDTHS.$phone) {
-                    $fact-size: 18px;
-                    $fact-label-size: 15px;
+                    $item-size: 18px;
+                    $label-size: 15px;
 
                     arcana {
-                        @include numbered-arcana-tag($fact-size);
+                        @include numbered-arcana-tag($item-size);
                     }
 
                     level,
                     heart-item title {
-                        font-size: $fact-label-size;
+                        font-size: $label-size;
                     }
 
                     level value,
                     heart-item item {
-                        font-size: $fact-size;
+                        font-size: $item-size;
                     }
                 }
             }
