@@ -12,7 +12,7 @@
 
 $persona-hold: 2s;
 
-$completed-line-size: 0.75;
+$completed-line-zoom: 0.75;
 
 @mixin shrinks-when($done) {
     transition-property: zoom, filter;
@@ -20,7 +20,7 @@ $completed-line-size: 0.75;
     transition-duration: var(--duration-long);
 
     &#{$done} {
-        zoom: $completed-line-size;
+        zoom: $completed-line-zoom;
         filter: grayscale(1);
     }
 }
@@ -66,7 +66,7 @@ month {
         $dealt-inset: 10px;
         $dealt-gap: 4px;
 
-        $completed-dealt-inset: math.div($dealt-inset, $completed-line-size);
+        $completed-dealt-inset: math.div($dealt-inset, $completed-line-zoom);
 
         display: grid;
         padding-block: 6px 14px;
@@ -238,8 +238,8 @@ month {
 
                 &:has(> activities > .completed:first-child) {
                     > header > time-of-day {
-                        padding-top: calc($line-inset * $completed-line-size);
-                        line-height: $check-box-size * $completed-line-size;
+                        padding-top: calc($line-inset * $completed-line-zoom);
+                        line-height: $check-box-size * $completed-line-zoom;
                     }
                 }
             }
