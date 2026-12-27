@@ -135,7 +135,7 @@ month {
             $open-line: ":has(> label > input:not(:checked))";
             $holds-open-line: ":has(activity > label > input:not(:checked))";
 
-            day-slice:nth-child(1 of #{$holds-open-line}) {
+            time-slot:nth-child(1 of #{$holds-open-line}) {
                 activities > :nth-child(1 of #{$open-line}) > label > input {
                     border-color: $gilt;
                 }
@@ -169,7 +169,7 @@ month {
             }
         }
 
-        day-slice {
+        time-slot {
             grid-column: 2;
             display: grid;
             grid-template-columns: $time-column minmax(0, 1fr);
@@ -183,7 +183,7 @@ month {
                 display: block;
             }
 
-            & + day-slice {
+            & + time-slot {
                 border-top: 1px solid $edge-faint;
             }
 

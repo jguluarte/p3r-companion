@@ -6,10 +6,10 @@
     const timeOfDayText = $derived(TIME_OF_DAY_TEXT[timeOfDay]);
 </script>
 
-<day-slice out:leave>
+<time-slot out:leave>
     <time-of-day data-time={timeOfDay}>{timeOfDayText}</time-of-day>
 
     <activities>
         {@render children?.()}
     </activities>
-</day-slice>
+</time-slot>
