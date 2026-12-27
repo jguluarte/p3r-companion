@@ -5,10 +5,18 @@
 
     let { activity } = $props();
 
-    const { compendium } = page.data.game;
+    const { timeline, game } = page.data;
+    const { compendium } = game;
+
+    const gathered = $derived(
+        timeline.personasLineBefore(activity)?.personas ?? []
+    );
 
     const canRegister = (persona) =>
         compendium.has(persona) || compendium.canFuse(persona);
+
+    const recipesFor = (persona) =>
+        compendium.suggestedRecipesFor(persona, gathered);
 </script>
 
-<Compendium {activity} {canRegister} />
+<Compendium {activity} {canRegister} {recipesFor} />
