@@ -5,6 +5,8 @@
 
     import { page } from "$app/state";
 
+    import "./card-tuning.scss";
+
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
@@ -62,6 +64,39 @@
     const longestWord = longest(everyPersona, wordLength);
     const longestHeartItem = longest(everyPersona, heartItemLength);
     const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
+
+    const cardAsShipped = {
+        nameAlignment: "start",
+        nameWrap: "wrap",
+        numeralFont: "serif",
+        numeralSize: 14,
+        numeralWeight: 700,
+        numeralSpacing: 0,
+    };
+
+    const choices = (options) => ({ control: "select", options });
+    const range = (min, max, step) => ({
+        control: { type: "range", min, max, step },
+    });
+
+    const cardControls = {
+        nameAlignment: choices(["start", "end"]),
+        nameWrap: choices(["wrap", "balance"]),
+        numeralFont: choices(["serif", "note-serif", "sans"]),
+        numeralSize: range(10, 24, 1),
+        numeralWeight: range(300, 900, 100),
+        numeralSpacing: range(0, 0.3, 0.01),
+    };
+
+    const cardStylesOf = (args) => `name {
+    text-align: ${args.nameAlignment};
+    text-wrap: ${args.nameWrap};
+}
+
+index {
+    font: ${args.numeralWeight} ${args.numeralSize}px/1 $${args.numeralFont};
+    letter-spacing: ${args.numeralSpacing}em;
+}`;
 
     async function headerPassesItsLayoutChecks({ canvasElement, args }) {
         await document.fonts.ready;
@@ -155,10 +190,27 @@
     play={headerPassesItsLayoutChecks}
 />
 
+{#snippet cardTuning(args)}
+    <card-tuning
+        data-numeral-font={args.numeralFont}
+        style:--name-alignment={args.nameAlignment}
+        style:--name-wrap={args.nameWrap}
+        style:--numeral-size="{args.numeralSize}px"
+        style:--numeral-weight={args.numeralWeight}
+        style:--numeral-spacing="{args.numeralSpacing}em"
+    >
+        {@render onItsPage(args)}
+
+        <readout><pre>{cardStylesOf(args)}</pre></readout>
+    </card-tuning>
+{/snippet}
+
 <Story
     name="The longest name"
     tags={["!dev"]}
-    args={{ name: longestName.name }}
+    template={cardTuning}
+    args={{ name: longestName.name, ...cardAsShipped }}
+    argTypes={cardControls}
     play={headerPassesItsLayoutChecks}
 />
 
