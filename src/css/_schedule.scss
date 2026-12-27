@@ -355,7 +355,11 @@ month {
                 &:is(#{$arcana}) {
                     opacity: $bright;
 
-                    @include arcana-tag($compact-size);
+                    @include arcana-tag($body-size);
+                    font-family: $note-serif;
+                    font-style: italic;
+                    font-weight: 600;
+                    letter-spacing: 0;
                     color: var(--arcana-color);
                 }
             }
