@@ -549,33 +549,33 @@ describe("a Persona's heart item", () => {
 });
 
 describe("a Persona's registered state", () => {
-    test("is said in the header once the Persona is registered", () => {
+    test("is shown by its card once the Persona is registered", () => {
         register(fixture.jackFrost);
 
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).getByText("Registered")).toBeTruthy();
+        expect(within(header).getByRole("img", filledCard)).toBeTruthy();
     });
 
-    test("is said in the header until it is registered", () => {
+    test("is shown by its card until it is registered", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).getByText("Not registered")).toBeTruthy();
+        expect(within(header).getByRole("img", emptySlot)).toBeTruthy();
     });
 
-    test("stands beside the Persona's name", () => {
-        const header = renderDetail(fixture.jackFrost).querySelector("header");
-        const name = header.querySelector("name");
+    test("leads the Arcana's line", () => {
+        const facts = renderDetail(fixture.jackFrost).querySelector("facts");
+        const card = within(facts).getByRole("img", emptySlot);
 
-        const words = within(header).getByText("Not registered");
-
-        expect(name.nextElementSibling).toBe(words);
+        expect(card.previousElementSibling).toBeNull();
+        expect(card.nextElementSibling).toBe(facts.querySelector("arcana"));
     });
 
-    test("is read aloud from its words alone, not from its card too", () => {
+    test("is read from its card alone, with no words printed", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).queryByRole("img", emptySlot)).toBeNull();
+        expect(within(header).getAllByRole("img", emptySlot)).toHaveLength(1);
+        expect(within(header).queryByText("Not registered")).toBeNull();
     });
 });
 

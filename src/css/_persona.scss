@@ -79,7 +79,7 @@ main {
 
         @include narrower-than(WIDTHS.$tablet-wide) {
             grid-template:
-                "name registered" auto
+                "name name" auto
                 "facts tabs" auto
                 "panel panel" auto
                 / minmax(0, 1fr) auto;
@@ -87,7 +87,6 @@ main {
 
             @include wider-than(WIDTHS.$phone) {
                 grid-template:
-                    "name facts registered" auto
                     "name facts tabs" auto
                     "panel panel panel" auto
                     / auto minmax(min-content, 1fr) auto;
@@ -139,6 +138,12 @@ main {
                 flex-wrap: wrap;
             }
 
+            compendium-entry {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
             level {
                 @include field-label;
 
@@ -163,14 +168,6 @@ main {
                 item {
                     font-weight: 500;
                 }
-            }
-
-            registered {
-                grid-area: registered;
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                font-size: 14px;
             }
 
             // With room for both panels it is dealt as a card: its name
@@ -211,7 +208,6 @@ main {
                     grid-template:
                         "name index" auto
                         "facts facts" auto
-                        "registered registered" auto
                         / minmax(0, 1fr) auto;
                     gap: $fact-gap 12px;
                 }
@@ -232,10 +228,12 @@ main {
                     gap: $wrapped-fact-gap 18px;
                 }
 
-                arcana {
+                compendium-entry {
                     flex-basis: 100%;
                     margin-bottom: $fact-gap - $wrapped-fact-gap;
+                }
 
+                arcana {
                     @include arcana-tag;
                 }
             }
@@ -252,29 +250,12 @@ main {
                     display: none;
                 }
 
-                name,
-                registered {
-                    align-self: baseline;
-                }
-
                 name {
                     margin-bottom: $line-gap;
                     overflow-wrap: break-word;
-                }
 
-                registered {
-                    justify-self: end;
-                }
-
-                @include wider-than(WIDTHS.$phone) {
-                    name,
-                    facts {
+                    @include wider-than(WIDTHS.$phone) {
                         align-self: center;
-                    }
-
-                    registered {
-                        align-self: start;
-                        margin-bottom: $line-gap;
                     }
                 }
 
