@@ -12,6 +12,12 @@ const twoFoldersUp = {
     message: `Import two or more folders up through an alias: ${aliasNames}`,
 };
 
+const gameDataMaps = [
+    "src/js/arcana/arcana.svelte.js",
+    "src/js/persona/persona.svelte.js",
+    "src/js/skill/skill.svelte.js",
+];
+
 export default defineConfig([
     js.configs.recommended,
     svelte.configs.recommended,
@@ -28,5 +34,9 @@ export default defineConfig([
         rules: {
             "no-restricted-imports": ["error", { patterns: [twoFoldersUp] }],
         },
+    },
+    {
+        files: gameDataMaps,
+        rules: { "svelte/prefer-svelte-reactivity": "off" },
     },
 ]);
