@@ -233,11 +233,12 @@ behind the scenes". Chat sends Coder each one in his words. A rename or very
 basic refactor gets no review from him: "just do it and merge it once it is
 done."
 
-Coder never touches his checkout without his go. When merges are waiting, chat
-tells him to save his changes, relays his go to Coder in his words, and Coder
-updates his branch once for everything waiting. Then chat tells him to reload:
-"make sure Chat tells me when to reload, or if I need to save changes to
-something first".
+Coder keeps his checkout current with main after each merge, without waiting
+for a go: "always make sure i'm kept up to date". It runs
+`git pull --rebase --autostash`, and on any conflict stops and leaves the
+checkout untouched. Then chat tells him to reload: "make sure Chat tells me
+when to reload, or if I need to save changes to something first". Anything
+beyond keeping it current with main still needs his go.
 
 How he works on it: he walks the chain up from zod, the YAML's way into the
 app, one layer at a time. He changes the shape at an early layer to see what it
