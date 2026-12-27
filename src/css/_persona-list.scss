@@ -14,8 +14,7 @@ persona-list {
     $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
         [affinities] auto;
 
-    $page-width-arcana-column: 650px;
-    $page-width-affinity-columns: 575px;
+    $page-width-arcana-column: 612px;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -25,7 +24,7 @@ persona-list {
     // slack between them
     display: grid;
     grid-template-columns:
-        [card] auto [name] var(--name-width)
+        [card] auto [name] minmax(min-content, var(--name-width))
         [arcana] minmax(max-content, var(--arcana-width)) $tags-column
         [affinities] max-content;
     column-gap: $cell-gap;
@@ -75,8 +74,9 @@ persona-list {
         // under the columns that say who a Persona is
         input {
             grid-column: card / span 3;
+            contain: inline-size;
 
-            @include narrower-than($page-width-affinity-columns) {
+            @include narrower-than(WIDTHS.$phone) {
                 grid-column: 1 / -1;
             }
         }
@@ -139,12 +139,14 @@ persona-list {
     }
 
     @include narrower-than($page-width-arcana-column) {
+        --arcana-width: 0;
+
         :is(columns, persona) > arcana {
             display: none;
         }
     }
 
-    @include narrower-than($page-width-affinity-columns) {
+    @include narrower-than(WIDTHS.$phone) {
         grid-template-columns: $narrow-columns;
 
         persona {
