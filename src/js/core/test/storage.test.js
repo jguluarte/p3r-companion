@@ -364,6 +364,14 @@ describe("the save file's owned DLC", () => {
 
         expect(device.read().owned_dlc).toEqual([pack.id]);
     });
+
+    test("save all owned to the device", async () => {
+        const { dlc } = await SaveFile.load();
+
+        dlc.hasAll = true;
+
+        expect(device.read().has_all_dlc).toBe(true);
+    });
 });
 
 describe("showing completed activities in the save file", () => {
@@ -402,7 +410,7 @@ describe("showing DLC Personas in the save file", () => {
 
         const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowDLCPersonas).toBe(false);
+        expect(settings.spoilers.shouldShowDLCPersonas).toBe(false);
     });
 
     test("is on where the device saved it on", async () => {
@@ -410,7 +418,7 @@ describe("showing DLC Personas in the save file", () => {
 
         const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowDLCPersonas).toBe(true);
+        expect(settings.spoilers.shouldShowDLCPersonas).toBe(true);
     });
 
     test("stays off while showing all is on", async () => {
@@ -418,13 +426,13 @@ describe("showing DLC Personas in the save file", () => {
 
         const { settings } = await SaveFile.load();
 
-        expect(settings.shouldShowDLCPersonas).toBe(false);
+        expect(settings.spoilers.shouldShowDLCPersonas).toBe(false);
     });
 
     test("saves to the device once switched on", async () => {
         const { settings } = await SaveFile.load();
 
-        settings.shouldShowDLCPersonas = true;
+        settings.spoilers.shouldShowDLCPersonas = true;
 
         expect(device.read().show_dlc_personas).toBe(true);
     });
@@ -782,6 +790,29 @@ describe("the save file with an account", () => {
 
         expect(conflict.deviceSave).toEqual(savedOnDevice);
         expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("holds both saves when all owned DLC differs", async () => {
+        const savedOnDevice = { ...accountSave, has_all_dlc: true };
+
+        connectAccountHolding(accountSave);
+
+        device.write(savedOnDevice);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("loads a save without all owned DLC as one with it off", async () => {
+        const savedOnDevice = { ...accountSave, has_all_dlc: false };
+
+        connectAccountHolding(accountSave);
+
+        device.write(savedOnDevice);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict).toBeNull();
     });
 
     test("writes neither save while they differ", async () => {
