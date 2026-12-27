@@ -153,9 +153,7 @@ main {
                 // from the index's foot to the head of the emblem under it
                 $emblem-drop: 23px;
 
-                // the largest at which every Persona's name stays whole on the
-                // card, or breaks only between its words or at its hyphen
-                $name-size: 26px;
+                $fits-every-name: 26px;
 
                 // Who it is at the card's head and its stats at its foot.
                 // What height a card's shape leaves over lies between them
@@ -190,7 +188,7 @@ main {
 
                 name {
                     grid-area: 1 / 1;
-                    font-size: $name-size;
+                    font-size: $fits-every-name;
                     overflow-wrap: break-word;
                 }
 
