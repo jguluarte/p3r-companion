@@ -1,5 +1,5 @@
 @use "sass:list";
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -13,8 +13,8 @@
 
 body {
     font: #{$body-size}/#{$body-line-height} $sans;
-    color: $text;
-    background: $table;
+    color: COLOR.$text;
+    background: COLOR.$background;
     -webkit-font-smoothing: antialiased;
 
     -webkit-tap-highlight-color: transparent;
@@ -35,7 +35,7 @@ overlay {
     z-index: $overlay-layer;
     inset: 0;
 
-    background: tint($table, 50%);
+    background: COLOR.tint(COLOR.$background, 50%);
     backdrop-filter: blur(4px);
 }
 
@@ -58,9 +58,9 @@ button {
     padding: 0 $button-inset;
 
     font: 600 list.slash($compact-size, 1) $sans;
-    color: $text-bright;
+    color: COLOR.$text-bright;
 
-    background: $raised;
+    background: COLOR.$button;
     border: $box-border;
     border-radius: $button-radius;
     cursor: pointer;
@@ -75,7 +75,7 @@ dropdown {
 }
 
 :focus-visible {
-    outline: $highlight solid $focus;
+    outline: $highlight solid COLOR.$focus;
     outline-offset: $highlight;
 }
 
@@ -126,12 +126,12 @@ none,
 message {
     display: block;
     padding-block: 12px;
-    color: $text-dim;
+    color: COLOR.$text-dim;
 }
 
 weekday,
 today,
 time-of-day {
     font: italic 400 list.slash($compact-size, 1.2) $note-serif;
-    color: $text-dim;
+    color: COLOR.$text-dim;
 }

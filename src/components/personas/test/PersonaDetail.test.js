@@ -397,6 +397,20 @@ describe("a Persona's affinities", () => {
 });
 
 describe("a Persona's moves", () => {
+    test("are headed by their columns: Lvl, Skill, Cost and Effect", () => {
+        renderDetail(fixture.jackFrost);
+
+        const moves = screen.getByRole("list", { name: "Moves" });
+        const columns = moves.querySelector("columns").children;
+
+        expect([...columns].map((column) => column.textContent)).toEqual([
+            "Lvl",
+            "Skill",
+            "Cost",
+            "Effect",
+        ]);
+    });
+
     test("are listed in the order it learns them", () => {
         const moves = renderMoves(fixture.jackFrost);
 

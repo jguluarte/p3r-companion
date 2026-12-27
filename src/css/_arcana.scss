@@ -1,7 +1,7 @@
 @use "sass:list";
 @use "sass:map";
 @use "sass:math";
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "type" as *;
 @use "surfaces" as *;
 @use "icons" as *;
@@ -30,7 +30,7 @@ $arcana-numerals: (
     "judgement": "XX",
 );
 
-@each $arcana, $color in $arcana-colors {
+@each $arcana, $color in COLOR.$arcana-colors {
     [data-arcana="#{$arcana}"] {
         --arcana-color: #{$color};
         --arcana-emblem: #{icon-file("arcana/#{$arcana}")};
@@ -73,8 +73,8 @@ $small-card-width: 20px;
 @mixin card {
     position: relative;
 
-    background: $card-face;
-    border: 1px solid tint(var(--arcana-color), 60%, $card-face);
+    background: COLOR.$card-face;
+    border: 1px solid COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
     border-radius: $card-radius;
 
     &::before {
@@ -82,7 +82,7 @@ $small-card-width: 20px;
         position: absolute;
         inset: $frame-inset;
 
-        border: 1px solid tint(var(--arcana-color), 30%, $card-face);
+        border: 1px solid COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
         border-radius: $frame-radius;
         pointer-events: none;
     }
@@ -95,7 +95,7 @@ $small-card-width: 20px;
 
     background:
         repeating-linear-gradient(45deg, $lines),
-        repeating-linear-gradient(-45deg, $lines), $rail;
+        repeating-linear-gradient(-45deg, $lines), COLOR.$app-header;
     border: $box-border;
 }
 
@@ -111,7 +111,7 @@ $small-card-width: 20px;
     letter-spacing: 0.05em;
     text-transform: capitalize;
     white-space: nowrap;
-    color: $text;
+    color: COLOR.$text;
 }
 
 @mixin arcana-tag($size: 16px) {
@@ -165,7 +165,7 @@ index {
 
 compendium-card {
     $emblem-size: 14px;
-    $slot-color: tint(var(--arcana-color), $muted);
+    $slot-color: COLOR.tint(var(--arcana-color), COLOR.$muted);
 
     display: inline-grid;
     flex: none;
@@ -184,7 +184,7 @@ compendium-card {
     }
 
     &[data-registered="true"] {
-        color: $on-ink;
+        color: COLOR.$text-on-fill;
 
         background: var(--arcana-color);
         border-color: transparent;
@@ -192,6 +192,6 @@ compendium-card {
 
     &[data-registered="false"] + name {
         font-weight: 500;
-        color: $text;
+        color: COLOR.$text;
     }
 }

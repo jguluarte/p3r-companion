@@ -1,5 +1,5 @@
 @use "sass:math";
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "heights" as HEIGHTS;
@@ -42,6 +42,10 @@ main {
         display: grid;
         align-content: start;
         padding-top: $page-inset;
+
+        @include narrower-than(WIDTHS.$phone-wide) {
+            padding-top: 0;
+        }
 
         @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
@@ -102,7 +106,7 @@ main {
 
         value,
         item {
-            color: $text;
+            color: COLOR.$text;
         }
 
         > identity {
@@ -278,6 +282,11 @@ main {
                         column-gap: $header-gap;
                     }
 
+                    nameplate {
+                        gap: 4px;
+                        font-size: 35px;
+                    }
+
                     nameplate,
                     profile {
                         align-self: last baseline;
@@ -374,7 +383,7 @@ main {
                     height: 4px;
                     overflow: hidden;
 
-                    background: $edge;
+                    background: COLOR.$line;
                     border-radius: 2px;
 
                     segment.lit {
@@ -391,7 +400,7 @@ main {
                 &.highest {
                     acronym,
                     value {
-                        color: $text-bright;
+                        color: COLOR.$text-bright;
                     }
 
                     value {
@@ -413,7 +422,7 @@ main {
                 top: var(--header-height);
                 z-index: $sticky-tab-layer;
 
-                background: $table;
+                background: COLOR.$background;
 
                 @include full-width-tabs;
             }
@@ -529,12 +538,12 @@ main {
 
                 level {
                     @include figures($compact-size);
-                    color: $text-dim;
+                    color: COLOR.$text-dim;
                 }
 
                 innate {
                     @include tag-words(10px);
-                    color: $text-dim;
+                    color: COLOR.$text-dim;
                 }
 
                 name {
@@ -597,7 +606,7 @@ main {
                 margin-left: auto;
 
                 @include figures(14px);
-                color: $text-dim;
+                color: COLOR.$text-dim;
             }
 
             activity.completed {
@@ -605,7 +614,7 @@ main {
 
                 date,
                 time-of-day {
-                    color: $text-faint;
+                    color: COLOR.$text-faint;
                 }
             }
 
@@ -666,7 +675,7 @@ main {
                 z-index: 1;
 
                 input {
-                    border-color: $panel-fill;
+                    border-color: COLOR.$panel;
                 }
             }
 
