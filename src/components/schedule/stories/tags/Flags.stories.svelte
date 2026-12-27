@@ -3,13 +3,13 @@
 
     import { FLAG } from "@constants";
     import { defaultView } from "@viewport";
-    import { Timeline } from "@js/schedule/timeline.js";
-    import { raw } from "@js/schedule/test/fixtures.js";
+    import { Day } from "@js/schedule/timeline.js";
 
-    import Day from "../../Day.svelte";
+    import DayEntry from "../../Day.svelte";
 
     const { Story } = defineMeta({
-        title: "schedule/Tags/Flags",
+        title: "schedule/tags/flags",
+        render: inDay,
         ...defaultView(),
     });
 
@@ -20,21 +20,22 @@
         flags: [flag],
         text: "An activity",
     });
-
-    const evening = [
-        raw.studyTogether, raw.watchMovie, raw.returnNotebook,
-        ...[FLAG.money, FLAG.warning, FLAG.deadline].map(entryFlagged),
-    ];
-
-    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
-
-    const day = dayOf({ date, evening });
 </script>
 
-<Story name="Every flag" asChild>
+{#snippet inDay(args)}
+    {@const evening = args.flags.map(entryFlagged)}
+
     <main>
         <month>
-            <Day {day} />
+            <DayEntry day={Day.fromYAML({ date, evening })} />
         </month>
     </main>
-</Story>
+{/snippet}
+
+<Story name="Every flag" args={{ flags: Object.values(FLAG) }} />
+<Story name="Hangout" args={{ flags: [FLAG.hangout] }} />
+<Story name="Optional" args={{ flags: [FLAG.optional] }} />
+<Story name="Missable" args={{ flags: [FLAG.missable] }} />
+<Story name="Money" args={{ flags: [FLAG.money] }} />
+<Story name="Warning" args={{ flags: [FLAG.warning] }} />
+<Story name="Deadline" args={{ flags: [FLAG.deadline] }} />
