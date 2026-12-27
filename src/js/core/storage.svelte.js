@@ -20,11 +20,15 @@ const isSameSet = (list, other) => {
     return new Set(list).symmetricDifference(new Set(other)).size === 0;
 };
 
+const hasAllDLC = (save) => save.has_all_dlc ?? false;
+
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
     const isSameCompleted = isSameSet(save.log, other.log);
     const isSameGiven = isSameSet(save.given_answers, other.given_answers);
-    const isSameOwnedDLC = isSameSet(save.owned_dlc, other.owned_dlc);
+    const isSameOwnedDLC =
+        isSameSet(save.owned_dlc, other.owned_dlc) &&
+        hasAllDLC(save) === hasAllDLC(other);
 
     return isSameCompendium && isSameCompleted && isSameGiven && isSameOwnedDLC;
 };

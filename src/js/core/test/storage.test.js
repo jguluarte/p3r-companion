@@ -792,6 +792,29 @@ describe("the save file with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
+    test("holds both saves when all owned DLC differs", async () => {
+        const savedOnDevice = { ...accountSave, has_all_dlc: true };
+
+        connectAccountHolding(accountSave);
+
+        device.write(savedOnDevice);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("loads a save without all owned DLC as one with it off", async () => {
+        const savedOnDevice = { ...accountSave, has_all_dlc: false };
+
+        connectAccountHolding(accountSave);
+
+        device.write(savedOnDevice);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict).toBeNull();
+    });
+
     test("writes neither save while they differ", async () => {
         const account = connectAccountHolding(accountSave);
 
