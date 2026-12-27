@@ -63,6 +63,16 @@ test.describe("a new game", () => {
         await expect(page.getByText(noBond)).toBeVisible();
     });
 
+    test("goes back to the timeline from another page", async ({ page }) => {
+        await page.getByRole("link", { name: "Social" }).click();
+        await page.getByRole("button", { name: "Go to your timeline" }).click();
+
+        const firstDay = page.locator("month day date").first();
+
+        await expect(page).toHaveURL(/#\/$/);
+        await expect(firstDay).toHaveText("4/8");
+    });
+
     test("lists the skills on the Skills page", async ({ page }) => {
         await page.getByRole("link", { name: "Skills" }).click();
 
