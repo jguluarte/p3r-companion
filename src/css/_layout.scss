@@ -1,6 +1,5 @@
 $page-width-desktop: 1400px;
 
-// from the screen's edges to the page, and between a page's columns
 $page-inset: 24px;
 $page-inset-phone: 16px;
 $column-gap: 24px;
@@ -42,19 +41,13 @@ $touch-target: 44px;
     }
 }
 
-// a row of a list, and of a dense one such as a Persona's moves
 $row-height: 48px;
 $dense-row-height: 44px;
 
-// the head of a dense table, which goes up the page with its rows
 $dense-head-height: 36px;
 
-// above and below a row's words, once they wrap past the row's height
 $row-inset: 6px;
 
-// the header stays over the page as it scrolls, and the overlay covers both.
-// The settings and the save pick are drawn on the overlay's layer, after the
-// overlay they sit on, so each stacks over the one drawn before it
 $header-layer: 5;
 $overlay-layer: $header-layer + 1;
 $sticky-tab-layer: $header-layer - 1;

@@ -8,14 +8,9 @@
 
 $tray-width: 380px;
 
-// over a group's label, and over the link that follows the groups
 $group-gap: 16px;
 
-// The settings: their button in the header, and the tray it opens
 app-header {
-    // Three sliders, not a gear, so no round, spoked icon sits beside Fortune's
-    // wheel and the Sun. The button hangs past the bar's end by the room round
-    // its drawing, so the drawing starts on the page's edge
     button.settings {
         $drawing-size: 22px;
         $icon: icon-file("settings");
@@ -43,21 +38,16 @@ app-header {
         }
     }
 
-    // wider than a phone the settings have no overlay under them
     overlay:has(+ settings) {
         @include wider-than(WIDTHS.$phone-wide) {
             display: none;
         }
     }
 
-    // A tray, hung under the header at every width. It is no taller than the
-    // screen has room for under the header, and scrolls inside past that. A
-    // setting is the reader's own mark, so its switch is gilt when on
     settings {
         $screen-margin: 8px;
         $header-gap: 6px;
 
-        // the tray's percentages are of the header it hangs from
         $header-height: 100%;
         $room-under-header: calc(100dvh - $header-height - $header-gap);
 
@@ -124,8 +114,6 @@ app-header {
                 border-bottom: $hairline;
                 cursor: pointer;
 
-                // A switch "Show all" holds on is dimmed alone: its words and
-                // the row's line stay readable
                 &:has(:disabled) {
                     cursor: default;
                     color: $text-faint;
@@ -133,7 +121,6 @@ app-header {
             }
         }
 
-        // the switches that "Show all" turns on with it, hung from it on a rail
         spoilers label + label {
             $rail-inset: 6px;
 
@@ -142,8 +129,6 @@ app-header {
             border-left: $hairline;
         }
 
-        // The one link in the tray, a row like the others. It belongs to no
-        // group, so it stands as far under the last as a group's label would
         a {
             display: flex;
             align-items: center;
@@ -153,7 +138,6 @@ app-header {
             @include text-button;
             @include page-link;
 
-            // a rule only where Last saved follows it
             &:not(:last-child) {
                 border-bottom: $hairline;
             }

@@ -12,10 +12,8 @@
 
 $persona-hold: 2s;
 
-// a completed line on the Schedule, shrunk to this share of its size
 $completed-line-size: 0.75;
 
-// a Schedule line, or an answer under it, shrinks and grays once done
 @mixin shrinks-when($done) {
     transition-property: zoom, filter;
 
@@ -27,7 +25,6 @@ $completed-line-size: 0.75;
     }
 }
 
-// the tags of these types, as one selector's choices
 @function typed($types) {
     $choices: ();
 
@@ -38,46 +35,31 @@ $completed-line-size: 0.75;
     @return $choices;
 }
 
-// a line that raises a social stat, and the tag that names the stat
 $stats: typed($social-stats);
 $stat-color: map.get($schedule-color, "stat");
 
-// a day has at most this many times of day
 $times-of-day: 8;
 
-// The Schedule is a calendar: a day's date stands in the margin, and each
-// time of day is named beside its lines. The days run on from one month into
-// the next
 month {
     display: block;
 
-    // the page's first day starts under the bar, with no rule of its own
     &:first-of-type > day:first-of-type {
         border-top: 0;
     }
 
     day {
-        // wide enough for "completed" and a count of two figures, clear of
-        // the times of day
         $date-column: 108px;
         $time-column: 124px;
         $time-column-upright: 108px;
 
-        // from a line's edge to its text, past its check box
         $line-gap: 10px;
         $line-text-inset: $check-box-size + $line-gap;
 
-        // above and below a line's first row, so a line of one row is a
-        // touch target
         $line-inset: calc(($touch-target - $check-box-size) / 2);
 
-        // from a dealt line's frame in to its check box, and between the
-        // frames of two dealt lines
         $dealt-inset: 10px;
         $dealt-gap: 4px;
 
-        // a completed line is drawn smaller, so its frame is set this much
-        // further out and ends where an open line's does
         $completed-dealt-inset: math.div($dealt-inset, $completed-line-size);
 
         display: grid;
@@ -86,15 +68,11 @@ month {
 
         border-top: $hairline;
 
-        // a phone has no margin: the date heads the day in a row of its own
         @include narrower-than(WIDTHS.$phone-wide) {
             grid-template-columns: minmax(0, 1fr);
             padding-top: 8px;
         }
 
-        // The margin: the date, its weekday under it, "today" on the game's
-        // own day, and Show completed where the day has lines put away. A
-        // phone sets them in one row
         > header {
             grid-row: 1 / span $times-of-day;
             display: flex;
@@ -123,9 +101,6 @@ month {
             color: $gilt;
         }
 
-        // The next thing to do is the first line not completed on the
-        // game's own day: in that day's first time of day with a line still
-        // open, the first open line. Its check box is edged in gilt
         &[aria-current="date"] {
             $open-line: ":has(> label > input:not(:checked))";
             $holds-open-line: ":has(activity > label > input:not(:checked))";
@@ -137,9 +112,6 @@ month {
             }
         }
 
-        // Shows or hides the day's completed lines: small text in the margin
-        // under the date, wrapped to the margin's width. On a phone it ends
-        // the date's row
         > header button {
             margin-top: 4px;
             padding: 4px 0;
@@ -151,7 +123,6 @@ month {
             text-align: left;
             text-wrap: balance;
 
-            // one line on the date's baseline
             @include narrower-than(WIDTHS.$phone-wide) {
                 min-height: 0;
                 margin: 0 0 0 auto;
@@ -206,16 +177,11 @@ month {
             }
         }
 
-        // A time of day's lines stand in from its edges by a dealt line's
-        // inset, so that line's frame ends on them and every check box is in
-        // one column
         activities {
             display: block;
             padding-inline: $dealt-inset;
         }
 
-        // A line: its check box, its tags, its text. The tags carry the
-        // color
         activities > * {
             display: block;
 
@@ -229,7 +195,6 @@ month {
                 padding-block: $line-inset;
                 cursor: pointer;
 
-                // a line of Personas is completed by the compendium alone
                 &:has(> input:disabled) {
                     cursor: default;
                 }
@@ -238,9 +203,6 @@ month {
             input {
                 @include check-box;
 
-                // A done line steps back: its words are struck and what it
-                // raises fades. Its tags keep their full ink, so they still
-                // read in the gray and the size a completed line turns
                 &:checked + text {
                     header {
                         @include completed;
@@ -263,8 +225,6 @@ month {
                 overflow-wrap: anywhere;
             }
 
-            // centered on the check box, in a row of their own or beside
-            // the line's words
             tags {
                 align-self: center;
                 display: flex;
@@ -273,20 +233,15 @@ month {
                 gap: 6px;
                 min-height: $check-box-size;
 
-                // on a phone a line's tags are its first row
                 @include narrower-than(WIDTHS.$phone-wide) {
                     flex-basis: 100%;
                 }
 
-                // a line with no tags starts with its words
                 &:empty {
                     display: none;
                 }
             }
 
-            // A tag's form says what sort of tag it is: a filled chip for
-            // what the line is, a pennant for a flag on it, an outline for
-            // where it happens. Its color says which one
             tag {
                 $types: list.join(map.keys($schedule-color), $social-stats);
                 $arcana: typed(map.keys($arcana-colors));
@@ -335,8 +290,6 @@ month {
                 }
             }
 
-            // What the line raises, at its right end: it takes the room its
-            // row has left and stands at the end of it
             rank {
                 flex-grow: 1;
 
@@ -352,15 +305,11 @@ month {
                 color: $trophy;
             }
 
-            // the trophy a rank earns ends the row beside it, or the row
-            // under it where it wraps
             rank + trophy {
                 margin-left: auto;
             }
         }
 
-        // a rank is in the color of what it is a rank of: a stat's, or a
-        // bond's Arcana's
         activity {
             --rank-color: #{$text-dim};
 
@@ -372,11 +321,6 @@ month {
                 --rank-color: var(--arcana-color);
             }
 
-            // A bond's line is dealt as a card of its Arcana on the day it
-            // raises the bond's rank, the one framed thing in a day. On any
-            // other day it lies flat with the rest. The frame is drawn behind
-            // the line and takes no room, so a dealt line lies where a flat
-            // one would
             &[data-arcana]:has(rank) {
                 $frame: tint(var(--arcana-color), 60%, $card-face);
                 $completed-frame: tint(var(--arcana-color), 25%, $card-face);
@@ -398,8 +342,6 @@ month {
                     transition-duration: var(--duration-long);
                 }
 
-                // Completed, it is the card's outline alone: turned gray,
-                // its face would be a paper the page doesn't have
                 &.completed::before {
                     inset-inline: -$completed-dealt-inset;
 
@@ -408,7 +350,6 @@ month {
                 }
             }
 
-            // the Personas a line asks for, under it
             &[data-type="persona"],
             &[data-type="fusion"] {
                 display: grid;
@@ -424,11 +365,7 @@ month {
             }
         }
 
-        // Columns a Persona wide, as many as fit, so the Personas of one line
-        // stand under those of the line before
         personas {
-            // its check box and card, then a name of ten letters with its
-            // level beside it
             $persona-least-width: 184px;
 
             grid-column: 1 / -1;
@@ -441,8 +378,6 @@ month {
             padding-left: $line-text-inset;
         }
 
-        // a Persona to register: the check box that registers it, then its
-        // card, which fills as the box is ticked
         persona {
             display: grid;
             grid-template-rows: minmax(0, 1fr);
@@ -468,9 +403,6 @@ month {
                 white-space: nowrap;
             }
 
-            // A Persona to fuse that waits for its ingredients: its box
-            // can't be ticked yet, so its edge is broken and its name steps
-            // back
             &:has(input[aria-disabled="true"]) {
                 label {
                     cursor: default;
@@ -544,11 +476,7 @@ month {
             }
         }
 
-        // What to answer, in the order asked: one answer to a row under the
-        // word that names them, each with a box to tick once it is given
         answers {
-            // an answer's box, drawn a step smaller than its line's, and the
-            // one gap above each answer, under the label or the answer before
             $answer-box-size: calc($check-box-size * 0.8);
             $answer-gap: calc($answer-box-size / 2);
 
@@ -559,16 +487,13 @@ month {
             font: 500 14px $sans;
             color: $text;
 
-            // names the answers under it, from their left edge
             header {
                 @include group-label;
             }
 
-            // a row as tall as its box, so the rows lie as close as their gap
             answer {
                 line-height: $answer-box-size;
 
-                // its touch target reaches halfway to the next answer
                 label {
                     position: relative;
                     align-items: center;
@@ -582,9 +507,6 @@ month {
                     }
                 }
 
-                // Given, its box and its words shrink where they are. The
-                // row stays as tall, so its touch target and the answers
-                // under it stay put
                 label > * {
                     @include shrinks-when(":is(:checked, :checked + text)");
                 }
@@ -592,29 +514,23 @@ month {
                 input {
                     @include check-box($answer-box-size);
 
-                    // a given answer is struck as a done line's words are
                     &:checked + text {
                         @include completed;
                     }
                 }
 
-                // centered on its box, where a line's words sit on a baseline
                 text {
                     align-self: center;
                     line-height: inherit;
                 }
             }
 
-            // each way through a line that branches is a run of rows of its
-            // own, numbered from one
             branch {
                 display: grid;
                 row-gap: inherit;
                 counter-reset: answer;
             }
 
-            // an answer of a way has no box: it is led by its number in a
-            // ring the size of a box
             branch answer {
                 display: flex;
                 align-items: center;
@@ -639,8 +555,6 @@ month {
                 }
             }
 
-            // "or" stands over each way after the first, as "Answers" stands
-            // over them all, with a gap more above it
             or {
                 margin-top: $answer-gap;
 
@@ -652,7 +566,6 @@ month {
             display: grid;
             padding-left: $line-text-inset;
 
-            // a step is its words alone
             input:checked + text {
                 @include completed;
             }

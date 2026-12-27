@@ -6,8 +6,6 @@
 
 $sign-size: 12px;
 
-// A recipe is a row of cards: this one and that one. The first
-// half is wider by half the sign, so both names get the same room
 pair,
 fusion {
     display: grid;
@@ -17,8 +15,6 @@ fusion {
 
     @include list-row;
 
-    // what stands between the two: a plus for two ingredients, an
-    // arrow for what a partner makes
     > :first-child::after {
         content: "";
         grid-area: sign;
@@ -36,8 +32,6 @@ fusion {
     --sign: #{icon-file("arrow-right")};
 }
 
-// A Persona's card beside its name, with its level under the name:
-// half a row is too narrow for a long name and a level on one line
 ingredient,
 result {
     display: grid;
@@ -64,7 +58,6 @@ result {
         overflow-wrap: anywhere;
     }
 
-    // the card carries the Arcana's color and emblem
     arcana {
         @include unseen;
     }
@@ -77,14 +70,11 @@ result {
         color: $text-dim;
     }
 
-    // which of a recipe's two the player holds shows at a glance:
-    // the level of one not registered steps back with its name
     compendium-card[data-registered="false"] ~ level {
         color: $text-faint;
     }
 }
 
-// the first of a row holds the sign after it
 pair > ingredient:first-child,
 fusion > ingredient:first-child {
     grid-template:
@@ -93,8 +83,6 @@ fusion > ingredient:first-child {
         / auto minmax(0, 1fr) auto;
 }
 
-// A special recipe lists one ingredient to a row, with room for its
-// level at the row's end
 special-recipe {
     display: grid;
 

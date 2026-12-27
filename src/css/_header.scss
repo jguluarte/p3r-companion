@@ -11,19 +11,15 @@ $bar-height: 60px;
 $bar-height-narrow: 56px;
 $tabs-height-narrow: 46px;
 
-// under the current tab's words, this far above the bar's foot
 $diamond-size: 7px;
 $diamond-rise: 9px;
 $diamond-rise-narrow: 4px;
 
-// either side of a tab's words
 $tab-inset: $button-inset;
 $tab-inset-narrow: 8px;
 
 $title-rise: 6px;
 
-// The bar's ends are the page's: the page's inset from the screen's edge,
-// and from the edge of the widest page on a screen wider than that
 @function header-inset($side, $inset: $page-inset) {
     $widest-page-edge: calc((100% - $page-width-desktop) / 2 + $inset);
 
@@ -49,7 +45,6 @@ $title-rise: 6px;
 body {
     timeline-scope: --show-small-screen-title;
 
-    // The bar is ink, and gilt marks the tab of the page it is on
     app-header {
         position: sticky;
         top: 0;
@@ -87,10 +82,6 @@ body {
             anchor-name: --extra-title;
         }
 
-        // The sections' tabs look the same at every size: italic, mixed
-        // case, in no box. Only their spacing moves. The row hangs past the
-        // bar's ends by a tab's inset, so the words of the tab at an end
-        // stop on the page's edge
         nav {
             display: flex;
             gap: 4px;
@@ -115,7 +106,6 @@ body {
                 letter-spacing: 0.01em;
                 color: $text-dim;
 
-                // a tab brightens, and is never underlined
                 &:hover,
                 &:focus-visible,
                 &:active {
@@ -150,7 +140,6 @@ body {
             }
         }
 
-        // the game's date and its time of day
         .game-state {
             display: flex;
             align-items: center;

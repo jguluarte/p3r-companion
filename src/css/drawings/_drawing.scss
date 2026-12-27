@@ -28,7 +28,6 @@ $grid: 24;
     @return $svg;
 }
 
-// what a data URI can't hold as written
 $-escapes: (
     "%": "%25",
     "#": "%23",

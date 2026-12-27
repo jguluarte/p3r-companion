@@ -4,10 +4,8 @@ $line-width: 1px;
 
 $hairline: $line-width solid $edge;
 
-// under a table's column headers
 $rule: 2px solid $edge-strong;
 
-// round a control, a panel or a tray
 $box-border: $line-width solid $edge-strong;
 
 $tag-radius: 2px;
@@ -15,7 +13,6 @@ $check-box-radius: 4px;
 $input-radius: 6px;
 $button-radius: 8px;
 
-// either side of the words of a button or a tab
 $button-inset: 18px;
 $panel-radius: 10px;
 $tray-radius: 12px;
@@ -23,16 +20,12 @@ $tray-radius: 12px;
 $panel-inset: 16px;
 $tray-inset: 20px;
 
-// What a row of page tabs is joined to. What is drawn as one sets its own
-// inset
 @mixin panel {
     background: $panel-fill;
     border: $box-border;
     border-radius: $panel-radius;
 }
 
-// A surface drawn above the page, such as the settings. What is drawn as one
-// sets its own inset
 @mixin tray {
     background: $panel-fill;
     border: $box-border;

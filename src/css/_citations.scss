@@ -3,7 +3,6 @@
 @use "type" as *;
 @use "surfaces" as *;
 
-// The Citations page's list: each kind of data over the sites it was read from
 citations {
     display: block;
 
@@ -15,7 +14,6 @@ citations {
         @include row-name;
     }
 
-    // the sites, side by side under their data
     ul {
         display: flex;
         flex-wrap: wrap;
@@ -25,8 +23,6 @@ citations {
         list-style: none;
     }
 
-    // A site, underlined at rest since it leaves the page, and as tall as a
-    // finger needs
     a {
         display: inline-flex;
         align-items: center;

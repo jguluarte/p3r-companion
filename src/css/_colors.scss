@@ -1,8 +1,5 @@
 @use "sass:map";
 
-// Palette
-
-// the night's blues, darkest first
 $midnight: #0c1222;
 $deep-navy: #11182c;
 $navy: #161d33;
@@ -10,7 +7,6 @@ $dusk-navy: #1e2640;
 $slate-blue: #323b57;
 $storm-gray: #6f7488;
 
-// a cream, and the grays it fades to
 $pewter: #85868b;
 $stone: #a3a29d;
 $cream: #ece7da;
@@ -74,8 +70,6 @@ $pale-cyan: #87cedf;
 
 $muted: 65%;
 
-// The table is one dark paper, and what lies on it is a step lighter for each
-// surface that sits higher, so a card reads as lifted without a shadow
 $table: $midnight;
 $rail: $deep-navy;
 
@@ -85,31 +79,22 @@ $panel-fill: $navy;
 $card-face: $navy;
 $raised: $dusk-navy;
 
-// Lines: between two times of day, between rows, round a control
 $edge-faint: $dusk-navy;
 $edge: $slate-blue;
 $edge-strong: $storm-gray;
 
-// Text, a cream in four steps
 $text-faint: $pewter;
 $text-dim: $stone;
 $text: $cream;
 $text-bright: $bone-white;
 
-// Gilt is where the game is now, and the marks its reader leaves. No Arcana,
-// element or tag is this color
 $on: $gilt;
 $focus: $gilt;
 
-// what is printed on a fill of color, such as a check box's tick, a filled
-// tag's words or a registered card's emblem: the table's own color
 $on-ink: $table;
 
-// Under a tray or a dialog, the only shadow on the page
 $shadow: $half-black;
 
-// Arcana, keyed as arcana.yaml names them, each chosen for what its card
-// means
 $arcana-colors: (
     "fool": $bone-white,
     "magician": $violet,
@@ -135,8 +120,6 @@ $arcana-colors: (
     "aeon": $pale-mint,
 );
 
-// Elements, keyed as constants.js names them. The three physical ones share
-// one auburn and are told apart by their icons
 $element-colors: (
     "slash": $auburn,
     "strike": $auburn,
@@ -150,8 +133,6 @@ $element-colors: (
     "almighty": $hot-rose,
 );
 
-// Skill types, keyed as constants.js names them. A skill of an element
-// takes its element's color.
 $skill-type-colors: map.merge(
     $element-colors,
     (
@@ -162,8 +143,6 @@ $skill-type-colors: map.merge(
     )
 );
 
-// Schedule types, keyed as schedule.yaml names them
-// The stats a stat activity raises, all colored as "stat"
 $social-stats: academics, charm, courage;
 
 $schedule-color: (
@@ -176,8 +155,6 @@ $schedule-color: (
     "linked episode": $rose-red,
 );
 
-// The flags that warn, keyed as constants.js names them. The rest only say
-// what a line is, and have no color
 $flag-color: (
     "money": $tangerine,
     "warning": $tangerine,
@@ -185,15 +162,12 @@ $flag-color: (
     "missable": $vermilion,
 );
 
-// Places, keyed as schedule.yaml names them
 $location-color: (
     "dorm": $light-green,
     "school": $light-steel-blue,
     "tartarus": $night-violet,
 );
 
-// A Persona or an episode that comes with a DLC pack
 $dlc: $pale-cyan;
 
-// A trophy's name on the line that earns it
 $trophy: $sunflower;

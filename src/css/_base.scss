@@ -17,14 +17,12 @@ body {
     background: $table;
     -webkit-font-smoothing: antialiased;
 
-    // a link answers a touch itself
     -webkit-tap-highlight-color: transparent;
 
     &:has(save-conflict) {
         overflow: hidden;
     }
 
-    // the settings' overlay shows only at phone width
     @include narrower-than(WIDTHS.$phone-wide) {
         &:has(overlay) {
             overflow: hidden;
@@ -32,8 +30,6 @@ body {
     }
 }
 
-// Dims the page under a prompt or a tray. It covers the screen, and the page
-// under it doesn't scroll
 overlay {
     position: fixed;
     z-index: $overlay-layer;
@@ -70,7 +66,6 @@ button {
     cursor: pointer;
 }
 
-// as wide as its column, with its margin outside
 input[type="search"] {
     @include search-field;
     width: calc(100% + 2 * $input-margin);
@@ -121,7 +116,6 @@ section {
         @include page-title;
     }
 
-    // what a page lists, in a line under its title
     > intro {
         display: block;
         margin-bottom: 20px;
@@ -130,7 +124,6 @@ section {
     }
 }
 
-// said where a list has nothing in it, or a page can't be shown
 none,
 message {
     display: block;
