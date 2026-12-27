@@ -1,4 +1,5 @@
 <script module>
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -17,20 +18,20 @@
         ...defaultView({ sveltekit_experimental: onSkills }),
     });
 
-    async function sortByCostDearestFirst({ canvas, userEvent }) {
+    async function sortByCostDearestFirst({ canvas }) {
         const cost = canvas.getByRole("button", { name: "Cost" });
 
         await userEvent.click(cost);
         await userEvent.click(cost);
     }
 
-    async function showFireSkills({ canvas, userEvent }) {
+    async function showFireSkills({ canvas }) {
         const type = canvas.getByRole("combobox", { name: "Type" });
 
         await userEvent.selectOptions(type, SKILL_TYPE.fire);
     }
 
-    async function searchForNothing({ canvas, userEvent }) {
+    async function searchForNothing({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Fireball");
     }
 </script>

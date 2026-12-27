@@ -1,4 +1,5 @@
 <script module>
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -38,7 +39,7 @@
         }),
     });
 
-    async function showHidden({ canvas, userEvent }) {
+    async function showHidden({ canvas }) {
         const name = "1 learner hidden.";
 
         await userEvent.click(canvas.getByRole("button", { name }));

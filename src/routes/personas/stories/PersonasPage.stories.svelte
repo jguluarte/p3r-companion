@@ -1,4 +1,5 @@
 <script module>
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -43,7 +44,7 @@
         }),
     });
 
-    async function searchFrost({ canvas, userEvent }) {
+    async function searchFrost({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Frost");
     }
 </script>
