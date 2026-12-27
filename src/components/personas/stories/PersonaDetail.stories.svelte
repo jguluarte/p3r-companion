@@ -15,6 +15,7 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { PersonaHeader } from "../test/persona-header.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -41,6 +42,15 @@
         [...page.data.personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
+
+    async function headerKeepsItsGuarantees({ canvasElement, args }) {
+        await document.fonts.ready;
+
+        const persona = page.data.personas.get(args.name);
+        const personaHeader = new PersonaHeader(canvasElement, persona);
+
+        await expect(personaHeader.breaches).toEqual([]);
+    }
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
@@ -119,7 +129,11 @@
     </main>
 {/snippet}
 
-<Story name="Default" decorators={[defaultViewport]} />
+<Story
+    name="Default"
+    decorators={[defaultViewport]}
+    play={headerKeepsItsGuarantees}
+/>
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render onPage(jackFrostWithPrerequisites)}
