@@ -29,5 +29,3 @@ jobs:
           enable-cache: true
       - run: devbox run -- direnv allow
       - run: devbox run -- direnv exec . make ${{ matrix.target }}
-        env:
-          DEBUG: pw:browser

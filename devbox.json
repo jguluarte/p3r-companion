@@ -10,7 +10,8 @@
         "playwright-test": "1.64.1",
         "esbuild": "0.27.2",
         "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers": "",
-        "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#mesa": {
+        "mesa": {
+            "version": "26.3.2",
             "platforms": ["x86_64-linux"]
         }
     },

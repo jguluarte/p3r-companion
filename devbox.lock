@@ -125,15 +125,86 @@
         }
       }
     },
-    "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#mesa": {
-      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#mesa"
-    },
     "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers": {
       "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers"
     },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
       "last_modified": "2026-11-22T18:15:35Z",
       "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356?lastModified=1795371335"
+    },
+    "mesa@26.3.2": {
+      "last_modified": "2026-12-17T07:46:21Z",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#mesa",
+      "source": "devbox-search",
+      "version": "26.3.2",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/f1vvqndfdvdq6pgwbzf576w34qwq6ajk-mesa-26.3.2",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/d373jd1a3fxqvr04n5qchlqjb9g6wk1a-mesa-26.3.2-dev"
+            }
+          ],
+          "store_path": "/nix/store/f1vvqndfdvdq6pgwbzf576w34qwq6ajk-mesa-26.3.2"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/421i2k8bc69z93rp90n6p9f9jh59p1hf-mesa-26.3.2",
+              "default": true
+            },
+            {
+              "name": "cross_tools",
+              "path": "/nix/store/wnpy4pmgqz10kvgwvx0d70q2qf5bknm9-mesa-26.3.2-cross_tools"
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/5bxcqh8zz1938qxhscxa281s8a7j0523-mesa-26.3.2-debug"
+            },
+            {
+              "name": "opencl",
+              "path": "/nix/store/8xsyl9vj3a0g83ldb29l8vz987549v7m-mesa-26.3.2-opencl"
+            },
+            {
+              "name": "spirv2dxil",
+              "path": "/nix/store/8si0cpqqlr2v7y9j1fg9wr14fdiypay1-mesa-26.3.2-spirv2dxil"
+            }
+          ],
+          "store_path": "/nix/store/421i2k8bc69z93rp90n6p9f9jh59p1hf-mesa-26.3.2"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/xq7vx5p6n47gg3w1xl40933ki5pg0jzp-mesa-26.3.2",
+              "default": true
+            },
+            {
+              "name": "cross_tools",
+              "path": "/nix/store/ydkv4fd3s06yd79br04scbm8gbhibsw6-mesa-26.3.2-cross_tools"
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/i88043ffiysw3dkngvl9lw39ba39gcgf-mesa-26.3.2-debug"
+            },
+            {
+              "name": "opencl",
+              "path": "/nix/store/c66fgbwpwryn3h8zxs0ckwj6cqsfcrvr-mesa-26.3.2-opencl"
+            },
+            {
+              "name": "spirv2dxil",
+              "path": "/nix/store/q970d0hxm14gk61ljx7n1mrf6sli4l6p-mesa-26.3.2-spirv2dxil"
+            }
+          ],
+          "store_path": "/nix/store/xq7vx5p6n47gg3w1xl40933ki5pg0jzp-mesa-26.3.2"
+        }
+      }
     },
     "nodejs@22": {
       "last_modified": "2026-12-11T21:24:11Z",
