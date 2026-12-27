@@ -12,6 +12,8 @@
     const game = $derived(data.game);
     const saveFile = $derived(data.saveFile);
 
+    const isBehindPrompt = $derived(Boolean(saveFile.conflict));
+
     let main;
     let headerHeight = $state();
 
@@ -29,9 +31,19 @@
     });
 </script>
 
-<Header {game} {showActiveSchedule} bind:height={headerHeight} />
+<Header
+    {game}
+    {showActiveSchedule}
+    {isBehindPrompt}
+    bind:height={headerHeight}
+/>
 
-<main bind:this={main} tabindex="-1" style:--header-height="{headerHeight}px">
+<main
+    bind:this={main}
+    tabindex="-1"
+    inert={isBehindPrompt}
+    style:--header-height="{headerHeight}px"
+>
     {@render children()}
 </main>
 

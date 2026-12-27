@@ -4,7 +4,12 @@
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
 
-    let { game, showActiveSchedule, height = $bindable() } = $props();
+    let {
+        game,
+        showActiveSchedule,
+        isBehindPrompt,
+        height = $bindable(),
+    } = $props();
 
     const tabs = [
         { route: "/", name: "Schedule" },
@@ -20,7 +25,7 @@
     const getCurrent = (tab) => tab.route === topRoute ? "page" : undefined;
 </script>
 
-<app-header bind:offsetHeight={height}>
+<app-header inert={isBehindPrompt || null} bind:offsetHeight={height}>
     <group>
         <Settings {game} />
         <GameState {game} onclick={showActiveSchedule} />
