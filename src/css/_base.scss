@@ -1,0 +1,109 @@
+@use "sass:list";
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    font: #{$body-size}/#{$body-line-height} $sans;
+    color: COLOR.$text;
+    background: COLOR.$background;
+    -webkit-font-smoothing: antialiased;
+
+    -webkit-tap-highlight-color: transparent;
+
+    &:has(save-conflict) {
+        overflow: hidden;
+    }
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        &:has(overlay) {
+            overflow: hidden;
+        }
+    }
+}
+
+overlay {
+    position: fixed;
+    z-index: $overlay-layer;
+    inset: 0;
+
+    background: COLOR.tint(COLOR.$background, 50%);
+    backdrop-filter: blur(4px);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    min-height: $touch-target;
+    padding: 0 $button-inset;
+
+    font: 600 list.slash($compact-size, 1) $sans;
+    color: COLOR.$text-bright;
+
+    background: COLOR.$button;
+    border: $box-border;
+    border-radius: $button-radius;
+    cursor: pointer;
+}
+
+title {
+    display: block;
+}
+
+main {
+    max-width: $page-width-desktop;
+    margin: auto;
+    padding: 0 max($page-inset, env(safe-area-inset-right)) $page-inset
+        max($page-inset, env(safe-area-inset-left));
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        padding-inline: max($page-inset-phone, env(safe-area-inset-left))
+            max($page-inset-phone, env(safe-area-inset-right));
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+
+    a {
+        @include page-link;
+    }
+}
+
+section {
+    > header {
+        margin-block: $page-inset 12px;
+
+        @include page-title;
+    }
+
+    > intro {
+        display: block;
+        margin-bottom: 20px;
+
+        @include description;
+    }
+}
+
+none,
+message {
+    display: block;
+    padding-block: 12px;
+    color: COLOR.$text-dim;
+}
+
+weekday,
+time-of-day {
+    font: italic 400 list.slash($compact-size, 1.2) $note-serif;
+    color: COLOR.$text-dim;
+}

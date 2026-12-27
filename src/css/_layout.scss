@@ -1,0 +1,53 @@
+$page-width-desktop: 1400px;
+
+$page-inset: 24px;
+$page-inset-phone: 16px;
+$column-gap: 24px;
+
+$touch-target: 44px;
+
+@mixin narrower-than($width) {
+    @media (width < $width) {
+        @content;
+    }
+}
+
+@mixin wider-than($width) {
+    @media (width >= $width) {
+        @content;
+    }
+}
+
+@mixin shorter-than($height) {
+    @media (height < $height) {
+        @content;
+    }
+}
+
+@mixin taller-than($height) {
+    @media (height >= $height) {
+        @content;
+    }
+}
+
+@mixin finger-pressable {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: calc((1lh - $touch-target) / 2)
+            min(0px, calc((100% - $touch-target) / 2));
+    }
+}
+
+$row-height: 48px;
+$dense-row-height: 44px;
+
+$dense-head-height: 36px;
+
+$row-inset: 6px;
+
+$header-layer: 5;
+$overlay-layer: $header-layer + 1;
+$sticky-tab-layer: $header-layer - 1;
