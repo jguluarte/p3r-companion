@@ -27,6 +27,7 @@ export default defineConfig([
     {
         rules: {
             "no-restricted-imports": ["error", { patterns: [twoFoldersUp] }],
+            "no-unused-vars": ["error", { ignoreRestSiblings: true }],
         },
     },
 ]);
