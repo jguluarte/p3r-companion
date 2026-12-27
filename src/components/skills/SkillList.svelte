@@ -3,7 +3,7 @@
 
     import SkillLink from "./SkillLink.svelte";
 
-    let { skills, sort = $bindable() } = $props();
+    let { skills, sort = $bindable(), search } = $props();
 
     const { ascending, descending } = SORT;
 
@@ -31,6 +31,14 @@
         </cost>
         <description role="columnheader">Description</description>
     </columns>
+
+    {#if search}
+        <search role="row">
+            <filters role="cell">
+                {@render search()}
+            </filters>
+        </search>
+    {/if}
 
     {#each skills as skill (skill.name)}
         <skill role="row" data-type={skill.type}>
