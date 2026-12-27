@@ -6,6 +6,7 @@ const screen = (name, width, height) => ({
 });
 
 export const iPhone = screen("iPhone", 390, 844);
+export const smallPhone = screen("Small phone", 320, 568);
 export const iPadPortrait = screen("iPad portrait", 834, 1194);
 export const iPadLandscape = screen("iPad landscape", 1194, 834);
 export const iPhoneLandscape = screen("iPhone landscape", 844, 390);
@@ -13,6 +14,7 @@ export const computer = screen("Computer", 1440, 900);
 
 export const all = {
     iPhone,
+    smallPhone,
     iPadPortrait,
     iPhoneLandscape,
     iPadLandscape,
