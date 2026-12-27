@@ -69,6 +69,8 @@ $pale-cyan: #87cedf;
 }
 
 $muted: 65%;
+$soft: 80%;
+$bright: 90%;
 
 $table: $midnight;
 $rail: $deep-navy;
@@ -160,10 +162,12 @@ $flag-color: (
     "warning": $tangerine,
     "deadline": $tangerine,
     "missable": $vermilion,
+    "optional": $blue-gray,
 );
 
+$location: $light-green;
+
 $location-color: (
-    "dorm": $light-green,
     "school": $light-steel-blue,
     "tartarus": $night-violet,
 );

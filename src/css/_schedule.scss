@@ -266,6 +266,12 @@ month {
                     }
                 }
 
+                &.location {
+                    --tag-color: #{$location};
+
+                    @include place-tag;
+                }
+
                 @each $place, $color in $location-color {
                     &[data-type="#{$place}"] {
                         --tag-color: #{$color};
@@ -280,11 +286,9 @@ month {
                     @include pennant-tag;
                 }
 
-                &:is(#{typed(map.keys($location-color))}) {
-                    @include place-tag;
-                }
-
                 &:is(#{$arcana}) {
+                    opacity: $bright;
+
                     @include arcana-tag($body-size);
                     font-family: $sans;
                     font-weight: 600;
@@ -321,7 +325,7 @@ month {
             }
 
             &[data-arcana] {
-                --rank-color: var(--arcana-color);
+                --rank-color: #{tint(var(--arcana-color), $bright)};
             }
 
             &[data-arcana]:has(rank) {

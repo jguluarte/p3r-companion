@@ -66,19 +66,23 @@
 
     <SkillList {skills} bind:sort>
         {#snippet search()}
-            <input
-                type="search"
-                placeholder="Filter by name"
-                bind:value={filter.text}
-            />
+            <search-field>
+                <input
+                    type="search"
+                    placeholder="Filter by name"
+                    bind:value={filter.text}
+                />
+            </search-field>
 
-            <select aria-label="Type" onchange={chooseType}>
-                <option value="">All types</option>
+            <dropdown>
+                <select aria-label="Type" onchange={chooseType}>
+                    <option value="">All types</option>
 
-                {#each skillTypes as skillType (skillType)}
-                    <option value={skillType}>{skillType}</option>
-                {/each}
-            </select>
+                    {#each skillTypes as skillType (skillType)}
+                        <option value={skillType}>{skillType}</option>
+                    {/each}
+                </select>
+            </dropdown>
         {/snippet}
     </SkillList>
 </section>

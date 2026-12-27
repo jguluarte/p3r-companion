@@ -21,7 +21,7 @@ $pennant-notch: 6px;
 
 @mixin filled-tag {
     color: $on-ink;
-    background: var(--tag-color);
+    background: tint(var(--tag-color), $soft);
     box-shadow: none;
 }
 
@@ -35,8 +35,10 @@ $pennant-notch: 6px;
 }
 
 @mixin place-tag {
-    color: var(--tag-color);
-    box-shadow: inset 0 0 0 1px tint(var(--tag-color), 70%);
+    $place-color: tint(var(--tag-color), $soft);
+
+    color: $place-color;
+    box-shadow: inset 0 0 0 1px tint($place-color, 70%);
 }
 
 @mixin dlc-tag {
