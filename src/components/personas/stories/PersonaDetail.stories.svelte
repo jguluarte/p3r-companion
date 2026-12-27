@@ -1,5 +1,6 @@
 <script module>
     import { expect } from "storybook/test";
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -42,6 +43,25 @@
         [...page.data.personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
+
+    const everyPersona = Persona.everyFromYAML(personasYaml);
+
+    const longest = (personas, lengthOf) =>
+        personas.reduce((one, other) =>
+            lengthOf(other) > lengthOf(one) ? other : one);
+
+    const nameLength = ({ name }) => name.length;
+    const wordLength = ({ name }) =>
+        Math.max(...name.split(/\s|-/).map((word) => word.length));
+    const heartItemLength = ({ heartItem = "" }) => heartItem.length;
+    const hasNoHeartItem = ({ heartItem }) => !heartItem;
+
+    const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
+
+    const longestName = longest(everyPersona, nameLength);
+    const longestWord = longest(everyPersona, wordLength);
+    const longestHeartItem = longest(everyPersona, heartItemLength);
+    const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
 
     async function headerKeepsItsGuarantees({ canvasElement, args }) {
         await document.fonts.ready;
@@ -132,6 +152,34 @@
 <Story
     name="Default"
     decorators={[defaultViewport]}
+    play={headerKeepsItsGuarantees}
+/>
+
+<Story
+    name="The longest name"
+    tags={["!dev"]}
+    args={{ name: longestName.name }}
+    play={headerKeepsItsGuarantees}
+/>
+
+<Story
+    name="The longest word"
+    tags={["!dev"]}
+    args={{ name: longestWord.name }}
+    play={headerKeepsItsGuarantees}
+/>
+
+<Story
+    name="The longest heart item"
+    tags={["!dev"]}
+    args={{ name: longestHeartItem.name }}
+    play={headerKeepsItsGuarantees}
+/>
+
+<Story
+    name="The longest name with no heart item"
+    tags={["!dev"]}
+    args={{ name: longestNameWithNoHeartItem.name }}
     play={headerKeepsItsGuarantees}
 />
 
