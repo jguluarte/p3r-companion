@@ -9,13 +9,14 @@ import DLCPacks from "@components/settings/DLCPacks.svelte";
 
 const pack = dlcPackWithId("p5r-1");
 const packs = [pack, dlcPackWithId("p4g")];
+const all = { name: "All" };
 const dlcPersonas = { name: "Show DLC Personas" };
 
 afterEach(cleanup);
 
 describe("the DLC packs in Settings", () => {
-    test("have a switch each, by the pack's name, then DLC Personas", () => {
-        const ownedDLC = new OwnedDLC([], vi.fn());
+    test("have each pack's switch, then All, then DLC Personas", () => {
+        const ownedDLC = new OwnedDLC({}, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
@@ -23,16 +24,18 @@ describe("the DLC packs in Settings", () => {
         const switches = packs.map(({ name }) => {
             return screen.getByRole("switch", { name });
         });
+        const allSwitch = screen.getByRole("switch", all);
         const dlcPersonasSwitch = screen.getByRole("switch", dlcPersonas);
 
         expect(screen.getAllByRole("switch")).toEqual([
             ...switches,
+            allSwitch,
             dlcPersonasSwitch,
         ]);
     });
 
     test("switch on a pack the player owns", () => {
-        const ownedDLC = new OwnedDLC([pack.id], vi.fn());
+        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] }, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
@@ -43,7 +46,7 @@ describe("the DLC packs in Settings", () => {
     });
 
     test("switch off a pack the player doesn't own", () => {
-        const ownedDLC = new OwnedDLC([], vi.fn());
+        const ownedDLC = new OwnedDLC({}, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
@@ -56,7 +59,7 @@ describe("the DLC packs in Settings", () => {
 
 describe("switching a DLC pack in Settings", () => {
     test("on owns the pack", async () => {
-        const ownedDLC = new OwnedDLC([], vi.fn());
+        const ownedDLC = new OwnedDLC({}, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
@@ -66,7 +69,7 @@ describe("switching a DLC pack in Settings", () => {
     });
 
     test("off no longer owns the pack", async () => {
-        const ownedDLC = new OwnedDLC([pack.id], vi.fn());
+        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] }, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
@@ -76,9 +79,53 @@ describe("switching a DLC pack in Settings", () => {
     });
 });
 
+describe("the DLC packs in Settings with all owned", () => {
+    const saved = { owned_dlc: [pack.id], has_all_dlc: true };
+
+    test("have only All, switched on", () => {
+        const ownedDLC = new OwnedDLC(saved, vi.fn());
+        const settings = new Settings({}, vi.fn());
+
+        render(DLCPacks, { props: { packs, ownedDLC, settings } });
+
+        const allSwitch = screen.getByRole("switch", all);
+
+        expect(screen.getAllByRole("switch")).toEqual([allSwitch]);
+        expect(allSwitch.checked).toBe(true);
+    });
+});
+
+describe("switching all DLC packs in Settings", () => {
+    test("on leaves out each pack's switch", async () => {
+        const ownedDLC = new OwnedDLC({}, vi.fn());
+        const settings = new Settings({}, vi.fn());
+
+        render(DLCPacks, { props: { packs, ownedDLC, settings } });
+        await fireEvent.click(screen.getByRole("switch", all));
+
+        expect(screen.queryByRole("switch", { name: pack.name })).toBeNull();
+    });
+
+    test("off shows each pack's switch as it was", async () => {
+        const saved = { owned_dlc: [pack.id], has_all_dlc: true };
+        const ownedDLC = new OwnedDLC(saved, vi.fn());
+        const settings = new Settings({}, vi.fn());
+
+        render(DLCPacks, { props: { packs, ownedDLC, settings } });
+        await fireEvent.click(screen.getByRole("switch", all));
+
+        const [packSwitch, otherSwitch] = packs.map(({ name }) => {
+            return screen.getByRole("switch", { name });
+        });
+
+        expect(packSwitch.checked).toBe(true);
+        expect(otherSwitch.checked).toBe(false);
+    });
+});
+
 describe("the DLC Personas switch in Settings", () => {
     test("is offered while a pack is unowned", () => {
-        const ownedDLC = new OwnedDLC([pack.id], vi.fn());
+        const ownedDLC = new OwnedDLC({ owned_dlc: [pack.id] }, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
@@ -88,7 +135,7 @@ describe("the DLC Personas switch in Settings", () => {
 
     test("is left out once every pack is owned", () => {
         const everyPackId = packs.map(({ id }) => id);
-        const ownedDLC = new OwnedDLC(everyPackId, vi.fn());
+        const ownedDLC = new OwnedDLC({ owned_dlc: everyPackId }, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
@@ -97,7 +144,7 @@ describe("the DLC Personas switch in Settings", () => {
     });
 
     test("switched on shows DLC Personas", async () => {
-        const ownedDLC = new OwnedDLC([], vi.fn());
+        const ownedDLC = new OwnedDLC({}, vi.fn());
         const settings = new Settings({}, vi.fn());
 
         render(DLCPacks, { props: { packs, ownedDLC, settings } });
