@@ -778,7 +778,9 @@ main {
             align-items: center;
             gap: 2px 8px;
 
-            @include opens-its-page($raised);
+            &:has(a:active) {
+                background: $raised;
+            }
 
             compendium-card {
                 grid-area: card;
