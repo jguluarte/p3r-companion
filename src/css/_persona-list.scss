@@ -1,4 +1,3 @@
-@use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
 @use "widths" as WIDTHS;
@@ -142,26 +141,7 @@ persona-list {
 
         persona {
             display: flex;
-            flex-wrap: wrap;
-            align-content: center;
             column-gap: $cell-gap;
-            padding-block: 6px;
-            padding-left: $small-card-width + $cell-gap;
-
-            compendium-card {
-                position: absolute;
-                inset-block: math.div(
-                    $row-height - $line-width - $small-card-height,
-                    2
-                );
-                right: calc(100% - $small-card-width);
-                width: auto;
-                height: auto;
-                max-height: 1.6 * $small-card-height;
-                margin-block: auto;
-
-                @include card-shape;
-            }
         }
 
         :is(columns, persona) > arcana,
@@ -172,11 +152,20 @@ persona-list {
 
         persona elemental-affinities {
             display: flex;
-            flex-wrap: wrap;
+            flex: 1;
             justify-content: end;
-            margin-left: auto;
+            margin-left: calc(-1 * var(--affinity-cell));
+            z-index: -1;
+
+            contain: inline-size;
+            mask-image: linear-gradient(
+                to right,
+                transparent,
+                black var(--affinity-cell)
+            );
 
             element {
+                flex: none;
                 width: var(--affinity-cell);
             }
         }
