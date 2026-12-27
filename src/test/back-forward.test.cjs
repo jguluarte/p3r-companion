@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect, devices } = require("@playwright/test");
 
 test.describe("back and forward", () => {
     test.beforeEach(async ({ page }) => {
@@ -128,5 +128,27 @@ test.describe("back and forward", () => {
 
         await page.goBack();
         await expect(page).toHaveTitle(/^Jack Frost/);
+    });
+
+    test.describe("on a wide screen", () => {
+        test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
+
+        test("returns to the recipe list's scroll spot", async ({ page }) => {
+            const recipes = page.getByRole("tabpanel", { name: "Fuse me" });
+            const pair = recipes.locator("pair").nth(15);
+            const scrollTop = () => recipes.evaluate((list) => list.scrollTop);
+
+            await page.getByRole("link", { name: "Personas" }).click();
+            await page.getByRole("link", { name: "Slime" }).click();
+            await pair.scrollIntoViewIfNeeded();
+            const scrolledTo = await scrollTop();
+            await pair.getByRole("link").first().click();
+            await expect(page).not.toHaveTitle(/^Slime/);
+
+            await page.goBack();
+
+            await expect(page).toHaveTitle(/^Slime/);
+            await expect.poll(scrollTop).toBe(scrolledTo);
+        });
     });
 });
