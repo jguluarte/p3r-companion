@@ -140,6 +140,10 @@ main {
                 }
             }
 
+            name {
+                overflow-wrap: break-word;
+            }
+
             facts {
                 grid-area: facts;
                 display: flex;
@@ -226,10 +230,6 @@ main {
                     font-size: $name-size;
                 }
 
-                name {
-                    overflow-wrap: break-word;
-                }
-
                 index {
                     grid-area: index;
                     align-self: start;
@@ -250,9 +250,6 @@ main {
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
-                $fact-size: 18px;
-                $fact-label-size: 15px;
-
                 &,
                 header {
                     display: contents;
@@ -269,16 +266,12 @@ main {
                 }
 
                 nameplate {
+                    align-self: baseline;
                     margin-bottom: $line-gap;
-
-                    @include wider-than(WIDTHS.$phone) {
-                        align-self: baseline;
-                    }
                 }
 
                 name {
                     align-self: baseline;
-                    overflow-wrap: break-word;
                 }
 
                 facts {
@@ -303,6 +296,9 @@ main {
                 }
 
                 @include wider-than(WIDTHS.$phone) {
+                    $fact-size: 18px;
+                    $fact-label-size: 15px;
+
                     arcana {
                         @include numbered-arcana-tag($fact-size);
                     }
@@ -468,7 +464,6 @@ main {
 
             @include wider-than(WIDTHS.$tablet) {
                 @include taller-than(HEIGHTS.$phone-wide) {
-                    position: relative;
                     overflow: auto;
                 }
             }
@@ -547,6 +542,7 @@ main {
             }
 
             move {
+                position: relative;
                 padding-block: $row-inset;
 
                 @include table-row($dense-row-height);

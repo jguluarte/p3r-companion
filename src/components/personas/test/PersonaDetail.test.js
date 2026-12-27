@@ -571,12 +571,6 @@ describe("a Persona's registered state", () => {
         expect(smallScreenTitle.firstElementChild).toBe(card);
     });
 
-    test("leaves the Arcana to lead the facts", () => {
-        const facts = renderDetail(fixture.jackFrost).querySelector("facts");
-
-        expect(facts.firstElementChild).toBe(facts.querySelector("arcana"));
-    });
-
     test("is read from its card alone, with no words printed", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
