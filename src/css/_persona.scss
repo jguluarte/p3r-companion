@@ -79,10 +79,11 @@ main {
 
         @include narrower-than(WIDTHS.$tablet-wide) {
             grid-template:
-                "nameplate nameplate" auto
-                "facts tabs" auto
-                "panel panel" auto
-                / minmax(0, 1fr) auto;
+                "nameplate nameplate nameplate" auto
+                "arcana level level" auto
+                "heart-item heart-item tabs" auto
+                "panel panel panel" auto
+                / auto minmax(0, 1fr) auto;
             column-gap: 16px;
 
             @include wider-than(WIDTHS.$phone) {
@@ -277,11 +278,38 @@ main {
                     @include numbered-arcana-tag($compact-size);
                 }
 
-                // a heart item gets the line after to itself, as tall as
-                // the level's figures
                 heart-item {
-                    flex-basis: 100%;
                     line-height: 1.2;
+
+                    item {
+                        font-size: $description-size;
+                    }
+                }
+
+                @include narrower-than(WIDTHS.$phone) {
+                    facts {
+                        display: contents;
+                    }
+
+                    arcana,
+                    level {
+                        margin-bottom: $line-gap;
+                    }
+
+                    arcana {
+                        grid-area: arcana;
+                    }
+
+                    level {
+                        grid-area: level;
+                        align-self: center;
+                    }
+
+                    heart-item {
+                        grid-area: heart-item;
+                        align-self: center;
+                        margin-bottom: $line-gap;
+                    }
                 }
             }
         }
