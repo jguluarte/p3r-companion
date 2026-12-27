@@ -89,7 +89,7 @@ export default {
                     "personas",
                     [
                         "listView",
-                        ["narrow", "list", ["dlc"]],
+                        ["narrow", "list"],
                         "detail",
                         ["narrow", "elementalAffinities", "moveset", "fusions"],
                     ],
