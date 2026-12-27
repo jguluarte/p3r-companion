@@ -19,7 +19,7 @@ export const storyRoutes = [
     new StoryRoute("/social", "socialbonds--empty"),
     new StoryRoute("/personas", "personas--default"),
     new StoryRoute("/skills", "skills--default"),
-    new StoryRoute("/citations", "settings-citations--default"),
+    new StoryRoute("/citations", "settings--citations"),
 
     new StoryRoute("/personas/[name]", "personas-detail--default"),
     new StoryRoute("/skills/[name]", "skills-detail--default"),

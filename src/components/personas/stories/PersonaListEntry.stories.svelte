@@ -8,7 +8,7 @@
     import PersonaListEntry from "../PersonaListEntry.svelte";
 
     const { Story } = defineMeta({
-        title: "personas/list/entry",
+        title: "personas/list",
         component: PersonaListEntry,
         render: inList,
         ...defaultView(),
@@ -21,4 +21,4 @@
     </main>
 {/snippet}
 
-<Story name="Default" args={{ persona: fixture.jackFrost }} />
+<Story name="Entry" args={{ persona: fixture.jackFrost }} />
