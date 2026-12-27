@@ -44,7 +44,6 @@ export class CompletedFilter {
         return areCompletedHidden && hasCompleted && this.isCurrentDay(day);
     }
 
-    // asked of a day, and of an activity for the day it is on
     isCurrentDay = ({ date }) => date.getTime() === this.#currentDay;
 
     countCompleted(day) {

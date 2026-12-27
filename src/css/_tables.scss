@@ -1,11 +1,10 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
 
-// This styles the first entry as a table header
 :is(persona-list, skill-list) columns {
     position: sticky;
     top: var(--header-height);
@@ -14,7 +13,7 @@
     min-height: $touch-target;
 
     @include column-label;
-    background: $table;
+    background: COLOR.$background;
 
     border-bottom: $rule;
 
@@ -29,7 +28,7 @@
 
 @mixin column-filters {
     align-items: center;
-    background: $table;
+    background: COLOR.$background;
 
     order: -1;
 
@@ -63,8 +62,6 @@
     }
 }
 
-// Any row whose <name> holds a link opens that page wherever it is pressed.
-// This matches every such row in the app, wanted or not
 :has(> name a) {
     position: relative;
 
@@ -75,6 +72,6 @@
     }
 
     &:has(a:active) {
-        background: $rail;
+        background: COLOR.$app-header;
     }
 }

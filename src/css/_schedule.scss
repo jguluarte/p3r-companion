@@ -1,7 +1,7 @@
 @use "sass:list";
 @use "sass:map";
 @use "sass:math";
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -35,8 +35,8 @@ $completed-line-size: 0.75;
     @return $choices;
 }
 
-$stats: typed($social-stats);
-$stat-color: map.get($schedule-color, "stat");
+$stats: typed(COLOR.$social-stats);
+$stat-color: map.get(COLOR.$schedule-color, "stat");
 
 $times-of-day: 8;
 
@@ -113,12 +113,12 @@ month {
             }
 
             today {
-                color: $gilt;
+                color: COLOR.$gilt;
             }
         }
 
         &[aria-current="date"] > header date {
-            color: $gilt;
+            color: COLOR.$gilt;
         }
 
         &[aria-current="date"] {
@@ -127,7 +127,7 @@ month {
 
             time-slot:nth-child(1 of #{$holds-open-line}) {
                 activities > :nth-child(1 of #{$open-line}) > label > input {
-                    border-color: $gilt;
+                    border-color: COLOR.$gilt;
                 }
             }
         }
@@ -177,7 +177,7 @@ month {
             }
 
             & + time-slot {
-                border-top: 1px solid $edge-faint;
+                border-top: 1px solid COLOR.$line-faint;
             }
 
             > header {
@@ -275,7 +275,7 @@ month {
                     }
 
                     rank {
-                        color: $text-faint;
+                        color: COLOR.$text-faint;
                     }
                 }
             }
@@ -309,14 +309,17 @@ month {
             }
 
             tag {
-                $types: list.join(map.keys($schedule-color), $social-stats);
-                $arcana: typed(map.keys($arcana-colors));
+                $types: list.join(
+                    map.keys(COLOR.$schedule-color),
+                    COLOR.$social-stats
+                );
+                $arcana: typed(map.keys(COLOR.$arcana-colors));
 
                 &:not(#{$arcana}) {
                     @include tag;
                 }
 
-                @each $type, $color in $schedule-color {
+                @each $type, $color in COLOR.$schedule-color {
                     &[data-type="#{$type}"] {
                         --tag-color: #{$color};
                     }
@@ -326,19 +329,19 @@ month {
                     --tag-color: #{$stat-color};
                 }
 
-                @each $flag, $color in $flag-color {
+                @each $flag, $color in COLOR.$flag-color {
                     &[data-type="#{$flag}"] {
                         --tag-color: #{$color};
                     }
                 }
 
                 &.location {
-                    --tag-color: #{$location};
+                    --tag-color: #{COLOR.$location};
 
                     @include place-tag;
                 }
 
-                @each $place, $color in $location-color {
+                @each $place, $color in COLOR.$location-color {
                     &[data-type="#{$place}"] {
                         --tag-color: #{$color};
                     }
@@ -348,12 +351,12 @@ month {
                     @include filled-tag;
                 }
 
-                &:is(#{typed(map.keys($flag-color))}) {
+                &:is(#{typed(map.keys(COLOR.$flag-color))}) {
                     @include pennant-tag;
                 }
 
                 &:is(#{$arcana}) {
-                    opacity: $bright;
+                    opacity: COLOR.$bright;
 
                     @include arcana-tag($body-size);
                     font-family: $note-serif;
@@ -376,7 +379,7 @@ month {
 
             trophy {
                 font-weight: 600;
-                color: $trophy;
+                color: COLOR.$trophy;
             }
 
             rank + trophy {
@@ -385,19 +388,23 @@ month {
         }
 
         activity {
-            --rank-color: #{$text-dim};
+            --rank-color: #{COLOR.$text-dim};
 
             &:is(#{$stats}) {
                 --rank-color: #{$stat-color};
             }
 
             &[data-arcana] {
-                --rank-color: #{tint(var(--arcana-color), $bright)};
+                --rank-color: #{COLOR.tint(var(--arcana-color), COLOR.$bright)};
             }
 
             &[data-arcana]:has(rank) {
-                $frame: tint(var(--arcana-color), 60%, $card-face);
-                $completed-frame: tint(var(--arcana-color), 25%, $card-face);
+                $frame: COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+                $completed-frame: COLOR.tint(
+                    var(--arcana-color),
+                    25%,
+                    COLOR.$card-face
+                );
 
                 position: relative;
                 isolation: isolate;
@@ -408,7 +415,7 @@ month {
                     z-index: -1;
                     inset: calc($dealt-gap / 2) (-$dealt-inset);
 
-                    background: $card-face;
+                    background: COLOR.$card-face;
                     border: 1px solid $frame;
                     border-radius: $button-radius;
                     transition-property: inset;
@@ -467,7 +474,7 @@ month {
 
             a {
                 font-weight: 600;
-                color: $text-bright;
+                color: COLOR.$text-bright;
 
                 @include finger-pressable;
             }
@@ -487,7 +494,7 @@ month {
                 }
 
                 a {
-                    color: $text-dim;
+                    color: COLOR.$text-dim;
                 }
             }
         }
@@ -498,7 +505,7 @@ month {
             margin: 4px 0 0;
             padding: 0 $panel-inset $row-inset;
 
-            color: $text;
+            color: COLOR.$text;
 
             position-area: block-end span-inline-end;
             position-try:
@@ -559,7 +566,7 @@ month {
             padding: 0 0 10px $line-text-inset;
 
             font: 500 14px $sans;
-            color: $text;
+            color: COLOR.$text;
 
             header {
                 @include group-label;
@@ -622,10 +629,10 @@ month {
                     @include figures(10px);
                     font-weight: 700;
                     line-height: 1;
-                    color: $text-dim;
+                    color: COLOR.$text-dim;
 
                     border-radius: 50%;
-                    box-shadow: inset 0 0 0 1px $edge-strong;
+                    box-shadow: inset 0 0 0 1px COLOR.$line-strong;
                 }
             }
 

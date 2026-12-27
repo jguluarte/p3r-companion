@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -38,7 +38,7 @@ save-conflict {
         gap: 12px;
         padding: 14px;
 
-        background: $rail;
+        background: COLOR.$app-header;
         border: $box-border;
         border-radius: $panel-radius;
     }
@@ -53,7 +53,7 @@ save-conflict {
         time {
             @include figures(20px);
             white-space: nowrap;
-            color: $text-bright;
+            color: COLOR.$text-bright;
         }
     }
 

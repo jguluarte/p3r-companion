@@ -72,28 +72,26 @@ $muted: 65%;
 $soft: 80%;
 $bright: 90%;
 
-$table: $midnight;
-$rail: $deep-navy;
+$background: $midnight;
+$app-header: $deep-navy;
 
-// TODO(#237 review): the role colors, these two with `$table`, `$rail` and
-// `$raised`, get `color-` names, such as `$color-card-face`
-$panel-fill: $navy;
+$panel: $navy;
 $card-face: $navy;
-$raised: $dusk-navy;
+$button: $dusk-navy;
 
-$edge-faint: $dusk-navy;
-$edge: $slate-blue;
-$edge-strong: $storm-gray;
+$line-faint: $dusk-navy;
+$line: $slate-blue;
+$line-strong: $storm-gray;
 
 $text-faint: $pewter;
 $text-dim: $stone;
 $text: $cream;
 $text-bright: $bone-white;
 
-$on: $gilt;
+$accent: $gilt;
 $focus: $gilt;
 
-$on-ink: $table;
+$text-on-fill: $background;
 
 $shadow: $half-black;
 

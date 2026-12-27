@@ -1,4 +1,4 @@
-@use "colors" as *;
+@use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -58,7 +58,7 @@ body {
                 header-inset(right, $page-inset-phone);
         }
 
-        background: $rail;
+        background: COLOR.$app-header;
         border-bottom: $hairline;
 
         group {
@@ -102,16 +102,16 @@ body {
 
                 font: italic 700 20px/1 $serif;
                 letter-spacing: 0.01em;
-                color: $text-dim;
+                color: COLOR.$text-dim;
 
                 &:hover,
                 &:focus-visible,
                 &:active {
-                    color: $text-bright;
+                    color: COLOR.$text-bright;
                 }
 
                 &#{$current} {
-                    color: $text-bright;
+                    color: COLOR.$text-bright;
 
                     &::after {
                         content: "";
@@ -121,7 +121,7 @@ body {
                         width: $diamond-size;
                         height: $diamond-size;
 
-                        background: $on;
+                        background: COLOR.$accent;
                         rotate: 45deg;
                     }
                 }
@@ -145,7 +145,7 @@ body {
             padding: 0 12px;
 
             background: none;
-            border-color: $edge;
+            border-color: COLOR.$line;
 
             date {
                 @include date(22px);
@@ -178,7 +178,7 @@ body {
         text-align: center;
         text-overflow: ellipsis;
         white-space: nowrap;
-        color: $text-bright;
+        color: COLOR.$text-bright;
         cursor: pointer;
 
         @include narrower-than(WIDTHS.$tablet) {
