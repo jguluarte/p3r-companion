@@ -146,7 +146,7 @@ index {
     gap: $index-gap;
     width: fit-content;
 
-    font: 700 list.slash($index-numeral-size, 1) $serif;
+    font: 700 list.slash($index-numeral-size, 1) $sans;
     color: var(--arcana-color);
 
     &::before {
