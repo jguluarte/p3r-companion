@@ -53,7 +53,7 @@ $underline-offset: 4px;
 }
 
 // TODO(#237 review): weigh a class in place of this mixin. It has three
-// includes: the Schedule's weekday and today, and `time-of-day-label`
+// includes: the Schedule's weekday and today, and `time-of-day`
 // A note in the margin beside what it is about, such as a weekday or a time
 // of day. The header's tabs are the only other italic
 @mixin margin-note($size: $compact-size) {

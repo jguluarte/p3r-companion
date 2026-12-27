@@ -4,7 +4,6 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
-@use "time-of-day" as *;
 @use "drawings/drawing";
 @use "drawings/chrome";
 
@@ -150,14 +149,6 @@ body {
 
             date {
                 @include date(22px);
-            }
-
-            time-of-day {
-                @include time-of-day-label;
-
-                &[data-time="dark_hour"] {
-                    @include dark-hour-label;
-                }
             }
         }
     }

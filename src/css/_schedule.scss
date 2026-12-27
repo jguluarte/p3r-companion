@@ -9,7 +9,6 @@
 @use "controls" as *;
 @use "tags" as *;
 @use "arcana" as *;
-@use "time-of-day" as *;
 
 $persona-hold: 2s;
 
@@ -136,7 +135,7 @@ month {
             $open-line: ":has(> label > input:not(:checked))";
             $holds-open-line: ":has(activity > label > input:not(:checked))";
 
-            time-of-day:nth-child(1 of #{$holds-open-line}) {
+            time-slot:nth-child(1 of #{$holds-open-line}) {
                 activities > :nth-child(1 of #{$open-line}) > label > input {
                     border-color: $gilt;
                 }
@@ -166,11 +165,11 @@ month {
                 font-size: 13px;
                 white-space: nowrap;
 
-                @include reaches-a-touch-target;
+                @include finger-pressable;
             }
         }
 
-        time-of-day {
+        time-slot {
             grid-column: 2;
             display: grid;
             grid-template-columns: $time-column minmax(0, 1fr);
@@ -179,21 +178,18 @@ month {
                 grid-template-columns: $time-column-upright minmax(0, 1fr);
             }
 
-            // on a phone a time of day's name sits above its lines
             @include narrower-than(WIDTHS.$phone) {
                 grid-column: 1 / -1;
                 display: block;
             }
 
-            & + time-of-day {
+            & + time-slot {
                 border-top: 1px solid $edge-faint;
             }
 
-            // level with the first row of its first line
-            > header {
+            > time-of-day {
+                display: block;
                 padding-top: $line-inset;
-
-                @include time-of-day-label;
                 line-height: $check-box-size;
 
                 @include narrower-than(WIDTHS.$phone) {
@@ -201,22 +197,17 @@ month {
                 }
             }
 
-            // a completed first line is smaller, and so is its first row
             @include wider-than(WIDTHS.$phone) {
-                > header {
+                > time-of-day {
                     transition-property: padding-top, line-height;
 
                     transition-duration: var(--duration-long);
                 }
 
-                &:has(> activities > .completed:first-child) > header {
+                &:has(> activities > .completed:first-child) > time-of-day {
                     padding-top: calc($line-inset * $completed-line-size);
                     line-height: $check-box-size * $completed-line-size;
                 }
-            }
-
-            &[data-time="dark_hour"] > header {
-                @include dark-hour-label;
             }
         }
 
@@ -474,7 +465,7 @@ month {
                 font-weight: 600;
                 color: $text-bright;
 
-                @include reaches-a-touch-target;
+                @include finger-pressable;
             }
 
             level {

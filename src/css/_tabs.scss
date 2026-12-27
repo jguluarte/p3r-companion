@@ -2,6 +2,7 @@
 @use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
 
 // from a panel's corner to the first of its tabs
 $tab-row-inset: 12px;
@@ -33,6 +34,30 @@ tablist {
             border-color: $edge-strong;
             border-bottom-color: $card-face;
             box-shadow: inset 0 2px 0 $on;
+        }
+    }
+}
+
+[role="tabpanel"] tablist {
+    gap: 0;
+    padding: 2 * $highlight;
+
+    background: $table;
+    border: $box-border;
+    border-radius: calc($touch-target / 2 + 2 * $highlight + $line-width);
+
+    [role="tab"] {
+        flex: 1;
+
+        background: none;
+        border: 0;
+        border-radius: calc($touch-target / 2);
+
+        &[aria-selected="true"] {
+            color: $on-ink;
+
+            background: $on;
+            box-shadow: none;
         }
     }
 }

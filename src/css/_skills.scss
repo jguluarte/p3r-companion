@@ -87,12 +87,6 @@ skill-list {
     columns {
         $sort-arrow-size: 12px;
 
-        // FIXME(#237 review): this kinda sucks too. Reading `column-heads`
-        // here, nothing says it makes this row stick under the header as the
-        // page scrolls, gives it the label type and the table's background,
-        // and rules its bottom only where the search scrolls away
-        @include column-heads;
-
         button {
             display: flex;
             align-items: center;
@@ -169,7 +163,6 @@ skill-list {
         padding-block: $row-inset;
 
         @include table-row;
-        @include opens-its-page;
 
         name {
             @include row-name;
@@ -287,10 +280,6 @@ main {
             grid-template-columns: subgrid;
 
             @include table-row;
-        }
-
-        persona {
-            @include opens-its-page;
         }
 
         name {

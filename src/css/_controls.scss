@@ -153,7 +153,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     @include input-box;
     padding-left: $icon-space;
 
-    background-image: drawing.image(chrome.$search, $text-faint);
+    background-image: drawing.solid(chrome.$search, $text-faint);
     background-position: $input-inset center;
     background-size: $input-icon-size;
 
@@ -173,7 +173,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     @include input-box;
     padding-right: calc(2 * $input-inset + $chevron-size);
 
-    background-image: drawing.image(chrome.$chevron-down, $text-dim);
+    background-image: drawing.solid(chrome.$chevron-down, $text-dim);
     background-position: right $input-inset center;
     background-size: $chevron-size;
     cursor: pointer;

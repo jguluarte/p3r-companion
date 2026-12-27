@@ -8,15 +8,8 @@
 // A table lies flat on the table: no box round it, a rule under its head
 // and a hairline under each row
 
-// FIXME(#237 review): "the term is usually "header" - why can't we use
-// that?" The element `<header>` is taken: it is every section's title, and
-// the app's top bar is `Header`. The mixin name is free: no mixin is called
-// `column-headers`, and the Skills table's cells already carry
-// `role="columnheader"`
-// The head's first tier: what each column is. It stays under the app header
-// as the rows scroll. Where the filters scroll away, or the table has none,
-// the table's rule is under this tier, so it stays over the rows
-@mixin column-heads {
+// This styles the first entry as a table header
+:is(persona-list, skill-list) columns {
     position: sticky;
     top: var(--header-height);
     z-index: 1;
@@ -79,23 +72,18 @@
     }
 }
 
-// FIXME(#237 review): "both too specific and too vague at the same time."
-// The name and comment don't say what this does: it needs a link inside the
-// row's `<name>`, stretches that link over the whole row, and lights the
-// row while it is pressed (`:active`, not hover)
-// A row that stands for one thing opens that thing's page wherever it is
-// pressed. The link in its name reaches over the whole row, and stays the
-// one link a keyboard or a screen reader finds. The row lights while pressed
-@mixin opens-its-page($lit: $rail) {
+// Any row whose <name> holds a link opens that page wherever it is pressed.
+// This matches every such row in the app, wanted or not
+:has(> name a) {
     position: relative;
 
-    name a::before {
+    > name a::before {
         content: "";
         position: absolute;
         inset: 0;
     }
 
     &:has(a:active) {
-        background: $lit;
+        background: $rail;
     }
 }
