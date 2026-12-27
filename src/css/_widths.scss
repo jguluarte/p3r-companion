@@ -13,3 +13,7 @@ $tablet: 724px;
 
 // a tablet on its side, or a computer, is this wide or wider
 $tablet-wide: 1080px;
+
+:root {
+    --tablet-wide: #{$tablet-wide};
+}

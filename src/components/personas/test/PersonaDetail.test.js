@@ -61,8 +61,16 @@ beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
+beforeEach(() => showsTheCardLayout(false));
 
 afterEach(cleanup);
+afterEach(() => vi.unstubAllGlobals());
+
+function showsTheCardLayout(matches) {
+    const query = { matches, addEventListener() {}, removeEventListener() {} };
+
+    vi.stubGlobal("matchMedia", () => query);
+}
 
 function renderPage(persona) {
     return render(PersonaDetail, { props: { persona } });
@@ -135,9 +143,9 @@ function statLabel(persona, stat) {
 }
 
 function renderStat(persona, stat) {
-    const card = within(renderDetail(persona).querySelector("identity"));
+    const detail = within(renderDetail(persona));
 
-    return card.getByRole("img", { name: statLabel(persona, stat) });
+    return detail.getByRole("img", { name: statLabel(persona, stat) });
 }
 
 function affinityLabel(element, affinity) {
@@ -235,21 +243,22 @@ describe("a Persona's panels", () => {
 });
 
 describe("a Persona's stats", () => {
-    test("are shown on the Persona's card, for the wide layout", () => {
-        const detail = renderDetail(fixture.jackFrost);
-        const card = within(detail.querySelector("identity"));
-        const label = statLabel(fixture.jackFrost, STAT.magic);
+    test("are shown once, on the Persona's card, in the card layout", () => {
+        showsTheCardLayout(true);
 
-        expect(card.getByRole("img", { name: label })).toBeTruthy();
+        const detail = renderDetail(fixture.jackFrost);
+        const stats = detail.querySelectorAll("stats");
+
+        expect(stats).toHaveLength(1);
+        expect(stats[0].parentElement.tagName).toBe("IDENTITY");
     });
 
-    test("are shown in the Battle panel, where the tabs are", () => {
-        renderDetail(fixture.jackFrost);
+    test("are shown once, in the Battle panel, without the card", () => {
+        const detail = renderDetail(fixture.jackFrost);
+        const stats = detail.querySelectorAll("stats");
 
-        const panel = within(screen.getByRole("tabpanel", battle));
-        const label = statLabel(fixture.jackFrost, STAT.magic);
-
-        expect(panel.getByRole("img", { name: label })).toBeTruthy();
+        expect(stats).toHaveLength(1);
+        expect(stats[0].parentElement.tagName).toBe("BATTLE");
     });
 
     test("show a stat's acronym", () => {

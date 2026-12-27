@@ -1,5 +1,6 @@
 <script>
     import { page } from "$app/state";
+    import { MediaQuery } from "svelte/reactivity";
 
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
@@ -15,6 +16,10 @@
     const { game } = page.data;
 
     const id = $props.id();
+
+    const tabletWide = getComputedStyle(document.documentElement)
+        .getPropertyValue("--tablet-wide");
+    const cardLayout = new MediaQuery(`width >= ${tabletWide}`);
 
     const isFusable = $derived(!persona.isDLC);
 
@@ -50,7 +55,9 @@
             </facts>
         </header>
 
-        <Stats {persona} />
+        {#if cardLayout.current}
+            <Stats {persona} />
+        {/if}
     </identity>
 
     {#if isFusable}
@@ -81,7 +88,9 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
-            <Stats {persona} />
+            {#if !cardLayout.current}
+                <Stats {persona} />
+            {/if}
 
             <title>Affinities</title>
             <ElementalAffinities {persona} />

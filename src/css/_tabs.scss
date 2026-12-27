@@ -71,7 +71,7 @@ tablist {
     margin-bottom: -$line-width;
 }
 
-@mixin across-its-panel {
+@mixin full-width-tabs {
     padding-inline: 0;
 
     [role="tab"] {
