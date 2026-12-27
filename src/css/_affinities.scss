@@ -1,16 +1,60 @@
+@use "sass:color";
 @use "colors" as *;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
 @use "icons" as *;
 
-// An element is its color and its icon. The icon is the file
-// src/icons/elements/ named as constants.js names the element: a flat
+// An element's shade is its color a step deeper in OKLCH: darker, and more
+// saturated, so the palest elements keep their tint
+$shade-lightness: -10%;
+$shade-chroma: 0.03;
+
+// An element's tint is its color a step lighter in OKLCH, its lightness
+// moved this share of the way to white and its chroma kept. The step
+// shrinks as the color nears white: a deep color lifts most, a pale one
+// barely
+$tint-share: 0.2;
+
+// $color brought into the colors a screen shows
+@function -on-screen($color) {
+    $shown: color.to-gamut($color, $space: rgb, $method: local-minde);
+
+    @return color.to-space($shown, rgb);
+}
+
+@function -shade($color) {
+    @return -on-screen(
+        color.adjust(
+            $color,
+            $lightness: $shade-lightness,
+            $chroma: $shade-chroma,
+            $space: oklch
+        )
+    );
+}
+
+@function -tint($color) {
+    $lightness: color.channel($color, "lightness", $space: oklch);
+
+    @return -on-screen(
+        color.change(
+            $color,
+            $lightness: $lightness + (100% - $lightness) * $tint-share,
+            $space: oklch
+        )
+    );
+}
+
+// An element is its color, its tint, its shade and its icon. The icon is the
+// file src/icons/elements/ named as constants.js names the element: a flat
 // silhouette, or for ice and wind a few strokes, so it holds at 16px. The
 // three physical elements share a color and differ by shape
 @each $element, $color in $element-colors {
     [data-element="#{$element}"] {
         --element-color: #{$color};
+        --element-tint: #{-tint($color)};
+        --element-shade: #{-shade($color)};
         --element-icon: #{icon-file("elements/#{$element}")};
     }
 }
@@ -24,47 +68,80 @@ $affinity-stamps: (
     "drain": "heart",
 );
 
-// a normal affinity's icon, as a share of the stamp another would have
-$normal-icon-share: 0.72;
+// the stamp's size, as a share of the element's icon it is set on
+$stamp-share: 0.6;
 
-// An element under an affinity: the affinity's stamp, cut from the element's
-// colour. --stamp-size is set by whatever lists the affinities
+// how far the stamp hangs past the icon's corner, as a share of the stamp
+$stamp-overhang-share: 0.25;
+
+// the paper left around the stamp, as a share of the stamp
+$stamp-clearance-share: 0.12;
+
+// The round socket cut from the icon's corner for the stamp to sit in, so
+// the two never touch: a mask layer, clear inside the circle round the
+// stamp's center and opaque outside it
+$-socket-center: calc(100% - var(--stamp-size) / 2);
+$-socket-radius: calc(var(--stamp-size) * #{0.5 + $stamp-clearance-share});
+$socket: radial-gradient(
+    circle at $-socket-center $-socket-center,
+    transparent $-socket-radius,
+    black $-socket-radius
+);
+
+// An element's cell: the element's icon, with the affinity's stamp set on
+// its corner. --icon-size is set by whatever lists the affinities
 element {
+    --stamp-size: calc(var(--icon-size) * #{$stamp-share});
+    --stamp-overhang: calc(var(--stamp-size) * #{$stamp-overhang-share});
+
+    // what the element's icon and the affinity's word are drawn in
+    --ink: var(--element-color);
+
     display: grid;
     justify-items: center;
 
+    // The icon and its stamp share one box, with room on each side for the
+    // stamp to hang past the icon, so every cell's icon stands in one place
+    &::before,
+    &::after {
+        grid-area: 1 / 1;
+        width: calc(var(--icon-size) + 2 * var(--stamp-overhang));
+        aspect-ratio: 1;
+    }
+
+    // the element's icon
     &::before {
         content: "";
-        width: var(--stamp-size);
-        aspect-ratio: 1;
 
-        background: var(--element-color);
-        mask: center / contain no-repeat;
+        background: var(--ink);
+        mask: var(--element-icon) center / var(--icon-size) no-repeat;
     }
 
+    // The affinity's stamp, on the icon's corner, in the element's shade so
+    // it stands apart from the icon it sits on, down to the list's size
+    &::after {
+        background: var(--element-shade);
+    }
+
+    // An affinity with a stamp: the icon, in the element's tint and with the
+    // socket cut from it, and the stamp
     @each $affinity, $stamp in $affinity-stamps {
-        &[data-affinity="#{$affinity}"]::before {
-            mask-image: url("../stamps/#{$stamp}.svg");
+        &[data-affinity="#{$affinity}"] {
+            &::before {
+                background: var(--element-tint);
+                mask:
+                    $socket,
+                    var(--element-icon) center / var(--icon-size) no-repeat;
+                mask-composite: intersect;
+            }
+
+            &::after {
+                $drawing: url("../stamps/#{$stamp}.svg");
+
+                content: "";
+                mask: $drawing right bottom / var(--stamp-size) no-repeat;
+            }
         }
-    }
-
-    // with no affinity to show, the element's icon alone, as a column's head
-    &:not([data-affinity])::before {
-        mask-image: var(--element-icon);
-    }
-
-    // no stamp: the element's icon, smaller and greyed, so it recedes
-    &[data-affinity="normal"]::before {
-        margin: calc((1 - $normal-icon-share) / 2 * var(--stamp-size));
-        width: calc($normal-icon-share * var(--stamp-size));
-
-        background: tint(var(--element-color), 25%, $edge-strong);
-        mask-image: var(--element-icon);
-    }
-
-    // the only dimmed stamp
-    &[data-affinity="resist"]::before {
-        background: tint(var(--element-color), 62%);
     }
 
     name {
@@ -73,30 +150,28 @@ element {
         text-transform: capitalize;
     }
 
-    // Weak is the one the player looks for: the only word in the element's
-    // colour
+    // every affinity's word in one style, in the cell's ink
     affinity {
         @include tag-words(10px, 0.12em);
-        color: $text;
+        color: var(--ink);
     }
 
-    &[data-affinity="weak"] affinity {
-        color: var(--element-color);
-    }
+    // A normal affinity has no stamp and no word, and its icon grays, so it
+    // recedes. Its hover text still names it
+    &[data-affinity="normal"] {
+        --ink: #{tint(var(--element-color), 22%, $text-faint)};
 
-    &[data-affinity="resist"] affinity {
-        color: $text-dim;
-    }
-
-    &[data-affinity="normal"] affinity {
-        visibility: hidden;
+        affinity {
+            visibility: hidden;
+        }
     }
 }
 
-// A Persona's affinities: a row of cells, each the affinity's stamp, the
-// element's name and the affinity's word. A phone lays them five to a row
+// A Persona's affinities: a row of cells, each the element's icon and the
+// affinity's stamp, the element's name and the affinity's word. A phone lays
+// them five to a row
 elemental-affinities {
-    --stamp-size: 36px;
+    --icon-size: 36px;
 
     display: grid;
     grid-auto-flow: column;

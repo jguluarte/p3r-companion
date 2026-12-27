@@ -71,7 +71,7 @@ persona-list {
         }
 
         elemental-affinities {
-            --stamp-size: 16px;
+            --icon-size: 16px;
         }
     }
 
@@ -131,9 +131,9 @@ persona-list {
             @include figures;
         }
 
-        // in a row an affinity is its stamp alone, named by its hover text
+        // in a row an affinity is its icon and stamp, named by its hover text
         elemental-affinities {
-            --stamp-size: 22px;
+            --icon-size: 24px;
 
             name,
             affinity {
