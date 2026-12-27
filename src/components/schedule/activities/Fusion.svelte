@@ -14,9 +14,6 @@
 
     const canRegister = (persona) =>
         compendium.has(persona) || compendium.canFuse(persona);
-
-    const recipesFor = (persona) =>
-        compendium.suggestedRecipesFor(persona, gathered);
 </script>
 
-<Compendium {activity} {canRegister} {recipesFor} />
+<Compendium {activity} {canRegister} {gathered} />
