@@ -38,9 +38,14 @@ export const [STAT, STAT_ACRONYM] = constantWithAcronyms(
     strList("strength magic endurance agility luck"),
 );
 
-export const ELEMENT = constantFromList(
-    strList("slash strike pierce fire ice elec wind light dark almighty"),
+export const RESISTIBLE_ELEMENT = constantFromList(
+    strList("slash strike pierce fire ice elec wind light dark"),
 );
+
+export const ELEMENT = constantFromList([
+    ...Object.values(RESISTIBLE_ELEMENT),
+    "almighty",
+]);
 
 export const AFFINITY = constantFromList(
     strList("normal weak resist null repel drain"),

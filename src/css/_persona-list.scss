@@ -57,7 +57,7 @@ persona-list {
     // a cell for each element
     elemental-affinities {
         grid-column: affinities;
-        grid-template-columns: repeat(10, var(--affinity-cell));
+        grid-auto-columns: var(--affinity-cell);
     }
 
     columns {

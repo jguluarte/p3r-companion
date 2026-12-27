@@ -103,9 +103,11 @@ elemental-affinities {
     --stamp-size: 36px;
 
     display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
 
     @include narrower-than(WIDTHS.$phone) {
+        grid-auto-flow: row;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         row-gap: 20px;
     }
