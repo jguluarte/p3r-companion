@@ -16,13 +16,25 @@
 
     const Recipe = $derived(_map.get(persona.fusionType));
 
-    let popover;
+    let popover, opener;
+    let isShown = $state(false);
 
     export function show(checkbox) {
+        opener = checkbox;
         popover.showPopover({ source: checkbox });
         popover.focus();
     }
+
+    function ontoggle({ newState }) {
+        isShown = newState === "open";
+
+        if (!isShown) opener.focus({ preventScroll: true });
+    }
 </script>
+
+{#if isShown}
+    <overlay></overlay>
+{/if}
 
 <fusion-ingredients
     popover="auto"
@@ -30,6 +42,7 @@
     aria-labelledby={id}
     tabindex="-1"
     bind:this={popover}
+    {ontoggle}
 >
     <header {id}><PersonaLink {persona} /></header>
 
