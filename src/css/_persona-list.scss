@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "colors" as *;
 @use "layout" as *;
 @use "widths" as WIDTHS;
@@ -149,9 +150,17 @@ persona-list {
 
             compendium-card {
                 position: absolute;
-                left: 0;
-                top: 50%;
-                translate: 0 -50%;
+                inset-block: math.div(
+                    $row-height - $line-width - $small-card-height,
+                    2
+                );
+                right: calc(100% - $small-card-width);
+                width: auto;
+                height: auto;
+                max-height: 1.6 * $small-card-height;
+                margin-block: auto;
+
+                @include card-shape;
             }
         }
 
