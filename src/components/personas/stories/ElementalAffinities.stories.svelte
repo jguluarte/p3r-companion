@@ -10,7 +10,7 @@
     import ElementalAffinities from "../ElementalAffinities.svelte";
 
     const { Story } = defineMeta({
-        title: "Personas/ElementalAffinities",
+        title: "personas/detail/elementalAffinities",
         component: ElementalAffinities,
         render: inBattle,
         ...defaultView(),

@@ -17,11 +17,11 @@ export class StoryRoute {
 export const storyRoutes = [
     new StoryRoute("/", "schedule--default"),
     new StoryRoute("/social", "socialbonds--empty"),
-    new StoryRoute("/personas", "personas-personaspage--default"),
+    new StoryRoute("/personas", "personas--default"),
     new StoryRoute("/skills", "skills-skillspage--default"),
     new StoryRoute("/citations", "settings-citationspage--default"),
 
-    new StoryRoute("/personas/[name]", "personas-personadetail--default"),
+    new StoryRoute("/personas/[name]", "personas-detail--default"),
     new StoryRoute("/skills/[name]", "skills-skillpage--default"),
 ];
 

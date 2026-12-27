@@ -41,7 +41,7 @@
     }
 
     const { Story } = defineMeta({
-        title: "Personas/Fusions",
+        title: "personas/detail/fusions",
         component: Fusions,
         render: inPersona,
         beforeEach: loadGame,

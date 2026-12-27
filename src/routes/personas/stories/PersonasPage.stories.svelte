@@ -7,42 +7,37 @@
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
-    import * as fixture from "@js/persona/test/fixtures.js";
-    import { april21 } from "@js/schedule/test/fixtures.js";
+    import { timeline } from "@js/schedule/test/fixtures.js";
 
     import Layout from "../../+layout.svelte";
     import PersonasPage from "../+page.svelte";
 
-    const personas = [
-        fixture.pixie,
-        fixture.nekomata,
-        fixture.jackFrost,
-        fixture.jackOLantern,
-        fixture.kingFrost,
-    ];
+    export const personasPage = { route: { id: "/personas" } };
+    export { onItsPage, loadGame };
 
-    const game = new Game({ personas, schedule: april21.activities });
+    async function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: parameters.save });
 
-    const personasPage = { route: { id: "/personas" }, data: { game } };
-
-    const save = { persona: [fixture.pixie.name] };
-    const saveFile = new SaveFile({ save });
-
-    const withPixie = new Game({
-        personas,
-        saveFile,
-        schedule: april21.activities,
-    });
-
-    const pixieRegistered = { data: { game: withPixie } };
+        data.game = new Game({
+            personas: [...data.personas.values()],
+            schedule: timeline.activities,
+            saveFile,
+        });
+    }
 
     const { Story } = defineMeta({
-        title: "Personas/PersonasPage",
+        title: "personas",
+        excludeStories: ["personasPage", "onItsPage", "loadGame"],
         render: onItsPage,
+        beforeEach: loadGame,
         ...defaultView({
             sveltekit_experimental: { state: { page: personasPage } },
         }),
     });
+
+    const everyPersonaShown = { save: { show_all_personas: true } };
+    const pixieRegistered = { save: { persona: ["Pixie"] } };
 
     async function searchFrost({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Frost");
@@ -58,10 +53,10 @@
 <Story name="Default" />
 
 <Story
-    name="Pixie registered"
-    parameters={{
-        sveltekit_experimental: { state: { page: pixieRegistered } },
-    }}
+    name="settings.spoilers.shouldShowAllPersonas = true;"
+    parameters={everyPersonaShown}
 />
+
+<Story name="With Pixie registered" parameters={pixieRegistered} />
 
 <Story name="Searched by name" play={searchFrost} />
