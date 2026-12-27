@@ -3,9 +3,7 @@
 
     import { FLAG } from "@constants";
     import { defaultView } from "@viewport";
-    import { Day } from "@js/schedule/timeline.js";
     import {
-        raw,
         dayOf,
         dayOfFirst,
         scheduleLines,
@@ -42,10 +40,6 @@
     const job = days((line) => line.job);
     const linkedEpisode = days((line) => line.episode);
 
-    const date = new Date("2009-04-21");
-    const stepsDay = Day.fromYAML({ date, evening: [raw.streetMusician] });
-    const steps = { days: [stepsDay] };
-
     const isPlainAtNight = ({ time, line }) =>
         time === "dark_hour" && isPlain(line);
 
@@ -80,7 +74,6 @@
 <Story name="Missable" args={missable} />
 <Story name="Part-time job" args={job} />
 <Story name="Linked Episode" args={linkedEpisode} />
-<Story name="Steps" args={steps} />
 
 <Story name="One line completed" asChild>
     <main {@attach checkOffFirst}>
