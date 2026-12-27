@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { dlcPackWithId } from "@js/dlc/pack.js";
-import { OwnedDLC } from "@js/core/owned_dlc.js";
+import { OwnedDLC } from "@js/core/owned_dlc.svelte.js";
 import { Settings } from "@js/core/storage.svelte.js";
 
 import DLCPacks from "@components/settings/DLCPacks.svelte";

@@ -1,6 +1,6 @@
 import { now } from "@js/utils.js";
 import * as schema from "./schema.js";
-import { OwnedDLC } from "./owned_dlc.js";
+import { OwnedDLC } from "./owned_dlc.svelte.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
 import { SvelteSet } from "svelte/reactivity";

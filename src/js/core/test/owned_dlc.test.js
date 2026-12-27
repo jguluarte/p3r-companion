@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { dlcPackWithId } from "@js/dlc/pack.js";
-import { OwnedDLC } from "@js/core/owned_dlc.js";
+import { OwnedDLC } from "@js/core/owned_dlc.svelte.js";
 
 const pack = dlcPackWithId("p5r-1");
 const otherPack = dlcPackWithId("p4g");
