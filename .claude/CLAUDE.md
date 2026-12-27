@@ -94,20 +94,27 @@ branch merged, showed him 200+ files: "..... god damnit. do NOT give me PRs
 when they're in that state".
 
 His review comes first. Then a PR merges only once two checks pass on its
-latest commit: the full suite (unit, lint, build, smoke) run locally on it
-merged with its current base, run again if the PR or its base changes; and a
-real run of CI's Lint job.
+latest commit: the full suite (unit, lint, build, smoke, stories) run locally
+on it merged with its current base, run again if the PR or its base changes;
+and a real run of CI's Lint job.
 
 CI's Lint job skips a draft PR, and marking the PR ready runs it: "Marking a
 PR ready is what fires the job." A green or skipped Lint on a draft means CI
 hasn't linted it: "A skipped lint run doesn't count as a pass, even though
 GitHub reports it as one."
 
-A ruleset on main requires four checks: `lint`, from CI's Lint workflow, and
-`test-unit`, `test-integration` and `test-story`, which CI's Test workflow
-runs as parallel jobs on a ready PR. GitHub blocks a PR's merge until all four
-pass on its head: "`test-story` is not passing. github should block merges on
-failed builds." The repository admin is on the bypass list so `.claude/`
+A ruleset on main requires three checks: `lint`, from CI's Lint workflow, and
+`test-unit` and `test-integration`, which CI's Test workflow runs as parallel
+jobs on a ready PR. GitHub blocks a PR's merge until all three pass on its
+head.
+
+The story tests (`make test-story`) run only locally, on his Mac, in the full
+suite before every merge. That run is the only story check, so it is never
+skipped. The stories' layout checks hold only with his Mac's fonts, and CI's
+Mac runners kept being cancelled for capacity: "yeah just make those a local
+run. if it needs to run on my browser, that's fine."
+
+The repository admin is on the bypass list so `.claude/`
 changes go straight to main. Agents never use `--admin` or any other bypass to
 merge a PR: a PR merges only when GitHub lets it through.
 
