@@ -14,12 +14,9 @@
     import SchedulePage from "../+page.svelte";
 
     const [firstDay, secondDay] = timeline.days;
-    const isStory = ({ story }) => story;
+    const [firstOnSecondDay] = secondDay.activities;
 
-    const completed = [
-        ...firstDay.activities,
-        secondDay.activities.find(isStory),
-    ];
+    const completed = [...firstDay.activities, firstOnSecondDay];
     const log = completed.map(({ id }) => id);
 
     const schedulePage = { route: { id: "/" }, data: { timeline } };
