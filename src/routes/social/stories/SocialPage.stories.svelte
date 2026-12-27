@@ -32,7 +32,7 @@
         return bondRankUps.slice(0, bondRankUps.findIndex(isNextBond));
     };
 
-    const gameHaving = (completed, save) => {
+    const gameWith = (completed, save) => {
         const game = new Game({
             arcana,
             bondRankUps,
@@ -54,13 +54,13 @@
     const showingAll = { show_all_social: true };
     const showingRewards = { show_bond_rewards: true };
 
-    const empty = gameHaving([]);
-    const oneBond = gameHaving(rankUpsFormingBonds(1));
-    const everyBondShown = gameHaving([], showingAll);
-    const twoBonds = gameHaving(rankUpsFormingBonds(2));
-    const twoBondsRewarded = gameHaving(rankUpsFormingBonds(2), showingRewards);
-    const allMaxed = gameHaving(bondRankUps, showingRewards);
-    const aprilBondsFormed = gameHaving(aprilRankUps);
+    const empty = gameWith([]);
+    const oneBond = gameWith(rankUpsFormingBonds(1));
+    const everyBondShown = gameWith([], showingAll);
+    const twoBonds = gameWith(rankUpsFormingBonds(2));
+    const twoBondsRewarded = gameWith(rankUpsFormingBonds(2), showingRewards);
+    const allMaxed = gameWith(bondRankUps, showingRewards);
+    const aprilBondsFormed = gameWith(aprilRankUps);
 
     export { arcana, aprilBondsFormed };
 
