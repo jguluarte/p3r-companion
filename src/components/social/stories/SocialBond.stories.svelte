@@ -55,6 +55,15 @@
     parameters={inGame(showingRewards)}
 />
 
+<Story name="Not started" parameters={inGame(newGame)} asChild>
+    <main>
+        <social-bond-list>
+            <SocialBond arcana={arcana.fool} rank={2} />
+            <SocialBond arcana={arcana.chariot} rank={0} />
+        </social-bond-list>
+    </main>
+</Story>
+
 <Story name="Every Arcana" parameters={inGame(newGame)} asChild>
     <main>
         <social-bond-list>
