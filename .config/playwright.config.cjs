@@ -4,7 +4,7 @@ const { spawnSync } = require("node:child_process");
 const { devices, defineConfig } = require("@playwright/test");
 
 const checkout = path.resolve(__dirname, "..");
-process.env.SMOKE_TEST_PORT ??= String(freePortOf(checkout));
+process.env.SMOKE_TEST_PORT ??= String(findPortFor(checkout));
 const port = Number(process.env.SMOKE_TEST_PORT);
 
 module.exports = defineConfig({
@@ -20,7 +20,7 @@ module.exports = defineConfig({
     },
 });
 
-function freePortOf(checkout) {
+function findPortFor(checkout) {
     const ports = [1, 2, 3, 4, 5].map((attempt) => portOf(checkout, attempt));
     const port = ports.find(isFree);
 
