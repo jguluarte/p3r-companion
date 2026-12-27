@@ -1,5 +1,5 @@
 <script>
-    let { name, mark } = $props();
+    let { name, card } = $props();
 
     const isMotionReduced = () =>
         matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14,6 +14,6 @@
 <titles>
     <name>{name}</name>
     <small-screen-title aria-hidden="true" onclick={scrollToTop}>
-        {@render mark?.()}{name}
+        {@render card?.()}{name}
     </small-screen-title>
 </titles>

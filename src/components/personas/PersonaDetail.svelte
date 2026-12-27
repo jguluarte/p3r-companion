@@ -37,7 +37,7 @@
             <nameplate>
                 <CompendiumCard {persona} />
                 <SmallScreenTitle name={persona.name}>
-                    {#snippet mark()}
+                    {#snippet card()}
                         <CompendiumCard {persona} />
                     {/snippet}
                 </SmallScreenTitle>

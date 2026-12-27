@@ -6,7 +6,7 @@ import { jackFrost } from "@js/persona/test/fixtures.js";
 
 import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
-const mark = createRawSnippet(() => ({
+const card = createRawSnippet(() => ({
     render: () => "<compendium-card></compendium-card>",
 }));
 
@@ -16,7 +16,7 @@ const asksForLessMotion = (matches) =>
     vi.stubGlobal("matchMedia", () => ({ matches }));
 
 beforeEach(() => {
-    const props = { name: jackFrost.name, mark };
+    const props = { name: jackFrost.name, card };
 
     ({ container } = render(SmallScreenTitle, { props }));
 });
@@ -48,12 +48,12 @@ describe("a page's name", () => {
 });
 
 describe("the small screen title", () => {
-    test("is led by the page's mark, kept off the page's own name", () => {
+    test("is led by the page's card, kept off the page's own name", () => {
         const smallScreenTitle = container.querySelector("small-screen-title");
-        const marks = container.querySelectorAll("compendium-card");
+        const cards = container.querySelectorAll("compendium-card");
 
-        expect(marks).toHaveLength(1);
-        expect(smallScreenTitle.firstElementChild).toBe(marks[0]);
+        expect(cards).toHaveLength(1);
+        expect(smallScreenTitle.firstElementChild).toBe(cards[0]);
     });
 
     test("scrolls the page to its top when pressed", async () => {
