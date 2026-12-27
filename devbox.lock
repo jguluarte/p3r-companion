@@ -125,6 +125,9 @@
         }
       }
     },
+    "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#mesa": {
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#mesa"
+    },
     "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers": {
       "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers"
     },

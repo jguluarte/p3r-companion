@@ -1,18 +1,23 @@
 {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.5/.schema/devbox.schema.json",
-    "packages": [
-        "python@3.13",
-        "nodejs@22",
-        "direnv@latest",
-        "prettier@latest",
-        "yamllint@latest",
-        "editorconfig-checker@latest",
-        "playwright-test@1.64.1",
-        "esbuild@0.27.2",
-        "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers"
-    ],
+    "packages": {
+        "python": "3.13",
+        "nodejs": "22",
+        "direnv": "latest",
+        "prettier": "latest",
+        "yamllint": "latest",
+        "editorconfig-checker": "latest",
+        "playwright-test": "1.64.1",
+        "esbuild": "0.27.2",
+        "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#playwright-driver.browsers": "",
+        "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#mesa": {
+            "platforms": ["x86_64-linux"]
+        }
+    },
     "env": {
-        "PLAYWRIGHT_BROWSERS_PATH": "$DEVBOX_PACKAGES_DIR"
+        "PLAYWRIGHT_BROWSERS_PATH": "$DEVBOX_PACKAGES_DIR",
+        "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "true",
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "$DEVBOX_PACKAGES_DIR/share/glvnd/egl_vendor.d/50_mesa.json"
     },
     "shell": {
         "init_hook": [
