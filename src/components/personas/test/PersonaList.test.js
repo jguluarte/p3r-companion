@@ -46,12 +46,12 @@ describe("the Persona list", () => {
         expect(list.querySelectorAll("persona")).toHaveLength(3);
     });
 
-    test("heads the Persona, Arcana, level and affinity columns", () => {
+    test("heads the Persona, Arcana and affinity columns", () => {
         const list = renderList([fixture.pixie]);
         const columns = list.querySelector("columns");
 
         expect(piecesOf(columns)).toEqual(
-            new Set(["heading", "arcana", "level", "elemental-affinities"]),
+            new Set(["heading", "arcana", "elemental-affinities"]),
         );
     });
 
@@ -94,12 +94,11 @@ describe("the Persona list", () => {
 });
 
 describe("a Persona's entry", () => {
-    test("shows its Arcana, name and level", () => {
+    test("shows its Arcana and name", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(entry.querySelector("arcana").textContent).toBe("lovers");
         expect(entry.querySelector("name").textContent).toBe("Pixie");
-        expect(entry.querySelector("level").textContent).toBe("2");
     });
 
     test("links its name to its page", () => {
@@ -111,7 +110,7 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("has its card, Arcana, name, level, affinities and tags", () => {
+    test("has its card, Arcana, name, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(piecesOf(entry)).toEqual(
@@ -119,7 +118,6 @@ describe("a Persona's entry", () => {
                 "compendium-card",
                 "arcana",
                 "name",
-                "level",
                 "elemental-affinities",
                 "tags",
             ]),
