@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { cleanup, render } from "@testing-library/svelte";
 
 import { jackFrost } from "@js/persona/test/fixtures.js";
 
+import PageName from "../PageName.svelte";
 import { NameInHeader } from "../name-in-header.svelte.js";
 
 const HEADER_HEIGHT = 60;
@@ -55,12 +57,15 @@ let nameInHeader, leavePage;
 beforeEach(() => {
     vi.stubGlobal("IntersectionObserver", Observer);
 
-    const pageName = document.createElement("name");
-
     nameInHeader = new NameInHeader(() => HEADER_HEIGHT);
-    leavePage = nameInHeader.whenOutOfView(jackFrost.name)(pageName);
+
+    const props = { name: jackFrost.name };
+    const context = new Map([[NameInHeader.key, nameInHeader]]);
+
+    ({ unmount: leavePage } = render(PageName, { props, context }));
 });
 
+afterEach(cleanup);
 afterEach(() => vi.unstubAllGlobals());
 
 describe("the name in the header", () => {
