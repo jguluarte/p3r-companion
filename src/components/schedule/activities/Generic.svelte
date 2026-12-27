@@ -42,6 +42,7 @@
     class:story
     class:completed={isCompleted}
     data-type={activity.type}
+    data-arcana={activity.arcana}
     out:leave
     {...rest}
 >
@@ -51,7 +52,7 @@
         <text>
             {#if tags} <Tags {tags} /> {/if}
 
-            {activity.text}
+            <header>{activity.text}</header>
 
             {@render withTitle?.()}
 

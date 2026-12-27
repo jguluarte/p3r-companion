@@ -1,3 +1,5 @@
+@use "sass:list";
+@use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
 @use "layout" as *;
@@ -5,6 +7,34 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
+@use "tags" as *;
+@use "arcana" as *;
+
+$completed-line-size: 0.75;
+
+@mixin shrinks-when($done) {
+    transition-property: zoom, filter;
+
+    transition-duration: var(--duration-long);
+
+    &#{$done} {
+        zoom: $completed-line-size;
+        filter: grayscale(1);
+    }
+}
+
+@function typed($types) {
+    $choices: ();
+
+    @each $type in $types {
+        $choices: list.append($choices, '[data-type="#{$type}"]', comma);
+    }
+
+    @return $choices;
+}
+
+$stats: typed(COLOR.$social-stats);
+$stat-color: map.get(COLOR.$schedule-color, "stat");
 
 $times-of-day: 8;
 
@@ -24,9 +54,14 @@ month {
         $heading-to-list-gap: 12px;
         $beside-date-line-height: math.div($date-size, 2);
 
+        $line-gap: 10px;
+
         $line-inset: calc(($touch-target - $check-box-size) / 2);
 
         $dealt-inset: 10px;
+        $dealt-gap: 4px;
+
+        $completed-dealt-inset: math.div($dealt-inset, $completed-line-size);
 
         display: grid;
         padding-block: 6px 14px;
@@ -81,6 +116,17 @@ month {
 
         &[aria-current="date"] > header date {
             color: COLOR.$gilt;
+        }
+
+        &[aria-current="date"] {
+            $open-line: ":has(> label > input:not(:checked))";
+            $holds-open-line: ":has(activity > label > input:not(:checked))";
+
+            time-slot:nth-child(1 of #{$holds-open-line}) {
+                activities > :nth-child(1 of #{$open-line}) > label > input {
+                    border-color: COLOR.$gilt;
+                }
+            }
         }
 
         time-slot {
@@ -178,12 +224,209 @@ month {
 
             @include wider-than(WIDTHS.$phone-wide) {
                 row-gap: $heading-to-list-gap;
+
+                > header > time-of-day {
+                    transition-property: padding-top, line-height;
+
+                    transition-duration: var(--duration-long);
+                }
+
+                &:has(> activities > .completed:first-child) {
+                    > header > time-of-day {
+                        padding-top: calc($line-inset * $completed-line-size);
+                        line-height: $check-box-size * $completed-line-size;
+                    }
+                }
             }
         }
 
         activities {
             display: block;
             padding-inline: $dealt-inset;
+        }
+
+        activities > * {
+            display: block;
+
+            @include shrinks-when(".completed");
+
+            label {
+                display: flex;
+                gap: $line-gap;
+                align-items: flex-start;
+                min-height: $touch-target;
+                padding-block: $line-inset;
+                cursor: pointer;
+
+                &:has(> input:disabled) {
+                    cursor: default;
+                }
+            }
+
+            input {
+                @include check-box;
+
+                &:checked + text {
+                    header {
+                        @include completed;
+                    }
+
+                    rank {
+                        color: COLOR.$text-faint;
+                    }
+                }
+            }
+
+            text {
+                flex: 1;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 4px 8px;
+
+                line-height: $check-box-size;
+                overflow-wrap: anywhere;
+            }
+
+            tags {
+                align-self: center;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+                min-height: $check-box-size;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    flex-basis: 100%;
+                }
+
+                &:empty {
+                    display: none;
+                }
+            }
+
+            tag {
+                $types: list.join(
+                    map.keys(COLOR.$schedule-color),
+                    COLOR.$social-stats
+                );
+                $arcana: typed(map.keys(COLOR.$arcana-colors));
+
+                &:not(#{$arcana}) {
+                    @include tag;
+                }
+
+                @each $type, $color in COLOR.$schedule-color {
+                    &[data-type="#{$type}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &:is(#{$stats}) {
+                    --tag-color: #{$stat-color};
+                }
+
+                @each $flag, $color in COLOR.$flag-color {
+                    &[data-type="#{$flag}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &.location {
+                    --tag-color: #{COLOR.$location};
+
+                    @include place-tag;
+                }
+
+                @each $place, $color in COLOR.$location-color {
+                    &[data-type="#{$place}"] {
+                        --tag-color: #{$color};
+                    }
+                }
+
+                &:is(#{typed($types)}) {
+                    @include filled-tag;
+                }
+
+                &:is(#{typed(map.keys(COLOR.$flag-color))}) {
+                    @include pennant-tag;
+                }
+
+                &:is(#{$arcana}) {
+                    opacity: COLOR.$bright;
+
+                    @include arcana-tag($body-size);
+                    font-family: $note-serif;
+                    font-style: italic;
+                    font-weight: 600;
+                    letter-spacing: 0;
+                    color: var(--arcana-color);
+                }
+            }
+
+            rank {
+                flex-grow: 1;
+
+                font: 500 14px/#{$check-box-size} $sans;
+                text-align: right;
+                text-transform: capitalize;
+                white-space: nowrap;
+                color: var(--rank-color);
+            }
+
+            trophy {
+                font-weight: 600;
+                color: COLOR.$trophy;
+            }
+
+            rank + trophy {
+                margin-left: auto;
+            }
+        }
+
+        activity {
+            --rank-color: #{COLOR.$text-dim};
+
+            &:is(#{$stats}) {
+                --rank-color: #{$stat-color};
+            }
+
+            &[data-arcana] {
+                --rank-color: #{COLOR.tint(var(--arcana-color), COLOR.$bright)};
+            }
+
+            &[data-arcana]:has(rank) {
+                $frame: COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+                $completed-frame: COLOR.tint(
+                    var(--arcana-color),
+                    25%,
+                    COLOR.$card-face
+                );
+
+                position: relative;
+                isolation: isolate;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    z-index: -1;
+                    inset: calc($dealt-gap / 2) (-$dealt-inset);
+
+                    background: COLOR.$card-face;
+                    border: 1px solid $frame;
+                    border-radius: $button-radius;
+                    transition-property: inset;
+
+                    transition-duration: var(--duration-long);
+                }
+
+                &.completed::before {
+                    inset-inline: -$completed-dealt-inset;
+
+                    background: none;
+                    border-color: $completed-frame;
+                }
+            }
         }
     }
 }

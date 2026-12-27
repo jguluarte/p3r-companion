@@ -118,7 +118,31 @@ $arcana-colors: (
     "aeon": $pale-mint,
 );
 
+$social-stats: academics, charm, courage;
+
+$schedule-color: (
+    "story": $lilac,
+    "stat": $carnation,
+    "job": $sunflower,
+    "request": $teal,
+    "persona": $cornflower,
+    "fusion": $cornflower,
+    "linked episode": $rose-red,
+);
+
+$flag-color: (
+    "money": $tangerine,
+    "warning": $bolt-yellow,
+    "deadline": $tangerine,
+    "missable": $vermilion,
+    "optional": $blue-gray,
+);
+
+$location: $light-green;
+
 $location-color: (
     "school": $light-steel-blue,
     "tartarus": $night-violet,
 );
+
+$trophy: $sunflower;

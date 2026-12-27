@@ -48,6 +48,13 @@ describe("an activity's line", () => {
         expect(screen.getByText("request").dataset.type).toBe("request");
     });
 
+    test("marks its location apart from the place within it", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        expect(screen.getByText("strip mall").matches(".location")).toBe(true);
+        expect(screen.getByText("octopia").matches(".location")).toBe(false);
+    });
+
     test("carries its flags for the stylesheet to style the line", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
@@ -83,6 +90,24 @@ describe("an activity's line", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
         expect(screen.getAllByText("→ chariot 3")).toHaveLength(1);
+    });
+
+    test("for a Social Link carries its Arcana for the stylesheet", () => {
+        render(Activity, { props: { activity: fixture.kazushi } });
+
+        const name = "chariot Kazushi → chariot 3";
+        const line = screen.getByRole("checkbox", { name }).closest("activity");
+
+        expect(line.dataset.arcana).toBe("chariot");
+    });
+
+    test("for anything but a Social Link carries no Arcana", () => {
+        render(Activity, { props: { activity: fixture.buyTakoyaki } });
+
+        const name = "strip mall octopia Buy Weird Takoyaki";
+        const line = screen.getByRole("checkbox", { name }).closest("activity");
+
+        expect(line.hasAttribute("data-arcana")).toBe(false);
     });
 
     test("for a Social Link at a stat's top rank shows the rank", () => {

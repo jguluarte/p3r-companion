@@ -37,6 +37,8 @@
     );
     const darkHour = dayWith(raw.reachFloor, raw.reachLevel);
     const rankUps = dayWith(raw.wildDuckBurger, raw.kazushi);
+    const bondDayRankup = dayWith(raw.foolRank1);
+    const bondDay = dayWith(raw.foolStory, raw.goIntoBookworms);
     const personas = dayWith(raw.havePixie);
     const fusion = dayWith(raw.fuseOmoikane);
     const registering = dayWith(haveTen, raw.fuseOmoikane);
@@ -95,6 +97,18 @@
 <Story name="Rank up" asChild>
     <main>
         <Month days={[rankUps]} />
+    </main>
+</Story>
+
+<Story name="Bond rank up" asChild>
+    <main>
+        <Month days={[bondDayRankup]} />
+    </main>
+</Story>
+
+<Story name="Bonds on a plain day" asChild>
+    <main>
+        <Month days={[bondDay]} />
     </main>
 </Story>
 
