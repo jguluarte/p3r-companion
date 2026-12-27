@@ -30,7 +30,7 @@
     </main>
 {/snippet}
 
-<Story name="Every social stat" args={{ stats: Object.values(SOCIAL_STAT) }} />
+<Story name="Default" args={{ stats: Object.values(SOCIAL_STAT) }} />
 <Story name="Charm" args={{ stats: [SOCIAL_STAT.charm] }} />
 <Story name="Courage" args={{ stats: [SOCIAL_STAT.courage] }} />
 <Story name="Academics" args={{ stats: [SOCIAL_STAT.academics] }} />

@@ -45,7 +45,7 @@
     </main>
 {/snippet}
 
-<Story name="Reward hidden" parameters={inGame(newGame)} />
+<Story name="Default" parameters={inGame(newGame)} />
 
 <Story name="Reward shown" parameters={inGame(showingRewards)} />
 

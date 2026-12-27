@@ -35,5 +35,5 @@
     </main>
 {/snippet}
 
-<Story name="Innate and learned" args={{ persona: fixture.jackFrost }} />
+<Story name="Default" args={{ persona: fixture.jackFrost }} />
 <Story name="Every type" args={{ persona: everyType }} />

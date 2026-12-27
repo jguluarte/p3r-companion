@@ -11,7 +11,7 @@
     const { Story } = defineMeta({ title: "Schedule/Text", ...defaultView() });
 </script>
 
-<Story name="Titles" asChild>
+<Story name="Default" asChild>
     <main>
         <section>
             <header>Personas</header>

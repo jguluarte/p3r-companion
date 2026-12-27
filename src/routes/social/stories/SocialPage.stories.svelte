@@ -60,7 +60,7 @@
     </Layout>
 {/snippet}
 
-<Story name="No bond formed" parameters={onSocial(noBondFormed)} />
+<Story name="Default" parameters={onSocial(noBondFormed)} />
 
 <Story name="Fool's bond formed" parameters={onSocial(foolFormed)} />
 

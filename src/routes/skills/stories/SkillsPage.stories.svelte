@@ -41,7 +41,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Every skill" />
+<Story name="Default" />
 
 <Story name="Sorted by cost, dearest first" play={sortByCostDearestFirst} />
 

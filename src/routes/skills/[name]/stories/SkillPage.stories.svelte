@@ -55,7 +55,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Learned by Personas" args={{ name: "Zio" }} />
+<Story name="Default" args={{ name: "Zio" }} />
 
 <Story name="Some learners hidden" args={{ name: "Agi" }} />
 

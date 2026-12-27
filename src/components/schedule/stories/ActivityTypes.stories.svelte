@@ -101,13 +101,13 @@
     }
 </script>
 
-<Story name="Edges" asChild>
+<Story name="Default" asChild>
     <main>
         <Month days={[edges]} />
     </main>
 </Story>
 
-<Story name="Checked off" asChild>
+<Story name="One line completed" asChild>
     <main {@attach checkOffFirst}>
         <Month days={[darkHour]} />
     </main>

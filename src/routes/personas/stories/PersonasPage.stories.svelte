@@ -54,7 +54,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Every Persona" />
+<Story name="Default" />
 
 <Story
     name="Pixie registered"

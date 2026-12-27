@@ -46,4 +46,4 @@
     </Layout>
 {/snippet}
 
-<Story name="Two saves" />
+<Story name="Default" />

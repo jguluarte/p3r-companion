@@ -110,7 +110,7 @@
 {/snippet}
 
 <Story
-    name="Completed hidden"
+    name="Default"
     parameters={onSchedule(completedHidden, fixtureDays)}
 />
 

@@ -54,7 +54,7 @@
     }
 </script>
 
-<Story name="Owned DLC packs" args={{ game }} />
+<Story name="Default" args={{ game }} />
 <Story name="Completed activities shown" args={{ game: showingCompleted }} />
 <Story name="Last saved" args={{ game: savedLastNight }} />
 <Story name="DLC Personas shown" args={{ game: showingDLCPersonas }} />

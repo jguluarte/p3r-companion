@@ -20,5 +20,9 @@
     </main>
 {/snippet}
 
-<Story name="All" args={{ personas: [arsene, blackFrost] }} />
-<Story name="DLC" args={{ personas: [arsene] }} />
+<Story name="Default" args={{ personas: [arsene] }} />
+
+<Story
+    name="Beside a Persona from the base game"
+    args={{ personas: [arsene, blackFrost] }}
+/>

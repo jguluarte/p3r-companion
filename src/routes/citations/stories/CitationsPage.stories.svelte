@@ -24,4 +24,4 @@
     </Layout>
 {/snippet}
 
-<Story name="Every citation" />
+<Story name="Default" />

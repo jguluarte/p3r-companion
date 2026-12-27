@@ -24,5 +24,5 @@
     </main>
 {/snippet}
 
-<Story name="Scale of 10" args={{ persona: fixture.pixie }} />
+<Story name="Default" args={{ persona: fixture.pixie }} />
 <Story name="Scale of 20" args={{ persona: fixture.arsene }} />

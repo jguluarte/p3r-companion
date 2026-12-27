@@ -39,7 +39,7 @@
     }
 </script>
 
-<Story name="On the Schedule" parameters={onRoute("/")} />
+<Story name="Default" parameters={onRoute("/")} />
 <Story name="On Personas" parameters={onRoute("/personas")} />
 
 <Story
