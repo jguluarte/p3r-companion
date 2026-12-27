@@ -119,7 +119,8 @@ test.describe("a new game", () => {
             const record = () => {
                 const title = document.querySelector("small-screen-title");
 
-                if (title) titleOpacities.push(getComputedStyle(title).opacity);
+                if (title)
+                    window.titleOpacities.push(getComputedStyle(title).opacity);
                 requestAnimationFrame(record);
             };
 
@@ -131,7 +132,7 @@ test.describe("a new game", () => {
             await page.evaluate(recordTitleOpacity);
             await page.getByRole("link", { name: "Jack Frost" }).click();
 
-            const opacities = () => page.evaluate(() => titleOpacities);
+            const opacities = () => page.evaluate(() => window.titleOpacities);
             const frames = async () => (await opacities()).length;
 
             await expect.poll(frames).toBeGreaterThan(30);
