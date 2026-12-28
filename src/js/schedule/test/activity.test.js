@@ -221,7 +221,7 @@ describe("an activity's id", () => {
 });
 
 describe("an answer's id", () => {
-    test("is its line's id, then its place among the line's answers", () => {
+    test("is its activity's id, then its place among the answers", () => {
         const [, second] = fixture.activityWithAnswers.answers;
 
         expect(second.id).toBe("4-23_after-school_strength_answer-2");
@@ -238,7 +238,7 @@ describe("a ranked activity", () => {
     });
 });
 
-describe("a stat line", () => {
+describe("a stat activity", () => {
     test("at its stat's top rank is maxed", () => {
         const rank = MAX_RANK.STAT;
         const maxCourage = new model.Stat({ ...fixture.wildDuckBurger, rank });
@@ -258,7 +258,7 @@ describe("an activity's entry", () => {
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
     });
 
-    test("refuses a stat line without its stat", () => {
+    test("refuses a stat activity without its stat", () => {
         const { stat, ...stayAwake } = fixture.raw.stayAwake;
 
         expect(() => schema.ActivityTypes.parse(stayAwake)).toThrow(ZodError);
