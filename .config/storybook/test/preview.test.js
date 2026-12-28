@@ -5,13 +5,13 @@ import preview from "../preview.js";
 describe("setting up a story", () => {
     afterEach(() => vi.unstubAllGlobals());
 
-    test("scrolling to the top gives Storybook no cleanup to call", () => {
-        const scrollTo = vi.fn(() => Promise.resolve());
+    test("scrolling to the top gives Storybook no cleanup", async () => {
+        const scrollTo = vi.fn(async () => ({ interrupted: false }));
         vi.stubGlobal("scrollTo", scrollTo);
 
         const [, scrollToTop] = preview.beforeEach;
 
-        expect(scrollToTop()).toBeUndefined();
+        expect(await scrollToTop()).toBeUndefined();
         expect(scrollTo).toHaveBeenCalledWith(0, 0);
     });
 });
