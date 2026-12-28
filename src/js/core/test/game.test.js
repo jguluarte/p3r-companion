@@ -175,20 +175,20 @@ describe("the game's Personas with DLC Personas shown", () => {
     });
 });
 
-const blackFrostNeeding = (prerequisite) => {
+const createBlackFrost = (prerequisite) => {
     return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
 };
 
 describe("the game's Personas that need an activity", () => {
     test("leave out a Persona until its activity is completed", () => {
-        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const blackFrost = createBlackFrost({ activity: reachLevel.id });
         const game = new Game({ personas: [blackFrost] });
 
         expect(game.personas).toEqual([]);
     });
 
     test("hold a Persona once its activity is completed", () => {
-        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const blackFrost = createBlackFrost({ activity: reachLevel.id });
         const game = new Game({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
@@ -198,7 +198,7 @@ describe("the game's Personas that need an activity", () => {
 
     test("leave out a Persona with one of its two activities completed", () => {
         const activity = [reachLevel.id, stayAwake.id];
-        const blackFrost = blackFrostNeeding({ activity });
+        const blackFrost = createBlackFrost({ activity });
         const game = new Game({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
@@ -208,7 +208,7 @@ describe("the game's Personas that need an activity", () => {
 
     test("leave out a Persona below its rank, its activity completed", () => {
         const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
-        const blackFrost = blackFrostNeeding(prerequisite);
+        const blackFrost = createBlackFrost(prerequisite);
         const game = new Game({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
@@ -252,7 +252,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
     });
 
     test("name an activity not completed", () => {
-        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const blackFrost = createBlackFrost({ activity: reachLevel.id });
         const game = new Game();
 
         const unmet = game.unmetPrerequisites(blackFrost);
@@ -262,7 +262,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
 
     test("name both activities while one of the two is completed", () => {
         const activity = [reachLevel.id, stayAwake.id];
-        const blackFrost = blackFrostNeeding({ activity });
+        const blackFrost = createBlackFrost({ activity });
         const game = new Game();
 
         game.activities.complete(reachLevel);
@@ -284,7 +284,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
 
     test("leave out a met prerequisite, naming the rest", () => {
         const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
-        const blackFrost = blackFrostNeeding(prerequisite);
+        const blackFrost = createBlackFrost(prerequisite);
         const game = new Game({ bondRankUps });
 
         game.activities.complete(reachLevel);
