@@ -17,11 +17,11 @@ import {
 } from "@components/stories/layout-checks.js";
 import {
     domSearch,
+    CheckedLayout,
     fitsThisScreen,
 } from "@components/stories/checked-layout.js";
-import { PersonaLayout } from "./persona-layout.js";
 
-class PersonaHeader extends PersonaLayout {
+class PersonaHeader extends CheckedLayout {
     constructor(root, persona) {
         super(persona);
 
