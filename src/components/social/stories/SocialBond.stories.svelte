@@ -11,7 +11,7 @@
     import {
         arcana as everyArcana,
         aprilBondsFormed,
-        setUpSocialGame,
+        setUpBonds,
     } from "@routes/social/stories/SocialPage.stories.svelte";
 
     const arcanaByName = Object.fromEntries(
@@ -22,7 +22,7 @@
         title: "socialBonds/card",
         component: SocialBond,
         render: inList,
-        beforeEach: setUpSocialGame,
+        beforeEach: setUpBonds,
         args: {
             arcana: "fool",
             rank: 2,

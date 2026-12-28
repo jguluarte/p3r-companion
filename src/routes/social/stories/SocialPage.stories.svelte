@@ -31,7 +31,7 @@
         return bondRankUps.slice(0, bondRankUps.findIndex(isNextBond));
     };
 
-    const setUpSocialGame = setUpGame({
+    const setUpBonds = setUpGame({
         arcana,
         bondRankUps,
         schedule: timeline.activities,
@@ -55,13 +55,13 @@
     };
     const aprilBondsFormed = { save: { log: logOf(aprilRankUps) } };
 
-    export { arcana, aprilBondsFormed, setUpSocialGame };
+    export { arcana, aprilBondsFormed, setUpBonds };
 
     const { Story } = defineMeta({
         title: "socialBonds",
         render: onItsPage,
-        beforeEach: setUpSocialGame,
-        excludeStories: ["arcana", "aprilBondsFormed", "setUpSocialGame"],
+        beforeEach: setUpBonds,
+        excludeStories: ["arcana", "aprilBondsFormed", "setUpBonds"],
         ...defaultView({
             sveltekit_experimental: { state: { page: socialPage } },
         }),
