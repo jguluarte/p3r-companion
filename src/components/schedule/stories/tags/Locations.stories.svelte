@@ -15,16 +15,19 @@
 
     const text = "An activity";
 
-    const createLine = (location) => ({ location, text });
+    const createRawActivity = (location) => ({ location, text });
 
-    const createTaggedDay = (...locations) =>
-        createDay(...locations.map(createLine));
+    const createLocationDay = (...locations) =>
+        createDay(...locations.map(createRawActivity));
 </script>
 
 <Story
     name="All"
-    args={{ days: [createTaggedDay(...Object.values(LOCATION))] }}
+    args={{ days: [createLocationDay(...Object.values(LOCATION))] }}
 />
-<Story name="Dorm" args={{ days: [createTaggedDay(LOCATION.dorm)] }} />
-<Story name="School" args={{ days: [createTaggedDay(LOCATION.school)] }} />
-<Story name="Tartarus" args={{ days: [createTaggedDay(LOCATION.tartarus)] }} />
+<Story name="Dorm" args={{ days: [createLocationDay(LOCATION.dorm)] }} />
+<Story name="School" args={{ days: [createLocationDay(LOCATION.school)] }} />
+<Story
+    name="Tartarus"
+    args={{ days: [createLocationDay(LOCATION.tartarus)] }}
+/>

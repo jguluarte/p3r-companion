@@ -17,49 +17,49 @@
 
     const text = "A Social Link event";
 
-    const createLine = (arcana) => ({
+    const createRawActivity = (arcana) => ({
         type: ACTIVITY_TYPES.SOCIAL,
         arcana,
         text,
     });
 
-    const createTaggedDay = (...arcanas) =>
-        createDay(...arcanas.map(createLine));
+    const createArcanaDay = (...arcanas) =>
+        createDay(...arcanas.map(createRawActivity));
 </script>
 
 <Story name="All" asChild>
     {@render renderDays({
-        days: [createTaggedDay(...page.data.arcana.keys())],
+        days: [createArcanaDay(...page.data.arcana.keys())],
     })}
 </Story>
-<Story name="Fool" args={{ days: [createTaggedDay(ARCANA.fool)] }} />
-<Story name="Magician" args={{ days: [createTaggedDay(ARCANA.magician)] }} />
-<Story name="Priestess" args={{ days: [createTaggedDay(ARCANA.priestess)] }} />
-<Story name="Empress" args={{ days: [createTaggedDay(ARCANA.empress)] }} />
-<Story name="Emperor" args={{ days: [createTaggedDay(ARCANA.emperor)] }} />
+<Story name="Fool" args={{ days: [createArcanaDay(ARCANA.fool)] }} />
+<Story name="Magician" args={{ days: [createArcanaDay(ARCANA.magician)] }} />
+<Story name="Priestess" args={{ days: [createArcanaDay(ARCANA.priestess)] }} />
+<Story name="Empress" args={{ days: [createArcanaDay(ARCANA.empress)] }} />
+<Story name="Emperor" args={{ days: [createArcanaDay(ARCANA.emperor)] }} />
 <Story
     name="Hierophant"
-    args={{ days: [createTaggedDay(ARCANA.hierophant)] }}
+    args={{ days: [createArcanaDay(ARCANA.hierophant)] }}
 />
-<Story name="Lovers" args={{ days: [createTaggedDay(ARCANA.lovers)] }} />
-<Story name="Chariot" args={{ days: [createTaggedDay(ARCANA.chariot)] }} />
-<Story name="Justice" args={{ days: [createTaggedDay(ARCANA.justice)] }} />
-<Story name="Hermit" args={{ days: [createTaggedDay(ARCANA.hermit)] }} />
-<Story name="Fortune" args={{ days: [createTaggedDay(ARCANA.fortune)] }} />
-<Story name="Strength" args={{ days: [createTaggedDay(ARCANA.strength)] }} />
+<Story name="Lovers" args={{ days: [createArcanaDay(ARCANA.lovers)] }} />
+<Story name="Chariot" args={{ days: [createArcanaDay(ARCANA.chariot)] }} />
+<Story name="Justice" args={{ days: [createArcanaDay(ARCANA.justice)] }} />
+<Story name="Hermit" args={{ days: [createArcanaDay(ARCANA.hermit)] }} />
+<Story name="Fortune" args={{ days: [createArcanaDay(ARCANA.fortune)] }} />
+<Story name="Strength" args={{ days: [createArcanaDay(ARCANA.strength)] }} />
 <Story
     name="Hanged Man"
-    args={{ days: [createTaggedDay(ARCANA["hanged man"])] }}
+    args={{ days: [createArcanaDay(ARCANA["hanged man"])] }}
 />
-<Story name="Death" args={{ days: [createTaggedDay(ARCANA.death)] }} />
+<Story name="Death" args={{ days: [createArcanaDay(ARCANA.death)] }} />
 <Story
     name="Temperance"
-    args={{ days: [createTaggedDay(ARCANA.temperance)] }}
+    args={{ days: [createArcanaDay(ARCANA.temperance)] }}
 />
-<Story name="Devil" args={{ days: [createTaggedDay(ARCANA.devil)] }} />
-<Story name="Tower" args={{ days: [createTaggedDay(ARCANA.tower)] }} />
-<Story name="Star" args={{ days: [createTaggedDay(ARCANA.star)] }} />
-<Story name="Moon" args={{ days: [createTaggedDay(ARCANA.moon)] }} />
-<Story name="Sun" args={{ days: [createTaggedDay(ARCANA.sun)] }} />
-<Story name="Judgement" args={{ days: [createTaggedDay(ARCANA.judgement)] }} />
-<Story name="Aeon" args={{ days: [createTaggedDay(ARCANA.aeon)] }} />
+<Story name="Devil" args={{ days: [createArcanaDay(ARCANA.devil)] }} />
+<Story name="Tower" args={{ days: [createArcanaDay(ARCANA.tower)] }} />
+<Story name="Star" args={{ days: [createArcanaDay(ARCANA.star)] }} />
+<Story name="Moon" args={{ days: [createArcanaDay(ARCANA.moon)] }} />
+<Story name="Sun" args={{ days: [createArcanaDay(ARCANA.sun)] }} />
+<Story name="Judgement" args={{ days: [createArcanaDay(ARCANA.judgement)] }} />
+<Story name="Aeon" args={{ days: [createArcanaDay(ARCANA.aeon)] }} />

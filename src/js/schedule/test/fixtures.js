@@ -14,19 +14,19 @@ export const timeline = Timeline.fromYAML(scheduleDays);
 
 const { activities: schedule } = timeline;
 
-const listLines = (day) =>
+const listEntries = (day) =>
     Object.keys(TIME_OF_DAY).flatMap((time) =>
         (day[time] ?? []).map((line) => ({ date: day.date, time, line })),
     );
 
-export const scheduleLines = scheduleDays.flatMap(listLines);
+export const scheduleEntries = scheduleDays.flatMap(listEntries);
 
-export const findScheduleLine = (isWanted) =>
-    scheduleLines.find(({ line }) => isWanted(line));
+export const findScheduleEntry = (isWanted) =>
+    scheduleEntries.find(({ line }) => isWanted(line));
 
-export const createScheduleDay = (...datedLines) => {
-    const [{ date }] = datedLines;
-    const byTime = Map.groupBy(datedLines, ({ time }) => time);
+export const createScheduleDay = (...entries) => {
+    const [{ date }] = entries;
+    const byTime = Map.groupBy(entries, ({ time }) => time);
     const lines = [...byTime].map(([time, group]) => [
         time,
         group.map(({ line }) => line),
@@ -36,7 +36,7 @@ export const createScheduleDay = (...datedLines) => {
 };
 
 export const findScheduleDay = (isWanted) =>
-    createScheduleDay(findScheduleLine(isWanted));
+    createScheduleDay(findScheduleEntry(isWanted));
 
 const hasSeveralAnswers = ({ answers }) => answers?.length > 1;
 
@@ -44,13 +44,14 @@ export const firstWithSeveralAnswers = schedule.find(hasSeveralAnswers);
 
 const date = new Date("2009-04-21");
 
-const createActivity = (line) => createDay(line).activities[0];
+const createActivity = (rawActivity) => createDay(rawActivity).activities[0];
 
-export const createTimeline = (...lines) => {
-    return Timeline.fromYAML([{ date, evening: lines }]);
+export const createTimeline = (...rawActivities) => {
+    return Timeline.fromYAML([{ date, evening: rawActivities }]);
 };
 
-export const createDay = (...lines) => createTimeline(...lines).days[0];
+export const createDay = (...rawActivities) =>
+    createTimeline(...rawActivities).days[0];
 
 export const storyBattle = createActivity(raw.storyBattle);
 export const stayAwake = createActivity(raw.stayAwake);

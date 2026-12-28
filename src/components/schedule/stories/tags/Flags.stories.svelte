@@ -13,19 +13,20 @@
         ...defaultView(),
     });
 
-    const createLine = (flag) => ({
+    const createRawActivity = (flag) => ({
         id: `4-21_${flag}`,
         flags: [flag],
         text: "An activity",
     });
 
-    const createTaggedDay = (...flags) => createDay(...flags.map(createLine));
+    const createFlagDay = (...flags) =>
+        createDay(...flags.map(createRawActivity));
 </script>
 
-<Story name="All" args={{ days: [createTaggedDay(...Object.values(FLAG))] }} />
-<Story name="Hangout" args={{ days: [createTaggedDay(FLAG.hangout)] }} />
-<Story name="Optional" args={{ days: [createTaggedDay(FLAG.optional)] }} />
-<Story name="Missable" args={{ days: [createTaggedDay(FLAG.missable)] }} />
-<Story name="Money" args={{ days: [createTaggedDay(FLAG.money)] }} />
-<Story name="Warning" args={{ days: [createTaggedDay(FLAG.warning)] }} />
-<Story name="Deadline" args={{ days: [createTaggedDay(FLAG.deadline)] }} />
+<Story name="All" args={{ days: [createFlagDay(...Object.values(FLAG))] }} />
+<Story name="Hangout" args={{ days: [createFlagDay(FLAG.hangout)] }} />
+<Story name="Optional" args={{ days: [createFlagDay(FLAG.optional)] }} />
+<Story name="Missable" args={{ days: [createFlagDay(FLAG.missable)] }} />
+<Story name="Money" args={{ days: [createFlagDay(FLAG.money)] }} />
+<Story name="Warning" args={{ days: [createFlagDay(FLAG.warning)] }} />
+<Story name="Deadline" args={{ days: [createFlagDay(FLAG.deadline)] }} />

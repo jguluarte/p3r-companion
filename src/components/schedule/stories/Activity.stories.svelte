@@ -4,7 +4,7 @@
     import { FLAG } from "@constants";
     import { defaultView } from "@viewport";
     import {
-        scheduleLines,
+        scheduleEntries,
         findScheduleDay,
         createScheduleDay,
     } from "@js/schedule/test/fixtures.js";
@@ -42,7 +42,7 @@
         time === "dark_hour" && isPlain(line);
 
     const nights = Map.groupBy(
-        scheduleLines.filter(isPlainAtNight),
+        scheduleEntries.filter(isPlainAtNight),
         ({ date }) => date.getTime(),
     );
     const hasSeveral = (lines) => lines.length > 1;
