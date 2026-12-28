@@ -3571,6 +3571,8 @@
 - name: Lilith
   arcana: devil
   level: 65
+  prerequisite:
+    activity: 11-28_lily-petal
   heart_item: Soul Sea Drop
   stats:
     strength: 35
@@ -3594,6 +3596,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442853
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/harabah-i
 - name: Abaddon
   arcana: devil
   level: 76

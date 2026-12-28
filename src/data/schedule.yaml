@@ -3262,6 +3262,11 @@
       location: tartarus
       sub_location: 197F
       text: Open the deepest Monad Passage chest
+    - id: 11-28_lily-petal
+      flags: [missable]
+      location: tartarus
+      sub_location: 193F
+      text: Defeat the Necromachinery for the Lily Petal
     - id: 11-28_selling-tomorrow
       flags: [money]
       location: tartarus
