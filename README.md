@@ -22,18 +22,36 @@ raises, where it happens, and the answers or steps it needs.
 
 ### Social
 
-A card for each Social Bond you have formed, with its Arcana and its rank. A
-bond appears once one of its rank ups is checked off in the Schedule.
+A card for each Social Bond, with its Arcana and its rank. A bond appears once
+one of its rank ups is checked off in the Schedule, or when Settings shows every
+bond.
 
 ### Personas
 
-The list of Personas, each with its Arcana, its level, its affinity to each
-element and a checkbox that registers it. A Persona's name opens its page: its
-stats, the moves it learns, and the pairs that fuse into it.
+The list of Personas, each with its Arcana, its affinity to each element and a
+card that shows whether it's registered. Registering one happens in the
+Schedule. A Persona's name opens its page: its stats, the moves it learns, how
+to fuse it, and the fusions it is part of.
+
+### Skills
+
+The list of skills, each with its type, its cost and what it does. It sorts by
+name, type or cost, and filters by name and type. A skill's name opens its
+page: the Personas that learn it, and the level each one learns it at. The ones
+you can't get yet stay hidden until you ask for them.
 
 ### Settings
 
-A switch for each DLC. The Persona list holds a DLC's Personas once you own it.
+Settings open from the header, on any page.
+
+The Social and Personas pages hide spoilers until you turn them on: the Personas
+you can't get yet, the Social Bonds you haven't formed, and what a bond gives
+you at rank 10. Each has its own switch, and one more shows all three.
+
+A switch for each DLC says which ones you own. The Persona list holds a DLC's
+Personas once you own it, or when their own spoiler switch is on.
+
+Another switch keeps completed activities showing in the Schedule.
 
 ## Where the data comes from
 
