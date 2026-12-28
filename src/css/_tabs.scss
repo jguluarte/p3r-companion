@@ -60,7 +60,7 @@ tablist {
     }
 }
 
-@mixin spans-its-panel {
+@mixin full-width-tabs {
     margin-bottom: -$line-width;
 
     [role="tab"] {

@@ -380,7 +380,9 @@ main {
 
             background: COLOR.$background;
 
-            @include spans-its-panel;
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                @include full-width-tabs;
+            }
 
             @include wider-than(WIDTHS.$tablet-wide) {
                 display: none;
