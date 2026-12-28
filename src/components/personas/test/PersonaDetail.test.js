@@ -60,12 +60,12 @@ beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
-beforeEach(() => usesTheWideLayout(false));
+beforeEach(() => setWideLayout(false));
 
 afterEach(cleanup);
 afterEach(() => vi.unstubAllGlobals());
 
-function usesTheWideLayout(matches) {
+function setWideLayout(matches) {
     const query = { matches, addEventListener() {}, removeEventListener() {} };
 
     vi.stubGlobal("matchMedia", () => query);
@@ -113,16 +113,16 @@ function chooseTab(tab) {
     return fireEvent.click(screen.getByRole("tab", tab));
 }
 
-function filterBy(panel, text) {
+function search(panel, text) {
     const filter = within(panel).getByRole("searchbox");
 
     return fireEvent.input(filter, { target: { value: text } });
 }
 
-function rowsIn(panel) {
+function listRecipes(panel) {
     const rows = panel.querySelectorAll("pair, fusion");
 
-    return [...rows].map(namesIn);
+    return [...rows].map(listNames);
 }
 
 function register(...registered) {
@@ -131,7 +131,7 @@ function register(...registered) {
     registered.forEach((persona) => compendium.register(persona));
 }
 
-function namesIn(element) {
+function listNames(element) {
     const links = within(element).queryAllByRole("link");
 
     return links.map((link) => link.textContent);
@@ -243,7 +243,7 @@ describe("a Persona's panels", () => {
 
 describe("a Persona's stats", () => {
     test("are shown once, on the Persona's card, in the wide layout", () => {
-        usesTheWideLayout(true);
+        setWideLayout(true);
 
         const detail = renderDetail(fixture.jackFrost);
         const stats = detail.querySelectorAll("stats");
@@ -452,7 +452,7 @@ describe("a Persona's moves", () => {
 });
 
 describe("a Persona's unmet prerequisites", () => {
-    const jackFrostNeeding = (prerequisite) => {
+    const createJackFrost = (prerequisite) => {
         return Persona.fromYAML({ ...fixture.raw.jackFrost, prerequisite });
     };
 
@@ -470,7 +470,7 @@ describe("a Persona's unmet prerequisites", () => {
     test("show in the Fusion panel's place, with no fusion lists", async () => {
         const activity = reachLevel.id;
 
-        const detail = await renderFusion(jackFrostNeeding({ activity }));
+        const detail = await renderFusion(createJackFrost({ activity }));
 
         expect(detail.querySelector("prerequisites")).toBeTruthy();
         expect(detail.querySelector("fusions")).toBeNull();
@@ -479,7 +479,7 @@ describe("a Persona's unmet prerequisites", () => {
     test("sit behind the Fusion tab while Battle is chosen", () => {
         const activity = reachLevel.id;
 
-        renderDetail(jackFrostNeeding({ activity }));
+        renderDetail(createJackFrost({ activity }));
 
         expect(screen.getByRole("tabpanel", battle)).toBeTruthy();
         expect(screen.queryByRole("tabpanel", fusion)).toBeNull();
@@ -490,7 +490,7 @@ describe("a Persona's unmet prerequisites", () => {
 
         page.data.game.activities.complete(reachLevel);
 
-        const detail = await renderFusion(jackFrostNeeding({ activity }));
+        const detail = await renderFusion(createJackFrost({ activity }));
 
         expect(detail.querySelector("fusions")).toBeTruthy();
         expect(detail.querySelector("prerequisites")).toBeNull();
@@ -499,7 +499,7 @@ describe("a Persona's unmet prerequisites", () => {
     test("name an activity not completed, with its date and time", async () => {
         const activity = reachLevel.id;
 
-        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
+        const panel = await renderPrerequisites(createJackFrost({ activity }));
         const prerequisites = within(panel);
 
         expect(prerequisites.getByText("Reach level 12")).toBeTruthy();
@@ -512,10 +512,10 @@ describe("a Persona's unmet prerequisites", () => {
 
         page.data.game.activities.complete(reachLevel);
 
-        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
-        const line = within(panel).getByText("Reach level 12");
+        const panel = await renderPrerequisites(createJackFrost({ activity }));
+        const prerequisite = within(panel).getByText("Reach level 12");
 
-        expect(line.classList.contains("completed")).toBe(true);
+        expect(prerequisite.classList.contains("completed")).toBe(true);
     });
 
     test("leave an activity not completed unmarked", async () => {
@@ -523,10 +523,10 @@ describe("a Persona's unmet prerequisites", () => {
 
         page.data.game.activities.complete(reachLevel);
 
-        const panel = await renderPrerequisites(jackFrostNeeding({ activity }));
-        const line = within(panel).getByText("Stay awake in class");
+        const panel = await renderPrerequisites(createJackFrost({ activity }));
+        const prerequisite = within(panel).getByText("Stay awake in class");
 
-        expect(line.classList.contains("completed")).toBe(false);
+        expect(prerequisite.classList.contains("completed")).toBe(false);
     });
 
     test("name a bond below its rank, with the rank it is at", async () => {
@@ -623,7 +623,7 @@ describe("a Persona's recipes", () => {
 
         test("list a pair with a Persona not registered", async () => {
             const recipes = await renderRecipes(fixture.jackFrost);
-            const pairs = [...recipes.querySelectorAll("pair")].map(namesIn);
+            const pairs = [...recipes.querySelectorAll("pair")].map(listNames);
 
             expect(pairs).toEqual([
                 [fixture.pixie.name, fixture.omoikane.name],
@@ -684,7 +684,7 @@ describe("a Persona's recipes using it", () => {
             const recipes = await renderRecipesUsing(fixture.omoikane);
             const rows = [...recipes.querySelectorAll("fusion")];
 
-            expect(rows.map(namesIn)).toEqual([
+            expect(rows.map(listNames)).toEqual([
                 [fixture.pixie.name, fixture.jackFrost.name],
                 [fixture.silky.name, fixture.jackFrost.name],
             ]);
@@ -757,7 +757,7 @@ describe("a Persona's recipes using it", () => {
         const recipes = await renderRecipesUsing(fixture.blackFrost);
         const rows = [...recipes.querySelectorAll("fusion")];
 
-        expect(rows.map(namesIn)).toEqual([
+        expect(rows.map(listNames)).toEqual([
             [fixture.jackFrost.name, fixture.omoikane.name],
             [fixture.jackOLantern.name, fixture.omoikane.name],
         ]);
@@ -817,9 +817,9 @@ describe("a Persona's fusion recipes", () => {
 
             const recipes = screen.getByRole("tabpanel", fuseMe);
 
-            await filterBy(recipes, fixture.silky.name);
+            await search(recipes, fixture.silky.name);
 
-            expect(rowsIn(recipes)).toEqual([
+            expect(listRecipes(recipes)).toEqual([
                 [fixture.silky.name, fixture.omoikane.name],
             ]);
         });
@@ -829,12 +829,12 @@ describe("a Persona's fusion recipes", () => {
 
             const recipes = screen.getByRole("tabpanel", fuseMe);
 
-            await filterBy(recipes, fixture.silky.name);
+            await search(recipes, fixture.silky.name);
             await chooseTab(asAComponent);
 
             const using = screen.getByRole("tabpanel", asAComponent);
 
-            expect(rowsIn(using)).toEqual([
+            expect(listRecipes(using)).toEqual([
                 [fixture.kingFrost.name, fixture.silky.name],
                 [fixture.blackFrost.name, fixture.omoikane.name],
             ]);
@@ -845,10 +845,10 @@ describe("a Persona's fusion recipes", () => {
 
             const recipes = screen.getByRole("tabpanel", fuseMe);
 
-            await filterBy(recipes, fixture.silky.name);
-            await filterBy(recipes, "");
+            await search(recipes, fixture.silky.name);
+            await search(recipes, "");
 
-            expect(rowsIn(recipes)).toEqual([
+            expect(listRecipes(recipes)).toEqual([
                 [fixture.pixie.name, fixture.omoikane.name],
                 [fixture.silky.name, fixture.omoikane.name],
             ]);
@@ -859,7 +859,7 @@ describe("a Persona's fusion recipes", () => {
 
             const recipes = screen.getByRole("tabpanel", fuseMe);
 
-            await filterBy(recipes, fixture.forneus.name);
+            await search(recipes, fixture.forneus.name);
 
             expect(within(recipes).getByText("None")).toBeTruthy();
         });
@@ -871,7 +871,7 @@ describe("a Persona's fusion recipes", () => {
 
             const recipes = screen.getByRole("tabpanel", fuseMe);
 
-            await filterBy(recipes, fixture.silky.name);
+            await search(recipes, fixture.silky.name);
             await rerender({ persona: fixture.omoikane });
 
             const next = screen.getByRole("tabpanel", fuseMe);
@@ -887,7 +887,7 @@ describe("a special fusion's recipe", () => {
     test("lists its ingredients", async () => {
         const recipes = await renderRecipes(fixture.blackFrost);
 
-        expect(namesIn(recipes)).toEqual([
+        expect(listNames(recipes)).toEqual([
             fixture.jackFrost.name,
             fixture.jackOLantern.name,
             fixture.kingFrost.name,

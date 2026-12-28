@@ -65,7 +65,7 @@ describe("the compendium", () => {
     });
 });
 
-describe("the compendium, asked about a line's Personas", () => {
+describe("the compendium, asked about an activity's Personas", () => {
     const names = ["Pixie", "Nekomata"];
 
     test("has every one once each is registered", () => {
@@ -234,18 +234,18 @@ describe("the compendium's suggested recipes for a Persona", () => {
         return compendium;
     };
 
-    const namesIn = (recipes) =>
+    const listNames = (recipes) =>
         recipes.map((recipe) => recipe.map(({ name }) => name));
 
     const jackFrost = everyPersona.get("Jack Frost");
 
-    const jackFrostFor = (compendium, gathered) =>
-        namesIn(compendium.suggestedRecipesFor(jackFrost, gathered));
+    const suggestRecipes = (compendium, gathered) =>
+        listNames(compendium.suggestedRecipesFor(jackFrost, gathered));
 
     test("put two gathered ingredients before one", () => {
         const gathered = ["Ara Mitama", "Angel", "Pixie"];
 
-        expect(jackFrostFor(compendiumWith([]), gathered)).toEqual([
+        expect(suggestRecipes(compendiumWith([]), gathered)).toEqual([
             ["Ara Mitama", "Angel"],
             ["Pixie", "Omoikane"],
             ["Silky", "Apsaras"],
@@ -255,7 +255,7 @@ describe("the compendium's suggested recipes for a Persona", () => {
     test("put one gathered ingredient before none", () => {
         const gathered = ["Omoikane"];
 
-        expect(jackFrostFor(compendiumWith([]), gathered)).toEqual([
+        expect(suggestRecipes(compendiumWith([]), gathered)).toEqual([
             ["Pixie", "Omoikane"],
             ["Silky", "Omoikane"],
             ["Silky", "Apsaras"],
@@ -265,7 +265,7 @@ describe("the compendium's suggested recipes for a Persona", () => {
     test("break a tie by the ingredients registered", () => {
         const compendium = compendiumWith(["Angel"]);
 
-        expect(jackFrostFor(compendium, [])).toEqual([
+        expect(suggestRecipes(compendium, [])).toEqual([
             ["Ara Mitama", "Angel"],
             ["Silky", "Apsaras"],
             ["Pixie", "Omoikane"],
@@ -275,7 +275,7 @@ describe("the compendium's suggested recipes for a Persona", () => {
     test("break a tie by the lower total level", () => {
         const gathered = ["Silky"];
 
-        expect(jackFrostFor(compendiumWith([]), gathered)).toEqual([
+        expect(suggestRecipes(compendiumWith([]), gathered)).toEqual([
             ["Silky", "Apsaras"],
             ["Silky", "Omoikane"],
             ["Pixie", "Omoikane"],
@@ -286,11 +286,11 @@ describe("the compendium's suggested recipes for a Persona", () => {
         const compendium = compendiumWith([]);
 
         expect(compendium.formulaFor(jackFrost)).toHaveLength(4);
-        expect(jackFrostFor(compendium, [])).toHaveLength(3);
+        expect(suggestRecipes(compendium, [])).toHaveLength(3);
     });
 
     test("with nothing gathered, go by the tie-breakers alone", () => {
-        expect(jackFrostFor(compendiumWith([]), [])).toEqual([
+        expect(suggestRecipes(compendiumWith([]), [])).toEqual([
             ["Silky", "Apsaras"],
             ["Pixie", "Omoikane"],
             ["Ara Mitama", "Angel"],

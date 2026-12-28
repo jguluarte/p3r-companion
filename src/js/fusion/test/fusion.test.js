@@ -138,13 +138,13 @@ describe("the base game's recipes", () => {
         const personas = await loadPersonasFromYAML();
         const fusable = [...personas.values()].filter((p) => !p.isDLC);
 
-        const countFor = (persona) =>
+        const countRecipes = (persona) =>
             fusion.formulaFor(personas.get(persona.name), fusable).length;
 
-        expect(countFor(fixture.pixie)).toBe(1);
-        expect(countFor(fixture.omoikane)).toBe(7);
-        expect(countFor(fixture.forneus)).toBe(8);
-        expect(countFor(fixture.jackFrost)).toBe(14);
+        expect(countRecipes(fixture.pixie)).toBe(1);
+        expect(countRecipes(fixture.omoikane)).toBe(7);
+        expect(countRecipes(fixture.forneus)).toBe(8);
+        expect(countRecipes(fixture.jackFrost)).toBe(14);
     });
 });
 

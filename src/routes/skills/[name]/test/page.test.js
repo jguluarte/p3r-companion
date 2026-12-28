@@ -61,23 +61,23 @@ function renderPage(skill) {
 
 const renderSkill = (name) => renderPage(skills.get(name));
 
-const learnedBy = () => screen.getByRole("list", { name: "Learned by" });
+const learnerList = () => screen.getByRole("list", { name: "Learned by" });
 
 function learners() {
-    return within(learnedBy()).queryAllByRole("listitem");
+    return within(learnerList()).queryAllByRole("listitem");
 }
 
 function listedNames() {
-    const links = within(learnedBy()).queryAllByRole("link");
+    const links = within(learnerList()).queryAllByRole("link");
 
     return links.map((link) => link.textContent);
 }
 
 function hiddenNote() {
-    return learnedBy().querySelector("hidden");
+    return learnerList().querySelector("hidden");
 }
 
-const hiddenCountButton = () => within(learnedBy()).queryByRole("button");
+const hiddenCountButton = () => within(learnerList()).queryByRole("button");
 
 async function showHidden() {
     await fireEvent.click(hiddenCountButton());
@@ -200,9 +200,11 @@ describe("the Personas a skill's page hides", () => {
     test("leave the count alone under the title where all are hidden", () => {
         renderSkill("Agi");
 
-        const lines = [...learnedBy().children].map((line) => line.localName);
+        const elements = [...learnerList().children].map(
+            (element) => element.localName,
+        );
 
-        expect(lines).toEqual(["header", "hidden"]);
+        expect(elements).toEqual(["header", "hidden"]);
     });
 
     test("join the list by level once the count is pressed", async () => {
