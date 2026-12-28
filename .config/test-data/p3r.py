@@ -7,7 +7,7 @@ def is_before_june(day):
     return day["date"] < date(2009, 6, 1)
 
 
-def maxes_a_bond(day):
+def has_max_rank(day):
     return any(activity.get("rank") == 10 for activity in list_activities(day))
 
 
@@ -18,5 +18,5 @@ def list_activities(day):
 
 
 data = GameData("src/data")
-data["schedule"].keep(lambda day: is_before_june(day) or maxes_a_bond(day))
+data["schedule"].keep(lambda day: is_before_june(day) or has_max_rank(day))
 data.write("test-data")

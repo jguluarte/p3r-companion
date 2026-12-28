@@ -4,18 +4,19 @@ const { spawnSync } = require("node:child_process");
 const { devices, defineConfig } = require("@playwright/test");
 
 const checkout = path.resolve(__dirname, "..");
-process.env.SMOKE_TEST_PORT ??= String(findPortFor(checkout));
-const port = Number(process.env.SMOKE_TEST_PORT);
+process.env.PAGE_PORT ??= String(findPortFor(checkout));
+const port = Number(process.env.PAGE_PORT);
+const folder = path.resolve(checkout, process.env.PAGE_FOLDER);
 
 module.exports = defineConfig({
     testDir: "../src/test",
-    outputDir: "../test-dist/test-results",
+    outputDir: path.join(folder, "test-results"),
     fullyParallel: true,
     use: { ...devices["iPad Pro 11"], baseURL: `http://127.0.0.1:${port}` },
 
     webServer: {
         command: `python3 -m http.server ${port} --bind 127.0.0.1`,
-        cwd: "../test-dist",
+        cwd: folder,
         port,
         stderr: "ignore",
     },

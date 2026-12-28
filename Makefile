@@ -1,12 +1,9 @@
 .PHONY: build start storybook npm lint lint-css lint-js clean
 .PHONY: test test-unit test-integration test-story test-story-with-gh-report
-.PHONY: test-data test-dist
+.PHONY: test-smoke test-data test-dist
 
 build: npm
 	npx vite build --config .config/vite.config.js
-	@test $$(grep -o -e "- date:" src/data/schedule.yaml | wc -l) \
-		-eq $$(grep -o -e "- date:" dist/index.html | wc -l) \
-		|| (echo "dist/index.html lacks days of the Schedule"; exit 1)
 
 start: npm
 	npx vite --config .config/vite.config.js --port 8000 --host
@@ -21,7 +18,10 @@ test-unit: npm test-data
 	npx vitest run --config .config/vitest.config.js
 
 test-integration: test-dist
-	playwright test --config .config/playwright.config.cjs
+	PAGE_FOLDER=test-dist playwright test --config .config/playwright.config.cjs
+
+test-smoke: build
+	PAGE_FOLDER=dist playwright test --config .config/playwright.config.cjs
 
 test-story: npm test-data
 	npx vitest run --config .config/vitest.storybook.config.js
