@@ -321,39 +321,39 @@ Dizzy Boost:
 
 Dodge Dark:
   type: passive
-  description: Raises evasion against Dark attacks
+  description: Raises evasion against Dark attacks by 15%, except instant kills
 
 Dodge Elec:
   type: passive
-  description: Raises evasion against Elec attacks
+  description: Raises evasion against Elec attacks by 15%
 
 Dodge Fire:
   type: passive
-  description: Raises evasion against Fire attacks
+  description: Raises evasion against Fire attacks by 15%
 
 Dodge Ice:
   type: passive
-  description: Raises evasion against Ice attacks
+  description: Raises evasion against Ice attacks by 15%
 
 Dodge Light:
   type: passive
-  description: Raises evasion against Light attacks
+  description: Raises evasion against Light attacks by 15%, except instant kills
 
 Dodge Pierce:
   type: passive
-  description: Raises evasion against Pierce attacks
+  description: Raises evasion against Pierce attacks by 15%
 
 Dodge Slash:
   type: passive
-  description: Raises evasion against Slash attacks
+  description: Raises evasion against Slash attacks by 15%
 
 Dodge Strike:
   type: passive
-  description: Raises evasion against Strike attacks
+  description: Raises evasion against Strike attacks by 15%
 
 Dodge Wind:
   type: passive
-  description: Raises evasion against Wind attacks
+  description: Raises evasion against Wind attacks by 15%
 
 Drain Ability:
   type: passive
@@ -452,7 +452,7 @@ Enduring Soul:
 
 Evade Dark:
   type: passive
-  description: Raises evasion against Dark damage by 40%
+  description: Raises evasion against Dark damage by 40%, except instant kills
 
 Evade Elec:
   type: passive
@@ -468,7 +468,7 @@ Evade Ice:
 
 Evade Light:
   type: passive
-  description: Raises evasion against Light damage by 40%
+  description: Raises evasion against Light damage by 40%, except instant kills
 
 Evade Pierce:
   type: passive
@@ -983,7 +983,7 @@ Null Confuse:
 
 Null Dark:
   type: passive
-  description: Nullifies Dark damage
+  description: Nullifies Dark damage and instant kills
 
 Null Distress:
   type: passive
@@ -1015,7 +1015,7 @@ Null Ice:
 
 Null Light:
   type: passive
-  description: Nullifies Light damage
+  description: Nullifies Light damage and instant kills
 
 Null Phys:
   type: passive
@@ -1173,7 +1173,7 @@ Regenerate 3:
 
 Repel Dark:
   type: passive
-  description: Reflects Dark damage
+  description: Reflects Dark damage and instant kills
 
 Repel Elec:
   type: passive
@@ -1189,7 +1189,7 @@ Repel Ice:
 
 Repel Light:
   type: passive
-  description: Reflects Light damage
+  description: Reflects Light damage and instant kills
 
 Repel Pierce:
   type: passive
@@ -1339,7 +1339,7 @@ Shining Arrows:
 
 Shock Boost:
   type: passive
-  description: Raises the chance of inflicting Shock
+  description: Raises the chance of inflicting Shock by 50%
 
 Sinful Shell:
   type: almighty
@@ -1530,11 +1530,11 @@ Wild Thunder:
 
 Wind Amp:
   type: passive
-  description: Strengthens Wind skills by 50%. Stacks with Wind Boost
+  description: Strengthens Wind skills by 50%
 
 Wind Boost:
   type: passive
-  description: Strengthens Wind skills by 25%. Stacks with Wind Amp
+  description: Strengthens Wind skills by 25%
 
 Wind Break:
   type: support
