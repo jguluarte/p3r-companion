@@ -12,6 +12,7 @@ import {
 } from "@components/stories/layout-checks.js";
 import {
     domSearch,
+    ListLayout,
     fitsThisScreen,
 } from "@components/stories/checked-layout.js";
 import { PersonaLayout } from "./persona-layout.js";
@@ -135,20 +136,6 @@ class EntryWiderThanPhoneWide extends PersonaEntry {
 }
 
 const narrowestFirst = [EntryNarrowerThanPhoneWide, EntryWiderThanPhoneWide];
-
-class ListLayout {
-    constructor(entries) {
-        this.document = document.documentElement;
-        this.entries = entries;
-    }
-
-    get failures() {
-        const { failure } = new HasNoOverflow(this.document);
-        const entryFailures = this.entries.flatMap((entry) => entry.failures);
-
-        return [failure, ...entryFailures].filter(Boolean);
-    }
-}
 
 export function listOnThisScreen(root, personas) {
     const Entry = narrowestFirst.find(fitsThisScreen);
