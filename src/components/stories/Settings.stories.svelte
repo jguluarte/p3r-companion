@@ -14,7 +14,11 @@
         title: "settings",
         component: Header,
         render: withItsGame,
-        beforeEach: loadGameWith({ schedule: april21.activities }),
+        beforeEach: loadGameWith({
+            arcana: [fool],
+            bondRankUps: [foolRank1],
+            schedule: april21.activities,
+        }),
         args: { showActiveSchedule() {} },
         play: openSettings,
         ...defaultView(),
@@ -25,11 +29,6 @@
     const showingAll = { save: { show_all: true } };
 
     const foolFormed = { save: { log: [foolRank1.id] } };
-    const loadFoolBond = loadGameWith({
-        arcana: [fool],
-        bondRankUps: [foolRank1],
-        schedule: april21.activities,
-    });
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const savedLastNight = { save: { last_modified: lastNight } };
@@ -62,8 +61,4 @@
     parameters={showingAll}
 />
 
-<Story
-    name="Social Bond formed"
-    parameters={foolFormed}
-    beforeEach={loadFoolBond}
-/>
+<Story name="Social Bond formed" parameters={foolFormed} />
