@@ -53,6 +53,8 @@ export const timelineOf = (...yamls) => {
     return Timeline.fromYAML([{ date, evening: yamls }]);
 };
 
+export const dayWith = (...yamls) => timelineOf(...yamls).days[0];
+
 export const storyBattle = activityOf(raw.storyBattle);
 export const stayAwake = activityOf(raw.stayAwake);
 export const buyWeapons = activityOf(raw.buyWeapons);

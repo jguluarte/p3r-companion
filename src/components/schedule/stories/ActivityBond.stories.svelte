@@ -3,9 +3,8 @@
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Day } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
-    import { raw, dayOfFirst } from "@js/schedule/test/fixtures.js";
+    import { raw, dayWith, dayOfFirst } from "@js/schedule/test/fixtures.js";
 
     import { onTheirDays } from "./Activity.stories.svelte";
 
@@ -38,9 +37,7 @@
 
     const firstAnswerGiven = { save: { given_answers: [firstAnswer.id] } };
 
-    const date = new Date("2009-04-21");
-    const stepsDay = Day.fromYAML({ date, evening: [raw.streetMusician] });
-    const steps = { days: [stepsDay] };
+    const steps = { days: [dayWith(raw.streetMusician)] };
 </script>
 
 <Story name="Default" args={plain} />

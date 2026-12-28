@@ -2,32 +2,25 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { Timeline } from "@js/schedule/timeline.js";
-    import { raw } from "@js/schedule/test/fixtures.js";
+    import { raw, dayWith } from "@js/schedule/test/fixtures.js";
 
-    import Day from "@components/schedule/Day.svelte";
+    import { onTheirDays } from "../Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags/locations",
+        render: onTheirDays,
         ...defaultView(),
     });
 
-    const date = new Date("2009-04-21");
-
-    const evening = [
+    const day = dayWith(
         raw.stayAwake,
         raw.studyTogether,
         raw.buyTakoyaki,
         raw.storyBattle,
-    ];
-
-    const [day] = Timeline.fromYAML([{ date, evening }]).days;
+    );
 </script>
 
-<Story name="School beside the other locations and Academics" asChild>
-    <main>
-        <month>
-            <Day {day} />
-        </month>
-    </main>
-</Story>
+<Story
+    name="School beside the other locations and Academics"
+    args={{ days: [day] }}
+/>

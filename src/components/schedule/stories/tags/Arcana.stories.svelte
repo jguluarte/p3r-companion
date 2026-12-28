@@ -5,55 +5,47 @@
 
     import { defaultView } from "@viewport";
     import { ACTIVITY_TYPES } from "@constants";
-    import { Timeline } from "@js/schedule/timeline.js";
+    import { dayWith } from "@js/schedule/test/fixtures.js";
 
-    import Day from "@components/schedule/Day.svelte";
+    import { onTheirDays } from "../Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags/arcana",
-        render: inDay,
+        render: onTheirDays,
         ...defaultView(),
     });
 
-    const date = new Date("2009-04-21");
     const text = "A Social Link event";
 
     const entryOf = (arcana) => ({ type: ACTIVITY_TYPES.SOCIAL, arcana, text });
-    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
+
+    const days = (...arcanas) => ({
+        days: [dayWith(...arcanas.map(entryOf))],
+    });
 </script>
 
-{#snippet inDay(args)}
-    {const evening = $derived(args.arcanas.map(entryOf))}
-
-    <main>
-        <month>
-            <Day day={dayOf({ date, evening })} />
-        </month>
-    </main>
-{/snippet}
-
 <Story name="All" asChild>
-    {@render inDay({ arcanas: [...page.data.arcana.keys()] })}
+    {@render onTheirDays(days(...page.data.arcana.keys()))}
 </Story>
-<Story name="Fool" args={{ arcanas: ["fool"] }} />
-<Story name="Magician" args={{ arcanas: ["magician"] }} />
-<Story name="Priestess" args={{ arcanas: ["priestess"] }} />
-<Story name="Empress" args={{ arcanas: ["empress"] }} />
-<Story name="Emperor" args={{ arcanas: ["emperor"] }} />
-<Story name="Hierophant" args={{ arcanas: ["hierophant"] }} />
-<Story name="Lovers" args={{ arcanas: ["lovers"] }} />
-<Story name="Chariot" args={{ arcanas: ["chariot"] }} />
-<Story name="Justice" args={{ arcanas: ["justice"] }} />
-<Story name="Hermit" args={{ arcanas: ["hermit"] }} />
-<Story name="Fortune" args={{ arcanas: ["fortune"] }} />
-<Story name="Strength" args={{ arcanas: ["strength"] }} />
-<Story name="Hanged Man" args={{ arcanas: ["hanged man"] }} />
-<Story name="Death" args={{ arcanas: ["death"] }} />
-<Story name="Temperance" args={{ arcanas: ["temperance"] }} />
-<Story name="Devil" args={{ arcanas: ["devil"] }} />
-<Story name="Tower" args={{ arcanas: ["tower"] }} />
-<Story name="Star" args={{ arcanas: ["star"] }} />
-<Story name="Moon" args={{ arcanas: ["moon"] }} />
-<Story name="Sun" args={{ arcanas: ["sun"] }} />
-<Story name="Judgement" args={{ arcanas: ["judgement"] }} />
-<Story name="Aeon" args={{ arcanas: ["aeon"] }} />
+<Story name="Fool" args={days("fool")} />
+<Story name="Magician" args={days("magician")} />
+<Story name="Priestess" args={days("priestess")} />
+<Story name="Empress" args={days("empress")} />
+<Story name="Emperor" args={days("emperor")} />
+<Story name="Hierophant" args={days("hierophant")} />
+<Story name="Lovers" args={days("lovers")} />
+<Story name="Chariot" args={days("chariot")} />
+<Story name="Justice" args={days("justice")} />
+<Story name="Hermit" args={days("hermit")} />
+<Story name="Fortune" args={days("fortune")} />
+<Story name="Strength" args={days("strength")} />
+<Story name="Hanged Man" args={days("hanged man")} />
+<Story name="Death" args={days("death")} />
+<Story name="Temperance" args={days("temperance")} />
+<Story name="Devil" args={days("devil")} />
+<Story name="Tower" args={days("tower")} />
+<Story name="Star" args={days("star")} />
+<Story name="Moon" args={days("moon")} />
+<Story name="Sun" args={days("sun")} />
+<Story name="Judgement" args={days("judgement")} />
+<Story name="Aeon" args={days("aeon")} />
