@@ -1,8 +1,10 @@
 import "@css/page.scss";
 import "./preview.scss";
 
+import { page } from "$app/state";
 import { addons } from "storybook/preview-api";
 import { navigate } from "@storybook/addon-links";
+import { link } from "@storybook/sveltekit/navigation.mock";
 import {
     STORY_PREPARED,
     UPDATE_STORY_ARGS,
@@ -21,7 +23,6 @@ import { loadTimelineFromYAML } from "@js/schedule/timeline.svelte.js";
 init();
 
 const data = {};
-const firstLoad = { afterNavigate: { type: "enter" } };
 
 // The preview's own URL carries the id of the story it shows
 const isOpen = (storyId) =>
@@ -39,19 +40,21 @@ function openStory({ id, args }) {
     navigate({ storyId: id });
 }
 
-const opensItsStory = {
-    asRegex: true,
-    callback: (href) => openStory(storyFor(href)),
+function follow(href) {
+    if (href.startsWith("#/")) return openStory(storyFor(href));
+
+    top.location.assign(href);
+}
+
+const followLinks = () => {
+    link.mockImplementation(follow);
 };
 
-const opensItsSite = {
-    asRegex: true,
-    callback: (href) => top.location.assign(href),
+const setUpPage = ({ parameters }) => {
+    Object.assign(page, parameters.page);
 };
 
-function startNewGame({ parameters }) {
-    const { page } = parameters.sveltekit_experimental.state;
-
+function startNewGame() {
     page.data.saveFile = new SaveFile();
     page.data.game = new Game({
         personas: [...data.personas.values()],
@@ -72,7 +75,7 @@ export default {
         data.personas = await loadPersonasFromYAML();
     },
 
-    beforeEach: [startNewGame, scrollToTop],
+    beforeEach: [setUpPage, startNewGame, followLinks, scrollToTop],
 
     decorators: [() => ({ Component: CompletedFilterContext })],
 
@@ -109,11 +112,6 @@ export default {
             },
         },
 
-        sveltekit_experimental: {
-            state: { page: { data } },
-            navigation: firstLoad,
-
-            hrefs: { "^#/": opensItsStory, "^https?://": opensItsSite },
-        },
+        page: { data },
     },
 };
