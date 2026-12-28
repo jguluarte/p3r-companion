@@ -10,7 +10,7 @@ export function domSearch(root, selector) {
 
 export const fitsThisScreen = (Layout) => matchMedia(Layout.screen).matches;
 
-export class CheckedLayout {
+export class LayoutTest {
     #name;
 
     constructor({ name }) {

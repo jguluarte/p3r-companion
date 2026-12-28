@@ -13,11 +13,11 @@ import {
 import {
     domSearch,
     ListLayout,
-    CheckedLayout,
+    LayoutTest,
     fitsThisScreen,
-} from "@components/stories/checked-layout.js";
+} from "@components/stories/layout-test.js";
 
-class PersonaEntry extends CheckedLayout {
+class PersonaEntry extends LayoutTest {
     constructor(entry, persona) {
         super(persona);
 

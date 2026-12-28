@@ -15,11 +15,11 @@ import {
 import {
     domSearch,
     ListLayout,
-    CheckedLayout,
+    LayoutTest,
     fitsThisScreen,
-} from "@components/stories/checked-layout.js";
+} from "@components/stories/layout-test.js";
 
-class SkillLayout extends CheckedLayout {
+class SkillEntry extends LayoutTest {
     constructor(entry, skill) {
         super(skill);
 
@@ -65,7 +65,7 @@ class SkillLayout extends CheckedLayout {
     }
 }
 
-class SkillNarrowerThanTablet extends SkillLayout {
+class EntryNarrowerThanTablet extends SkillEntry {
     static get screen() {
         return narrowerThan("--tablet");
     }
@@ -86,7 +86,7 @@ class SkillNarrowerThanTablet extends SkillLayout {
     }
 }
 
-class SkillWiderThanTablet extends SkillLayout {
+class EntryWiderThanTablet extends SkillEntry {
     static get screen() {
         return widerThan("--tablet");
     }
@@ -104,17 +104,17 @@ class SkillWiderThanTablet extends SkillLayout {
     }
 }
 
-const narrowestFirst = [SkillNarrowerThanTablet, SkillWiderThanTablet];
+const narrowestFirst = [EntryNarrowerThanTablet, EntryWiderThanTablet];
 
 export function listOnThisScreen(root, skills) {
-    const Skill = narrowestFirst.find(fitsThisScreen);
+    const Entry = narrowestFirst.find(fitsThisScreen);
     const entries = [...root.querySelectorAll("skill-list > skill")];
 
     return new ListLayout(
         entries.map((entry) => {
             const { textContent: name } = domSearch(entry, "name");
 
-            return new Skill(entry, skills.get(name));
+            return new Entry(entry, skills.get(name));
         }),
     );
 }
