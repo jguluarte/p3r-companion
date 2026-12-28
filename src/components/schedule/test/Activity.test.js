@@ -59,7 +59,7 @@ describe("an activity", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("tags it for the stylesheet to colour by type", () => {
+    test("is tagged for the stylesheet to colour by type", () => {
         render(Activity, { props: { activity: fixture.findKey } });
 
         expect(screen.getByText("request").dataset.type).toBe("request");
@@ -72,7 +72,7 @@ describe("an activity", () => {
         expect(screen.getByText("octopia").matches(".location")).toBe(false);
     });
 
-    test("carries its flags for the stylesheet to style the activity", () => {
+    test("carries its flags for the stylesheet to style it", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
         const name = "money Sell all materials (under ¥40,000 total? reload)";
@@ -165,11 +165,11 @@ describe("an activity", () => {
     });
 });
 
-describe("completing an activity from its checkbox", () => {
+describe("an activity's checkbox", () => {
     const activity = fixture.buyTakoyaki;
     const name = "strip mall octopia Buy Weird Takoyaki";
 
-    test("is checked off once the activity is completed", () => {
+    test("is checked once the activity is completed", () => {
         const { activities } = page.data.game;
 
         activities.complete(activity);
@@ -178,7 +178,7 @@ describe("completing an activity from its checkbox", () => {
         expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
     });
 
-    test("completes the activity when it's checked off", async () => {
+    test("completes the activity when it's checked", async () => {
         const { activities } = page.data.game;
 
         render(Activity, { props: { activity }, context });
@@ -199,7 +199,7 @@ describe("completing an activity from its checkbox", () => {
 });
 
 describe("an activity's answers", () => {
-    test("are grouped under their activity for a screen reader", () => {
+    test("are grouped under its words for a screen reader", () => {
         const activity = fixture.multiAnswerActivity;
         render(Activity, { props: { activity } });
 
@@ -241,7 +241,7 @@ describe("an activity's answers", () => {
         expect(or.nextElementSibling).toBe(second);
     });
 
-    test("can't share an activity with the Personas its view draws", () => {
+    test("can't sit beside the Personas its view draws", () => {
         const havePixie = { ...fixture.havePixie, answers: [2, 1] };
         const activity = new model.Compendium(havePixie);
 
@@ -278,7 +278,7 @@ describe("a completed activity", () => {
     });
 });
 
-describe("giving an answer from its checkbox", () => {
+describe("an answer's checkbox", () => {
     const activity = fixture.multiAnswerActivity;
     const [answer] = activity.answers;
 
@@ -524,8 +524,8 @@ describe("a Persona on an activity", () => {
     });
 });
 
-describe("registering a Persona from its checkbox", () => {
-    test("is checked off once the Persona is registered", () => {
+describe("a Persona's checkbox", () => {
+    test("is checked once the Persona is registered", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -535,7 +535,7 @@ describe("registering a Persona from its checkbox", () => {
         expect(checkbox.checked).toBe(true);
     });
 
-    test("registers the Persona when it's checked off", async () => {
+    test("registers the Persona when it's checked", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const checkbox = getPixieCheckbox();
@@ -566,7 +566,7 @@ describe("registering a Persona from its checkbox", () => {
         expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
 
-    test("is registered on every activity that names it", async () => {
+    test("is checked on every activity that names its Persona", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
@@ -591,7 +591,7 @@ describe("a Persona on its activity", () => {
         expect(isAcquired(getPixieCheckbox())).toBe(true);
     });
 
-    test("stays on its activity until its row has closed", async () => {
+    test("isn't acquired until its row has closed", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         await fireEvent.click(getPixieCheckbox());
