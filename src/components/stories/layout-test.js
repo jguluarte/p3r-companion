@@ -8,7 +8,7 @@ export function domSearch(root, selector) {
     return element;
 }
 
-export const fitsThisScreen = (Layout) => matchMedia(Layout.screen).matches;
+export const fitsThisScreen = (Test) => matchMedia(Test.screen).matches;
 
 export class LayoutTest {
     #name;
