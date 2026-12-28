@@ -1407,6 +1407,9 @@
 - name: Thoth
   arcana: hierophant
   level: 40
+  prerequisite:
+    # Book of the Ancients
+    activity: 7-9_request-78
   stats:
     strength: 20
     magic: 40
@@ -1428,6 +1431,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-thoth-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
     - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Mishaguji
   arcana: hierophant
   level: 48
