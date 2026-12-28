@@ -96,6 +96,13 @@ Agents that reviewed these names as he would had passed them, because they
 asked whether a name could be worked out. The test is whether it reads
 naturally on its own, before any explanation.
 
+### Plain, when it means default
+
+The same stories called an activity with nothing extra on it "plain", in
+`isPlain` and `plainKeys` (PR #369). They became `isDefault` and `keys`. The
+owner: "don't use the word `plain` for things when `default` is more
+accurate?" The story showing that activity was already named Default.
+
 ## Noticing the drift
 
 Before naming, ask what the app is built around, in the player's words:
