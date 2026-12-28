@@ -176,6 +176,7 @@
 -->
 <Story
     name="Name over a profile strip"
+    args={{ name: longestName.name }}
     decorators={[defaultViewport]}
     play={headerPassesItsLayoutChecks}
 />
