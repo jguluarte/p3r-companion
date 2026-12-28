@@ -1,3 +1,6 @@
+@use "widths" as WIDTHS;
+@use "heights" as HEIGHTS;
+
 $page-width-desktop: 1400px;
 
 $page-inset: 24px;
@@ -27,6 +30,14 @@ $touch-target: 44px;
 @mixin taller-than($height) {
     @media (height >= $height) {
         @content;
+    }
+}
+
+@mixin tablet-or-larger {
+    @include wider-than(WIDTHS.$tablet) {
+        @include taller-than(HEIGHTS.$phone-wide) {
+            @content;
+        }
     }
 }
 

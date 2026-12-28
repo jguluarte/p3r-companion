@@ -1,7 +1,5 @@
 @use "colors" as COLOR;
 @use "layout" as *;
-@use "widths" as WIDTHS;
-@use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
 
@@ -17,11 +15,9 @@
 
     border-bottom: $rule;
 
-    @include wider-than(WIDTHS.$tablet) {
-        @include taller-than(HEIGHTS.$phone-wide) {
-            &:has(+ search) {
-                border-bottom: none;
-            }
+    @include tablet-or-larger {
+        &:has(+ search) {
+            border-bottom: none;
         }
     }
 }
@@ -32,15 +28,13 @@
 
     order: -1;
 
-    @include wider-than(WIDTHS.$tablet) {
-        @include taller-than(HEIGHTS.$phone-wide) {
-            order: 0;
-            position: sticky;
-            top: calc(var(--header-height) + $touch-target);
-            z-index: $sticky-layer;
+    @include tablet-or-larger {
+        order: 0;
+        position: sticky;
+        top: calc(var(--header-height) + $touch-target);
+        z-index: $sticky-layer;
 
-            border-bottom: $rule;
-        }
+        border-bottom: $rule;
     }
 }
 
