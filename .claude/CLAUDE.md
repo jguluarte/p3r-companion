@@ -130,8 +130,8 @@ has picked up yet.
 
 A PR that changes what the page shows needs no screenshots, as long as he can
 see it in a browser: "screenshots aren't needed as long as I can see a browser
-preview". When he asks about one, build it and show it in his Browser pane, as
-"Showing him pages" in `~/.claude/CLAUDE.md` says.
+preview". When he asks about one, build it and give him its link, never open
+it, as "Showing him pages" in `~/.claude/CLAUDE.md` says.
 
 ## How the page is tested
 
