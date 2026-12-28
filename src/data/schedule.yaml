@@ -421,8 +421,6 @@
       text: Accept the Elizabeth request and create a Persona at level 13+
     - request: 6
       text: Accept the Elizabeth request and create a Persona with Kouha
-    - request: 17
-      text: Accept the Elizabeth request and create an Oberon with Mazio
     - flags: [money, optional]
       location: paulownia mall
       sub_location: club escapade
@@ -606,6 +604,8 @@
       rank: 6
       answers: [2]
   evening:
+    - request: 17
+      text: Accept the Elizabeth request and create an Oberon with Mazio
     - type: stat
       stat: academics
       location: strip mall
@@ -1381,8 +1381,6 @@
       text: Accept the Elizabeth request
     - request: 34
       text: Accept the Elizabeth request and create a Persona with Torrent Shot
-    - request: 35
-      text: Accept the Elizabeth request and create a Mothman with Agilao
     - location: paulownia mall
       sub_location: pharmacy
       text: Buy 4 Super Cat Food
@@ -1730,6 +1728,8 @@
       text: Accept Yuko's phone invite
       answers: [3]
   evening:
+    - request: 35
+      text: Accept the Elizabeth request and create a Mothman with Agilao
     - type: social
       arcana: devil
       text: Tanaka
@@ -2226,8 +2226,6 @@
       text: Class answer
       answers: ["to reveal a secret"]
   after_school:
-    - request: 63
-      text: Accept the Elizabeth request and create a Rangda at level 54+
     - type: social
       arcana: lovers
       text: Yukari
@@ -2539,9 +2537,8 @@
       rank: 8
       answers: [2, 2]
   evening:
-    - request: 72
-      text: >-
-        Accept the Elizabeth request and create a Daisoujou with Regenerate 3
+    - request: 63
+      text: Accept the Elizabeth request and create a Rangda at level 54+
     - flags: [hangout]
       text: Read with Fuuka
 
@@ -3334,8 +3331,9 @@
     - character: ryoji
       episode: 3
   evening:
-    - request: 87
-      text: Accept the Elizabeth request for a Loki at level 75+
+    - request: 72
+      text: >-
+        Accept the Elizabeth request and create a Daisoujou with Regenerate 3
     - flags: [hangout]
       text: "Fuuka: garden with her"
 
@@ -3712,7 +3710,7 @@
   evening:
     - id: 12-30_request-87
       request: 87
-      text: Create a Loki at level 75+ and turn in the Elizabeth request
+      text: Accept the Elizabeth request and create a Loki at level 75+
     - story: true
       text: Story event
       trophy: A Newfound Strength
