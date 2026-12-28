@@ -6,9 +6,11 @@
 
     const filter = new NameFilter();
 
-    function matches(recipe) {
-        return !filterBy || filter.matchesAny(...filterBy(recipe));
-    }
+    const matches = (recipe) => filter.matchesAny(...filterBy(recipe));
+
+    const listed = $derived(
+        filterBy ? recipes.filter(matches) : recipes
+    );
 </script>
 
 <group {...panel}>
@@ -22,9 +24,11 @@
         <intro>{intro}</intro>
     {/if}
 
-    {#each recipes.filter(matches) as recipe (recipe)}
+    {#each listed as recipe (recipe)}
         {@render row(recipe)}
-    {:else}
-        <none>None</none>
     {/each}
+
+    {#if !listed.length}
+        <none>None</none>
+    {/if}
 </group>

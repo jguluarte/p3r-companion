@@ -31,7 +31,9 @@
 
     {#each personas as persona (persona.name)}
         <Persona {persona} />
-    {:else}
-        <none>None</none>
     {/each}
+
+    {#if !personas.length}
+        <none>None</none>
+    {/if}
 </persona-list>

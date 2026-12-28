@@ -1,6 +1,6 @@
 <script>
-    import { collapse } from "./completed-filter.svelte.js";
     import TimeOfDay from "@components/TimeOfDay.svelte";
+    import { collapse } from "./completed-filter.svelte.js";
 
     let { timeOfDay, control, children } = $props();
 </script>
