@@ -2,9 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import {
         dayOf,
         firstLine,
@@ -13,6 +11,7 @@
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
+    import { loadGameWith } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/personas",
@@ -34,12 +33,7 @@
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
-    function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-
-        data.game = new Game({ saveFile, schedule: registering.activities });
-    }
+    const loadGame = loadGameWith({ schedule: registering.activities });
 
     const acquired = (save) => {
         const timeline = new Timeline([registering]);

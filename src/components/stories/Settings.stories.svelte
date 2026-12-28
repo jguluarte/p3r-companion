@@ -4,30 +4,17 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { fool } from "@js/arcana/test/fixtures.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import { april21, foolRank1 } from "@js/schedule/test/fixtures.js";
 
+    import { loadGameWith } from "./game.js";
     import Header from "../Header.svelte";
-
-    function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-
-        data.game = new Game({
-            arcana: parameters.arcana,
-            bondRankUps: parameters.bondRankUps,
-            schedule: april21.activities,
-            saveFile,
-        });
-    }
 
     const { Story } = defineMeta({
         title: "settings",
         component: Header,
         render: withItsGame,
-        beforeEach: loadGame,
+        beforeEach: loadGameWith({ schedule: april21.activities }),
         args: { showActiveSchedule() {} },
         play: openSettings,
         ...defaultView(),
@@ -37,11 +24,12 @@
     const showingDLCPersonas = { save: { show_dlc_personas: true } };
     const showingAll = { save: { show_all: true } };
 
-    const foolFormed = {
+    const foolFormed = { save: { log: [foolRank1.id] } };
+    const loadFoolBond = loadGameWith({
         arcana: [fool],
         bondRankUps: [foolRank1],
-        save: { log: [foolRank1.id] },
-    };
+        schedule: april21.activities,
+    });
 
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const savedLastNight = { save: { last_modified: lastNight } };
@@ -74,4 +62,8 @@
     parameters={showingAll}
 />
 
-<Story name="Social Bond formed" parameters={foolFormed} />
+<Story
+    name="Social Bond formed"
+    parameters={foolFormed}
+    beforeEach={loadFoolBond}
+/>

@@ -11,12 +11,11 @@
         onOfferedScreen,
     } from "@viewport";
 
-    import { Game } from "@js/core/game.svelte.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import PersonaDetail from "../PersonaDetail.svelte";
+    import { loadGameWith } from "@components/stories/game.js";
     import {
         onPage,
         onItsPage,
@@ -77,17 +76,11 @@
         fixture.blackFrost,
     ];
 
-    async function loadRecipes({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const arcanaChart = await loadArcanaChartFromYAML();
-
-        data.game = new Game({
-            personas: inEachOthersRecipes,
-            arcanaChart,
-            schedule: data.timeline.activities,
-            saveFile: new SaveFile(),
-        });
-    }
+    const loadRecipes = loadGameWith({
+        personas: inEachOthersRecipes,
+        arcanaChart: await loadArcanaChartFromYAML(),
+        schedule: personaPage.data.timeline.activities,
+    });
 
     const withSpecialRecipe = { name: fixture.blackFrost.name };
 </script>

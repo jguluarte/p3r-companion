@@ -8,12 +8,11 @@
 
     import { defaultView } from "@viewport";
     import { Arcana } from "@js/arcana/arcana.js";
-    import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
 
     import SocialPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { loadGameWith } from "@components/stories/game.js";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
@@ -32,17 +31,11 @@
         return bondRankUps.slice(0, bondRankUps.findIndex(isNextBond));
     };
 
-    function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-
-        data.game = new Game({
-            arcana,
-            bondRankUps,
-            schedule: timeline.activities,
-            saveFile,
-        });
-    }
+    const loadGame = loadGameWith({
+        arcana,
+        bondRankUps,
+        schedule: timeline.activities,
+    });
 
     const socialPage = { route: { id: "/social" } };
 

@@ -2,11 +2,10 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import { raw, dayWith, dayOfFirst } from "@js/schedule/test/fixtures.js";
 
     import { onTheirDays } from "./Activity.stories.svelte";
+    import { loadGameWith } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/bond",
@@ -27,14 +26,6 @@
     const [withAnswers] = answers.days[0].activities;
     const [firstAnswer] = withAnswers.answers;
 
-    function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-        const schedule = answers.days[0].activities;
-
-        data.game = new Game({ saveFile, schedule });
-    }
-
     const firstAnswerGiven = { save: { given_answers: [firstAnswer.id] } };
 
     const steps = { days: [dayWith(raw.streetMusician)] };
@@ -47,6 +38,6 @@
     name="An answer given"
     args={answers}
     parameters={firstAnswerGiven}
-    beforeEach={loadGame}
+    beforeEach={loadGameWith({ schedule: [withAnswers] })}
 />
 <Story name="Steps" args={steps} />
