@@ -20,11 +20,6 @@ export const stayAwake = {
     text: "Stay awake in class",
 };
 
-export const buyWeapons = {
-    flags: [FLAG.warning],
-    text: "Buy weapons after the arcade",
-};
-
 export const buyTakoyaki = {
     location: LOCATION["strip mall"],
     sub_location: "octopia",
