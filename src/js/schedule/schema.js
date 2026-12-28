@@ -25,10 +25,6 @@ function localDay(date) {
 // *****************************
 // Fields
 
-function enumOf(...lists) {
-    return z.enum(Object.assign({}, ...lists));
-}
-
 const auto = (v) => z.literal(v).default(v);
 const StringList = listify(z.string());
 

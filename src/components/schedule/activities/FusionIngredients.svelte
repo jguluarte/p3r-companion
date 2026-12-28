@@ -46,7 +46,7 @@
 >
     <header {id}><PersonaLink {persona} /></header>
 
-    {#each recipes as recipe}
+    {#each recipes as recipe (recipe)}
         <Recipe ingredients={recipe} />
     {:else}
         <none>No recipe yet with the Personas you've unlocked</none>

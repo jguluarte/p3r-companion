@@ -1,21 +1,41 @@
 <script module>
+    import jsyaml from "js-yaml";
     import { userEvent } from "storybook/test";
+    import skillsYaml from "@data/skills.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
 
     import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
+    import { Skill } from "@js/skill/skill.js";
+    import { earliestPersonas } from "@routes/personas/stories/PersonasPage.stories.svelte";
 
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
 
-    const onSkills = { state: { page: { route: { id: "/skills" } } } };
+    const everySkill = Object.entries(jsyaml.load(skillsYaml)).map(
+        ([name, yaml]) => Skill.fromYAML(name, yaml),
+    );
+
+    const isLearnedEarly = ({ name }) =>
+        earliestPersonas.some((persona) => persona.levelFor(name));
+
+    const earliestSkills = new Map(
+        everySkill.filter(isLearnedEarly).map((skill) => [skill.name, skill]),
+    );
+
+    const skillsPage = {
+        route: { id: "/skills" },
+        data: { skills: earliestSkills },
+    };
 
     const { Story } = defineMeta({
         title: "skills",
         render: onItsPage,
-        ...defaultView({ sveltekit_experimental: onSkills }),
+        ...defaultView({
+            sveltekit_experimental: { state: { page: skillsPage } },
+        }),
     });
 
     async function sortByCostDearestFirst({ canvas }) {

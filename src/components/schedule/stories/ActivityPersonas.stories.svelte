@@ -39,13 +39,18 @@
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
-    const acquired = (save) => {
-        const saveFile = new SaveFile({ save });
-        const game = new Game({ saveFile, schedule: registering.activities });
-        const timeline = new Timeline([registering]);
-        const page = { data: { game, timeline, personas: byName } };
+    function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: parameters.save });
 
-        return { sveltekit_experimental: { state: { page } } };
+        data.game = new Game({ saveFile, schedule: registering.activities });
+    }
+
+    const acquired = (save) => {
+        const timeline = new Timeline([registering]);
+        const page = { data: { timeline, personas: byName } };
+
+        return { save, sveltekit_experimental: { state: { page } } };
     };
 </script>
 
@@ -58,6 +63,7 @@
 <Story
     name="Pixie registered, settings.shouldShowCompleted = true;"
     parameters={acquired(pixieShown)}
+    beforeEach={loadGame}
     asChild
 >
     <main>
@@ -65,7 +71,12 @@
     </main>
 </Story>
 
-<Story name="Pixie registered" parameters={acquired(pixieRegistered)} asChild>
+<Story
+    name="Pixie registered"
+    parameters={acquired(pixieRegistered)}
+    beforeEach={loadGame}
+    asChild
+>
     <main>
         <Month days={[registering]} />
     </main>

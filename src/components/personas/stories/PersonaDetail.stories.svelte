@@ -26,7 +26,6 @@
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
-    const saveFile = new SaveFile({ save });
     const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
 
     const jackFrostWithPrerequisites = Persona.fromYAML({
@@ -93,7 +92,7 @@
             personas,
             arcanaChart,
             schedule: april21.activities,
-            saveFile,
+            saveFile: new SaveFile({ save }),
         });
     }
 

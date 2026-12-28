@@ -22,18 +22,23 @@
         fixture.jackFrost,
     ];
 
-    const game = new Game({ personas, schedule: april21.activities });
+    function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+
+        data.game = new Game({ personas, schedule: april21.activities });
+    }
 
     const partyMemberSkill = Skill.fromYAML("Practice Swing", {
         type: SKILL_TYPE.almighty,
         cost: "Theurgy gauge",
     });
 
-    const skillPage = { route: { id: "/skills/[name]" }, data: { game } };
+    const skillPage = { route: { id: "/skills/[name]" } };
 
     const { Story } = defineMeta({
         title: "skills/detail",
         render: onItsPage,
+        beforeEach: loadGame,
         ...defaultView({
             sveltekit_experimental: { state: { page: skillPage } },
         }),
@@ -52,7 +57,9 @@
 
 {#snippet onPage(skill)}
     <Layout data={page.data}>
-        <SkillPage data={{ skill, personas: fixture.personas, game }} />
+        <SkillPage
+            data={{ skill, personas: fixture.personas, game: page.data.game }}
+        />
     </Layout>
 {/snippet}
 

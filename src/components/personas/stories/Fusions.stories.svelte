@@ -30,11 +30,11 @@
     const specialFusion = { persona: fixture.blackFrost };
 
     const save = { persona: registered };
-    const saveFile = new SaveFile({ save });
     const page = { data: {} };
 
     async function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save });
         const arcanaChart = await loadArcanaChartFromYAML();
 
         data.game = new Game({ personas, arcanaChart, saveFile });

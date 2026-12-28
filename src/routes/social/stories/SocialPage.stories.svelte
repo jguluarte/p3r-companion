@@ -32,43 +32,46 @@
         return bondRankUps.slice(0, bondRankUps.findIndex(isNextBond));
     };
 
-    const gameWith = (completed, save) => {
-        const game = new Game({
+    function loadGame({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const saveFile = new SaveFile({ save: parameters.save });
+
+        data.game = new Game({
             arcana,
             bondRankUps,
             schedule: timeline.activities,
-            saveFile: new SaveFile({ save }),
+            saveFile,
         });
+    }
 
-        completed.forEach((line) => game.activities.complete(line));
+    const socialPage = { route: { id: "/social" } };
 
-        return game;
+    const logOf = (rankUps) => rankUps.map(({ id }) => id);
+
+    const oneBond = { save: { log: logOf(rankUpsFormingBonds(1)) } };
+    const everyBondShown = { save: { show_all_social: true } };
+    const twoBonds = { save: { log: logOf(rankUpsFormingBonds(2)) } };
+    const twoBondsRewarded = {
+        save: {
+            log: logOf(rankUpsFormingBonds(2)),
+            show_bond_rewards: true,
+        },
     };
-
-    const onSocial = (game) => {
-        const socialPage = { route: { id: "/social" }, data: { game } };
-
-        return { sveltekit_experimental: { state: { page: socialPage } } };
+    const allMaxed = {
+        save: { log: logOf(bondRankUps), show_bond_rewards: true },
     };
+    const aprilBondsFormed = { save: { log: logOf(aprilRankUps) } };
 
-    const showingAll = { show_all_social: true };
-    const showingRewards = { show_bond_rewards: true };
-
-    const empty = gameWith([]);
-    const oneBond = gameWith(rankUpsFormingBonds(1));
-    const everyBondShown = gameWith([], showingAll);
-    const twoBonds = gameWith(rankUpsFormingBonds(2));
-    const twoBondsRewarded = gameWith(rankUpsFormingBonds(2), showingRewards);
-    const allMaxed = gameWith(bondRankUps, showingRewards);
-    const aprilBondsFormed = gameWith(aprilRankUps);
-
-    export { arcana, aprilBondsFormed };
+    export { arcana, aprilBondsFormed, loadGame };
 
     const { Story } = defineMeta({
         title: "socialBonds",
         render: onItsPage,
-        excludeStories: ["arcana", "aprilBondsFormed"],
-        ...defaultView(),
+        beforeEach: loadGame,
+        excludeStories: ["arcana", "aprilBondsFormed", "loadGame"],
+        ...defaultView({
+            sveltekit_experimental: { state: { page: socialPage } },
+        }),
     });
 </script>
 
@@ -78,25 +81,22 @@
     </Layout>
 {/snippet}
 
-<Story name="Empty" parameters={onSocial(empty)} />
+<Story name="Empty" />
 
-<Story name="One bond visible" parameters={onSocial(oneBond)} />
+<Story name="One bond visible" parameters={oneBond} />
 
 <Story
     name="settings.spoilers.shouldShowAllSocial = true;"
-    parameters={onSocial(everyBondShown)}
+    parameters={everyBondShown}
 />
 
-<Story name="Two bonds visible" parameters={onSocial(twoBonds)} />
+<Story name="Two bonds visible" parameters={twoBonds} />
 
 <Story
     name="settings.spoilers.shouldShowBondRewards = true;"
-    parameters={onSocial(twoBondsRewarded)}
+    parameters={twoBondsRewarded}
 />
 
-<Story
-    name="All bonds maxed, rewards visible"
-    parameters={onSocial(allMaxed)}
-/>
+<Story name="All bonds maxed, rewards visible" parameters={allMaxed} />
 
-<Story name="April's bonds formed" parameters={onSocial(aprilBondsFormed)} />
+<Story name="April's bonds formed" parameters={aprilBondsFormed} />
