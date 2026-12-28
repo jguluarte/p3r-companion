@@ -259,39 +259,39 @@ export class DropsFlushLeft extends LayoutCheck {
     }
 }
 
-class StartsSpaced extends LayoutCheck {
+class StartsAtDistance extends LayoutCheck {
     constructor(box, other, { by }) {
         super(box, other);
 
-        this.space = by;
+        this.distance = by;
     }
 }
 
-export class StartsAfter extends StartsSpaced {
+export class StartsAfter extends StartsAtDistance {
     failureOf(box, other) {
         if (!box.isBeside(other)) return;
 
         const gap = box.left - other.right;
 
-        if (Math.abs(gap - this.space) <= HALF_PIXEL) return;
+        if (Math.abs(gap - this.distance) <= HALF_PIXEL) return;
 
         const side = gap < 0 ? "before" : "after";
         const start = `${px(gap)} ${side} ${other.name}'s end`;
 
-        return `${box.name} starts ${start}, not ${px(this.space)} after`;
+        return `${box.name} starts ${start}, not ${px(this.distance)} after`;
     }
 }
 
-export class StartsBelow extends StartsSpaced {
+export class StartsBelow extends StartsAtDistance {
     failureOf(box, above) {
         const gap = box.top - above.bottom;
 
-        if (Math.abs(gap - this.space) <= HALF_PIXEL) return;
+        if (Math.abs(gap - this.distance) <= HALF_PIXEL) return;
 
         const side = gap < 0 ? "above" : "below";
         const start = `${px(gap)} ${side} ${above.name}'s bottom`;
 
-        return `${box.name} starts ${start}, not ${px(this.space)} below`;
+        return `${box.name} starts ${start}, not ${px(this.distance)} below`;
     }
 }
 
