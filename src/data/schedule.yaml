@@ -3387,7 +3387,7 @@
       arcana: empress
       text: Mitsuru
       rank: 5
-      answers: [2, 1, 2]
+      answers: [2, 2, 2]
   evening:
     - location: dorm
       text: "Dorm computer: History Website Note"
