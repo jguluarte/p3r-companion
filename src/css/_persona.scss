@@ -460,7 +460,7 @@ main {
 
             columns,
             move {
-                @include table-grid;
+                @include standard-grid;
             }
 
             level,

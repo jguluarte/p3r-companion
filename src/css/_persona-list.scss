@@ -35,7 +35,7 @@ persona-list {
     columns,
     search,
     persona {
-        @include table-grid;
+        @include standard-grid;
     }
 
     arcana {
