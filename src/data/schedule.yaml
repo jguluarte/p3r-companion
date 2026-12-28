@@ -3029,6 +3029,7 @@
       text: Accept the Elizabeth request
     - id: 11-6_after-school
       request: 96
+      flags: [missable]
       text: Talk to the friendly student by the persimmon tree
     - type: social
       arcana: temperance
@@ -3176,6 +3177,7 @@
       text: Kyoto souvenir shop items
     - id: 11-17_evening_request
       request: 96
+      flags: [missable]
       text: Buy all the Kyoto vending machine items
 
 - date: 2009-11-18
