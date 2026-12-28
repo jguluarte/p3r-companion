@@ -10,7 +10,7 @@ export class CompletedFilter {
 
     #game;
     #timeouts = new SvelteMap();
-    #dayShowingCompleted = $state(null);
+    #expandedDay = $state(null);
 
     constructor(currentGame) {
         this.#game = $derived.by(currentGame);
@@ -41,54 +41,48 @@ export class CompletedFilter {
         const areCompletedHidden = !this.#game.settings.shouldShowCompleted;
         const hasCompleted = this.countCompleted(day) > 0;
 
-        return areCompletedHidden && hasCompleted && this.isCurrentDay(day);
+        return areCompletedHidden && hasCompleted && this.isToday(day);
     }
 
-    isCurrentDay = ({ date }) => date.getTime() === this.#currentDay;
+    isToday = ({ date }) => date.getTime() === this.#today;
 
     countCompleted(day) {
-        const counts = day.activities.map(this.#countActivity);
+        const counts = day.activities.map(this.#countCompletedParts);
 
         return counts.reduce((total, count) => total + count, 0);
     }
 
-    get isShowingCompleted() {
-        return this.#dayShowingCompleted === this.#currentDay;
+    get isTodayExpanded() {
+        return this.#expandedDay === this.#today;
     }
 
     showCompleted() {
-        this.#dayShowingCompleted = this.#game.date.getTime();
+        this.#expandedDay = this.#today;
     }
 
     hideCompleted() {
-        this.#dayShowingCompleted = null;
+        this.#expandedDay = null;
     }
 
     shouldShowCompleted = (activity) => {
-        const isOnShownDay =
-            this.isShowingCompleted && this.isCurrentDay(activity);
+        if (this.#game.settings.shouldShowCompleted) return true;
 
-        return this.#game.settings.shouldShowCompleted || isOnShownDay;
+        return this.isTodayExpanded && this.isToday(activity);
     };
 
     #isCompleted = (activity) => this.#game.isCompleted(activity);
 
-    #shouldStayInPlace = (activity) => {
-        const isAhead = !this.#hasReached(activity);
+    #shouldStayInPlace = (activity) =>
+        this.#isAhead(activity) && !activity.personas;
 
-        return isAhead && !activity.personas;
-    };
-
-    // nothing past an activity whose hiding is delayed moves until the
-    // delay ends
-    #hasReached = (activity) => {
+    #isAhead = (activity) => {
         const delayed = [...this.#timeouts.keys()];
         const isAfterDelayed = delayed.some((other) => activity.isAfter(other));
 
-        return this.#game.hasReached(activity) && !isAfterDelayed;
+        return isAfterDelayed || !this.#game.hasReached(activity);
     };
 
-    #countActivity = (activity) => {
+    #countCompletedParts = (activity) => {
         if (this.#shouldStayInPlace(activity)) return 0;
         if (this.#isCompleted(activity)) return 1;
 
@@ -97,13 +91,11 @@ export class CompletedFilter {
         return this.#game.compendium.countRegistered(personas);
     };
 
-    // the day shown keeps its place while hiding an activity just completed
-    // on it is delayed, so the whole day leaves together
-    get #currentDay() {
-        const shownDay = this.#dayShowingCompleted;
-        const gameDay = this.#game.date.getTime();
+    get #today() {
+        const expandedDay = this.#expandedDay;
+        const isStillToday = this.#isHiding(expandedDay);
 
-        return this.#isHiding(shownDay) ? shownDay : gameDay;
+        return isStillToday ? expandedDay : this.#game.date.getTime();
     }
 
     #isHiding = (day) => {
