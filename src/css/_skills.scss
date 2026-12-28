@@ -204,7 +204,7 @@ main {
 
         type {
             @include skill-type(18px);
-            font-size: $body-size;
+            font-size: $font-size-primary;
         }
 
         cost {
@@ -269,7 +269,7 @@ main {
         }
 
         level {
-            @include figures($compact-size);
+            @include figures($font-size-compact);
             color: COLOR.$text-dim;
         }
 
