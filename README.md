@@ -60,12 +60,12 @@ skills, the Arcana, the fusion chart and the DLC. No number or link in it
 is invented, and each Persona lists the pages its values came from. A file
 with an entry that doesn't fit its shape stops the page from loading.
 
-The schedule follows PowerPyx's 100% walkthrough, and only covers sequencing
-(no boss strategies).
+The schedule draws on PowerPyx's 100% walkthrough and GameFAQs' walkthrough,
+and only covers sequencing (no boss strategies).
 
 The Persona values and each skill's type and cost draw on aqiu384's
 [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool), and
-some Personas also cite a GameFAQs guide.
+where sources disagree the data takes GameFAQs' value.
 
 ## How it is tested
 
