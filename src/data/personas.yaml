@@ -2137,7 +2137,7 @@
     light: "null"
     dark: weak
   moveset:
-    innate: [Hamaon, Infuriate, Makouga]
+    innate: [Makouga, Hamaon, Infuriate]
     43: Hama Boost
     44: Samarecarm
     46: Light Boost
@@ -2145,6 +2145,7 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442789
     - https://samurai-gamers.com/persona-3-reload/p3re-dominion-persona-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Throne
   arcana: justice
   level: 52
