@@ -1794,9 +1794,6 @@
 
 - date: 2009-08-08
   daytime:
-    - id: 8-8_request-49
-      request: 49
-      text: Accept the Elizabeth request and create a Persona at level 38+
     - type: social
       arcana: hanged man
       text: Maiko
@@ -2156,6 +2153,9 @@
         - Take Mitsuru's envelope to Shinjiro
         - Spend time with him
   evening:
+    - id: 8-8_request-49
+      request: 49
+      text: Accept the Elizabeth request and create a Persona at level 38+
     - type: stat
       stat: academics
       location: strip mall
