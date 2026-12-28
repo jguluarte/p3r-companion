@@ -66,9 +66,10 @@
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;
 
+        const { skills } = page.data;
         const tests = canvasTests(canvasElement);
 
-        await expect(tests).toHaveLength(page.data.skills.size);
+        await expect(tests).toHaveLength(skills.size);
 
         for (const test of tests) {
             await expect(test.failures).toEqual([]);
