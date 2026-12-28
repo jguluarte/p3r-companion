@@ -125,7 +125,7 @@ $card-border: $line-width solid
     color: COLOR.$text;
 }
 
-@mixin arcana-tag($size: 16px) {
+@mixin arcana-tag($size: $body-size) {
     display: inline-flex;
     align-items: baseline;
     gap: $tag-gap;

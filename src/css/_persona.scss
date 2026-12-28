@@ -267,7 +267,7 @@ main {
 
                 @include wider-than(WIDTHS.$phone-wide) {
                     $item-size: 18px;
-                    $label-size: 15px;
+                    $label-size: $compact-size;
 
                     arcana {
                         @include arcana-tag($item-size);

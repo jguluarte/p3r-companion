@@ -361,7 +361,7 @@ month {
                 &:is(#{$arcana}) {
                     opacity: OPACITY.$bright;
 
-                    @include arcana-tag($body-size);
+                    @include arcana-tag;
                     font-family: $note-serif;
                     font-style: italic;
                     font-weight: 600;
