@@ -30,18 +30,13 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    const page = { data: {} };
-
     const { Story } = defineMeta({
         title: "personas/detail/fusions",
         component: Fusions,
         render: inPersona,
         beforeEach: loadGameWith({ personas, arcanaChart }),
         args: { persona: fixture.jackFrost, role: "tabpanel" },
-        ...defaultView({
-            save: { persona: registered },
-            sveltekit_experimental: { state: { page } },
-        }),
+        ...defaultView({ save: { persona: registered } }),
     });
 </script>
 
