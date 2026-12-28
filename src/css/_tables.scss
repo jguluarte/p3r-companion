@@ -44,6 +44,12 @@
     }
 }
 
+@mixin shares-table-columns {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+}
+
 @mixin row($height) {
     align-items: center;
     min-height: $height;
