@@ -8,6 +8,7 @@
 
     import Header from "../Header.svelte";
     import { setUpGame } from "./game.js";
+    import { headerWithGame } from "./Settings.stories.svelte";
     import {
         onPage,
         personaPage,
@@ -17,7 +18,7 @@
     const { Story } = defineMeta({
         title: "header",
         component: Header,
-        render: withItsGame,
+        render: headerWithGame,
         args: { showActiveSchedule() {} },
         ...defaultView(),
     });
@@ -37,10 +38,6 @@
         window.scrollTo({ top, behavior: "instant" });
     }
 </script>
-
-{#snippet withItsGame(args)}
-    <Header {...args} game={page.data.game} />
-{/snippet}
 
 <Story
     name="Default"

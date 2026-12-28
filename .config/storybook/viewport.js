@@ -19,6 +19,8 @@ export const menuScreens = {
     computer,
 };
 
+export const narrowScreens = { iPhone, iPadPortrait, iPhoneLandscape };
+
 export const testScreens = { iPhone, iPadPortrait, computer };
 
 export const extraTestScreens = {
