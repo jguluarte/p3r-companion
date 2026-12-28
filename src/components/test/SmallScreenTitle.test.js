@@ -12,8 +12,10 @@ const card = createRawSnippet(() => ({
 
 let container;
 
-const asksForLessMotion = (matches) =>
-    vi.stubGlobal("matchMedia", () => ({ matches }));
+const { device } = window.happyDOM.settings;
+
+const setLessMotion = (lessMotion) =>
+    (device.prefersReducedMotion = lessMotion ? "reduce" : "no-preference");
 
 beforeEach(() => {
     const props = { name: jackFrost.name, card };
@@ -24,7 +26,7 @@ beforeEach(() => {
 beforeEach(() => vi.spyOn(window, "scrollTo").mockImplementation(() => {}));
 
 afterEach(cleanup);
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => setLessMotion(false));
 afterEach(() => vi.restoreAllMocks());
 
 describe("a page's name", () => {
@@ -57,7 +59,7 @@ describe("the small screen title", () => {
     });
 
     test("scrolls the page to its top when pressed", async () => {
-        asksForLessMotion(false);
+        setLessMotion(false);
 
         await fireEvent.click(container.querySelector("small-screen-title"));
 
@@ -68,7 +70,7 @@ describe("the small screen title", () => {
     });
 
     test("jumps to the top for a reader who asks for less motion", async () => {
-        asksForLessMotion(true);
+        setLessMotion(true);
 
         await fireEvent.click(container.querySelector("small-screen-title"));
 
@@ -79,8 +81,6 @@ describe("the small screen title", () => {
     });
 
     test("leaves the page where it is when its name is pressed", async () => {
-        asksForLessMotion(false);
-
         await fireEvent.click(container.querySelector("name"));
 
         expect(window.scrollTo).not.toHaveBeenCalled();

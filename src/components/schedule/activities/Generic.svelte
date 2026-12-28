@@ -13,6 +13,7 @@
     const completedFilter = getContext(CompletedFilter.key);
     const { story, tags, flags, steps, trophy } = $derived(activity);
 
+    // svelte-ignore state_referenced_locally
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
 

@@ -55,7 +55,6 @@ export const timelineOf = (...yamls) => {
 
 export const storyBattle = activityOf(raw.storyBattle);
 export const stayAwake = activityOf(raw.stayAwake);
-export const buyWeapons = activityOf(raw.buyWeapons);
 export const buyTakoyaki = activityOf(raw.buyTakoyaki);
 export const reachLevel = activityOf(raw.reachLevel);
 export const sellMaterials = activityOf(raw.sellMaterials);
