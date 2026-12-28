@@ -22,14 +22,14 @@
 
     const keys = ["id", "text", "location", "sub_location"];
 
-    const isPlain = (line) =>
+    const isDefault = (line) =>
         Object.keys(line).every((key) => keys.includes(key));
 
     const isFlagged = (flag) => (line) => line.flags?.includes(flag);
 
     const days = (isWanted) => ({ days: [dayOfFirst(isWanted)] });
 
-    const plain = days(isPlain);
+    const plain = days(isDefault);
     const answers = days((line) => line.answers && !line.arcana);
     const warning = days(isFlagged(FLAG.warning));
     const money = days(isFlagged(FLAG.money));
@@ -39,11 +39,11 @@
     const job = days((line) => line.job);
     const linkedEpisode = days((line) => line.episode);
 
-    const isPlainAtNight = ({ time, line }) =>
-        time === "dark_hour" && isPlain(line);
+    const isDefaultAtNight = ({ time, line }) =>
+        time === "dark_hour" && isDefault(line);
 
     const nights = Map.groupBy(
-        scheduleLines.filter(isPlainAtNight),
+        scheduleLines.filter(isDefaultAtNight),
         ({ date }) => date.getTime(),
     );
     const hasSeveral = (lines) => lines.length > 1;
