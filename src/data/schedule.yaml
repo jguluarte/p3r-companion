@@ -1127,7 +1127,7 @@
       arcana: fortune
       text: Keisuke
       rank: 4
-      answers: [1, 1]
+      answers: [2, 2]
   evening:
     - job: cafe
       location: paulownia mall
