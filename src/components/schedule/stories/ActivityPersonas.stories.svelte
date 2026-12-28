@@ -18,16 +18,16 @@
         ...defaultView(),
     });
 
-    const isPersonasLine = (rawActivity) => "personas" in rawActivity;
-    const isCompendiumLine = (rawActivity) =>
-        isPersonasLine(rawActivity) || "fusions" in rawActivity;
+    const hasPersonas = (rawActivity) => "personas" in rawActivity;
+    const isCompendiumActivity = (rawActivity) =>
+        hasPersonas(rawActivity) || "fusions" in rawActivity;
 
-    const personas = findScheduleDay(isPersonasLine);
+    const personas = findScheduleDay(hasPersonas);
 
-    const { date } = findScheduleEntry(isPersonasLine);
+    const { date } = findScheduleEntry(hasPersonas);
     const isOnThatNight = (entry) =>
         entry.date.getTime() === date.getTime() &&
-        isCompendiumLine(entry.rawActivity);
+        isCompendiumActivity(entry.rawActivity);
 
     const registering = createScheduleDay(
         ...scheduleEntries.filter(isOnThatNight),
@@ -36,7 +36,7 @@
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
-    const acquired = (save) => {
+    const createPage = (save) => {
         const timeline = new Timeline([registering]);
         const page = { data: { timeline } };
 
@@ -52,7 +52,7 @@
 
 <Story
     name="Pixie registered, settings.shouldShowCompleted = true;"
-    parameters={acquired(pixieShown)}
+    parameters={createPage(pixieShown)}
     beforeEach={setUpGame({ schedule: registering.activities })}
     asChild
 >
@@ -63,7 +63,7 @@
 
 <Story
     name="Pixie registered"
-    parameters={acquired(pixieRegistered)}
+    parameters={createPage(pixieRegistered)}
     beforeEach={setUpGame({ schedule: registering.activities })}
     asChild
 >
