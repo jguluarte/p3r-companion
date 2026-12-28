@@ -2686,6 +2686,7 @@
       text: Accept the Elizabeth request and walk around the mall with her
     - id: 10-12_request-78
       request: 78
+      location: strip mall
       text: >-
         The Elizabeth request, if it's open (30 requests done): accept it
         and visit Iwatodai Station with her
