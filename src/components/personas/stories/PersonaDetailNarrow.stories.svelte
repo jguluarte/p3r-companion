@@ -4,7 +4,7 @@
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { defaultView, narrowScreens, onOfferedScreen } from "@viewport";
+    import { defaultView, narrowScreens, showScreenFromMenu } from "@viewport";
 
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -12,8 +12,8 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import { setUpGame } from "@components/stories/game.js";
     import {
-        onPage,
-        onItsPage,
+        detailPage,
+        renderPage,
         personaPage,
         loadGame,
         jackFrostWithPrerequisites,
@@ -22,10 +22,10 @@
     const { Story } = defineMeta({
         title: "personas/detail/narrow",
         component: PersonaDetail,
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
-        decorators: [onOfferedScreen],
+        decorators: [showScreenFromMenu],
         ...defaultView({
             sveltekit_experimental: { state: { page: personaPage } },
             viewport: { options: narrowScreens },
@@ -63,7 +63,7 @@
         await expect(panel.querySelector("fusion")).toBeTruthy();
     }
 
-    const inEachOthersRecipes = [
+    const personas = [
         fixture.pixie,
         fixture.nekomata,
         fixture.silky,
@@ -78,12 +78,10 @@
     const arcanaChart = await loadArcanaChartFromYAML();
 
     const setUpRecipes = setUpGame({
-        personas: inEachOthersRecipes,
+        personas,
         arcanaChart,
         schedule: personaPage.data.timeline.activities,
     });
-
-    const withSpecialRecipe = { name: fixture.blackFrost.name };
 </script>
 
 <Story name="Battle" decorators={[tabsChooseStories]} />
@@ -95,16 +93,16 @@
     play={chooseFusionAsAComponent}
     asChild
 >
-    {@render onPage(fixture.jackFrost)}
+    {@render detailPage(fixture.jackFrost)}
 </Story>
 
 <Story
     name="Fusion special"
-    args={withSpecialRecipe}
+    args={{ name: fixture.blackFrost.name }}
     beforeEach={setUpRecipes}
     play={chooseFusion}
 />
 
 <Story name="Unmet prerequisites, Fusion" play={chooseFusion} asChild>
-    {@render onPage(jackFrostWithPrerequisites)}
+    {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
