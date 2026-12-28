@@ -582,7 +582,7 @@ describe("a Persona's checkbox", () => {
     });
 });
 
-describe("a Persona on its activity", () => {
+describe("a Persona with a checked checkbox", () => {
     test("is acquired from the start when it's registered", () => {
         page.data.game.compendium.register(pixie);
 

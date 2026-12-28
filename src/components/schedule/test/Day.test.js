@@ -62,7 +62,7 @@ describe("a Day", () => {
     });
 });
 
-describe("the current day's Show completed", () => {
+describe("today's Show completed", () => {
     const [stayAwake] = fixture.april21.activities;
     const stayAwakeLabel = { name: "academics school Stay awake in class" };
     const showCompleted = { name: "Show completed (1)" };
@@ -101,7 +101,7 @@ describe("the current day's Show completed", () => {
 
 describe("a completed activity ahead of the current time of day", () => {
     const [, reachFloor] = fixture.april21.activities;
-    const floorLabel = { name: "tartarus Reach floor 22" };
+    const reachFloorLabel = { name: "tartarus Reach floor 22" };
 
     beforeEach(() => {
         page.data.game = new Game({ schedule: fixture.april21.activities });
@@ -113,7 +113,9 @@ describe("a completed activity ahead of the current time of day", () => {
     test("stays on the day's card, completed", () => {
         render(Day, { props: { day: fixture.april21 }, context });
 
-        expect(screen.getByRole("checkbox", floorLabel).checked).toBe(true);
+        expect(screen.getByRole("checkbox", reachFloorLabel).checked).toBe(
+            true,
+        );
     });
 
     test("isn't offered by the day's Show completed", () => {

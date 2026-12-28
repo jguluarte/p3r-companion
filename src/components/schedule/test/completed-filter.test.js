@@ -22,8 +22,8 @@ beforeEach(() => {
     filter = new CompletedFilter(() => game);
 });
 
-describe("the current day", () => {
-    test("is the game's own day", () => {
+describe("today", () => {
+    test("is the game's date", () => {
         expect(filter.isCurrentDay(april21)).toBe(true);
     });
 
@@ -32,7 +32,7 @@ describe("the current day", () => {
     });
 });
 
-describe("the current day's Show completed", () => {
+describe("today's Show completed", () => {
     test("is offered while the day has completed activities hidden", () => {
         game.activities.complete(stayAwake);
 
@@ -100,14 +100,14 @@ describe("the shown completed, as hiding the last activity is delayed", () => {
         expect(april21.activities.filter(filter.shouldShow)).toHaveLength(0);
     });
 
-    test("stay on the current day until the delay ends", () => {
+    test("keep their day as today until the delay ends", () => {
         vi.advanceTimersByTime(HIDING_DELAY - 1);
 
         expect(filter.isCurrentDay(april21)).toBe(true);
         expect(filter.isCurrentDay(april22)).toBe(false);
     });
 
-    test("leave the next day as the current one when it ends", () => {
+    test("leave the next day as today when it ends", () => {
         vi.advanceTimersByTime(HIDING_DELAY);
 
         expect(filter.isCurrentDay(april21)).toBe(false);
@@ -123,7 +123,7 @@ describe("another day's Show completed", () => {
     });
 });
 
-describe("a completed activity on a day before the current one", () => {
+describe("a completed activity on a day before today", () => {
     beforeEach(() => {
         april21.activities.forEach((activity) =>
             game.activities.complete(activity),
@@ -156,7 +156,7 @@ describe("a completed activity at the current time of day", () => {
     });
 });
 
-describe("a completed activity at an earlier time of the current day", () => {
+describe("a completed activity at an earlier time today", () => {
     test("collapses into its day", () => {
         game.activities.complete(stayAwake);
 
@@ -165,7 +165,7 @@ describe("a completed activity at an earlier time of the current day", () => {
 });
 
 describe("a completed activity ahead of the current time of day", () => {
-    test("stays in place at a later time of the current day", () => {
+    test("stays in place at a later time today", () => {
         game.activities.complete(reachFloor);
 
         expect(filter.shouldShow(reachFloor)).toBe(true);
