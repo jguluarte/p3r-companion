@@ -80,6 +80,22 @@ Short names are the same fault at the smallest size: fields called `n`, `a`,
 `l` and `k` for a Persona's name, Arcana, level and kind. That is in
 `give-code-room-to-read.md`.
 
+### Yoda names
+
+A run of test helpers got names such as `entryOf`, `dayWith` and
+`onTheirDays` (PR #367). Each is half a phrase: it only makes sense once the
+reader has the argument and turns the words around. The owner: "The recent
+naming style you use is almost like yoda. If you write a variable as `...Of`
+-- that is your sign you need to do better with naming".
+
+A function says what it does, in the order people say it. In place of
+`onTheirDays` he offered `renderActivity`, and in place of a check called
+`isBeside`, `isAdjacentTo` (PR #357).
+
+Agents that reviewed these names as he would had passed them, because they
+asked whether a name could be worked out. The test is whether it reads
+naturally on its own, before any explanation.
+
 ## Noticing the drift
 
 Before naming, ask what the app is built around, in the player's words:
@@ -87,6 +103,9 @@ entries, links, quests, recipes. If a class name could be swapped for a file
 format word (row, line, record) without losing meaning, it's named for the
 file. If a name invites "...what?", or is a category word (state, data,
 info, manager), it doesn't yet say what the thing is.
+
+A name ending in `Of` is a sign to start again. So is any name that needs a
+comment, or its argument, before it means something.
 
 ## Where it stops
 
