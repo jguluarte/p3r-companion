@@ -1,64 +1,42 @@
 <script>
+    import OnOffSetting from "./OnOffSetting.svelte";
+
     let { spoilers, hasSocialBond, hasEveryDLC } = $props();
 </script>
 
 <spoilers>
     <header>Spoilers</header>
 
-    <label>
+    <OnOffSetting bind:checked={spoilers.shouldShowAll}>
         Show all
+    </OnOffSetting>
 
-        <input
-            type="checkbox"
-            role="switch"
-            bind:checked={spoilers.shouldShowAll}
-        />
-    </label>
-
-    <label>
+    <OnOffSetting
+        disabled={spoilers.shouldShowAll}
+        bind:checked={spoilers.shouldShowAllPersonas}
+    >
         Show all Personas
+    </OnOffSetting>
 
-        <input
-            type="checkbox"
-            role="switch"
-            disabled={spoilers.shouldShowAll}
-            bind:checked={spoilers.shouldShowAllPersonas}
-        />
-    </label>
-
-    <label>
+    <OnOffSetting
+        disabled={spoilers.shouldShowAll}
+        bind:checked={spoilers.shouldShowAllSocial}
+    >
         Show all Social Bonds
+    </OnOffSetting>
 
-        <input
-            type="checkbox"
-            role="switch"
-            disabled={spoilers.shouldShowAll}
-            bind:checked={spoilers.shouldShowAllSocial}
-        />
-    </label>
-
-    <label>
+    <OnOffSetting
+        disabled={spoilers.shouldShowAll || !hasSocialBond}
+        bind:checked={spoilers.shouldShowBondRewards}
+    >
         Show rank 10 Social Bond rewards
-
-        <input
-            type="checkbox"
-            role="switch"
-            disabled={spoilers.shouldShowAll || !hasSocialBond}
-            bind:checked={spoilers.shouldShowBondRewards}
-        />
-    </label>
+    </OnOffSetting>
 
     {#if !hasEveryDLC}
         <dlc-personas>
-            <label>
+            <OnOffSetting bind:checked={spoilers.shouldShowDLCPersonas}>
                 Show DLC Personas
-
-                <input
-                    type="checkbox"
-                    role="switch"
-                    bind:checked={spoilers.shouldShowDLCPersonas}
-                />
-            </label>
+            </OnOffSetting>
         </dlc-personas>
     {/if}
 </spoilers>

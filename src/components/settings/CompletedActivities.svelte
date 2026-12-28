@@ -1,17 +1,13 @@
 <script>
+    import OnOffSetting from "./OnOffSetting.svelte";
+
     let { game } = $props();
 </script>
 
 <completed-activities>
     <header>Schedule</header>
 
-    <label>
+    <OnOffSetting bind:checked={game.settings.shouldShowCompleted}>
         Show completed activities
-
-        <input
-            type="checkbox"
-            role="switch"
-            bind:checked={game.settings.shouldShowCompleted}
-        />
-    </label>
+    </OnOffSetting>
 </completed-activities>
