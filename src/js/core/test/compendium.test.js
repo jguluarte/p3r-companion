@@ -65,7 +65,7 @@ describe("the compendium", () => {
     });
 });
 
-describe("the compendium, asked about a line's Personas", () => {
+describe("the compendium, asked about an activity's Personas", () => {
     const names = ["Pixie", "Nekomata"];
 
     test("has every one once each is registered", () => {
@@ -83,7 +83,7 @@ describe("the compendium, asked about a line's Personas", () => {
     test("counts the ones registered", () => {
         const compendium = new Compendium(["Pixie"], vi.fn());
 
-        expect(compendium.countOf(names)).toBe(1);
+        expect(compendium.countRegistered(names)).toBe(1);
     });
 });
 
@@ -92,7 +92,7 @@ describe("the compendium's formula for a Persona", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.formulaFor(jackFrost)).toEqual([[pixie, omoikane]]);
     });
@@ -101,7 +101,7 @@ describe("the compendium's formula for a Persona", () => {
         const unlocked = [pixie, nekomata, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.formulaFor(jackFrost)).toEqual([]);
     });
@@ -110,7 +110,7 @@ describe("the compendium's formula for a Persona", () => {
         const fusable = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => [pixie, jackFrost]);
+        compendium.setUpFusion(normalFusion, () => [pixie, jackFrost]);
 
         expect(compendium.formulaFor(jackFrost, fusable)).toEqual([
             [pixie, omoikane],
@@ -123,7 +123,7 @@ describe("the compendium's formula for a special fusion", () => {
         const unlocked = [jackFrost, jackOLantern, kingFrost, blackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.formulaFor(blackFrost)).toEqual([
             [jackFrost, jackOLantern, kingFrost],
@@ -134,7 +134,7 @@ describe("the compendium's formula for a special fusion", () => {
         const unlocked = [jackFrost, jackOLantern, blackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.formulaFor(blackFrost)).toEqual([]);
     });
@@ -143,7 +143,7 @@ describe("the compendium's formula for a special fusion", () => {
         const fusable = [jackFrost, jackOLantern, kingFrost, blackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => [blackFrost]);
+        compendium.setUpFusion(normalFusion, () => [blackFrost]);
 
         expect(compendium.formulaFor(blackFrost, fusable)).toEqual([
             [jackFrost, jackOLantern, kingFrost],
@@ -156,7 +156,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium(["Pixie", "Omoikane"], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.canFuse(jackFrost)).toBe(true);
     });
@@ -165,7 +165,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
         const unlocked = [jackFrost, jackOLantern, kingFrost, blackFrost];
         const compendium = new Compendium(blackFrost.recipe, vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.canFuse(blackFrost)).toBe(true);
     });
@@ -174,7 +174,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.canFuse(jackFrost)).toBe(false);
     });
@@ -183,7 +183,7 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
         const unlocked = [pixie, nekomata, jackFrost];
         const compendium = new Compendium(["Pixie", "Omoikane"], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.canFuse(jackFrost)).toBe(false);
     });
@@ -194,7 +194,7 @@ describe("the compendium's recipes using a Persona", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         expect(compendium.recipesUsing(pixie)).toEqual([
             { partner: omoikane, result: jackFrost },
@@ -205,7 +205,7 @@ describe("the compendium's recipes using a Persona", () => {
         const fusable = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium([], vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => [pixie]);
+        compendium.setUpFusion(normalFusion, () => [pixie]);
 
         expect(compendium.recipesUsing(pixie, fusable)).toEqual([
             { partner: omoikane, result: jackFrost },
@@ -229,7 +229,7 @@ describe("the compendium's suggested recipes for a Persona", () => {
     const compendiumWith = (registered) => {
         const compendium = new Compendium(registered, vi.fn());
 
-        compendium.fuseFrom(normalFusion, () => unlocked);
+        compendium.setUpFusion(normalFusion, () => unlocked);
 
         return compendium;
     };

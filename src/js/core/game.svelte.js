@@ -33,7 +33,7 @@ export class Game {
 
         this.socialBonds = $derived(arcana.filter((a) => this.hasBond(a.name)));
 
-        this.compendium.fuseFrom(
+        this.compendium.setUpFusion(
             new NormalFusion(arcanaChart),
             () => this.personas,
         );

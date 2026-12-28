@@ -93,7 +93,7 @@ export class CompletedFilter {
 
         const { personas = [] } = activity;
 
-        return this.#game.compendium.countOf(personas);
+        return this.#game.compendium.countRegistered(personas);
     };
 
     // the day shown keeps its place while hiding a line just checked off

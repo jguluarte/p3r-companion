@@ -12,7 +12,7 @@ export class Compendium {
         this.#save = save;
     }
 
-    fuseFrom(normalFusion, unlocked) {
+    setUpFusion(normalFusion, unlocked) {
         this.#normalFusion = normalFusion;
         this.#unlocked = unlocked;
     }
@@ -35,7 +35,7 @@ export class Compendium {
         return names.every((name) => this.#personas.has(name));
     }
 
-    countOf(names) {
+    countRegistered(names) {
         return names.filter((name) => this.#personas.has(name)).length;
     }
 
@@ -57,20 +57,22 @@ export class Compendium {
     }
 
     suggestedRecipesFor(persona, gathered) {
-        const namesIn = (recipe) => recipe.map(({ name }) => name);
+        const listNames = (recipe) => recipe.map(({ name }) => name);
         const isGathered = (name) => gathered.includes(name);
 
-        const gatheredIn = (recipe) =>
-            namesIn(recipe).filter(isGathered).length;
-        const registeredIn = (recipe) => this.countOf(namesIn(recipe));
-        const levelOf = (recipe) => recipe.reduce((sum, p) => sum + p.level, 0);
-        const nameOf = (recipe) => namesIn(recipe).join();
+        const countGathered = (recipe) =>
+            listNames(recipe).filter(isGathered).length;
+        const countRegistered = (recipe) =>
+            this.countRegistered(listNames(recipe));
+        const totalLevel = (recipe) =>
+            recipe.reduce((sum, p) => sum + p.level, 0);
+        const joinNames = (recipe) => listNames(recipe).join();
 
         const byLikelihood = (first, second) =>
-            gatheredIn(second) - gatheredIn(first) ||
-            registeredIn(second) - registeredIn(first) ||
-            levelOf(first) - levelOf(second) ||
-            nameOf(first).localeCompare(nameOf(second));
+            countGathered(second) - countGathered(first) ||
+            countRegistered(second) - countRegistered(first) ||
+            totalLevel(first) - totalLevel(second) ||
+            joinNames(first).localeCompare(joinNames(second));
 
         return this.formulaFor(persona).toSorted(byLikelihood).slice(0, 3);
     }
