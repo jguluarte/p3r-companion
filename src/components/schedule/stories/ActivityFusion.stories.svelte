@@ -38,7 +38,7 @@
     const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
     const omoikaneRegistered = { persona: ["Omoikane"] };
 
-    const createPage = ({ save, day = fusion } = {}) => {
+    const createParameters = ({ save, day = fusion } = {}) => {
         const timeline = new Timeline([day]);
         const page = { data: { timeline } };
 
@@ -61,7 +61,7 @@
 
 <Story
     name="Default"
-    parameters={createPage()}
+    parameters={createParameters()}
     beforeEach={loadGame}
     asChild
 >
@@ -72,7 +72,7 @@
 
 <Story
     name="Has required ingredients"
-    parameters={createPage({ save: ingredientsRegistered })}
+    parameters={createParameters({ save: ingredientsRegistered })}
     beforeEach={loadGame}
     asChild
 >
@@ -83,7 +83,10 @@
 
 <Story
     name="Jack Frost needs 'Pixie' to fuse"
-    parameters={createPage({ save: omoikaneRegistered, day: fusionNight })}
+    parameters={createParameters({
+        save: omoikaneRegistered,
+        day: fusionNight,
+    })}
     beforeEach={loadGame}
     asChild
 >

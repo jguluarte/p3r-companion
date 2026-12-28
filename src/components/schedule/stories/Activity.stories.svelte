@@ -56,7 +56,7 @@
 
     const oneCompleted = createScheduleDay(...firstBusyNight);
 
-    const checkOffFirst = (main) => main.querySelector("input").checked = true;
+    const completeFirst = (main) => main.querySelector("input").checked = true;
 </script>
 
 {#snippet renderDays(args)}
@@ -80,7 +80,7 @@
 <Story name="Linked Episode" args={{ days: [linkedEpisode] }} />
 
 <Story name="One activity completed" asChild>
-    <main {@attach checkOffFirst}>
+    <main {@attach completeFirst}>
         <month>
             <DayEntry day={oneCompleted} />
         </month>
