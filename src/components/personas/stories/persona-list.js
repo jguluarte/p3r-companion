@@ -10,7 +10,7 @@ import {
     StaysOnOneLine,
     DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
-import { find, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
+import { domSearch, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
 
 class PersonaEntry extends PersonaLayout {
     constructor(entry, persona) {
@@ -19,11 +19,11 @@ class PersonaEntry extends PersonaLayout {
         this.entry = entry;
         this.list = entry.parentElement;
 
-        this.card = find(entry, "compendium-card");
-        this.name = find(entry, "name");
-        this.affinities = find(entry, "elemental-affinities");
+        this.card = domSearch(entry, "compendium-card");
+        this.name = domSearch(entry, "name");
+        this.affinities = domSearch(entry, "elemental-affinities");
 
-        this.tag = persona.isDLC ? find(entry, "tag.dlc") : null;
+        this.tag = persona.isDLC ? domSearch(entry, "tag.dlc") : null;
     }
 
     get checks() {
@@ -82,8 +82,8 @@ class EntryWiderThanPhoneWide extends PersonaEntry {
     constructor(entry, persona) {
         super(entry, persona);
 
-        this.arcana = find(entry, "arcana");
-        this.columns = find(this.list, "columns");
+        this.arcana = domSearch(entry, "arcana");
+        this.columns = domSearch(this.list, "columns");
     }
 
     get checks() {
@@ -116,15 +116,15 @@ class EntryWiderThanPhoneWide extends PersonaEntry {
         const elements = Object.values(RESISTIBLE_ELEMENT);
 
         return [
-            new EdgeAlignBoth(this.arcana, find(this.columns, "arcana")),
+            new EdgeAlignBoth(this.arcana, domSearch(this.columns, "arcana")),
             ...elements.map((element) => this.#createAffinityCheck(element)),
         ];
     }
 
     #createAffinityCheck(element) {
         const selector = `[data-element="${element}"]`;
-        const affinity = find(this.affinities, selector);
-        const column = find(this.columns, selector);
+        const affinity = domSearch(this.affinities, selector);
+        const column = domSearch(this.columns, selector);
 
         return new EdgeAlignBoth(affinity, column);
     }

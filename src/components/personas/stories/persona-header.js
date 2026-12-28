@@ -15,7 +15,7 @@ import {
     HasHorizontalGapWhenAdjacent,
     EdgeAlignRightWhenNotAdjacent,
 } from "@components/stories/layout-checks.js";
-import { find, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
+import { domSearch, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
 
 class PersonaHeader extends PersonaLayout {
     constructor(root, persona) {
@@ -24,17 +24,19 @@ class PersonaHeader extends PersonaLayout {
         const { isDLC, heartItem } = persona;
 
         this.document = document.documentElement;
-        this.bar = find(root, "app-header");
-        this.detail = find(root, "main > persona");
-        this.header = find(root, "identity > header");
-        this.card = find(root, "nameplate > compendium-card");
-        this.name = find(root, "nameplate name");
-        this.profile = find(root, "profile");
-        this.arcana = find(root, "profile > arcana");
-        this.level = find(root, "profile > level");
+        this.bar = domSearch(root, "app-header");
+        this.detail = domSearch(root, "main > persona");
+        this.header = domSearch(root, "identity > header");
+        this.card = domSearch(root, "nameplate > compendium-card");
+        this.name = domSearch(root, "nameplate name");
+        this.profile = domSearch(root, "profile");
+        this.arcana = domSearch(root, "profile > arcana");
+        this.level = domSearch(root, "profile > level");
 
-        this.tabs = isDLC ? null : find(root, "persona > tablist");
-        this.heartItem = heartItem ? find(root, "profile > heart-item") : null;
+        this.tabs = isDLC ? null : domSearch(root, "persona > tablist");
+        this.heartItem = heartItem
+            ? domSearch(root, "profile > heart-item")
+            : null;
     }
 
     get checks() {
