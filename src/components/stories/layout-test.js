@@ -59,6 +59,10 @@ export class LayoutTest {
 
 export class ListTest {
     constructor(entries) {
+        if (entries.length === 0) {
+            throw new Error("The list has no entries to test");
+        }
+
         this.document = document.documentElement;
         this.entries = entries;
     }
