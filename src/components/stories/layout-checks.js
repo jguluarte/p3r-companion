@@ -336,3 +336,21 @@ export class IsAdjacent extends LayoutCheck {
         return `${box.name} sits ${side} ${other.name}, not beside it`;
     }
 }
+
+export class IsBelow extends LayoutCheck {
+    describeFailure(box, other) {
+        const reach = other.bottom - box.top;
+
+        if (reach <= HALF_PIXEL) return;
+
+        return `${box.name} starts ${px(reach)} above ${other.name}'s bottom`;
+    }
+}
+
+export class IsHidden extends LayoutCheck {
+    describeFailure(box) {
+        if (!box.element.checkVisibility()) return;
+
+        return `${box.name} is visible`;
+    }
+}

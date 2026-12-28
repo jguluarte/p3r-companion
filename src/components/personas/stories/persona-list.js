@@ -10,9 +10,14 @@ import {
     StaysOnOneLine,
     DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
-import { domSearch, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
+import {
+    ListTest,
+    domSearch,
+    LayoutTest,
+    fitsThisScreen,
+} from "@components/stories/layout-test.js";
 
-class PersonaEntry extends PersonaLayout {
+class PersonaTest extends LayoutTest {
     constructor(entry, persona) {
         super(persona);
 
@@ -50,7 +55,7 @@ class PersonaEntry extends PersonaLayout {
     }
 }
 
-class EntryNarrowerThanPhoneWide extends PersonaEntry {
+class EntryNarrowerThanPhoneWide extends PersonaTest {
     static get screen() {
         return narrowerThan("--phone-wide");
     }
@@ -74,7 +79,7 @@ class EntryNarrowerThanPhoneWide extends PersonaEntry {
     }
 }
 
-class EntryWiderThanPhoneWide extends PersonaEntry {
+class EntryWiderThanPhoneWide extends PersonaTest {
     static get screen() {
         return widerThan("--phone-wide");
     }
@@ -132,25 +137,11 @@ class EntryWiderThanPhoneWide extends PersonaEntry {
 
 const narrowestFirst = [EntryNarrowerThanPhoneWide, EntryWiderThanPhoneWide];
 
-class ListLayout {
-    constructor(entries) {
-        this.document = document.documentElement;
-        this.entries = entries;
-    }
-
-    get failures() {
-        const { failure } = new HasNoOverflow(this.document);
-        const entryFailures = this.entries.flatMap((entry) => entry.failures);
-
-        return [failure, ...entryFailures].filter(Boolean);
-    }
-}
-
 export function listOnThisScreen(root, personas) {
     const Entry = narrowestFirst.find(fitsThisScreen);
     const entries = [...root.querySelectorAll("persona-list > persona")];
 
-    return new ListLayout(
+    return new ListTest(
         entries.map((entry, index) => new Entry(entry, personas[index])),
     );
 }
