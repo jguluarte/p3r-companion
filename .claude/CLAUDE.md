@@ -252,11 +252,13 @@ basic refactor gets no review from him: "just do it and merge it once it is
 done."
 
 Coder keeps his checkout current with main after each merge, without waiting
-for a go: "always make sure i'm kept up to date". It runs
-`git pull --rebase --autostash`, and on any conflict stops and leaves the
-checkout untouched. Then chat tells him to reload: "make sure Chat tells me
-when to reload, or if I need to save changes to something first". Anything
-beyond keeping it current with main still needs his go.
+for a go: "always make sure i'm kept up to date". It runs plain
+`git pull --rebase`, his flow: "I like pull rebase...it's how i flow". When
+the pull refuses because of his unsaved edits, or hits a conflict, Coder
+leaves the checkout untouched and chat tells him to save or commit first.
+Then chat tells him to reload: "make sure Chat tells me when to reload, or if
+I need to save changes to something first". Anything beyond keeping it
+current with main still needs his go.
 
 How he works on it: he walks the chain up from zod, the YAML's way into the
 app, one layer at a time. He changes the shape at an early layer to see what it
