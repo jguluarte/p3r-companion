@@ -526,7 +526,7 @@
     agility: 30
     luck: 30
   defenses:
-    slash: repel
+    strike: repel
     fire: resist
     ice: weak
     elec: weak
@@ -540,6 +540,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-rangda-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442725
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Surt
   arcana: magician
   level: 60
@@ -1016,7 +1017,7 @@
     agility: 36
     luck: 42
   defenses:
-    slash: "null"
+    strike: "null"
     fire: weak
     elec: repel
     wind: weak
@@ -1033,6 +1034,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442741
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Alilat
   arcana: empress
   level: 84
@@ -1354,7 +1356,7 @@
     agility: 16
     luck: 11
   defenses:
-    slash: resist
+    strike: resist
     fire: weak
     ice: "null"
     light: resist
@@ -1367,6 +1369,7 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-shiisaa-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Flauros
   arcana: hierophant
   level: 33
@@ -1407,7 +1410,7 @@
     agility: 25
     luck: 25
   defenses:
-    slash: weak
+    strike: weak
     elec: "null"
     light: "null"
     dark: weak
@@ -1420,6 +1423,7 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-thoth-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Mishaguji
   arcana: hierophant
   level: 48
@@ -3764,7 +3768,7 @@
     agility: 50
     luck: 41
   defenses:
-    strike: "null"
+    pierce: "null"
     fire: weak
     wind: resist
   moveset:
@@ -3776,6 +3780,7 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-qitian-dasheng-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/443642
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Mara
   arcana: tower
   level: 75
@@ -4355,7 +4360,7 @@
     agility: 46
     luck: 49
   defenses:
-    strike: "null"
+    slash: "null"
     elec: resist
     light: repel
     dark: weak
@@ -4370,6 +4375,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442881
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Yatagarasu
   arcana: sun
   level: 24
