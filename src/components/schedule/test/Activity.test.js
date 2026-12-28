@@ -521,9 +521,7 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const registered = screen.getByRole("checkbox", {
-            name: "Pixie Lvl 2",
-        });
+        const registered = pixieOnLine();
 
         expect(registered.checked).toBe(true);
     });
@@ -531,9 +529,7 @@ describe("registering a Persona from its line", () => {
     test("registers the Persona when it's checked off", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const registered = screen.getByRole("checkbox", {
-            name: "Pixie Lvl 2",
-        });
+        const registered = pixieOnLine();
 
         await fireEvent.click(registered);
 
@@ -554,9 +550,7 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const registered = screen.getByRole("checkbox", {
-            name: "Pixie Lvl 2",
-        });
+        const registered = pixieOnLine();
 
         await fireEvent.click(registered);
 
