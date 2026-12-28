@@ -8,7 +8,11 @@ const storiesIn = (alias) => {
 };
 
 export default {
-    stories: [storiesIn("@components"), storiesIn("@routes")],
+    stories: [
+        storiesIn("@components"),
+        storiesIn("@routes"),
+        "./test/*.stories.svelte",
+    ],
     addons: ["@storybook/addon-links", "@storybook/addon-svelte-csf"],
 
     framework: {

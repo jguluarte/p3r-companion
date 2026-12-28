@@ -17,7 +17,7 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
-    import { longest, nameLength, wordLength } from "./longest.js";
+    import { findLongest, nameLength, wordLength } from "./longest-text.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -27,7 +27,7 @@
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
-    const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
+    const timeline = schedule.createTimeline(raw.reachLevel, raw.stayAwake);
 
     const jackFrostWithPrerequisites = Persona.fromYAML({
         ...fixture.raw.jackFrost,
@@ -47,17 +47,21 @@
     const everyPersona = Persona.everyFromYAML(personasYaml);
 
     const heartItemLength = ({ heartItem = "" }) => heartItem.length;
-    const profileLength = ({ arcana, heartItem = "" }) =>
+    const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
         arcana.length + heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 
     const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
 
-    const longestName = longest(everyPersona, nameLength);
-    const longestWord = longest(everyPersona, wordLength);
-    const longestProfile = longest(everyPersona, profileLength);
-    const longestHeartItem = longest(everyPersona, heartItemLength);
-    const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
+    const longestName = findLongest(everyPersona, { by: nameLength });
+    const longestWord = findLongest(everyPersona, { by: wordLength });
+    const longestHeartItem = findLongest(everyPersona, { by: heartItemLength });
+    const longestNameWithNoHeartItem = findLongest(withoutHeartItem, {
+        by: nameLength,
+    });
+    const longestArcanaHeartItem = findLongest(everyPersona, {
+        by: arcanaHeartItemLength,
+    });
 
     async function headerPassesItsLayoutChecks({ canvasElement, args }) {
         await document.fonts.ready;
@@ -145,16 +149,21 @@
     </main>
 {/snippet}
 
+<!--
+    The tests also run a "testedOnExtraScreens" story on extraTestScreens.
+    "!dev" is Storybook's own: it keeps a story out of the menu, and the tests
+    still run it.
+-->
 <Story
     name="Default"
-    tags={["betweenDevices"]}
+    tags={["testedOnExtraScreens"]}
     decorators={[defaultViewport]}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name"
-    tags={["betweenDevices"]}
+    tags={["testedOnExtraScreens"]}
     decorators={[defaultViewport]}
     args={{ name: longestName.name }}
     play={headerPassesItsLayoutChecks}
@@ -162,28 +171,28 @@
 
 <Story
     name="The longest word"
-    tags={["!dev", "betweenDevices"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     args={{ name: longestWord.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest heart item"
-    tags={["!dev", "betweenDevices"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     args={{ name: longestHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
-    name="The longest profile"
-    tags={["!dev", "betweenDevices"]}
-    args={{ name: longestProfile.name }}
+    name="The longest Arcana and heart item"
+    tags={["!dev", "testedOnExtraScreens"]}
+    args={{ name: longestArcanaHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name with no heart item"
-    tags={["!dev", "betweenDevices"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     args={{ name: longestNameWithNoHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />

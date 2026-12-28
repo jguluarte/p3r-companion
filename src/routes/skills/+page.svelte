@@ -8,6 +8,7 @@
     } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
+    import NameSearch from "@components/NameSearch.svelte";
     import SkillList from "@components/skills/SkillList.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
@@ -78,13 +79,7 @@
 
     <SkillList {skills} bind:sort>
         {#snippet search()}
-            <search-field>
-                <input
-                    type="search"
-                    placeholder="Filter by name"
-                    bind:value={filter.text}
-                />
-            </search-field>
+            <NameSearch {filter} />
 
             <dropdown>
                 <select aria-label="Type" value={type} onchange={chooseType}>

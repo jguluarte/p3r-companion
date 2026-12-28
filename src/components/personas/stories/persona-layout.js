@@ -8,18 +8,17 @@ export function find(root, selector) {
 
 export const fitsThisScreen = (Layout) => matchMedia(Layout.screen).matches;
 
-export class CheckedLayout {
-    #name;
+export class PersonaLayout {
+    #persona;
 
-    constructor({ name }) {
-        this.#name = name;
+    constructor(persona) {
+        this.#persona = persona;
     }
 
     get failures() {
+        const { name } = this.#persona;
         const failures = this.checks.map((check) => check.failure);
 
-        return failures
-            .filter(Boolean)
-            .map((failure) => `${this.#name}: ${failure}`);
+        return failures.filter(Boolean).map((failure) => `${name}: ${failure}`);
     }
 }

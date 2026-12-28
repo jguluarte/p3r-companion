@@ -45,7 +45,7 @@
 </script>
 
 {#snippet atItsRank(args)}
-    {@const rank = page.data.game.bond(args.arcana.name)}
+    {const rank = $derived(page.data.game.bond(args.arcana.name))}
 
     {@render inList({ ...args, rank })}
 {/snippet}

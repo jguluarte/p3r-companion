@@ -15,10 +15,10 @@
     import PersonasPage from "../+page.svelte";
     import { listOnThisScreen } from "@components/personas/stories/persona-list.js";
     import {
-        longest,
         nameLength,
         wordLength,
-    } from "@components/personas/stories/longest.js";
+        findLongest,
+    } from "@components/personas/stories/longest-text.js";
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
 
@@ -35,13 +35,6 @@
 
     const isDLC = (persona) => persona.isDLC;
     const arcanaLength = ({ arcana }) => arcana.length;
-
-    const personasWithLongestText = [
-        longest(everyPersona, nameLength),
-        longest(everyPersona, wordLength),
-        longest(everyPersona, arcanaLength),
-        longest(everyPersona.filter(isDLC), nameLength),
-    ];
 
     export const personasPage = { route: { id: "/personas" } };
     export { earliestPersonas, onItsPage, loadGame };
@@ -63,7 +56,7 @@
         const { game } = page.data;
         const list = listOnThisScreen(canvasElement, game.personas);
 
-        await expect(list.rows).toHaveLength(game.personas.length);
+        await expect(list.entries).toHaveLength(game.personas.length);
         await expect(list.failures).toEqual([]);
     }
 
@@ -83,8 +76,13 @@
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
-    const longestTextShown = {
-        personas: personasWithLongestText,
+    const longestNamesAndArcana = {
+        personas: [
+            findLongest(everyPersona, { by: nameLength }),
+            findLongest(everyPersona, { by: wordLength }),
+            findLongest(everyPersona, { by: arcanaLength }),
+            findLongest(everyPersona.filter(isDLC), { by: nameLength }),
+        ],
         save: { show_all_personas: true, show_dlc_personas: true },
     };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
@@ -105,7 +103,7 @@
 <Story
     name="The longest names and Arcana"
     tags={["!dev"]}
-    parameters={longestTextShown}
+    parameters={longestNamesAndArcana}
     play={listPassesItsLayoutChecks}
 />
 

@@ -1,26 +1,23 @@
 import { narrowerThan, widerThan } from "@js/widths.js";
 import {
-    find,
-    CheckedLayout,
-    fitsThisScreen,
-} from "@components/stories/checked-layout.js";
-import {
     FitsInside,
-    ShowsWhole,
-    StaysApart,
-    StartsAfter,
-    StartsBelow,
-    StaysInWidth,
-    DropsFlushLeft,
+    EdgeAlignBoth,
+    HasNoOverflow,
+    IsFullyVisible,
+    EdgeAlignRight,
+    DoesNotOverlap,
+    HasVerticalGap,
     StaysOnOneLine,
-    SharesRightEdge,
-    SharesSideEdges,
+    DoesNotBreakWords,
     MatchesLineHeight,
-    WrapsBetweenWords,
-    SharesBaselineBeside,
+    EdgeAlignLeftWhenWrapped,
+    AlignsBaselinesWhenAdjacent,
+    HasHorizontalGapWhenAdjacent,
+    EdgeAlignRightWhenNotAdjacent,
 } from "@components/stories/layout-checks.js";
+import { find, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
 
-class PersonaHeader extends CheckedLayout {
+class PersonaHeader extends PersonaLayout {
     constructor(root, persona) {
         super(persona);
 
@@ -42,17 +39,17 @@ class PersonaHeader extends CheckedLayout {
 
     get checks() {
         return [
-            new StaysInWidth(this.document),
-            new StaysInWidth(this.detail),
-            new StaysInWidth(this.name),
+            new HasNoOverflow(this.document),
+            new HasNoOverflow(this.detail),
+            new HasNoOverflow(this.name),
 
             new FitsInside(this.name, this.detail),
             new FitsInside(this.profile, this.detail),
 
-            new ShowsWhole(this.name),
-            new ShowsWhole(this.profile),
+            new IsFullyVisible(this.name),
+            new IsFullyVisible(this.profile),
 
-            new StaysApart(this.name, this.profile),
+            new DoesNotOverlap(this.name, this.profile),
 
             new StaysOnOneLine(this.arcana),
             new StaysOnOneLine(this.level),
@@ -62,7 +59,7 @@ class PersonaHeader extends CheckedLayout {
     }
 }
 
-// FIXME: WrapsBetweenWords on the name and StaysOnOneLine on the heart item
+// FIXME: DoesNotBreakWords on the name and StaysOnOneLine on the heart item
 // are left out: in the card the longest word breaks mid-word, and the
 // longest heart item takes two lines
 class HeaderWiderThanTabletWide extends PersonaHeader {
@@ -79,7 +76,7 @@ class HeaderAbovePanel extends PersonaHeader {
             ...this.#profileChecks,
             ...this.#heartItemChecks,
 
-            new WrapsBetweenWords(this.name),
+            new DoesNotBreakWords(this.name),
         ];
     }
 
@@ -89,34 +86,31 @@ class HeaderAbovePanel extends PersonaHeader {
         const lastTab = this.tabs.lastElementChild;
 
         return [
-            new SharesSideEdges(this.tabs, this.detail),
-            new SharesRightEdge(lastTab, this.tabs),
-            new StartsBelow(this.tabs, this.header, { by: 0 }),
-            new StaysApart(this.name, this.tabs),
-            new StaysApart(this.profile, this.tabs),
+            new EdgeAlignBoth(this.tabs, this.detail),
+            new EdgeAlignRight(lastTab, this.tabs),
+            new HasVerticalGap(this.header, this.tabs, { exactly: 0 }),
+            new DoesNotOverlap(this.name, this.tabs),
+            new DoesNotOverlap(this.profile, this.tabs),
         ];
     }
 
     get #profileChecks() {
-        const { name, header } = this;
+        const { name, header, profile } = this;
 
         return [
-            new SharesBaselineBeside(this.profile, name),
-            new StartsAfter(this.profile, name, { by: 16 }),
-            new DropsFlushLeft(this.profile, { below: name, within: header }),
+            new AlignsBaselinesWhenAdjacent(profile, name),
+            new HasHorizontalGapWhenAdjacent(name, profile, { exactly: 16 }),
+            new EdgeAlignLeftWhenWrapped(profile, {
+                below: name,
+                within: header,
+            }),
         ];
     }
 
     get #heartItemChecks() {
         if (!this.heartItem) return [];
 
-        return [
-            new StaysOnOneLine(this.heartItem),
-            new DropsFlushLeft(this.heartItem, {
-                below: this.arcana,
-                within: this.header,
-            }),
-        ];
+        return [new StaysOnOneLine(this.heartItem)];
     }
 }
 
@@ -138,9 +132,29 @@ class HeaderNarrowerThanPhoneWide extends HeaderAbovePanel {
     get checks() {
         return [
             ...super.checks,
+            ...this.#rightEdgeChecks,
 
-            new StartsBelow(this.name, this.bar, { by: 24 }),
-            new StartsBelow(this.profile, this.name, { by: 8 }),
+            new EdgeAlignLeftWhenWrapped(this.arcana, {
+                below: this.name,
+                within: this.header,
+            }),
+            new HasVerticalGap(this.bar, this.name, { exactly: 24 }),
+            new HasVerticalGap(this.name, this.profile, { exactly: 8 }),
+        ];
+    }
+
+    get #rightEdgeChecks() {
+        const { level, heartItem, header } = this;
+
+        if (!heartItem) return [new EdgeAlignRight(level, header)];
+
+        return [
+            new EdgeAlignRight(heartItem, header),
+            new HasHorizontalGapWhenAdjacent(level, heartItem, { exactly: 16 }),
+            new EdgeAlignRightWhenNotAdjacent(level, {
+                to: heartItem,
+                within: header,
+            }),
         ];
     }
 }

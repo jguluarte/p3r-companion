@@ -3,36 +3,31 @@
 
     import { LOCATION } from "@constants";
     import { defaultView } from "@viewport";
-    import { Timeline } from "@js/schedule/timeline.js";
+    import { createDay } from "@js/schedule/test/fixtures.js";
 
-    import Day from "@components/schedule/Day.svelte";
+    import { renderDays } from "../Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags/locations",
-        render: inDay,
+        render: renderDays,
         ...defaultView(),
     });
 
-    const places = Object.values(LOCATION);
-
-    const date = new Date("2009-04-21");
     const text = "An activity";
 
-    const entryAt = (location) => ({ location, text });
-    const dayOf = (yaml) => Timeline.fromYAML([yaml]).days[0];
+    const createRawActivity = (location) => ({ location, text });
+
+    const createLocationDay = (...locations) =>
+        createDay(...locations.map(createRawActivity));
 </script>
 
-{#snippet inDay(args)}
-    {@const evening = args.places.map(entryAt)}
-
-    <main>
-        <month>
-            <Day day={dayOf({ date, evening })} />
-        </month>
-    </main>
-{/snippet}
-
-<Story name="All" args={{ places }} />
-<Story name="Dorm" args={{ places: [LOCATION.dorm] }} />
-<Story name="School" args={{ places: [LOCATION.school] }} />
-<Story name="Tartarus" args={{ places: [LOCATION.tartarus] }} />
+<Story
+    name="All"
+    args={{ days: [createLocationDay(...Object.values(LOCATION))] }}
+/>
+<Story name="Dorm" args={{ days: [createLocationDay(LOCATION.dorm)] }} />
+<Story name="School" args={{ days: [createLocationDay(LOCATION.school)] }} />
+<Story
+    name="Tartarus"
+    args={{ days: [createLocationDay(LOCATION.tartarus)] }}
+/>

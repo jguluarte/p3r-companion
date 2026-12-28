@@ -35,7 +35,8 @@ beforeEach(() => (context = filterContext(page.data.game)));
 
 afterEach(cleanup);
 
-const pixieOnLine = () => screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+const getPixieCheckbox = () =>
+    screen.getByRole("checkbox", { name: "Pixie Lvl 2" });
 
 const isAcquired = (checkbox) =>
     checkbox.closest("persona").matches(".acquired");
@@ -342,7 +343,7 @@ describe("a compendium's line", () => {
     test("checks off each Persona to have by its name and level", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const name = "Pixie Lv 2";
+        const name = "Pixie Lvl 2";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -371,7 +372,7 @@ describe("a fusion's line", () => {
     const activity = timeline.activities.at(-1);
 
     const jackFrostOnLine = () =>
-        screen.getByRole("checkbox", { name: "Jack Frost Lv 8" });
+        screen.getByRole("checkbox", { name: "Jack Frost Lvl 8" });
 
     let showPopover;
 
@@ -399,8 +400,8 @@ describe("a fusion's line", () => {
     test("checks off each Persona to fuse by its name and level", () => {
         render(Activity, { props: { activity }, context });
 
-        const jackFrost = { name: "Jack Frost Lv 8" };
-        const omoikane = { name: "Omoikane Lv 7" };
+        const jackFrost = { name: "Jack Frost Lvl 8" };
+        const omoikane = { name: "Omoikane Lvl 7" };
 
         expect(screen.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
         expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
@@ -521,17 +522,17 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const checkbox = getPixieCheckbox();
 
-        expect(registered.checked).toBe(true);
+        expect(checkbox.checked).toBe(true);
     });
 
     test("registers the Persona when it's checked off", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const checkbox = getPixieCheckbox();
 
-        await fireEvent.click(registered);
+        await fireEvent.click(checkbox);
 
         expect(page.data.game.compendium.has(pixie)).toBe(true);
     });
@@ -540,7 +541,7 @@ describe("registering a Persona from its line", () => {
         const completedFilter = context.get(CompletedFilter.key);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
-        await fireEvent.click(pixieOnLine());
+        await fireEvent.click(getPixieCheckbox());
 
         expect(completedFilter.shouldShow(fixture.havePixie)).toBe(true);
     });
@@ -550,9 +551,9 @@ describe("registering a Persona from its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const registered = screen.getByRole("checkbox", { name: "Pixie Lv 2" });
+        const checkbox = getPixieCheckbox();
 
-        await fireEvent.click(registered);
+        await fireEvent.click(checkbox);
 
         expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
@@ -562,7 +563,7 @@ describe("registering a Persona from its line", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const registeredOnLines = screen.getAllByRole("checkbox", {
-            name: "Pixie Lv 2",
+            name: "Pixie Lvl 2",
         });
 
         expect(registeredOnLines).toHaveLength(2);
@@ -579,32 +580,32 @@ describe("a Persona checked off on its line", () => {
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        expect(isAcquired(pixieOnLine())).toBe(true);
+        expect(isAcquired(getPixieCheckbox())).toBe(true);
     });
 
     test("stays on its line until its row has closed", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        await fireEvent.click(pixieOnLine());
+        await fireEvent.click(getPixieCheckbox());
 
-        expect(isAcquired(pixieOnLine())).toBe(false);
+        expect(isAcquired(getPixieCheckbox())).toBe(false);
     });
 
     test("is acquired once its row has closed", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        await fireEvent.click(pixieOnLine());
-        await fireEvent.transitionEnd(pixieOnLine().closest("persona"));
+        await fireEvent.click(getPixieCheckbox());
+        await fireEvent.transitionEnd(getPixieCheckbox().closest("persona"));
 
-        expect(isAcquired(pixieOnLine())).toBe(true);
+        expect(isAcquired(getPixieCheckbox())).toBe(true);
     });
 
     test("is not acquired when only its label has shrunk", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        await fireEvent.click(pixieOnLine());
-        await fireEvent.transitionEnd(pixieOnLine().closest("label"));
+        await fireEvent.click(getPixieCheckbox());
+        await fireEvent.transitionEnd(getPixieCheckbox().closest("label"));
 
-        expect(isAcquired(pixieOnLine())).toBe(false);
+        expect(isAcquired(getPixieCheckbox())).toBe(false);
     });
 });

@@ -13,6 +13,7 @@
     const completedFilter = getContext(CompletedFilter.key);
     const { story, tags, flags, steps, trophy } = $derived(activity);
 
+    // svelte-ignore state_referenced_locally
     if (activity.answers && children)
         throw new Error(`"${activity.text}" has answers and children`);
 
@@ -38,9 +39,7 @@
 {/snippet}
 
 <activity
-    class={flags}
-    class:story
-    class:completed={isCompleted}
+    class={[flags, story && "story", isCompleted && "completed"]}
     data-type={activity.type}
     data-arcana={activity.arcana}
     out:collapse

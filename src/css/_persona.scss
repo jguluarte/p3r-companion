@@ -37,7 +37,6 @@ main {
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
-        $header-gap: 16px;
 
         display: grid;
         align-content: start;
@@ -74,6 +73,8 @@ main {
         }
 
         @include narrower-than(WIDTHS.$tablet-wide) {
+            $remaining-height: minmax(0, 1fr);
+
             > tablist {
                 grid-area: tabs;
             }
@@ -87,7 +88,8 @@ main {
             grid-template:
                 "header" auto
                 "tabs" auto
-                "panel" minmax(0, 1fr) / minmax(0, 1fr);
+                "panel" #{$remaining-height}
+                / minmax(0, 1fr);
         }
 
         value,
@@ -103,7 +105,6 @@ main {
             align-self: start;
 
             header {
-                display: grid;
                 align-content: start;
             }
 
@@ -187,6 +188,7 @@ main {
                 }
 
                 header {
+                    display: grid;
                     gap: $row-gap 12px;
                     grid-template:
                         "nameplate index" auto
@@ -219,6 +221,8 @@ main {
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
+                $header-gap: 16px;
+
                 display: contents;
 
                 header {
@@ -238,7 +242,7 @@ main {
 
                 nameplate,
                 profile {
-                    align-self: last baseline;
+                    align-self: baseline;
                     margin-bottom: $gap;
                 }
 
@@ -258,6 +262,12 @@ main {
                 @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
                         @include arcana-tag($compact-size);
+                        margin-inline-end: auto;
+                    }
+
+                    profile {
+                        flex-basis: 100%;
+                        justify-content: flex-end;
                     }
 
                     heart-item item {

@@ -1,11 +1,10 @@
 <script>
+    import { prefersReducedMotion } from "svelte/motion";
+
     let { name, card } = $props();
 
-    const isMotionReduced = () =>
-        matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     const scrollToTop = () => {
-        const behavior = isMotionReduced() ? "instant" : "smooth";
+        const behavior = prefersReducedMotion.current ? "instant" : "smooth";
 
         window.scrollTo({ top: 0, behavior });
     };

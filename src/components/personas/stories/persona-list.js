@@ -1,46 +1,42 @@
 import { RESISTIBLE_ELEMENT } from "@constants";
 import { narrowerThan, widerThan } from "@js/widths.js";
 import {
-    find,
-    CheckedLayout,
-    fitsThisScreen,
-} from "@components/stories/checked-layout.js";
-import {
     FitsInside,
-    ShowsWhole,
-    StaysApart,
-    StaysBeside,
-    StaysInWidth,
+    IsAdjacent,
+    EdgeAlignBoth,
+    HasNoOverflow,
+    DoesNotOverlap,
+    IsFullyVisible,
     StaysOnOneLine,
-    SharesSideEdges,
-    WrapsBetweenWords,
+    DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
+import { find, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
 
-class PersonaRow extends CheckedLayout {
-    constructor(row, persona) {
+class PersonaEntry extends PersonaLayout {
+    constructor(entry, persona) {
         super(persona);
 
-        this.row = row;
-        this.list = row.parentElement;
+        this.entry = entry;
+        this.list = entry.parentElement;
 
-        this.card = find(row, "compendium-card");
-        this.name = find(row, "name");
-        this.affinities = find(row, "elemental-affinities");
+        this.card = find(entry, "compendium-card");
+        this.name = find(entry, "name");
+        this.affinities = find(entry, "elemental-affinities");
 
-        this.tag = persona.isDLC ? find(row, "tag.dlc") : null;
+        this.tag = persona.isDLC ? find(entry, "tag.dlc") : null;
     }
 
     get checks() {
         const tagChecks = this.tag ? this.tagChecks : [];
 
         return [
-            new FitsInside(this.row, this.list),
+            new FitsInside(this.entry, this.list),
 
-            new ShowsWhole(this.name),
-            new StaysInWidth(this.name),
-            new WrapsBetweenWords(this.name),
+            new IsFullyVisible(this.name),
+            new HasNoOverflow(this.name),
+            new DoesNotBreakWords(this.name),
 
-            new StaysApart(this.card, this.name),
+            new DoesNotOverlap(this.card, this.name),
 
             ...tagChecks,
         ];
@@ -48,13 +44,13 @@ class PersonaRow extends CheckedLayout {
 
     get tagChecks() {
         return [
-            new StaysInWidth(this.tag),
-            new StaysBeside(this.tag, this.name),
+            new HasNoOverflow(this.tag),
+            new IsAdjacent(this.tag, this.name),
         ];
     }
 }
 
-class RowNarrowerThanPhoneWide extends PersonaRow {
+class EntryNarrowerThanPhoneWide extends PersonaEntry {
     static get screen() {
         return narrowerThan("--phone-wide");
     }
@@ -64,7 +60,7 @@ class RowNarrowerThanPhoneWide extends PersonaRow {
             ...super.checks,
 
             new StaysOnOneLine(this.name),
-            new StaysApart(this.card, this.affinities),
+            new DoesNotOverlap(this.card, this.affinities),
         ];
     }
 
@@ -72,23 +68,24 @@ class RowNarrowerThanPhoneWide extends PersonaRow {
         return [
             ...super.tagChecks,
 
-            new FitsInside(this.tag, this.row),
-            new StaysApart(this.name, this.tag),
+            new FitsInside(this.tag, this.entry),
+            new DoesNotOverlap(this.name, this.tag),
         ];
     }
 }
 
-// FIXME: the list's stories lack the `betweenDevices` tag: from 520 to 610 the
-// rows run past the list, and up to 720 a DLC tag's word runs past the tag
-class RowWiderThanPhoneWide extends PersonaRow {
+// FIXME: the list's stories lack the `testedOnExtraScreens` tag: at 520 and 600
+// the entries run past the list, and at 520, 600 and 680 a DLC tag's word runs
+// past the tag
+class EntryWiderThanPhoneWide extends PersonaEntry {
     static get screen() {
         return widerThan("--phone-wide");
     }
 
-    constructor(row, persona) {
-        super(row, persona);
+    constructor(entry, persona) {
+        super(entry, persona);
 
-        this.arcana = find(row, "arcana");
+        this.arcana = find(entry, "arcana");
         this.columns = find(this.list, "columns");
     }
 
@@ -96,14 +93,14 @@ class RowWiderThanPhoneWide extends PersonaRow {
         return [
             ...super.checks,
 
-            new StaysInWidth(this.arcana),
+            new HasNoOverflow(this.arcana),
             new StaysOnOneLine(this.arcana),
 
-            new StaysBeside(this.arcana, this.name),
-            new StaysBeside(this.affinities, this.name),
+            new IsAdjacent(this.arcana, this.name),
+            new IsAdjacent(this.affinities, this.name),
 
-            new StaysApart(this.name, this.arcana),
-            new StaysApart(this.arcana, this.affinities),
+            new DoesNotOverlap(this.name, this.arcana),
+            new DoesNotOverlap(this.arcana, this.affinities),
 
             ...this.#columnChecks,
         ];
@@ -113,50 +110,50 @@ class RowWiderThanPhoneWide extends PersonaRow {
         return [
             ...super.tagChecks,
 
-            new StaysApart(this.arcana, this.tag),
-            new StaysApart(this.tag, this.affinities),
+            new DoesNotOverlap(this.arcana, this.tag),
+            new DoesNotOverlap(this.tag, this.affinities),
         ];
     }
 
     get #columnChecks() {
         const elements = Object.values(RESISTIBLE_ELEMENT);
-        const arcanaHead = find(this.columns, "arcana");
 
         return [
-            new SharesSideEdges(this.arcana, arcanaHead),
-            ...elements.map((element) => this.#elementCheck(element)),
+            new EdgeAlignBoth(this.arcana, find(this.columns, "arcana")),
+            ...elements.map((element) => this.#createAffinityCheck(element)),
         ];
     }
 
-    #elementCheck(element) {
+    #createAffinityCheck(element) {
         const selector = `[data-element="${element}"]`;
-        const head = find(this.columns, selector);
+        const affinity = find(this.affinities, selector);
+        const column = find(this.columns, selector);
 
-        return new SharesSideEdges(find(this.affinities, selector), head);
+        return new EdgeAlignBoth(affinity, column);
     }
 }
 
-const narrowestFirst = [RowNarrowerThanPhoneWide, RowWiderThanPhoneWide];
+const narrowestFirst = [EntryNarrowerThanPhoneWide, EntryWiderThanPhoneWide];
 
-class PersonaList {
-    constructor(rows) {
+class ListLayout {
+    constructor(entries) {
         this.document = document.documentElement;
-        this.rows = rows;
+        this.entries = entries;
     }
 
     get failures() {
-        const { failure } = new StaysInWidth(this.document);
-        const rowFailures = this.rows.flatMap((row) => row.failures);
+        const { failure } = new HasNoOverflow(this.document);
+        const entryFailures = this.entries.flatMap((entry) => entry.failures);
 
-        return [failure, ...rowFailures].filter(Boolean);
+        return [failure, ...entryFailures].filter(Boolean);
     }
 }
 
 export function listOnThisScreen(root, personas) {
-    const Row = narrowestFirst.find(fitsThisScreen);
-    const rows = [...root.querySelectorAll("persona-list > persona")];
+    const Entry = narrowestFirst.find(fitsThisScreen);
+    const entries = [...root.querySelectorAll("persona-list > persona")];
 
-    return new PersonaList(
-        rows.map((row, index) => new Row(row, personas[index])),
+    return new ListLayout(
+        entries.map((entry, index) => new Entry(entry, personas[index])),
     );
 }
