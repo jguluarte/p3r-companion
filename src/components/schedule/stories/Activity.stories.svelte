@@ -20,12 +20,10 @@
 
     export { onTheirDays };
 
-    const kindKeys = [
-        "type", "story", "flags", "arcana", "request", "job", "episode",
-        "steps", "personas", "fusions", "answers", "answer_branches",
-    ];
+    const plainKeys = ["id", "text", "location", "sub_location"];
 
-    const isPlain = (line) => kindKeys.every((key) => !(key in line));
+    const isPlain = (line) =>
+        Object.keys(line).every((key) => plainKeys.includes(key));
     const isFlagged = (flag) => (line) => line.flags?.includes(flag);
 
     const days = (isWanted) => ({ days: [dayOfFirst(isWanted)] });
