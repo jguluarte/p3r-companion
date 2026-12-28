@@ -83,7 +83,7 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    const setUpRecipeGame = setUpGame({
+    const setUpRecipes = setUpGame({
         personas: inEachOthersRecipes,
         arcanaChart,
         schedule: personaPage.data.timeline.activities,
@@ -97,7 +97,7 @@
 
 <Story
     name="Fusion as a component"
-    beforeEach={setUpRecipeGame}
+    beforeEach={setUpRecipes}
     play={chooseFusionAsAComponent}
     asChild
 >
@@ -107,7 +107,7 @@
 <Story
     name="Fusion special"
     args={withSpecialRecipe}
-    beforeEach={setUpRecipeGame}
+    beforeEach={setUpRecipes}
     play={chooseFusion}
 />
 
