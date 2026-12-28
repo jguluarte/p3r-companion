@@ -23,11 +23,11 @@ const missing = (named, known) => [
 
 const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
 
-const skillsOf = ({ moveset }) => Object.values(moveset).flat();
+const listSkills = ({ moveset }) => Object.values(moveset).flat();
 
-const prerequisitesOf = ({ prerequisite }) => prerequisite ?? {};
+const getPrerequisites = ({ prerequisite }) => prerequisite ?? {};
 
-const prerequisites = personas.map(prerequisitesOf);
+const prerequisites = personas.map(getPrerequisites);
 
 describe("arcana.yaml", () => {
     test("holds each Arcana the game has, once", () => {
@@ -40,7 +40,7 @@ describe("arcana.yaml", () => {
 
 describe("skills.yaml", () => {
     test("holds only Theurgies and skills a Persona learns", () => {
-        const learned = personas.flatMap(skillsOf);
+        const learned = personas.flatMap(listSkills);
 
         const names = Object.keys(skills);
         const learnable = names.filter((name) => !isTheurgy(name));
@@ -57,7 +57,7 @@ describe("personas.yaml", () => {
     });
 
     test("names only skills skills.yaml has", () => {
-        const named = personas.flatMap(skillsOf);
+        const named = personas.flatMap(listSkills);
         const known = Object.keys(skills);
 
         const unknown = missing(named, known);
@@ -84,14 +84,14 @@ describe("personas.yaml", () => {
     test("names only bond ranks the Schedule has", () => {
         const { activities } = Timeline.fromYAML(schedule);
 
-        const ranksOf = ({ bonds }) => Object.entries(bonds ?? {});
-        const neededRanks = prerequisites.flatMap(ranksOf);
+        const listBonds = ({ bonds }) => Object.entries(bonds ?? {});
+        const neededRanks = prerequisites.flatMap(listBonds);
 
         const isUnscheduled = ([arcana, rank]) => {
-            const isOfArcana = (line) => line.arcana === arcana;
-            const lines = activities.filter(isOfArcana);
+            const hasArcana = (activity) => activity.arcana === arcana;
+            const bondActivities = activities.filter(hasArcana);
 
-            return !lines.some((line) => line.rank === rank);
+            return !bondActivities.some((activity) => activity.rank === rank);
         };
 
         const unscheduled = neededRanks.filter(isUnscheduled);
@@ -111,11 +111,11 @@ describe("personas.yaml", () => {
     });
 
     test("has each Social Bond as one Persona's only bond, at rank 10", () => {
-        const ranksOf = ({ bonds }) => Object.entries(bonds ?? {});
-        const needsOneBond = (entry) => ranksOf(entry).length === 1;
+        const listBonds = ({ bonds }) => Object.entries(bonds ?? {});
+        const needsOneBond = (entry) => listBonds(entry).length === 1;
         const isMax = ([, rank]) => rank === MAX_RANK.SOCIAL;
 
-        const onlyBonds = prerequisites.filter(needsOneBond).flatMap(ranksOf);
+        const onlyBonds = prerequisites.filter(needsOneBond).flatMap(listBonds);
         const rewarding = onlyBonds.filter(isMax).map(([name]) => name);
 
         const names = arcana.map(({ name }) => name).toSorted();
