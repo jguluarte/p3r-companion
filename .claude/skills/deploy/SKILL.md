@@ -10,8 +10,9 @@ description: >-
 # deploy
 
 1. Start on up-to-date main (`git pull --ff-only jguluarte main`), with a
-   clean tree. While `.claude/CLAUDE.md` names an open integration branch
-   under "Main and integration branches", start on that branch instead.
+   clean tree. Start on an integration branch instead only when
+   `.claude/CLAUDE.md`, under "Main and integration branches", says the
+   published page is built from it.
 2. Run `make test-unit`, `make lint` and `make build`; the environment comes from
    direnv. If any fails, stop and report the failures; publish nothing.
 3. Read the claude-artifacts guide's `pages` topic if not yet read this
