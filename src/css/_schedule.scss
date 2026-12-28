@@ -209,7 +209,7 @@ month {
 
                     @include text-button;
 
-                    font-size: 13px;
+                    font-size: $font-size-small;
                     white-space: nowrap;
 
                     @include finger-pressable;
@@ -373,7 +373,7 @@ month {
             rank {
                 flex-grow: 1;
 
-                font: 500 14px/#{$check-box-size} $sans;
+                font: 500 #{$font-size-secondary}/#{$check-box-size} $sans;
                 text-align: right;
                 text-transform: capitalize;
                 white-space: nowrap;
@@ -446,7 +446,7 @@ month {
                     padding: 0 8px;
 
                     @include text-button;
-                    font-size: 14px;
+                    font-size: $font-size-secondary;
                     white-space: nowrap;
                 }
             }
@@ -571,7 +571,7 @@ month {
             row-gap: $answer-gap;
             padding: 0 0 10px $line-text-inset;
 
-            font: 500 14px $sans;
+            font: 500 $font-size-secondary $sans;
             color: COLOR.$text;
 
             header {
