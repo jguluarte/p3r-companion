@@ -5,28 +5,30 @@ import {
     FitsInside,
     IsAdjacent,
     EdgeAlignBoth,
+    HasNoOverflow,
     DoesNotOverlap,
     EdgeAlignRight,
     StaysOnOneLine,
 } from "@components/stories/layout-checks.js";
 import {
-    ListTest,
     domSearch,
     LayoutTest,
-    domSearchAll,
     fitsThisScreen,
     createTextChecks,
 } from "@components/stories/layout-test.js";
 
 class SkillTest extends LayoutTest {
-    constructor(entry, skill) {
-        super(skill);
+    constructor(entry) {
+        const name = domSearch(entry, "name");
 
+        super({ name: name.textContent });
+
+        this.document = document.documentElement;
         this.entry = entry;
         this.list = entry.parentElement;
         this.columns = domSearch(this.list, "columns");
 
-        this.name = domSearch(entry, "name");
+        this.name = name;
         this.type = domSearch(entry, "type");
         this.cost = domSearch(entry, "cost");
         this.description = domSearch(entry, "description");
@@ -37,6 +39,7 @@ class SkillTest extends LayoutTest {
         const texts = [name, type, cost, description];
 
         return [
+            new HasNoOverflow(this.document),
             new FitsInside(this.entry, this.list),
 
             ...texts.flatMap((text) =>
@@ -98,17 +101,9 @@ class SkillWiderThanTablet extends SkillTest {
 
 const narrowestFirst = [SkillNarrowerThanTablet, SkillWiderThanTablet];
 
-export function listOnThisScreen(root, skills) {
+export function canvasTests(canvas) {
     const Skill = narrowestFirst.find(fitsThisScreen);
-    const entries = domSearchAll(root, "skill-list > skill", {
-        exactly: skills.size,
-    });
+    const entries = [...canvas.querySelectorAll("skill-list > skill")];
 
-    return new ListTest(
-        entries.map((entry) => {
-            const { textContent: name } = domSearch(entry, "name");
-
-            return new Skill(entry, skills.get(name));
-        }),
-    );
+    return entries.map((entry) => new Skill(entry));
 }

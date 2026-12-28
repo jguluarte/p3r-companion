@@ -5,36 +5,40 @@ import {
     IsAdjacent,
     IsHoverable,
     EdgeAlignBoth,
+    HasNoOverflow,
     DoesNotOverlap,
     StaysOnOneLine,
 } from "@components/stories/layout-checks.js";
 import {
-    ListTest,
     domSearch,
     LayoutTest,
-    domSearchAll,
     fitsThisScreen,
     createTextChecks,
 } from "@components/stories/layout-test.js";
 
 class PersonaTest extends LayoutTest {
-    constructor(entry, persona) {
-        super(persona);
+    constructor(entry) {
+        const name = domSearch(entry, "name");
 
+        super({ name: name.textContent });
+
+        this.document = document.documentElement;
         this.entry = entry;
         this.list = entry.parentElement;
 
+        this.name = name;
         this.card = domSearch(entry, "compendium-card");
-        this.name = domSearch(entry, "name");
         this.affinities = domSearch(entry, "elemental-affinities");
 
-        this.tag = persona.isDLC ? domSearch(entry, "tag.dlc") : null;
+        // only a DLC Persona has one
+        this.tag = entry.querySelector("tag.dlc");
     }
 
     get checks() {
         const tagChecks = this.tag ? this.tagChecks : [];
 
         return [
+            new HasNoOverflow(this.document),
             new FitsInside(this.entry, this.list),
 
             ...createTextChecks(this.name, { within: this.entry }),
@@ -67,8 +71,8 @@ class EntryNarrowerThanPhoneWide extends PersonaTest {
 }
 
 class EntryWiderThanPhoneWide extends PersonaTest {
-    constructor(entry, persona) {
-        super(entry, persona);
+    constructor(entry) {
+        super(entry);
 
         this.columns = domSearch(this.list, "columns");
     }
@@ -136,8 +140,8 @@ class EntryWithArcana extends EntryWiderThanPhoneWide {
         return widerThan("--persona-list-with-arcana");
     }
 
-    constructor(entry, persona) {
-        super(entry, persona);
+    constructor(entry) {
+        super(entry);
 
         this.arcana = domSearch(entry, "arcana");
     }
@@ -175,13 +179,9 @@ const narrowestFirst = [
     EntryWithArcana,
 ];
 
-export function listOnThisScreen(root, personas) {
+export function canvasTests(canvas) {
     const Entry = narrowestFirst.find(fitsThisScreen);
-    const entries = domSearchAll(root, "persona-list > persona", {
-        exactly: personas.length,
-    });
+    const entries = [...canvas.querySelectorAll("persona-list > persona")];
 
-    return new ListTest(
-        entries.map((entry, index) => new Entry(entry, personas[index])),
-    );
+    return entries.map((entry) => new Entry(entry));
 }

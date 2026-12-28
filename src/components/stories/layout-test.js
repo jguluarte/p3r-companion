@@ -1,5 +1,3 @@
-import { expect } from "storybook/test";
-
 import {
     FitsInside,
     HasNoOverflow,
@@ -15,17 +13,6 @@ export function domSearch(root, selector) {
     return element;
 }
 
-export function domSearchAll(root, selector, { exactly }) {
-    const elements = [...root.querySelectorAll(selector)];
-    const { length } = elements;
-
-    if (length !== exactly) {
-        throw new Error(`Expected ${exactly} "${selector}", found ${length}`);
-    }
-
-    return elements;
-}
-
 export const fitsThisScreen = (Test) => matchMedia(Test.screen).matches;
 
 export const createTextChecks = (text, { within }) => [
@@ -34,12 +21,6 @@ export const createTextChecks = (text, { within }) => [
     new IsFullyVisible(text),
     new DoesNotBreakWords(text),
 ];
-
-export async function expectNoFailures(layoutTest) {
-    await document.fonts.ready;
-
-    await expect(layoutTest.failures).toEqual([]);
-}
 
 export class LayoutTest {
     #name;
@@ -54,19 +35,5 @@ export class LayoutTest {
         return failures
             .filter(Boolean)
             .map((failure) => `${this.#name}: ${failure}`);
-    }
-}
-
-export class ListTest {
-    constructor(entries) {
-        this.document = document.documentElement;
-        this.entries = entries;
-    }
-
-    get failures() {
-        const { failure } = new HasNoOverflow(this.document);
-        const entryFailures = this.entries.flatMap((entry) => entry.failures);
-
-        return [failure, ...entryFailures].filter(Boolean);
     }
 }

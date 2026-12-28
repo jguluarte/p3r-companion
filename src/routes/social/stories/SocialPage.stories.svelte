@@ -1,5 +1,6 @@
 <script module>
     import jsyaml from "js-yaml";
+    import { expect } from "storybook/test";
     import arcanaYaml from "@data/arcana.yaml?raw";
     import scheduleYaml from "@data/schedule.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
@@ -13,8 +14,7 @@
     import SocialPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
     import { setUpGame } from "@components/stories/game.js";
-    import { expectNoFailures } from "@components/stories/layout-test.js";
-    import { createListTest } from "@components/social/stories/social-bond-list.js";
+    import { canvasTests } from "@components/social/stories/social-bond-list.js";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
@@ -58,9 +58,15 @@
     const aprilBondsFormed = { save: { log: logOf(aprilRankUps) } };
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
-        const list = createListTest(canvasElement, arcana);
+        await document.fonts.ready;
 
-        await expectNoFailures(list);
+        const tests = canvasTests(canvasElement);
+
+        await expect(tests).toHaveLength(arcana.length);
+
+        for (const test of tests) {
+            await expect(test.failures).toEqual([]);
+        }
     }
 
     export { arcana, aprilBondsFormed, setUpBonds };
