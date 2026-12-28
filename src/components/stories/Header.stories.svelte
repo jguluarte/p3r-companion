@@ -3,7 +3,7 @@
 
     import { page } from "$app/state";
 
-    import { defaultView, onOfferedScreen } from "@viewport";
+    import { defaultView, showOfferedScreen } from "@viewport";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
@@ -49,7 +49,7 @@
     name="Persona"
     parameters={showingPersonaPage}
     beforeEach={loadPersonaGame}
-    decorators={[onOfferedScreen]}
+    decorators={[showOfferedScreen]}
     asChild
 >
     {@render detailPage(page.data.personas.get("Jack Frost"))}

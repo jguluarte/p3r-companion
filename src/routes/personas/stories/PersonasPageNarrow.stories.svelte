@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { defaultView, narrowScreens, onOfferedScreen } from "@viewport";
+    import { defaultView, narrowScreens, showOfferedScreen } from "@viewport";
 
     import {
         loadGame,
@@ -13,7 +13,7 @@
         title: "personas/listView/narrow",
         render: renderPage,
         beforeEach: loadGame,
-        decorators: [onOfferedScreen],
+        decorators: [showOfferedScreen],
         ...defaultView({
             sveltekit_experimental: { state: { page: personasPage } },
             viewport: { options: narrowScreens },

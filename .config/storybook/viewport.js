@@ -42,7 +42,7 @@ export const defaultView = (parameters) => ({
 export const screenToShow = (offered, chosen) =>
     offered.includes(chosen) ? chosen : offered[0];
 
-export function onOfferedScreen(story, { parameters }) {
+export function showOfferedScreen(story, { parameters }) {
     const [globals, updateGlobals] = useGlobals();
 
     const offered = Object.keys(parameters.viewport.options);
