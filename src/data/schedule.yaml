@@ -3605,6 +3605,11 @@
       location: tartarus
       sub_location: 225F
       text: Open the deepest Monad Passage chest
+    - id: 12-23_phoenix-tail
+      flags: [missable]
+      location: tartarus
+      sub_location: 225F
+      text: Defeat the Minotaur Nulla for the Phoenix Tail
     - id: 12-23_selling-tomorrow
       flags: [money]
       location: tartarus
