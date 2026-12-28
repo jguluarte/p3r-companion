@@ -2,10 +2,11 @@ import { defineConfig } from "vitest/config";
 import { sveltekit } from "@sveltejs/kit/vite";
 
 import { aliases } from "./vite.aliases.js";
+import { kit } from "./sveltekit.config.js";
 
 export default defineConfig({
     resolve: { alias: aliases, conditions: ["browser"] },
-    plugins: [sveltekit()],
+    plugins: [sveltekit(kit)],
 
     test: {
         environment: "happy-dom",
