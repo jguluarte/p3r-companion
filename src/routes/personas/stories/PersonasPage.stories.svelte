@@ -60,9 +60,7 @@
         ],
         render: onItsPage,
         beforeEach: loadGame,
-        ...defaultView({
-            sveltekit_experimental: { state: { page: personasPage } },
-        }),
+        ...defaultView({ page: personasPage }),
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };

@@ -52,16 +52,10 @@
     const { Story } = defineMeta({
         title: "skills",
         render: onItsPage,
-        ...defaultView({
-            sveltekit_experimental: { state: { page: skillsPage } },
-        }),
+        ...defaultView({ page: skillsPage }),
     });
 
-    const longestTexts = {
-        sveltekit_experimental: {
-            state: { page: { data: { skills: longestSkills } } },
-        },
-    };
+    const longestTexts = { page: { data: { skills: longestSkills } } };
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;

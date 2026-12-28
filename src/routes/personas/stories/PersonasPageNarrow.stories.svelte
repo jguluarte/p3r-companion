@@ -15,7 +15,7 @@
         beforeEach: loadGame,
         decorators: [onOfferedScreen],
         ...defaultView({
-            sveltekit_experimental: { state: { page: personasPage } },
+            page: personasPage,
             viewport: { options: narrowScreens },
         }),
     });

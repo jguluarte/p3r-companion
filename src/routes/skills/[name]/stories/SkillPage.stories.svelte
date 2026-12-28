@@ -33,9 +33,7 @@
         title: "skills/detail",
         render: onItsPage,
         beforeEach: setUpGame({ personas, schedule: april21.activities }),
-        ...defaultView({
-            sveltekit_experimental: { state: { page: skillPage } },
-        }),
+        ...defaultView({ page: skillPage }),
     });
 
     async function showHidden({ canvas }) {

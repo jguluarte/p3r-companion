@@ -83,7 +83,7 @@
     export { onItsPage, onPage, loadGame, jackFrostWithPrerequisites };
 
     async function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
+        const { data } = parameters.page;
         const arcanaChart = await loadArcanaChartFromYAML();
         const personas = fusable.map((name) => data.personas.get(name));
 
@@ -123,9 +123,7 @@
         render: onItsPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
-        ...defaultView({
-            sveltekit_experimental: { state: { page: personaPage } },
-        }),
+        ...defaultView({ page: personaPage }),
     });
 </script>
 

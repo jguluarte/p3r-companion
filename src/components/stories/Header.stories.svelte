@@ -23,13 +23,9 @@
         ...defaultView(),
     });
 
-    const onRoute = (id) => ({
-        sveltekit_experimental: { state: { page: { route: { id } } } },
-    });
+    const onRoute = (id) => ({ page: { route: { id } } });
 
-    const onPersonaPage = {
-        sveltekit_experimental: { state: { page: personaPage } },
-    };
+    const onPersonaPage = { page: personaPage };
 
     function scrollPastName() {
         const name = document.querySelector("titles name");

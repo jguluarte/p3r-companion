@@ -73,9 +73,7 @@
         render: onItsPage,
         beforeEach: setUpBonds,
         excludeStories: ["arcana", "aprilBondsFormed", "setUpBonds"],
-        ...defaultView({
-            sveltekit_experimental: { state: { page: socialPage } },
-        }),
+        ...defaultView({ page: socialPage }),
     });
 </script>
 

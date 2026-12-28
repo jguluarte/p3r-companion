@@ -27,7 +27,7 @@
         args: { name: "Jack Frost" },
         decorators: [onOfferedScreen],
         ...defaultView({
-            sveltekit_experimental: { state: { page: personaPage } },
+            page: personaPage,
             viewport: { options: narrowScreens },
         }),
     });
