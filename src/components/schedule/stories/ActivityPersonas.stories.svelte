@@ -35,8 +35,6 @@
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
-    const setUpNightGame = setUpGame({ schedule: registering.activities });
-
     const acquired = (save) => {
         const timeline = new Timeline([registering]);
         const page = { data: { timeline } };
@@ -54,7 +52,7 @@
 <Story
     name="Pixie registered, settings.shouldShowCompleted = true;"
     parameters={acquired(pixieShown)}
-    beforeEach={setUpNightGame}
+    beforeEach={setUpGame({ schedule: registering.activities })}
     asChild
 >
     <main>
@@ -65,7 +63,7 @@
 <Story
     name="Pixie registered"
     parameters={acquired(pixieRegistered)}
-    beforeEach={setUpNightGame}
+    beforeEach={setUpGame({ schedule: registering.activities })}
     asChild
 >
     <main>
