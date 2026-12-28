@@ -2,10 +2,12 @@
 
 sha=$1
 commit_url=repos/jguluarte/p3r-companion/commits/$sha
+lock_file=$(git rev-parse --path-format=absolute --git-common-dir)/story-report.lock
 
 for _ in {1..30}; do
     if gh api "$commit_url" --silent 2> /dev/null; then
-        exec devbox run -- make test-story-with-gh-report SHA="$sha"
+        exec lockf "$lock_file" \
+            devbox run -- make test-story-with-gh-report SHA="$sha"
     fi
     sleep 2
 done
