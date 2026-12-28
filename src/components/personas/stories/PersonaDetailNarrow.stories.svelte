@@ -1,4 +1,5 @@
 <script module>
+    import { expect } from "storybook/test";
     import { linkTo } from "@storybook/addon-links";
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/addon-svelte-csf";
@@ -62,6 +63,10 @@
         const tab = await context.canvas.findByRole("tab", { name, hidden: true });
 
         tab.click();
+
+        const panel = await context.canvas.findByRole("tabpanel", { name });
+
+        await expect(panel.querySelector("fusion")).toBeTruthy();
     }
 
     const inEachOthersRecipes = [
@@ -94,7 +99,10 @@
     name="Fusion as a component"
     beforeEach={loadRecipes}
     play={chooseFusionAsAComponent}
-/>
+    asChild
+>
+    {@render onPage(fixture.jackFrost)}
+</Story>
 
 <Story
     name="Fusion special"
