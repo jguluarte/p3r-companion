@@ -20,39 +20,37 @@
 
     const isBond = (line) => line.arcana && !line.story;
 
-    const findDayArgs = (isWanted) => ({ days: [findScheduleDay(isWanted)] });
-
-    const plain = findDayArgs(
+    const plain = findScheduleDay(
         (line) => isBond(line) && !line.rank && !line.answers,
     );
-    const rankUp = findDayArgs(
+    const rankUp = findScheduleDay(
         (line) => isBond(line) && line.rank && !line.answers,
     );
 
-    const answers = findDayArgs((line) => isBond(line) && line.answers);
-    const [withAnswers] = answers.days[0].activities;
+    const answers = findScheduleDay((line) => isBond(line) && line.answers);
+    const [withAnswers] = answers.activities;
     const [firstAnswer] = withAnswers.answers;
 
     function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
         const saveFile = new SaveFile({ save: parameters.save });
-        const schedule = answers.days[0].activities;
+        const schedule = answers.activities;
 
         data.game = new Game({ saveFile, schedule });
     }
 
     const firstAnswerGiven = { save: { given_answers: [firstAnswer.id] } };
 
-    const steps = { days: [createDay(raw.streetMusician)] };
+    const steps = createDay(raw.streetMusician);
 </script>
 
-<Story name="Default" args={plain} />
-<Story name="Rank up" args={rankUp} />
-<Story name="Answers" args={answers} />
+<Story name="Default" args={{ days: [plain] }} />
+<Story name="Rank up" args={{ days: [rankUp] }} />
+<Story name="Answers" args={{ days: [answers] }} />
 <Story
     name="An answer given"
-    args={answers}
+    args={{ days: [answers] }}
     parameters={firstAnswerGiven}
     beforeEach={loadGame}
 />
-<Story name="Steps" args={steps} />
+<Story name="Steps" args={{ days: [steps] }} />
