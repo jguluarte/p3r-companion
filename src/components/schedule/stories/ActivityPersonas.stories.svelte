@@ -39,7 +39,11 @@
         const timeline = new Timeline([registering]);
         const page = { data: { timeline } };
 
-        return { save, sveltekit_experimental: { state: { page } } };
+        return {
+            save,
+            personas: [],
+            sveltekit_experimental: { state: { page } },
+        };
     };
 </script>
 
