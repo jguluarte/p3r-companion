@@ -9,7 +9,7 @@
 
 <GenericActivity {activity} {children}>
 
-    {#snippet rankUp()}
+    {#snippet withTitle()}
         {#if activity.hasRankUp}
             <rank>{rankUpText}</rank>
         {/if}

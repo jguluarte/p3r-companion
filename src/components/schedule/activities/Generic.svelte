@@ -7,7 +7,7 @@
     import Answers from "./Answers.svelte";
     import { CompletedFilter, collapse } from "../completed-filter.svelte.js";
 
-    let   { activity, rankUp, children, disabled, ...rest } = $props();
+    let   { activity, withTitle, children, disabled, ...rest } = $props();
 
     const { game } = page.data;
     const completedFilter = getContext(CompletedFilter.key);
@@ -53,7 +53,7 @@
 
             <header>{activity.text}</header>
 
-            {@render rankUp?.()}
+            {@render withTitle?.()}
 
             {#if trophy} <trophy>{trophy}</trophy> {/if}
         </text>
