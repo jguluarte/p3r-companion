@@ -130,7 +130,7 @@ has picked up yet.
 
 A PR that changes what the page shows needs no screenshots, as long as he can
 see it in a browser: "screenshots aren't needed as long as I can see a browser
-preview". When he asks about one, build it and show it in his Browser pane, as
+preview". When he asks about one, build it and open it in Vivaldi, as
 "Showing him pages" in `~/.claude/CLAUDE.md` says.
 
 ## How the page is tested
