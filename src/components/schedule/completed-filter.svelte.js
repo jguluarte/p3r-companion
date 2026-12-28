@@ -10,7 +10,7 @@ export class CompletedFilter {
 
     #game;
     #timeouts = new SvelteMap();
-    #expandedDay = $state(null);
+    #dayShowingCompleted = $state(null);
 
     constructor(currentGame) {
         this.#game = $derived.by(currentGame);
@@ -41,10 +41,10 @@ export class CompletedFilter {
         const areCompletedHidden = !this.#game.settings.shouldShowCompleted;
         const hasCompleted = this.countCompleted(day) > 0;
 
-        return areCompletedHidden && hasCompleted && this.isToday(day);
+        return areCompletedHidden && hasCompleted && this.isCurrentDay(day);
     }
 
-    isToday = ({ date }) => date.getTime() === this.#today;
+    isCurrentDay = ({ date }) => date.getTime() === this.#currentDay;
 
     countCompleted(day) {
         const counts = day.activities.map(this.#countCompletedRows);
@@ -53,21 +53,21 @@ export class CompletedFilter {
     }
 
     get isTodayExpanded() {
-        return this.#expandedDay === this.#today;
+        return this.#dayShowingCompleted === this.#currentDay;
     }
 
     showCompleted() {
-        this.#expandedDay = this.#today;
+        this.#dayShowingCompleted = this.#currentDay;
     }
 
     hideCompleted() {
-        this.#expandedDay = null;
+        this.#dayShowingCompleted = null;
     }
 
     shouldShowCompleted = (activity) => {
         if (this.#game.settings.shouldShowCompleted) return true;
 
-        return this.isTodayExpanded && this.isToday(activity);
+        return this.isTodayExpanded && this.isCurrentDay(activity);
     };
 
     #isCompleted = (activity) => this.#game.isCompleted(activity);
@@ -92,12 +92,11 @@ export class CompletedFilter {
         return this.#game.compendium.countRegistered(personas);
     };
 
-    // an expanded day stays today so the whole day leaves together
-    get #today() {
-        const expandedDay = this.#expandedDay;
-        const isStillToday = this.#isHiding(expandedDay);
+    // the day showing completed stays current so the whole day leaves together
+    get #currentDay() {
+        const day = this.#dayShowingCompleted;
 
-        return isStillToday ? expandedDay : this.#game.date.getTime();
+        return this.#isHiding(day) ? day : this.#game.date.getTime();
     }
 
     #isHiding = (day) => {

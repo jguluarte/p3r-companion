@@ -8,8 +8,8 @@
 
     let isUsingChosen = $state(false);
 
-    const showRecipes = () => isUsingChosen = false;
-    const showUsing = () => isUsingChosen = true;
+    const showRecipesFor = () => isUsingChosen = false;
+    const showRecipesUsing = () => isUsingChosen = true;
 </script>
 
 <fusions {...panel}>
@@ -18,7 +18,7 @@
             id="{id}-for"
             role="tab"
             aria-selected={!isUsingChosen}
-            onclick={showRecipes}
+            onclick={showRecipesFor}
         >
             Fuse me
         </button>
@@ -27,7 +27,7 @@
             id="{id}-using"
             role="tab"
             aria-selected={isUsingChosen}
-            onclick={showUsing}
+            onclick={showRecipesUsing}
         >
             As a component
         </button>

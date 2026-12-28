@@ -16,7 +16,7 @@
     const date = $derived(day.date.toLocaleDateString(LOCALE, MONTH_DAY));
     const weekday = $derived(day.date.toLocaleDateString(LOCALE, weekdayOnly));
 
-    const isToday = $derived(filter.isToday(day));
+    const isToday = $derived(filter.isCurrentDay(day));
 
     const timeSlots = $derived(day.timeSlots.filter(hasActivityToShow));
     const activitiesToShow = ({ activities }) => activities.filter(shouldShow);

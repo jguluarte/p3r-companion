@@ -47,7 +47,7 @@
         }),
     });
 
-    async function showTodaysCompleted({ canvas }) {
+    async function showCurrentDayCompleted({ canvas }) {
         const name = "Show completed (1)";
 
         await userEvent.click(canvas.getByRole("button", { name }));
@@ -68,6 +68,6 @@
 />
 
 <Story
-    name="Showing today's completed activities"
-    play={showTodaysCompleted}
+    name="Showing completed activities on current day"
+    play={showCurrentDayCompleted}
 />
