@@ -17,6 +17,7 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
+    import { expectNoFailures } from "@components/stories/layout-test.js";
     import {
         nameLength,
         wordLength,
@@ -68,12 +69,10 @@
     });
 
     async function headerPassesItsLayoutChecks({ canvasElement, args }) {
-        await document.fonts.ready;
-
         const persona = page.data.personas.get(args.name);
         const header = headerOnThisScreen(canvasElement, persona);
 
-        await expect(header.failures).toEqual([]);
+        await expectNoFailures(header);
     }
 
     export const personaPage = {

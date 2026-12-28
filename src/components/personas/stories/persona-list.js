@@ -5,17 +5,16 @@ import {
     IsAdjacent,
     IsHoverable,
     EdgeAlignBoth,
-    HasNoOverflow,
     DoesNotOverlap,
-    IsFullyVisible,
     StaysOnOneLine,
-    DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
 import {
     ListTest,
     domSearch,
     LayoutTest,
+    domSearchAll,
     fitsThisScreen,
+    createTextChecks,
 } from "@components/stories/layout-test.js";
 
 class PersonaTest extends LayoutTest {
@@ -38,9 +37,7 @@ class PersonaTest extends LayoutTest {
         return [
             new FitsInside(this.entry, this.list),
 
-            new IsFullyVisible(this.name),
-            new HasNoOverflow(this.name),
-            new DoesNotBreakWords(this.name),
+            ...createTextChecks(this.name, { within: this.entry }),
 
             new DoesNotOverlap(this.card, this.name),
             new DoesNotOverlap(this.card, this.affinities),
@@ -51,8 +48,8 @@ class PersonaTest extends LayoutTest {
 
     get tagChecks() {
         return [
-            new HasNoOverflow(this.tag),
-            new FitsInside(this.tag, this.entry),
+            ...createTextChecks(this.tag, { within: this.entry }),
+
             new IsAdjacent(this.tag, this.name),
             new DoesNotOverlap(this.name, this.tag),
         ];
@@ -149,7 +146,7 @@ class EntryWithArcana extends EntryWiderThanPhoneWide {
         return [
             ...super.checks,
 
-            new HasNoOverflow(this.arcana),
+            ...createTextChecks(this.arcana, { within: this.entry }),
             new StaysOnOneLine(this.arcana),
 
             new IsAdjacent(this.arcana, this.name),
@@ -180,7 +177,9 @@ const narrowestFirst = [
 
 export function listOnThisScreen(root, personas) {
     const Entry = narrowestFirst.find(fitsThisScreen);
-    const entries = [...root.querySelectorAll("persona-list > persona")];
+    const entries = domSearchAll(root, "persona-list > persona", {
+        exactly: personas.length,
+    });
 
     return new ListTest(
         entries.map((entry, index) => new Entry(entry, personas[index])),

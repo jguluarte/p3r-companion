@@ -1,4 +1,11 @@
-import { HasNoOverflow } from "./layout-checks.js";
+import { expect } from "storybook/test";
+
+import {
+    FitsInside,
+    HasNoOverflow,
+    IsFullyVisible,
+    DoesNotBreakWords,
+} from "./layout-checks.js";
 
 export function domSearch(root, selector) {
     const element = root.querySelector(selector);
@@ -8,7 +15,31 @@ export function domSearch(root, selector) {
     return element;
 }
 
+export function domSearchAll(root, selector, { exactly }) {
+    const elements = [...root.querySelectorAll(selector)];
+    const { length } = elements;
+
+    if (length !== exactly) {
+        throw new Error(`Expected ${exactly} "${selector}", found ${length}`);
+    }
+
+    return elements;
+}
+
 export const fitsThisScreen = (Test) => matchMedia(Test.screen).matches;
+
+export const createTextChecks = (text, { within }) => [
+    new FitsInside(text, within),
+    new HasNoOverflow(text),
+    new IsFullyVisible(text),
+    new DoesNotBreakWords(text),
+];
+
+export async function expectNoFailures(layoutTest) {
+    await document.fonts.ready;
+
+    await expect(layoutTest.failures).toEqual([]);
+}
 
 export class LayoutTest {
     #name;

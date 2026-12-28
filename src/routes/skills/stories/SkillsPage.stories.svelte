@@ -1,6 +1,6 @@
 <script module>
     import jsyaml from "js-yaml";
-    import { expect, userEvent } from "storybook/test";
+    import { userEvent } from "storybook/test";
     import skillsYaml from "@data/skills.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
@@ -13,6 +13,7 @@
 
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { expectNoFailures } from "@components/stories/layout-test.js";
     import { listOnThisScreen } from "@components/skills/stories/skill-list.js";
     import {
         nameLength,
@@ -64,13 +65,9 @@
     };
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
-        await document.fonts.ready;
+        const list = listOnThisScreen(canvasElement, page.data.skills);
 
-        const { skills } = page.data;
-        const list = listOnThisScreen(canvasElement, skills);
-
-        await expect(list.entries).toHaveLength(skills.size);
-        await expect(list.failures).toEqual([]);
+        await expectNoFailures(list);
     }
 
     async function sortByCostDearestFirst({ canvas }) {

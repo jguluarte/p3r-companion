@@ -1,5 +1,5 @@
 <script module>
-    import { expect, userEvent } from "storybook/test";
+    import { userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
@@ -12,6 +12,7 @@
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
     import { setUpGame } from "@components/stories/game.js";
+    import { expectNoFailures } from "@components/stories/layout-test.js";
     import { listOnThisScreen } from "@components/personas/stories/persona-list.js";
     import {
         nameLength,
@@ -41,13 +42,9 @@
     const loadGame = setUpGame({ personas, schedule: timeline.activities });
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
-        await document.fonts.ready;
+        const list = listOnThisScreen(canvasElement, page.data.game.personas);
 
-        const { game } = page.data;
-        const list = listOnThisScreen(canvasElement, game.personas);
-
-        await expect(list.entries).toHaveLength(game.personas.length);
-        await expect(list.failures).toEqual([]);
+        await expectNoFailures(list);
     }
 
     const { Story } = defineMeta({

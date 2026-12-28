@@ -2,16 +2,15 @@ import {
     IsBelow,
     FitsInside,
     IsCentered,
-    HasNoOverflow,
     DoesNotOverlap,
-    IsFullyVisible,
-    DoesNotBreakWords,
     MatchesHeightWhenAdjacent,
 } from "@components/stories/layout-checks.js";
 import {
     ListTest,
     domSearch,
     LayoutTest,
+    domSearchAll,
+    createTextChecks,
 } from "@components/stories/layout-test.js";
 
 class SocialBondTest extends LayoutTest {
@@ -39,7 +38,10 @@ class SocialBondTest extends LayoutTest {
             new FitsInside(card, this.list),
             ...this.#heightChecks,
 
-            ...texts.flatMap((text) => this.#createTextChecks(text)),
+            ...texts.flatMap((text) =>
+                createTextChecks(text, { within: card }),
+            ),
+            ...texts.flatMap((text) => this.#createIndexChecks(text)),
 
             new IsBelow(character, arcana),
             new IsBelow(rank, character),
@@ -57,13 +59,8 @@ class SocialBondTest extends LayoutTest {
         return [new MatchesHeightWhenAdjacent(this.card, this.previousCard)];
     }
 
-    #createTextChecks(text) {
+    #createIndexChecks(text) {
         return [
-            new FitsInside(text, this.card),
-            new HasNoOverflow(text),
-            new IsFullyVisible(text),
-            new DoesNotBreakWords(text),
-
             new DoesNotOverlap(text, this.topIndex),
             new DoesNotOverlap(text, this.bottomIndex),
         ];
@@ -71,7 +68,9 @@ class SocialBondTest extends LayoutTest {
 }
 
 export function createListTest(root, arcana) {
-    const cards = [...root.querySelectorAll("social-bond-list > social-bond")];
+    const cards = domSearchAll(root, "social-bond-list > social-bond", {
+        exactly: arcana.length,
+    });
 
     return new ListTest(
         cards.map((card, index) => new SocialBondTest(card, arcana[index])),

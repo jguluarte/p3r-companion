@@ -5,18 +5,17 @@ import {
     FitsInside,
     IsAdjacent,
     EdgeAlignBoth,
-    HasNoOverflow,
     DoesNotOverlap,
     EdgeAlignRight,
-    IsFullyVisible,
     StaysOnOneLine,
-    DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
 import {
     ListTest,
     domSearch,
     LayoutTest,
+    domSearchAll,
     fitsThisScreen,
+    createTextChecks,
 } from "@components/stories/layout-test.js";
 
 class SkillTest extends LayoutTest {
@@ -40,7 +39,9 @@ class SkillTest extends LayoutTest {
         return [
             new FitsInside(this.entry, this.list),
 
-            ...texts.flatMap((text) => this.#createTextChecks(text)),
+            ...texts.flatMap((text) =>
+                createTextChecks(text, { within: this.entry }),
+            ),
 
             new StaysOnOneLine(type),
 
@@ -52,15 +53,6 @@ class SkillTest extends LayoutTest {
 
             new EdgeAlignBoth(type, domSearch(this.columns, "type")),
             new EdgeAlignRight(cost, domSearch(this.columns, "cost")),
-        ];
-    }
-
-    #createTextChecks(text) {
-        return [
-            new FitsInside(text, this.entry),
-            new HasNoOverflow(text),
-            new IsFullyVisible(text),
-            new DoesNotBreakWords(text),
         ];
     }
 }
@@ -108,7 +100,9 @@ const narrowestFirst = [SkillNarrowerThanTablet, SkillWiderThanTablet];
 
 export function listOnThisScreen(root, skills) {
     const Skill = narrowestFirst.find(fitsThisScreen);
-    const entries = [...root.querySelectorAll("skill-list > skill")];
+    const entries = domSearchAll(root, "skill-list > skill", {
+        exactly: skills.size,
+    });
 
     return new ListTest(
         entries.map((entry) => {
