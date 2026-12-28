@@ -3830,7 +3830,7 @@
     - Bishamonten
   prerequisite:
     # Masakados
-    activity: 11-6_request-87
+    activity: 12-30_request-87
   heart_item: Emperor's Sake Cup
   stats:
     strength: 67
