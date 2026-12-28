@@ -37,15 +37,10 @@ main {
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
-        $header-gap: 16px;
 
         display: grid;
         align-content: start;
         padding-top: $page-inset;
-
-        @include narrower-than(WIDTHS.$phone-wide) {
-            padding-top: 0;
-        }
 
         @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
@@ -78,9 +73,10 @@ main {
         }
 
         @include narrower-than(WIDTHS.$tablet-wide) {
+            $remaining-height: minmax(0, 1fr);
+
             > tablist {
                 grid-area: tabs;
-                align-self: end;
             }
 
             > battle,
@@ -92,16 +88,8 @@ main {
             grid-template:
                 "header" auto
                 "tabs" auto
-                "panel" auto
+                "panel" #{$remaining-height}
                 / minmax(0, 1fr);
-
-            @include wider-than(WIDTHS.$phone-wide) {
-                column-gap: $header-gap;
-                grid-template:
-                    "nameplate profile tabs" auto
-                    "panel panel panel" minmax(0, 1fr)
-                    / auto minmax(min-content, 1fr) auto;
-            }
         }
 
         value,
@@ -117,12 +105,10 @@ main {
             align-self: start;
 
             header {
-                display: grid;
                 align-content: start;
             }
 
             nameplate {
-                grid-area: nameplate;
                 display: flex;
                 align-items: start;
                 gap: 12px;
@@ -141,7 +127,6 @@ main {
             }
 
             profile {
-                grid-area: profile;
                 display: flex;
                 flex-wrap: wrap;
             }
@@ -203,6 +188,7 @@ main {
                 }
 
                 header {
+                    display: grid;
                     gap: $row-gap 12px;
                     grid-template:
                         "nameplate index" auto
@@ -211,6 +197,7 @@ main {
                 }
 
                 nameplate {
+                    grid-area: nameplate;
                     font-size: $name-minimum-size;
                 }
 
@@ -220,6 +207,7 @@ main {
                 }
 
                 profile {
+                    grid-area: profile;
                     align-items: baseline;
                     gap: $wrapped-row-gap 18px;
                 }
@@ -233,9 +221,15 @@ main {
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
-                &,
+                $header-gap: 16px;
+
+                display: contents;
+
                 header {
-                    display: contents;
+                    grid-area: header;
+                    display: flex;
+                    flex-wrap: wrap;
+                    column-gap: $header-gap;
                 }
 
                 index {
@@ -246,7 +240,8 @@ main {
                     display: none;
                 }
 
-                nameplate {
+                nameplate,
+                profile {
                     align-self: baseline;
                     margin-bottom: $gap;
                 }
@@ -256,10 +251,8 @@ main {
                 }
 
                 profile {
-                    align-self: baseline;
                     align-items: baseline;
                     gap: $gap $header-gap;
-                    margin-bottom: $gap;
                 }
 
                 heart-item {
@@ -269,38 +262,22 @@ main {
                 @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
                         @include arcana-tag($compact-size);
+                        margin-inline-end: auto;
+                    }
+
+                    profile {
+                        flex-basis: 100%;
+                        justify-content: flex-end;
                     }
 
                     heart-item item {
                         font-size: $font-size-secondary;
                     }
 
-                    header {
-                        grid-area: header;
-                        display: flex;
-                        flex-wrap: wrap;
-                        column-gap: $header-gap;
-                    }
-
                     nameplate {
+                        flex-basis: 100%;
                         gap: 4px;
                         font-size: 35px;
-                    }
-
-                    nameplate,
-                    profile {
-                        align-self: last baseline;
-                    }
-
-                    profile {
-                        display: grid;
-                        justify-items: end;
-                        margin-inline-start: auto;
-                        grid-template-columns: 1fr auto;
-                    }
-
-                    heart-item {
-                        grid-column: 1 / -1;
                     }
                 }
 
@@ -320,10 +297,6 @@ main {
                     level value,
                     heart-item item {
                         font-size: $item-size;
-                    }
-
-                    heart-item {
-                        margin-inline-start: auto;
                     }
                 }
             }
@@ -411,24 +384,18 @@ main {
         }
 
         > tablist {
-            @include joined-to-its-panel;
+            position: sticky;
+            top: var(--header-height);
+            z-index: $sticky-tab-layer;
 
-            @include wider-than(WIDTHS.$tablet-wide) {
-                display: none;
-            }
+            background: COLOR.$background;
 
-            @include narrower-than(WIDTHS.$phone-wide) {
-                position: sticky;
-                top: var(--header-height);
-                z-index: $sticky-tab-layer;
-
-                background: COLOR.$background;
-
+            @include narrower-than(WIDTHS.$tablet-wide) {
                 @include full-width-tabs;
             }
 
-            @include wider-than(WIDTHS.$phone-wide) {
-                padding-inline-start: 0;
+            @include wider-than(WIDTHS.$tablet-wide) {
+                display: none;
             }
         }
 

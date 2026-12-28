@@ -43,6 +43,10 @@ class Box {
     get height() {
         return this.bottom - this.top;
     }
+
+    isAdjacentTo(other) {
+        return this.top < other.bottom && other.top < this.bottom;
+    }
 }
 
 class LayoutCheck {
@@ -55,12 +59,12 @@ class LayoutCheck {
     get failure() {
         const boxes = this.#elements.map((element) => new Box(element));
 
-        return this.failureOf(...boxes);
+        return this.describeFailure(...boxes);
     }
 }
 
-export class StaysInWidth extends LayoutCheck {
-    failureOf(box) {
+export class HasNoOverflow extends LayoutCheck {
+    describeFailure(box) {
         const { scrollWidth, clientWidth } = box.element;
         const overflow = scrollWidth - clientWidth;
 
@@ -71,7 +75,7 @@ export class StaysInWidth extends LayoutCheck {
 }
 
 export class FitsInside extends LayoutCheck {
-    failureOf(box, frame) {
+    describeFailure(box, frame) {
         const reach = Math.max(frame.left - box.left, box.right - frame.right);
 
         if (reach <= HALF_PIXEL) return;
@@ -80,8 +84,46 @@ export class FitsInside extends LayoutCheck {
     }
 }
 
-export class ShowsWhole extends LayoutCheck {
-    failureOf(box) {
+export class EdgeAlignBoth extends LayoutCheck {
+    describeFailure(box, other) {
+        const left = Math.abs(box.left - other.left);
+        const right = Math.abs(box.right - other.right);
+
+        if (left <= HALF_PIXEL && right <= HALF_PIXEL) return;
+
+        const gaps = `${px(left)} at the left, ${px(right)} at the right`;
+
+        return `${box.name} misses ${other.name}'s edges: ${gaps}`;
+    }
+}
+
+export class EdgeAlignRight extends LayoutCheck {
+    describeFailure(box, other) {
+        const offset = box.right - other.right;
+
+        if (Math.abs(offset) <= HALF_PIXEL) return;
+
+        const side = offset > 0 ? "past" : "before";
+        const end = `${px(offset)} ${side} ${other.name}'s right edge`;
+
+        return `${box.name} ends ${end}`;
+    }
+}
+
+export class EdgeAlignRightWhenNotAdjacent extends EdgeAlignRight {
+    constructor(box, { to, within }) {
+        super(box, within, to);
+    }
+
+    describeFailure(box, frame, other) {
+        if (box.isAdjacentTo(other)) return;
+
+        return super.describeFailure(box, frame);
+    }
+}
+
+export class IsFullyVisible extends LayoutCheck {
+    describeFailure(box) {
         const ancestors = [...this.#ancestorsOf(box.element)];
         const clips = ancestors.filter(this.#isClipping);
         const cuts = clips.map((clip) => this.#cutInto(box, new Box(clip)));
@@ -89,7 +131,7 @@ export class ShowsWhole extends LayoutCheck {
 
         if (cut <= HALF_PIXEL) return;
 
-        return `${box.name} is cut by ${px(cut)}`;
+        return `${box.name} is cut off by ${px(cut)}`;
     }
 
     *#ancestorsOf(element) {
@@ -117,8 +159,8 @@ export class ShowsWhole extends LayoutCheck {
     }
 }
 
-export class StaysApart extends LayoutCheck {
-    failureOf(box, other) {
+export class DoesNotOverlap extends LayoutCheck {
+    describeFailure(box, other) {
         const right = Math.min(box.right, other.right);
         const bottom = Math.min(box.bottom, other.bottom);
         const width = right - Math.max(box.left, other.left);
@@ -133,7 +175,7 @@ export class StaysApart extends LayoutCheck {
 }
 
 export class StaysOnOneLine extends LayoutCheck {
-    failureOf(box) {
+    describeFailure(box) {
         const lines = this.#linesOf(box.element);
 
         if (lines <= 1) return;
@@ -155,14 +197,14 @@ export class StaysOnOneLine extends LayoutCheck {
 
 const WORD_WITH_ITS_HYPHEN = /[^\s-]+-?/g;
 
-export class WrapsBetweenWords extends LayoutCheck {
-    failureOf(box) {
+export class DoesNotBreakWords extends LayoutCheck {
+    describeFailure(box) {
         const texts = [...textsIn(box.element)];
         const [brokenWord] = texts.flatMap((text) => this.#brokenWordsIn(text));
 
         if (!brokenWord) return;
 
-        return `${box.name} breaks inside "${brokenWord}"`;
+        return `${box.name} breaks the word "${brokenWord}"`;
     }
 
     #brokenWordsIn(text) {
@@ -182,11 +224,9 @@ export class WrapsBetweenWords extends LayoutCheck {
     }
 }
 
-export class SharesBaselineBeside extends LayoutCheck {
-    failureOf(box, other) {
-        const isBeside = box.top < other.bottom && other.top < box.bottom;
-
-        if (!isBeside) return;
+export class AlignsBaselinesWhenAdjacent extends LayoutCheck {
+    describeFailure(box, other) {
+        if (!box.isAdjacentTo(other)) return;
 
         const baseline = this.#lastBaselineOf(box.element);
         const otherBaseline = this.#lastBaselineOf(other.element);
@@ -195,8 +235,9 @@ export class SharesBaselineBeside extends LayoutCheck {
         if (Math.abs(offset) <= HALF_PIXEL) return;
 
         const side = offset > 0 ? "below" : "above";
+        const place = `${px(offset)} ${side} ${other.name}'s`;
 
-        return `${box.name}'s baseline is ${px(offset)} ${side} ${other.name}'s`;
+        return `${box.name}'s baseline is ${place}`;
     }
 
     #lastBaselineOf(element) {
@@ -214,45 +255,74 @@ export class SharesBaselineBeside extends LayoutCheck {
     }
 }
 
-export class DropsFlushRight extends LayoutCheck {
+export class EdgeAlignLeftWhenWrapped extends LayoutCheck {
     constructor(box, { below, within }) {
         super(box, below, within);
     }
 
-    failureOf(box, above, frame) {
-        const isBelow = box.top > above.bottom - HALF_PIXEL;
+    describeFailure(box, above, frame) {
+        const isWrapped = box.top > above.bottom - HALF_PIXEL;
 
-        if (!isBelow) return;
+        if (!isWrapped) return;
 
-        const gap = frame.right - box.right;
+        const offset = box.left - frame.left;
 
-        if (Math.abs(gap) <= HALF_PIXEL) return;
+        if (Math.abs(offset) <= HALF_PIXEL) return;
 
-        return `${box.name} under ${above.name} ends ${px(gap)} off the right`;
+        const start = `${px(offset)} off ${frame.name}'s left edge`;
+
+        return `${box.name}, wrapped under ${above.name}, starts ${start}`;
     }
 }
 
-export class StartsDirectlyBelow extends LayoutCheck {
-    failureOf(box, above) {
-        const gap = box.top - above.bottom;
+class HasGap extends LayoutCheck {
+    constructor(first, second, { exactly }) {
+        super(first, second);
 
-        if (Math.abs(gap) <= HALF_PIXEL) return;
+        this.expectedGap = exactly;
+    }
+}
 
-        const side = gap > 0 ? "below" : "above";
+export class HasHorizontalGapWhenAdjacent extends HasGap {
+    describeFailure(first, second) {
+        if (!first.isAdjacentTo(second)) return;
 
-        return `${box.name} starts ${px(gap)} ${side} ${above.name}'s bottom`;
+        const gap = second.left - first.right;
+
+        if (Math.abs(gap - this.expectedGap) <= HALF_PIXEL) return;
+
+        const side = gap < 0 ? "before" : "after";
+        const start = `${px(gap)} ${side} ${first.name}'s end`;
+        const expected = `${px(this.expectedGap)} after`;
+
+        return `${second.name} starts ${start}, not ${expected}`;
+    }
+}
+
+export class HasVerticalGap extends HasGap {
+    describeFailure(first, second) {
+        const gap = second.top - first.bottom;
+
+        if (Math.abs(gap - this.expectedGap) <= HALF_PIXEL) return;
+
+        const side = gap < 0 ? "above" : "below";
+        const start = `${px(gap)} ${side} ${first.name}'s bottom`;
+        const expected = `${px(this.expectedGap)} below`;
+
+        return `${second.name} starts ${start}, not ${expected}`;
     }
 }
 
 export class MatchesLineHeight extends LayoutCheck {
-    failureOf(box, text) {
+    describeFailure(box, text) {
         const { lineHeight } = getComputedStyle(text.element);
         const offset = box.height - parseFloat(lineHeight);
 
         if (Math.abs(offset) <= HALF_PIXEL) return;
 
         const size = offset > 0 ? "taller" : "shorter";
+        const difference = `${px(offset)} ${size}`;
 
-        return `${box.name} is ${px(offset)} ${size} than ${text.name}'s line`;
+        return `${box.name} is ${difference} than one line of ${text.name}`;
     }
 }
