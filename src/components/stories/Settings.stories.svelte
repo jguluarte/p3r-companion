@@ -8,7 +8,7 @@
     import { april21, foolRank1 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
-    import { setUpGame } from "./game.js";
+    import { prepareGame } from "./game.js";
 
     export { renderHeader, openSettings };
 
@@ -17,7 +17,7 @@
         excludeStories: ["renderHeader", "openSettings"],
         component: Header,
         render: renderHeader,
-        beforeEach: setUpGame({
+        beforeEach: prepareGame({
             arcana: [fool],
             bondRankUps: [foolRank1],
             schedule: april21.activities,
