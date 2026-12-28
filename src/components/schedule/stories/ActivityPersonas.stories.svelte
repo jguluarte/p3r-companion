@@ -3,6 +3,7 @@
 
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         scheduleEntries,
         findScheduleDay,
@@ -39,12 +40,12 @@
         const timeline = new Timeline([registering]);
         const page = { data: { timeline } };
 
-        return {
-            save,
-            personas: [],
-            sveltekit_experimental: { state: { page } },
-        };
+        return { save, sveltekit_experimental: { state: { page } } };
     };
+
+    const arcanaChart = await loadArcanaChartFromYAML();
+
+    const loadGame = setUpGame({ arcanaChart });
 </script>
 
 <Story name="Default" asChild>
@@ -56,7 +57,7 @@
 <Story
     name="Pixie registered, settings.shouldShowCompleted = true;"
     parameters={acquired(pixieShown)}
-    beforeEach={setUpGame({ schedule: registering.activities })}
+    beforeEach={loadGame}
     asChild
 >
     <main>
@@ -67,7 +68,7 @@
 <Story
     name="Pixie registered"
     parameters={acquired(pixieRegistered)}
-    beforeEach={setUpGame({ schedule: registering.activities })}
+    beforeEach={loadGame}
     asChild
 >
     <main>
