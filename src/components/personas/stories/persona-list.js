@@ -74,9 +74,6 @@ class EntryNarrowerThanPhoneWide extends PersonaEntry {
     }
 }
 
-// FIXME: the list's stories lack the `testedOnExtraScreens` tag: at 520 and 600
-// the entries run past the list, and at 520, 600 and 680 a DLC tag's word runs
-// past the tag
 class EntryWiderThanPhoneWide extends PersonaEntry {
     static get screen() {
         return widerThan("--phone-wide");
