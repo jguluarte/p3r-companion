@@ -64,7 +64,20 @@ function startNewGame({ parameters }) {
 
 const scrollToTop = () => window.scrollTo(0, 0);
 
+// The terminal shows a failure's message, but not which step it was in
+async function runStep(label, play, context) {
+    try {
+        await play(context);
+    } catch (failure) {
+        failure.message = `${label}: ${failure.message}`;
+
+        throw failure;
+    }
+}
+
 export default {
+    runStep,
+
     async beforeAll() {
         data.arcana = await loadArcanaFromYAML();
         data.skills = await loadSkillsFromYAML();
