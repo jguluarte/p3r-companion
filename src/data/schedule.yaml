@@ -410,7 +410,7 @@
       answers: [3, 3]
   evening:
     - type: request
-      text: Elizabeth requests open up (82 done needed for the room visit)
+      text: Elizabeth requests open up (80 done needed for the room visit)
     - request: 12
       flags: [missable]
       text: "Yukari: get Pine Resin, finish the request"
@@ -4172,7 +4172,7 @@
     - type: request
       location: tartarus
       text: >-
-        Under 82 Elizabeth requests? Spend tonight in Tartarus: showing
+        Under 80 Elizabeth requests? Spend tonight in Tartarus: showing
         Elizabeth your room has to happen by tomorrow
 
 - date: 2010-01-30
@@ -4182,7 +4182,7 @@
       request: 81
       flags: [deadline]
       text: >-
-        The Elizabeth request, if it's open (82 requests done):
+        The Elizabeth request, if it's open (80 requests done):
         accept it and show her your room today (its reward opens Lucifer)
   evening:
     - flags: [deadline]
