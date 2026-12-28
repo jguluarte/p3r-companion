@@ -13,7 +13,7 @@ persona-list {
     $cell-gap: 12px;
 
     $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
-        [affinities] auto;
+        [affinities] max-content;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -68,7 +68,7 @@ persona-list {
             grid-column: card / tags;
             contain: inline-size;
 
-            @include narrower-than(WIDTHS.$phone-wide) {
+            @include narrower-than(WIDTHS.$persona-list-with-arcana) {
                 grid-column: 1 / -1;
             }
         }
@@ -127,10 +127,16 @@ persona-list {
         }
     }
 
-    @include narrower-than(WIDTHS.$phone-wide) {
-        $name-backdrop: COLOR.tint(var(--row-surface), 70%);
-
+    @include narrower-than(WIDTHS.$persona-list-with-arcana) {
         grid-template-columns: $narrow-columns;
+
+        :is(columns, persona) > arcana {
+            display: none;
+        }
+    }
+
+    @include narrower-than(WIDTHS.$persona-list-without-arcana) {
+        $name-backdrop: COLOR.tint(var(--row-surface), 70%);
 
         persona {
             --row-surface: #{COLOR.$background};
@@ -166,12 +172,20 @@ persona-list {
                     $name-backdrop var(--affinity-cell)
                 );
             }
-        }
 
-        :is(columns, persona) > arcana,
-        columns elemental-affinities,
-        persona element[data-affinity="normal"] {
-            display: none;
+            @media (hover: hover) {
+                pointer-events: none;
+
+                a {
+                    align-self: stretch;
+                    align-content: center;
+                    pointer-events: auto;
+
+                    &::before {
+                        z-index: $backdrop-layer - 1;
+                    }
+                }
+            }
         }
 
         persona elemental-affinities {
@@ -188,6 +202,13 @@ persona-list {
                 flex: none;
                 width: var(--affinity-cell);
             }
+        }
+    }
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        columns elemental-affinities,
+        persona element[data-affinity="normal"] {
+            display: none;
         }
     }
 }

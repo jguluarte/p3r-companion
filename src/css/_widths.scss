@@ -2,8 +2,13 @@ $phone-wide: 520px;
 $tablet: 724px;
 $tablet-wide: 1080px;
 
+$persona-list-with-arcana: 620px;
+$persona-list-without-arcana: 550px;
+
 :root {
     --phone-wide: #{$phone-wide};
     --tablet: #{$tablet};
     --tablet-wide: #{$tablet-wide};
+    --persona-list-with-arcana: #{$persona-list-with-arcana};
+    --persona-list-without-arcana: #{$persona-list-without-arcana};
 }

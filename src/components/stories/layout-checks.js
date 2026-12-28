@@ -337,6 +337,18 @@ export class IsAdjacent extends LayoutCheck {
     }
 }
 
+export class IsHoverable extends LayoutCheck {
+    describeFailure(box) {
+        const x = (box.left + box.right) / 2;
+        const y = (box.top + box.bottom) / 2;
+        const hovered = document.elementFromPoint(x, y);
+
+        if (box.element.contains(hovered)) return;
+
+        return `${box.name} can't be hovered at its middle`;
+    }
+}
+
 export class IsBelow extends LayoutCheck {
     describeFailure(box, other) {
         const reach = other.bottom - box.top;

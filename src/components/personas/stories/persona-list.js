@@ -3,6 +3,7 @@ import { narrowerThan, widerThan } from "@js/widths.js";
 import {
     FitsInside,
     IsAdjacent,
+    IsHoverable,
     EdgeAlignBoth,
     HasNoOverflow,
     DoesNotOverlap,
@@ -42,6 +43,7 @@ class PersonaTest extends LayoutTest {
             new DoesNotBreakWords(this.name),
 
             new DoesNotOverlap(this.card, this.name),
+            new DoesNotOverlap(this.card, this.affinities),
 
             ...tagChecks,
         ];
@@ -50,7 +52,9 @@ class PersonaTest extends LayoutTest {
     get tagChecks() {
         return [
             new HasNoOverflow(this.tag),
+            new FitsInside(this.tag, this.entry),
             new IsAdjacent(this.tag, this.name),
+            new DoesNotOverlap(this.name, this.tag),
         ];
     }
 }
@@ -61,33 +65,14 @@ class EntryNarrowerThanPhoneWide extends PersonaTest {
     }
 
     get checks() {
-        return [
-            ...super.checks,
-
-            new StaysOnOneLine(this.name),
-            new DoesNotOverlap(this.card, this.affinities),
-        ];
-    }
-
-    get tagChecks() {
-        return [
-            ...super.tagChecks,
-
-            new FitsInside(this.tag, this.entry),
-            new DoesNotOverlap(this.name, this.tag),
-        ];
+        return [...super.checks, new StaysOnOneLine(this.name)];
     }
 }
 
 class EntryWiderThanPhoneWide extends PersonaTest {
-    static get screen() {
-        return widerThan("--phone-wide");
-    }
-
     constructor(entry, persona) {
         super(entry, persona);
 
-        this.arcana = domSearch(entry, "arcana");
         this.columns = domSearch(this.list, "columns");
     }
 
@@ -95,35 +80,17 @@ class EntryWiderThanPhoneWide extends PersonaTest {
         return [
             ...super.checks,
 
-            new HasNoOverflow(this.arcana),
-            new StaysOnOneLine(this.arcana),
-
-            new IsAdjacent(this.arcana, this.name),
             new IsAdjacent(this.affinities, this.name),
-
-            new DoesNotOverlap(this.name, this.arcana),
-            new DoesNotOverlap(this.arcana, this.affinities),
+            new IsHoverable(this.affinities.lastElementChild),
 
             ...this.#columnChecks,
-        ];
-    }
-
-    get tagChecks() {
-        return [
-            ...super.tagChecks,
-
-            new DoesNotOverlap(this.arcana, this.tag),
-            new DoesNotOverlap(this.tag, this.affinities),
         ];
     }
 
     get #columnChecks() {
         const elements = Object.values(RESISTIBLE_ELEMENT);
 
-        return [
-            new EdgeAlignBoth(this.arcana, domSearch(this.columns, "arcana")),
-            ...elements.map((element) => this.#createAffinityCheck(element)),
-        ];
+        return elements.map((element) => this.#createAffinityCheck(element));
     }
 
     #createAffinityCheck(element) {
@@ -135,7 +102,81 @@ class EntryWiderThanPhoneWide extends PersonaTest {
     }
 }
 
-const narrowestFirst = [EntryNarrowerThanPhoneWide, EntryWiderThanPhoneWide];
+class EntryWithFadedAffinities extends EntryWiderThanPhoneWide {
+    static get screen() {
+        return narrowerThan("--persona-list-without-arcana");
+    }
+
+    get checks() {
+        return [...super.checks, new StaysOnOneLine(this.name)];
+    }
+}
+
+class EntryWithoutArcana extends EntryWiderThanPhoneWide {
+    static get screen() {
+        return narrowerThan("--persona-list-with-arcana");
+    }
+
+    get checks() {
+        return [
+            ...super.checks,
+
+            new DoesNotOverlap(this.name, this.affinities),
+        ];
+    }
+
+    get tagChecks() {
+        return [
+            ...super.tagChecks,
+
+            new DoesNotOverlap(this.tag, this.affinities),
+        ];
+    }
+}
+
+class EntryWithArcana extends EntryWiderThanPhoneWide {
+    static get screen() {
+        return widerThan("--persona-list-with-arcana");
+    }
+
+    constructor(entry, persona) {
+        super(entry, persona);
+
+        this.arcana = domSearch(entry, "arcana");
+    }
+
+    get checks() {
+        return [
+            ...super.checks,
+
+            new HasNoOverflow(this.arcana),
+            new StaysOnOneLine(this.arcana),
+
+            new IsAdjacent(this.arcana, this.name),
+
+            new DoesNotOverlap(this.name, this.arcana),
+            new DoesNotOverlap(this.arcana, this.affinities),
+
+            new EdgeAlignBoth(this.arcana, domSearch(this.columns, "arcana")),
+        ];
+    }
+
+    get tagChecks() {
+        return [
+            ...super.tagChecks,
+
+            new DoesNotOverlap(this.arcana, this.tag),
+            new DoesNotOverlap(this.tag, this.affinities),
+        ];
+    }
+}
+
+const narrowestFirst = [
+    EntryNarrowerThanPhoneWide,
+    EntryWithFadedAffinities,
+    EntryWithoutArcana,
+    EntryWithArcana,
+];
 
 export function listOnThisScreen(root, personas) {
     const Entry = narrowestFirst.find(fitsThisScreen);
