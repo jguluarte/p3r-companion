@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
     import { LOCALE, MONTH_DAY } from "@constants";
-    import { TIME_OF_DAY_TEXT } from "@components/time-of-day.js";
+    import TimeOfDay from "@components/TimeOfDay.svelte";
 
     let { persona, ...panel } = $props();
 
@@ -21,9 +21,7 @@
         <activity class={[game.isCompleted(activity) && "completed"]}>
             {activity.text}
             <date>{activity.date.toLocaleDateString(LOCALE, MONTH_DAY)}</date>
-            <time-of-day data-time={activity.time}>
-                {TIME_OF_DAY_TEXT[activity.time]}
-            </time-of-day>
+            <TimeOfDay time={activity.time} />
         </activity>
     {/each}
 

@@ -1,4 +1,6 @@
 <script>
+    import ToggleSetting from "./ToggleSetting.svelte";
+
     let { allDLC, ownedDLC } = $props();
 
     function switchDLC(event, dlc) {
@@ -11,28 +13,16 @@
 <dlc>
     <header>Owned DLC</header>
 
-    <label>
-        All Owned
-
-        <input
-            type="checkbox"
-            role="switch"
-            bind:checked={ownedDLC.hasAll}
-        />
-    </label>
+    <ToggleSetting bind:checked={ownedDLC.hasAll}>All Owned</ToggleSetting>
 
     {#if !ownedDLC.hasAll}
         {#each allDLC as dlc (dlc.id)}
-            <label>
+            <ToggleSetting
+                checked={ownedDLC.has(dlc)}
+                onchange={(event) => switchDLC(event, dlc)}
+            >
                 {dlc.name}
-
-                <input
-                    type="checkbox"
-                    role="switch"
-                    checked={ownedDLC.has(dlc)}
-                    onchange={(event) => switchDLC(event, dlc)}
-                />
-            </label>
+            </ToggleSetting>
         {/each}
     {/if}
 </dlc>
