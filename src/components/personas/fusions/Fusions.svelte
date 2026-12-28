@@ -8,7 +8,7 @@
 
     let isUsingChosen = $state(false);
 
-    const showRecipesFor = () => isUsingChosen = false;
+    const showRecipes = () => isUsingChosen = false;
     const showRecipesUsing = () => isUsingChosen = true;
 </script>
 
@@ -18,7 +18,7 @@
             id="{id}-for"
             role="tab"
             aria-selected={!isUsingChosen}
-            onclick={showRecipesFor}
+            onclick={showRecipes}
         >
             Fuse me
         </button>

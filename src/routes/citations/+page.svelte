@@ -3,7 +3,7 @@
 
     let { data } = $props();
 
-    const siteOf = (url) => new URL(url).hostname.replace(/^www\./, "");
+    const siteName = (url) => new URL(url).hostname.replace(/^www\./, "");
 </script>
 
 <PageTitle name="Citations" />
@@ -22,7 +22,9 @@
 
                 <ul>
                     {#each citation.sources as url (url)}
-                        <li><a href={url} rel="external">{siteOf(url)}</a></li>
+                        <li>
+                            <a href={url} rel="external">{siteName(url)}</a>
+                        </li>
                     {/each}
                 </ul>
             </citation>
