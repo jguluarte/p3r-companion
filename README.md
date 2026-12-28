@@ -28,9 +28,10 @@ bond.
 
 ### Personas
 
-The list of Personas, each with its Arcana, its level, its affinity to each
-element and a checkbox that registers it. A Persona's name opens its page: its
-stats, the moves it learns, and the pairs that fuse into it.
+The list of Personas, each with its Arcana, its affinity to each element and a
+card that shows whether it's registered. Registering one happens in the
+Schedule. A Persona's name opens its page: its stats, the moves it learns, how
+to fuse it, and the fusions it is part of.
 
 ### Skills
 
@@ -41,7 +42,7 @@ you can't get yet stay hidden until you ask for them.
 
 ### Settings
 
-The Settings button in the header opens them on any page.
+Settings open from the header, on any page.
 
 The Social and Personas pages hide spoilers until you turn them on: the Personas
 you can't get yet, the Social Bonds you haven't formed, and what a bond gives
