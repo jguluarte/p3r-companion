@@ -91,8 +91,7 @@ main {
             grid-template:
                 "header" auto
                 "tabs" auto
-                "panel" minmax(0, 1fr)
-                / minmax(0, 1fr);
+                "panel" minmax(0, 1fr) / minmax(0, 1fr);
         }
 
         value,
