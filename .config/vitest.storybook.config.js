@@ -42,6 +42,10 @@ export default defineConfig({
     plugins: [sveltekit()],
 
     optimizeDeps: {
+        // a story file exports snippets from its template, which the scan
+        // (it reads only the script blocks) takes for missing declarations
+        entries: ["!**/*.stories.svelte"],
+
         include: [
             "zod",
             "js-yaml",
