@@ -1,5 +1,5 @@
 <script module>
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -9,12 +9,12 @@
     import Layout from "@routes/+layout.svelte";
     import CitationsPage from "../+page.svelte";
 
-    const onCitations = { state: { page: { route: { id: "/citations" } } } };
+    const citationsPage = { route: { id: "/citations" } };
 
     const { Story } = defineMeta({
         title: "settings",
         render: onItsPage,
-        ...defaultView({ sveltekit_experimental: onCitations }),
+        ...defaultView({ page: citationsPage }),
     });
 </script>
 

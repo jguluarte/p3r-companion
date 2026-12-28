@@ -1,5 +1,5 @@
 <script module>
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { defaultView, narrowScreens, onOfferedScreen } from "@viewport";
 
@@ -15,7 +15,7 @@
         beforeEach: loadGame,
         decorators: [onOfferedScreen],
         ...defaultView({
-            sveltekit_experimental: { state: { page: personasPage } },
+            page: personasPage,
             viewport: { options: narrowScreens },
         }),
     });

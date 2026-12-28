@@ -1,6 +1,6 @@
 <script module>
     import { userEvent } from "storybook/test";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -25,7 +25,7 @@
     const schedulePage = { route: { id: "/" }, data: { timeline: firstDays } };
 
     async function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
+        const { data } = parameters.page;
         const saveFile = new SaveFile({ save: parameters.save });
         const arcanaChart = await loadArcanaChartFromYAML();
 
@@ -43,7 +43,7 @@
         beforeEach: loadGame,
         ...defaultView({
             save: { log },
-            sveltekit_experimental: { state: { page: schedulePage } },
+            page: schedulePage,
         }),
     });
 

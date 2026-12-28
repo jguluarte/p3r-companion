@@ -3,7 +3,7 @@
     import { expect } from "storybook/test";
     import arcanaYaml from "@data/arcana.yaml?raw";
     import scheduleYaml from "@data/schedule.yaml?raw";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -73,9 +73,7 @@
         render: onItsPage,
         beforeEach: setUpBonds,
         excludeStories: ["arcana", "aprilBondsFormed", "setUpBonds"],
-        ...defaultView({
-            sveltekit_experimental: { state: { page: socialPage } },
-        }),
+        ...defaultView({ page: socialPage }),
     });
 </script>
 

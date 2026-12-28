@@ -1,6 +1,6 @@
 <script module>
     import { userEvent } from "storybook/test";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -33,9 +33,7 @@
         title: "skills/detail",
         render: onItsPage,
         beforeEach: setUpGame({ personas, schedule: april21.activities }),
-        ...defaultView({
-            sveltekit_experimental: { state: { page: skillPage } },
-        }),
+        ...defaultView({ page: skillPage }),
     });
 
     async function showHidden({ canvas }) {

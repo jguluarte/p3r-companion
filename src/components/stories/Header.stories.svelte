@@ -1,5 +1,5 @@
 <script module>
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -23,13 +23,9 @@
         ...defaultView(),
     });
 
-    const onRoute = (id) => ({
-        sveltekit_experimental: { state: { page: { route: { id } } } },
-    });
+    const onRoute = (id) => ({ page: { route: { id } } });
 
-    const onPersonaPage = {
-        sveltekit_experimental: { state: { page: personaPage } },
-    };
+    const onPersonaPage = { page: personaPage };
 
     function scrollPastName() {
         const name = document.querySelector("titles name");
