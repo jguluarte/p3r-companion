@@ -1404,6 +1404,9 @@
 - name: Thoth
   arcana: hierophant
   level: 40
+  prerequisite:
+    # Book of the Ancients
+    activity: 10-12_request-78
   stats:
     strength: 20
     magic: 40

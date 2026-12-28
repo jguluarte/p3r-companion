@@ -2685,6 +2685,10 @@
       request: 77
       location: paulownia mall
       text: Accept the Elizabeth request and walk around the mall with her
+    - id: 10-12_request-78
+      request: 78
+      text: >-
+        The Elizabeth request, if it's open (30 requests done): accept it
   evening:
     - type: stat
       stat: academics
