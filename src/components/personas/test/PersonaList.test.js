@@ -32,7 +32,7 @@ function renderEntry(persona) {
     return renderList([persona]).querySelector("persona");
 }
 
-function piecesOf(element) {
+function childNames(element) {
     return new Set([...element.children].map((piece) => piece.localName));
 }
 
@@ -56,7 +56,7 @@ describe("the Persona list", () => {
         const list = renderList([fixture.pixie]);
         const columns = list.querySelector("columns");
 
-        expect(piecesOf(columns)).toEqual(
+        expect(childNames(columns)).toEqual(
             new Set(["heading", "arcana", "elemental-affinities"]),
         );
     });
@@ -125,7 +125,7 @@ describe("a Persona's entry", () => {
     test("has its card, Arcana, name, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
-        expect(piecesOf(entry)).toEqual(
+        expect(childNames(entry)).toEqual(
             new Set([
                 "compendium-card",
                 "arcana",
