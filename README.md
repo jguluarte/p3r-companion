@@ -65,7 +65,8 @@ The schedule draws on PowerPyx's 100% walkthrough and GameFAQs' walkthrough,
 and only covers sequencing (no boss strategies).
 
 The Persona values and each skill's type and cost draw on aqiu384's
-[megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool).
+[megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool) and
+GameFAQs' guide.
 
 ## How it is tested
 
