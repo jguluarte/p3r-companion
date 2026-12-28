@@ -20,15 +20,14 @@
 
     export { renderDays };
 
-    const kindKeys = [
-        "type", "story", "flags", "arcana", "request", "job", "episode",
-        "steps", "personas", "fusions", "answers", "answer_branches",
-    ];
+    const keys = ["id", "text", "location", "sub_location"];
 
-    const isPlain = (line) => kindKeys.every((key) => !(key in line));
+    const isDefault = (line) =>
+        Object.keys(line).every((key) => keys.includes(key));
+
     const isFlagged = (flag) => (line) => line.flags?.includes(flag);
 
-    const plain = findScheduleDay(isPlain);
+    const plain = findScheduleDay(isDefault);
     const answers = findScheduleDay((line) => line.answers && !line.arcana);
     const warning = findScheduleDay(isFlagged(FLAG.warning));
     const money = findScheduleDay(isFlagged(FLAG.money));
@@ -38,11 +37,11 @@
     const job = findScheduleDay((line) => line.job);
     const linkedEpisode = findScheduleDay((line) => line.episode);
 
-    const isPlainAtNight = ({ time, line }) =>
-        time === "dark_hour" && isPlain(line);
+    const isDefaultAtNight = ({ time, line }) =>
+        time === "dark_hour" && isDefault(line);
 
     const nights = Map.groupBy(
-        scheduleEntries.filter(isPlainAtNight),
+        scheduleEntries.filter(isDefaultAtNight),
         ({ date }) => date.getTime(),
     );
     const hasSeveral = (lines) => lines.length > 1;

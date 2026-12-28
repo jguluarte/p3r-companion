@@ -55,7 +55,6 @@ export const createDay = (...rawActivities) =>
 
 export const storyBattle = createActivity(raw.storyBattle);
 export const stayAwake = createActivity(raw.stayAwake);
-export const buyWeapons = createActivity(raw.buyWeapons);
 export const buyTakoyaki = createActivity(raw.buyTakoyaki);
 export const reachLevel = createActivity(raw.reachLevel);
 export const sellMaterials = createActivity(raw.sellMaterials);
