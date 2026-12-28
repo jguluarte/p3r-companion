@@ -11,7 +11,7 @@
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
-    import { loadGameWith } from "@components/stories/game.js";
+    import { setUpGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/personas",
@@ -33,7 +33,7 @@
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
-    const loadGame = loadGameWith({ schedule: registering.activities });
+    const setUpNightGame = setUpGame({ schedule: registering.activities });
 
     const acquired = (save) => {
         const timeline = new Timeline([registering]);
@@ -52,7 +52,7 @@
 <Story
     name="Pixie registered, settings.shouldShowCompleted = true;"
     parameters={acquired(pixieShown)}
-    beforeEach={loadGame}
+    beforeEach={setUpNightGame}
     asChild
 >
     <main>
@@ -63,7 +63,7 @@
 <Story
     name="Pixie registered"
     parameters={acquired(pixieRegistered)}
-    beforeEach={loadGame}
+    beforeEach={setUpNightGame}
     asChild
 >
     <main>

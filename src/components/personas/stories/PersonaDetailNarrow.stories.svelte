@@ -16,7 +16,7 @@
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import PersonaDetail from "../PersonaDetail.svelte";
-    import { loadGameWith } from "@components/stories/game.js";
+    import { setUpGame } from "@components/stories/game.js";
     import {
         onPage,
         onItsPage,
@@ -83,7 +83,7 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    const loadRecipes = loadGameWith({
+    const setUpRecipeGame = setUpGame({
         personas: inEachOthersRecipes,
         arcanaChart,
         schedule: personaPage.data.timeline.activities,
@@ -97,7 +97,7 @@
 
 <Story
     name="Fusion as a component"
-    beforeEach={loadRecipes}
+    beforeEach={setUpRecipeGame}
     play={chooseFusionAsAComponent}
     asChild
 >
@@ -107,7 +107,7 @@
 <Story
     name="Fusion special"
     args={withSpecialRecipe}
-    beforeEach={loadRecipes}
+    beforeEach={setUpRecipeGame}
     play={chooseFusion}
 />
 

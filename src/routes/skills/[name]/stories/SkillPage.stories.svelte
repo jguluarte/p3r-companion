@@ -12,7 +12,7 @@
 
     import SkillPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { loadGameWith } from "@components/stories/game.js";
+    import { setUpGame } from "@components/stories/game.js";
 
     const personas = [
         fixture.pixie,
@@ -32,7 +32,7 @@
     const { Story } = defineMeta({
         title: "skills/detail",
         render: onItsPage,
-        beforeEach: loadGameWith({ personas, schedule: april21.activities }),
+        beforeEach: setUpGame({ personas, schedule: april21.activities }),
         ...defaultView({
             sveltekit_experimental: { state: { page: skillPage } },
         }),

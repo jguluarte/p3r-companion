@@ -5,7 +5,7 @@
     import { raw, dayWith, dayOfFirst } from "@js/schedule/test/fixtures.js";
 
     import { onTheirDays } from "./Activity.stories.svelte";
-    import { loadGameWith } from "@components/stories/game.js";
+    import { setUpGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/bond",
@@ -38,6 +38,6 @@
     name="An answer given"
     args={answers}
     parameters={firstAnswerGiven}
-    beforeEach={loadGameWith({ schedule: [withAnswers] })}
+    beforeEach={setUpGame({ schedule: [withAnswers] })}
 />
 <Story name="Steps" args={steps} />

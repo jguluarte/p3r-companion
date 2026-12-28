@@ -12,7 +12,7 @@
 
     import SocialPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { loadGameWith } from "@components/stories/game.js";
+    import { setUpGame } from "@components/stories/game.js";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
@@ -31,7 +31,7 @@
         return bondRankUps.slice(0, bondRankUps.findIndex(isNextBond));
     };
 
-    const loadGame = loadGameWith({
+    const setUpSocialGame = setUpGame({
         arcana,
         bondRankUps,
         schedule: timeline.activities,
@@ -55,13 +55,13 @@
     };
     const aprilBondsFormed = { save: { log: logOf(aprilRankUps) } };
 
-    export { arcana, aprilBondsFormed, loadGame };
+    export { arcana, aprilBondsFormed, setUpSocialGame };
 
     const { Story } = defineMeta({
         title: "socialBonds",
         render: onItsPage,
-        beforeEach: loadGame,
-        excludeStories: ["arcana", "aprilBondsFormed", "loadGame"],
+        beforeEach: setUpSocialGame,
+        excludeStories: ["arcana", "aprilBondsFormed", "setUpSocialGame"],
         ...defaultView({
             sveltekit_experimental: { state: { page: socialPage } },
         }),

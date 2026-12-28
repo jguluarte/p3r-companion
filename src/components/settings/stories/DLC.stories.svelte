@@ -7,13 +7,13 @@
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "@components/Header.svelte";
-    import { loadGameWith } from "@components/stories/game.js";
+    import { setUpGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "settings/ownedDLC",
         component: Header,
         render: withItsGame,
-        beforeEach: loadGameWith({ schedule: april21.activities }),
+        beforeEach: setUpGame({ schedule: april21.activities }),
         args: { showActiveSchedule() {} },
         play: openSettings,
         ...defaultView(),

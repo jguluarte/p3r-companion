@@ -8,13 +8,13 @@
     import { april21, foolRank1 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
-    import { loadGameWith } from "./game.js";
+    import { setUpGame } from "./game.js";
 
     const { Story } = defineMeta({
         title: "settings",
         component: Header,
         render: withItsGame,
-        beforeEach: loadGameWith({
+        beforeEach: setUpGame({
             arcana: [fool],
             bondRankUps: [foolRank1],
             schedule: april21.activities,

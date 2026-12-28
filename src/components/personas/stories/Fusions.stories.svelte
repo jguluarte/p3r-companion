@@ -6,7 +6,7 @@
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Fusions from "../fusions/Fusions.svelte";
-    import { loadGameWith } from "@components/stories/game.js";
+    import { setUpGame } from "@components/stories/game.js";
 
     const personas = [
         fixture.pixie,
@@ -34,7 +34,7 @@
         title: "personas/detail/fusions",
         component: Fusions,
         render: inPersona,
-        beforeEach: loadGameWith({ personas, arcanaChart }),
+        beforeEach: setUpGame({ personas, arcanaChart }),
         args: { persona: fixture.jackFrost, role: "tabpanel" },
         ...defaultView({ save: { persona: registered } }),
     });

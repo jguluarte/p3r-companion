@@ -7,7 +7,7 @@
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
-    import { loadGameWith } from "./game.js";
+    import { setUpGame } from "./game.js";
     import {
         onPage,
         personaPage,
@@ -45,7 +45,7 @@
 <Story
     name="Default"
     parameters={onRoute("/")}
-    beforeEach={loadGameWith({ schedule: april21.activities })}
+    beforeEach={setUpGame({ schedule: april21.activities })}
 />
 
 <Story
