@@ -5,7 +5,7 @@ import * as fixture from "@js/persona/test/fixtures.js";
 import {
     stayAwake,
     buyTakoyaki,
-    firstWithSeveralAnswers,
+    multiAnswerActivity,
 } from "@js/schedule/test/fixtures.js";
 import {
     Device,
@@ -20,7 +20,7 @@ const snapshot = (data, metadata = { fromCache: false }) => {
 
 const device = new Device();
 
-const [answer] = firstWithSeveralAnswers.answers;
+const [answer] = multiAnswerActivity.answers;
 
 let db, doc;
 
@@ -664,7 +664,7 @@ describe("the save file with an account", () => {
     };
     const accountSave = { ...deviceSave, persona: ["Pixie"] };
 
-    const connectAccountHolding = (saved) => {
+    const connectAccount = (saved) => {
         const account = { saved, write: vi.fn() };
 
         vi.spyOn(Account, "connect").mockResolvedValue(account);
@@ -675,7 +675,7 @@ describe("the save file with an account", () => {
     afterEach(() => localStorage.clear());
 
     test("saves a registered Persona to the account", async () => {
-        const account = connectAccountHolding(null);
+        const account = connectAccount(null);
         const { compendium } = await SaveFile.load();
         const save = expect.objectContaining({ persona: ["Pixie"] });
 
@@ -685,7 +685,7 @@ describe("the save file with an account", () => {
     });
 
     test("saves a completed activity to the account", async () => {
-        const account = connectAccountHolding(null);
+        const account = connectAccount(null);
         const { activities } = await SaveFile.load();
         const save = expect.objectContaining({ log: [buyTakoyaki.id] });
 
@@ -695,7 +695,7 @@ describe("the save file with an account", () => {
     });
 
     test("saves a given answer to the account", async () => {
-        const account = connectAccountHolding(null);
+        const account = connectAccount(null);
         const { answers } = await SaveFile.load();
         const save = expect.objectContaining({ given_answers: [answer.id] });
 
@@ -707,22 +707,22 @@ describe("the save file with an account", () => {
     test("loads saves that differ only in when they were made", async () => {
         const deviceTime = "2026-12-22T23:40:00.000Z";
         const accountTime = "2026-12-21T09:10:00.000Z";
-        const savedOnDevice = { ...accountSave, last_modified: deviceTime };
-        const savedOnAccount = { ...accountSave, last_modified: accountTime };
+        const laterSave = { ...accountSave, last_modified: deviceTime };
+        const earlierSave = { ...accountSave, last_modified: accountTime };
 
-        device.write(savedOnDevice);
+        device.write(laterSave);
 
-        const account = connectAccountHolding(savedOnAccount);
+        const account = connectAccount(earlierSave);
         const { compendium, conflict } = await SaveFile.load();
 
         expect(conflict).toBeNull();
         expect(compendium.has(fixture.pixie)).toBe(true);
         expect(account.write).not.toHaveBeenCalled();
-        expect(device.read()).toEqual(savedOnDevice);
+        expect(device.read()).toEqual(laterSave);
     });
 
     test("sends the device's save to an account that holds none", async () => {
-        const account = connectAccountHolding(null);
+        const account = connectAccount(null);
 
         device.write(deviceSave);
         await SaveFile.load();
@@ -731,7 +731,7 @@ describe("the save file with an account", () => {
     });
 
     test("loads the account's save on a device that has never saved", async () => {
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
         const { compendium } = await SaveFile.load();
 
@@ -739,7 +739,7 @@ describe("the save file with an account", () => {
     });
 
     test("writes the account's save to a device that has never saved", async () => {
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
         await SaveFile.load();
 
@@ -747,7 +747,7 @@ describe("the save file with an account", () => {
     });
 
     test("holds both saves in a conflict when they differ", async () => {
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
         device.write(deviceSave);
         const { conflict } = await SaveFile.load();
@@ -757,66 +757,66 @@ describe("the save file with an account", () => {
     });
 
     test("holds both saves when completed activities differ", async () => {
-        const savedOnDevice = { ...accountSave, log: [buyTakoyaki.id] };
+        const changedSave = { ...accountSave, log: [buyTakoyaki.id] };
 
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
-        device.write(savedOnDevice);
+        device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.deviceSave).toEqual(changedSave);
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
     test("holds both saves when given answers differ", async () => {
-        const savedOnDevice = { ...accountSave, given_answers: [answer.id] };
+        const changedSave = { ...accountSave, given_answers: [answer.id] };
 
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
-        device.write(savedOnDevice);
+        device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.deviceSave).toEqual(changedSave);
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
     test("holds both saves when owned DLC differs", async () => {
-        const savedOnDevice = { ...accountSave, owned_dlc: ["p5r-1"] };
+        const changedSave = { ...accountSave, owned_dlc: ["p5r-1"] };
 
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
-        device.write(savedOnDevice);
+        device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.deviceSave).toEqual(changedSave);
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
     test("holds both saves when all owned DLC differs", async () => {
-        const savedOnDevice = { ...accountSave, has_all_dlc: true };
+        const changedSave = { ...accountSave, has_all_dlc: true };
 
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
-        device.write(savedOnDevice);
+        device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(savedOnDevice);
+        expect(conflict.deviceSave).toEqual(changedSave);
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
     test("loads a save without all owned DLC as one with it off", async () => {
-        const savedOnDevice = { ...accountSave, has_all_dlc: false };
+        const saveWithAllDLCOff = { ...accountSave, has_all_dlc: false };
 
-        connectAccountHolding(accountSave);
+        connectAccount(accountSave);
 
-        device.write(savedOnDevice);
+        device.write(saveWithAllDLCOff);
         const { conflict } = await SaveFile.load();
 
         expect(conflict).toBeNull();
     });
 
     test("writes neither save while they differ", async () => {
-        const account = connectAccountHolding(accountSave);
+        const account = connectAccount(accountSave);
 
         device.write(deviceSave);
         await SaveFile.load();
@@ -826,7 +826,7 @@ describe("the save file with an account", () => {
     });
 
     test("sends nothing to an account whose save differs", async () => {
-        const account = connectAccountHolding(accountSave);
+        const account = connectAccount(accountSave);
 
         device.write(deviceSave);
         const { compendium } = await SaveFile.load();
@@ -837,7 +837,7 @@ describe("the save file with an account", () => {
     });
 
     test("sends nothing when only completed activities differ", async () => {
-        const account = connectAccountHolding(accountSave);
+        const account = connectAccount(accountSave);
 
         device.write({ ...accountSave, log: [buyTakoyaki.id] });
         const { activities } = await SaveFile.load();

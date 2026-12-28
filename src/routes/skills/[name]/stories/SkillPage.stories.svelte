@@ -31,7 +31,7 @@
 
     const { Story } = defineMeta({
         title: "skills/detail",
-        render: onItsPage,
+        render: renderPage,
         beforeEach: setUpGame({ personas, schedule: april21.activities }),
         ...defaultView({
             sveltekit_experimental: { state: { page: skillPage } },
@@ -45,11 +45,11 @@
     }
 </script>
 
-{#snippet onItsPage(args)}
-    {@render onPage(page.data.skills.get(args.name))}
+{#snippet renderPage(args)}
+    {@render detailPage(page.data.skills.get(args.name))}
 {/snippet}
 
-{#snippet onPage(skill)}
+{#snippet detailPage(skill)}
     <Layout data={page.data}>
         <SkillPage
             data={{ skill, personas: fixture.personas, game: page.data.game }}
@@ -64,5 +64,5 @@
 <Story name="Hidden learners shown" args={{ name: "Agi" }} play={showHidden} />
 
 <Story name="Used by a party member" asChild>
-    {@render onPage(partyMemberSkill)}
+    {@render detailPage(partyMemberSkill)}
 </Story>

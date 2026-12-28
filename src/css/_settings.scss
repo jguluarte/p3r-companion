@@ -156,7 +156,7 @@ app-header {
             @include field-label;
 
             time {
-                @include figures($compact-size);
+                @include figures($font-size-compact);
                 color: COLOR.$text;
             }
         }

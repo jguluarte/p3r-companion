@@ -12,14 +12,14 @@
     const { Story } = defineMeta({
         title: "personas/listView/list",
         component: PersonaList,
-        render: onItsPage,
+        render: renderPage,
         ...defaultView({
             sveltekit_experimental: { state: { page: personasPage } },
         }),
     });
 </script>
 
-{#snippet onItsPage(args)}
+{#snippet renderPage(args)}
     <Layout data={page.data}>
         <PersonaList {...args} />
     </Layout>

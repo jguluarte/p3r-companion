@@ -10,13 +10,13 @@
     import Header from "../Header.svelte";
     import { setUpGame } from "./game.js";
 
-    export { headerWithGame, openSettings };
+    export { renderHeader, openSettings };
 
     const { Story } = defineMeta({
         title: "settings",
-        excludeStories: ["headerWithGame", "openSettings"],
+        excludeStories: ["renderHeader", "openSettings"],
         component: Header,
-        render: headerWithGame,
+        render: renderHeader,
         beforeEach: setUpGame({
             arcana: [fool],
             bondRankUps: [foolRank1],
@@ -41,7 +41,7 @@
     }
 </script>
 
-{#snippet headerWithGame(args)}
+{#snippet renderHeader(args)}
     <Header {...args} game={page.data.game} />
 {/snippet}
 

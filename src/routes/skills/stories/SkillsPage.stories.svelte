@@ -51,7 +51,7 @@
 
     const { Story } = defineMeta({
         title: "skills",
-        render: onItsPage,
+        render: renderPage,
         ...defaultView({
             sveltekit_experimental: { state: { page: skillsPage } },
         }),
@@ -91,7 +91,7 @@
     }
 </script>
 
-{#snippet onItsPage()}
+{#snippet renderPage()}
     <Layout data={page.data}>
         <SkillsPage data={page.data} />
     </Layout>

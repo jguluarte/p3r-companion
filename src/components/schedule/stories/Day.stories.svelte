@@ -13,7 +13,7 @@
     const { Story } = defineMeta({
         title: "schedule/day",
         component: Day,
-        render: inMonth,
+        render: renderDay,
         ...defaultView(),
     });
 
@@ -22,7 +22,7 @@
     const [{ date }] = earliestEntries;
 
     const anActivity = { text: "An activity" };
-    const placeholder = (time) => ({ date, time, line: anActivity });
+    const placeholder = (time) => ({ date, time, rawActivity: anActivity });
 
     const findEarliestEntry = (time) =>
         earliestEntries.find((entry) => entry.time === time) ??
@@ -33,7 +33,7 @@
     );
 </script>
 
-{#snippet inMonth(args)}
+{#snippet renderDay(args)}
     <main>
         <month>
             <Day {...args} />

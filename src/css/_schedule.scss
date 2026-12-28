@@ -57,7 +57,7 @@ month {
 
         $heading-gap: 10px;
         $heading-to-list-gap: 12px;
-        $beside-date-line-height: math.div($date-size, 2);
+        $beside-date-line-height: math.div($font-size-date, 2);
 
         $line-gap: 10px;
         $line-text-inset: $check-box-size + $line-gap;
@@ -459,7 +459,7 @@ month {
             }
 
             text {
-                font-size: $compact-size;
+                font-size: $font-size-compact;
             }
 
             a {

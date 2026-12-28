@@ -43,7 +43,7 @@
 
     const byLevel = (first, second) => first.level - second.level;
 
-    const earliestOf = (arcana) =>
+    const findEarliestPersona = (arcana) =>
         [...page.data.personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
@@ -55,12 +55,12 @@
         arcana.length + heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 
-    const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
+    const personasWithoutHeartItem = everyPersona.filter(hasNoHeartItem);
 
     const longestName = findLongest(everyPersona, { by: nameLength });
     const longestWord = findLongest(everyPersona, { by: wordLength });
     const longestHeartItem = findLongest(everyPersona, { by: heartItemLength });
-    const longestNameWithNoHeartItem = findLongest(withoutHeartItem, {
+    const longestNameWithNoHeartItem = findLongest(personasWithoutHeartItem, {
         by: nameLength,
     });
     const longestArcanaHeartItem = findLongest(everyPersona, {
@@ -80,7 +80,7 @@
         route: { id: "/personas/[name]" },
         data: { timeline },
     };
-    export { onItsPage, onPage, loadGame, jackFrostWithPrerequisites };
+    export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
 
     async function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
@@ -114,13 +114,13 @@
         title: "personas/detail",
         excludeStories: [
             "personaPage",
-            "onItsPage",
-            "onPage",
+            "renderPage",
+            "detailPage",
             "loadGame",
             "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
         ...defaultView({
@@ -129,17 +129,17 @@
     });
 </script>
 
-{#snippet onItsPage(args)}
-    {@render onPage(page.data.personas.get(args.name))}
+{#snippet renderPage(args)}
+    {@render detailPage(page.data.personas.get(args.name))}
 {/snippet}
 
-{#snippet onPage(persona)}
+{#snippet detailPage(persona)}
     <Layout data={page.data}>
         <PersonaDetail {persona} />
     </Layout>
 {/snippet}
 
-{#snippet statsOf(persona)}
+{#snippet stats(persona)}
     <main>
         <persona data-arcana={persona.arcana}>
             <identity>
@@ -202,21 +202,21 @@
 />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
-    {@render onPage(jackFrostWithPrerequisites)}
+    {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
 
 <Story name="All Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
-            <PersonaDetail persona={earliestOf(arcana)} />
+            <PersonaDetail persona={findEarliestPersona(arcana)} />
         {/each}
     </Layout>
 </Story>
 
 <Story name="Stats" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.pixie)}
+    {@render stats(fixture.pixie)}
 </Story>
 
 <Story name="Stats with scale of 20" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.arsene)}
+    {@render stats(fixture.arsene)}
 </Story>

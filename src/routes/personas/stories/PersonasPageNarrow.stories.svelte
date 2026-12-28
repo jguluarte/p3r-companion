@@ -1,19 +1,19 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { defaultView, narrowScreens, onOfferedScreen } from "@viewport";
+    import { defaultView, narrowScreens, showScreenFromMenu } from "@viewport";
 
     import {
         loadGame,
-        onItsPage,
+        renderPage,
         personasPage,
     } from "./PersonasPage.stories.svelte";
 
     const { Story } = defineMeta({
         title: "personas/listView/narrow",
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
-        decorators: [onOfferedScreen],
+        decorators: [showScreenFromMenu],
         ...defaultView({
             sveltekit_experimental: { state: { page: personasPage } },
             viewport: { options: narrowScreens },

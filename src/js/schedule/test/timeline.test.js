@@ -39,14 +39,14 @@ describe("the Timeline", () => {
 });
 
 describe("the bond rank-ups", () => {
-    test("are the lines that raise a bond's rank", () => {
+    test("are the activities that raise a bond's rank", () => {
         const timeline = fixture.createTimeline(raw.foolRank1, raw.kazushi);
         const ids = timeline.bondRankUps.map(({ id }) => id);
 
         expect(ids).toEqual([fixture.foolRank1.id, fixture.kazushi.id]);
     });
 
-    test("leave out a bond's line that raises no rank", () => {
+    test("leave out a bond's activity that raises no rank", () => {
         const timeline = fixture.createTimeline(raw.foolStory);
 
         expect(timeline.bondRankUps).toEqual([]);
@@ -59,12 +59,12 @@ describe("the bond rank-ups", () => {
     });
 });
 
-describe("the Personas line before a fusion", () => {
+describe("the Personas activity before a fusion", () => {
     const { havePixie, havePixieAndNekomata, fuseOmoikane } = raw;
     const april21 = raw.april21.date;
     const april22 = raw.april22.date;
 
-    const lineBeforeLast = (timeline) =>
+    const findPersonasActivity = (timeline) =>
         timeline.personasLineBefore(timeline.activities.at(-1));
 
     test("is the last one before it, in its time of day", () => {
@@ -74,9 +74,9 @@ describe("the Personas line before a fusion", () => {
             { date: april21, afternoon, dark_hour: darkHour },
         ]);
 
-        const line = lineBeforeLast(timeline);
+        const activity = findPersonasActivity(timeline);
 
-        expect(line.personas).toEqual(["Pixie", "Nekomata"]);
+        expect(activity.personas).toEqual(["Pixie", "Nekomata"]);
     });
 
     test("is in an earlier time of day", () => {
@@ -85,7 +85,7 @@ describe("the Personas line before a fusion", () => {
             { date: april21, afternoon, dark_hour: [fuseOmoikane] },
         ]);
 
-        expect(lineBeforeLast(timeline).personas).toEqual(["Pixie"]);
+        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
     });
 
     test("is on an earlier day", () => {
@@ -94,7 +94,7 @@ describe("the Personas line before a fusion", () => {
             { date: april22, evening: [fuseOmoikane] },
         ]);
 
-        expect(lineBeforeLast(timeline).personas).toEqual(["Pixie"]);
+        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
     });
 
     test("passes over an earlier fusion", () => {
@@ -103,10 +103,10 @@ describe("the Personas line before a fusion", () => {
             { date: april22, evening: [fuseOmoikane] },
         ]);
 
-        expect(lineBeforeLast(timeline).personas).toEqual(["Pixie"]);
+        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
     });
 
-    test("is missing when no Personas line comes before it", () => {
+    test("is missing when no Personas activity comes before it", () => {
         const timeline = Timeline.fromYAML([
             { date: april21, dark_hour: [fuseOmoikane, havePixie] },
         ]);

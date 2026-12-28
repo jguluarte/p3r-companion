@@ -30,7 +30,7 @@ const Prerequisite = z.strictObject({
     bonds: z.partialRecord(z.enum(ARCANA), BondRank).optional(),
 });
 
-function refuseRecipeWithItself(persona, ctx) {
+function refuseTwinPairing(persona, ctx) {
     if (persona.recipe?.includes(persona.name)) {
         ctx.addIssue(`${persona.name}'s recipe has ${persona.name}`);
     }
@@ -63,7 +63,7 @@ export const Persona = z.strictObject({
     moveset: z.record(InnateOrLevel, SkillNames),
 
     sources: z.array(z.url()).optional(),
-}).superRefine(refuseRecipeWithItself);
+}).superRefine(refuseTwinPairing);
 
 // prettier-ignore
 export const EveryPersona = z.array(Persona).superRefine(requireKnownIngredients);
