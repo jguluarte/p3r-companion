@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { availableParallelism } from "node:os";
 import { defineConfig } from "vitest/config";
 import { sveltekit } from "@sveltejs/kit/vite";
@@ -20,6 +21,11 @@ const filesPerScreen = Math.max(
     Math.floor(availableParallelism() / screenCount),
 );
 
+const cachePerScreen = (screen) => ({
+    name: "cache-per-screen",
+    config: ({ cacheDir }) => ({ cacheDir: join(cacheDir, screen) }),
+});
+
 const createTestProject = (screen, { tag }) => ({
     extends: true,
     plugins: [
@@ -28,6 +34,7 @@ const createTestProject = (screen, { tag }) => ({
             configDir: ".config/storybook",
             initialGlobals: { viewport: { value: screen } },
         }),
+        cachePerScreen(screen),
     ],
 
     test: {
@@ -50,7 +57,7 @@ export default defineConfig({
     optimizeDeps: {
         // a story file exports snippets from its template, which the scan
         // (it reads only the script blocks) takes for missing declarations
-        entries: ["!**/*.stories.svelte"],
+        entries: ["!../src/**/*.stories.svelte"],
 
         include: [
             "zod",
