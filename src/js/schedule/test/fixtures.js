@@ -16,23 +16,27 @@ const { activities: schedule } = timeline;
 
 const listEntries = (day) =>
     Object.keys(TIME_OF_DAY).flatMap((time) =>
-        (day[time] ?? []).map((line) => ({ date: day.date, time, line })),
+        (day[time] ?? []).map((rawActivity) => ({
+            date: day.date,
+            time,
+            rawActivity,
+        })),
     );
 
 export const scheduleEntries = scheduleDays.flatMap(listEntries);
 
 export const findScheduleEntry = (isWanted) =>
-    scheduleEntries.find(({ line }) => isWanted(line));
+    scheduleEntries.find(({ rawActivity }) => isWanted(rawActivity));
 
 export const createScheduleDay = (...entries) => {
     const [{ date }] = entries;
     const byTime = Map.groupBy(entries, ({ time }) => time);
-    const lines = [...byTime].map(([time, group]) => [
+    const rawActivitiesByTime = [...byTime].map(([time, group]) => [
         time,
-        group.map(({ line }) => line),
+        group.map(({ rawActivity }) => rawActivity),
     ]);
 
-    return Day.fromYAML({ date, ...Object.fromEntries(lines) });
+    return Day.fromYAML({ date, ...Object.fromEntries(rawActivitiesByTime) });
 };
 
 export const findScheduleDay = (isWanted) =>
