@@ -23,7 +23,7 @@
 </script>
 
 {#snippet inDay(args)}
-    {@const evening = args.arcanas.map(entryOf)}
+    {const evening = $derived(args.arcanas.map(entryOf))}
 
     <main>
         <month>

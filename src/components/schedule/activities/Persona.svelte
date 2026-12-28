@@ -34,7 +34,7 @@
 
 <persona
     data-arcana={persona.arcana}
-    class:acquired={isAcquired}
+    class={[isAcquired && "acquired"]}
     {onchange}
     ontransitionend={acquire}
 >

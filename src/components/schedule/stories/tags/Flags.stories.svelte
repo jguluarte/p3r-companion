@@ -23,7 +23,7 @@
 </script>
 
 {#snippet inDay(args)}
-    {@const evening = args.flags.map(entryFlagged)}
+    {const evening = $derived(args.flags.map(entryFlagged))}
 
     <main>
         <month>

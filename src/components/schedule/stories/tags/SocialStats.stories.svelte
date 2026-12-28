@@ -21,7 +21,7 @@
 </script>
 
 {#snippet inDay(args)}
-    {@const evening = args.stats.map(entryRaising)}
+    {const evening = $derived(args.stats.map(entryRaising))}
 
     <main>
         <month>
