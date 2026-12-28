@@ -7,8 +7,7 @@
 
     import PersonaList from "../PersonaList.svelte";
     import Layout from "@routes/+layout.svelte";
-
-    const personasPage = { route: { id: "/personas" } };
+    import { personasPage } from "@routes/personas/stories/PersonasPage.stories.svelte";
 
     const { Story } = defineMeta({
         title: "personas/listView/list",
