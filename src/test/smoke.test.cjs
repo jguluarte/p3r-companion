@@ -31,6 +31,32 @@ test.describe("a new game", () => {
         await expect(checkbox).toBeChecked();
     });
 
+    test("keeps its save as the open tab scrolls up", async ({ page }) => {
+        const firstDay = page.locator("month day date").first();
+        const firstActivity = page.locator("activity").first();
+        const personas = page.getByRole("link", { name: "Personas" });
+        const search = page.getByRole("searchbox");
+        const lastPersona = page.locator("persona-list > persona").last();
+        const scrollTop = () => page.evaluate(() => scrollY);
+
+        await firstActivity.getByRole("checkbox").first().check();
+        await expect(firstDay).toHaveText("4/9");
+
+        await personas.click();
+        await search.fill("a");
+        await lastPersona.scrollIntoViewIfNeeded();
+        await expect.poll(scrollTop).toBeGreaterThan(0);
+
+        await page.evaluate(() => localStorage.clear());
+        await personas.click();
+
+        await expect.poll(scrollTop).toBe(0);
+        await expect(search).toHaveValue("a");
+
+        await page.getByRole("link", { name: "Schedule" }).click();
+        await expect(firstDay).toHaveText("4/9");
+    });
+
     test("opens a Persona on its Battle panel", async ({ page }) => {
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();

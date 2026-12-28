@@ -3,7 +3,12 @@
 
     import { page } from "$app/state";
     import { resolve } from "$app/paths";
-    import { goto, afterNavigate, invalidateAll } from "$app/navigation";
+    import {
+        goto,
+        afterNavigate,
+        invalidateAll,
+        beforeNavigate,
+    } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
     import SaveConflict from "@components/SaveConflict.svelte";
@@ -26,6 +31,13 @@
         await saveFile.conflict.resolve(save);
         await invalidateAll();
     };
+
+    beforeNavigate(({ type, to, cancel }) => {
+        if (type !== "link" || to.url.href !== location.href) return;
+
+        cancel();
+        scrollTo(0, 0);
+    });
 
     afterNavigate(({ type }) => {
         if (type !== "enter") main.focus({ preventScroll: true });
