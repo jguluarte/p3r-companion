@@ -12,8 +12,10 @@ const card = createRawSnippet(() => ({
 
 let container;
 
-const asksForLessMotion = (matches) =>
-    vi.stubGlobal("matchMedia", () => ({ matches }));
+const { device } = window.happyDOM.settings;
+
+const asksForLessMotion = (isAsking) =>
+    (device.prefersReducedMotion = isAsking ? "reduce" : "no-preference");
 
 beforeEach(() => {
     const props = { name: jackFrost.name, card };
@@ -24,7 +26,7 @@ beforeEach(() => {
 beforeEach(() => vi.spyOn(window, "scrollTo").mockImplementation(() => {}));
 
 afterEach(cleanup);
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => asksForLessMotion(false));
 afterEach(() => vi.restoreAllMocks());
 
 describe("a page's name", () => {
