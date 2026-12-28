@@ -55,9 +55,7 @@ skill-list {
     search,
     filters,
     skill {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: subgrid;
+        @include standard-grid;
     }
 
     name {
@@ -257,10 +255,7 @@ main {
 
         persona,
         hidden {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: subgrid;
-
+            @include standard-grid;
             @include table-row;
         }
 
