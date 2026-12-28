@@ -117,7 +117,8 @@ main {
                 compendium-card {
                     width: auto;
                     height: 1lh;
-                    aspect-ratio: #{$card-ratio-width} / #{$card-ratio-height};
+
+                    @include card-shape;
                 }
             }
 

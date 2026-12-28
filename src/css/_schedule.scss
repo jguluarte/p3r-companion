@@ -405,8 +405,7 @@ month {
             }
 
             &[data-arcana]:has(rank) {
-                $frame: COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
-                $completed-frame: COLOR.tint(
+                $completed-border-color: COLOR.tint(
                     var(--arcana-color),
                     25%,
                     COLOR.$card-face
@@ -422,7 +421,7 @@ month {
                     inset: calc($dealt-gap / 2) (-$dealt-inset);
 
                     background: COLOR.$card-face;
-                    border: $line-width solid $frame;
+                    border: $card-border;
                     border-radius: $button-radius;
                     transition-property: inset;
 
@@ -433,7 +432,7 @@ month {
                     inset-inline: -$completed-dealt-inset;
 
                     background: none;
-                    border-color: $completed-frame;
+                    border-color: $completed-border-color;
                 }
             }
 

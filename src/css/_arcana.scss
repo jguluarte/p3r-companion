@@ -71,22 +71,30 @@ $small-card-width: 20px;
     border-radius: $card-radius-small;
 }
 
+$card-border: $line-width solid
+    COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+
+@mixin card-frame($border) {
+    content: "";
+    position: absolute;
+    inset: $frame-inset;
+
+    border: $border;
+    border-radius: $frame-radius;
+}
+
 @mixin card {
+    $frame-border: $line-width solid
+        COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
+
     position: relative;
 
     background: COLOR.$card-face;
-    border: $line-width solid
-        COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+    border: $card-border;
     border-radius: $card-radius;
 
     &::before {
-        content: "";
-        position: absolute;
-        inset: $frame-inset;
-
-        border: $line-width solid
-            COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
-        border-radius: $frame-radius;
+        @include card-frame($frame-border);
         pointer-events: none;
     }
 }

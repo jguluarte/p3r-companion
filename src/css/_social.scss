@@ -52,12 +52,7 @@ social-bond-list {
         border-radius: $card-radius;
 
         &::before {
-            content: "";
-            position: absolute;
-            inset: $frame-inset;
-
-            border: $box-border;
-            border-radius: $frame-radius;
+            @include card-frame($box-border);
         }
     }
 
