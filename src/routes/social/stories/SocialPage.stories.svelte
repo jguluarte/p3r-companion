@@ -14,7 +14,7 @@
     import SocialPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
     import { setUpGame } from "@components/stories/game.js";
-    import { canvasTests } from "@components/social/stories/social-bond-list.js";
+    import { createListTest } from "@components/social/stories/social-bond-list.js";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
@@ -60,13 +60,10 @@
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;
 
-        const tests = canvasTests(canvasElement);
+        const list = createListTest(canvasElement, arcana);
 
-        await expect(tests).toHaveLength(arcana.length);
-
-        for (const test of tests) {
-            await expect(test.failures).toEqual([]);
-        }
+        await expect(list.entries).toHaveLength(arcana.length);
+        await expect(list.failures).toEqual([]);
     }
 
     export { arcana, aprilBondsFormed, setUpBonds };

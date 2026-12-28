@@ -8,27 +8,26 @@ import {
     HasNoOverflow,
     DoesNotOverlap,
     EdgeAlignRight,
+    IsFullyVisible,
     StaysOnOneLine,
+    DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
 import {
+    ListTest,
     domSearch,
     LayoutTest,
     fitsThisScreen,
-    createTextChecks,
 } from "@components/stories/layout-test.js";
 
 class SkillTest extends LayoutTest {
-    constructor(entry) {
-        const name = domSearch(entry, "name");
+    constructor(entry, skill) {
+        super(skill);
 
-        super({ name: name.textContent });
-
-        this.document = document.documentElement;
         this.entry = entry;
         this.list = entry.parentElement;
         this.columns = domSearch(this.list, "columns");
 
-        this.name = name;
+        this.name = domSearch(entry, "name");
         this.type = domSearch(entry, "type");
         this.cost = domSearch(entry, "cost");
         this.description = domSearch(entry, "description");
@@ -39,12 +38,9 @@ class SkillTest extends LayoutTest {
         const texts = [name, type, cost, description];
 
         return [
-            new HasNoOverflow(this.document),
             new FitsInside(this.entry, this.list),
 
-            ...texts.flatMap((text) =>
-                createTextChecks(text, { within: this.entry }),
-            ),
+            ...texts.flatMap((text) => this.#createTextChecks(text)),
 
             new StaysOnOneLine(type),
 
@@ -56,6 +52,15 @@ class SkillTest extends LayoutTest {
 
             new EdgeAlignBoth(type, domSearch(this.columns, "type")),
             new EdgeAlignRight(cost, domSearch(this.columns, "cost")),
+        ];
+    }
+
+    #createTextChecks(text) {
+        return [
+            new FitsInside(text, this.entry),
+            new HasNoOverflow(text),
+            new IsFullyVisible(text),
+            new DoesNotBreakWords(text),
         ];
     }
 }
@@ -101,9 +106,15 @@ class SkillWiderThanTablet extends SkillTest {
 
 const narrowestFirst = [SkillNarrowerThanTablet, SkillWiderThanTablet];
 
-export function canvasTests(canvas) {
+export function listOnThisScreen(root, skills) {
     const Skill = narrowestFirst.find(fitsThisScreen);
-    const entries = [...canvas.querySelectorAll("skill-list > skill")];
+    const entries = [...root.querySelectorAll("skill-list > skill")];
 
-    return entries.map((entry) => new Skill(entry));
+    return new ListTest(
+        entries.map((entry) => {
+            const { textContent: name } = domSearch(entry, "name");
+
+            return new Skill(entry, skills.get(name));
+        }),
+    );
 }

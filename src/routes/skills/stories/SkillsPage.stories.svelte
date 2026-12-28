@@ -13,7 +13,7 @@
 
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { canvasTests } from "@components/skills/stories/skill-list.js";
+    import { listOnThisScreen } from "@components/skills/stories/skill-list.js";
     import {
         nameLength,
         wordLength,
@@ -67,13 +67,10 @@
         await document.fonts.ready;
 
         const { skills } = page.data;
-        const tests = canvasTests(canvasElement);
+        const list = listOnThisScreen(canvasElement, skills);
 
-        await expect(tests).toHaveLength(skills.size);
-
-        for (const test of tests) {
-            await expect(test.failures).toEqual([]);
-        }
+        await expect(list.entries).toHaveLength(skills.size);
+        await expect(list.failures).toEqual([]);
     }
 
     async function sortByCostDearestFirst({ canvas }) {

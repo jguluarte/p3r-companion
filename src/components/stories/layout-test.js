@@ -1,9 +1,4 @@
-import {
-    FitsInside,
-    HasNoOverflow,
-    IsFullyVisible,
-    DoesNotBreakWords,
-} from "./layout-checks.js";
+import { HasNoOverflow } from "./layout-checks.js";
 
 export function domSearch(root, selector) {
     const element = root.querySelector(selector);
@@ -14,13 +9,6 @@ export function domSearch(root, selector) {
 }
 
 export const fitsThisScreen = (Test) => matchMedia(Test.screen).matches;
-
-export const createTextChecks = (text, { within }) => [
-    new FitsInside(text, within),
-    new HasNoOverflow(text),
-    new IsFullyVisible(text),
-    new DoesNotBreakWords(text),
-];
 
 export class LayoutTest {
     #name;
@@ -35,5 +23,19 @@ export class LayoutTest {
         return failures
             .filter(Boolean)
             .map((failure) => `${this.#name}: ${failure}`);
+    }
+}
+
+export class ListTest {
+    constructor(entries) {
+        this.document = document.documentElement;
+        this.entries = entries;
+    }
+
+    get failures() {
+        const { failure } = new HasNoOverflow(this.document);
+        const entryFailures = this.entries.flatMap((entry) => entry.failures);
+
+        return [failure, ...entryFailures].filter(Boolean);
     }
 }

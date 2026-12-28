@@ -4,26 +4,25 @@ import {
     IsCentered,
     HasNoOverflow,
     DoesNotOverlap,
+    IsFullyVisible,
+    DoesNotBreakWords,
     MatchesHeightWhenAdjacent,
 } from "@components/stories/layout-checks.js";
 import {
+    ListTest,
     domSearch,
     LayoutTest,
-    createTextChecks,
 } from "@components/stories/layout-test.js";
 
 class SocialBondTest extends LayoutTest {
-    constructor(card) {
-        const arcana = domSearch(card, "arcana");
+    constructor(card, arcana) {
+        super(arcana);
 
-        super({ name: arcana.textContent });
-
-        this.document = document.documentElement;
         this.card = card;
         this.list = card.parentElement;
         this.previousCard = card.previousElementSibling;
 
-        this.arcana = arcana;
+        this.arcana = domSearch(card, "arcana");
         this.character = domSearch(card, "character");
         this.rank = domSearch(card, "rank");
         this.reward = domSearch(card, "reward");
@@ -37,14 +36,10 @@ class SocialBondTest extends LayoutTest {
         const texts = [arcana, character, rank, ...reward.children];
 
         return [
-            new HasNoOverflow(this.document),
             new FitsInside(card, this.list),
             ...this.#heightChecks,
 
-            ...texts.flatMap((text) =>
-                createTextChecks(text, { within: card }),
-            ),
-            ...texts.flatMap((text) => this.#createIndexChecks(text)),
+            ...texts.flatMap((text) => this.#createTextChecks(text)),
 
             new IsBelow(character, arcana),
             new IsBelow(rank, character),
@@ -62,18 +57,23 @@ class SocialBondTest extends LayoutTest {
         return [new MatchesHeightWhenAdjacent(this.card, this.previousCard)];
     }
 
-    #createIndexChecks(text) {
+    #createTextChecks(text) {
         return [
+            new FitsInside(text, this.card),
+            new HasNoOverflow(text),
+            new IsFullyVisible(text),
+            new DoesNotBreakWords(text),
+
             new DoesNotOverlap(text, this.topIndex),
             new DoesNotOverlap(text, this.bottomIndex),
         ];
     }
 }
 
-export function canvasTests(canvas) {
-    const cards = [
-        ...canvas.querySelectorAll("social-bond-list > social-bond"),
-    ];
+export function createListTest(root, arcana) {
+    const cards = [...root.querySelectorAll("social-bond-list > social-bond")];
 
-    return cards.map((card) => new SocialBondTest(card));
+    return new ListTest(
+        cards.map((card, index) => new SocialBondTest(card, arcana[index])),
+    );
 }
