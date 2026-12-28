@@ -194,7 +194,7 @@ describe("completing an activity from its line", () => {
 
 describe("an activity's answers", () => {
     test("are grouped under their line for a screen reader", () => {
-        const line = fixture.firstWithSeveralAnswers;
+        const line = fixture.activityWithAnswers;
         render(Activity, { props: { activity: line } });
 
         const name = `Answers for ${line.text}`;
@@ -203,7 +203,7 @@ describe("an activity's answers", () => {
     });
 
     test("are each a checkbox named by its words", () => {
-        const line = fixture.firstWithSeveralAnswers;
+        const line = fixture.activityWithAnswers;
         render(Activity, { props: { activity: line } });
 
         expect(screen.getAllByRole("checkbox", { name: "1" })).toHaveLength(2);
@@ -273,7 +273,7 @@ describe("a completed line", () => {
 });
 
 describe("giving an answer from its line", () => {
-    const line = fixture.firstWithSeveralAnswers;
+    const line = fixture.activityWithAnswers;
     const [answer] = line.answers;
 
     const answersOnLine = () => screen.getAllByRole("checkbox", { name: "1" });

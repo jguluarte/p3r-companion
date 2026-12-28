@@ -19,7 +19,7 @@ import {
     reachLevel,
     april21WithPersonas,
     havePixieAndNekomata,
-    firstWithSeveralAnswers,
+    activityWithAnswers,
 } from "@js/schedule/test/fixtures.js";
 
 const arcanaChart = await loadArcanaChartFromYAML();
@@ -518,7 +518,7 @@ describe("the game's date on a day listing Personas", () => {
 
 describe("an answer in the game", () => {
     test("is given where the game's save holds it", () => {
-        const [answer] = firstWithSeveralAnswers.answers;
+        const [answer] = activityWithAnswers.answers;
         const saveFile = new SaveFile({ save: { given_answers: [answer.id] } });
         const game = new Game({ saveFile });
 

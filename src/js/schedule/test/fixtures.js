@@ -40,7 +40,7 @@ export const findScheduleDay = (isWanted) =>
 
 const hasSeveralAnswers = ({ answers }) => answers?.length > 1;
 
-export const firstWithSeveralAnswers = schedule.find(hasSeveralAnswers);
+export const activityWithAnswers = schedule.find(hasSeveralAnswers);
 
 const date = new Date("2009-04-21");
 

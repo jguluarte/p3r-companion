@@ -222,7 +222,7 @@ describe("an activity's id", () => {
 
 describe("an answer's id", () => {
     test("is its line's id, then its place among the line's answers", () => {
-        const [, second] = fixture.firstWithSeveralAnswers.answers;
+        const [, second] = fixture.activityWithAnswers.answers;
 
         expect(second.id).toBe("4-23_after-school_strength_answer-2");
     });
