@@ -36,7 +36,7 @@
     const arcanaLength = ({ arcana }) => arcana.length;
 
     export const personasPage = { route: { id: "/personas" } };
-    export { earliestPersonas, onItsPage, loadGame };
+    export { earliestPersonas, renderPage, loadGame };
 
     const loadGame = setUpGame({ personas, schedule: timeline.activities });
 
@@ -55,10 +55,10 @@
         excludeStories: [
             "personasPage",
             "earliestPersonas",
-            "onItsPage",
+            "renderPage",
             "loadGame",
         ],
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         ...defaultView({
             sveltekit_experimental: { state: { page: personasPage } },
@@ -85,7 +85,7 @@
     }
 </script>
 
-{#snippet onItsPage()}
+{#snippet renderPage()}
     <Layout data={page.data}>
         <PersonasPage data={page.data} />
     </Layout>

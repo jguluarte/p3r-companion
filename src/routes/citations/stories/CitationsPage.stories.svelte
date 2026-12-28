@@ -13,12 +13,12 @@
 
     const { Story } = defineMeta({
         title: "settings",
-        render: onItsPage,
+        render: renderPage,
         ...defaultView({ sveltekit_experimental: onCitations }),
     });
 </script>
 
-{#snippet onItsPage()}
+{#snippet renderPage()}
     <Layout data={page.data}>
         <CitationsPage data={load()} />
     </Layout>

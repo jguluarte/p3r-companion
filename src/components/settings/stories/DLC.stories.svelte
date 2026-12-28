@@ -8,13 +8,13 @@
     import { setUpGame } from "@components/stories/game.js";
     import {
         openSettings,
-        headerWithGame,
+        renderHeader,
     } from "@components/stories/Settings.stories.svelte";
 
     const { Story } = defineMeta({
         title: "settings/ownedDLC",
         component: Header,
-        render: headerWithGame,
+        render: renderHeader,
         beforeEach: setUpGame({ schedule: april21.activities }),
         args: { showActiveSchedule() {} },
         play: openSettings,

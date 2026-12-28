@@ -5,13 +5,13 @@
 
     import {
         loadGame,
-        onItsPage,
+        renderPage,
         personasPage,
     } from "./PersonasPage.stories.svelte";
 
     const { Story } = defineMeta({
         title: "personas/listView/narrow",
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         decorators: [onOfferedScreen],
         ...defaultView({

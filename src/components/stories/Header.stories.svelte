@@ -8,9 +8,9 @@
 
     import Header from "../Header.svelte";
     import { setUpGame } from "./game.js";
-    import { headerWithGame } from "./Settings.stories.svelte";
+    import { renderHeader } from "./Settings.stories.svelte";
     import {
-        onPage,
+        detailPage,
         personaPage,
         loadGame as loadPersonaGame,
     } from "../personas/stories/PersonaDetail.stories.svelte";
@@ -18,7 +18,7 @@
     const { Story } = defineMeta({
         title: "header",
         component: Header,
-        render: headerWithGame,
+        render: renderHeader,
         args: { showActiveSchedule() {} },
         ...defaultView(),
     });
@@ -52,6 +52,6 @@
     decorators={[onOfferedScreen]}
     asChild
 >
-    {@render onPage(page.data.personas.get("Jack Frost"))}
+    {@render detailPage(page.data.personas.get("Jack Frost"))}
     <span hidden {@attach scrollPastName}></span>
 </Story>

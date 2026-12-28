@@ -39,7 +39,7 @@
 
     const { Story } = defineMeta({
         title: "schedule",
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         ...defaultView({
             save: { log },
@@ -54,7 +54,7 @@
     }
 </script>
 
-{#snippet onItsPage()}
+{#snippet renderPage()}
     <Layout data={page.data}>
         <SchedulePage data={page.data} />
     </Layout>

@@ -12,8 +12,8 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import { setUpGame } from "@components/stories/game.js";
     import {
-        onPage,
-        onItsPage,
+        detailPage,
+        renderPage,
         personaPage,
         loadGame,
         jackFrostWithPrerequisites,
@@ -22,7 +22,7 @@
     const { Story } = defineMeta({
         title: "personas/detail/narrow",
         component: PersonaDetail,
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
         decorators: [onOfferedScreen],
@@ -95,7 +95,7 @@
     play={chooseFusionAsAComponent}
     asChild
 >
-    {@render onPage(fixture.jackFrost)}
+    {@render detailPage(fixture.jackFrost)}
 </Story>
 
 <Story
@@ -106,5 +106,5 @@
 />
 
 <Story name="Unmet prerequisites, Fusion" play={chooseFusion} asChild>
-    {@render onPage(jackFrostWithPrerequisites)}
+    {@render detailPage(jackFrostWithPrerequisites)}
 </Story>

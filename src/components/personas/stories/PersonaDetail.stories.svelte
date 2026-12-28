@@ -80,7 +80,7 @@
         route: { id: "/personas/[name]" },
         data: { timeline },
     };
-    export { onItsPage, onPage, loadGame, jackFrostWithPrerequisites };
+    export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
 
     async function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
@@ -114,13 +114,13 @@
         title: "personas/detail",
         excludeStories: [
             "personaPage",
-            "onItsPage",
-            "onPage",
+            "renderPage",
+            "detailPage",
             "loadGame",
             "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
         ...defaultView({
@@ -129,11 +129,11 @@
     });
 </script>
 
-{#snippet onItsPage(args)}
-    {@render onPage(page.data.personas.get(args.name))}
+{#snippet renderPage(args)}
+    {@render detailPage(page.data.personas.get(args.name))}
 {/snippet}
 
-{#snippet onPage(persona)}
+{#snippet detailPage(persona)}
     <Layout data={page.data}>
         <PersonaDetail {persona} />
     </Layout>
@@ -202,7 +202,7 @@
 />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
-    {@render onPage(jackFrostWithPrerequisites)}
+    {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
 
 <Story name="All Arcana" decorators={[defaultViewport]} asChild>

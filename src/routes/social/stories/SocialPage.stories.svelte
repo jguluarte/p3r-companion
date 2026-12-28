@@ -70,7 +70,7 @@
 
     const { Story } = defineMeta({
         title: "socialBonds",
-        render: onItsPage,
+        render: renderPage,
         beforeEach: setUpBonds,
         excludeStories: ["arcana", "aprilBondsFormed", "setUpBonds"],
         ...defaultView({
@@ -79,7 +79,7 @@
     });
 </script>
 
-{#snippet onItsPage()}
+{#snippet renderPage()}
     <Layout data={page.data}>
         <SocialPage data={page.data} />
     </Layout>
