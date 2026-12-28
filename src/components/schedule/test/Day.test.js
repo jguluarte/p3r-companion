@@ -62,7 +62,7 @@ describe("a Day", () => {
     });
 });
 
-describe("the current day's Show completed", () => {
+describe("today's Show completed", () => {
     const [stayAwake] = fixture.april21.activities;
     const stayAwakeLine = { name: "academics school Stay awake in class" };
     const showCompleted = { name: "Show completed (1)" };

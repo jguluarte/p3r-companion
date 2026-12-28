@@ -47,7 +47,7 @@ export class CompletedFilter {
     isToday = ({ date }) => date.getTime() === this.#today;
 
     countCompleted(day) {
-        const counts = day.activities.map(this.#countCompletedParts);
+        const counts = day.activities.map(this.#countCompletedRows);
 
         return counts.reduce((total, count) => total + count, 0);
     }
@@ -82,7 +82,7 @@ export class CompletedFilter {
         return isAfterDelayed || !this.#game.hasReached(activity);
     };
 
-    #countCompletedParts = (activity) => {
+    #countCompletedRows = (activity) => {
         if (this.#shouldStayInPlace(activity)) return 0;
         if (this.#isCompleted(activity)) return 1;
 
@@ -91,6 +91,7 @@ export class CompletedFilter {
         return this.#game.compendium.countRegistered(personas);
     };
 
+    // an expanded day stays today so the whole day leaves together
     get #today() {
         const expandedDay = this.#expandedDay;
         const isStillToday = this.#isHiding(expandedDay);
