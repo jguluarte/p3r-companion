@@ -23,9 +23,9 @@
         ...defaultView(),
     });
 
-    const createPage = (id) => ({
-        sveltekit_experimental: { state: { page: { route: { id } } } },
-    });
+    const showingSchedulePage = {
+        sveltekit_experimental: { state: { page: { route: { id: "/" } } } },
+    };
 
     const showingPersonaPage = {
         sveltekit_experimental: { state: { page: personaPage } },
@@ -41,7 +41,7 @@
 
 <Story
     name="Default"
-    parameters={createPage("/")}
+    parameters={showingSchedulePage}
     beforeEach={setUpGame({ schedule: april21.activities })}
 />
 

@@ -9,12 +9,14 @@
     import Layout from "@routes/+layout.svelte";
     import CitationsPage from "../+page.svelte";
 
-    const onCitations = { state: { page: { route: { id: "/citations" } } } };
+    const citationsPage = { route: { id: "/citations" } };
 
     const { Story } = defineMeta({
         title: "settings",
         render: renderPage,
-        ...defaultView({ sveltekit_experimental: onCitations }),
+        ...defaultView({
+            sveltekit_experimental: { state: { page: citationsPage } },
+        }),
     });
 </script>
 

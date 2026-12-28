@@ -44,7 +44,7 @@
     const withoutRankControl = { rank: { table: { disable: true } } };
 </script>
 
-{#snippet renderFormedBond(args)}
+{#snippet renderBondAtGameRank(args)}
     {const rank = $derived(page.data.game.bond(args.arcana.name))}
 
     {@render renderBond({ ...args, rank })}
@@ -60,7 +60,7 @@
 
 <Story
     name="Default"
-    template={renderFormedBond}
+    template={renderBondAtGameRank}
     argTypes={withoutRankControl}
     parameters={aprilBondsFormed}
 />

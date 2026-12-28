@@ -82,8 +82,6 @@
         arcanaChart,
         schedule: personaPage.data.timeline.activities,
     });
-
-    const specialFusion = { name: fixture.blackFrost.name };
 </script>
 
 <Story name="Battle" decorators={[tabsChooseStories]} />
@@ -100,7 +98,7 @@
 
 <Story
     name="Fusion special"
-    args={specialFusion}
+    args={{ name: fixture.blackFrost.name }}
     beforeEach={setUpRecipes}
     play={chooseFusion}
 />
