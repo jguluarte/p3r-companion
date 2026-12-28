@@ -28,8 +28,8 @@
     );
 
     const answers = findScheduleDay((line) => isBond(line) && line.answers);
-    const [withAnswers] = answers.activities;
-    const [firstAnswer] = withAnswers.answers;
+    const [activity] = answers.activities;
+    const [firstAnswer] = activity.answers;
 
     function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;

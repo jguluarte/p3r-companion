@@ -16,15 +16,14 @@
     const raises = (stat) => (line) =>
         line.type === ACTIVITY_TYPES.STAT && line.stat === stat;
 
-    const firstOfEach = (isWanted) => ({
-        days: Object.values(SOCIAL_STAT).map((stat) =>
+    const findStatDays = (isWanted) =>
+        Object.values(SOCIAL_STAT).map((stat) =>
             findScheduleDay((line) => raises(stat)(line) && isWanted(line)),
-        ),
-    });
+        );
 
-    const plain = firstOfEach((line) => !line.rank && !line.answers);
-    const rankUp = firstOfEach((line) => line.rank);
+    const plain = findStatDays((line) => !line.rank && !line.answers);
+    const rankUp = findStatDays((line) => line.rank);
 </script>
 
-<Story name="Default" args={plain} />
-<Story name="Rank up" args={rankUp} />
+<Story name="Default" args={{ days: plain }} />
+<Story name="Rank up" args={{ days: rankUp }} />
