@@ -422,7 +422,7 @@
     - request: 6
       text: Accept the Elizabeth request and create a Persona with Kouha
     - request: 17
-      text: Accept the Elizabeth request
+      text: Accept the Elizabeth request and create an Oberon with Mazio
     - flags: [money, optional]
       location: paulownia mall
       sub_location: club escapade
@@ -923,7 +923,8 @@
 
 - date: 2009-06-13
   after_school:
-    - request: 24
+    - id: 6-13_after-school_request_24
+      request: 24
       text: Accept the Elizabeth request and create a Persona at level 23+
     - type: social
       arcana: moon
@@ -1381,7 +1382,7 @@
     - request: 34
       text: Accept the Elizabeth request and create a Persona with Torrent Shot
     - request: 35
-      text: Accept the Elizabeth request
+      text: Accept the Elizabeth request and create a Mothman with Agilao
     - location: paulownia mall
       sub_location: pharmacy
       text: Buy 4 Super Cat Food
@@ -2226,9 +2227,7 @@
       answers: ["to reveal a secret"]
   after_school:
     - request: 63
-      text: Accept the Elizabeth request
-    - request: 72
-      text: Accept the Elizabeth request
+      text: Accept the Elizabeth request and create a Rangda at level 54+
     - type: social
       arcana: lovers
       text: Yukari
@@ -2540,6 +2539,9 @@
       rank: 8
       answers: [2, 2]
   evening:
+    - request: 72
+      text: >-
+        Accept the Elizabeth request and create a Daisoujou with Regenerate 3
     - flags: [hangout]
       text: Read with Fuuka
 
@@ -3017,9 +3019,6 @@
 
 - date: 2009-11-06
   after_school:
-    - id: 11-6_request-87
-      request: 87
-      text: Accept the Elizabeth request
     - flags: [missable]
       text: Talk to the friendly student by the persimmon tree
     - type: social
@@ -3274,7 +3273,6 @@
       sub_location: 197F
       text: Open the deepest Monad Passage chest
     - id: 11-28_lily-petal
-      flags: [missable]
       location: tartarus
       sub_location: 193F
       text: Defeat the Necromachinery for the Lily Petal
@@ -3332,6 +3330,8 @@
     - character: ryoji
       episode: 3
   evening:
+    - request: 87
+      text: Accept the Elizabeth request for a Loki at level 75+
     - flags: [hangout]
       text: "Fuuka: garden with her"
 
@@ -3617,7 +3617,6 @@
       sub_location: 225F
       text: Open the deepest Monad Passage chest
     - id: 12-23_phoenix-tail
-      flags: [missable]
       location: tartarus
       sub_location: 225F
       text: Defeat the Minotaur Nulla for the Phoenix Tail
@@ -3707,6 +3706,9 @@
       location: paulownia mall
       text: Part-time job or treatment
   evening:
+    - id: 12-30_request-87
+      request: 87
+      text: Create a Loki at level 75+ and turn in the Elizabeth request
     - story: true
       text: Story event
       trophy: A Newfound Strength
