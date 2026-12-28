@@ -1,7 +1,7 @@
 <script module>
     import jsyaml from "js-yaml";
     import scheduleYaml from "@data/schedule.yaml?raw";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 

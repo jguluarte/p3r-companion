@@ -1,6 +1,6 @@
 <script module>
     import { userEvent } from "storybook/test";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 

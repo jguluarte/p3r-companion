@@ -1,7 +1,7 @@
 <script module>
     import { expect, userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
