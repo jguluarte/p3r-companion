@@ -13,10 +13,10 @@
         ...defaultView(),
     });
 
-    const hasManyTags = ({ type, sub_location }) =>
+    const isStatWithSubLocation = ({ type, sub_location }) =>
         type === ACTIVITY_TYPES.STAT && sub_location;
 
-    const day = findScheduleDay(hasManyTags);
+    const day = findScheduleDay(isStatWithSubLocation);
     const storyDay = findScheduleDay(({ story }) => story);
 </script>
 
