@@ -1,16 +1,16 @@
 import { narrowerThan, widerThan } from "@js/widths.js";
 import {
     FitsInside,
-    IsNotCutOff,
+    EdgeAlignBoth,
     HasNoOverflow,
+    IsFullyVisible,
+    EdgeAlignRight,
     DoesNotOverlap,
     HasVerticalGap,
     StaysOnOneLine,
-    AlignsRightEdges,
     DoesNotBreakWords,
     MatchesLineHeight,
-    AlignsLeftWhenWrapped,
-    AlignsLeftAndRightEdges,
+    EdgeAlignLeftWhenWrapped,
     AlignsBaselinesWhenAdjacent,
     HasHorizontalGapWhenAdjacent,
 } from "@components/stories/layout-checks.js";
@@ -55,8 +55,8 @@ class PersonaHeader {
             new FitsInside(this.name, this.detail),
             new FitsInside(this.profile, this.detail),
 
-            new IsNotCutOff(this.name),
-            new IsNotCutOff(this.profile),
+            new IsFullyVisible(this.name),
+            new IsFullyVisible(this.profile),
 
             new DoesNotOverlap(this.name, this.profile),
 
@@ -103,8 +103,8 @@ class HeaderAbovePanel extends PersonaHeader {
         const lastTab = this.tabs.lastElementChild;
 
         return [
-            new AlignsLeftAndRightEdges(this.tabs, this.detail),
-            new AlignsRightEdges(lastTab, this.tabs),
+            new EdgeAlignBoth(this.tabs, this.detail),
+            new EdgeAlignRight(lastTab, this.tabs),
             new HasVerticalGap(this.header, this.tabs, { exactly: 0 }),
             new DoesNotOverlap(this.name, this.tabs),
             new DoesNotOverlap(this.profile, this.tabs),
@@ -117,7 +117,10 @@ class HeaderAbovePanel extends PersonaHeader {
         return [
             new AlignsBaselinesWhenAdjacent(profile, name),
             new HasHorizontalGapWhenAdjacent(name, profile, { exactly: 16 }),
-            new AlignsLeftWhenWrapped(profile, { below: name, within: header }),
+            new EdgeAlignLeftWhenWrapped(profile, {
+                below: name,
+                within: header,
+            }),
         ];
     }
 
@@ -126,7 +129,7 @@ class HeaderAbovePanel extends PersonaHeader {
 
         return [
             new StaysOnOneLine(this.heartItem),
-            new AlignsLeftWhenWrapped(this.heartItem, {
+            new EdgeAlignLeftWhenWrapped(this.heartItem, {
                 below: this.arcana,
                 within: this.header,
             }),

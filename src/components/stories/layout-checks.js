@@ -84,7 +84,7 @@ export class FitsInside extends LayoutCheck {
     }
 }
 
-export class AlignsLeftAndRightEdges extends LayoutCheck {
+export class EdgeAlignBoth extends LayoutCheck {
     describeFailure(box, other) {
         const left = Math.abs(box.left - other.left);
         const right = Math.abs(box.right - other.right);
@@ -97,7 +97,7 @@ export class AlignsLeftAndRightEdges extends LayoutCheck {
     }
 }
 
-export class AlignsRightEdges extends LayoutCheck {
+export class EdgeAlignRight extends LayoutCheck {
     describeFailure(box, other) {
         const offset = box.right - other.right;
 
@@ -110,7 +110,7 @@ export class AlignsRightEdges extends LayoutCheck {
     }
 }
 
-export class IsNotCutOff extends LayoutCheck {
+export class IsFullyVisible extends LayoutCheck {
     describeFailure(box) {
         const ancestors = [...this.#ancestorsOf(box.element)];
         const clips = ancestors.filter(this.#isClipping);
@@ -243,7 +243,7 @@ export class AlignsBaselinesWhenAdjacent extends LayoutCheck {
     }
 }
 
-export class AlignsLeftWhenWrapped extends LayoutCheck {
+export class EdgeAlignLeftWhenWrapped extends LayoutCheck {
     constructor(box, { below, within }) {
         super(box, below, within);
     }
