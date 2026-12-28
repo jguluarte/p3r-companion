@@ -13,7 +13,7 @@ export default {
         storiesIn("@routes"),
         "./test/*.stories.svelte",
     ],
-    addons: ["@storybook/addon-links", "@storybook/addon-svelte-csf"],
+    addons: ["@storybook/addon-links"],
 
     framework: {
         name: "@storybook/sveltekit",
