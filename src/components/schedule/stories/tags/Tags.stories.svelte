@@ -13,10 +13,10 @@
         ...defaultView(),
     });
 
-    const isStatInAShop = ({ type, sub_location }) =>
+    const raisesStatAtSubLocation = ({ type, sub_location }) =>
         type === ACTIVITY_TYPES.STAT && sub_location;
 
-    const day = findScheduleDay(isStatInAShop);
+    const day = findScheduleDay(raisesStatAtSubLocation);
     const storyDay = findScheduleDay(({ story }) => story);
 </script>
 
