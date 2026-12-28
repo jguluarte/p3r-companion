@@ -21,6 +21,8 @@ const filesPerScreen = Math.max(
     Math.floor(availableParallelism() / screenCount),
 );
 
+// screens sharing one cache can delete it while another reads it,
+// and the run hangs
 const cachePerScreen = (screen) => ({
     name: "cache-per-screen",
     config: ({ cacheDir }) => ({ cacheDir: join(cacheDir, screen) }),
