@@ -438,11 +438,13 @@ Endure:
 
 Endure Dark:
   type: passive
-  description: Survives a Dark strike with 1 HP remaining
+  description: >-
+    Automatically survives one Dark instant-kill attack with 1 HP remaining
 
 Endure Light:
   type: passive
-  description: Survives a Light strike with 1 HP remaining
+  description: >-
+    Automatically survives one Light instant-kill attack with 1 HP remaining
 
 Enduring Soul:
   type: passive
@@ -1124,7 +1126,7 @@ Rage Boost:
 
 Raging Tiger:
   type: passive
-  description: Strengthens attacks inflicted with the Rage status
+  description: Raises Attack while afflicted with Rage
 
 Rakukaja:
   type: support
@@ -1207,7 +1209,7 @@ Repel Wind:
 
 Resist Ailments:
   type: passive
-  description: Lowers the chance of getting any ailment
+  description: Lowers the chance of getting any ailment except Dizzy
 
 Resist Charm:
   type: passive
@@ -1342,6 +1344,8 @@ Shock Boost:
 Sinful Shell:
   type: almighty
   cost: 66 SP
+  description: >-
+    Massive Almighty damage to all foes, with a medium chance of instant kill
 
 Single Shot:
   type: pierce
@@ -1425,12 +1429,14 @@ Survival Trick:
 Survive Dark:
   type: passive
   description: >-
-    Automatically survives one Dark instant-kill attack with 1 HP remaining
+    Has a medium chance to survive one Dark instant-kill attack with 1 HP
+    remaining
 
 Survive Light:
   type: passive
   description: >-
-    Automatically survives one Light instant-kill attack with 1 HP remaining
+    Has a medium chance to survive one Light instant-kill attack with 1 HP
+    remaining
 
 Swift Strike:
   type: strike
@@ -1499,6 +1505,7 @@ Victory Cry:
 
 Vidyaraja's Blessing:
   type: passive
+  description: Raises evasion against Slash, Strike, and Pierce skills
 
 Vile Assault:
   type: pierce
