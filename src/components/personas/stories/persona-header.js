@@ -1,18 +1,18 @@
 import { narrowerThan, widerThan } from "@js/widths.js";
 import {
     FitsInside,
-    ShowsWhole,
-    StaysApart,
-    StartsAfter,
-    StartsBelow,
+    IsNotCutOff,
     SpansWidthOf,
-    StaysInWidth,
-    DropsFlushLeft,
+    HasNoOverflow,
+    DoesNotOverlap,
+    HasVerticalGap,
     StaysOnOneLine,
-    SharesRightEdge,
-    MatchesLineHeight,
-    WrapsBetweenWords,
-    SharesBaselineBeside,
+    AlignsRightEdges,
+    DoesNotBreakWords,
+    IsAsTallAsOneLineOf,
+    AlignsLeftWhenWrapped,
+    AlignsBaselinesWhenAdjacent,
+    HasHorizontalGapWhenAdjacent,
 } from "@components/stories/layout-checks.js";
 
 class PersonaHeader {
@@ -48,22 +48,22 @@ class PersonaHeader {
 
     get checks() {
         return [
-            new StaysInWidth(this.document),
-            new StaysInWidth(this.detail),
-            new StaysInWidth(this.name),
+            new HasNoOverflow(this.document),
+            new HasNoOverflow(this.detail),
+            new HasNoOverflow(this.name),
 
             new FitsInside(this.name, this.detail),
             new FitsInside(this.profile, this.detail),
 
-            new ShowsWhole(this.name),
-            new ShowsWhole(this.profile),
+            new IsNotCutOff(this.name),
+            new IsNotCutOff(this.profile),
 
-            new StaysApart(this.name, this.profile),
+            new DoesNotOverlap(this.name, this.profile),
 
             new StaysOnOneLine(this.arcana),
             new StaysOnOneLine(this.level),
 
-            new MatchesLineHeight(this.card, this.name),
+            new IsAsTallAsOneLineOf(this.card, this.name),
         ];
     }
 
@@ -76,7 +76,7 @@ class PersonaHeader {
     }
 }
 
-// FIXME: WrapsBetweenWords on the name and StaysOnOneLine on the heart item
+// FIXME: DoesNotBreakWords on the name and StaysOnOneLine on the heart item
 // are left out: in the card the longest word breaks mid-word, and the
 // longest heart item takes two lines
 class HeaderWiderThanTabletWide extends PersonaHeader {
@@ -93,7 +93,7 @@ class HeaderAbovePanel extends PersonaHeader {
             ...this.#profileChecks,
             ...this.#heartItemChecks,
 
-            new WrapsBetweenWords(this.name),
+            new DoesNotBreakWords(this.name),
         ];
     }
 
@@ -104,20 +104,20 @@ class HeaderAbovePanel extends PersonaHeader {
 
         return [
             new SpansWidthOf(this.tabs, this.detail),
-            new SharesRightEdge(lastTab, this.tabs),
-            new StartsBelow(this.tabs, this.header, { by: 0 }),
-            new StaysApart(this.name, this.tabs),
-            new StaysApart(this.profile, this.tabs),
+            new AlignsRightEdges(lastTab, this.tabs),
+            new HasVerticalGap(this.header, this.tabs, { exactly: 0 }),
+            new DoesNotOverlap(this.name, this.tabs),
+            new DoesNotOverlap(this.profile, this.tabs),
         ];
     }
 
     get #profileChecks() {
-        const { name, header } = this;
+        const { name, header, profile } = this;
 
         return [
-            new SharesBaselineBeside(this.profile, name),
-            new StartsAfter(this.profile, name, { by: 16 }),
-            new DropsFlushLeft(this.profile, { below: name, within: header }),
+            new AlignsBaselinesWhenAdjacent(profile, name),
+            new HasHorizontalGapWhenAdjacent(name, profile, { exactly: 16 }),
+            new AlignsLeftWhenWrapped(profile, { below: name, within: header }),
         ];
     }
 
@@ -126,7 +126,7 @@ class HeaderAbovePanel extends PersonaHeader {
 
         return [
             new StaysOnOneLine(this.heartItem),
-            new DropsFlushLeft(this.heartItem, {
+            new AlignsLeftWhenWrapped(this.heartItem, {
                 below: this.arcana,
                 within: this.header,
             }),
@@ -153,8 +153,8 @@ class HeaderNarrowerThanPhoneWide extends HeaderAbovePanel {
         return [
             ...super.checks,
 
-            new StartsBelow(this.name, this.bar, { by: 24 }),
-            new StartsBelow(this.profile, this.name, { by: 8 }),
+            new HasVerticalGap(this.bar, this.name, { exactly: 24 }),
+            new HasVerticalGap(this.name, this.profile, { exactly: 8 }),
         ];
     }
 }

@@ -53,7 +53,7 @@
     const wordLength = ({ name }) =>
         Math.max(...name.split(/\s|-/).map((word) => word.length));
     const heartItemLength = ({ heartItem = "" }) => heartItem.length;
-    const profileLength = ({ arcana, heartItem = "" }) =>
+    const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
         arcana.length + heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 
@@ -61,9 +61,12 @@
 
     const longestName = longest(everyPersona, nameLength);
     const longestWord = longest(everyPersona, wordLength);
-    const longestProfile = longest(everyPersona, profileLength);
     const longestHeartItem = longest(everyPersona, heartItemLength);
     const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
+    const longestArcanaHeartItem = longest(
+        everyPersona,
+        arcanaHeartItemLength,
+    );
 
     async function headerPassesItsLayoutChecks({ canvasElement, args }) {
         await document.fonts.ready;
@@ -151,16 +154,21 @@
     </main>
 {/snippet}
 
+<!--
+    The tests also run a "testedOnExtraScreens" story on extraTestScreens.
+    "!dev" is Storybook's own: it keeps a story out of the menu, and the tests
+    still run it.
+-->
 <Story
     name="Default"
-    tags={["extraTestScreens"]}
+    tags={["testedOnExtraScreens"]}
     decorators={[defaultViewport]}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name"
-    tags={["extraTestScreens"]}
+    tags={["testedOnExtraScreens"]}
     decorators={[defaultViewport]}
     args={{ name: longestName.name }}
     play={headerPassesItsLayoutChecks}
@@ -168,28 +176,28 @@
 
 <Story
     name="The longest word"
-    tags={["!dev", "extraTestScreens"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     args={{ name: longestWord.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest heart item"
-    tags={["!dev", "extraTestScreens"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     args={{ name: longestHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
-    name="The longest profile"
-    tags={["!dev", "extraTestScreens"]}
-    args={{ name: longestProfile.name }}
+    name="The longest Arcana and heart item"
+    tags={["!dev", "testedOnExtraScreens"]}
+    args={{ name: longestArcanaHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name with no heart item"
-    tags={["!dev", "extraTestScreens"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     args={{ name: longestNameWithNoHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
