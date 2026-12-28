@@ -55,7 +55,7 @@ skill-list {
     search,
     filters,
     skill {
-        @include shares-table-columns;
+        @include table-grid;
     }
 
     name {
@@ -255,7 +255,7 @@ main {
 
         persona,
         hidden {
-            @include shares-table-columns;
+            @include table-grid;
             @include table-row;
         }
 

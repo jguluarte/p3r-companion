@@ -460,7 +460,7 @@ main {
 
             columns,
             move {
-                @include shares-table-columns;
+                @include table-grid;
             }
 
             level,

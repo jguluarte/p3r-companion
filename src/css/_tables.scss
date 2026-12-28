@@ -44,7 +44,7 @@
     }
 }
 
-@mixin shares-table-columns {
+@mixin table-grid {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: subgrid;
