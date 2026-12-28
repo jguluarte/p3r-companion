@@ -43,7 +43,7 @@ const isAcquired = (checkbox) =>
 
 const getIngredients = (name) => screen.getByRole("dialog", { name });
 
-const gameWith = (names) =>
+const buildGame = (names) =>
     new Game({
         personas: names.map((name) => personas.get(name)),
         arcanaChart,
@@ -384,7 +384,7 @@ describe("a fusion activity", () => {
 
     beforeEach(() => {
         page.data.timeline = timeline;
-        page.data.game = gameWith([...personas.keys()]);
+        page.data.game = buildGame([...personas.keys()]);
         context = filterContext(page.data.game);
     });
 
@@ -476,7 +476,7 @@ describe("the ingredients of a Persona to fuse", () => {
 
     beforeEach(() => {
         page.data.timeline = timeline;
-        page.data.game = gameWith([...personas.keys()]);
+        page.data.game = buildGame([...personas.keys()]);
         context = filterContext(page.data.game);
     });
 
@@ -504,7 +504,7 @@ describe("the ingredients of a Persona to fuse", () => {
     });
 
     test("say so when no unlocked Personas make it yet", () => {
-        page.data.game = gameWith(["Jack Frost", "Omoikane"]);
+        page.data.game = buildGame(["Jack Frost", "Omoikane"]);
         render(Activity, { props: { activity }, context });
 
         const none = "No recipe yet with the Personas you've unlocked";
