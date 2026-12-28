@@ -21,8 +21,22 @@ export const menuScreens = {
 
 export const testScreens = { iPhone, iPadPortrait, computer };
 
+const windowAt = (width) => screen(`${width}px`, width, 900);
+
+export const betweenDevices = {
+    "520px": windowAt(520),
+    "600px": windowAt(600),
+    "680px": windowAt(680),
+    "768px": windowAt(768),
+    "960px": windowAt(960),
+    "1079px": windowAt(1079),
+};
+
+// the toolbar's menu lists options; only the story tests read viewports
+const viewport = { options: menuScreens, viewports: betweenDevices };
+
 export const defaultView = (parameters) => ({
-    parameters: { viewport: { options: menuScreens }, ...parameters },
+    parameters: { viewport, ...parameters },
 });
 
 export const screenToShow = (offered, chosen) =>

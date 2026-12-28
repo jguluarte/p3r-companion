@@ -43,10 +43,6 @@ main {
         align-content: start;
         padding-top: $page-inset;
 
-        @include narrower-than(WIDTHS.$phone-wide) {
-            padding-top: 0;
-        }
-
         @include wider-than(WIDTHS.$tablet) {
             @include taller-than(HEIGHTS.$phone-wide) {
                 height: 100%;
@@ -269,19 +265,9 @@ main {
                     }
 
                     nameplate {
+                        flex-basis: 100%;
                         gap: 4px;
                         font-size: 35px;
-                    }
-
-                    profile {
-                        display: grid;
-                        justify-items: end;
-                        margin-inline-start: auto;
-                        grid-template-columns: 1fr auto;
-                    }
-
-                    heart-item {
-                        grid-column: 1 / -1;
                     }
                 }
 
@@ -301,15 +287,6 @@ main {
                     level value,
                     heart-item item {
                         font-size: $item-size;
-                    }
-
-                    profile {
-                        flex: 1;
-                        justify-content: end;
-                    }
-
-                    heart-item {
-                        white-space: nowrap;
                     }
                 }
             }

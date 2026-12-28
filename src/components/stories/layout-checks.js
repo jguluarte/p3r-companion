@@ -43,6 +43,10 @@ class Box {
     get height() {
         return this.bottom - this.top;
     }
+
+    isBeside(other) {
+        return this.top < other.bottom && other.top < this.bottom;
+    }
 }
 
 class LayoutCheck {
@@ -184,9 +188,7 @@ export class WrapsBetweenWords extends LayoutCheck {
 
 export class SharesBaselineBeside extends LayoutCheck {
     failureOf(box, other) {
-        const isBeside = box.top < other.bottom && other.top < box.bottom;
-
-        if (!isBeside) return;
+        if (!box.isBeside(other)) return;
 
         const baseline = this.#lastBaselineOf(box.element);
         const otherBaseline = this.#lastBaselineOf(other.element);
@@ -214,7 +216,7 @@ export class SharesBaselineBeside extends LayoutCheck {
     }
 }
 
-export class DropsFlushRight extends LayoutCheck {
+export class DropsFlushLeft extends LayoutCheck {
     constructor(box, { below, within }) {
         super(box, below, within);
     }
@@ -224,23 +226,49 @@ export class DropsFlushRight extends LayoutCheck {
 
         if (!isBelow) return;
 
-        const gap = frame.right - box.right;
+        const gap = box.left - frame.left;
 
         if (Math.abs(gap) <= HALF_PIXEL) return;
 
-        return `${box.name} under ${above.name} ends ${px(gap)} off the right`;
+        return `${box.name} under ${above.name} starts ${px(gap)} off the left`;
     }
 }
 
-export class StartsDirectlyBelow extends LayoutCheck {
+export class StartsJustAfter extends LayoutCheck {
+    constructor(box, { beside, within }) {
+        super(box, beside, within);
+    }
+
+    failureOf(box, other, frame) {
+        if (!box.isBeside(other)) return;
+
+        const { columnGap } = getComputedStyle(frame.element);
+        const gap = box.left - other.right;
+
+        if (Math.abs(gap - parseFloat(columnGap)) <= HALF_PIXEL) return;
+
+        return `${box.name} starts ${px(gap)} from ${other.name}'s end`;
+    }
+}
+
+export class StartsBelow extends LayoutCheck {
+    #space;
+
+    constructor(box, above, { by }) {
+        super(box, above);
+
+        this.#space = by;
+    }
+
     failureOf(box, above) {
         const gap = box.top - above.bottom;
 
-        if (Math.abs(gap) <= HALF_PIXEL) return;
+        if (Math.abs(gap - this.#space) <= HALF_PIXEL) return;
 
-        const side = gap > 0 ? "below" : "above";
+        const side = gap < 0 ? "above" : "below";
+        const start = `${px(gap)} ${side} ${above.name}'s bottom`;
 
-        return `${box.name} starts ${px(gap)} ${side} ${above.name}'s bottom`;
+        return `${box.name} starts ${start}, not ${px(this.#space)} below`;
     }
 }
 

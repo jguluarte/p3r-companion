@@ -53,12 +53,15 @@
     const wordLength = ({ name }) =>
         Math.max(...name.split(/\s|-/).map((word) => word.length));
     const heartItemLength = ({ heartItem = "" }) => heartItem.length;
+    const profileLength = ({ arcana, heartItem = "" }) =>
+        arcana.length + heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 
     const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
 
     const longestName = longest(everyPersona, nameLength);
     const longestWord = longest(everyPersona, wordLength);
+    const longestProfile = longest(everyPersona, profileLength);
     const longestHeartItem = longest(everyPersona, heartItemLength);
     const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
 
@@ -150,50 +153,44 @@
 
 <Story
     name="Default"
+    tags={["betweenDevices"]}
     decorators={[defaultViewport]}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name"
-    tags={["!dev"]}
+    tags={["betweenDevices"]}
+    decorators={[defaultViewport]}
     args={{ name: longestName.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest word"
-    tags={["!dev"]}
+    tags={["!dev", "betweenDevices"]}
     args={{ name: longestWord.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest heart item"
-    tags={["!dev"]}
+    tags={["!dev", "betweenDevices"]}
     args={{ name: longestHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
-    name="The longest name with no heart item"
-    tags={["!dev"]}
-    args={{ name: longestNameWithNoHeartItem.name }}
+    name="The longest profile"
+    tags={["!dev", "betweenDevices"]}
+    args={{ name: longestProfile.name }}
     play={headerPassesItsLayoutChecks}
 />
 
-<!--
-The Battle and Fusion switch is the phone's full-width tab row at every width
-under the card layout: a row of its own between the header and the panel,
-held under the app header while the page scrolls. The header above it is the
-phone's line too: the name at the left, and the Arcana, Level and heart item
-gathered at the right on the name's baseline, or flush right under the name
-when they don't fit beside it.
--->
 <Story
-    name="The switch on its own row"
-    decorators={[defaultViewport]}
-    args={{ name: longestName.name }}
+    name="The longest name with no heart item"
+    tags={["!dev", "betweenDevices"]}
+    args={{ name: longestNameWithNoHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
