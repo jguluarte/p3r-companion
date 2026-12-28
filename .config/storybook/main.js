@@ -20,5 +20,10 @@ export default {
         options: { builder: { viteConfigPath: ".config/vite.config.js" } },
     },
 
+    viteFinal: (config) => ({
+        ...config,
+        root: path.resolve(import.meta.dirname, "../.."),
+    }),
+
     core: { allowedHosts: [".local"], disableTelemetry: true },
 };

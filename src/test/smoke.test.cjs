@@ -42,6 +42,15 @@ test.describe("a new game", () => {
         await expect(fusion).toBeHidden();
     });
 
+    test("sets a Persona's level in tabular figures", async ({ page }) => {
+        await page.getByRole("link", { name: "Personas" }).click();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+
+        const level = page.locator("identity level value");
+
+        await expect(level).toHaveCSS("font-variant-numeric", "tabular-nums");
+    });
+
     test("shows a recipe on a Persona's Fusion panel", async ({ page }) => {
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();
