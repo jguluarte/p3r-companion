@@ -98,7 +98,7 @@ class SkillWiderThanTablet extends SkillTest {
 
 const narrowestFirst = [SkillNarrowerThanTablet, SkillWiderThanTablet];
 
-export function listOnThisScreen(root, skills) {
+export function createListTest(root, skills) {
     const Skill = narrowestFirst.find(fitsThisScreen);
     const entries = domSearchAll(root, "skill-list > skill", {
         exactly: skills.size,

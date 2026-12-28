@@ -175,7 +175,7 @@ const narrowestFirst = [
     EntryWithArcana,
 ];
 
-export function listOnThisScreen(root, personas) {
+export function createListTest(root, personas) {
     const Entry = narrowestFirst.find(fitsThisScreen);
     const entries = domSearchAll(root, "persona-list > persona", {
         exactly: personas.length,

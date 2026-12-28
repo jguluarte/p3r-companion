@@ -13,7 +13,7 @@
     import PersonasPage from "../+page.svelte";
     import { setUpGame } from "@components/stories/game.js";
     import { expectNoFailures } from "@components/stories/layout-test.js";
-    import { listOnThisScreen } from "@components/personas/stories/persona-list.js";
+    import { createListTest } from "@components/personas/stories/persona-list.js";
     import {
         nameLength,
         wordLength,
@@ -42,7 +42,7 @@
     const loadGame = setUpGame({ personas, schedule: timeline.activities });
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
-        const list = listOnThisScreen(canvasElement, page.data.game.personas);
+        const list = createListTest(canvasElement, page.data.game.personas);
 
         await expectNoFailures(list);
     }

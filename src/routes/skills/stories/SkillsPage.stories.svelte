@@ -14,7 +14,7 @@
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
     import { expectNoFailures } from "@components/stories/layout-test.js";
-    import { listOnThisScreen } from "@components/skills/stories/skill-list.js";
+    import { createListTest } from "@components/skills/stories/skill-list.js";
     import {
         nameLength,
         wordLength,
@@ -65,7 +65,7 @@
     };
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
-        const list = listOnThisScreen(canvasElement, page.data.skills);
+        const list = createListTest(canvasElement, page.data.skills);
 
         await expectNoFailures(list);
     }
