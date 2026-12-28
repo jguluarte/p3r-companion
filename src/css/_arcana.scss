@@ -84,7 +84,7 @@ $card-border: $line-width solid
 }
 
 @mixin card {
-    $frame-border: $line-width solid
+    $faint-border: $line-width solid
         COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
 
     position: relative;
@@ -94,7 +94,7 @@ $card-border: $line-width solid
     border-radius: $card-radius;
 
     &::before {
-        @include card-frame($frame-border);
+        @include card-frame($faint-border);
         pointer-events: none;
     }
 }
