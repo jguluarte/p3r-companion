@@ -4,13 +4,7 @@
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import {
-        iPhone,
-        iPadPortrait,
-        iPhoneLandscape,
-        defaultView,
-        onOfferedScreen,
-    } from "@viewport";
+    import { defaultView, narrowScreens, onOfferedScreen } from "@viewport";
 
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -34,7 +28,7 @@
         decorators: [onOfferedScreen],
         ...defaultView({
             sveltekit_experimental: { state: { page: personaPage } },
-            viewport: { options: { iPhone, iPadPortrait, iPhoneLandscape } },
+            viewport: { options: narrowScreens },
         }),
     });
 
