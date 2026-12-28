@@ -27,6 +27,7 @@
     and each skill's type and cost
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 
 - data: The Persona values, checked against
   sources:
@@ -49,7 +50,7 @@
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://primagames.com/tips/what-are-persona-heart-items-in-persona-3-reload-answered-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
-    - https://samurai-gamers.com/persona-3-reload/p3re-heart-items-list-and-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/materials
 
 - data: Personas a request or Tartarus opens up
   sources:
@@ -74,4 +75,5 @@
     - https://megatenwiki.com/wiki/Skills_in_Persona_3_Reload
     - https://samurai-gamers.com/persona-3-reload/p3re-passive-skill-list/
     - https://game8.co/games/Persona-3-Reload/archives/444510
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/skills
     - https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r
