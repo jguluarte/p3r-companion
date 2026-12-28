@@ -97,8 +97,8 @@ export class CompletedFilter {
         return this.#game.compendium.countRegistered(personas);
     };
 
-    // the day shown keeps its place while hiding an activity just checked
-    // off on it is delayed, so the whole day leaves together
+    // the day shown keeps its place while hiding an activity just completed
+    // on it is delayed, so the whole day leaves together
     get #currentDay() {
         const shownDay = this.#dayShowingCompleted;
         const gameDay = this.#game.date.getTime();
