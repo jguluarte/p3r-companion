@@ -1,4 +1,5 @@
 <script>
+    import NameSearch from "@components/NameSearch.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
     let { title, intro, recipes, row, filterBy, ...panel } = $props();
@@ -14,13 +15,7 @@
     <title>{title}</title>
 
     {#if filterBy}
-        <search-field>
-            <input
-                type="search"
-                placeholder="Filter by name"
-                bind:value={filter.text}
-            />
-        </search-field>
+        <NameSearch {filter} />
     {/if}
 
     {#if intro}

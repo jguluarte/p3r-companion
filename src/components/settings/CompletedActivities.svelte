@@ -1,17 +1,13 @@
 <script>
+    import ToggleSetting from "./ToggleSetting.svelte";
+
     let { game } = $props();
 </script>
 
 <completed-activities>
     <header>Schedule</header>
 
-    <label>
+    <ToggleSetting bind:checked={game.settings.shouldShowCompleted}>
         Show completed activities
-
-        <input
-            type="checkbox"
-            role="switch"
-            bind:checked={game.settings.shouldShowCompleted}
-        />
-    </label>
+    </ToggleSetting>
 </completed-activities>
