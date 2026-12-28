@@ -13,6 +13,7 @@ import {
     EdgeAlignLeftWhenWrapped,
     AlignsBaselinesWhenAdjacent,
     HasHorizontalGapWhenAdjacent,
+    EdgeAlignRightWhenNotAdjacent,
 } from "@components/stories/layout-checks.js";
 
 class PersonaHeader {
@@ -127,13 +128,7 @@ class HeaderAbovePanel extends PersonaHeader {
     get #heartItemChecks() {
         if (!this.heartItem) return [];
 
-        return [
-            new StaysOnOneLine(this.heartItem),
-            new EdgeAlignLeftWhenWrapped(this.heartItem, {
-                below: this.arcana,
-                within: this.header,
-            }),
-        ];
+        return [new StaysOnOneLine(this.heartItem)];
     }
 }
 
@@ -155,9 +150,29 @@ class HeaderNarrowerThanPhoneWide extends HeaderAbovePanel {
     get checks() {
         return [
             ...super.checks,
+            ...this.#rightEdgeChecks,
 
+            new EdgeAlignLeftWhenWrapped(this.arcana, {
+                below: this.name,
+                within: this.header,
+            }),
             new HasVerticalGap(this.bar, this.name, { exactly: 24 }),
             new HasVerticalGap(this.name, this.profile, { exactly: 8 }),
+        ];
+    }
+
+    get #rightEdgeChecks() {
+        const { level, heartItem, header } = this;
+
+        if (!heartItem) return [new EdgeAlignRight(level, header)];
+
+        return [
+            new EdgeAlignRight(heartItem, header),
+            new HasHorizontalGapWhenAdjacent(level, heartItem, { exactly: 16 }),
+            new EdgeAlignRightWhenNotAdjacent(level, {
+                to: heartItem,
+                within: header,
+            }),
         ];
     }
 }

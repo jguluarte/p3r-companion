@@ -262,6 +262,12 @@ main {
                 @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
                         @include arcana-tag($compact-size);
+                        margin-inline-end: auto;
+                    }
+
+                    profile {
+                        flex-basis: 100%;
+                        justify-content: flex-end;
                     }
 
                     heart-item item {

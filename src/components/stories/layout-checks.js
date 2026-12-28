@@ -110,6 +110,18 @@ export class EdgeAlignRight extends LayoutCheck {
     }
 }
 
+export class EdgeAlignRightWhenNotAdjacent extends EdgeAlignRight {
+    constructor(box, { to, within }) {
+        super(box, within, to);
+    }
+
+    describeFailure(box, frame, other) {
+        if (box.isAdjacentTo(other)) return;
+
+        return super.describeFailure(box, frame);
+    }
+}
+
 export class IsFullyVisible extends LayoutCheck {
     describeFailure(box) {
         const ancestors = [...this.#ancestorsOf(box.element)];
