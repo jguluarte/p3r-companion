@@ -53,14 +53,14 @@
         await expect(text).not.toWrapWords();
     }
 
-    async function expectColumnToLineUp(selector, entry, columns) {
+    async function expectColumnAlignment(selector, entry, columns) {
         const cell = domSearch(entry, selector);
         const column = domSearch(columns, selector);
 
         await expect(cell).toLineUpWith(column);
     }
 
-    async function checkNameLayout(entry) {
+    async function expectNameLayout(entry) {
         const name = domSearch(entry, "name");
         const card = domSearch(entry, "compendium-card");
         const affinities = domSearch(entry, "elemental-affinities");
@@ -76,7 +76,7 @@
         }
     }
 
-    async function checkArcanaLayout(entry, columns) {
+    async function expectArcanaLayout(entry, columns) {
         const name = domSearch(entry, "name");
         const arcana = domSearch(entry, "arcana");
         const affinities = domSearch(entry, "elemental-affinities");
@@ -86,10 +86,10 @@
         await expect(arcana).toBeBeside(name);
         await expect(arcana).not.toOverlap(name);
         await expect(arcana).not.toOverlap(affinities);
-        await expectColumnToLineUp("arcana", entry, columns);
+        await expectColumnAlignment("arcana", entry, columns);
     }
 
-    async function checkAffinitiesLayout(entry, columns) {
+    async function expectAffinitiesLayout(entry, columns) {
         const name = domSearch(entry, "name");
         const affinities = domSearch(entry, "elemental-affinities");
 
@@ -99,11 +99,11 @@
         for (const element of Object.values(RESISTIBLE_ELEMENT)) {
             const selector = `[data-element="${element}"]`;
 
-            await expectColumnToLineUp(selector, entry, columns);
+            await expectColumnAlignment(selector, entry, columns);
         }
     }
 
-    async function checkTagLayout(entry) {
+    async function expectTagLayout(entry) {
         const tag = domSearch(entry, "tag.dlc");
         const name = domSearch(entry, "name");
         const arcana = domSearch(entry, "arcana");
@@ -122,47 +122,43 @@
         }
     }
 
-    async function checkEntryLayout(entry, list) {
+    async function expectEntryLayout(entry, list) {
         const card = domSearch(entry, "compendium-card");
         const columns = domSearch(list, "columns");
         const affinities = domSearch(entry, "elemental-affinities");
 
         await expect(entry).toFitInside(list);
         await expect(card).not.toOverlap(affinities);
-        await checkNameLayout(entry);
+        await expectNameLayout(entry);
 
         if (isWiderThan("--phone-wide")) {
-            await checkAffinitiesLayout(entry, columns);
+            await expectAffinitiesLayout(entry, columns);
         }
 
         if (isWiderThan("--persona-list-with-arcana")) {
-            await checkArcanaLayout(entry, columns);
+            await expectArcanaLayout(entry, columns);
         }
     }
 
-    async function listPassesItsLayoutChecks({ canvasElement, step }) {
-        await document.fonts.ready;
-
+    async function expectListLayout({ canvasElement, step }) {
         const { game } = page.data;
         const list = domSearch(canvasElement, "persona-list");
-        const entries = document.querySelectorAll("persona-list > persona");
+        const entries = list.querySelectorAll("persona");
 
+        await document.fonts.ready;
         await expect(entries).toHaveLength(game.personas.length);
         await expect(document.documentElement).not.toOverflow();
 
         for (const entry of entries) {
-            const { textContent } = domSearch(entry, "name");
+            const name = domSearch(entry, "name");
 
-            await step(textContent, () => checkEntryLayout(entry, list));
+            await step(name.textContent, () => expectEntryLayout(entry, list));
         }
     }
 
-    async function tagPassesItsLayoutChecks({ canvasElement, step }) {
-        await listPassesItsLayoutChecks({ canvasElement, step });
-
-        const entry = domSearch(canvasElement, "persona-list > persona");
-
-        await checkTagLayout(entry);
+    async function expectListAndTagLayout({ canvasElement, step }) {
+        await expectListLayout({ canvasElement, step });
+        await expectTagLayout(domSearch(canvasElement, "persona-list persona"));
     }
 
     const { Story } = defineMeta({
@@ -209,21 +205,21 @@
 <Story
     name="Default"
     tags={["testedOnExtraScreens"]}
-    play={listPassesItsLayoutChecks}
+    play={expectListLayout}
 />
 
 <Story
     name="The longest names and Arcana"
     tags={["!dev", "testedOnExtraScreens"]}
     parameters={longestNamesAndArcana}
-    play={listPassesItsLayoutChecks}
+    play={expectListLayout}
 />
 
 <Story
     name="The longest DLC name"
     tags={["!dev"]}
     parameters={longestDLCName}
-    play={tagPassesItsLayoutChecks}
+    play={expectListAndTagLayout}
 />
 
 <Story
