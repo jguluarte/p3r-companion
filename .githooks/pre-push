@@ -1,44 +1,54 @@
-#!/usr/bin/env bash
-set -e
+#!/usr/bin/env python3
+import sys
+import subprocess
 
-no_commit=0000000000000000000000000000000000000000
+from story_report import StoryReport
 
-has_open_pr() {
-    local branch=$1
-    local state=$(gh pr view "$branch" -R jguluarte/p3r-companion \
-        --json state --jq .state 2> /dev/null)
 
-    [[ $state == OPEN ]]
-}
+def pre_push(push):
+    subprocess.run(["make", "lint"], check=True)
+    push.upload_lfs_objects()
 
-is_update_of_branch_with_open_pr() {
-    local pushed_sha=$1
-    local remote_ref=$2
-    local branch=${remote_ref#refs/heads/}
+    for ref in push.refs:
+        if not ref.is_deletion and ref.branch_has_open_pr():
+            StoryReport(ref.sha).post_in_background()
 
-    if [[ $pushed_sha == "$no_commit" ]]; then return 1; fi
-    if [[ $remote_ref != refs/heads/* ]]; then return 1; fi
 
-    has_open_pr "$branch"
-}
+class Push:
+    def __init__(self, remote, url, lines):
+        self.remote = remote
+        self.url = url
+        self.lines = lines
+        self.refs = [PushedRef(line) for line in lines.splitlines()]
 
-report_story_tests_in_background() {
-    local sha=$1
-    local log_folder=$(git rev-parse --path-format=absolute --git-common-dir)
-    local log=$log_folder/story-report-${sha:0:7}.log
-    local report_script=$(dirname "$0")/report-story-tests
+    def upload_lfs_objects(self):
+        lfs_pre_push = ["git", "lfs", "pre-push", self.remote, self.url]
+        subprocess.run(lfs_pre_push, input=self.lines, text=True, check=True)
 
-    nohup "$report_script" "$sha" > "$log" 2>&1 < /dev/null &
-    echo "Story report running in the background: tail -f $log"
-}
 
-pushed_refs=$(cat)
+class PushedRef:
+    def __init__(self, line):
+        local_ref, local_sha, remote_ref, remote_sha = line.split()
 
-make lint < /dev/null
-echo "$pushed_refs" | git lfs pre-push "$@"
+        self.sha = local_sha
+        self.is_deletion = local_ref == "(delete)"
+        self.branch = remote_ref.removeprefix("refs/heads/")
 
-while read -r local_ref pushed_sha remote_ref remote_sha; do
-    if is_update_of_branch_with_open_pr "$pushed_sha" "$remote_ref"; then
-        report_story_tests_in_background "$pushed_sha"
-    fi
-done <<< "$pushed_refs"
+    def branch_has_open_pr(self):
+        pr_view = [
+            "gh", "pr", "view", self.branch, "-R", "jguluarte/p3r-companion",
+            "--json", "state", "--jq", ".state",
+        ]
+        state = subprocess.run(pr_view, capture_output=True, text=True).stdout
+
+        return state.strip() == "OPEN"
+
+
+if __name__ == "__main__":
+    remote, url = sys.argv[1:]
+    push = Push(remote, url, sys.stdin.read())
+
+    try:
+        pre_push(push)
+    except subprocess.CalledProcessError as failed_step:
+        sys.exit(failed_step.returncode)
