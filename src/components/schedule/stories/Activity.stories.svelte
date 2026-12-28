@@ -24,6 +24,7 @@
 
     const isPlain = (line) =>
         Object.keys(line).every((key) => plainKeys.includes(key));
+
     const isFlagged = (flag) => (line) => line.flags?.includes(flag);
 
     const days = (isWanted) => ({ days: [dayOfFirst(isWanted)] });
