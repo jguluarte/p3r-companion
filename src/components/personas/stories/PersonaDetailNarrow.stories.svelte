@@ -80,7 +80,6 @@
     const setUpRecipes = setUpGame({
         personas: inEachOthersRecipes,
         arcanaChart,
-        schedule: personaPage.data.timeline.activities,
     });
 
     const withSpecialRecipe = { name: fixture.blackFrost.name };

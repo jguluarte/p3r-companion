@@ -7,7 +7,6 @@
 
     import { defaultView } from "@viewport";
     import { Persona } from "@js/persona/persona.js";
-    import { timeline } from "@js/schedule/test/fixtures.js";
 
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
@@ -38,7 +37,7 @@
     export const personasPage = { route: { id: "/personas" } };
     export { earliestPersonas, onItsPage, loadGame };
 
-    const loadGame = setUpGame({ personas, schedule: timeline.activities });
+    const loadGame = setUpGame({ personas });
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;
@@ -66,15 +65,13 @@
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
-    const everyDLCPersonaShown = {
-        save: { show_all_personas: true, show_dlc_personas: true },
-    };
-    const longestNamesAndArcana = [
+    const everyDLCPersonaShown = { save: { show_dlc_personas: true } };
+    const longestPersonas = [
         findLongest(everyPersona, { by: nameLength }),
         findLongest(everyPersona, { by: wordLength }),
         findLongest(everyPersona, { by: arcanaLength }),
     ];
-    const longestDLCName = [
+    const longestDLCPersonas = [
         findLongest(everyPersona.filter(isDLC), { by: nameLength }),
     ];
     const pixieRegistered = { save: { persona: ["Pixie"] } };
@@ -100,10 +97,7 @@
     name="The longest names and Arcana"
     tags={["!dev", "testedOnExtraScreens"]}
     parameters={everyPersonaShown}
-    beforeEach={setUpGame({
-        personas: longestNamesAndArcana,
-        schedule: timeline.activities,
-    })}
+    beforeEach={setUpGame({ personas: longestPersonas })}
     play={listPassesItsLayoutChecks}
 />
 
@@ -111,10 +105,7 @@
     name="The longest DLC name"
     tags={["!dev"]}
     parameters={everyDLCPersonaShown}
-    beforeEach={setUpGame({
-        personas: longestDLCName,
-        schedule: timeline.activities,
-    })}
+    beforeEach={setUpGame({ personas: longestDLCPersonas })}
     play={listPassesItsLayoutChecks}
 />
 

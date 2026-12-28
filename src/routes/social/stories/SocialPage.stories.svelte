@@ -36,7 +36,6 @@
     const setUpBonds = setUpGame({
         arcana,
         bondRankUps,
-        schedule: timeline.activities,
     });
 
     const socialPage = { route: { id: "/social" } };
