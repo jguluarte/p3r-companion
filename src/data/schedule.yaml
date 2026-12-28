@@ -926,6 +926,12 @@
     - id: 6-13_after-school_request_24
       request: 24
       text: Accept the Elizabeth request and create a Persona at level 23+
+    - id: 10-12_request-77
+      request: 77
+      location: paulownia mall
+      text: >-
+        The Elizabeth request, if it's open (15 requests done): accept it
+        and walk around the mall with her
     - type: social
       arcana: moon
       text: Nozomi
@@ -1381,6 +1387,12 @@
       text: Accept the Elizabeth request
     - request: 34
       text: Accept the Elizabeth request and create a Persona with Torrent Shot
+    - id: 7-9_request-78
+      request: 78
+      location: strip mall
+      text: >-
+        The Elizabeth request, if it's open (30 requests done): accept it
+        and visit the strip mall at Iwatodai Station with her
     - location: paulownia mall
       sub_location: pharmacy
       text: Buy 4 Super Cat Food
@@ -2680,16 +2692,6 @@
   daytime:
     - location: naganaki shrine
       text: Fortune for Yukari
-    - id: 10-12_request-77
-      request: 77
-      location: paulownia mall
-      text: Accept the Elizabeth request and walk around the mall with her
-    - id: 10-12_request-78
-      request: 78
-      location: strip mall
-      text: >-
-        The Elizabeth request, if it's open (30 requests done): accept it
-        and visit the strip mall at Iwatodai Station with her
   evening:
     - type: stat
       stat: academics
