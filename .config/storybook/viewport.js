@@ -22,15 +22,11 @@ export const menuScreens = {
 export const testScreens = { iPhone, iPadPortrait, computer };
 
 const windowAt = (width) => screen(`${width}px`, width, 900);
+const windows = [520, 600, 680, 768, 960, 1079].map(windowAt);
 
-export const betweenDevices = {
-    "520px": windowAt(520),
-    "600px": windowAt(600),
-    "680px": windowAt(680),
-    "768px": windowAt(768),
-    "960px": windowAt(960),
-    "1079px": windowAt(1079),
-};
+export const betweenDevices = Object.fromEntries(
+    windows.map((window) => [window.name, window]),
+);
 
 // the toolbar's menu lists options; only the story tests read viewports
 const viewport = { options: menuScreens, viewports: betweenDevices };
