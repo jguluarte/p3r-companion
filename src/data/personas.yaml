@@ -3825,6 +3825,9 @@
     - Jikokuten
     - Koumokuten
     - Bishamonten
+  prerequisite:
+    # Masakados
+    activity: 11-6_request-87
   heart_item: Emperor's Sake Cup
   stats:
     strength: 67
@@ -3851,6 +3854,7 @@
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Shiva
   arcana: tower
   level: 82
