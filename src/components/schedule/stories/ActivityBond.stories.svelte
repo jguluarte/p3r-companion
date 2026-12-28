@@ -2,42 +2,46 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { raw, dayWith, dayOfFirst } from "@js/schedule/test/fixtures.js";
+    import {
+        raw,
+        createDay,
+        findScheduleDay,
+    } from "@js/schedule/test/fixtures.js";
 
-    import { onTheirDays } from "./Activity.stories.svelte";
+    import { renderDays } from "./Activity.stories.svelte";
     import { setUpGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/bond",
-        render: onTheirDays,
+        render: renderDays,
         ...defaultView(),
     });
 
     const isBond = (line) => line.arcana && !line.story;
 
-    const days = (isWanted) => ({ days: [dayOfFirst(isWanted)] });
-
-    const plain = days(
+    const defaultDay = findScheduleDay(
         (line) => isBond(line) && !line.rank && !line.answers,
     );
-    const rankUp = days((line) => isBond(line) && line.rank && !line.answers);
+    const rankUp = findScheduleDay(
+        (line) => isBond(line) && line.rank && !line.answers,
+    );
 
-    const answers = days((line) => isBond(line) && line.answers);
-    const [withAnswers] = answers.days[0].activities;
-    const [firstAnswer] = withAnswers.answers;
+    const answers = findScheduleDay((line) => isBond(line) && line.answers);
+    const [activity] = answers.activities;
+    const [firstAnswer] = activity.answers;
 
     const firstAnswerGiven = { save: { given_answers: [firstAnswer.id] } };
 
-    const steps = { days: [dayWith(raw.streetMusician)] };
+    const steps = createDay(raw.streetMusician);
 </script>
 
-<Story name="Default" args={plain} />
-<Story name="Rank up" args={rankUp} />
-<Story name="Answers" args={answers} />
+<Story name="Default" args={{ days: [defaultDay] }} />
+<Story name="Rank up" args={{ days: [rankUp] }} />
+<Story name="Answers" args={{ days: [answers] }} />
 <Story
     name="An answer given"
-    args={answers}
+    args={{ days: [answers] }}
     parameters={firstAnswerGiven}
-    beforeEach={setUpGame({ schedule: [withAnswers] })}
+    beforeEach={setUpGame({ schedule: [activity] })}
 />
-<Story name="Steps" args={steps} />
+<Story name="Steps" args={{ days: [steps] }} />

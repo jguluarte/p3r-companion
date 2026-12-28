@@ -26,7 +26,7 @@
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
-    const timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
+    const timeline = schedule.createTimeline(raw.reachLevel, raw.stayAwake);
 
     const jackFrostWithPrerequisites = Persona.fromYAML({
         ...fixture.raw.jackFrost,
