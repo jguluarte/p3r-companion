@@ -20,10 +20,10 @@
 
     export { onTheirDays };
 
-    const plainKeys = ["id", "text", "location", "sub_location"];
+    const keys = ["id", "text", "location", "sub_location"];
 
     const isPlain = (line) =>
-        Object.keys(line).every((key) => plainKeys.includes(key));
+        Object.keys(line).every((key) => keys.includes(key));
 
     const isFlagged = (flag) => (line) => line.flags?.includes(flag);
 
