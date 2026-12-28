@@ -13,13 +13,13 @@ export const computer = screen("Computer", 1440, 900);
 
 export const menuScreens = {
     iPhone,
-    iPadPortrait,
     iPhoneLandscape,
+    iPadPortrait,
     iPadLandscape,
     computer,
 };
 
-export const narrowScreens = { iPhone, iPadPortrait, iPhoneLandscape };
+export const narrowScreens = { iPhone, iPhoneLandscape, iPadPortrait };
 
 export const testScreens = { iPhone, iPadPortrait, computer };
 
