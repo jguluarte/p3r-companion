@@ -21,7 +21,7 @@ import {
     fitsThisScreen,
 } from "@components/stories/layout-test.js";
 
-class PersonaHeader extends LayoutTest {
+class PersonaHeaderTest extends LayoutTest {
     constructor(root, persona) {
         super(persona);
 
@@ -68,13 +68,13 @@ class PersonaHeader extends LayoutTest {
 // FIXME: DoesNotBreakWords on the name and StaysOnOneLine on the heart item
 // are left out: in the card the longest word breaks mid-word, and the
 // longest heart item takes two lines
-class HeaderWiderThanTabletWide extends PersonaHeader {
+class HeaderWiderThanTabletWide extends PersonaHeaderTest {
     static get screen() {
         return widerThan("--tablet-wide");
     }
 }
 
-class HeaderAbovePanel extends PersonaHeader {
+class HeaderAbovePanel extends PersonaHeaderTest {
     get checks() {
         return [
             ...super.checks,

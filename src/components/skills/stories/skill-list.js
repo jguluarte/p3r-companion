@@ -13,13 +13,13 @@ import {
     DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
 import {
+    ListTest,
     domSearch,
-    ListLayout,
     LayoutTest,
     fitsThisScreen,
 } from "@components/stories/layout-test.js";
 
-class SkillEntry extends LayoutTest {
+class SkillTest extends LayoutTest {
     constructor(entry, skill) {
         super(skill);
 
@@ -65,7 +65,7 @@ class SkillEntry extends LayoutTest {
     }
 }
 
-class EntryNarrowerThanTablet extends SkillEntry {
+class SkillNarrowerThanTablet extends SkillTest {
     static get screen() {
         return narrowerThan("--tablet");
     }
@@ -86,7 +86,7 @@ class EntryNarrowerThanTablet extends SkillEntry {
     }
 }
 
-class EntryWiderThanTablet extends SkillEntry {
+class SkillWiderThanTablet extends SkillTest {
     static get screen() {
         return widerThan("--tablet");
     }
@@ -104,17 +104,17 @@ class EntryWiderThanTablet extends SkillEntry {
     }
 }
 
-const narrowestFirst = [EntryNarrowerThanTablet, EntryWiderThanTablet];
+const narrowestFirst = [SkillNarrowerThanTablet, SkillWiderThanTablet];
 
 export function listOnThisScreen(root, skills) {
-    const Entry = narrowestFirst.find(fitsThisScreen);
+    const Skill = narrowestFirst.find(fitsThisScreen);
     const entries = [...root.querySelectorAll("skill-list > skill")];
 
-    return new ListLayout(
+    return new ListTest(
         entries.map((entry) => {
             const { textContent: name } = domSearch(entry, "name");
 
-            return new Entry(entry, skills.get(name));
+            return new Skill(entry, skills.get(name));
         }),
     );
 }

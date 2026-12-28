@@ -26,7 +26,7 @@ export class LayoutTest {
     }
 }
 
-export class ListLayout {
+export class ListTest {
     constructor(entries) {
         this.document = document.documentElement;
         this.entries = entries;

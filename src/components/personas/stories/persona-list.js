@@ -11,13 +11,13 @@ import {
     DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
 import {
+    ListTest,
     domSearch,
-    ListLayout,
     LayoutTest,
     fitsThisScreen,
 } from "@components/stories/layout-test.js";
 
-class PersonaEntry extends LayoutTest {
+class PersonaTest extends LayoutTest {
     constructor(entry, persona) {
         super(persona);
 
@@ -55,7 +55,7 @@ class PersonaEntry extends LayoutTest {
     }
 }
 
-class EntryNarrowerThanPhoneWide extends PersonaEntry {
+class EntryNarrowerThanPhoneWide extends PersonaTest {
     static get screen() {
         return narrowerThan("--phone-wide");
     }
@@ -79,7 +79,7 @@ class EntryNarrowerThanPhoneWide extends PersonaEntry {
     }
 }
 
-class EntryWiderThanPhoneWide extends PersonaEntry {
+class EntryWiderThanPhoneWide extends PersonaTest {
     static get screen() {
         return widerThan("--phone-wide");
     }
@@ -141,7 +141,7 @@ export function listOnThisScreen(root, personas) {
     const Entry = narrowestFirst.find(fitsThisScreen);
     const entries = [...root.querySelectorAll("persona-list > persona")];
 
-    return new ListLayout(
+    return new ListTest(
         entries.map((entry, index) => new Entry(entry, personas[index])),
     );
 }
