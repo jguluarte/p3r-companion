@@ -3024,7 +3024,12 @@
 
 - date: 2009-11-06
   after_school:
-    - flags: [missable]
+    - request: 96
+      flags: [missable]
+      text: Accept the Elizabeth request
+    - id: 11-6_after-school
+      request: 96
+      flags: [missable]
       text: Talk to the friendly student by the persimmon tree
     - type: social
       arcana: temperance
@@ -3170,7 +3175,8 @@
   evening:
     - flags: [optional]
       text: Kyoto souvenir shop items
-    - type: request
+    - id: 11-17_evening_request
+      request: 96
       text: Kyoto vending machine items (needed for a missable request)
 
 - date: 2009-11-18
@@ -3197,6 +3203,10 @@
       text: Class question
       answers: [Any]
   after_school:
+    - request: 96
+      text: >-
+        Friendly student: trade the Kyoto vending machine items (¥5,000),
+        finish the request
     - type: social
       arcana: empress
       location: school
