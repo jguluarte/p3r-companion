@@ -1,24 +1,44 @@
 #!/usr/bin/env bash
 set -e
 
+no_commit=0000000000000000000000000000000000000000
+
+has_open_pr() {
+    local branch=$1
+    local state=$(gh pr view "$branch" -R jguluarte/p3r-companion \
+        --json state --jq .state 2> /dev/null)
+
+    [[ $state == OPEN ]]
+}
+
+is_update_of_branch_with_open_pr() {
+    local pushed_sha=$1
+    local remote_ref=$2
+    local branch=${remote_ref#refs/heads/}
+
+    if [[ $pushed_sha == "$no_commit" ]]; then return 1; fi
+    if [[ $remote_ref != refs/heads/* ]]; then return 1; fi
+
+    has_open_pr "$branch"
+}
+
+report_story_tests_in_background() {
+    local sha=$1
+    local log_folder=$(git rev-parse --path-format=absolute --git-common-dir)
+    local log=$log_folder/story-report-${sha:0:7}.log
+    local report_script=$(dirname "$0")/report-story-tests
+
+    nohup "$report_script" "$sha" > "$log" 2>&1 < /dev/null &
+    echo "Story report running in the background: tail -f $log"
+}
+
 pushed_refs=$(cat)
 
 make lint < /dev/null
 echo "$pushed_refs" | git lfs pre-push "$@"
 
-log_folder=$(git rev-parse --path-format=absolute --git-common-dir)
-report_script="$(dirname "$0")/report-story-tests"
-
-while read -r _ local_sha remote_ref _; do
-    [[ $local_sha =~ ^0+$ ]] && continue
-    [[ $remote_ref == refs/heads/* ]] || continue
-
-    branch=${remote_ref#refs/heads/}
-    pr_state=$(gh pr view "$branch" -R jguluarte/p3r-companion \
-        --json state --jq .state 2> /dev/null) || continue
-    [[ $pr_state == OPEN ]] || continue
-
-    log="$log_folder/story-report-${local_sha:0:7}.log"
-    nohup "$report_script" "$local_sha" > "$log" 2>&1 < /dev/null &
-    echo "Story report running in the background: tail -f $log"
+while read -r local_ref pushed_sha remote_ref remote_sha; do
+    if is_update_of_branch_with_open_pr "$pushed_sha" "$remote_ref"; then
+        report_story_tests_in_background "$pushed_sha"
+    fi
 done <<< "$pushed_refs"
