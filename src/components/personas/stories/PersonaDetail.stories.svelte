@@ -182,6 +182,21 @@
     play={headerPassesItsLayoutChecks}
 />
 
+<!--
+The Battle and Fusion switch is the phone's full-width tab row at every width
+under the card layout: a row of its own between the header and the panel,
+held under the app header while the page scrolls. The header above it is the
+phone's line too: the name at the left, and the Arcana, Level and heart item
+gathered at the right on the name's baseline, or flush right under the name
+when they don't fit beside it.
+-->
+<Story
+    name="The switch on its own row"
+    decorators={[defaultViewport]}
+    args={{ name: longestName.name }}
+    play={headerPassesItsLayoutChecks}
+/>
+
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render onPage(jackFrostWithPrerequisites)}
 </Story>
