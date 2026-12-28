@@ -214,25 +214,87 @@ export class SharesBaselineBeside extends LayoutCheck {
     }
 }
 
-export class StaysBeside extends LayoutCheck {
-    failureOf(box, other) {
-        const isBeside = box.top < other.bottom && other.top < box.bottom;
+const lengthsIn = (tracks) => tracks.split(" ").map(parseFloat);
 
-        if (isBeside) return;
+const edgesOf = (lengths, start, gap) => {
+    let edge = start;
 
-        return `${box.name} isn't beside ${other.name}`;
+    return lengths.map((length) => {
+        const edges = { start: edge, end: edge + length };
+        edge = edges.end + gap;
+
+        return edges;
+    });
+};
+
+const gridAround = (element) => {
+    let parent = element.parentElement;
+
+    while (getComputedStyle(parent).display !== "grid") {
+        parent = parent.parentElement;
+    }
+
+    return parent;
+};
+
+class GridArea {
+    constructor(grid, name) {
+        const style = getComputedStyle(grid);
+        const { left, top } = grid.getBoundingClientRect();
+
+        const paddingLeft = parseFloat(style.paddingLeft);
+        const paddingTop = parseFloat(style.paddingTop);
+        const columnGap = parseFloat(style.columnGap) || 0;
+        const rowGap = parseFloat(style.rowGap) || 0;
+
+        const columnLengths = lengthsIn(style.gridTemplateColumns);
+        const rowLengths = lengthsIn(style.gridTemplateRows);
+        const columnsStart = left + grid.clientLeft + paddingLeft;
+        const rowsStart = top + grid.clientTop + paddingTop;
+
+        const columns = edgesOf(columnLengths, columnsStart, columnGap);
+        const rows = edgesOf(rowLengths, rowsStart, rowGap);
+
+        const areaRows = style.gridTemplateAreas
+            .match(/"[^"]*"/g)
+            .map((row) => row.slice(1, -1).trim().split(/\s+/));
+
+        const rowsOfArea = areaRows.flatMap((row, index) => {
+            return row.includes(name) ? [index] : [];
+        });
+        const firstRow = rowsOfArea[0];
+        const lastRow = rowsOfArea.at(-1);
+
+        const firstColumn = areaRows[firstRow].indexOf(name);
+        const lastColumn = areaRows[firstRow].lastIndexOf(name);
+
+        this.left = columns[firstColumn].start;
+        this.right = columns[lastColumn].end;
+        this.top = rows[firstRow].start;
+        this.bottom = rows[lastRow].end;
     }
 }
 
-export class StartsLevelWith extends LayoutCheck {
-    failureOf(box, other) {
-        const offset = box.top - other.top;
+export class StaysInArea extends LayoutCheck {
+    #name;
 
-        if (Math.abs(offset) <= HALF_PIXEL) return;
+    constructor(box, name) {
+        super(box);
+        this.#name = name;
+    }
 
-        const side = offset > 0 ? "below" : "above";
+    failureOf(box) {
+        const area = new GridArea(gridAround(box.element), this.#name);
+        const reach = Math.max(
+            area.left - box.left,
+            box.right - area.right,
+            area.top - box.top,
+            box.bottom - area.bottom,
+        );
 
-        return `${box.name} starts ${px(offset)} ${side} ${other.name}'s top`;
+        if (reach <= HALF_PIXEL) return;
+
+        return `${box.name} runs ${px(reach)} out of the ${this.#name} area`;
     }
 }
 

@@ -43,8 +43,10 @@
             </nameplate>
 
             <profile>
-                <arcana>{persona.arcana}</arcana>
-                <level>Level <value>{persona.level}</value></level>
+                <standing>
+                    <arcana>{persona.arcana}</arcana>
+                    <level>Level <value>{persona.level}</value></level>
+                </standing>
 
                 {#if persona.heartItem}
                     <heart-item>

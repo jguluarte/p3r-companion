@@ -189,13 +189,13 @@
 />
 
 <!--
-From 520 to 1080 wide, Arcana and Level sit at the top right beside the name,
-stacked up to 724 and side by side from there, so the name keeps the most
-width. The heart item has the row under the name to itself, with the tabs at
-its right end.
+From 520 to 1080 wide, the name is a nameplate down the left, beside two rows:
+the heart item on top, then Arcana and Level as one group beside the tabs,
+which rest on the panel. The group is stacked up to 724 and side by side from
+there.
 -->
 <Story
-    name="Profile split around the name"
+    name="The name as a nameplate"
     decorators={[defaultViewport]}
     args={{ name: longestName.name }}
     play={headerPassesItsLayoutChecks}

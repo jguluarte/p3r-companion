@@ -3,11 +3,10 @@ import {
     FitsInside,
     ShowsWhole,
     StaysApart,
-    StaysBeside,
+    StaysInArea,
     StaysInWidth,
     StaysOnOneLine,
     DropsFlushRight,
-    StartsLevelWith,
     MatchesLineHeight,
     WrapsBetweenWords,
     StartsDirectlyBelow,
@@ -33,8 +32,8 @@ class PersonaHeader {
         this.card = this.#find("nameplate > compendium-card");
         this.name = this.#find("nameplate name");
         this.profile = this.#find("profile");
-        this.arcana = this.#find("profile > arcana");
-        this.level = this.#find("profile > level");
+        this.arcana = this.#find("profile arcana");
+        this.level = this.#find("profile level");
 
         this.tabs = isDLC ? null : this.#find("persona > tablist");
         this.heartItem = heartItem ? this.#find("profile > heart-item") : null;
@@ -145,63 +144,30 @@ class HeaderNarrowerThanPhoneWide extends HeaderAboveTabs {
     }
 }
 
-class HeaderNarrowerThanTablet extends HeaderAboveTabs {
+class HeaderNarrowerThanTabletWide extends HeaderAboveTabs {
     static get screen() {
-        return narrowerThan("--tablet");
+        return narrowerThan("--tablet-wide");
     }
 
     get checks() {
         return [
             ...super.checks,
-            ...this.besideTheName,
-            ...this.#heartItemRowChecks,
-        ];
-    }
-
-    get besideTheName() {
-        return [
-            new StartsLevelWith(this.arcana, this.name),
-            new StaysBeside(this.level, this.name),
+            ...this.#heartItemAreaChecks,
+            new StaysInArea(this.arcana, "profile"),
+            new StaysInArea(this.level, "profile"),
             new SharesBaselineBeside(this.level, this.name),
         ];
     }
 
-    get #heartItemRowChecks() {
-        if (!this.tabs) return [];
+    get #heartItemAreaChecks() {
+        if (!this.heartItem) return [];
 
-        const tabsAtTheRight = new DropsFlushRight(this.tabs, {
-            below: this.name,
-            within: this.detail,
-        });
-
-        if (!this.heartItem) return [tabsAtTheRight];
-
-        return [
-            tabsAtTheRight,
-            new StaysBeside(this.heartItem, this.tabs),
-            new SharesBaselineBeside(this.heartItem, this.tabs),
-        ];
-    }
-}
-
-class HeaderNarrowerThanTabletWide extends HeaderNarrowerThanTablet {
-    static get screen() {
-        return narrowerThan("--tablet-wide");
-    }
-
-    get besideTheName() {
-        return [
-            new StaysBeside(this.arcana, this.name),
-            new StaysBeside(this.level, this.name),
-            new SharesBaselineBeside(this.arcana, this.name),
-            new SharesBaselineBeside(this.level, this.name),
-        ];
+        return [new StaysInArea(this.heartItem, "heart-item")];
     }
 }
 
 const narrowestFirst = [
     HeaderNarrowerThanPhoneWide,
-    HeaderNarrowerThanTablet,
     HeaderNarrowerThanTabletWide,
     HeaderWiderThanTabletWide,
 ];

@@ -97,23 +97,15 @@ main {
 
             @include wider-than(WIDTHS.$phone-wide) {
                 > tablist {
-                    grid-area: heart-item;
-                    place-self: last baseline end;
+                    justify-self: end;
                 }
 
                 column-gap: $header-gap;
                 grid-template:
-                    "nameplate arcana" auto
-                    "nameplate level" auto
-                    "heart-item heart-item" auto
-                    "panel panel" minmax(0, 1fr) / 1fr auto;
-
-                @include wider-than(WIDTHS.$tablet) {
-                    grid-template:
-                        "nameplate arcana level" auto
-                        "heart-item heart-item heart-item" auto
-                        "panel panel panel" minmax(0, 1fr) / 1fr auto auto;
-                }
+                    "nameplate heart-item heart-item" auto
+                    "nameplate profile tabs" auto
+                    "panel panel panel" minmax(0, 1fr)
+                    / minmax(0, 1fr) auto auto;
             }
         }
 
@@ -157,6 +149,10 @@ main {
                 grid-area: profile;
                 display: flex;
                 flex-wrap: wrap;
+            }
+
+            standing {
+                display: contents;
             }
 
             level {
@@ -325,55 +321,44 @@ main {
                         display: contents;
                     }
 
-                    nameplate,
-                    level,
-                    heart-item {
+                    nameplate {
                         align-self: last baseline;
                     }
 
-                    arcana {
-                        grid-area: arcana;
-                        place-self: start end;
+                    standing {
+                        grid-area: profile;
+                        align-self: last baseline;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: start;
+                        gap: $gap;
+                        margin-bottom: $gap;
 
-                        @include arcana-tag($compact-size);
+                        @include wider-than(WIDTHS.$tablet) {
+                            flex-direction: row;
+                            align-items: baseline;
+                            gap: $header-gap;
+                        }
                     }
 
-                    level {
-                        grid-area: level;
-                        justify-self: end;
+                    arcana {
+                        @include arcana-tag($item-size);
+                    }
 
-                        value {
-                            font-size: $compact-size;
-                        }
+                    level,
+                    heart-item title {
+                        font-size: $label-size;
+                    }
+
+                    level value,
+                    heart-item item {
+                        font-size: $item-size;
                     }
 
                     heart-item {
                         grid-area: heart-item;
-                        justify-self: start;
-
-                        title {
-                            font-size: $label-size;
-                        }
-
-                        item {
-                            font-size: $item-size;
-                        }
-                    }
-
-                    @include wider-than(WIDTHS.$tablet) {
-                        arcana {
-                            align-self: last baseline;
-
-                            @include arcana-tag($item-size);
-                        }
-
-                        level {
-                            font-size: $label-size;
-
-                            value {
-                                font-size: $item-size;
-                            }
-                        }
+                        place-self: end start;
+                        margin-bottom: $gap;
                     }
                 }
             }
