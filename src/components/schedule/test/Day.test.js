@@ -64,7 +64,7 @@ describe("a Day", () => {
 
 describe("the current day's Show completed", () => {
     const [stayAwake] = fixture.april21.activities;
-    const stayAwakeLine = { name: "academics school Stay awake in class" };
+    const stayAwakeLabel = { name: "academics school Stay awake in class" };
     const showCompleted = { name: "Show completed (1)" };
 
     beforeEach(() => {
@@ -85,7 +85,7 @@ describe("the current day's Show completed", () => {
 
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
-        expect(screen.getByRole("checkbox", stayAwakeLine).checked).toBe(true);
+        expect(screen.getByRole("checkbox", stayAwakeLabel).checked).toBe(true);
     });
 
     test("reads Hide completed while it shows them", async () => {
@@ -99,9 +99,9 @@ describe("the current day's Show completed", () => {
     });
 });
 
-describe("a completed line ahead of the current time of day", () => {
+describe("a completed activity ahead of the current time of day", () => {
     const [, reachFloor] = fixture.april21.activities;
-    const reachFloorLine = { name: "tartarus Reach floor 22" };
+    const reachFloorLabel = { name: "tartarus Reach floor 22" };
 
     beforeEach(() => {
         page.data.game = new Game({ schedule: fixture.april21.activities });
@@ -113,7 +113,9 @@ describe("a completed line ahead of the current time of day", () => {
     test("stays on the day's card, completed", () => {
         render(Day, { props: { day: fixture.april21 }, context });
 
-        expect(screen.getByRole("checkbox", reachFloorLine).checked).toBe(true);
+        expect(screen.getByRole("checkbox", reachFloorLabel).checked).toBe(
+            true,
+        );
     });
 
     test("isn't offered by the day's Show completed", () => {
@@ -123,10 +125,10 @@ describe("a completed line ahead of the current time of day", () => {
     });
 });
 
-describe("a day's line of Personas to register", () => {
+describe("a day's Personas activity", () => {
     const day = fixture.april21WithPersonas;
 
-    const line = { name: "persona Personas" };
+    const personasLabel = { name: "persona Personas" };
     const pixieLabel = { name: "Pixie Lvl 2" };
     const showCompleted = { name: "Show completed (1)" };
 
@@ -172,7 +174,7 @@ describe("a day's line of Personas to register", () => {
 
         render(Day, { props: { day }, context });
 
-        expect(screen.queryByRole("checkbox", line)).toBeNull();
+        expect(screen.queryByRole("checkbox", personasLabel)).toBeNull();
         expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
     });
 
@@ -183,6 +185,6 @@ describe("a day's line of Personas to register", () => {
         render(Day, { props: { day }, context });
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
-        expect(screen.getByRole("checkbox", line).checked).toBe(true);
+        expect(screen.getByRole("checkbox", personasLabel).checked).toBe(true);
     });
 });
