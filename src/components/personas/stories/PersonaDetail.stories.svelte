@@ -43,7 +43,7 @@
 
     const byLevel = (first, second) => first.level - second.level;
 
-    const earliestOf = (arcana) =>
+    const findEarliestPersona = (arcana) =>
         [...page.data.personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
@@ -55,12 +55,12 @@
         arcana.length + heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 
-    const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
+    const personasWithoutHeartItem = everyPersona.filter(hasNoHeartItem);
 
     const longestName = findLongest(everyPersona, { by: nameLength });
     const longestWord = findLongest(everyPersona, { by: wordLength });
     const longestHeartItem = findLongest(everyPersona, { by: heartItemLength });
-    const longestNameWithNoHeartItem = findLongest(withoutHeartItem, {
+    const longestNameWithNoHeartItem = findLongest(personasWithoutHeartItem, {
         by: nameLength,
     });
     const longestArcanaHeartItem = findLongest(everyPersona, {
@@ -139,7 +139,7 @@
     </Layout>
 {/snippet}
 
-{#snippet statsOf(persona)}
+{#snippet stats(persona)}
     <main>
         <persona data-arcana={persona.arcana}>
             <identity>
@@ -208,15 +208,15 @@
 <Story name="All Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
-            <PersonaDetail persona={earliestOf(arcana)} />
+            <PersonaDetail persona={findEarliestPersona(arcana)} />
         {/each}
     </Layout>
 </Story>
 
 <Story name="Stats" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.pixie)}
+    {@render stats(fixture.pixie)}
 </Story>
 
 <Story name="Stats with scale of 20" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.arsene)}
+    {@render stats(fixture.arsene)}
 </Story>

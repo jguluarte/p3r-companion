@@ -63,7 +63,7 @@
         await expect(panel.querySelector("fusion")).toBeTruthy();
     }
 
-    const inEachOthersRecipes = [
+    const personas = [
         fixture.pixie,
         fixture.nekomata,
         fixture.silky,
@@ -78,12 +78,12 @@
     const arcanaChart = await loadArcanaChartFromYAML();
 
     const setUpRecipes = setUpGame({
-        personas: inEachOthersRecipes,
+        personas,
         arcanaChart,
         schedule: personaPage.data.timeline.activities,
     });
 
-    const withSpecialRecipe = { name: fixture.blackFrost.name };
+    const specialFusion = { name: fixture.blackFrost.name };
 </script>
 
 <Story name="Battle" decorators={[tabsChooseStories]} />
@@ -100,7 +100,7 @@
 
 <Story
     name="Fusion special"
-    args={withSpecialRecipe}
+    args={specialFusion}
     beforeEach={setUpRecipes}
     play={chooseFusion}
 />

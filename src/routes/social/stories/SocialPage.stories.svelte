@@ -41,21 +41,21 @@
 
     const socialPage = { route: { id: "/social" } };
 
-    const logOf = (rankUps) => rankUps.map(({ id }) => id);
+    const listIds = (rankUps) => rankUps.map(({ id }) => id);
 
-    const oneBond = { save: { log: logOf(rankUpsFormingBonds(1)) } };
+    const oneBond = { save: { log: listIds(rankUpsFormingBonds(1)) } };
     const everyBondShown = { save: { show_all_social: true } };
-    const twoBonds = { save: { log: logOf(rankUpsFormingBonds(2)) } };
+    const twoBonds = { save: { log: listIds(rankUpsFormingBonds(2)) } };
     const twoBondsRewarded = {
         save: {
-            log: logOf(rankUpsFormingBonds(2)),
+            log: listIds(rankUpsFormingBonds(2)),
             show_bond_rewards: true,
         },
     };
     const allMaxed = {
-        save: { log: logOf(bondRankUps), show_bond_rewards: true },
+        save: { log: listIds(bondRankUps), show_bond_rewards: true },
     };
-    const aprilBondsFormed = { save: { log: logOf(aprilRankUps) } };
+    const aprilBondsFormed = { save: { log: listIds(aprilRankUps) } };
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;

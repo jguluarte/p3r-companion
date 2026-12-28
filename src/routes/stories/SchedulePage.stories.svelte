@@ -17,9 +17,9 @@
     const firstDays = new Timeline(timeline.days.slice(0, 5));
 
     const [firstDay, secondDay] = firstDays.days;
-    const [firstOnSecondDay] = secondDay.activities;
+    const [nextActivity] = secondDay.activities;
 
-    const completed = [...firstDay.activities, firstOnSecondDay];
+    const completed = [...firstDay.activities, nextActivity];
     const log = completed.map(({ id }) => id);
 
     const schedulePage = { route: { id: "/" }, data: { timeline: firstDays } };

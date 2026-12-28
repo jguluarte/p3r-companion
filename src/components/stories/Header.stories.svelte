@@ -23,11 +23,11 @@
         ...defaultView(),
     });
 
-    const onRoute = (id) => ({
+    const createPage = (id) => ({
         sveltekit_experimental: { state: { page: { route: { id } } } },
     });
 
-    const onPersonaPage = {
+    const showingPersonaPage = {
         sveltekit_experimental: { state: { page: personaPage } },
     };
 
@@ -41,13 +41,13 @@
 
 <Story
     name="Default"
-    parameters={onRoute("/")}
+    parameters={createPage("/")}
     beforeEach={setUpGame({ schedule: april21.activities })}
 />
 
 <Story
     name="Persona"
-    parameters={onPersonaPage}
+    parameters={showingPersonaPage}
     beforeEach={loadPersonaGame}
     decorators={[onOfferedScreen]}
     asChild
