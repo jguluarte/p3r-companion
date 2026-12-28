@@ -1162,6 +1162,9 @@
 - name: King Frost
   arcana: emperor
   level: 34
+  prerequisite:
+    # Sugar Key
+    activity: 6-13_after-school_request_24
   stats:
     strength: 18
     magic: 31
@@ -1180,6 +1183,7 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-king-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Naga Raja
   arcana: emperor
   level: 43
