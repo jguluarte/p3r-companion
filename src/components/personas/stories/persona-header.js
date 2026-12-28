@@ -32,7 +32,7 @@ class PersonaHeader {
         this.arcana = this.#find("profile > arcana");
         this.level = this.#find("profile > level");
 
-        this.tabs = isDLC ? null : this.#find("persona > tablist");
+        this.tabs = isDLC ? null : this.#find("sheet > tablist");
         this.heartItem = heartItem ? this.#find("profile > heart-item") : null;
     }
 

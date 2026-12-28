@@ -154,6 +154,18 @@
     play={headerPassesItsLayoutChecks}
 />
 
+<!--
+    Battle and Fusion switch from the panel's first line, in the same
+    segmented control the Fusion view uses for its own two lists. The header
+    has the full width: the name on the left, and the Arcana, Level and heart
+    item at its right, dropping below the name where the row is too tight.
+-->
+<Story
+    name="Switch inside the panel"
+    args={{ name: longestName.name }}
+    decorators={[defaultViewport]}
+/>
+
 <Story
     name="The longest name"
     tags={["!dev"]}

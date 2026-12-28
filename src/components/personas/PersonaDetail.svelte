@@ -60,60 +60,62 @@
         {/if}
     </identity>
 
-    {#if isFusable}
-        <tablist role="tablist">
-            <button
-                id="{id}-battle"
-                role="tab"
-                aria-selected={!isFusionChosen}
-                onclick={showBattle}
-            >
-                Battle
-            </button>
+    <sheet>
+        {#if isFusable}
+            <tablist role="tablist">
+                <button
+                    id="{id}-battle"
+                    role="tab"
+                    aria-selected={!isFusionChosen}
+                    onclick={showBattle}
+                >
+                    Battle
+                </button>
 
-            <button
-                id="{id}-fusion"
-                role="tab"
-                aria-selected={isFusionChosen}
-                onclick={showFusion}
-            >
-                Fusion
-            </button>
-        </tablist>
-    {/if}
-
-    {#key persona}
-        <battle
-            role={isFusable ? "tabpanel" : undefined}
-            aria-labelledby={isFusable ? `${id}-battle` : undefined}
-            hidden={isFusionChosen}
-        >
-            {#if !useWideLayout}
-                <Stats {persona} />
-            {/if}
-
-            <title>Affinities</title>
-            <ElementalAffinities {persona} />
-
-            <Moveset {persona} />
-        </battle>
-    {/key}
-
-    {#if isFusable}
-        {#if game.hasMetPrerequisites(persona)}
-            <Fusions
-                {persona}
-                role="tabpanel"
-                aria-labelledby="{id}-fusion"
-                hidden={!isFusionChosen}
-            />
-        {:else}
-            <Prerequisites
-                {persona}
-                role="tabpanel"
-                aria-labelledby="{id}-fusion"
-                hidden={!isFusionChosen}
-            />
+                <button
+                    id="{id}-fusion"
+                    role="tab"
+                    aria-selected={isFusionChosen}
+                    onclick={showFusion}
+                >
+                    Fusion
+                </button>
+            </tablist>
         {/if}
-    {/if}
+
+        {#key persona}
+            <battle
+                role={isFusable ? "tabpanel" : undefined}
+                aria-labelledby={isFusable ? `${id}-battle` : undefined}
+                hidden={isFusionChosen}
+            >
+                {#if !useWideLayout}
+                    <Stats {persona} />
+                {/if}
+
+                <title>Affinities</title>
+                <ElementalAffinities {persona} />
+
+                <Moveset {persona} />
+            </battle>
+        {/key}
+
+        {#if isFusable}
+            {#if game.hasMetPrerequisites(persona)}
+                <Fusions
+                    {persona}
+                    role="tabpanel"
+                    aria-labelledby="{id}-fusion"
+                    hidden={!isFusionChosen}
+                />
+            {:else}
+                <Prerequisites
+                    {persona}
+                    role="tabpanel"
+                    aria-labelledby="{id}-fusion"
+                    hidden={!isFusionChosen}
+                />
+            {/if}
+        {/if}
+    </sheet>
 </persona>
