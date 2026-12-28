@@ -4,13 +4,13 @@ import {
     ShowsWhole,
     StaysApart,
     StartsBelow,
-    SpansWidthOf,
     StaysInWidth,
     DropsFlushLeft,
     StaysOnOneLine,
     StartsJustAfter,
     MatchesLineHeight,
     WrapsBetweenWords,
+    SharesLeftAndRight,
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
 
@@ -104,7 +104,7 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
         if (!this.tabs) return [];
 
         return [
-            new SpansWidthOf(this.tabs, this.detail),
+            new SharesLeftAndRight(this.tabs, this.detail),
             new StartsBelow(this.tabs, this.header, { by: 0 }),
             new StaysApart(this.name, this.tabs),
             new StaysApart(this.profile, this.tabs),

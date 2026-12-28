@@ -84,7 +84,7 @@ export class FitsInside extends LayoutCheck {
     }
 }
 
-export class SpansWidthOf extends LayoutCheck {
+export class SharesLeftAndRight extends LayoutCheck {
     failureOf(box, frame) {
         const left = Math.abs(box.left - frame.left);
         const right = Math.abs(box.right - frame.right);
@@ -304,14 +304,12 @@ export class MatchesLineHeight extends LayoutCheck {
     }
 }
 
-export class SharesColumn extends LayoutCheck {
-    failureOf(box, head) {
-        const left = Math.abs(box.left - head.left);
-        const right = Math.abs(box.right - head.right);
-        const offset = Math.max(left, right);
+export class StaysBeside extends LayoutCheck {
+    failureOf(box, other) {
+        if (box.isBeside(other)) return;
 
-        if (offset <= HALF_PIXEL) return;
+        const side = box.top < other.top ? "above" : "below";
 
-        return `${box.name} is ${px(offset)} off the column of ${head.name}`;
+        return `${box.name} sits ${side} ${other.name}, not beside it`;
     }
 }

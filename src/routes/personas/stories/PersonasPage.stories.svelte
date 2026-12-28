@@ -51,29 +51,19 @@
         const saveFile = new SaveFile({ save: parameters.save });
 
         data.game = new Game({
-            personas,
+            personas: parameters.personas ?? personas,
             schedule: timeline.activities,
             saveFile,
-        });
-    }
-
-    async function loadLongestPersonas({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const save = { show_all_personas: true, show_dlc_personas: true };
-
-        data.game = new Game({
-            personas: [...longestPersonas],
-            schedule: timeline.activities,
-            saveFile: new SaveFile({ save }),
         });
     }
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;
 
-        const list = new PersonaList(canvasElement);
+        const { personas } = page.data.game;
+        const list = new PersonaList(canvasElement, personas);
 
-        await expect(list.rows).toHaveLength(page.data.game.personas.length);
+        await expect(list.rows).toHaveLength(personas.length);
         await expect(list.failures).toEqual([]);
     }
 
@@ -93,6 +83,10 @@
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
+    const longestPersonasShown = {
+        personas: [...longestPersonas],
+        save: { show_all_personas: true, show_dlc_personas: true },
+    };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
 
     async function searchFrost({ canvas }) {
@@ -111,7 +105,7 @@
 <Story
     name="The longest names"
     tags={["!dev"]}
-    beforeEach={loadLongestPersonas}
+    parameters={longestPersonasShown}
     play={listPassesItsLayoutChecks}
 />
 
