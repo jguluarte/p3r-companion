@@ -2,12 +2,11 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Fusions from "../fusions/Fusions.svelte";
+    import { setUpGame } from "@components/stories/game.js";
 
     const personas = [
         fixture.pixie,
@@ -29,24 +28,15 @@
 
     const specialFusion = { persona: fixture.blackFrost };
 
-    const save = { persona: registered };
-    const page = { data: {} };
-
-    async function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save });
-        const arcanaChart = await loadArcanaChartFromYAML();
-
-        data.game = new Game({ personas, arcanaChart, saveFile });
-    }
+    const arcanaChart = await loadArcanaChartFromYAML();
 
     const { Story } = defineMeta({
         title: "personas/detail/fusions",
         component: Fusions,
         render: inPersona,
-        beforeEach: loadGame,
+        beforeEach: setUpGame({ personas, arcanaChart }),
         args: { persona: fixture.jackFrost, role: "tabpanel" },
-        ...defaultView({ sveltekit_experimental: { state: { page } } }),
+        ...defaultView({ save: { persona: registered } }),
     });
 </script>
 

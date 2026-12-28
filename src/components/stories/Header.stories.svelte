@@ -4,21 +4,15 @@
     import { page } from "$app/state";
 
     import { defaultView, onOfferedScreen } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
+    import { setUpGame } from "./game.js";
     import {
         onPage,
         personaPage,
         loadGame as loadPersonaGame,
     } from "../personas/stories/PersonaDetail.stories.svelte";
-
-    function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-
-        data.game = new Game({ schedule: april21.activities });
-    }
 
     const { Story } = defineMeta({
         title: "header",
@@ -48,7 +42,11 @@
     <Header {...args} game={page.data.game} />
 {/snippet}
 
-<Story name="Default" parameters={onRoute("/")} beforeEach={loadGame} />
+<Story
+    name="Default"
+    parameters={onRoute("/")}
+    beforeEach={setUpGame({ schedule: april21.activities })}
+/>
 
 <Story
     name="Persona"

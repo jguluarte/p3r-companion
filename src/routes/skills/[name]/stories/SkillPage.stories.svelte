@@ -7,12 +7,12 @@
     import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
     import { Skill } from "@js/skill/skill.js";
-    import { Game } from "@js/core/game.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import SkillPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { setUpGame } from "@components/stories/game.js";
 
     const personas = [
         fixture.pixie,
@@ -21,12 +21,6 @@
         fixture.forneus,
         fixture.jackFrost,
     ];
-
-    function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-
-        data.game = new Game({ personas, schedule: april21.activities });
-    }
 
     const partyMemberSkill = Skill.fromYAML("Practice Swing", {
         type: SKILL_TYPE.almighty,
@@ -38,7 +32,7 @@
     const { Story } = defineMeta({
         title: "skills/detail",
         render: onItsPage,
-        beforeEach: loadGame,
+        beforeEach: setUpGame({ personas, schedule: april21.activities }),
         ...defaultView({
             sveltekit_experimental: { state: { page: skillPage } },
         }),

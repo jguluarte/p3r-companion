@@ -1,4 +1,5 @@
 <script module>
+    import { expect } from "storybook/test";
     import { linkTo } from "@storybook/addon-links";
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/addon-svelte-csf";
@@ -11,12 +12,11 @@
         onOfferedScreen,
     } from "@viewport";
 
-    import { Game } from "@js/core/game.svelte.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import PersonaDetail from "../PersonaDetail.svelte";
+    import { setUpGame } from "@components/stories/game.js";
     import {
         onPage,
         onItsPage,
@@ -63,6 +63,10 @@
         const tab = await context.canvas.findByRole("tab", { name, hidden: true });
 
         tab.click();
+
+        const panel = await context.canvas.findByRole("tabpanel", { name });
+
+        await expect(panel.querySelector("fusion")).toBeTruthy();
     }
 
     const inEachOthersRecipes = [
@@ -77,17 +81,13 @@
         fixture.blackFrost,
     ];
 
-    async function loadRecipes({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const arcanaChart = await loadArcanaChartFromYAML();
+    const arcanaChart = await loadArcanaChartFromYAML();
 
-        data.game = new Game({
-            personas: inEachOthersRecipes,
-            arcanaChart,
-            schedule: data.timeline.activities,
-            saveFile: new SaveFile(),
-        });
-    }
+    const setUpRecipes = setUpGame({
+        personas: inEachOthersRecipes,
+        arcanaChart,
+        schedule: personaPage.data.timeline.activities,
+    });
 
     const withSpecialRecipe = { name: fixture.blackFrost.name };
 </script>
@@ -97,14 +97,17 @@
 
 <Story
     name="Fusion as a component"
-    beforeEach={loadRecipes}
+    beforeEach={setUpRecipes}
     play={chooseFusionAsAComponent}
-/>
+    asChild
+>
+    {@render onPage(fixture.jackFrost)}
+</Story>
 
 <Story
     name="Fusion special"
     args={withSpecialRecipe}
-    beforeEach={loadRecipes}
+    beforeEach={setUpRecipes}
     play={chooseFusion}
 />
 
