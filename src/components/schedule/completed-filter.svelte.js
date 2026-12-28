@@ -75,6 +75,7 @@ export class CompletedFilter {
     #shouldStayInPlace = (activity) =>
         this.#isAhead(activity) && !activity.personas;
 
+    // nothing after a delayed activity moves until its delay ends
     #isAhead = (activity) => {
         const delayed = [...this.#timeouts.keys()];
         const isAfterDelayed = delayed.some((other) => activity.isAfter(other));
