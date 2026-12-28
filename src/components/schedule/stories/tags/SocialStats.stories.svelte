@@ -2,8 +2,8 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
     import { dayWith } from "@js/schedule/test/fixtures.js";
+    import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
 
     import { onTheirDays } from "../Activity.stories.svelte";
 

@@ -43,11 +43,7 @@ export const firstWithSeveralAnswers = schedule.find(hasSeveralAnswers);
 
 const date = new Date("2009-04-21");
 
-const activityOf = (yaml) => {
-    const day = Day.fromYAML({ date, evening: [yaml] });
-
-    return day.activities[0];
-};
+const activityOf = (yaml) => dayWith(yaml).activities[0];
 
 export const timelineOf = (...yamls) => {
     return Timeline.fromYAML([{ date, evening: yamls }]);
