@@ -38,7 +38,7 @@
 
     const { Story } = defineMeta({
         title: "schedule/saveConflict",
-        render: overSchedule,
+        render: renderConflict,
         beforeEach: loadGame,
         ...defaultView({
             sveltekit_experimental: { state: { page: schedulePage } },
@@ -48,7 +48,7 @@
     const april = timeline.days.filter(({ date }) => date.getMonth() === 3);
 </script>
 
-{#snippet overSchedule()}
+{#snippet renderConflict()}
     <Layout data={page.data}>
         <Month days={april} />
     </Layout>

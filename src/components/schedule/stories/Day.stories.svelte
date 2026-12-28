@@ -13,7 +13,7 @@
     const { Story } = defineMeta({
         title: "schedule/day",
         component: Day,
-        render: inMonth,
+        render: renderDay,
         ...defaultView(),
     });
 
@@ -33,7 +33,7 @@
     );
 </script>
 
-{#snippet inMonth(args)}
+{#snippet renderDay(args)}
     <main>
         <month>
             <Day {...args} />

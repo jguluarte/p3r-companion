@@ -33,14 +33,14 @@
     const { Story } = defineMeta({
         title: "personas/detail/fusions",
         component: Fusions,
-        render: inPersona,
+        render: renderFusions,
         beforeEach: setUpGame({ personas, arcanaChart }),
         args: { persona: fixture.jackFrost, role: "tabpanel" },
         ...defaultView({ save: { persona: registered } }),
     });
 </script>
 
-{#snippet inPersona(args)}
+{#snippet renderFusions(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
             <Fusions {...args} />

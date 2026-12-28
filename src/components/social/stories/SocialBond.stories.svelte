@@ -21,7 +21,7 @@
     const { Story } = defineMeta({
         title: "socialBonds/card",
         component: SocialBond,
-        render: inList,
+        render: renderBond,
         beforeEach: setUpBonds,
         args: {
             arcana: "fool",
@@ -44,13 +44,13 @@
     const withoutRankControl = { rank: { table: { disable: true } } };
 </script>
 
-{#snippet atItsRank(args)}
+{#snippet renderFormedBond(args)}
     {const rank = $derived(page.data.game.bond(args.arcana.name))}
 
-    {@render inList({ ...args, rank })}
+    {@render renderBond({ ...args, rank })}
 {/snippet}
 
-{#snippet inList(args)}
+{#snippet renderBond(args)}
     <main>
         <social-bond-list>
             <SocialBond {...args} />
@@ -60,7 +60,7 @@
 
 <Story
     name="Default"
-    template={atItsRank}
+    template={renderFormedBond}
     argTypes={withoutRankControl}
     parameters={aprilBondsFormed}
 />

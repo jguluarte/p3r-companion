@@ -10,7 +10,7 @@
     const { Story } = defineMeta({
         title: "personas/detail/moveset",
         component: Moveset,
-        render: inBattle,
+        render: renderMoveset,
         ...defaultView(),
     });
 
@@ -25,7 +25,7 @@
     });
 </script>
 
-{#snippet inBattle(args)}
+{#snippet renderMoveset(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
             <battle>
