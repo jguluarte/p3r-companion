@@ -390,7 +390,8 @@ export class IsHoverable extends LayoutCheck {
         return `${box.name} can't be hovered at its middle`;
     }
 
-    // elementFromPoint finds nothing outside the window
+    // elementFromPoint finds nothing outside the window, and
+    // scrollIntoView would scroll Storybook's own window too
     #scrollIntoWindow(box) {
         window.scrollBy(0, box.middle - window.innerHeight / 2);
     }
