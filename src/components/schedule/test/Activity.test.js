@@ -51,7 +51,7 @@ const gameWith = (names) =>
     });
 
 describe("an activity", () => {
-    test("is checked off by its tags and words", () => {
+    test("has a checkbox named by its tags and words", () => {
         render(Activity, { props: { activity: fixture.buyTakoyaki } });
 
         const name = "strip mall octopia Buy Weird Takoyaki";
@@ -323,7 +323,7 @@ describe("an answer's checkbox", () => {
 });
 
 describe("an activity's steps", () => {
-    test("are each checked off by their words, in order", () => {
+    test("each have a checkbox named by their words, in order", () => {
         render(Activity, { props: { activity: fixture.streetMusician } });
 
         const checkbox = (name) => screen.getByRole("checkbox", { name });
@@ -338,7 +338,7 @@ describe("an activity's steps", () => {
 });
 
 describe("a compendium activity", () => {
-    test("is checked off by its tag and words", () => {
+    test("has a checkbox named by its tag and words", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const name = "persona Personas";
@@ -346,7 +346,7 @@ describe("a compendium activity", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("checks off each Persona to have by its name and level", () => {
+    test("has a checkbox for each Persona to have, by name and level", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const name = "Pixie Lvl 2";
@@ -354,7 +354,7 @@ describe("a compendium activity", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("is checked off once all its Personas are registered", () => {
+    test("has its checkbox checked once all its Personas are registered", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -364,7 +364,7 @@ describe("a compendium activity", () => {
         expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
     });
 
-    test("can't be checked off by hand", () => {
+    test("has a checkbox that can't be checked by hand", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const name = "persona Personas";
@@ -395,7 +395,7 @@ describe("a fusion activity", () => {
 
     afterEach(() => delete HTMLElement.prototype.showPopover);
 
-    test("is checked off by its tag and words", () => {
+    test("has a checkbox named by its tag and words", () => {
         render(Activity, { props: { activity }, context });
 
         const name = "fusion Personas to Fuse";
@@ -403,7 +403,7 @@ describe("a fusion activity", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("checks off each Persona to fuse by its name and level", () => {
+    test("has a checkbox for each Persona to fuse, by name and level", () => {
         render(Activity, { props: { activity }, context });
 
         const jackFrost = { name: "Jack Frost Lvl 8" };

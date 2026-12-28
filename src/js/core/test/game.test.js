@@ -481,7 +481,7 @@ describe("an activity listing Personas, in the game", () => {
         expect(game.isCompleted(havePixieAndNekomata)).toBe(false);
     });
 
-    test("isn't completed by being checked off in the save", () => {
+    test("isn't completed by being marked completed in the save", () => {
         const game = new Game();
 
         game.activities.complete(havePixieAndNekomata);
