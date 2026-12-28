@@ -78,9 +78,9 @@ export class NormalFusion {
 
     #findSpecial(first, second, results) {
         const names = [first.name, second.name];
-        const hasBothNames = ({ recipe }) =>
+        const hasBoth = ({ recipe }) =>
             recipe.every((name) => names.includes(name));
 
-        return results.twoPersonaSpecials.find(hasBothNames);
+        return results.twoPersonaSpecials.find(hasBoth);
     }
 }

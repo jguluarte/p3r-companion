@@ -62,7 +62,7 @@ export class Compendium {
 
         const countGathered = (recipe) =>
             listNames(recipe).filter(isGathered).length;
-        const countRegistered = (recipe) =>
+        const countRegisteredIngredients = (recipe) =>
             this.countRegistered(listNames(recipe));
         const totalLevel = (recipe) =>
             recipe.reduce((sum, p) => sum + p.level, 0);
@@ -70,7 +70,8 @@ export class Compendium {
 
         const byLikelihood = (first, second) =>
             countGathered(second) - countGathered(first) ||
-            countRegistered(second) - countRegistered(first) ||
+            countRegisteredIngredients(second) -
+                countRegisteredIngredients(first) ||
             totalLevel(first) - totalLevel(second) ||
             joinNames(first).localeCompare(joinNames(second));
 
