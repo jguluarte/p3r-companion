@@ -8,10 +8,10 @@
     import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import {
-        dayOf,
-        firstLine,
-        dayOfFirst,
         scheduleLines,
+        findScheduleDay,
+        findScheduleLine,
+        createScheduleDay,
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
@@ -27,14 +27,16 @@
     const isPersonasLine = (line) => "personas" in line;
     const isCompendiumLine = (line) => isPersonasLine(line) || "fusions" in line;
 
-    const personas = dayOfFirst(isPersonasLine);
+    const personas = findScheduleDay(isPersonasLine);
 
-    const { date } = firstLine(isPersonasLine);
+    const { date } = findScheduleLine(isPersonasLine);
     const isOnThatNight = (entry) =>
         entry.date.getTime() === date.getTime() &&
         isCompendiumLine(entry.line);
 
-    const registering = dayOf(...scheduleLines.filter(isOnThatNight));
+    const registering = createScheduleDay(
+        ...scheduleLines.filter(isOnThatNight),
+    );
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };

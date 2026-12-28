@@ -14,19 +14,19 @@ export const timeline = Timeline.fromYAML(scheduleDays);
 
 const { activities: schedule } = timeline;
 
-const linesOn = (day) =>
+const listLines = (day) =>
     Object.keys(TIME_OF_DAY).flatMap((time) =>
         (day[time] ?? []).map((line) => ({ date: day.date, time, line })),
     );
 
-export const scheduleLines = scheduleDays.flatMap(linesOn);
+export const scheduleLines = scheduleDays.flatMap(listLines);
 
-export const firstLine = (isWanted) =>
+export const findScheduleLine = (isWanted) =>
     scheduleLines.find(({ line }) => isWanted(line));
 
-export const dayOf = (...entries) => {
-    const [{ date }] = entries;
-    const byTime = Map.groupBy(entries, ({ time }) => time);
+export const createScheduleDay = (...datedLines) => {
+    const [{ date }] = datedLines;
+    const byTime = Map.groupBy(datedLines, ({ time }) => time);
     const lines = [...byTime].map(([time, group]) => [
         time,
         group.map(({ line }) => line),
@@ -35,7 +35,8 @@ export const dayOf = (...entries) => {
     return Day.fromYAML({ date, ...Object.fromEntries(lines) });
 };
 
-export const dayOfFirst = (isWanted) => dayOf(firstLine(isWanted));
+export const findScheduleDay = (isWanted) =>
+    createScheduleDay(findScheduleLine(isWanted));
 
 const hasSeveralAnswers = ({ answers }) => answers?.length > 1;
 
@@ -43,40 +44,40 @@ export const firstWithSeveralAnswers = schedule.find(hasSeveralAnswers);
 
 const date = new Date("2009-04-21");
 
-const activityOf = (yaml) => dayWith(yaml).activities[0];
+const createActivity = (line) => createDay(line).activities[0];
 
-export const timelineOf = (...yamls) => {
-    return Timeline.fromYAML([{ date, evening: yamls }]);
+export const createTimeline = (...lines) => {
+    return Timeline.fromYAML([{ date, evening: lines }]);
 };
 
-export const dayWith = (...yamls) => timelineOf(...yamls).days[0];
+export const createDay = (...lines) => createTimeline(...lines).days[0];
 
-export const storyBattle = activityOf(raw.storyBattle);
-export const stayAwake = activityOf(raw.stayAwake);
-export const buyWeapons = activityOf(raw.buyWeapons);
-export const buyTakoyaki = activityOf(raw.buyTakoyaki);
-export const reachLevel = activityOf(raw.reachLevel);
-export const sellMaterials = activityOf(raw.sellMaterials);
-export const wildDuckBurger = activityOf(raw.wildDuckBurger);
-export const studyTogether = activityOf(raw.studyTogether);
-export const watchMovie = activityOf(raw.watchMovie);
-export const clearMenu = activityOf(raw.clearMenu);
-export const washDishes = activityOf(raw.washDishes);
-export const findKey = activityOf(raw.findKey);
-export const returnNotebook = activityOf(raw.returnNotebook);
-export const readRequests = activityOf(raw.readRequests);
-export const junpei = activityOf(raw.junpei);
-export const junpeiEnding = activityOf(raw.junpeiEnding);
-export const kazushi = activityOf(raw.kazushi);
-export const practiceWithTeammate = activityOf(raw.practiceWithTeammate);
-export const streetMusician = activityOf(raw.streetMusician);
-export const foolStory = activityOf(raw.foolStory);
-export const foolRank1 = activityOf(raw.foolRank1);
-export const foolRank2 = activityOf(raw.foolRank2);
-export const goIntoBookworms = activityOf(raw.goIntoBookworms);
-export const havePixie = activityOf(raw.havePixie);
-export const havePixieAndNekomata = activityOf(raw.havePixieAndNekomata);
-export const fuseOmoikane = activityOf(raw.fuseOmoikane);
+export const storyBattle = createActivity(raw.storyBattle);
+export const stayAwake = createActivity(raw.stayAwake);
+export const buyWeapons = createActivity(raw.buyWeapons);
+export const buyTakoyaki = createActivity(raw.buyTakoyaki);
+export const reachLevel = createActivity(raw.reachLevel);
+export const sellMaterials = createActivity(raw.sellMaterials);
+export const wildDuckBurger = createActivity(raw.wildDuckBurger);
+export const studyTogether = createActivity(raw.studyTogether);
+export const watchMovie = createActivity(raw.watchMovie);
+export const clearMenu = createActivity(raw.clearMenu);
+export const washDishes = createActivity(raw.washDishes);
+export const findKey = createActivity(raw.findKey);
+export const returnNotebook = createActivity(raw.returnNotebook);
+export const readRequests = createActivity(raw.readRequests);
+export const junpei = createActivity(raw.junpei);
+export const junpeiEnding = createActivity(raw.junpeiEnding);
+export const kazushi = createActivity(raw.kazushi);
+export const practiceWithTeammate = createActivity(raw.practiceWithTeammate);
+export const streetMusician = createActivity(raw.streetMusician);
+export const foolStory = createActivity(raw.foolStory);
+export const foolRank1 = createActivity(raw.foolRank1);
+export const foolRank2 = createActivity(raw.foolRank2);
+export const goIntoBookworms = createActivity(raw.goIntoBookworms);
+export const havePixie = createActivity(raw.havePixie);
+export const havePixieAndNekomata = createActivity(raw.havePixieAndNekomata);
+export const fuseOmoikane = createActivity(raw.fuseOmoikane);
 
 export const april21 = Day.fromYAML(raw.april21);
 export const april21WithPersonas = Day.fromYAML(raw.april21WithPersonas);

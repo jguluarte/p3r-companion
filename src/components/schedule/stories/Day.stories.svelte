@@ -3,7 +3,10 @@
 
     import { TIME_OF_DAY } from "@constants";
     import { defaultView } from "@viewport";
-    import { dayOf, scheduleLines } from "@js/schedule/test/fixtures.js";
+    import {
+        scheduleLines,
+        createScheduleDay,
+    } from "@js/schedule/test/fixtures.js";
 
     import Day from "../Day.svelte";
 
@@ -21,11 +24,13 @@
     const anActivity = { text: "An activity" };
     const placeholder = (time) => ({ date, time, line: anActivity });
 
-    const firstAt = (time) =>
+    const findEarliestLine = (time) =>
         earliestLines.find((entry) => entry.time === time) ??
         placeholder(time);
 
-    const everyTimeOfDay = dayOf(...Object.keys(TIME_OF_DAY).map(firstAt));
+    const everyTimeOfDay = createScheduleDay(
+        ...Object.keys(TIME_OF_DAY).map(findEarliestLine),
+    );
 </script>
 
 {#snippet inMonth(args)}

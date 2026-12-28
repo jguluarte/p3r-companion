@@ -4,21 +4,21 @@
     import { FLAG } from "@constants";
     import { defaultView } from "@viewport";
     import {
-        dayOf,
-        dayOfFirst,
         scheduleLines,
+        findScheduleDay,
+        createScheduleDay,
     } from "@js/schedule/test/fixtures.js";
 
     import DayEntry from "../Day.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/activity",
-        excludeStories: ["onTheirDays"],
-        render: onTheirDays,
+        excludeStories: ["renderDays"],
+        render: renderDays,
         ...defaultView(),
     });
 
-    export { onTheirDays };
+    export { renderDays };
 
     const kindKeys = [
         "type", "story", "flags", "arcana", "request", "job", "episode",
@@ -28,17 +28,17 @@
     const isPlain = (line) => kindKeys.every((key) => !(key in line));
     const isFlagged = (flag) => (line) => line.flags?.includes(flag);
 
-    const days = (isWanted) => ({ days: [dayOfFirst(isWanted)] });
+    const findDayArgs = (isWanted) => ({ days: [findScheduleDay(isWanted)] });
 
-    const plain = days(isPlain);
-    const answers = days((line) => line.answers && !line.arcana);
-    const warning = days(isFlagged(FLAG.warning));
-    const money = days(isFlagged(FLAG.money));
-    const story = days((line) => line.story && !line.arcana);
-    const request = days((line) => line.request && !line.flags);
-    const missable = days(isFlagged(FLAG.missable));
-    const job = days((line) => line.job);
-    const linkedEpisode = days((line) => line.episode);
+    const plain = findDayArgs(isPlain);
+    const answers = findDayArgs((line) => line.answers && !line.arcana);
+    const warning = findDayArgs(isFlagged(FLAG.warning));
+    const money = findDayArgs(isFlagged(FLAG.money));
+    const story = findDayArgs((line) => line.story && !line.arcana);
+    const request = findDayArgs((line) => line.request && !line.flags);
+    const missable = findDayArgs(isFlagged(FLAG.missable));
+    const job = findDayArgs((line) => line.job);
+    const linkedEpisode = findDayArgs((line) => line.episode);
 
     const isPlainAtNight = ({ time, line }) =>
         time === "dark_hour" && isPlain(line);
@@ -50,12 +50,12 @@
     const hasSeveral = (lines) => lines.length > 1;
     const firstBusyNight = [...nights.values()].find(hasSeveral);
 
-    const oneCompleted = dayOf(...firstBusyNight);
+    const oneCompleted = createScheduleDay(...firstBusyNight);
 
     const checkOffFirst = (main) => main.querySelector("input").checked = true;
 </script>
 
-{#snippet onTheirDays(args)}
+{#snippet renderDays(args)}
     <main>
         <month>
             {#each args.days as day, i (i)}

@@ -3,26 +3,28 @@
 
     import { LOCATION } from "@constants";
     import { defaultView } from "@viewport";
-    import { dayWith } from "@js/schedule/test/fixtures.js";
+    import { createDay } from "@js/schedule/test/fixtures.js";
 
-    import { onTheirDays } from "../Activity.stories.svelte";
+    import { renderDays } from "../Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags/locations",
-        render: onTheirDays,
+        render: renderDays,
         ...defaultView(),
     });
 
     const text = "An activity";
 
-    const entryAt = (location) => ({ location, text });
+    const createLine = (location) => ({ location, text });
 
-    const days = (...locations) => ({
-        days: [dayWith(...locations.map(entryAt))],
-    });
+    const createTaggedDay = (...locations) =>
+        createDay(...locations.map(createLine));
 </script>
 
-<Story name="All" args={days(...Object.values(LOCATION))} />
-<Story name="Dorm" args={days(LOCATION.dorm)} />
-<Story name="School" args={days(LOCATION.school)} />
-<Story name="Tartarus" args={days(LOCATION.tartarus)} />
+<Story
+    name="All"
+    args={{ days: [createTaggedDay(...Object.values(LOCATION))] }}
+/>
+<Story name="Dorm" args={{ days: [createTaggedDay(LOCATION.dorm)] }} />
+<Story name="School" args={{ days: [createTaggedDay(LOCATION.school)] }} />
+<Story name="Tartarus" args={{ days: [createTaggedDay(LOCATION.tartarus)] }} />

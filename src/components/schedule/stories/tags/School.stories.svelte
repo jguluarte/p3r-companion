@@ -2,17 +2,17 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { raw, dayWith } from "@js/schedule/test/fixtures.js";
+    import { raw, createDay } from "@js/schedule/test/fixtures.js";
 
-    import { onTheirDays } from "../Activity.stories.svelte";
+    import { renderDays } from "../Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags/locations",
-        render: onTheirDays,
+        render: renderDays,
         ...defaultView(),
     });
 
-    const day = dayWith(
+    const day = createDay(
         raw.stayAwake,
         raw.studyTogether,
         raw.buyTakoyaki,

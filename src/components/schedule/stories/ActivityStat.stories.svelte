@@ -3,13 +3,13 @@
 
     import { defaultView } from "@viewport";
     import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
-    import { dayOfFirst } from "@js/schedule/test/fixtures.js";
+    import { findScheduleDay } from "@js/schedule/test/fixtures.js";
 
-    import { onTheirDays } from "./Activity.stories.svelte";
+    import { renderDays } from "./Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/activity/stat",
-        render: onTheirDays,
+        render: renderDays,
         ...defaultView(),
     });
 
@@ -18,7 +18,7 @@
 
     const firstOfEach = (isWanted) => ({
         days: Object.values(SOCIAL_STAT).map((stat) =>
-            dayOfFirst((line) => raises(stat)(line) && isWanted(line)),
+            findScheduleDay((line) => raises(stat)(line) && isWanted(line)),
         ),
     });
 

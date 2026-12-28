@@ -3,21 +3,21 @@
 
     import { defaultView } from "@viewport";
     import { ACTIVITY_TYPES } from "@constants";
-    import { dayOfFirst } from "@js/schedule/test/fixtures.js";
+    import { findScheduleDay } from "@js/schedule/test/fixtures.js";
 
-    import { onTheirDays } from "../Activity.stories.svelte";
+    import { renderDays } from "../Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/tags",
-        render: onTheirDays,
+        render: renderDays,
         ...defaultView(),
     });
 
     const isStatInAShop = (line) =>
         line.type === ACTIVITY_TYPES.STAT && line.sub_location;
 
-    const day = dayOfFirst(isStatInAShop);
-    const storyDay = dayOfFirst((line) => line.story);
+    const day = findScheduleDay(isStatInAShop);
+    const storyDay = findScheduleDay((line) => line.story);
 </script>
 
 <Story name="Default" args={{ days: [day] }} />
