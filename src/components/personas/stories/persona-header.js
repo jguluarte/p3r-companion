@@ -3,12 +3,14 @@ import {
     FitsInside,
     ShowsWhole,
     StaysApart,
+    StartsBelow,
+    SpansWidthOf,
     StaysInWidth,
+    DropsFlushLeft,
     StaysOnOneLine,
-    DropsFlushRight,
+    StartsJustAfter,
     MatchesLineHeight,
     WrapsBetweenWords,
-    StartsDirectlyBelow,
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
 
@@ -82,8 +84,6 @@ class HeaderWiderThanTabletWide extends PersonaHeader {
     }
 }
 
-// FIXME: checked at 834 only: from 520 to 768 the longest heart item takes
-// two or three lines, and up to 640 the longest word breaks mid-word
 class HeaderNarrowerThanTabletWide extends PersonaHeader {
     static get screen() {
         return narrowerThan("--tablet-wide");
@@ -93,7 +93,9 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
         return [
             ...super.checks,
             ...this.#tabChecks,
+            ...this.#profileChecks,
             ...this.#heartItemChecks,
+
             new WrapsBetweenWords(this.name),
         ];
     }
@@ -102,16 +104,33 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
         if (!this.tabs) return [];
 
         return [
-            new FitsInside(this.tabs, this.detail),
+            new SpansWidthOf(this.tabs, this.detail),
+            new StartsBelow(this.tabs, this.header, { by: 0 }),
             new StaysApart(this.name, this.tabs),
             new StaysApart(this.profile, this.tabs),
+        ];
+    }
+
+    get #profileChecks() {
+        const { name, header } = this;
+
+        return [
+            new SharesBaselineBeside(this.profile, name),
+            new StartsJustAfter(this.profile, name, { by: 16 }),
+            new DropsFlushLeft(this.profile, { below: name, within: header }),
         ];
     }
 
     get #heartItemChecks() {
         if (!this.heartItem) return [];
 
-        return [new StaysOnOneLine(this.heartItem)];
+        return [
+            new StaysOnOneLine(this.heartItem),
+            new DropsFlushLeft(this.heartItem, {
+                below: this.arcana,
+                within: this.header,
+            }),
+        ];
     }
 }
 
@@ -123,12 +142,9 @@ class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
     get checks() {
         return [
             ...super.checks,
-            new StartsDirectlyBelow(this.header, this.bar),
-            new SharesBaselineBeside(this.profile, this.name),
-            new DropsFlushRight(this.profile, {
-                below: this.name,
-                within: this.header,
-            }),
+
+            new StartsBelow(this.name, this.bar, { by: 24 }),
+            new StartsBelow(this.profile, this.name, { by: 8 }),
         ];
     }
 }

@@ -6,6 +6,7 @@
     import { page } from "$app/state";
 
     import { defaultView, defaultViewport } from "@viewport";
+    import { widerThan } from "@js/widths.js";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
@@ -18,6 +19,7 @@
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
     import { longest, nameLength, wordLength } from "./longest.js";
+    import { StaysOnOneLine } from "@components/stories/layout-checks.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -47,12 +49,15 @@
     const everyPersona = Persona.everyFromYAML(personasYaml);
 
     const heartItemLength = ({ heartItem = "" }) => heartItem.length;
+    const profileLength = ({ arcana, heartItem = "" }) =>
+        arcana.length + heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 
     const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
 
     const longestName = longest(everyPersona, nameLength);
     const longestWord = longest(everyPersona, wordLength);
+    const longestProfile = longest(everyPersona, profileLength);
     const longestHeartItem = longest(everyPersona, heartItemLength);
     const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
 
@@ -63,6 +68,16 @@
         const header = headerOnThisScreen(canvasElement, persona);
 
         await expect(header.failures).toEqual([]);
+    }
+
+    async function profileStaysOnOneLine(context) {
+        await headerPassesItsLayoutChecks(context);
+
+        if (matchMedia(widerThan("--tablet-wide")).matches) return;
+
+        const profile = context.canvasElement.querySelector("profile");
+
+        await expect(new StaysOnOneLine(profile).failure).toBeUndefined();
     }
 
     export const personaPage = {
@@ -144,34 +159,43 @@
 
 <Story
     name="Default"
+    tags={["betweenDevices"]}
     decorators={[defaultViewport]}
-    play={headerPassesItsLayoutChecks}
+    play={profileStaysOnOneLine}
 />
 
 <Story
     name="The longest name"
-    tags={["!dev"]}
+    tags={["betweenDevices"]}
+    decorators={[defaultViewport]}
     args={{ name: longestName.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest word"
-    tags={["!dev"]}
+    tags={["!dev", "betweenDevices"]}
     args={{ name: longestWord.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest heart item"
-    tags={["!dev"]}
+    tags={["!dev", "betweenDevices"]}
     args={{ name: longestHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
+    name="The longest profile"
+    tags={["!dev", "betweenDevices"]}
+    args={{ name: longestProfile.name }}
+    play={headerPassesItsLayoutChecks}
+/>
+
+<Story
     name="The longest name with no heart item"
-    tags={["!dev"]}
+    tags={["!dev", "betweenDevices"]}
     args={{ name: longestNameWithNoHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />

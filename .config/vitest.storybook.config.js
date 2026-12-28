@@ -5,9 +5,13 @@ import { playwright } from "@vitest/browser-playwright";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 import { aliases } from "./vite.aliases.js";
-import { testScreens } from "./storybook/viewport.js";
+import { testScreens, betweenDevices } from "./storybook/viewport.js";
 
-const screens = Object.keys(testScreens);
+const screens = Object.keys({ ...testScreens, ...betweenDevices });
+
+const tagsOn = (screen) => {
+    if (screen in betweenDevices) return { include: ["betweenDevices"] };
+};
 
 // every screen runs its own WebKit at the same time, so they share the cores
 const filesPerScreen = Math.max(
@@ -19,6 +23,7 @@ const storiesOn = (screen) => ({
     extends: true,
     plugins: [
         storybookTest({
+            tags: tagsOn(screen),
             configDir: ".config/storybook",
             initialGlobals: { viewport: { value: screen } },
         }),
