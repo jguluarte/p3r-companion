@@ -14,9 +14,6 @@ let container;
 
 const { device } = window.happyDOM.settings;
 
-const asksForLessMotion = (isAsking) =>
-    (device.prefersReducedMotion = isAsking ? "reduce" : "no-preference");
-
 beforeEach(() => {
     const props = { name: jackFrost.name, card };
 
@@ -26,7 +23,7 @@ beforeEach(() => {
 beforeEach(() => vi.spyOn(window, "scrollTo").mockImplementation(() => {}));
 
 afterEach(cleanup);
-afterEach(() => asksForLessMotion(false));
+afterEach(() => (device.prefersReducedMotion = "no-preference"));
 afterEach(() => vi.restoreAllMocks());
 
 describe("a page's name", () => {
@@ -59,8 +56,6 @@ describe("the small screen title", () => {
     });
 
     test("scrolls the page to its top when pressed", async () => {
-        asksForLessMotion(false);
-
         await fireEvent.click(container.querySelector("small-screen-title"));
 
         expect(window.scrollTo).toHaveBeenCalledWith({
@@ -70,7 +65,7 @@ describe("the small screen title", () => {
     });
 
     test("jumps to the top for a reader who asks for less motion", async () => {
-        asksForLessMotion(true);
+        device.prefersReducedMotion = "reduce";
 
         await fireEvent.click(container.querySelector("small-screen-title"));
 
