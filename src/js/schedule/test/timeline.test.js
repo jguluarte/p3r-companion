@@ -64,7 +64,7 @@ describe("the Personas activity before a fusion", () => {
     const april21 = raw.april21.date;
     const april22 = raw.april22.date;
 
-    const previousPersonasActivity = (timeline) =>
+    const findPersonasActivity = (timeline) =>
         timeline.personasLineBefore(timeline.activities.at(-1));
 
     test("is the last one before it, in its time of day", () => {
@@ -74,7 +74,7 @@ describe("the Personas activity before a fusion", () => {
             { date: april21, afternoon, dark_hour: darkHour },
         ]);
 
-        const activity = previousPersonasActivity(timeline);
+        const activity = findPersonasActivity(timeline);
 
         expect(activity.personas).toEqual(["Pixie", "Nekomata"]);
     });
@@ -85,7 +85,7 @@ describe("the Personas activity before a fusion", () => {
             { date: april21, afternoon, dark_hour: [fuseOmoikane] },
         ]);
 
-        expect(previousPersonasActivity(timeline).personas).toEqual(["Pixie"]);
+        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
     });
 
     test("is on an earlier day", () => {
@@ -94,7 +94,7 @@ describe("the Personas activity before a fusion", () => {
             { date: april22, evening: [fuseOmoikane] },
         ]);
 
-        expect(previousPersonasActivity(timeline).personas).toEqual(["Pixie"]);
+        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
     });
 
     test("passes over an earlier fusion", () => {
@@ -103,7 +103,7 @@ describe("the Personas activity before a fusion", () => {
             { date: april22, evening: [fuseOmoikane] },
         ]);
 
-        expect(previousPersonasActivity(timeline).personas).toEqual(["Pixie"]);
+        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
     });
 
     test("is missing when no Personas activity comes before it", () => {

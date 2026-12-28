@@ -200,7 +200,7 @@ describe("completing an activity from its checkbox", () => {
 
 describe("an activity's answers", () => {
     test("are grouped under their activity for a screen reader", () => {
-        const activity = fixture.activityWithAnswers;
+        const activity = fixture.multiAnswerActivity;
         render(Activity, { props: { activity } });
 
         const name = `Answers for ${activity.text}`;
@@ -209,7 +209,7 @@ describe("an activity's answers", () => {
     });
 
     test("are each a checkbox named by its words", () => {
-        const activity = fixture.activityWithAnswers;
+        const activity = fixture.multiAnswerActivity;
         render(Activity, { props: { activity } });
 
         expect(screen.getAllByRole("checkbox", { name: "1" })).toHaveLength(2);
@@ -278,37 +278,37 @@ describe("a completed activity", () => {
     });
 });
 
-describe("giving an answer from its activity", () => {
-    const activity = fixture.activityWithAnswers;
+describe("giving an answer from its checkbox", () => {
+    const activity = fixture.multiAnswerActivity;
     const [answer] = activity.answers;
 
-    const getAnswers = () => screen.getAllByRole("checkbox", { name: "1" });
+    const getCheckboxes = () => screen.getAllByRole("checkbox", { name: "1" });
 
     test("is marked once the answer is given", () => {
         page.data.game.answers.give(answer);
         render(Activity, { props: { activity } });
 
-        expect(getAnswers()[0].checked).toBe(true);
+        expect(getCheckboxes()[0].checked).toBe(true);
     });
 
     test("gives the answer when it's marked", async () => {
         render(Activity, { props: { activity } });
-        await fireEvent.click(getAnswers()[0]);
+        await fireEvent.click(getCheckboxes()[0]);
 
         expect(page.data.game.answers.isGiven(answer)).toBe(true);
     });
 
     test("leaves the next answer with the same words unmarked", async () => {
         render(Activity, { props: { activity } });
-        await fireEvent.click(getAnswers()[0]);
+        await fireEvent.click(getCheckboxes()[0]);
 
-        expect(getAnswers()[1].checked).toBe(false);
+        expect(getCheckboxes()[1].checked).toBe(false);
     });
 
     test("ungives the answer when it's cleared", async () => {
         page.data.game.answers.give(answer);
         render(Activity, { props: { activity } });
-        await fireEvent.click(getAnswers()[0]);
+        await fireEvent.click(getCheckboxes()[0]);
 
         expect(page.data.game.answers.isGiven(answer)).toBe(false);
     });
@@ -316,7 +316,7 @@ describe("giving an answer from its activity", () => {
     test("leaves the activity incomplete once every answer is given", async () => {
         render(Activity, { props: { activity } });
 
-        for (const checkbox of getAnswers()) await fireEvent.click(checkbox);
+        for (const checkbox of getCheckboxes()) await fireEvent.click(checkbox);
 
         expect(page.data.game.isCompleted(activity)).toBe(false);
     });
@@ -524,7 +524,7 @@ describe("a Persona on an activity", () => {
     });
 });
 
-describe("registering a Persona from its activity", () => {
+describe("registering a Persona from its checkbox", () => {
     test("is checked off once the Persona is registered", () => {
         page.data.game.compendium.register(pixie);
 
@@ -566,7 +566,7 @@ describe("registering a Persona from its activity", () => {
         expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
 
-    test("is registered on every activity that names its Persona", async () => {
+    test("is registered on every activity that names it", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
@@ -582,7 +582,7 @@ describe("registering a Persona from its activity", () => {
     });
 });
 
-describe("a Persona registered on its activity", () => {
+describe("a Persona on its activity", () => {
     test("is acquired from the start when it's registered", () => {
         page.data.game.compendium.register(pixie);
 

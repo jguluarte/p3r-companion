@@ -5,7 +5,7 @@ import * as fixture from "@js/persona/test/fixtures.js";
 import {
     stayAwake,
     buyTakoyaki,
-    activityWithAnswers,
+    multiAnswerActivity,
 } from "@js/schedule/test/fixtures.js";
 import {
     Device,
@@ -20,7 +20,7 @@ const snapshot = (data, metadata = { fromCache: false }) => {
 
 const device = new Device();
 
-const [answer] = activityWithAnswers.answers;
+const [answer] = multiAnswerActivity.answers;
 
 let db, doc;
 
