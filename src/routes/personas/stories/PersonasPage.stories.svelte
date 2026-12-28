@@ -46,26 +46,26 @@
     const isNarrowerThan = (width) => matchMedia(narrowerThan(width)).matches;
     const isWiderThan = (width) => matchMedia(widerThan(width)).matches;
 
-    async function expectReadableText(text, entry) {
+    async function expectTextToFit(text, entry) {
         await expect(text).toFitInside(entry);
         await expect(text).toBeFullyVisible();
         await expect(text).not.toOverflow();
         await expect(text).not.toWrapWords();
     }
 
-    async function expectInItsColumn(selector, entry, columns) {
+    async function expectColumnToLineUp(selector, entry, columns) {
         const cell = domSearch(entry, selector);
         const column = domSearch(columns, selector);
 
         await expect(cell).toLineUpWith(column);
     }
 
-    async function expectReadableName(entry) {
+    async function checkNameLayout(entry) {
         const name = domSearch(entry, "name");
         const card = domSearch(entry, "compendium-card");
         const affinities = domSearch(entry, "elemental-affinities");
 
-        await expectReadableText(name, entry);
+        await expectTextToFit(name, entry);
         await expect(name).not.toOverlap(card);
 
         // the affinities are behind the name here
@@ -76,20 +76,20 @@
         }
     }
 
-    async function expectReadableArcana(entry, columns) {
+    async function checkArcanaLayout(entry, columns) {
         const name = domSearch(entry, "name");
         const arcana = domSearch(entry, "arcana");
         const affinities = domSearch(entry, "elemental-affinities");
 
-        await expectReadableText(arcana, entry);
+        await expectTextToFit(arcana, entry);
         await expect(arcana).toFitOnOneLine();
         await expect(arcana).toBeBeside(name);
         await expect(arcana).not.toOverlap(name);
         await expect(arcana).not.toOverlap(affinities);
-        await expectInItsColumn("arcana", entry, columns);
+        await expectColumnToLineUp("arcana", entry, columns);
     }
 
-    async function expectReadableAffinities(entry, columns) {
+    async function checkAffinitiesLayout(entry, columns) {
         const name = domSearch(entry, "name");
         const affinities = domSearch(entry, "elemental-affinities");
 
@@ -99,17 +99,17 @@
         for (const element of Object.values(RESISTIBLE_ELEMENT)) {
             const selector = `[data-element="${element}"]`;
 
-            await expectInItsColumn(selector, entry, columns);
+            await expectColumnToLineUp(selector, entry, columns);
         }
     }
 
-    async function expectReadableTag(entry) {
+    async function checkTagLayout(entry) {
         const tag = domSearch(entry, "tag.dlc");
         const name = domSearch(entry, "name");
         const arcana = domSearch(entry, "arcana");
         const affinities = domSearch(entry, "elemental-affinities");
 
-        await expectReadableText(tag, entry);
+        await expectTextToFit(tag, entry);
         await expect(tag).toBeBeside(name);
         await expect(tag).not.toOverlap(name);
 
@@ -122,21 +122,21 @@
         }
     }
 
-    async function expectReadableEntry(entry, list) {
+    async function checkEntryLayout(entry, list) {
         const card = domSearch(entry, "compendium-card");
         const columns = domSearch(list, "columns");
         const affinities = domSearch(entry, "elemental-affinities");
 
         await expect(entry).toFitInside(list);
         await expect(card).not.toOverlap(affinities);
-        await expectReadableName(entry);
+        await checkNameLayout(entry);
 
         if (isWiderThan("--phone-wide")) {
-            await expectReadableAffinities(entry, columns);
+            await checkAffinitiesLayout(entry, columns);
         }
 
         if (isWiderThan("--persona-list-with-arcana")) {
-            await expectReadableArcana(entry, columns);
+            await checkArcanaLayout(entry, columns);
         }
     }
 
@@ -153,7 +153,7 @@
         for (const entry of entries) {
             const { textContent } = domSearch(entry, "name");
 
-            await step(textContent, () => expectReadableEntry(entry, list));
+            await step(textContent, () => checkEntryLayout(entry, list));
         }
     }
 
@@ -162,7 +162,7 @@
 
         const entry = domSearch(canvasElement, "persona-list > persona");
 
-        await expectReadableTag(entry);
+        await checkTagLayout(entry);
     }
 
     const { Story } = defineMeta({
