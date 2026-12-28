@@ -5,12 +5,15 @@ import { playwright } from "@vitest/browser-playwright";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 import { aliases } from "./vite.aliases.js";
-import { testScreens, betweenDevices } from "./storybook/viewport.js";
+import { testScreens, extraTestScreens } from "./storybook/viewport.js";
 
-const screens = Object.keys({ ...testScreens, ...betweenDevices });
+const screens = Object.keys({ ...testScreens, ...extraTestScreens });
 
-const tagsOn = (screen) => {
-    if (screen in betweenDevices) return { include: ["betweenDevices"] };
+const storyTagFor = (screen) => {
+    if (screen in extraTestScreens) return "extraTestScreens";
+
+    // the tag Storybook gives every story
+    return "test";
 };
 
 // every screen runs its own WebKit at the same time, so they share the cores
@@ -23,7 +26,7 @@ const storiesOn = (screen) => ({
     extends: true,
     plugins: [
         storybookTest({
-            tags: tagsOn(screen),
+            tags: { include: [storyTagFor(screen)] },
             configDir: ".config/storybook",
             initialGlobals: { viewport: { value: screen } },
         }),

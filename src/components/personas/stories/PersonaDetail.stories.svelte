@@ -153,14 +153,14 @@
 
 <Story
     name="Default"
-    tags={["betweenDevices"]}
+    tags={["extraTestScreens"]}
     decorators={[defaultViewport]}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name"
-    tags={["betweenDevices"]}
+    tags={["extraTestScreens"]}
     decorators={[defaultViewport]}
     args={{ name: longestName.name }}
     play={headerPassesItsLayoutChecks}
@@ -168,28 +168,28 @@
 
 <Story
     name="The longest word"
-    tags={["!dev", "betweenDevices"]}
+    tags={["!dev", "extraTestScreens"]}
     args={{ name: longestWord.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest heart item"
-    tags={["!dev", "betweenDevices"]}
+    tags={["!dev", "extraTestScreens"]}
     args={{ name: longestHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest profile"
-    tags={["!dev", "betweenDevices"]}
+    tags={["!dev", "extraTestScreens"]}
     args={{ name: longestProfile.name }}
     play={headerPassesItsLayoutChecks}
 />
 
 <Story
     name="The longest name with no heart item"
-    tags={["!dev", "betweenDevices"]}
+    tags={["!dev", "extraTestScreens"]}
     args={{ name: longestNameWithNoHeartItem.name }}
     play={headerPassesItsLayoutChecks}
 />
