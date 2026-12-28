@@ -1,5 +1,54 @@
-#!/usr/bin/env bash
-set -e
+#!/usr/bin/env python3
+import sys
+import subprocess
 
-make lint < /dev/null
-git lfs pre-push "$@"
+from story_report import StoryReport
+
+
+def pre_push(push):
+    subprocess.run(["make", "lint"], check=True)
+    push.upload_lfs_objects()
+
+    for ref in push.refs:
+        if not ref.is_deletion and ref.branch_has_open_pr():
+            StoryReport(ref.sha).post_in_background()
+
+
+class Push:
+    def __init__(self, remote, url, lines):
+        self.remote = remote
+        self.url = url
+        self.lines = lines
+        self.refs = [PushedRef(line) for line in lines.splitlines()]
+
+    def upload_lfs_objects(self):
+        lfs_pre_push = ["git", "lfs", "pre-push", self.remote, self.url]
+        subprocess.run(lfs_pre_push, input=self.lines, text=True, check=True)
+
+
+class PushedRef:
+    def __init__(self, line):
+        local_ref, local_sha, remote_ref, remote_sha = line.split()
+
+        self.sha = local_sha
+        self.is_deletion = local_ref == "(delete)"
+        self.branch = remote_ref.removeprefix("refs/heads/")
+
+    def branch_has_open_pr(self):
+        pr_view = [
+            "gh", "pr", "view", self.branch, "-R", "jguluarte/p3r-companion",
+            "--json", "state", "--jq", ".state",
+        ]
+        state = subprocess.run(pr_view, capture_output=True, text=True).stdout
+
+        return state.strip() == "OPEN"
+
+
+if __name__ == "__main__":
+    remote, url = sys.argv[1:]
+    push = Push(remote, url, sys.stdin.read())
+
+    try:
+        pre_push(push)
+    except subprocess.CalledProcessError as failed_step:
+        sys.exit(failed_step.returncode)
