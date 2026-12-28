@@ -1385,6 +1385,9 @@
   after_school:
     - request: 42
       text: Accept the Elizabeth request
+    - request: 44
+      flags: [missable]
+      text: Accept the Elizabeth request before the beach trip
     - request: 34
       text: Accept the Elizabeth request and create a Persona with Torrent Shot
     - id: 7-9_request-78
@@ -1564,14 +1567,20 @@
       sub_location: rocks
       text: Small crab
 
-- date: 2009-07-23
+- date: 2009-07-22
   daytime:
-    - type: social
+    - id: 7-23_daytime_fool_rank-5
+      type: social
       arcana: fool
       story: true
       text: Story event
       rank: 5
+
+- date: 2009-07-23
   evening:
+    - request: 44
+      flags: [missable]
+      text: Give Elizabeth the Seashell, finish the request
     - type: stat
       stat: charm
       location: paulownia mall
