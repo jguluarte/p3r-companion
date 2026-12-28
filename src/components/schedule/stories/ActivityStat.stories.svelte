@@ -21,9 +21,9 @@
             findScheduleDay((line) => raises(stat)(line) && isWanted(line)),
         );
 
-    const plain = findStatDays((line) => !line.rank && !line.answers);
+    const defaultDays = findStatDays((line) => !line.rank && !line.answers);
     const rankUp = findStatDays((line) => line.rank);
 </script>
 
-<Story name="Default" args={{ days: plain }} />
+<Story name="Default" args={{ days: defaultDays }} />
 <Story name="Rank up" args={{ days: rankUp }} />

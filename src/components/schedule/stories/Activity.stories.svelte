@@ -27,7 +27,7 @@
 
     const isFlagged = (flag) => (line) => line.flags?.includes(flag);
 
-    const plain = findScheduleDay(isDefault);
+    const defaultDay = findScheduleDay(isDefault);
     const answers = findScheduleDay((line) => line.answers && !line.arcana);
     const warning = findScheduleDay(isFlagged(FLAG.warning));
     const money = findScheduleDay(isFlagged(FLAG.money));
@@ -62,7 +62,7 @@
     </main>
 {/snippet}
 
-<Story name="Default" args={{ days: [plain] }} />
+<Story name="Default" args={{ days: [defaultDay] }} />
 <Story name="Answers" args={{ days: [answers] }} />
 <Story name="Warning" args={{ days: [warning] }} />
 <Story name="Money" args={{ days: [money] }} />

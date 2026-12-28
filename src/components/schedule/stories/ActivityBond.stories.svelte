@@ -20,7 +20,7 @@
 
     const isBond = (line) => line.arcana && !line.story;
 
-    const plain = findScheduleDay(
+    const defaultDay = findScheduleDay(
         (line) => isBond(line) && !line.rank && !line.answers,
     );
     const rankUp = findScheduleDay(
@@ -44,7 +44,7 @@
     const steps = createDay(raw.streetMusician);
 </script>
 
-<Story name="Default" args={{ days: [plain] }} />
+<Story name="Default" args={{ days: [defaultDay] }} />
 <Story name="Rank up" args={{ days: [rankUp] }} />
 <Story name="Answers" args={{ days: [answers] }} />
 <Story
