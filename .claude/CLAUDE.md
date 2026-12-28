@@ -52,8 +52,12 @@ Main holds only work that meets his quality bar: "I am trying to keep the
 concept of `main` as sacred as I can, especially with llms involved." It is
 how he balances working with agents against keeping quality.
 
-Main is the base for all work, and the published page is built from it. No
-integration branch is open.
+Main is the base for all work, and the published page is built from it.
+
+One integration branch is open: `upgrade-sveltekit-3`, for SvelteKit 3,
+Storybook 11, Vite 8 and what they need, "so it all lands at once". Only that
+upgrade's PRs go into it; all other work goes to main. It takes main in
+regularly, and merges once a Storybook release has the page data fix.
 
 A change to the save's shape carries its migration in the same PR, so his
 saved data survives every change.

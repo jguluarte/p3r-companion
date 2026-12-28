@@ -4,8 +4,9 @@ import { SaveFile } from "@js/core/storage.svelte.js";
 export function setUpGame(gameData) {
     return ({ parameters }) => {
         const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
+        const { save, personas = gameData.personas } = parameters;
+        const saveFile = new SaveFile({ save });
 
-        data.game = new Game({ ...gameData, saveFile });
+        data.game = new Game({ ...gameData, personas, saveFile });
     };
 }

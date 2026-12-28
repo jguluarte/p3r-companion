@@ -6,19 +6,18 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import { timeline } from "@js/schedule/test/fixtures.js";
 
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
+    import { setUpGame } from "@components/stories/game.js";
     import { listOnThisScreen } from "@components/personas/stories/persona-list.js";
     import {
         nameLength,
         wordLength,
         findLongest,
-    } from "@components/personas/stories/longest-text.js";
+    } from "@components/stories/longest-text.js";
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
 
@@ -39,16 +38,7 @@
     export const personasPage = { route: { id: "/personas" } };
     export { earliestPersonas, onItsPage, loadGame };
 
-    async function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-
-        data.game = new Game({
-            personas: parameters.personas ?? personas,
-            schedule: timeline.activities,
-            saveFile,
-        });
-    }
+    const loadGame = setUpGame({ personas, schedule: timeline.activities });
 
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;

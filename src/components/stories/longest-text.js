@@ -1,6 +1,6 @@
-export const findLongest = (personas, { by: length }) =>
-    personas.reduce((longest, persona) =>
-        length(persona) > length(longest) ? persona : longest,
+export const findLongest = (items, { by: length }) =>
+    items.reduce((longest, item) =>
+        length(item) > length(longest) ? item : longest,
     );
 
 export const nameLength = ({ name }) => name.length;

@@ -46,6 +46,10 @@
 - name: Arsene
   arcana: fool
   level: 23
+  recipe:
+    - Tam Lin
+    - Jack-o'-Lantern
+    - Neko Shogun
   prerequisite:
     dlc: p5r-1
   stats:
@@ -65,6 +69,7 @@
     29: Survival Trick
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/fusion
 - name: Legion
   arcana: fool
   level: 26
@@ -251,6 +256,13 @@
 - name: Satanael
   arcana: fool
   level: 89
+  recipe:
+    - Orpheus
+    - Michael
+    - Thanatos
+    - Satan
+    - Helel
+    - Lucifer
   prerequisite:
     dlc: p5r-2
   stats:
@@ -274,6 +286,7 @@
     95: Almighty Boost
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool/tree/master/src/app/p3r/data
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/fusion
 - name: Orpheus Telos
   arcana: fool
   level: 91
@@ -1407,6 +1420,9 @@
 - name: Thoth
   arcana: hierophant
   level: 40
+  prerequisite:
+    # Book of the Ancients
+    activity: 7-9_request-78
   stats:
     strength: 20
     magic: 40
@@ -1428,6 +1444,7 @@
     - https://samurai-gamers.com/persona-3-reload/p3re-thoth-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439594
     - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Mishaguji
   arcana: hierophant
   level: 48

@@ -348,3 +348,21 @@ export class IsHoverable extends LayoutCheck {
         return `${box.name} can't be hovered at its middle`;
     }
 }
+
+export class IsBelow extends LayoutCheck {
+    describeFailure(box, other) {
+        const reach = other.bottom - box.top;
+
+        if (reach <= HALF_PIXEL) return;
+
+        return `${box.name} starts ${px(reach)} above ${other.name}'s bottom`;
+    }
+}
+
+export class IsHidden extends LayoutCheck {
+    describeFailure(box) {
+        if (!box.element.checkVisibility()) return;
+
+        return `${box.name} is visible`;
+    }
+}

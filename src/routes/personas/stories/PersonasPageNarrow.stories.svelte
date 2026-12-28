@@ -1,13 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import {
-        iPhone,
-        iPadPortrait,
-        iPhoneLandscape,
-        defaultView,
-        onOfferedScreen,
-    } from "@viewport";
+    import { defaultView, narrowScreens, onOfferedScreen } from "@viewport";
 
     import {
         loadGame,
@@ -22,7 +16,7 @@
         decorators: [onOfferedScreen],
         ...defaultView({
             sveltekit_experimental: { state: { page: personasPage } },
-            viewport: { options: { iPhone, iPadPortrait, iPhoneLandscape } },
+            viewport: { options: narrowScreens },
         }),
     });
 </script>

@@ -15,9 +15,13 @@ import {
     HasHorizontalGapWhenAdjacent,
     EdgeAlignRightWhenNotAdjacent,
 } from "@components/stories/layout-checks.js";
-import { domSearch, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
+import {
+    domSearch,
+    LayoutTest,
+    fitsThisScreen,
+} from "@components/stories/layout-test.js";
 
-class PersonaHeader extends PersonaLayout {
+class PersonaHeaderTest extends LayoutTest {
     constructor(root, persona) {
         super(persona);
 
@@ -64,13 +68,13 @@ class PersonaHeader extends PersonaLayout {
 // FIXME: DoesNotBreakWords on the name and StaysOnOneLine on the heart item
 // are left out: in the card the longest word breaks mid-word, and the
 // longest heart item takes two lines
-class HeaderWiderThanTabletWide extends PersonaHeader {
+class HeaderWiderThanTabletWide extends PersonaHeaderTest {
     static get screen() {
         return widerThan("--tablet-wide");
     }
 }
 
-class HeaderAbovePanel extends PersonaHeader {
+class HeaderAbovePanel extends PersonaHeaderTest {
     get checks() {
         return [
             ...super.checks,

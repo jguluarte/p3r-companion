@@ -148,7 +148,7 @@ describe("the base game's recipes", () => {
     });
 });
 
-describe("the base game's special recipes", () => {
+describe("the special recipes", () => {
     test("use no DLC Persona", async () => {
         const personas = await loadPersonasFromYAML();
 
@@ -158,8 +158,8 @@ describe("the base game's special recipes", () => {
         const names = specials.flatMap((persona) => persona.recipe);
         const ingredients = names.map((name) => personas.get(name));
 
-        expect(specials).toHaveLength(20);
-        expect(ingredients).toHaveLength(81);
+        expect(specials).toHaveLength(22);
+        expect(ingredients).toHaveLength(90);
         expect(ingredients.filter((persona) => persona.isDLC)).toEqual([]);
     });
 });
