@@ -76,9 +76,11 @@
         fixture.blackFrost,
     ];
 
+    const arcanaChart = await loadArcanaChartFromYAML();
+
     const loadRecipes = loadGameWith({
         personas: inEachOthersRecipes,
-        arcanaChart: await loadArcanaChartFromYAML(),
+        arcanaChart,
         schedule: personaPage.data.timeline.activities,
     });
 

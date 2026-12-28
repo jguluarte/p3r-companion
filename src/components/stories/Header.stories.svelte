@@ -6,8 +6,8 @@
     import { defaultView, onOfferedScreen } from "@viewport";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import { loadGameWith } from "./game.js";
     import Header from "../Header.svelte";
+    import { loadGameWith } from "./game.js";
     import {
         onPage,
         personaPage,

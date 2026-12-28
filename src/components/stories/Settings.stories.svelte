@@ -7,8 +7,8 @@
     import { fool } from "@js/arcana/test/fixtures.js";
     import { april21, foolRank1 } from "@js/schedule/test/fixtures.js";
 
-    import { loadGameWith } from "./game.js";
     import Header from "../Header.svelte";
+    import { loadGameWith } from "./game.js";
 
     const { Story } = defineMeta({
         title: "settings",
