@@ -5,7 +5,7 @@ const byLevel = (first, second) => first.level - second.level;
 
 const hasTwoIngredients = (special) => special.recipe.length === 2;
 
-const resultsAmong = (personas) => {
+const groupResults = (personas) => {
     const results = personas
         .filter((persona) => !persona.isSpecialFusion)
         .toSorted(byLevel);
@@ -25,7 +25,7 @@ export class NormalFusion {
     }
 
     formulaFor(persona, personas) {
-        const results = resultsAmong(personas);
+        const results = groupResults(personas);
 
         return this.#pairs(personas).filter(
             ([first, second]) => this.#fuse(first, second, results) === persona,
@@ -33,13 +33,13 @@ export class NormalFusion {
     }
 
     recipesUsing(persona, personas) {
-        const results = resultsAmong(personas);
-        const partnerIn = (pair) => pair.find((other) => other !== persona);
+        const results = groupResults(personas);
+        const findPartner = (pair) => pair.find((other) => other !== persona);
 
         return this.#pairs(personas)
             .filter((pair) => pair.includes(persona))
             .map((pair) => ({
-                partner: partnerIn(pair),
+                partner: findPartner(pair),
                 result: this.#fuse(...pair, results),
             }))
             .filter(({ result }) => result);
@@ -52,7 +52,7 @@ export class NormalFusion {
     }
 
     #fuse(first, second, results) {
-        const special = this.#specialMadeBy(first, second, results);
+        const special = this.#findSpecial(first, second, results);
 
         if (special) return special;
 
@@ -76,11 +76,11 @@ export class NormalFusion {
         return reached ?? highest;
     }
 
-    #specialMadeBy(first, second, results) {
+    #findSpecial(first, second, results) {
         const names = [first.name, second.name];
-        const isMadeBy = ({ recipe }) =>
+        const hasBothNames = ({ recipe }) =>
             recipe.every((name) => names.includes(name));
 
-        return results.twoPersonaSpecials.find(isMadeBy);
+        return results.twoPersonaSpecials.find(hasBothNames);
     }
 }
