@@ -8,7 +8,7 @@ import { aliases } from "./vite.aliases.js";
 import { testScreens, extraTestScreens } from "./storybook/viewport.js";
 
 // the tag Storybook gives every story
-const everyStory = "test";
+const everyStoryTag = "test";
 
 const devices = Object.keys(testScreens);
 const extraScreens = Object.keys(extraTestScreens);
@@ -20,11 +20,11 @@ const filesPerScreen = Math.max(
     Math.floor(availableParallelism() / screenCount),
 );
 
-const storiesOn = (screen, { tagged }) => ({
+const createTestProject = (screen, { tag }) => ({
     extends: true,
     plugins: [
         storybookTest({
-            tags: { include: [tagged] },
+            tags: { include: [tag] },
             configDir: ".config/storybook",
             initialGlobals: { viewport: { value: screen } },
         }),
@@ -63,10 +63,10 @@ export default defineConfig({
     test: {
         projects: [
             ...devices.map((screen) =>
-                storiesOn(screen, { tagged: everyStory }),
+                createTestProject(screen, { tag: everyStoryTag }),
             ),
             ...extraScreens.map((screen) =>
-                storiesOn(screen, { tagged: "testedOnExtraScreens" }),
+                createTestProject(screen, { tag: "testedOnExtraScreens" }),
             ),
         ],
     },

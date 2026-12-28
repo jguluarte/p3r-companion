@@ -84,16 +84,16 @@ export class FitsInside extends LayoutCheck {
     }
 }
 
-export class SpansWidthOf extends LayoutCheck {
-    describeFailure(box, frame) {
-        const left = Math.abs(box.left - frame.left);
-        const right = Math.abs(box.right - frame.right);
+export class AlignsLeftAndRightEdges extends LayoutCheck {
+    describeFailure(box, other) {
+        const left = Math.abs(box.left - other.left);
+        const right = Math.abs(box.right - other.right);
 
         if (left <= HALF_PIXEL && right <= HALF_PIXEL) return;
 
         const gaps = `${px(left)} at the left, ${px(right)} at the right`;
 
-        return `${box.name} misses ${frame.name}'s edges: ${gaps}`;
+        return `${box.name} misses ${other.name}'s edges: ${gaps}`;
     }
 }
 
@@ -301,7 +301,7 @@ export class HasVerticalGap extends HasGap {
     }
 }
 
-export class IsAsTallAsOneLineOf extends LayoutCheck {
+export class MatchesLineHeight extends LayoutCheck {
     describeFailure(box, text) {
         const { lineHeight } = getComputedStyle(text.element);
         const offset = box.height - parseFloat(lineHeight);

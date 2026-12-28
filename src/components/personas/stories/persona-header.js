@@ -2,15 +2,15 @@ import { narrowerThan, widerThan } from "@js/widths.js";
 import {
     FitsInside,
     IsNotCutOff,
-    SpansWidthOf,
     HasNoOverflow,
     DoesNotOverlap,
     HasVerticalGap,
     StaysOnOneLine,
     AlignsRightEdges,
     DoesNotBreakWords,
-    IsAsTallAsOneLineOf,
+    MatchesLineHeight,
     AlignsLeftWhenWrapped,
+    AlignsLeftAndRightEdges,
     AlignsBaselinesWhenAdjacent,
     HasHorizontalGapWhenAdjacent,
 } from "@components/stories/layout-checks.js";
@@ -63,7 +63,7 @@ class PersonaHeader {
             new StaysOnOneLine(this.arcana),
             new StaysOnOneLine(this.level),
 
-            new IsAsTallAsOneLineOf(this.card, this.name),
+            new MatchesLineHeight(this.card, this.name),
         ];
     }
 
@@ -103,7 +103,7 @@ class HeaderAbovePanel extends PersonaHeader {
         const lastTab = this.tabs.lastElementChild;
 
         return [
-            new SpansWidthOf(this.tabs, this.detail),
+            new AlignsLeftAndRightEdges(this.tabs, this.detail),
             new AlignsRightEdges(lastTab, this.tabs),
             new HasVerticalGap(this.header, this.tabs, { exactly: 0 }),
             new DoesNotOverlap(this.name, this.tabs),
