@@ -98,11 +98,15 @@
     </Layout>
 {/snippet}
 
-<Story name="Default" play={listPassesItsLayoutChecks} />
+<Story
+    name="Default"
+    tags={["testedOnExtraScreens"]}
+    play={listPassesItsLayoutChecks}
+/>
 
 <Story
     name="The longest names and Arcana"
-    tags={["!dev"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     parameters={longestNamesAndArcana}
     play={listPassesItsLayoutChecks}
 />
