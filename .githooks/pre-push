@@ -3,7 +3,7 @@ set -e
 
 pushed_refs=$(cat)
 
-devbox run -- make lint < /dev/null
+make lint < /dev/null
 echo "$pushed_refs" | git lfs pre-push "$@"
 
 log_folder=$(git rev-parse --path-format=absolute --git-common-dir)
