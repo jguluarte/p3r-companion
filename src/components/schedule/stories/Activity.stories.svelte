@@ -25,24 +25,19 @@
     const isDefault = (rawActivity) =>
         Object.keys(rawActivity).every((key) => keys.includes(key));
 
-    const isFlagged = (flag) => (rawActivity) =>
-        rawActivity.flags?.includes(flag);
+    const isFlagged = (flag) => ({ flags }) => flags?.includes(flag);
 
     const defaultDay = findScheduleDay(isDefault);
     const answers = findScheduleDay(
-        (rawActivity) => rawActivity.answers && !rawActivity.arcana,
+        ({ answers, arcana }) => answers && !arcana,
     );
     const warning = findScheduleDay(isFlagged(FLAG.warning));
     const money = findScheduleDay(isFlagged(FLAG.money));
-    const story = findScheduleDay(
-        (rawActivity) => rawActivity.story && !rawActivity.arcana,
-    );
-    const request = findScheduleDay(
-        (rawActivity) => rawActivity.request && !rawActivity.flags,
-    );
+    const story = findScheduleDay(({ story, arcana }) => story && !arcana);
+    const request = findScheduleDay(({ request, flags }) => request && !flags);
     const missable = findScheduleDay(isFlagged(FLAG.missable));
-    const job = findScheduleDay((rawActivity) => rawActivity.job);
-    const linkedEpisode = findScheduleDay((rawActivity) => rawActivity.episode);
+    const job = findScheduleDay(({ job }) => job);
+    const linkedEpisode = findScheduleDay(({ episode }) => episode);
 
     const isDefaultAtNight = ({ time, rawActivity }) =>
         time === "dark_hour" && isDefault(rawActivity);

@@ -24,10 +24,8 @@
             ),
         );
 
-    const defaultDays = findStatDays(
-        (rawActivity) => !rawActivity.rank && !rawActivity.answers,
-    );
-    const rankUp = findStatDays((rawActivity) => rawActivity.rank);
+    const defaultDays = findStatDays(({ rank, answers }) => !rank && !answers);
+    const rankUp = findStatDays(({ rank }) => rank);
 </script>
 
 <Story name="Default" args={{ days: defaultDays }} />

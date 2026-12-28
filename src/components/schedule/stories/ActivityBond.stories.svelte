@@ -17,20 +17,17 @@
         ...defaultView(),
     });
 
-    const isBond = (rawActivity) => rawActivity.arcana && !rawActivity.story;
+    const isBond = ({ arcana, story }) => arcana && !story;
 
-    const defaultDay = findScheduleDay(
-        (rawActivity) =>
-            isBond(rawActivity) && !rawActivity.rank && !rawActivity.answers,
-    );
-    const rankUp = findScheduleDay(
-        (rawActivity) =>
-            isBond(rawActivity) && rawActivity.rank && !rawActivity.answers,
-    );
+    const findBondDay = (isWanted) =>
+        findScheduleDay(
+            (rawActivity) => isBond(rawActivity) && isWanted(rawActivity),
+        );
 
-    const answers = findScheduleDay(
-        (rawActivity) => isBond(rawActivity) && rawActivity.answers,
-    );
+    const defaultDay = findBondDay(({ rank, answers }) => !rank && !answers);
+    const rankUp = findBondDay(({ rank, answers }) => rank && !answers);
+
+    const answers = findBondDay(({ answers }) => answers);
     const [activity] = answers.activities;
     const [firstAnswer] = activity.answers;
 
