@@ -1,15 +1,19 @@
 import { narrowerThan, widerThan } from "@js/widths.js";
 import {
     FitsInside,
-    ShowsWhole,
-    StaysApart,
-    StaysInWidth,
+    EdgeAlignBoth,
+    HasNoOverflow,
+    IsFullyVisible,
+    EdgeAlignRight,
+    DoesNotOverlap,
+    HasVerticalGap,
     StaysOnOneLine,
-    DropsFlushRight,
+    DoesNotBreakWords,
     MatchesLineHeight,
-    WrapsBetweenWords,
-    StartsDirectlyBelow,
-    SharesBaselineBeside,
+    EdgeAlignLeftWhenWrapped,
+    AlignsBaselinesWhenAdjacent,
+    HasHorizontalGapWhenAdjacent,
+    EdgeAlignRightWhenNotAdjacent,
 } from "@components/stories/layout-checks.js";
 
 class PersonaHeader {
@@ -45,17 +49,17 @@ class PersonaHeader {
 
     get checks() {
         return [
-            new StaysInWidth(this.document),
-            new StaysInWidth(this.detail),
-            new StaysInWidth(this.name),
+            new HasNoOverflow(this.document),
+            new HasNoOverflow(this.detail),
+            new HasNoOverflow(this.name),
 
             new FitsInside(this.name, this.detail),
             new FitsInside(this.profile, this.detail),
 
-            new ShowsWhole(this.name),
-            new ShowsWhole(this.profile),
+            new IsFullyVisible(this.name),
+            new IsFullyVisible(this.profile),
 
-            new StaysApart(this.name, this.profile),
+            new DoesNotOverlap(this.name, this.profile),
 
             new StaysOnOneLine(this.arcana),
             new StaysOnOneLine(this.level),
@@ -73,7 +77,7 @@ class PersonaHeader {
     }
 }
 
-// FIXME: WrapsBetweenWords on the name and StaysOnOneLine on the heart item
+// FIXME: DoesNotBreakWords on the name and StaysOnOneLine on the heart item
 // are left out: in the card the longest word breaks mid-word, and the
 // longest heart item takes two lines
 class HeaderWiderThanTabletWide extends PersonaHeader {
@@ -82,29 +86,42 @@ class HeaderWiderThanTabletWide extends PersonaHeader {
     }
 }
 
-// FIXME: checked at 834 only: from 520 to 768 the longest heart item takes
-// two or three lines, and up to 640 the longest word breaks mid-word
-class HeaderNarrowerThanTabletWide extends PersonaHeader {
-    static get screen() {
-        return narrowerThan("--tablet-wide");
-    }
-
+class HeaderAbovePanel extends PersonaHeader {
     get checks() {
         return [
             ...super.checks,
             ...this.#tabChecks,
+            ...this.#profileChecks,
             ...this.#heartItemChecks,
-            new WrapsBetweenWords(this.name),
+
+            new DoesNotBreakWords(this.name),
         ];
     }
 
     get #tabChecks() {
         if (!this.tabs) return [];
 
+        const lastTab = this.tabs.lastElementChild;
+
         return [
-            new FitsInside(this.tabs, this.detail),
-            new StaysApart(this.name, this.tabs),
-            new StaysApart(this.profile, this.tabs),
+            new EdgeAlignBoth(this.tabs, this.detail),
+            new EdgeAlignRight(lastTab, this.tabs),
+            new HasVerticalGap(this.header, this.tabs, { exactly: 0 }),
+            new DoesNotOverlap(this.name, this.tabs),
+            new DoesNotOverlap(this.profile, this.tabs),
+        ];
+    }
+
+    get #profileChecks() {
+        const { name, header, profile } = this;
+
+        return [
+            new AlignsBaselinesWhenAdjacent(profile, name),
+            new HasHorizontalGapWhenAdjacent(name, profile, { exactly: 16 }),
+            new EdgeAlignLeftWhenWrapped(profile, {
+                below: name,
+                within: header,
+            }),
         ];
     }
 
@@ -115,7 +132,17 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
     }
 }
 
-class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
+class HeaderNarrowerThanTabletWide extends HeaderAbovePanel {
+    static get screen() {
+        return narrowerThan("--tablet-wide");
+    }
+
+    get checks() {
+        return [...super.checks, new StaysOnOneLine(this.profile)];
+    }
+}
+
+class HeaderNarrowerThanPhoneWide extends HeaderAbovePanel {
     static get screen() {
         return narrowerThan("--phone-wide");
     }
@@ -123,11 +150,28 @@ class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
     get checks() {
         return [
             ...super.checks,
-            new StartsDirectlyBelow(this.header, this.bar),
-            new SharesBaselineBeside(this.profile, this.name),
-            new DropsFlushRight(this.profile, {
+            ...this.#rightEdgeChecks,
+
+            new EdgeAlignLeftWhenWrapped(this.arcana, {
                 below: this.name,
                 within: this.header,
+            }),
+            new HasVerticalGap(this.bar, this.name, { exactly: 24 }),
+            new HasVerticalGap(this.name, this.profile, { exactly: 8 }),
+        ];
+    }
+
+    get #rightEdgeChecks() {
+        const { level, heartItem, header } = this;
+
+        if (!heartItem) return [new EdgeAlignRight(level, header)];
+
+        return [
+            new EdgeAlignRight(heartItem, header),
+            new HasHorizontalGapWhenAdjacent(level, heartItem, { exactly: 16 }),
+            new EdgeAlignRightWhenNotAdjacent(level, {
+                to: heartItem,
+                within: header,
             }),
         ];
     }

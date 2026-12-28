@@ -5,9 +5,8 @@
 
 @each $type, $color in COLOR.$skill-type-colors {
     $folder: if(
-        map.has-key(COLOR.$element-colors, $type),
-        "elements",
-        "skill-types"
+        sass(map.has-key(COLOR.$element-colors, $type)): "elements";
+            else: "skill-types"
     );
 
     [data-type="#{$type}"] {

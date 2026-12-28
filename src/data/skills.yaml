@@ -1,10 +1,11 @@
 # type and cost, from aqiu384's megaten-fusion-tool, src/app/p3r/data/:
 # https://github.com/aqiu384/megaten-fusion-tool
-# description, from the skill lists of the Megami Tensei Wiki, Samurai Gamers
-# and Game8, and Prima Games' list of theurgies:
+# description, from the skill lists of the Megami Tensei Wiki, Samurai Gamers,
+# Game8 and GameFAQs, and Prima Games' list of theurgies:
 # https://megatenwiki.com/wiki/Skills_in_Persona_3_Reload
 # https://samurai-gamers.com/persona-3-reload/p3re-passive-skill-list/
 # https://game8.co/games/Persona-3-Reload/archives/444510
+# https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/skills
 # https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r
 
 Agi:
@@ -321,39 +322,39 @@ Dizzy Boost:
 
 Dodge Dark:
   type: passive
-  description: Raises evasion against Dark attacks
+  description: Raises evasion against Dark attacks by 15%, except instant kills
 
 Dodge Elec:
   type: passive
-  description: Raises evasion against Elec attacks
+  description: Raises evasion against Elec attacks by 15%
 
 Dodge Fire:
   type: passive
-  description: Raises evasion against Fire attacks
+  description: Raises evasion against Fire attacks by 15%
 
 Dodge Ice:
   type: passive
-  description: Raises evasion against Ice attacks
+  description: Raises evasion against Ice attacks by 15%
 
 Dodge Light:
   type: passive
-  description: Raises evasion against Light attacks
+  description: Raises evasion against Light attacks by 15%, except instant kills
 
 Dodge Pierce:
   type: passive
-  description: Raises evasion against Pierce attacks
+  description: Raises evasion against Pierce attacks by 15%
 
 Dodge Slash:
   type: passive
-  description: Raises evasion against Slash attacks
+  description: Raises evasion against Slash attacks by 15%
 
 Dodge Strike:
   type: passive
-  description: Raises evasion against Strike attacks
+  description: Raises evasion against Strike attacks by 15%
 
 Dodge Wind:
   type: passive
-  description: Raises evasion against Wind attacks
+  description: Raises evasion against Wind attacks by 15%
 
 Drain Ability:
   type: passive
@@ -438,11 +439,13 @@ Endure:
 
 Endure Dark:
   type: passive
-  description: Survives a Dark strike with 1 HP remaining
+  description: >-
+    Automatically survives one Dark instant-kill attack with 1 HP remaining
 
 Endure Light:
   type: passive
-  description: Survives a Light strike with 1 HP remaining
+  description: >-
+    Automatically survives one Light instant-kill attack with 1 HP remaining
 
 Enduring Soul:
   type: passive
@@ -450,7 +453,7 @@ Enduring Soul:
 
 Evade Dark:
   type: passive
-  description: Raises evasion against Dark damage by 40%
+  description: Raises evasion against Dark damage by 40%, except instant kills
 
 Evade Elec:
   type: passive
@@ -466,7 +469,7 @@ Evade Ice:
 
 Evade Light:
   type: passive
-  description: Raises evasion against Light damage by 40%
+  description: Raises evasion against Light damage by 40%, except instant kills
 
 Evade Pierce:
   type: passive
@@ -981,7 +984,7 @@ Null Confuse:
 
 Null Dark:
   type: passive
-  description: Nullifies Dark damage
+  description: Nullifies Dark damage and instant kills
 
 Null Distress:
   type: passive
@@ -1013,7 +1016,7 @@ Null Ice:
 
 Null Light:
   type: passive
-  description: Nullifies Light damage
+  description: Nullifies Light damage and instant kills
 
 Null Phys:
   type: passive
@@ -1124,7 +1127,7 @@ Rage Boost:
 
 Raging Tiger:
   type: passive
-  description: Strengthens attacks inflicted with the Rage status
+  description: Raises Attack while afflicted with Rage
 
 Rakukaja:
   type: support
@@ -1171,7 +1174,7 @@ Regenerate 3:
 
 Repel Dark:
   type: passive
-  description: Reflects Dark damage
+  description: Reflects Dark damage and instant kills
 
 Repel Elec:
   type: passive
@@ -1187,7 +1190,7 @@ Repel Ice:
 
 Repel Light:
   type: passive
-  description: Reflects Light damage
+  description: Reflects Light damage and instant kills
 
 Repel Pierce:
   type: passive
@@ -1207,7 +1210,7 @@ Repel Wind:
 
 Resist Ailments:
   type: passive
-  description: Lowers the chance of getting any ailment
+  description: Lowers the chance of getting any ailment except Dizzy
 
 Resist Charm:
   type: passive
@@ -1337,11 +1340,13 @@ Shining Arrows:
 
 Shock Boost:
   type: passive
-  description: Raises the chance of inflicting Shock
+  description: Raises the chance of inflicting Shock by 50%
 
 Sinful Shell:
   type: almighty
   cost: 66 SP
+  description: >-
+    Massive Almighty damage to all foes, with a medium chance of instant kill
 
 Single Shot:
   type: pierce
@@ -1425,12 +1430,14 @@ Survival Trick:
 Survive Dark:
   type: passive
   description: >-
-    Automatically survives one Dark instant-kill attack with 1 HP remaining
+    Has a medium chance to survive one Dark instant-kill attack with 1 HP
+    remaining
 
 Survive Light:
   type: passive
   description: >-
-    Automatically survives one Light instant-kill attack with 1 HP remaining
+    Has a medium chance to survive one Light instant-kill attack with 1 HP
+    remaining
 
 Swift Strike:
   type: strike
@@ -1499,6 +1506,7 @@ Victory Cry:
 
 Vidyaraja's Blessing:
   type: passive
+  description: Raises evasion against Slash, Strike, and Pierce skills
 
 Vile Assault:
   type: pierce
@@ -1523,11 +1531,11 @@ Wild Thunder:
 
 Wind Amp:
   type: passive
-  description: Strengthens Wind skills by 50%. Stacks with Wind Boost
+  description: Strengthens Wind skills by 50%
 
 Wind Boost:
   type: passive
-  description: Strengthens Wind skills by 25%. Stacks with Wind Amp
+  description: Strengthens Wind skills by 25%
 
 Wind Break:
   type: support

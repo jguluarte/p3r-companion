@@ -436,26 +436,11 @@ month {
                     border-color: $completed-frame;
                 }
             }
-
-            &[data-type="persona"],
-            &[data-type="fusion"] {
-                display: grid;
-                grid-template-columns: 1fr auto;
-
-                button {
-                    padding: 0 8px;
-
-                    @include text-button;
-                    font-size: $font-size-secondary;
-                    white-space: nowrap;
-                }
-            }
         }
 
         personas {
             $persona-least-width: 184px;
 
-            grid-column: 1 / -1;
             display: grid;
             column-gap: 12px;
             padding-left: $line-text-inset;
