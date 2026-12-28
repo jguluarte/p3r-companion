@@ -12,7 +12,7 @@
 }
 
 body {
-    font: #{$body-size}/#{$body-line-height} $sans;
+    font: #{$font-size-primary}/#{$body-line-height} $sans;
     color: COLOR.$text;
     background: COLOR.$background;
     -webkit-font-smoothing: antialiased;
@@ -57,7 +57,7 @@ button {
     min-height: $touch-target;
     padding: 0 $button-inset;
 
-    font: 600 list.slash($compact-size, 1) $sans;
+    font: 600 list.slash($font-size-compact, 1) $sans;
     color: COLOR.$text-bright;
 
     background: COLOR.$button;
@@ -132,6 +132,6 @@ message {
 weekday,
 today,
 time-of-day {
-    font: italic 400 list.slash($compact-size, 1.2) $note-serif;
+    font: italic 400 list.slash($font-size-compact, 1.2) $note-serif;
     color: COLOR.$text-dim;
 }

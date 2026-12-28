@@ -54,7 +54,7 @@ result {
     name {
         grid-area: name;
 
-        @include row-name($compact-size, 1.2);
+        @include row-name($font-size-compact, 1.2);
         overflow-wrap: anywhere;
     }
 

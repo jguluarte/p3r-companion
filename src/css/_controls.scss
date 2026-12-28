@@ -115,7 +115,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     margin-inline: -$input-margin;
     padding: 0 $input-inset;
 
-    font: 400 list.slash($compact-size, 1) $sans;
+    font: 400 list.slash($font-size-compact, 1) $sans;
     color: COLOR.$text;
 
     background-color: COLOR.$background;

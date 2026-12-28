@@ -262,7 +262,7 @@ main {
 
                 @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
-                        @include arcana-tag($compact-size);
+                        @include arcana-tag($font-size-compact);
                         margin-inline-end: auto;
                     }
 
@@ -284,7 +284,7 @@ main {
 
                 @include wider-than(WIDTHS.$phone-wide) {
                     $item-size: 18px;
-                    $label-size: $compact-size;
+                    $label-size: $font-size-compact;
 
                     arcana {
                         @include arcana-tag($item-size);
@@ -368,7 +368,7 @@ main {
                 value {
                     justify-self: end;
 
-                    @include figures($compact-size);
+                    @include figures($font-size-compact);
                 }
 
                 &.highest {
@@ -503,7 +503,7 @@ main {
                 @include table-row($dense-row-height);
 
                 level {
-                    @include figures($compact-size);
+                    @include figures($font-size-compact);
                     color: COLOR.$text-dim;
                 }
 
@@ -517,7 +517,7 @@ main {
                     align-items: center;
                     gap: 8px;
 
-                    @include row-name($compact-size);
+                    @include row-name($font-size-compact);
 
                     &::before {
                         @include skill-type-icon;
@@ -584,7 +584,7 @@ main {
             }
 
             arcana {
-                @include arcana-tag($compact-size);
+                @include arcana-tag($font-size-compact);
             }
         }
 

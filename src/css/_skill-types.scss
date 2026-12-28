@@ -23,7 +23,7 @@
 }
 
 @mixin skill-cost {
-    @include figures($compact-size);
+    @include figures($font-size-compact);
     color: COLOR.$text;
     white-space: nowrap;
 }
