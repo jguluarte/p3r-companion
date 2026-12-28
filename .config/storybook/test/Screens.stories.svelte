@@ -4,7 +4,7 @@
 
     import { defaultView } from "@viewport";
 
-    async function isAsWideAsItsScreen({ globals, parameters }) {
+    async function matchesItsScreen({ globals, parameters }) {
         const { options, viewports } = parameters.viewport;
         const screens = { ...options, ...viewports };
         const { styles } = screens[globals.viewport.value];
@@ -19,4 +19,4 @@
     });
 </script>
 
-<Story name="The window is as wide as its screen" play={isAsWideAsItsScreen} />
+<Story name="The window is as wide as its screen" play={matchesItsScreen} />
