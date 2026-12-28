@@ -1,11 +1,11 @@
 import jsyaml from "js-yaml";
 import { describe, expect, test } from "vitest";
 
-import arcanaYaml from "@data/arcana.yaml?raw";
-import skillsYaml from "@data/skills.yaml?raw";
-import dlcYaml from "@data/dlc.yaml?raw";
-import personasYaml from "@data/personas.yaml?raw";
-import scheduleYaml from "@data/schedule.yaml?raw";
+import arcanaYaml from "../arcana.yaml?raw";
+import skillsYaml from "../skills.yaml?raw";
+import dlcYaml from "../dlc.yaml?raw";
+import personasYaml from "../personas.yaml?raw";
+import scheduleYaml from "../schedule.yaml?raw";
 
 import { ARCANA, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";

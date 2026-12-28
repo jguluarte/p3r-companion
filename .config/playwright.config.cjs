@@ -9,13 +9,13 @@ const port = Number(process.env.SMOKE_TEST_PORT);
 
 module.exports = defineConfig({
     testDir: "../src/test",
-    outputDir: "../dist/test-results",
+    outputDir: "../test-dist/test-results",
     fullyParallel: true,
     use: { ...devices["iPad Pro 11"], baseURL: `http://127.0.0.1:${port}` },
 
     webServer: {
         command: `python3 -m http.server ${port} --bind 127.0.0.1`,
-        cwd: "../dist",
+        cwd: "../test-dist",
         port,
         stderr: "ignore",
     },

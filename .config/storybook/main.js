@@ -17,7 +17,7 @@ export default {
 
     framework: {
         name: "@storybook/sveltekit",
-        options: { builder: { viteConfigPath: ".config/vite.config.js" } },
+        options: { builder: { viteConfigPath: ".config/vite.test.config.js" } },
     },
 
     core: { allowedHosts: [".local"], disableTelemetry: true },
