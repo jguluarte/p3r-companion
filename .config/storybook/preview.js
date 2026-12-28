@@ -62,7 +62,11 @@ function startNewGame({ parameters }) {
     });
 }
 
-const scrollToTop = () => window.scrollTo(0, 0);
+// Storybook calls what this returns as its cleanup, and Chromium's scrollTo
+// returns a promise
+const scrollToTop = () => {
+    window.scrollTo(0, 0);
+};
 
 export default {
     async beforeAll() {
