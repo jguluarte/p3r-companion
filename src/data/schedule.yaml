@@ -1387,7 +1387,7 @@
       text: Accept the Elizabeth request
     - request: 44
       flags: [missable]
-      text: Accept the Elizabeth request before the beach trip
+      text: Accept the Elizabeth request
     - request: 34
       text: Accept the Elizabeth request and create a Persona with Torrent Shot
     - id: 7-9_request-78
@@ -1549,7 +1549,8 @@
 
 - date: 2009-07-20
   daytime:
-    - type: request
+    - id: 7-20_daytime_request_beach_bridge
+      request: 44
       flags: [missable]
       location: beach
       sub_location: bridge
