@@ -14,9 +14,9 @@ import {
     DropsFlushLeft,
     StaysOnOneLine,
     SharesRightEdge,
+    SharesSideEdges,
     MatchesLineHeight,
     WrapsBetweenWords,
-    SharesSideEdges,
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
 

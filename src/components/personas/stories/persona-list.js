@@ -12,8 +12,8 @@ import {
     StaysBeside,
     StaysInWidth,
     StaysOnOneLine,
-    WrapsBetweenWords,
     SharesSideEdges,
+    WrapsBetweenWords,
 } from "@components/stories/layout-checks.js";
 
 class PersonaRow extends CheckedLayout {
