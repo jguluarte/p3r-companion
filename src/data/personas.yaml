@@ -209,10 +209,11 @@
     72: Megidola
     73: Single-Target Boost
     74: Soul Shift
-    75: Spell Master
+    76: Spell Master
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-loki-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/442716
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Susano-o
   arcana: fool
   level: 77
@@ -1798,7 +1799,7 @@
     fire: resist
     dark: weak
   moveset:
-    innate: [Bewilder, Bash, Power Slash]
+    innate: [Power Slash, Bewilder]
     10: Agi
     11: Sonic Punch
     12: Sukunda
@@ -1806,6 +1807,7 @@
   sources:
     - https://game8.co/games/Persona-3-Reload/archives/442774
     - https://samurai-gamers.com/persona-3-reload/p3re-chimera-persona-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
 - name: Zouchouten
   arcana: chariot
   level: 14
