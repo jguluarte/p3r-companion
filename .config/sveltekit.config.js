@@ -3,7 +3,7 @@ import { execSync } from "node:child_process";
 
 import { aliases } from "./vite.aliases.js";
 
-export const kit = {
+export const config = {
     adapter: adapter({ pages: aliases["@dist"] }),
     router: { type: "hash" },
     output: { bundleStrategy: "inline" },

@@ -2,11 +2,11 @@ import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
 
 import { aliases } from "./vite.aliases.js";
-import { kit } from "./sveltekit.config.js";
+import { config } from "./sveltekit.config.js";
 
 export default defineConfig({
     resolve: { alias: aliases },
-    plugins: [sveltekit(kit)],
+    plugins: [sveltekit(config)],
 
     build: {
         // the page ships as one file, so every asset is written into it

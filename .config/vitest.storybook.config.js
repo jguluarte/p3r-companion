@@ -6,7 +6,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 import { aliases } from "./vite.aliases.js";
-import { kit } from "./sveltekit.config.js";
+import { config } from "./sveltekit.config.js";
 import { testScreens, extraTestScreens } from "./storybook/viewport.js";
 
 // the tag Storybook gives every story
@@ -55,7 +55,7 @@ const createTestProject = (screen, { tag }) => ({
 
 export default defineConfig({
     resolve: { alias: aliases },
-    plugins: [sveltekit(kit)],
+    plugins: [sveltekit(config)],
 
     optimizeDeps: {
         include: [
