@@ -1,10 +1,8 @@
 <script module>
-    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Persona } from "@js/persona/persona.js";
     import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import {
@@ -20,9 +18,6 @@
         title: "schedule/activity/personas",
         ...defaultView(),
     });
-
-    const everyPersona = Persona.everyFromYAML(personasYaml);
-    const byName = new Map(everyPersona.map((p) => [p.name, p]));
 
     const isPersonasLine = (line) => "personas" in line;
     const isCompendiumLine = (line) => isPersonasLine(line) || "fusions" in line;
@@ -48,7 +43,7 @@
 
     const acquired = (save) => {
         const timeline = new Timeline([registering]);
-        const page = { data: { timeline, personas: byName } };
+        const page = { data: { timeline } };
 
         return { save, sveltekit_experimental: { state: { page } } };
     };

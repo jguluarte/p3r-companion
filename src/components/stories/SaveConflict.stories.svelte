@@ -1,14 +1,12 @@
 <script module>
     import jsyaml from "js-yaml";
     import scheduleYaml from "@data/schedule.yaml?raw";
-    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Persona } from "@js/persona/persona.js";
     import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
 
@@ -25,8 +23,6 @@
     };
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
-    const everyPersona = Persona.everyFromYAML(personasYaml);
-    const personas = new Map(everyPersona.map((p) => [p.name, p]));
 
     function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
@@ -38,7 +34,7 @@
         });
     }
 
-    const schedulePage = { route: { id: "/" }, data: { personas } };
+    const schedulePage = { route: { id: "/" } };
 
     const { Story } = defineMeta({
         title: "schedule/saveConflict",

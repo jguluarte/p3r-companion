@@ -1,10 +1,8 @@
 <script module>
-    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Persona } from "@js/persona/persona.js";
     import { Timeline } from "@js/schedule/timeline.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -21,9 +19,6 @@
         title: "schedule/activity/fusion",
         ...defaultView(),
     });
-
-    const everyPersona = Persona.everyFromYAML(personasYaml);
-    const byName = new Map(everyPersona.map((p) => [p.name, p]));
 
     const isFusionLine = (line) => "fusions" in line;
 
@@ -43,7 +38,7 @@
 
     const onFuseLine = ({ save, day = fusion } = {}) => {
         const timeline = new Timeline([day]);
-        const page = { data: { timeline, personas: byName } };
+        const page = { data: { timeline } };
 
         return { save, sveltekit_experimental: { state: { page } } };
     };
@@ -54,7 +49,7 @@
         const arcanaChart = await loadArcanaChartFromYAML();
 
         data.game = new Game({
-            personas: everyPersona,
+            personas: [...data.personas.values()],
             arcanaChart,
             schedule: data.timeline.activities,
             saveFile,
