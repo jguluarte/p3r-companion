@@ -17,6 +17,7 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
+    import { longest, nameLength, wordLength } from "./longest.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -45,13 +46,6 @@
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
 
-    const longest = (personas, lengthOf) =>
-        personas.reduce((one, other) =>
-            lengthOf(other) > lengthOf(one) ? other : one);
-
-    const nameLength = ({ name }) => name.length;
-    const wordLength = ({ name }) =>
-        Math.max(...name.split(/\s|-/).map((word) => word.length));
     const heartItemLength = ({ heartItem = "" }) => heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 

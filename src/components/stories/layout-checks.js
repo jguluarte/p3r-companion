@@ -256,3 +256,15 @@ export class MatchesLineHeight extends LayoutCheck {
         return `${box.name} is ${px(offset)} ${size} than ${text.name}'s line`;
     }
 }
+
+export class SharesColumn extends LayoutCheck {
+    failureOf(box, head) {
+        const left = Math.abs(box.left - head.left);
+        const right = Math.abs(box.right - head.right);
+        const offset = Math.max(left, right);
+
+        if (offset <= HALF_PIXEL) return;
+
+        return `${box.name} is ${px(offset)} off the column of ${head.name}`;
+    }
+}

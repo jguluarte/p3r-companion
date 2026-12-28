@@ -1,5 +1,5 @@
 <script module>
-    import { userEvent } from "storybook/test";
+    import { expect, userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
@@ -13,6 +13,12 @@
 
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
+    import { PersonaList } from "@components/personas/stories/persona-list.js";
+    import {
+        longest,
+        nameLength,
+        wordLength,
+    } from "@components/personas/stories/longest.js";
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
 
@@ -27,6 +33,16 @@
         (persona) => isEarly(persona) || persona === firstSpoiler,
     );
 
+    const isDLC = (persona) => persona.isDLC;
+    const arcanaLength = ({ arcana }) => arcana.length;
+
+    const longestPersonas = new Set([
+        longest(everyPersona, nameLength),
+        longest(everyPersona, wordLength),
+        longest(everyPersona, arcanaLength),
+        longest(everyPersona.filter(isDLC), nameLength),
+    ]);
+
     export const personasPage = { route: { id: "/personas" } };
     export { earliestPersonas, onItsPage, loadGame };
 
@@ -39,6 +55,26 @@
             schedule: timeline.activities,
             saveFile,
         });
+    }
+
+    async function loadLongestPersonas({ parameters }) {
+        const { data } = parameters.sveltekit_experimental.state.page;
+        const save = { show_all_personas: true, show_dlc_personas: true };
+
+        data.game = new Game({
+            personas: [...longestPersonas],
+            schedule: timeline.activities,
+            saveFile: new SaveFile({ save }),
+        });
+    }
+
+    async function listPassesItsLayoutChecks({ canvasElement }) {
+        await document.fonts.ready;
+
+        const list = new PersonaList(canvasElement);
+
+        await expect(list.rows).toHaveLength(page.data.game.personas.length);
+        await expect(list.failures).toEqual([]);
     }
 
     const { Story } = defineMeta({
@@ -70,7 +106,14 @@
     </Layout>
 {/snippet}
 
-<Story name="Default" />
+<Story name="Default" play={listPassesItsLayoutChecks} />
+
+<Story
+    name="The longest names"
+    tags={["!dev"]}
+    beforeEach={loadLongestPersonas}
+    play={listPassesItsLayoutChecks}
+/>
 
 <Story
     name="settings.spoilers.shouldShowAllPersonas = true;"
