@@ -1,15 +1,33 @@
 #!/usr/bin/env bash
 
 sha=$1
-commit_url=repos/jguluarte/p3r-companion/commits/$sha
-lock_file=$(git rev-parse --path-format=absolute --git-common-dir)/story-report.lock
+attempts_before_giving_up=30
+seconds_between_attempts=2
+git_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+one_report_at_a_time=$git_dir/story-report.lock
 
-for _ in {1..30}; do
-    if gh api "$commit_url" --silent 2> /dev/null; then
-        exec lockf "$lock_file" \
-            make test-story-with-gh-report SHA="$sha"
-    fi
-    sleep 2
-done
+is_on_github() {
+    gh api repos/jguluarte/p3r-companion/commits/"$sha" --silent 2> /dev/null
+}
 
-echo "$sha did not reach GitHub within a minute"
+wait_until_on_github() {
+    local attempt
+
+    for attempt in $(seq "$attempts_before_giving_up"); do
+        if is_on_github; then return 0; fi
+
+        sleep "$seconds_between_attempts"
+    done
+
+    echo "$sha did not reach GitHub within a minute"
+    return 1
+}
+
+report_story_tests() {
+    lockf "$one_report_at_a_time" \
+        make test-story-with-gh-report SHA="$sha"
+}
+
+if wait_until_on_github; then
+    report_story_tests
+fi
