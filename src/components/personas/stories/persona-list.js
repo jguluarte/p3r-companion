@@ -3,6 +3,7 @@ import { narrowerThan, widerThan } from "@js/widths.js";
 import {
     FitsInside,
     IsAdjacent,
+    IsHoverable,
     EdgeAlignBoth,
     HasNoOverflow,
     DoesNotOverlap,
@@ -75,6 +76,7 @@ class EntryWiderThanPhoneWide extends PersonaEntry {
             ...super.checks,
 
             new IsAdjacent(this.affinities, this.name),
+            new IsHoverable(this.affinities.lastElementChild),
 
             ...this.#columnChecks,
         ];
@@ -95,9 +97,9 @@ class EntryWiderThanPhoneWide extends PersonaEntry {
     }
 }
 
-class EntryNarrowerThanTablet extends EntryWiderThanPhoneWide {
+class EntryWithFadedAffinities extends EntryWiderThanPhoneWide {
     static get screen() {
-        return narrowerThan("--tablet");
+        return narrowerThan("--persona-list-without-arcana");
     }
 
     get checks() {
@@ -105,9 +107,31 @@ class EntryNarrowerThanTablet extends EntryWiderThanPhoneWide {
     }
 }
 
-class EntryWiderThanTablet extends EntryWiderThanPhoneWide {
+class EntryWithoutArcana extends EntryWiderThanPhoneWide {
     static get screen() {
-        return widerThan("--tablet");
+        return narrowerThan("--persona-list-with-arcana");
+    }
+
+    get checks() {
+        return [
+            ...super.checks,
+
+            new DoesNotOverlap(this.name, this.affinities),
+        ];
+    }
+
+    get tagChecks() {
+        return [
+            ...super.tagChecks,
+
+            new DoesNotOverlap(this.tag, this.affinities),
+        ];
+    }
+}
+
+class EntryWithArcana extends EntryWiderThanPhoneWide {
+    static get screen() {
+        return widerThan("--persona-list-with-arcana");
     }
 
     constructor(entry, persona) {
@@ -144,8 +168,9 @@ class EntryWiderThanTablet extends EntryWiderThanPhoneWide {
 
 const narrowestFirst = [
     EntryNarrowerThanPhoneWide,
-    EntryNarrowerThanTablet,
-    EntryWiderThanTablet,
+    EntryWithFadedAffinities,
+    EntryWithoutArcana,
+    EntryWithArcana,
 ];
 
 class ListLayout {

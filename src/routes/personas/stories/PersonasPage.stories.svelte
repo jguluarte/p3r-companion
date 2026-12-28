@@ -81,8 +81,11 @@
             findLongest(everyPersona, { by: nameLength }),
             findLongest(everyPersona, { by: wordLength }),
             findLongest(everyPersona, { by: arcanaLength }),
-            findLongest(everyPersona.filter(isDLC), { by: nameLength }),
         ],
+        save: { show_all_personas: true },
+    };
+    const longestDLCName = {
+        personas: [findLongest(everyPersona.filter(isDLC), { by: nameLength })],
         save: { show_all_personas: true, show_dlc_personas: true },
     };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
@@ -108,6 +111,13 @@
     name="The longest names and Arcana"
     tags={["!dev", "testedOnExtraScreens"]}
     parameters={longestNamesAndArcana}
+    play={listPassesItsLayoutChecks}
+/>
+
+<Story
+    name="The longest DLC name"
+    tags={["!dev"]}
+    parameters={longestDLCName}
     play={listPassesItsLayoutChecks}
 />
 

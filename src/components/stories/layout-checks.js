@@ -336,3 +336,15 @@ export class IsAdjacent extends LayoutCheck {
         return `${box.name} sits ${side} ${other.name}, not beside it`;
     }
 }
+
+export class IsHoverable extends LayoutCheck {
+    describeFailure(box) {
+        const x = (box.left + box.right) / 2;
+        const y = (box.top + box.bottom) / 2;
+        const hovered = document.elementFromPoint(x, y);
+
+        if (box.element.contains(hovered)) return;
+
+        return `${box.name} can't be hovered at its middle`;
+    }
+}
