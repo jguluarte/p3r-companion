@@ -19,7 +19,7 @@ import {
     reachLevel,
     april21WithPersonas,
     havePixieAndNekomata,
-    firstWithSeveralAnswers,
+    multiAnswerActivity,
 } from "@js/schedule/test/fixtures.js";
 
 const arcanaChart = await loadArcanaChartFromYAML();
@@ -435,7 +435,9 @@ describe("an activity the game has reached", () => {
     test("is on a day before the game's", () => {
         const game = new Game({ schedule });
 
-        april21.activities.forEach((line) => game.activities.complete(line));
+        april21.activities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
 
         expect(game.hasReached(stayAwake)).toBe(true);
     });
@@ -479,7 +481,7 @@ describe("an activity listing Personas, in the game", () => {
         expect(game.isCompleted(havePixieAndNekomata)).toBe(false);
     });
 
-    test("isn't completed by being checked off in the save", () => {
+    test("isn't completed by being marked completed in the save", () => {
         const game = new Game();
 
         game.activities.complete(havePixieAndNekomata);
@@ -493,13 +495,15 @@ describe("the game's date on a day listing Personas", () => {
     const days = [april21WithPersonas, april22];
     const { activities: schedule } = new Timeline(days);
 
-    const lines = april21WithPersonas.activities;
-    const linesWithoutPersonas = lines.filter(({ personas }) => !personas);
+    const { activities } = april21WithPersonas;
+    const otherActivities = activities.filter(({ personas }) => !personas);
 
     test("moves past the day once its Personas are all registered", () => {
         const game = new Game({ schedule });
 
-        linesWithoutPersonas.forEach((line) => game.activities.complete(line));
+        otherActivities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
         game.compendium.register(pixie);
         game.compendium.register(nekomata);
 
@@ -509,7 +513,9 @@ describe("the game's date on a day listing Personas", () => {
     test("stays on the day while one of its Personas isn't registered", () => {
         const game = new Game({ schedule });
 
-        linesWithoutPersonas.forEach((line) => game.activities.complete(line));
+        otherActivities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
         game.compendium.register(pixie);
 
         expect(game.date).toEqual(new Date(2009, 3, 21));
@@ -518,7 +524,7 @@ describe("the game's date on a day listing Personas", () => {
 
 describe("an answer in the game", () => {
     test("is given where the game's save holds it", () => {
-        const [answer] = firstWithSeveralAnswers.answers;
+        const [answer] = multiAnswerActivity.answers;
         const saveFile = new SaveFile({ save: { given_answers: [answer.id] } });
         const game = new Game({ saveFile });
 

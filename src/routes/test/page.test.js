@@ -16,7 +16,7 @@ vi.mock("$app/state", () => ({ page }));
 const [stayAwake, reachFloor] = april21.activities;
 const [karaokeSolo] = april22.activities;
 
-const reachFloorLine = { name: "tartarus Reach floor 22" };
+const floorLabel = { name: "tartarus Reach floor 22" };
 
 const timeline = new Timeline([april21, april22, april28]);
 
@@ -36,7 +36,7 @@ describe("the Schedule", () => {
 
         renderSchedule();
 
-        expect(screen.queryByRole("checkbox", reachFloorLine)).toBeNull();
+        expect(screen.queryByRole("checkbox", floorLabel)).toBeNull();
     });
 
     test("leaves out a time of day with nothing left", () => {
@@ -50,7 +50,7 @@ describe("the Schedule", () => {
     test("leaves out a day with nothing left", () => {
         const { activities } = page.data.game;
 
-        april21.activities.forEach((line) => activities.complete(line));
+        april21.activities.forEach((activity) => activities.complete(activity));
 
         renderSchedule();
 
@@ -69,12 +69,12 @@ describe("the Schedule", () => {
 describe("the Schedule showing completed activities", () => {
     beforeEach(() => (page.data.game.settings.shouldShowCompleted = true));
 
-    test("shows a completed activity, checked off", () => {
+    test("shows a completed activity, checked", () => {
         page.data.game.activities.complete(reachFloor);
 
         renderSchedule();
 
-        expect(screen.getByRole("checkbox", reachFloorLine).checked).toBe(true);
+        expect(screen.getByRole("checkbox", floorLabel).checked).toBe(true);
     });
 
     test("makes an activity cleared there one to do again", async () => {
@@ -84,7 +84,7 @@ describe("the Schedule showing completed activities", () => {
 
         renderSchedule();
 
-        await fireEvent.click(screen.getByRole("checkbox", reachFloorLine));
+        await fireEvent.click(screen.getByRole("checkbox", floorLabel));
 
         expect(activities.isCompleted(reachFloor)).toBe(false);
     });
@@ -98,11 +98,11 @@ describe("switching completed activities on in Settings", () => {
         page.data.game.settings.shouldShowCompleted = true;
         flushSync();
 
-        expect(screen.getAllByRole("checkbox", reachFloorLine)).toHaveLength(1);
+        expect(screen.getAllByRole("checkbox", floorLabel)).toHaveLength(1);
     });
 });
 
-describe("with reduced motion, an activity checked off on the Schedule", () => {
+describe("with reduced motion, an activity completed on the Schedule", () => {
     const { device } = window.happyDOM.settings;
 
     beforeEach(() => (device.prefersReducedMotion = "reduce"));
@@ -116,39 +116,39 @@ describe("with reduced motion, an activity checked off on the Schedule", () => {
         device.prefersReducedMotion = "no-preference";
     });
 
-    test("stays, checked off, as its hiding is delayed", async () => {
+    test("stays, checked, as its hiding is delayed", async () => {
         renderSchedule();
 
-        await fireEvent.click(screen.getByRole("checkbox", reachFloorLine));
+        await fireEvent.click(screen.getByRole("checkbox", floorLabel));
 
-        expect(screen.getByRole("checkbox", reachFloorLine).checked).toBe(true);
+        expect(screen.getByRole("checkbox", floorLabel).checked).toBe(true);
     });
 
     test("leaves at once when the delay is over", async () => {
         renderSchedule();
 
-        await fireEvent.click(screen.getByRole("checkbox", reachFloorLine));
+        await fireEvent.click(screen.getByRole("checkbox", floorLabel));
         await vi.advanceTimersByTimeAsync(HIDING_DELAY);
 
-        expect(screen.queryByRole("checkbox", reachFloorLine)).toBeNull();
+        expect(screen.queryByRole("checkbox", floorLabel)).toBeNull();
     });
 
     test("stays when it's cleared during the delay", async () => {
         renderSchedule();
 
-        const reachFloorBox = screen.getByRole("checkbox", reachFloorLine);
+        const reachFloorBox = screen.getByRole("checkbox", floorLabel);
 
         await fireEvent.click(reachFloorBox);
         await fireEvent.click(reachFloorBox);
         await vi.advanceTimersByTimeAsync(HIDING_DELAY);
 
-        expect(screen.getAllByRole("checkbox", reachFloorLine)).toHaveLength(1);
+        expect(screen.getAllByRole("checkbox", floorLabel)).toHaveLength(1);
     });
 
-    test("stays a whole delay once it's checked off again", async () => {
+    test("stays a whole delay once it's checked again", async () => {
         renderSchedule();
 
-        const reachFloorBox = screen.getByRole("checkbox", reachFloorLine);
+        const reachFloorBox = screen.getByRole("checkbox", floorLabel);
 
         await fireEvent.click(reachFloorBox);
         await vi.advanceTimersByTimeAsync(HIDING_DELAY / 2);
@@ -156,6 +156,6 @@ describe("with reduced motion, an activity checked off on the Schedule", () => {
         await fireEvent.click(reachFloorBox);
         await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
 
-        expect(screen.getAllByRole("checkbox", reachFloorLine)).toHaveLength(1);
+        expect(screen.getAllByRole("checkbox", floorLabel)).toHaveLength(1);
     });
 });

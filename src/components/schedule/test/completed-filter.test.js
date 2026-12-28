@@ -75,7 +75,7 @@ describe("the current day's Show completed", () => {
     });
 });
 
-describe("the shown completed, as hiding the last line is delayed", () => {
+describe("the shown completed, as hiding the last activity is delayed", () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
@@ -123,9 +123,11 @@ describe("another day's Show completed", () => {
     });
 });
 
-describe("a completed line on a day before the current one", () => {
+describe("a completed activity on a day before the current one", () => {
     beforeEach(() => {
-        april21.activities.forEach((line) => game.activities.complete(line));
+        april21.activities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
     });
 
     test("hides", () => {
@@ -139,7 +141,7 @@ describe("a completed line on a day before the current one", () => {
     });
 });
 
-describe("a completed line at the current time of day", () => {
+describe("a completed activity at the current time of day", () => {
     beforeEach(() => {
         game.activities.complete(stayAwake);
         game.activities.complete(reachFloor);
@@ -154,7 +156,7 @@ describe("a completed line at the current time of day", () => {
     });
 });
 
-describe("a completed line at an earlier time of the current day", () => {
+describe("a completed activity at an earlier time of the current day", () => {
     test("collapses into its day", () => {
         game.activities.complete(stayAwake);
 
@@ -162,7 +164,7 @@ describe("a completed line at an earlier time of the current day", () => {
     });
 });
 
-describe("a completed line ahead of the current time of day", () => {
+describe("a completed activity ahead of the current time of day", () => {
     test("stays in place at a later time of the current day", () => {
         game.activities.complete(reachFloor);
 
@@ -182,8 +184,8 @@ describe("a completed line ahead of the current time of day", () => {
     });
 });
 
-describe("a line of Personas registered ahead of its time of day", () => {
-    const personasLine = april21WithPersonas.activities.at(-1);
+describe("an activity with Personas registered ahead of its time of day", () => {
+    const personasActivity = april21WithPersonas.activities.at(-1);
 
     beforeEach(() => {
         game = new Game({ schedule: april21WithPersonas.activities });
@@ -194,23 +196,23 @@ describe("a line of Personas registered ahead of its time of day", () => {
     });
 
     test("hides", () => {
-        expect(filter.shouldShow(personasLine)).toBe(false);
+        expect(filter.shouldShow(personasActivity)).toBe(false);
     });
 
     test("shows while Settings shows completed activities", () => {
         game.settings.shouldShowCompleted = true;
 
-        expect(filter.shouldShow(personasLine)).toBe(true);
+        expect(filter.shouldShow(personasActivity)).toBe(true);
     });
 });
 
-describe("a completed line, as its hiding is delayed", () => {
+describe("a completed activity, as its hiding is delayed", () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
-    const completeWithDelay = (line) => {
-        filter.delayHiding(line);
-        game.activities.complete(line);
+    const completeWithDelay = (activity) => {
+        filter.delayHiding(activity);
+        game.activities.complete(activity);
     };
 
     test("at the current time of day collapses when the delay ends", () => {
@@ -227,7 +229,7 @@ describe("a completed line, as its hiding is delayed", () => {
         expect(filter.shouldShow(karaokeSolo)).toBe(true);
     });
 
-    test("keeps a completed line after it in place until it ends", () => {
+    test("keeps a completed activity after it in place until it ends", () => {
         game.activities.complete(reachFloor);
         completeWithDelay(stayAwake);
         vi.advanceTimersByTime(HIDING_DELAY - 1);
@@ -235,7 +237,7 @@ describe("a completed line, as its hiding is delayed", () => {
         expect(filter.shouldShow(reachFloor)).toBe(true);
     });
 
-    test("lets that line collapse when it ends", () => {
+    test("lets that activity collapse when it ends", () => {
         game.activities.complete(reachFloor);
         completeWithDelay(stayAwake);
         vi.advanceTimersByTime(HIDING_DELAY);
