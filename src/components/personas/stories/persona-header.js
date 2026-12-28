@@ -171,7 +171,7 @@ const narrowestFirst = [
     HeaderWiderThanTabletWide,
 ];
 
-export function headerOnThisScreen(root, persona) {
+export function createHeaderTest(root, persona) {
     const Header = narrowestFirst.find(fitsThisScreen);
 
     return new Header(root, persona);
