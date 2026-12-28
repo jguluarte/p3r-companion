@@ -17,6 +17,7 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
+    import { findLongest, nameLength, wordLength } from "./longest-text.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -45,13 +46,6 @@
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
 
-    const longest = (personas, lengthOf) =>
-        personas.reduce((one, other) =>
-            lengthOf(other) > lengthOf(one) ? other : one);
-
-    const nameLength = ({ name }) => name.length;
-    const wordLength = ({ name }) =>
-        Math.max(...name.split(/\s|-/).map((word) => word.length));
     const heartItemLength = ({ heartItem = "" }) => heartItem.length;
     const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
         arcana.length + heartItem.length;
@@ -59,14 +53,15 @@
 
     const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
 
-    const longestName = longest(everyPersona, nameLength);
-    const longestWord = longest(everyPersona, wordLength);
-    const longestHeartItem = longest(everyPersona, heartItemLength);
-    const longestNameWithNoHeartItem = longest(withoutHeartItem, nameLength);
-    const longestArcanaHeartItem = longest(
-        everyPersona,
-        arcanaHeartItemLength,
-    );
+    const longestName = findLongest(everyPersona, { by: nameLength });
+    const longestWord = findLongest(everyPersona, { by: wordLength });
+    const longestHeartItem = findLongest(everyPersona, { by: heartItemLength });
+    const longestNameWithNoHeartItem = findLongest(withoutHeartItem, {
+        by: nameLength,
+    });
+    const longestArcanaHeartItem = findLongest(everyPersona, {
+        by: arcanaHeartItemLength,
+    });
 
     async function headerPassesItsLayoutChecks({ canvasElement, args }) {
         await document.fonts.ready;

@@ -15,36 +15,28 @@ import {
     HasHorizontalGapWhenAdjacent,
     EdgeAlignRightWhenNotAdjacent,
 } from "@components/stories/layout-checks.js";
+import { domSearch, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
 
-class PersonaHeader {
-    #root;
-    #persona;
-
+class PersonaHeader extends PersonaLayout {
     constructor(root, persona) {
-        this.#root = root;
-        this.#persona = persona;
+        super(persona);
 
         const { isDLC, heartItem } = persona;
 
         this.document = document.documentElement;
-        this.bar = this.#find("app-header");
-        this.detail = this.#find("main > persona");
-        this.header = this.#find("identity > header");
-        this.card = this.#find("nameplate > compendium-card");
-        this.name = this.#find("nameplate name");
-        this.profile = this.#find("profile");
-        this.arcana = this.#find("profile > arcana");
-        this.level = this.#find("profile > level");
+        this.bar = domSearch(root, "app-header");
+        this.detail = domSearch(root, "main > persona");
+        this.header = domSearch(root, "identity > header");
+        this.card = domSearch(root, "nameplate > compendium-card");
+        this.name = domSearch(root, "nameplate name");
+        this.profile = domSearch(root, "profile");
+        this.arcana = domSearch(root, "profile > arcana");
+        this.level = domSearch(root, "profile > level");
 
-        this.tabs = isDLC ? null : this.#find("persona > tablist");
-        this.heartItem = heartItem ? this.#find("profile > heart-item") : null;
-    }
-
-    get failures() {
-        const { name } = this.#persona;
-        const failures = this.checks.map((check) => check.failure);
-
-        return failures.filter(Boolean).map((failure) => `${name}: ${failure}`);
+        this.tabs = isDLC ? null : domSearch(root, "persona > tablist");
+        this.heartItem = heartItem
+            ? domSearch(root, "profile > heart-item")
+            : null;
     }
 
     get checks() {
@@ -66,14 +58,6 @@ class PersonaHeader {
 
             new MatchesLineHeight(this.card, this.name),
         ];
-    }
-
-    #find(selector) {
-        const element = this.#root.querySelector(selector);
-
-        if (!element) throw new Error(`Nothing matches "${selector}"`);
-
-        return element;
     }
 }
 
@@ -182,8 +166,6 @@ const narrowestFirst = [
     HeaderNarrowerThanTabletWide,
     HeaderWiderThanTabletWide,
 ];
-
-const fitsThisScreen = (Header) => matchMedia(Header.screen).matches;
 
 export function headerOnThisScreen(root, persona) {
     const Header = narrowestFirst.find(fitsThisScreen);

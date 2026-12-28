@@ -326,3 +326,13 @@ export class MatchesLineHeight extends LayoutCheck {
         return `${box.name} is ${difference} than one line of ${text.name}`;
     }
 }
+
+export class IsAdjacent extends LayoutCheck {
+    describeFailure(box, other) {
+        if (box.isAdjacentTo(other)) return;
+
+        const side = box.top < other.top ? "above" : "below";
+
+        return `${box.name} sits ${side} ${other.name}, not beside it`;
+    }
+}
