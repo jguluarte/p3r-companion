@@ -53,9 +53,10 @@
     </header>
 
     {#each timeSlots as timeSlot, i (timeSlot.time)}
-        {@const control = i === 0 ? showCompleted : undefined}
-
-        <TimeSlot timeOfDay={timeSlot.time} {control}>
+        <TimeSlot
+            timeOfDay={timeSlot.time}
+            control={i === 0 ? showCompleted : undefined}
+        >
             {#each activitiesToShow(timeSlot) as activity (activity.id)}
                 <Activity {activity} />
             {/each}

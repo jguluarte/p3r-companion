@@ -23,7 +23,7 @@
 </script>
 
 {#snippet inDay(args)}
-    {@const evening = args.places.map(entryAt)}
+    {const evening = $derived(args.places.map(entryAt))}
 
     <main>
         <month>

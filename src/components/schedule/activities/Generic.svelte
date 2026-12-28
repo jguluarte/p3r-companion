@@ -38,9 +38,7 @@
 {/snippet}
 
 <activity
-    class={flags}
-    class:story
-    class:completed={isCompleted}
+    class={[flags, story && "story", isCompleted && "completed"]}
     data-type={activity.type}
     data-arcana={activity.arcana}
     out:collapse

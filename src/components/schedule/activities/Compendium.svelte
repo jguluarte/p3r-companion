@@ -25,7 +25,10 @@
 
 
 <GenericActivity {activity} disabled>
-    <personas class:show-acquired={shouldShowCompleted(activity)} {onchange}>
+    <personas
+        class={[shouldShowCompleted(activity) && "show-acquired"]}
+        {onchange}
+    >
         {#each personas as persona (persona.name)}
             <Persona
                 {persona}

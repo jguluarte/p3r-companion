@@ -24,7 +24,7 @@
     </columns>
 
     {#each persona.moveset.innate as name (name)}
-        {@const skill = skills.get(name)}
+        {const skill = $derived(skills.get(name))}
 
         <move role="listitem" data-type={skill.type}>
             <innate>Innate</innate>
@@ -34,7 +34,7 @@
 
     {#each persona.moveset.levels as [level, names] (level)}
         {#each names as name (name)}
-            {@const skill = skills.get(name)}
+            {const skill = $derived(skills.get(name))}
 
             <move role="listitem" data-type={skill.type}>
                 <level>{level}</level>

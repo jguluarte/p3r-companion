@@ -16,9 +16,9 @@
     <title>Unmet prerequisites</title>
 
     {#each activityIds as id (id)}
-        {@const activity = timeline.activityWithId(id)}
+        {const activity = $derived(timeline.activityWithId(id))}
 
-        <activity class:completed={game.isCompleted(activity)}>
+        <activity class={[game.isCompleted(activity) && "completed"]}>
             {activity.text}
             <date>{activity.date.toLocaleDateString(LOCALE, MONTH_DAY)}</date>
             <time-of-day data-time={activity.time}>

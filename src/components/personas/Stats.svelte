@@ -14,14 +14,16 @@
 </script>
 
 {#snippet attribute(stat, value)}
-    {@const label = `${stat}: ${value}`}
-
-    <attribute class:highest={ isBest(value) } aria-label={label} role="img">
+    <attribute
+        class={[isBest(value) && "highest"]}
+        aria-label="{stat}: {value}"
+        role="img"
+    >
         <acronym>{acronym(stat)}</acronym>
 
         <bar>
             {#each { length: segments }, i}
-                <segment class:lit={ hasSegment(i, value) }></segment>
+                <segment class={[hasSegment(i, value) && "lit"]}></segment>
             {/each}
         </bar>
 
