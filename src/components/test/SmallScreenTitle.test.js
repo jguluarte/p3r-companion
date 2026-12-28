@@ -81,8 +81,6 @@ describe("the small screen title", () => {
     });
 
     test("leaves the page where it is when its name is pressed", async () => {
-        asksForLessMotion(false);
-
         await fireEvent.click(container.querySelector("name"));
 
         expect(window.scrollTo).not.toHaveBeenCalled();
