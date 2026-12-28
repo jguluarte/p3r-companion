@@ -12,7 +12,7 @@
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
-    import { setUpGame } from "@components/stories/game.js";
+    import { prepareGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/fusion",
@@ -46,7 +46,7 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    const loadGame = setUpGame({ arcanaChart });
+    const loadGame = prepareGame({ arcanaChart });
 </script>
 
 <Story

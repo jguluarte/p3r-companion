@@ -11,7 +11,7 @@
 
     import Layout from "../+layout.svelte";
     import SchedulePage from "../+page.svelte";
-    import { setUpGame } from "@components/stories/game.js";
+    import { prepareGame } from "@components/stories/game.js";
 
     const firstDays = new Timeline(timeline.days.slice(0, 5));
 
@@ -24,7 +24,7 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    const loadGame = setUpGame({ arcanaChart });
+    const loadGame = prepareGame({ arcanaChart });
 
     const { Story } = defineMeta({
         title: "schedule",

@@ -20,7 +20,7 @@
         findLongest,
     } from "@components/stories/longest-text.js";
 
-    const everySkill = Object.entries(jsyaml.load(skillsYaml)).map(
+    const skills = Object.entries(jsyaml.load(skillsYaml)).map(
         ([name, yaml]) => Skill.fromYAML(name, yaml),
     );
 
@@ -30,18 +30,18 @@
     const mapByName = (skills) =>
         new Map(skills.map((skill) => [skill.name, skill]));
 
-    const earliestSkills = mapByName(everySkill.filter(isLearnedEarly));
+    const earliestSkills = mapByName(skills.filter(isLearnedEarly));
 
     const typeLength = ({ type }) => type.length;
     const costLength = ({ cost }) => cost?.text.length ?? 0;
     const descriptionLength = ({ description = "" }) => description.length;
 
     const longestSkills = mapByName([
-        findLongest(everySkill, { by: nameLength }),
-        findLongest(everySkill, { by: wordLength }),
-        findLongest(everySkill, { by: typeLength }),
-        findLongest(everySkill, { by: costLength }),
-        findLongest(everySkill, { by: descriptionLength }),
+        findLongest(skills, { by: nameLength }),
+        findLongest(skills, { by: wordLength }),
+        findLongest(skills, { by: typeLength }),
+        findLongest(skills, { by: costLength }),
+        findLongest(skills, { by: descriptionLength }),
     ]);
 
     const skillsPage = {

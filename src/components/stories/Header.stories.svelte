@@ -7,7 +7,7 @@
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
-    import { setUpGame } from "./game.js";
+    import { prepareGame } from "./game.js";
     import { renderHeader } from "./Settings.stories.svelte";
     import {
         detailPage,
@@ -42,7 +42,7 @@
 <Story
     name="Default"
     parameters={showingSchedulePage}
-    beforeEach={setUpGame({ schedule: april21.activities })}
+    beforeEach={prepareGame({ schedule: april21.activities })}
 />
 
 <Story

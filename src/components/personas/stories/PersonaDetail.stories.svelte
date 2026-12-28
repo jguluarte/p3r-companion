@@ -48,22 +48,22 @@
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
 
-    const everyPersona = Persona.everyFromYAML(personasYaml);
+    const personas = Persona.everyFromYAML(personasYaml);
 
     const heartItemLength = ({ heartItem = "" }) => heartItem.length;
     const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
         arcana.length + heartItem.length;
     const hasNoHeartItem = ({ heartItem }) => !heartItem;
 
-    const personasWithoutHeartItem = everyPersona.filter(hasNoHeartItem);
+    const personasWithoutHeartItem = personas.filter(hasNoHeartItem);
 
-    const longestName = findLongest(everyPersona, { by: nameLength });
-    const longestWord = findLongest(everyPersona, { by: wordLength });
-    const longestHeartItem = findLongest(everyPersona, { by: heartItemLength });
+    const longestName = findLongest(personas, { by: nameLength });
+    const longestWord = findLongest(personas, { by: wordLength });
+    const longestHeartItem = findLongest(personas, { by: heartItemLength });
     const longestNameWithNoHeartItem = findLongest(personasWithoutHeartItem, {
         by: nameLength,
     });
-    const longestArcanaHeartItem = findLongest(everyPersona, {
+    const longestArcanaHeartItem = findLongest(personas, {
         by: arcanaHeartItemLength,
     });
 
@@ -85,10 +85,9 @@
     async function loadGame({ parameters }) {
         const { data } = parameters.sveltekit_experimental.state.page;
         const arcanaChart = await loadArcanaChartFromYAML();
-        const personas = fusable.map((name) => data.personas.get(name));
 
         data.game = new Game({
-            personas,
+            personas: fusable.map((name) => data.personas.get(name)),
             arcanaChart,
             schedule: april21.activities,
             saveFile: new SaveFile({ save }),
