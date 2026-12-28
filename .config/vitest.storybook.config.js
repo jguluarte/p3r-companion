@@ -32,7 +32,8 @@ const createTestProject = (screen, { tag }) => ({
     extends: true,
     plugins: [
         storybookTest({
-            tags: { include: [tag] },
+            // a story can also name its screens, such as ["!test", "520px"]
+            tags: { include: [tag, screen] },
             configDir: ".config/storybook",
             initialGlobals: { viewport: { value: screen } },
         }),
