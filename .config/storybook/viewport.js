@@ -29,7 +29,7 @@ export const extraTestScreens = {
     "680px": screen("680px", 680, 900),
     "768px": screen("768px", 768, 900),
     "960px": screen("960px", 960, 900),
-    "1079px": screen("1079px", 1079, 900),
+    "1079px": screen("1079px", 1079, 560),
 };
 
 // the toolbar's menu lists options; only the story tests read viewports

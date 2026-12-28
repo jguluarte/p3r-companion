@@ -48,6 +48,10 @@ class Box {
         return (this.left + this.right) / 2;
     }
 
+    get middle() {
+        return (this.top + this.bottom) / 2;
+    }
+
     isAdjacentTo(other) {
         return this.top < other.bottom && other.top < this.bottom;
     }
@@ -375,13 +379,26 @@ export class IsAdjacent extends LayoutCheck {
 
 export class IsHoverable extends LayoutCheck {
     describeFailure(box) {
-        const x = (box.left + box.right) / 2;
-        const y = (box.top + box.bottom) / 2;
-        const hovered = document.elementFromPoint(x, y);
+        const { scrollX, scrollY } = window;
 
-        if (box.element.contains(hovered)) return;
+        this.#scrollIntoWindow(box);
+        const isHovered = this.#isHoveredAtMiddle(new Box(box.element));
+        window.scrollTo(scrollX, scrollY);
+
+        if (isHovered) return;
 
         return `${box.name} can't be hovered at its middle`;
+    }
+
+    // elementFromPoint finds nothing outside the window
+    #scrollIntoWindow(box) {
+        window.scrollBy(0, box.middle - window.innerHeight / 2);
+    }
+
+    #isHoveredAtMiddle(box) {
+        const hovered = document.elementFromPoint(box.center, box.middle);
+
+        return box.element.contains(hovered);
     }
 }
 
