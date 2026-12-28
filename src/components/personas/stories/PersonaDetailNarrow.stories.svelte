@@ -4,7 +4,7 @@
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { defaultView, narrowScreens, showOfferedScreen } from "@viewport";
+    import { defaultView, narrowScreens, showScreenFromMenu } from "@viewport";
 
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -25,7 +25,7 @@
         render: renderPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
-        decorators: [showOfferedScreen],
+        decorators: [showScreenFromMenu],
         ...defaultView({
             sveltekit_experimental: { state: { page: personaPage } },
             viewport: { options: narrowScreens },
