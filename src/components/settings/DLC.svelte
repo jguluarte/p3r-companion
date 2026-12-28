@@ -1,5 +1,5 @@
 <script>
-    import OnOffSetting from "./OnOffSetting.svelte";
+    import ToggleSetting from "./ToggleSetting.svelte";
 
     let { allDLC, ownedDLC } = $props();
 
@@ -13,16 +13,16 @@
 <dlc>
     <header>Owned DLC</header>
 
-    <OnOffSetting bind:checked={ownedDLC.hasAll}>All Owned</OnOffSetting>
+    <ToggleSetting bind:checked={ownedDLC.hasAll}>All Owned</ToggleSetting>
 
     {#if !ownedDLC.hasAll}
         {#each allDLC as dlc (dlc.id)}
-            <OnOffSetting
+            <ToggleSetting
                 checked={ownedDLC.has(dlc)}
                 onchange={(event) => switchDLC(event, dlc)}
             >
                 {dlc.name}
-            </OnOffSetting>
+            </ToggleSetting>
         {/each}
     {/if}
 </dlc>

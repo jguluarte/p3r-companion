@@ -1,5 +1,5 @@
 <script>
-    import OnOffSetting from "./OnOffSetting.svelte";
+    import ToggleSetting from "./ToggleSetting.svelte";
 
     let { spoilers, hasSocialBond, hasEveryDLC } = $props();
 </script>
@@ -7,36 +7,36 @@
 <spoilers>
     <header>Spoilers</header>
 
-    <OnOffSetting bind:checked={spoilers.shouldShowAll}>
+    <ToggleSetting bind:checked={spoilers.shouldShowAll}>
         Show all
-    </OnOffSetting>
+    </ToggleSetting>
 
-    <OnOffSetting
+    <ToggleSetting
         disabled={spoilers.shouldShowAll}
         bind:checked={spoilers.shouldShowAllPersonas}
     >
         Show all Personas
-    </OnOffSetting>
+    </ToggleSetting>
 
-    <OnOffSetting
+    <ToggleSetting
         disabled={spoilers.shouldShowAll}
         bind:checked={spoilers.shouldShowAllSocial}
     >
         Show all Social Bonds
-    </OnOffSetting>
+    </ToggleSetting>
 
-    <OnOffSetting
+    <ToggleSetting
         disabled={spoilers.shouldShowAll || !hasSocialBond}
         bind:checked={spoilers.shouldShowBondRewards}
     >
         Show rank 10 Social Bond rewards
-    </OnOffSetting>
+    </ToggleSetting>
 
     {#if !hasEveryDLC}
         <dlc-personas>
-            <OnOffSetting bind:checked={spoilers.shouldShowDLCPersonas}>
+            <ToggleSetting bind:checked={spoilers.shouldShowDLCPersonas}>
                 Show DLC Personas
-            </OnOffSetting>
+            </ToggleSetting>
         </dlc-personas>
     {/if}
 </spoilers>
