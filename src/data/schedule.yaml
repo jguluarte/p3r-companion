@@ -2688,6 +2688,7 @@
       request: 78
       text: >-
         The Elizabeth request, if it's open (30 requests done): accept it
+        and visit Iwatodai Station with her
   evening:
     - type: stat
       stat: academics
