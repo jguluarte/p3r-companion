@@ -1,5 +1,10 @@
 import { narrowerThan, widerThan } from "@js/widths.js";
 import {
+    find,
+    CheckedLayout,
+    fitsThisScreen,
+} from "@components/stories/checked-layout.js";
+import {
     FitsInside,
     ShowsWhole,
     StaysApart,
@@ -15,35 +20,24 @@ import {
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
 
-class PersonaHeader {
-    #root;
-    #persona;
-
+class PersonaHeader extends CheckedLayout {
     constructor(root, persona) {
-        this.#root = root;
-        this.#persona = persona;
+        super(persona);
 
         const { isDLC, heartItem } = persona;
 
         this.document = document.documentElement;
-        this.bar = this.#find("app-header");
-        this.detail = this.#find("main > persona");
-        this.header = this.#find("identity > header");
-        this.card = this.#find("nameplate > compendium-card");
-        this.name = this.#find("nameplate name");
-        this.profile = this.#find("profile");
-        this.arcana = this.#find("profile > arcana");
-        this.level = this.#find("profile > level");
+        this.bar = find(root, "app-header");
+        this.detail = find(root, "main > persona");
+        this.header = find(root, "identity > header");
+        this.card = find(root, "nameplate > compendium-card");
+        this.name = find(root, "nameplate name");
+        this.profile = find(root, "profile");
+        this.arcana = find(root, "profile > arcana");
+        this.level = find(root, "profile > level");
 
-        this.tabs = isDLC ? null : this.#find("persona > tablist");
-        this.heartItem = heartItem ? this.#find("profile > heart-item") : null;
-    }
-
-    get failures() {
-        const { name } = this.#persona;
-        const failures = this.checks.map((check) => check.failure);
-
-        return failures.filter(Boolean).map((failure) => `${name}: ${failure}`);
+        this.tabs = isDLC ? null : find(root, "persona > tablist");
+        this.heartItem = heartItem ? find(root, "profile > heart-item") : null;
     }
 
     get checks() {
@@ -65,14 +59,6 @@ class PersonaHeader {
 
             new MatchesLineHeight(this.card, this.name),
         ];
-    }
-
-    #find(selector) {
-        const element = this.#root.querySelector(selector);
-
-        if (!element) throw new Error(`Nothing matches "${selector}"`);
-
-        return element;
     }
 }
 
@@ -164,8 +150,6 @@ const narrowestFirst = [
     HeaderNarrowerThanTabletWide,
     HeaderWiderThanTabletWide,
 ];
-
-const fitsThisScreen = (Header) => matchMedia(Header.screen).matches;
 
 export function headerOnThisScreen(root, persona) {
     const Header = narrowestFirst.find(fitsThisScreen);

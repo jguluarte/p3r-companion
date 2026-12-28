@@ -1,6 +1,11 @@
 import { RESISTIBLE_ELEMENT } from "@constants";
 import { narrowerThan, widerThan } from "@js/widths.js";
 import {
+    find,
+    CheckedLayout,
+    fitsThisScreen,
+} from "@components/stories/checked-layout.js";
+import {
     FitsInside,
     ShowsWhole,
     StaysApart,
@@ -11,37 +16,18 @@ import {
     SharesLeftAndRight,
 } from "@components/stories/layout-checks.js";
 
-function find(root, selector) {
-    const element = root.querySelector(selector);
-
-    if (!element) throw new Error(`Nothing matches "${selector}"`);
-
-    return element;
-}
-
-class PersonaRow {
-    #persona;
-
+class PersonaRow extends CheckedLayout {
     constructor(row, persona) {
-        this.#persona = persona;
+        super(persona);
 
         this.row = row;
         this.list = row.parentElement;
-        this.columns = find(this.list, "columns");
 
         this.card = find(row, "compendium-card");
         this.name = find(row, "name");
-        this.arcana = find(row, "arcana");
         this.affinities = find(row, "elemental-affinities");
 
         this.tag = persona.isDLC ? find(row, "tag.dlc") : null;
-    }
-
-    get failures() {
-        const { name } = this.#persona;
-        const failures = this.checks.map((check) => check.failure);
-
-        return failures.filter(Boolean).map((failure) => `${name}: ${failure}`);
     }
 
     get checks() {
@@ -99,6 +85,13 @@ class RowWiderThanPhoneWide extends PersonaRow {
         return widerThan("--phone-wide");
     }
 
+    constructor(row, persona) {
+        super(row, persona);
+
+        this.arcana = find(row, "arcana");
+        this.columns = find(this.list, "columns");
+    }
+
     get checks() {
         return [
             ...super.checks,
@@ -144,15 +137,11 @@ class RowWiderThanPhoneWide extends PersonaRow {
 }
 
 const rowsByScreen = [RowNarrowerThanPhoneWide, RowWiderThanPhoneWide];
-const fitsThisScreen = (Row) => matchMedia(Row.screen).matches;
 
-export class PersonaList {
-    constructor(root, personas) {
-        const Row = rowsByScreen.find(fitsThisScreen);
-        const rows = [...root.querySelectorAll("persona-list > persona")];
-
+class PersonaList {
+    constructor(rows) {
         this.document = document.documentElement;
-        this.rows = rows.map((row, index) => new Row(row, personas[index]));
+        this.rows = rows;
     }
 
     get failures() {
@@ -161,4 +150,13 @@ export class PersonaList {
 
         return [failure, ...rowFailures].filter(Boolean);
     }
+}
+
+export function listOnThisScreen(root, personas) {
+    const Row = rowsByScreen.find(fitsThisScreen);
+    const rows = [...root.querySelectorAll("persona-list > persona")];
+
+    return new PersonaList(
+        rows.map((row, index) => new Row(row, personas[index])),
+    );
 }

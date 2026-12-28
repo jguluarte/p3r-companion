@@ -13,7 +13,7 @@
 
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
-    import { PersonaList } from "@components/personas/stories/persona-list.js";
+    import { listOnThisScreen } from "@components/personas/stories/persona-list.js";
     import {
         longest,
         nameLength,
@@ -36,12 +36,12 @@
     const isDLC = (persona) => persona.isDLC;
     const arcanaLength = ({ arcana }) => arcana.length;
 
-    const longestPersonas = new Set([
+    const personasWithLongestNames = [
         longest(everyPersona, nameLength),
         longest(everyPersona, wordLength),
         longest(everyPersona, arcanaLength),
         longest(everyPersona.filter(isDLC), nameLength),
-    ]);
+    ];
 
     export const personasPage = { route: { id: "/personas" } };
     export { earliestPersonas, onItsPage, loadGame };
@@ -60,10 +60,10 @@
     async function listPassesItsLayoutChecks({ canvasElement }) {
         await document.fonts.ready;
 
-        const { personas } = page.data.game;
-        const list = new PersonaList(canvasElement, personas);
+        const { game } = page.data;
+        const list = listOnThisScreen(canvasElement, game.personas);
 
-        await expect(list.rows).toHaveLength(personas.length);
+        await expect(list.rows).toHaveLength(game.personas.length);
         await expect(list.failures).toEqual([]);
     }
 
@@ -83,8 +83,8 @@
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
-    const longestPersonasShown = {
-        personas: [...longestPersonas],
+    const longestNamesShown = {
+        personas: personasWithLongestNames,
         save: { show_all_personas: true, show_dlc_personas: true },
     };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
@@ -105,7 +105,7 @@
 <Story
     name="The longest names"
     tags={["!dev"]}
-    parameters={longestPersonasShown}
+    parameters={longestNamesShown}
     play={listPassesItsLayoutChecks}
 />
 
