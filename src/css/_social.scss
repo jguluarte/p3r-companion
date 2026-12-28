@@ -127,7 +127,7 @@ social-bond {
     }
 
     character {
-        font: 500 list.slash($secondary-size, 1.3) $sans;
+        font: 500 list.slash($font-size-secondary, 1.3) $sans;
         white-space: nowrap;
         color: COLOR.$text-dim;
     }
@@ -186,7 +186,7 @@ social-bond {
             display: block;
 
             font-weight: 600;
-            font-size: $small-size;
+            font-size: $font-size-small;
             color: COLOR.$text;
         }
 

@@ -94,7 +94,7 @@ special-recipe {
         @include list-row;
 
         level {
-            @include figures($secondary-size);
+            @include figures($font-size-secondary);
         }
     }
 }
