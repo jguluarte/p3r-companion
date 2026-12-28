@@ -1,6 +1,7 @@
 - data: The Schedule and its Linked Episode days
   sources:
     - https://www.powerpyx.com/persona-3-reload-100-walkthrough/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170
 
 - data: Which social stat a Schedule activity raises
   sources:
@@ -35,11 +36,6 @@
   sources:
     - https://primagames.com/tips/all-personas-in-persona-3-reload-full-persona-compendium-list-p3r
     - https://arcanafuse.com/p3-reload/personas/
-    - https://n4g.com/
-    - https://gameludens.com/
-    - https://fusionhelper.com/
-    - https://megamitensei.fandom.com/
-    - https://vip-develop.dotesports.com/persona/news/all-special-fusions-in-persona-3-reload
 
 - data: Each Arcana's Personas and their base levels
   sources:

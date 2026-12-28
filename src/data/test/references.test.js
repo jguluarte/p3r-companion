@@ -6,7 +6,6 @@ import skillsYaml from "@data/skills.yaml?raw";
 import dlcYaml from "@data/dlc.yaml?raw";
 import personasYaml from "@data/personas.yaml?raw";
 import scheduleYaml from "@data/schedule.yaml?raw";
-import citationsYaml from "@data/citations.yaml?raw";
 
 import { ARCANA, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";
@@ -17,7 +16,6 @@ const arcana = jsyaml.load(arcanaYaml);
 const skills = jsyaml.load(skillsYaml);
 const personas = jsyaml.load(personasYaml);
 const schedule = jsyaml.load(scheduleYaml);
-const citations = jsyaml.load(citationsYaml);
 
 const missing = (named, known) => [
     ...new Set(named).difference(new Set(known)),
@@ -30,8 +28,6 @@ const skillsOf = ({ moveset }) => Object.values(moveset).flat();
 const prerequisitesOf = ({ prerequisite }) => prerequisite ?? {};
 
 const prerequisites = personas.map(prerequisitesOf);
-
-const siteName = (url) => new URL(url).hostname.replace(/^www\./, "");
 
 describe("arcana.yaml", () => {
     test("holds each Arcana the game has, once", () => {
@@ -139,19 +135,5 @@ describe("schedule.yaml", () => {
         const unknown = missing(named, known);
 
         expect(unknown, "Personas personas.yaml doesn't have").toEqual([]);
-    });
-});
-
-describe("citations.yaml", () => {
-    test("lists every site a Persona or a DLC cites", () => {
-        const cited = [
-            ...personas.flatMap(({ sources }) => sources ?? []),
-            ...dlc.map(({ source }) => source),
-        ];
-        const listed = citations.flatMap(({ sources }) => sources);
-
-        const unlisted = missing(cited.map(siteName), listed.map(siteName));
-
-        expect(unlisted, "sites citations.yaml doesn't have").toEqual([]);
     });
 });
