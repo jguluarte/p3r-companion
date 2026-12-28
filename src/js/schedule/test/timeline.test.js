@@ -30,7 +30,7 @@ describe("the Timeline", () => {
     });
 
     test("finds an activity by its id", () => {
-        const timeline = fixture.timelineOf(raw.stayAwake, raw.reachLevel);
+        const timeline = fixture.createTimeline(raw.stayAwake, raw.reachLevel);
 
         const activity = timeline.activityWithId(fixture.reachLevel.id);
 
@@ -40,20 +40,20 @@ describe("the Timeline", () => {
 
 describe("the bond rank-ups", () => {
     test("are the lines that raise a bond's rank", () => {
-        const timeline = fixture.timelineOf(raw.foolRank1, raw.kazushi);
+        const timeline = fixture.createTimeline(raw.foolRank1, raw.kazushi);
         const ids = timeline.bondRankUps.map(({ id }) => id);
 
         expect(ids).toEqual([fixture.foolRank1.id, fixture.kazushi.id]);
     });
 
     test("leave out a bond's line that raises no rank", () => {
-        const timeline = fixture.timelineOf(raw.foolStory);
+        const timeline = fixture.createTimeline(raw.foolStory);
 
         expect(timeline.bondRankUps).toEqual([]);
     });
 
     test("leave out a stat's rank-up", () => {
-        const timeline = fixture.timelineOf(raw.wildDuckBurger);
+        const timeline = fixture.createTimeline(raw.wildDuckBurger);
 
         expect(timeline.bondRankUps).toEqual([]);
     });

@@ -3,28 +3,27 @@
 
     import { defaultView } from "@viewport";
     import { ACTIVITY_TYPES, SOCIAL_STAT } from "@constants";
-    import { dayOfFirst } from "@js/schedule/test/fixtures.js";
+    import { findScheduleDay } from "@js/schedule/test/fixtures.js";
 
-    import { onTheirDays } from "./Activity.stories.svelte";
+    import { renderDays } from "./Activity.stories.svelte";
 
     const { Story } = defineMeta({
         title: "schedule/activity/stat",
-        render: onTheirDays,
+        render: renderDays,
         ...defaultView(),
     });
 
     const raises = (stat) => (line) =>
         line.type === ACTIVITY_TYPES.STAT && line.stat === stat;
 
-    const firstOfEach = (isWanted) => ({
-        days: Object.values(SOCIAL_STAT).map((stat) =>
-            dayOfFirst((line) => raises(stat)(line) && isWanted(line)),
-        ),
-    });
+    const findStatDays = (isWanted) =>
+        Object.values(SOCIAL_STAT).map((stat) =>
+            findScheduleDay((line) => raises(stat)(line) && isWanted(line)),
+        );
 
-    const plain = firstOfEach((line) => !line.rank && !line.answers);
-    const rankUp = firstOfEach((line) => line.rank);
+    const defaultDays = findStatDays((line) => !line.rank && !line.answers);
+    const rankUp = findStatDays((line) => line.rank);
 </script>
 
-<Story name="Default" args={plain} />
-<Story name="Rank up" args={rankUp} />
+<Story name="Default" args={{ days: defaultDays }} />
+<Story name="Rank up" args={{ days: rankUp }} />

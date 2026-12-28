@@ -461,7 +461,10 @@ describe("a Persona's unmet prerequisites", () => {
     beforeEach(() => {
         const { raw } = schedule;
 
-        page.data.timeline = schedule.timelineOf(raw.reachLevel, raw.stayAwake);
+        page.data.timeline = schedule.createTimeline(
+            raw.reachLevel,
+            raw.stayAwake,
+        );
     });
 
     test("show in the Fusion panel's place, with no fusion lists", async () => {

@@ -9,10 +9,10 @@
     import { SaveFile } from "@js/core/storage.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
-        dayOf,
-        firstLine,
-        dayOfFirst,
-        scheduleLines,
+        scheduleEntries,
+        findScheduleDay,
+        findScheduleEntry,
+        createScheduleDay,
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
@@ -27,13 +27,15 @@
 
     const isFusionLine = (line) => "fusions" in line;
 
-    const fusion = dayOfFirst(isFusionLine);
+    const fusion = findScheduleDay(isFusionLine);
 
-    const { date, time } = firstLine(isFusionLine);
+    const { date, time } = findScheduleEntry(isFusionLine);
     const isOnFusionNight = (entry) =>
         entry.date.getTime() === date.getTime() && entry.time === time;
 
-    const fusionNight = dayOf(...scheduleLines.filter(isOnFusionNight));
+    const fusionNight = createScheduleDay(
+        ...scheduleEntries.filter(isOnFusionNight),
+    );
 
     const showFirstIngredients = (main) =>
         main.querySelector('input[aria-disabled="true"]').click();
