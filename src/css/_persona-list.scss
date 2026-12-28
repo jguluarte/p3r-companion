@@ -106,7 +106,7 @@ persona-list {
         }
 
         arcana {
-            @include arcana-name(14px);
+            @include arcana-name($secondary-size);
             color: var(--arcana-color);
         }
 

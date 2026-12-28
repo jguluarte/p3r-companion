@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "colors" as COLOR;
 @use "layout" as *;
 @use "type" as *;
@@ -16,7 +17,7 @@ tablist {
         min-height: $touch-target;
         padding: 0 $button-inset;
 
-        font: 600 14px/1 $sans;
+        font: 600 list.slash($secondary-size, 1) $sans;
         color: COLOR.$text-dim;
 
         background: COLOR.$background;

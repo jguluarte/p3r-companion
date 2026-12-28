@@ -272,7 +272,7 @@ main {
                     }
 
                     heart-item item {
-                        font-size: $description-size;
+                        font-size: $secondary-size;
                     }
 
                     header {
@@ -605,7 +605,7 @@ main {
             date {
                 margin-left: auto;
 
-                @include figures(14px);
+                @include figures($secondary-size);
                 color: COLOR.$text-dim;
             }
 

@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
@@ -14,7 +15,7 @@
     align-items: baseline;
     gap: 8px;
 
-    font: 500 14px/1.3 $sans;
+    font: 500 list.slash($secondary-size, 1.3) $sans;
     text-transform: capitalize;
     color: var(--type-color);
 
@@ -268,7 +269,7 @@ main {
         }
 
         arcana {
-            @include arcana-tag(14px);
+            @include arcana-tag($secondary-size);
             color: COLOR.$text-dim;
         }
 
