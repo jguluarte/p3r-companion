@@ -1,5 +1,6 @@
 <script>
     import PageTitle from "@components/PageTitle.svelte";
+    import NameSearch from "@components/NameSearch.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
@@ -25,13 +26,7 @@
 
     <PersonaList {personas}>
         {#snippet search()}
-            <search-field>
-                <input
-                    type="search"
-                    placeholder="Filter by name"
-                    bind:value={filter.text}
-                />
-            </search-field>
+            <NameSearch {filter} />
         {/snippet}
     </PersonaList>
 </section>
