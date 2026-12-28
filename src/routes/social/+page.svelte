@@ -6,11 +6,11 @@
 
     let { data } = $props();
 
-    const rankOf = (arcana) => data.game.bond(arcana.name);
+    const bondRank = (arcana) => data.game.bond(arcana.name);
 
     const isMax = (rank) => rank === MAX_RANK.SOCIAL;
 
-    const rewardPersonaOf = (arcana) => {
+    const findRewardPersona = (arcana) => {
         const isReward = (persona) => {
             const bonds = persona.prerequisites.bonds ?? {};
             const needsOneBond = Object.keys(bonds).length === 1;
@@ -36,8 +36,8 @@
         {#each data.game.socialBonds as arcana (arcana.name)}
             <SocialBond
                 {arcana}
-                rank={rankOf(arcana)}
-                rewardPersona={rewardPersonaOf(arcana)}
+                rank={bondRank(arcana)}
+                rewardPersona={findRewardPersona(arcana)}
             />
         {:else}
             <card-back aria-hidden="true"></card-back>

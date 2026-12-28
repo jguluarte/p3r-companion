@@ -20,7 +20,7 @@
     const details = $derived(activity.answers ? answers : children);
     const isCompleted = $derived(game.isCompleted(activity));
 
-    // a line with its own box disabled is completed by the boxes under it
+    // an activity with its own box disabled is completed by the boxes under it
     const shouldShowDetails = $derived(!isCompleted || disabled);
 
     function onchange(event) {
