@@ -17,16 +17,20 @@
         ...defaultView(),
     });
 
-    const isBond = (line) => line.arcana && !line.story;
+    const isBond = (rawActivity) => rawActivity.arcana && !rawActivity.story;
 
     const defaultDay = findScheduleDay(
-        (line) => isBond(line) && !line.rank && !line.answers,
+        (rawActivity) =>
+            isBond(rawActivity) && !rawActivity.rank && !rawActivity.answers,
     );
     const rankUp = findScheduleDay(
-        (line) => isBond(line) && line.rank && !line.answers,
+        (rawActivity) =>
+            isBond(rawActivity) && rawActivity.rank && !rawActivity.answers,
     );
 
-    const answers = findScheduleDay((line) => isBond(line) && line.answers);
+    const answers = findScheduleDay(
+        (rawActivity) => isBond(rawActivity) && rawActivity.answers,
+    );
     const [activity] = answers.activities;
     const [firstAnswer] = activity.answers;
 

@@ -22,29 +22,36 @@
 
     const keys = ["id", "text", "location", "sub_location"];
 
-    const isDefault = (line) =>
-        Object.keys(line).every((key) => keys.includes(key));
+    const isDefault = (rawActivity) =>
+        Object.keys(rawActivity).every((key) => keys.includes(key));
 
-    const isFlagged = (flag) => (line) => line.flags?.includes(flag);
+    const isFlagged = (flag) => (rawActivity) =>
+        rawActivity.flags?.includes(flag);
 
     const defaultDay = findScheduleDay(isDefault);
-    const answers = findScheduleDay((line) => line.answers && !line.arcana);
+    const answers = findScheduleDay(
+        (rawActivity) => rawActivity.answers && !rawActivity.arcana,
+    );
     const warning = findScheduleDay(isFlagged(FLAG.warning));
     const money = findScheduleDay(isFlagged(FLAG.money));
-    const story = findScheduleDay((line) => line.story && !line.arcana);
-    const request = findScheduleDay((line) => line.request && !line.flags);
+    const story = findScheduleDay(
+        (rawActivity) => rawActivity.story && !rawActivity.arcana,
+    );
+    const request = findScheduleDay(
+        (rawActivity) => rawActivity.request && !rawActivity.flags,
+    );
     const missable = findScheduleDay(isFlagged(FLAG.missable));
-    const job = findScheduleDay((line) => line.job);
-    const linkedEpisode = findScheduleDay((line) => line.episode);
+    const job = findScheduleDay((rawActivity) => rawActivity.job);
+    const linkedEpisode = findScheduleDay((rawActivity) => rawActivity.episode);
 
-    const isDefaultAtNight = ({ time, line }) =>
-        time === "dark_hour" && isDefault(line);
+    const isDefaultAtNight = ({ time, rawActivity }) =>
+        time === "dark_hour" && isDefault(rawActivity);
 
     const nights = Map.groupBy(
         scheduleEntries.filter(isDefaultAtNight),
         ({ date }) => date.getTime(),
     );
-    const hasSeveral = (lines) => lines.length > 1;
+    const hasSeveral = (entries) => entries.length > 1;
     const firstBusyNight = [...nights.values()].find(hasSeveral);
 
     const oneCompleted = createScheduleDay(...firstBusyNight);
@@ -72,7 +79,7 @@
 <Story name="Part-time job" args={{ days: [job] }} />
 <Story name="Linked Episode" args={{ days: [linkedEpisode] }} />
 
-<Story name="One line completed" asChild>
+<Story name="One activity completed" asChild>
     <main {@attach checkOffFirst}>
         <month>
             <DayEntry day={oneCompleted} />

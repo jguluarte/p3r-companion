@@ -13,16 +13,21 @@
         ...defaultView(),
     });
 
-    const raises = (stat) => (line) =>
-        line.type === ACTIVITY_TYPES.STAT && line.stat === stat;
+    const raises = (stat) => (rawActivity) =>
+        rawActivity.type === ACTIVITY_TYPES.STAT && rawActivity.stat === stat;
 
     const findStatDays = (isWanted) =>
         Object.values(SOCIAL_STAT).map((stat) =>
-            findScheduleDay((line) => raises(stat)(line) && isWanted(line)),
+            findScheduleDay(
+                (rawActivity) =>
+                    raises(stat)(rawActivity) && isWanted(rawActivity),
+            ),
         );
 
-    const defaultDays = findStatDays((line) => !line.rank && !line.answers);
-    const rankUp = findStatDays((line) => line.rank);
+    const defaultDays = findStatDays(
+        (rawActivity) => !rawActivity.rank && !rawActivity.answers,
+    );
+    const rankUp = findStatDays((rawActivity) => rawActivity.rank);
 </script>
 
 <Story name="Default" args={{ days: defaultDays }} />

@@ -20,7 +20,7 @@
         ...defaultView(),
     });
 
-    const isFusionLine = (line) => "fusions" in line;
+    const isFusionLine = (rawActivity) => "fusions" in rawActivity;
 
     const fusion = findScheduleDay(isFusionLine);
 

@@ -18,15 +18,16 @@
         ...defaultView(),
     });
 
-    const isPersonasLine = (line) => "personas" in line;
-    const isCompendiumLine = (line) => isPersonasLine(line) || "fusions" in line;
+    const isPersonasLine = (rawActivity) => "personas" in rawActivity;
+    const isCompendiumLine = (rawActivity) =>
+        isPersonasLine(rawActivity) || "fusions" in rawActivity;
 
     const personas = findScheduleDay(isPersonasLine);
 
     const { date } = findScheduleEntry(isPersonasLine);
     const isOnThatNight = (entry) =>
         entry.date.getTime() === date.getTime() &&
-        isCompendiumLine(entry.line);
+        isCompendiumLine(entry.rawActivity);
 
     const registering = createScheduleDay(
         ...scheduleEntries.filter(isOnThatNight),

@@ -13,11 +13,11 @@
         ...defaultView(),
     });
 
-    const isStatInAShop = (line) =>
-        line.type === ACTIVITY_TYPES.STAT && line.sub_location;
+    const isStatInAShop = (rawActivity) =>
+        rawActivity.type === ACTIVITY_TYPES.STAT && rawActivity.sub_location;
 
     const day = findScheduleDay(isStatInAShop);
-    const storyDay = findScheduleDay((line) => line.story);
+    const storyDay = findScheduleDay((rawActivity) => rawActivity.story);
 </script>
 
 <Story name="Default" args={{ days: [day] }} />

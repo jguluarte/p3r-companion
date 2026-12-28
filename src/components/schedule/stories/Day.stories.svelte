@@ -22,7 +22,7 @@
     const [{ date }] = earliestEntries;
 
     const anActivity = { text: "An activity" };
-    const placeholder = (time) => ({ date, time, line: anActivity });
+    const placeholder = (time) => ({ date, time, rawActivity: anActivity });
 
     const findEarliestEntry = (time) =>
         earliestEntries.find((entry) => entry.time === time) ??
