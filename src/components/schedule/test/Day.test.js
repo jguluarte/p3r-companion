@@ -127,7 +127,7 @@ describe("a day's line of Personas to register", () => {
     const day = fixture.april21WithPersonas;
 
     const line = { name: "persona Personas" };
-    const pixieOnLine = { name: "Pixie Lv 2" };
+    const pixieOnLine = { name: "Pixie Lvl 2" };
     const showCompleted = { name: "Show completed (1)" };
 
     const isHidden = (checkbox) => {
