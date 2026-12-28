@@ -17,7 +17,11 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
-    import { findLongest, nameLength, wordLength } from "./longest-text.js";
+    import {
+        nameLength,
+        wordLength,
+        findLongest,
+    } from "@components/stories/longest-text.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 

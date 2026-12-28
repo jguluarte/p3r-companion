@@ -15,7 +15,11 @@ import {
     HasHorizontalGapWhenAdjacent,
     EdgeAlignRightWhenNotAdjacent,
 } from "@components/stories/layout-checks.js";
-import { domSearch, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
+import {
+    domSearch,
+    fitsThisScreen,
+} from "@components/stories/checked-layout.js";
+import { PersonaLayout } from "./persona-layout.js";
 
 class PersonaHeader extends PersonaLayout {
     constructor(root, persona) {

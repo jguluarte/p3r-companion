@@ -18,7 +18,7 @@
         nameLength,
         wordLength,
         findLongest,
-    } from "@components/personas/stories/longest-text.js";
+    } from "@components/stories/longest-text.js";
 
     const everyPersona = Persona.everyFromYAML(personasYaml);
 

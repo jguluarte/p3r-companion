@@ -10,7 +10,11 @@ import {
     StaysOnOneLine,
     DoesNotBreakWords,
 } from "@components/stories/layout-checks.js";
-import { domSearch, PersonaLayout, fitsThisScreen } from "./persona-layout.js";
+import {
+    domSearch,
+    fitsThisScreen,
+} from "@components/stories/checked-layout.js";
+import { PersonaLayout } from "./persona-layout.js";
 
 class PersonaEntry extends PersonaLayout {
     constructor(entry, persona) {
