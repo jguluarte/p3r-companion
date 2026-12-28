@@ -1,5 +1,5 @@
 <script module>
-    import { expect } from "storybook/test";
+    import { expect, within } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
@@ -14,7 +14,6 @@
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
-    import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
@@ -105,11 +104,14 @@
         });
     }
 
-    async function showsEveryStat({ canvas, canvasElement }) {
+    async function showsEveryStat({ canvasElement }) {
         const persona = canvasElement.querySelector("persona");
         const { right } = persona.getBoundingClientRect();
-        const attributes = canvas.getAllByRole("img");
 
+        const stats = canvasElement.querySelectorAll("stats");
+        await expect(stats).toHaveLength(1);
+
+        const attributes = within(stats[0]).getAllByRole("img");
         await expect(attributes).toHaveLength(5);
 
         for (const attribute of attributes) {
@@ -147,20 +149,6 @@
     <Layout data={page.data}>
         <PersonaDetail {persona} />
     </Layout>
-{/snippet}
-
-{#snippet statsOf(persona)}
-    <main>
-        <persona data-arcana={persona.arcana}>
-            <identity>
-                <Stats {persona} />
-            </identity>
-
-            <battle>
-                <Stats {persona} />
-            </battle>
-        </persona>
-    </main>
 {/snippet}
 
 <Story
@@ -219,9 +207,9 @@
 </Story>
 
 <Story name="Stats" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.pixie)}
+    {@render onPage(fixture.pixie)}
 </Story>
 
 <Story name="Stats with scale of 20" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.arsene)}
+    {@render onPage(fixture.arsene)}
 </Story>

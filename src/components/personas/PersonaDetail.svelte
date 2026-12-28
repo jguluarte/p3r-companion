@@ -19,7 +19,6 @@
     const id = $props.id();
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
-    const useWideLayout = $derived(cardLayout.current);
 
     const isFusable = $derived(!persona.isDLC);
 
@@ -55,7 +54,7 @@
             </profile>
         </header>
 
-        {#if useWideLayout}
+        {#if cardLayout.current}
             <Stats {persona} />
         {/if}
     </identity>
@@ -88,7 +87,7 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
-            {#if !useWideLayout}
+            {#if !cardLayout.current}
                 <Stats {persona} />
             {/if}
 

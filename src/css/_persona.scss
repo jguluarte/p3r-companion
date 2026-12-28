@@ -61,10 +61,6 @@ main {
 
             > battle {
                 grid-area: battle;
-
-                > stats {
-                    display: none;
-                }
             }
 
             > fusions,
@@ -229,10 +225,6 @@ main {
                 }
 
                 index {
-                    display: none;
-                }
-
-                stats {
                     display: none;
                 }
 
