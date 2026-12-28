@@ -24,7 +24,9 @@ export class Activities {
     }
 
     bondRank(rankUps) {
-        const completed = rankUps.filter((line) => this.isCompleted(line));
+        const completed = rankUps.filter((activity) =>
+            this.isCompleted(activity),
+        );
 
         return Math.max(0, ...completed.map(({ rank }) => rank));
     }

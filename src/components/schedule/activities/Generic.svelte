@@ -7,7 +7,7 @@
     import Answers from "./Answers.svelte";
     import { CompletedFilter, collapse } from "../completed-filter.svelte.js";
 
-    let   { activity, withTitle, children, disabled, ...rest } = $props();
+    let   { activity, rankUp, children, disabled, ...rest } = $props();
 
     const { game } = page.data;
     const completedFilter = getContext(CompletedFilter.key);
@@ -20,7 +20,7 @@
     const details = $derived(activity.answers ? answers : children);
     const isCompleted = $derived(game.isCompleted(activity));
 
-    // a line with its own box disabled is completed by the boxes under it
+    // an activity with its own box disabled is completed by the boxes under it
     const shouldShowDetails = $derived(!isCompleted || disabled);
 
     function onchange(event) {
@@ -53,7 +53,7 @@
 
             <header>{activity.text}</header>
 
-            {@render withTitle?.()}
+            {@render rankUp?.()}
 
             {#if trophy} <trophy>{trophy}</trophy> {/if}
         </text>

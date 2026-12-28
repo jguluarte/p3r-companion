@@ -4,7 +4,7 @@ import { activityFactory } from "@js/schedule/activity.js";
 
 const byDate = (first, second) => first.date - second.date;
 
-const isBondRankUp = (line) => line.arcana && line.hasRankUp;
+const isBondRankUp = (activity) => activity.arcana && activity.hasRankUp;
 
 const describeActivity = ({ date, time, text = "" }) => {
     const day = `${date.getMonth() + 1}/${date.getDate()}`;

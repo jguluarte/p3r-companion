@@ -10,7 +10,7 @@ export class CompletedFilter {
 
     #game;
     #timeouts = new SvelteMap();
-    #completedShownOn = $state(null);
+    #dayShowingCompleted = $state(null);
 
     constructor(currentGame) {
         this.#game = $derived.by(currentGame);
@@ -47,21 +47,21 @@ export class CompletedFilter {
     isCurrentDay = ({ date }) => date.getTime() === this.#currentDay;
 
     countCompleted(day) {
-        const counts = day.activities.map(this.#countCompletedIn);
+        const counts = day.activities.map(this.#countActivity);
 
         return counts.reduce((total, count) => total + count, 0);
     }
 
     get isShowingCompleted() {
-        return this.#completedShownOn === this.#currentDay;
+        return this.#dayShowingCompleted === this.#currentDay;
     }
 
     showCompleted() {
-        this.#completedShownOn = this.#game.date.getTime();
+        this.#dayShowingCompleted = this.#game.date.getTime();
     }
 
     hideCompleted() {
-        this.#completedShownOn = null;
+        this.#dayShowingCompleted = null;
     }
 
     shouldShowCompleted = (activity) => {
@@ -79,15 +79,16 @@ export class CompletedFilter {
         return isAhead && !activity.personas;
     };
 
-    // nothing past a line whose hiding is delayed moves until the delay ends
+    // nothing past an activity whose hiding is delayed moves until the
+    // delay ends
     #hasReached = (activity) => {
         const delayed = [...this.#timeouts.keys()];
-        const isAfterDelayed = delayed.some((line) => activity.isAfter(line));
+        const isAfterDelayed = delayed.some((other) => activity.isAfter(other));
 
         return this.#game.hasReached(activity) && !isAfterDelayed;
     };
 
-    #countCompletedIn = (activity) => {
+    #countActivity = (activity) => {
         if (this.#shouldStayInPlace(activity)) return 0;
         if (this.#isCompleted(activity)) return 1;
 
@@ -96,13 +97,13 @@ export class CompletedFilter {
         return this.#game.compendium.countRegistered(personas);
     };
 
-    // the day shown keeps its place while hiding a line just checked off
-    // on it is delayed, so the whole day leaves together
+    // the day shown keeps its place while hiding an activity just checked
+    // off on it is delayed, so the whole day leaves together
     get #currentDay() {
-        const shownOn = this.#completedShownOn;
+        const shownDay = this.#dayShowingCompleted;
         const gameDay = this.#game.date.getTime();
 
-        return this.#isHiding(shownOn) ? shownOn : gameDay;
+        return this.#isHiding(shownDay) ? shownDay : gameDay;
     }
 
     #isHiding = (day) => {
