@@ -566,7 +566,7 @@ describe("registering a Persona from its activity", () => {
         expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
 
-    test("is checked off on every activity that names its Persona", async () => {
+    test("is registered on every activity that names its Persona", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
@@ -582,7 +582,7 @@ describe("registering a Persona from its activity", () => {
     });
 });
 
-describe("a Persona checked off on its activity", () => {
+describe("a Persona registered on its activity", () => {
     test("is acquired from the start when it's registered", () => {
         page.data.game.compendium.register(pixie);
 
