@@ -127,7 +127,7 @@ describe("a day's line of Personas to register", () => {
     const day = fixture.april21WithPersonas;
 
     const line = { name: "persona Personas" };
-    const pixieOnLine = { name: "Pixie Lvl 2" };
+    const pixieLabel = { name: "Pixie Lvl 2" };
     const showCompleted = { name: "Show completed (1)" };
 
     const isHidden = (checkbox) => {
@@ -146,7 +146,7 @@ describe("a day's line of Personas to register", () => {
 
         render(Day, { props: { day }, context });
 
-        expect(isHidden(screen.getByRole("checkbox", pixieOnLine))).toBe(true);
+        expect(isHidden(screen.getByRole("checkbox", pixieLabel))).toBe(true);
     });
 
     test("offers Show completed for a registered Persona on it", () => {
@@ -163,7 +163,7 @@ describe("a day's line of Personas to register", () => {
         render(Day, { props: { day }, context });
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
-        expect(isHidden(screen.getByRole("checkbox", pixieOnLine))).toBe(false);
+        expect(isHidden(screen.getByRole("checkbox", pixieLabel))).toBe(false);
     });
 
     test("is completed once its Personas are all registered", () => {
