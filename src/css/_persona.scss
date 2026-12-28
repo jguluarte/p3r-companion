@@ -7,7 +7,6 @@
 @use "surfaces" as *;
 @use "controls" as *;
 @use "tables" as *;
-@use "tabs" as *;
 @use "tags" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
@@ -38,6 +37,8 @@ main {
         $card-width: 264px;
         $fusions-width: 342px;
         $header-gap: 16px;
+        $view-gap: 12px;
+        $page-width-both-views: WIDTHS.$tablet-wide - $card-width - $column-gap;
 
         display: grid;
         align-content: start;
@@ -53,22 +54,11 @@ main {
             }
         }
 
-        @include wider-than(WIDTHS.$tablet-wide) {
+        @include wider-than($page-width-both-views) {
             column-gap: $column-gap;
-            grid-template:
-                "identity battle fusions" minmax(0, 1fr)
-                / #{$card-width} minmax(0, 1fr) #{$fusions-width};
-
-            > identity {
-                grid-area: identity;
-            }
 
             > battle {
                 grid-area: battle;
-
-                > stats {
-                    display: none;
-                }
             }
 
             > fusions,
@@ -77,10 +67,33 @@ main {
             }
         }
 
+        @include wider-than(WIDTHS.$tablet-wide) {
+            grid-template:
+                "identity battle fusions" minmax(0, 1fr)
+                / #{$card-width} minmax(0, 1fr) #{$fusions-width};
+
+            > identity {
+                grid-area: identity;
+            }
+
+            > battle > stats {
+                display: none;
+            }
+        }
+
         @include narrower-than(WIDTHS.$tablet-wide) {
+            @include wider-than($page-width-both-views) {
+                grid-template:
+                    "header header" auto
+                    "battle fusions" minmax(0, 1fr)
+                    / minmax(0, 1fr) #{$fusions-width};
+            }
+        }
+
+        @include narrower-than($page-width-both-views) {
             > tablist {
                 grid-area: tabs;
-                align-self: end;
+                margin-bottom: $view-gap;
             }
 
             > battle,
@@ -92,16 +105,8 @@ main {
             grid-template:
                 "header" auto
                 "tabs" auto
-                "panel" auto
+                "panel" minmax(0, 1fr)
                 / minmax(0, 1fr);
-
-            @include wider-than(WIDTHS.$phone-wide) {
-                column-gap: $header-gap;
-                grid-template:
-                    "nameplate profile tabs" auto
-                    "panel panel panel" minmax(0, 1fr)
-                    / auto minmax(min-content, 1fr) auto;
-            }
         }
 
         value,
@@ -233,9 +238,14 @@ main {
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
-                &,
+                display: contents;
+
                 header {
-                    display: contents;
+                    grid-area: header;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: $gap $header-gap;
+                    margin-bottom: $view-gap;
                 }
 
                 index {
@@ -246,9 +256,9 @@ main {
                     display: none;
                 }
 
-                nameplate {
-                    align-self: baseline;
-                    margin-bottom: $gap;
+                nameplate,
+                profile {
+                    align-self: last baseline;
                 }
 
                 name {
@@ -256,13 +266,16 @@ main {
                 }
 
                 profile {
-                    align-self: baseline;
+                    display: grid;
+                    justify-items: end;
                     align-items: baseline;
                     gap: $gap $header-gap;
-                    margin-bottom: $gap;
+                    margin-inline-start: auto;
+                    grid-template-columns: 1fr auto;
                 }
 
                 heart-item {
+                    grid-column: 1 / -1;
                     line-height: 1.2;
                 }
 
@@ -275,32 +288,9 @@ main {
                         font-size: $description-size;
                     }
 
-                    header {
-                        grid-area: header;
-                        display: flex;
-                        flex-wrap: wrap;
-                        column-gap: $header-gap;
-                    }
-
                     nameplate {
                         gap: 4px;
                         font-size: 35px;
-                    }
-
-                    nameplate,
-                    profile {
-                        align-self: last baseline;
-                    }
-
-                    profile {
-                        display: grid;
-                        justify-items: end;
-                        margin-inline-start: auto;
-                        grid-template-columns: 1fr auto;
-                    }
-
-                    heart-item {
-                        grid-column: 1 / -1;
                     }
                 }
 
@@ -320,10 +310,6 @@ main {
                     level value,
                     heart-item item {
                         font-size: $item-size;
-                    }
-
-                    heart-item {
-                        margin-inline-start: auto;
                     }
                 }
             }
@@ -411,9 +397,7 @@ main {
         }
 
         > tablist {
-            @include joined-to-its-panel;
-
-            @include wider-than(WIDTHS.$tablet-wide) {
+            @include wider-than($page-width-both-views) {
                 display: none;
             }
 
@@ -421,14 +405,6 @@ main {
                 position: sticky;
                 top: var(--header-height);
                 z-index: $sticky-tab-layer;
-
-                background: COLOR.$background;
-
-                @include full-width-tabs;
-            }
-
-            @include wider-than(WIDTHS.$phone-wide) {
-                padding-inline-start: 0;
             }
         }
 
@@ -437,14 +413,14 @@ main {
         > prerequisites[hidden] {
             display: none;
 
-            @include wider-than(WIDTHS.$tablet-wide) {
+            @include wider-than($page-width-both-views) {
                 display: grid;
             }
         }
 
         > battle,
         > fusions {
-            @include narrower-than(WIDTHS.$tablet-wide) {
+            @include narrower-than($page-width-both-views) {
                 padding: $panel-inset;
 
                 @include panel;
@@ -649,13 +625,13 @@ main {
                 max-height: 100%;
                 overflow: auto;
 
-                @include wider-than(WIDTHS.$tablet-wide) {
+                @include wider-than($page-width-both-views) {
                     padding: $list-inset $panel-inset $list-foot;
 
                     @include panel;
                 }
 
-                @include narrower-than(WIDTHS.$tablet-wide) {
+                @include narrower-than($page-width-both-views) {
                     margin-inline: -$input-margin;
                     padding: $list-inset $input-margin $list-foot;
                 }

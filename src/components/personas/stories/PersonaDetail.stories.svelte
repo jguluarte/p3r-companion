@@ -154,6 +154,18 @@
     play={headerPassesItsLayoutChecks}
 />
 
+<!--
+Battle and Fusion sit side by side, as the card layout shows them, from 792
+wide; below that the Fusion panel's own switch picks one, on its own row under
+the header. The header has the page's width: the name on the left, the
+profile flush right on its baseline, dropping under it when they don't fit.
+-->
+<Story
+    name="Battle beside Fusion, a switch when narrow"
+    decorators={[defaultViewport]}
+    args={{ name: longestName.name }}
+/>
+
 <Story
     name="The longest name"
     tags={["!dev"]}
