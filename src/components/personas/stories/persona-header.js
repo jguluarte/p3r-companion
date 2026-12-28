@@ -16,7 +16,7 @@ import {
     SharesRightEdge,
     MatchesLineHeight,
     WrapsBetweenWords,
-    SharesLeftAndRight,
+    SharesSideEdges,
     SharesBaselineBeside,
 } from "@components/stories/layout-checks.js";
 
@@ -89,7 +89,7 @@ class HeaderAbovePanel extends PersonaHeader {
         const lastTab = this.tabs.lastElementChild;
 
         return [
-            new SharesLeftAndRight(this.tabs, this.detail),
+            new SharesSideEdges(this.tabs, this.detail),
             new SharesRightEdge(lastTab, this.tabs),
             new StartsBelow(this.tabs, this.header, { by: 0 }),
             new StaysApart(this.name, this.tabs),

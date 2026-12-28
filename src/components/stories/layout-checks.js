@@ -84,7 +84,7 @@ export class FitsInside extends LayoutCheck {
     }
 }
 
-export class SharesLeftAndRight extends LayoutCheck {
+export class SharesSideEdges extends LayoutCheck {
     failureOf(box, other) {
         const left = Math.abs(box.left - other.left);
         const right = Math.abs(box.right - other.right);

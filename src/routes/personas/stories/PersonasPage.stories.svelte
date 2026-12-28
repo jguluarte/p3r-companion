@@ -36,7 +36,7 @@
     const isDLC = (persona) => persona.isDLC;
     const arcanaLength = ({ arcana }) => arcana.length;
 
-    const personasWithLongestNames = [
+    const personasWithLongestText = [
         longest(everyPersona, nameLength),
         longest(everyPersona, wordLength),
         longest(everyPersona, arcanaLength),
@@ -83,8 +83,8 @@
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
-    const longestNamesShown = {
-        personas: personasWithLongestNames,
+    const longestTextShown = {
+        personas: personasWithLongestText,
         save: { show_all_personas: true, show_dlc_personas: true },
     };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
@@ -103,9 +103,9 @@
 <Story name="Default" play={listPassesItsLayoutChecks} />
 
 <Story
-    name="The longest names"
+    name="The longest names and Arcana"
     tags={["!dev"]}
-    parameters={longestNamesShown}
+    parameters={longestTextShown}
     play={listPassesItsLayoutChecks}
 />
 

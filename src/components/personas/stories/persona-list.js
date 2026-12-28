@@ -13,7 +13,7 @@ import {
     StaysInWidth,
     StaysOnOneLine,
     WrapsBetweenWords,
-    SharesLeftAndRight,
+    SharesSideEdges,
 } from "@components/stories/layout-checks.js";
 
 class PersonaRow extends CheckedLayout {
@@ -78,8 +78,8 @@ class RowNarrowerThanPhoneWide extends PersonaRow {
     }
 }
 
-// FIXME: checked at 834 and 1440 only: from 520 to 610 the rows run past the
-// list, and up to 720 a DLC tag's word runs past the tag
+// FIXME: the list's stories lack the `betweenDevices` tag: from 520 to 610 the
+// rows run past the list, and up to 720 a DLC tag's word runs past the tag
 class RowWiderThanPhoneWide extends PersonaRow {
     static get screen() {
         return widerThan("--phone-wide");
@@ -123,7 +123,7 @@ class RowWiderThanPhoneWide extends PersonaRow {
         const arcanaHead = find(this.columns, "arcana");
 
         return [
-            new SharesLeftAndRight(this.arcana, arcanaHead),
+            new SharesSideEdges(this.arcana, arcanaHead),
             ...elements.map((element) => this.#elementCheck(element)),
         ];
     }
@@ -132,11 +132,11 @@ class RowWiderThanPhoneWide extends PersonaRow {
         const selector = `[data-element="${element}"]`;
         const head = find(this.columns, selector);
 
-        return new SharesLeftAndRight(find(this.affinities, selector), head);
+        return new SharesSideEdges(find(this.affinities, selector), head);
     }
 }
 
-const rowsByScreen = [RowNarrowerThanPhoneWide, RowWiderThanPhoneWide];
+const narrowestFirst = [RowNarrowerThanPhoneWide, RowWiderThanPhoneWide];
 
 class PersonaList {
     constructor(rows) {
@@ -153,7 +153,7 @@ class PersonaList {
 }
 
 export function listOnThisScreen(root, personas) {
-    const Row = rowsByScreen.find(fitsThisScreen);
+    const Row = narrowestFirst.find(fitsThisScreen);
     const rows = [...root.querySelectorAll("persona-list > persona")];
 
     return new PersonaList(
