@@ -3,11 +3,12 @@ import {
     FitsInside,
     ShowsWhole,
     StaysApart,
+    StartsAfter,
     StartsBelow,
     StaysInWidth,
     DropsFlushLeft,
     StaysOnOneLine,
-    StartsJustAfter,
+    SharesRightEdge,
     MatchesLineHeight,
     WrapsBetweenWords,
     SharesLeftAndRight,
@@ -84,11 +85,7 @@ class HeaderWiderThanTabletWide extends PersonaHeader {
     }
 }
 
-class HeaderNarrowerThanTabletWide extends PersonaHeader {
-    static get screen() {
-        return narrowerThan("--tablet-wide");
-    }
-
+class HeaderAbovePanel extends PersonaHeader {
     get checks() {
         return [
             ...super.checks,
@@ -103,8 +100,11 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
     get #tabChecks() {
         if (!this.tabs) return [];
 
+        const lastTab = this.tabs.lastElementChild;
+
         return [
             new SharesLeftAndRight(this.tabs, this.detail),
+            new SharesRightEdge(lastTab, this.tabs),
             new StartsBelow(this.tabs, this.header, { by: 0 }),
             new StaysApart(this.name, this.tabs),
             new StaysApart(this.profile, this.tabs),
@@ -116,7 +116,7 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
 
         return [
             new SharesBaselineBeside(this.profile, name),
-            new StartsJustAfter(this.profile, name, { by: 16 }),
+            new StartsAfter(this.profile, name, { by: 16 }),
             new DropsFlushLeft(this.profile, { below: name, within: header }),
         ];
     }
@@ -134,7 +134,17 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
     }
 }
 
-class HeaderNarrowerThanPhoneWide extends HeaderNarrowerThanTabletWide {
+class HeaderNarrowerThanTabletWide extends HeaderAbovePanel {
+    static get screen() {
+        return narrowerThan("--tablet-wide");
+    }
+
+    get checks() {
+        return [...super.checks, new StaysOnOneLine(this.profile)];
+    }
+}
+
+class HeaderNarrowerThanPhoneWide extends HeaderAbovePanel {
     static get screen() {
         return narrowerThan("--phone-wide");
     }

@@ -97,6 +97,18 @@ export class SharesLeftAndRight extends LayoutCheck {
     }
 }
 
+export class SharesRightEdge extends LayoutCheck {
+    failureOf(box, other) {
+        const gap = other.right - box.right;
+
+        if (Math.abs(gap) <= HALF_PIXEL) return;
+
+        const side = gap > 0 ? "before" : "past";
+
+        return `${box.name} ends ${px(gap)} ${side} ${other.name}'s right edge`;
+    }
+}
+
 export class ShowsWhole extends LayoutCheck {
     failureOf(box) {
         const ancestors = [...this.#ancestorsOf(box.element)];
@@ -247,47 +259,39 @@ export class DropsFlushLeft extends LayoutCheck {
     }
 }
 
-export class StartsJustAfter extends LayoutCheck {
-    #space;
-
+class StartsSpaced extends LayoutCheck {
     constructor(box, other, { by }) {
         super(box, other);
 
-        this.#space = by;
+        this.space = by;
     }
+}
 
+export class StartsAfter extends StartsSpaced {
     failureOf(box, other) {
         if (!box.isBeside(other)) return;
 
         const gap = box.left - other.right;
 
-        if (Math.abs(gap - this.#space) <= HALF_PIXEL) return;
+        if (Math.abs(gap - this.space) <= HALF_PIXEL) return;
 
         const side = gap < 0 ? "before" : "after";
         const start = `${px(gap)} ${side} ${other.name}'s end`;
 
-        return `${box.name} starts ${start}, not ${px(this.#space)} after`;
+        return `${box.name} starts ${start}, not ${px(this.space)} after`;
     }
 }
 
-export class StartsBelow extends LayoutCheck {
-    #space;
-
-    constructor(box, above, { by }) {
-        super(box, above);
-
-        this.#space = by;
-    }
-
+export class StartsBelow extends StartsSpaced {
     failureOf(box, above) {
         const gap = box.top - above.bottom;
 
-        if (Math.abs(gap - this.#space) <= HALF_PIXEL) return;
+        if (Math.abs(gap - this.space) <= HALF_PIXEL) return;
 
         const side = gap < 0 ? "above" : "below";
         const start = `${px(gap)} ${side} ${above.name}'s bottom`;
 
-        return `${box.name} starts ${start}, not ${px(this.#space)} below`;
+        return `${box.name} starts ${start}, not ${px(this.space)} below`;
     }
 }
 
