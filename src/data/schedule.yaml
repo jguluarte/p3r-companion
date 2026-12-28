@@ -923,9 +923,6 @@
 
 - date: 2009-06-13
   after_school:
-    - id: 6-13_after-school_request_24
-      request: 24
-      text: Accept the Elizabeth request and create a Persona at level 23+
     - id: 10-12_request-77
       request: 77
       location: paulownia mall
@@ -969,6 +966,9 @@
       text: Reach floor 69
     - location: tartarus
       text: Use a Theurgy with Junpei, Fuuka, Mitsuru and Akihiko
+    - id: 6-13_after-school_request_24
+      request: 24
+      text: Accept the Elizabeth request and create a Persona at level 23+
     - id: 6-14_selling-tomorrow
       flags: [money]
       location: tartarus
