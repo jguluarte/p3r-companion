@@ -1,5 +1,6 @@
 <script module>
     import jsyaml from "js-yaml";
+    import { expect } from "storybook/test";
     import arcanaYaml from "@data/arcana.yaml?raw";
     import scheduleYaml from "@data/schedule.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
@@ -13,6 +14,7 @@
     import SocialPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
     import { setUpGame } from "@components/stories/game.js";
+    import { createListTest } from "@components/social/stories/social-bond-list.js";
 
     const arcana = jsyaml.load(arcanaYaml).map(Arcana.fromYAML);
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
@@ -55,6 +57,15 @@
     };
     const aprilBondsFormed = { save: { log: logOf(aprilRankUps) } };
 
+    async function listPassesItsLayoutChecks({ canvasElement }) {
+        await document.fonts.ready;
+
+        const list = createListTest(canvasElement, arcana);
+
+        await expect(list.entries).toHaveLength(arcana.length);
+        await expect(list.failures).toEqual([]);
+    }
+
     export { arcana, aprilBondsFormed, setUpBonds };
 
     const { Story } = defineMeta({
@@ -90,6 +101,11 @@
     parameters={twoBondsRewarded}
 />
 
-<Story name="All bonds maxed, rewards visible" parameters={allMaxed} />
+<Story
+    name="All bonds maxed, rewards visible"
+    tags={["testedOnExtraScreens"]}
+    parameters={allMaxed}
+    play={listPassesItsLayoutChecks}
+/>
 
 <Story name="April's bonds formed" parameters={aprilBondsFormed} />

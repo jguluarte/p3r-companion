@@ -44,6 +44,10 @@ class Box {
         return this.bottom - this.top;
     }
 
+    get center() {
+        return (this.left + this.right) / 2;
+    }
+
     isAdjacentTo(other) {
         return this.top < other.bottom && other.top < this.bottom;
     }
@@ -76,7 +80,12 @@ export class HasNoOverflow extends LayoutCheck {
 
 export class FitsInside extends LayoutCheck {
     describeFailure(box, frame) {
-        const reach = Math.max(frame.left - box.left, box.right - frame.right);
+        const reach = Math.max(
+            frame.left - box.left,
+            box.right - frame.right,
+            frame.top - box.top,
+            box.bottom - frame.bottom,
+        );
 
         if (reach <= HALF_PIXEL) return;
 
@@ -119,6 +128,19 @@ export class EdgeAlignRightWhenNotAdjacent extends EdgeAlignRight {
         if (box.isAdjacentTo(other)) return;
 
         return super.describeFailure(box, frame);
+    }
+}
+
+export class IsCentered extends LayoutCheck {
+    describeFailure(box, frame) {
+        const offset = box.center - frame.center;
+
+        if (Math.abs(offset) <= HALF_PIXEL) return;
+
+        const side = offset > 0 ? "right" : "left";
+        const place = `${px(offset)} ${side} of ${frame.name}'s center`;
+
+        return `${box.name} sits ${place}`;
     }
 }
 
@@ -310,6 +332,20 @@ export class HasVerticalGap extends HasGap {
         const expected = `${px(this.expectedGap)} below`;
 
         return `${second.name} starts ${start}, not ${expected}`;
+    }
+}
+
+export class MatchesHeightWhenAdjacent extends LayoutCheck {
+    describeFailure(box, other) {
+        if (!box.isAdjacentTo(other)) return;
+
+        const offset = box.height - other.height;
+
+        if (Math.abs(offset) <= HALF_PIXEL) return;
+
+        const size = offset > 0 ? "taller" : "shorter";
+
+        return `${box.name} is ${px(offset)} ${size} than ${other.name}`;
     }
 }
 
