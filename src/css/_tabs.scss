@@ -5,8 +5,6 @@
 @use "surfaces" as *;
 @use "controls" as *;
 
-$tab-row-inset: 12px;
-
 tablist {
     position: relative;
     z-index: $tab-layer;
@@ -62,13 +60,8 @@ tablist {
     }
 }
 
-@mixin joined-to-its-panel {
-    padding-inline: $tab-row-inset;
+@mixin spans-its-panel {
     margin-bottom: -$line-width;
-}
-
-@mixin full-width-tabs {
-    padding-inline: 0;
 
     [role="tab"] {
         flex: 1;

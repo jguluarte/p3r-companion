@@ -84,6 +84,19 @@ export class FitsInside extends LayoutCheck {
     }
 }
 
+export class SpansWidthOf extends LayoutCheck {
+    failureOf(box, frame) {
+        const left = Math.abs(box.left - frame.left);
+        const right = Math.abs(box.right - frame.right);
+
+        if (left <= HALF_PIXEL && right <= HALF_PIXEL) return;
+
+        const gaps = `${px(left)} at the left, ${px(right)} at the right`;
+
+        return `${box.name} misses ${frame.name}'s edges: ${gaps}`;
+    }
+}
+
 export class ShowsWhole extends LayoutCheck {
     failureOf(box) {
         const ancestors = [...this.#ancestorsOf(box.element)];
@@ -235,19 +248,25 @@ export class DropsFlushLeft extends LayoutCheck {
 }
 
 export class StartsJustAfter extends LayoutCheck {
-    constructor(box, { beside, within }) {
-        super(box, beside, within);
+    #space;
+
+    constructor(box, other, { by }) {
+        super(box, other);
+
+        this.#space = by;
     }
 
-    failureOf(box, other, frame) {
+    failureOf(box, other) {
         if (!box.isBeside(other)) return;
 
-        const { columnGap } = getComputedStyle(frame.element);
         const gap = box.left - other.right;
 
-        if (Math.abs(gap - parseFloat(columnGap)) <= HALF_PIXEL) return;
+        if (Math.abs(gap - this.#space) <= HALF_PIXEL) return;
 
-        return `${box.name} starts ${px(gap)} from ${other.name}'s end`;
+        const side = gap < 0 ? "before" : "after";
+        const start = `${px(gap)} ${side} ${other.name}'s end`;
+
+        return `${box.name} starts ${start}, not ${px(this.#space)} after`;
     }
 }
 

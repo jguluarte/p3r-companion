@@ -6,6 +6,7 @@
     import { page } from "$app/state";
 
     import { defaultView, defaultViewport } from "@viewport";
+    import { widerThan } from "@js/widths.js";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
@@ -17,6 +18,7 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { headerOnThisScreen } from "./persona-header.js";
+    import { StaysOnOneLine } from "@components/stories/layout-checks.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -72,6 +74,16 @@
         const header = headerOnThisScreen(canvasElement, persona);
 
         await expect(header.failures).toEqual([]);
+    }
+
+    async function profileStaysOnOneLine(context) {
+        await headerPassesItsLayoutChecks(context);
+
+        if (matchMedia(widerThan("--tablet-wide")).matches) return;
+
+        const profile = context.canvasElement.querySelector("profile");
+
+        await expect(new StaysOnOneLine(profile).failure).toBeUndefined();
     }
 
     export const personaPage = {
@@ -155,7 +167,7 @@
     name="Default"
     tags={["betweenDevices"]}
     decorators={[defaultViewport]}
-    play={headerPassesItsLayoutChecks}
+    play={profileStaysOnOneLine}
 />
 
 <Story

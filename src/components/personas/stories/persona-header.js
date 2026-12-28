@@ -4,6 +4,7 @@ import {
     ShowsWhole,
     StaysApart,
     StartsBelow,
+    SpansWidthOf,
     StaysInWidth,
     DropsFlushLeft,
     StaysOnOneLine,
@@ -103,7 +104,8 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
         if (!this.tabs) return [];
 
         return [
-            new FitsInside(this.tabs, this.detail),
+            new SpansWidthOf(this.tabs, this.detail),
+            new StartsBelow(this.tabs, this.header, { by: 0 }),
             new StaysApart(this.name, this.tabs),
             new StaysApart(this.profile, this.tabs),
         ];
@@ -114,10 +116,7 @@ class HeaderNarrowerThanTabletWide extends PersonaHeader {
 
         return [
             new SharesBaselineBeside(this.profile, name),
-            new StartsJustAfter(this.profile, {
-                beside: name,
-                within: header,
-            }),
+            new StartsJustAfter(this.profile, name, { by: 16 }),
             new DropsFlushLeft(this.profile, { below: name, within: header }),
         ];
     }
