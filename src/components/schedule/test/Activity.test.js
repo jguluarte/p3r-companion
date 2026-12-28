@@ -41,17 +41,17 @@ const getPixieCheckbox = () =>
 const isAcquired = (checkbox) =>
     checkbox.closest("persona").matches(".acquired");
 
-const ingredientsOf = (name) => screen.getByRole("dialog", { name });
+const getIngredients = (name) => screen.getByRole("dialog", { name });
 
-const gameWith = (names) =>
+const buildGame = (names) =>
     new Game({
         personas: names.map((name) => personas.get(name)),
         arcanaChart,
         schedule,
     });
 
-describe("an activity's line", () => {
-    test("is checked off by its tags and words", () => {
+describe("an activity", () => {
+    test("has a checkbox named by its tags and words", () => {
         render(Activity, { props: { activity: fixture.buyTakoyaki } });
 
         const name = "strip mall octopia Buy Weird Takoyaki";
@@ -59,7 +59,7 @@ describe("an activity's line", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("tags it for the stylesheet to colour by type", () => {
+    test("is tagged for the stylesheet to colour by type", () => {
         render(Activity, { props: { activity: fixture.findKey } });
 
         expect(screen.getByText("request").dataset.type).toBe("request");
@@ -72,13 +72,15 @@ describe("an activity's line", () => {
         expect(screen.getByText("octopia").matches(".location")).toBe(false);
     });
 
-    test("carries its flags for the stylesheet to style the line", () => {
+    test("carries its flags for the stylesheet to style it", () => {
         render(Activity, { props: { activity: fixture.sellMaterials } });
 
         const name = "money Sell all materials (under ¥40,000 total? reload)";
-        const line = screen.getByRole("checkbox", { name }).closest("activity");
+        const activity = screen
+            .getByRole("checkbox", { name })
+            .closest("activity");
 
-        expect(line.matches(".money")).toBe(true);
+        expect(activity.matches(".money")).toBe(true);
     });
 
     test("shows its flags after its other tags", () => {
@@ -113,18 +115,22 @@ describe("an activity's line", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
         const name = "chariot Kazushi → chariot 3";
-        const line = screen.getByRole("checkbox", { name }).closest("activity");
+        const activity = screen
+            .getByRole("checkbox", { name })
+            .closest("activity");
 
-        expect(line.dataset.arcana).toBe("chariot");
+        expect(activity.dataset.arcana).toBe("chariot");
     });
 
     test("for anything but a Social Link carries no Arcana", () => {
         render(Activity, { props: { activity: fixture.buyTakoyaki } });
 
         const name = "strip mall octopia Buy Weird Takoyaki";
-        const line = screen.getByRole("checkbox", { name }).closest("activity");
+        const activity = screen
+            .getByRole("checkbox", { name })
+            .closest("activity");
 
-        expect(line.hasAttribute("data-arcana")).toBe(false);
+        expect(activity.hasAttribute("data-arcana")).toBe(false);
     });
 
     test("for a Social Link at a stat's top rank shows the rank", () => {
@@ -159,11 +165,11 @@ describe("an activity's line", () => {
     });
 });
 
-describe("completing an activity from its line", () => {
+describe("an activity's checkbox", () => {
     const activity = fixture.buyTakoyaki;
     const name = "strip mall octopia Buy Weird Takoyaki";
 
-    test("is checked off once the activity is completed", () => {
+    test("is checked once the activity is completed", () => {
         const { activities } = page.data.game;
 
         activities.complete(activity);
@@ -172,7 +178,7 @@ describe("completing an activity from its line", () => {
         expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
     });
 
-    test("completes the activity when it's checked off", async () => {
+    test("completes the activity when it's checked", async () => {
         const { activities } = page.data.game;
 
         render(Activity, { props: { activity }, context });
@@ -193,18 +199,18 @@ describe("completing an activity from its line", () => {
 });
 
 describe("an activity's answers", () => {
-    test("are grouped under their line for a screen reader", () => {
-        const line = fixture.firstWithSeveralAnswers;
-        render(Activity, { props: { activity: line } });
+    test("are grouped under its words for a screen reader", () => {
+        const activity = fixture.multiAnswerActivity;
+        render(Activity, { props: { activity } });
 
-        const name = `Answers for ${line.text}`;
+        const name = `Answers for ${activity.text}`;
 
         expect(screen.getAllByRole("group", { name })).toHaveLength(1);
     });
 
     test("are each a checkbox named by its words", () => {
-        const line = fixture.firstWithSeveralAnswers;
-        render(Activity, { props: { activity: line } });
+        const activity = fixture.multiAnswerActivity;
+        render(Activity, { props: { activity } });
 
         expect(screen.getAllByRole("checkbox", { name: "1" })).toHaveLength(2);
     });
@@ -215,9 +221,9 @@ describe("an activity's answers", () => {
 
         const answers = screen.getByText("Answers").parentElement;
         const branches = [...answers.querySelectorAll("branch")];
-        const textsOf = (b) => [...b.children].map((e) => e.textContent);
+        const listAnswers = (b) => [...b.children].map((e) => e.textContent);
 
-        expect(branches.map(textsOf)).toEqual([
+        expect(branches.map(listAnswers)).toEqual([
             ["1", "Any"],
             ["2", "1", "Any"],
         ]);
@@ -235,19 +241,19 @@ describe("an activity's answers", () => {
         expect(or.nextElementSibling).toBe(second);
     });
 
-    test("can't share a line with the Personas its view draws", () => {
+    test("can't sit beside the Personas its view draws", () => {
         const havePixie = { ...fixture.havePixie, answers: [2, 1] };
         const activity = new model.Compendium(havePixie);
 
-        const renderLine = () => {
+        const renderActivity = () => {
             render(Activity, { props: { activity }, context });
         };
 
-        expect(renderLine).toThrow('"Personas" has answers and children');
+        expect(renderActivity).toThrow('"Personas" has answers and children');
     });
 });
 
-describe("a completed line", () => {
+describe("a completed activity", () => {
     test("shows its first row", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi } });
@@ -272,52 +278,52 @@ describe("a completed line", () => {
     });
 });
 
-describe("giving an answer from its line", () => {
-    const line = fixture.firstWithSeveralAnswers;
-    const [answer] = line.answers;
+describe("an answer's checkbox", () => {
+    const activity = fixture.multiAnswerActivity;
+    const [answer] = activity.answers;
 
-    const answersOnLine = () => screen.getAllByRole("checkbox", { name: "1" });
+    const getCheckboxes = () => screen.getAllByRole("checkbox", { name: "1" });
 
     test("is marked once the answer is given", () => {
         page.data.game.answers.give(answer);
-        render(Activity, { props: { activity: line } });
+        render(Activity, { props: { activity } });
 
-        expect(answersOnLine()[0].checked).toBe(true);
+        expect(getCheckboxes()[0].checked).toBe(true);
     });
 
     test("gives the answer when it's marked", async () => {
-        render(Activity, { props: { activity: line } });
-        await fireEvent.click(answersOnLine()[0]);
+        render(Activity, { props: { activity } });
+        await fireEvent.click(getCheckboxes()[0]);
 
         expect(page.data.game.answers.isGiven(answer)).toBe(true);
     });
 
     test("leaves the next answer with the same words unmarked", async () => {
-        render(Activity, { props: { activity: line } });
-        await fireEvent.click(answersOnLine()[0]);
+        render(Activity, { props: { activity } });
+        await fireEvent.click(getCheckboxes()[0]);
 
-        expect(answersOnLine()[1].checked).toBe(false);
+        expect(getCheckboxes()[1].checked).toBe(false);
     });
 
     test("ungives the answer when it's cleared", async () => {
         page.data.game.answers.give(answer);
-        render(Activity, { props: { activity: line } });
-        await fireEvent.click(answersOnLine()[0]);
+        render(Activity, { props: { activity } });
+        await fireEvent.click(getCheckboxes()[0]);
 
         expect(page.data.game.answers.isGiven(answer)).toBe(false);
     });
 
-    test("leaves the line incomplete once every answer is given", async () => {
-        render(Activity, { props: { activity: line } });
+    test("leaves the activity incomplete once every answer is given", async () => {
+        render(Activity, { props: { activity } });
 
-        for (const checkbox of answersOnLine()) await fireEvent.click(checkbox);
+        for (const checkbox of getCheckboxes()) await fireEvent.click(checkbox);
 
-        expect(page.data.game.isCompleted(line)).toBe(false);
+        expect(page.data.game.isCompleted(activity)).toBe(false);
     });
 });
 
-describe("a line's steps", () => {
-    test("are each checked off by their words, in order", () => {
+describe("an activity's steps", () => {
+    test("each have a checkbox named by their words, in order", () => {
         render(Activity, { props: { activity: fixture.streetMusician } });
 
         const checkbox = (name) => screen.getByRole("checkbox", { name });
@@ -331,8 +337,8 @@ describe("a line's steps", () => {
     });
 });
 
-describe("a compendium's line", () => {
-    test("is checked off by its tag and words", () => {
+describe("a compendium activity", () => {
+    test("has a checkbox named by its tag and words", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const name = "persona Personas";
@@ -340,7 +346,7 @@ describe("a compendium's line", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("checks off each Persona to have by its name and level", () => {
+    test("has a checkbox for each Persona to have, by name and level", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const name = "Pixie Lvl 2";
@@ -348,7 +354,7 @@ describe("a compendium's line", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("is checked off once all its Personas are registered", () => {
+    test("has its checkbox checked once all its Personas are registered", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -358,7 +364,7 @@ describe("a compendium's line", () => {
         expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
     });
 
-    test("can't be checked off by hand", () => {
+    test("has a checkbox that can't be checked by hand", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const name = "persona Personas";
@@ -367,18 +373,18 @@ describe("a compendium's line", () => {
     });
 });
 
-describe("a fusion's line", () => {
+describe("a fusion activity", () => {
     const timeline = new Timeline([fixture.april21WithFusions]);
     const activity = timeline.activities.at(-1);
 
-    const jackFrostOnLine = () =>
+    const getJackFrostCheckbox = () =>
         screen.getByRole("checkbox", { name: "Jack Frost Lvl 8" });
 
     let showPopover;
 
     beforeEach(() => {
         page.data.timeline = timeline;
-        page.data.game = gameWith([...personas.keys()]);
+        page.data.game = buildGame([...personas.keys()]);
         context = filterContext(page.data.game);
     });
 
@@ -389,7 +395,7 @@ describe("a fusion's line", () => {
 
     afterEach(() => delete HTMLElement.prototype.showPopover);
 
-    test("is checked off by its tag and words", () => {
+    test("has a checkbox named by its tag and words", () => {
         render(Activity, { props: { activity }, context });
 
         const name = "fusion Personas to Fuse";
@@ -397,7 +403,7 @@ describe("a fusion's line", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("checks off each Persona to fuse by its name and level", () => {
+    test("has a checkbox for each Persona to fuse, by name and level", () => {
         render(Activity, { props: { activity }, context });
 
         const jackFrost = { name: "Jack Frost Lvl 8" };
@@ -411,7 +417,7 @@ describe("a fusion's line", () => {
         const { compendium } = page.data.game;
 
         render(Activity, { props: { activity }, context });
-        await fireEvent.click(jackFrostOnLine());
+        await fireEvent.click(getJackFrostCheckbox());
 
         expect(compendium.has(personas.get("Jack Frost"))).toBe(false);
     });
@@ -422,7 +428,7 @@ describe("a fusion's line", () => {
         compendium.register(personas.get("Pixie"));
         compendium.register(personas.get("Omoikane"));
         render(Activity, { props: { activity }, context });
-        await fireEvent.click(jackFrostOnLine());
+        await fireEvent.click(getJackFrostCheckbox());
 
         expect(compendium.has(personas.get("Jack Frost"))).toBe(true);
     });
@@ -432,15 +438,17 @@ describe("a fusion's line", () => {
 
         render(Activity, { props: { activity }, context });
 
-        expect(jackFrostOnLine().checked).toBe(true);
-        expect(jackFrostOnLine().getAttribute("aria-disabled")).toBe("false");
+        expect(getJackFrostCheckbox().checked).toBe(true);
+        expect(getJackFrostCheckbox().getAttribute("aria-disabled")).toBe(
+            "false",
+        );
     });
 
     test("shows a Persona's ingredients when it can't register it", async () => {
         render(Activity, { props: { activity }, context });
-        await fireEvent.click(jackFrostOnLine());
+        await fireEvent.click(getJackFrostCheckbox());
 
-        const ingredients = ingredientsOf("Jack Frost");
+        const ingredients = getIngredients("Jack Frost");
 
         expect(showPopover.mock.contexts).toEqual([ingredients]);
     });
@@ -468,18 +476,18 @@ describe("the ingredients of a Persona to fuse", () => {
 
     beforeEach(() => {
         page.data.timeline = timeline;
-        page.data.game = gameWith([...personas.keys()]);
+        page.data.game = buildGame([...personas.keys()]);
         context = filterContext(page.data.game);
     });
 
-    test("are its suggested recipes, led by the Personas line before", () => {
+    test("are its suggested recipes, led by the Personas activity before", () => {
         render(Activity, { props: { activity }, context });
 
-        const pairs = ingredientsOf("Jack Frost").querySelectorAll("pair");
-        const namesIn = (pair) =>
+        const pairs = getIngredients("Jack Frost").querySelectorAll("pair");
+        const listNames = (pair) =>
             [...pair.querySelectorAll("a")].map((a) => a.textContent);
 
-        expect([...pairs].map(namesIn)).toEqual([
+        expect([...pairs].map(listNames)).toEqual([
             ["Omoikane", "Silky"],
             ["Pixie", "Omoikane"],
             ["Nekomata", "Jack-o'-Lantern"],
@@ -489,24 +497,24 @@ describe("the ingredients of a Persona to fuse", () => {
     test("are headed by a link to the Persona's page", () => {
         render(Activity, { props: { activity }, context });
 
-        const header = ingredientsOf("Jack Frost").querySelector("header");
+        const header = getIngredients("Jack Frost").querySelector("header");
         const link = within(header).getByRole("link", { name: "Jack Frost" });
 
         expect(link.getAttribute("href")).toBe("#/personas/Jack Frost");
     });
 
     test("say so when no unlocked Personas make it yet", () => {
-        page.data.game = gameWith(["Jack Frost", "Omoikane"]);
+        page.data.game = buildGame(["Jack Frost", "Omoikane"]);
         render(Activity, { props: { activity }, context });
 
         const none = "No recipe yet with the Personas you've unlocked";
-        const ingredients = within(ingredientsOf("Jack Frost"));
+        const ingredients = within(getIngredients("Jack Frost"));
 
         expect(ingredients.getAllByText(none)).toHaveLength(1);
     });
 });
 
-describe("a Persona on a line", () => {
+describe("a Persona on an activity", () => {
     test("links to its page", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
@@ -516,8 +524,8 @@ describe("a Persona on a line", () => {
     });
 });
 
-describe("registering a Persona from its line", () => {
-    test("is checked off once the Persona is registered", () => {
+describe("a Persona's checkbox", () => {
+    test("is checked once the Persona is registered", () => {
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -527,7 +535,7 @@ describe("registering a Persona from its line", () => {
         expect(checkbox.checked).toBe(true);
     });
 
-    test("registers the Persona when it's checked off", async () => {
+    test("registers the Persona when it's checked", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         const checkbox = getPixieCheckbox();
@@ -537,7 +545,7 @@ describe("registering a Persona from its line", () => {
         expect(page.data.game.compendium.has(pixie)).toBe(true);
     });
 
-    test("keeps its line on the Schedule while its row closes", async () => {
+    test("keeps its activity on the Schedule while its row closes", async () => {
         const completedFilter = context.get(CompletedFilter.key);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -558,23 +566,23 @@ describe("registering a Persona from its line", () => {
         expect(page.data.game.compendium.has(pixie)).toBe(false);
     });
 
-    test("is checked off on every line that names its Persona", async () => {
+    test("is checked on every activity that names its Persona", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
-        const registeredOnLines = screen.getAllByRole("checkbox", {
+        const checkboxes = screen.getAllByRole("checkbox", {
             name: "Pixie Lvl 2",
         });
 
-        expect(registeredOnLines).toHaveLength(2);
+        expect(checkboxes).toHaveLength(2);
 
-        await fireEvent.click(registeredOnLines[0]);
+        await fireEvent.click(checkboxes[0]);
 
-        expect(registeredOnLines[1].checked).toBe(true);
+        expect(checkboxes[1].checked).toBe(true);
     });
 });
 
-describe("a Persona checked off on its line", () => {
+describe("a Persona with a checked checkbox", () => {
     test("is acquired from the start when it's registered", () => {
         page.data.game.compendium.register(pixie);
 
@@ -583,7 +591,7 @@ describe("a Persona checked off on its line", () => {
         expect(isAcquired(getPixieCheckbox())).toBe(true);
     });
 
-    test("stays on its line until its row has closed", async () => {
+    test("isn't acquired until its row has closed", async () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
 
         await fireEvent.click(getPixieCheckbox());

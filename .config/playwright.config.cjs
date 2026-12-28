@@ -22,7 +22,9 @@ module.exports = defineConfig({
 });
 
 function findPortFor(checkout) {
-    const ports = [1, 2, 3, 4, 5].map((attempt) => portOf(checkout, attempt));
+    const ports = [1, 2, 3, 4, 5].map((attempt) =>
+        suggestPort(checkout, attempt),
+    );
     const port = ports.find(isFree);
 
     if (port === undefined) {
@@ -32,7 +34,7 @@ function findPortFor(checkout) {
     return port;
 }
 
-function portOf(checkout, attempt) {
+function suggestPort(checkout, attempt) {
     const hash = createHash("sha256").update(`${checkout}#${attempt}`).digest();
 
     return 10000 + (hash.readUInt16BE() % 20000);

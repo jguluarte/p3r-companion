@@ -8,7 +8,7 @@ const PAIRS = EVERY_ARCANA.flatMap((first, i) =>
     EVERY_ARCANA.slice(i + 1).map((second) => [first, second]),
 );
 
-function refuseArcanaWithItself(chart, ctx) {
+function noTwinPairings(chart, ctx) {
     for (const arcana of EVERY_ARCANA) {
         if (chart[arcana]?.[arcana] !== undefined) {
             ctx.addIssue(`${arcana} is written with itself`);
@@ -49,6 +49,6 @@ const Results = z.partialRecord(Arcana, Arcana.nullable());
 
 // prettier-ignore
 export const Chart = z.partialRecord(Arcana, Results)
-    .superRefine(refuseArcanaWithItself)
+    .superRefine(noTwinPairings)
     .superRefine(requireEachPairOnce)
     .transform(fullChart);

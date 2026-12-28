@@ -21,22 +21,22 @@
     const timeSlots = $derived(day.timeSlots.filter(hasActivityToShow));
     const activitiesToShow = ({ activities }) => activities.filter(shouldShow);
 
-    const isShowingCompleted = $derived(filter.isShowingCompleted);
+    const isTodayExpanded = $derived(filter.isTodayExpanded);
     const count = $derived(filter.countCompleted(day));
 
     const buttonText = $derived(
-        isShowingCompleted ? "Hide completed"
-                           : `Show completed (${count})`
+        isTodayExpanded ? "Hide completed"
+                        : `Show completed (${count})`
     );
 
     const onclick = () =>
-        isShowingCompleted ? filter.hideCompleted() : filter.showCompleted();
+        isTodayExpanded ? filter.hideCompleted() : filter.showCompleted();
 
 </script>
 
 {#snippet showCompleted()}
     {#if filter.shouldOfferShowCompleted(day)}
-        <button aria-expanded={isShowingCompleted} {onclick}>
+        <button aria-expanded={isTodayExpanded} {onclick}>
             {buttonText}
         </button>
     {/if}

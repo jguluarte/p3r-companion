@@ -19,11 +19,11 @@
         ...defaultView(),
     });
 
-    const isFusionLine = (line) => "fusions" in line;
+    const hasFusions = (rawActivity) => "fusions" in rawActivity;
 
-    const fusion = findScheduleDay(isFusionLine);
+    const fusion = findScheduleDay(hasFusions);
 
-    const { date, time } = findScheduleEntry(isFusionLine);
+    const { date, time } = findScheduleEntry(hasFusions);
     const isOnFusionNight = (entry) =>
         entry.date.getTime() === date.getTime() && entry.time === time;
 
@@ -37,7 +37,7 @@
     const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
     const omoikaneRegistered = { persona: ["Omoikane"] };
 
-    const onFuseLine = ({ save, day = fusion } = {}) => {
+    const createParameters = ({ save, day = fusion } = {}) => {
         const timeline = new Timeline([day]);
         const page = { data: { timeline } };
 
@@ -51,7 +51,7 @@
 
 <Story
     name="Default"
-    parameters={onFuseLine()}
+    parameters={createParameters()}
     beforeEach={loadGame}
     asChild
 >
@@ -62,7 +62,7 @@
 
 <Story
     name="Has required ingredients"
-    parameters={onFuseLine({ save: ingredientsRegistered })}
+    parameters={createParameters({ save: ingredientsRegistered })}
     beforeEach={loadGame}
     asChild
 >
@@ -73,7 +73,10 @@
 
 <Story
     name="Jack Frost needs 'Pixie' to fuse"
-    parameters={onFuseLine({ save: omoikaneRegistered, day: fusionNight })}
+    parameters={createParameters({
+        save: omoikaneRegistered,
+        day: fusionNight,
+    })}
     beforeEach={loadGame}
     asChild
 >
