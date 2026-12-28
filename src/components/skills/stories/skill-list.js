@@ -65,9 +65,9 @@ class SkillLayout extends CheckedLayout {
     }
 }
 
-class SkillNarrowerThanPhoneWide extends SkillLayout {
+class SkillNarrowerThanTablet extends SkillLayout {
     static get screen() {
-        return narrowerThan("--phone-wide");
+        return narrowerThan("--tablet");
     }
 
     get checks() {
@@ -86,9 +86,9 @@ class SkillNarrowerThanPhoneWide extends SkillLayout {
     }
 }
 
-class SkillWiderThanPhoneWide extends SkillLayout {
+class SkillWiderThanTablet extends SkillLayout {
     static get screen() {
-        return widerThan("--phone-wide");
+        return widerThan("--tablet");
     }
 
     get checks() {
@@ -104,7 +104,7 @@ class SkillWiderThanPhoneWide extends SkillLayout {
     }
 }
 
-const narrowestFirst = [SkillNarrowerThanPhoneWide, SkillWiderThanPhoneWide];
+const narrowestFirst = [SkillNarrowerThanTablet, SkillWiderThanTablet];
 
 export function listOnThisScreen(root, skills) {
     const Skill = narrowestFirst.find(fitsThisScreen);

@@ -97,11 +97,15 @@
     </Layout>
 {/snippet}
 
-<Story name="Default" play={listPassesItsLayoutChecks} />
+<Story
+    name="Default"
+    tags={["testedOnExtraScreens"]}
+    play={listPassesItsLayoutChecks}
+/>
 
 <Story
     name="The longest name, type, cost and description"
-    tags={["!dev"]}
+    tags={["!dev", "testedOnExtraScreens"]}
     parameters={longestTexts}
     play={listPassesItsLayoutChecks}
 />
