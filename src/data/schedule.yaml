@@ -604,6 +604,8 @@
       rank: 6
       answers: [2]
   evening:
+    - request: 17
+      text: Accept the Elizabeth request and create an Oberon with Mazio
     - type: stat
       stat: academics
       location: strip mall
@@ -921,7 +923,8 @@
 
 - date: 2009-06-13
   after_school:
-    - request: 24
+    - id: 6-13_after-school_request_24
+      request: 24
       text: Accept the Elizabeth request and create a Persona at level 23+
     - type: social
       arcana: moon
@@ -1725,6 +1728,8 @@
       text: Accept Yuko's phone invite
       answers: [3]
   evening:
+    - request: 35
+      text: Accept the Elizabeth request and create a Mothman with Agilao
     - type: social
       arcana: devil
       text: Tanaka
@@ -2532,6 +2537,8 @@
       rank: 8
       answers: [2, 2]
   evening:
+    - request: 63
+      text: Accept the Elizabeth request and create a Rangda at level 54+
     - flags: [hangout]
       text: Read with Fuuka
 
@@ -3262,6 +3269,10 @@
       location: tartarus
       sub_location: 197F
       text: Open the deepest Monad Passage chest
+    - id: 11-28_lily-petal
+      location: tartarus
+      sub_location: 193F
+      text: Defeat the Necromachinery for the Lily Petal
     - id: 11-28_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -3316,6 +3327,9 @@
     - character: ryoji
       episode: 3
   evening:
+    - request: 72
+      text: >-
+        Accept the Elizabeth request and create a Daisoujou with Regenerate 3
     - flags: [hangout]
       text: "Fuuka: garden with her"
 
@@ -3600,6 +3614,10 @@
       location: tartarus
       sub_location: 225F
       text: Open the deepest Monad Passage chest
+    - id: 12-23_phoenix-tail
+      location: tartarus
+      sub_location: 225F
+      text: Defeat the Minotaur Nulla for the Phoenix Tail
     - id: 12-23_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -3686,6 +3704,9 @@
       location: paulownia mall
       text: Part-time job or treatment
   evening:
+    - id: 12-30_request-87
+      request: 87
+      text: Accept the Elizabeth request and create a Loki at level 75+
     - story: true
       text: Story event
       trophy: A Newfound Strength

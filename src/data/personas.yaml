@@ -1164,6 +1164,9 @@
 - name: King Frost
   arcana: emperor
   level: 34
+  prerequisite:
+    # Sugar Key
+    activity: 6-13_after-school_request_24
   stats:
     strength: 18
     magic: 31
@@ -1182,6 +1185,7 @@
   sources:
     - https://samurai-gamers.com/persona-3-reload/p3re-king-frost-persona-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439593
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Naga Raja
   arcana: emperor
   level: 43
@@ -3573,6 +3577,8 @@
 - name: Lilith
   arcana: devil
   level: 65
+  prerequisite:
+    activity: 11-28_lily-petal
   heart_item: Soul Sea Drop
   stats:
     strength: 35
@@ -3596,6 +3602,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/442853
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/harabah-i
 - name: Abaddon
   arcana: devil
   level: 76
@@ -3825,6 +3832,9 @@
     - Jikokuten
     - Koumokuten
     - Bishamonten
+  prerequisite:
+    # Masakados
+    activity: 12-30_request-87
   heart_item: Emperor's Sake Cup
   stats:
     strength: 67
@@ -3851,6 +3861,7 @@
     - https://www.powerpyx.com/persona-3-reload-full-persona-compendium/
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 - name: Shiva
   arcana: tower
   level: 82
@@ -4075,6 +4086,8 @@
 - name: Houou
   arcana: star
   level: 70
+  prerequisite:
+    activity: 12-23_phoenix-tail
   heart_item: Soul Sea Drop
   stats:
     strength: 35
@@ -4100,6 +4113,7 @@
     - https://game8.co/games/Persona-3-Reload/archives/443643
     - https://primagames.com/tips/all-heart-items-in-persona-3-reload-listed-p3r
     - https://dotesports.com/persona/guides/persona-3-reload-all-heart-items-and-how-to-get-them
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/harabah-ii
 - name: Saturnus
   arcana: star
   level: 76
