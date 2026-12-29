@@ -26,6 +26,8 @@
 
     const loadGame = prepareGame({ arcanaChart });
 
+    export { log, loadGame, renderPage, schedulePage };
+
     const { Story } = defineMeta({
         title: "schedule",
         render: renderPage,
