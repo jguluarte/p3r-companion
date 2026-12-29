@@ -144,12 +144,22 @@ split is what makes that possible. His words: "we shouldn't require full
 playwright tests for everything. We should be able to unit test quite a bit of
 things, and then augment with a smoke test, and specific things which require
 a full browser". Each Storybook story is one variation of a component's state,
-such as the Fusion tab selected. There are no per-size stories; he picks the
-size himself from the toolbar's viewport menu: "just give me the `any size`
-version and allow me to set it myself. That way each entry underneath a section
-is each variation thereof". `make test-integration` is the page's smoke test in
-a real browser; whether Storybook makes it unneeded is open with him: "I think the smoke tests might
-not be needed now that we have storybook?"
+such as the Fusion tab selected, and he picks the size himself from the
+toolbar's viewport menu: "just give me the `any size` version and allow me to
+set it myself. That way each entry underneath a section is each variation
+thereof".
+
+Only the layout tests have a story per device, for the devices he has: his
+iPhone, his 11" iPad Pro, and the computer, with no size set. "I never wanted
+the "in between" layouts tested." No tag or name describes a width. These
+tests are `TestCase` classes, `unittest`'s shape, with a `test_` method for
+each thing checked, first built with him in #392.
+
+`make test-smoke` is the page's smoke test: it opens the page that ships in a
+real browser, before a deploy. `make test-integration` runs the same tests on
+a page built from the small set of test data. Whether Storybook makes them
+unneeded is open with him: "I think the smoke tests might not be needed now
+that we have storybook?"
 
 Every Storybook story passes. A story is a test, so a PR that touches stories
 isn't ready while any story fails, in Storybook or under the story tests:

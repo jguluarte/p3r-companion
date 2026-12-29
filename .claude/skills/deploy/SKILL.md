@@ -2,7 +2,7 @@
 name: deploy
 description: >-
   Publishes the P3 Reload companion page: runs the unit tests, lint and the
-  build, and publishes `dist/index.html` as a new version of the page's
+  smoke test, and publishes `dist/index.html` as a new version of the page's
   artifact. Run by Coder after Justin's approved PRs merge, or by hand
   ("/deploy").
 ---
@@ -13,8 +13,9 @@ description: >-
    clean tree. Start on an integration branch instead only when
    `.claude/CLAUDE.md`, under "Main and integration branches", says the
    published page is built from it.
-2. Run `make test-unit`, `make lint` and `make build`; the environment comes from
-   direnv. If any fails, stop and report the failures; publish nothing.
+2. Run `make test-unit`, `make lint` and `make test-smoke`, which builds `dist/`
+   and tests that page in a real browser; the environment comes from direnv.
+   If any fails, stop and report the failures; publish nothing.
 3. Read the claude-artifacts guide's `pages` topic if not yet read this
    session.
 4. Call `get_artifact` on slug `522e21df-0cd2-496e-a0b5-ca597ba11155`
