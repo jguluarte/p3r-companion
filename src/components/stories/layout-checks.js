@@ -28,6 +28,13 @@ const countLines = (rects) => {
     return lines;
 };
 
+class Point {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+    }
+}
+
 class Box {
     constructor(element) {
         this.element = element;
@@ -44,8 +51,11 @@ class Box {
         return this.bottom - this.top;
     }
 
-    get center() {
-        return (this.left + this.right) / 2;
+    center() {
+        const x = (this.left + this.right) / 2;
+        const y = (this.top + this.bottom) / 2;
+
+        return new Point(x, y);
     }
 
     isAdjacentTo(other) {
@@ -133,7 +143,7 @@ export class EdgeAlignRightWhenNotAdjacent extends EdgeAlignRight {
 
 export class IsCentered extends LayoutCheck {
     describeFailure(box, frame) {
-        const offset = box.center - frame.center;
+        const offset = box.center().x - frame.center().x;
 
         if (Math.abs(offset) <= HALF_PIXEL) return;
 
@@ -375,13 +385,23 @@ export class IsAdjacent extends LayoutCheck {
 
 export class IsHoverable extends LayoutCheck {
     describeFailure(box) {
-        const x = (box.left + box.right) / 2;
-        const y = (box.top + box.bottom) / 2;
+        const { scrollX, scrollY } = window;
+
+        this.#scrollTo(box.center());
+
+        const scrolledBox = new Box(box.element);
+        const { x, y } = scrolledBox.center();
         const hovered = document.elementFromPoint(x, y);
+
+        window.scrollTo(scrollX, scrollY);
 
         if (box.element.contains(hovered)) return;
 
-        return `${box.name} can't be hovered at its middle`;
+        return `${box.name} can't be hovered at its center`;
+    }
+
+    #scrollTo(point) {
+        window.scrollBy(0, point.y - window.innerHeight / 2);
     }
 }
 
