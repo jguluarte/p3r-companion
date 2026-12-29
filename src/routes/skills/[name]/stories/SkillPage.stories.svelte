@@ -21,11 +21,14 @@
     ];
 
     const skillPage = { route: { id: "/skills/[name]" } };
+    const loadGame = prepareGame({ personas, schedule: april21.activities });
+
+    export { loadGame, skillPage, detailPage, renderPage };
 
     const { Story } = defineMeta({
         title: "skills/detail",
         render: renderPage,
-        beforeEach: prepareGame({ personas, schedule: april21.activities }),
+        beforeEach: loadGame,
         ...defaultView({
             sveltekit_experimental: { state: { page: skillPage } },
         }),
