@@ -13,6 +13,7 @@
 
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { prepareGame } from "@components/stories/game.js";
     import { listOnThisScreen } from "@components/skills/stories/skill-list.js";
     import {
         nameLength,
@@ -52,12 +53,14 @@
     const { Story } = defineMeta({
         title: "skills",
         render: renderPage,
+        beforeEach: prepareGame(),
         ...defaultView({
             sveltekit_experimental: { state: { page: skillsPage } },
         }),
     });
 
     const longestTexts = {
+        save: { show_all_personas: true },
         sveltekit_experimental: {
             state: { page: { data: { skills: longestSkills } } },
         },

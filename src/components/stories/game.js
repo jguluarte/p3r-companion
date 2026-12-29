@@ -8,6 +8,7 @@ export function prepareGame(gameData) {
 
         data.game = new Game({
             personas: [...data.personas.values()],
+            skills: [...data.skills.values()],
             schedule: data.timeline.activities,
             ...gameData,
             saveFile,

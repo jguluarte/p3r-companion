@@ -49,6 +49,39 @@ describe("skills.yaml", () => {
 
         expect(unlearned, "skills no moveset has").toEqual([]);
     });
+
+    test("has two Personas unlock each Theurgy", () => {
+        const theurgies = Object.keys(skills).filter(isTheurgy);
+
+        const countUnlockers = (name) =>
+            new Set(skills[name].prerequisite?.personas).size;
+        const unpaired = theurgies.filter((name) => countUnlockers(name) !== 2);
+
+        expect(unpaired, "Theurgies without two Personas").toEqual([]);
+    });
+
+    test("names only Personas personas.yaml has", () => {
+        const prerequisites = Object.values(skills).map(getPrerequisites);
+
+        const named = prerequisites.flatMap((entry) => entry.personas ?? []);
+        const known = personas.map(({ name }) => name);
+
+        const unknown = missing(named, known);
+
+        expect(unknown, "Personas personas.yaml doesn't have").toEqual([]);
+    });
+
+    test("names only activities the Schedule has", () => {
+        const { activities } = Timeline.fromYAML(schedule);
+        const prerequisites = Object.values(skills).map(getPrerequisites);
+
+        const named = prerequisites.flatMap((entry) => entry.activity ?? []);
+        const known = activities.map(({ id }) => id);
+
+        const unknown = missing(named, known);
+
+        expect(unknown, "activities the Schedule doesn't have").toEqual([]);
+    });
 });
 
 describe("personas.yaml", () => {

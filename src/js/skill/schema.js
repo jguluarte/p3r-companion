@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { Prerequisite } from "@js/core/schema.js";
 import { RESOURCE, SKILL_TYPE } from "@constants";
 
 const parseSP = (text) => ({
@@ -28,6 +29,7 @@ export const Skill = z.object({
     type: z.enum(SKILL_TYPE),
     cost: Cost.optional(),
     description: z.string().optional(),
+    prerequisite: Prerequisite.default({}),
 }).refine(
     ({ type, cost }) => type === SKILL_TYPE.passive || cost,
     { error: "a skill that isn't passive needs its cost" },

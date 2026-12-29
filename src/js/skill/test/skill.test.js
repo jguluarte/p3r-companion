@@ -106,6 +106,27 @@ describe("whether a skill is a party member's skill", () => {
     });
 });
 
+describe("a skill's prerequisites", () => {
+    test("are none where the data gives none", () => {
+        const { prerequisites } = Skill.fromYAML("Agi", agi);
+
+        expect(prerequisites).toEqual({});
+    });
+
+    test("name the Personas that unlock it", () => {
+        const prerequisite = { personas: ["Orpheus", "Apsaras"] };
+        const cadenza = {
+            type: SKILL_TYPE.recovery,
+            cost: "Theurgy gauge",
+            prerequisite,
+        };
+
+        const { prerequisites } = Skill.fromYAML("Cadenza", cadenza);
+
+        expect(prerequisites.personas).toEqual(["Orpheus", "Apsaras"]);
+    });
+});
+
 describe("a skill's description", () => {
     test("is left out where no source gives it", () => {
         const { description, ...skill } = agi;

@@ -65,7 +65,7 @@
     }
 
     const skills = $derived(
-        [...data.skills.values()]
+        data.game.skills
             .filter(typeFilter)
             .filter(searchFilter)
             .sort(inSortOrder),
