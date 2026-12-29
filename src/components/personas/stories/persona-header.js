@@ -60,13 +60,13 @@ class PersonaHeaderTest extends LayoutTest {
             new StaysOnOneLine(this.arcana),
             new StaysOnOneLine(this.level),
 
+            new DoesNotBreakWords(this.name),
             new MatchesLineHeight(this.card, this.name),
         ];
     }
 }
 
-// FIXME: DoesNotBreakWords on the name and StaysOnOneLine on the heart item
-// are left out: in the card the longest word breaks mid-word, and the
+// FIXME: StaysOnOneLine on the heart item is left out: in the card the
 // longest heart item takes two lines
 class HeaderWiderThanTabletWide extends PersonaHeaderTest {
     static get screen() {
@@ -81,8 +81,6 @@ class HeaderAbovePanel extends PersonaHeaderTest {
             ...this.#tabChecks,
             ...this.#profileChecks,
             ...this.#heartItemChecks,
-
-            new DoesNotBreakWords(this.name),
         ];
     }
 

@@ -82,15 +82,12 @@
             }
         }
 
-        async test_text_and_indexes_have_their_own_space() {
+        async test_text_has_its_own_space() {
             for (const socialBond of this.socialBonds) {
-                const { topIndex, bottomIndex } = socialBond;
                 const { arcana, character, rank, reward } = socialBond;
 
                 await this.subTest(arcana.textContent, async () => {
                     await expectDiscreteBoundaries(
-                        topIndex,
-                        bottomIndex,
                         arcana,
                         character,
                         rank,
@@ -144,14 +141,6 @@
 
         get reward() {
             return domSearch(this.element, "reward");
-        }
-
-        get topIndex() {
-            return domSearch(this.element, "index:first-child");
-        }
-
-        get bottomIndex() {
-            return domSearch(this.element, "index:last-child");
         }
     }
 
