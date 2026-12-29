@@ -57,7 +57,8 @@ Main is the base for all work, and the published page is built from it.
 One integration branch is open: `upgrade-sveltekit-3`, for SvelteKit 3,
 Storybook 11, Vite 8 and what they need, "so it all lands at once". Only that
 upgrade's PRs go into it; all other work goes to main. It takes main in
-regularly, and merges once a Storybook release has the page data fix.
+regularly. Its `@storybook/sveltekit` is our own build with the page data fix,
+a file in `vendor/` kept in Git LFS, until a Storybook release has that fix.
 
 A change to the save's shape carries its migration in the same PR, so his
 saved data survives every change.
