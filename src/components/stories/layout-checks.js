@@ -129,6 +129,19 @@ export class EdgeAlignRight extends LayoutCheck {
     }
 }
 
+export class EdgeAlignLeft extends LayoutCheck {
+    describeFailure(box, other) {
+        const offset = box.left - other.left;
+
+        if (Math.abs(offset) <= HALF_PIXEL) return;
+
+        const side = offset > 0 ? "past" : "before";
+        const start = `${px(offset)} ${side} ${other.name}'s left edge`;
+
+        return `${box.name} starts ${start}`;
+    }
+}
+
 export class EdgeAlignRightWhenNotAdjacent extends EdgeAlignRight {
     constructor(box, { to, within }) {
         super(box, within, to);
@@ -284,26 +297,6 @@ export class AlignsBaselinesWhenAdjacent extends LayoutCheck {
         emptyInlineBlock.remove();
 
         return baseline;
-    }
-}
-
-export class EdgeAlignLeftWhenWrapped extends LayoutCheck {
-    constructor(box, { below, within }) {
-        super(box, below, within);
-    }
-
-    describeFailure(box, above, frame) {
-        const isWrapped = box.top > above.bottom - HALF_PIXEL;
-
-        if (!isWrapped) return;
-
-        const offset = box.left - frame.left;
-
-        if (Math.abs(offset) <= HALF_PIXEL) return;
-
-        const start = `${px(offset)} off ${frame.name}'s left edge`;
-
-        return `${box.name}, wrapped under ${above.name}, starts ${start}`;
     }
 }
 

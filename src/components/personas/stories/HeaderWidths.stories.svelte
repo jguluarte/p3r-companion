@@ -116,12 +116,9 @@
         }
 
         async test_arcana_is_at_the_left_edge() {
-            const { element, name, arcana } = this.header;
+            const { element, arcana } = this.header;
 
-            await expect(arcana).toAlignLeftWhenWrapped({
-                below: name,
-                within: element,
-            });
+            await expect(arcana).toAlignLeftWith(element);
         }
 
         async test_level_is_beside_the_arcana() {
@@ -157,7 +154,7 @@
         }
     }
 
-    class iPhoneNoHeartItemTestCase extends iPhoneTestCase {
+    class iPhoneWithoutHeartItemTestCase extends iPhoneTestCase {
         async test_level_is_at_the_right_edge() {
             const { element, level } = this.header;
 
@@ -183,16 +180,14 @@
         }
     }
 
-    // FIXME: the longest heart item takes two lines, so no test expects one
+    // FIXME: on the wide card the longest heart item takes two lines. Expect it
+    // to fit on one once it does.
     class ComputerTestCase extends HeaderTestCase {
         async test_arcana_is_below_the_name() {
             const { element, name, arcana } = this.header;
 
             await expect(arcana).toBeBelow(name);
-            await expect(arcana).toAlignLeftWhenWrapped({
-                below: name,
-                within: element,
-            });
+            await expect(arcana).toAlignLeftWith(element);
         }
 
         async test_level_and_heart_item_are_below_the_arcana() {
@@ -267,11 +262,11 @@
 />
 
 <Story
-    name="iPhone, no heart item"
+    name="iPhone, without a heart item"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: fixture.pixie.name }}
-    play={storyTest(iPhoneNoHeartItemTestCase)}
+    play={storyTest(iPhoneWithoutHeartItemTestCase)}
 />
 
 <Story
@@ -325,5 +320,5 @@
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: longestWord.name }}
-    play={storyTest(iPhoneNoHeartItemTestCase)}
+    play={storyTest(iPhoneWithoutHeartItemTestCase)}
 />
