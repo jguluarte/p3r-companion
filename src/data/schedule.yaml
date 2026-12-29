@@ -1857,8 +1857,8 @@
 
 - date: 2009-08-15
   daytime:
-    - location: school
-      text: Summer school
+    - <<: *summer_school
+      id: 8-15_daytime_school
   evening:
     - type: social
       arcana: devil
@@ -2011,7 +2011,7 @@
   daytime:
     - request: 58
       flags: [missable]
-      text: The request chain
+      text: Accept the Elizabeth request
     - id: 8-27_station-alley
       request: 58
       text: Station alley man
