@@ -268,39 +268,13 @@ Most of the gain is in the tests that load the whole page. Measured before
 building it, the unit and story tests gained almost nothing, so measure first:
 the smaller the data, the less this is worth.
 
-## Layout tests, one per device
-
-A layout test opens a page in a real browser and asserts what the eye would
-check: a name isn't cut off, two cells don't overlap, a row stays on one line.
-It runs on the devices the page is used on, and no others. Here that is a
-phone, a tablet and the computer. Six more widths in between were tested for a
-while, and nobody had asked for them: taking them out cut the story tests from
-24 seconds to 13.
-
-They took three tries. First each check was a class, listed in an array and
-run by a loop elsewhere, so a reader couldn't see what a test did. He asked
-"Why aren't there expectations that are more intentionally invoked?" What he
-settled on, in 68d11777, has two parts:
-
-### A `TestCase`, in `unittest`'s shape
-
-`src/components/stories/test-case.js` finds a class's `test_` methods and runs
-each as a named step. A device that lays out differently is a child class. A
-story picks its class and its device.
-
-### Matchers that say what's meant
-
-`src/components/stories/layout-matchers.js` holds one function per
-expectation, so a test reads `expect(cost).not.toBeWrapped()`. Before writing
-one, see if an existing matcher does it with other objects passed in.
-
 ## Noticing the drift
 
 A test that prints instead of asserting. A second runner added because the
 first can't reach something. A test that has to build the whole page to check
 one rule, which is a design problem more than a test problem (see
 `write-testable-code.md`). Data that is only checked when the page happens to
-show it. A layout test at a width no device of the player's has.
+show it.
 
 ## Where it stops
 

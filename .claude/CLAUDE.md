@@ -62,66 +62,31 @@ in `vendor/` and kept in Git LFS. It goes once a Storybook release has the fix.
 A change to the save's shape carries its migration in the same PR, so his
 saved data survives every change.
 
-### When a body of work is below the bar
-
-A large body of work that is usable but below his bar lives on an
-integration branch, as the redesign did: "The quality of this work is not up
-to snuff - as such cannot merge to main. But I can't keep this single PR open
-like this to get it all fixed. So....we treat it as the integration branch."
-
-While one is open, this file names it, and:
-
-- Cleanups, follow-ups, design picks and the fixes from his review land as
-  PRs into it.
-- Each spot he comments on in review is marked in the code with a FIXME or
-  TODO until its fix lands.
-- The published page is built from it: "I want it deployed because, well,
-  its interface is dope and I think it is usable enough."
-- His saved data has to survive the move to main: "Make sure we have
-  something in place such that when we roll over into main...that my saved
-  data transitions correctly."
-
-It merges to main only when he says its quality is there. Before that, its
-work is retold as intentional commits on a fresh branch from main. He reads
-that branch as a PR, and it merges as a merge commit that keeps them.
+A large body of work that is usable but below his bar goes on an integration
+branch, named here while it's open, as
+`.claude/learnings/working/keep-main-sacred-with-an-integration-branch.md`
+says. It merges to main only when he says its quality is there.
 
 ## Merging
 
-These checks hold for a PR into main and for one into an integration
-branch; its base is the branch it merges into.
+These checks hold for a PR into main or into an integration branch.
 
-A PR reaches his review only when its diff on GitHub, against its base, holds
-only its own change. While GitHub shows other work in it (a PR retargeted to a
-base that hasn't caught up, a stale base, a stacked base not yet merged), it
-stays draft and off his list. #309, retargeted to main before the integration
-branch merged, showed him 200+ files: "..... god damnit. do NOT give me PRs
-when they're in that state".
+A PR reaches his review only when its diff on GitHub holds only its own
+change. While it shows other work (a stale base, a stacked base not yet
+merged), it stays draft and off his list: "do NOT give me PRs when they're in
+that state".
 
-His review comes first. Then a PR merges only once two checks pass on its
-latest commit: the full suite (unit, lint, build, smoke, stories) run locally
-on it merged with its current base, run again if the PR or its base changes;
-and a real run of CI's Lint job.
+His review comes first. Then it merges once the full suite (unit, lint, build,
+smoke, stories) passes locally on it merged with its current base, run again
+if either changes, and GitHub's four required checks pass on its head:
 
-CI's Lint job skips a draft PR, and marking the PR ready runs it: "Marking a
-PR ready is what fires the job." A green or skipped Lint on a draft means CI
-hasn't linted it: "A skipped lint run doesn't count as a pass, even though
-GitHub reports it as one."
+- `lint`, `test-unit` and `test-integration` run in CI, only once the PR is
+  marked ready. A skipped check on a draft isn't a pass.
+- `test-story` runs only on his Mac, whose fonts the layout tests depend on.
+  `make test-story-with-gh-report` runs it and posts a pass to the PR.
 
-A ruleset on main requires four checks: `lint`, from CI's Lint workflow;
-`test-unit` and `test-integration`, which CI's Test workflow runs as parallel
-jobs on a ready PR; and `test-story`, which CI doesn't run. GitHub blocks a
-PR's merge until all four pass on its head.
-
-The story tests run only on his Mac, since the stories' layout checks hold
-only with his Mac's fonts: "yeah just make those a local run. if it needs to
-run on my browser, that's fine." `make test-story-with-gh-report` runs them
-and, on a pass, posts `test-story` to the PR's head commit; a story failure
-posts nothing. So a PR can't merge until a local story run has passed on its
-head.
-
-The repository admin is on the bypass list so `.claude/`
-changes go straight to main. Agents never use `--admin` or any other bypass to
-merge a PR: a PR merges only when GitHub lets it through.
+`.claude/` changes go straight to main through the admin bypass. A PR never
+does: agents don't use `--admin` or any other bypass to merge one.
 
 ## Page comments
 
@@ -139,75 +104,49 @@ it, as "Showing him pages" in `~/.claude/CLAUDE.md` says.
 
 ## How the page is tested
 
-Most behaviour gets unit tests that run without a browser; the component
-split is what makes that possible. His words: "we shouldn't require full
-playwright tests for everything. We should be able to unit test quite a bit of
-things, and then augment with a smoke test, and specific things which require
-a full browser". Each Storybook story is one variation of a component's state,
-such as the Fusion tab selected, and he picks the size himself from the
-toolbar's viewport menu: "just give me the `any size` version and allow me to
-set it myself. That way each entry underneath a section is each variation
-thereof".
+Most behaviour gets unit tests that run without a browser: "we shouldn't
+require full playwright tests for everything."
 
-Only the layout tests have a story per device, for the devices he has: his
-iPhone, his 11" iPad Pro, and the computer, with no size set. "I never wanted
-the "in between" layouts tested." No tag or name describes a width. These
-tests are `TestCase` classes, `unittest`'s shape, with a `test_` method for
-each thing checked. Their expectations are the matchers in
-`src/components/stories/layout-matchers.js`, whose names he settled: keep
-them as they are, `alignedWith` and `containedInside` included. A
-variable is named for the Persona or skill it holds, such as `arsene`, since
-the story's name says the point of the case.
+`make test-smoke` opens the page that ships in a real browser, before a
+deploy. `make test-integration` runs the same tests on a page built from the
+small set of test data. Whether Storybook makes them unneeded is open with
+him.
 
-`make test-smoke` is the page's smoke test: it opens the page that ships in a
-real browser, before a deploy. `make test-integration` runs the same tests on
-a page built from the small set of test data. Whether Storybook makes them
-unneeded is open with him: "I think the smoke tests might not be needed now
-that we have storybook?"
+The data tests check the full data: "it makes sure everything fits where it is
+supposed to". Fixtures and stories load from the YAML, the earliest game data
+there is and only enough for the test. Hand-built data is only for a branch
+changing something not yet in the schema or data, and only temporarily.
 
-Every Storybook story passes. A story is a test, so a PR that touches stories
-isn't ready while any story fails, in Storybook or under the story tests:
-"also the stories aren't passing - please also make sure they do (that's
-definingly part of the point, right)?"
+### Stories
+
+Each story is one variation of a component's state, and earns its place by
+looking different; a check that only proves logic is a unit test. He picks the
+size himself from the toolbar's viewport menu.
+
+A story is a test, so a PR isn't ready while any story fails.
 
 A story's name says what is unique about it, as literally as the condition
-that makes it, such as "setting.showCompleted = true;". A section needn't open
-with a Default story: "I think it also doesn't have to start with
-"default"....just describing what is unique about that test". Where a
-component has several kinds of story, they group into nested folders: "also
-probably use more folders...?"
+that makes it, such as "setting.showCompleted = true;". No Default story is
+needed. A component with several kinds of story groups them in nested folders.
 
-A story earns its place by showing something that looks different; a check
-that only proves logic is a unit test. Of the Schedule stories: "it definitely
-doesn't pass the ((stoned knowability)) test. So. Improvements are required".
+A story of a page's full content shows the page's header above it; a story of
+a single component doesn't.
 
-Any check an agent would otherwise repeat by hand, such as a QA pass looking
-at a view, is a test instead, and a new kind of check gets written as a test
-when it turns out to be needed. His words: "agents doing QA pass on everything
-is so time intensive....that's one of the biggest reasons we make tests! When
-we figure out we need another one, we make it. That way it isn't "manually
-checking things"" How a view lays out at a given width is one such check, made
-by a browser test, not by eye: a long name that wraps or clips, elements that
-overlap, a row that should stay on one line. The test asserts each at the
-widths that matter: "write tests for this! There should be a way to
-programatically determine most things are rendering correctly."
+### Layout tests
 
-A story that renders a page's full content shows the page's header above it,
-as the Persona detail stories do; a story of a single component doesn't. His
-words: "If the content being rendered out is in full page context, it should
-have the header".
+Any check an agent would otherwise repeat by hand, such as looking at a view,
+is a test instead: "That way it isn't "manually checking things"". How a view
+lays out is one: a name that wraps or clips, elements that overlap.
 
-The data tests check that every data file fits where it is supposed to, once
-everything is loaded: "The data tests are important now too - it makes sure
-everything fits where it is supposed to - provided everything is loaded."
+Only the layout tests have a story per device, for the three he has: his
+iPhone, his 11" iPad Pro, and the computer, with no size set. "I never wanted
+the "in between" layouts tested." No tag or name describes a width.
 
-Fixtures and Storybook stories load from the YAML, only enough for the tests:
-"I just am starting to notice the repo has bloat, and I think the fixtures are
-part of it." They pick the earliest available game data, so a Social test uses
-the first two bonds; names may be massaged slightly. This holds while the data
-tests load every object through zod's schema without error. Hand-built data is
-only for a branch changing something not yet in the schema or data, and only
-temporarily. He finds the same reasonable for dos2, whose core data is static.
+They are `TestCase` classes, `unittest`'s shape, with a `test_` method for each
+thing checked. The matchers in `src/components/stories/layout-matchers.js` keep
+the names he settled, `alignedWith` and `containedInside` included. A variable
+is named for the Persona or skill it holds, such as `arsene`, since the story's
+name says the point of the case.
 
 ## The Svelte page's shape
 
