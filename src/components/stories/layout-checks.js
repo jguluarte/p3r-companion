@@ -345,10 +345,8 @@ export class HasVerticalGap extends HasGap {
     }
 }
 
-export class MatchesHeightWhenAdjacent extends LayoutCheck {
+export class MatchesHeight extends LayoutCheck {
     describeFailure(box, other) {
-        if (!box.isAdjacentTo(other)) return;
-
         const offset = box.height - other.height;
 
         if (Math.abs(offset) <= HALF_PIXEL) return;
