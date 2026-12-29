@@ -2009,18 +2009,11 @@
     - request: 58
       flags: [missable]
       text: Accept the Elizabeth request
-    - id: 8-27_station-alley
-      request: 58
-      text: Station alley man
-    - id: 8-27_man-outside
-      request: 58
-      text: Man outside
-    - id: 8-27_strip-mall
-      request: 58
-      text: Strip Mall kid
-    - id: 8-27_report-back
-      request: 58
-      text: Report back
+      steps:
+        - Station alley man
+        - Man outside
+        - Strip Mall kid
+        - Report back
     - type: social
       arcana: hierophant
       text: Old couple
@@ -3037,10 +3030,8 @@
     - request: 96
       flags: [missable]
       text: Accept the Elizabeth request
-    - id: 11-6_after-school
-      request: 96
-      flags: [missable]
-      text: Talk to the friendly student by the persimmon tree
+      steps:
+        - Talk to the friendly student by the persimmon tree
     - type: social
       arcana: temperance
       text: Bebe
@@ -3215,6 +3206,7 @@
       answers: [Any]
   after_school:
     - request: 96
+      flags: [missable]
       text: >-
         Friendly student by the persimmon tree: pay ¥5,000 and trade the Kyoto
         vending machine items, finish the request
@@ -3573,10 +3565,8 @@
     - request: 97
       flags: [missable]
       text: Accept the Elizabeth request
-    - request: 97
-      location: strip mall
-      sub_location: 2f
-      text: Talk to the man
+      steps:
+        - Talk to the man on Strip Mall 2F
     - type: request
       flags: [missable]
       text: >-
