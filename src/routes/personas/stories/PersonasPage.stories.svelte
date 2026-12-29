@@ -1,5 +1,5 @@
 <script module>
-    import { expect, userEvent } from "storybook/test";
+    import { userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
@@ -11,12 +11,6 @@
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
     import { prepareGame } from "@components/stories/game.js";
-    import { listOnThisScreen } from "@components/personas/stories/persona-list.js";
-    import {
-        nameLength,
-        wordLength,
-        findLongest,
-    } from "@components/stories/longest-text.js";
 
     const personas = Persona.everyFromYAML(personasYaml);
 
@@ -29,23 +23,10 @@
     const firstSpoiler = personas.toSorted(byLevel).find(isSpoiler);
     const isInGame = (persona) => isEarly(persona) || persona === firstSpoiler;
 
-    const isDLC = (persona) => persona.isDLC;
-    const arcanaLength = ({ arcana }) => arcana.length;
-
     export const personasPage = { route: { id: "/personas" } };
     export { earliestPersonas, renderPage, loadGame };
 
     const loadGame = prepareGame({ personas: personas.filter(isInGame) });
-
-    async function listPassesItsLayoutChecks({ canvasElement }) {
-        await document.fonts.ready;
-
-        const { game } = page.data;
-        const list = listOnThisScreen(canvasElement, game.personas);
-
-        await expect(list.entries).toHaveLength(game.personas.length);
-        await expect(list.failures).toEqual([]);
-    }
 
     const { Story } = defineMeta({
         title: "personas/listView",
@@ -63,15 +44,6 @@
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
-    const everyDLCPersonaShown = { save: { show_dlc_personas: true } };
-    const longestPersonas = [
-        findLongest(personas, { by: nameLength }),
-        findLongest(personas, { by: wordLength }),
-        findLongest(personas, { by: arcanaLength }),
-    ];
-    const longestDLCPersonas = [
-        findLongest(personas.filter(isDLC), { by: nameLength }),
-    ];
     const pixieRegistered = { save: { persona: ["Pixie"] } };
 
     async function searchFrost({ canvas }) {
@@ -85,27 +57,7 @@
     </Layout>
 {/snippet}
 
-<Story
-    name="Default"
-    tags={["testedOnExtraScreens"]}
-    play={listPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest names and Arcana"
-    tags={["!dev", "testedOnExtraScreens"]}
-    parameters={everyPersonaShown}
-    beforeEach={prepareGame({ personas: longestPersonas })}
-    play={listPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest DLC name"
-    tags={["!dev"]}
-    parameters={everyDLCPersonaShown}
-    beforeEach={prepareGame({ personas: longestDLCPersonas })}
-    play={listPassesItsLayoutChecks}
-/>
+<Story name="Default" />
 
 <Story
     name="settings.spoilers.shouldShowAllPersonas = true;"

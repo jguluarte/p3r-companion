@@ -32,7 +32,8 @@ const createTestProject = (screen, { tag }) => ({
     extends: true,
     plugins: [
         storybookTest({
-            tags: { include: [tag] },
+            // a story can also name its screens, such as ["!test", "iPhone"]
+            tags: { include: [tag, screen] },
             configDir: ".config/storybook",
             initialGlobals: { viewport: { value: screen } },
         }),
@@ -67,6 +68,9 @@ export default defineConfig({
             "@storybook/addon-links",
             "storybook/internal/core-events",
         ],
+
+        // Vite's prebuilt copy is missing INITIAL_VIEWPORTS
+        exclude: ["storybook/viewport"],
     },
 
     test: {
