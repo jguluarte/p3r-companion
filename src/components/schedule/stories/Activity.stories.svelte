@@ -13,7 +13,6 @@
 
     const { Story } = defineMeta({
         title: "schedule/activity",
-        excludeStories: ["renderDays"],
         render: renderDays,
         ...defaultView(),
     });

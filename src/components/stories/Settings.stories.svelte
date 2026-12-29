@@ -14,7 +14,6 @@
 
     const { Story } = defineMeta({
         title: "settings",
-        excludeStories: ["renderHeader", "openSettings"],
         component: Header,
         render: renderHeader,
         beforeEach: prepareGame({
