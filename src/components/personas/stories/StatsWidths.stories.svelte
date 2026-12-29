@@ -6,9 +6,9 @@
     import { STAT } from "@constants";
     import * as fixture from "@js/persona/test/fixtures.js";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,
@@ -46,7 +46,7 @@
         async test_attributes_fit_in_the_stats() {
             for (const { element, acronym } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(element).toFitInside(this.stats);
+                    await expect(element).containedInside(this.stats);
                 });
             }
         }
@@ -71,7 +71,7 @@
         async test_bars_fit_in_their_attributes() {
             for (const { element, acronym, bar } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(bar).toFitInside(element);
+                    await expect(bar).containedInside(element);
                 });
             }
         }
@@ -87,7 +87,7 @@
         async test_values_are_beside_their_acronyms() {
             for (const { acronym, value } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(value).toBeBeside(acronym);
+                    await expect(value).toBeAdjacentTo(acronym);
                 });
             }
         }
@@ -95,7 +95,7 @@
         async test_values_are_at_the_right_edge() {
             for (const { element, acronym, value } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(value).toAlignRightWith(element);
+                    await expect(value).rightAlignedWith(element);
                 });
             }
         }
@@ -107,7 +107,7 @@
 
             for (const { element, acronym } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(element).toBeBeside(firstAttribute.element);
+                    await expect(element).toBeAdjacentTo(firstAttribute.element);
                 });
             }
         }
@@ -123,7 +123,7 @@
         async test_bars_are_as_wide_as_their_attributes() {
             for (const { element, acronym, bar } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(bar).toLineUpWith(element);
+                    await expect(bar).alignedWith(element);
                 });
             }
         }
@@ -143,7 +143,7 @@
         async test_bars_are_beside_their_acronyms() {
             for (const { acronym, bar } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(bar).toBeBeside(acronym);
+                    await expect(bar).toBeAdjacentTo(acronym);
                 });
             }
         }
@@ -153,7 +153,7 @@
 
             for (const { acronym, bar } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(bar).toLineUpWith(firstAttribute.bar);
+                    await expect(bar).alignedWith(firstAttribute.bar);
                 });
             }
         }

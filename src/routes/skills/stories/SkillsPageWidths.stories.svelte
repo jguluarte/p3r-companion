@@ -6,9 +6,9 @@
     import { page } from "$app/state";
 
     import { prepareGame } from "@components/stories/game.js";
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,
@@ -63,7 +63,7 @@
         async test_entries_fit_in_the_list() {
             for (const { element, name } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toFitInside(this.list);
+                    await expect(element).containedInside(this.list);
                 });
             }
         }
@@ -84,7 +84,7 @@
         async test_types_fit_on_one_line() {
             for (const { name, type } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(type).toFitOnOneLine();
+                    await expect(type).not.toBeWrapped();
                 });
             }
         }
@@ -92,8 +92,8 @@
         async test_type_and_cost_are_beside_the_name() {
             for (const { name, type, cost } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(type).toBeBeside(name);
-                    await expect(cost).toBeBeside(name);
+                    await expect(type).toBeAdjacentTo(name);
+                    await expect(cost).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(name, type, cost);
                 });
             }
@@ -104,7 +104,7 @@
 
             for (const { name, type } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(type).toLineUpWith(heading);
+                    await expect(type).alignedWith(heading);
                 });
             }
         }
@@ -114,7 +114,7 @@
 
             for (const { name, cost } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(cost).toAlignRightWith(heading);
+                    await expect(cost).rightAlignedWith(heading);
                 });
             }
         }
@@ -134,7 +134,7 @@
         async test_description_is_as_wide_as_the_skill() {
             for (const { element, name, description } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(description).toLineUpWith(element);
+                    await expect(description).alignedWith(element);
                 });
             }
         }
@@ -150,7 +150,7 @@
         async test_description_is_beside_the_name() {
             for (const { name, type, cost, description } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(description).toBeBeside(name);
+                    await expect(description).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(
                         name,
                         type,
@@ -166,7 +166,7 @@
 
             for (const { name, description } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(description).toLineUpWith(heading);
+                    await expect(description).alignedWith(heading);
                 });
             }
         }

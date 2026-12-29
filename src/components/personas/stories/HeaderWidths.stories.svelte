@@ -7,7 +7,6 @@
     import { Persona } from "@js/persona/persona.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         nameLength,
         wordLength,
@@ -15,6 +14,7 @@
     } from "@components/stories/longest-text.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,
@@ -50,16 +50,16 @@
             await expect(document.documentElement).not.toOverflow();
         }
 
-        async test_card_is_as_tall_as_a_line_of_the_name() {
+        async test_card_is_one_line_tall() {
             const { card, name } = this.header;
 
-            await expect(card).toBeAsTallAsOneLineOf(name);
+            await expect(card).toHaveSameHeightAs(name);
         }
 
         async test_card_is_beside_the_name() {
             const { card, name } = this.header;
 
-            await expect(card).toBeBeside(name);
+            await expect(card).toBeAdjacentTo(name);
         }
 
         async test_name_fits_in_the_header() {
@@ -83,8 +83,8 @@
         async test_arcana_and_level_fit_on_one_line() {
             const { arcana, level } = this.header;
 
-            await expect(arcana).toFitOnOneLine();
-            await expect(level).toFitOnOneLine();
+            await expect(arcana).not.toBeWrapped();
+            await expect(level).not.toBeWrapped();
         }
     }
 
@@ -103,8 +103,8 @@
         async test_tabs_are_as_wide_as_the_page() {
             const { lastElementChild: fusionTab } = this.tabs;
 
-            await expect(this.tabs).toLineUpWith(this.persona);
-            await expect(fusionTab).toAlignRightWith(this.tabs);
+            await expect(this.tabs).alignedWith(this.persona);
+            await expect(fusionTab).rightAlignedWith(this.tabs);
         }
     }
 
@@ -118,25 +118,25 @@
         async test_arcana_is_at_the_left_edge() {
             const { element, arcana } = this.header;
 
-            await expect(arcana).toAlignLeftWith(element);
+            await expect(arcana).leftAlignedWith(element);
         }
 
         async test_level_is_beside_the_arcana() {
             const { arcana, level } = this.header;
 
-            await expect(level).toBeBeside(arcana);
+            await expect(level).toBeAdjacentTo(arcana);
         }
     }
 
     class iPhoneHeartItemTestCase extends iPhoneTestCase {
         async test_heart_item_fits_on_one_line() {
-            await expect(this.header.heartItem).toFitOnOneLine();
+            await expect(this.header.heartItem).not.toBeWrapped();
         }
 
         async test_heart_item_is_at_the_right_edge() {
             const { element, heartItem } = this.header;
 
-            await expect(heartItem).toAlignRightWith(element);
+            await expect(heartItem).rightAlignedWith(element);
         }
     }
 
@@ -150,7 +150,7 @@
         async test_level_is_at_the_right_edge() {
             const { element, level } = this.header;
 
-            await expect(level).toAlignRightWith(element);
+            await expect(level).rightAlignedWith(element);
         }
     }
 
@@ -158,7 +158,7 @@
         async test_level_is_at_the_right_edge() {
             const { element, level } = this.header;
 
-            await expect(level).toAlignRightWith(element);
+            await expect(level).rightAlignedWith(element);
         }
     }
 
@@ -166,7 +166,7 @@
         async test_profile_is_beside_the_name() {
             const { name, profile } = this.header;
 
-            await expect(profile).toBeBeside(name);
+            await expect(profile).toBeAdjacentTo(name);
         }
 
         async test_profile_is_on_the_baseline_of_the_name() {
@@ -176,7 +176,7 @@
         }
 
         async test_profile_fits_on_one_line() {
-            await expect(this.header.profile).toFitOnOneLine();
+            await expect(this.header.profile).not.toBeWrapped();
         }
     }
 
@@ -187,7 +187,7 @@
             const { element, name, arcana } = this.header;
 
             await expect(arcana).toBeBelow(name);
-            await expect(arcana).toAlignLeftWith(element);
+            await expect(arcana).leftAlignedWith(element);
         }
 
         async test_level_and_heart_item_are_below_the_arcana() {
@@ -195,6 +195,15 @@
 
             await expect(level).toBeBelow(arcana);
             await expect(heartItem).toBeBelow(arcana);
+        }
+    }
+
+    class ComputerWrappedNameTestCase extends ComputerTestCase {
+        async test_card_is_one_line_tall() {
+            const { card, name } = this.header;
+
+            await expect(name).toBeWrapped();
+            await expect(card).not.toHaveSameHeightAs(name);
         }
     }
 
@@ -289,7 +298,7 @@
     name="computer, the longest name"
     tags={["!dev", "computer"]}
     args={{ name: longestName.name }}
-    play={storyTest(ComputerTestCase)}
+    play={storyTest(ComputerWrappedNameTestCase)}
 />
 
 <Story

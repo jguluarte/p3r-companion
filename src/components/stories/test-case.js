@@ -1,63 +1,17 @@
 import { expect } from "storybook/test";
 
-import {
-    IsBelow,
-    FitsInside,
-    IsAdjacent,
-    IsCentered,
-    IsHoverable,
-    EdgeAlignBoth,
-    EdgeAlignLeft,
-    HasNoOverflow,
-    MatchesHeight,
-    DoesNotOverlap,
-    EdgeAlignRight,
-    IsFullyVisible,
-    StaysOnOneLine,
-    DoesNotBreakWords,
-    MatchesLineHeight,
-    AlignsBaselinesWhenAdjacent,
-} from "./layout-checks.js";
+import "./layout-matchers.js";
 
-const createMatcher = (Check) => {
-    return (...elements) => {
-        const { failure } = new Check(...elements);
+export function domSearch(root, selector) {
+    const element = root.querySelector(selector);
 
-        return { pass: !failure, message: () => failure };
-    };
-};
+    if (!element) throw new Error(`Nothing matches "${selector}"`);
 
-// `expect(name).not.toOverflow()` fails when `toOverflow` passes
-const createNegatedMatcher = (Check) => {
-    return (...elements) => {
-        const { failure } = new Check(...elements);
-
-        return { pass: Boolean(failure), message: () => failure };
-    };
-};
-
-expect.extend({
-    toBeBelow: createMatcher(IsBelow),
-    toFitInside: createMatcher(FitsInside),
-    toBeBeside: createMatcher(IsAdjacent),
-    toBeCenteredIn: createMatcher(IsCentered),
-    toBeHoverable: createMatcher(IsHoverable),
-    toBeAsTallAs: createMatcher(MatchesHeight),
-    toLineUpWith: createMatcher(EdgeAlignBoth),
-    toAlignLeftWith: createMatcher(EdgeAlignLeft),
-    toAlignRightWith: createMatcher(EdgeAlignRight),
-    toFitOnOneLine: createMatcher(StaysOnOneLine),
-    toBeFullyVisible: createMatcher(IsFullyVisible),
-    toBeDiscreteFrom: createMatcher(DoesNotOverlap),
-    toBeAsTallAsOneLineOf: createMatcher(MatchesLineHeight),
-    toShareBaselineWith: createMatcher(AlignsBaselinesWhenAdjacent),
-
-    toOverflow: createNegatedMatcher(HasNoOverflow),
-    toWrapWords: createNegatedMatcher(DoesNotBreakWords),
-});
+    return element;
+}
 
 export async function expectTextToFit(text, entry) {
-    await expect(text).toFitInside(entry.element);
+    await expect(text).containedInside(entry.element);
     await expect(text).toBeFullyVisible();
     await expect(text).not.toOverflow();
     await expect(text).not.toWrapWords();

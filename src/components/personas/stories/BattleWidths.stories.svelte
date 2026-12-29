@@ -9,10 +9,10 @@
     import { RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import { findLongest } from "@components/stories/longest-text.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,
@@ -133,7 +133,7 @@
         async test_costs_fit_on_one_line() {
             for (const { name, cost } of this.moves) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(cost).toFitOnOneLine();
+                    await expect(cost).not.toBeWrapped();
                 });
             }
         }
@@ -154,8 +154,8 @@
         async test_level_and_cost_are_beside_the_name() {
             for (const { level, name, cost } of this.moves) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(level).toBeBeside(name);
-                    await expect(cost).toBeBeside(name);
+                    await expect(level).toBeAdjacentTo(name);
+                    await expect(cost).toBeAdjacentTo(name);
                 });
             }
         }
@@ -167,9 +167,9 @@
 
             for (const { level, name, cost } of this.moves) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(level).toAlignRightWith(levelHeading);
-                    await expect(name).toLineUpWith(nameHeading);
-                    await expect(cost).toAlignRightWith(costHeading);
+                    await expect(level).rightAlignedWith(levelHeading);
+                    await expect(name).alignedWith(nameHeading);
+                    await expect(cost).rightAlignedWith(costHeading);
                 });
             }
         }
@@ -181,7 +181,7 @@
 
             for (const { element, name } of others) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toBeBeside(first.element);
+                    await expect(element).toBeAdjacentTo(first.element);
                 });
             }
         }
@@ -194,7 +194,7 @@
 
             for (const { element, name } of others) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toBeBeside(sixth.element);
+                    await expect(element).toBeAdjacentTo(sixth.element);
                 });
             }
         }
@@ -203,7 +203,7 @@
             for (const { name, description } of this.moves) {
                 await this.subTest(name.textContent, async () => {
                     await expect(description).toBeBelow(name);
-                    await expect(description).toLineUpWith(name);
+                    await expect(description).alignedWith(name);
                 });
             }
         }
@@ -215,7 +215,7 @@
 
             for (const { element, name } of others) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toBeBeside(first.element);
+                    await expect(element).toBeAdjacentTo(first.element);
                 });
             }
         }
@@ -225,8 +225,8 @@
 
             for (const { name, cost, description } of this.moves) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(description).toBeBeside(cost);
-                    await expect(description).toLineUpWith(heading);
+                    await expect(description).toBeAdjacentTo(cost);
+                    await expect(description).alignedWith(heading);
                 });
             }
         }

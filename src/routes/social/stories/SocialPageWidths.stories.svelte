@@ -3,9 +3,9 @@
     import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,
@@ -43,7 +43,7 @@
         async test_cards_fit_in_the_list() {
             for (const { element, arcana } of this.socialBonds) {
                 await this.subTest(arcana.textContent, async () => {
-                    await expect(element).toFitInside(this.list);
+                    await expect(element).containedInside(this.list);
                 });
             }
         }
@@ -53,7 +53,7 @@
 
             for (const { element, arcana } of this.socialBonds) {
                 await this.subTest(arcana.textContent, async () => {
-                    await expect(element).toBeAsTallAs(firstCard.element);
+                    await expect(element).toHaveSameHeightAs(firstCard.element);
                 });
             }
         }
@@ -114,9 +114,9 @@
                 const { element, arcana, character, rank } = socialBond;
 
                 await this.subTest(arcana.textContent, async () => {
-                    await expect(arcana).toBeCenteredIn(element);
-                    await expect(character).toBeCenteredIn(element);
-                    await expect(rank).toBeCenteredIn(element);
+                    await expect(arcana).toBeCenteredWithin(element);
+                    await expect(character).toBeCenteredWithin(element);
+                    await expect(rank).toBeCenteredWithin(element);
                 });
             }
         }
