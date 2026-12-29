@@ -1,13 +1,13 @@
 <script module>
     import { expect } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
+    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
 
     import { RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
-    import { createMenu, showScreenFromMenu } from "@viewport";
 
     import "@components/stories/layout-matchers.js";
     import { prepareGame } from "@components/stories/game.js";
@@ -40,8 +40,211 @@
         findLongest(personas.filter(isDLC), { by: nameLength }),
     ];
 
-    async function expectTextToFit(text, entry) {
-        await expect(text).toFitInside(entry);
+    class TestCase {
+        static get tests() {
+            const { tests: inherited = [] } = Object.getPrototypeOf(this);
+            const methods = Object.getOwnPropertyNames(this.prototype);
+            const own = methods.filter((name) => name.startsWith("test_"));
+
+            return new Set([...inherited, ...own]);
+        }
+
+        constructor({ canvasElement, step }) {
+            this.canvasElement = canvasElement;
+            this.step = step;
+        }
+
+        async run() {
+            await this.setupClass();
+
+            for (const name of this.constructor.tests) {
+                await this.setup();
+                await this.step(name, () => this[name]());
+                await this.teardown();
+            }
+
+            await this.teardownClass();
+        }
+
+        async subTest(name, test) {
+            await this.step(name, test);
+        }
+
+        async setupClass() {}
+        async setup() {}
+        async teardown() {}
+        async teardownClass() {}
+    }
+
+    class PersonaListTestCase extends TestCase {
+        async setupClass() {
+            await document.fonts.ready;
+
+            this.list = domSearch(this.canvasElement, "persona-list");
+
+            const elements = [...this.list.querySelectorAll("persona")];
+            this.personas = elements.map(
+                (element) => new PersonaEntry(element),
+            );
+        }
+
+        async test_page_fits_the_screen() {
+            await expect(document.documentElement).not.toOverflow();
+        }
+
+        async test_every_persona_has_an_entry() {
+            const { game } = page.data;
+
+            await expect(this.personas).toHaveLength(game.personas.length);
+        }
+
+        async test_entries_fit_in_the_list() {
+            for (const persona of this.personas) {
+                await this.subTest(persona.name.textContent, async () => {
+                    await expect(persona.element).toFitInside(this.list);
+                });
+            }
+        }
+
+        async test_names_fit_in_their_entries() {
+            for (const persona of this.personas) {
+                await this.subTest(persona.name.textContent, async () => {
+                    await expectTextToFit(persona.name, persona);
+                });
+            }
+        }
+
+        async test_cards_have_their_own_space() {
+            for (const { name, card, affinities } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expectDiscreteBoundaries(card, name);
+                    await expectDiscreteBoundaries(card, affinities);
+                });
+            }
+        }
+    }
+
+    class iPhoneTestCase extends PersonaListTestCase {
+        async test_names_fit_on_one_line() {
+            for (const { name } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(name).toFitOnOneLine();
+                });
+            }
+        }
+    }
+
+    class WiderThanPhoneTestCase extends PersonaListTestCase {
+        async test_arcana_fits_on_one_line() {
+            for (const persona of this.personas) {
+                await this.subTest(persona.name.textContent, async () => {
+                    await expectTextToFit(persona.arcana, persona);
+                    await expect(persona.arcana).toFitOnOneLine();
+                });
+            }
+        }
+
+        async test_arcana_and_affinities_are_beside_the_name() {
+            for (const { name, card, arcana, affinities } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(arcana).toBeBeside(name);
+                    await expect(affinities).toBeBeside(name);
+                    await expectDiscreteBoundaries(card, arcana);
+                    await expectDiscreteBoundaries(name, arcana, affinities);
+                });
+            }
+        }
+
+        async test_arcana_is_under_its_heading() {
+            const heading = domSearch(this.list, "columns arcana");
+
+            for (const { name, arcana } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(arcana).toLineUpWith(heading);
+                });
+            }
+        }
+
+        async test_affinities_are_under_their_headings() {
+            const headings = domSearch(this.list, "columns");
+
+            for (const { name, affinities } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expectAffinityAlignment(affinities, headings);
+                });
+            }
+        }
+
+        async test_affinities_can_be_hovered() {
+            for (const { name, affinities } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(affinities.lastElementChild).toBeHoverable();
+                });
+            }
+        }
+    }
+
+    class iPhoneDLCTestCase extends iPhoneTestCase {
+        async test_tag_is_beside_the_name() {
+            for (const persona of this.personas) {
+                const { name, tag } = persona;
+
+                await this.subTest(name.textContent, async () => {
+                    await expectTextToFit(tag, persona);
+                    await expect(tag).toBeBeside(name);
+                    await expectDiscreteBoundaries(name, tag);
+                });
+            }
+        }
+    }
+
+    class WiderThanPhoneDLCTestCase extends WiderThanPhoneTestCase {
+        async test_tag_is_beside_the_name() {
+            for (const persona of this.personas) {
+                const { name, arcana, tag, affinities } = persona;
+
+                await this.subTest(name.textContent, async () => {
+                    await expectTextToFit(tag, persona);
+                    await expect(tag).toBeBeside(name);
+                    await expectDiscreteBoundaries(
+                        name,
+                        arcana,
+                        tag,
+                        affinities,
+                    );
+                });
+            }
+        }
+    }
+
+    class PersonaEntry {
+        constructor(element) {
+            this.element = element;
+        }
+
+        get name() {
+            return domSearch(this.element, "name");
+        }
+
+        get card() {
+            return domSearch(this.element, "compendium-card");
+        }
+
+        get affinities() {
+            return domSearch(this.element, "elemental-affinities");
+        }
+
+        get arcana() {
+            return domSearch(this.element, "arcana");
+        }
+
+        get tag() {
+            return domSearch(this.element, "tag.dlc");
+        }
+    }
+
+    async function expectTextToFit(text, persona) {
+        await expect(text).toFitInside(persona.element);
         await expect(text).toBeFullyVisible();
         await expect(text).not.toOverflow();
         await expect(text).not.toWrapWords();
@@ -55,228 +258,99 @@
         }
     }
 
-    async function expectColumnAlignment(selector, entry, columns) {
-        const cell = domSearch(entry, selector);
-        const column = domSearch(columns, selector);
-
-        await expect(cell).toLineUpWith(column);
-    }
-
-    async function expectAffinitiesToBeVisible(entry, columns) {
+    async function expectAffinityAlignment(affinities, headings) {
         for (const element of Object.values(RESISTIBLE_ELEMENT)) {
             const selector = `[data-element="${element}"]`;
+            const affinity = domSearch(affinities, selector);
+            const heading = domSearch(headings, selector);
 
-            await expectColumnAlignment(selector, entry, columns);
+            await expect(affinity).toLineUpWith(heading);
         }
     }
 
-    async function expectSingleRowFor(entry) {
-        const list = entry.closest("persona-list");
-        const name = domSearch(entry, "name");
-        const card = domSearch(entry, "compendium-card");
-        const affinities = domSearch(entry, "elemental-affinities");
-
-        await expect(entry).toFitInside(list);
-        await expectTextToFit(name, entry);
-        await expect(name).toFitOnOneLine();
-        await expectDiscreteBoundaries(card, name);
-        await expectDiscreteBoundaries(card, affinities);
-    }
-
-    async function expectAffinitiesUnderTheirHeadings(entry) {
-        const list = entry.closest("persona-list");
-        const name = domSearch(entry, "name");
-        const columns = domSearch(list, "columns");
-        const card = domSearch(entry, "compendium-card");
-        const affinities = domSearch(entry, "elemental-affinities");
-
-        await expect(entry).toFitInside(list);
-        await expectTextToFit(name, entry);
-        await expect(name).toFitOnOneLine();
-        await expectDiscreteBoundaries(card, name);
-        await expectDiscreteBoundaries(card, affinities);
-        await expect(affinities).toBeBeside(name);
-        await expect(affinities.lastElementChild).toBeHoverable();
-        await expectAffinitiesToBeVisible(entry, columns);
-    }
-
-    async function expectNameAdjacentToAffinity(entry) {
-        const list = entry.closest("persona-list");
-        const name = domSearch(entry, "name");
-        const columns = domSearch(list, "columns");
-        const card = domSearch(entry, "compendium-card");
-        const affinities = domSearch(entry, "elemental-affinities");
-
-        await expect(entry).toFitInside(list);
-        await expectTextToFit(name, entry);
-        await expectDiscreteBoundaries(card, name, affinities);
-        await expect(affinities).toBeBeside(name);
-        await expect(affinities.lastElementChild).toBeHoverable();
-        await expectAffinitiesToBeVisible(entry, columns);
-    }
-
-    async function expectNameAdjacentToArcana(entry) {
-        const list = entry.closest("persona-list");
-        const name = domSearch(entry, "name");
-        const arcana = domSearch(entry, "arcana");
-        const columns = domSearch(list, "columns");
-        const card = domSearch(entry, "compendium-card");
-        const affinities = domSearch(entry, "elemental-affinities");
-
-        await expect(entry).toFitInside(list);
-        await expectTextToFit(name, entry);
-        await expectTextToFit(arcana, entry);
-        await expect(arcana).toFitOnOneLine();
-        await expectDiscreteBoundaries(card, name, arcana, affinities);
-        await expect(arcana).toBeBeside(name);
-        await expect(affinities).toBeBeside(name);
-        await expect(affinities.lastElementChild).toBeHoverable();
-        await expectColumnAlignment("arcana", entry, columns);
-        await expectAffinitiesToBeVisible(entry, columns);
-    }
-
-    async function expectNameAdjacentToTag(entry) {
-        const name = domSearch(entry, "name");
-        const tag = domSearch(entry, "tag.dlc");
-
-        await expectSingleRowFor(entry);
-        await expectTextToFit(tag, entry);
-        await expectDiscreteBoundaries(name, tag);
-        await expect(tag).toBeBeside(name);
-    }
-
-    async function expectArcanaAdjacentToTag(entry) {
-        const name = domSearch(entry, "name");
-        const tag = domSearch(entry, "tag.dlc");
-        const arcana = domSearch(entry, "arcana");
-        const affinities = domSearch(entry, "elemental-affinities");
-
-        await expectNameAdjacentToArcana(entry);
-        await expectTextToFit(tag, entry);
-        await expectDiscreteBoundaries(name, arcana, tag, affinities);
-        await expect(tag).toBeBeside(name);
-    }
-
-    async function expectOfEveryEntry(expectation, { canvasElement, step }) {
-        const { game } = page.data;
-        const list = domSearch(canvasElement, "persona-list");
-        const entries = list.querySelectorAll("persona");
-
-        await document.fonts.ready;
-        await expect(entries).toHaveLength(game.personas.length);
-        await expect(document.documentElement).not.toOverflow();
-
-        for (const entry of entries) {
-            const name = domSearch(entry, "name");
-
-            await step(name.textContent, () => expectation(entry));
-        }
-    }
+    const storyTest = (testCase) => (story) => new testCase(story).run();
+    const viewportFor = (value) => ({ viewport: { value } });
 
     const { Story } = defineMeta({
         title: "personas/listView/widths",
         tags: ["!test"],
         render: renderPage,
         beforeEach: loadGame,
-        decorators: [showScreenFromMenu],
         parameters: {
+            viewport: { options: INITIAL_VIEWPORTS },
             sveltekit_experimental: { state: { page: personasPage } },
         },
     });
-
-    const narrowerThan520px = createMenu("iPhone");
-    const narrowerThan550px = createMenu("520px");
-    const narrowerThan620px = createMenu("600px");
-    const widerThan620px = createMenu(
-        "iPadPortrait",
-        "iPhoneLandscape",
-        "iPadLandscape",
-        "computer",
-    );
 </script>
 
 <Story
-    name="narrower than 520px"
+    name="iPhone"
     tags={["iPhone"]}
-    parameters={narrowerThan520px}
-    play={(story) => expectOfEveryEntry(expectSingleRowFor, story)}
+    globals={viewportFor("iphone14pro")}
+    play={storyTest(iPhoneTestCase)}
 />
 
 <Story
-    name="narrower than 550px"
-    tags={["520px"]}
-    parameters={narrowerThan550px}
-    play={(story) =>
-        expectOfEveryEntry(expectAffinitiesUnderTheirHeadings, story)}
+    name="iPad"
+    tags={["iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    play={storyTest(WiderThanPhoneTestCase)}
 />
 
 <Story
-    name="narrower than 620px"
-    tags={["600px"]}
-    parameters={narrowerThan620px}
-    play={(story) => expectOfEveryEntry(expectNameAdjacentToAffinity, story)}
+    name="computer"
+    tags={["computer"]}
+    play={storyTest(WiderThanPhoneTestCase)}
 />
 
 <Story
-    name="wider than 620px"
-    tags={["680px", "768px", "iPadPortrait", "960px", "1079px", "computer"]}
-    parameters={widerThan620px}
-    play={(story) => expectOfEveryEntry(expectNameAdjacentToArcana, story)}
-/>
-
-<Story
-    name="narrower than 520px, the longest names"
+    name="iPhone, the longest names"
     tags={["!dev", "iPhone"]}
-    parameters={{ ...narrowerThan520px, ...everyPersonaShown }}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyPersonaShown}
     beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) => expectOfEveryEntry(expectSingleRowFor, story)}
+    play={storyTest(iPhoneTestCase)}
 />
 
 <Story
-    name="narrower than 550px, the longest names"
-    tags={["!dev", "520px"]}
-    parameters={{ ...narrowerThan550px, ...everyPersonaShown }}
+    name="iPad, the longest names"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={everyPersonaShown}
     beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) =>
-        expectOfEveryEntry(expectAffinitiesUnderTheirHeadings, story)}
+    play={storyTest(WiderThanPhoneTestCase)}
 />
 
 <Story
-    name="narrower than 620px, the longest names"
-    tags={["!dev", "600px"]}
-    parameters={{ ...narrowerThan620px, ...everyPersonaShown }}
+    name="computer, the longest names"
+    tags={["!dev", "computer"]}
+    parameters={everyPersonaShown}
     beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) => expectOfEveryEntry(expectNameAdjacentToAffinity, story)}
+    play={storyTest(WiderThanPhoneTestCase)}
 />
 
 <Story
-    name="wider than 620px, the longest names and Arcana"
-    tags={[
-        "!dev",
-        "680px",
-        "768px",
-        "iPadPortrait",
-        "960px",
-        "1079px",
-        "computer",
-    ]}
-    parameters={{ ...widerThan620px, ...everyPersonaShown }}
-    beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) => expectOfEveryEntry(expectNameAdjacentToArcana, story)}
-/>
-
-<Story
-    name="narrower than 520px, the longest DLC name"
+    name="iPhone, the longest DLC name"
     tags={["!dev", "iPhone"]}
-    parameters={{ ...narrowerThan520px, ...everyDLCPersonaShown }}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({ personas: longestDLCPersonas })}
-    play={(story) => expectOfEveryEntry(expectNameAdjacentToTag, story)}
+    play={storyTest(iPhoneDLCTestCase)}
 />
 
 <Story
-    name="wider than 620px, the longest DLC name"
-    tags={["!dev", "iPadPortrait", "computer"]}
-    parameters={{ ...widerThan620px, ...everyDLCPersonaShown }}
+    name="iPad, the longest DLC name"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({ personas: longestDLCPersonas })}
-    play={(story) => expectOfEveryEntry(expectArcanaAdjacentToTag, story)}
+    play={storyTest(WiderThanPhoneDLCTestCase)}
+/>
+
+<Story
+    name="computer, the longest DLC name"
+    tags={["!dev", "computer"]}
+    parameters={everyDLCPersonaShown}
+    beforeEach={prepareGame({ personas: longestDLCPersonas })}
+    play={storyTest(WiderThanPhoneDLCTestCase)}
 />
