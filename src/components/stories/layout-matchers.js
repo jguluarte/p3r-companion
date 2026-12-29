@@ -41,3 +41,18 @@ expect.extend({
     toOverflow: createNegatedMatcher(HasNoOverflow),
     toWrapWords: createNegatedMatcher(DoesNotBreakWords),
 });
+
+export async function expectTextToFit(text, entry) {
+    await expect(text).toFitInside(entry.element);
+    await expect(text).toBeFullyVisible();
+    await expect(text).not.toOverflow();
+    await expect(text).not.toWrapWords();
+}
+
+export async function expectDiscreteBoundaries(...cells) {
+    for (const [index, cell] of cells.entries()) {
+        for (const nextCell of cells.slice(index + 1)) {
+            await expect(cell).not.toOverlap(nextCell);
+        }
+    }
+}

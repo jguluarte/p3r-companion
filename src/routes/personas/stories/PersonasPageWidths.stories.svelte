@@ -9,9 +9,17 @@
     import { RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
 
-    import "@components/stories/layout-matchers.js";
     import { prepareGame } from "@components/stories/game.js";
     import { domSearch } from "@components/stories/layout-test.js";
+    import {
+        TestCase,
+        storyTest,
+        viewportFor,
+    } from "@components/stories/test-case.js";
+    import {
+        expectTextToFit,
+        expectDiscreteBoundaries,
+    } from "@components/stories/layout-matchers.js";
     import {
         nameLength,
         wordLength,
@@ -39,42 +47,6 @@
     const longestDLCPersonas = [
         findLongest(personas.filter(isDLC), { by: nameLength }),
     ];
-
-    class TestCase {
-        static get tests() {
-            const { tests: inherited = [] } = Object.getPrototypeOf(this);
-            const methods = Object.getOwnPropertyNames(this.prototype);
-            const own = methods.filter((name) => name.startsWith("test_"));
-
-            return new Set([...inherited, ...own]);
-        }
-
-        constructor({ canvasElement, step }) {
-            this.canvasElement = canvasElement;
-            this.step = step;
-        }
-
-        async run() {
-            await this.setupClass();
-
-            for (const name of this.constructor.tests) {
-                await this.setup();
-                await this.step(name, () => this[name]());
-                await this.teardown();
-            }
-
-            await this.teardownClass();
-        }
-
-        async subTest(name, test) {
-            await this.step(name, test);
-        }
-
-        async setupClass() {}
-        async setup() {}
-        async teardown() {}
-        async teardownClass() {}
-    }
 
     class PersonaListTestCase extends TestCase {
         async setupClass() {
@@ -243,21 +215,6 @@
         }
     }
 
-    async function expectTextToFit(text, persona) {
-        await expect(text).toFitInside(persona.element);
-        await expect(text).toBeFullyVisible();
-        await expect(text).not.toOverflow();
-        await expect(text).not.toWrapWords();
-    }
-
-    async function expectDiscreteBoundaries(...cells) {
-        for (const [index, cell] of cells.entries()) {
-            for (const nextCell of cells.slice(index + 1)) {
-                await expect(cell).not.toOverlap(nextCell);
-            }
-        }
-    }
-
     async function expectAffinityAlignment(affinities, headings) {
         for (const element of Object.values(RESISTIBLE_ELEMENT)) {
             const selector = `[data-element="${element}"]`;
@@ -267,9 +224,6 @@
             await expect(affinity).toLineUpWith(heading);
         }
     }
-
-    const storyTest = (testCase) => (story) => new testCase(story).run();
-    const viewportFor = (value) => ({ viewport: { value } });
 
     const { Story } = defineMeta({
         title: "personas/listView/widths",
