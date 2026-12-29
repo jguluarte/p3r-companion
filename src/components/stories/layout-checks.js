@@ -28,6 +28,13 @@ const countLines = (rects) => {
     return lines;
 };
 
+class Point {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+    }
+}
+
 class Box {
     constructor(element) {
         this.element = element;
@@ -44,12 +51,11 @@ class Box {
         return this.bottom - this.top;
     }
 
-    get center() {
-        return (this.left + this.right) / 2;
-    }
+    center() {
+        const x = (this.left + this.right) / 2;
+        const y = (this.top + this.bottom) / 2;
 
-    get middle() {
-        return (this.top + this.bottom) / 2;
+        return new Point(x, y);
     }
 
     isAdjacentTo(other) {
@@ -137,7 +143,7 @@ export class EdgeAlignRightWhenNotAdjacent extends EdgeAlignRight {
 
 export class IsCentered extends LayoutCheck {
     describeFailure(box, frame) {
-        const offset = box.center - frame.center;
+        const offset = box.center().x - frame.center().x;
 
         if (Math.abs(offset) <= HALF_PIXEL) return;
 
@@ -381,25 +387,21 @@ export class IsHoverable extends LayoutCheck {
     describeFailure(box) {
         const { scrollX, scrollY } = window;
 
-        this.#scrollIntoWindow(box);
-        const isHovered = this.#isHoveredAtMiddle(new Box(box.element));
+        this.#scrollTo(box.center());
+
+        const scrolledBox = new Box(box.element);
+        const { x, y } = scrolledBox.center();
+        const hovered = document.elementFromPoint(x, y);
+
         window.scrollTo(scrollX, scrollY);
 
-        if (isHovered) return;
+        if (box.element.contains(hovered)) return;
 
-        return `${box.name} can't be hovered at its middle`;
+        return `${box.name} can't be hovered at its center`;
     }
 
-    // elementFromPoint finds nothing outside the window, and
-    // scrollIntoView would scroll Storybook's own window too
-    #scrollIntoWindow(box) {
-        window.scrollBy(0, box.middle - window.innerHeight / 2);
-    }
-
-    #isHoveredAtMiddle(box) {
-        const hovered = document.elementFromPoint(box.center, box.middle);
-
-        return box.element.contains(hovered);
+    #scrollTo(point) {
+        window.scrollBy(0, point.y - window.innerHeight / 2);
     }
 }
 
