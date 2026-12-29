@@ -26,15 +26,18 @@
         fixture.jackFrost.name,
     ];
 
-    const specialFusion = { persona: fixture.blackFrost };
+    const blackFrost = { persona: fixture.blackFrost };
 
     const arcanaChart = await loadArcanaChartFromYAML();
+    const prepareRecipes = prepareGame({ personas, arcanaChart });
+
+    export { blackFrost, arcanaChart, renderFusions, prepareRecipes };
 
     const { Story } = defineMeta({
         title: "personas/detail/fusions",
         component: Fusions,
         render: renderFusions,
-        beforeEach: prepareGame({ personas, arcanaChart }),
+        beforeEach: prepareRecipes,
         args: { persona: fixture.jackFrost, role: "tabpanel" },
         ...defaultView({ save: { persona: registered } }),
     });
@@ -50,4 +53,4 @@
 
 <Story name="Default" />
 
-<Story name="Special fusion" args={specialFusion} />
+<Story name="Special fusion" args={blackFrost} />
