@@ -1,7 +1,7 @@
 <script module>
     import { userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -38,9 +38,7 @@
         ],
         render: renderPage,
         beforeEach: loadGame,
-        ...defaultView({
-            sveltekit_experimental: { state: { page: personasPage } },
-        }),
+        ...defaultView({ page: personasPage }),
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };

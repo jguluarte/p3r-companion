@@ -13,12 +13,17 @@ export default {
         storiesIn("@routes"),
         "./test/*.stories.svelte",
     ],
-    addons: ["@storybook/addon-links", "@storybook/addon-svelte-csf"],
+    addons: ["@storybook/addon-links"],
 
     framework: {
         name: "@storybook/sveltekit",
         options: { builder: { viteConfigPath: ".config/vite.test.config.js" } },
     },
+
+    viteFinal: (config) => ({
+        ...config,
+        root: path.resolve(import.meta.dirname, "../.."),
+    }),
 
     core: { allowedHosts: [".local"], disableTelemetry: true },
 };

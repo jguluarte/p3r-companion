@@ -1,6 +1,6 @@
 <script module>
     import { expect } from "storybook/test";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { defaultView } from "@viewport";
 

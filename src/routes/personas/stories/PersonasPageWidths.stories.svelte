@@ -2,7 +2,7 @@
     import { expect } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { INITIAL_VIEWPORTS } from "storybook/viewport";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -230,7 +230,7 @@
         beforeEach: loadGame,
         parameters: {
             viewport: { options: INITIAL_VIEWPORTS },
-            sveltekit_experimental: { state: { page: personasPage } },
+            page: personasPage,
         },
     });
 </script>

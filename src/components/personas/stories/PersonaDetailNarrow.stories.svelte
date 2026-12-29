@@ -2,7 +2,7 @@
     import { expect } from "storybook/test";
     import { linkTo } from "@storybook/addon-links";
     import { useEffect } from "storybook/preview-api";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { defaultView, narrowScreens, showScreenFromMenu } from "@viewport";
 
@@ -27,7 +27,7 @@
         args: { name: "Jack Frost" },
         decorators: [showScreenFromMenu],
         ...defaultView({
-            sveltekit_experimental: { state: { page: personaPage } },
+            page: personaPage,
             viewport: { options: narrowScreens },
         }),
     });

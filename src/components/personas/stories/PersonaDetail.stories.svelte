@@ -1,6 +1,6 @@
 <script module>
     import { expect } from "storybook/test";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -48,7 +48,7 @@
     export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
 
     async function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
+        const { data } = parameters.page;
         const arcanaChart = await loadArcanaChartFromYAML();
 
         data.game = new Game({
@@ -88,7 +88,7 @@
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
         ...defaultView({
-            sveltekit_experimental: { state: { page: personaPage } },
+            page: personaPage,
         }),
     });
 </script>

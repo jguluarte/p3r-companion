@@ -1,7 +1,7 @@
 <script module>
     import { expect } from "storybook/test";
     import { INITIAL_VIEWPORTS } from "storybook/viewport";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { STAT } from "@constants";
     import * as fixture from "@js/persona/test/fixtures.js";
@@ -185,7 +185,7 @@
         args: { name: fixture.jackFrost.name },
         parameters: {
             viewport: { options: INITIAL_VIEWPORTS },
-            sveltekit_experimental: { state: { page: personaPage } },
+            page: personaPage,
         },
     });
 </script>

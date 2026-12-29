@@ -1,7 +1,7 @@
 <script module>
     import jsyaml from "js-yaml";
     import scheduleYaml from "@data/schedule.yaml?raw";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -25,7 +25,7 @@
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
 
     function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
+        const { data } = parameters.page;
 
         data.saveFile = new SaveFile({ conflict });
         data.game = new Game({
@@ -40,9 +40,7 @@
         title: "schedule/saveConflict",
         render: renderSchedule,
         beforeEach: loadGame,
-        ...defaultView({
-            sveltekit_experimental: { state: { page: schedulePage } },
-        }),
+        ...defaultView({ page: schedulePage }),
     });
 
     const april = timeline.days.filter(({ date }) => date.getMonth() === 3);

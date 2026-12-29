@@ -1,5 +1,5 @@
 <script module>
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -24,11 +24,11 @@
     });
 
     const showingSchedulePage = {
-        sveltekit_experimental: { state: { page: { route: { id: "/" } } } },
+        page: { route: { id: "/" } },
     };
 
     const showingPersonaPage = {
-        sveltekit_experimental: { state: { page: personaPage } },
+        page: personaPage,
     };
 
     function scrollPastName() {

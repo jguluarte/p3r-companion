@@ -2,7 +2,7 @@
     import jsyaml from "js-yaml";
     import { userEvent } from "storybook/test";
     import skillsYaml from "@data/skills.yaml?raw";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -39,7 +39,7 @@
         render: renderPage,
         beforeEach: loadGame,
         ...defaultView({
-            sveltekit_experimental: { state: { page: skillsPage } },
+            page: skillsPage,
         }),
     });
 

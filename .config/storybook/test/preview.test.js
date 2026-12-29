@@ -9,7 +9,7 @@ describe("setting up a story", () => {
         const scrollTo = vi.fn(async () => ({ interrupted: false }));
         vi.stubGlobal("scrollTo", scrollTo);
 
-        const [, scrollToTop] = preview.beforeEach;
+        const scrollToTop = preview.beforeEach.at(-1);
 
         expect(await scrollToTop()).toBeUndefined();
         expect(scrollTo).toHaveBeenCalledWith(0, 0);

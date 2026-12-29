@@ -4,7 +4,7 @@
     import skillsYaml from "@data/skills.yaml?raw";
     import personasYaml from "@data/personas.yaml?raw";
     import { INITIAL_VIEWPORTS } from "storybook/viewport";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -258,7 +258,7 @@
         beforeEach: loadGame,
         parameters: {
             viewport: { options: INITIAL_VIEWPORTS },
-            sveltekit_experimental: { state: { page: skillPage } },
+            page: skillPage,
         },
     });
 </script>

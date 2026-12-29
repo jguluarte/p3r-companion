@@ -2,7 +2,7 @@
     import jsyaml from "js-yaml";
     import arcanaYaml from "@data/arcana.yaml?raw";
     import scheduleYaml from "@data/schedule.yaml?raw";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -62,7 +62,7 @@
         render: renderPage,
         beforeEach: prepareBonds,
         ...defaultView({
-            sveltekit_experimental: { state: { page: socialPage } },
+            page: socialPage,
         }),
     });
 </script>

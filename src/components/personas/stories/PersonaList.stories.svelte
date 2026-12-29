@@ -1,5 +1,5 @@
 <script module>
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -14,7 +14,7 @@
         component: PersonaList,
         render: renderPage,
         ...defaultView({
-            sveltekit_experimental: { state: { page: personasPage } },
+            page: personasPage,
         }),
     });
 </script>

@@ -1,5 +1,5 @@
 <script module>
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
@@ -41,7 +41,7 @@
         const timeline = new Timeline([day]);
         const page = { data: { timeline } };
 
-        return { save, sveltekit_experimental: { state: { page } } };
+        return { save, page };
     };
 
     const arcanaChart = await loadArcanaChartFromYAML();

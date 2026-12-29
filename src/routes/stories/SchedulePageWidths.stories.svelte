@@ -1,7 +1,7 @@
 <script module>
     import { expect } from "storybook/test";
     import { INITIAL_VIEWPORTS } from "storybook/viewport";
-    import { defineMeta } from "@storybook/addon-svelte-csf";
+    import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
@@ -327,7 +327,7 @@
         parameters: {
             save: { log },
             viewport: { options: INITIAL_VIEWPORTS },
-            sveltekit_experimental: { state: { page: schedulePage } },
+            page: schedulePage,
         },
     });
 </script>

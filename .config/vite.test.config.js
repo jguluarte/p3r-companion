@@ -2,12 +2,12 @@ import { defineConfig } from "vite";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 
-import svelteConfig from "../svelte.config.js";
 import viteConfig from "./vite.config.js";
 import { testAliases } from "./vite.aliases.js";
+import { config as pageConfig } from "./sveltekit.config.js";
 
 const config = {
-    ...svelteConfig.kit,
+    ...pageConfig,
     adapter: adapter({ pages: testAliases["@dist"] }),
 };
 
