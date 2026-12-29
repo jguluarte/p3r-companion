@@ -1,12 +1,16 @@
 import { Game } from "@js/core/game.svelte.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
 
-export function setUpGame(gameData) {
+export function prepareGame(gameData) {
     return ({ parameters }) => {
         const { data } = parameters.sveltekit_experimental.state.page;
-        const { save, personas = gameData.personas } = parameters;
-        const saveFile = new SaveFile({ save });
+        const saveFile = new SaveFile({ save: parameters.save });
 
-        data.game = new Game({ ...gameData, personas, saveFile });
+        data.game = new Game({
+            personas: [...data.personas.values()],
+            schedule: data.timeline.activities,
+            ...gameData,
+            saveFile,
+        });
     };
 }

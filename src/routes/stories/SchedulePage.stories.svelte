@@ -5,14 +5,13 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import { timeline } from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Layout from "../+layout.svelte";
     import SchedulePage from "../+page.svelte";
+    import { prepareGame } from "@components/stories/game.js";
 
     const firstDays = new Timeline(timeline.days.slice(0, 5));
 
@@ -23,18 +22,9 @@
 
     const schedulePage = { route: { id: "/" }, data: { timeline: firstDays } };
 
-    async function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-        const arcanaChart = await loadArcanaChartFromYAML();
+    const arcanaChart = await loadArcanaChartFromYAML();
 
-        data.game = new Game({
-            personas: [...data.personas.values()],
-            arcanaChart,
-            schedule: firstDays.activities,
-            saveFile,
-        });
-    }
+    const loadGame = prepareGame({ arcanaChart });
 
     const { Story } = defineMeta({
         title: "schedule",

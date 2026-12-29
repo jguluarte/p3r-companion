@@ -10,6 +10,7 @@
     import { createMenu, showScreenFromMenu } from "@viewport";
 
     import "@components/stories/layout-matchers.js";
+    import { prepareGame } from "@components/stories/game.js";
     import { domSearch } from "@components/stories/layout-test.js";
     import {
         nameLength,
@@ -26,20 +27,18 @@
     const isDLC = (persona) => persona.isDLC;
     const arcanaLength = ({ arcana }) => arcana.length;
 
-    const everyPersona = Persona.everyFromYAML(personasYaml);
+    const personas = Persona.everyFromYAML(personasYaml);
 
-    const longestNames = {
-        personas: [
-            findLongest(everyPersona, { by: nameLength }),
-            findLongest(everyPersona, { by: wordLength }),
-            findLongest(everyPersona, { by: arcanaLength }),
-        ],
-        save: { show_all_personas: true },
-    };
-    const longestDLCName = {
-        personas: [findLongest(everyPersona.filter(isDLC), { by: nameLength })],
-        save: { show_all_personas: true, show_dlc_personas: true },
-    };
+    const everyPersonaShown = { save: { show_all_personas: true } };
+    const everyDLCPersonaShown = { save: { show_dlc_personas: true } };
+    const longestPersonas = [
+        findLongest(personas, { by: nameLength }),
+        findLongest(personas, { by: wordLength }),
+        findLongest(personas, { by: arcanaLength }),
+    ];
+    const longestDLCPersonas = [
+        findLongest(personas.filter(isDLC), { by: nameLength }),
+    ];
 
     async function expectTextToFit(text, entry) {
         await expect(text).toFitInside(entry);
@@ -223,21 +222,24 @@
 <Story
     name="narrower than 520px, the longest names"
     tags={["!dev", "iPhone"]}
-    parameters={{ ...narrowerThan520px, ...longestNames }}
+    parameters={{ ...narrowerThan520px, ...everyPersonaShown }}
+    beforeEach={prepareGame({ personas: longestPersonas })}
     play={(story) => expectOfEveryEntry(expectNameOnOneLine, story)}
 />
 
 <Story
     name="narrower than 550px, the longest names"
     tags={["!dev", "520px"]}
-    parameters={{ ...narrowerThan550px, ...longestNames }}
+    parameters={{ ...narrowerThan550px, ...everyPersonaShown }}
+    beforeEach={prepareGame({ personas: longestPersonas })}
     play={(story) => expectOfEveryEntry(expectAffinitiesInColumns, story)}
 />
 
 <Story
     name="narrower than 620px, the longest names"
     tags={["!dev", "600px"]}
-    parameters={{ ...narrowerThan620px, ...longestNames }}
+    parameters={{ ...narrowerThan620px, ...everyPersonaShown }}
+    beforeEach={prepareGame({ personas: longestPersonas })}
     play={(story) => expectOfEveryEntry(expectNameBesideAffinities, story)}
 />
 
@@ -252,20 +254,23 @@
         "1079px",
         "computer",
     ]}
-    parameters={{ ...widerThan620px, ...longestNames }}
+    parameters={{ ...widerThan620px, ...everyPersonaShown }}
+    beforeEach={prepareGame({ personas: longestPersonas })}
     play={(story) => expectOfEveryEntry(expectNameBesideArcana, story)}
 />
 
 <Story
     name="narrower than 520px, the longest DLC name"
     tags={["!dev", "iPhone"]}
-    parameters={{ ...narrowerThan520px, ...longestDLCName }}
+    parameters={{ ...narrowerThan520px, ...everyDLCPersonaShown }}
+    beforeEach={prepareGame({ personas: longestDLCPersonas })}
     play={(story) => expectOfEveryEntry(expectTagBesideName, story)}
 />
 
 <Story
     name="wider than 620px, the longest DLC name"
     tags={["!dev", "iPadPortrait", "computer"]}
-    parameters={{ ...widerThan620px, ...longestDLCName }}
+    parameters={{ ...widerThan620px, ...everyDLCPersonaShown }}
+    beforeEach={prepareGame({ personas: longestDLCPersonas })}
     play={(story) => expectOfEveryEntry(expectTagBesideArcana, story)}
 />

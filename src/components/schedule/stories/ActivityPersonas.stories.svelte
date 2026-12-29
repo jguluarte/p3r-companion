@@ -3,6 +3,7 @@
 
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         scheduleEntries,
         findScheduleDay,
@@ -11,7 +12,7 @@
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
-    import { setUpGame } from "@components/stories/game.js";
+    import { prepareGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/personas",
@@ -42,6 +43,10 @@
 
         return { save, sveltekit_experimental: { state: { page } } };
     };
+
+    const arcanaChart = await loadArcanaChartFromYAML();
+
+    const loadGame = prepareGame({ arcanaChart });
 </script>
 
 <Story name="Default" asChild>
@@ -53,7 +58,7 @@
 <Story
     name="Pixie registered, settings.shouldShowCompleted = true;"
     parameters={createParameters(pixieShown)}
-    beforeEach={setUpGame({ schedule: registering.activities })}
+    beforeEach={loadGame}
     asChild
 >
     <main>
@@ -64,7 +69,7 @@
 <Story
     name="Pixie registered"
     parameters={createParameters(pixieRegistered)}
-    beforeEach={setUpGame({ schedule: registering.activities })}
+    beforeEach={loadGame}
     asChild
 >
     <main>

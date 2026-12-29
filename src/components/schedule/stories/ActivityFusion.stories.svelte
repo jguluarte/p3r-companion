@@ -2,9 +2,7 @@
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         scheduleEntries,
@@ -14,6 +12,7 @@
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
+    import { prepareGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/fusion",
@@ -45,18 +44,9 @@
         return { save, sveltekit_experimental: { state: { page } } };
     };
 
-    async function loadGame({ parameters }) {
-        const { data } = parameters.sveltekit_experimental.state.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-        const arcanaChart = await loadArcanaChartFromYAML();
+    const arcanaChart = await loadArcanaChartFromYAML();
 
-        data.game = new Game({
-            personas: [...data.personas.values()],
-            arcanaChart,
-            schedule: data.timeline.activities,
-            saveFile,
-        });
-    }
+    const loadGame = prepareGame({ arcanaChart });
 </script>
 
 <Story

@@ -7,29 +7,26 @@
 
     import { defaultView } from "@viewport";
     import { Persona } from "@js/persona/persona.js";
-    import { timeline } from "@js/schedule/test/fixtures.js";
 
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
-    import { setUpGame } from "@components/stories/game.js";
+    import { prepareGame } from "@components/stories/game.js";
 
-    const everyPersona = Persona.everyFromYAML(personasYaml);
+    const personas = Persona.everyFromYAML(personasYaml);
 
     const byLevel = (a, b) => a.level - b.level;
     const isEarly = ({ level }) => level <= 8;
     const isSpoiler = ({ isDLC, prerequisites }) =>
         !isDLC && Object.keys(prerequisites).length > 0;
 
-    const earliestPersonas = everyPersona.filter(isEarly);
-    const firstSpoiler = everyPersona.toSorted(byLevel).find(isSpoiler);
-    const personas = everyPersona.filter(
-        (persona) => isEarly(persona) || persona === firstSpoiler,
-    );
+    const earliestPersonas = personas.filter(isEarly);
+    const firstSpoiler = personas.toSorted(byLevel).find(isSpoiler);
+    const isInGame = (persona) => isEarly(persona) || persona === firstSpoiler;
 
     export const personasPage = { route: { id: "/personas" } };
     export { earliestPersonas, renderPage, loadGame };
 
-    const loadGame = setUpGame({ personas, schedule: timeline.activities });
+    const loadGame = prepareGame({ personas: personas.filter(isInGame) });
 
     const { Story } = defineMeta({
         title: "personas/listView",
