@@ -97,8 +97,8 @@
         async test_cost_is_beside_the_type() {
             const { type, cost } = this.skill;
 
-            await expect(cost).not.wrappedText();
-            await expect(cost).toBeAdjacent(type);
+            await expect(cost).not.toBeWrapped();
+            await expect(cost).toBeAdjacentTo(type);
             await expectDiscreteBoundaries(type, cost);
         }
 
@@ -128,7 +128,7 @@
         async test_learners_fit_on_one_line() {
             for (const { element, name } of this.learners) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).not.wrappedText();
+                    await expect(element).not.toBeWrapped();
                 });
             }
         }
@@ -147,8 +147,8 @@
         async test_cards_are_between_the_level_and_the_name() {
             for (const { level, card, name } of this.learners) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(card).toBeAdjacent(level);
-                    await expect(card).toBeAdjacent(name);
+                    await expect(card).toBeAdjacentTo(level);
+                    await expect(card).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(level, card, name);
                 });
             }
@@ -168,7 +168,7 @@
             const { button } = this.hiddenLearners;
 
             await expectTextToFit(button, this.hiddenLearners);
-            await expect(button).not.wrappedText();
+            await expect(button).not.toBeWrapped();
         }
     }
 
@@ -189,7 +189,7 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(arcana, learner);
-                    await expect(arcana).toBeAdjacent(name);
+                    await expect(arcana).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(name, arcana);
                 });
             }

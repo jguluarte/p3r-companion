@@ -143,7 +143,7 @@ expect.extend({
         };
     },
 
-    toBeAdjacent(element, other) {
+    toBeAdjacentTo(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
 
@@ -293,7 +293,7 @@ expect.extend({
         };
     },
 
-    wrappedText(element) {
+    toBeWrapped(element) {
         const box = new Box(element);
 
         const texts = [...iterateTextNodes(element)];

@@ -133,7 +133,7 @@
         async test_costs_fit_on_one_line() {
             for (const { name, cost } of this.moves) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(cost).not.wrappedText();
+                    await expect(cost).not.toBeWrapped();
                 });
             }
         }
@@ -154,8 +154,8 @@
         async test_level_and_cost_are_beside_the_name() {
             for (const { level, name, cost } of this.moves) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(level).toBeAdjacent(name);
-                    await expect(cost).toBeAdjacent(name);
+                    await expect(level).toBeAdjacentTo(name);
+                    await expect(cost).toBeAdjacentTo(name);
                 });
             }
         }
@@ -181,7 +181,7 @@
 
             for (const { element, name } of others) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toBeAdjacent(first.element);
+                    await expect(element).toBeAdjacentTo(first.element);
                 });
             }
         }
@@ -194,7 +194,7 @@
 
             for (const { element, name } of others) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toBeAdjacent(sixth.element);
+                    await expect(element).toBeAdjacentTo(sixth.element);
                 });
             }
         }
@@ -215,7 +215,7 @@
 
             for (const { element, name } of others) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toBeAdjacent(first.element);
+                    await expect(element).toBeAdjacentTo(first.element);
                 });
             }
         }
@@ -225,7 +225,7 @@
 
             for (const { name, cost, description } of this.moves) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(description).toBeAdjacent(cost);
+                    await expect(description).toBeAdjacentTo(cost);
                     await expect(description).alignedWith(heading);
                 });
             }

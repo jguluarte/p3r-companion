@@ -87,7 +87,7 @@
         async test_values_are_beside_their_acronyms() {
             for (const { acronym, value } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(value).toBeAdjacent(acronym);
+                    await expect(value).toBeAdjacentTo(acronym);
                 });
             }
         }
@@ -107,7 +107,7 @@
 
             for (const { element, acronym } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(element).toBeAdjacent(firstAttribute.element);
+                    await expect(element).toBeAdjacentTo(firstAttribute.element);
                 });
             }
         }
@@ -143,7 +143,7 @@
         async test_bars_are_beside_their_acronyms() {
             for (const { acronym, bar } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
-                    await expect(bar).toBeAdjacent(acronym);
+                    await expect(bar).toBeAdjacentTo(acronym);
                 });
             }
         }

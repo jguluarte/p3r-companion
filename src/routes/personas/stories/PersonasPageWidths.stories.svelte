@@ -98,7 +98,7 @@
         async test_names_fit_on_one_line() {
             for (const { name } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(name).not.wrappedText();
+                    await expect(name).not.toBeWrapped();
                 });
             }
         }
@@ -109,7 +109,7 @@
             for (const persona of this.personas) {
                 await this.subTest(persona.name.textContent, async () => {
                     await expectTextToFit(persona.arcana, persona);
-                    await expect(persona.arcana).not.wrappedText();
+                    await expect(persona.arcana).not.toBeWrapped();
                 });
             }
         }
@@ -117,8 +117,8 @@
         async test_arcana_and_affinities_are_beside_the_name() {
             for (const { name, card, arcana, affinities } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(arcana).toBeAdjacent(name);
-                    await expect(affinities).toBeAdjacent(name);
+                    await expect(arcana).toBeAdjacentTo(name);
+                    await expect(affinities).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(card, arcana);
                     await expectDiscreteBoundaries(name, arcana, affinities);
                 });
@@ -161,7 +161,7 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(tag, persona);
-                    await expect(tag).toBeAdjacent(name);
+                    await expect(tag).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(name, tag);
                 });
             }
@@ -175,7 +175,7 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(tag, persona);
-                    await expect(tag).toBeAdjacent(name);
+                    await expect(tag).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(
                         name,
                         arcana,

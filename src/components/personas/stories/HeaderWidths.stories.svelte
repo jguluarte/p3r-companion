@@ -59,7 +59,7 @@
         async test_card_is_beside_the_name() {
             const { card, name } = this.header;
 
-            await expect(card).toBeAdjacent(name);
+            await expect(card).toBeAdjacentTo(name);
         }
 
         async test_name_fits_in_the_header() {
@@ -83,8 +83,8 @@
         async test_arcana_and_level_fit_on_one_line() {
             const { arcana, level } = this.header;
 
-            await expect(arcana).not.wrappedText();
-            await expect(level).not.wrappedText();
+            await expect(arcana).not.toBeWrapped();
+            await expect(level).not.toBeWrapped();
         }
     }
 
@@ -124,13 +124,13 @@
         async test_level_is_beside_the_arcana() {
             const { arcana, level } = this.header;
 
-            await expect(level).toBeAdjacent(arcana);
+            await expect(level).toBeAdjacentTo(arcana);
         }
     }
 
     class iPhoneHeartItemTestCase extends iPhoneTestCase {
         async test_heart_item_fits_on_one_line() {
-            await expect(this.header.heartItem).not.wrappedText();
+            await expect(this.header.heartItem).not.toBeWrapped();
         }
 
         async test_heart_item_is_at_the_right_edge() {
@@ -166,7 +166,7 @@
         async test_profile_is_beside_the_name() {
             const { name, profile } = this.header;
 
-            await expect(profile).toBeAdjacent(name);
+            await expect(profile).toBeAdjacentTo(name);
         }
 
         async test_profile_is_on_the_baseline_of_the_name() {
@@ -176,7 +176,7 @@
         }
 
         async test_profile_fits_on_one_line() {
-            await expect(this.header.profile).not.wrappedText();
+            await expect(this.header.profile).not.toBeWrapped();
         }
     }
 
@@ -202,7 +202,7 @@
         async test_card_is_one_line_tall() {
             const { card, name } = this.header;
 
-            await expect(name).wrappedText();
+            await expect(name).toBeWrapped();
             await expect(card).not.toHaveSameHeightAs(name);
         }
     }

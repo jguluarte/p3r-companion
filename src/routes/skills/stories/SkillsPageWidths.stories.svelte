@@ -84,7 +84,7 @@
         async test_types_fit_on_one_line() {
             for (const { name, type } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(type).not.wrappedText();
+                    await expect(type).not.toBeWrapped();
                 });
             }
         }
@@ -92,8 +92,8 @@
         async test_type_and_cost_are_beside_the_name() {
             for (const { name, type, cost } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(type).toBeAdjacent(name);
-                    await expect(cost).toBeAdjacent(name);
+                    await expect(type).toBeAdjacentTo(name);
+                    await expect(cost).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(name, type, cost);
                 });
             }
@@ -150,7 +150,7 @@
         async test_description_is_beside_the_name() {
             for (const { name, type, cost, description } of this.skills) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(description).toBeAdjacent(name);
+                    await expect(description).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(
                         name,
                         type,
