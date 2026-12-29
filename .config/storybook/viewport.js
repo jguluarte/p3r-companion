@@ -39,11 +39,11 @@ export const defaultView = (parameters) => ({
     parameters: { viewport, ...parameters },
 });
 
-const everyScreen = { ...menuScreens, ...extraTestScreens };
+const resolution = { ...menuScreens, ...extraTestScreens };
 
 // parameters for a story whose menu has only the named screens
 export const createMenu = (...names) => {
-    const screens = names.map((name) => [name, everyScreen[name]]);
+    const screens = names.map((name) => [name, resolution[name]]);
 
     return {
         viewport: { ...viewport, options: Object.fromEntries(screens) },

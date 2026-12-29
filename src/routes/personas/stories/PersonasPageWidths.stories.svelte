@@ -47,7 +47,7 @@
         await expect(text).not.toWrapWords();
     }
 
-    async function expectNoOverlap(...cells) {
+    async function expectDiscreteBoundaries(...cells) {
         for (const [index, cell] of cells.entries()) {
             for (const nextCell of cells.slice(index + 1)) {
                 await expect(cell).not.toOverlap(nextCell);
@@ -62,7 +62,7 @@
         await expect(cell).toLineUpWith(column);
     }
 
-    async function expectElementAlignment(entry, columns) {
+    async function expectAffinitiesToBeVisible(entry, columns) {
         for (const element of Object.values(RESISTIBLE_ELEMENT)) {
             const selector = `[data-element="${element}"]`;
 
@@ -70,7 +70,8 @@
         }
     }
 
-    async function expectNameOnOneLine(entry, list) {
+    async function expectSingleRowFor(entry) {
+        const list = entry.closest("persona-list");
         const name = domSearch(entry, "name");
         const card = domSearch(entry, "compendium-card");
         const affinities = domSearch(entry, "elemental-affinities");
@@ -78,11 +79,12 @@
         await expect(entry).toFitInside(list);
         await expectTextToFit(name, entry);
         await expect(name).toFitOnOneLine();
-        await expectNoOverlap(card, name);
-        await expectNoOverlap(card, affinities);
+        await expectDiscreteBoundaries(card, name);
+        await expectDiscreteBoundaries(card, affinities);
     }
 
-    async function expectAffinitiesInColumns(entry, list) {
+    async function expectAffinitiesUnderTheirHeadings(entry) {
+        const list = entry.closest("persona-list");
         const name = domSearch(entry, "name");
         const columns = domSearch(list, "columns");
         const card = domSearch(entry, "compendium-card");
@@ -91,14 +93,15 @@
         await expect(entry).toFitInside(list);
         await expectTextToFit(name, entry);
         await expect(name).toFitOnOneLine();
-        await expectNoOverlap(card, name);
-        await expectNoOverlap(card, affinities);
+        await expectDiscreteBoundaries(card, name);
+        await expectDiscreteBoundaries(card, affinities);
         await expect(affinities).toBeBeside(name);
         await expect(affinities.lastElementChild).toBeHoverable();
-        await expectElementAlignment(entry, columns);
+        await expectAffinitiesToBeVisible(entry, columns);
     }
 
-    async function expectNameBesideAffinities(entry, list) {
+    async function expectNameAdjacentToAffinity(entry) {
+        const list = entry.closest("persona-list");
         const name = domSearch(entry, "name");
         const columns = domSearch(list, "columns");
         const card = domSearch(entry, "compendium-card");
@@ -106,13 +109,14 @@
 
         await expect(entry).toFitInside(list);
         await expectTextToFit(name, entry);
-        await expectNoOverlap(card, name, affinities);
+        await expectDiscreteBoundaries(card, name, affinities);
         await expect(affinities).toBeBeside(name);
         await expect(affinities.lastElementChild).toBeHoverable();
-        await expectElementAlignment(entry, columns);
+        await expectAffinitiesToBeVisible(entry, columns);
     }
 
-    async function expectNameBesideArcana(entry, list) {
+    async function expectNameAdjacentToArcana(entry) {
+        const list = entry.closest("persona-list");
         const name = domSearch(entry, "name");
         const arcana = domSearch(entry, "arcana");
         const columns = domSearch(list, "columns");
@@ -123,33 +127,33 @@
         await expectTextToFit(name, entry);
         await expectTextToFit(arcana, entry);
         await expect(arcana).toFitOnOneLine();
-        await expectNoOverlap(card, name, arcana, affinities);
+        await expectDiscreteBoundaries(card, name, arcana, affinities);
         await expect(arcana).toBeBeside(name);
         await expect(affinities).toBeBeside(name);
         await expect(affinities.lastElementChild).toBeHoverable();
         await expectColumnAlignment("arcana", entry, columns);
-        await expectElementAlignment(entry, columns);
+        await expectAffinitiesToBeVisible(entry, columns);
     }
 
-    async function expectTagBesideName(entry, list) {
+    async function expectNameAdjacentToTag(entry) {
         const name = domSearch(entry, "name");
         const tag = domSearch(entry, "tag.dlc");
 
-        await expectNameOnOneLine(entry, list);
+        await expectSingleRowFor(entry);
         await expectTextToFit(tag, entry);
-        await expectNoOverlap(name, tag);
+        await expectDiscreteBoundaries(name, tag);
         await expect(tag).toBeBeside(name);
     }
 
-    async function expectTagBesideArcana(entry, list) {
+    async function expectArcanaAdjacentToTag(entry) {
         const name = domSearch(entry, "name");
         const tag = domSearch(entry, "tag.dlc");
         const arcana = domSearch(entry, "arcana");
         const affinities = domSearch(entry, "elemental-affinities");
 
-        await expectNameBesideArcana(entry, list);
+        await expectNameAdjacentToArcana(entry);
         await expectTextToFit(tag, entry);
-        await expectNoOverlap(name, arcana, tag, affinities);
+        await expectDiscreteBoundaries(name, arcana, tag, affinities);
         await expect(tag).toBeBeside(name);
     }
 
@@ -165,7 +169,7 @@
         for (const entry of entries) {
             const name = domSearch(entry, "name");
 
-            await step(name.textContent, () => expectation(entry, list));
+            await step(name.textContent, () => expectation(entry));
         }
     }
 
@@ -195,28 +199,29 @@
     name="narrower than 520px"
     tags={["iPhone"]}
     parameters={narrowerThan520px}
-    play={(story) => expectOfEveryEntry(expectNameOnOneLine, story)}
+    play={(story) => expectOfEveryEntry(expectSingleRowFor, story)}
 />
 
 <Story
     name="narrower than 550px"
     tags={["520px"]}
     parameters={narrowerThan550px}
-    play={(story) => expectOfEveryEntry(expectAffinitiesInColumns, story)}
+    play={(story) =>
+        expectOfEveryEntry(expectAffinitiesUnderTheirHeadings, story)}
 />
 
 <Story
     name="narrower than 620px"
     tags={["600px"]}
     parameters={narrowerThan620px}
-    play={(story) => expectOfEveryEntry(expectNameBesideAffinities, story)}
+    play={(story) => expectOfEveryEntry(expectNameAdjacentToAffinity, story)}
 />
 
 <Story
     name="wider than 620px"
     tags={["680px", "768px", "iPadPortrait", "960px", "1079px", "computer"]}
     parameters={widerThan620px}
-    play={(story) => expectOfEveryEntry(expectNameBesideArcana, story)}
+    play={(story) => expectOfEveryEntry(expectNameAdjacentToArcana, story)}
 />
 
 <Story
@@ -224,7 +229,7 @@
     tags={["!dev", "iPhone"]}
     parameters={{ ...narrowerThan520px, ...everyPersonaShown }}
     beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) => expectOfEveryEntry(expectNameOnOneLine, story)}
+    play={(story) => expectOfEveryEntry(expectSingleRowFor, story)}
 />
 
 <Story
@@ -232,7 +237,8 @@
     tags={["!dev", "520px"]}
     parameters={{ ...narrowerThan550px, ...everyPersonaShown }}
     beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) => expectOfEveryEntry(expectAffinitiesInColumns, story)}
+    play={(story) =>
+        expectOfEveryEntry(expectAffinitiesUnderTheirHeadings, story)}
 />
 
 <Story
@@ -240,7 +246,7 @@
     tags={["!dev", "600px"]}
     parameters={{ ...narrowerThan620px, ...everyPersonaShown }}
     beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) => expectOfEveryEntry(expectNameBesideAffinities, story)}
+    play={(story) => expectOfEveryEntry(expectNameAdjacentToAffinity, story)}
 />
 
 <Story
@@ -256,7 +262,7 @@
     ]}
     parameters={{ ...widerThan620px, ...everyPersonaShown }}
     beforeEach={prepareGame({ personas: longestPersonas })}
-    play={(story) => expectOfEveryEntry(expectNameBesideArcana, story)}
+    play={(story) => expectOfEveryEntry(expectNameAdjacentToArcana, story)}
 />
 
 <Story
@@ -264,7 +270,7 @@
     tags={["!dev", "iPhone"]}
     parameters={{ ...narrowerThan520px, ...everyDLCPersonaShown }}
     beforeEach={prepareGame({ personas: longestDLCPersonas })}
-    play={(story) => expectOfEveryEntry(expectTagBesideName, story)}
+    play={(story) => expectOfEveryEntry(expectNameAdjacentToTag, story)}
 />
 
 <Story
@@ -272,5 +278,5 @@
     tags={["!dev", "iPadPortrait", "computer"]}
     parameters={{ ...widerThan620px, ...everyDLCPersonaShown }}
     beforeEach={prepareGame({ personas: longestDLCPersonas })}
-    play={(story) => expectOfEveryEntry(expectTagBesideArcana, story)}
+    play={(story) => expectOfEveryEntry(expectArcanaAdjacentToTag, story)}
 />

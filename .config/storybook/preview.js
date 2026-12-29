@@ -70,7 +70,6 @@ async function runStep(label, play, context) {
         await play(context);
     } catch (failure) {
         failure.message = `${label}: ${failure.message}`;
-
         throw failure;
     }
 }
