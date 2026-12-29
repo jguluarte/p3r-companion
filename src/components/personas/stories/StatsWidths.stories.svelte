@@ -21,7 +21,7 @@
         personaPage,
     } from "./PersonaDetail.stories.svelte";
 
-    const twoDigitStats = { name: fixture.arsene.name };
+    const arsene = { name: fixture.arsene.name };
 
     class StatsTestCase extends TestCase {
         async setupClass() {
@@ -214,7 +214,7 @@
     name="iPhone, two-digit stats"
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
-    args={twoDigitStats}
+    args={arsene}
     play={storyTest(NarrowerThanComputerTestCase)}
 />
 
@@ -222,13 +222,13 @@
     name="iPad, two-digit stats"
     tags={["!dev", "iPadPortrait"]}
     globals={viewportFor("ipad11p")}
-    args={twoDigitStats}
+    args={arsene}
     play={storyTest(NarrowerThanComputerTestCase)}
 />
 
 <Story
     name="computer, two-digit stats"
     tags={["!dev", "computer"]}
-    args={twoDigitStats}
+    args={arsene}
     play={storyTest(ComputerTestCase)}
 />
