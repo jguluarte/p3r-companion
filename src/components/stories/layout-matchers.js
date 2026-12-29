@@ -115,18 +115,18 @@ function measureLastBaseline(element) {
     return baseline;
 }
 
-function hoverCenter(element) {
+function findElementAtCenter(element) {
     const { scrollX, scrollY } = window;
     const center = new Box(element).center();
 
     window.scrollBy(0, center.y - window.innerHeight / 2);
 
     const { x, y } = new Box(element).center();
-    const hovered = document.elementFromPoint(x, y);
+    const elementAtCenter = document.elementFromPoint(x, y);
 
     window.scrollTo(scrollX, scrollY);
 
-    return hovered;
+    return elementAtCenter;
 }
 
 expect.extend({
@@ -335,7 +335,7 @@ expect.extend({
         const box = new Box(element);
 
         return {
-            pass: element.contains(hoverCenter(element)),
+            pass: element.contains(findElementAtCenter(element)),
             message: () => `${box.name} can't be hovered at its center`,
         };
     },
