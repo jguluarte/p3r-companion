@@ -15,12 +15,14 @@ export async function load() {
 
     const everyPersona = [...personas.values()];
     const everyArcana = [...arcana.values()];
+    const everySkill = [...skills.values()];
     const { bondRankUps, activities: schedule } = timeline;
 
     const saveFile = await SaveFile.load();
     const game = new Game({
         personas: everyPersona,
         arcana: everyArcana,
+        skills: everySkill,
         arcanaChart,
         bondRankUps,
         schedule,

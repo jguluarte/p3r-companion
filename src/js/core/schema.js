@@ -1,8 +1,18 @@
 import { z } from "zod";
 
-import { now } from "@js/utils.js";
+import { listify, now } from "@js/utils.js";
+import { ARCANA, MAX_RANK } from "@constants";
 
 const EmptyArray = z.array(z.string()).default([]);
+
+const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL);
+
+export const Prerequisite = z.strictObject({
+    dlc: z.string().optional(),
+    activity: listify(z.string()).optional(),
+    bonds: z.partialRecord(z.enum(ARCANA), BondRank).optional(),
+    personas: z.array(z.string()).optional(),
+});
 
 export const Save = z.object({
     persona: EmptyArray,

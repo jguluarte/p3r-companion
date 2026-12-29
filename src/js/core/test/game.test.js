@@ -8,6 +8,8 @@ import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
 import { fool, chariot } from "@js/arcana/test/fixtures.js";
+import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import {
     kazushi,
@@ -22,6 +24,8 @@ import {
     multiAnswerActivity,
 } from "@js/schedule/test/fixtures.js";
 
+const everySkill = await loadSkillsFromYAML();
+const everyPersona = await loadPersonasFromYAML();
 const arcanaChart = await loadArcanaChartFromYAML();
 
 describe("the game's DLC", () => {
@@ -214,6 +218,60 @@ describe("the game's Personas that need an activity", () => {
         game.activities.complete(reachLevel);
 
         expect(game.personas).toEqual([]);
+    });
+});
+
+describe("the game's skills", () => {
+    const agi = everySkill.get("Agi");
+    const cadenza = everySkill.get("Cadenza");
+    const skills = [agi, cadenza];
+
+    const orpheus = everyPersona.get("Orpheus");
+    const apsaras = everyPersona.get("Apsaras");
+    const theurgyTutorial = { id: "6-13_dark-hour_tartarus" };
+
+    test("leave out a Theurgy with neither of its Personas registered", () => {
+        const game = new Game({ skills });
+
+        game.activities.complete(theurgyTutorial);
+
+        expect(game.skills).toEqual([agi]);
+    });
+
+    test("leave out a Theurgy with one of its Personas registered", () => {
+        const game = new Game({ skills });
+
+        game.activities.complete(theurgyTutorial);
+        game.compendium.register(orpheus);
+
+        expect(game.skills).toEqual([agi]);
+    });
+
+    test("leave out a Theurgy until the Theurgy tutorial is completed", () => {
+        const game = new Game({ skills });
+
+        game.compendium.register(orpheus);
+        game.compendium.register(apsaras);
+
+        expect(game.skills).toEqual([agi]);
+    });
+
+    test("hold a Theurgy once its prerequisites are met", () => {
+        const game = new Game({ skills });
+
+        game.activities.complete(theurgyTutorial);
+        game.compendium.register(orpheus);
+        game.compendium.register(apsaras);
+
+        expect(game.skills).toEqual([agi, cadenza]);
+    });
+
+    test("hold every skill with all Personas shown", () => {
+        const game = new Game({ skills });
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.skills).toEqual([agi, cadenza]);
     });
 });
 

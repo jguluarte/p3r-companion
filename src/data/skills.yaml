@@ -7,6 +7,9 @@
 # https://game8.co/games/Persona-3-Reload/archives/444510
 # https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/skills
 # https://primagames.com/tips/all-protagonist-theurgies-fusion-spells-in-persona-3-reload-p3r
+# prerequisite, from GameFAQs' unlockables and its day-by-day guide:
+# https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/cheats
+# https://gamefaqs.gamespot.com/ps4/410282-persona-3-reload/faqs/81177/guide
 
 Agi:
   type: fire
@@ -78,6 +81,9 @@ Apt Pupil:
 Armageddon:
   type: almighty
   cost: Theurgy gauge
+  prerequisite:
+    activity: 6-13_dark-hour_tartarus
+    personas: [Helel, Satan]
   description: >-
     Ultimate Almighty damage to all foes, but reduces the user's HP and SP to 1
 
@@ -136,6 +142,9 @@ Bash:
 Best Friends:
   type: support
   cost: Theurgy gauge
+  prerequisite:
+    activity: 6-13_dark-hour_tartarus
+    personas: [Forneus, Decarabia]
   description: Greatly boosts the next physical or magic attack from one ally
 
 Bewilder:
@@ -187,6 +196,9 @@ Bufula:
 Cadenza:
   type: recovery
   cost: Theurgy gauge
+  prerequisite:
+    activity: 6-13_dark-hour_tartarus
+    personas: [Orpheus, Apsaras]
   description: Restores 50% HP and boosts Accuracy and Evasion for all allies
 
 Charge:
@@ -684,12 +696,18 @@ Invigorate 3:
 Jack Brothers:
   type: almighty
   cost: Theurgy gauge
+  prerequisite:
+    activity: 6-13_dark-hour_tartarus
+    personas: [Jack Frost, Jack-o'-Lantern]
   description: >-
     Medium Almighty damage to all foes, with a high chance to inflict Down
 
 King and I:
   type: ice
   cost: Theurgy gauge
+  prerequisite:
+    activity: 6-13_dark-hour_tartarus
+    personas: [King Frost, Black Frost]
   description: >-
     Heavy Ice damage to all foes, ignoring resistances, with a medium chance to
     Freeze
@@ -1312,6 +1330,9 @@ Samsara:
 Scarlet Havoc:
   type: slash
   cost: Theurgy gauge
+  prerequisite:
+    activity: 6-13_dark-hour_tartarus
+    personas: [Siegfried, Mithras]
   description: Severe Slash damage to all foes, ignoring resistances
 
 Sexy Dance:
@@ -1482,6 +1503,9 @@ Torrent Shot:
 Trickster:
   type: almighty
   cost: Theurgy gauge
+  prerequisite:
+    activity: 6-13_dark-hour_tartarus
+    personas: [Loki, Susano-o]
   description: >-
     Massive Almighty damage to all foes, with a high chance to inflict an
     ailment

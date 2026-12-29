@@ -56,6 +56,7 @@ function startNewGame({ parameters }) {
     page.data.game = new Game({
         personas: [...data.personas.values()],
         arcana: [...data.arcana.values()],
+        skills: [...data.skills.values()],
         bondRankUps: data.timeline.bondRankUps,
         schedule: data.timeline.activities,
         saveFile: page.data.saveFile,

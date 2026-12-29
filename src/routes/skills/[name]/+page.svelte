@@ -35,7 +35,20 @@
 
     const hiddenCount = $derived(learners.length - filtered_learners.length);
     const learnerWord = (count) => count === 1 ? "learner" : "learners";
+
+    const prerequisites = $derived(
+        skill.prerequisites.personas?.map((name) => data.personas.get(name))
+    );
 </script>
+
+{#snippet renderPersona(persona, level)}
+    <persona role="listitem" data-arcana={persona.arcana}>
+        <level>Lvl {level}</level>
+        <CompendiumCard {persona} />
+        <name><PersonaLink {persona} /></name>
+        <arcana>{persona.arcana}</arcana>
+    </persona>
+{/snippet}
 
 <PageTitle name={skill.name} />
 
@@ -55,22 +68,20 @@
     <description>{skill.description}</description>
 </skill>
 
-{#if skill.isPartyMemberSkill}
-    <used-by>
-        <header>Used by</header>
-        <party-member>A party member</party-member>
-    </used-by>
+{#if prerequisites}
+    <prerequisites role="list" aria-label="Unlocked by">
+        <header>Unlocked by</header>
+
+        {#each prerequisites as persona (persona.name)}
+            {@render renderPersona(persona, persona.level)}
+        {/each}
+    </prerequisites>
 {:else}
     <learners role="list" aria-label="Learned by">
         <header>Learned by</header>
 
         {#each filtered_learners as persona (persona.name)}
-            <persona role="listitem" data-arcana={persona.arcana}>
-                <level>Lvl {levelLearned(persona)}</level>
-                <CompendiumCard {persona} />
-                <name><PersonaLink {persona} /></name>
-                <arcana>{persona.arcana}</arcana>
-            </persona>
+            {@render renderPersona(persona, levelLearned(persona))}
         {/each}
 
         {#if hiddenCount}

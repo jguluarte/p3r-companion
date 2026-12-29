@@ -17,11 +17,11 @@ import {
 } from "@testing-library/svelte";
 
 import { SKILL_TYPE } from "@constants";
-import { Skill } from "@js/skill/skill.js";
 import { Game } from "@js/core/game.svelte.js";
 import { dlcWithId } from "@js/dlc/dlc.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 
 import { load } from "../+page.js";
 import SkillPage from "../+page.svelte";
@@ -31,16 +31,13 @@ const page = vi.hoisted(() => ({ data: {} }));
 vi.mock("$app/state", () => ({ page }));
 
 let skills;
+let everyPersona;
 let game;
-
-const partyMemberSkill = Skill.fromYAML("Practice Swing", {
-    type: SKILL_TYPE.almighty,
-    cost: "Theurgy gauge",
-});
 
 const parent = async () => ({ skills });
 
 beforeAll(async () => (skills = await loadSkillsFromYAML()));
+beforeAll(async () => (everyPersona = await loadPersonasFromYAML()));
 
 beforeEach(() => {
     const { omoikane, pixie, arsene } = fixture;
@@ -51,8 +48,8 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
-function renderPage(skill) {
-    const data = { skill, personas: fixture.personas, game };
+function renderPage(skill, personas = fixture.personas) {
+    const data = { skill, personas, game };
 
     const { container } = render(SkillPage, { props: { data } });
 
@@ -241,16 +238,19 @@ describe("the Personas a skill's page hides", () => {
     });
 });
 
-describe("a party member's skill", () => {
-    test("says a party member uses it", () => {
-        renderPage(partyMemberSkill);
+describe("a Theurgy's page", () => {
+    test("links to the two Personas that unlock it", () => {
+        renderPage(skills.get("Cadenza"), everyPersona);
 
-        expect(screen.getByText("Used by")).toBeTruthy();
-        expect(screen.getByText("A party member")).toBeTruthy();
+        const prerequisites = screen.getByRole("list", { name: "Unlocked by" });
+        const links = within(prerequisites).getAllByRole("link");
+        const names = links.map((link) => link.textContent);
+
+        expect(names).toEqual(["Orpheus", "Apsaras"]);
     });
 
     test("has no Personas listed as learning it", () => {
-        renderPage(partyMemberSkill);
+        renderPage(skills.get("Cadenza"), everyPersona);
 
         expect(screen.queryByRole("list", { name: "Learned by" })).toBeNull();
     });
