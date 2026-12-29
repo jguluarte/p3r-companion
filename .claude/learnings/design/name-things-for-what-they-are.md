@@ -72,7 +72,7 @@ repeat it.
 
 ### The page's word, everywhere
 
-The page says "checked off" for an item the player has done, never "ticked".
+The page says an activity is completed, never "ticked".
 A name in code that says `ticked` makes every reader map one word onto the
 other. Use the word the page shows, in the code and the tests too.
 

@@ -176,8 +176,7 @@ with it.
 
 A Social Link is a bond with a character, tied to one Arcana (a suit of the
 game's tarot), with ranks 1 to 10. The page worked out each link's rank from
-what was checked off on the Schedule, a day-by-day checklist of the game's
-year:
+what was completed on the Schedule, a day-by-day list of the game's year:
 
 ```js
 rank(arcana) {
@@ -199,7 +198,7 @@ capturing values. And not lazily recalculating them each time. recalculating
 might be fine....but it needs to be gated somehow. svelte gives us those
 events very neatly :)"
 
-A sketch of the shape, not built here yet. What's checked off is a
+A sketch of the shape, not built here yet. What's completed is a
 `SvelteSet` of schedule entry ids, saved whenever it changes:
 
 ```js
@@ -242,7 +241,7 @@ export class SocialLink {
 ```
 
 The gate is Svelte's. The rank is worked out from a handful of entries, not
-the year, and only after something is checked off, never because the page
+the year, and only after something is completed, never because the page
 drew. A component showing it redraws only when the number itself changes.
 `../design/let-good-design-remove-the-problem.md` follows the same idea
 further.

@@ -17,7 +17,7 @@ At the largest size, a companion tool has four concerns:
 The data is the game's facts: its characters, its calendar, its recipes,
 each with the sources they came from. It changes when the game's facts are
 corrected. The model is the tool's domain objects and rules: a schedule
-entry, a Social Link, what the player has checked off, how two things combine.
+entry, a Social Link, what the player has completed, how two things combine.
 It changes when the tool's behaviour changes. The view is the components that
 draw the model, and the styles are how they look.
 

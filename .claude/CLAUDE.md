@@ -153,7 +153,11 @@ Only the layout tests have a story per device, for the devices he has: his
 iPhone, his 11" iPad Pro, and the computer, with no size set. "I never wanted
 the "in between" layouts tested." No tag or name describes a width. These
 tests are `TestCase` classes, `unittest`'s shape, with a `test_` method for
-each thing checked, first built with him in #392.
+each thing checked. Their expectations are the matchers in
+`src/components/stories/layout-matchers.js`, whose names he settled: keep
+them as they are, `alignedWith` and `containedInside` included. A
+variable is named for the Persona or skill it holds, such as `arsene`, since
+the story's name says the point of the case.
 
 `make test-smoke` is the page's smoke test: it opens the page that ships in a
 real browser, before a deploy. `make test-integration` runs the same tests on
