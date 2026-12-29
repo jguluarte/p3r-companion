@@ -14,6 +14,9 @@ import {
     IsFullyVisible,
     StaysOnOneLine,
     DoesNotBreakWords,
+    MatchesLineHeight,
+    EdgeAlignLeftWhenWrapped,
+    AlignsBaselinesWhenAdjacent,
 } from "./layout-checks.js";
 
 const createMatcher = (Check) => {
@@ -45,6 +48,9 @@ expect.extend({
     toFitOnOneLine: createMatcher(StaysOnOneLine),
     toBeFullyVisible: createMatcher(IsFullyVisible),
     toBeDiscreteFrom: createMatcher(DoesNotOverlap),
+    toBeAsTallAsOneLineOf: createMatcher(MatchesLineHeight),
+    toShareBaselineWith: createMatcher(AlignsBaselinesWhenAdjacent),
+    toAlignLeftWhenWrapped: createMatcher(EdgeAlignLeftWhenWrapped),
 
     toOverflow: createNegatedMatcher(HasNoOverflow),
     toWrapWords: createNegatedMatcher(DoesNotBreakWords),
