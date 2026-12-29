@@ -164,7 +164,7 @@ main {
                 $row-gap: 10px;
                 $wrapped-row-gap: 4px;
 
-                $emblem-drop: 23px;
+                $emblem-drop: 76px;
 
                 $name-minimum-size: 26px;
 
@@ -181,7 +181,7 @@ main {
 
                 &::after {
                     position: absolute;
-                    top: $head-inset + $index-height + $emblem-drop;
+                    top: $emblem-drop;
                     right: math.div(-$emblem-size, 4);
                     opacity: 0.1;
 
@@ -190,25 +190,15 @@ main {
 
                 header {
                     display: grid;
-                    gap: $row-gap 12px;
-                    grid-template:
-                        "nameplate index" auto
-                        "profile profile" auto
-                        / minmax(0, 1fr) auto;
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: $row-gap;
                 }
 
                 nameplate {
-                    grid-area: nameplate;
                     font-size: $name-minimum-size;
                 }
 
-                index {
-                    grid-area: index;
-                    align-self: start;
-                }
-
                 profile {
-                    grid-area: profile;
                     align-items: baseline;
                     gap: $wrapped-row-gap 18px;
                 }
@@ -231,10 +221,6 @@ main {
                     display: flex;
                     flex-wrap: wrap;
                     column-gap: $header-gap;
-                }
-
-                index {
-                    display: none;
                 }
 
                 stats {
