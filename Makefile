@@ -31,7 +31,7 @@ test-dist: npm test-data
 
 test-data: test-data/schedule.yaml
 test-data/schedule.yaml: src/data/*.yaml .config/test-data/*.py
-	python3 .config/test-data/p3r.py
+	python3 .config/test-data/choose_days.py
 
 SHA = $(shell git rev-parse HEAD)
 
