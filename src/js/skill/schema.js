@@ -3,6 +3,8 @@ import { z } from "zod";
 import { Prerequisite } from "@js/core/schema.js";
 import { RESOURCE, SKILL_TYPE } from "@constants";
 
+const WORD_JOINER = "\u2060";
+
 const parseSP = (text) => ({
     text,
     resource: RESOURCE.sp,
@@ -17,6 +19,10 @@ const parseHP = (text) => ({
 
 const parseTheurgy = (text) => ({ text, resource: RESOURCE.theurgy });
 
+// a browser may start a new line after a range's dash
+const keepRangesWhole = (text) =>
+    text.replaceAll(/\d–(?=\d)/g, `$&${WORD_JOINER}`);
+
 // prettier-ignore
 const Cost = z.union([
     z.string().regex(/^\d+ SP$/).transform(parseSP),
@@ -28,7 +34,7 @@ const Cost = z.union([
 export const Skill = z.object({
     type: z.enum(SKILL_TYPE),
     cost: Cost.optional(),
-    description: z.string().optional(),
+    description: z.string().transform(keepRangesWhole).optional(),
     prerequisite: Prerequisite.default({}),
 }).refine(
     ({ type, cost }) => type === SKILL_TYPE.passive || cost,
