@@ -99,7 +99,7 @@
         async test_activities_fit_in_their_day() {
             for (const { element, title, day } of this.activities) {
                 await this.subTest(title.textContent, async () => {
-                    await expect(element).toFitInside(day);
+                    await expect(element).containedInside(day);
                 });
             }
         }
@@ -129,7 +129,7 @@
                 await this.subTest(title.textContent, async () => {
                     for (const tag of tags.children) {
                         await expectTextToFit(tag, activity);
-                        await expect(tag).toFitOnOneLine();
+                        await expect(tag).not.wrappedText();
                     }
                 });
             }
@@ -146,7 +146,7 @@
         async test_checkbox_is_beside_the_first_tag() {
             for (const { title, tags, checkbox } of this.activities) {
                 await this.subTest(title.textContent, async () => {
-                    await expect(checkbox).toBeBeside(tags.firstElementChild);
+                    await expect(checkbox).toBeAdjacent(tags.firstElementChild);
                     await expectDiscreteBoundaries(checkbox, tags, title);
                 });
             }
@@ -158,7 +158,7 @@
 
                 await this.subTest(title.textContent, async () => {
                     await expectTextToFit(rank, rankUp);
-                    await expect(rank).toFitOnOneLine();
+                    await expect(rank).not.wrappedText();
                     await expectDiscreteBoundaries(rank, title, tags);
                 });
             }
@@ -170,7 +170,7 @@
 
                 await this.subTest(text.textContent, async () => {
                     await expectTextToFit(text, answer);
-                    await expect(text).toBeBeside(checkbox);
+                    await expect(text).toBeAdjacent(checkbox);
                     await expectDiscreteBoundaries(checkbox, text);
                 });
             }
@@ -179,8 +179,8 @@
         async test_personas_are_beside_their_checkbox() {
             for (const { name, card, level, checkbox } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(card).toBeBeside(checkbox);
-                    await expect(name).toBeBeside(checkbox);
+                    await expect(card).toBeAdjacent(checkbox);
+                    await expect(name).toBeAdjacent(checkbox);
                     await expectDiscreteBoundaries(checkbox, card, name, level);
                 });
             }
@@ -192,7 +192,7 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(text, persona);
-                    await expect(level).toFitOnOneLine();
+                    await expect(level).not.wrappedText();
                 });
             }
         }
@@ -220,7 +220,7 @@
         async test_activities_are_beside_the_date() {
             for (const { element, title, dayHeader } of this.activities) {
                 await this.subTest(title.textContent, async () => {
-                    await expect(element).toBeBeside(dayHeader);
+                    await expect(element).toBeAdjacent(dayHeader);
                     await expectDiscreteBoundaries(element, dayHeader);
                 });
             }

@@ -143,7 +143,7 @@ expect.extend({
         };
     },
 
-    toBeBeside(element, other) {
+    toBeAdjacent(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
 
@@ -156,7 +156,7 @@ expect.extend({
         };
     },
 
-    toBeCenteredIn(element, frame) {
+    toBeCenteredWithin(element, frame) {
         const box = new Box(element);
         const frameBox = new Box(frame);
 
@@ -170,7 +170,7 @@ expect.extend({
         };
     },
 
-    toLineUpWith(element, other) {
+    alignedWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
 
@@ -185,7 +185,7 @@ expect.extend({
         };
     },
 
-    toAlignLeftWith(element, other) {
+    leftAlignedWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
 
@@ -199,7 +199,7 @@ expect.extend({
         };
     },
 
-    toAlignRightWith(element, other) {
+    rightAlignedWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
 
@@ -228,7 +228,7 @@ expect.extend({
         };
     },
 
-    toBeAsTallAs(element, other) {
+    toHaveSameHeightAs(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
 
@@ -239,20 +239,6 @@ expect.extend({
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
             message: () => `${box.name} is ${difference} than ${otherBox.name}`,
-        };
-    },
-
-    toBeAsTallAsOneLineOf(element, text) {
-        const box = new Box(element);
-        const { lineHeight } = getComputedStyle(text);
-
-        const offset = box.height - parseFloat(lineHeight);
-        const size = offset > 0 ? "taller" : "shorter";
-        const line = `one line of ${new Box(text).name}`;
-
-        return {
-            pass: Math.abs(offset) <= HALF_PIXEL,
-            message: () => `${box.name} is ${px(offset)} ${size} than ${line}`,
         };
     },
 
@@ -272,7 +258,7 @@ expect.extend({
         };
     },
 
-    toFitInside(element, frame) {
+    containedInside(element, frame) {
         const box = new Box(element);
         const frameBox = new Box(frame);
 
@@ -307,14 +293,14 @@ expect.extend({
         };
     },
 
-    toFitOnOneLine(element) {
+    wrappedText(element) {
         const box = new Box(element);
 
         const texts = [...iterateTextNodes(element)];
         const textBoxes = texts.flatMap((text) => measureTextBoxes(text));
 
         return {
-            pass: !isWrapped(textBoxes),
+            pass: isWrapped(textBoxes),
             message: () => `${box.name} wraps`,
         };
     },

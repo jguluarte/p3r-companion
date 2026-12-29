@@ -97,8 +97,8 @@
         async test_cost_is_beside_the_type() {
             const { type, cost } = this.skill;
 
-            await expect(cost).toFitOnOneLine();
-            await expect(cost).toBeBeside(type);
+            await expect(cost).not.wrappedText();
+            await expect(cost).toBeAdjacent(type);
             await expectDiscreteBoundaries(type, cost);
         }
 
@@ -120,7 +120,7 @@
         async test_learners_fit_in_the_list() {
             for (const { element, name } of this.learners) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toFitInside(this.list);
+                    await expect(element).containedInside(this.list);
                 });
             }
         }
@@ -128,7 +128,7 @@
         async test_learners_fit_on_one_line() {
             for (const { element, name } of this.learners) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(element).toFitOnOneLine();
+                    await expect(element).not.wrappedText();
                 });
             }
         }
@@ -147,8 +147,8 @@
         async test_cards_are_between_the_level_and_the_name() {
             for (const { level, card, name } of this.learners) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(card).toBeBeside(level);
-                    await expect(card).toBeBeside(name);
+                    await expect(card).toBeAdjacent(level);
+                    await expect(card).toBeAdjacent(name);
                     await expectDiscreteBoundaries(level, card, name);
                 });
             }
@@ -159,7 +159,7 @@
 
             for (const { name } of this.learners) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(name).toLineUpWith(firstLearner.name);
+                    await expect(name).alignedWith(firstLearner.name);
                 });
             }
         }
@@ -168,7 +168,7 @@
             const { button } = this.hiddenLearners;
 
             await expectTextToFit(button, this.hiddenLearners);
-            await expect(button).toFitOnOneLine();
+            await expect(button).not.wrappedText();
         }
     }
 
@@ -176,7 +176,7 @@
         async test_names_run_to_the_right_edge() {
             for (const { element, name } of this.learners) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(name).toAlignRightWith(element);
+                    await expect(name).rightAlignedWith(element);
                 });
             }
         }
@@ -189,7 +189,7 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(arcana, learner);
-                    await expect(arcana).toBeBeside(name);
+                    await expect(arcana).toBeAdjacent(name);
                     await expectDiscreteBoundaries(name, arcana);
                 });
             }

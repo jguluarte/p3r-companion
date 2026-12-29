@@ -106,7 +106,7 @@
         async test_recipes_fit_in_the_panel() {
             for (const recipe of this.recipes) {
                 await this.subTest(recipe.title, async () => {
-                    await expect(recipe.element).toFitInside(this.panel);
+                    await expect(recipe.element).containedInside(this.panel);
                 });
             }
         }
@@ -115,7 +115,7 @@
             for (const recipe of this.recipes) {
                 await this.subTest(recipe.title, async () => {
                     for (const persona of recipe.personas) {
-                        await expect(persona.element).toFitInside(
+                        await expect(persona.element).containedInside(
                             recipe.element,
                         );
                     }
@@ -131,9 +131,9 @@
 
                         await expectTextToFit(name, persona);
                         await expectTextToFit(level, persona);
-                        await expect(level).toFitOnOneLine();
+                        await expect(level).not.wrappedText();
 
-                        await expect(card).toBeBeside(name);
+                        await expect(card).toBeAdjacent(name);
                         await expectDiscreteBoundaries(card, name, level);
                     }
                 });
@@ -147,7 +147,7 @@
                 const [first, second] = personas;
 
                 await this.subTest(title, async () => {
-                    await expect(first.element).toBeBeside(second.element);
+                    await expect(first.element).toBeAdjacent(second.element);
                     await expectDiscreteBoundaries(
                         first.element,
                         second.element,
@@ -163,7 +163,7 @@
                 const [, persona] = personas;
 
                 await this.subTest(title, async () => {
-                    await expect(persona.element).toLineUpWith(
+                    await expect(persona.element).alignedWith(
                         topPersona.element,
                     );
                 });
@@ -210,7 +210,7 @@
         }
 
         async test_lists_are_side_by_side() {
-            await expect(this.fuseMe).toBeBeside(this.asComponent);
+            await expect(this.fuseMe).toBeAdjacent(this.asComponent);
             await expectDiscreteBoundaries(this.fuseMe, this.asComponent);
         }
     }
@@ -234,8 +234,8 @@
             for (const { title, element, personas } of this.recipes) {
                 await this.subTest(title, async () => {
                     for (const { name, level } of personas) {
-                        await expect(level).toBeBeside(name);
-                        await expect(level).toAlignRightWith(element);
+                        await expect(level).toBeAdjacent(name);
+                        await expect(level).rightAlignedWith(element);
                     }
                 });
             }

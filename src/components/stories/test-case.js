@@ -11,7 +11,7 @@ export function domSearch(root, selector) {
 }
 
 export async function expectTextToFit(text, entry) {
-    await expect(text).toFitInside(entry.element);
+    await expect(text).containedInside(entry.element);
     await expect(text).toBeFullyVisible();
     await expect(text).not.toOverflow();
     await expect(text).not.toWrapWords();

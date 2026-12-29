@@ -71,7 +71,7 @@
         async test_entries_fit_in_the_list() {
             for (const persona of this.personas) {
                 await this.subTest(persona.name.textContent, async () => {
-                    await expect(persona.element).toFitInside(this.list);
+                    await expect(persona.element).containedInside(this.list);
                 });
             }
         }
@@ -98,7 +98,7 @@
         async test_names_fit_on_one_line() {
             for (const { name } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(name).toFitOnOneLine();
+                    await expect(name).not.wrappedText();
                 });
             }
         }
@@ -109,7 +109,7 @@
             for (const persona of this.personas) {
                 await this.subTest(persona.name.textContent, async () => {
                     await expectTextToFit(persona.arcana, persona);
-                    await expect(persona.arcana).toFitOnOneLine();
+                    await expect(persona.arcana).not.wrappedText();
                 });
             }
         }
@@ -117,8 +117,8 @@
         async test_arcana_and_affinities_are_beside_the_name() {
             for (const { name, card, arcana, affinities } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(arcana).toBeBeside(name);
-                    await expect(affinities).toBeBeside(name);
+                    await expect(arcana).toBeAdjacent(name);
+                    await expect(affinities).toBeAdjacent(name);
                     await expectDiscreteBoundaries(card, arcana);
                     await expectDiscreteBoundaries(name, arcana, affinities);
                 });
@@ -130,7 +130,7 @@
 
             for (const { name, arcana } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(arcana).toLineUpWith(heading);
+                    await expect(arcana).alignedWith(heading);
                 });
             }
         }
@@ -161,7 +161,7 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(tag, persona);
-                    await expect(tag).toBeBeside(name);
+                    await expect(tag).toBeAdjacent(name);
                     await expectDiscreteBoundaries(name, tag);
                 });
             }
@@ -175,7 +175,7 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(tag, persona);
-                    await expect(tag).toBeBeside(name);
+                    await expect(tag).toBeAdjacent(name);
                     await expectDiscreteBoundaries(
                         name,
                         arcana,
@@ -219,7 +219,7 @@
             const affinity = domSearch(affinities, selector);
             const heading = domSearch(headings, selector);
 
-            await expect(affinity).toLineUpWith(heading);
+            await expect(affinity).alignedWith(heading);
         }
     }
 
