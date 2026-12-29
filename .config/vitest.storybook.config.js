@@ -6,19 +6,17 @@ import { playwright } from "@vitest/browser-playwright";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 import { testAliases } from "./vite.aliases.js";
-import { testScreens, extraTestScreens } from "./storybook/viewport.js";
+import { testScreens } from "./storybook/viewport.js";
 
 // the tag Storybook gives every story
 const everyStoryTag = "test";
 
 const devices = Object.keys(testScreens);
-const extraScreens = Object.keys(extraTestScreens);
-const screenCount = devices.length + extraScreens.length;
 
 // every screen runs its own WebKit at the same time, so they share the cores
 const filesPerScreen = Math.max(
     1,
-    Math.floor(availableParallelism() / screenCount),
+    Math.floor(availableParallelism() / devices.length),
 );
 
 // screens sharing one cache can delete it while another reads it,
@@ -28,12 +26,12 @@ const cachePerScreen = (screen) => ({
     config: ({ cacheDir }) => ({ cacheDir: join(cacheDir, screen) }),
 });
 
-const createTestProject = (screen, { tag }) => ({
+const createTestProject = (screen) => ({
     extends: true,
     plugins: [
         storybookTest({
             // a story can also name its screens, such as ["!test", "iPhone"]
-            tags: { include: [tag, screen] },
+            tags: { include: [everyStoryTag, screen] },
             configDir: ".config/storybook",
             initialGlobals: { viewport: { value: screen } },
         }),
@@ -74,13 +72,6 @@ export default defineConfig({
     },
 
     test: {
-        projects: [
-            ...devices.map((screen) =>
-                createTestProject(screen, { tag: everyStoryTag }),
-            ),
-            ...extraScreens.map((screen) =>
-                createTestProject(screen, { tag: "testedOnExtraScreens" }),
-            ),
-        ],
+        projects: devices.map(createTestProject),
     },
 });

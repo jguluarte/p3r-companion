@@ -4,5 +4,4 @@ const getWidth = (breakpoint) => {
     return getComputedStyle(documentElement).getPropertyValue(breakpoint);
 };
 
-export const narrowerThan = (breakpoint) => `(width < ${getWidth(breakpoint)})`;
 export const widerThan = (breakpoint) => `(width >= ${getWidth(breakpoint)})`;

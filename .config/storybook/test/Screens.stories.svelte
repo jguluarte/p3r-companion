@@ -5,16 +5,15 @@
     import { defaultView } from "@viewport";
 
     async function matchesItsScreen({ globals, parameters }) {
-        const { options, viewports } = parameters.viewport;
-        const screens = { ...options, ...viewports };
-        const { styles } = screens[globals.viewport.value];
+        const { options } = parameters.viewport;
+        const { styles } = options[globals.viewport.value];
 
         await expect(`${window.innerWidth}px`).toBe(styles.width);
     }
 
     const { Story } = defineMeta({
         title: "storybook/screens",
-        tags: ["!dev", "testedOnExtraScreens"],
+        tags: ["!dev"],
         ...defaultView(),
     });
 </script>
