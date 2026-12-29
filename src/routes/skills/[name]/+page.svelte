@@ -36,7 +36,7 @@
     const hiddenCount = $derived(learners.length - filtered_learners.length);
     const learnerWord = (count) => count === 1 ? "learner" : "learners";
 
-    const unlockers = $derived(
+    const prerequisites = $derived(
         skill.prerequisites.personas?.map((name) => data.personas.get(name))
     );
 </script>
@@ -68,14 +68,14 @@
     <description>{skill.description}</description>
 </skill>
 
-{#if unlockers}
-    <unlockers role="list" aria-label="Unlocked by">
+{#if prerequisites}
+    <prerequisites role="list" aria-label="Unlocked by">
         <header>Unlocked by</header>
 
-        {#each unlockers as persona (persona.name)}
+        {#each prerequisites as persona (persona.name)}
             {@render renderPersona(persona, persona.level)}
         {/each}
-    </unlockers>
+    </prerequisites>
 {:else}
     <learners role="list" aria-label="Learned by">
         <header>Learned by</header>

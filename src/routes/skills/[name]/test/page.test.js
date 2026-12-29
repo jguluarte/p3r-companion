@@ -242,8 +242,8 @@ describe("a Theurgy's page", () => {
     test("links to the two Personas that unlock it", () => {
         renderPage(skills.get("Cadenza"), everyPersona);
 
-        const unlockers = screen.getByRole("list", { name: "Unlocked by" });
-        const links = within(unlockers).getAllByRole("link");
+        const prerequisites = screen.getByRole("list", { name: "Unlocked by" });
+        const links = within(prerequisites).getAllByRole("link");
         const names = links.map((link) => link.textContent);
 
         expect(names).toEqual(["Orpheus", "Apsaras"]);
