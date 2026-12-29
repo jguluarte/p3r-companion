@@ -112,6 +112,14 @@ describe("a skill's description", () => {
 
         expect(schema.Skill.parse(skill).description).toBeUndefined();
     });
+
+    test("keeps a range whole, with a word joiner after its dash", () => {
+        const skill = { ...agi, description: "hitting 2–4 times" };
+
+        const { description } = Skill.fromYAML("Agi", skill);
+
+        expect(description).toBe("hitting 2–\u20604 times");
+    });
 });
 
 describe("the skills loaded from skills.yaml", () => {
