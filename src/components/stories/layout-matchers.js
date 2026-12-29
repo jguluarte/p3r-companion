@@ -1,11 +1,14 @@
 import { expect } from "storybook/test";
 
 import {
+    IsBelow,
     FitsInside,
     IsAdjacent,
+    IsCentered,
     IsHoverable,
     EdgeAlignBoth,
     HasNoOverflow,
+    MatchesHeight,
     DoesNotOverlap,
     IsFullyVisible,
     StaysOnOneLine,
@@ -30,9 +33,12 @@ const createNegatedMatcher = (Check) => {
 };
 
 expect.extend({
+    toBeBelow: createMatcher(IsBelow),
     toFitInside: createMatcher(FitsInside),
     toBeBeside: createMatcher(IsAdjacent),
+    toBeCenteredIn: createMatcher(IsCentered),
     toBeHoverable: createMatcher(IsHoverable),
+    toBeAsTallAs: createMatcher(MatchesHeight),
     toLineUpWith: createMatcher(EdgeAlignBoth),
     toFitOnOneLine: createMatcher(StaysOnOneLine),
     toBeFullyVisible: createMatcher(IsFullyVisible),
