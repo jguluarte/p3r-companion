@@ -1,6 +1,7 @@
 - data: The Schedule and its Linked Episode days
   sources:
     - https://www.powerpyx.com/persona-3-reload-100-walkthrough/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170
 
 - data: Which social stat a Schedule activity raises
   sources:
@@ -16,6 +17,7 @@
     - https://www.powerpyx.com/persona-3-reload-elizabeth-request-guide/
     - https://game8.co/games/Persona-3-Reload/archives/439673
     - https://samurai-gamers.com/persona-3-reload/p3re-elizabeth-request-17-guide/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
 
 - data: Each Social Bond's character, rank 10 Persona and item
   sources:
@@ -28,6 +30,7 @@
   sources:
     - https://github.com/aqiu384/megaten-fusion-tool
     - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/personas
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/fusion
 
 - data: The Persona values, checked against
   sources:
@@ -57,6 +60,8 @@
     - https://gamerant.com/persona-3-reload-p3r-complete-compendium-guide-fusion-chart/
     - https://www.rpgsite.net/guide/15324-persona-3-reload-elizabeth-requests-guide-solutions-rewards-for-every-quest
     - https://www.thegamer.com/persona-3-reload-p3r-complete-persona-fusion-guide-compendium-100/
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests
+    - https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170
 
 - data: Personas a Linked Episode opens up
   sources:
