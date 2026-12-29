@@ -4,9 +4,7 @@
 
     import { page } from "$app/state";
 
-    import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
-    import { Skill } from "@js/skill/skill.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
@@ -21,11 +19,6 @@
         fixture.forneus,
         fixture.jackFrost,
     ];
-
-    const partyMemberSkill = Skill.fromYAML("Practice Swing", {
-        type: SKILL_TYPE.almighty,
-        cost: "Theurgy gauge",
-    });
 
     const skillPage = { route: { id: "/skills/[name]" } };
 
@@ -49,11 +42,9 @@
     {@render detailPage(page.data.skills.get(args.name))}
 {/snippet}
 
-{#snippet detailPage(skill)}
+{#snippet detailPage(skill, personas = fixture.personas)}
     <Layout data={page.data}>
-        <SkillPage
-            data={{ skill, personas: fixture.personas, game: page.data.game }}
-        />
+        <SkillPage data={{ skill, personas, game: page.data.game }} />
     </Layout>
 {/snippet}
 
@@ -63,6 +54,6 @@
 
 <Story name="Hidden learners shown" args={{ name: "Agi" }} play={showHidden} />
 
-<Story name="Used by a party member" asChild>
-    {@render detailPage(partyMemberSkill)}
+<Story name="Unlocked by two Personas" asChild>
+    {@render detailPage(page.data.skills.get("Cadenza"), page.data.personas)}
 </Story>

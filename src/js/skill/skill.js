@@ -1,4 +1,3 @@
-import { RESOURCE } from "@constants";
 import * as schema from "@js/skill/schema.js";
 
 export class Skill {
@@ -12,9 +11,5 @@ export class Skill {
 
     static fromYAML(name, yaml) {
         return new Skill({ name, ...schema.Skill.parse(yaml) });
-    }
-
-    get isPartyMemberSkill() {
-        return this.cost?.resource === RESOURCE.theurgy;
     }
 }

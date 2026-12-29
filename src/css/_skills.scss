@@ -226,20 +226,11 @@ main {
     }
 
     > learners,
-    > used-by {
-        display: grid;
-
-        header {
-            grid-column: 1 / -1;
-
-            @include section-label;
-        }
-    }
-
-    > learners {
+    > unlockers {
         $level-column: [level] 56px;
         $name-width: 280px;
 
+        display: grid;
         column-gap: 12px;
         grid-template-columns:
             $level-column [card] auto [name] $name-width
@@ -251,6 +242,12 @@ main {
             arcana {
                 @include unseen;
             }
+        }
+
+        header {
+            grid-column: 1 / -1;
+
+            @include section-label;
         }
 
         persona,
@@ -293,11 +290,5 @@ main {
                 @include text-button;
             }
         }
-    }
-
-    > used-by party-member {
-        display: flex;
-
-        @include table-row;
     }
 }
