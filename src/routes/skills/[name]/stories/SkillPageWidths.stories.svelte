@@ -13,9 +13,9 @@
     import { raw } from "@js/persona/test/fixtures.js";
 
     import { prepareGame } from "@components/stories/game.js";
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,

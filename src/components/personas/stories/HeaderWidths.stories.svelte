@@ -7,7 +7,6 @@
     import { Persona } from "@js/persona/persona.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         nameLength,
         wordLength,
@@ -15,6 +14,7 @@
     } from "@components/stories/longest-text.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,

@@ -6,9 +6,9 @@
     import { STAT } from "@constants";
     import * as fixture from "@js/persona/test/fixtures.js";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,

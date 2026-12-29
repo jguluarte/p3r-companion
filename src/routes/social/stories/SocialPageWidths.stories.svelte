@@ -3,9 +3,9 @@
     import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,

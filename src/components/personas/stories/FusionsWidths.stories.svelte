@@ -11,7 +11,6 @@
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import { prepareGame } from "@components/stories/game.js";
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         nameLength,
         wordLength,
@@ -19,6 +18,7 @@
     } from "@components/stories/longest-text.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,

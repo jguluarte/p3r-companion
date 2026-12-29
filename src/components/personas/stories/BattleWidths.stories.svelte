@@ -9,10 +9,10 @@
     import { RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import { findLongest } from "@components/stories/longest-text.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,

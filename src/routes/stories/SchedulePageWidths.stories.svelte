@@ -5,9 +5,9 @@
 
     import { page } from "$app/state";
 
-    import { domSearch } from "@components/stories/layout-test.js";
     import {
         TestCase,
+        domSearch,
         storyTest,
         viewportFor,
         expectTextToFit,

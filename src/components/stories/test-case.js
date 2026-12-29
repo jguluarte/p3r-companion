@@ -2,6 +2,14 @@ import { expect } from "storybook/test";
 
 import "./layout-matchers.js";
 
+export function domSearch(root, selector) {
+    const element = root.querySelector(selector);
+
+    if (!element) throw new Error(`Nothing matches "${selector}"`);
+
+    return element;
+}
+
 export async function expectTextToFit(text, entry) {
     await expect(text).toFitInside(entry.element);
     await expect(text).toBeFullyVisible();
