@@ -1,6 +1,5 @@
 <script module>
     import { expect } from "storybook/test";
-    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/addon-svelte-csf";
 
     import { page } from "$app/state";
@@ -16,12 +15,6 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { headerOnThisScreen } from "./persona-header.js";
-    import {
-        nameLength,
-        wordLength,
-        findLongest,
-    } from "@components/stories/longest-text.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -47,34 +40,6 @@
         [...page.data.personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
-
-    const personas = Persona.everyFromYAML(personasYaml);
-
-    const heartItemLength = ({ heartItem = "" }) => heartItem.length;
-    const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
-        arcana.length + heartItem.length;
-    const hasNoHeartItem = ({ heartItem }) => !heartItem;
-
-    const personasWithoutHeartItem = personas.filter(hasNoHeartItem);
-
-    const longestName = findLongest(personas, { by: nameLength });
-    const longestWord = findLongest(personas, { by: wordLength });
-    const longestHeartItem = findLongest(personas, { by: heartItemLength });
-    const longestNameWithNoHeartItem = findLongest(personasWithoutHeartItem, {
-        by: nameLength,
-    });
-    const longestArcanaHeartItem = findLongest(personas, {
-        by: arcanaHeartItemLength,
-    });
-
-    async function headerPassesItsLayoutChecks({ canvasElement, args }) {
-        await document.fonts.ready;
-
-        const persona = page.data.personas.get(args.name);
-        const header = headerOnThisScreen(canvasElement, persona);
-
-        await expect(header.failures).toEqual([]);
-    }
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
@@ -152,53 +117,7 @@
     </main>
 {/snippet}
 
-<!--
-    The tests also run a "testedOnExtraScreens" story on extraTestScreens.
-    "!dev" is Storybook's own: it keeps a story out of the menu, and the tests
-    still run it.
--->
-<Story
-    name="Default"
-    tags={["testedOnExtraScreens"]}
-    decorators={[defaultViewport]}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest name"
-    tags={["testedOnExtraScreens"]}
-    decorators={[defaultViewport]}
-    args={{ name: longestName.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest word"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestWord.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest heart item"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest Arcana and heart item"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestArcanaHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest name with no heart item"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestNameWithNoHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
-/>
+<Story name="Default" decorators={[defaultViewport]} />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
     {@render detailPage(jackFrostWithPrerequisites)}

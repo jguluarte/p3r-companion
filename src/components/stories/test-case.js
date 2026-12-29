@@ -7,6 +7,7 @@ import {
     IsCentered,
     IsHoverable,
     EdgeAlignBoth,
+    EdgeAlignLeft,
     HasNoOverflow,
     MatchesHeight,
     DoesNotOverlap,
@@ -14,6 +15,8 @@ import {
     IsFullyVisible,
     StaysOnOneLine,
     DoesNotBreakWords,
+    MatchesLineHeight,
+    AlignsBaselinesWhenAdjacent,
 } from "./layout-checks.js";
 
 const createMatcher = (Check) => {
@@ -41,10 +44,13 @@ expect.extend({
     toBeHoverable: createMatcher(IsHoverable),
     toBeAsTallAs: createMatcher(MatchesHeight),
     toLineUpWith: createMatcher(EdgeAlignBoth),
+    toAlignLeftWith: createMatcher(EdgeAlignLeft),
     toAlignRightWith: createMatcher(EdgeAlignRight),
     toFitOnOneLine: createMatcher(StaysOnOneLine),
     toBeFullyVisible: createMatcher(IsFullyVisible),
     toBeDiscreteFrom: createMatcher(DoesNotOverlap),
+    toBeAsTallAsOneLineOf: createMatcher(MatchesLineHeight),
+    toShareBaselineWith: createMatcher(AlignsBaselinesWhenAdjacent),
 
     toOverflow: createNegatedMatcher(HasNoOverflow),
     toWrapWords: createNegatedMatcher(DoesNotBreakWords),
