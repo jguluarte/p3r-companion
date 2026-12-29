@@ -20,7 +20,7 @@ const createMatcher = (Check) => {
     };
 };
 
-// `expect(name).not.toOverlap(card)` fails when `toOverlap` passes
+// `expect(name).not.toOverflow()` fails when `toOverflow` passes
 const createNegatedMatcher = (Check) => {
     return (...elements) => {
         const { failure } = new Check(...elements);
@@ -36,8 +36,8 @@ expect.extend({
     toLineUpWith: createMatcher(EdgeAlignBoth),
     toFitOnOneLine: createMatcher(StaysOnOneLine),
     toBeFullyVisible: createMatcher(IsFullyVisible),
+    toBeSeparateFrom: createMatcher(DoesNotOverlap),
 
-    toOverlap: createNegatedMatcher(DoesNotOverlap),
     toOverflow: createNegatedMatcher(HasNoOverflow),
     toWrapWords: createNegatedMatcher(DoesNotBreakWords),
 });
@@ -52,7 +52,7 @@ export async function expectTextToFit(text, entry) {
 export async function expectDiscreteBoundaries(...cells) {
     for (const [index, cell] of cells.entries()) {
         for (const nextCell of cells.slice(index + 1)) {
-            await expect(cell).not.toOverlap(nextCell);
+            await expect(cell).toBeSeparateFrom(nextCell);
         }
     }
 }
