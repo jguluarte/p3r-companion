@@ -15,11 +15,9 @@
         TestCase,
         storyTest,
         viewportFor,
-    } from "@components/stories/test-case.js";
-    import {
         expectTextToFit,
         expectDiscreteBoundaries,
-    } from "@components/stories/layout-matchers.js";
+    } from "@components/stories/test-case.js";
     import {
         nameLength,
         wordLength,
