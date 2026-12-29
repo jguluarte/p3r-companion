@@ -27,9 +27,9 @@
 
     import Fusions from "../fusions/Fusions.svelte";
     import {
+        blackFrost,
         arcanaChart,
         renderFusions,
-        specialFusion,
         prepareRecipes,
     } from "./Fusions.stories.svelte";
 
@@ -336,7 +336,7 @@
     name="iPhone, special recipe"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    args={specialFusion}
+    args={blackFrost}
     play={storyTest(SpecialRecipeTestCase)}
 />
 
@@ -344,14 +344,14 @@
     name="iPad, special recipe"
     tags={["iPadPortrait"]}
     globals={viewportFor("ipad11p")}
-    args={specialFusion}
+    args={blackFrost}
     play={storyTest(SpecialRecipeTestCase)}
 />
 
 <Story
     name="computer, special recipe"
     tags={["computer"]}
-    args={specialFusion}
+    args={blackFrost}
     play={storyTest(SpecialRecipeTestCase)}
 />
 
