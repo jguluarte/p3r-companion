@@ -14,3 +14,9 @@ export const aliases = {
     "@constants": path.resolve(root, "src/js/constants.js"),
     "@viewport": path.resolve(root, ".config/storybook/viewport.js"),
 };
+
+export const testAliases = {
+    ...aliases,
+    "@data": path.resolve(root, "test-data"),
+    "@dist": path.resolve(root, "test-dist"),
+};

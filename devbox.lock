@@ -321,6 +321,70 @@
         }
       }
     },
+    "python313Packages.pyyaml@6.0.3": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#python313Packages.pyyaml",
+      "source": "devbox-search",
+      "version": "6.0.3",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/jjx1v7kbvw91xb9g0r24c8h13dwv6ppd-python3.13-pyyaml-6.0.3",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/i3g471nini587k55lcqp1v4qqk54d3yd-python3.13-pyyaml-6.0.3-dist"
+            }
+          ],
+          "store_path": "/nix/store/jjx1v7kbvw91xb9g0r24c8h13dwv6ppd-python3.13-pyyaml-6.0.3"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/bglymz75f16brzg6lrfiby55pll8ikp4-python3.13-pyyaml-6.0.3",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/sp00r2hf5jdqcwd5rnw6vkmm3wwj4c44-python3.13-pyyaml-6.0.3-dist"
+            }
+          ],
+          "store_path": "/nix/store/bglymz75f16brzg6lrfiby55pll8ikp4-python3.13-pyyaml-6.0.3"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/cnlgcjh69ln4x12mxdx9naf3m71xysfw-python3.13-pyyaml-6.0.3",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/2zfqn0lhr4m7j5nxwxyjmqrlg5bbd7hv-python3.13-pyyaml-6.0.3-dist"
+            }
+          ],
+          "store_path": "/nix/store/cnlgcjh69ln4x12mxdx9naf3m71xysfw-python3.13-pyyaml-6.0.3"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/zzwa8sxcpcjw9z9mn0nqpkh7hvcvixpy-python3.13-pyyaml-6.0.3",
+              "default": true
+            },
+            {
+              "name": "dist",
+              "path": "/nix/store/x8wpryxwfmnj9gqhdprpg3c3dscxv6ka-python3.13-pyyaml-6.0.3-dist"
+            }
+          ],
+          "store_path": "/nix/store/zzwa8sxcpcjw9z9mn0nqpkh7hvcvixpy-python3.13-pyyaml-6.0.3"
+        }
+      }
+    },
     "python@3.13": {
       "last_modified": "2026-12-11T21:24:11Z",
       "plugin_version": "0.0.5",
