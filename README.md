@@ -1,9 +1,9 @@
 # P3 Reload companion
 
 A single page companion for a Persona 3 Reload playthrough, built to sit next
-to the game on an iPad (or a phone, in a pinch). It's a 100% schedule you check
-off as you go, plus a Persona compendium that tracks the ones you have
-registered.
+to the game on an iPad (or a phone, in a pinch). It's a 100% schedule whose
+activities you complete as you go, plus a Persona compendium that tracks the
+ones you have registered.
 
 The wikis aren't quite good enough to play from, so this puts each day's
 activities in one place and remembers what's done.
@@ -23,7 +23,7 @@ raises, where it happens, and the answers or steps it needs.
 ### Social
 
 A card for each Social Bond, with its Arcana and its rank. A bond appears once
-one of its rank ups is checked off in the Schedule, or when Settings shows every
+one of its rank ups is completed in the Schedule, or when Settings shows every
 bond.
 
 ### Personas
@@ -44,9 +44,11 @@ you can't get yet stay hidden until you ask for them.
 
 Settings open from the header, on any page.
 
-The Social and Personas pages hide spoilers until you turn them on: the Personas
-you can't get yet, the Social Bonds you haven't formed, and what a bond gives
-you at rank 10. Each has its own switch, and one more shows all three.
+The Social, Personas and Skills pages hide spoilers until you turn them on: the
+Personas you can't get yet and the skills you haven't unlocked, the Social Bonds
+you haven't formed, and what a bond gives you at rank 10. The Personas and the
+skills share a switch, the other two have their own, and one more shows them
+all.
 
 A switch for each DLC says which ones you own. The Persona list holds a DLC's
 Personas once you own it, or when their own spoiler switch is on.
