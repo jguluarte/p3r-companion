@@ -62,7 +62,11 @@ function startNewGame({ parameters }) {
     });
 }
 
-const scrollToTop = () => window.scrollTo(0, 0);
+// Storybook calls what this resolves to as its cleanup, and Chromium's
+// scrollTo resolves to an object
+const scrollToTop = () => {
+    window.scrollTo(0, 0);
+};
 
 // The terminal shows a failure's message, but not which step it was in
 async function runStep(label, play, context) {
