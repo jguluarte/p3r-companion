@@ -61,14 +61,6 @@
         title: "socialBonds",
         render: renderPage,
         beforeEach: prepareBonds,
-        excludeStories: [
-            "arcana",
-            "allMaxed",
-            "renderPage",
-            "socialPage",
-            "prepareBonds",
-            "aprilBondsFormed",
-        ],
         ...defaultView({
             sveltekit_experimental: { state: { page: socialPage } },
         }),

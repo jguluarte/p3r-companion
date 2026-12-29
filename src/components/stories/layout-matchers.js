@@ -42,7 +42,7 @@ expect.extend({
     toLineUpWith: createMatcher(EdgeAlignBoth),
     toFitOnOneLine: createMatcher(StaysOnOneLine),
     toBeFullyVisible: createMatcher(IsFullyVisible),
-    toBeSeparateFrom: createMatcher(DoesNotOverlap),
+    toBeDiscreteFrom: createMatcher(DoesNotOverlap),
 
     toOverflow: createNegatedMatcher(HasNoOverflow),
     toWrapWords: createNegatedMatcher(DoesNotBreakWords),
@@ -58,7 +58,7 @@ export async function expectTextToFit(text, entry) {
 export async function expectDiscreteBoundaries(...cells) {
     for (const [index, cell] of cells.entries()) {
         for (const nextCell of cells.slice(index + 1)) {
-            await expect(cell).toBeSeparateFrom(nextCell);
+            await expect(cell).toBeDiscreteFrom(nextCell);
         }
     }
 }
