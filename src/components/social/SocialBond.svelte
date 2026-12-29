@@ -14,7 +14,6 @@
 </script>
 
 <social-bond data-arcana={arcana.name}>
-    <index aria-hidden="true"></index>
     <emblem aria-hidden="true"></emblem>
 
     <arcana>{arcana.name}</arcana>
@@ -44,6 +43,4 @@
             {/if}
         </reward>
     {/if}
-
-    <index aria-hidden="true"></index>
 </social-bond>

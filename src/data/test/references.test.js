@@ -1,13 +1,13 @@
 import jsyaml from "js-yaml";
 import { describe, expect, test } from "vitest";
 
-import arcanaYaml from "@data/arcana.yaml?raw";
-import skillsYaml from "@data/skills.yaml?raw";
-import dlcYaml from "@data/dlc.yaml?raw";
-import personasYaml from "@data/personas.yaml?raw";
-import scheduleYaml from "@data/schedule.yaml?raw";
+import arcanaYaml from "../arcana.yaml?raw";
+import skillsYaml from "../skills.yaml?raw";
+import dlcYaml from "../dlc.yaml?raw";
+import personasYaml from "../personas.yaml?raw";
+import scheduleYaml from "../schedule.yaml?raw";
 
-import { ARCANA, MAX_RANK } from "@constants";
+import { ARCANA, FLAG, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 
@@ -23,11 +23,11 @@ const missing = (named, known) => [
 
 const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
 
-const skillsOf = ({ moveset }) => Object.values(moveset).flat();
+const listSkills = ({ moveset }) => Object.values(moveset).flat();
 
-const prerequisitesOf = ({ prerequisite }) => prerequisite ?? {};
+const getPrerequisites = ({ prerequisite }) => prerequisite ?? {};
 
-const prerequisites = personas.map(prerequisitesOf);
+const prerequisites = personas.map(getPrerequisites);
 
 describe("arcana.yaml", () => {
     test("holds each Arcana the game has, once", () => {
@@ -40,7 +40,7 @@ describe("arcana.yaml", () => {
 
 describe("skills.yaml", () => {
     test("holds only Theurgies and skills a Persona learns", () => {
-        const learned = personas.flatMap(skillsOf);
+        const learned = personas.flatMap(listSkills);
 
         const names = Object.keys(skills);
         const learnable = names.filter((name) => !isTheurgy(name));
@@ -48,6 +48,39 @@ describe("skills.yaml", () => {
         const unlearned = missing(learnable, learned);
 
         expect(unlearned, "skills no moveset has").toEqual([]);
+    });
+
+    test("has two Personas unlock each Theurgy", () => {
+        const theurgies = Object.keys(skills).filter(isTheurgy);
+
+        const countUnlockers = (name) =>
+            new Set(skills[name].prerequisite?.personas).size;
+        const unpaired = theurgies.filter((name) => countUnlockers(name) !== 2);
+
+        expect(unpaired, "Theurgies without two Personas").toEqual([]);
+    });
+
+    test("names only Personas personas.yaml has", () => {
+        const prerequisites = Object.values(skills).map(getPrerequisites);
+
+        const named = prerequisites.flatMap((entry) => entry.personas ?? []);
+        const known = personas.map(({ name }) => name);
+
+        const unknown = missing(named, known);
+
+        expect(unknown, "Personas personas.yaml doesn't have").toEqual([]);
+    });
+
+    test("names only activities the Schedule has", () => {
+        const { activities } = Timeline.fromYAML(schedule);
+        const prerequisites = Object.values(skills).map(getPrerequisites);
+
+        const named = prerequisites.flatMap((entry) => entry.activity ?? []);
+        const known = activities.map(({ id }) => id);
+
+        const unknown = missing(named, known);
+
+        expect(unknown, "activities the Schedule doesn't have").toEqual([]);
     });
 });
 
@@ -57,7 +90,7 @@ describe("personas.yaml", () => {
     });
 
     test("names only skills skills.yaml has", () => {
-        const named = personas.flatMap(skillsOf);
+        const named = personas.flatMap(listSkills);
         const known = Object.keys(skills);
 
         const unknown = missing(named, known);
@@ -84,14 +117,14 @@ describe("personas.yaml", () => {
     test("names only bond ranks the Schedule has", () => {
         const { activities } = Timeline.fromYAML(schedule);
 
-        const ranksOf = ({ bonds }) => Object.entries(bonds ?? {});
-        const neededRanks = prerequisites.flatMap(ranksOf);
+        const listBonds = ({ bonds }) => Object.entries(bonds ?? {});
+        const neededRanks = prerequisites.flatMap(listBonds);
 
         const isUnscheduled = ([arcana, rank]) => {
-            const isOfArcana = (line) => line.arcana === arcana;
-            const lines = activities.filter(isOfArcana);
+            const hasArcana = (activity) => activity.arcana === arcana;
+            const bondActivities = activities.filter(hasArcana);
 
-            return !lines.some((line) => line.rank === rank);
+            return !bondActivities.some((activity) => activity.rank === rank);
         };
 
         const unscheduled = neededRanks.filter(isUnscheduled);
@@ -111,11 +144,11 @@ describe("personas.yaml", () => {
     });
 
     test("has each Social Bond as one Persona's only bond, at rank 10", () => {
-        const ranksOf = ({ bonds }) => Object.entries(bonds ?? {});
-        const needsOneBond = (entry) => ranksOf(entry).length === 1;
+        const listBonds = ({ bonds }) => Object.entries(bonds ?? {});
+        const needsOneBond = (entry) => listBonds(entry).length === 1;
         const isMax = ([, rank]) => rank === MAX_RANK.SOCIAL;
 
-        const onlyBonds = prerequisites.filter(needsOneBond).flatMap(ranksOf);
+        const onlyBonds = prerequisites.filter(needsOneBond).flatMap(listBonds);
         const rewarding = onlyBonds.filter(isMax).map(([name]) => name);
 
         const names = arcana.map(({ name }) => name).toSorted();
@@ -125,6 +158,9 @@ describe("personas.yaml", () => {
 });
 
 describe("schedule.yaml", () => {
+    const hasNumber = ({ request }) => request !== undefined;
+    const getNumber = ({ request }) => request;
+
     test("names only Personas personas.yaml has", () => {
         const { days } = Timeline.fromYAML(schedule);
         const activities = days.flatMap((day) => day.activities);
@@ -135,5 +171,35 @@ describe("schedule.yaml", () => {
         const unknown = missing(named, known);
 
         expect(unknown, "Personas personas.yaml doesn't have").toEqual([]);
+    });
+
+    test("has a request once in a time slot", () => {
+        const { days } = Timeline.fromYAML(schedule);
+        const timeSlots = days.flatMap((day) => day.timeSlots);
+
+        const listRepeated = ({ activities }) => {
+            const numbers = activities.filter(hasNumber).map(getNumber);
+
+            return numbers.filter((number, i) => numbers.indexOf(number) !== i);
+        };
+
+        const repeated = timeSlots.flatMap(listRepeated);
+
+        expect(repeated, "requests a time slot has twice").toEqual([]);
+    });
+
+    test("flags a missable request everywhere it appears", () => {
+        const { activities } = Timeline.fromYAML(schedule);
+        const requests = activities.filter(hasNumber);
+
+        const isMissable = ({ flags }) => flags.includes(FLAG.missable);
+        const isUnflagged = (request) => !isMissable(request);
+
+        const missable = new Set(requests.filter(isMissable).map(getNumber));
+        const unflagged = new Set(requests.filter(isUnflagged).map(getNumber));
+
+        const partlyFlagged = [...missable.intersection(unflagged)];
+
+        expect(partlyFlagged, "requests only partly flagged").toEqual([]);
     });
 });

@@ -232,6 +232,42 @@ full data", run before a deploy. For the same tests to pass on both, the small
 set is a cut of the real data, and the page is handed its data instead of
 reaching for it.
 
+## Tests that read a small set of the data
+
+Tests that load all of the game's data get slower as the data grows, and every
+browser and test file that loads it pays again. So tests read a small set, cut
+from the real data by a script, never a second copy kept by hand: "It adds up
+over time". He wanted it here partly because "It also sets an example for our
+future repos".
+
+Three pieces do it, added here in bf7950b2.
+
+### The cut
+
+One script holds the rule for what stays, the only part specific to the game:
+here, the days before June and each day a bond reaches its last rank. A second
+file loads and writes the data, for any game.
+
+### The swap
+
+The page's code imports `@data/...` either way. Under test that alias points at
+the small set, so nothing in the page knows about it.
+
+### The full data, still checked
+
+The test that every name in the data points at something real imports the full
+files directly. On the small set, it would miss a mistake in anything cut.
+
+### What it saves
+
+The integration tests open a page built from the small set, and took 8.0
+seconds in place of 9.6. The smoke test runs the same tests on the page that
+ships, before a deploy.
+
+Most of the gain is in the tests that load the whole page. Measured before
+building it, the unit and story tests gained almost nothing, so measure first:
+the smaller the data, the less this is worth.
+
 ## Noticing the drift
 
 A test that prints instead of asserting. A second runner added because the

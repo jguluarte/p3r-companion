@@ -1,0 +1,414 @@
+<script module>
+    import personasYaml from "@data/personas.yaml?raw";
+    import { expect, userEvent } from "storybook/test";
+    import { INITIAL_VIEWPORTS } from "storybook/viewport";
+    import { defineMeta } from "@storybook/sveltekit";
+
+    import { page } from "$app/state";
+
+    import { Persona } from "@js/persona/persona.js";
+    import { NormalFusion } from "@js/fusion/fusion.js";
+    import * as fixture from "@js/persona/test/fixtures.js";
+
+    import { prepareGame } from "@components/stories/game.js";
+    import {
+        nameLength,
+        wordLength,
+        findLongest,
+    } from "@components/stories/longest-text.js";
+    import {
+        TestCase,
+        domSearch,
+        storyTest,
+        viewportFor,
+        expectTextToFit,
+        expectDiscreteBoundaries,
+    } from "@components/stories/test-case.js";
+
+    import Fusions from "../fusions/Fusions.svelte";
+    import {
+        blackFrost,
+        arcanaChart,
+        renderFusions,
+        prepareRecipes,
+    } from "./Fusions.stories.svelte";
+
+    const everyPersona = Persona.everyFromYAML(personasYaml);
+    const personas = everyPersona.filter((persona) => !persona.isDLC);
+    const findPersona = (name) => personas.find((p) => p.name === name);
+
+    const longestName = findLongest(personas, { by: nameLength });
+    const uses = new NormalFusion(arcanaChart).recipesUsing(
+        longestName,
+        personas,
+    );
+    const longestPair = findLongest(uses, {
+        by: ({ partner }) => wordLength(partner),
+    });
+    const prepareLongestPair = prepareGame({
+        personas: [longestName, longestPair.partner, longestPair.result],
+        arcanaChart,
+    });
+
+    const listIngredients = ({ recipe }) => recipe.map(findPersona);
+    const longestIngredientLength = (special) =>
+        Math.max(...listIngredients(special).map(nameLength));
+
+    const specials = personas.filter((persona) => persona.isSpecialFusion);
+    const longestSpecial = findLongest(specials, {
+        by: longestIngredientLength,
+    });
+    const prepareLongestSpecial = prepareGame({
+        personas: [longestSpecial, ...listIngredients(longestSpecial)],
+        arcanaChart,
+    });
+
+    const everyPersonaShown = { save: { show_all_personas: true } };
+
+    class RecipeTestCase extends TestCase {
+        constructor(story) {
+            super(story);
+
+            this.canvas = story.canvas;
+            this.persona = story.args.persona;
+        }
+
+        async setupClass() {
+            await document.fonts.ready;
+
+            this.panel = domSearch(this.canvasElement, "fusions");
+            this.tabs = domSearch(this.panel, "tablist");
+
+            const lists = this.panel.querySelectorAll("group");
+            [this.fuseMe, this.asComponent] = lists;
+        }
+
+        get recipes() {
+            return findRecipes(this.fuseMe);
+        }
+
+        async test_panel_fits_the_screen() {
+            await expect(document.documentElement).not.toOverflow();
+        }
+
+        async test_every_recipe_is_listed() {
+            const { compendium } = page.data.game;
+            const { persona, fuseMe, asComponent } = this;
+
+            const formula = compendium.formulaFor(persona);
+            const uses = compendium.recipesUsing(persona);
+
+            await expect(this.recipes.length).toBeGreaterThan(0);
+            await expect(findRecipes(fuseMe)).toHaveLength(formula.length);
+            await expect(findRecipes(asComponent)).toHaveLength(uses.length);
+        }
+
+        async test_recipes_fit_in_the_panel() {
+            for (const recipe of this.recipes) {
+                await this.subTest(recipe.title, async () => {
+                    await expect(recipe.element).containedInside(this.panel);
+                });
+            }
+        }
+
+        async test_personas_fit_in_their_recipe() {
+            for (const recipe of this.recipes) {
+                await this.subTest(recipe.title, async () => {
+                    for (const persona of recipe.personas) {
+                        await expect(persona.element).containedInside(
+                            recipe.element,
+                        );
+                    }
+                });
+            }
+        }
+
+        async test_names_and_levels_fit_beside_their_card() {
+            for (const recipe of this.recipes) {
+                await this.subTest(recipe.title, async () => {
+                    for (const persona of recipe.personas) {
+                        const { card, name, level } = persona;
+
+                        await expectTextToFit(name, persona);
+                        await expectTextToFit(level, persona);
+                        await expect(level).not.toBeWrapped();
+
+                        await expect(card).toBeAdjacentTo(name);
+                        await expectDiscreteBoundaries(card, name, level);
+                    }
+                });
+            }
+        }
+    }
+
+    class PairTestCase extends RecipeTestCase {
+        async test_personas_are_side_by_side() {
+            for (const { title, personas } of this.recipes) {
+                const [first, second] = personas;
+
+                await this.subTest(title, async () => {
+                    await expect(first.element).toBeAdjacentTo(second.element);
+                    await expectDiscreteBoundaries(
+                        first.element,
+                        second.element,
+                    );
+                });
+            }
+        }
+
+        async test_second_personas_line_up() {
+            for (const { title, list, personas } of this.recipes) {
+                const [firstRecipe] = findRecipes(list);
+                const [, topPersona] = firstRecipe.personas;
+                const [, persona] = personas;
+
+                await this.subTest(title, async () => {
+                    await expect(persona.element).alignedWith(
+                        topPersona.element,
+                    );
+                });
+            }
+        }
+
+        async test_levels_are_below_their_names() {
+            for (const { title, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { name, level } of personas) {
+                        await expect(level).toBeBelow(name);
+                    }
+                });
+            }
+        }
+    }
+
+    class FuseMeTestCase extends PairTestCase {
+        async test_list_is_below_the_tabs() {
+            await expect(this.fuseMe).toBeBelow(this.tabs);
+        }
+    }
+
+    class AsComponentTestCase extends PairTestCase {
+        async setupClass() {
+            const name = "As a component";
+            await userEvent.click(this.canvas.getByRole("tab", { name }));
+
+            await super.setupClass();
+        }
+
+        get recipes() {
+            return findRecipes(this.asComponent);
+        }
+
+        async test_list_is_below_the_tabs() {
+            await expect(this.asComponent).toBeBelow(this.tabs);
+        }
+    }
+
+    class iPadTestCase extends PairTestCase {
+        get recipes() {
+            return [this.fuseMe, this.asComponent].flatMap(findRecipes);
+        }
+
+        async test_lists_are_side_by_side() {
+            await expect(this.fuseMe).toBeAdjacentTo(this.asComponent);
+            await expectDiscreteBoundaries(this.fuseMe, this.asComponent);
+        }
+    }
+
+    class SpecialRecipeTestCase extends RecipeTestCase {
+        async test_personas_are_one_below_the_other() {
+            for (const { title, personas } of this.recipes) {
+                const [, ...lowerPersonas] = personas;
+
+                await this.subTest(title, async () => {
+                    for (const { element } of lowerPersonas) {
+                        const above = element.previousElementSibling;
+
+                        await expect(element).toBeBelow(above);
+                    }
+                });
+            }
+        }
+
+        async test_levels_are_at_the_right_edge() {
+            for (const { title, element, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { name, level } of personas) {
+                        await expect(level).toBeAdjacentTo(name);
+                        await expect(level).rightAlignedWith(element);
+                    }
+                });
+            }
+        }
+    }
+
+    class Recipe {
+        constructor(element) {
+            this.element = element;
+        }
+
+        get list() {
+            return this.element.parentElement;
+        }
+
+        get personas() {
+            const elements = [...this.element.children];
+
+            return elements.map((element) => new RecipePersona(element));
+        }
+
+        get title() {
+            const names = this.personas.map(({ name }) => name.textContent);
+
+            return names.join(", ");
+        }
+    }
+
+    class RecipePersona {
+        constructor(element) {
+            this.element = element;
+        }
+
+        get card() {
+            return domSearch(this.element, "compendium-card");
+        }
+
+        get name() {
+            return domSearch(this.element, "name");
+        }
+
+        get level() {
+            return domSearch(this.element, "level");
+        }
+    }
+
+    function findRecipes(list) {
+        const elements = list.querySelectorAll("pair, fusion, special-recipe");
+
+        return [...elements].map((element) => new Recipe(element));
+    }
+
+    const { Story } = defineMeta({
+        title: "personas/detail/fusions/widths",
+        tags: ["!test"],
+        component: Fusions,
+        render: renderFusions,
+        beforeEach: prepareRecipes,
+        args: { persona: fixture.jackFrost, role: "tabpanel" },
+        parameters: { viewport: { options: INITIAL_VIEWPORTS } },
+    });
+</script>
+
+<Story
+    name="iPhone"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    play={storyTest(FuseMeTestCase)}
+/>
+
+<Story
+    name="iPad"
+    tags={["iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    play={storyTest(iPadTestCase)}
+/>
+
+<Story
+    name="computer"
+    tags={["computer"]}
+    play={storyTest(FuseMeTestCase)}
+/>
+
+<Story
+    name="iPhone, as a component"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    play={storyTest(AsComponentTestCase)}
+/>
+
+<Story
+    name="computer, as a component"
+    tags={["computer"]}
+    play={storyTest(AsComponentTestCase)}
+/>
+
+<Story
+    name="iPhone, special recipe"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    args={blackFrost}
+    play={storyTest(SpecialRecipeTestCase)}
+/>
+
+<Story
+    name="iPad, special recipe"
+    tags={["iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    args={blackFrost}
+    play={storyTest(SpecialRecipeTestCase)}
+/>
+
+<Story
+    name="computer, special recipe"
+    tags={["computer"]}
+    args={blackFrost}
+    play={storyTest(SpecialRecipeTestCase)}
+/>
+
+<Story
+    name="iPhone, the longest names"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.result }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(FuseMeTestCase)}
+/>
+
+<Story
+    name="iPad, the longest names"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.result }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(iPadTestCase)}
+/>
+
+<Story
+    name="computer, the longest names"
+    tags={["!dev", "computer"]}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.result }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(FuseMeTestCase)}
+/>
+
+<Story
+    name="iPhone, special recipe with the longest name"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestSpecial }}
+    beforeEach={prepareLongestSpecial}
+    play={storyTest(SpecialRecipeTestCase)}
+/>
+
+<Story
+    name="iPad, special recipe with the longest name"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestSpecial }}
+    beforeEach={prepareLongestSpecial}
+    play={storyTest(SpecialRecipeTestCase)}
+/>
+
+<Story
+    name="computer, special recipe with the longest name"
+    tags={["!dev", "computer"]}
+    parameters={everyPersonaShown}
+    args={{ persona: longestSpecial }}
+    beforeEach={prepareLongestSpecial}
+    play={storyTest(SpecialRecipeTestCase)}
+/>

@@ -1,3 +1,4 @@
+import { tick } from "svelte";
 import { afterEach, describe, expect, test } from "vitest";
 import {
     cleanup,
@@ -9,6 +10,7 @@ import {
 
 import { SKILL_TYPE } from "@constants";
 import { Skill } from "@js/skill/skill.js";
+import { Game } from "@js/core/game.svelte.js";
 
 import Skills from "../+page.svelte";
 
@@ -27,7 +29,7 @@ const skills = Object.entries(raw).map(([name, entry]) =>
     Skill.fromYAML(name, entry),
 );
 
-const data = { skills: new Map(skills.map((skill) => [skill.name, skill])) };
+const data = { game: new Game({ skills }) };
 
 afterEach(cleanup);
 
@@ -192,5 +194,33 @@ describe("filtering the Skills page", () => {
 
         expect(listedNames()).toEqual([]);
         expect(screen.getByText("None")).toBeTruthy();
+    });
+});
+
+describe("a Theurgy on the Skills page", () => {
+    const cadenza = Skill.fromYAML("Cadenza", {
+        type: SKILL_TYPE.recovery,
+        cost: "Theurgy gauge",
+        prerequisite: { personas: ["Orpheus", "Apsaras"] },
+    });
+
+    test("isn't found by a search until its Personas are registered", async () => {
+        const game = new Game({ skills: [cadenza] });
+
+        render(Skills, { props: { data: { game } } });
+        await search("Cadenza");
+
+        expect(listedNames()).toEqual([]);
+    });
+
+    test("joins the list once its Personas are registered", async () => {
+        const game = new Game({ skills: [cadenza] });
+
+        render(Skills, { props: { data: { game } } });
+        game.compendium.register({ name: "Orpheus" });
+        game.compendium.register({ name: "Apsaras" });
+        await tick();
+
+        expect(listedNames()).toEqual(["Cadenza"]);
     });
 });

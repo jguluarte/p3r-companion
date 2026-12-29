@@ -11,7 +11,7 @@
     import {
         arcana as everyArcana,
         aprilBondsFormed,
-        setUpBonds,
+        prepareBonds,
     } from "@routes/social/stories/SocialPage.stories.svelte";
 
     const arcanaByName = Object.fromEntries(
@@ -21,8 +21,8 @@
     const { Story } = defineMeta({
         title: "socialBonds/card",
         component: SocialBond,
-        render: inList,
-        beforeEach: setUpBonds,
+        render: renderBond,
+        beforeEach: prepareBonds,
         args: {
             arcana: "fool",
             rank: 2,
@@ -44,13 +44,13 @@
     const withoutRankControl = { rank: { table: { disable: true } } };
 </script>
 
-{#snippet atItsRank(args)}
+{#snippet renderBondAtGameRank(args)}
     {const rank = $derived(page.data.game.bond(args.arcana.name))}
 
-    {@render inList({ ...args, rank })}
+    {@render renderBond({ ...args, rank })}
 {/snippet}
 
-{#snippet inList(args)}
+{#snippet renderBond(args)}
     <main>
         <social-bond-list>
             <SocialBond {...args} />
@@ -60,7 +60,7 @@
 
 <Story
     name="Default"
-    template={atItsRank}
+    template={renderBondAtGameRank}
     argTypes={withoutRankControl}
     parameters={aprilBondsFormed}
 />

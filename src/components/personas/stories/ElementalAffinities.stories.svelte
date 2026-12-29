@@ -12,11 +12,11 @@
     const { Story } = defineMeta({
         title: "personas/detail/elementalAffinities",
         component: ElementalAffinities,
-        render: inBattle,
+        render: renderAffinities,
         ...defaultView(),
     });
 
-    const pixieWith = (affinity) => {
+    const createPixie = (affinity) => {
         const defenses = Object.values(RESISTIBLE_ELEMENT).map(
             (element) => [element, affinity],
         );
@@ -28,10 +28,10 @@
         });
     };
 
-    const pixies = Object.values(AFFINITY).map(pixieWith);
+    const pixies = Object.values(AFFINITY).map(createPixie);
 </script>
 
-{#snippet inBattle(args)}
+{#snippet renderAffinities(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
             <battle>

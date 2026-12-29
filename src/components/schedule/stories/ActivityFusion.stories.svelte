@@ -2,9 +2,7 @@
     import { defineMeta } from "@storybook/sveltekit";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         scheduleEntries,
@@ -14,17 +12,18 @@
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
+    import { prepareGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/fusion",
         ...defaultView(),
     });
 
-    const isFusionLine = (line) => "fusions" in line;
+    const hasFusions = (rawActivity) => "fusions" in rawActivity;
 
-    const fusion = findScheduleDay(isFusionLine);
+    const fusion = findScheduleDay(hasFusions);
 
-    const { date, time } = findScheduleEntry(isFusionLine);
+    const { date, time } = findScheduleEntry(hasFusions);
     const isOnFusionNight = (entry) =>
         entry.date.getTime() === date.getTime() && entry.time === time;
 
@@ -38,30 +37,21 @@
     const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
     const omoikaneRegistered = { persona: ["Omoikane"] };
 
-    const onFuseLine = ({ save, day = fusion } = {}) => {
+    const createParameters = ({ save, day = fusion } = {}) => {
         const timeline = new Timeline([day]);
         const page = { data: { timeline } };
 
         return { save, page };
     };
 
-    async function loadGame({ parameters }) {
-        const { data } = parameters.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-        const arcanaChart = await loadArcanaChartFromYAML();
+    const arcanaChart = await loadArcanaChartFromYAML();
 
-        data.game = new Game({
-            personas: [...data.personas.values()],
-            arcanaChart,
-            schedule: data.timeline.activities,
-            saveFile,
-        });
-    }
+    const loadGame = prepareGame({ arcanaChart });
 </script>
 
 <Story
     name="Default"
-    parameters={onFuseLine()}
+    parameters={createParameters()}
     beforeEach={loadGame}
     asChild
 >
@@ -72,7 +62,7 @@
 
 <Story
     name="Has required ingredients"
-    parameters={onFuseLine({ save: ingredientsRegistered })}
+    parameters={createParameters({ save: ingredientsRegistered })}
     beforeEach={loadGame}
     asChild
 >
@@ -83,7 +73,10 @@
 
 <Story
     name="Jack Frost needs 'Pixie' to fuse"
-    parameters={onFuseLine({ save: omoikaneRegistered, day: fusionNight })}
+    parameters={createParameters({
+        save: omoikaneRegistered,
+        day: fusionNight,
+    })}
     beforeEach={loadGame}
     asChild
 >

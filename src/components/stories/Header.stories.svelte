@@ -3,14 +3,14 @@
 
     import { page } from "$app/state";
 
-    import { defaultView, onOfferedScreen } from "@viewport";
+    import { defaultView, showScreenFromMenu } from "@viewport";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
-    import { setUpGame } from "./game.js";
-    import { headerWithGame } from "./Settings.stories.svelte";
+    import { prepareGame } from "./game.js";
+    import { renderHeader } from "./Settings.stories.svelte";
     import {
-        onPage,
+        detailPage,
         personaPage,
         loadGame as loadPersonaGame,
     } from "../personas/stories/PersonaDetail.stories.svelte";
@@ -18,14 +18,18 @@
     const { Story } = defineMeta({
         title: "header",
         component: Header,
-        render: headerWithGame,
+        render: renderHeader,
         args: { showActiveSchedule() {} },
         ...defaultView(),
     });
 
-    const onRoute = (id) => ({ page: { route: { id } } });
+    const showingSchedulePage = {
+        page: { route: { id: "/" } },
+    };
 
-    const onPersonaPage = { page: personaPage };
+    const showingPersonaPage = {
+        page: personaPage,
+    };
 
     function scrollPastName() {
         const name = document.querySelector("titles name");
@@ -37,17 +41,17 @@
 
 <Story
     name="Default"
-    parameters={onRoute("/")}
-    beforeEach={setUpGame({ schedule: april21.activities })}
+    parameters={showingSchedulePage}
+    beforeEach={prepareGame({ schedule: april21.activities })}
 />
 
 <Story
     name="Persona"
-    parameters={onPersonaPage}
+    parameters={showingPersonaPage}
     beforeEach={loadPersonaGame}
-    decorators={[onOfferedScreen]}
+    decorators={[showScreenFromMenu]}
     asChild
 >
-    {@render onPage(page.data.personas.get("Jack Frost"))}
+    {@render detailPage(page.data.personas.get("Jack Frost"))}
     <span hidden {@attach scrollPastName}></span>
 </Story>

@@ -13,11 +13,9 @@ $pip-size: 7px;
 $pip-gap: 4px;
 $pip-cell: $pip-size + $pip-gap;
 
-@mixin pips($widest) {
-    $cell: min($pip-cell, calc($widest / $ranks));
-
+@mixin pips {
     content: "";
-    width: calc($ranks * $cell);
+    width: $ranks * $pip-cell;
     height: $pip-size;
 
     background: linear-gradient(
@@ -25,7 +23,7 @@ $pip-cell: $pip-size + $pip-gap;
         var(--arcana-color) var(--filled),
         COLOR.$line var(--filled)
     );
-    mask: icon-file("pip") left / $cell 100% repeat-x;
+    mask: icon-file("pip") left / $pip-cell 100% repeat-x;
 }
 
 $bond-width: 200px;
@@ -64,16 +62,14 @@ social-bond-list {
 social-bond {
     $padding: 12px;
     $gap: 6px;
+
+    $least-emblem: 54px;
     $largest-emblem: 128px;
-    $least-emblem: 3 * $index-emblem-size;
-
-    $corner: $index-emblem-size + 8px;
-
-    $numeral-row: $index-numeral-size + $index-gap;
+    $emblem-margin: 26px;
 
     container-type: inline-size;
     display: grid;
-    grid-template-rows: minmax($least-emblem + $numeral-row, 1fr);
+    grid-template-rows: minmax($least-emblem, 1fr);
     justify-items: center;
     gap: $gap;
     padding: $padding;
@@ -84,33 +80,15 @@ social-bond {
 
     @include card;
 
-    index:first-child {
-        grid-area: 1 / 1;
-        place-self: start;
-    }
-
-    index:last-child {
-        position: absolute;
-        right: $padding;
-        bottom: $padding;
-        rotate: 180deg;
-
-        &::before {
-            content: none;
-        }
-    }
-
     emblem {
-        grid-area: 1 / 1;
         place-self: stretch;
         display: grid;
         place-items: center;
         container-type: size;
-        padding-top: $numeral-row;
 
         &::before {
             @include arcana-emblem(
-                min(100cqb, 100cqi - 2 * $corner, $largest-emblem)
+                min(100cqb, 100cqi - 2 * $emblem-margin, $largest-emblem)
             );
         }
     }
@@ -148,7 +126,7 @@ social-bond {
             display: block;
             margin: 6px auto 0;
 
-            @include pips(calc(100cqi - 2 * $corner));
+            @include pips;
         }
     }
 
@@ -159,7 +137,7 @@ social-bond {
         display: grid;
         grid-template-rows: auto repeat(4, $line-height);
         margin-top: 2px;
-        padding: 7px $corner 0 0;
+        padding-top: 7px;
 
         font: 400 12px / #{$line-height} $sans;
         text-align: left;

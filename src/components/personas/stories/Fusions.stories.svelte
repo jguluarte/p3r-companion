@@ -6,7 +6,7 @@
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Fusions from "../fusions/Fusions.svelte";
-    import { setUpGame } from "@components/stories/game.js";
+    import { prepareGame } from "@components/stories/game.js";
 
     const personas = [
         fixture.pixie,
@@ -26,21 +26,24 @@
         fixture.jackFrost.name,
     ];
 
-    const specialFusion = { persona: fixture.blackFrost };
+    const blackFrost = { persona: fixture.blackFrost };
 
     const arcanaChart = await loadArcanaChartFromYAML();
+    const prepareRecipes = prepareGame({ personas, arcanaChart });
+
+    export { blackFrost, arcanaChart, renderFusions, prepareRecipes };
 
     const { Story } = defineMeta({
         title: "personas/detail/fusions",
         component: Fusions,
-        render: inPersona,
-        beforeEach: setUpGame({ personas, arcanaChart }),
+        render: renderFusions,
+        beforeEach: prepareRecipes,
         args: { persona: fixture.jackFrost, role: "tabpanel" },
         ...defaultView({ save: { persona: registered } }),
     });
 </script>
 
-{#snippet inPersona(args)}
+{#snippet renderFusions(args)}
     <main>
         <persona data-arcana={args.persona.arcana}>
             <Fusions {...args} />
@@ -50,4 +53,4 @@
 
 <Story name="Default" />
 
-<Story name="Special fusion" args={specialFusion} />
+<Story name="Special fusion" args={blackFrost} />

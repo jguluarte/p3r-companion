@@ -23,31 +23,21 @@ export const narrowScreens = { iPhone, iPadPortrait, iPhoneLandscape };
 
 export const testScreens = { iPhone, iPadPortrait, computer };
 
-export const extraTestScreens = {
-    "520px": screen("520px", 520, 900),
-    "600px": screen("600px", 600, 900),
-    "680px": screen("680px", 680, 900),
-    "768px": screen("768px", 768, 900),
-    "960px": screen("960px", 960, 900),
-    "1079px": screen("1079px", 1079, 900),
-};
-
-// the toolbar's menu lists options; only the story tests read viewports
-const viewport = { options: menuScreens, viewports: extraTestScreens };
+const viewport = { options: menuScreens };
 
 export const defaultView = (parameters) => ({
     parameters: { viewport, ...parameters },
 });
 
-export const screenToShow = (offered, chosen) =>
-    offered.includes(chosen) ? chosen : offered[0];
+export const screenToShow = (menu, chosen) =>
+    menu.includes(chosen) ? chosen : menu[0];
 
-export function onOfferedScreen(story, { parameters }) {
+export function showScreenFromMenu(story, { parameters }) {
     const [globals, updateGlobals] = useGlobals();
 
-    const offered = Object.keys(parameters.viewport.options);
+    const menu = Object.keys(parameters.viewport.options);
     const chosen = globals.viewport?.value;
-    const shown = screenToShow(offered, chosen);
+    const shown = screenToShow(menu, chosen);
 
     if (shown !== chosen) {
         updateGlobals({ viewport: { value: shown, isRotated: false } });

@@ -923,9 +923,6 @@
 
 - date: 2009-06-13
   after_school:
-    - id: 6-13_after-school_request_24
-      request: 24
-      text: Accept the Elizabeth request and create a Persona at level 23+
     - id: 10-12_request-77
       request: 77
       location: paulownia mall
@@ -969,6 +966,9 @@
       text: Reach floor 69
     - location: tartarus
       text: Use a Theurgy with Junpei, Fuuka, Mitsuru and Akihiko
+    - id: 6-13_after-school_request_24
+      request: 24
+      text: Accept the Elizabeth request and create a Persona at level 23+
     - id: 6-14_selling-tomorrow
       flags: [money]
       location: tartarus
@@ -1127,7 +1127,7 @@
       arcana: fortune
       text: Keisuke
       rank: 4
-      answers: [1, 1]
+      answers: [2, 2]
   evening:
     - job: cafe
       location: paulownia mall
@@ -1385,6 +1385,9 @@
   after_school:
     - request: 42
       text: Accept the Elizabeth request
+    - request: 44
+      flags: [missable]
+      text: Accept the Elizabeth request
     - request: 34
       text: Accept the Elizabeth request and create a Persona with Torrent Shot
     - id: 7-9_request-78
@@ -1546,7 +1549,8 @@
 
 - date: 2009-07-20
   daytime:
-    - type: request
+    - id: 7-20_daytime_request_beach_bridge
+      request: 44
       flags: [missable]
       location: beach
       sub_location: bridge
@@ -1564,14 +1568,20 @@
       sub_location: rocks
       text: Small crab
 
-- date: 2009-07-23
+- date: 2009-07-22
   daytime:
-    - type: social
+    - id: 7-23_daytime_fool_rank-5
+      type: social
       arcana: fool
       story: true
       text: Story event
       rank: 5
+
+- date: 2009-07-23
   evening:
+    - request: 44
+      flags: [missable]
+      text: Give Elizabeth the Seashell, finish the request
     - type: stat
       stat: charm
       location: paulownia mall
@@ -1794,9 +1804,6 @@
 
 - date: 2009-08-08
   daytime:
-    - id: 8-8_request-49
-      request: 49
-      text: Accept the Elizabeth request and create a Persona at level 38+
     - type: social
       arcana: hanged man
       text: Maiko
@@ -1847,8 +1854,8 @@
 
 - date: 2009-08-15
   daytime:
-    - location: school
-      text: Summer school
+    - <<: *summer_school
+      id: 8-15_daytime_school
   evening:
     - type: social
       arcana: devil
@@ -2001,19 +2008,12 @@
   daytime:
     - request: 58
       flags: [missable]
-      text: The request chain
-    - id: 8-27_station-alley
-      request: 58
-      text: Station alley man
-    - id: 8-27_man-outside
-      request: 58
-      text: Man outside
-    - id: 8-27_strip-mall
-      request: 58
-      text: Strip Mall kid
-    - id: 8-27_report-back
-      request: 58
-      text: Report back
+      text: Accept the Elizabeth request
+      steps:
+        - Station alley man
+        - Man outside
+        - Strip Mall kid
+        - Report back
     - type: social
       arcana: hierophant
       text: Old couple
@@ -2156,6 +2156,9 @@
         - Take Mitsuru's envelope to Shinjiro
         - Spend time with him
   evening:
+    - id: 8-8_request-49
+      request: 49
+      text: Accept the Elizabeth request and create a Persona at level 38+
     - type: stat
       stat: academics
       location: strip mall
@@ -3024,8 +3027,11 @@
 
 - date: 2009-11-06
   after_school:
-    - flags: [missable]
-      text: Talk to the friendly student by the persimmon tree
+    - request: 96
+      flags: [missable]
+      text: Accept the Elizabeth request
+      steps:
+        - Talk to the friendly student by the persimmon tree
     - type: social
       arcana: temperance
       text: Bebe
@@ -3170,8 +3176,10 @@
   evening:
     - flags: [optional]
       text: Kyoto souvenir shop items
-    - type: request
-      text: Kyoto vending machine items (needed for a missable request)
+    - id: 11-17_evening_request
+      request: 96
+      flags: [missable]
+      text: Buy all the Kyoto vending machine items
 
 - date: 2009-11-18
   evening:
@@ -3197,6 +3205,11 @@
       text: Class question
       answers: [Any]
   after_school:
+    - request: 96
+      flags: [missable]
+      text: >-
+        Friendly student by the persimmon tree: pay ¥5,000 and trade the Kyoto
+        vending machine items, finish the request
     - type: social
       arcana: empress
       location: school
@@ -3377,7 +3390,7 @@
       arcana: empress
       text: Mitsuru
       rank: 5
-      answers: [2, 1, 2]
+      answers: [2, 2, 2]
   evening:
     - location: dorm
       text: "Dorm computer: History Website Note"
@@ -3552,10 +3565,8 @@
     - request: 97
       flags: [missable]
       text: Accept the Elizabeth request
-    - request: 97
-      location: strip mall
-      sub_location: 2f
-      text: Talk to the man
+      steps:
+        - Talk to the man on Strip Mall 2F
     - type: request
       flags: [missable]
       text: >-

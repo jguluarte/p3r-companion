@@ -13,13 +13,13 @@ $condensed:
     sans-serif;
 $figures: "DIN Alternate", "Avenir Next Condensed", system-ui, sans-serif;
 
-$body-size: 16px;
-$body-line-height: 1.45;
-
-$date-size: 28px;
-$compact-size: 15px;
+$font-size-date: 28px;
+$font-size-primary: 16px;
+$font-size-compact: 15px;
 $font-size-secondary: 14px;
 $font-size-small: 13px;
+
+$body-line-height: 1.45;
 
 @mixin page-title {
     font: 700 34px/1.1 $serif;
@@ -36,7 +36,7 @@ $font-size-small: 13px;
     color: COLOR.$text-bright;
 }
 
-@mixin date($size: $date-size) {
+@mixin date($size: $font-size-date) {
     font: 700 list.slash($size, 1) $serif;
     font-variant-numeric: lining-nums;
     color: COLOR.$text-bright;
@@ -72,7 +72,7 @@ $section-label-gap: 4px;
     color: COLOR.$text-faint;
 }
 
-@mixin figures($size: $body-size) {
+@mixin figures($size: $font-size-primary) {
     font: 500 list.slash($size, 1.2) $figures;
     font-variant-numeric: tabular-nums;
 }
@@ -90,7 +90,7 @@ $section-label-gap: 4px;
     text-transform: uppercase;
 }
 
-@mixin row-name($size: $body-size, $line-height: 1.3) {
+@mixin row-name($size: $font-size-primary, $line-height: 1.3) {
     font: 600 list.slash($size, $line-height) $sans;
     color: COLOR.$text-bright;
 }

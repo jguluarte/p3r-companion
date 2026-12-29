@@ -1,13 +1,8 @@
 import { z } from "zod";
 
 import { listify } from "@js/utils.js";
-import {
-    AFFINITY,
-    ARCANA,
-    MAX_RANK,
-    RESISTIBLE_ELEMENT,
-    STAT,
-} from "@constants";
+import { Prerequisite } from "@js/core/schema.js";
+import { AFFINITY, ARCANA, RESISTIBLE_ELEMENT, STAT } from "@constants";
 
 const OneTo99 = z.int().min(1).max(99);
 
@@ -22,15 +17,7 @@ const Recipe = z.array(z.string())
     .min(2)
     .refine(isEachOnce, "an ingredient is written twice");
 
-const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL);
-
-const Prerequisite = z.strictObject({
-    dlc: z.string().optional(),
-    activity: listify(z.string()).optional(),
-    bonds: z.partialRecord(z.enum(ARCANA), BondRank).optional(),
-});
-
-function refuseRecipeWithItself(persona, ctx) {
+function refuseTwinPairing(persona, ctx) {
     if (persona.recipe?.includes(persona.name)) {
         ctx.addIssue(`${persona.name}'s recipe has ${persona.name}`);
     }
@@ -63,7 +50,7 @@ export const Persona = z.strictObject({
     moveset: z.record(InnateOrLevel, SkillNames),
 
     sources: z.array(z.url()).optional(),
-}).superRefine(refuseRecipeWithItself);
+}).superRefine(refuseTwinPairing);
 
 // prettier-ignore
 export const EveryPersona = z.array(Persona).superRefine(requireKnownIngredients);

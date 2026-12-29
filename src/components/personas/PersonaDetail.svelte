@@ -32,7 +32,6 @@
 <persona data-arcana={persona.arcana}>
     <identity>
         <header>
-            <index aria-hidden="true"></index>
             <nameplate>
                 <CompendiumCard {persona} />
                 <SmallScreenTitle name={persona.name}>

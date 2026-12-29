@@ -204,7 +204,7 @@ main {
 
         type {
             @include skill-type(18px);
-            font-size: $body-size;
+            font-size: $font-size-primary;
         }
 
         cost {
@@ -226,20 +226,11 @@ main {
     }
 
     > learners,
-    > used-by {
-        display: grid;
-
-        header {
-            grid-column: 1 / -1;
-
-            @include section-label;
-        }
-    }
-
-    > learners {
+    > prerequisites {
         $level-column: [level] 56px;
         $name-width: 280px;
 
+        display: grid;
         column-gap: 12px;
         grid-template-columns:
             $level-column [card] auto [name] $name-width
@@ -251,6 +242,12 @@ main {
             arcana {
                 @include unseen;
             }
+        }
+
+        header {
+            grid-column: 1 / -1;
+
+            @include section-label;
         }
 
         persona,
@@ -269,7 +266,7 @@ main {
         }
 
         level {
-            @include figures($compact-size);
+            @include figures($font-size-compact);
             color: COLOR.$text-dim;
         }
 
@@ -293,11 +290,5 @@ main {
                 @include text-button;
             }
         }
-    }
-
-    > used-by party-member {
-        display: flex;
-
-        @include table-row;
     }
 }

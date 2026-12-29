@@ -13,12 +13,14 @@
 
     const { Story } = defineMeta({
         title: "settings",
-        render: onItsPage,
-        ...defaultView({ page: citationsPage }),
+        render: renderPage,
+        ...defaultView({
+            page: citationsPage,
+        }),
     });
 </script>
 
-{#snippet onItsPage()}
+{#snippet renderPage()}
     <Layout data={page.data}>
         <CitationsPage data={load()} />
     </Layout>

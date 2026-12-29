@@ -8,16 +8,15 @@
     import { april21, foolRank1 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
-    import { setUpGame } from "./game.js";
+    import { prepareGame } from "./game.js";
 
-    export { headerWithGame, openSettings };
+    export { renderHeader, openSettings };
 
     const { Story } = defineMeta({
         title: "settings",
-        excludeStories: ["headerWithGame", "openSettings"],
         component: Header,
-        render: headerWithGame,
-        beforeEach: setUpGame({
+        render: renderHeader,
+        beforeEach: prepareGame({
             arcana: [fool],
             bondRankUps: [foolRank1],
             schedule: april21.activities,
@@ -41,7 +40,7 @@
     }
 </script>
 
-{#snippet headerWithGame(args)}
+{#snippet renderHeader(args)}
     <Header {...args} game={page.data.game} />
 {/snippet}
 

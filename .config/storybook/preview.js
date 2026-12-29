@@ -59,15 +59,32 @@ function startNewGame() {
     page.data.game = new Game({
         personas: [...data.personas.values()],
         arcana: [...data.arcana.values()],
+        skills: [...data.skills.values()],
         bondRankUps: data.timeline.bondRankUps,
         schedule: data.timeline.activities,
         saveFile: page.data.saveFile,
     });
 }
 
-const scrollToTop = () => window.scrollTo(0, 0);
+// Storybook calls what this resolves to as its cleanup, and Chromium's
+// scrollTo resolves to an object
+const scrollToTop = () => {
+    window.scrollTo(0, 0);
+};
+
+// The terminal shows a failure's message, but not which step it was in
+async function runStep(label, play, context) {
+    try {
+        await play(context);
+    } catch (failure) {
+        failure.message = `${label}: ${failure.message}`;
+        throw failure;
+    }
+}
 
 export default {
+    runStep,
+
     async beforeAll() {
         data.arcana = await loadArcanaFromYAML();
         data.skills = await loadSkillsFromYAML();
@@ -100,7 +117,7 @@ export default {
                     "personas",
                     [
                         "listView",
-                        ["narrow", "list"],
+                        ["widths", "narrow", "list"],
                         "detail",
                         ["narrow", "elementalAffinities", "moveset", "fusions"],
                     ],

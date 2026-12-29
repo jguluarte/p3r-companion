@@ -3,6 +3,7 @@
 
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         scheduleEntries,
         findScheduleDay,
@@ -11,22 +12,23 @@
     } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
-    import { setUpGame } from "@components/stories/game.js";
+    import { prepareGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/personas",
         ...defaultView(),
     });
 
-    const isPersonasLine = (line) => "personas" in line;
-    const isCompendiumLine = (line) => isPersonasLine(line) || "fusions" in line;
+    const hasPersonas = (rawActivity) => "personas" in rawActivity;
+    const isCompendiumActivity = (rawActivity) =>
+        hasPersonas(rawActivity) || "fusions" in rawActivity;
 
-    const personas = findScheduleDay(isPersonasLine);
+    const personas = findScheduleDay(hasPersonas);
 
-    const { date } = findScheduleEntry(isPersonasLine);
+    const { date } = findScheduleEntry(hasPersonas);
     const isOnThatNight = (entry) =>
         entry.date.getTime() === date.getTime() &&
-        isCompendiumLine(entry.line);
+        isCompendiumActivity(entry.rawActivity);
 
     const registering = createScheduleDay(
         ...scheduleEntries.filter(isOnThatNight),
@@ -35,12 +37,16 @@
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
-    const acquired = (save) => {
+    const createParameters = (save) => {
         const timeline = new Timeline([registering]);
         const page = { data: { timeline } };
 
         return { save, page };
     };
+
+    const arcanaChart = await loadArcanaChartFromYAML();
+
+    const loadGame = prepareGame({ arcanaChart });
 </script>
 
 <Story name="Default" asChild>
@@ -51,8 +57,8 @@
 
 <Story
     name="Pixie registered, settings.shouldShowCompleted = true;"
-    parameters={acquired(pixieShown)}
-    beforeEach={setUpGame({ schedule: registering.activities })}
+    parameters={createParameters(pixieShown)}
+    beforeEach={loadGame}
     asChild
 >
     <main>
@@ -62,8 +68,8 @@
 
 <Story
     name="Pixie registered"
-    parameters={acquired(pixieRegistered)}
-    beforeEach={setUpGame({ schedule: registering.activities })}
+    parameters={createParameters(pixieRegistered)}
+    beforeEach={loadGame}
     asChild
 >
     <main>

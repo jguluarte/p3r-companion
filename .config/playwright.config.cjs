@@ -4,25 +4,28 @@ const { spawnSync } = require("node:child_process");
 const { devices, defineConfig } = require("@playwright/test");
 
 const checkout = path.resolve(__dirname, "..");
-process.env.SMOKE_TEST_PORT ??= String(findPortFor(checkout));
-const port = Number(process.env.SMOKE_TEST_PORT);
+process.env.PAGE_PORT ??= String(findPortFor(checkout));
+const port = Number(process.env.PAGE_PORT);
+const folder = path.resolve(checkout, process.env.PAGE_FOLDER);
 
 module.exports = defineConfig({
     testDir: "../src/test",
-    outputDir: "../dist/test-results",
+    outputDir: path.join(folder, "test-results"),
     fullyParallel: true,
     use: { ...devices["iPad Pro 11"], baseURL: `http://127.0.0.1:${port}` },
 
     webServer: {
         command: `python3 -m http.server ${port} --bind 127.0.0.1`,
-        cwd: "../dist",
+        cwd: folder,
         port,
         stderr: "ignore",
     },
 });
 
 function findPortFor(checkout) {
-    const ports = [1, 2, 3, 4, 5].map((attempt) => portOf(checkout, attempt));
+    const ports = [1, 2, 3, 4, 5].map((attempt) =>
+        suggestPort(checkout, attempt),
+    );
     const port = ports.find(isFree);
 
     if (port === undefined) {
@@ -32,7 +35,7 @@ function findPortFor(checkout) {
     return port;
 }
 
-function portOf(checkout, attempt) {
+function suggestPort(checkout, attempt) {
     const hash = createHash("sha256").update(`${checkout}#${attempt}`).digest();
 
     return 10000 + (hash.readUInt16BE() % 20000);

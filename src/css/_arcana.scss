@@ -1,5 +1,4 @@
 @use "sass:list";
-@use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
 @use "opacities" as OPACITY;
@@ -7,44 +6,12 @@
 @use "surfaces" as *;
 @use "icons" as *;
 
-$arcana-numerals: (
-    "fool": "0",
-    "magician": "I",
-    "priestess": "II",
-    "empress": "III",
-    "emperor": "IV",
-    "hierophant": "V",
-    "lovers": "VI",
-    "chariot": "VII",
-    "justice": "VIII",
-    "hermit": "IX",
-    "fortune": "X",
-    "strength": "XI",
-    "hanged man": "XII",
-    "death": "XIII",
-    "temperance": "XIV",
-    "devil": "XV",
-    "tower": "XVI",
-    "star": "XVII",
-    "moon": "XVIII",
-    "sun": "XIX",
-    "judgement": "XX",
-);
-
 @each $arcana, $color in COLOR.$arcana-colors {
     [data-arcana="#{$arcana}"] {
         --arcana-color: #{$color};
         --arcana-emblem: #{icon-file("arcana/#{$arcana}")};
-        --arcana-numeral: "#{map.get($arcana-numerals, $arcana)}";
     }
 }
-
-$index-numeral-size: 14px;
-$index-gap: 3px;
-$index-emblem-size: 18px;
-$index-height: $index-numeral-size + $index-gap + $index-emblem-size;
-
-$numeral-diamond-size: 7px;
 
 $tag-gap: 6px;
 
@@ -125,7 +92,7 @@ $card-border: $line-width solid
     color: COLOR.$text;
 }
 
-@mixin arcana-tag($size: $body-size) {
+@mixin arcana-tag($size: $font-size-primary) {
     display: inline-flex;
     align-items: baseline;
     gap: $tag-gap;
@@ -137,41 +104,6 @@ $card-border: $line-width solid
 
         @include arcana-emblem($size - 1px);
     }
-}
-
-@mixin numeral-diamond {
-    content: "";
-    width: $numeral-diamond-size;
-    height: $numeral-diamond-size;
-
-    background: var(--arcana-color);
-    rotate: 45deg;
-}
-
-index {
-    display: grid;
-    justify-items: center;
-    gap: $index-gap;
-    width: fit-content;
-
-    font: 700 list.slash($index-numeral-size, 1) $sans;
-    color: var(--arcana-color);
-
-    &::before {
-        content: var(--arcana-numeral);
-    }
-
-    &::after {
-        @include arcana-emblem($index-emblem-size);
-    }
-}
-
-[data-arcana="aeon"] index::before {
-    $air: math.div($index-numeral-size - $numeral-diamond-size, 2);
-
-    margin-block: math.floor($air) math.ceil($air);
-
-    @include numeral-diamond;
 }
 
 compendium-card {

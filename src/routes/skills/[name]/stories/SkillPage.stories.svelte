@@ -4,15 +4,13 @@
 
     import { page } from "$app/state";
 
-    import { SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
-    import { Skill } from "@js/skill/skill.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import SkillPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { setUpGame } from "@components/stories/game.js";
+    import { prepareGame } from "@components/stories/game.js";
 
     const personas = [
         fixture.pixie,
@@ -22,18 +20,18 @@
         fixture.jackFrost,
     ];
 
-    const partyMemberSkill = Skill.fromYAML("Practice Swing", {
-        type: SKILL_TYPE.almighty,
-        cost: "Theurgy gauge",
-    });
-
     const skillPage = { route: { id: "/skills/[name]" } };
+    const loadGame = prepareGame({ personas, schedule: april21.activities });
+
+    export { loadGame, skillPage, detailPage, renderPage };
 
     const { Story } = defineMeta({
         title: "skills/detail",
-        render: onItsPage,
-        beforeEach: setUpGame({ personas, schedule: april21.activities }),
-        ...defaultView({ page: skillPage }),
+        render: renderPage,
+        beforeEach: loadGame,
+        ...defaultView({
+            page: skillPage,
+        }),
     });
 
     async function showHidden({ canvas }) {
@@ -43,15 +41,13 @@
     }
 </script>
 
-{#snippet onItsPage(args)}
-    {@render onPage(page.data.skills.get(args.name))}
+{#snippet renderPage(args)}
+    {@render detailPage(page.data.skills.get(args.name))}
 {/snippet}
 
-{#snippet onPage(skill)}
+{#snippet detailPage(skill, personas = fixture.personas)}
     <Layout data={page.data}>
-        <SkillPage
-            data={{ skill, personas: fixture.personas, game: page.data.game }}
-        />
+        <SkillPage data={{ skill, personas, game: page.data.game }} />
     </Layout>
 {/snippet}
 
@@ -61,6 +57,6 @@
 
 <Story name="Hidden learners shown" args={{ name: "Agi" }} play={showHidden} />
 
-<Story name="Used by a party member" asChild>
-    {@render onPage(partyMemberSkill)}
+<Story name="Unlocked by two Personas" asChild>
+    {@render detailPage(page.data.skills.get("Cadenza"), page.data.personas)}
 </Story>

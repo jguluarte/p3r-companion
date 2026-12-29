@@ -8,6 +8,8 @@ import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
 import { fool, chariot } from "@js/arcana/test/fixtures.js";
+import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import {
     kazushi,
@@ -19,9 +21,11 @@ import {
     reachLevel,
     april21WithPersonas,
     havePixieAndNekomata,
-    firstWithSeveralAnswers,
+    multiAnswerActivity,
 } from "@js/schedule/test/fixtures.js";
 
+const everySkill = await loadSkillsFromYAML();
+const everyPersona = await loadPersonasFromYAML();
 const arcanaChart = await loadArcanaChartFromYAML();
 
 describe("the game's DLC", () => {
@@ -175,20 +179,20 @@ describe("the game's Personas with DLC Personas shown", () => {
     });
 });
 
-const blackFrostNeeding = (prerequisite) => {
+const createBlackFrost = (prerequisite) => {
     return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
 };
 
 describe("the game's Personas that need an activity", () => {
     test("leave out a Persona until its activity is completed", () => {
-        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const blackFrost = createBlackFrost({ activity: reachLevel.id });
         const game = new Game({ personas: [blackFrost] });
 
         expect(game.personas).toEqual([]);
     });
 
     test("hold a Persona once its activity is completed", () => {
-        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const blackFrost = createBlackFrost({ activity: reachLevel.id });
         const game = new Game({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
@@ -198,7 +202,7 @@ describe("the game's Personas that need an activity", () => {
 
     test("leave out a Persona with one of its two activities completed", () => {
         const activity = [reachLevel.id, stayAwake.id];
-        const blackFrost = blackFrostNeeding({ activity });
+        const blackFrost = createBlackFrost({ activity });
         const game = new Game({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
@@ -208,12 +212,66 @@ describe("the game's Personas that need an activity", () => {
 
     test("leave out a Persona below its rank, its activity completed", () => {
         const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
-        const blackFrost = blackFrostNeeding(prerequisite);
+        const blackFrost = createBlackFrost(prerequisite);
         const game = new Game({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
 
         expect(game.personas).toEqual([]);
+    });
+});
+
+describe("the game's skills", () => {
+    const agi = everySkill.get("Agi");
+    const cadenza = everySkill.get("Cadenza");
+    const skills = [agi, cadenza];
+
+    const orpheus = everyPersona.get("Orpheus");
+    const apsaras = everyPersona.get("Apsaras");
+    const theurgyTutorial = { id: "6-13_dark-hour_tartarus" };
+
+    test("leave out a Theurgy with neither of its Personas registered", () => {
+        const game = new Game({ skills });
+
+        game.activities.complete(theurgyTutorial);
+
+        expect(game.skills).toEqual([agi]);
+    });
+
+    test("leave out a Theurgy with one of its Personas registered", () => {
+        const game = new Game({ skills });
+
+        game.activities.complete(theurgyTutorial);
+        game.compendium.register(orpheus);
+
+        expect(game.skills).toEqual([agi]);
+    });
+
+    test("leave out a Theurgy until the Theurgy tutorial is completed", () => {
+        const game = new Game({ skills });
+
+        game.compendium.register(orpheus);
+        game.compendium.register(apsaras);
+
+        expect(game.skills).toEqual([agi]);
+    });
+
+    test("hold a Theurgy once its prerequisites are met", () => {
+        const game = new Game({ skills });
+
+        game.activities.complete(theurgyTutorial);
+        game.compendium.register(orpheus);
+        game.compendium.register(apsaras);
+
+        expect(game.skills).toEqual([agi, cadenza]);
+    });
+
+    test("hold every skill with all Personas shown", () => {
+        const game = new Game({ skills });
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.skills).toEqual([agi, cadenza]);
     });
 });
 
@@ -252,7 +310,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
     });
 
     test("name an activity not completed", () => {
-        const blackFrost = blackFrostNeeding({ activity: reachLevel.id });
+        const blackFrost = createBlackFrost({ activity: reachLevel.id });
         const game = new Game();
 
         const unmet = game.unmetPrerequisites(blackFrost);
@@ -262,7 +320,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
 
     test("name both activities while one of the two is completed", () => {
         const activity = [reachLevel.id, stayAwake.id];
-        const blackFrost = blackFrostNeeding({ activity });
+        const blackFrost = createBlackFrost({ activity });
         const game = new Game();
 
         game.activities.complete(reachLevel);
@@ -284,7 +342,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
 
     test("leave out a met prerequisite, naming the rest", () => {
         const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
-        const blackFrost = blackFrostNeeding(prerequisite);
+        const blackFrost = createBlackFrost(prerequisite);
         const game = new Game({ bondRankUps });
 
         game.activities.complete(reachLevel);
@@ -435,7 +493,9 @@ describe("an activity the game has reached", () => {
     test("is on a day before the game's", () => {
         const game = new Game({ schedule });
 
-        april21.activities.forEach((line) => game.activities.complete(line));
+        april21.activities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
 
         expect(game.hasReached(stayAwake)).toBe(true);
     });
@@ -479,7 +539,7 @@ describe("an activity listing Personas, in the game", () => {
         expect(game.isCompleted(havePixieAndNekomata)).toBe(false);
     });
 
-    test("isn't completed by being checked off in the save", () => {
+    test("isn't completed by being marked completed in the save", () => {
         const game = new Game();
 
         game.activities.complete(havePixieAndNekomata);
@@ -493,13 +553,15 @@ describe("the game's date on a day listing Personas", () => {
     const days = [april21WithPersonas, april22];
     const { activities: schedule } = new Timeline(days);
 
-    const lines = april21WithPersonas.activities;
-    const linesWithoutPersonas = lines.filter(({ personas }) => !personas);
+    const { activities } = april21WithPersonas;
+    const otherActivities = activities.filter(({ personas }) => !personas);
 
     test("moves past the day once its Personas are all registered", () => {
         const game = new Game({ schedule });
 
-        linesWithoutPersonas.forEach((line) => game.activities.complete(line));
+        otherActivities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
         game.compendium.register(pixie);
         game.compendium.register(nekomata);
 
@@ -509,7 +571,9 @@ describe("the game's date on a day listing Personas", () => {
     test("stays on the day while one of its Personas isn't registered", () => {
         const game = new Game({ schedule });
 
-        linesWithoutPersonas.forEach((line) => game.activities.complete(line));
+        otherActivities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
         game.compendium.register(pixie);
 
         expect(game.date).toEqual(new Date(2009, 3, 21));
@@ -518,7 +582,7 @@ describe("the game's date on a day listing Personas", () => {
 
 describe("an answer in the game", () => {
     test("is given where the game's save holds it", () => {
-        const [answer] = firstWithSeveralAnswers.answers;
+        const [answer] = multiAnswerActivity.answers;
         const saveFile = new SaveFile({ save: { given_answers: [answer.id] } });
         const game = new Game({ saveFile });
 

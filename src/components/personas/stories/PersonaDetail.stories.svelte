@@ -1,6 +1,5 @@
 <script module>
     import { expect } from "storybook/test";
-    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
@@ -16,12 +15,6 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { headerOnThisScreen } from "./persona-header.js";
-    import {
-        nameLength,
-        wordLength,
-        findLongest,
-    } from "@components/stories/longest-text.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -43,52 +36,23 @@
 
     const byLevel = (first, second) => first.level - second.level;
 
-    const earliestOf = (arcana) =>
+    const findEarliestPersona = (arcana) =>
         [...page.data.personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
-
-    const everyPersona = Persona.everyFromYAML(personasYaml);
-
-    const heartItemLength = ({ heartItem = "" }) => heartItem.length;
-    const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
-        arcana.length + heartItem.length;
-    const hasNoHeartItem = ({ heartItem }) => !heartItem;
-
-    const withoutHeartItem = everyPersona.filter(hasNoHeartItem);
-
-    const longestName = findLongest(everyPersona, { by: nameLength });
-    const longestWord = findLongest(everyPersona, { by: wordLength });
-    const longestHeartItem = findLongest(everyPersona, { by: heartItemLength });
-    const longestNameWithNoHeartItem = findLongest(withoutHeartItem, {
-        by: nameLength,
-    });
-    const longestArcanaHeartItem = findLongest(everyPersona, {
-        by: arcanaHeartItemLength,
-    });
-
-    async function headerPassesItsLayoutChecks({ canvasElement, args }) {
-        await document.fonts.ready;
-
-        const persona = page.data.personas.get(args.name);
-        const header = headerOnThisScreen(canvasElement, persona);
-
-        await expect(header.failures).toEqual([]);
-    }
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
         data: { timeline },
     };
-    export { onItsPage, onPage, loadGame, jackFrostWithPrerequisites };
+    export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
 
     async function loadGame({ parameters }) {
         const { data } = parameters.page;
         const arcanaChart = await loadArcanaChartFromYAML();
-        const personas = fusable.map((name) => data.personas.get(name));
 
         data.game = new Game({
-            personas,
+            personas: fusable.map((name) => data.personas.get(name)),
             arcanaChart,
             schedule: april21.activities,
             saveFile: new SaveFile({ save }),
@@ -114,30 +78,32 @@
         title: "personas/detail",
         excludeStories: [
             "personaPage",
-            "onItsPage",
-            "onPage",
+            "renderPage",
+            "detailPage",
             "loadGame",
             "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
-        ...defaultView({ page: personaPage }),
+        ...defaultView({
+            page: personaPage,
+        }),
     });
 </script>
 
-{#snippet onItsPage(args)}
-    {@render onPage(page.data.personas.get(args.name))}
+{#snippet renderPage(args)}
+    {@render detailPage(page.data.personas.get(args.name))}
 {/snippet}
 
-{#snippet onPage(persona)}
+{#snippet detailPage(persona)}
     <Layout data={page.data}>
         <PersonaDetail {persona} />
     </Layout>
 {/snippet}
 
-{#snippet statsOf(persona)}
+{#snippet stats(persona)}
     <main>
         <persona data-arcana={persona.arcana}>
             <identity>
@@ -151,70 +117,24 @@
     </main>
 {/snippet}
 
-<!--
-    The tests also run a "testedOnExtraScreens" story on extraTestScreens.
-    "!dev" is Storybook's own: it keeps a story out of the menu, and the tests
-    still run it.
--->
-<Story
-    name="Default"
-    tags={["testedOnExtraScreens"]}
-    decorators={[defaultViewport]}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest name"
-    tags={["testedOnExtraScreens"]}
-    decorators={[defaultViewport]}
-    args={{ name: longestName.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest word"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestWord.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest heart item"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest Arcana and heart item"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestArcanaHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
-/>
-
-<Story
-    name="The longest name with no heart item"
-    tags={["!dev", "testedOnExtraScreens"]}
-    args={{ name: longestNameWithNoHeartItem.name }}
-    play={headerPassesItsLayoutChecks}
-/>
+<Story name="Default" decorators={[defaultViewport]} />
 
 <Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
-    {@render onPage(jackFrostWithPrerequisites)}
+    {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
 
 <Story name="All Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
-            <PersonaDetail persona={earliestOf(arcana)} />
+            <PersonaDetail persona={findEarliestPersona(arcana)} />
         {/each}
     </Layout>
 </Story>
 
 <Story name="Stats" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.pixie)}
+    {@render stats(fixture.pixie)}
 </Story>
 
 <Story name="Stats with scale of 20" play={showsEveryStat} asChild>
-    {@render statsOf(fixture.arsene)}
+    {@render stats(fixture.arsene)}
 </Story>

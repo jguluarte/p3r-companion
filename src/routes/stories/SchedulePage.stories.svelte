@@ -5,41 +5,32 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import { timeline } from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Layout from "../+layout.svelte";
     import SchedulePage from "../+page.svelte";
+    import { prepareGame } from "@components/stories/game.js";
 
     const firstDays = new Timeline(timeline.days.slice(0, 5));
 
     const [firstDay, secondDay] = firstDays.days;
-    const [firstOnSecondDay] = secondDay.activities;
 
-    const completed = [...firstDay.activities, firstOnSecondDay];
+    const completed = [...firstDay.activities, secondDay.activities[0]];
     const log = completed.map(({ id }) => id);
 
     const schedulePage = { route: { id: "/" }, data: { timeline: firstDays } };
 
-    async function loadGame({ parameters }) {
-        const { data } = parameters.page;
-        const saveFile = new SaveFile({ save: parameters.save });
-        const arcanaChart = await loadArcanaChartFromYAML();
+    const arcanaChart = await loadArcanaChartFromYAML();
 
-        data.game = new Game({
-            personas: [...data.personas.values()],
-            arcanaChart,
-            schedule: firstDays.activities,
-            saveFile,
-        });
-    }
+    const loadGame = prepareGame({ arcanaChart });
+
+    export { log, loadGame, renderPage, schedulePage };
 
     const { Story } = defineMeta({
         title: "schedule",
-        render: onItsPage,
+        render: renderPage,
         beforeEach: loadGame,
         ...defaultView({
             save: { log },
@@ -54,7 +45,7 @@
     }
 </script>
 
-{#snippet onItsPage()}
+{#snippet renderPage()}
     <Layout data={page.data}>
         <SchedulePage data={page.data} />
     </Layout>

@@ -13,6 +13,7 @@ export class Game {
     constructor({
         personas = [],
         arcana = [],
+        skills = [],
         arcanaChart,
         bondRankUps,
         schedule,
@@ -31,9 +32,11 @@ export class Game {
             personas.filter(this.#hasPersonaPrerequisites),
         );
 
+        this.skills = $derived(skills.filter(this.#hasSkillPrerequisites));
+
         this.socialBonds = $derived(arcana.filter((a) => this.hasBond(a.name)));
 
-        this.compendium.fuseFrom(
+        this.compendium.setUpFusion(
             new NormalFusion(arcanaChart),
             () => this.personas,
         );
@@ -69,12 +72,13 @@ export class Game {
         dlc: this.hasDLC,
         activity: this.hasCompletedActivity,
         bonds: this.checkBonds,
+        personas: (names) => this.compendium.hasEvery(names),
     };
 
-    hasMetPrerequisites = (persona) => {
+    hasMetPrerequisites = ({ prerequisites }) => {
         const isMet = ([type, need]) => this.#meets[type](need);
 
-        return Object.entries(persona.prerequisites).every(isMet);
+        return Object.entries(prerequisites).every(isMet);
     };
 
     unmetPrerequisites = (persona) => {
@@ -101,6 +105,12 @@ export class Game {
         if (persona.isDLC) return this.#hasRequiredDLC(persona);
 
         return this.hasMetPrerequisites(persona);
+    };
+
+    #hasSkillPrerequisites = (skill) => {
+        if (this.settings.spoilers.shouldShowAllPersonas) return true;
+
+        return this.hasMetPrerequisites(skill);
     };
 
     #hasRequiredDLC = (persona) => {

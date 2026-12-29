@@ -29,7 +29,9 @@ describe("the game state button", () => {
         const game = new Game({ schedule });
         const button = renderGameState(game);
 
-        april21.activities.forEach((line) => game.activities.complete(line));
+        april21.activities.forEach((activity) =>
+            game.activities.complete(activity),
+        );
         flushSync();
 
         expect(button.textContent).toBe("4/22 Evening");

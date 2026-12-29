@@ -34,7 +34,7 @@ function shownBonds() {
     return [...cards].map(({ dataset }) => dataset.arcana);
 }
 
-function needingBonds(entry, bonds) {
+function createPersona(entry, bonds) {
     return Persona.fromYAML({ ...entry, prerequisite: { bonds } });
 }
 
@@ -79,8 +79,8 @@ describe("the Social page", () => {
     });
 
     test("links the Persona needing only its bond, at rank 10", () => {
-        const pixie = needingBonds(persona.raw.pixie, { fool: 10 });
-        const jackFrost = needingBonds(persona.raw.jackFrost, { chariot: 10 });
+        const pixie = createPersona(persona.raw.pixie, { fool: 10 });
+        const jackFrost = createPersona(persona.raw.jackFrost, { chariot: 10 });
 
         data.personas = new Map([
             ["Jack Frost", jackFrost],
@@ -97,8 +97,8 @@ describe("the Social page", () => {
     test("links no Persona needing two bonds at rank 10", () => {
         const foolAndChariot = { fool: 10, chariot: 10 };
 
-        const pixie = needingBonds(persona.raw.pixie, { fool: 10 });
-        const jackFrost = needingBonds(persona.raw.jackFrost, foolAndChariot);
+        const pixie = createPersona(persona.raw.pixie, { fool: 10 });
+        const jackFrost = createPersona(persona.raw.jackFrost, foolAndChariot);
 
         data.personas = new Map([
             ["Jack Frost", jackFrost],

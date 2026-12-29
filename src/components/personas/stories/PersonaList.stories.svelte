@@ -12,12 +12,14 @@
     const { Story } = defineMeta({
         title: "personas/listView/list",
         component: PersonaList,
-        render: onItsPage,
-        ...defaultView({ page: personasPage }),
+        render: renderPage,
+        ...defaultView({
+            page: personasPage,
+        }),
     });
 </script>
 
-{#snippet onItsPage(args)}
+{#snippet renderPage(args)}
     <Layout data={page.data}>
         <PersonaList {...args} />
     </Layout>
