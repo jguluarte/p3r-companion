@@ -7,7 +7,7 @@ import dlcYaml from "../dlc.yaml?raw";
 import personasYaml from "../personas.yaml?raw";
 import scheduleYaml from "../schedule.yaml?raw";
 
-import { ARCANA, MAX_RANK } from "@constants";
+import { ARCANA, FLAG, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
 
@@ -125,6 +125,9 @@ describe("personas.yaml", () => {
 });
 
 describe("schedule.yaml", () => {
+    const hasNumber = ({ request }) => request !== undefined;
+    const getNumber = ({ request }) => request;
+
     test("names only Personas personas.yaml has", () => {
         const { days } = Timeline.fromYAML(schedule);
         const activities = days.flatMap((day) => day.activities);
@@ -135,5 +138,35 @@ describe("schedule.yaml", () => {
         const unknown = missing(named, known);
 
         expect(unknown, "Personas personas.yaml doesn't have").toEqual([]);
+    });
+
+    test("has a request once in a time slot", () => {
+        const { days } = Timeline.fromYAML(schedule);
+        const timeSlots = days.flatMap((day) => day.timeSlots);
+
+        const listRepeated = ({ activities }) => {
+            const numbers = activities.filter(hasNumber).map(getNumber);
+
+            return numbers.filter((number, i) => numbers.indexOf(number) !== i);
+        };
+
+        const repeated = timeSlots.flatMap(listRepeated);
+
+        expect(repeated, "requests a time slot has twice").toEqual([]);
+    });
+
+    test("flags a missable request everywhere it appears", () => {
+        const { activities } = Timeline.fromYAML(schedule);
+        const requests = activities.filter(hasNumber);
+
+        const isMissable = ({ flags }) => flags.includes(FLAG.missable);
+        const isUnflagged = (request) => !isMissable(request);
+
+        const missable = new Set(requests.filter(isMissable).map(getNumber));
+        const unflagged = new Set(requests.filter(isUnflagged).map(getNumber));
+
+        const partlyFlagged = [...missable.intersection(unflagged)];
+
+        expect(partlyFlagged, "requests only partly flagged").toEqual([]);
     });
 });
