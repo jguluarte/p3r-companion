@@ -2,6 +2,7 @@
 @use "sass:math";
 @use "colors" as COLOR;
 @use "opacities" as OPACITY;
+@use "layout" as *;
 @use "type" as *;
 @use "surfaces" as *;
 @use "icons" as *;
@@ -110,6 +111,7 @@ compendium-card {
     $emblem-size: 14px;
     $slot-color: COLOR.tint(var(--arcana-color), OPACITY.$muted);
 
+    position: relative;
     display: inline-grid;
     flex: none;
     place-items: center;
@@ -136,5 +138,14 @@ compendium-card {
     &[data-registered="false"] + name {
         font-weight: 500;
         color: COLOR.$text;
+    }
+
+    button {
+        position: absolute;
+        inset: calc((100% - $touch-target) / 2);
+        z-index: $card-layer;
+
+        background: none;
+        border: 0;
     }
 }

@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona, ...attributes } = $props();
+    let { persona, onclick, ...attributes } = $props();
 
     const { compendium } = page.data.game;
 
@@ -14,6 +14,10 @@
     data-registered={isRegistered}
     aria-label={label}
     title={label}
-    role="img"
+    role={onclick ? "group" : "img"}
     {...attributes}
-></compendium-card>
+>
+    {#if onclick}
+        <button aria-label={persona.name} {onclick}></button>
+    {/if}
+</compendium-card>

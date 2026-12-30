@@ -15,21 +15,10 @@ save-conflict {
     margin: auto;
     z-index: $overlay-layer;
 
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px 12px;
-    padding: $tray-inset;
-
-    @include tray;
+    @include question-tray;
 
     @include narrower-than(WIDTHS.$phone-wide) {
         grid-template-columns: 1fr;
-    }
-
-    header {
-        grid-column: 1 / -1;
-
-        @include tray-title;
     }
 
     save {

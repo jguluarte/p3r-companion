@@ -44,6 +44,8 @@ function findAffinities(persona) {
     return within(renderEntry(persona).querySelector("elemental-affinities"));
 }
 
+const press = (name) => fireEvent.click(screen.getByRole("button", { name }));
+
 describe("the Persona list", () => {
     test("has an entry for each Persona", () => {
         const personas = [fixture.pixie, fixture.nekomata, fixture.jackFrost];
@@ -136,38 +138,6 @@ describe("a Persona's entry", () => {
         );
     });
 
-    test("shows an empty slot for a Persona not registered", () => {
-        const entry = within(renderEntry(fixture.pixie));
-        const card = entry.getByRole("img", { name: "Not registered" });
-
-        expect(card.dataset.registered).toBe("false");
-    });
-
-    test("shows its card once the Persona is registered", () => {
-        page.data.game.compendium.register(fixture.pixie);
-
-        const entry = within(renderEntry(fixture.pixie));
-        const card = entry.getByRole("img", { name: "Registered" });
-
-        expect(card.dataset.registered).toBe("true");
-    });
-
-    test("leaves the Persona unregistered when its card is pressed", async () => {
-        const entry = within(renderEntry(fixture.pixie));
-        const card = entry.getByRole("img", { name: "Not registered" });
-
-        await fireEvent.click(card);
-
-        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
-    });
-
-    test("says whether it is registered in its card's hover text", () => {
-        const entry = within(renderEntry(fixture.pixie));
-        const card = entry.getByRole("img", { name: "Not registered" });
-
-        expect(card.title).toBe("Not registered");
-    });
-
     test("carries its Arcana on its card for the stylesheet to draw", () => {
         const card = renderEntry(fixture.pixie).querySelector(
             "compendium-card",
@@ -192,6 +162,48 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+});
+
+describe("registering a Persona from its entry", () => {
+    test("asks first, naming the Persona", async () => {
+        renderEntry(fixture.pixie);
+
+        await press("Pixie");
+
+        const popup = screen.getByRole("dialog", { name: "Register Pixie?" });
+
+        expect(popup.open).toBe(true);
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
+    });
+
+    test("fills its card in once confirmed", async () => {
+        renderEntry(fixture.pixie);
+
+        await press("Pixie");
+        await press("Register");
+
+        expect(page.data.game.compendium.personas).toEqual(["Pixie"]);
+        expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("registers nothing once cancelled", async () => {
+        renderEntry(fixture.pixie);
+
+        await press("Pixie");
+        await press("Cancel");
+
+        expect(page.data.game.compendium.personas).toEqual([]);
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("has nothing to press once the Persona is registered", () => {
+        page.data.game.compendium.register(fixture.pixie);
+
+        renderEntry(fixture.pixie);
+
+        expect(screen.queryByRole("button")).toBeNull();
     });
 });
 
