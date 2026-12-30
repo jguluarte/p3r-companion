@@ -185,8 +185,10 @@ body {
                 position: relative;
                 padding: 0;
 
-                font-size: 20px;
-                color: COLOR.$text-dim;
+                font-size: 22px;
+                font-weight: 600;
+                color: rgba(COLOR.$accent, 0.8);
+                background: COLOR.$panel;
 
                 touch-action: manipulation;
 
@@ -197,21 +199,23 @@ body {
                 }
 
                 &:first-child {
+                    border-right: 0;
                     border-radius: $button-radius 0 0 $button-radius;
                 }
 
                 &:last-child {
+                    border-left: 0;
                     border-radius: 0 $button-radius $button-radius 0;
                 }
 
                 @media (hover: hover) {
                     &:enabled:hover {
-                        color: COLOR.$text;
+                        color: COLOR.$accent;
                     }
                 }
 
                 &:enabled:active {
-                    color: COLOR.$text;
+                    color: COLOR.$accent;
                     background: COLOR.$line;
                 }
 
@@ -225,8 +229,9 @@ body {
                 display: grid;
                 place-items: center;
                 border-inline: 0;
+                background: COLOR.$background;
 
-                @include figures;
+                @include date(18px);
             }
         }
     }
