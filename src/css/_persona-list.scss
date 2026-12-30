@@ -176,6 +176,11 @@ persona-list {
             @media (hover: hover) {
                 pointer-events: none;
 
+                button,
+                dialog {
+                    pointer-events: auto;
+                }
+
                 a {
                     align-self: stretch;
                     align-content: center;
