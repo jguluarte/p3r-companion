@@ -123,10 +123,10 @@ app-header {
         }
 
         player-level input {
-            $digits: 4ch;
+            $level-width: 4ch;
 
             @include input-box;
-            width: calc($digits + 2 * ($input-inset + $input-margin));
+            width: calc($level-width + 2 * ($input-inset + $input-margin));
             font-size: $font-size-primary;
             text-align: right;
         }

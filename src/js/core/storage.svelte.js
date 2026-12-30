@@ -22,6 +22,8 @@ const isSameSet = (list, other) => {
 
 const hasAllDLC = (save) => save.has_all_dlc ?? false;
 
+const playerLevel = (save) => save.player_level ?? null;
+
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
     const isSameCompleted = isSameSet(save.log, other.log);
@@ -29,8 +31,15 @@ const isSameSave = (save, other) => {
     const isSameOwnedDLC =
         isSameSet(save.owned_dlc, other.owned_dlc) &&
         hasAllDLC(save) === hasAllDLC(other);
+    const isSameLevel = playerLevel(save) === playerLevel(other);
 
-    return isSameCompendium && isSameCompleted && isSameGiven && isSameOwnedDLC;
+    return (
+        isSameCompendium &&
+        isSameCompleted &&
+        isSameGiven &&
+        isSameOwnedDLC &&
+        isSameLevel
+    );
 };
 
 const isConflict = (deviceSave, accountSave) => {

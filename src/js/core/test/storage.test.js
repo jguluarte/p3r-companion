@@ -832,6 +832,18 @@ describe("the save file with an account", () => {
         expect(conflict.accountSave).toEqual(accountSave);
     });
 
+    test("holds both saves when the player's level differs", async () => {
+        const changedSave = { ...accountSave, player_level: 7 };
+
+        connectAccount(accountSave);
+
+        device.write(changedSave);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(changedSave);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
     test("loads a save without all owned DLC as one with it off", async () => {
         const saveWithAllDLCOff = { ...accountSave, has_all_dlc: false };
 

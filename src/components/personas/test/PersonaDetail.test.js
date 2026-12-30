@@ -670,7 +670,7 @@ describe("a Persona's recipes", () => {
         });
     });
 
-    test("say there's no recipe yet where no pair makes it", async () => {
+    test("say there's no recipe you can make yet with no pair for it", async () => {
         const recipes = within(await renderRecipes(fixture.pixie));
 
         expect(recipes.getByText("No recipe you can make yet")).toBeTruthy();
@@ -899,9 +899,9 @@ describe("a Persona's fusions at the player's level", () => {
     const setLevel = (level) => (page.data.game.settings.playerLevel = level);
 
     describe("in Fuse me", () => {
-        beforeEach(() => startGame(pixie, nekomata, omoikane));
-
         test("follow the level while the tab is open", async () => {
+            startGame(pixie, nekomata, omoikane);
+
             const recipes = await renderRecipes(nekomata);
 
             expect(listRecipes(recipes)).toEqual([[pixie.name, omoikane.name]]);

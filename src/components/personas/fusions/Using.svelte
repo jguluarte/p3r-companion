@@ -11,14 +11,14 @@
     const { game } = page.data;
     const { compendium } = game;
 
-    const personasIn = ({ partner, result }) => [partner, result];
-    const isAvailable = (use) => game.areAvailable(personasIn(use));
+    const listPersonas = ({ partner, result }) => [partner, result];
+    const isAvailable = (recipe) => game.areAvailable(listPersonas(recipe));
 </script>
 
 <FusionGroup
     title="As a component"
     recipes={compendium.recipesUsing(persona).filter(isAvailable)}
-    filterBy={personasIn}
+    filterBy={listPersonas}
     {...panel}
 >
 
