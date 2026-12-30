@@ -41,16 +41,22 @@ name, type or cost, and filters by name and type. A skill's name opens its
 page: the Personas that learn it, and the level each one learns it at. The ones
 you can't get yet stay hidden until you ask for them.
 
+### Your level
+
+Your level is in the header, on any page. It starts at 1, and − and + lower and
+raise it.
+
+The Persona list and a skill's learners leave out the Personas above it, and a
+Persona's page shows only the fusions whose Personas are all in that list. The
+page of a Persona above your level shows the level it needs in place of its
+fusions. DLC Personas aren't held to it, and showing all Personas lists them
+whatever your level. "As a component" never lists a fusion whose result is above
+your level, whatever is shown. Your level changes nothing about what fuses into
+what.
+
 ### Settings
 
 Settings open from the header, on any page.
-
-Your level is set here. With it set, the Persona list and a skill's learners
-leave out the Personas above it, and a Persona's page shows only the fusions
-whose Personas are all in that list. The page of a Persona above your level
-shows the level it needs in place of its fusions. DLC Personas aren't held to
-it, and showing all Personas lists them whatever your level. Your level changes
-nothing about what fuses into what.
 
 The Social, Personas and Skills pages hide spoilers until you turn them on: the
 Personas you can't get yet and the skills you haven't unlocked, the Social Bonds

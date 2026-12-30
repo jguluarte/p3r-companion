@@ -3,6 +3,7 @@
 
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
+    import PlayerLevel from "@components/PlayerLevel.svelte";
 
     let {
         game,
@@ -29,6 +30,7 @@
     <group>
         <Settings {game} />
         <GameState {game} onclick={showActiveSchedule} />
+        <PlayerLevel player={game.player} />
     </group>
 
     <extra-title></extra-title>

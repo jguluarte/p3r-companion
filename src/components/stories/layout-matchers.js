@@ -22,7 +22,9 @@ class Box {
     }
 
     get name() {
-        return `<${this.element.localName}>`;
+        const { localName = "text" } = this.element;
+
+        return `<${localName}>`;
     }
 
     get width() {

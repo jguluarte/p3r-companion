@@ -15,6 +15,8 @@
         loadGame as loadPersonaGame,
     } from "../personas/stories/PersonaDetail.stories.svelte";
 
+    export { scrollPastName };
+
     const { Story } = defineMeta({
         title: "header",
         component: Header,
