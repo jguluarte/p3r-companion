@@ -20,6 +20,7 @@ beforeEach(() => {
         personas,
         bondRankUps: [foolRank1, foolRank2],
     });
+    page.data.game.player.level = 37;
 });
 
 afterEach(cleanup);
@@ -56,6 +57,7 @@ describe("searching the Personas page", () => {
         const personas = [fixture.pixie, fixture.jackFrost];
 
         page.data.game = new Game({ personas });
+        page.data.game.player.level = 8;
     });
 
     test("lists every Persona while the search is empty", () => {

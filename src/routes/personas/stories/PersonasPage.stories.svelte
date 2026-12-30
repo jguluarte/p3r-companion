@@ -45,7 +45,7 @@
         ],
         render: renderPage,
         beforeEach: loadGame,
-        ...defaultView({ page: personasPage }),
+        ...defaultView({ page: personasPage, save: { player_level: 8 } }),
     });
 
     const atLevel5 = { save: { player_level: 5 } };
@@ -74,7 +74,7 @@
 
 <Story name="Default" />
 
-<Story name="settings.playerLevel = 5;" parameters={atLevel5} />
+<Story name="player.level = 5;" parameters={atLevel5} />
 
 <Story
     name="settings.spoilers.shouldShowAllPersonas = true;"

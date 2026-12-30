@@ -4,6 +4,7 @@
 
     import { page } from "$app/state";
 
+    import { MAX_LEVEL } from "@constants";
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
@@ -23,7 +24,11 @@
     const registered = [fixture.pixie.name, fixture.omoikane.name];
     const completed = [reachLevel.id];
 
-    const save = { persona: registered, log: completed };
+    const save = {
+        log: completed,
+        persona: registered,
+        player_level: MAX_LEVEL,
+    };
     const timeline = schedule.createTimeline(raw.reachLevel, raw.stayAwake);
 
     const jackFrostWithPrerequisites = Persona.fromYAML({

@@ -62,6 +62,7 @@ beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
+beforeEach(() => (page.data.game.player.level = 37));
 beforeEach(() => setWideLayout(false));
 
 afterEach(cleanup);
@@ -902,6 +903,7 @@ describe("a Persona's fusions at the player's level", () => {
     describe("in Fuse me", () => {
         test("follow the level while the tab is open", async () => {
             startGame(pixie, nekomata, omoikane);
+            setLevel(7);
 
             const recipes = await renderRecipes(nekomata);
 

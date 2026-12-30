@@ -14,7 +14,7 @@
         render: renderPage,
         beforeEach: loadGame,
         decorators: [showScreenFromMenu],
-        ...defaultView({ page: personasPage }),
+        ...defaultView({ page: personasPage, save: { player_level: 8 } }),
     });
 </script>
 

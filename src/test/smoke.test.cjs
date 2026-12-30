@@ -1,5 +1,7 @@
 const { test, expect, devices } = require("@playwright/test");
 
+const { reachLevel } = require("./reach-level.cjs");
+
 test.describe("a new game", () => {
     test.beforeEach(async ({ page }) => {
         await page.goto("index.html");
@@ -81,6 +83,7 @@ test.describe("a new game", () => {
         const lastPersona = page.locator("persona-list > persona").last();
         const scrollTop = () => page.evaluate(() => scrollY);
 
+        await reachLevel(page, 99);
         await firstActivity.getByRole("checkbox").first().check();
         await expect(firstDay).toHaveText("4/9");
 
@@ -100,6 +103,7 @@ test.describe("a new game", () => {
     });
 
     test("opens a Persona on its Battle panel", async ({ page }) => {
+        await reachLevel(page, 8);
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();
 
@@ -111,6 +115,7 @@ test.describe("a new game", () => {
     });
 
     test("sets a Persona's level in tabular figures", async ({ page }) => {
+        await reachLevel(page, 8);
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();
 
@@ -120,6 +125,7 @@ test.describe("a new game", () => {
     });
 
     test("shows a recipe on a Persona's Fusion panel", async ({ page }) => {
+        await reachLevel(page, 8);
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();
         await page.getByRole("tab", { name: "Fusion" }).click();
@@ -252,6 +258,7 @@ test.describe("a new game", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 
         test("shows both of a Persona's panels at once", async ({ page }) => {
+            await reachLevel(page, 8);
             await page.getByRole("link", { name: "Personas" }).click();
             await page.getByRole("link", { name: "Jack Frost" }).click();
 
@@ -267,6 +274,7 @@ test.describe("a new game", () => {
         test.use({ viewport: devices["iPhone 15 landscape"].viewport });
 
         test("only closes Settings with a tap on a title", async ({ page }) => {
+            await reachLevel(page, 8);
             await page.getByRole("link", { name: "Personas" }).click();
             await page.getByRole("link", { name: "Jack Frost" }).click();
 
@@ -307,6 +315,7 @@ test.describe("a new game", () => {
         }
 
         test("opens a Persona with no small screen title", async ({ page }) => {
+            await reachLevel(page, 8);
             await page.getByRole("link", { name: "Personas" }).click();
             await page.evaluate(recordTitleOpacity);
             await page.getByRole("link", { name: "Jack Frost" }).click();
@@ -349,6 +358,7 @@ test.describe("a new game", () => {
         });
 
         test("shows the small screen title once scrolled", async ({ page }) => {
+            await reachLevel(page, 8);
             await page.getByRole("link", { name: "Personas" }).click();
             await page.getByRole("link", { name: "Jack Frost" }).click();
 

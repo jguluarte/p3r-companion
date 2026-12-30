@@ -31,6 +31,7 @@
         beforeEach: loadGame,
         ...defaultView({
             page: skillPage,
+            save: { player_level: 8 },
         }),
     });
 

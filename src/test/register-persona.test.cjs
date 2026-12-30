@@ -1,10 +1,13 @@
 const { test, expect, devices } = require("@playwright/test");
 
+const { reachLevel } = require("./reach-level.cjs");
+
 test.describe("registering a Persona from the list, on a phone", () => {
     test.use({ viewport: devices["iPhone 15"].viewport });
 
     test.beforeEach(async ({ page }) => {
         await page.goto("index.html");
+        await reachLevel(page, 99);
         await page.getByRole("link", { name: "Personas" }).tap();
     });
 

@@ -26,7 +26,7 @@
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
         decorators: [showScreenFromMenu],
-        ...defaultView({ page: personaPage }),
+        ...defaultView({ page: personaPage, save: { player_level: 37 } }),
     });
 
     function tabsChooseStories(story, { title, canvasElement }) {

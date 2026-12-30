@@ -43,7 +43,7 @@
         render: renderFusions,
         beforeEach: prepareRecipes,
         args: { persona: fixture.jackFrost, role: "tabpanel" },
-        ...defaultView({ save: { persona: registered } }),
+        ...defaultView({ save: { persona: registered, player_level: 37 } }),
     });
 </script>
 
@@ -57,6 +57,6 @@
 
 <Story name="Default" />
 
-<Story name="settings.playerLevel = 8;" parameters={atLevel8} />
+<Story name="player.level = 8;" parameters={atLevel8} />
 
 <Story name="Special fusion" args={blackFrost} />
