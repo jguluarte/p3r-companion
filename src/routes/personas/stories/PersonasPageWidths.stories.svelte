@@ -37,9 +37,9 @@
 
     const everyPersonaShown = { save: { show_all_personas: true } };
     const everyDLCPersonaShown = { save: { show_dlc_personas: true } };
-    const longestName = findLongest(personas, { by: nameLength });
+    const personaWithLongestName = findLongest(personas, { by: nameLength });
     const longestPersonas = [
-        longestName,
+        personaWithLongestName,
         findLongest(personas, { by: wordLength }),
         findLongest(personas, { by: arcanaLength }),
     ];
@@ -316,7 +316,7 @@
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={everyPersonaShown}
-    beforeEach={prepareGame({ personas: [longestName] })}
+    beforeEach={prepareGame({ personas: [personaWithLongestName] })}
     play={storyTest(RegisterPersonaTestCase)}
 />
 

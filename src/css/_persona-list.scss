@@ -80,7 +80,6 @@ persona-list {
         isolation: isolate;
 
         button {
-            position: relative;
             z-index: $card-layer;
             flex: none;
             display: grid;

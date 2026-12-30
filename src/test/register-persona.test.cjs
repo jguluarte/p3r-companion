@@ -28,7 +28,9 @@ test.describe("registering a Persona from the list, on a phone", () => {
         await expect(registered).toHaveCount(1);
     });
 
-    test("only closes the popup on a tap outside it", async ({ page }) => {
+    test("a tap outside closes the popup and presses nothing under it", async ({
+        page,
+    }) => {
         const card = page.getByRole("button", { name: "Register Jack Frost" });
         const popup = page.getByRole("dialog");
         const skills = page.getByRole("link", { name: "Skills" });
