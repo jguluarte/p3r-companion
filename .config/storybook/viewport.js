@@ -1,29 +1,21 @@
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
 import { useRef, useGlobals } from "storybook/preview-api";
 
-const screen = (name, width, height) => ({
-    name,
-    styles: { width: `${width}px`, height: `${height}px` },
-});
+const { iphone14pro, ipad11p } = INITIAL_VIEWPORTS;
 
-export const iPhone = screen("iPhone", 390, 844);
-export const iPadPortrait = screen("iPad portrait", 834, 1194);
-export const iPadLandscape = screen("iPad landscape", 1194, 834);
-export const iPhoneLandscape = screen("iPhone landscape", 844, 390);
-export const computer = screen("Computer", 1440, 900);
-
-export const menuScreens = {
-    iPhone,
-    iPadPortrait,
-    iPhoneLandscape,
-    iPadLandscape,
-    computer,
+const computer = {
+    name: "Computer",
+    type: "desktop",
+    styles: { width: "1440px", height: "900px" },
 };
 
-export const narrowScreens = { iPhone, iPadPortrait, iPhoneLandscape };
+const viewport = { options: { iphone14pro, ipad11p, computer } };
 
-export const testScreens = { iPhone, iPadPortrait, computer };
-
-const viewport = { options: menuScreens };
+export const testScreens = {
+    iPhone: "iphone14pro",
+    iPadPortrait: "ipad11p",
+    computer: "computer",
+};
 
 export const defaultView = (parameters) => ({
     parameters: { viewport, ...parameters },
