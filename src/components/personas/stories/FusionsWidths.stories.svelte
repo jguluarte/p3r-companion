@@ -1,13 +1,13 @@
 <script module>
     import personasYaml from "@data/personas.yaml?raw";
     import { expect, userEvent } from "storybook/test";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
     import { Persona } from "@js/persona/persona.js";
     import { NormalFusion } from "@js/fusion/fusion.js";
+    import { defaultView, defaultViewport } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import { prepareGame } from "@components/stories/game.js";
@@ -297,10 +297,8 @@
         render: renderFusions,
         beforeEach: prepareRecipes,
         args: { persona: fixture.jackFrost, role: "tabpanel" },
-        parameters: {
-            viewport: { options: INITIAL_VIEWPORTS },
-            ...everyPersonaRegistered,
-        },
+        decorators: [defaultViewport],
+        ...defaultView(everyPersonaRegistered),
     });
 </script>
 

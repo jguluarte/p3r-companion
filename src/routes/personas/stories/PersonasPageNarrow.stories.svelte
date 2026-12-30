@@ -1,7 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/sveltekit";
 
-    import { defaultView, narrowScreens, showScreenFromMenu } from "@viewport";
+    import { defaultView, showScreenFromMenu } from "@viewport";
 
     import {
         loadGame,
@@ -14,10 +14,7 @@
         render: renderPage,
         beforeEach: loadGame,
         decorators: [showScreenFromMenu],
-        ...defaultView({
-            page: personasPage,
-            viewport: { options: narrowScreens },
-        }),
+        ...defaultView({ page: personasPage }),
     });
 </script>
 

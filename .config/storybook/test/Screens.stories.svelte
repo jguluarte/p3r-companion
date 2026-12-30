@@ -13,7 +13,7 @@
 
     const { Story } = defineMeta({
         title: "storybook/screens",
-        tags: ["!dev"],
+        tags: ["!dev", "!test", "iPhone", "iPadPortrait"],
         ...defaultView(),
     });
 </script>

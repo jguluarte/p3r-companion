@@ -34,7 +34,7 @@ const createTestProject = (screen) => ({
             // a story can also name its screens, such as ["!test", "iPhone"]
             tags: { include: [everyStoryTag, screen] },
             configDir: ".config/storybook",
-            initialGlobals: { viewport: { value: screen } },
+            initialGlobals: { viewport: { value: testScreens[screen] } },
         }),
         cachePerScreen(screen),
     ],

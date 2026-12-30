@@ -3,7 +3,6 @@
     import { expect } from "storybook/test";
     import skillsYaml from "@data/skills.yaml?raw";
     import personasYaml from "@data/personas.yaml?raw";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
@@ -11,6 +10,7 @@
     import { Skill } from "@js/skill/skill.js";
     import { Persona } from "@js/persona/persona.js";
     import { raw } from "@js/persona/test/fixtures.js";
+    import { defaultView, defaultViewport } from "@viewport";
 
     import { prepareGame } from "@components/stories/game.js";
     import {
@@ -256,10 +256,8 @@
         args: { name: "Agi" },
         render: renderPage,
         beforeEach: loadGame,
-        parameters: {
-            viewport: { options: INITIAL_VIEWPORTS },
-            page: skillPage,
-        },
+        decorators: [defaultViewport],
+        ...defaultView({ page: skillPage }),
     });
 </script>
 

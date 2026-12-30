@@ -4,7 +4,7 @@
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/sveltekit";
 
-    import { defaultView, narrowScreens, showScreenFromMenu } from "@viewport";
+    import { defaultView, showScreenFromMenu } from "@viewport";
 
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -26,10 +26,7 @@
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
         decorators: [showScreenFromMenu],
-        ...defaultView({
-            page: personaPage,
-            viewport: { options: narrowScreens },
-        }),
+        ...defaultView({ page: personaPage }),
     });
 
     function tabsChooseStories(story, { title, canvasElement }) {

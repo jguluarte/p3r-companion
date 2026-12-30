@@ -1,10 +1,10 @@
 <script module>
     import { expect } from "storybook/test";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
+    import { defaultView, defaultViewport } from "@viewport";
     import { prepareGame } from "@components/stories/game.js";
     import {
         TestCase,
@@ -199,10 +199,8 @@
         tags: ["!test"],
         render: renderPage,
         beforeEach: loadGame,
-        parameters: {
-            viewport: { options: INITIAL_VIEWPORTS },
-            page: skillsPage,
-        },
+        decorators: [defaultViewport],
+        ...defaultView({ page: skillsPage }),
     });
 </script>
 

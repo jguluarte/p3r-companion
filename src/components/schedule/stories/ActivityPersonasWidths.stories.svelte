@@ -1,10 +1,11 @@
 <script module>
     import { tick } from "svelte";
     import { expect } from "storybook/test";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
+
+    import { defaultView, defaultViewport } from "@viewport";
 
     import Month from "../Month.svelte";
     import {
@@ -148,10 +149,8 @@
         tags: ["!test"],
         render: renderDay,
         beforeEach: loadGame,
-        parameters: {
-            viewport: { options: INITIAL_VIEWPORTS },
-            ...createParameters(pixieAndOmoikane),
-        },
+        decorators: [defaultViewport],
+        ...defaultView(createParameters(pixieAndOmoikane)),
     });
 </script>
 
