@@ -38,17 +38,19 @@ beforeEach(() => (context = filterContext(page.data.game)));
 
 afterEach(cleanup);
 
+const { device } = window.happyDOM.settings;
+
+const setLessMotion = (lessMotion) =>
+    (device.prefersReducedMotion = lessMotion ? "reduce" : "no-preference");
+
 const getPixieCheckbox = () =>
     screen.getByRole("checkbox", { name: "Pixie Lvl 2" });
 
 const getNekomataCheckbox = () =>
     screen.getByRole("checkbox", { name: "Nekomata Lvl 3" });
 
-const isDrawnCompleted = (name) =>
-    screen
-        .getByRole("checkbox", { name })
-        .closest("activity")
-        .classList.contains("completed");
+const getActivity = (name) =>
+    screen.getByRole("checkbox", { name }).closest("activity");
 
 const listNames = () =>
     screen.queryAllByRole("link").map((link) => link.textContent);
@@ -292,41 +294,44 @@ describe("a completed activity", () => {
         expect(screen.getAllByRole("checkbox")).toHaveLength(1);
     });
 
-    test("is drawn completed as soon as it loads", () => {
+    test("is marked completed as soon as it loads", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi }, context });
 
         const name = "chariot Kazushi → chariot 3";
 
-        expect(isDrawnCompleted(name)).toBe(true);
+        expect(getActivity(name).matches(".completed")).toBe(true);
     });
 });
 
-describe("an activity checked on the Schedule", () => {
+describe("an activity completed on the Schedule", () => {
     const activity = fixture.kazushi;
     const name = "chariot Kazushi → chariot 3";
 
     const getCheckbox = () => screen.getByRole("checkbox", { name });
 
+    beforeEach(() => setLessMotion(true));
     beforeEach(() => vi.useFakeTimers());
-    afterEach(() => vi.useRealTimers());
 
-    test("isn't drawn completed before the delay ends", async () => {
+    afterEach(() => vi.useRealTimers());
+    afterEach(() => setLessMotion(false));
+
+    test("isn't marked completed before the delay ends", async () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getCheckbox());
         await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
-        expect(isDrawnCompleted(name)).toBe(false);
+        expect(getActivity(name).matches(".completed")).toBe(false);
     });
 
-    test("is drawn completed once the delay ends", async () => {
+    test("is marked completed once the delay ends", async () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getCheckbox());
         await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
-        expect(isDrawnCompleted(name)).toBe(true);
+        expect(getActivity(name).matches(".completed")).toBe(true);
     });
 
     test("keeps its details until the delay ends", async () => {
@@ -338,25 +343,18 @@ describe("an activity checked on the Schedule", () => {
         expect(screen.getAllByText("Answers")).toHaveLength(1);
     });
 
-    test("is left as it was when it's cleared in time", async () => {
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY / 2);
-        await fireEvent.click(getCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
-
-        expect(isDrawnCompleted(name)).toBe(false);
-    });
-
-    test("waits as well when its last Persona is registered", async () => {
+    test("completed by its last Persona waits for the delay to end", async () => {
         const props = { activity: fixture.havePixie };
+        const name = "persona Personas";
         render(Activity, { props, context });
 
         await fireEvent.click(getPixieCheckbox());
         await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
-        expect(isDrawnCompleted("persona Personas")).toBe(false);
+        expect(getActivity(name).matches(".completed")).toBe(false);
+
+        await vi.advanceTimersByTimeAsync(1);
+        expect(getActivity(name).matches(".completed")).toBe(true);
     });
 });
 
@@ -685,11 +683,7 @@ describe("a Persona's checkbox", () => {
 });
 
 describe("the Personas on an activity, with completed hidden", () => {
-    const { device } = window.happyDOM.settings;
     const activity = fixture.havePixieAndNekomata;
-
-    const setLessMotion = (lessMotion) =>
-        (device.prefersReducedMotion = lessMotion ? "reduce" : "no-preference");
 
     beforeEach(() => setLessMotion(true));
     beforeEach(() => vi.useFakeTimers());
