@@ -1,6 +1,4 @@
 @use "layout" as *;
-@use "type" as *;
-@use "surfaces" as *;
 @use "controls" as *;
 
 dialog {
@@ -23,19 +21,8 @@ dialog {
 register-persona {
     position: relative;
     z-index: $overlay-layer;
-    display: grid;
-    gap: 16px 12px;
-    padding: $tray-inset;
 
-    @include tray;
-
-    grid-template-columns: 1fr 1fr;
-
-    header {
-        grid-column: 1 / -1;
-
-        @include tray-title;
-    }
+    @include question-tray;
 
     .register {
         @include primary-button;

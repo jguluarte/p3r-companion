@@ -247,7 +247,7 @@ expect.extend({
         };
     },
 
-    toBeFingerSized(element) {
+    toBeFingerPressable(element) {
         const box = new Box(element);
         const size = `${px(box.width)} × ${px(box.height)}`;
 
