@@ -57,8 +57,8 @@
         await userEvent.type(canvas.getByRole("searchbox"), "Frost");
     }
 
-    async function searchEn({ canvas }) {
-        await userEvent.type(canvas.getByRole("searchbox"), "en");
+    async function searchArsene({ canvas }) {
+        await userEvent.type(canvas.getByRole("searchbox"), "Arsene");
     }
 
     async function pressPixieCard({ canvas }) {
@@ -91,5 +91,5 @@
     name="With the p5r-1 DLC owned"
     parameters={p5rOwned}
     beforeEach={loadGameWithDLC}
-    play={searchEn}
+    play={searchArsene}
 />

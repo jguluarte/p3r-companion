@@ -214,7 +214,7 @@ describe("registering a Persona from its entry", () => {
         expect(screen.queryByRole("button")).toBeNull();
     });
 
-    test("shows an owned DLC's Persona registered, with no press", () => {
+    test("has nothing to press on an owned DLC's Persona", () => {
         page.data.game = new Game({ personas: [fixture.arsene] });
         page.data.game.dlc.add(dlcWithId("p5r-1"));
 
