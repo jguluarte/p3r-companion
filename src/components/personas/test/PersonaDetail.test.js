@@ -23,6 +23,7 @@ import {
     SKILL_TYPE,
     STAT,
 } from "@constants";
+import { dlcWithId } from "@js/dlc/dlc.js";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
@@ -939,6 +940,32 @@ describe("a Persona's fusions at the player's level", () => {
         test("hide a result above the level, its partner within", async () => {
             startGame(pixie, nekomata, omoikane, jackFrost);
             register(omoikane);
+            setLevel(7);
+
+            const recipes = await renderRecipesUsing(pixie);
+
+            expect(listRecipes(recipes)).toEqual([]);
+        });
+
+        test("hide a DLC result above the level", async () => {
+            const dlc = dlcWithId("p5r-1");
+            const entry = { ...raw.jackFrost, prerequisite: { dlc: dlc.id } };
+            const dlcJackFrost = Persona.fromYAML(entry);
+
+            startGame(pixie, omoikane, dlcJackFrost);
+            register(omoikane);
+            page.data.game.dlc.add(dlc);
+            setLevel(7);
+
+            const recipes = await renderRecipesUsing(pixie);
+
+            expect(listRecipes(recipes)).toEqual([]);
+        });
+
+        test("hide a result above the level with all Personas shown", async () => {
+            startGame(pixie, omoikane, jackFrost);
+            register(omoikane);
+            page.data.game.settings.spoilers.shouldShowAllPersonas = true;
             setLevel(7);
 
             const recipes = await renderRecipesUsing(pixie);
