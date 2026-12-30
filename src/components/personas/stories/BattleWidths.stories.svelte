@@ -1,13 +1,13 @@
 <script module>
     import { expect } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
     import { RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
+    import { defaultView, defaultViewport } from "@viewport";
 
     import { findLongest } from "@components/stories/longest-text.js";
     import {
@@ -274,10 +274,8 @@
         render: renderPage,
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
-        parameters: {
-            viewport: { options: INITIAL_VIEWPORTS },
-            page: personaPage,
-        },
+        decorators: [defaultViewport],
+        ...defaultView({ page: personaPage }),
     });
 </script>
 

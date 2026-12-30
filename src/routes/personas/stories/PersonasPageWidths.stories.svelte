@@ -1,13 +1,13 @@
 <script module>
     import { expect, userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
     import { RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
+    import { defaultView, defaultViewport } from "@viewport";
 
     import { prepareGame } from "@components/stories/game.js";
     import {
@@ -315,10 +315,8 @@
         tags: ["!test"],
         render: renderPage,
         beforeEach: loadGame,
-        parameters: {
-            viewport: { options: INITIAL_VIEWPORTS },
-            page: personasPage,
-        },
+        decorators: [defaultViewport],
+        ...defaultView({ page: personasPage }),
     });
 </script>
 

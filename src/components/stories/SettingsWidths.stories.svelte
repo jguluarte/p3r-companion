@@ -1,9 +1,9 @@
 <script module>
     import { expect } from "storybook/test";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { april21 } from "@js/schedule/test/fixtures.js";
+    import { defaultView, defaultViewport } from "@viewport";
 
     import Header from "../Header.svelte";
     import { prepareGame } from "./game.js";
@@ -31,7 +31,8 @@
         render: renderHeader,
         beforeEach: prepareGame({ schedule: april21.activities }),
         args: { showActiveSchedule() {} },
-        parameters: { viewport: { options: INITIAL_VIEWPORTS } },
+        decorators: [defaultViewport],
+        ...defaultView(),
     });
 
     async function showSettings(story) {

@@ -1,9 +1,10 @@
 <script module>
     import { expect } from "storybook/test";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
+
+    import { defaultView, defaultViewport } from "@viewport";
 
     import {
         TestCase,
@@ -324,11 +325,8 @@
         tags: ["!test"],
         render: renderPage,
         beforeEach: loadGame,
-        parameters: {
-            save: { log },
-            viewport: { options: INITIAL_VIEWPORTS },
-            page: schedulePage,
-        },
+        decorators: [defaultViewport],
+        ...defaultView({ save: { log }, page: schedulePage }),
     });
 </script>
 

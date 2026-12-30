@@ -1,9 +1,9 @@
 <script module>
     import { expect } from "storybook/test";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { STAT } from "@constants";
+    import { defaultView, defaultViewport } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import {
@@ -183,10 +183,8 @@
         render: renderPage,
         beforeEach: loadGame,
         args: { name: fixture.jackFrost.name },
-        parameters: {
-            viewport: { options: INITIAL_VIEWPORTS },
-            page: personaPage,
-        },
+        decorators: [defaultViewport],
+        ...defaultView({ page: personaPage }),
     });
 </script>
 

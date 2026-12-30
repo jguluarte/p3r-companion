@@ -1,7 +1,8 @@
 <script module>
     import { expect } from "storybook/test";
-    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import { defineMeta } from "@storybook/sveltekit";
+
+    import { defaultView, defaultViewport } from "@viewport";
 
     import {
         TestCase,
@@ -149,11 +150,8 @@
         tags: ["!test"],
         render: renderPage,
         beforeEach: prepareBonds,
-        parameters: {
-            ...allMaxed,
-            viewport: { options: INITIAL_VIEWPORTS },
-            page: socialPage,
-        },
+        decorators: [defaultViewport],
+        ...defaultView({ ...allMaxed, page: socialPage }),
     });
 </script>
 
