@@ -19,6 +19,7 @@ $title-rise: 6px;
 
 $longest-game-state-width: 176px;
 $level-width: 32px;
+$level-button-margin: 5px;
 
 @function header-inset($side, $inset: $page-inset) {
     $widest-page-edge: calc((100% - $page-width-desktop) / 2 + $inset);
@@ -55,6 +56,10 @@ body {
         gap: 0 8px;
         padding-inline: header-inset(left) header-inset(right);
 
+        @include narrower-than(WIDTHS.$tablet) {
+            gap: 0;
+        }
+
         @include narrower-than(WIDTHS.$phone-wide) {
             padding-inline: header-inset(left, $page-inset-phone)
                 header-inset(right, $page-inset-phone);
@@ -70,6 +75,7 @@ body {
             min-height: $bar-height;
 
             @include narrower-than(WIDTHS.$tablet) {
+                flex: 1 0 100%;
                 min-height: $bar-height-narrow;
             }
         }
@@ -157,6 +163,10 @@ body {
             background: none;
             border-color: COLOR.$line;
 
+            @include narrower-than(WIDTHS.$tablet) {
+                flex: 1;
+            }
+
             date {
                 @include date(22px);
             }
@@ -175,9 +185,22 @@ body {
 
                 font-size: 20px;
 
-                background: none;
-                border: 0;
+                background-clip: padding-box;
+                border: $level-button-margin solid transparent;
+                border-radius: calc($button-radius + $level-button-margin);
+                box-shadow: $inset-box-border;
                 touch-action: manipulation;
+
+                @media (hover: hover) {
+                    &:enabled:hover {
+                        background-color: COLOR.$line;
+                    }
+                }
+
+                &:enabled:active {
+                    color: COLOR.$text-on-fill;
+                    background-color: COLOR.$accent;
+                }
 
                 &:disabled {
                     cursor: default;
@@ -214,24 +237,22 @@ body {
         z-index: $header-layer;
         inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
         position-anchor: --extra-title;
-        align-content: center;
-        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
         font: 700 18px/1.3 $serif;
         letter-spacing: 0.005em;
-        text-align: center;
-        text-overflow: ellipsis;
         white-space: nowrap;
         color: COLOR.$text-bright;
         cursor: pointer;
 
         @include narrower-than(WIDTHS.$tablet-wide) {
-            text-align: end;
+            justify-content: end;
         }
 
         > * {
             margin-right: 8px;
-            vertical-align: top;
         }
 
         opacity: 0;
@@ -252,7 +273,8 @@ body {
 
         app-header .game-state {
             @include narrower-than(WIDTHS.$tablet-wide) {
-                display: none;
+                order: 1;
+                visibility: hidden;
             }
         }
     }
