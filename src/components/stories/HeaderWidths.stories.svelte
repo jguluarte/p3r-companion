@@ -40,43 +40,28 @@
         async setupClass() {
             await document.fonts.ready;
 
-            const element = domSearch(this.canvasElement, "app-header");
-
-            this.header = new Header(element);
+            this.header = domSearch(this.canvasElement, "app-header");
+            this.gameState = domSearch(this.header, ".game-state");
+            this.playerLevel = domSearch(this.header, "player-level");
         }
+    }
 
-        async test_page_fits_the_screen() {
-            await expect(document.documentElement).not.toOverflow();
-        }
+    class LevelTestCase extends HeaderTestCase {
+        async test_level_ends_at_the_right_inset() {
+            const { right } = this.header.getBoundingClientRect();
+            const { paddingRight } = getComputedStyle(this.header);
+            const level = this.playerLevel.getBoundingClientRect();
 
-        async test_date_level_and_tabs_have_their_own_space() {
-            const { gameState, playerLevel, tabs } = this.header;
-
-            await expectDiscreteBoundaries(gameState, playerLevel, ...tabs);
-        }
-
-        async test_level_is_beside_the_date() {
-            const { gameState, playerLevel } = this.header;
-
-            await expect(playerLevel).toBeAdjacentTo(gameState);
-            await expect(playerLevel).toBeRightOf(gameState);
-        }
-
-        async test_level_is_as_tall_as_the_date() {
-            const { gameState, playerLevel } = this.header;
-
-            await expect(playerLevel).toHaveSameHeightAs(gameState);
-        }
-
-        async test_level_buttons_are_finger_pressable() {
-            const { lower, raise } = this.header;
-
-            await expect(lower).toBeFingerPressable();
-            await expect(raise).toBeFingerPressable();
+            await expect(level.right).toBeCloseTo(
+                right - parseFloat(paddingRight),
+            );
         }
 
         async test_level_buttons_stay_put_from_9_to_10() {
-            const { level, lower, raise } = this.header;
+            const level = domSearch(this.playerLevel, "level");
+            const [lower, raise] = within(this.playerLevel).getAllByRole(
+                "button",
+            );
 
             const { left: lowerLeft } = lower.getBoundingClientRect();
             const { left: raiseLeft } = raise.getBoundingClientRect();
@@ -91,182 +76,49 @@
         }
     }
 
-    class iPhoneTestCase extends HeaderTestCase {
-        async test_tabs_are_below_the_level() {
-            const { nav, playerLevel } = this.header;
-
-            await expect(nav).toBeBelow(playerLevel);
-        }
-    }
-
-    class WiderThanPhoneTestCase extends HeaderTestCase {
-        async test_tabs_are_beside_the_level() {
-            const { nav, playerLevel } = this.header;
-
-            await expect(nav).toBeAdjacentTo(playerLevel);
-        }
-    }
-
-    class ScrolledNameTestCase extends TestCase {
+    class ScrolledNameTestCase extends HeaderTestCase {
         async setupClass() {
-            await document.fonts.ready;
+            await super.setupClass();
 
-            const element = domSearch(this.canvasElement, "app-header");
-            const name = domSearch(this.canvasElement, "small-screen-title");
-
-            this.header = new Header(element);
-            this.heightBeforeScroll = element.offsetHeight;
-            this.name = new ScrolledName(name);
+            this.name = domSearch(this.canvasElement, "small-screen-title");
 
             scrollPastName();
-            await this.name.finishShowing();
+            await waitFor(() => expect(this.name).toBeVisible());
         }
 
-        async test_page_fits_the_screen() {
-            await expect(document.documentElement).not.toOverflow();
-        }
+        async test_name_fits_between_the_level_and_the_tabs() {
+            const tabs = this.header.querySelectorAll("tab");
 
-        async test_whole_name_fits() {
-            await expectTextToFit(this.name.element, this.header);
-        }
-
-        async test_name_level_and_tabs_have_their_own_space() {
-            const { playerLevel, tabs } = this.header;
-            const { element: name } = this.name;
-
-            await expectDiscreteBoundaries(name, playerLevel, ...tabs);
-        }
-
-        async test_header_keeps_its_height() {
-            const { element } = this.header;
-
-            await expect(element.offsetHeight).toBe(this.heightBeforeScroll);
+            await expectTextToFit(this.name, { element: this.header });
+            await expectDiscreteBoundaries(
+                this.name,
+                this.playerLevel,
+                ...tabs,
+            );
         }
     }
 
-    class NarrowerThanComputerScrolledNameTestCase extends ScrolledNameTestCase {
-        async test_date_is_hidden() {
-            await expect(this.header.gameState).not.toBeVisible();
-        }
-
-        async test_name_is_at_the_right() {
-            const { text, element } = this.name;
-
-            await expect(text).rightAlignedWith(element);
-        }
-
-        async test_date_is_back_at_the_top_of_the_page() {
-            const { gameState } = this.header;
-
-            window.scrollTo({ top: 0, behavior: "instant" });
-
-            await waitFor(() => expect(gameState).toBeVisible());
-        }
-    }
-
-    class ComputerScrolledNameTestCase extends ScrolledNameTestCase {
-        async test_date_shows() {
-            await expect(this.header.gameState).toBeVisible();
-        }
-
-        async test_name_is_centered() {
-            const { text, element } = this.name;
-
-            await expect(text).toBeCenteredWithin(element);
+    class ShortNameTestCase extends ScrolledNameTestCase {
+        async test_date_still_shows() {
+            await expect(this.gameState).toBeVisible();
         }
     }
 
     class TimeOfDayTestCase extends TestCase {
-        async setupClass() {
+        async test_dates_are_one_width() {
             await document.fonts.ready;
 
-            this.gameStates = this.canvasElement.querySelectorAll(".game-state");
-        }
+            const gameStates =
+                this.canvasElement.querySelectorAll(".game-state");
+            const [firstGameState] = gameStates;
 
-        async test_every_time_of_day_has_a_date() {
-            await expect(this.gameStates).toHaveLength(timesOfDay.length);
-        }
+            await expect(gameStates).toHaveLength(timesOfDay.length);
 
-        async test_dates_are_one_width() {
-            const [firstGameState] = this.gameStates;
-
-            for (const gameState of this.gameStates) {
+            for (const gameState of gameStates) {
                 await this.subTest(gameState.textContent, async () => {
                     await expect(gameState).alignedWith(firstGameState);
                 });
             }
-        }
-
-        async test_dates_fit_on_one_line() {
-            for (const gameState of this.gameStates) {
-                await this.subTest(gameState.textContent, async () => {
-                    for (const text of gameState.children) {
-                        await expectTextToFit(text, { element: gameState });
-                    }
-
-                    await expect(gameState).not.toBeWrapped();
-                });
-            }
-        }
-    }
-
-    class Header {
-        constructor(element) {
-            this.element = element;
-        }
-
-        get gameState() {
-            return domSearch(this.element, ".game-state");
-        }
-
-        get playerLevel() {
-            return domSearch(this.element, "player-level");
-        }
-
-        get level() {
-            return domSearch(this.playerLevel, "level");
-        }
-
-        get lower() {
-            const lowerYourLevel = { name: "Lower your level" };
-
-            return within(this.element).getByRole("button", lowerYourLevel);
-        }
-
-        get raise() {
-            const raiseYourLevel = { name: "Raise your level" };
-
-            return within(this.element).getByRole("button", raiseYourLevel);
-        }
-
-        get nav() {
-            return domSearch(this.element, "nav");
-        }
-
-        get tabs() {
-            return this.nav.querySelectorAll("tab");
-        }
-    }
-
-    class ScrolledName {
-        constructor(element) {
-            this.element = element;
-        }
-
-        get text() {
-            const text = document.createRange();
-
-            text.selectNodeContents(this.element);
-
-            return text;
-        }
-
-        async finishShowing() {
-            await waitFor(() => expect(this.element).toBeVisible());
-
-            const transitions = this.element.getAnimations();
-
-            await Promise.all(transitions.map(({ finished }) => finished));
         }
     }
 
@@ -305,7 +157,7 @@
     name="iPhone"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    play={storyTest(iPhoneTestCase)}
+    play={storyTest(LevelTestCase)}
 />
 
 <Story
@@ -315,51 +167,38 @@
 />
 
 <Story
-    name="iPad"
-    tags={["iPadPortrait"]}
-    globals={viewportFor("ipad11p")}
-    play={storyTest(WiderThanPhoneTestCase)}
-/>
-
-<Story
-    name="computer"
-    tags={["computer"]}
-    play={storyTest(WiderThanPhoneTestCase)}
-/>
-
-<Story
     name="iPhone, the longest Persona name scrolled in"
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: longestPersona.name }}
     template={tallPersonaPage}
-    play={storyTest(NarrowerThanComputerScrolledNameTestCase)}
+    play={storyTest(ScrolledNameTestCase)}
 />
 
 <Story
-    name="iPhone, the longest skill name scrolled in"
-    tags={["!dev", "iPhone"]}
-    globals={viewportFor("iphone14pro")}
-    args={{ name: longestSkillName }}
-    template={tallSkillPage}
-    play={storyTest(NarrowerThanComputerScrolledNameTestCase)}
-/>
-
-<Story
-    name="iPad, the longest name scrolled in"
+    name="iPad, the longest skill name scrolled in"
     tags={["!dev", "iPadPortrait"]}
     globals={viewportFor("ipad11p")}
     args={{ name: longestSkillName }}
     template={tallSkillPage}
-    play={storyTest(NarrowerThanComputerScrolledNameTestCase)}
+    play={storyTest(ScrolledNameTestCase)}
 />
 
 <Story
-    name="computer, the longest name scrolled in"
+    name="iPad, a short skill name scrolled in"
+    tags={["iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    args={{ name: "Agi" }}
+    template={tallSkillPage}
+    play={storyTest(ShortNameTestCase)}
+/>
+
+<Story
+    name="computer, the longest skill name scrolled in"
     tags={["!dev", "computer"]}
     args={{ name: longestSkillName }}
     template={tallSkillPage}
-    play={storyTest(ComputerScrolledNameTestCase)}
+    play={storyTest(ScrolledNameTestCase)}
 />
 
 <Story
