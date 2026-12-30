@@ -24,6 +24,9 @@
         fixture.pixie.name,
         fixture.omoikane.name,
         fixture.jackFrost.name,
+        fixture.kingFrost.name,
+        fixture.blackFrost.name,
+        fixture.jackOLantern.name,
     ];
 
     const blackFrost = { persona: fixture.blackFrost };

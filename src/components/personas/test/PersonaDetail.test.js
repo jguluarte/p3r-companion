@@ -51,6 +51,8 @@ const fusion = { name: "Fusion" };
 const fuseMe = { name: "Fuse me" };
 const asAComponent = { name: "As a component" };
 
+const noRecipeYet = "No recipe yet with the Personas you've registered";
+
 const filledCard = { name: "Registered" };
 const emptySlot = { name: "Not registered" };
 
@@ -677,8 +679,9 @@ describe("a Persona's recipes", () => {
 });
 
 describe("a Persona's recipes using it", () => {
-    describe("with Pixie and Omoikane registered", () => {
-        beforeEach(() => register(fixture.pixie, fixture.omoikane));
+    describe("with partners registered", () => {
+        beforeEach(() => register(fixture.pixie, fixture.silky));
+        beforeEach(() => register(fixture.omoikane, fixture.blackFrost));
 
         test("list each partner with their result", async () => {
             const recipes = await renderRecipesUsing(fixture.omoikane);
@@ -732,28 +735,34 @@ describe("a Persona's recipes using it", () => {
             expect(omoikane.getAllByRole("img", filledCard)).toHaveLength(1);
         });
 
-        test("mark a partner not registered", async () => {
-            const recipes = within(await renderRecipesUsing(fixture.omoikane));
+        test("are None where no row names the text", async () => {
+            const recipes = await renderRecipesUsing(fixture.omoikane);
 
-            const name = fixture.silky.name;
-            const link = recipes.getByRole("link", { name });
-            const silky = within(link.closest("ingredient"));
+            await search(recipes, fixture.forneus.name);
 
-            expect(silky.getAllByRole("img", emptySlot)).toHaveLength(1);
+            expect(within(recipes).getByText("None")).toBeTruthy();
         });
     });
 
-    test("are None where the Persona has no partner", async () => {
+    test("say there's no recipe yet with none registered", async () => {
+        const recipes = within(await renderRecipesUsing(fixture.omoikane));
+
+        expect(recipes.getByText(noRecipeYet)).toBeTruthy();
+    });
+
+    test("say there's no recipe yet where there is no partner", async () => {
         const personas = [fixture.pixie];
 
         page.data.game = new Game({ personas, arcanaChart });
 
         const recipes = within(await renderRecipesUsing(fixture.pixie));
 
-        expect(recipes.getByText("None")).toBeTruthy();
+        expect(recipes.getByText(noRecipeYet)).toBeTruthy();
     });
 
     test("are listed for a special fusion", async () => {
+        register(fixture.jackFrost, fixture.jackOLantern);
+
         const recipes = await renderRecipesUsing(fixture.blackFrost);
         const rows = [...recipes.querySelectorAll("fusion")];
 
@@ -825,6 +834,8 @@ describe("a Persona's fusion recipes", () => {
         });
 
         test("leave the other list whole", async () => {
+            register(fixture.kingFrost, fixture.blackFrost);
+
             await renderFusion(fixture.jackFrost);
 
             const recipes = screen.getByRole("tabpanel", fuseMe);

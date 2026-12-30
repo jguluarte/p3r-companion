@@ -2,7 +2,15 @@
     import NameSearch from "@components/NameSearch.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
-    let { title, intro, recipes, row, filterBy, ...panel } = $props();
+    let {
+        title,
+        intro,
+        recipes,
+        row,
+        filterBy,
+        none = "None",
+        ...panel
+    } = $props();
 
     const filter = new NameFilter();
 
@@ -25,6 +33,6 @@
     {#each recipes.filter(searchFilter) as recipe (recipe)}
         {@render row(recipe)}
     {:else}
-        <none>None</none>
+        <none>{recipes.length ? "None" : none}</none>
     {/each}
 </group>

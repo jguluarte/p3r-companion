@@ -190,9 +190,9 @@ describe("the compendium, asked if it has a Persona's ingredients", () => {
 });
 
 describe("the compendium's recipes using a Persona", () => {
-    test("hold each unlocked partner with their result", () => {
+    test("hold each registered partner with their result", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
-        const compendium = new Compendium([], vi.fn());
+        const compendium = new Compendium(["Omoikane"], vi.fn());
 
         compendium.setUpFusion(normalFusion, () => unlocked);
 
@@ -201,9 +201,18 @@ describe("the compendium's recipes using a Persona", () => {
         ]);
     });
 
+    test("leave out a partner that isn't registered", () => {
+        const unlocked = [pixie, nekomata, omoikane, jackFrost];
+        const compendium = new Compendium([], vi.fn());
+
+        compendium.setUpFusion(normalFusion, () => unlocked);
+
+        expect(compendium.recipesUsing(pixie)).toEqual([]);
+    });
+
     test("hold each partner given with their result", () => {
         const fusable = [pixie, nekomata, omoikane, jackFrost];
-        const compendium = new Compendium([], vi.fn());
+        const compendium = new Compendium(["Omoikane"], vi.fn());
 
         compendium.setUpFusion(normalFusion, () => [pixie]);
 

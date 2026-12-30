@@ -31,7 +31,7 @@ bond.
 The list of Personas, each with its Arcana, its affinity to each element and a
 card that shows whether it's registered. Registering one happens in the
 Schedule. A Persona's name opens its page: its stats, the moves it learns, how
-to fuse it, and the fusions it is part of.
+to fuse it, and what it fuses into with the Personas you've registered.
 
 ### Skills
 
