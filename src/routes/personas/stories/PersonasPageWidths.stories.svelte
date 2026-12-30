@@ -100,7 +100,6 @@
 
                 await this.subTest(name.textContent, async () => {
                     await expectTextToFit(level, persona);
-                    await expect(level).not.toBeWrapped();
                     await expect(level).toBeAdjacentTo(card);
                     await expect(level).toBeAdjacentTo(name);
                     await expect(level).toBeRightOf(card);

@@ -13,8 +13,9 @@ persona-list {
     $cell-gap: 12px;
     $level-width: 22px;
 
-    $narrow-columns: [card] $small-card-width [level] $level-width [name]
-        minmax(min-content, 1fr) [tags] auto [affinities] max-content;
+    $card-and-level: [card] $small-card-width [level] $level-width;
+    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
+        [affinities] max-content;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -23,8 +24,7 @@ persona-list {
     display: grid;
     column-gap: $cell-gap;
     grid-template-columns:
-        [card] auto [level] $level-width
-        [name] minmax(min-content, var(--name-width))
+        $card-and-level [name] minmax(min-content, var(--name-width))
         [arcana] minmax(max-content, var(--arcana-width)) $tags-column
         [affinities] max-content;
 
