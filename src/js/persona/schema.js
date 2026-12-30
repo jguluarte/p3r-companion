@@ -39,7 +39,6 @@ export const Persona = z.strictObject({
     name: z.string(),
     level: OneTo99,
     arcana: z.enum(ARCANA),
-    default: z.boolean().default(false),
 
     recipe: Recipe.optional(),
     prerequisite: Prerequisite.default({}),

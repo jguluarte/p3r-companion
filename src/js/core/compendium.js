@@ -16,7 +16,7 @@ export class Compendium {
 
     #normalFusion;
     #unlocked;
-    #autoRegistered = () => [];
+    #ownedDLCPersonas = () => [];
 
     constructor(personas, save) {
         this.#personas = new SvelteSet(personas);
@@ -28,8 +28,8 @@ export class Compendium {
         this.#unlocked = unlocked;
     }
 
-    setUpAutoRegistration(autoRegistered) {
-        this.#autoRegistered = autoRegistered;
+    setUpDLC(ownedDLCPersonas) {
+        this.#ownedDLCPersonas = ownedDLCPersonas;
     }
 
     has(persona) {
@@ -39,7 +39,7 @@ export class Compendium {
     #isRegistered(name) {
         if (this.#personas.has(name)) return true;
 
-        return this.#autoRegistered().some((p) => p.name === name);
+        return this.#ownedDLCPersonas().some((p) => p.name === name);
     }
 
     register(persona) {

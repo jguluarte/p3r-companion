@@ -353,21 +353,21 @@ describe("the compendium's suggested recipes for a Persona", () => {
     });
 });
 
-describe("the compendium, with an auto-registered Persona", () => {
+describe("the compendium, with a Persona from an owned DLC", () => {
     const names = [arsene.name, "Pixie"];
 
-    test("has every one, counting the auto-registered", () => {
+    test("has every one, counting the DLC's", () => {
         const compendium = new Compendium(["Pixie"], vi.fn());
 
-        compendium.setUpAutoRegistration(() => [arsene]);
+        compendium.setUpDLC(() => [arsene]);
 
         expect(compendium.hasEvery(names)).toBe(true);
     });
 
-    test("counts the auto-registered among the ones registered", () => {
+    test("counts the DLC's among the ones registered", () => {
         const compendium = new Compendium(["Pixie"], vi.fn());
 
-        compendium.setUpAutoRegistration(() => [arsene]);
+        compendium.setUpDLC(() => [arsene]);
 
         expect(compendium.countRegistered(names)).toBe(2);
     });

@@ -201,10 +201,10 @@ describe("a new save file", () => {
 describe("the save file's compendium", () => {
     afterEach(() => localStorage.clear());
 
-    test("is empty on a device that has saved nothing", async () => {
+    test("starts with Orpheus on a device that has saved nothing", async () => {
         const { compendium } = await SaveFile.load();
 
-        expect(compendium.personas).toEqual([]);
+        expect(compendium.personas).toEqual(["Orpheus"]);
     });
 
     test("holds the Personas the device saved", async () => {
@@ -224,7 +224,7 @@ describe("the save file's compendium", () => {
 
         const saved = JSON.parse(localStorage.getItem("p3r-companion"));
 
-        expect(saved.persona).toEqual(["Pixie"]);
+        expect(saved.persona).toEqual(["Orpheus", "Pixie"]);
     });
 
     test("keeps a registered Persona on the next load", async () => {
@@ -719,7 +719,8 @@ describe("the save file with an account", () => {
     test("saves a registered Persona to the account", async () => {
         const account = connectAccount(null);
         const { compendium } = await SaveFile.load();
-        const save = expect.objectContaining({ persona: ["Pixie"] });
+        const persona = ["Orpheus", "Pixie"];
+        const save = expect.objectContaining({ persona });
 
         compendium.register(fixture.pixie);
 

@@ -305,6 +305,7 @@ describe("the game's skills", () => {
         const game = new Game({ skills });
 
         game.activities.complete(theurgyTutorial);
+        game.compendium.unregister(orpheus);
 
         expect(game.skills).toEqual([agi]);
     });
@@ -395,25 +396,7 @@ describe("a DLC's Personas in the game's compendium", () => {
 
         game.dlc.add(p5r);
 
-        expect(game.compendium.personas).toEqual([]);
-    });
-});
-
-describe("the default Persona in the game's compendium", () => {
-    const orpheus = everyPersona.get("Orpheus");
-    const personas = [orpheus, fixture.pixie];
-
-    test("is the only one registered in a new game", () => {
-        const game = new Game({ personas });
-
-        expect(game.compendium.has(orpheus)).toBe(true);
-        expect(game.compendium.has(fixture.pixie)).toBe(false);
-    });
-
-    test("is left out of what the save writes", () => {
-        const game = new Game({ personas });
-
-        expect(game.compendium.personas).toEqual([]);
+        expect(game.compendium.personas).toEqual(["Orpheus"]);
     });
 });
 

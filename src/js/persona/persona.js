@@ -11,7 +11,6 @@ export class Persona {
         this.name = data.name;
         this.level = data.level;
         this.arcana = data.arcana;
-        this.isDefault = data.default;
 
         this.prerequisites = data.prerequisite;
         this.recipe = data.recipe;

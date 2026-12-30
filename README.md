@@ -30,9 +30,9 @@ bond.
 
 The list of Personas, each with its level, its Arcana, its affinity to each
 element and a card that shows whether it's registered. Pressing an empty card
-asks whether to register its Persona. Orpheus, the default Persona, is always
-registered. A Persona's name opens its page: its stats, the moves it learns, how
-to fuse it, and what it fuses into with the Personas you've registered.
+asks whether to register its Persona. A Persona's name opens its page: its
+stats, the moves it learns, how to fuse it, and what it fuses into with the
+Personas you've registered.
 
 ### Skills
 

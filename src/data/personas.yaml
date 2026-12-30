@@ -1,7 +1,6 @@
 - name: Orpheus
   arcana: fool
   level: 1
-  default: true
   stats:
     strength: 2
     magic: 2

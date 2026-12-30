@@ -191,7 +191,7 @@ describe("registering a Persona from its entry", () => {
         await press("Pixie");
         await press("Register");
 
-        expect(page.data.game.compendium.personas).toEqual(["Pixie"]);
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(true);
         expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
         expect(screen.queryByRole("dialog")).toBeNull();
     });
@@ -202,7 +202,7 @@ describe("registering a Persona from its entry", () => {
         await press("Pixie");
         await press("Cancel");
 
-        expect(page.data.game.compendium.personas).toEqual([]);
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
         expect(screen.queryByRole("dialog")).toBeNull();
     });
 
