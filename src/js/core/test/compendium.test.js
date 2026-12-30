@@ -6,6 +6,7 @@ import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import {
     pixie,
+    arsene,
     omoikane,
     nekomata,
     jackFrost,
@@ -349,5 +350,25 @@ describe("the compendium's suggested recipes for a Persona", () => {
             ["Pixie", "Omoikane"],
             ["Ara Mitama", "Angel"],
         ]);
+    });
+});
+
+describe("the compendium, with a Persona from an owned DLC", () => {
+    const names = [arsene.name, "Pixie"];
+
+    test("has every one, counting the DLC's", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        compendium.setUpDLC(() => [arsene]);
+
+        expect(compendium.hasEvery(names)).toBe(true);
+    });
+
+    test("counts the DLC's among the ones registered", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        compendium.setUpDLC(() => [arsene]);
+
+        expect(compendium.countRegistered(names)).toBe(2);
     });
 });
