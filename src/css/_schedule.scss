@@ -490,6 +490,7 @@ month {
         }
 
         overlay {
+            // iOS Safari sends the overlay no click without this
             cursor: pointer;
         }
 

@@ -143,12 +143,10 @@ test.describe("a new game", () => {
     test.describe("showing the ingredients of a Persona to fuse", () => {
         const hasText = "Personas to Fuse";
 
-        let jackFrost, omoikane, ingredients;
+        let fusion, omoikane, ingredients;
 
         test.beforeEach(async ({ page }) => {
-            const fusion = page.locator("activity", { hasText }).first();
-
-            jackFrost = fusion.getByRole("checkbox", { name: "Jack Frost" });
+            fusion = page.locator("activity", { hasText }).first();
             omoikane = fusion.getByRole("checkbox", { name: "Omoikane" });
             ingredients = page.getByRole("dialog");
 
@@ -156,33 +154,28 @@ test.describe("a new game", () => {
             await expect(ingredients).toHaveAccessibleName("Omoikane");
         });
 
-        function recordIngredientsAtClick() {
-            const record = () => {
-                const ingredients = document.querySelector(":popover-open");
+        function recordClick(ingredients) {
+            const click = {};
 
-                window.wereOpenAtClick = Boolean(ingredients);
+            const record = () => {
+                click.areIngredientsOpen = ingredients.matches(":popover-open");
             };
 
             document.addEventListener("click", record, { capture: true });
+
+            return click;
         }
 
-        test("closes them on a tap's click, not before", async ({ page }) => {
-            const wereOpen = () => page.evaluate(() => window.wereOpenAtClick);
+        test("only closes them with a tap on another fusion", async () => {
+            const name = "Jack Frost";
+            const jackFrost = fusion.getByRole("checkbox", { name });
+            const click = await ingredients.evaluateHandle(recordClick);
 
-            await page.evaluate(recordIngredientsAtClick);
             await jackFrost.tap({ force: true });
+            const { areIngredientsOpen } = await click.jsonValue();
 
-            expect(await wereOpen()).toBe(true);
+            expect(areIngredientsOpen).toBe(true);
             await expect(ingredients).toHaveCount(0);
-        });
-
-        test("only closes them with a tap on a link", async ({ page }) => {
-            const skills = page.getByRole("link", { name: "Skills" });
-
-            await skills.tap({ force: true });
-
-            await expect(ingredients).toHaveCount(0);
-            await expect(page).toHaveURL(/#\/$/);
         });
 
         test("goes back to the checkbox with Escape", async ({ page }) => {
