@@ -11,12 +11,6 @@ const computer = {
 
 const viewport = { options: { iphone14pro, ipad11p, computer } };
 
-export const testScreens = {
-    iPhone: "iphone14pro",
-    iPadPortrait: "ipad11p",
-    computer: "computer",
-};
-
 export const defaultView = (parameters) => ({
     parameters: { viewport, ...parameters },
 });
