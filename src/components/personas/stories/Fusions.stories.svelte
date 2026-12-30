@@ -29,6 +29,7 @@
         fixture.jackOLantern.name,
     ];
 
+    const atLevel8 = { save: { player_level: 8 } };
     const blackFrost = { persona: fixture.blackFrost };
 
     const arcanaChart = await loadArcanaChartFromYAML();
@@ -55,5 +56,7 @@
 {/snippet}
 
 <Story name="Default" />
+
+<Story name="settings.playerLevel = 8;" parameters={atLevel8} />
 
 <Story name="Special fusion" args={blackFrost} />

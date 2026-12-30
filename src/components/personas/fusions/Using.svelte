@@ -8,14 +8,18 @@
 
     let   { persona, ...panel } = $props();
 
-    const { compendium } = page.data.game;
+    const { game } = page.data;
+    const { compendium } = game;
+
+    const personasIn = ({ partner, result }) => [partner, result];
+    const isListed = (use) => game.hasEveryPersona(personasIn(use));
 </script>
 
 <FusionGroup
     title="As a component"
-    recipes={compendium.recipesUsing(persona)}
-    filterBy={({ partner, result }) => [partner, result]}
-    none="No recipe yet with the Personas you've registered"
+    recipes={compendium.recipesUsing(persona).filter(isListed)}
+    filterBy={personasIn}
+    none="No recipe yet for your level and the Personas you've registered"
     {...panel}
 >
 

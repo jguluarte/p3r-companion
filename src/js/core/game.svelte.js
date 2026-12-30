@@ -104,6 +104,9 @@ export class Game {
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
 
+    hasEveryPersona = (personas) =>
+        personas.every((persona) => this.personas.includes(persona));
+
     #isUnlocked = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 
