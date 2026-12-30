@@ -1,6 +1,7 @@
 <script module>
     import { defineMeta } from "@storybook/sveltekit";
 
+    import { MAX_LEVEL } from "@constants";
     import { defaultView } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -43,7 +44,9 @@
         render: renderFusions,
         beforeEach: prepareRecipes,
         args: { persona: fixture.jackFrost, role: "tabpanel" },
-        ...defaultView({ save: { persona: registered, player_level: 37 } }),
+        ...defaultView({
+            save: { persona: registered, player_level: MAX_LEVEL },
+        }),
     });
 </script>
 

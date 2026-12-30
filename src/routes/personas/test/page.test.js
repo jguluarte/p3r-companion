@@ -2,6 +2,7 @@ import { tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
+import { MAX_LEVEL } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { foolRank1, foolRank2 } from "@js/schedule/test/fixtures.js";
@@ -20,7 +21,7 @@ beforeEach(() => {
         personas,
         bondRankUps: [foolRank1, foolRank2],
     });
-    page.data.game.player.level = 37;
+    page.data.game.player.level = MAX_LEVEL;
 });
 
 afterEach(cleanup);

@@ -69,9 +69,6 @@ body {
             gap: 8px;
             min-height: $bar-height;
 
-            animation: show-small-screen-title 1s step-end both;
-            animation-timeline: --show-small-screen-title;
-
             @include narrower-than(WIDTHS.$tablet) {
                 min-height: $bar-height-narrow;
             }
@@ -197,11 +194,14 @@ body {
         }
     }
 
-    titles {
-        display: contents;
-
+    titles,
+    app-header group {
         animation: show-small-screen-title 1s step-end both;
         animation-timeline: --show-small-screen-title;
+    }
+
+    titles {
+        display: contents;
 
         name {
             view-timeline: --show-small-screen-title;

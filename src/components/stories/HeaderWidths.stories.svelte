@@ -12,7 +12,7 @@
 
     import GameState from "../GameState.svelte";
     import { scrollPastName } from "./Header.stories.svelte";
-    import { nameLength, findLongest } from "./longest-text.js";
+    import { nameLength, textLength, findLongest } from "./longest-text.js";
     import {
         TestCase,
         domSearch,
@@ -27,8 +27,6 @@
         personaPage,
     } from "../personas/stories/PersonaDetail.stories.svelte";
     import { renderPage as renderSkill } from "@routes/skills/[name]/stories/SkillPage.stories.svelte";
-
-    const textLength = (text) => text.length;
 
     const personas = Persona.everyFromYAML(personasYaml);
     const skillNames = Object.keys(jsyaml.load(skillsYaml));
@@ -61,6 +59,12 @@
             const { gameState, playerLevel } = this.header;
 
             await expect(playerLevel).toBeAdjacentTo(gameState);
+            await expect(playerLevel).toBeRightOf(gameState);
+        }
+
+        async test_level_is_as_tall_as_the_date() {
+            const { gameState, playerLevel } = this.header;
+
             await expect(playerLevel).toHaveSameHeightAs(gameState);
         }
 
@@ -324,11 +328,20 @@
 />
 
 <Story
-    name="iPhone, the longest name scrolled in"
+    name="iPhone, the longest Persona name scrolled in"
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: longestPersona.name }}
     template={tallPersonaPage}
+    play={storyTest(NarrowerThanComputerScrolledNameTestCase)}
+/>
+
+<Story
+    name="iPhone, the longest skill name scrolled in"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    args={{ name: longestSkillName }}
+    template={tallSkillPage}
     play={storyTest(NarrowerThanComputerScrolledNameTestCase)}
 />
 

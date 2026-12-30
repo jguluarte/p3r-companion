@@ -4,6 +4,7 @@
     import { useEffect } from "storybook/preview-api";
     import { defineMeta } from "@storybook/sveltekit";
 
+    import { MAX_LEVEL } from "@constants";
     import { defaultView, showScreenFromMenu } from "@viewport";
 
     import * as fixture from "@js/persona/test/fixtures.js";
@@ -26,7 +27,10 @@
         beforeEach: loadGame,
         args: { name: "Jack Frost" },
         decorators: [showScreenFromMenu],
-        ...defaultView({ page: personaPage, save: { player_level: 37 } }),
+        ...defaultView({
+            page: personaPage,
+            save: { player_level: MAX_LEVEL },
+        }),
     });
 
     function tabsChooseStories(story, { title, canvasElement }) {

@@ -19,6 +19,7 @@ import { tick } from "svelte";
 import {
     AFFINITY,
     ELEMENT,
+    MAX_LEVEL,
     RESISTIBLE_ELEMENT,
     SKILL_TYPE,
     STAT,
@@ -62,7 +63,7 @@ beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
-beforeEach(() => (page.data.game.player.level = 37));
+beforeEach(() => (page.data.game.player.level = MAX_LEVEL));
 beforeEach(() => setWideLayout(false));
 
 afterEach(cleanup);
