@@ -489,6 +489,10 @@ month {
             }
         }
 
+        overlay {
+            cursor: pointer;
+        }
+
         fusion-ingredients {
             width: min(320px, 100vw - 2 * $page-inset-phone);
             max-height: 100%;

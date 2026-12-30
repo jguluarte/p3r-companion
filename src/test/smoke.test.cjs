@@ -140,6 +140,59 @@ test.describe("a new game", () => {
         await expect.poll(() => personas.count()).toBeGreaterThan(withoutDLC);
     });
 
+    test.describe("showing the ingredients of a Persona to fuse", () => {
+        const hasText = "Personas to Fuse";
+
+        let jackFrost, omoikane, ingredients;
+
+        test.beforeEach(async ({ page }) => {
+            const fusion = page.locator("activity", { hasText }).first();
+
+            jackFrost = fusion.getByRole("checkbox", { name: "Jack Frost" });
+            omoikane = fusion.getByRole("checkbox", { name: "Omoikane" });
+            ingredients = page.getByRole("dialog");
+
+            await omoikane.tap({ force: true });
+            await expect(ingredients).toHaveAccessibleName("Omoikane");
+        });
+
+        function recordIngredientsAtClick() {
+            const record = () => {
+                const ingredients = document.querySelector(":popover-open");
+
+                window.wereOpenAtClick = Boolean(ingredients);
+            };
+
+            document.addEventListener("click", record, { capture: true });
+        }
+
+        test("closes them on a tap's click, not before", async ({ page }) => {
+            const wereOpen = () => page.evaluate(() => window.wereOpenAtClick);
+
+            await page.evaluate(recordIngredientsAtClick);
+            await jackFrost.tap({ force: true });
+
+            expect(await wereOpen()).toBe(true);
+            await expect(ingredients).toHaveCount(0);
+        });
+
+        test("only closes them with a tap on a link", async ({ page }) => {
+            const skills = page.getByRole("link", { name: "Skills" });
+
+            await skills.tap({ force: true });
+
+            await expect(ingredients).toHaveCount(0);
+            await expect(page).toHaveURL(/#\/$/);
+        });
+
+        test("goes back to the checkbox with Escape", async ({ page }) => {
+            await page.keyboard.press("Escape");
+
+            await expect(ingredients).toHaveCount(0);
+            await expect(omoikane).toBeFocused();
+        });
+    });
+
     test.describe("turned to landscape", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 

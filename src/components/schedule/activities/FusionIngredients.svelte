@@ -25,6 +25,12 @@
         popover.focus();
     }
 
+    const hide = () => popover.hidePopover();
+
+    function hideOnEscape({ key }) {
+        if (isShown && key === "Escape") hide();
+    }
+
     function ontoggle({ newState }) {
         isShown = newState === "open";
 
@@ -32,12 +38,14 @@
     }
 </script>
 
+<svelte:document onkeydown={hideOnEscape} />
+
 {#if isShown}
-    <overlay></overlay>
+    <overlay role="presentation" onclick={hide}></overlay>
 {/if}
 
 <fusion-ingredients
-    popover="auto"
+    popover="manual"
     role="dialog"
     aria-labelledby={id}
     tabindex="-1"
