@@ -158,7 +158,7 @@ test.describe("a new game", () => {
             const click = {};
 
             const record = () => {
-                click.areIngredientsOpen = ingredients.matches(":popover-open");
+                click.wereOpenAtClick = ingredients.matches(":popover-open");
             };
 
             document.addEventListener("click", record, { capture: true });
@@ -172,9 +172,9 @@ test.describe("a new game", () => {
             const click = await ingredients.evaluateHandle(recordClick);
 
             await jackFrost.tap({ force: true });
-            const { areIngredientsOpen } = await click.jsonValue();
+            const { wereOpenAtClick } = await click.jsonValue();
 
-            expect(areIngredientsOpen).toBe(true);
+            expect(wereOpenAtClick).toBe(true);
             await expect(ingredients).toHaveCount(0);
         });
 
