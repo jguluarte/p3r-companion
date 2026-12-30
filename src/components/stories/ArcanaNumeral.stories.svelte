@@ -17,12 +17,6 @@
     const { rewardItem } = arcana.magician;
     const chariotWithItem = { ...arcana.chariot, rewardItem };
 
-    async function loadGameShowingRewards(story) {
-        await loadGame(story);
-
-        page.data.game.settings.spoilers.shouldShowBondRewards = true;
-    }
-
     const slider = (name, card, max) => ({
         name,
         control: { type: "range", min: 0, max, step: 1 },
@@ -36,13 +30,14 @@
         title: "arcanaNumeral",
         tags: ["!test"],
         render: renderCards,
-        beforeEach: loadGameShowingRewards,
+        beforeEach: loadGame,
         globals: { viewport: { value: "computer" } },
         args: {
             socialLeft: 26,
             socialTop: 18,
             socialSize: 80,
             socialOpacity: 12,
+            shouldShowBondRewards: false,
 
             personaLeft: 34,
             personaTop: 42,
@@ -54,6 +49,11 @@
             socialTop: slider("Top (%)", "Social card", 100),
             socialSize: slider("Size (px)", "Social card", 400),
             socialOpacity: slider("Opacity (%)", "Social card", 100),
+            shouldShowBondRewards: {
+                name: "Rank 10 rewards",
+                control: "boolean",
+                table: { category: "Social card" },
+            },
 
             personaLeft: slider("Left (%)", "Persona card", 100),
             personaTop: slider("Top (%)", "Persona card", 100),
@@ -86,20 +86,28 @@
         <placement>Persona card: {formatPlacement(personaPlacement)}</placement>
     </readout>
 
-    <cards>
+    <cards
+        {@attach () => {
+            page.data.game.settings.spoilers.shouldShowBondRewards =
+                args.shouldShowBondRewards;
+        }}
+    >
         {#snippet socialCards()}
-            <social-bond-list>
-                <SocialBond
-                    arcana={chariotWithItem}
-                    rank={10}
-                    rewardPersona={persona.jackOLantern}
-                />
-                <SocialBond
-                    arcana={arcana.fool}
-                    rank={2}
-                    rewardPersona={persona.blackFrost}
-                />
-            </social-bond-list>
+            <!-- A control change loads a new game; a card keeps its first. -->
+            {#key args.shouldShowBondRewards}
+                <social-bond-list>
+                    <SocialBond
+                        arcana={chariotWithItem}
+                        rank={10}
+                        rewardPersona={persona.jackOLantern}
+                    />
+                    <SocialBond
+                        arcana={arcana.fool}
+                        rank={2}
+                        rewardPersona={persona.pixie}
+                    />
+                </social-bond-list>
+            {/key}
         {/snippet}
 
         {#snippet personaCards()}
