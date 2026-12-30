@@ -235,10 +235,12 @@ export class SpoilerSettings {
 
 export class Settings {
     #shouldShowCompleted;
+    #playerLevel;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
+        this.#playerLevel = $state(saved?.player_level ?? null);
         this.spoilers = new SpoilerSettings(saved, save);
         this.#save = save;
     }
@@ -252,9 +254,19 @@ export class Settings {
         this.#save();
     }
 
+    get playerLevel() {
+        return this.#playerLevel;
+    }
+
+    set playerLevel(level) {
+        this.#playerLevel = level;
+        this.#save();
+    }
+
     get saved() {
         return {
             show_completed: this.#shouldShowCompleted,
+            player_level: this.#playerLevel,
             ...this.spoilers.saved,
         };
     }

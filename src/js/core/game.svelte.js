@@ -1,6 +1,7 @@
 import { SaveFile } from "./storage.svelte.js";
 import { everyDLC, dlcWithId } from "@js/dlc/dlc.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
+import { MAX_LEVEL } from "@constants";
 
 const byArcana = ({ arcana }) => arcana;
 
@@ -9,6 +10,7 @@ export class Game {
 
     #saveFile;
     #rankUpsByArcana;
+    #unlocked;
 
     constructor({
         personas = [],
@@ -28,9 +30,8 @@ export class Game {
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
-        this.personas = $derived(
-            personas.filter(this.#hasPersonaPrerequisites),
-        );
+        this.#unlocked = $derived(personas.filter(this.#isUnlocked));
+        this.personas = $derived(this.#unlocked.filter(this.#isWithinLevel));
 
         this.skills = $derived(skills.filter(this.#hasSkillPrerequisites));
 
@@ -38,7 +39,7 @@ export class Game {
 
         this.compendium.setUpFusion(
             new NormalFusion(arcanaChart),
-            () => this.personas,
+            () => this.#unlocked,
         );
 
         this.#currentActivity = $derived(
@@ -68,7 +69,12 @@ export class Game {
         return Object.entries(ranks).every(isReached);
     };
 
+    hasReachedLevel = (level) => {
+        return level <= (this.settings.playerLevel ?? MAX_LEVEL);
+    };
+
     #meets = {
+        level: this.hasReachedLevel,
         dlc: this.hasDLC,
         activity: this.hasCompletedActivity,
         bonds: this.checkBonds,
@@ -98,13 +104,21 @@ export class Game {
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
 
-    #hasPersonaPrerequisites = (persona) => {
+    #isUnlocked = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 
         if (shouldShowAllPersonas) return this.#hasRequiredDLC(persona);
         if (persona.isDLC) return this.#hasRequiredDLC(persona);
 
-        return this.hasMetPrerequisites(persona);
+        const { level, ...unlocks } = persona.prerequisites;
+
+        return this.hasMetPrerequisites({ prerequisites: unlocks });
+    };
+
+    #isWithinLevel = ({ prerequisites: { level } }) => {
+        if (this.settings.spoilers.shouldShowAllPersonas) return true;
+
+        return !level || this.hasReachedLevel(level);
     };
 
     #hasSkillPrerequisites = (skill) => {

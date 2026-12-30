@@ -45,6 +45,12 @@ you can't get yet stay hidden until you ask for them.
 
 Settings open from the header, on any page.
 
+Your level is set here too. With it set, the Persona list and a skill's
+learners leave out the Personas above it, and such a Persona's page shows the
+level it needs in place of its fusions. DLC Personas aren't held to it, and
+showing all Personas lists them whatever your level. It changes nothing about
+what fuses into what.
+
 The Social, Personas and Skills pages hide spoilers until you turn them on: the
 Personas you can't get yet and the skills you haven't unlocked, the Social Bonds
 you haven't formed, and what a bond gives you at rank 10. The Personas and the

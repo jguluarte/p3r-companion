@@ -5,6 +5,7 @@
     import DLC from "@components/settings/DLC.svelte";
     import LastSaved from "@components/settings/LastSaved.svelte";
     import Spoilers from "@components/settings/Spoilers.svelte";
+    import PlayerLevel from "@components/settings/PlayerLevel.svelte";
     import CitationsLink from "@components/settings/CitationsLink.svelte";
     import CompletedActivities from "@components/settings/CompletedActivities.svelte";
 
@@ -61,6 +62,7 @@
     </heading>
 
     <contents>
+        <PlayerLevel settings={game.settings} />
         <CompletedActivities {game} />
         <Spoilers
             spoilers={game.settings.spoilers}

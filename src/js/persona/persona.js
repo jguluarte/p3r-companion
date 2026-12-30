@@ -16,6 +16,10 @@ export class Persona {
         this.recipe = data.recipe;
         this.heartItem = data.heart_item;
 
+        if (!this.isDLC) {
+            this.prerequisites = { ...this.prerequisites, level: this.level };
+        }
+
         for (const stat of Object.values(STAT)) {
             this.stats.set(stat, data.stats[stat]);
         }

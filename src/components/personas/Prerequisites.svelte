@@ -7,13 +7,19 @@
 
     const { game, timeline } = page.data;
 
-    const { activity: activityIds = [], bonds = {} } = $derived(
-        game.unmetPrerequisites(persona)
-    );
+    const {
+        level,
+        activity: activityIds = [],
+        bonds = {},
+    } = $derived(game.unmetPrerequisites(persona));
 </script>
 
 <prerequisites {...panel}>
     <title>Unmet prerequisites</title>
+
+    {#if level}
+        <level>Level {level}, now {game.settings.playerLevel}</level>
+    {/if}
 
     {#each activityIds as id (id)}
         {const activity = $derived(timeline.activityWithId(id))}
