@@ -133,7 +133,8 @@ compendium-card {
         border-color: transparent;
     }
 
-    &[data-registered="false"] + name {
+    &[data-registered="false"] + name,
+    button:has(> &[data-registered="false"]) + name {
         font-weight: 500;
         color: COLOR.$text;
     }

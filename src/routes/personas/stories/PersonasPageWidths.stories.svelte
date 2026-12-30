@@ -92,6 +92,16 @@
                 });
             }
         }
+
+        async test_register_buttons_are_finger_sized() {
+            for (const { name, registerButton } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(registerButton).toBeFingerSized();
+                    await expect(registerButton).toBeHoverable();
+                    await expectDiscreteBoundaries(registerButton, name);
+                });
+            }
+        }
     }
 
     class iPhoneTestCase extends PersonaListTestCase {
@@ -198,6 +208,10 @@
 
         get card() {
             return domSearch(this.element, "compendium-card");
+        }
+
+        get registerButton() {
+            return domSearch(this.element, "button");
         }
 
         get affinities() {

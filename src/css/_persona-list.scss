@@ -79,6 +79,20 @@ persona-list {
 
         isolation: isolate;
 
+        button {
+            position: relative;
+            z-index: $card-layer;
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: $touch-target;
+            margin-inline: calc(($small-card-width - $touch-target) / 2);
+            padding: 0;
+
+            background: none;
+            border: 0;
+        }
+
         > name {
             grid-column: name;
 
@@ -175,6 +189,10 @@ persona-list {
 
             @media (hover: hover) {
                 pointer-events: none;
+
+                button {
+                    pointer-events: auto;
+                }
 
                 a {
                     align-self: stretch;

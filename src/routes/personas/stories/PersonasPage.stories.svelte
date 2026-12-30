@@ -47,6 +47,12 @@
     async function searchFrost({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Frost");
     }
+
+    async function pressPixieCard({ canvas }) {
+        const card = canvas.getByRole("button", { name: "Register Pixie" });
+
+        await userEvent.click(card);
+    }
 </script>
 
 {#snippet renderPage()}
@@ -63,5 +69,7 @@
 />
 
 <Story name="With Pixie registered" parameters={pixieRegistered} />
+
+<Story name="Registering Pixie" play={pressPixieCard} />
 
 <Story name="Searched by name" play={searchFrost} />

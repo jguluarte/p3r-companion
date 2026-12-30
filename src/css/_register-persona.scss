@@ -1,0 +1,43 @@
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+
+dialog {
+    width: min(320px, 100vw - 2 * $page-inset-phone);
+    padding: 0;
+    overflow: visible;
+
+    background: none;
+    border: 0;
+
+    &::backdrop {
+        background: none;
+    }
+
+    overlay {
+        cursor: pointer;
+    }
+}
+
+register-persona {
+    position: relative;
+    z-index: $overlay-layer;
+    display: grid;
+    gap: 16px 12px;
+    padding: $tray-inset;
+
+    @include tray;
+
+    grid-template-columns: 1fr 1fr;
+
+    header {
+        grid-column: 1 / -1;
+
+        @include tray-title;
+    }
+
+    .register {
+        @include primary-button;
+    }
+}

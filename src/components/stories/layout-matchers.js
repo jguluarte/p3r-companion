@@ -1,6 +1,7 @@
 import { expect } from "storybook/test";
 
 const HALF_PIXEL = 0.5;
+const TOUCH_TARGET = 44;
 const WORD_WITH_ITS_HYPHEN = /[^\s-]+-?/g;
 
 const px = (length) => `${Math.abs(length).toFixed(1)}px`;
@@ -22,6 +23,10 @@ class Box {
 
     get name() {
         return `<${this.element.localName}>`;
+    }
+
+    get width() {
+        return this.right - this.left;
     }
 
     get height() {
@@ -239,6 +244,16 @@ expect.extend({
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
             message: () => `${box.name} is ${difference} than ${otherBox.name}`,
+        };
+    },
+
+    toBeFingerSized(element) {
+        const box = new Box(element);
+        const size = `${px(box.width)} × ${px(box.height)}`;
+
+        return {
+            pass: Math.min(box.width, box.height) >= TOUCH_TARGET,
+            message: () => `${box.name} is ${size}, small for a finger`,
         };
     },
 

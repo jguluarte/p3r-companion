@@ -123,6 +123,8 @@ describe("a Persona's entry", () => {
     });
 
     test("has its card, Arcana, name, affinities and tags", () => {
+        page.data.game.compendium.register(fixture.pixie);
+
         const entry = renderEntry(fixture.pixie);
 
         expect(childNames(entry)).toEqual(
@@ -150,15 +152,6 @@ describe("a Persona's entry", () => {
         const card = entry.getByRole("img", { name: "Registered" });
 
         expect(card.dataset.registered).toBe("true");
-    });
-
-    test("leaves the Persona unregistered when its card is pressed", async () => {
-        const entry = within(renderEntry(fixture.pixie));
-        const card = entry.getByRole("img", { name: "Not registered" });
-
-        await fireEvent.click(card);
-
-        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
     });
 
     test("says whether it is registered in its card's hover text", () => {
@@ -192,6 +185,73 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+});
+
+describe("registering a Persona from its entry", () => {
+    const press = (name) =>
+        fireEvent.click(screen.getByRole("button", { name }));
+
+    test("asks first, naming the Persona", async () => {
+        renderList([fixture.pixie, fixture.jackFrost]);
+
+        await press("Register Pixie");
+
+        const popup = screen.getByRole("dialog", { name: "Register Pixie?" });
+
+        expect(popup.open).toBe(true);
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
+    });
+
+    test("registers the Persona once confirmed", async () => {
+        renderList([fixture.pixie, fixture.jackFrost]);
+
+        await press("Register Pixie");
+        await press("Register");
+
+        expect(page.data.game.compendium.personas).toEqual(["Pixie"]);
+        expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("registers nothing once cancelled", async () => {
+        renderList([fixture.pixie, fixture.jackFrost]);
+
+        await press("Register Pixie");
+        await press("Cancel");
+
+        expect(page.data.game.compendium.personas).toEqual([]);
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("moves the focus to the Persona's link once confirmed", async () => {
+        renderList([fixture.pixie]);
+
+        await press("Register Pixie");
+        await press("Register");
+
+        const link = screen.getByRole("link", { name: "Pixie" });
+
+        expect(document.activeElement).toBe(link);
+    });
+
+    test("returns the focus to the card once cancelled", async () => {
+        renderList([fixture.pixie]);
+
+        await press("Register Pixie");
+        await press("Cancel");
+
+        const card = screen.getByRole("button", { name: "Register Pixie" });
+
+        expect(document.activeElement).toBe(card);
+    });
+
+    test("has nothing to press on a registered Persona's card", () => {
+        page.data.game.compendium.register(fixture.pixie);
+
+        renderList([fixture.pixie]);
+
+        expect(screen.queryByRole("button")).toBeNull();
     });
 });
 
