@@ -228,6 +228,26 @@ test.describe("a new game", () => {
         });
     });
 
+    for (const device of ["iPhone 15", "iPad Pro 11"]) {
+        test.describe(`with Settings open on an ${device}`, () => {
+            test.use({ viewport: devices[device].viewport });
+
+            test("only closes them with a tap on a link", async ({ page }) => {
+                const button = page.getByRole("button", { name: "Settings" });
+                const settings = page.getByRole("dialog", { name: "Settings" });
+                const skills = page.getByRole("link", { name: "Skills" });
+
+                await button.tap();
+                await expect(settings).toBeVisible();
+                await skills.tap({ force: true });
+
+                await expect(settings).toBeHidden();
+                await expect(page).toHaveURL(/#\/$/);
+                await expect(button).toBeFocused();
+            });
+        });
+    }
+
     test.describe("turned to landscape", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 
@@ -240,6 +260,32 @@ test.describe("a new game", () => {
 
             await expect(battle).toBeVisible();
             await expect(fusion).toBeVisible();
+        });
+    });
+
+    test.describe("on a phone in landscape", () => {
+        test.use({ viewport: devices["iPhone 15 landscape"].viewport });
+
+        test("only closes Settings with a tap on a title", async ({ page }) => {
+            await page.getByRole("link", { name: "Personas" }).click();
+            await page.getByRole("link", { name: "Jack Frost" }).click();
+
+            const moves = page.getByRole("list", { name: "Moves" });
+            const button = page.getByRole("button", { name: "Settings" });
+            const settings = page.getByRole("dialog", { name: "Settings" });
+            const smallScreenTitle = page.locator("small-screen-title");
+            const scrollTop = () => page.evaluate(() => scrollY);
+
+            await moves.scrollIntoViewIfNeeded();
+            await expect(smallScreenTitle).toBeVisible();
+            const scrolledTo = await scrollTop();
+
+            await button.tap();
+            await expect(settings).toBeVisible();
+            await smallScreenTitle.tap({ force: true });
+
+            await expect(settings).toBeHidden();
+            expect(await scrollTop()).toBe(scrolledTo);
         });
     });
 

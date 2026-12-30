@@ -12,7 +12,7 @@
 
     let isOpen = $state(false);
 
-    let panel, dismissButton, settingsButton;
+    let dismissButton, settingsButton;
 
     const close  = () => (isOpen = false);
     const toggle = $derived(isOpen ? closeButton : open);
@@ -34,19 +34,9 @@
     function closeOnEscape(event) {
         if (isOpen && event.key === "Escape") closeButton();
     }
-
-    function closeOnClick({ target }) {
-        const inPanel = panel.contains(target);
-        const onButton = settingsButton.contains(target);
-
-        if (isOpen && !inPanel && !onButton) close();
-    }
 </script>
 
-<svelte:document
-    onkeydown={closeOnEscape}
-    onpointerdown={closeOnClick}
-/>
+<svelte:document onkeydown={closeOnEscape} />
 
 <button
     bind:this={settingsButton}
@@ -57,11 +47,10 @@
 ></button>
 
 {#if isOpen}
-    <overlay></overlay>
+    <overlay role="presentation" onclick={closeButton}></overlay>
 {/if}
 
 <settings
-    bind:this={panel}
     role="dialog"
     aria-label="Settings"
     hidden={!isOpen}

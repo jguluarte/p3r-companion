@@ -206,8 +206,10 @@ body {
         }
     }
 
-    @include narrower-than(WIDTHS.$phone-wide) {
-        &:has(overlay + settings) small-screen-title {
+    &:has(overlay + settings) small-screen-title {
+        pointer-events: none;
+
+        @include narrower-than(WIDTHS.$phone-wide) {
             display: none;
         }
     }
