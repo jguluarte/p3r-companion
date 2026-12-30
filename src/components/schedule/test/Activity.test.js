@@ -44,6 +44,12 @@ const getPixieCheckbox = () =>
 const getNekomataCheckbox = () =>
     screen.getByRole("checkbox", { name: "Nekomata Lvl 3" });
 
+const isDrawnCompleted = (name) =>
+    screen
+        .getByRole("checkbox", { name })
+        .closest("activity")
+        .classList.contains("completed");
+
 const listNames = () =>
     screen.queryAllByRole("link").map((link) => link.textContent);
 
@@ -179,7 +185,7 @@ describe("an activity's checkbox", () => {
         const { activities } = page.data.game;
 
         activities.complete(activity);
-        render(Activity, { props: { activity } });
+        render(Activity, { props: { activity }, context });
 
         expect(screen.getByRole("checkbox", { name }).checked).toBe(true);
     });
@@ -197,7 +203,7 @@ describe("an activity's checkbox", () => {
         const { activities } = page.data.game;
 
         activities.complete(activity);
-        render(Activity, { props: { activity } });
+        render(Activity, { props: { activity }, context });
         await fireEvent.click(screen.getByRole("checkbox", { name }));
 
         expect(activities.isCompleted(activity)).toBe(false);
@@ -262,7 +268,7 @@ describe("an activity's answers", () => {
 describe("a completed activity", () => {
     test("shows its first row", () => {
         page.data.game.activities.complete(fixture.kazushi);
-        render(Activity, { props: { activity: fixture.kazushi } });
+        render(Activity, { props: { activity: fixture.kazushi }, context });
 
         const name = "chariot Kazushi → chariot 3";
 
@@ -271,16 +277,86 @@ describe("a completed activity", () => {
 
     test("hides its answers", () => {
         page.data.game.activities.complete(fixture.kazushi);
-        render(Activity, { props: { activity: fixture.kazushi } });
+        render(Activity, { props: { activity: fixture.kazushi }, context });
 
         expect(screen.queryByText("Answers")).toBeNull();
     });
 
     test("hides its steps", () => {
         page.data.game.activities.complete(fixture.streetMusician);
-        render(Activity, { props: { activity: fixture.streetMusician } });
+        render(Activity, {
+            props: { activity: fixture.streetMusician },
+            context,
+        });
 
         expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    });
+
+    test("is drawn completed as soon as it loads", () => {
+        page.data.game.activities.complete(fixture.kazushi);
+        render(Activity, { props: { activity: fixture.kazushi }, context });
+
+        const name = "chariot Kazushi → chariot 3";
+
+        expect(isDrawnCompleted(name)).toBe(true);
+    });
+});
+
+describe("an activity checked on the Schedule", () => {
+    const activity = fixture.kazushi;
+    const name = "chariot Kazushi → chariot 3";
+
+    const getCheckbox = () => screen.getByRole("checkbox", { name });
+
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    test("isn't drawn completed before the delay ends", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getCheckbox());
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
+
+        expect(isDrawnCompleted(name)).toBe(false);
+    });
+
+    test("is drawn completed once the delay ends", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getCheckbox());
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
+
+        expect(isDrawnCompleted(name)).toBe(true);
+    });
+
+    test("keeps its details until the delay ends", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getCheckbox());
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
+
+        expect(screen.getAllByText("Answers")).toHaveLength(1);
+    });
+
+    test("is left as it was when it's cleared in time", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getCheckbox());
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY / 2);
+        await fireEvent.click(getCheckbox());
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
+
+        expect(isDrawnCompleted(name)).toBe(false);
+    });
+
+    test("waits as well when its last Persona is registered", async () => {
+        const props = { activity: fixture.havePixie };
+        render(Activity, { props, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
+
+        expect(isDrawnCompleted("persona Personas")).toBe(false);
     });
 });
 
