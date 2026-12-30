@@ -11,17 +11,17 @@ afterEach(cleanup);
 
 describe("the level field in Settings", () => {
     test("shows the level the save holds", () => {
-        const { settings } = new SaveFile({ save: { player_level: 7 } });
+        const { player } = new SaveFile({ save: { player_level: 7 } });
 
-        render(PlayerLevel, { props: { settings } });
+        render(PlayerLevel, { props: { player } });
 
         expect(screen.getByRole("spinbutton", yourLevel).value).toBe("7");
     });
 });
 
 describe("entering a level in Settings", () => {
-    const enterLevel = async (settings, value) => {
-        render(PlayerLevel, { props: { settings } });
+    const enterLevel = async (player, value) => {
+        render(PlayerLevel, { props: { player } });
 
         const field = screen.getByRole("spinbutton", yourLevel);
 
@@ -29,34 +29,34 @@ describe("entering a level in Settings", () => {
     };
 
     test("saves a level the game has", async () => {
-        const { settings } = new SaveFile();
+        const { player } = new SaveFile();
 
-        await enterLevel(settings, "7");
+        await enterLevel(player, "7");
 
-        expect(settings.playerLevel).toBe(7);
+        expect(player.level).toBe(7);
     });
 
-    test("saves none once the field is emptied", async () => {
-        const { settings } = new SaveFile({ save: { player_level: 7 } });
+    test("doesn't save an emptied field", async () => {
+        const { player } = new SaveFile({ save: { player_level: 7 } });
 
-        await enterLevel(settings, "");
+        await enterLevel(player, "");
 
-        expect(settings.playerLevel).toBeNull();
+        expect(player.level).toBe(7);
     });
 
     test("doesn't save a level of 0", async () => {
-        const { settings } = new SaveFile({ save: { player_level: 7 } });
+        const { player } = new SaveFile({ save: { player_level: 7 } });
 
-        await enterLevel(settings, "0");
+        await enterLevel(player, "0");
 
-        expect(settings.playerLevel).toBe(7);
+        expect(player.level).toBe(7);
     });
 
     test("doesn't save a level past the game's last", async () => {
-        const { settings } = new SaveFile({ save: { player_level: 7 } });
+        const { player } = new SaveFile({ save: { player_level: 7 } });
 
-        await enterLevel(settings, "100");
+        await enterLevel(player, "100");
 
-        expect(settings.playerLevel).toBe(7);
+        expect(player.level).toBe(7);
     });
 });

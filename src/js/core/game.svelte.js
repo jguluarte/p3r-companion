@@ -27,6 +27,7 @@ export class Game {
         this.activities = saveFile.activities;
         this.answers = saveFile.answers;
         this.dlc = saveFile.dlc;
+        this.player = saveFile.player;
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
@@ -73,11 +74,7 @@ export class Game {
         return Object.entries(ranks).every(isReached);
     };
 
-    hasReachedLevel = (level) => {
-        const { playerLevel } = this.settings;
-
-        return !playerLevel || level <= playerLevel;
-    };
+    hasReachedLevel = (level) => level <= this.player.level;
 
     #meets = {
         level: this.hasReachedLevel,

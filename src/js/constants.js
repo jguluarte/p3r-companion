@@ -98,6 +98,7 @@ export const ACTIVITY_TYPES = Object.freeze({
 
 export const MAX_RANK = Object.freeze({ STAT: 6, SOCIAL: 10 });
 
+export const MIN_LEVEL = 1;
 export const MAX_LEVEL = 99;
 
 export const FLAG = constantFromList(

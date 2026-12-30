@@ -405,26 +405,40 @@ describe("showing completed activities in the save file", () => {
 describe("the player level in the save file", () => {
     afterEach(() => localStorage.clear());
 
-    test("is none in a save made before the setting", async () => {
+    test("is 1 on a device that has saved nothing", async () => {
+        const { player } = await SaveFile.load();
+
+        expect(player.level).toBe(1);
+    });
+
+    test("is 1 in a save without a level", async () => {
         device.write({ persona: ["Pixie"] });
 
-        const { settings } = await SaveFile.load();
+        const { player } = await SaveFile.load();
 
-        expect(settings.playerLevel).toBeNull();
+        expect(player.level).toBe(1);
+    });
+
+    test("is 1 in a save whose level is null", async () => {
+        device.write({ player_level: null });
+
+        const { player } = await SaveFile.load();
+
+        expect(player.level).toBe(1);
     });
 
     test("is the level the device saved", async () => {
         device.write({ player_level: 7 });
 
-        const { settings } = await SaveFile.load();
+        const { player } = await SaveFile.load();
 
-        expect(settings.playerLevel).toBe(7);
+        expect(player.level).toBe(7);
     });
 
     test("saves to the device once set", async () => {
-        const { settings } = await SaveFile.load();
+        const { player } = await SaveFile.load();
 
-        settings.playerLevel = 7;
+        player.level = 7;
 
         expect(device.read().player_level).toBe(7);
     });
@@ -850,6 +864,28 @@ describe("the save file with an account", () => {
         connectAccount(accountSave);
 
         device.write(saveWithAllDLCOff);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict).toBeNull();
+    });
+
+    test("loads a save without a level as one at level 1", async () => {
+        const saveAtLevel1 = { ...accountSave, player_level: 1 };
+
+        connectAccount(accountSave);
+
+        device.write(saveAtLevel1);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict).toBeNull();
+    });
+
+    test("loads a save whose level is null as one at level 1", async () => {
+        const saveAtLevel1 = { ...accountSave, player_level: 1 };
+
+        connectAccount({ ...accountSave, player_level: null });
+
+        device.write(saveAtLevel1);
         const { conflict } = await SaveFile.load();
 
         expect(conflict).toBeNull();

@@ -1,12 +1,12 @@
 <script>
     import { MAX_LEVEL } from "@constants";
 
-    let { settings } = $props();
+    let { player } = $props();
 
     function saveLevel({ target }) {
         if (!target.reportValidity()) return;
 
-        settings.playerLevel = target.value ? target.valueAsNumber : null;
+        player.level = target.valueAsNumber;
     }
 </script>
 
@@ -17,11 +17,12 @@
         Your level
 
         <input
+            required
             type="number"
             inputmode="numeric"
             min="1"
             max={MAX_LEVEL}
-            value={settings.playerLevel}
+            value={player.level}
             onchange={saveLevel}
         />
     </label>

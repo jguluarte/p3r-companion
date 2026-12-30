@@ -189,10 +189,10 @@ describe("the game's Personas for the player's level", () => {
     const { pixie, jackFrost } = fixture;
     const personas = [pixie, jackFrost];
 
-    test("are every level's while no level is set", () => {
-        const game = new Game({ personas });
+    test("leave out a Persona above level 1 in a new game", () => {
+        const game = new Game({ personas: [pixie] });
 
-        expect(game.personas).toEqual([pixie, jackFrost]);
+        expect(game.personas).toEqual([]);
     });
 
     test("hold a Persona at the player's level", () => {

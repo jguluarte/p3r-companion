@@ -62,7 +62,7 @@
     </heading>
 
     <contents>
-        <PlayerLevel settings={game.settings} />
+        <PlayerLevel player={game.player} />
         <CompletedActivities {game} />
         <Spoilers
             spoilers={game.settings.spoilers}
