@@ -4,6 +4,7 @@
 
     import Persona from "./Persona.svelte";
     import GenericActivity from "./Generic.svelte";
+    import ShowCompleted from "../ShowCompleted.svelte";
     import {
         CompletedFilter,
         collapse,
@@ -18,9 +19,17 @@
 
     const { compendium } = page.data.game;
     const completedFilter = getContext(CompletedFilter.key);
-    const { delayHiding, isDelayed, shouldShowCompleted } = completedFilter;
+    const { delayHiding, isDelayed } = completedFilter;
 
     let acquired = $state.raw([]);
+
+    const isShowingAcquired = $derived(
+        completedFilter.isShowingAcquired(activity)
+    );
+
+    const shouldOfferShowAcquired = $derived(
+        acquired.length > 0 && !completedFilter.shouldShowCompleted(activity)
+    );
 
     // Objects here really need to be backed by the compendium
     const byName = (p) => page.data.personas.get(p);
@@ -30,7 +39,7 @@
     const acquiredLast = (a, b) => isAcquired(a) - isAcquired(b);
 
     const shouldShow = (persona) =>
-        !isAcquired(persona) || shouldShowCompleted(activity);
+        !isAcquired(persona) || completedFilter.shouldShowAcquired(activity);
 
     const personas = $derived(
         activity.personas.map(byName).filter(shouldShow).toSorted(acquiredLast)
@@ -43,10 +52,25 @@
     });
 
     const onchange = () => delayHiding(activity);
+
+    const onclick = () =>
+        isShowingAcquired ? completedFilter.hideAcquired(activity)
+                          : completedFilter.showAcquired(activity);
 </script>
 
 
 <GenericActivity {activity} disabled>
+
+    {#snippet control()}
+        {#if shouldOfferShowAcquired}
+            <ShowCompleted
+                count={acquired.length}
+                isExpanded={isShowingAcquired}
+                {onclick}
+            />
+        {/if}
+    {/snippet}
+
     <personas {onchange}>
         {#each personas as persona (persona.name)}
             <persona

@@ -608,6 +608,20 @@ describe("the Personas on an activity, with completed hidden", () => {
         expect(listNames()).toEqual(["Nekomata"]);
     });
 
+    test("leave them out again on pressing Hide completed", async () => {
+        const showCompleted = { name: "Show completed (1)" };
+        const hideCompleted = { name: "Hide completed" };
+
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+        await fireEvent.click(screen.getByRole("button", hideCompleted));
+        await vi.runAllTimersAsync();
+
+        expect(listNames()).toEqual(["Nekomata"]);
+    });
+
     test("stay in place until the delay after a check ends", async () => {
         render(Activity, { props: { activity }, context });
 
@@ -657,6 +671,62 @@ describe("the Personas on an activity, with completed hidden", () => {
         await vi.advanceTimersByTimeAsync(HIDING_DELAY);
 
         expect(listNames()).toEqual([]);
+    });
+});
+
+describe("an activity's own Show completed", () => {
+    const activity = fixture.havePixieAndNekomata;
+    const showCompleted = { name: "Show completed (1)" };
+    const hideCompleted = { name: "Hide completed" };
+
+    test("is offered while it leaves out a registered Persona", () => {
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
+    });
+
+    test("is offered on a fusion activity too", () => {
+        page.data.game.compendium.register(personas.get("Omoikane"));
+        page.data.timeline = new Timeline([fixture.april21WithFusions]);
+
+        const fusions = fixture.april21WithFusions.activities.at(-1);
+
+        render(Activity, { props: { activity: fusions }, context });
+
+        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
+    });
+
+    test("isn't offered while it leaves none out", () => {
+        render(Activity, { props: { activity }, context });
+
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    test("isn't offered while Settings shows completed activities", () => {
+        page.data.game.settings.shouldShowCompleted = true;
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    test("shows the registered Personas last", async () => {
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+    });
+
+    test("reads Hide completed while it shows them", async () => {
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        expect(screen.getAllByRole("button", hideCompleted)).toHaveLength(1);
     });
 });
 

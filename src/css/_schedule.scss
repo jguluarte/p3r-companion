@@ -137,6 +137,23 @@ month {
             }
         }
 
+        button {
+            min-height: 0;
+            margin-left: $dealt-inset;
+            padding: 0;
+
+            @include text-button;
+
+            font-size: $font-size-small;
+            white-space: nowrap;
+
+            @include finger-pressable;
+
+            @include narrower-than(WIDTHS.$phone-wide) {
+                margin-left: auto;
+            }
+        }
+
         time-slot {
             grid-column: 2;
             display: grid;
@@ -205,20 +222,6 @@ month {
                 button {
                     grid-column: 2;
                     place-self: baseline start;
-                    min-height: 0;
-                    margin-left: $dealt-inset;
-                    padding: 0;
-
-                    @include text-button;
-
-                    font-size: $font-size-small;
-                    white-space: nowrap;
-
-                    @include finger-pressable;
-
-                    @include narrower-than(WIDTHS.$phone-wide) {
-                        margin-left: auto;
-                    }
                 }
             }
 
@@ -439,9 +442,20 @@ month {
             }
         }
 
+        activity:has(> personas) {
+            display: grid;
+            align-items: last baseline;
+            grid-template-columns: auto 1fr;
+
+            button {
+                justify-self: start;
+            }
+        }
+
         personas {
             $persona-least-width: 184px;
 
+            grid-column: 1 / -1;
             display: grid;
             column-gap: 12px;
             padding-left: $line-text-inset;

@@ -7,7 +7,14 @@
     import Answers from "./Answers.svelte";
     import { CompletedFilter, collapse } from "../completed-filter.svelte.js";
 
-    let   { activity, withTitle, children, disabled, ...rest } = $props();
+    let {
+        activity,
+        withTitle,
+        control,
+        children,
+        disabled,
+        ...rest
+    } = $props();
 
     const { game } = page.data;
     const completedFilter = getContext(CompletedFilter.key);
@@ -58,6 +65,8 @@
             {#if trophy} <trophy>{trophy}</trophy> {/if}
         </text>
     </label>
+
+    {@render control?.()}
 
     {#if shouldShowDetails}
         {@render details?.()}

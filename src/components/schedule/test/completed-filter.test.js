@@ -5,6 +5,7 @@ import { nekomata, pixie } from "@js/persona/test/fixtures.js";
 import {
     april21,
     april22,
+    april21WithFusions,
     april21WithPersonas,
 } from "@js/schedule/test/fixtures.js";
 
@@ -203,6 +204,51 @@ describe("an activity with Personas registered ahead of its time of day", () => 
         game.settings.shouldShowCompleted = true;
 
         expect(filter.shouldShow(personasActivity)).toBe(true);
+    });
+});
+
+describe("an activity showing its acquired Personas", () => {
+    const [personasActivity, fusionActivity] =
+        april21WithFusions.activities.slice(-2);
+
+    beforeEach(() => {
+        game = new Game({ schedule: april21WithFusions.activities });
+        filter = new CompletedFilter(() => game);
+
+        filter.showAcquired(personasActivity);
+    });
+
+    test("should show them", () => {
+        expect(filter.shouldShowAcquired(personasActivity)).toBe(true);
+    });
+
+    test("should hide them again", () => {
+        filter.hideAcquired(personasActivity);
+
+        expect(filter.shouldShowAcquired(personasActivity)).toBe(false);
+    });
+
+    test("leaves another activity's hidden", () => {
+        expect(filter.shouldShowAcquired(fusionActivity)).toBe(false);
+    });
+
+    test("leaves its day's completed activities hidden", () => {
+        game.activities.complete(stayAwake);
+
+        expect(filter.shouldShow(stayAwake)).toBe(false);
+    });
+
+    test("leaves its day's count as it was", () => {
+        game.compendium.register(pixie);
+
+        expect(filter.countCompleted(april21WithFusions)).toBe(1);
+    });
+
+    test("hides once its Personas are all registered", () => {
+        game.compendium.register(pixie);
+        game.compendium.register(nekomata);
+
+        expect(filter.shouldShow(personasActivity)).toBe(false);
     });
 });
 
