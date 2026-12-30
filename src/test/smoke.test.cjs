@@ -140,6 +140,52 @@ test.describe("a new game", () => {
         await expect.poll(() => personas.count()).toBeGreaterThan(withoutDLC);
     });
 
+    test.describe("showing the ingredients of a Persona to fuse", () => {
+        const hasText = "Personas to Fuse";
+
+        let fusion, omoikane, ingredients;
+
+        test.beforeEach(async ({ page }) => {
+            fusion = page.locator("activity", { hasText }).first();
+            omoikane = fusion.getByRole("checkbox", { name: "Omoikane" });
+            ingredients = page.getByRole("dialog");
+
+            await omoikane.tap({ force: true });
+            await expect(ingredients).toHaveAccessibleName("Omoikane");
+        });
+
+        function recordClick(ingredients) {
+            const click = {};
+
+            const record = () => {
+                click.wereOpenAtClick = ingredients.matches(":popover-open");
+            };
+
+            document.addEventListener("click", record, { capture: true });
+
+            return click;
+        }
+
+        test("only closes them with a tap on another fusion", async () => {
+            const name = "Jack Frost";
+            const jackFrost = fusion.getByRole("checkbox", { name });
+            const click = await ingredients.evaluateHandle(recordClick);
+
+            await jackFrost.tap({ force: true });
+            const { wereOpenAtClick } = await click.jsonValue();
+
+            expect(wereOpenAtClick).toBe(true);
+            await expect(ingredients).toHaveCount(0);
+        });
+
+        test("goes back to the checkbox with Escape", async ({ page }) => {
+            await page.keyboard.press("Escape");
+
+            await expect(ingredients).toHaveCount(0);
+            await expect(omoikane).toBeFocused();
+        });
+    });
+
     test.describe("turned to landscape", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 
