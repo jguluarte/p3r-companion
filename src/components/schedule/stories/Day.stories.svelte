@@ -35,7 +35,7 @@
         ...Object.keys(TIME_OF_DAY).map(findEarliestEntry),
     );
 
-    const firstTartarusNight = timeline.days.find((day) => day.isTartarusNight);
+    const firstLongNight = timeline.days.find((day) => day.hasLongDarkHour);
     const chariotRegistered = { save: { persona: ["Ara Mitama"] } };
     const arcanaChart = await loadArcanaChartFromYAML();
 </script>
@@ -51,8 +51,8 @@
 <Story name="Default" args={{ day: everyTimeOfDay }} />
 
 <Story
-    name="day.isTartarusNight"
-    args={{ day: firstTartarusNight }}
+    name="day.hasLongDarkHour"
+    args={{ day: firstLongNight }}
     parameters={chariotRegistered}
     beforeEach={prepareGame({ arcanaChart })}
 />

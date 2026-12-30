@@ -232,7 +232,7 @@ describe("a day's needed Arcana", () => {
         },
         { date: april22.date, after_school: [kazushi] },
     ]);
-    const [tartarusNight, nextDay] = timeline.days;
+    const [longNight, nextDay] = timeline.days;
 
     const neededArcana = { name: "Arcana needed next" };
 
@@ -242,10 +242,10 @@ describe("a day's needed Arcana", () => {
         context = filterContext(page.data.game);
     });
 
-    test("is a labelled card each on a Tartarus night", () => {
-        render(Day, { props: { day: tartarusNight }, context });
+    test("is a labelled card each on a long dark hour", () => {
+        render(Day, { props: { day: longNight }, context });
 
-        const chariot = { name: "Chariot, not registered" };
+        const chariot = { name: "Not registered: chariot" };
 
         expect(screen.getAllByRole("list", neededArcana)).toHaveLength(1);
         expect(screen.getAllByRole("listitem", chariot)).toHaveLength(1);

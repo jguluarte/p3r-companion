@@ -202,14 +202,6 @@
     }
 
     class iPhoneTestCase extends ScheduleTestCase {
-        async test_needed_arcana_are_not_shown() {
-            const lists = this.canvasElement.querySelectorAll("needed-arcana");
-
-            for (const list of lists) {
-                await expect(list).not.toBeVisible();
-            }
-        }
-
         async test_activities_are_below_their_time_of_day() {
             for (const { element, title, timeOfDay } of this.activities) {
                 await this.subTest(title.textContent, async () => {
@@ -279,6 +271,14 @@
         }
     }
 
+    class HiddenNeededArcanaTestCase extends TestCase {
+        async test_needed_arcana_are_not_shown() {
+            const neededArcana = domSearch(this.canvasElement, "needed-arcana");
+
+            await expect(neededArcana).not.toBeVisible();
+        }
+    }
+
     class DayEntry {
         constructor(element) {
             this.element = element;
@@ -303,7 +303,7 @@
         }
 
         get cards() {
-            return this.element.querySelectorAll("compendium-card[data-arcana]");
+            return this.element.querySelectorAll("needed-arcana > compendium-card");
         }
 
         get timeSlots() {
@@ -387,27 +387,22 @@
         }
     }
 
-    const countNeeded = (day) => timeline.arcanaNeededAfter(day).length;
-    const byMostNeeded = (first, second) =>
-        countNeeded(second) - countNeeded(first);
+    const countCards = (day) => timeline.arcanaNeededAfter(day).length;
+    const byCardCount = (first, second) =>
+        countCards(second) - countCards(first);
 
-    const tartarusNights = timeline.days.filter((day) => day.isTartarusNight);
-    const [neediestNight] = tartarusNights.toSorted(byMostNeeded);
+    const longNights = timeline.days.filter((day) => day.hasLongDarkHour);
+    const [fullestNight] = longNights.toSorted(byCardCount);
 
-    const fromThatNight = timeline.days.slice(
-        timeline.days.indexOf(neediestNight),
-    );
-    const nextNight = fromThatNight.slice(1).find((day) => day.isTartarusNight);
-    const stretch = new Timeline(
-        fromThatNight.slice(0, fromThatNight.indexOf(nextNight) + 1),
-    );
+    const days = timeline.daysUntilNextLongDarkHour(fullestNight);
+    const fullestTimeline = new Timeline([fullestNight, ...days]);
 
-    const allButLast = neediestNight.activities.slice(0, -1);
-    const mostNeededArcana = {
-        page: { route: { id: "/" }, data: { timeline: stretch } },
+    const completed = fullestNight.activities.slice(0, -1);
+    const fullestNightPage = {
+        page: { route: { id: "/" }, data: { timeline: fullestTimeline } },
         save: {
-            log: allButLast.map(({ id }) => id),
-            persona: allButLast.flatMap(({ personas = [] }) => personas),
+            log: completed.map(({ id }) => id),
+            persona: completed.flatMap(({ personas = [] }) => personas),
         },
     };
 
@@ -445,16 +440,24 @@
 />
 
 <Story
-    name="iPad, the most needed Arcana"
+    name="iPhone, the night with the most cards"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={fullestNightPage}
+    play={storyTest(HiddenNeededArcanaTestCase)}
+/>
+
+<Story
+    name="iPad, the night with the most cards"
     tags={["!dev", "iPadPortrait"]}
     globals={viewportFor("ipad11p")}
-    parameters={mostNeededArcana}
+    parameters={fullestNightPage}
     play={storyTest(NeededArcanaTestCase)}
 />
 
 <Story
-    name="computer, the most needed Arcana"
+    name="computer, the night with the most cards"
     tags={["!dev", "computer"]}
-    parameters={mostNeededArcana}
+    parameters={fullestNightPage}
     play={storyTest(NeededArcanaTestCase)}
 />

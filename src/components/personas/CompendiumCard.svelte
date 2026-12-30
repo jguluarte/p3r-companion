@@ -1,6 +1,8 @@
 <script>
     import { page } from "$app/state";
 
+    import ArcanaCard from "./ArcanaCard.svelte";
+
     let { persona, onclick, ...attributes } = $props();
 
     const { compendium } = page.data.game;
@@ -9,15 +11,14 @@
     const label = $derived(isRegistered ? "Registered" : "Not registered");
 </script>
 
-<compendium-card
-    data-arcana={persona.arcana}
-    data-registered={isRegistered}
-    aria-label={label}
-    title={label}
+<ArcanaCard
+    arcana={persona.arcana}
+    {isRegistered}
+    {label}
     role={onclick ? "group" : "img"}
     {...attributes}
 >
     {#if onclick}
         <button aria-label={persona.name} {onclick}></button>
     {/if}
-</compendium-card>
+</ArcanaCard>

@@ -146,7 +146,7 @@ describe("a Day", () => {
     });
 });
 
-describe("a Tartarus night", () => {
+describe("a long dark hour", () => {
     const { date } = raw.april21;
     const { goToTartarus, reachFloor, karaokeSolo } = raw;
 
@@ -157,13 +157,13 @@ describe("a Tartarus night", () => {
             dark_hour: [reachFloor],
         });
 
-        expect(day.isTartarusNight).toBe(true);
+        expect(day.hasLongDarkHour).toBe(true);
     });
 
     test("isn't an evening at Tartarus without a dark hour", () => {
         const day = Day.fromYAML({ date, evening: [goToTartarus] });
 
-        expect(day.isTartarusNight).toBe(false);
+        expect(day.hasLongDarkHour).toBe(false);
     });
 
     test("isn't a dark hour without an evening at Tartarus", () => {
@@ -173,11 +173,11 @@ describe("a Tartarus night", () => {
             dark_hour: [reachFloor],
         });
 
-        expect(day.isTartarusNight).toBe(false);
+        expect(day.hasLongDarkHour).toBe(false);
     });
 });
 
-describe("the Arcana needed after a Tartarus night", () => {
+describe("the Arcana needed after a long dark hour", () => {
     const { goToTartarus, reachFloor, foolStory } = raw;
     const { kazushi, practiceWithTeammate, streetMusician } = raw;
 
@@ -185,7 +185,7 @@ describe("the Arcana needed after a Tartarus night", () => {
     const april22 = raw.april22.date;
     const april28 = raw.april28.date;
 
-    const tartarusNight = (date) => ({
+    const longNight = (date) => ({
         date,
         evening: [goToTartarus],
         dark_hour: [reachFloor],
@@ -199,7 +199,7 @@ describe("the Arcana needed after a Tartarus night", () => {
 
     test("come soonest first", () => {
         const arcana = findNeededArcana(
-            tartarusNight(april21),
+            longNight(april21),
             { date: april28, after_school: [kazushi] },
             { date: april22, after_school: [practiceWithTeammate] },
         );
@@ -209,7 +209,7 @@ describe("the Arcana needed after a Tartarus night", () => {
 
     test("each come once", () => {
         const arcana = findNeededArcana(
-            tartarusNight(april21),
+            longNight(april21),
             { date: april22, after_school: [kazushi] },
             { date: april28, after_school: [kazushi] },
         );
@@ -218,7 +218,7 @@ describe("the Arcana needed after a Tartarus night", () => {
     });
 
     test("leave out an automatic activity's", () => {
-        const arcana = findNeededArcana(tartarusNight(april21), {
+        const arcana = findNeededArcana(longNight(april21), {
             date: april22,
             after_school: [foolStory, kazushi],
         });
@@ -226,13 +226,13 @@ describe("the Arcana needed after a Tartarus night", () => {
         expect(arcana).toEqual(["chariot"]);
     });
 
-    test("stop after the day of the next Tartarus night", () => {
+    test("stop after the day of the next long dark hour", () => {
         const nextNight = {
-            ...tartarusNight(april22),
+            ...longNight(april22),
             after_school: [kazushi],
         };
 
-        const arcana = findNeededArcana(tartarusNight(april21), nextNight, {
+        const arcana = findNeededArcana(longNight(april21), nextNight, {
             date: april28,
             after_school: [practiceWithTeammate],
         });
@@ -240,9 +240,9 @@ describe("the Arcana needed after a Tartarus night", () => {
         expect(arcana).toEqual(["chariot"]);
     });
 
-    test("run to the end after the last Tartarus night", () => {
+    test("run to the end after the last long dark hour", () => {
         const arcana = findNeededArcana(
-            tartarusNight(april21),
+            longNight(april21),
             { date: april22, after_school: [kazushi] },
             { date: april28, after_school: [streetMusician] },
         );

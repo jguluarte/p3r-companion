@@ -46,7 +46,7 @@
             <today>today</today>
         {/if}
 
-        {#if day.isTartarusNight}
+        {#if day.hasLongDarkHour}
             <NeededArcana night={day} />
         {/if}
     </header>

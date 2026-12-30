@@ -62,12 +62,16 @@ export class Timeline {
         return before.findLast(({ type }) => type === ACTIVITY_TYPES.PERSONA);
     }
 
-    arcanaNeededAfter(night) {
+    daysUntilNextLongDarkHour(night) {
         const later = this.days.filter(({ date }) => date > night.date);
-        const next = later.findIndex((day) => day.isTartarusNight);
-        const stretch = next === -1 ? later : later.slice(0, next + 1);
+        const next = later.find((day) => day.hasLongDarkHour) ?? later.at(-1);
 
-        const activities = stretch.flatMap((day) => day.activities);
+        return later.filter(({ date }) => date <= next.date);
+    }
+
+    arcanaNeededAfter(night) {
+        const days = this.daysUntilNextLongDarkHour(night);
+        const activities = days.flatMap((day) => day.activities);
         const arcana = activities.filter(needsPersona).map((a) => a.arcana);
 
         return [...new Set(arcana)];
@@ -95,7 +99,7 @@ export class Day {
         return this.timeSlots.flatMap((slot) => slot.activities);
     }
 
-    get isTartarusNight() {
+    get hasLongDarkHour() {
         const hasDarkHour = this.timeSlots.some(
             ({ time }) => time === TIME_OF_DAY.dark_hour,
         );
