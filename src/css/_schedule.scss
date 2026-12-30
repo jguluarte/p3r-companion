@@ -81,11 +81,6 @@ month {
         border-top: $hairline;
         grid-template-columns: $date-column minmax(0, 1fr);
 
-        // a header taller than its time slots adds its height below them all
-        @include wider-than(WIDTHS.$phone-wide) {
-            grid-template-rows: repeat($times-of-day - 1, auto) 1fr;
-        }
-
         @include narrower-than(WIDTHS.$phone-wide) {
             column-gap: $heading-gap;
             padding-top: 15px;
