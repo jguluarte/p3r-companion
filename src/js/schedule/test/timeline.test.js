@@ -146,6 +146,111 @@ describe("a Day", () => {
     });
 });
 
+describe("a long dark hour", () => {
+    const { date } = raw.april21;
+    const { goToTartarus, reachFloor, karaokeSolo } = raw;
+
+    test("is an evening at Tartarus with a dark hour after it", () => {
+        const day = Day.fromYAML({
+            date,
+            evening: [goToTartarus],
+            dark_hour: [reachFloor],
+        });
+
+        expect(day.hasLongDarkHour).toBe(true);
+    });
+
+    test("isn't an evening at Tartarus without a dark hour", () => {
+        const day = Day.fromYAML({ date, evening: [goToTartarus] });
+
+        expect(day.hasLongDarkHour).toBe(false);
+    });
+
+    test("isn't a dark hour without an evening at Tartarus", () => {
+        const day = Day.fromYAML({
+            date,
+            evening: [karaokeSolo],
+            dark_hour: [reachFloor],
+        });
+
+        expect(day.hasLongDarkHour).toBe(false);
+    });
+});
+
+describe("the Arcana needed after a long dark hour", () => {
+    const { goToTartarus, reachFloor, foolStory } = raw;
+    const { kazushi, practiceWithTeammate, streetMusician } = raw;
+
+    const april21 = raw.april21.date;
+    const april22 = raw.april22.date;
+    const april28 = raw.april28.date;
+
+    const longNight = (date) => ({
+        date,
+        evening: [goToTartarus],
+        dark_hour: [reachFloor],
+    });
+
+    const findNeededArcana = (...days) => {
+        const timeline = Timeline.fromYAML(days);
+
+        return timeline.arcanaNeededAfter(timeline.days[0]);
+    };
+
+    test("come soonest first", () => {
+        const arcana = findNeededArcana(
+            longNight(april21),
+            { date: april28, after_school: [kazushi] },
+            { date: april22, after_school: [practiceWithTeammate] },
+        );
+
+        expect(arcana).toEqual(["strength", "chariot"]);
+    });
+
+    test("each come once", () => {
+        const arcana = findNeededArcana(
+            longNight(april21),
+            { date: april22, after_school: [kazushi] },
+            { date: april28, after_school: [kazushi] },
+        );
+
+        expect(arcana).toEqual(["chariot"]);
+    });
+
+    test("leave out an automatic activity's", () => {
+        const arcana = findNeededArcana(longNight(april21), {
+            date: april22,
+            after_school: [foolStory, kazushi],
+        });
+
+        expect(arcana).toEqual(["chariot"]);
+    });
+
+    test("stop after the day of the next long dark hour", () => {
+        const nextNight = {
+            ...longNight(april22),
+            after_school: [kazushi],
+        };
+
+        const arcana = findNeededArcana(longNight(april21), nextNight, {
+            date: april28,
+            after_school: [practiceWithTeammate],
+        });
+
+        expect(arcana).toEqual(["chariot"]);
+    });
+
+    test("run to the end after the last long dark hour", () => {
+        const arcana = findNeededArcana(
+            longNight(april21),
+            { date: april22, after_school: [kazushi] },
+            { date: april28, after_school: [streetMusician] },
+        );
+
+        expect(arcana).toEqual(["chariot", "magician"]);
+    });
+});
+
 describe("the Timeline loaded from schedule.yaml", () => {
     test("has a day for each day in it", async () => {
         const days = jsyaml.load(scheduleYaml);

@@ -91,6 +91,24 @@ describe("the compendium, asked about an activity's Personas", () => {
     });
 });
 
+describe("the compendium, asked about an Arcana", () => {
+    test("has it once one of its Personas is registered", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        compendium.setUpFusion(normalFusion, () => [pixie]);
+
+        expect(compendium.hasArcana(pixie.arcana)).toBe(true);
+    });
+
+    test("doesn't have it while its Persona is only unlocked", () => {
+        const compendium = new Compendium([], vi.fn());
+
+        compendium.setUpFusion(normalFusion, () => [pixie]);
+
+        expect(compendium.hasArcana(pixie.arcana)).toBe(false);
+    });
+});
+
 describe("the compendium's formula for a Persona", () => {
     test("pair the unlocked Personas that fuse into it", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];

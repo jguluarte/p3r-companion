@@ -14,6 +14,9 @@
         expectDiscreteBoundaries,
     } from "@components/stories/test-case.js";
 
+    import { Timeline } from "@js/schedule/timeline.js";
+    import { timeline } from "@js/schedule/test/fixtures.js";
+
     import {
         log,
         loadGame,
@@ -227,6 +230,55 @@
         }
     }
 
+    class NeededArcanaTestCase extends TestCase {
+        async setupClass() {
+            await document.fonts.ready;
+
+            this.night = new DayEntry(domSearch(this.canvasElement, "day"));
+        }
+
+        async test_cards_fit_in_the_date_column() {
+            const { header, cards } = this.night;
+
+            for (const card of cards) {
+                await expect(card).containedInside(header);
+            }
+        }
+
+        async test_cards_have_their_own_space() {
+            const { cards, timeSlots } = this.night;
+
+            await expectDiscreteBoundaries(...cards, ...timeSlots);
+        }
+
+        async test_time_slots_sit_where_they_do_without_the_cards() {
+            const { neededArcana, timeSlots } = this.night;
+
+            const measure = (slot) => {
+                const { top, bottom } = slot.getBoundingClientRect();
+
+                return { top, bottom };
+            };
+            const withCards = timeSlots.map(measure);
+
+            neededArcana.style.display = "none";
+
+            await expect(timeSlots.map(measure)).toEqual(withCards);
+        }
+
+        async teardown() {
+            this.night.neededArcana.style.display = "";
+        }
+    }
+
+    class HiddenNeededArcanaTestCase extends TestCase {
+        async test_needed_arcana_are_not_shown() {
+            const neededArcana = domSearch(this.canvasElement, "needed-arcana");
+
+            await expect(neededArcana).not.toBeVisible();
+        }
+    }
+
     class DayEntry {
         constructor(element) {
             this.element = element;
@@ -236,10 +288,26 @@
             return domSearch(this.element, "date");
         }
 
+        get header() {
+            return domSearch(this.element, "header");
+        }
+
         get headings() {
             return this.element.querySelectorAll(
-                ":scope > header > *, time-slot > header > *",
+                ":scope > header > :not(needed-arcana), time-slot > header > *",
             );
+        }
+
+        get neededArcana() {
+            return domSearch(this.element, "needed-arcana");
+        }
+
+        get cards() {
+            return this.element.querySelectorAll("needed-arcana > compendium-card");
+        }
+
+        get timeSlots() {
+            return [...this.element.querySelectorAll("time-slot")];
         }
     }
 
@@ -319,6 +387,25 @@
         }
     }
 
+    const countCards = (day) => timeline.arcanaNeededAfter(day).length;
+    const byCardCount = (first, second) =>
+        countCards(second) - countCards(first);
+
+    const longNights = timeline.days.filter((day) => day.hasLongDarkHour);
+    const [fullestNight] = longNights.toSorted(byCardCount);
+
+    const days = timeline.daysUntilNextLongDarkHour(fullestNight);
+    const fullestTimeline = new Timeline([fullestNight, ...days]);
+
+    const completed = fullestNight.activities.slice(0, -1);
+    const fullestNightPage = {
+        page: { route: { id: "/" }, data: { timeline: fullestTimeline } },
+        save: {
+            log: completed.map(({ id }) => id),
+            persona: completed.flatMap(({ personas = [] }) => personas),
+        },
+    };
+
     const { Story } = defineMeta({
         title: "schedule/widths",
         tags: ["!test"],
@@ -350,4 +437,27 @@
     name="computer"
     tags={["computer"]}
     play={storyTest(WiderThanPhoneTestCase)}
+/>
+
+<Story
+    name="iPhone, the night with the most cards"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={fullestNightPage}
+    play={storyTest(HiddenNeededArcanaTestCase)}
+/>
+
+<Story
+    name="iPad, the night with the most cards"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={fullestNightPage}
+    play={storyTest(NeededArcanaTestCase)}
+/>
+
+<Story
+    name="computer, the night with the most cards"
+    tags={["!dev", "computer"]}
+    parameters={fullestNightPage}
+    play={storyTest(NeededArcanaTestCase)}
 />

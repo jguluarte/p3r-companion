@@ -71,6 +71,10 @@ month {
 
         $completed-dealt-inset: math.div($dealt-inset, $completed-line-zoom);
 
+        $needed-cards-per-row: 4;
+        $needed-card-gap: 4px;
+        $date-to-needed-gap: 6px;
+
         display: grid;
         padding-block: 6px 14px;
 
@@ -119,6 +123,17 @@ month {
 
             today {
                 color: COLOR.$accent;
+            }
+
+            needed-arcana {
+                display: grid;
+                grid-template-columns: repeat($needed-cards-per-row, auto);
+                gap: $needed-card-gap;
+                margin-top: $date-to-needed-gap;
+
+                @include narrower-than(WIDTHS.$tablet) {
+                    display: none;
+                }
             }
         }
 

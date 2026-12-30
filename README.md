@@ -18,7 +18,10 @@ off.
 
 The game's year, day by day. Each day lists its activities under the time of
 day they happen in, and each activity has a checkbox. An activity shows what it
-raises, where it happens, and the answers or steps it needs.
+raises, where it happens, and the answers or steps it needs. When a day has a
+long dark hour in Tartarus, cards under its date show which Arcana your social
+activities need before the next one. A card is filled when you have a Persona of
+that Arcana registered. They show on screens as wide as an iPad or wider.
 
 ### Social
 

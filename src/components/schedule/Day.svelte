@@ -4,6 +4,7 @@
 
     import TimeSlot from "./TimeSlot.svelte";
     import ShowCompleted from "./ShowCompleted.svelte";
+    import NeededArcana from "./NeededArcana.svelte";
     import Activity from "./activities/Activity.svelte";
     import { CompletedFilter, collapse } from "./completed-filter.svelte.js";
 
@@ -43,6 +44,10 @@
 
         {#if isToday}
             <today>today</today>
+        {/if}
+
+        {#if day.hasLongDarkHour}
+            <NeededArcana night={day} />
         {/if}
     </header>
 
