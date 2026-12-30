@@ -12,14 +12,17 @@ test.describe("registering a Persona from the list, on a phone", () => {
     });
 
     test("stays on the list and keeps the Persona", async ({ page }) => {
-        const card = page.getByRole("button", { name: "Jack Frost" });
+        const name = "Jack Frost";
+        const link = page.getByRole("link", { name, exact: true });
+        const personas = page.locator("persona-list > persona");
+        const jackFrost = personas.filter({ has: link });
         const popup = page.getByRole("dialog");
-        const registered = page.getByRole("img", {
+        const registered = jackFrost.getByRole("img", {
             name: "Registered",
             exact: true,
         });
 
-        await card.tap();
+        await jackFrost.getByRole("button").tap();
         await popup.getByRole("button", { name: "Register" }).tap();
 
         await expect(popup).toBeHidden();
