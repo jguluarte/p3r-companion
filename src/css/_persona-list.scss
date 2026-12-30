@@ -11,9 +11,12 @@
 persona-list {
     $tags-column: [tags] minmax(0, 1fr);
     $cell-gap: 12px;
-    $level-width: 22px;
+    $level-width: 15px;
+    $level-gap: 8px;
 
-    $card-and-level: [card] $small-card-width [level] $level-width;
+    // the level sits nearer its card than other cells sit to each other
+    $level-column: $level-width + $level-gap - $cell-gap;
+    $card-and-level: [card] $small-card-width [level] $level-column;
     $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
         [affinities] max-content;
 
@@ -42,7 +45,7 @@ persona-list {
 
     level {
         grid-column: level;
-        text-align: right;
+        justify-self: end;
     }
 
     arcana {
@@ -163,6 +166,8 @@ persona-list {
             level {
                 flex: none;
                 width: $level-width;
+                margin-left: $level-gap - $cell-gap;
+                text-align: right;
             }
 
             > name,
@@ -210,7 +215,7 @@ persona-list {
         }
 
         persona elemental-affinities {
-            $name-start: $small-card-width + $level-width + 2 * $cell-gap;
+            $name-start: $small-card-width + $level-column + 2 * $cell-gap;
 
             position: absolute;
             inset: 0 0 0 $name-start;
