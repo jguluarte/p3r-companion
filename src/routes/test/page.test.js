@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
 import { Timeline } from "@js/schedule/timeline.js";
-import { HIDING_DELAY } from "@components/schedule/completed-filter.svelte.js";
+import { COMPLETED_DELAY } from "@components/schedule/completed-filter.svelte.js";
 import { april21, april22, april28 } from "@js/schedule/test/fixtures.js";
 
 import Schedule from "../+page.svelte";
@@ -128,7 +128,7 @@ describe("with reduced motion, an activity completed on the Schedule", () => {
         renderSchedule();
 
         await fireEvent.click(screen.getByRole("checkbox", floorLabel));
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(screen.queryByRole("checkbox", floorLabel)).toBeNull();
     });
@@ -140,7 +140,7 @@ describe("with reduced motion, an activity completed on the Schedule", () => {
 
         await fireEvent.click(reachFloorBox);
         await fireEvent.click(reachFloorBox);
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(screen.getAllByRole("checkbox", floorLabel)).toHaveLength(1);
     });
@@ -151,10 +151,10 @@ describe("with reduced motion, an activity completed on the Schedule", () => {
         const reachFloorBox = screen.getByRole("checkbox", floorLabel);
 
         await fireEvent.click(reachFloorBox);
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY / 2);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY / 2);
         await fireEvent.click(reachFloorBox);
         await fireEvent.click(reachFloorBox);
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
         expect(screen.getAllByRole("checkbox", floorLabel)).toHaveLength(1);
     });

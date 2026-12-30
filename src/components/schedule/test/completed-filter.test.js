@@ -8,7 +8,10 @@ import {
     april21WithPersonas,
 } from "@js/schedule/test/fixtures.js";
 
-import { CompletedFilter, HIDING_DELAY } from "../completed-filter.svelte.js";
+import {
+    CompletedFilter,
+    COMPLETED_DELAY,
+} from "../completed-filter.svelte.js";
 
 const [stayAwake, reachFloor, reachLevel] = april21.activities;
 const [karaokeSolo] = april22.activities;
@@ -84,31 +87,31 @@ describe("the shown completed, as hiding the last activity is delayed", () => {
         game.activities.complete(reachFloor);
         filter.showCompleted();
 
-        filter.delayHiding(reachLevel);
+        filter.startDelay(reachLevel);
         game.activities.complete(reachLevel);
     });
 
     test("stay shown until the delay ends", () => {
-        vi.advanceTimersByTime(HIDING_DELAY - 1);
+        vi.advanceTimersByTime(COMPLETED_DELAY - 1);
 
         expect(april21.activities.filter(filter.shouldShow)).toHaveLength(3);
     });
 
     test("all leave when it ends", () => {
-        vi.advanceTimersByTime(HIDING_DELAY);
+        vi.advanceTimersByTime(COMPLETED_DELAY);
 
         expect(april21.activities.filter(filter.shouldShow)).toHaveLength(0);
     });
 
     test("stay on the current day until the delay ends", () => {
-        vi.advanceTimersByTime(HIDING_DELAY - 1);
+        vi.advanceTimersByTime(COMPLETED_DELAY - 1);
 
         expect(filter.isCurrentDay(april21)).toBe(true);
         expect(filter.isCurrentDay(april22)).toBe(false);
     });
 
     test("leave the next day as the current one when it ends", () => {
-        vi.advanceTimersByTime(HIDING_DELAY);
+        vi.advanceTimersByTime(COMPLETED_DELAY);
 
         expect(filter.isCurrentDay(april21)).toBe(false);
         expect(filter.isCurrentDay(april22)).toBe(true);
@@ -211,20 +214,20 @@ describe("a completed activity, as its hiding is delayed", () => {
     afterEach(() => vi.useRealTimers());
 
     const completeWithDelay = (activity) => {
-        filter.delayHiding(activity);
+        filter.startDelay(activity);
         game.activities.complete(activity);
     };
 
     test("at the current time of day collapses when the delay ends", () => {
         completeWithDelay(stayAwake);
-        vi.advanceTimersByTime(HIDING_DELAY);
+        vi.advanceTimersByTime(COMPLETED_DELAY);
 
         expect(filter.shouldShow(stayAwake)).toBe(false);
     });
 
     test("ahead of the current time of day stays when it ends", () => {
         completeWithDelay(karaokeSolo);
-        vi.advanceTimersByTime(HIDING_DELAY);
+        vi.advanceTimersByTime(COMPLETED_DELAY);
 
         expect(filter.shouldShow(karaokeSolo)).toBe(true);
     });
@@ -232,7 +235,7 @@ describe("a completed activity, as its hiding is delayed", () => {
     test("keeps a completed activity after it in place until it ends", () => {
         game.activities.complete(reachFloor);
         completeWithDelay(stayAwake);
-        vi.advanceTimersByTime(HIDING_DELAY - 1);
+        vi.advanceTimersByTime(COMPLETED_DELAY - 1);
 
         expect(filter.shouldShow(reachFloor)).toBe(true);
     });
@@ -240,7 +243,7 @@ describe("a completed activity, as its hiding is delayed", () => {
     test("lets that activity collapse when it ends", () => {
         game.activities.complete(reachFloor);
         completeWithDelay(stayAwake);
-        vi.advanceTimersByTime(HIDING_DELAY);
+        vi.advanceTimersByTime(COMPLETED_DELAY);
 
         expect(filter.shouldShow(reachFloor)).toBe(false);
     });

@@ -19,7 +19,7 @@
 
     const { compendium } = page.data.game;
     const completedFilter = getContext(CompletedFilter.key);
-    const { delayHiding, isDelayed, shouldShowCompleted } = completedFilter;
+    const { startDelay, isDelayed, shouldShowCompleted } = completedFilter;
 
     let acquired = $state.raw([]);
     let showAcquired = $state(false);
@@ -48,7 +48,7 @@
         acquired = activity.personas.map(byName).filter(inCompendium);
     });
 
-    const onchange = () => delayHiding(activity);
+    const onchange = () => startDelay(activity);
     const onclick = () => showAcquired = !showAcquired;
 </script>
 

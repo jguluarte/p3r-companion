@@ -26,14 +26,15 @@
 
     const details = $derived(activity.answers ? answers : children);
     const isCompleted = $derived(game.isCompleted(activity));
+    const isDelayed = $derived(completedFilter.isDelayed(activity));
 
     // an activity with its own box disabled is completed by the boxes under it
-    const shouldShowDetails = $derived(!isCompleted || disabled);
+    const shouldShowDetails = $derived(!isCompleted || isDelayed || disabled);
 
     function onchange(event) {
         const isChecked = event.currentTarget?.checked;
 
-        if (isChecked) completedFilter.delayHiding(activity);
+        if (isChecked) completedFilter.startDelay(activity);
 
         isChecked
             ? game.activities.complete(activity)
@@ -46,7 +47,11 @@
 {/snippet}
 
 <activity
-    class={[flags, story && "story", isCompleted && "completed"]}
+    class={[
+        flags,
+        story && "story",
+        isCompleted && !isDelayed && "completed",
+    ]}
     data-type={activity.type}
     data-arcana={activity.arcana}
     out:collapse
