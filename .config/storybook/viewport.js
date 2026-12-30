@@ -6,7 +6,7 @@ const { iphone14pro, ipad11p } = INITIAL_VIEWPORTS;
 const computer = {
     name: "Computer",
     type: "desktop",
-    styles: { width: "1440px", height: "900px" },
+    styles: { width: "100%", height: "100%" },
 };
 
 const viewport = { options: { iphone14pro, ipad11p, computer } };
