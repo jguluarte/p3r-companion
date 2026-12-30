@@ -1,4 +1,5 @@
 @use "sass:list";
+@use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
 @use "opacities" as OPACITY;
@@ -6,10 +7,35 @@
 @use "surfaces" as *;
 @use "icons" as *;
 
+$arcana-numerals: (
+    "fool": "0",
+    "magician": "I",
+    "priestess": "II",
+    "empress": "III",
+    "emperor": "IV",
+    "hierophant": "V",
+    "lovers": "VI",
+    "chariot": "VII",
+    "justice": "VIII",
+    "hermit": "IX",
+    "fortune": "X",
+    "strength": "XI",
+    "hanged man": "XII",
+    "death": "XIII",
+    "temperance": "XIV",
+    "devil": "XV",
+    "tower": "XVI",
+    "star": "XVII",
+    "moon": "XVIII",
+    "sun": "XIX",
+    "judgement": "XX",
+);
+
 @each $arcana, $color in COLOR.$arcana-colors {
     [data-arcana="#{$arcana}"] {
         --arcana-color: #{$color};
         --arcana-emblem: #{icon-file("arcana/#{$arcana}")};
+        --arcana-numeral: "#{map.get($arcana-numerals, $arcana)}";
     }
 }
 
