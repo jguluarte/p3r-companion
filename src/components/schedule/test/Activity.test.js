@@ -23,6 +23,11 @@ import {
 
 import Activity from "@components/schedule/activities/Activity.svelte";
 
+const { kazushi, goIntoBookworms } = fixture;
+const chariotRank1 = new model.Social({ ...kazushi, rank: 1 });
+const hierophantRank1 = new model.Social({ ...goIntoBookworms, rank: 1 });
+const bondRankUps = [chariotRank1, hierophantRank1];
+
 const schedule = fixture.april21.activities;
 const arcanaChart = await loadArcanaChartFromYAML();
 
@@ -33,7 +38,7 @@ vi.mock("$app/state", () => ({ page }));
 let context;
 
 beforeEach(() => (page.data.personas = personas));
-beforeEach(() => (page.data.game = new Game({ schedule })));
+beforeEach(() => (page.data.game = new Game({ schedule, bondRankUps })));
 beforeEach(() => (context = filterContext(page.data.game)));
 
 afterEach(cleanup);
@@ -126,6 +131,7 @@ describe("an activity", () => {
     });
 
     test("for a Social Link carries its Arcana for the stylesheet", () => {
+        page.data.game.activities.complete(chariotRank1);
         render(Activity, { props: { activity: fixture.kazushi } });
 
         const name = "chariot Kazushi → chariot 3";
@@ -174,6 +180,42 @@ describe("an activity", () => {
         render(Activity, { props: { activity: fixture.washDishes } });
 
         const name = "cafe charm courage strip mall Part-time job";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+});
+
+describe("a Social Link's Arcana tag", () => {
+    test("is left out before its bond is at rank 1", () => {
+        render(Activity, { props: { activity: goIntoBookworms } });
+
+        const name = "strip mall Go into Bookworms";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("is shown on the activity that takes its bond to rank 1", () => {
+        render(Activity, { props: { activity: hierophantRank1 } });
+
+        const name = "hierophant strip mall Go into Bookworms → hierophant 1";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("is shown once its bond is at rank 1", () => {
+        page.data.game.activities.complete(hierophantRank1);
+        render(Activity, { props: { activity: goIntoBookworms } });
+
+        const name = "hierophant strip mall Go into Bookworms";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("is shown before rank 1 with all Social Bonds shown", () => {
+        page.data.game.settings.spoilers.shouldShowAllSocial = true;
+        render(Activity, { props: { activity: goIntoBookworms } });
+
+        const name = "hierophant strip mall Go into Bookworms";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -268,6 +310,8 @@ describe("an activity's answers", () => {
 });
 
 describe("a completed activity", () => {
+    beforeEach(() => page.data.game.activities.complete(chariotRank1));
+
     test("shows its first row", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi }, context });
@@ -310,6 +354,7 @@ describe("an activity completed on the Schedule", () => {
 
     const getCheckbox = () => screen.getByRole("checkbox", { name });
 
+    beforeEach(() => page.data.game.activities.complete(chariotRank1));
     beforeEach(() => setLessMotion(true));
     beforeEach(() => vi.useFakeTimers());
 

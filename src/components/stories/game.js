@@ -10,6 +10,7 @@ export function prepareGame(gameData) {
             personas: [...data.personas.values()],
             skills: [...data.skills.values()],
             schedule: data.timeline.activities,
+            bondRankUps: data.timeline.bondRankUps,
             ...gameData,
             saveFile,
         });

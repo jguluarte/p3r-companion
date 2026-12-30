@@ -6,6 +6,8 @@
         raw,
         createDay,
         findScheduleDay,
+        scheduleEntries,
+        createScheduleDay,
     } from "@js/schedule/test/fixtures.js";
 
     import { renderDays } from "./Activity.stories.svelte";
@@ -14,7 +16,8 @@
     const { Story } = defineMeta({
         title: "schedule/activity/bond",
         render: renderDays,
-        ...defaultView(),
+        beforeEach: prepareGame(),
+        ...defaultView({ save: { show_all_social: true } }),
     });
 
     const isBond = ({ arcana, story }) => arcana && !story;
@@ -27,6 +30,16 @@
     const defaultDay = findBondDay(({ rank, answers }) => !rank && !answers);
     const rankUp = findBondDay(({ rank, answers }) => rank && !answers);
 
+    const april25 = new Date("2009-04-25");
+
+    const isApril25Bond = ({ date, rawActivity }) =>
+        date.getTime() === april25.getTime() && isBond(rawActivity);
+
+    const hierophantDay = createScheduleDay(
+        ...scheduleEntries.filter(isApril25Bond),
+    );
+    const noBondsShown = { save: { show_all_social: false } };
+
     const answers = findBondDay(({ answers }) => answers);
     const [activity] = answers.activities;
     const [firstAnswer] = activity.answers;
@@ -38,6 +51,11 @@
 
 <Story name="Default" args={{ days: [defaultDay] }} />
 <Story name="Rank up" args={{ days: [rankUp] }} />
+<Story
+    name="!game.hasBond('hierophant')"
+    args={{ days: [hierophantDay] }}
+    parameters={noBondsShown}
+/>
 <Story name="Answers" args={{ days: [answers] }} />
 <Story
     name="An answer given"
