@@ -11,8 +11,6 @@
 @use "tags" as *;
 @use "arcana" as *;
 
-$persona-hold: 2s;
-
 $completed-line-zoom: 0.75;
 
 @mixin shrinks-when($done) {
@@ -24,6 +22,10 @@ $completed-line-zoom: 0.75;
         zoom: $completed-line-zoom;
         filter: grayscale(1);
     }
+}
+
+@mixin stays-in-flow {
+    position: static !important;
 }
 
 @function typed($types) {
@@ -451,33 +453,31 @@ month {
 
         persona {
             display: grid;
-            grid-template-rows: minmax(0, 1fr);
+
+            @include stays-in-flow;
 
             label {
                 align-items: center;
-                transform-origin: top left;
+
+                a {
+                    font-weight: 600;
+                    color: COLOR.$text-bright;
+
+                    @include finger-pressable;
+                }
+
+                level {
+                    @include field-label;
+                    white-space: nowrap;
+                }
             }
 
             text {
                 font-size: $font-size-compact;
             }
 
-            a {
-                font-weight: 600;
-                color: COLOR.$text-bright;
-
-                @include finger-pressable;
-            }
-
-            level {
-                @include field-label;
-                white-space: nowrap;
-            }
-
-            &:has(input[aria-disabled="true"]) {
-                label {
-                    cursor: default;
-                }
+            label:has(input[aria-disabled="true"]) {
+                cursor: default;
 
                 input {
                     border-style: dashed;
@@ -520,30 +520,6 @@ month {
                 padding-bottom: $row-inset;
 
                 @include description;
-            }
-        }
-
-        personas:not(.show-acquired) persona {
-            &.acquired:has(input:checked) {
-                display: none;
-            }
-
-            &:not(.acquired):has(input:checked) {
-                grid-template-rows: minmax(0, 0fr);
-                transition-property: grid-template-rows;
-
-                &,
-                label {
-                    transition-delay: $persona-hold;
-
-                    transition-duration: var(--duration-long);
-                }
-
-                label {
-                    opacity: 0;
-                    scale: 0;
-                    transition-property: opacity, scale;
-                }
             }
         }
 

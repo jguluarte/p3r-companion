@@ -31,6 +31,48 @@ test.describe("a new game", () => {
         await expect(checkbox).toBeChecked();
     });
 
+    test("slides a completed Persona to the end", async ({ page }) => {
+        const personas = page.locator("personas").first().locator("persona");
+        const pixie = personas.filter({ hasText: "Pixie" });
+        const showCompleted = { name: "Show completed activities" };
+
+        const isLastSliding = () => {
+            const last = document.querySelector("personas > :last-child");
+
+            return last.getAnimations().length > 0;
+        };
+
+        await page.getByRole("button", { name: "Settings" }).click();
+        await page.getByRole("switch", showCompleted).check();
+        await page.keyboard.press("Escape");
+
+        await pixie.getByRole("checkbox").check();
+        await expect(personas.last()).not.toContainText("Pixie");
+
+        await page.waitForFunction(isLastSliding);
+        await expect(personas.last()).toContainText("Pixie");
+    });
+
+    test("collapses an entry with its last Persona", async ({ page }) => {
+        const entry = page.locator("activity:has(personas)").first();
+        const personas = entry.locator("persona");
+        const checkboxes = await personas.getByRole("checkbox").all();
+
+        const findCollapsing = () => {
+            const collapsing = [...document.querySelectorAll("[inert]")];
+            const names = collapsing.map(({ localName }) => localName);
+
+            return names.length > 0 && names;
+        };
+
+        for (const checkbox of checkboxes) await checkbox.check();
+        await expect(personas).toHaveCount(checkboxes.length);
+
+        const collapsing = await page.waitForFunction(findCollapsing);
+
+        expect(await collapsing.jsonValue()).toEqual(["activity"]);
+    });
+
     test("keeps its save as the open tab scrolls up", async ({ page }) => {
         const firstDay = page.locator("month day date").first();
         const firstActivity = page.locator("activity").first();
@@ -185,6 +227,36 @@ test.describe("a new game", () => {
             const shown = (await opacities()).filter((opacity) => opacity > 0);
 
             expect(shown).toEqual([]);
+        });
+
+        test("collapses completed Personas together", async ({ page }) => {
+            const personas = page.locator("personas").first();
+            const checkbox = (name) => personas.getByRole("checkbox", { name });
+
+            const measureCollapse = () => {
+                const list = document.querySelector("personas");
+                const collapsing = list.querySelectorAll("persona[inert]");
+                const bottom = (e) => e.getBoundingClientRect().bottom;
+
+                return (
+                    collapsing.length > 0 && {
+                        names: [...collapsing].map(
+                            (e) => e.querySelector("a").textContent,
+                        ),
+                        gap: bottom(list) - bottom(list.lastElementChild),
+                    }
+                );
+            };
+
+            await checkbox("Ara Mitama").check();
+            await page.waitForTimeout(1_500);
+            await checkbox("Pixie").check();
+
+            const collapse = await page.waitForFunction(measureCollapse);
+            const { names, gap } = await collapse.jsonValue();
+
+            expect(names).toEqual(["Ara Mitama", "Pixie"]);
+            expect(gap).toBeCloseTo(0, 0);
         });
 
         test("shows the small screen title once scrolled", async ({ page }) => {

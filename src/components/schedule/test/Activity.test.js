@@ -16,7 +16,7 @@ import * as model from "@js/schedule/activity.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
-import { CompletedFilter } from "../completed-filter.svelte.js";
+import { CompletedFilter, HIDING_DELAY } from "../completed-filter.svelte.js";
 
 import Activity from "@components/schedule/activities/Activity.svelte";
 
@@ -38,8 +38,11 @@ afterEach(cleanup);
 const getPixieCheckbox = () =>
     screen.getByRole("checkbox", { name: "Pixie Lvl 2" });
 
-const isAcquired = (checkbox) =>
-    checkbox.closest("persona").matches(".acquired");
+const getNekomataCheckbox = () =>
+    screen.getByRole("checkbox", { name: "Nekomata Lvl 3" });
+
+const listNames = () =>
+    screen.queryAllByRole("link").map((link) => link.textContent);
 
 const getIngredients = (name) => screen.getByRole("dialog", { name });
 
@@ -434,6 +437,7 @@ describe("a fusion activity", () => {
     });
 
     test("keeps a registered Persona checked without its ingredients", () => {
+        page.data.game.settings.shouldShowCompleted = true;
         page.data.game.compendium.register(personas.get("Jack Frost"));
 
         render(Activity, { props: { activity }, context });
@@ -526,6 +530,7 @@ describe("a Persona on an activity", () => {
 
 describe("a Persona's checkbox", () => {
     test("is checked once the Persona is registered", () => {
+        page.data.game.settings.shouldShowCompleted = true;
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -545,7 +550,7 @@ describe("a Persona's checkbox", () => {
         expect(page.data.game.compendium.has(pixie)).toBe(true);
     });
 
-    test("keeps its activity on the Schedule while its row closes", async () => {
+    test("keeps its activity on the Schedule when it's checked", async () => {
         const completedFilter = context.get(CompletedFilter.key);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -555,6 +560,7 @@ describe("a Persona's checkbox", () => {
     });
 
     test("unregisters the Persona when it's cleared", async () => {
+        page.data.game.settings.shouldShowCompleted = true;
         page.data.game.compendium.register(pixie);
 
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -582,38 +588,146 @@ describe("a Persona's checkbox", () => {
     });
 });
 
-describe("a Persona with a checked checkbox", () => {
-    test("is acquired from the start when it's registered", () => {
+describe("the Personas on an activity, with completed hidden", () => {
+    const { device } = window.happyDOM.settings;
+    const activity = fixture.havePixieAndNekomata;
+
+    beforeEach(() => (device.prefersReducedMotion = "reduce"));
+    beforeEach(() => vi.useFakeTimers());
+
+    afterEach(async () => {
+        await vi.runAllTimersAsync();
+        vi.useRealTimers();
+
+        device.prefersReducedMotion = "no-preference";
+    });
+
+    test("leave out the registered ones", () => {
         page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
 
-        render(Activity, { props: { activity: fixture.havePixie }, context });
-
-        expect(isAcquired(getPixieCheckbox())).toBe(true);
+        expect(listNames()).toEqual(["Nekomata"]);
     });
 
-    test("isn't acquired until its row has closed", async () => {
-        render(Activity, { props: { activity: fixture.havePixie }, context });
+    test("stay in place until the delay after a check ends", async () => {
+        render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
 
-        expect(isAcquired(getPixieCheckbox())).toBe(false);
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
 
-    test("is acquired once its row has closed", async () => {
-        render(Activity, { props: { activity: fixture.havePixie }, context });
+    test("lose a checked one once the delay ends", async () => {
+        render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await fireEvent.transitionEnd(getPixieCheckbox().closest("persona"));
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
 
-        expect(isAcquired(getPixieCheckbox())).toBe(true);
+        expect(listNames()).toEqual(["Nekomata"]);
     });
 
-    test("is not acquired when only its label has shrunk", async () => {
-        render(Activity, { props: { activity: fixture.havePixie }, context });
+    test("stay in place when a check is undone in time", async () => {
+        render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await fireEvent.transitionEnd(getPixieCheckbox().closest("label"));
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY / 2);
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
 
-        expect(isAcquired(getPixieCheckbox())).toBe(false);
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+    });
+
+    test("stay in place a whole delay after a second check", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await fireEvent.click(getNekomataCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+    });
+
+    test("lose both checked ones once the delay ends", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await fireEvent.click(getNekomataCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+
+        expect(listNames()).toEqual([]);
+    });
+});
+
+describe("the Personas on an activity, with completed shown", () => {
+    const activity = fixture.havePixieAndNekomata;
+
+    beforeEach(() => (page.data.game.settings.shouldShowCompleted = true));
+
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    test("are in the activity's order", () => {
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+    });
+
+    test("have the registered ones last", () => {
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+    });
+
+    test("stay in place until the delay after a check ends", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+    });
+
+    test("move a checked one last once the delay ends", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+
+        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+    });
+
+    test("stay in place when a check is undone in time", async () => {
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY / 2);
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+    });
+
+    test("stay in place until the delay after a clear ends", async () => {
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+
+        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+    });
+
+    test("move a cleared one back once the delay ends", async () => {
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
 });

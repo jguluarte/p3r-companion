@@ -1,9 +1,10 @@
+import { flip } from "svelte/animate";
 import { slide } from "svelte/transition";
 import { SvelteMap } from "svelte/reactivity";
 import { prefersReducedMotion } from "svelte/motion";
 
 export const HIDING_DELAY = 2_000;
-const COLLAPSE_DURATION = 300;
+const ANIMATION_DURATION = 300;
 
 export class CompletedFilter {
     static key = Symbol("CompletedFilter");
@@ -23,13 +24,14 @@ export class CompletedFilter {
         this.#timeouts.set(activity, setTimeout(endDelay, HIDING_DELAY));
     };
 
+    isDelayed = (activity) => this.#timeouts.has(activity);
+
     shouldShow = (activity) => {
         const isIncomplete = !this.#isCompleted(activity);
-        const isDelayed = this.#timeouts.has(activity);
 
         return (
             isIncomplete ||
-            isDelayed ||
+            this.isDelayed(activity) ||
             this.#shouldStayInPlace(activity) ||
             this.shouldShowCompleted(activity)
         );
@@ -109,5 +111,11 @@ export class CompletedFilter {
 export function collapse(element) {
     if (prefersReducedMotion.current) return { duration: 0 };
 
-    return slide(element, { duration: COLLAPSE_DURATION });
+    return slide(element, { duration: ANIMATION_DURATION });
+}
+
+export function reorder(element, positions) {
+    if (prefersReducedMotion.current) return { duration: 0 };
+
+    return flip(element, positions, { duration: ANIMATION_DURATION });
 }
