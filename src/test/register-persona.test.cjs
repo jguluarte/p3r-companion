@@ -68,7 +68,9 @@ test.describe("registering a Persona from the list, on a phone", () => {
         await persona.getByRole("button").tap();
         await popup.getByRole("button", { name: "Register" }).tap();
 
-        await expect(persona.getByRole("link")).toBeFocused();
+        await expect(
+            persona.getByRole("img", { name: "Registered", exact: true }),
+        ).toBeFocused();
         expect(await scrollTop()).toBe(scrolledTo);
     });
 });

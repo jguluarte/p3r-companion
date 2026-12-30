@@ -219,6 +219,14 @@
             }
         }
 
+        async test_buttons_can_be_pressed() {
+            for (const button of this.buttons) {
+                await this.subTest(button.textContent, async () => {
+                    await expect(button).toBeHoverable();
+                });
+            }
+        }
+
         async test_button_labels_fit_on_one_line() {
             await expect(this.buttons).toHaveLength(2);
 

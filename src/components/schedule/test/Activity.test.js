@@ -524,6 +524,23 @@ describe("a Persona on an activity", () => {
     });
 });
 
+describe("a Persona's card on an activity", () => {
+    test("has no button", () => {
+        render(Activity, { props: { activity: fixture.havePixie }, context });
+
+        expect(screen.queryByRole("button", { hidden: true })).toBeNull();
+    });
+
+    test("registers the Persona through its checkbox when pressed", async () => {
+        render(Activity, { props: { activity: fixture.havePixie }, context });
+
+        await fireEvent.click(screen.getByTitle("Not registered"));
+
+        expect(getPixieCheckbox().checked).toBe(true);
+        expect(page.data.game.compendium.has(pixie)).toBe(true);
+    });
+});
+
 describe("a Persona's checkbox", () => {
     test("is checked once the Persona is registered", () => {
         page.data.game.compendium.register(pixie);
