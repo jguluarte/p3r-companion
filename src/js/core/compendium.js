@@ -16,6 +16,7 @@ export class Compendium {
 
     #normalFusion;
     #unlocked;
+    #ownedDLCPersonas = () => [];
 
     constructor(personas, save) {
         this.#personas = new SvelteSet(personas);
@@ -27,8 +28,18 @@ export class Compendium {
         this.#unlocked = unlocked;
     }
 
+    setUpDLC(ownedDLCPersonas) {
+        this.#ownedDLCPersonas = ownedDLCPersonas;
+    }
+
     has(persona) {
-        return this.#personas.has(persona.name);
+        return this.#isRegistered(persona.name);
+    }
+
+    #isRegistered(name) {
+        if (this.#personas.has(name)) return true;
+
+        return this.#ownedDLCPersonas().some((p) => p.name === name);
     }
 
     register(persona) {
@@ -42,11 +53,11 @@ export class Compendium {
     }
 
     hasEvery(names) {
-        return names.every((name) => this.#personas.has(name));
+        return names.every((name) => this.#isRegistered(name));
     }
 
     countRegistered(names) {
-        return names.filter((name) => this.#personas.has(name)).length;
+        return names.filter((name) => this.#isRegistered(name)).length;
     }
 
     formulaFor(persona, fusable = this.#unlocked()) {
