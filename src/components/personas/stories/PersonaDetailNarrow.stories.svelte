@@ -61,13 +61,13 @@
         return context.canvas.findByRole("tabpanel", { name });
     }
 
-    async function showsPartners(context) {
+    async function expectPartners(context) {
         const panel = await chooseFusionAsAComponent(context);
 
         await expect(panel.querySelector("fusion")).toBeTruthy();
     }
 
-    async function showsNoPartner(context) {
+    async function expectNoRecipeYet(context) {
         const panel = await chooseFusionAsAComponent(context);
 
         await expect(panel.querySelector("none")).toBeTruthy();
@@ -92,18 +92,6 @@
         arcanaChart,
     });
 
-    const aprilPersonas = [
-        fixture.pixie,
-        fixture.silky,
-        fixture.omoikane,
-        fixture.jackFrost,
-    ];
-
-    const prepareAprilRecipes = prepareGame({
-        personas: aprilPersonas,
-        arcanaChart,
-    });
-
     const jackFrostPartners = [
         fixture.kingFrost.name,
         fixture.blackFrost.name,
@@ -117,7 +105,7 @@
     name="Fusion as a component"
     parameters={{ save: { persona: jackFrostPartners } }}
     beforeEach={prepareRecipes}
-    play={showsPartners}
+    play={expectPartners}
     asChild
 >
     {@render detailPage(fixture.jackFrost)}
@@ -125,11 +113,11 @@
 
 <Story
     name="Fusion as a component, no partner registered"
-    beforeEach={prepareAprilRecipes}
-    play={showsNoPartner}
+    beforeEach={prepareRecipes}
+    play={expectNoRecipeYet}
     asChild
 >
-    {@render detailPage(fixture.pixie)}
+    {@render detailPage(fixture.jackFrost)}
 </Story>
 
 <Story

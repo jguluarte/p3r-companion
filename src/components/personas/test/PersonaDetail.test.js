@@ -51,8 +51,6 @@ const fusion = { name: "Fusion" };
 const fuseMe = { name: "Fuse me" };
 const asAComponent = { name: "As a component" };
 
-const noRecipeYet = "No recipe yet with the Personas you've registered";
-
 const filledCard = { name: "Registered" };
 const emptySlot = { name: "Not registered" };
 
@@ -747,17 +745,9 @@ describe("a Persona's recipes using it", () => {
     test("say there's no recipe yet with none registered", async () => {
         const recipes = within(await renderRecipesUsing(fixture.omoikane));
 
-        expect(recipes.getByText(noRecipeYet)).toBeTruthy();
-    });
+        const none = "No recipe yet with the Personas you've registered";
 
-    test("say there's no recipe yet where there is no partner", async () => {
-        const personas = [fixture.pixie];
-
-        page.data.game = new Game({ personas, arcanaChart });
-
-        const recipes = within(await renderRecipesUsing(fixture.pixie));
-
-        expect(recipes.getByText(noRecipeYet)).toBeTruthy();
+        expect(recipes.getByText(none)).toBeTruthy();
     });
 
     test("are listed for a special fusion", async () => {

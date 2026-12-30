@@ -210,7 +210,7 @@ describe("the compendium's recipes using a Persona", () => {
         expect(compendium.recipesUsing(pixie)).toEqual([]);
     });
 
-    test("hold each partner given with their result", () => {
+    test("hold each registered partner among those given", () => {
         const fusable = [pixie, nekomata, omoikane, jackFrost];
         const compendium = new Compendium(["Omoikane"], vi.fn());
 
