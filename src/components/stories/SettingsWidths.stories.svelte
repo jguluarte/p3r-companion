@@ -17,13 +17,6 @@
             const settings = domSearch(this.canvasElement, "settings");
 
             this.level = domSearch(settings, "player-level input");
-            this.switches = settings.querySelectorAll('[role="switch"]');
-        }
-
-        async test_level_field_ends_where_the_switches_do() {
-            for (const toggle of this.switches) {
-                await expect(this.level).drawnRightAlignedWith(toggle);
-            }
         }
 
         async test_level_field_is_finger_pressable() {

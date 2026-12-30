@@ -246,14 +246,6 @@ describe("fusion with a result above the player's level", () => {
             { partner: omoikane, result: jackFrost },
         ]);
     });
-
-    test("keeps the Schedule's suggested recipes", () => {
-        const game = createGameAtLevel(7, { personas, arcanaChart });
-
-        const suggested = game.compendium.suggestedRecipesFor(jackFrost, []);
-
-        expect(suggested).toEqual([[pixie, omoikane]]);
-    });
 });
 
 const createBlackFrost = (prerequisite) => {

@@ -46,13 +46,8 @@
         data: { timeline },
     };
     export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
-    export { chooseFusion };
 
     const atLevel5 = { save: { player_level: 5 } };
-
-    function chooseFusion({ canvas }) {
-        canvas.getByRole("tab", { name: "Fusion", hidden: true }).click();
-    }
 
     async function loadGame({ parameters }) {
         const { data } = parameters.page;
@@ -89,7 +84,6 @@
             "detailPage",
             "loadGame",
             "jackFrostWithPrerequisites",
-            "chooseFusion",
         ],
         component: PersonaDetail,
         render: renderPage,
@@ -127,16 +121,14 @@
 
 <Story name="Default" decorators={[defaultViewport]} />
 
-<Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
+<Story
+    name="Unmet prerequisites"
+    parameters={atLevel5}
+    decorators={[defaultViewport]}
+    asChild
+>
     {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
-
-<Story
-    name="settings.playerLevel = 5;"
-    parameters={atLevel5}
-    play={chooseFusion}
-    decorators={[defaultViewport]}
-/>
 
 <Story name="All Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>

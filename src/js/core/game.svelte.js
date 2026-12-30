@@ -1,7 +1,6 @@
 import { SaveFile } from "./storage.svelte.js";
 import { everyDLC, dlcWithId } from "@js/dlc/dlc.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
-import { MAX_LEVEL } from "@constants";
 
 const byArcana = ({ arcana }) => arcana;
 
@@ -30,8 +29,10 @@ export class Game {
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
 
+        this.personas = $derived(
+            personas.filter(this.#hasPersonaPrerequisites),
+        );
         this.#unlocked = $derived(personas.filter(this.#isUnlocked));
-        this.personas = $derived(this.#unlocked.filter(this.#isWithinLevel));
 
         this.skills = $derived(skills.filter(this.#hasSkillPrerequisites));
 
@@ -70,7 +71,9 @@ export class Game {
     };
 
     hasReachedLevel = (level) => {
-        return level <= (this.settings.playerLevel ?? MAX_LEVEL);
+        const { playerLevel } = this.settings;
+
+        return !playerLevel || level <= playerLevel;
     };
 
     #meets = {
@@ -104,24 +107,24 @@ export class Game {
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
 
-    hasEveryPersona = (personas) =>
+    areAvailable = (personas) =>
         personas.every((persona) => this.personas.includes(persona));
 
-    #isUnlocked = (persona) => {
+    #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 
         if (shouldShowAllPersonas) return this.#hasRequiredDLC(persona);
         if (persona.isDLC) return this.#hasRequiredDLC(persona);
 
-        const { level, ...unlocks } = persona.prerequisites;
-
-        return this.hasMetPrerequisites({ prerequisites: unlocks });
+        return this.hasMetPrerequisites(persona);
     };
 
-    #isWithinLevel = ({ prerequisites: { level } }) => {
-        if (this.settings.spoilers.shouldShowAllPersonas) return true;
+    #isUnlocked = (persona) => {
+        if (this.#hasPersonaPrerequisites(persona)) return true;
 
-        return !level || this.hasReachedLevel(level);
+        const unmet = Object.keys(this.unmetPrerequisites(persona));
+
+        return unmet.every((type) => type === "level");
     };
 
     #hasSkillPrerequisites = (skill) => {

@@ -12,9 +12,8 @@
 
 <FusionGroup
     title="Fuse me"
-    recipes={compendium.formulaFor(persona).filter(game.hasEveryPersona)}
+    recipes={compendium.formulaFor(persona).filter(game.areAvailable)}
     filterBy={(pair) => pair}
-    none="No recipe yet for your level and the Personas you've unlocked"
     {...panel}
 >
 

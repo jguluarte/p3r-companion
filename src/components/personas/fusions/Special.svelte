@@ -13,8 +13,7 @@
 <FusionGroup
     title="Fuse me"
     intro="To fuse, you need the following:"
-    recipes={compendium.formulaFor(persona).filter(game.hasEveryPersona)}
-    none="No recipe yet for your level and the Personas you've unlocked"
+    recipes={compendium.formulaFor(persona).filter(game.areAvailable)}
     {...panel}
 >
 

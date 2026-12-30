@@ -16,7 +16,6 @@
         renderPage,
         personaPage,
         loadGame,
-        chooseFusion,
         jackFrostWithPrerequisites,
     } from "./PersonaDetail.stories.svelte";
 
@@ -45,6 +44,10 @@
         }, []);
 
         return story();
+    }
+
+    function chooseFusion({ canvas }) {
+        canvas.getByRole("tab", { name: "Fusion", hidden: true }).click();
     }
 
     async function chooseFusionAsAComponent(context) {

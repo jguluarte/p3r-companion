@@ -12,14 +12,13 @@
     const { compendium } = game;
 
     const personasIn = ({ partner, result }) => [partner, result];
-    const isListed = (use) => game.hasEveryPersona(personasIn(use));
+    const isAvailable = (use) => game.areAvailable(personasIn(use));
 </script>
 
 <FusionGroup
     title="As a component"
-    recipes={compendium.recipesUsing(persona).filter(isListed)}
+    recipes={compendium.recipesUsing(persona).filter(isAvailable)}
     filterBy={personasIn}
-    none="No recipe yet for your level and the Personas you've registered"
     {...panel}
 >
 
