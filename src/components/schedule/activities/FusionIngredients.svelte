@@ -28,7 +28,7 @@
     const hide = () => popover.hidePopover();
 
     function hideOnEscape({ key }) {
-        if (isShown && key === "Escape") hide();
+        if (key === "Escape") hide();
     }
 
     function ontoggle({ newState }) {
