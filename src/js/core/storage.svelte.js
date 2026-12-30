@@ -300,7 +300,9 @@ export class SaveFile {
     #account;
 
     constructor({ save, device, account, conflict } = {}) {
-        this.compendium = new Compendium(save?.persona, this.#write);
+        const personas = save?.persona ?? ["Orpheus"];
+
+        this.compendium = new Compendium(personas, this.#write);
         this.activities = new Activities(save?.log, this.#write);
         this.answers = new GivenAnswers(save?.given_answers, this.#write);
         this.dlc = new OwnedDLC(save, this.#write);

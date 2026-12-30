@@ -305,6 +305,7 @@ describe("the game's skills", () => {
         const game = new Game({ skills });
 
         game.activities.complete(theurgyTutorial);
+        game.compendium.unregister(orpheus);
 
         expect(game.skills).toEqual([agi]);
     });
@@ -395,7 +396,7 @@ describe("a DLC's Personas in the game's compendium", () => {
 
         game.dlc.add(p5r);
 
-        expect(game.compendium.personas).toEqual([]);
+        expect(game.compendium.personas).toEqual(["Orpheus"]);
     });
 });
 

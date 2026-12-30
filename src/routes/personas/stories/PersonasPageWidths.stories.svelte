@@ -123,7 +123,9 @@
         }
 
         async test_register_buttons_are_finger_pressable() {
-            for (const { name, registerButton } of this.personas) {
+            const unregistered = this.personas.filter((p) => !p.isRegistered);
+
+            for (const { name, registerButton } of unregistered) {
                 await this.subTest(name.textContent, async () => {
                     await expect(registerButton).toBeFingerPressable();
                     await expect(registerButton).toBeHoverable();
@@ -281,6 +283,10 @@
 
         get level() {
             return domSearch(this.element, "level");
+        }
+
+        get isRegistered() {
+            return this.card.dataset.registered === "true";
         }
 
         get registerButton() {
