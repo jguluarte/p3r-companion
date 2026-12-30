@@ -399,6 +399,24 @@ describe("a DLC's Personas in the game's compendium", () => {
     });
 });
 
+describe("the default Persona in the game's compendium", () => {
+    const orpheus = everyPersona.get("Orpheus");
+    const personas = [orpheus, fixture.pixie];
+
+    test("is the only one registered in a new game", () => {
+        const game = new Game({ personas });
+
+        expect(game.compendium.has(orpheus)).toBe(true);
+        expect(game.compendium.has(fixture.pixie)).toBe(false);
+    });
+
+    test("is left out of what the save writes", () => {
+        const game = new Game({ personas });
+
+        expect(game.compendium.personas).toEqual([]);
+    });
+});
+
 describe("a Persona's unmet prerequisites in the game", () => {
     const bondRankUps = [foolRank1, foolRank2];
 

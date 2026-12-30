@@ -322,4 +322,12 @@ describe("the Personas loaded from personas.yaml", () => {
 
         expect(personas.get("Pixie").name).toBe("Pixie");
     });
+
+    test("have Orpheus as their only default", async () => {
+        const personas = await loadPersonasFromYAML();
+
+        const defaults = [...personas.values()].filter((p) => p.isDefault);
+
+        expect(defaults).toEqual([personas.get("Orpheus")]);
+    });
 });
