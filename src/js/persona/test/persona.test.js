@@ -113,8 +113,12 @@ describe("whether a Persona is DLC", () => {
 });
 
 describe("a Persona's prerequisites", () => {
-    test("are none where the data leaves them unsaid", () => {
-        expect(fixture.jackFrost.prerequisites).toEqual({});
+    test("are only its level where the data leaves them unsaid", () => {
+        expect(fixture.jackFrost.prerequisites).toEqual({ level: 8 });
+    });
+
+    test("leave the level out for a DLC's Persona", () => {
+        expect(fixture.arsene.prerequisites).toEqual({ dlc: "p5r-1" });
     });
 
     test("are refused in a type the game doesn't have", () => {

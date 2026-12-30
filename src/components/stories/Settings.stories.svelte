@@ -26,6 +26,7 @@
         ...defaultView(),
     });
 
+    const atLevel5 = { save: { player_level: 5 } };
     const showingCompleted = { save: { show_completed: true } };
     const showingDLCPersonas = { save: { show_dlc_personas: true } };
     const showingAll = { save: { show_all: true } };
@@ -45,6 +46,8 @@
 {/snippet}
 
 <Story name="Default" />
+
+<Story name="settings.playerLevel = 5;" parameters={atLevel5} />
 
 <Story
     name="settings.shouldShowCompleted = true;"

@@ -25,6 +25,12 @@ class Box {
         return `<${this.element.localName}>`;
     }
 
+    get drawnRight() {
+        const { borderRightWidth } = getComputedStyle(this.element);
+
+        return this.right - parseFloat(borderRightWidth);
+    }
+
     get width() {
         return this.right - this.left;
     }
@@ -215,6 +221,21 @@ expect.extend({
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
             message: () => `${box.name} ends ${end}`,
+        };
+    },
+
+    // an input box draws itself inside a clear border a finger can press
+    drawnRightAlignedWith(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const offset = box.drawnRight - otherBox.drawnRight;
+        const side = offset > 0 ? "past" : "before";
+        const end = `${px(offset)} ${side} ${otherBox.name}'s right edge`;
+
+        return {
+            pass: Math.abs(offset) <= HALF_PIXEL,
+            message: () => `${box.name} draws to ${end}`,
         };
     },
 

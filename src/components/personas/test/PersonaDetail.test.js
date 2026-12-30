@@ -529,6 +529,14 @@ describe("a Persona's unmet prerequisites", () => {
         expect(prerequisite.classList.contains("completed")).toBe(false);
     });
 
+    test("name a level above the player's, with theirs", async () => {
+        page.data.game.settings.playerLevel = 5;
+
+        const panel = await renderPrerequisites(fixture.jackFrost);
+
+        expect(within(panel).getByText("Level 8, now 5")).toBeTruthy();
+    });
+
     test("name a bond below its rank, with the rank it is at", async () => {
         const { foolRank1, foolRank2 } = schedule;
         const game = new Game({ bondRankUps: [foolRank1, foolRank2] });
