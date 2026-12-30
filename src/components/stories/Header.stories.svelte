@@ -22,7 +22,7 @@
         component: Header,
         render: renderHeader,
         args: { showActiveSchedule() {} },
-        ...defaultView(),
+        ...defaultView({ save: { player_level: 8 } }),
     });
 
     const showingSchedulePage = {

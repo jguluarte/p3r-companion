@@ -257,7 +257,7 @@
         render: renderPage,
         beforeEach: loadGame,
         decorators: [defaultViewport],
-        ...defaultView({ page: skillPage, save: { player_level: 8 } }),
+        ...defaultView({ page: skillPage }),
     });
 </script>
 

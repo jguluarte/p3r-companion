@@ -5,7 +5,7 @@
 
     import { page } from "$app/state";
 
-    import { MAX_LEVEL, RESISTIBLE_ELEMENT } from "@constants";
+    import { RESISTIBLE_ELEMENT } from "@constants";
     import { Persona } from "@js/persona/persona.js";
     import { defaultView, defaultViewport } from "@viewport";
 
@@ -316,10 +316,7 @@
         render: renderPage,
         beforeEach: loadGame,
         decorators: [defaultViewport],
-        ...defaultView({
-            page: personasPage,
-            save: { player_level: MAX_LEVEL },
-        }),
+        ...defaultView({ page: personasPage }),
     });
 </script>
 

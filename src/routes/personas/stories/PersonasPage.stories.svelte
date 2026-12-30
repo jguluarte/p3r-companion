@@ -45,7 +45,7 @@
         ],
         render: renderPage,
         beforeEach: loadGame,
-        ...defaultView({ page: personasPage, save: { player_level: 8 } }),
+        ...defaultView({ page: personasPage }),
     });
 
     const atLevel5 = { save: { player_level: 5 } };

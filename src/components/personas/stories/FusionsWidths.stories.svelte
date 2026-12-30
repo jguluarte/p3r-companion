@@ -5,7 +5,6 @@
 
     import { page } from "$app/state";
 
-    import { MAX_LEVEL } from "@constants";
     import { Persona } from "@js/persona/persona.js";
     import { NormalFusion } from "@js/fusion/fusion.js";
     import { defaultView, defaultViewport } from "@viewport";
@@ -66,9 +65,7 @@
 
     const everyPersonaShown = { save: { show_all_personas: true } };
     const everyName = personas.map(({ name }) => name);
-    const everyPersonaRegistered = {
-        save: { persona: everyName, player_level: MAX_LEVEL },
-    };
+    const everyPersonaRegistered = { save: { persona: everyName } };
 
     class RecipeTestCase extends TestCase {
         constructor(story) {
