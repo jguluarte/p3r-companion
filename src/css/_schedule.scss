@@ -440,18 +440,18 @@ month {
                     border-color: $completed-border-color;
                 }
             }
-        }
 
-        activity:has(> personas) {
-            display: grid;
-            align-items: last baseline;
-            grid-template-columns: auto 1fr;
+            &:has(> personas) {
+                display: grid;
+                align-items: last baseline;
+                grid-template-columns: auto 1fr;
 
-            button {
-                justify-self: start;
+                button {
+                    justify-self: start;
 
-                @include narrower-than(WIDTHS.$phone-wide) {
-                    margin-right: -$dealt-inset;
+                    @include narrower-than(WIDTHS.$phone-wide) {
+                        margin-right: -$dealt-inset;
+                    }
                 }
             }
         }

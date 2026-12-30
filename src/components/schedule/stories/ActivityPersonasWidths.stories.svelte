@@ -101,7 +101,7 @@
     }
 
     class iPhoneTestCase extends ShowCompletedTestCase {
-        async test_button_ends_where_the_days_does() {
+        async test_button_right_aligns_with_day_button() {
             for (const { title, button, dayButton } of this.activities) {
                 await this.subTest(title.textContent, async () => {
                     await expect(button).rightAlignedWith(dayButton);
