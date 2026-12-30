@@ -221,6 +221,32 @@ test.describe("a new game", () => {
         });
     });
 
+    test.describe("on a phone in landscape", () => {
+        test.use({ viewport: devices["iPhone 15 landscape"].viewport });
+
+        test("only closes Settings with a tap on a title", async ({ page }) => {
+            await page.getByRole("link", { name: "Personas" }).click();
+            await page.getByRole("link", { name: "Jack Frost" }).click();
+
+            const moves = page.getByRole("list", { name: "Moves" });
+            const button = page.getByRole("button", { name: "Settings" });
+            const settings = page.getByRole("dialog", { name: "Settings" });
+            const smallScreenTitle = page.locator("small-screen-title");
+            const scrollTop = () => page.evaluate(() => scrollY);
+
+            await moves.scrollIntoViewIfNeeded();
+            await expect(smallScreenTitle).toBeVisible();
+            const scrolledTo = await scrollTop();
+
+            await button.tap();
+            await expect(settings).toBeVisible();
+            await smallScreenTitle.tap({ force: true });
+
+            await expect(settings).toBeHidden();
+            expect(await scrollTop()).toBe(scrolledTo);
+        });
+    });
+
     test.describe("on a phone", () => {
         test.use({ viewport: devices["iPhone 15"].viewport });
 
