@@ -13,9 +13,7 @@
         aria-label="Lower your level"
         disabled={player.level === MIN_LEVEL}
         onclick={lower}
-    >
-        −
-    </button>
+    ></button>
 
     <level role="status" aria-label="Your level">{player.level}</level>
 
@@ -23,7 +21,5 @@
         aria-label="Raise your level"
         disabled={player.level === MAX_LEVEL}
         onclick={raise}
-    >
-        +
-    </button>
+    ></button>
 </player-level>

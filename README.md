@@ -43,8 +43,8 @@ you can't get yet stay hidden until you ask for them.
 
 ### Your level
 
-Your level is in the header, on any page. It starts at 1, and − and + lower and
-raise it.
+Your level is in the header, on any page. It starts at 1, and the chevrons
+beside it lower and raise it.
 
 The Persona list and a skill's learners leave out the Personas above it, and a
 Persona's page shows only the fusions whose Personas are all in that list. The
