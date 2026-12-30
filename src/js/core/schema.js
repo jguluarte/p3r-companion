@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { listify, now } from "@js/utils.js";
-import { ARCANA, MAX_RANK } from "@constants";
+import { ARCANA, MAX_RANK, MAX_LEVEL } from "@constants";
 
 const EmptyArray = z.array(z.string()).default([]);
 
@@ -26,5 +26,6 @@ export const Save = z.object({
     show_all: z.boolean().optional(),
     show_all_personas: z.boolean().optional(),
     show_all_social: z.boolean().optional(),
+    player_level: z.int().min(1).max(MAX_LEVEL).nullish(),
     last_modified: z.iso.datetime().default(now),
 });

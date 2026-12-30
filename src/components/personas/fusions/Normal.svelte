@@ -6,12 +6,13 @@
 
     let   { persona, ...panel } = $props();
 
-    const { compendium } = page.data.game;
+    const { game } = page.data;
+    const { compendium } = game;
 </script>
 
 <FusionGroup
     title="Fuse me"
-    recipes={compendium.formulaFor(persona)}
+    recipes={compendium.formulaFor(persona).filter(game.areAvailable)}
     filterBy={(pair) => pair}
     {...panel}
 >

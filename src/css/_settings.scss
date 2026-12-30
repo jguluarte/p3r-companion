@@ -93,8 +93,9 @@ app-header {
         }
 
         dlc,
-        completed-activities,
-        spoilers {
+        spoilers,
+        player-level,
+        completed-activities {
             display: block;
 
             header {
@@ -119,6 +120,15 @@ app-header {
                     color: COLOR.$text-faint;
                 }
             }
+        }
+
+        player-level input {
+            $level-width: 4ch;
+
+            @include input-box;
+            width: calc($level-width + 2 * ($input-inset + $input-margin));
+            font-size: $font-size-primary;
+            text-align: right;
         }
 
         spoilers label + label {

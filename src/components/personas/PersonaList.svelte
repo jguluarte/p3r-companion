@@ -8,6 +8,7 @@
 
 <persona-list>
     <columns>
+        <level>Lvl</level>
         <heading>Persona</heading>
         <arcana>Arcana</arcana>
 

@@ -9,6 +9,7 @@ export class Game {
 
     #saveFile;
     #rankUpsByArcana;
+    #unlocked;
 
     constructor({
         personas = [],
@@ -31,6 +32,7 @@ export class Game {
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),
         );
+        this.#unlocked = $derived(personas.filter(this.#isUnlocked));
 
         this.skills = $derived(skills.filter(this.#hasSkillPrerequisites));
 
@@ -38,7 +40,7 @@ export class Game {
 
         this.compendium.setUpFusion(
             new NormalFusion(arcanaChart),
-            () => this.personas,
+            () => this.#unlocked,
         );
 
         this.#currentActivity = $derived(
@@ -68,7 +70,14 @@ export class Game {
         return Object.entries(ranks).every(isReached);
     };
 
+    hasReachedLevel = (level) => {
+        const { playerLevel } = this.settings;
+
+        return !playerLevel || level <= playerLevel;
+    };
+
     #meets = {
+        level: this.hasReachedLevel,
         dlc: this.hasDLC,
         activity: this.hasCompletedActivity,
         bonds: this.checkBonds,
@@ -98,6 +107,9 @@ export class Game {
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
 
+    areAvailable = (personas) =>
+        personas.every((persona) => this.personas.includes(persona));
+
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 
@@ -105,6 +117,14 @@ export class Game {
         if (persona.isDLC) return this.#hasRequiredDLC(persona);
 
         return this.hasMetPrerequisites(persona);
+    };
+
+    #isUnlocked = (persona) => {
+        if (this.#hasPersonaPrerequisites(persona)) return true;
+
+        const unmet = Object.keys(this.unmetPrerequisites(persona));
+
+        return unmet.every((type) => type === "level");
     };
 
     #hasSkillPrerequisites = (skill) => {

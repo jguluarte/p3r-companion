@@ -16,8 +16,11 @@
 
     const byLevel = (a, b) => a.level - b.level;
     const isEarly = ({ level }) => level <= 8;
-    const isSpoiler = ({ isDLC, prerequisites }) =>
-        !isDLC && Object.keys(prerequisites).length > 0;
+    const isSpoiler = ({ isDLC, prerequisites }) => {
+        const { level, ...unlocks } = prerequisites;
+
+        return !isDLC && Object.keys(unlocks).length > 0;
+    };
 
     const earliestPersonas = personas.filter(isEarly);
     const firstSpoiler = personas.toSorted(byLevel).find(isSpoiler);
@@ -41,6 +44,7 @@
         ...defaultView({ page: personasPage }),
     });
 
+    const atLevel5 = { save: { player_level: 5 } };
     const everyPersonaShown = { save: { show_all_personas: true } };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
 
@@ -60,6 +64,8 @@
 {/snippet}
 
 <Story name="Default" />
+
+<Story name="settings.playerLevel = 5;" parameters={atLevel5} />
 
 <Story
     name="settings.spoilers.shouldShowAllPersonas = true;"

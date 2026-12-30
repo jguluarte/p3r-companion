@@ -47,6 +47,8 @@
     };
     export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
 
+    const atLevel5 = { save: { player_level: 5 } };
+
     async function loadGame({ parameters }) {
         const { data } = parameters.page;
         const arcanaChart = await loadArcanaChartFromYAML();
@@ -55,7 +57,7 @@
             personas: fusable.map((name) => data.personas.get(name)),
             arcanaChart,
             schedule: april21.activities,
-            saveFile: new SaveFile({ save }),
+            saveFile: new SaveFile({ save: { ...save, ...parameters.save } }),
         });
     }
 
@@ -119,7 +121,12 @@
 
 <Story name="Default" decorators={[defaultViewport]} />
 
-<Story name="Unmet prerequisites" decorators={[defaultViewport]} asChild>
+<Story
+    name="Unmet prerequisites"
+    parameters={atLevel5}
+    decorators={[defaultViewport]}
+    asChild
+>
     {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
 

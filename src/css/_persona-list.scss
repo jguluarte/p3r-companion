@@ -11,8 +11,13 @@
 persona-list {
     $tags-column: [tags] minmax(0, 1fr);
     $cell-gap: 12px;
+    $level-width: 15px;
+    $level-gap: 8px;
 
-    $narrow-columns: [card] auto [name] minmax(min-content, 1fr) [tags] auto
+    // the level sits nearer its card than other cells sit to each other
+    $level-column: $level-width + $level-gap - $cell-gap;
+    $card-and-level: [card] $small-card-width [level] $level-column;
+    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
         [affinities] max-content;
 
     --name-width: 168px;
@@ -22,7 +27,7 @@ persona-list {
     display: grid;
     column-gap: $cell-gap;
     grid-template-columns:
-        [card] auto [name] minmax(min-content, var(--name-width))
+        $card-and-level [name] minmax(min-content, var(--name-width))
         [arcana] minmax(max-content, var(--arcana-width)) $tags-column
         [affinities] max-content;
 
@@ -36,6 +41,11 @@ persona-list {
     search,
     persona {
         @include standard-grid;
+    }
+
+    level {
+        grid-column: level;
+        justify-self: end;
     }
 
     arcana {
@@ -53,7 +63,7 @@ persona-list {
 
     columns {
         heading {
-            grid-column: card / span 2;
+            grid-column: name;
         }
 
         elemental-affinities {
@@ -78,6 +88,11 @@ persona-list {
         @include table-row;
 
         isolation: isolate;
+
+        level {
+            @include figures($font-size-compact);
+            color: COLOR.$text-dim;
+        }
 
         > name {
             grid-column: name;
@@ -148,6 +163,13 @@ persona-list {
                 --row-surface: #{COLOR.$app-header};
             }
 
+            level {
+                flex: none;
+                width: $level-width;
+                margin-left: $level-gap - $cell-gap;
+                text-align: right;
+            }
+
             > name,
             tags {
                 align-self: stretch;
@@ -193,8 +215,10 @@ persona-list {
         }
 
         persona elemental-affinities {
+            $name-start: $small-card-width + $level-column + 2 * $cell-gap;
+
             position: absolute;
-            inset: 0 0 0 ($small-card-width + $cell-gap);
+            inset: 0 0 0 $name-start;
             z-index: $backdrop-layer;
             display: flex;
             justify-content: end;

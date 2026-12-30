@@ -104,7 +104,7 @@ describe("the game's Personas", () => {
     const personas = [jackFrost, arsene, blackFrostAtFool2];
     const bondRankUps = [foolRank1, foolRank2];
 
-    test("are the Personas without prerequisites, in a new game", () => {
+    test("are the Personas with nothing to unlock, in a new game", () => {
         const game = new Game({ personas, bondRankUps });
 
         expect(game.personas).toEqual([jackFrost]);
@@ -176,6 +176,75 @@ describe("the game's Personas with DLC Personas shown", () => {
         game.settings.spoilers.shouldShowAllPersonas = true;
 
         expect(game.personas).toEqual([jackFrost, arsene, blackFrostAtFool2]);
+    });
+});
+
+const createGameAtLevel = (level, gameData) => {
+    const saveFile = new SaveFile({ save: { player_level: level } });
+
+    return new Game({ ...gameData, saveFile });
+};
+
+describe("the game's Personas for the player's level", () => {
+    const { pixie, jackFrost } = fixture;
+    const personas = [pixie, jackFrost];
+
+    test("are every level's while no level is set", () => {
+        const game = new Game({ personas });
+
+        expect(game.personas).toEqual([pixie, jackFrost]);
+    });
+
+    test("hold a Persona at the player's level", () => {
+        const game = createGameAtLevel(8, { personas });
+
+        expect(game.personas).toEqual([pixie, jackFrost]);
+    });
+
+    test("leave out a Persona above the player's level", () => {
+        const game = createGameAtLevel(7, { personas });
+
+        expect(game.personas).toEqual([pixie]);
+    });
+
+    test("hold a DLC's Persona above the player's level", () => {
+        const { arsene } = fixture;
+        const game = createGameAtLevel(7, { personas: [arsene] });
+
+        game.dlc.add(dlcWithId("p5r-1"));
+
+        expect(game.personas).toEqual([arsene]);
+    });
+
+    test("hold every level's with all Personas shown", () => {
+        const game = createGameAtLevel(7, { personas });
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.personas).toEqual([pixie, jackFrost]);
+    });
+});
+
+describe("fusion with a result above the player's level", () => {
+    const { pixie, nekomata, omoikane, jackFrost } = fixture;
+    const personas = [pixie, nekomata, omoikane, jackFrost];
+
+    test("keeps the formula for the result", () => {
+        const game = createGameAtLevel(7, { personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(jackFrost)).toEqual([
+            [pixie, omoikane],
+        ]);
+    });
+
+    test("keeps the recipes using an ingredient", () => {
+        const game = createGameAtLevel(7, { personas, arcanaChart });
+
+        game.compendium.register(omoikane);
+
+        expect(game.compendium.recipesUsing(pixie)).toEqual([
+            { partner: omoikane, result: jackFrost },
+        ]);
     });
 });
 
@@ -300,6 +369,14 @@ describe("the game's compendium", () => {
 
 describe("a Persona's unmet prerequisites in the game", () => {
     const bondRankUps = [foolRank1, foolRank2];
+
+    test("name the level of a Persona above the player's", () => {
+        const game = createGameAtLevel(7);
+
+        const unmet = game.unmetPrerequisites(fixture.jackFrost);
+
+        expect(unmet).toEqual({ level: 8 });
+    });
 
     test("name a DLC not owned", () => {
         const game = new Game();

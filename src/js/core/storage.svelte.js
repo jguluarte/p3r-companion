@@ -22,6 +22,8 @@ const isSameSet = (list, other) => {
 
 const hasAllDLC = (save) => save.has_all_dlc ?? false;
 
+const playerLevel = (save) => save.player_level ?? null;
+
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
     const isSameCompleted = isSameSet(save.log, other.log);
@@ -29,8 +31,15 @@ const isSameSave = (save, other) => {
     const isSameOwnedDLC =
         isSameSet(save.owned_dlc, other.owned_dlc) &&
         hasAllDLC(save) === hasAllDLC(other);
+    const isSameLevel = playerLevel(save) === playerLevel(other);
 
-    return isSameCompendium && isSameCompleted && isSameGiven && isSameOwnedDLC;
+    return (
+        isSameCompendium &&
+        isSameCompleted &&
+        isSameGiven &&
+        isSameOwnedDLC &&
+        isSameLevel
+    );
 };
 
 const isConflict = (deviceSave, accountSave) => {
@@ -235,10 +244,12 @@ export class SpoilerSettings {
 
 export class Settings {
     #shouldShowCompleted;
+    #playerLevel;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
+        this.#playerLevel = $state(saved?.player_level ?? null);
         this.spoilers = new SpoilerSettings(saved, save);
         this.#save = save;
     }
@@ -252,9 +263,19 @@ export class Settings {
         this.#save();
     }
 
+    get playerLevel() {
+        return this.#playerLevel;
+    }
+
+    set playerLevel(level) {
+        this.#playerLevel = level;
+        this.#save();
+    }
+
     get saved() {
         return {
             show_completed: this.#shouldShowCompleted,
+            player_level: this.#playerLevel,
             ...this.spoilers.saved,
         };
     }

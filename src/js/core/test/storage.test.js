@@ -402,6 +402,34 @@ describe("showing completed activities in the save file", () => {
     });
 });
 
+describe("the player level in the save file", () => {
+    afterEach(() => localStorage.clear());
+
+    test("is none in a save made before the setting", async () => {
+        device.write({ persona: ["Pixie"] });
+
+        const { settings } = await SaveFile.load();
+
+        expect(settings.playerLevel).toBeNull();
+    });
+
+    test("is the level the device saved", async () => {
+        device.write({ player_level: 7 });
+
+        const { settings } = await SaveFile.load();
+
+        expect(settings.playerLevel).toBe(7);
+    });
+
+    test("saves to the device once set", async () => {
+        const { settings } = await SaveFile.load();
+
+        settings.playerLevel = 7;
+
+        expect(device.read().player_level).toBe(7);
+    });
+});
+
 describe("showing DLC Personas in the save file", () => {
     afterEach(() => localStorage.clear());
 
@@ -794,6 +822,18 @@ describe("the save file with an account", () => {
 
     test("holds both saves when all owned DLC differs", async () => {
         const changedSave = { ...accountSave, has_all_dlc: true };
+
+        connectAccount(accountSave);
+
+        device.write(changedSave);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(changedSave);
+        expect(conflict.accountSave).toEqual(accountSave);
+    });
+
+    test("holds both saves when the player's level differs", async () => {
+        const changedSave = { ...accountSave, player_level: 7 };
 
         connectAccount(accountSave);
 

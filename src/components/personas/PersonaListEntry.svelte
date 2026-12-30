@@ -27,6 +27,7 @@
 
 <persona data-arcana={persona.arcana}>
     <CompendiumCard {persona} onclick={isRegistered ? undefined : openPopup} />
+    <level>{persona.level}</level>
     <name><PersonaLink {persona} /></name>
     <arcana>{persona.arcana}</arcana>
 

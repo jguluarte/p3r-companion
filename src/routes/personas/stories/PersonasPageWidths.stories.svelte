@@ -94,6 +94,34 @@
             }
         }
 
+        async test_level_is_between_the_card_and_the_name() {
+            for (const persona of this.personas) {
+                const { name, card, level } = persona;
+
+                await this.subTest(name.textContent, async () => {
+                    await expectTextToFit(level, persona);
+                    await expect(level).toBeAdjacentTo(card);
+                    await expect(level).toBeAdjacentTo(name);
+                    await expect(level).toBeRightOf(card);
+                    await expect(name).toBeRightOf(level);
+                });
+            }
+        }
+
+        async test_level_and_name_are_under_their_headings() {
+            const levelHeading = domSearch(this.list, "columns level");
+            const nameHeading = domSearch(this.list, "columns heading");
+
+            await expect(levelHeading).not.toOverflow();
+
+            for (const { name, level } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(level).rightAlignedWith(levelHeading);
+                    await expect(name).leftAlignedWith(nameHeading);
+                });
+            }
+        }
+
         async test_register_buttons_are_finger_pressable() {
             for (const { name, registerButton } of this.personas) {
                 await this.subTest(name.textContent, async () => {
@@ -249,6 +277,10 @@
 
         get card() {
             return domSearch(this.element, "compendium-card");
+        }
+
+        get level() {
+            return domSearch(this.element, "level");
         }
 
         get registerButton() {

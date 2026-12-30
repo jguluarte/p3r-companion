@@ -8,7 +8,6 @@
         recipes,
         row,
         filterBy,
-        none = "None",
         ...panel
     } = $props();
 
@@ -33,6 +32,6 @@
     {#each recipes.filter(searchFilter) as recipe (recipe)}
         {@render row(recipe)}
     {:else}
-        <none>{recipes.length ? "None" : none}</none>
+        <none>{recipes.length ? "None" : "No recipe you can make yet"}</none>
     {/each}
 </group>
