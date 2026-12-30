@@ -1,5 +1,10 @@
 import { SvelteSet } from "svelte/reactivity";
 
+const totalLevel = (recipe) =>
+    recipe.reduce((sum, persona) => sum + persona.level, 0);
+
+const byTotalLevel = (first, second) => totalLevel(first) - totalLevel(second);
+
 export class Compendium {
     #personas;
     #save;
@@ -44,7 +49,9 @@ export class Compendium {
             return this.#specialFormula(persona, fusable);
         }
 
-        return this.#normalFusion.formulaFor(persona, fusable);
+        return this.#normalFusion
+            .formulaFor(persona, fusable)
+            .toSorted(byTotalLevel);
     }
 
     #specialFormula(special, fusable) {
@@ -64,14 +71,12 @@ export class Compendium {
             listNames(recipe).filter(isGathered).length;
         const countRegistered = (recipe) =>
             this.countRegistered(listNames(recipe));
-        const totalLevel = (recipe) =>
-            recipe.reduce((sum, p) => sum + p.level, 0);
         const joinNames = (recipe) => listNames(recipe).join();
 
         const byLikelihood = (first, second) =>
             countGathered(second) - countGathered(first) ||
             countRegistered(second) - countRegistered(first) ||
-            totalLevel(first) - totalLevel(second) ||
+            byTotalLevel(first, second) ||
             joinNames(first).localeCompare(joinNames(second));
 
         return this.formulaFor(persona).toSorted(byLikelihood).slice(0, 3);

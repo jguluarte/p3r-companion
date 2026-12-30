@@ -17,6 +17,9 @@ import {
 const normalFusion = new NormalFusion(await loadArcanaChartFromYAML());
 const everyPersona = await loadPersonasFromYAML();
 
+const listNames = (recipes) =>
+    recipes.map((recipe) => recipe.map(({ name }) => name));
+
 describe("the compendium", () => {
     test("has the Personas registered in it", () => {
         const compendium = new Compendium(["Pixie"], vi.fn());
@@ -114,6 +117,31 @@ describe("the compendium's formula for a Persona", () => {
 
         expect(compendium.formulaFor(jackFrost, fusable)).toEqual([
             [pixie, omoikane],
+        ]);
+    });
+
+    test("go from the lowest total level to the highest", () => {
+        const unlocked = [
+            "Ara Mitama",
+            "Angel",
+            "Silky",
+            "Pixie",
+            "Omoikane",
+            "Apsaras",
+            "Nekomata",
+            "Jack Frost",
+        ].map((name) => everyPersona.get(name));
+        const compendium = new Compendium([], vi.fn());
+
+        compendium.setUpFusion(normalFusion, () => unlocked);
+
+        const recipes = compendium.formulaFor(everyPersona.get("Jack Frost"));
+
+        expect(listNames(recipes)).toEqual([
+            ["Silky", "Apsaras"],
+            ["Pixie", "Omoikane"],
+            ["Ara Mitama", "Angel"],
+            ["Silky", "Omoikane"],
         ]);
     });
 });
@@ -233,9 +261,6 @@ describe("the compendium's suggested recipes for a Persona", () => {
 
         return compendium;
     };
-
-    const listNames = (recipes) =>
-        recipes.map((recipe) => recipe.map(({ name }) => name));
 
     const jackFrost = everyPersona.get("Jack Frost");
 
