@@ -341,20 +341,26 @@ describe("an activity completed on the Schedule", () => {
         await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
         expect(screen.getAllByText("Answers")).toHaveLength(1);
+
+        await vi.advanceTimersByTimeAsync(1);
+
+        expect(screen.queryByText("Answers")).toBeNull();
     });
 
-    test("completed by its last Persona waits for the delay to end", async () => {
+    test("waits for the delay when its last Persona completes it", async () => {
         const props = { activity: fixture.havePixie };
-        const name = "persona Personas";
+        const getPersonas = () => getActivity("persona Personas");
+
         render(Activity, { props, context });
 
         await fireEvent.click(getPixieCheckbox());
         await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
-        expect(getActivity(name).matches(".completed")).toBe(false);
+        expect(getPersonas().matches(".completed")).toBe(false);
 
         await vi.advanceTimersByTimeAsync(1);
-        expect(getActivity(name).matches(".completed")).toBe(true);
+
+        expect(getPersonas().matches(".completed")).toBe(true);
     });
 });
 
