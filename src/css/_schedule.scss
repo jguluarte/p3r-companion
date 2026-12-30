@@ -449,6 +449,10 @@ month {
 
             button {
                 justify-self: start;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    margin-right: -$dealt-inset;
+                }
             }
         }
 

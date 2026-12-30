@@ -19,16 +19,13 @@
 
     const { compendium } = page.data.game;
     const completedFilter = getContext(CompletedFilter.key);
-    const { delayHiding, isDelayed } = completedFilter;
+    const { delayHiding, isDelayed, shouldShowCompleted } = completedFilter;
 
     let acquired = $state.raw([]);
-
-    const isShowingAcquired = $derived(
-        completedFilter.isShowingAcquired(activity)
-    );
+    let showAcquired = $state(false);
 
     const shouldOfferShowAcquired = $derived(
-        acquired.length > 0 && !completedFilter.shouldShowCompleted(activity)
+        acquired.length > 0 && !shouldShowCompleted(activity)
     );
 
     // Objects here really need to be backed by the compendium
@@ -39,7 +36,7 @@
     const acquiredLast = (a, b) => isAcquired(a) - isAcquired(b);
 
     const shouldShow = (persona) =>
-        !isAcquired(persona) || completedFilter.shouldShowAcquired(activity);
+        !isAcquired(persona) || showAcquired || shouldShowCompleted(activity);
 
     const personas = $derived(
         activity.personas.map(byName).filter(shouldShow).toSorted(acquiredLast)
@@ -52,10 +49,7 @@
     });
 
     const onchange = () => delayHiding(activity);
-
-    const onclick = () =>
-        isShowingAcquired ? completedFilter.hideAcquired(activity)
-                          : completedFilter.showAcquired(activity);
+    const onclick = () => showAcquired = !showAcquired;
 </script>
 
 
@@ -65,7 +59,7 @@
         {#if shouldOfferShowAcquired}
             <ShowCompleted
                 count={acquired.length}
-                isExpanded={isShowingAcquired}
+                isExpanded={showAcquired}
                 {onclick}
             />
         {/if}

@@ -1,6 +1,6 @@
 import { flip } from "svelte/animate";
 import { slide } from "svelte/transition";
-import { SvelteMap, SvelteSet } from "svelte/reactivity";
+import { SvelteMap } from "svelte/reactivity";
 import { prefersReducedMotion } from "svelte/motion";
 
 export const HIDING_DELAY = 2_000;
@@ -12,7 +12,6 @@ export class CompletedFilter {
     #game;
     #timeouts = new SvelteMap();
     #dayShowingCompleted = $state(null);
-    #activitiesShowingAcquired = new SvelteSet();
 
     constructor(currentGame) {
         this.#game = $derived.by(currentGame);
@@ -72,20 +71,6 @@ export class CompletedFilter {
 
         return this.isTodayExpanded && this.isCurrentDay(activity);
     };
-
-    isShowingAcquired = (activity) =>
-        this.#activitiesShowingAcquired.has(activity);
-
-    showAcquired(activity) {
-        this.#activitiesShowingAcquired.add(activity);
-    }
-
-    hideAcquired(activity) {
-        this.#activitiesShowingAcquired.delete(activity);
-    }
-
-    shouldShowAcquired = (activity) =>
-        this.shouldShowCompleted(activity) || this.isShowingAcquired(activity);
 
     #isCompleted = (activity) => this.#game.isCompleted(activity);
 

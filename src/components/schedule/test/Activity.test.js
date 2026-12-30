@@ -730,6 +730,44 @@ describe("an activity's own Show completed", () => {
     });
 });
 
+describe("an activity showing its completed Personas", () => {
+    const showCompleted = { name: "Show completed (1)" };
+
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    test("moves a checked one last once the delay ends", async () => {
+        const names = ["Pixie", "Nekomata", "Omoikane"];
+        const [activity] = fixture.createDay({ personas: names }).activities;
+
+        page.data.game.compendium.register(personas.get("Omoikane"));
+        render(Activity, { props: { activity }, context });
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        expect(listNames()).toEqual(["Pixie", "Nekomata", "Omoikane"]);
+
+        await vi.advanceTimersByTimeAsync(1);
+        expect(listNames()).toEqual(["Nekomata", "Pixie", "Omoikane"]);
+    });
+
+    test("loses its button once its only one is cleared", async () => {
+        const activity = fixture.havePixieAndNekomata;
+
+        page.data.game.compendium.register(pixie);
+        render(Activity, { props: { activity }, context });
+        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        await fireEvent.click(getPixieCheckbox());
+        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+
+        await vi.advanceTimersByTimeAsync(1);
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+});
+
 describe("the Personas on an activity, with completed shown", () => {
     const activity = fixture.havePixieAndNekomata;
 

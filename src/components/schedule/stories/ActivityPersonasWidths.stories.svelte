@@ -45,11 +45,12 @@
 
         async test_title_and_button_fit_on_one_line() {
             for (const activity of this.activities) {
-                const { title, button } = activity;
+                const { title, button, day } = activity;
 
                 await this.subTest(title.textContent, async () => {
                     await expectTextToFit(title, activity);
-                    await expectTextToFit(button, activity);
+                    await expect(button).containedInside(day);
+                    await expect(button).toBeFullyVisible();
                     await expect(title).not.toBeWrapped();
                     await expect(button).not.toBeWrapped();
                 });
@@ -99,9 +100,27 @@
         }
     }
 
+    class iPhoneTestCase extends ShowCompletedTestCase {
+        async test_button_ends_where_the_days_does() {
+            for (const { title, button, dayButton } of this.activities) {
+                await this.subTest(title.textContent, async () => {
+                    await expect(button).rightAlignedWith(dayButton);
+                });
+            }
+        }
+    }
+
     class ActivityEntry {
         constructor(element) {
             this.element = element;
+        }
+
+        get day() {
+            return this.element.closest("day");
+        }
+
+        get dayButton() {
+            return domSearch(this.day, "time-slot > header > button");
         }
 
         get title() {
@@ -146,7 +165,7 @@
     name="iPhone"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    play={storyTest(ShowCompletedTestCase)}
+    play={storyTest(iPhoneTestCase)}
 />
 
 <Story
