@@ -100,6 +100,21 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     border-color: COLOR.$accent;
 }
 
+@mixin question-tray {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    padding: $tray-inset;
+
+    @include tray;
+
+    header {
+        grid-column: 1 / -1;
+
+        @include tray-title;
+    }
+}
+
 @mixin text-button {
     @include underline;
     font-weight: 500;
