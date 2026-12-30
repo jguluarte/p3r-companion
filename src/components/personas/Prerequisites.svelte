@@ -18,7 +18,7 @@
     <title>Unmet prerequisites</title>
 
     {#if level}
-        <level>Level {level}, now {game.settings.playerLevel}</level>
+        <level>Level {level}, now {game.player.level}</level>
     {/if}
 
     {#each activityIds as id (id)}

@@ -2,6 +2,7 @@
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
+@use "icons" as *;
 @use "surfaces" as *;
 @use "controls" as *;
 
@@ -16,6 +17,10 @@ $diamond-rise-narrow: 4px;
 $tab-inset-narrow: 8px;
 
 $title-rise: 6px;
+
+$longest-game-state-width: 176px;
+$level-segment-width: 40px;
+$chevron-size: 11px;
 
 @function header-inset($side, $inset: $page-inset) {
     $widest-page-edge: calc((100% - $page-width-desktop) / 2 + $inset);
@@ -52,6 +57,10 @@ body {
         gap: 0 8px;
         padding-inline: header-inset(left) header-inset(right);
 
+        @include narrower-than(WIDTHS.$tablet) {
+            gap: 0;
+        }
+
         @include narrower-than(WIDTHS.$phone-wide) {
             padding-inline: header-inset(left, $page-inset-phone)
                 header-inset(right, $page-inset-phone);
@@ -67,6 +76,7 @@ body {
             min-height: $bar-height;
 
             @include narrower-than(WIDTHS.$tablet) {
+                flex: 1 0 100%;
                 min-height: $bar-height-narrow;
             }
         }
@@ -74,7 +84,6 @@ body {
         extra-title {
             flex: 1;
             align-self: stretch;
-            margin-left: 8px;
 
             anchor-name: --extra-title;
         }
@@ -84,10 +93,14 @@ body {
             gap: 4px;
             margin-inline: auto (-$button-inset);
 
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                margin-right: -$tab-inset-narrow;
+            }
+
             @include narrower-than(WIDTHS.$tablet) {
                 flex: 1 0 100%;
                 justify-content: space-between;
-                margin-inline: -$tab-inset-narrow;
+                margin-left: -$tab-inset-narrow;
             }
 
             a {
@@ -98,6 +111,10 @@ body {
                 place-items: center;
                 height: $bar-height;
                 padding: 0 $button-inset;
+
+                @include narrower-than(WIDTHS.$tablet-wide) {
+                    padding: 0 $tab-inset-narrow;
+                }
 
                 font: italic 700 20px/1 $serif;
                 letter-spacing: 0.01em;
@@ -127,7 +144,6 @@ body {
 
                 @include narrower-than(WIDTHS.$tablet) {
                     height: $tabs-height-narrow;
-                    padding: 0 $tab-inset-narrow;
                     font-size: 19px;
 
                     &#{$current}::after {
@@ -140,23 +156,106 @@ body {
         .game-state {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            padding: 0 12px;
+            width: $longest-game-state-width;
+            padding: 0;
 
             background: none;
             border-color: COLOR.$line;
+
+            @include narrower-than(WIDTHS.$tablet) {
+                flex: 1;
+            }
 
             date {
                 @include date(22px);
             }
         }
+
+        player-level {
+            display: flex;
+
+            button,
+            level {
+                width: $level-segment-width;
+                height: $touch-target;
+                border: $line-width solid COLOR.$line;
+            }
+
+            button {
+                position: relative;
+                display: grid;
+                place-items: center;
+                padding: 0;
+
+                color: rgba(COLOR.$accent, 0.8);
+                background: COLOR.$panel;
+
+                touch-action: manipulation;
+
+                &::before {
+                    content: "";
+
+                    @include icon(icon-file("chevron-down"), $chevron-size);
+                }
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0 calc((100% - $touch-target) / 2);
+                }
+
+                &:first-child {
+                    border-right: 0;
+                    border-radius: $button-radius 0 0 $button-radius;
+                }
+
+                &:last-child {
+                    border-left: 0;
+                    border-radius: 0 $button-radius $button-radius 0;
+
+                    &::before {
+                        rotate: 180deg;
+                    }
+                }
+
+                @media (hover: hover) {
+                    &:enabled:hover {
+                        color: COLOR.$accent;
+                    }
+                }
+
+                &:enabled:active {
+                    color: COLOR.$accent;
+                    background: COLOR.$line;
+                }
+
+                &:disabled {
+                    color: rgba(COLOR.$text-dim, $disabled-opacity);
+                    cursor: default;
+                }
+            }
+
+            level {
+                display: grid;
+                place-items: center;
+                border-inline: 0;
+                background: COLOR.$background;
+
+                @include date(18px);
+            }
+        }
+    }
+
+    beside-date,
+    app-header group {
+        animation: show-small-screen-title 1s step-end both;
+        animation-timeline: --show-small-screen-title;
     }
 
     titles {
         display: contents;
-
-        animation: show-small-screen-title 1s step-end both;
-        animation-timeline: --show-small-screen-title;
 
         name {
             view-timeline: --show-small-screen-title;
@@ -164,29 +263,32 @@ body {
         }
     }
 
-    small-screen-title {
+    beside-date {
         position: fixed;
         z-index: $header-layer;
         inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
         position-anchor: --extra-title;
-        align-content: center;
-        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @include narrower-than(WIDTHS.$tablet-wide) {
+            justify-content: end;
+        }
+    }
+
+    small-screen-title {
+        flex: none;
+        display: flex;
+        align-items: center;
 
         font: 700 18px/1.3 $serif;
         letter-spacing: 0.005em;
-        text-align: center;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         color: COLOR.$text-bright;
         cursor: pointer;
 
-        @include narrower-than(WIDTHS.$tablet) {
-            text-align: end;
-        }
-
         > * {
             margin-right: 8px;
-            vertical-align: top;
         }
 
         opacity: 0;
@@ -204,13 +306,23 @@ body {
             translate: none;
             visibility: visible;
         }
+
+        &:has([data-fits-beside-date="false"]) app-header .game-state {
+            order: 1;
+            visibility: hidden;
+        }
     }
 
-    &:has(overlay + settings) small-screen-title {
-        pointer-events: none;
+    &:has(overlay + settings) {
+        beside-date {
+            pointer-events: none;
+        }
 
-        @include narrower-than(WIDTHS.$phone-wide) {
-            display: none;
+        small-screen-title {
+            @include narrower-than(WIDTHS.$phone-wide) {
+                visibility: hidden;
+                transition: none;
+            }
         }
     }
 }

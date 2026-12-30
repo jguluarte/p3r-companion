@@ -43,6 +43,7 @@ beforeEach(() => {
     const { omoikane, pixie, arsene } = fixture;
 
     game = new Game({ personas: [omoikane, pixie, arsene] });
+    game.player.level = 7;
     page.data.game = game;
 });
 
@@ -206,6 +207,7 @@ describe("the Personas a skill's page hides", () => {
 
     test("join the list by level once the count is pressed", async () => {
         game = new Game({ personas: [fixture.jackOLantern] });
+        game.player.level = 15;
         renderSkill("Agi");
 
         await showHidden();

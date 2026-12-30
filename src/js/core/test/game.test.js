@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { TIME_OF_DAY } from "@constants";
+import { MAX_LEVEL, TIME_OF_DAY } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { dlcWithId } from "@js/dlc/dlc.js";
@@ -27,6 +27,14 @@ import {
 const everySkill = await loadSkillsFromYAML();
 const everyPersona = await loadPersonasFromYAML();
 const arcanaChart = await loadArcanaChartFromYAML();
+
+const createGameAtLevel = (level, gameData) => {
+    const saveFile = new SaveFile({ save: { player_level: level } });
+
+    return new Game({ ...gameData, saveFile });
+};
+
+const createGame = (gameData) => createGameAtLevel(MAX_LEVEL, gameData);
 
 describe("the game's DLC", () => {
     test("are every DLC in dlc.yaml", () => {
@@ -104,14 +112,14 @@ describe("the game's Personas", () => {
     const personas = [jackFrost, arsene, blackFrostAtFool2];
     const bondRankUps = [foolRank1, foolRank2];
 
-    test("are the Personas with nothing to unlock, in a new game", () => {
-        const game = new Game({ personas, bondRankUps });
+    test("leave out those that need a DLC or a bond", () => {
+        const game = createGame({ personas, bondRankUps });
 
         expect(game.personas).toEqual([jackFrost]);
     });
 
     test("hold a DLC's Personas once the DLC is added", () => {
-        const game = new Game({ personas, bondRankUps });
+        const game = createGame({ personas, bondRankUps });
 
         game.dlc.add(dlcWithId("p5r-1"));
 
@@ -119,7 +127,7 @@ describe("the game's Personas", () => {
     });
 
     test("leave out a bond's Persona below the rank it needs", () => {
-        const game = new Game({ personas, bondRankUps });
+        const game = createGame({ personas, bondRankUps });
 
         game.activities.complete(foolRank1);
 
@@ -127,7 +135,7 @@ describe("the game's Personas", () => {
     });
 
     test("hold a bond's Persona once the bond reaches its rank", () => {
-        const game = new Game({ personas, bondRankUps });
+        const game = createGame({ personas, bondRankUps });
 
         game.activities.complete(foolRank2);
 
@@ -162,7 +170,7 @@ describe("the game's Personas with DLC Personas shown", () => {
     const personas = [jackFrost, arsene, blackFrostAtFool2];
 
     test("hold an unowned DLC's Personas", () => {
-        const game = new Game({ personas });
+        const game = createGame({ personas });
 
         game.settings.spoilers.shouldShowDLCPersonas = true;
 
@@ -170,7 +178,7 @@ describe("the game's Personas with DLC Personas shown", () => {
     });
 
     test("hold every Persona with all Personas shown", () => {
-        const game = new Game({ personas });
+        const game = createGame({ personas });
 
         game.settings.spoilers.shouldShowDLCPersonas = true;
         game.settings.spoilers.shouldShowAllPersonas = true;
@@ -179,20 +187,14 @@ describe("the game's Personas with DLC Personas shown", () => {
     });
 });
 
-const createGameAtLevel = (level, gameData) => {
-    const saveFile = new SaveFile({ save: { player_level: level } });
-
-    return new Game({ ...gameData, saveFile });
-};
-
 describe("the game's Personas for the player's level", () => {
     const { pixie, jackFrost } = fixture;
     const personas = [pixie, jackFrost];
 
-    test("are every level's while no level is set", () => {
-        const game = new Game({ personas });
+    test("leave out a Persona above level 1 in a new game", () => {
+        const game = new Game({ personas: [pixie] });
 
-        expect(game.personas).toEqual([pixie, jackFrost]);
+        expect(game.personas).toEqual([]);
     });
 
     test("hold a Persona at the player's level", () => {
@@ -255,14 +257,14 @@ const createBlackFrost = (prerequisite) => {
 describe("the game's Personas that need an activity", () => {
     test("leave out a Persona until its activity is completed", () => {
         const blackFrost = createBlackFrost({ activity: reachLevel.id });
-        const game = new Game({ personas: [blackFrost] });
+        const game = createGame({ personas: [blackFrost] });
 
         expect(game.personas).toEqual([]);
     });
 
     test("hold a Persona once its activity is completed", () => {
         const blackFrost = createBlackFrost({ activity: reachLevel.id });
-        const game = new Game({ personas: [blackFrost] });
+        const game = createGame({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
 
@@ -272,7 +274,7 @@ describe("the game's Personas that need an activity", () => {
     test("leave out a Persona with one of its two activities completed", () => {
         const activity = [reachLevel.id, stayAwake.id];
         const blackFrost = createBlackFrost({ activity });
-        const game = new Game({ personas: [blackFrost] });
+        const game = createGame({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
 
@@ -282,7 +284,7 @@ describe("the game's Personas that need an activity", () => {
     test("leave out a Persona below its rank, its activity completed", () => {
         const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
         const blackFrost = createBlackFrost(prerequisite);
-        const game = new Game({ personas: [blackFrost] });
+        const game = createGame({ personas: [blackFrost] });
 
         game.activities.complete(reachLevel);
 
@@ -418,7 +420,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
 
     test("name an activity not completed", () => {
         const blackFrost = createBlackFrost({ activity: reachLevel.id });
-        const game = new Game();
+        const game = createGame();
 
         const unmet = game.unmetPrerequisites(blackFrost);
 
@@ -428,7 +430,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
     test("name both activities while one of the two is completed", () => {
         const activity = [reachLevel.id, stayAwake.id];
         const blackFrost = createBlackFrost({ activity });
-        const game = new Game();
+        const game = createGame();
 
         game.activities.complete(reachLevel);
 
@@ -438,7 +440,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
     });
 
     test("name a bond below the rank it needs", () => {
-        const game = new Game({ bondRankUps });
+        const game = createGame({ bondRankUps });
 
         game.activities.complete(foolRank1);
 
@@ -450,7 +452,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
     test("leave out a met prerequisite, naming the rest", () => {
         const prerequisite = { activity: reachLevel.id, bonds: { fool: 2 } };
         const blackFrost = createBlackFrost(prerequisite);
-        const game = new Game({ bondRankUps });
+        const game = createGame({ bondRankUps });
 
         game.activities.complete(reachLevel);
 
@@ -460,7 +462,7 @@ describe("a Persona's unmet prerequisites in the game", () => {
     });
 
     test("are none once every prerequisite is met", () => {
-        const game = new Game({ bondRankUps });
+        const game = createGame({ bondRankUps });
 
         game.activities.complete(foolRank2);
 

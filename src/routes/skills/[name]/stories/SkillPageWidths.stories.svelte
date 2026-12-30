@@ -23,6 +23,7 @@
     } from "@components/stories/test-case.js";
     import {
         nameLength,
+        textLength,
         wordLength,
         findLongest,
     } from "@components/stories/longest-text.js";
@@ -34,7 +35,6 @@
         renderPage,
     } from "./SkillPage.stories.svelte";
 
-    const textLength = (text) => text.length;
     const arcanaLength = ({ arcana }) => arcana.length;
 
     const skills = jsyaml.load(skillsYaml);

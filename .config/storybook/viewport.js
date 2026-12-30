@@ -1,6 +1,8 @@
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 import { useRef, useGlobals } from "storybook/preview-api";
 
+import { MAX_LEVEL } from "@constants";
+
 const { iphone14pro, ipad11p } = INITIAL_VIEWPORTS;
 
 const computer = {
@@ -11,14 +13,14 @@ const computer = {
 
 const viewport = { options: { iphone14pro, ipad11p, computer } };
 
-export const testScreens = {
-    iPhone: "iphone14pro",
-    iPadPortrait: "ipad11p",
-    computer: "computer",
-};
+const defaultSave = { player_level: MAX_LEVEL };
 
 export const defaultView = (parameters) => ({
-    parameters: { viewport, ...parameters },
+    parameters: {
+        viewport,
+        ...parameters,
+        save: { ...defaultSave, ...parameters?.save },
+    },
 });
 
 export const screenToShow = (menu, chosen) =>

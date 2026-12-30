@@ -57,6 +57,6 @@
 
 <Story name="Default" />
 
-<Story name="settings.playerLevel = 8;" parameters={atLevel8} />
+<Story name="player.level = 8;" parameters={atLevel8} />
 
 <Story name="Special fusion" args={blackFrost} />

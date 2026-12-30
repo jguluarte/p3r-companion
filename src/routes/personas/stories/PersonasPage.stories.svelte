@@ -74,7 +74,7 @@
 
 <Story name="Default" />
 
-<Story name="settings.playerLevel = 5;" parameters={atLevel5} />
+<Story name="player.level = 5;" parameters={atLevel5} />
 
 <Story
     name="settings.spoilers.shouldShowAllPersonas = true;"

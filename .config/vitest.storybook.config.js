@@ -7,10 +7,15 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
 import { testAliases } from "./vite.aliases.js";
 import { config } from "./sveltekit.config.js";
-import { testScreens } from "./storybook/viewport.js";
 
 // the tag Storybook gives every story
 const everyStoryTag = "test";
+
+const testScreens = {
+    iPhone: "iphone14pro",
+    iPadPortrait: "ipad11p",
+    computer: "computer",
+};
 
 const devices = Object.keys(testScreens);
 

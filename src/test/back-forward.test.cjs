@@ -1,5 +1,7 @@
 const { test, expect, devices } = require("@playwright/test");
 
+const { reachLevel } = require("./reach-level.cjs");
+
 test.describe("back and forward", () => {
     test.beforeEach(async ({ page }) => {
         await page.goto("index.html");
@@ -50,6 +52,7 @@ test.describe("back and forward", () => {
     });
 
     test("goes back to a Persona from the timeline", async ({ page }) => {
+        await reachLevel(page, 8);
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();
         await expect(page).toHaveTitle(/^Jack Frost/);
@@ -62,6 +65,7 @@ test.describe("back and forward", () => {
     });
 
     test("returns to the Personas list's scroll spot", async ({ page }) => {
+        await reachLevel(page, 99);
         await page.getByRole("link", { name: "Personas" }).click();
 
         const row = page.locator("persona-list > persona").nth(40);
@@ -80,6 +84,7 @@ test.describe("back and forward", () => {
         const search = page.getByRole("searchbox");
         const names = page.locator("persona-list > persona > name");
 
+        await reachLevel(page, 8);
         await page.getByRole("link", { name: "Personas" }).click();
         await search.fill("Jack");
         const listed = await names.allTextContents();
@@ -158,6 +163,7 @@ test.describe("back and forward", () => {
         const firstPair = fusion.locator("pair").first();
         const firstIngredient = firstPair.getByRole("link").first();
 
+        await reachLevel(page, 99);
         await page.getByRole("link", { name: "Personas" }).click();
         await page.getByRole("link", { name: "Jack Frost" }).click();
         await fusionTab.click();
@@ -183,6 +189,7 @@ test.describe("back and forward", () => {
             const pair = recipes.locator("pair").last();
             const scrollTop = () => recipes.evaluate((list) => list.scrollTop);
 
+            await reachLevel(page, 99);
             await page.getByRole("link", { name: "Personas" }).click();
             await page.getByRole("link", { name: "Slime" }).click();
             await pair.scrollIntoViewIfNeeded();

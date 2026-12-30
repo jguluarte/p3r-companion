@@ -1,4 +1,5 @@
 import { now } from "@js/utils.js";
+import { MIN_LEVEL } from "@constants";
 import * as schema from "./schema.js";
 import { OwnedDLC } from "./owned_dlc.svelte.js";
 import { Compendium } from "./compendium.js";
@@ -22,7 +23,7 @@ const isSameSet = (list, other) => {
 
 const hasAllDLC = (save) => save.has_all_dlc ?? false;
 
-const playerLevel = (save) => save.player_level ?? null;
+const playerLevel = (save) => save?.player_level ?? MIN_LEVEL;
 
 const isSameSave = (save, other) => {
     const isSameCompendium = isSameSet(save.persona, other.persona);
@@ -169,6 +170,29 @@ export class GivenAnswers {
     }
 }
 
+export class Player {
+    #level;
+    #save;
+
+    constructor(saved, save) {
+        this.#level = $state(playerLevel(saved));
+        this.#save = save;
+    }
+
+    get level() {
+        return this.#level;
+    }
+
+    set level(level) {
+        this.#level = level;
+        this.#save();
+    }
+
+    get saved() {
+        return { player_level: this.#level };
+    }
+}
+
 export class SpoilerSettings {
     #shouldShowAll;
     #shouldShowAllPersonas;
@@ -244,12 +268,10 @@ export class SpoilerSettings {
 
 export class Settings {
     #shouldShowCompleted;
-    #playerLevel;
     #save;
 
     constructor(saved, save) {
         this.#shouldShowCompleted = $state(saved?.show_completed ?? false);
-        this.#playerLevel = $state(saved?.player_level ?? null);
         this.spoilers = new SpoilerSettings(saved, save);
         this.#save = save;
     }
@@ -263,19 +285,9 @@ export class Settings {
         this.#save();
     }
 
-    get playerLevel() {
-        return this.#playerLevel;
-    }
-
-    set playerLevel(level) {
-        this.#playerLevel = level;
-        this.#save();
-    }
-
     get saved() {
         return {
             show_completed: this.#shouldShowCompleted,
-            player_level: this.#playerLevel,
             ...this.spoilers.saved,
         };
     }
@@ -292,6 +304,7 @@ export class SaveFile {
         this.activities = new Activities(save?.log, this.#write);
         this.answers = new GivenAnswers(save?.given_answers, this.#write);
         this.dlc = new OwnedDLC(save, this.#write);
+        this.player = new Player(save, this.#write);
         this.settings = new Settings(save, this.#write);
         this.#lastSaved = $state(save?.last_modified);
         this.#device = device;
@@ -325,6 +338,7 @@ export class SaveFile {
             log: this.activities.ids,
             given_answers: this.answers.ids,
             ...this.dlc.saved,
+            ...this.player.saved,
             ...this.settings.saved,
             last_modified: now(),
         };

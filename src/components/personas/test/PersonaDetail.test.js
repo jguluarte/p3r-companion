@@ -19,6 +19,7 @@ import { tick } from "svelte";
 import {
     AFFINITY,
     ELEMENT,
+    MAX_LEVEL,
     RESISTIBLE_ELEMENT,
     SKILL_TYPE,
     STAT,
@@ -62,6 +63,7 @@ beforeAll(() => (page.data.personas = fixture.personas));
 beforeAll(async () => (page.data.skills = await loadSkillsFromYAML()));
 beforeAll(async () => (arcanaChart = await loadArcanaChartFromYAML()));
 beforeEach(() => (page.data.game = new Game({ personas, arcanaChart })));
+beforeEach(() => (page.data.game.player.level = MAX_LEVEL));
 beforeEach(() => setWideLayout(false));
 
 afterEach(cleanup);
@@ -532,7 +534,7 @@ describe("a Persona's unmet prerequisites", () => {
     });
 
     test("name a level above the player's, with theirs", async () => {
-        page.data.game.settings.playerLevel = 5;
+        page.data.game.player.level = 5;
 
         const panel = await renderPrerequisites(fixture.jackFrost);
 
@@ -897,11 +899,12 @@ describe("a Persona's fusions at the player's level", () => {
         page.data.game = new Game({ personas, arcanaChart });
     };
 
-    const setLevel = (level) => (page.data.game.settings.playerLevel = level);
+    const setLevel = (level) => (page.data.game.player.level = level);
 
     describe("in Fuse me", () => {
         test("follow the level while the tab is open", async () => {
             startGame(pixie, nekomata, omoikane);
+            setLevel(7);
 
             const recipes = await renderRecipes(nekomata);
 

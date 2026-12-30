@@ -15,12 +15,14 @@
         loadGame as loadPersonaGame,
     } from "../personas/stories/PersonaDetail.stories.svelte";
 
+    export { scrollPastName };
+
     const { Story } = defineMeta({
         title: "header",
         component: Header,
         render: renderHeader,
         args: { showActiveSchedule() {} },
-        ...defaultView(),
+        ...defaultView({ save: { player_level: 8 } }),
     });
 
     const showingSchedulePage = {
