@@ -25,7 +25,7 @@
     // Objects here really need to be backed by the compendium
     const byName = (p) => page.data.personas.get(p);
 
-    const isRegistered = (persona) => compendium.has(persona);
+    const inCompendium = (persona) => compendium.has(persona);
     const isAcquired = (persona) => acquired.includes(persona);
     const acquiredLast = (a, b) => isAcquired(a) - isAcquired(b);
 
@@ -39,7 +39,7 @@
     $effect.pre(() => {
         if (isDelayed(activity)) return;
 
-        acquired = activity.personas.map(byName).filter(isRegistered);
+        acquired = activity.personas.map(byName).filter(inCompendium);
     });
 
     const onchange = () => delayHiding(activity);

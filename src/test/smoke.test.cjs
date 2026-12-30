@@ -233,30 +233,51 @@ test.describe("a new game", () => {
             const personas = page.locator("personas").first();
             const checkbox = (name) => personas.getByRole("checkbox", { name });
 
-            const measureCollapse = () => {
+            const findCollapsing = () => {
                 const list = document.querySelector("personas");
                 const collapsing = list.querySelectorAll("persona[inert]");
-                const bottom = (e) => e.getBoundingClientRect().bottom;
-
-                return (
-                    collapsing.length > 0 && {
-                        names: [...collapsing].map(
-                            (e) => e.querySelector("a").textContent,
-                        ),
-                        gap: bottom(list) - bottom(list.lastElementChild),
-                    }
+                const names = [...collapsing].map(
+                    (e) => e.querySelector("a").textContent,
                 );
+
+                return names.length > 0 && names;
             };
 
             await checkbox("Ara Mitama").check();
             await page.waitForTimeout(1_500);
             await checkbox("Pixie").check();
 
-            const collapse = await page.waitForFunction(measureCollapse);
-            const { names, gap } = await collapse.jsonValue();
+            const collapsing = await page.waitForFunction(findCollapsing);
+            const names = await collapsing.jsonValue();
 
             expect(names).toEqual(["Ara Mitama", "Pixie"]);
-            expect(gap).toBeCloseTo(0, 0);
+        });
+
+        test("keeps the list's height as a Persona starts to collapse", async ({
+            page,
+        }) => {
+            const personas = page.locator("personas").first();
+            const pixie = personas.getByRole("checkbox", { name: "Pixie" });
+
+            const measureCollapse = () => {
+                const list = document.querySelector("personas");
+                const bottom = (e) => e.getBoundingClientRect().bottom;
+
+                return (
+                    list.querySelector("persona[inert]") && {
+                        listBottom: bottom(list),
+                        lastPersonaBottom: bottom(list.lastElementChild),
+                    }
+                );
+            };
+
+            await pixie.check();
+
+            const collapse = await page.waitForFunction(measureCollapse);
+            const { listBottom, lastPersonaBottom } =
+                await collapse.jsonValue();
+
+            expect(listBottom).toBeCloseTo(lastPersonaBottom, 0);
         });
 
         test("shows the small screen title once scrolled", async ({ page }) => {

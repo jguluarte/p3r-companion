@@ -592,15 +592,14 @@ describe("the Personas on an activity, with completed hidden", () => {
     const { device } = window.happyDOM.settings;
     const activity = fixture.havePixieAndNekomata;
 
-    beforeEach(() => (device.prefersReducedMotion = "reduce"));
+    const setLessMotion = (lessMotion) =>
+        (device.prefersReducedMotion = lessMotion ? "reduce" : "no-preference");
+
+    beforeEach(() => setLessMotion(true));
     beforeEach(() => vi.useFakeTimers());
 
-    afterEach(async () => {
-        await vi.runAllTimersAsync();
-        vi.useRealTimers();
-
-        device.prefersReducedMotion = "no-preference";
-    });
+    afterEach(() => vi.useRealTimers());
+    afterEach(() => setLessMotion(false));
 
     test("leave out the registered ones", () => {
         page.data.game.compendium.register(pixie);
