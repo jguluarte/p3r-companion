@@ -64,6 +64,8 @@
     });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
+    const everyName = personas.map(({ name }) => name);
+    const everyPersonaRegistered = { save: { persona: everyName } };
 
     class RecipeTestCase extends TestCase {
         constructor(story) {
@@ -295,7 +297,10 @@
         render: renderFusions,
         beforeEach: prepareRecipes,
         args: { persona: fixture.jackFrost, role: "tabpanel" },
-        parameters: { viewport: { options: INITIAL_VIEWPORTS } },
+        parameters: {
+            viewport: { options: INITIAL_VIEWPORTS },
+            ...everyPersonaRegistered,
+        },
     });
 </script>
 

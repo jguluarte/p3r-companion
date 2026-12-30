@@ -84,7 +84,11 @@ export class Compendium {
     }
 
     recipesUsing(persona, fusable = this.#unlocked()) {
-        return this.#normalFusion.recipesUsing(persona, fusable);
+        const hasPartner = ({ partner }) => this.has(partner);
+
+        return this.#normalFusion
+            .recipesUsing(persona, fusable)
+            .filter(hasPartner);
     }
 
     get personas() {

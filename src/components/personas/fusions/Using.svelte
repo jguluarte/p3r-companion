@@ -15,6 +15,7 @@
     title="As a component"
     recipes={compendium.recipesUsing(persona)}
     filterBy={({ partner, result }) => [partner, result]}
+    none="No recipe yet with the Personas you've registered"
     {...panel}
 >
 
