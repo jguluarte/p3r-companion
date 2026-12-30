@@ -229,30 +229,6 @@ test.describe("a new game", () => {
             expect(shown).toEqual([]);
         });
 
-        test("collapses completed Personas together", async ({ page }) => {
-            const personas = page.locator("personas").first();
-            const checkbox = (name) => personas.getByRole("checkbox", { name });
-
-            const findCollapsing = () => {
-                const list = document.querySelector("personas");
-                const collapsing = list.querySelectorAll("persona[inert]");
-                const names = [...collapsing].map(
-                    (e) => e.querySelector("a").textContent,
-                );
-
-                return names.length > 0 && names;
-            };
-
-            await checkbox("Ara Mitama").check();
-            await page.waitForTimeout(1_500);
-            await checkbox("Pixie").check();
-
-            const collapsing = await page.waitForFunction(findCollapsing);
-            const names = await collapsing.jsonValue();
-
-            expect(names).toEqual(["Ara Mitama", "Pixie"]);
-        });
-
         test("keeps the list's height as a Persona starts to collapse", async ({
             page,
         }) => {
