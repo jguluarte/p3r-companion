@@ -148,6 +148,19 @@ expect.extend({
         };
     },
 
+    toBeRightOf(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const reach = otherBox.right - box.left;
+        const start = `${px(reach)} before ${otherBox.name}'s right edge`;
+
+        return {
+            pass: reach <= HALF_PIXEL,
+            message: () => `${box.name} starts ${start}`,
+        };
+    },
+
     toBeAdjacentTo(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
