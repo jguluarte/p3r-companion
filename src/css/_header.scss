@@ -18,7 +18,7 @@ $tab-inset-narrow: 8px;
 $title-rise: 6px;
 
 $longest-game-state-width: 176px;
-$level-width: 32px;
+$level-segment-width: 40px;
 
 @function header-inset($side, $inset: $page-inset) {
     $widest-page-edge: calc((100% - $page-width-desktop) / 2 + $inset);
@@ -176,18 +176,25 @@ body {
 
             button,
             level {
+                width: $level-segment-width;
                 height: $touch-target;
                 border: $line-width solid COLOR.$line;
             }
 
             button {
-                width: $touch-target;
+                position: relative;
                 padding: 0;
 
                 font-size: 20px;
                 color: COLOR.$text-dim;
 
                 touch-action: manipulation;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0 calc((100% - $touch-target) / 2);
+                }
 
                 &:first-child {
                     border-radius: $button-radius 0 0 $button-radius;
@@ -217,7 +224,6 @@ body {
             level {
                 display: grid;
                 place-items: center;
-                width: $level-width;
                 border-inline: 0;
 
                 @include figures;
