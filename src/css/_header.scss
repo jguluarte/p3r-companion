@@ -282,12 +282,16 @@ body {
         }
     }
 
-    &:has(overlay + settings) small-screen-title {
-        pointer-events: none;
+    &:has(overlay + settings) {
+        beside-date {
+            pointer-events: none;
+        }
 
-        @include narrower-than(WIDTHS.$phone-wide) {
-            visibility: hidden;
-            transition: none;
+        small-screen-title {
+            @include narrower-than(WIDTHS.$phone-wide) {
+                visibility: hidden;
+                transition: none;
+            }
         }
     }
 }

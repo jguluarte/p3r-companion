@@ -8,7 +8,7 @@
 </script>
 
 <!-- iOS Safari shows no pressed button without a touch listener -->
-<player-level ontouchstart={() => {}}>
+<player-level role="group" ontouchstart={() => {}}>
     <button
         aria-label="Lower your level"
         disabled={player.level === MIN_LEVEL}
