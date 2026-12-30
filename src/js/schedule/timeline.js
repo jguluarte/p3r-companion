@@ -1,10 +1,15 @@
-import { ACTIVITY_TYPES, TIME_OF_DAY } from "@constants";
+import { ACTIVITY_TYPES, LOCATION, TIME_OF_DAY } from "@constants";
 import * as schema from "@js/schedule/schema.js";
 import { activityFactory } from "@js/schedule/activity.js";
 
 const byDate = (first, second) => first.date - second.date;
 
 const isBondRankUp = (activity) => activity.arcana && activity.hasRankUp;
+
+const needsPersona = (activity) => activity.arcana && !activity.story;
+
+const isEveningAtTartarus = ({ time, location }) =>
+    time === TIME_OF_DAY.evening && location === LOCATION.tartarus;
 
 const describeActivity = ({ date, time, text = "" }) => {
     const day = `${date.getMonth() + 1}/${date.getDate()}`;
@@ -57,6 +62,17 @@ export class Timeline {
         return before.findLast(({ type }) => type === ACTIVITY_TYPES.PERSONA);
     }
 
+    arcanaNeededAfter(night) {
+        const later = this.days.filter(({ date }) => date > night.date);
+        const next = later.findIndex((day) => day.isTartarusNight);
+        const stretch = next === -1 ? later : later.slice(0, next + 1);
+
+        const activities = stretch.flatMap((day) => day.activities);
+        const arcana = activities.filter(needsPersona).map((a) => a.arcana);
+
+        return [...new Set(arcana)];
+    }
+
     get bondRankUps() {
         return this.activities.filter(isBondRankUp);
     }
@@ -77,6 +93,14 @@ export class Day {
 
     get activities() {
         return this.timeSlots.flatMap((slot) => slot.activities);
+    }
+
+    get isTartarusNight() {
+        const hasDarkHour = this.timeSlots.some(
+            ({ time }) => time === TIME_OF_DAY.dark_hour,
+        );
+
+        return hasDarkHour && this.activities.some(isEveningAtTartarus);
     }
 }
 

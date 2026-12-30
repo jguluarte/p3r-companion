@@ -18,7 +18,10 @@ off.
 
 The game's year, day by day. Each day lists its activities under the time of
 day they happen in, and each activity has a checkbox. An activity shows what it
-raises, where it happens, and the answers or steps it needs.
+raises, where it happens, and the answers or steps it needs. On a long night in
+Tartarus, a screen as wide as an iPad shows under the date a card for each
+Arcana the social activities up to the next such night need, filled when a
+Persona of that Arcana is registered.
 
 ### Social
 

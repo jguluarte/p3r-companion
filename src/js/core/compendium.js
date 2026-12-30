@@ -49,6 +49,13 @@ export class Compendium {
         return names.filter((name) => this.#personas.has(name)).length;
     }
 
+    hasArcana(arcana) {
+        const isRegisteredOfArcana = (persona) =>
+            persona.arcana === arcana && this.has(persona);
+
+        return this.#unlocked().some(isRegisteredOfArcana);
+    }
+
     formulaFor(persona, fusable = this.#unlocked()) {
         if (persona.isSpecialFusion) {
             return this.#specialFormula(persona, fusable);
