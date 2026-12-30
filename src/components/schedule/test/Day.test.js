@@ -143,19 +143,58 @@ describe("a day's Personas activity", () => {
         expect(screen.queryByRole("checkbox", pixieLabel)).toBeNull();
     });
 
-    test("offers Show completed for a registered Persona on it", () => {
+    test("has a Show completed beside the day's for a registered Persona", () => {
         page.data.game.compendium.register(pixie);
 
         render(Day, { props: { day }, context });
 
+        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(2);
+    });
+
+    test("has only its own Show completed on a later day", () => {
+        const laterDay = fixture.createScheduleDay({
+            date: new Date("2009-04-23"),
+            time: "evening",
+            rawActivity: fixture.raw.havePixieAndNekomata,
+        });
+
+        page.data.game.compendium.register(pixie);
+
+        render(Day, { props: { day: laterDay }, context });
+
         expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
+    });
+
+    test("has no Show completed while the day shows its own", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Day, { props: { day }, context });
+
+        const [showOnDay] = screen.getAllByRole("button", showCompleted);
+        await fireEvent.click(showOnDay);
+
+        expect(screen.getAllByRole("button")).toEqual([showOnDay]);
+    });
+
+    test("leaves the day's Show completed as it was", async () => {
+        page.data.game.compendium.register(pixie);
+
+        render(Day, { props: { day }, context });
+
+        const buttons = screen.getAllByRole("button", showCompleted);
+        const [showOnDay, showOnActivity] = buttons;
+        await fireEvent.click(showOnActivity);
+
+        expect(screen.getByRole("button", showCompleted)).toBe(showOnDay);
     });
 
     test("shows a registered Persona while completed are shown", async () => {
         page.data.game.compendium.register(pixie);
 
         render(Day, { props: { day }, context });
-        await fireEvent.click(screen.getByRole("button", showCompleted));
+
+        const [showOnDay] = screen.getAllByRole("button", showCompleted);
+        await fireEvent.click(showOnDay);
 
         expect(screen.getAllByRole("checkbox", pixieLabel)).toHaveLength(1);
     });

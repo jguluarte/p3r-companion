@@ -1,4 +1,5 @@
 <script module>
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { defaultView } from "@viewport";
@@ -13,6 +14,7 @@
 
     import Month from "../Month.svelte";
     import { prepareGame } from "@components/stories/game.js";
+    import { domSearch } from "@components/stories/test-case.js";
 
     const { Story } = defineMeta({
         title: "schedule/activity/personas",
@@ -47,6 +49,12 @@
     const arcanaChart = await loadArcanaChartFromYAML();
 
     const loadGame = prepareGame({ arcanaChart });
+
+    const showAcquired = async ({ canvasElement }) => {
+        await userEvent.click(domSearch(canvasElement, "activity button"));
+    };
+
+    export { createParameters, loadGame, registering };
 </script>
 
 <Story name="Default" asChild>
@@ -70,6 +78,18 @@
     name="Pixie registered"
     parameters={createParameters(pixieRegistered)}
     beforeEach={loadGame}
+    asChild
+>
+    <main>
+        <Month days={[registering]} />
+    </main>
+</Story>
+
+<Story
+    name="Pixie registered, showing completed on its activity"
+    parameters={createParameters(pixieRegistered)}
+    beforeEach={loadGame}
+    play={showAcquired}
     asChild
 >
     <main>

@@ -3,6 +3,7 @@
     import { LOCALE, MONTH_DAY } from "@constants";
 
     import TimeSlot from "./TimeSlot.svelte";
+    import ShowCompleted from "./ShowCompleted.svelte";
     import Activity from "./activities/Activity.svelte";
     import { CompletedFilter, collapse } from "./completed-filter.svelte.js";
 
@@ -24,11 +25,6 @@
     const isTodayExpanded = $derived(filter.isTodayExpanded);
     const count = $derived(filter.countCompleted(day));
 
-    const buttonText = $derived(
-        isTodayExpanded ? "Hide completed"
-                        : `Show completed (${count})`
-    );
-
     const onclick = () =>
         isTodayExpanded ? filter.hideCompleted() : filter.showCompleted();
 
@@ -36,9 +32,7 @@
 
 {#snippet showCompleted()}
     {#if filter.shouldOfferShowCompleted(day)}
-        <button aria-expanded={isTodayExpanded} {onclick}>
-            {buttonText}
-        </button>
+        <ShowCompleted {count} isExpanded={isTodayExpanded} {onclick} />
     {/if}
 {/snippet}
 

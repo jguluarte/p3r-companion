@@ -4,6 +4,7 @@
 
     import Persona from "./Persona.svelte";
     import GenericActivity from "./Generic.svelte";
+    import ShowCompleted from "../ShowCompleted.svelte";
     import {
         CompletedFilter,
         collapse,
@@ -21,6 +22,11 @@
     const { delayHiding, isDelayed, shouldShowCompleted } = completedFilter;
 
     let acquired = $state.raw([]);
+    let showAcquired = $state(false);
+
+    const shouldOfferShowAcquired = $derived(
+        acquired.length > 0 && !shouldShowCompleted(activity)
+    );
 
     // Objects here really need to be backed by the compendium
     const byName = (p) => page.data.personas.get(p);
@@ -30,7 +36,7 @@
     const acquiredLast = (a, b) => isAcquired(a) - isAcquired(b);
 
     const shouldShow = (persona) =>
-        !isAcquired(persona) || shouldShowCompleted(activity);
+        !isAcquired(persona) || showAcquired || shouldShowCompleted(activity);
 
     const personas = $derived(
         activity.personas.map(byName).filter(shouldShow).toSorted(acquiredLast)
@@ -43,10 +49,22 @@
     });
 
     const onchange = () => delayHiding(activity);
+    const onclick = () => showAcquired = !showAcquired;
 </script>
 
 
 <GenericActivity {activity} disabled>
+
+    {#snippet control()}
+        {#if shouldOfferShowAcquired}
+            <ShowCompleted
+                count={acquired.length}
+                isExpanded={showAcquired}
+                {onclick}
+            />
+        {/if}
+    {/snippet}
+
     <personas {onchange}>
         {#each personas as persona (persona.name)}
             <persona
