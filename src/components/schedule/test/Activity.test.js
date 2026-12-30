@@ -16,7 +16,10 @@ import * as model from "@js/schedule/activity.js";
 import { Timeline } from "@js/schedule/timeline.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
-import { CompletedFilter, HIDING_DELAY } from "../completed-filter.svelte.js";
+import {
+    CompletedFilter,
+    COMPLETED_DELAY,
+} from "../completed-filter.svelte.js";
 
 import Activity from "@components/schedule/activities/Activity.svelte";
 
@@ -643,7 +646,7 @@ describe("the Personas on an activity, with completed hidden", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
         expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
@@ -652,7 +655,7 @@ describe("the Personas on an activity, with completed hidden", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(listNames()).toEqual(["Nekomata"]);
     });
@@ -661,9 +664,9 @@ describe("the Personas on an activity, with completed hidden", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY / 2);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY / 2);
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
@@ -672,9 +675,9 @@ describe("the Personas on an activity, with completed hidden", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
         await fireEvent.click(getNekomataCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
         expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
@@ -683,9 +686,9 @@ describe("the Personas on an activity, with completed hidden", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
         await fireEvent.click(getNekomataCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(listNames()).toEqual([]);
     });
@@ -762,7 +765,7 @@ describe("an activity showing its completed Personas", () => {
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
         expect(listNames()).toEqual(["Pixie", "Nekomata", "Omoikane"]);
 
         await vi.advanceTimersByTimeAsync(1);
@@ -777,7 +780,7 @@ describe("an activity showing its completed Personas", () => {
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
         expect(listNames()).toEqual(["Nekomata", "Pixie"]);
 
         await vi.advanceTimersByTimeAsync(1);
@@ -810,7 +813,7 @@ describe("the Personas on an activity, with completed shown", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
         expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
@@ -819,7 +822,7 @@ describe("the Personas on an activity, with completed shown", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(listNames()).toEqual(["Nekomata", "Pixie"]);
     });
@@ -828,9 +831,9 @@ describe("the Personas on an activity, with completed shown", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY / 2);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY / 2);
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
@@ -840,7 +843,7 @@ describe("the Personas on an activity, with completed shown", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY - 1);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
 
         expect(listNames()).toEqual(["Nekomata", "Pixie"]);
     });
@@ -850,7 +853,7 @@ describe("the Personas on an activity, with completed shown", () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(HIDING_DELAY);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
         expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });

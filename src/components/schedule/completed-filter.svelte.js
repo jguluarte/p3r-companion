@@ -3,7 +3,7 @@ import { slide } from "svelte/transition";
 import { SvelteMap } from "svelte/reactivity";
 import { prefersReducedMotion } from "svelte/motion";
 
-export const HIDING_DELAY = 2_000;
+export const COMPLETED_DELAY = 2_000;
 const ANIMATION_DURATION = 300;
 
 export class CompletedFilter {
@@ -17,11 +17,11 @@ export class CompletedFilter {
         this.#game = $derived.by(currentGame);
     }
 
-    delayHiding = (activity) => {
+    startDelay = (activity) => {
         const endDelay = () => this.#timeouts.delete(activity);
 
         clearTimeout(this.#timeouts.get(activity));
-        this.#timeouts.set(activity, setTimeout(endDelay, HIDING_DELAY));
+        this.#timeouts.set(activity, setTimeout(endDelay, COMPLETED_DELAY));
     };
 
     isDelayed = (activity) => this.#timeouts.has(activity);

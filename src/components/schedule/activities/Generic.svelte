@@ -33,7 +33,7 @@
     function onchange(event) {
         const isChecked = event.currentTarget?.checked;
 
-        if (isChecked) completedFilter.delayHiding(activity);
+        if (isChecked) completedFilter.startDelay(activity);
 
         isChecked
             ? game.activities.complete(activity)
