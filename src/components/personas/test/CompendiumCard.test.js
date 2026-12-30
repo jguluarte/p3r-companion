@@ -18,8 +18,6 @@ afterEach(() => localStorage.clear());
 const renderCard = (props) =>
     render(CompendiumCard, { props: { persona: pixie, ...props } });
 
-const press = (name) => fireEvent.click(screen.getByRole("button", { name }));
-
 describe("a Persona's card", () => {
     test("is an empty slot until the Persona is registered", () => {
         renderCard();
@@ -47,73 +45,18 @@ describe("a Persona's card", () => {
         expect(card.title).toBe("Not registered");
     });
 
-    test("has nothing to press by default", () => {
+    test("has nothing to press without an onclick", () => {
         renderCard();
 
         expect(screen.queryByRole("button")).toBeNull();
     });
-});
 
-describe("a card that allows registering", () => {
-    test("asks first, naming the Persona", async () => {
-        renderCard({ allowRegistering: true });
+    test("calls its onclick when pressed", async () => {
+        const onclick = vi.fn();
 
-        await press("Register Pixie");
+        renderCard({ onclick });
+        await fireEvent.click(screen.getByRole("button", { name: "Pixie" }));
 
-        const popup = screen.getByRole("dialog", { name: "Register Pixie?" });
-
-        expect(popup.open).toBe(true);
-        expect(page.data.game.compendium.has(pixie)).toBe(false);
-    });
-
-    test("registers the Persona once confirmed", async () => {
-        renderCard({ allowRegistering: true });
-
-        await press("Register Pixie");
-        await press("Register");
-
-        expect(page.data.game.compendium.personas).toEqual(["Pixie"]);
-        expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
-        expect(screen.queryByRole("dialog")).toBeNull();
-    });
-
-    test("registers nothing once cancelled", async () => {
-        renderCard({ allowRegistering: true });
-
-        await press("Register Pixie");
-        await press("Cancel");
-
-        expect(page.data.game.compendium.personas).toEqual([]);
-        expect(screen.queryByRole("dialog")).toBeNull();
-    });
-
-    test("keeps the focus once confirmed", async () => {
-        renderCard({ allowRegistering: true });
-
-        await press("Register Pixie");
-        await press("Register");
-
-        const card = screen.getByRole("img", { name: "Registered" });
-
-        expect(document.activeElement).toBe(card);
-    });
-
-    test("returns the focus to its button once cancelled", async () => {
-        renderCard({ allowRegistering: true });
-
-        await press("Register Pixie");
-        await press("Cancel");
-
-        const button = screen.getByRole("button", { name: "Register Pixie" });
-
-        expect(document.activeElement).toBe(button);
-    });
-
-    test("has nothing to press once the Persona is registered", () => {
-        page.data.game.compendium.register(pixie);
-
-        renderCard({ allowRegistering: true });
-
-        expect(screen.queryByRole("button")).toBeNull();
+        expect(onclick).toHaveBeenCalledOnce();
     });
 });

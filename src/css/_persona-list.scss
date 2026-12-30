@@ -176,8 +176,7 @@ persona-list {
             @media (hover: hover) {
                 pointer-events: none;
 
-                button,
-                dialog {
+                button {
                     pointer-events: auto;
                 }
 

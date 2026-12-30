@@ -49,9 +49,7 @@
     }
 
     async function pressPixieCard({ canvas }) {
-        const card = canvas.getByRole("button", { name: "Register Pixie" });
-
-        await userEvent.click(card);
+        await userEvent.click(canvas.getByRole("button", { name: "Pixie" }));
     }
 </script>
 

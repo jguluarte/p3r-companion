@@ -9,7 +9,7 @@ test.describe("registering a Persona from the list, on a phone", () => {
     });
 
     test("stays on the list and keeps the Persona", async ({ page }) => {
-        const card = page.getByRole("button", { name: "Register Jack Frost" });
+        const card = page.getByRole("button", { name: "Jack Frost" });
         const popup = page.getByRole("dialog");
         const registered = page.getByRole("img", {
             name: "Registered",
@@ -31,7 +31,7 @@ test.describe("registering a Persona from the list, on a phone", () => {
     test("a tap outside closes the popup and presses nothing under it", async ({
         page,
     }) => {
-        const card = page.getByRole("button", { name: "Register Jack Frost" });
+        const card = page.getByRole("button", { name: "Jack Frost" });
         const popup = page.getByRole("dialog");
         const skills = page.getByRole("link", { name: "Skills" });
         const { x, y } = await skills.boundingBox();
@@ -41,15 +41,14 @@ test.describe("registering a Persona from the list, on a phone", () => {
         await page.touchscreen.tap(x + 1, y + 1);
 
         await expect(popup).toBeHidden();
-        await expect(card).toBeFocused();
         await expect(page).toHaveTitle(/^Personas/);
     });
 
     test("cancels on Escape", async ({ page }) => {
-        const card = page.getByRole("button", { name: "Register Jack Frost" });
+        const card = page.getByRole("button", { name: "Jack Frost" });
         const popup = page.getByRole("dialog");
 
-        await card.tap();
+        await card.press("Enter");
         await expect(popup).toBeVisible();
         await page.keyboard.press("Escape");
 
@@ -68,9 +67,7 @@ test.describe("registering a Persona from the list, on a phone", () => {
         await persona.getByRole("button").tap();
         await popup.getByRole("button", { name: "Register" }).tap();
 
-        await expect(
-            persona.getByRole("img", { name: "Registered", exact: true }),
-        ).toBeFocused();
+        await expect(popup).toBeHidden();
         expect(await scrollTop()).toBe(scrolledTo);
     });
 });

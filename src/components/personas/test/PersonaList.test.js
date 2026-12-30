@@ -44,6 +44,8 @@ function findAffinities(persona) {
     return within(renderEntry(persona).querySelector("elemental-affinities"));
 }
 
+const press = (name) => fireEvent.click(screen.getByRole("button", { name }));
+
 describe("the Persona list", () => {
     test("has an entry for each Persona", () => {
         const personas = [fixture.pixie, fixture.nekomata, fixture.jackFrost];
@@ -136,18 +138,6 @@ describe("a Persona's entry", () => {
         );
     });
 
-    test("asks to register its Persona when its card is pressed", async () => {
-        const entry = within(renderEntry(fixture.pixie));
-
-        await fireEvent.click(
-            entry.getByRole("button", { name: "Register Pixie" }),
-        );
-
-        expect(
-            entry.getByRole("dialog", { name: "Register Pixie?" }),
-        ).toBeTruthy();
-    });
-
     test("carries its Arcana on its card for the stylesheet to draw", () => {
         const card = renderEntry(fixture.pixie).querySelector(
             "compendium-card",
@@ -172,6 +162,48 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+});
+
+describe("registering a Persona from its entry", () => {
+    test("asks first, naming the Persona", async () => {
+        renderEntry(fixture.pixie);
+
+        await press("Pixie");
+
+        const popup = screen.getByRole("dialog", { name: "Register Pixie?" });
+
+        expect(popup.open).toBe(true);
+        expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
+    });
+
+    test("fills its card in once confirmed", async () => {
+        renderEntry(fixture.pixie);
+
+        await press("Pixie");
+        await press("Register");
+
+        expect(page.data.game.compendium.personas).toEqual(["Pixie"]);
+        expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("registers nothing once cancelled", async () => {
+        renderEntry(fixture.pixie);
+
+        await press("Pixie");
+        await press("Cancel");
+
+        expect(page.data.game.compendium.personas).toEqual([]);
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("has nothing to press once the Persona is registered", () => {
+        page.data.game.compendium.register(fixture.pixie);
+
+        renderEntry(fixture.pixie);
+
+        expect(screen.queryByRole("button")).toBeNull();
     });
 });
 
