@@ -14,6 +14,9 @@
         expectDiscreteBoundaries,
     } from "@components/stories/test-case.js";
 
+    import { Timeline } from "@js/schedule/timeline.js";
+    import { timeline } from "@js/schedule/test/fixtures.js";
+
     import {
         log,
         loadGame,
@@ -199,6 +202,14 @@
     }
 
     class iPhoneTestCase extends ScheduleTestCase {
+        async test_needed_arcana_are_not_shown() {
+            const lists = this.canvasElement.querySelectorAll("needed-arcana");
+
+            for (const list of lists) {
+                await expect(list).not.toBeVisible();
+            }
+        }
+
         async test_activities_are_below_their_time_of_day() {
             for (const { element, title, timeOfDay } of this.activities) {
                 await this.subTest(title.textContent, async () => {
@@ -227,6 +238,47 @@
         }
     }
 
+    class NeededArcanaTestCase extends TestCase {
+        async setupClass() {
+            await document.fonts.ready;
+
+            this.night = new DayEntry(domSearch(this.canvasElement, "day"));
+        }
+
+        async test_cards_fit_in_the_date_column() {
+            const { header, cards } = this.night;
+
+            for (const card of cards) {
+                await expect(card).containedInside(header);
+            }
+        }
+
+        async test_cards_have_their_own_space() {
+            const { cards, timeSlots } = this.night;
+
+            await expectDiscreteBoundaries(...cards, ...timeSlots);
+        }
+
+        async test_time_slots_sit_where_they_do_without_the_cards() {
+            const { neededArcana, timeSlots } = this.night;
+
+            const measure = (slot) => {
+                const { top, bottom } = slot.getBoundingClientRect();
+
+                return { top, bottom };
+            };
+            const withCards = timeSlots.map(measure);
+
+            neededArcana.style.display = "none";
+
+            await expect(timeSlots.map(measure)).toEqual(withCards);
+        }
+
+        async teardown() {
+            this.night.neededArcana.style.display = "";
+        }
+    }
+
     class DayEntry {
         constructor(element) {
             this.element = element;
@@ -236,10 +288,26 @@
             return domSearch(this.element, "date");
         }
 
+        get header() {
+            return domSearch(this.element, "header");
+        }
+
         get headings() {
             return this.element.querySelectorAll(
-                ":scope > header > *, time-slot > header > *",
+                ":scope > header > :not(needed-arcana), time-slot > header > *",
             );
+        }
+
+        get neededArcana() {
+            return domSearch(this.element, "needed-arcana");
+        }
+
+        get cards() {
+            return this.element.querySelectorAll("compendium-card[data-arcana]");
+        }
+
+        get timeSlots() {
+            return [...this.element.querySelectorAll("time-slot")];
         }
     }
 
@@ -319,6 +387,30 @@
         }
     }
 
+    const countNeeded = (day) => timeline.arcanaNeededAfter(day).length;
+    const byMostNeeded = (first, second) =>
+        countNeeded(second) - countNeeded(first);
+
+    const tartarusNights = timeline.days.filter((day) => day.isTartarusNight);
+    const [neediestNight] = tartarusNights.toSorted(byMostNeeded);
+
+    const fromThatNight = timeline.days.slice(
+        timeline.days.indexOf(neediestNight),
+    );
+    const nextNight = fromThatNight.slice(1).find((day) => day.isTartarusNight);
+    const stretch = new Timeline(
+        fromThatNight.slice(0, fromThatNight.indexOf(nextNight) + 1),
+    );
+
+    const allButLast = neediestNight.activities.slice(0, -1);
+    const mostNeededArcana = {
+        page: { route: { id: "/" }, data: { timeline: stretch } },
+        save: {
+            log: allButLast.map(({ id }) => id),
+            persona: allButLast.flatMap(({ personas = [] }) => personas),
+        },
+    };
+
     const { Story } = defineMeta({
         title: "schedule/widths",
         tags: ["!test"],
@@ -350,4 +442,19 @@
     name="computer"
     tags={["computer"]}
     play={storyTest(WiderThanPhoneTestCase)}
+/>
+
+<Story
+    name="iPad, the most needed Arcana"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={mostNeededArcana}
+    play={storyTest(NeededArcanaTestCase)}
+/>
+
+<Story
+    name="computer, the most needed Arcana"
+    tags={["!dev", "computer"]}
+    parameters={mostNeededArcana}
+    play={storyTest(NeededArcanaTestCase)}
 />

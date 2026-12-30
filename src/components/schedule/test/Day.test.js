@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
+import { Timeline } from "@js/schedule/timeline.js";
 import { nekomata, personas, pixie } from "@js/persona/test/fixtures.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
@@ -217,5 +218,42 @@ describe("a day's Personas activity", () => {
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
         expect(screen.getByRole("checkbox", personasLabel).checked).toBe(true);
+    });
+});
+
+describe("a day's needed Arcana", () => {
+    const { april21, april22, goToTartarus, reachFloor, kazushi } = fixture.raw;
+
+    const timeline = Timeline.fromYAML([
+        {
+            date: april21.date,
+            evening: [goToTartarus],
+            dark_hour: [reachFloor],
+        },
+        { date: april22.date, after_school: [kazushi] },
+    ]);
+    const [tartarusNight, nextDay] = timeline.days;
+
+    const neededArcana = { name: "Arcana needed next" };
+
+    beforeEach(() => {
+        page.data.timeline = timeline;
+        page.data.game = new Game({ schedule: timeline.activities });
+        context = filterContext(page.data.game);
+    });
+
+    test("is a labelled card each on a Tartarus night", () => {
+        render(Day, { props: { day: tartarusNight }, context });
+
+        const chariot = { name: "Chariot, not registered" };
+
+        expect(screen.getAllByRole("list", neededArcana)).toHaveLength(1);
+        expect(screen.getAllByRole("listitem", chariot)).toHaveLength(1);
+    });
+
+    test("isn't shown on another day", () => {
+        render(Day, { props: { day: nextDay }, context });
+
+        expect(screen.queryByRole("list", neededArcana)).toBeNull();
     });
 });

@@ -21,8 +21,8 @@
 {#if neededArcana.length}
     <needed-arcana role="list" aria-label="Arcana needed next">
         {#each neededArcana as arcana (arcana)}
-            {@const isRegistered = compendium.hasArcana(arcana)}
-            {@const label = describe(arcana, isRegistered)}
+            {const isRegistered = $derived(compendium.hasArcana(arcana))}
+            {const label = $derived(describe(arcana, isRegistered))}
 
             <compendium-card
                 role="listitem"

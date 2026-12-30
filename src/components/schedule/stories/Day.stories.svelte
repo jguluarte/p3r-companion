@@ -3,12 +3,15 @@
 
     import { TIME_OF_DAY } from "@constants";
     import { defaultView } from "@viewport";
+    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import {
         scheduleEntries,
         createScheduleDay,
+        timeline,
     } from "@js/schedule/test/fixtures.js";
 
     import Day from "../Day.svelte";
+    import { prepareGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/day",
@@ -31,6 +34,10 @@
     const everyTimeOfDay = createScheduleDay(
         ...Object.keys(TIME_OF_DAY).map(findEarliestEntry),
     );
+
+    const firstTartarusNight = timeline.days.find((day) => day.isTartarusNight);
+    const chariotRegistered = { save: { persona: ["Ara Mitama"] } };
+    const arcanaChart = await loadArcanaChartFromYAML();
 </script>
 
 {#snippet renderDay(args)}
@@ -42,3 +49,10 @@
 {/snippet}
 
 <Story name="Default" args={{ day: everyTimeOfDay }} />
+
+<Story
+    name="day.isTartarusNight"
+    args={{ day: firstTartarusNight }}
+    parameters={chariotRegistered}
+    beforeEach={prepareGame({ arcanaChart })}
+/>
