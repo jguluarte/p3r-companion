@@ -43,5 +43,6 @@
 <Story
     name="iPhone"
     tags={["iPhone"]}
-    globals={viewportFor("iphone14pro")}    play={showSettings}
+    globals={viewportFor("iphone14pro")}
+    play={showSettings}
 />
