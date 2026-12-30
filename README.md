@@ -59,7 +59,8 @@ skills share a switch, the other two have their own, and one more shows them
 all.
 
 A switch for each DLC says which ones you own. The Persona list holds a DLC's
-Personas once you own it, or when their own spoiler switch is on.
+Personas once you own it, or when their own spoiler switch is on. The Personas
+of a DLC you own count as registered in the compendium.
 
 Another switch keeps completed activities showing in the Schedule.
 

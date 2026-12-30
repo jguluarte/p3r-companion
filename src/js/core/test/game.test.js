@@ -367,6 +367,36 @@ describe("the game's compendium", () => {
     });
 });
 
+describe("a DLC's Personas in the game's compendium", () => {
+    const { jackFrost, arsene } = fixture;
+    const personas = [jackFrost, arsene];
+    const p5r = dlcWithId("p5r-1");
+
+    test("are registered once the DLC is added", () => {
+        const game = new Game({ personas });
+
+        game.dlc.add(p5r);
+
+        expect(game.compendium.has(arsene)).toBe(true);
+    });
+
+    test("aren't registered by showing DLC Personas", () => {
+        const game = new Game({ personas });
+
+        game.settings.spoilers.shouldShowDLCPersonas = true;
+
+        expect(game.compendium.has(arsene)).toBe(false);
+    });
+
+    test("are left out of what the save writes", () => {
+        const game = new Game({ personas });
+
+        game.dlc.add(p5r);
+
+        expect(game.compendium.personas).toEqual([]);
+    });
+});
+
 describe("a Persona's unmet prerequisites in the game", () => {
     const bondRankUps = [foolRank1, foolRank2];
 

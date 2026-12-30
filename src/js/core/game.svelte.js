@@ -10,6 +10,7 @@ export class Game {
     #saveFile;
     #rankUpsByArcana;
     #unlocked;
+    #ownedDLCPersonas;
 
     constructor({
         personas = [],
@@ -33,6 +34,7 @@ export class Game {
             personas.filter(this.#hasPersonaPrerequisites),
         );
         this.#unlocked = $derived(personas.filter(this.#isUnlocked));
+        this.#ownedDLCPersonas = $derived(personas.filter(this.#isOwnedDLC));
 
         this.skills = $derived(skills.filter(this.#hasSkillPrerequisites));
 
@@ -42,6 +44,7 @@ export class Game {
             new NormalFusion(arcanaChart),
             () => this.#unlocked,
         );
+        this.compendium.setUpDLC(() => this.#ownedDLCPersonas);
 
         this.#currentActivity = $derived(
             schedule.find((a) => !this.isCompleted(a)) ?? schedule.at(-1),
@@ -126,6 +129,9 @@ export class Game {
 
         return unmet.every((type) => type === "level");
     };
+
+    #isOwnedDLC = ({ isDLC, prerequisites }) =>
+        isDLC && this.hasDLC(prerequisites.dlc);
 
     #hasSkillPrerequisites = (skill) => {
         if (this.settings.spoilers.shouldShowAllPersonas) return true;

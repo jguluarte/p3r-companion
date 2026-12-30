@@ -8,6 +8,7 @@ import {
 } from "@testing-library/svelte";
 
 import { AFFINITY, ELEMENT, RESISTIBLE_ELEMENT } from "@constants";
+import { dlcWithId } from "@js/dlc/dlc.js";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
@@ -210,6 +211,16 @@ describe("registering a Persona from its entry", () => {
 
         renderEntry(fixture.pixie);
 
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    test("has nothing to press on an owned DLC's Persona", () => {
+        page.data.game = new Game({ personas: [fixture.arsene] });
+        page.data.game.dlc.add(dlcWithId("p5r-1"));
+
+        renderEntry(fixture.arsene);
+
+        expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
         expect(screen.queryByRole("button")).toBeNull();
     });
 });

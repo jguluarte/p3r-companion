@@ -30,6 +30,10 @@
     export { earliestPersonas, renderPage, loadGame };
 
     const loadGame = prepareGame({ personas: personas.filter(isInGame) });
+    const dlcPersonas = personas.filter((persona) => persona.isDLC);
+    const loadGameWithDLC = prepareGame({
+        personas: [...earliestPersonas, ...dlcPersonas],
+    });
 
     const { Story } = defineMeta({
         title: "personas/listView",
@@ -47,9 +51,14 @@
     const atLevel5 = { save: { player_level: 5 } };
     const everyPersonaShown = { save: { show_all_personas: true } };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
+    const p5rOwned = { save: { owned_dlc: ["p5r-1"] } };
 
     async function searchFrost({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Frost");
+    }
+
+    async function searchArsene({ canvas }) {
+        await userEvent.type(canvas.getByRole("searchbox"), "Arsene");
     }
 
     async function pressPixieCard({ canvas }) {
@@ -77,3 +86,10 @@
 <Story name="Registering Pixie" play={pressPixieCard} />
 
 <Story name="Searched by name" play={searchFrost} />
+
+<Story
+    name="With the p5r-1 DLC owned"
+    parameters={p5rOwned}
+    beforeEach={loadGameWithDLC}
+    play={searchArsene}
+/>
