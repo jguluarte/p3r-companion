@@ -130,12 +130,6 @@ describe("a day's Personas activity", () => {
     const pixieLabel = { name: "Pixie Lvl 2" };
     const showCompleted = { name: "Show completed (1)" };
 
-    const isHidden = (checkbox) => {
-        const persona = checkbox.closest("persona");
-
-        return persona.matches("personas:not(.show-acquired) .acquired");
-    };
-
     beforeEach(() => {
         page.data.game = new Game({ schedule: day.activities });
         context = filterContext(page.data.game);
@@ -146,7 +140,7 @@ describe("a day's Personas activity", () => {
 
         render(Day, { props: { day }, context });
 
-        expect(isHidden(screen.getByRole("checkbox", pixieLabel))).toBe(true);
+        expect(screen.queryByRole("checkbox", pixieLabel)).toBeNull();
     });
 
     test("offers Show completed for a registered Persona on it", () => {
@@ -163,7 +157,7 @@ describe("a day's Personas activity", () => {
         render(Day, { props: { day }, context });
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
-        expect(isHidden(screen.getByRole("checkbox", pixieLabel))).toBe(false);
+        expect(screen.getAllByRole("checkbox", pixieLabel)).toHaveLength(1);
     });
 
     test("is completed once its Personas are all registered", () => {

@@ -10,19 +10,11 @@
 
     const { compendium } = page.data.game;
 
-    // svelte-ignore state_referenced_locally
-    let isAcquired = $state(compendium.has(persona));
     let fusionIngredients = $state();
 
     const recipes = $derived(
         compendium.suggestedRecipesFor(persona, recentlyAcquiredPersona)
     );
-
-    const onchange = () => isAcquired = false;
-
-    function acquire(event) {
-        if (event.target === event.currentTarget) isAcquired = true;
-    }
 
     function showIngredients(event) {
         if (canRegister) return;
@@ -32,26 +24,19 @@
     }
 </script>
 
-<persona
-    data-arcana={persona.arcana}
-    class={[isAcquired && "acquired"]}
-    {onchange}
-    ontransitionend={acquire}
->
-    <label>
-        <Compendium
-            {persona}
-            aria-disabled={!canRegister}
-            onclick={showIngredients}
-        />
-        <CompendiumCard {persona} aria-hidden="true" />
+<label>
+    <Compendium
+        {persona}
+        aria-disabled={!canRegister}
+        onclick={showIngredients}
+    />
+    <CompendiumCard {persona} aria-hidden="true" />
 
-        <text>
-            <PersonaLink {persona} />
-            <level>Lvl {persona.level}</level>
-        </text>
-    </label>
-</persona>
+    <text>
+        <PersonaLink {persona} />
+        <level>Lvl {persona.level}</level>
+    </text>
+</label>
 
 {#if !canRegister}
     <FusionIngredients
