@@ -144,6 +144,26 @@ describe("the compendium's formula for a Persona", () => {
             ["Silky", "Omoikane"],
         ]);
     });
+
+    test("go by name where their total levels are equal", () => {
+        const unlocked = [
+            "Silky",
+            "Omoikane",
+            "Angel",
+            "Onmoraki",
+            "Jack Frost",
+        ].map((name) => everyPersona.get(name));
+        const compendium = new Compendium([], vi.fn());
+
+        compendium.setUpFusion(normalFusion, () => unlocked);
+
+        const recipes = compendium.formulaFor(everyPersona.get("Jack Frost"));
+
+        expect(listNames(recipes)).toEqual([
+            ["Angel", "Onmoraki"],
+            ["Silky", "Omoikane"],
+        ]);
+    });
 });
 
 describe("the compendium's formula for a special fusion", () => {
