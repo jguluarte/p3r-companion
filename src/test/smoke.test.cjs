@@ -186,6 +186,26 @@ test.describe("a new game", () => {
         });
     });
 
+    for (const device of ["iPhone 15", "iPad Pro 11"]) {
+        test.describe(`with Settings open on an ${device}`, () => {
+            test.use({ viewport: devices[device].viewport });
+
+            test("only closes them with a tap on a link", async ({ page }) => {
+                const button = page.getByRole("button", { name: "Settings" });
+                const settings = page.getByRole("dialog", { name: "Settings" });
+                const skills = page.getByRole("link", { name: "Skills" });
+
+                await button.tap();
+                await expect(settings).toBeVisible();
+                await skills.tap({ force: true });
+
+                await expect(settings).toBeHidden();
+                await expect(page).toHaveURL(/#\/$/);
+                await expect(button).toBeFocused();
+            });
+        });
+    }
+
     test.describe("turned to landscape", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 

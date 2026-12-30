@@ -37,6 +37,11 @@ overlay {
 
     background: COLOR.tint(COLOR.$background, 50%);
     backdrop-filter: blur(4px);
+
+    &[role="presentation"] {
+        // iOS Safari sends the overlay no click without this
+        cursor: pointer;
+    }
 }
 
 spoiler {
