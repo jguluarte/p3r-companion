@@ -14,7 +14,7 @@
 
     let { persona } = $props();
 
-    const { game } = page.data;
+    const { game, copies } = page.data;
 
     const id = $props.id();
 
@@ -22,6 +22,16 @@
     const useWideLayout = $derived(cardLayout.current);
 
     const isFusable = $derived(!persona.isDLC);
+
+    let compendiumCard;
+    let isDefaultShowing = $state(false);
+
+    const registered = $derived(copies.registered.get(persona.name));
+    const carried = $derived(copies.carried.get(persona.name));
+
+    const copy = $derived(isDefaultShowing ? undefined : registered);
+    const shown = $derived(copy ?? persona);
+    const version = $derived(copy ? "Registered" : "Default");
 
     let isFusionChosen = $state(false);
 
@@ -33,17 +43,23 @@
     <identity>
         <header>
             <nameplate>
-                <CompendiumCard {persona} canRegister />
+                <CompendiumCard
+                    bind:this={compendiumCard}
+                    bind:isDefaultShowing
+                    {persona}
+                    canRegister
+                    canToggle
+                />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
-                        <CompendiumCard {persona} />
+                        <CompendiumCard {persona} {isDefaultShowing} />
                     {/snippet}
                 </SmallScreenTitle>
             </nameplate>
 
             <profile>
                 <arcana>{persona.arcana}</arcana>
-                <level>Level <value>{persona.level}</value></level>
+                <level>Level <value>{shown.level}</value></level>
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -52,10 +68,26 @@
                     </heart-item>
                 {/if}
             </profile>
+
+            {#if registered || carried}
+                <copies>
+                    <version>{version}</version>
+
+                    {#if carried?.isDefault}
+                        <carried>Carried fresh</carried>
+                    {:else if carried}
+                        <carried>Carried at level {carried.level}</carried>
+                    {/if}
+
+                    <button onclick={() => compendiumCard.openPopup()}>
+                        Update
+                    </button>
+                </copies>
+            {/if}
         </header>
 
         {#if useWideLayout}
-            <Stats {persona} />
+            <Stats persona={shown} />
         {/if}
     </identity>
 
@@ -88,13 +120,13 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                <Stats {persona} />
+                <Stats persona={shown} />
             {/if}
 
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 
-            <Moveset {persona} />
+            <Moveset persona={shown} />
         </battle>
     {/key}
 

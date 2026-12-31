@@ -3,21 +3,32 @@
 
     import PersonaCopies from "./PersonaCopies.svelte";
 
-    let { persona, canRegister = false, ...attributes } = $props();
+    let {
+        persona,
+        canRegister = false,
+        canToggle = false,
+        isDefaultShowing = $bindable(false),
+        ...attributes
+    } = $props();
 
     const { compendium } = page.data.game;
 
     const isRegistered = $derived(compendium.has(persona));
-    const label = $derived(isRegistered ? "Registered" : "Not registered");
-    const isPressable = $derived(canRegister && !isRegistered);
+    const face = $derived(isDefaultShowing ? "Default" : "Registered");
+    const label = $derived(isRegistered ? face : "Not registered");
+    const isPressable = $derived(isRegistered ? canToggle : canRegister);
 
     let isRegistering = $state(false);
 
-    const openPopup = () => (isRegistering = true);
+    export const openPopup = () => (isRegistering = true);
     const closePopup = () => (isRegistering = false);
+
+    const toggleFace = () => (isDefaultShowing = !isDefaultShowing);
+    const press = $derived(isRegistered ? toggleFace : openPopup);
 </script>
 
 <compendium-card
+    class={{ default: isDefaultShowing }}
     data-arcana={persona.arcana}
     data-registered={isRegistered}
     aria-label={label}
@@ -26,7 +37,7 @@
     {...attributes}
 >
     {#if isPressable}
-        <button aria-label={persona.name} onclick={openPopup}></button>
+        <button aria-label={persona.name} onclick={press}></button>
     {/if}
 </compendium-card>
 

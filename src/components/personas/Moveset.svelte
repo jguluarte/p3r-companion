@@ -42,4 +42,13 @@
             </move>
         {/each}
     {/each}
+
+    {#each persona.moveset.added as name (name)}
+        {const skill = $derived(skills.get(name))}
+
+        <move role="listitem" data-type={skill.type}>
+            <added>Added</added>
+            {@render details(skill)}
+        </move>
+    {/each}
 </moveset>

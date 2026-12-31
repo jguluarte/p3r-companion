@@ -14,6 +14,7 @@ import { storyFor } from "./routes.js";
 import { Game } from "@js/core/game.svelte.js";
 import { init } from "@hooks";
 import { SaveFile } from "@js/core/storage.svelte.js";
+import { copiesByName } from "@js/persona/copy.svelte.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 import CompletedFilterContext from "./CompletedFilterContext.svelte";
@@ -64,6 +65,11 @@ function startNewGame() {
         schedule: data.timeline.activities,
         saveFile: page.data.saveFile,
     });
+
+    page.data.copies = {
+        registered: copiesByName(data.personas),
+        carried: copiesByName(data.personas),
+    };
 }
 
 // Storybook calls what this resolves to as its cleanup, and Chromium's

@@ -133,6 +133,13 @@ compendium-card {
 
         background: var(--arcana-color);
         border-color: transparent;
+
+        &.default {
+            color: var(--arcana-color);
+
+            background: none;
+            border: $line-width solid var(--arcana-color);
+        }
     }
 
     &[data-registered="false"] ~ name {

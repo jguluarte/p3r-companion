@@ -1,9 +1,16 @@
+@use "colors" as COLOR;
 @use "layout" as *;
+@use "widths" as WIDTHS;
 @use "type" as *;
+@use "surfaces" as *;
 @use "controls" as *;
+@use "skill-types" as *;
+
+$popup-width: 420px;
 
 dialog {
-    width: min(320px, 100vw - 2 * $page-inset-phone);
+    width: min($popup-width, 100vw - 2 * $page-inset-phone);
+    max-height: none;
     padding: 0;
     overflow: visible;
 
@@ -17,15 +24,158 @@ dialog {
     &::backdrop {
         background: none;
     }
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        width: 100%;
+        max-width: none;
+        margin-bottom: 0;
+    }
 }
 
 persona-copies {
     position: relative;
     z-index: $overlay-layer;
+    max-height: calc(100dvh - 2 * $page-inset-phone);
 
     @include question-tray;
+    color: COLOR.$text;
 
-    .register {
-        @include primary-button;
+    @include narrower-than(WIDTHS.$phone-wide) {
+        max-height: calc(100dvh - $touch-target);
+        padding-bottom: max($tray-inset, env(safe-area-inset-bottom));
+
+        border-bottom: 0;
+        border-radius: $tray-radius $tray-radius 0 0;
     }
+
+    .answer,
+    [aria-pressed] {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        gap: 4px;
+        min-height: $row-height;
+        padding-inline: 14px;
+
+        entered {
+            @include field-label;
+        }
+    }
+
+    .answer {
+        background: none;
+        border-style: dashed;
+    }
+
+    [aria-pressed="false"] {
+        color: COLOR.$text-dim;
+        background: COLOR.$background;
+        border: $hairline;
+    }
+
+    [aria-pressed="true"] {
+        box-shadow: inset 0 $highlight 0 COLOR.$accent;
+
+        entered {
+            color: COLOR.$text;
+        }
+    }
+
+    copy {
+        grid-column: 1 / -1;
+        display: grid;
+        align-content: start;
+        gap: 6px;
+        margin-inline: -$tray-inset;
+        padding-inline: $tray-inset;
+        overflow: auto;
+        overscroll-behavior: contain;
+
+        > title,
+        moves > title {
+            margin-top: 10px;
+
+            @include section-label;
+        }
+
+        .shortcut {
+            justify-self: end;
+            padding: 0;
+
+            @include text-button;
+        }
+
+        number {
+            display: grid;
+            align-items: center;
+
+            @include stepper(value);
+
+            title {
+                @include row-name($font-size-compact);
+                text-transform: capitalize;
+            }
+
+            gain {
+                margin-right: 12px;
+
+                @include figures($font-size-compact);
+                color: COLOR.$accent;
+            }
+
+            grid-template-columns: 1fr repeat(4, auto);
+        }
+
+        moves {
+            display: grid;
+
+            label {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-height: $dense-row-height;
+
+                border-bottom: $hairline;
+                cursor: pointer;
+
+                &:has(:disabled) {
+                    cursor: default;
+                }
+            }
+
+            [type="checkbox"] {
+                @include check-box;
+            }
+
+            skill {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                @include row-name($font-size-compact);
+
+                &::before {
+                    @include skill-type-icon;
+                }
+            }
+
+            :not(:checked) + skill {
+                font-weight: 500;
+                color: COLOR.$text-dim;
+            }
+
+            learned {
+                margin-left: auto;
+
+                @include tag-words;
+                color: COLOR.$text-dim;
+            }
+        }
+    }
+
+    .done {
+        grid-column: 1 / -1;
+    }
+
+    grid-template-rows: auto auto minmax(0, 1fr);
 }

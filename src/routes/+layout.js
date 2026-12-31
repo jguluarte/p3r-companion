@@ -1,5 +1,6 @@
 import { Game } from "@js/core/game.svelte.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
+import { copiesByName } from "@js/persona/copy.svelte.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -29,5 +30,10 @@ export async function load() {
         saveFile,
     });
 
-    return { game, saveFile, personas, timeline, arcana, skills };
+    const copies = {
+        registered: copiesByName(personas),
+        carried: copiesByName(personas),
+    };
+
+    return { game, saveFile, personas, timeline, arcana, skills, copies };
 }

@@ -68,6 +68,7 @@ export class Persona {
 
 class Moveset {
     levels = new Map();
+    added = [];
 
     constructor({ innate, ...levels }) {
         this.innate = innate;

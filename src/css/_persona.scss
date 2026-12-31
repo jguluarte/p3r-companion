@@ -157,6 +157,33 @@ main {
                 }
             }
 
+            copies {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+
+                version,
+                carried {
+                    flex-shrink: 0;
+
+                    @include tag;
+                }
+
+                carried {
+                    --tag-color: #{COLOR.$accent};
+
+                    @include filled-tag;
+                }
+
+                button {
+                    margin-left: auto;
+                    padding: 0;
+
+                    @include text-button;
+                }
+            }
+
             @include wider-than(WIDTHS.$tablet-wide) {
                 $head-inset: 18px;
                 $side-inset: 20px;
@@ -244,6 +271,10 @@ main {
 
                 heart-item {
                     line-height: 1.2;
+                }
+
+                copies {
+                    flex-basis: 100%;
                 }
 
                 @include narrower-than(WIDTHS.$phone-wide) {
@@ -456,7 +487,8 @@ main {
             }
 
             level,
-            innate {
+            innate,
+            added {
                 grid-column: learned;
                 justify-self: end;
             }
@@ -499,7 +531,8 @@ main {
                     color: COLOR.$text-dim;
                 }
 
-                innate {
+                innate,
+                added {
                     @include tag-words(10px);
                     color: COLOR.$text-dim;
                 }
