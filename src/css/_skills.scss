@@ -52,8 +52,6 @@ skill-list {
     }
 
     columns,
-    search,
-    filters,
     skill {
         @include standard-grid;
     }
@@ -77,14 +75,29 @@ skill-list {
 
     columns {
         $sort-arrow-size: 12px;
+        $head-inset: calc(3 * $highlight);
 
-        button {
+        filters {
+            display: contents;
+        }
+
+        button.search,
+        name {
+            grid-area: 1 / name;
+        }
+
+        button.search {
+            justify-self: end;
+            margin: 0;
+        }
+
+        [role="columnheader"] button {
             display: flex;
             align-items: center;
             gap: 4px;
 
-            margin-inline: calc(-3 * $highlight);
-            padding: 0 calc(3 * $highlight);
+            margin-inline: calc(-1 * $head-inset);
+            padding: 0 $head-inset;
 
             font: inherit;
             letter-spacing: inherit;
@@ -116,28 +129,6 @@ skill-list {
         description {
             @include narrower-than(WIDTHS.$tablet) {
                 display: none;
-            }
-        }
-    }
-
-    search {
-        @include column-filters;
-    }
-
-    filters {
-        align-items: center;
-
-        search-field {
-            grid-column: name;
-        }
-
-        @include narrower-than(WIDTHS.$tablet) {
-            display: flex;
-            flex-wrap: wrap;
-            column-gap: 12px;
-
-            search-field {
-                flex: 1;
             }
         }
     }
@@ -243,8 +234,7 @@ main {
             @include section-label;
         }
 
-        persona,
-        hidden {
+        persona {
             @include standard-grid;
             @include table-row;
         }
@@ -261,27 +251,6 @@ main {
         level {
             @include figures($font-size-compact);
             color: COLOR.$text-dim;
-        }
-
-        hidden {
-            color: COLOR.$text-dim;
-
-            &::before {
-                content: "";
-                grid-column: card;
-
-                @include small-card;
-                @include card-back(4px, COLOR.$line-strong);
-            }
-
-            button {
-                grid-column: name / -1;
-                justify-self: start;
-
-                padding: 0;
-
-                @include text-button;
-            }
         }
     }
 }

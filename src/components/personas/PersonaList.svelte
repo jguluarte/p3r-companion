@@ -3,11 +3,13 @@
 
     import Persona from "./PersonaListEntry.svelte";
 
-    let { personas, search } = $props();
+    let { personas, search, hidden } = $props();
 </script>
 
 <persona-list>
     <columns>
+        {@render search?.()}
+
         <level>Lvl</level>
         <heading>Persona</heading>
         <arcana>Arcana</arcana>
@@ -24,15 +26,11 @@
         </elemental-affinities>
     </columns>
 
-    {#if search}
-        <search>
-            {@render search()}
-        </search>
-    {/if}
-
     {#each personas as persona (persona.name)}
         <Persona {persona} />
     {:else}
         <none>None</none>
     {/each}
+
+    {@render hidden?.()}
 </persona-list>

@@ -17,7 +17,9 @@
     import {
         openFilters,
         closeFilters,
+        searchByName,
     } from "@components/stories/filters.js";
+    import { viewportFor } from "@components/stories/test-case.js";
 
     const skills = Object.entries(jsyaml.load(skillsYaml)).map(
         ([name, yaml]) => Skill.fromYAML(name, yaml),
@@ -84,9 +86,7 @@
         await closeFilters(filterList);
     }
 
-    async function searchForNothing({ canvas }) {
-        await userEvent.type(canvas.getByRole("searchbox"), "Fireball");
-    }
+    const searchForNothing = (context) => searchByName(context, "Fireball");
 </script>
 
 {#snippet renderPage()}
@@ -103,6 +103,14 @@
 
 <Story name="No skill found" play={searchForNothing} />
 
-<Story name="Fire or ice skills" play={showFireOrIceSkills} />
+<Story name="iPad; form above the list" globals={viewportFor("ipad11p")} />
+
+<Story
+    name="iPhone; panel open"
+    globals={viewportFor("iphone14pro")}
+    play={openFilters}
+/>
+
+<Story name="Fire or ice skills"play={showFireOrIceSkills} />
 
 <Story name="Skills that cost HP" play={showSkillsCostingHP} />

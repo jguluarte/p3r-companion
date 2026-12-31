@@ -11,42 +11,61 @@
 
 $resistible-elements: 9;
 
-button.filters {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    justify-self: start;
+button.search {
+    display: grid;
+    place-items: center;
+    width: $touch-target;
+    margin-inline: calc(($small-card-width - $touch-target) / 2);
+    padding: 0;
 
-    @include input-box;
-    font-weight: 600;
-    white-space: nowrap;
+    color: COLOR.$text;
 
-    background-color: COLOR.$button;
-    cursor: pointer;
+    background: none;
+    border: 0;
 
-    count {
-        display: grid;
-        place-items: center;
-        min-width: $tag-height;
-        height: $tag-height;
-        padding: 0 $tag-inset;
-
-        @include figures($font-size-small);
-        color: COLOR.$text-on-fill;
-
-        background: COLOR.$accent;
-        border-radius: calc($tag-height / 2);
+    &::before,
+    &::after {
+        content: "";
+        grid-area: 1 / 1;
     }
 
-    &:has(count) {
-        color: COLOR.$text-bright;
-        box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+    &::after {
+        @include icon(icon-file("search"), $input-icon-size);
+    }
+
+    &.active {
+        color: COLOR.$text-on-fill;
+
+        &::before {
+            width: $small-card-width;
+            aspect-ratio: 1;
+
+            background: COLOR.$accent;
+            border-radius: $check-box-radius;
+        }
+    }
+
+    @include wider-than(WIDTHS.$phone-wide) {
+        visibility: hidden;
+        animation: show-search-button 1s step-end both;
+        animation-timeline: --list;
+        animation-range-end: exit-crossing 0%;
+    }
+}
+
+:is(persona-list, skill-list) {
+    view-timeline: --list;
+    view-timeline-inset: var(--header-height) 0;
+}
+
+@keyframes show-search-button {
+    to {
+        visibility: visible;
     }
 }
 
 filter-summary {
-    grid-column: 1 / -1;
-    flex-basis: 100%;
+    grid-area: 2 / 1 / auto / -1;
     display: flex;
     flex-wrap: wrap;
     column-gap: 8px;
@@ -81,24 +100,85 @@ filter-list {
     $elements-width: $resistible-elements * $touch-target;
     $choice-gap: 6px;
 
-    position: fixed;
-    z-index: $overlay-layer;
-    top: $top;
-    right: $tray-screen-margin;
-    width: $elements-width + 2 * ($tray-inset + $line-width);
-    max-height: calc(100dvh - $top - $tray-screen-margin);
+    margin-bottom: 12px;
 
     @include control-tray;
 
+    &.open {
+        position: sticky;
+        z-index: $overlay-layer;
+        top: $top;
+        max-height: calc(100dvh - $top - $tray-screen-margin);
+    }
+
+    &:not(.open) {
+        box-shadow: none;
+
+        heading button {
+            visibility: hidden;
+        }
+    }
+
+    contents {
+        @include wider-than(WIDTHS.$tablet) {
+            display: grid;
+            align-items: start;
+            column-gap: $column-gap;
+            grid-auto-flow: dense;
+            grid-template-rows: auto auto 1fr;
+            grid-template-columns: 1fr $elements-width;
+
+            > :is(search-field, sort-order, group) {
+                grid-column: 1;
+            }
+
+            > :is(label, group:has(element, type)) {
+                grid-column: 2;
+            }
+
+            > group:has(type) {
+                grid-row: span 3;
+            }
+
+            > group:has(arcana) {
+                grid-column: 1 / -1;
+            }
+
+            > group:has(skill) choices {
+                max-height: 2 * $touch-target + $choice-gap;
+                overflow: auto;
+            }
+        }
+
+        @include wider-than(WIDTHS.$tablet-wide) {
+            grid-template-columns: 1fr $elements-width 1.5fr;
+
+            > group:has(type) {
+                grid-column: 2 / -1;
+            }
+
+            > group:has(arcana) {
+                grid-area: span 3 / 3;
+            }
+        }
+    }
+
     @include narrower-than(WIDTHS.$phone-wide) {
-        inset: 0;
-        width: auto;
-        max-height: none;
         padding: env(safe-area-inset-top) env(safe-area-inset-right)
             env(safe-area-inset-bottom) env(safe-area-inset-left);
 
         border: 0;
         border-radius: 0;
+
+        &.open {
+            position: fixed;
+            inset: 0;
+            max-height: none;
+        }
+
+        &:not(.open) {
+            display: none;
+        }
     }
 
     found {
@@ -108,7 +188,12 @@ filter-list {
         color: COLOR.$text-dim;
     }
 
-    group {
+    contents > search-field {
+        margin-top: $group-gap;
+    }
+
+    group,
+    sort-order {
         display: grid;
         gap: $choice-gap;
     }
@@ -152,6 +237,32 @@ filter-list {
                 &[aria-pressed="false"] {
                     border-color: transparent;
                 }
+            }
+        }
+    }
+
+    sort-order choices {
+        grid-template-columns: repeat(3, 1fr);
+
+        button {
+            grid-auto-flow: column;
+            justify-content: center;
+            gap: 6px;
+
+            text-transform: capitalize;
+
+            &::after {
+                content: "";
+
+                @include icon(icon-file("sort-none"), 12px);
+            }
+
+            &[aria-description="ascending"]::after {
+                mask-image: icon-file("sort-asc");
+            }
+
+            &[aria-description="descending"]::after {
+                mask-image: icon-file("sort-desc");
             }
         }
     }

@@ -20,6 +20,12 @@
 
 <skill-list role="table" aria-label="Skills">
     <columns role="row">
+        {#if search}
+            <filters role="cell">
+                {@render search()}
+            </filters>
+        {/if}
+
         <name role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.name)}>
             <button onclick={() => sortBy(SKILL_COLUMN.name)}>Skill</button>
         </name>
@@ -31,14 +37,6 @@
         </cost>
         <description role="columnheader">Description</description>
     </columns>
-
-    {#if search}
-        <search role="row">
-            <filters role="cell">
-                {@render search()}
-            </filters>
-        </search>
-    {/if}
 
     {#each skills as skill (skill.name)}
         <skill role="row" data-type={skill.type}>

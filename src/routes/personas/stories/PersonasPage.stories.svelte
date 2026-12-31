@@ -14,7 +14,10 @@
     import {
         openFilters,
         closeFilters,
+        searchByName,
+        openFiltersAfterScrolling,
     } from "@components/stories/filters.js";
+    import { viewportFor } from "@components/stories/test-case.js";
 
     const personas = Persona.everyFromYAML(personasYaml);
 
@@ -54,24 +57,24 @@
 
     const atLevel5 = { save: { player_level: 5 } };
     const everyPersonaShown = { save: { show_all_personas: true } };
+    const everyDLCPersonaShown = { save: { show_dlc_personas: true } };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
     const p5rOwned = { save: { owned_dlc: ["p5r-1"] } };
 
-    async function searchFrost({ canvas }) {
-        await userEvent.type(canvas.getByRole("searchbox"), "Frost");
-    }
-
-    async function searchArsene({ canvas }) {
-        await userEvent.type(canvas.getByRole("searchbox"), "Arsene");
-    }
+    const searchFrost = (context) => searchByName(context, "Frost");
+    const searchArsene = (context) => searchByName(context, "Arsene");
 
     async function pressPixieCard({ canvas }) {
         await userEvent.click(canvas.getByRole("button", { name: "Pixie" }));
     }
 
     async function chooseDia(filterList) {
-        await userEvent.type(filterList.getByRole("searchbox"), "Dia");
-        await userEvent.click(filterList.getByRole("button", { name: "Dia" }));
+        const learns = within(
+            filterList.getByRole("group", { name: "Learns" }),
+        );
+
+        await userEvent.type(learns.getByRole("searchbox"), "Dia");
+        await userEvent.click(learns.getByRole("button", { name: "Dia" }));
     }
 
     async function chooseWeakTo(filterList, element) {
@@ -111,11 +114,26 @@
         await closeFilters(filterList);
     }
 
-    async function showHiddenPersonas(context) {
+    async function switchHiddenPersonasOn(context) {
         const filterList = await openFilters(context);
         const hidden = { name: "Show hidden Personas" };
 
         await userEvent.click(filterList.getByRole("switch", hidden));
+        await closeFilters(filterList);
+    }
+
+    async function pressHiddenPersonas({ canvas }) {
+        const hidden = { name: "Show 7 hidden Personas." };
+
+        await userEvent.click(canvas.getByRole("button", hidden));
+    }
+
+    async function sortByHighestLevel(context) {
+        const filterList = await openFilters(context);
+        const level = filterList.getByRole("button", { name: "level" });
+
+        await userEvent.click(level);
+        await userEvent.click(level);
         await closeFilters(filterList);
     }
 </script>
@@ -148,7 +166,35 @@
     play={searchArsene}
 />
 
-<Story name="Filters open" play={openFilters} />
+<Story name="computer; form above the list" />
+
+<Story
+    name="computer; scrolled past the form, panel open"
+    parameters={everyDLCPersonaShown}
+    beforeEach={loadGameWithDLC}
+    play={openFiltersAfterScrolling}
+/>
+
+<Story
+    name="iPad; form above the list"
+    globals={viewportFor("ipad11p")}
+/>
+
+<Story
+    name="iPad; scrolled past the form, panel open"
+    globals={viewportFor("ipad11p")}
+    parameters={everyDLCPersonaShown}
+    beforeEach={loadGameWithDLC}
+    play={openFiltersAfterScrolling}
+/>
+
+<Story
+    name="iPhone; panel open"
+    globals={viewportFor("iphone14pro")}
+    play={openFilters}
+/>
+
+<Story name="Sorted by level, highest first" play={sortByHighestLevel} />
 
 <Story name="Learns Dia" play={findDiaLearners} />
 
@@ -157,9 +203,15 @@
 <Story name="Learns Dia, weak to fire" play={findDiaLearnersWeakToFire} />
 
 <Story
-    name="player.level = 5; hidden Personas shown"
+    name="player.level = 5; hidden Personas shown from the panel"
     parameters={atLevel5}
-    play={showHiddenPersonas}
+    play={switchHiddenPersonasOn}
+/>
+
+<Story
+    name="player.level = 5; hidden Personas shown from the list"
+    parameters={atLevel5}
+    play={pressHiddenPersonas}
 />
 
 <Story name="No Persona found" play={findDiaLearnersWeakToWind} />

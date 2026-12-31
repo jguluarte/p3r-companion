@@ -4,13 +4,12 @@
     const active = $derived(filters.filter((filter) => filter.isOn));
 </script>
 
-<button class="filters" aria-haspopup="dialog" onclick={open}>
-    Filters
-
-    {#if active.length}
-        <count>{active.length}</count>
-    {/if}
-</button>
+<button
+    class={["search", { active: active.length }]}
+    aria-label="Search"
+    aria-haspopup="dialog"
+    onclick={open}
+></button>
 
 {#if active.length}
     <filter-summary>

@@ -23,24 +23,23 @@
 
     let sort = $state({ column: SKILL_COLUMN.name, direction: SORT.ascending });
 
-    const filter = new NameFilter();
-    const searchFilter = (skill) => filter.matchesAny(skill);
-
+    const nameFilter = new NameFilter();
     const type = new TypeFilter();
     const cost = new CostFilter();
 
-    const filters = [type, cost];
+    const filters = [nameFilter, type, cost];
+    const isFound = (skill) => filters.every((f) => f.matches(skill));
 
     let filterList;
-    const openFilterList = () => filterList.open();
+    const openFilterList = (event) => filterList.open(event);
 
     // Keeps the search and sort when the browser's back or forward
     // returns to this page, since the page's component is recreated on each
     // visit.
     export const snapshot = {
-        capture: () => ({ text: filter.text, sort }),
+        capture: () => ({ text: nameFilter.text, sort }),
         restore: (saved) => {
-            filter.text = saved.text;
+            nameFilter.text = saved.text;
             sort = saved.sort;
         },
     };
@@ -79,11 +78,7 @@
     const spentResources = $derived(resources.filter(isSpent));
 
     const skills = $derived(
-        data.game.skills
-            .filter(type.matches)
-            .filter(cost.matches)
-            .filter(searchFilter)
-            .sort(inSortOrder),
+        data.game.skills.filter(isFound).sort(inSortOrder),
     );
 </script>
 
@@ -92,14 +87,9 @@
 <section>
     <header>Skills</header>
 
-    <SkillList {skills} bind:sort>
-        {#snippet search()}
-            <NameSearch {filter} />
-            <FilterSummary {filters} open={openFilterList} />
-        {/snippet}
-    </SkillList>
-
     <FilterList bind:this={filterList} found={skills.length}>
+        <NameSearch filter={nameFilter} />
+
         <Group filter={type} choices={skillTypes}>
             {#snippet choice(skillType)}
                 <type data-type={skillType}>{skillType}</type>
@@ -112,4 +102,10 @@
             {/snippet}
         </Group>
     </FilterList>
+
+    <SkillList {skills} bind:sort>
+        {#snippet search()}
+            <FilterSummary {filters} open={openFilterList} />
+        {/snippet}
+    </SkillList>
 </section>

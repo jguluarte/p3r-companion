@@ -38,7 +38,6 @@ persona-list {
     }
 
     columns,
-    search,
     persona {
         @include standard-grid;
     }
@@ -68,25 +67,6 @@ persona-list {
 
         elemental-affinities {
             --icon-size: 16px;
-        }
-    }
-
-    search {
-        @include column-filters;
-
-        search-field {
-            grid-column: card / tags;
-            contain: inline-size;
-        }
-
-        @include narrower-than(WIDTHS.$persona-list-with-arcana) {
-            display: flex;
-            flex-wrap: wrap;
-            column-gap: $cell-gap;
-
-            search-field {
-                flex: 1;
-            }
         }
     }
 

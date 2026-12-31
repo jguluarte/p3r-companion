@@ -1,17 +1,22 @@
 <script>
-    import { AFFINITY, RESISTIBLE_ELEMENT } from "@constants";
+    import {
+        AFFINITY,
+        PERSONA_COLUMN,
+        RESISTIBLE_ELEMENT,
+    } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
     import Group from "@components/filters/Group.svelte";
     import NameSearch from "@components/NameSearch.svelte";
     import Element from "@components/personas/Element.svelte";
+    import SortOrder from "@components/filters/SortOrder.svelte";
     import FilterList from "@components/filters/FilterList.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
-    import { Override } from "@components/filters/override.svelte.js";
     import SkillChoices from "@components/filters/SkillChoices.svelte";
     import FilterSummary from "@components/filters/FilterSummary.svelte";
     import ToggleSetting from "@components/settings/ToggleSetting.svelte";
+    import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
     import {
         ArcanaFilter,
         LearnsFilter,
@@ -21,49 +26,54 @@
 
     let { data } = $props();
 
-    const filter = new NameFilter();
-    const searchFilter = (persona) => filter.matchesAny(persona);
+    const elements = Object.values(RESISTIBLE_ELEMENT);
+    const columns = Object.values(PERSONA_COLUMN);
 
+    const nameFilter = new NameFilter();
     const learns = new LearnsFilter();
     const weakTo = new WeakToFilter();
     const resists = new ResistsFilter();
     const arcana = new ArcanaFilter();
 
-    const override = new Override("Hidden Personas");
+    const filters = [nameFilter, learns, weakTo, resists, arcana];
+    const isFound = (persona) => filters.every((f) => f.matches(persona));
 
-    const filters = [learns, weakTo, resists, arcana, override];
-    const elements = Object.values(RESISTIBLE_ELEMENT);
+    const everyArcana = $derived([...data.arcana.keys()]);
+    const sort = $derived(new PersonaSort(everyArcana));
+
+    let shouldShowHidden = $state(false);
+    const showHidden = () => (shouldShowHidden = true);
 
     let filterList;
-    const openFilterList = () => filterList.open();
+    const openFilterList = (event) => filterList.open(event);
 
     // Keeps the search text when the browser's back or forward returns to
     // this page, since the page's component is recreated on each visit.
     export const snapshot = {
-        capture: () => filter.text,
-        restore: (text) => (filter.text = text),
+        capture: () => nameFilter.text,
+        restore: (text) => (nameFilter.text = text),
     };
 
+    const game = $derived(data.game);
     const searchable = $derived(
-        override.isOn ? data.game.allPersonas : data.game.personas,
+        shouldShowHidden ? game.allPersonas : game.personas,
+    );
+    const personas = $derived(
+        searchable.filter(isFound).toSorted(sort.compare),
     );
 
-    const personas = $derived(
-        searchable
-            .filter(searchFilter)
-            .filter(learns.matches)
-            .filter(weakTo.matches)
-            .filter(resists.matches)
-            .filter(arcana.matches),
+    const hiddenCount = $derived(
+        game.allPersonas.filter(isFound).length - personas.length,
     );
+    const personaWord = (count) => (count === 1 ? "Persona" : "Personas");
 
     const isLearnable = (skill) =>
         searchable.some((p) => learns.describes(p, skill.name));
     const hasPersona = (name) =>
         searchable.some((p) => arcana.describes(p, name));
 
-    const learnableSkills = $derived(data.game.skills.filter(isLearnable));
-    const arcanaNames = $derived([...data.arcana.keys()].filter(hasPersona));
+    const learnableSkills = $derived(game.skills.filter(isLearnable));
+    const arcanaNames = $derived(everyArcana.filter(hasPersona));
 </script>
 
 <PageTitle name="Personas" />
@@ -71,14 +81,11 @@
 <section>
     <header>Personas</header>
 
-    <PersonaList {personas}>
-        {#snippet search()}
-            <NameSearch {filter} />
-            <FilterSummary {filters} open={openFilterList} />
-        {/snippet}
-    </PersonaList>
-
     <FilterList bind:this={filterList} found={personas.length}>
+        <NameSearch filter={nameFilter} />
+
+        <SortOrder {sort} {columns} />
+
         <SkillChoices filter={learns} skills={learnableSkills} />
 
         <Group filter={weakTo} choices={elements}>
@@ -99,8 +106,24 @@
             {/snippet}
         </Group>
 
-        <ToggleSetting bind:checked={override.isOn}>
+        <ToggleSetting bind:checked={shouldShowHidden}>
             Show hidden Personas
         </ToggleSetting>
     </FilterList>
+
+    <PersonaList {personas}>
+        {#snippet search()}
+            <FilterSummary {filters} open={openFilterList} />
+        {/snippet}
+
+        {#snippet hidden()}
+            {#if hiddenCount}
+                <hidden>
+                    <button onclick={showHidden}>
+                        Show {hiddenCount} hidden {personaWord(hiddenCount)}.
+                    </button>
+                </hidden>
+            {/if}
+        {/snippet}
+    </PersonaList>
 </section>

@@ -1,27 +1,48 @@
 <script>
+    import { tick } from "svelte";
+
     let { found, children } = $props();
 
-    let dialog;
+    let isOpen = $state(false);
 
-    export const open = () => dialog.showModal();
+    let opener, closeButton;
 
-    const close = () => dialog.close();
+    export async function open({ currentTarget }) {
+        opener = currentTarget;
+        isOpen = true;
 
-    function closeOnBackdrop(event) {
-        if (event.target === dialog) close();
+        await tick();
+        closeButton.focus({ preventScroll: true });
+    }
+
+    function close() {
+        isOpen = false;
+        opener.focus({ preventScroll: true });
+    }
+
+    function closeOnEscape(event) {
+        if (isOpen && event.key === "Escape") close();
     }
 </script>
 
-<dialog bind:this={dialog} aria-label="Filters" onclick={closeOnBackdrop}>
-    <filter-list>
-        <heading>
-            <h2>Filters</h2>
-            <found>{found} found</found>
-            <button onclick={close}>Close</button>
-        </heading>
+<svelte:document onkeydown={closeOnEscape} />
 
-        <contents>
-            {@render children()}
-        </contents>
-    </filter-list>
-</dialog>
+{#if isOpen}
+    <overlay role="presentation" onclick={close}></overlay>
+{/if}
+
+<filter-list
+    class={{ open: isOpen }}
+    role={isOpen ? "dialog" : "search"}
+    aria-label="Search"
+>
+    <heading>
+        <h2>Search</h2>
+        <found>{found} found</found>
+        <button bind:this={closeButton} onclick={close}>Close</button>
+    </heading>
+
+    <contents>
+        {@render children()}
+    </contents>
+</filter-list>
