@@ -65,6 +65,7 @@ export default defineConfig({
         include: [
             "zod",
             "js-yaml",
+            "@svar-ui/filter-store",
             "@storybook/addon-links",
             "storybook/internal/core-events",
         ],

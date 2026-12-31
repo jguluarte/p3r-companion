@@ -76,4 +76,8 @@ class Moveset {
             this.levels.set(Number(level), names);
         }
     }
+
+    get skills() {
+        return [this.innate, ...this.levels.values()].flat();
+    }
 }
