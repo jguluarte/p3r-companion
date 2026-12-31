@@ -2,10 +2,12 @@
     import Ingredient from "./Ingredient.svelte";
 
     let { ingredients } = $props();
+
+    const [first, second] = $derived(ingredients);
 </script>
 
 <pair>
-    {#each ingredients as ingredient (ingredient.name)}
-        <Ingredient persona={ingredient} />
-    {/each}
+    <Ingredient persona={first} />
+    <operator></operator>
+    <Ingredient persona={second} />
 </pair>

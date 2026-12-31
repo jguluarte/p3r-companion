@@ -1,47 +1,52 @@
 @use "colors" as COLOR;
-@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "type" as *;
 @use "tables" as *;
 @use "icons" as *;
 
+$operator-size: 16px;
+$operator-clearance: 8px;
+$persona-least-width: 40%;
+
+$columns: minmax($persona-least-width, auto)
+    ($operator-size + 2 * $operator-clearance)
+    minmax($persona-least-width, auto);
+
 pair,
 fusion {
-    position: relative;
-    isolation: isolate;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
     padding-block: $row-inset;
 
     @include list-row;
+    grid-template-columns: $columns;
+}
 
-    &::before {
-        content: "";
-        position: absolute;
-        z-index: $backdrop-layer;
-        place-self: center;
+fusions group {
+    grid-template-columns: $columns;
 
-        @include icon(var(--sign), $row-height);
-        color: COLOR.tint(COLOR.$line, OPACITY.$muted);
+    pair,
+    fusion {
+        @include standard-grid;
     }
+}
 
-    ingredient,
-    result {
-        justify-content: center;
-        grid-template:
-            "card name" auto
-            "card level" auto
-            / auto auto;
-    }
+fusions group > * {
+    grid-column: 1 / -1;
 }
 
 pair {
-    --sign: #{icon-file("plus")};
+    --operator: #{icon-file("plus")};
 }
 
 fusion {
-    --sign: #{icon-file("equals")};
+    --operator: #{icon-file("equals")};
+}
+
+operator {
+    justify-self: center;
+
+    @include icon(var(--operator), $operator-size);
+    color: COLOR.$text-dim;
 }
 
 ingredient,
@@ -50,6 +55,10 @@ result {
     align-content: center;
     align-items: center;
     gap: 2px 8px;
+    grid-template:
+        "card name" auto
+        "card level" auto
+        / auto minmax(0, 1fr);
 
     &:has(a:active) {
         background: COLOR.$button;
@@ -81,6 +90,14 @@ result {
     compendium-card[data-registered="false"] ~ level {
         color: COLOR.$text-faint;
     }
+}
+
+ingredient:has(+ operator) {
+    text-align: end;
+    grid-template:
+        "name card" auto
+        "level card" auto
+        / minmax(0, 1fr) auto;
 }
 
 special-recipe {
