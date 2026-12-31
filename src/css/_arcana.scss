@@ -108,6 +108,21 @@ $card-border: $line-width solid
     }
 }
 
+@function halo($color, $reach, $faintest) {
+    $ring-count: math.div($reach, $line-width);
+    $rings: ();
+
+    @for $step from 1 through $ring-count {
+        $width: $step * $line-width;
+        $strength: ($ring-count - $step + 1) * $faintest;
+        $ring: 0 0 0 $width COLOR.tint($color, $strength);
+
+        $rings: list.append($rings, $ring, comma);
+    }
+
+    @return $rings;
+}
+
 compendium-card {
     $emblem-size: 14px;
     $slot-color: COLOR.tint(var(--arcana-color-strong), OPACITY.$muted);
@@ -137,11 +152,11 @@ compendium-card {
     }
 
     &[data-in-party="true"] {
-        $rim: COLOR.tint(var(--arcana-color-strong), 50%, COLOR.$text-bright);
-        $halo: COLOR.tint(var(--arcana-color-strong), OPACITY.$bright);
+        $glow: var(--arcana-color-strong);
+        $rim: COLOR.tint($glow, 50%, COLOR.$text-bright);
 
         border: $line-width solid $rim;
-        box-shadow: 0 0 8px 2px $halo;
+        box-shadow: halo($glow, $reach: 6px, $faintest: 6%);
     }
 
     &[data-registered="false"] ~ name {
