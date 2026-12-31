@@ -108,7 +108,7 @@ export default {
                         "saveConflict",
                         "day",
                         "activity",
-                        ["bond", "stat", "fusion", "personas"],
+                        ["bond", "stat", "personas"],
                         "tags",
                         ["arcana", "flags", "locations", "socialStats"],
                     ],

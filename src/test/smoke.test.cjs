@@ -188,52 +188,6 @@ test.describe("a new game", () => {
         await expect.poll(() => personas.count()).toBeGreaterThan(withoutDLC);
     });
 
-    test.describe("showing the ingredients of a Persona to fuse", () => {
-        const hasText = "Personas to Fuse";
-
-        let fusions, valkyrie, ingredients;
-
-        test.beforeEach(async ({ page }) => {
-            fusions = page.locator("activity", { hasText });
-            valkyrie = fusions.getByRole("checkbox", { name: "Valkyrie" });
-            ingredients = page.getByRole("dialog");
-
-            await valkyrie.tap({ force: true });
-            await expect(ingredients).toHaveAccessibleName("Valkyrie");
-        });
-
-        function recordClick(ingredients) {
-            const click = {};
-
-            const record = () => {
-                click.wereOpenAtClick = ingredients.matches(":popover-open");
-            };
-
-            document.addEventListener("click", record, { capture: true });
-
-            return click;
-        }
-
-        test("only closes them with a tap on another fusion", async () => {
-            const name = "Onmoraki";
-            const onmoraki = fusions.getByRole("checkbox", { name });
-            const click = await ingredients.evaluateHandle(recordClick);
-
-            await onmoraki.tap({ force: true });
-            const { wereOpenAtClick } = await click.jsonValue();
-
-            expect(wereOpenAtClick).toBe(true);
-            await expect(ingredients).toHaveCount(0);
-        });
-
-        test("goes back to the checkbox with Escape", async ({ page }) => {
-            await page.keyboard.press("Escape");
-
-            await expect(ingredients).toHaveCount(0);
-            await expect(valkyrie).toBeFocused();
-        });
-    });
-
     for (const device of ["iPhone 15", "iPad Pro 11"]) {
         test.describe(`with Settings open on an ${device}`, () => {
             test.use({ viewport: devices[device].viewport });

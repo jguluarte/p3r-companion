@@ -4,7 +4,6 @@
 
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
     import { findScheduleDay } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
@@ -30,9 +29,7 @@
         return { save, page };
     };
 
-    const arcanaChart = await loadArcanaChartFromYAML();
-
-    const loadGame = prepareGame({ arcanaChart });
+    const loadGame = prepareGame();
 
     const showAcquired = async ({ canvasElement }) => {
         await userEvent.click(domSearch(canvasElement, "activity button"));

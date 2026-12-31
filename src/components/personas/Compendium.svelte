@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona, ...attributes } = $props();
+    let { persona } = $props();
 
     const { compendium } = page.data.game;
 
@@ -16,5 +16,4 @@
     type="checkbox"
     checked={compendium.has(persona)}
     {onchange}
-    {...attributes}
 />

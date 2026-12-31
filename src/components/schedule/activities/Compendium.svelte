@@ -11,11 +11,7 @@
         reorder,
     } from "../completed-filter.svelte.js";
 
-    let {
-        activity,
-        canRegister = () => true,
-        recentlyAcquiredPersona,
-    } = $props();
+    let { activity } = $props();
 
     const { compendium } = page.data.game;
     const completedFilter = getContext(CompletedFilter.key);
@@ -72,11 +68,7 @@
                 animate:reorder
                 out:collapse
             >
-                <Persona
-                    {persona}
-                    canRegister={canRegister(persona)}
-                    {recentlyAcquiredPersona}
-                />
+                <Persona {persona} />
             </persona>
         {/each}
     </personas>
