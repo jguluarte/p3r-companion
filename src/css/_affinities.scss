@@ -60,6 +60,16 @@ $affinity-stamps: (
     @return url("../stamps/#{$name}.svg");
 }
 
+@mixin affinity-stamp($size) {
+    @each $affinity, $stamp in $affinity-stamps {
+        &[data-affinity="#{$affinity}"]::before {
+            content: "";
+
+            @include icon(stamp-file($stamp), $size);
+        }
+    }
+}
+
 $stamp-share: 0.6;
 
 $stamp-overhang-share: 0.25;

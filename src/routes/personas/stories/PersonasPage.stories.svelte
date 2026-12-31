@@ -112,6 +112,48 @@
         await press(affinities, "resist");
     }
 
+    async function chooseAffinities(filterList, element, affinities) {
+        const choices = withinAffinities(filterList);
+
+        await press(choices, element);
+
+        for (const affinity of affinities) await press(choices, affinity);
+    }
+
+    async function pressInRules(filterList, name) {
+        const rules = within(
+            filterList.getByRole("group", { name: "Filters" }),
+        );
+
+        await userEvent.click(rules.getByRole("button", { name }));
+    }
+
+    async function findFireNullOrDrainAndLightResistNullOrDrain(context) {
+        const filterList = await openFilters(context);
+
+        const resistNullOrDrain = ["resist", "null", "drain"];
+
+        await chooseAffinities(filterList, "fire", ["null", "drain"]);
+        await chooseAffinities(filterList, "light", resistNullOrDrain);
+    }
+
+    async function findWeakToFireOrIce(context) {
+        const filterList = await openFilters(context);
+
+        await chooseWeakTo(filterList, "fire");
+        await chooseWeakTo(filterList, "ice");
+        await pressInRules(filterList, "and");
+    }
+
+    async function findDiaLearnersWeakToFireOrIce(context) {
+        const filterList = await openFilters(context);
+
+        await chooseDia(filterList);
+        await pressInRules(filterList, "New group");
+        await chooseWeakTo(filterList, "fire");
+        await chooseWeakTo(filterList, "ice");
+    }
+
     async function findDiaLearners(context) {
         const filterList = await openFilters(context);
 
@@ -250,6 +292,20 @@
 <Story
     name="Weak to elec and dark, resists fire"
     play={findWeakToElecAndDarkResistingFire}
+/>
+
+<Story name="Panel open, nothing chosen" play={openFilters} />
+
+<Story
+    name="fire null or drain, and light resist, null or drain"
+    play={findFireNullOrDrainAndLightResistNullOrDrain}
+/>
+
+<Story name="Weak to fire or ice" play={findWeakToFireOrIce} />
+
+<Story
+    name="Learns Dia, and weak to fire or ice"
+    play={findDiaLearnersWeakToFireOrIce}
 />
 
 <Story

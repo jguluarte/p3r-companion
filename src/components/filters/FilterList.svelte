@@ -1,7 +1,7 @@
 <script>
     import { tick } from "svelte";
 
-    let { found, groups, children } = $props();
+    let { found, groups, children, rules } = $props();
 
     const canClear = $derived(groups.some((group) => group.canClear));
     const clearAll = () => groups.forEach((group) => group.clear());
@@ -53,4 +53,6 @@
     <contents>
         {@render children()}
     </contents>
+
+    {@render rules?.()}
 </filter-list>

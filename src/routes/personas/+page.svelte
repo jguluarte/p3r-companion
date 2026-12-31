@@ -5,6 +5,7 @@
     import Group from "@components/filters/Group.svelte";
     import NameSearch from "@components/NameSearch.svelte";
     import SortOrder from "@components/filters/SortOrder.svelte";
+    import RuleGroup from "@components/filters/RuleGroup.svelte";
     import FilterList from "@components/filters/FilterList.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
@@ -14,29 +15,27 @@
     import AffinityChoices from "@components/filters/AffinityChoices.svelte";
     import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
     import {
-        ArcanaFilter,
-        LearnsFilter,
-    } from "@components/filters/any-filter.svelte.js";
+        PersonaSearch,
+    } from "@components/filters/persona-search.svelte.js";
     import {
-        AffinitySearch,
-    } from "@components/filters/affinity-search.svelte.js";
+        ArcanaEditor,
+        LearnsEditor,
+        AffinityEditor,
+    } from "@components/filters/rule-editor.svelte.js";
 
     let { data } = $props();
 
     const columns = Object.values(PERSONA_COLUMN);
 
     const nameFilter = new NameFilter();
-    const learns = new LearnsFilter();
-    const affinities = new AffinitySearch();
-    const arcana = new ArcanaFilter();
+    const personaSearch = new PersonaSearch();
 
-    const groups = [nameFilter, learns, affinities, arcana];
-    const filters = $derived([
-        nameFilter,
-        learns,
-        ...affinities.filters,
-        arcana,
-    ]);
+    const learns = new LearnsEditor(personaSearch);
+    const affinities = new AffinityEditor(personaSearch);
+    const arcana = new ArcanaEditor(personaSearch);
+
+    const groups = [nameFilter, personaSearch, learns, affinities, arcana];
+    const filters = [nameFilter, personaSearch];
     const isFound = (persona) => filters.every((f) => f.matches(persona));
 
     const everyArcana = $derived([...data.arcana.keys()]);
@@ -100,7 +99,7 @@
 
         <SkillChoices filter={learns} skills={learnableSkills} />
 
-        <AffinityChoices search={affinities} />
+        <AffinityChoices editor={affinities} />
 
         <Group filter={arcana} choices={arcanaNames}>
             {#snippet choice(name)}
@@ -117,11 +116,19 @@
                 Show DLC Personas
             </ToggleSetting>
         {/if}
+
+        {#snippet rules()}
+            <RuleGroup search={personaSearch} />
+        {/snippet}
     </FilterList>
 
     <PersonaList {personas} {sort}>
         {#snippet search()}
-            <FilterSummary {filters} open={openFilterList} />
+            <FilterSummary filters={[nameFilter]} open={openFilterList} />
+
+            {#if personaSearch.canClear}
+                <RuleGroup search={personaSearch} />
+            {/if}
         {/snippet}
 
         {#snippet hidden()}

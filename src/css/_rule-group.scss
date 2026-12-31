@@ -1,0 +1,219 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "tags" as *;
+@use "affinities" as *;
+@use "icons" as *;
+
+$tag-margin: calc(($touch-target - $tag-height) / 2);
+
+rule-group {
+    rule {
+        display: flex;
+        align-items: center;
+
+        @include field-label;
+    }
+
+    term {
+        @include tag-words;
+        color: COLOR.$accent;
+    }
+
+    element {
+        display: flex;
+        align-items: center;
+    }
+
+    affinity {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+
+        @include tag-words;
+        color: COLOR.$text-bright;
+
+        @include affinity-stamp(12px);
+    }
+
+    rule button {
+        display: grid;
+        place-items: center;
+        padding: 0;
+
+        color: COLOR.$text-dim;
+
+        background: none;
+        border: 0;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("close"), var(--remove-size));
+        }
+    }
+
+    [data-glue] {
+        gap: 4px;
+        min-height: 0;
+
+        @include tag;
+        @include finger-pressable;
+
+        background: none;
+        border: 0;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("sort-none"), 8px);
+        }
+    }
+
+    [data-glue="or"] {
+        color: COLOR.$accent;
+        box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+    }
+}
+
+filter-list > rule-group {
+    flex: none;
+    max-height: 40dvh;
+    padding: 4px $tray-inset;
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    border-top: $hairline;
+}
+
+filter-list rule-group {
+    $nesting-inset: 12px;
+
+    --remove-size: 10px;
+
+    display: grid;
+    place-items: center start;
+    column-gap: 20px;
+    grid-template-columns: auto 1fr;
+
+    > :is(rule, rule-group, none, [data-glue]) {
+        grid-column: 1 / -1;
+    }
+
+    > :is(rule, rule-group) {
+        justify-self: stretch;
+
+        @include wider-than(WIDTHS.$desktop) {
+            justify-self: start;
+        }
+    }
+
+    rule-group {
+        padding-left: $nesting-inset;
+        border-left: $highlight solid COLOR.$line-strong;
+
+        &:has(> [aria-pressed="true"]) {
+            border-color: COLOR.$accent;
+        }
+    }
+
+    rule {
+        position: relative;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        min-height: $touch-target;
+        padding-right: $touch-target;
+
+        button {
+            position: absolute;
+            inset: 0 0 0 auto;
+            width: $touch-target;
+        }
+    }
+
+    skill {
+        @include row-name($font-size-secondary);
+    }
+
+    [data-glue] {
+        margin-block: 4px;
+    }
+
+    none {
+        align-content: center;
+        min-height: $touch-target;
+        padding: 0;
+
+        @include field-label;
+    }
+
+    > button:not([data-glue]) {
+        padding: 0;
+
+        @include text-button;
+
+        &[aria-pressed="true"] {
+            color: COLOR.$accent;
+            text-decoration-color: COLOR.$accent;
+        }
+    }
+}
+
+columns > rule-group {
+    --icon-size: 12px;
+    --remove-size: 8px;
+
+    grid-area: 3 / 1 / auto / -1;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+
+    rule-group {
+        display: contents;
+
+        &::before {
+            content: "(";
+        }
+
+        &::after {
+            content: ")";
+        }
+    }
+
+    rule,
+    [data-glue] {
+        margin-block: $tag-margin;
+    }
+
+    rule {
+        gap: $tag-inset;
+
+        @include tag;
+        color: COLOR.$text-bright;
+
+        box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+
+        button {
+            min-height: 0;
+
+            @include finger-pressable;
+        }
+    }
+
+    name,
+    none,
+    rule-group:has(> none),
+    [data-glue]:has(+ rule-group > none),
+    button:not([data-glue], rule button) {
+        display: none;
+    }
+
+    arcana {
+        color: var(--arcana-color);
+    }
+}

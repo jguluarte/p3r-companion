@@ -1,5 +1,4 @@
 @use "colors" as COLOR;
-@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -36,7 +35,8 @@ button.search {
         @include icon(icon-file("search"), $input-icon-size);
     }
 
-    &.active {
+    &.active,
+    &:has(~ rule-group) {
         color: COLOR.$text-on-fill;
 
         &::before {
@@ -259,21 +259,6 @@ filter-list {
             }
         }
 
-        > [data-affinity] {
-            align-content: center;
-            padding-bottom: $chosen-element-inset;
-            opacity: OPACITY.$muted;
-
-            name {
-                display: none;
-            }
-
-            affinity {
-                visibility: visible;
-                letter-spacing: 0.04em;
-            }
-        }
-
         button {
             display: grid;
             place-items: center;
@@ -370,25 +355,7 @@ filter-list {
                 cursor: default;
             }
 
-            @each $affinity, $stamp in $affinity-stamps {
-                &[data-affinity="#{$affinity}"]::before {
-                    content: "";
-
-                    @include icon(stamp-file($stamp), $stamp-size);
-                }
-            }
-        }
-    }
-
-    group filter-summary {
-        grid-area: auto;
-
-        none {
-            align-content: center;
-            min-height: $touch-target;
-            padding: 0;
-
-            @include field-label;
+            @include affinity-stamp($stamp-size);
         }
     }
 
