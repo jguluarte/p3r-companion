@@ -123,7 +123,15 @@ compendium-card {
 
     border: $line-width dashed $slot-color;
 
-    &::before {
+    &::before,
+    &::after {
+        grid-area: 1 / 1;
+
+        transition-property: translate, rotate;
+        transition-duration: var(--duration-short);
+    }
+
+    &::after {
         content: "";
 
         @include icon(var(--arcana-emblem), $emblem-size);
@@ -131,9 +139,36 @@ compendium-card {
 
     &[data-registered="true"] {
         color: COLOR.$text-on-fill;
-
-        background: var(--arcana-color);
         border-color: transparent;
+
+        &::before {
+            content: "";
+            place-self: stretch;
+            margin: -$line-width;
+
+            background: var(--arcana-color);
+            border-radius: inherit;
+        }
+    }
+
+    &[data-in-party="true"] {
+        $opaque-face: COLOR.tint(
+            var(--arcana-color-strong),
+            OPACITY.$soft,
+            COLOR.$background
+        );
+
+        border-color: $slot-color;
+
+        &::before {
+            background: $opaque-face;
+        }
+
+        &::before,
+        &::after {
+            translate: -4px -4px;
+            rotate: -12deg;
+        }
     }
 
     &[data-registered="false"] ~ name {

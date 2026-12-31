@@ -15,7 +15,7 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <CompendiumCard {persona} canRegister />
+    <CompendiumCard {persona} canRegister canJoinParty />
     <level>{persona.level}</level>
     <name><PersonaLink {persona} /></name>
     <arcana>{persona.arcana}</arcana>
