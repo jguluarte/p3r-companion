@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "colors" as COLOR;
 @use "layout" as *;
 @use "type" as *;
@@ -6,11 +7,16 @@
 
 pair,
 fusion {
+    // the drawing spans 16 of the icon's 24 units
+    $icon-size: $dense-row-height;
+    $sign-width: $icon-size * math.div(16, 24);
+    $clearance: 4px;
+
     position: relative;
     isolation: isolate;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: $column-gap;
+    gap: $sign-width + 2 * $clearance;
     padding-block: $row-inset;
 
     @include list-row;
@@ -22,7 +28,7 @@ fusion {
         inset: 0;
 
         background: COLOR.$line;
-        mask: var(--sign) center / $row-height no-repeat;
+        mask: var(--sign) center / $icon-size no-repeat;
     }
 }
 
