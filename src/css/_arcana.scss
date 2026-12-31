@@ -135,6 +135,20 @@ compendium-card {
         border-color: transparent;
     }
 
+    &.behind {
+        color: COLOR.$text-bright;
+
+        background: COLOR.tint(var(--arcana-color), 40%);
+        border-color: var(--arcana-color);
+    }
+
+    &.default {
+        color: var(--arcana-color);
+
+        background: none;
+        border: $line-width solid var(--arcana-color);
+    }
+
     &[data-registered="false"] ~ name {
         font-weight: 500;
         color: COLOR.$text;

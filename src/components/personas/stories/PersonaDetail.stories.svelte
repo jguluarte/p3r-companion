@@ -52,12 +52,19 @@
         save: { persona: [...registered, fixture.jackFrost.name] },
     };
 
+    const ownMoves = ({ moveset }) =>
+        [moveset.innate, ...moveset.levels.values()].flat();
+
     async function loadGame({ parameters }) {
         const { data } = parameters.page;
         const arcanaChart = await loadArcanaChartFromYAML();
 
+        const personas = fusable.map((name) => data.personas.get(name));
+        const moves = new Set(personas.flatMap(ownMoves));
+
         data.game = new Game({
-            personas: fusable.map((name) => data.personas.get(name)),
+            personas,
+            skills: [...moves].map((name) => data.skills.get(name)),
             arcanaChart,
             schedule: april21.activities,
             saveFile: new SaveFile({ save: { ...save, ...parameters.save } }),

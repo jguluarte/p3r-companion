@@ -11,6 +11,13 @@
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
     import { prepareGame } from "@components/stories/game.js";
+    import {
+        loadCopies,
+        sampleRegistered,
+    } from "@components/personas/stories/Copies.stories.svelte";
+    import {
+        loadGame as loadSamplePersonas,
+    } from "@components/personas/stories/PersonaDetail.stories.svelte";
 
     const personas = Persona.everyFromYAML(personasYaml);
 
@@ -64,6 +71,14 @@
     async function pressPixieCard({ canvas }) {
         await userEvent.click(canvas.getByRole("button", { name: "Pixie" }));
     }
+
+    const loadSample = [loadSamplePersonas, loadCopies];
+
+    async function openJackFrost({ canvas }) {
+        const name = "Open Jack Frost";
+
+        await userEvent.click(canvas.getByRole("button", { name }));
+    }
 </script>
 
 {#snippet renderPage()}
@@ -86,6 +101,19 @@
 <Story name="Registering Pixie" play={pressPixieCard} />
 
 <Story name="Searched by name" play={searchFrost} />
+
+<Story
+    name="With Jack Frost and Silky carried"
+    parameters={sampleRegistered}
+    beforeEach={loadSample}
+/>
+
+<Story
+    name="Entering the carried Jack Frost"
+    parameters={sampleRegistered}
+    beforeEach={loadSample}
+    play={openJackFrost}
+/>
 
 <Story
     name="With the p5r-1 DLC owned"

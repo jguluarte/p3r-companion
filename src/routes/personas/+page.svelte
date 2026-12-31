@@ -1,7 +1,9 @@
 <script>
     import PageTitle from "@components/PageTitle.svelte";
     import NameSearch from "@components/NameSearch.svelte";
+    import Carried from "@components/personas/Carried.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
+    import { carried } from "@components/personas/copy.svelte.js";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
     let { data } = $props();
@@ -23,6 +25,8 @@
 
 <section>
     <header>Personas</header>
+
+    <Carried copies={carried.copies} />
 
     <PersonaList {personas}>
         {#snippet search()}

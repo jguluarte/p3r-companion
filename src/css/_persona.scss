@@ -140,6 +140,10 @@ main {
                 }
             }
 
+            version {
+                @include tag;
+            }
+
             heart-item {
                 display: flex;
                 align-items: baseline;

@@ -2,6 +2,8 @@
     import { onMount } from "svelte";
     import { page } from "$app/state";
 
+    import { Copy, carried, registered } from "./copy.svelte.js";
+
     let { persona, onclose } = $props();
 
     const id = $props.id();
@@ -12,7 +14,10 @@
     const close = () => dialog.close();
 
     function register() {
+        const copy = carried.get(persona)?.duplicate() ?? new Copy(persona);
+
         compendium.register(persona);
+        registered.add(copy);
         close();
     }
 

@@ -6,10 +6,13 @@
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
+    import Carried from "./Carried.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
+    import CarryPersona from "./CarryPersona.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
+    import { carried, registered } from "./copy.svelte.js";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -23,6 +26,14 @@
 
     const isFusable = $derived(!persona.isDLC);
 
+    let isDefaultChosen = $state(false);
+
+    const isRegistered = $derived(game.compendium.has(persona));
+    const isCopyShown = $derived(isRegistered && !isDefaultChosen);
+    const version = $derived(isCopyShown ? registered.get(persona) : persona);
+
+    const carriedCopy = $derived(carried.get(persona));
+
     let isFusionChosen = $state(false);
 
     const showBattle = () => isFusionChosen = false;
@@ -33,17 +44,26 @@
     <identity>
         <header>
             <nameplate>
-                <CompendiumCard {persona} canRegister />
+                <CompendiumCard
+                    {persona}
+                    canRegister
+                    canShowDefault
+                    bind:isDefaultChosen
+                />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
-                        <CompendiumCard {persona} />
+                        <CompendiumCard {persona} {isDefaultChosen} />
                     {/snippet}
                 </SmallScreenTitle>
             </nameplate>
 
             <profile>
                 <arcana>{persona.arcana}</arcana>
-                <level>Level <value>{persona.level}</value></level>
+                <level>Level <value>{version.level}</value></level>
+
+                {#if isRegistered}
+                    <version>{isCopyShown ? "registered" : "default"}</version>
+                {/if}
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -55,7 +75,7 @@
         </header>
 
         {#if useWideLayout}
-            <Stats {persona} />
+            <Stats persona={version} />
         {/if}
     </identity>
 
@@ -87,14 +107,20 @@
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
             hidden={isFusionChosen}
         >
+            {#if carriedCopy}
+                <Carried copies={[carriedCopy]} />
+            {:else}
+                <CarryPersona {persona} />
+            {/if}
+
             {#if !useWideLayout}
-                <Stats {persona} />
+                <Stats persona={version} />
             {/if}
 
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 
-            <Moveset {persona} />
+            <Moveset persona={version} />
         </battle>
     {/key}
 

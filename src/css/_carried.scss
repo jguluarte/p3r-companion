@@ -1,0 +1,217 @@
+@use "sass:list";
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "tags" as *;
+@use "arcana" as *;
+@use "skill-types" as *;
+@use "icons" as *;
+@use "persona-list" as LIST;
+
+@mixin icon-button($icon, $size) {
+    display: grid;
+    place-items: center;
+    padding: 0;
+
+    color: COLOR.$text-dim;
+
+    background: none;
+    border: 0;
+
+    &::after {
+        content: "";
+
+        @include icon(icon-file($icon), $size);
+    }
+}
+
+carried {
+    display: grid;
+    margin-bottom: 12px;
+
+    > title {
+        @include section-label;
+    }
+
+    persona {
+        $card-and-level: $small-card-width LIST.$level-column;
+
+        position: relative;
+        display: grid;
+        align-items: center;
+        column-gap: LIST.$cell-gap;
+
+        border-bottom: $hairline;
+
+        grid-template:
+            #{$row-height}
+            / #{$card-and-level} auto minmax(0, 1fr) #{$touch-target};
+
+        > level {
+            justify-self: end;
+
+            @include figures($font-size-compact);
+            color: COLOR.$text-dim;
+        }
+
+        > name {
+            @include row-name;
+        }
+
+        > [aria-expanded] {
+            @include icon-button("chevron-down", 12px);
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0 0 auto;
+                height: $row-height;
+            }
+
+            &:active {
+                color: COLOR.$text-bright;
+            }
+
+            &:focus-visible {
+                outline-offset: -$highlight;
+            }
+
+            &[aria-expanded="true"]::after {
+                rotate: 180deg;
+            }
+        }
+
+        > enter-copy,
+        > .remove {
+            grid-column: 1 / -1;
+        }
+
+        > .remove {
+            justify-self: start;
+            padding: 0;
+
+            @include text-button;
+        }
+    }
+
+    tags {
+        display: flex;
+        gap: 6px;
+    }
+
+    tag {
+        @include tag;
+    }
+}
+
+enter-copy {
+    display: grid;
+    column-gap: 16px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    level,
+    attribute {
+        grid-column: span 3;
+        align-items: center;
+        margin-bottom: 8px;
+
+        @include stepper(value);
+
+        @include wider-than(WIDTHS.$phone-wide) {
+            grid-column: span 2;
+        }
+
+        value.default {
+            font-weight: 400;
+            color: COLOR.$text-dim;
+        }
+    }
+
+    acronym {
+        flex: none;
+        width: 24px;
+        margin-right: 8px;
+
+        @include field-label;
+        text-transform: capitalize;
+    }
+
+    move {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        min-height: $dense-row-height;
+
+        border-bottom: $hairline;
+
+        @include wider-than(WIDTHS.$phone-wide) {
+            grid-column: span 3;
+        }
+
+        name {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            font: 500 list.slash($font-size-compact, 1.3) $sans;
+            color: COLOR.$text;
+
+            &::before {
+                @include skill-type-icon;
+            }
+        }
+
+        &.inherited name {
+            @include row-name($font-size-compact);
+        }
+
+        button {
+            width: $touch-target;
+
+            @include icon-button("close", $input-icon-size);
+        }
+    }
+}
+
+add-move {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 12px;
+
+    search-field {
+        flex-basis: 100%;
+    }
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-inline: 12px;
+    }
+
+    [aria-expanded]::before {
+        content: "";
+
+        @include icon(icon-file("plus"), 12px);
+    }
+
+    [data-type]::before {
+        @include skill-type-icon;
+    }
+}
+
+carry-persona {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    title {
+        @include group-label;
+    }
+}
