@@ -1,0 +1,187 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "skill-types" as *;
+
+$pad-inset: 12px;
+$pad-gap: 8px;
+$pad-width: 420px;
+
+$step-height: 2 * $touch-target + $pad-gap;
+
+$pad-height: 2 * $touch-target + $step-height + 2 * $pad-gap + 2 * $pad-inset;
+
+$clearance: 8px;
+
+main > persona.editing {
+    > tablist,
+    > fusions,
+    > prerequisites {
+        display: none;
+    }
+
+    @include narrower-than(WIDTHS.$tablet-wide) {
+        > battle {
+            padding-bottom: $pad-height + $panel-inset;
+            border-radius: $panel-radius;
+        }
+    }
+
+    [aria-current] {
+        scroll-margin-block: calc(var(--header-height) + #{$clearance})
+            $pad-height + $clearance;
+
+        border-radius: $input-radius;
+        outline: $line-width dashed COLOR.$line;
+        outline-offset: 4px;
+        cursor: pointer;
+    }
+
+    [aria-current="step"] {
+        outline: $highlight solid COLOR.$accent;
+    }
+
+    profile level,
+    stats attribute {
+        @include finger-pressable;
+    }
+
+    moveset [aria-current] {
+        outline-offset: -$highlight;
+    }
+}
+
+edit-pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $pad-gap;
+    padding: $pad-inset;
+
+    @include tray;
+
+    @include narrower-than(WIDTHS.$tablet-wide) {
+        position: fixed;
+        z-index: $edit-pad-layer;
+        inset: auto 0 0;
+        width: min(100%, $pad-width);
+        margin-inline: auto;
+        padding-bottom: max($pad-inset, env(safe-area-inset-bottom));
+
+        border-bottom: 0;
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    @include wider-than(WIDTHS.$tablet-wide) {
+        grid-area: fusions;
+        align-self: start;
+    }
+
+    button:disabled {
+        cursor: default;
+        opacity: $disabled-opacity;
+    }
+
+    > button:last-child {
+        @include primary-button;
+    }
+
+    > header {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: $touch-target;
+
+        name {
+            @include group-label;
+        }
+
+        value {
+            margin-inline-end: auto;
+
+            @include figures(22px);
+            color: COLOR.$text-bright;
+        }
+
+        button {
+            padding: 0 8px;
+
+            @include text-button;
+        }
+    }
+
+    number-pad,
+    learned-moves,
+    move-slot {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: $pad-gap;
+        height: $step-height;
+    }
+
+    number-pad {
+        grid-template-columns: repeat(6, 1fr);
+
+        button {
+            padding: 0;
+
+            @include figures(20px);
+        }
+
+        .erase {
+            grid-area: 1 / 6 / span 2;
+        }
+    }
+
+    learned-moves {
+        grid-template-columns: 1fr 1fr;
+        align-content: start;
+        overflow: auto;
+        overscroll-behavior: contain;
+
+        [aria-pressed="true"] {
+            @include primary-button;
+        }
+    }
+}
+
+dialog:has(move-search) {
+    margin-top: calc(var(--header-height) + #{$clearance});
+}
+
+move-search {
+    position: relative;
+    z-index: $overlay-layer;
+    display: grid;
+    gap: $pad-gap;
+    padding: $pad-inset $tray-inset;
+
+    @include tray;
+
+    moves {
+        display: grid;
+        max-height: 40dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0;
+
+            background: none;
+            border: 0;
+            border-bottom: $hairline;
+            border-radius: 0;
+
+            &::before {
+                @include skill-type-icon;
+            }
+        }
+    }
+}

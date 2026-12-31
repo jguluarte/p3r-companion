@@ -1,5 +1,5 @@
 <script>
-    let { persona } = $props();
+    let { persona, steps } = $props();
 
     const segments = 10;
 
@@ -18,6 +18,7 @@
         class={[isBest(value) && "highest"]}
         aria-label="{stat}: {value}"
         role="img"
+        {@attach steps?.[stat].listen}
     >
         <acronym>{acronym(stat)}</acronym>
 

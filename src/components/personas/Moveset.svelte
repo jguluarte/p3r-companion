@@ -1,9 +1,11 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona, moves = persona.moves } = $props();
+    let { persona, moves = persona.moves, slots } = $props();
 
     const { skills } = page.data;
+
+    const emptySlot = $derived(slots?.[moves.length]);
 
     const isInnate = (name) => persona.moveset.innate.includes(name);
 </script>
@@ -25,10 +27,14 @@
         <description>Effect</description>
     </columns>
 
-    {#each moves as name (name)}
+    {#each moves as name, i (name)}
         {const skill = $derived(skills.get(name))}
 
-        <move role="listitem" data-type={skill.type}>
+        <move
+            role="listitem"
+            data-type={skill.type}
+            {@attach slots?.[i].listen}
+        >
             {#if isInnate(name)}
                 <innate>Innate</innate>
             {:else}
@@ -38,4 +44,10 @@
             {@render details(skill)}
         </move>
     {/each}
+
+    {#if emptySlot}
+        <empty-slot role="listitem" {@attach emptySlot.listen}>
+            <name>Empty</name>
+        </empty-slot>
+    {/if}
 </moveset>

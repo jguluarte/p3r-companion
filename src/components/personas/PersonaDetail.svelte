@@ -1,15 +1,18 @@
 <script>
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
+    import { beforeNavigate } from "$app/navigation";
 
     import { widerThan } from "@js/widths.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
+    import EditPad from "./edit/EditPad.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
+    import { EditMode } from "./edit/edit-mode.svelte.js";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -19,9 +22,13 @@
 
     const id = $props.id();
 
-    const copy = $derived(compendium.get(persona));
+    let editMode = $state();
+
+    const copy = $derived(editMode?.copy ?? compendium.get(persona));
     let isDefaultShown = $derived(!copy);
     const version = $derived(isDefaultShown ? persona : copy);
+
+    const canEdit = $derived(version === copy && !editMode);
 
     const toggleVersion = () => isDefaultShown = !isDefaultShown;
 
@@ -34,9 +41,21 @@
 
     const showBattle = () => isFusionChosen = false;
     const showFusion = () => isFusionChosen = true;
+
+    const saveCopy = () => compendium.register(persona, editMode.copy);
+
+    function startEditing() {
+        showBattle();
+
+        editMode = new EditMode(persona, copy, saveCopy);
+    }
+
+    const stopEditing = () => editMode = undefined;
+
+    beforeNavigate(stopEditing);
 </script>
 
-<persona data-arcana={persona.arcana}>
+<persona data-arcana={persona.arcana} class={[editMode && "editing"]}>
     <identity>
         <header>
             <nameplate>
@@ -44,7 +63,7 @@
                     {persona}
                     {isDefaultShown}
                     canRegister
-                    ontoggle={toggleVersion}
+                    ontoggle={editMode ? undefined : toggleVersion}
                 />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
@@ -55,7 +74,9 @@
 
             <profile>
                 <arcana>{persona.arcana}</arcana>
-                <level>Level <value>{version.level}</value></level>
+                <level {@attach editMode?.level.listen}>
+                    Level <value>{version.level}</value>
+                </level>
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -63,11 +84,15 @@
                         <item>{persona.heartItem}</item>
                     </heart-item>
                 {/if}
+
+                {#if canEdit}
+                    <button onclick={startEditing}>Edit</button>
+                {/if}
             </profile>
         </header>
 
         {#if useWideLayout}
-            <Stats persona={version} />
+            <Stats persona={version} steps={editMode?.stats} />
         {/if}
     </identity>
 
@@ -100,13 +125,17 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                <Stats persona={version} />
+                <Stats persona={version} steps={editMode?.stats} />
             {/if}
 
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 
-            <Moveset {persona} moves={version.moves} />
+            <Moveset
+                {persona}
+                moves={version.moves}
+                slots={editMode?.slots}
+            />
         </battle>
     {/key}
 
@@ -126,5 +155,9 @@
                 hidden={!isFusionChosen}
             />
         {/if}
+    {/if}
+
+    {#if editMode}
+        <EditPad {editMode} ondone={stopEditing} />
     {/if}
 </persona>

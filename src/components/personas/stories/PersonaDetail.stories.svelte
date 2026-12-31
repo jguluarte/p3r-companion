@@ -4,10 +4,12 @@
 
     import { page } from "$app/state";
 
+    import { STAT } from "@constants";
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
+    import { PersonaCopy } from "@js/persona/copy.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -58,6 +60,7 @@
 
         data.game = new Game({
             personas: fusable.map((name) => data.personas.get(name)),
+            skills: [...data.skills.values()],
             arcanaChart,
             schedule: april21.activities,
             saveFile: new SaveFile({ save: { ...save, ...parameters.save } }),
@@ -68,6 +71,35 @@
         const { name } = fixture.jackFrost;
 
         await userEvent.click(canvas.getByRole("button", { name }));
+    }
+
+    const leveledUp = new PersonaCopy({
+        level: 12,
+        stats: [
+            [STAT.strength, 7],
+            [STAT.magic, 13],
+            [STAT.endurance, 10],
+            [STAT.agility, 9],
+            [STAT.luck, 6],
+        ],
+        moves: ["Bufu", "Pulinpa", "Mabufu", "Agi"],
+    });
+
+    const registerJackFrost = (copy) => () => {
+        const { compendium } = page.data.game;
+
+        compendium.register(fixture.jackFrost, copy);
+
+        return () => compendium.unregister(fixture.jackFrost);
+    };
+
+    async function raiseLevelTo12({ canvas }) {
+        const press = (name) =>
+            userEvent.click(canvas.getByRole("button", { name }));
+
+        await press("Edit");
+        await press("1");
+        await press("2");
     }
 
     async function showsEveryStat({ canvas, canvasElement }) {
@@ -139,6 +171,19 @@
 <Story
     name="Registering Jack Frost"
     play={pressJackFrostCard}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="compendium.register(jackFrost, leveledUp);"
+    beforeEach={registerJackFrost(leveledUp)}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="editMode.level.value = 12;"
+    beforeEach={registerJackFrost()}
+    play={raiseLevelTo12}
     decorators={[defaultViewport]}
 />
 
