@@ -40,6 +40,17 @@ class Box {
         return new Point(x, y);
     }
 
+    get insideBorders() {
+        const { borderLeftWidth, borderRightWidth } = getComputedStyle(
+            this.element,
+        );
+
+        return {
+            left: this.left + parseFloat(borderLeftWidth),
+            right: this.right - parseFloat(borderRightWidth),
+        };
+    }
+
     isAdjacentTo(other) {
         return this.top < other.bottom && other.top < this.bottom;
     }
@@ -243,6 +254,60 @@ expect.extend({
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
             message: () => `${box.name} ends ${end}`,
+        };
+    },
+
+    topAlignedWith(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const offset = box.top - otherBox.top;
+        const side = offset > 0 ? "below" : "above";
+        const start = `${px(offset)} ${side} ${otherBox.name}'s top edge`;
+
+        return {
+            pass: Math.abs(offset) <= HALF_PIXEL,
+            message: () => `${box.name} starts ${start}`,
+        };
+    },
+
+    bottomAlignedWith(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const offset = box.bottom - otherBox.bottom;
+        const side = offset > 0 ? "below" : "above";
+        const end = `${px(offset)} ${side} ${otherBox.name}'s bottom edge`;
+
+        return {
+            pass: Math.abs(offset) <= HALF_PIXEL,
+            message: () => `${box.name} ends ${end}`,
+        };
+    },
+
+    toMeetLeftBorderOf(element, frame) {
+        const box = new Box(element);
+        const frameBox = new Box(frame);
+
+        const gap = box.left - frameBox.insideBorders.left;
+
+        return {
+            pass: Math.abs(gap) <= HALF_PIXEL,
+            message: () =>
+                `${box.name} is ${px(gap)} off ${frameBox.name}'s left border`,
+        };
+    },
+
+    toMeetRightBorderOf(element, frame) {
+        const box = new Box(element);
+        const frameBox = new Box(frame);
+
+        const gap = frameBox.insideBorders.right - box.right;
+
+        return {
+            pass: Math.abs(gap) <= HALF_PIXEL,
+            message: () =>
+                `${box.name} is ${px(gap)} off ${frameBox.name}'s right border`,
         };
     },
 

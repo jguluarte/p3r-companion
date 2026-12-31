@@ -17,6 +17,11 @@ fusions group > * {
     grid-column: 1 / -1;
 }
 
+fusions group > :not(special-recipe),
+special-recipe ingredient {
+    padding-inline: $list-inset;
+}
+
 pair,
 fusion {
     padding-block: $row-inset;
@@ -43,10 +48,10 @@ result {
     display: grid;
     align-content: center;
     align-items: center;
-    gap: 2px 8px;
+    column-gap: 8px;
     grid-template:
-        "card name" auto
         "card level" auto
+        "card name" auto
         / auto minmax(0, 1fr);
 
     &:has(a:active) {
@@ -71,7 +76,7 @@ result {
     level {
         grid-area: level;
 
-        @include figures(12px);
+        @include figures(10px);
         line-height: 1;
         color: COLOR.$text-dim;
     }
@@ -84,8 +89,8 @@ result {
 ingredient:has(+ operator) {
     text-align: end;
     grid-template:
-        "name card" auto
         "level card" auto
+        "name card" auto
         / minmax(0, 1fr) auto;
 }
 

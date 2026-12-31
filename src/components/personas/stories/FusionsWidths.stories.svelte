@@ -197,17 +197,28 @@
             }
         }
 
-        async test_levels_are_below_their_names() {
+        async test_levels_are_above_their_names() {
             for (const { title, personas } of this.recipes) {
                 await this.subTest(title, async () => {
                     for (const { name, level } of personas) {
-                        await expect(level).toBeBelow(name);
+                        await expect(name).toBeBelow(level);
                     }
                 });
             }
         }
 
-        async expectNamesOnOneLine() {
+        async test_level_and_name_are_as_tall_as_the_card() {
+            for (const { title, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { card, name, level } of personas) {
+                        await expect(level).topAlignedWith(card);
+                        await expect(name).bottomAlignedWith(card);
+                    }
+                });
+            }
+        }
+
+        async test_names_fit_on_one_line() {
             for (const { title, personas } of this.recipes) {
                 await this.subTest(title, async () => {
                     for (const { name } of personas) {
@@ -216,15 +227,39 @@
                 });
             }
         }
-    }
 
-    class FuseMeTestCase extends PairTestCase {
-        async test_list_is_below_the_tabs() {
-            await expect(this.fuseMe).toBeBelow(this.tabs);
+        async test_recipes_meet_the_borders_of_their_list() {
+            for (const { title, element, list } of this.recipes) {
+                await this.subTest(title, async () => {
+                    await expect(element).toMeetLeftBorderOf(list);
+                    await expect(element).toMeetRightBorderOf(list);
+                });
+            }
         }
     }
 
-    class AsComponentTestCase extends PairTestCase {
+    class OneListTestCase extends PairTestCase {
+        get recipes() {
+            return findRecipes(this.list);
+        }
+
+        async test_list_is_below_the_tabs() {
+            await expect(this.list).toBeBelow(this.tabs);
+        }
+
+        async test_list_meets_the_borders_of_the_panel() {
+            await expect(this.list).toMeetLeftBorderOf(this.panel);
+            await expect(this.list).toMeetRightBorderOf(this.panel);
+        }
+    }
+
+    class FuseMeTestCase extends OneListTestCase {
+        get list() {
+            return this.fuseMe;
+        }
+    }
+
+    class AsComponentTestCase extends OneListTestCase {
         async setupClass() {
             const name = "As a component";
             await userEvent.click(this.canvas.getByRole("tab", { name }));
@@ -232,24 +267,8 @@
             await super.setupClass();
         }
 
-        get recipes() {
-            return findRecipes(this.asComponent);
-        }
-
-        async test_list_is_below_the_tabs() {
-            await expect(this.asComponent).toBeBelow(this.tabs);
-        }
-    }
-
-    class iPhoneFuseMeTestCase extends FuseMeTestCase {
-        async test_names_fit_on_one_line() {
-            await this.expectNamesOnOneLine();
-        }
-    }
-
-    class iPhoneAsComponentTestCase extends AsComponentTestCase {
-        async test_names_fit_on_one_line() {
-            await this.expectNamesOnOneLine();
+        get list() {
+            return this.asComponent;
         }
     }
 
@@ -258,13 +277,18 @@
             return [this.fuseMe, this.asComponent].flatMap(findRecipes);
         }
 
-        async test_names_fit_on_one_line() {
-            await this.expectNamesOnOneLine();
-        }
-
         async test_lists_are_side_by_side() {
             await expect(this.fuseMe).toBeAdjacentTo(this.asComponent);
             await expectDiscreteBoundaries(this.fuseMe, this.asComponent);
+        }
+
+        async test_lists_meet_each_other_and_the_borders_of_the_panel() {
+            const { right } = this.fuseMe.getBoundingClientRect();
+            const { left } = this.asComponent.getBoundingClientRect();
+
+            await expect(this.fuseMe).toMeetLeftBorderOf(this.panel);
+            await expect(left).toBeCloseTo(right);
+            await expect(this.asComponent).toMeetRightBorderOf(this.panel);
         }
     }
 
@@ -283,12 +307,26 @@
             }
         }
 
-        async test_levels_are_at_the_right_edge() {
-            for (const { title, element, personas } of this.recipes) {
+        async test_levels_line_up_right_of_the_names() {
+            for (const { title, personas } of this.recipes) {
+                const [first] = personas;
+
                 await this.subTest(title, async () => {
                     for (const { name, level } of personas) {
                         await expect(level).toBeAdjacentTo(name);
-                        await expect(level).rightAlignedWith(element);
+                        await expect(level).toBeRightOf(name);
+                        await expect(level).rightAlignedWith(first.level);
+                    }
+                });
+            }
+        }
+
+        async test_personas_meet_the_borders_of_their_list() {
+            for (const { title, list, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { element } of personas) {
+                        await expect(element).toMeetLeftBorderOf(list);
+                        await expect(element).toMeetRightBorderOf(list);
                     }
                 });
             }
@@ -363,7 +401,7 @@
     name="iPhone"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    play={storyTest(iPhoneFuseMeTestCase)}
+    play={storyTest(FuseMeTestCase)}
 />
 
 <Story
@@ -383,7 +421,7 @@
     name="iPhone, as a component"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    play={storyTest(iPhoneAsComponentTestCase)}
+    play={storyTest(AsComponentTestCase)}
 />
 
 <Story
@@ -422,7 +460,7 @@
     parameters={everyPersonaShown}
     args={{ persona: longestPair.result }}
     beforeEach={prepareLongestPair}
-    play={storyTest(iPhoneFuseMeTestCase)}
+    play={storyTest(FuseMeTestCase)}
 />
 
 <Story
@@ -451,7 +489,7 @@
     parameters={everyPersonaShown}
     args={{ persona: longestPair.partner }}
     beforeEach={prepareLongestPair}
-    play={storyTest(iPhoneAsComponentTestCase)}
+    play={storyTest(AsComponentTestCase)}
 />
 
 <Story
