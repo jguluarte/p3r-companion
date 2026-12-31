@@ -8,14 +8,15 @@
 @use "tags" as *;
 @use "arcana" as *;
 
+$cell-gap: 12px;
+$level-width: 15px;
+$level-gap: 8px;
+
+// the level sits nearer its card than other cells sit to each other
+$level-column: $level-width + $level-gap - $cell-gap;
+
 persona-list {
     $tags-column: [tags] minmax(0, 1fr);
-    $cell-gap: 12px;
-    $level-width: 15px;
-    $level-gap: 8px;
-
-    // the level sits nearer its card than other cells sit to each other
-    $level-column: $level-width + $level-gap - $cell-gap;
     $card-and-level: [card] $small-card-width [level] $level-column;
     $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
         [affinities] max-content;
