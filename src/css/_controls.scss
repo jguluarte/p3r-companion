@@ -43,8 +43,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
         }
     }
 
-    &:disabled,
-    &[aria-disabled="true"] {
+    &:disabled {
         cursor: default;
         opacity: $disabled-opacity;
     }
