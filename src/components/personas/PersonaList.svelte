@@ -3,7 +3,7 @@
 
     import Persona from "./PersonaListEntry.svelte";
 
-    let { personas, search } = $props();
+    let { personas, search, hiddenCount, showHidden } = $props();
 </script>
 
 <persona-list>
@@ -35,4 +35,10 @@
     {:else}
         <none>None</none>
     {/each}
+
+    {#if hiddenCount}
+        <hidden>
+            <button onclick={showHidden}>{hiddenCount} hidden.</button>
+        </hidden>
+    {/if}
 </persona-list>

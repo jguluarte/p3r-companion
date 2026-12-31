@@ -1,0 +1,122 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "icons" as *;
+@use "arcana" as *;
+@use "skill-types" as *;
+
+$search-width: 320px;
+
+$filter-gap: 8px;
+$filter-icon-size: 16px;
+
+@mixin search-with-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: $filter-gap;
+
+    search-field {
+        flex: 0 1 $search-width;
+
+        @include narrower-than(WIDTHS.$phone-wide) {
+            flex-basis: 100%;
+        }
+    }
+}
+
+:is(suggestions, alternatives) button {
+    display: flex;
+    align-items: center;
+    gap: $filter-gap;
+
+    &:is([data-type], [data-arcana]) {
+        text-transform: capitalize;
+    }
+
+    &[data-type]::before {
+        @include skill-type-icon($filter-icon-size);
+    }
+
+    &[data-arcana]::before {
+        @include arcana-emblem($filter-icon-size);
+    }
+
+    &[data-element]::before {
+        content: "";
+
+        @include icon(var(--element-icon), $filter-icon-size);
+        color: var(--element-color);
+    }
+}
+
+search-field {
+    position: relative;
+
+    suggestions {
+        $shown-without-scrolling: 6.5;
+
+        position: absolute;
+        z-index: $suggestions-layer;
+        inset: 100% 0 auto;
+        display: grid;
+        max-height: $shown-without-scrolling * $touch-target;
+
+        overflow: auto;
+        overscroll-behavior: contain;
+
+        @include tray;
+
+        [role="option"] {
+            padding: 0 $panel-inset;
+
+            font-weight: 500;
+            color: COLOR.$text;
+
+            background: none;
+            border: 0;
+            border-radius: 0;
+
+            &:not(:last-child) {
+                border-bottom: $hairline;
+            }
+
+            &:hover,
+            &[aria-selected="true"] {
+                background: COLOR.$button;
+            }
+        }
+
+        count {
+            margin-left: auto;
+
+            @include figures($font-size-compact);
+            color: COLOR.$text-dim;
+        }
+    }
+}
+
+alternatives {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: $filter-gap;
+
+    @include field-label;
+
+    button {
+        @include input-box;
+        font-weight: 500;
+        cursor: pointer;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("close"), $input-icon-size);
+            color: COLOR.$text-dim;
+        }
+    }
+}

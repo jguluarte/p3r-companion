@@ -14,6 +14,7 @@
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
     import { prepareGame } from "@components/stories/game.js";
+    import { addFilter } from "@components/stories/search-box.js";
 
     const skills = Object.entries(jsyaml.load(skillsYaml)).map(
         ([name, yaml]) => Skill.fromYAML(name, yaml),
@@ -51,9 +52,16 @@
     }
 
     async function showFireSkills({ canvas }) {
-        const type = canvas.getByRole("combobox", { name: "Type" });
+        await addFilter(canvas, "fire", SKILL_TYPE.fire);
+    }
 
-        await userEvent.selectOptions(type, SKILL_TYPE.fire);
+    async function showFireAndIceSkills(story) {
+        await showFireSkills(story);
+        await addFilter(story.canvas, "ice", SKILL_TYPE.ice);
+    }
+
+    async function showSkillsCostingHP({ canvas }) {
+        await addFilter(canvas, "hp", "Costs HP");
     }
 
     async function searchForNothing({ canvas }) {
@@ -74,3 +82,7 @@
 <Story name="Fire skills" play={showFireSkills} />
 
 <Story name="No skill found" play={searchForNothing} />
+
+<Story name="Fire or ice skills" play={showFireAndIceSkills} />
+
+<Story name="Skills that cost HP" play={showSkillsCostingHP} />

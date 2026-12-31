@@ -11,6 +11,7 @@
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
     import { prepareGame } from "@components/stories/game.js";
+    import { addFilter } from "@components/stories/search-box.js";
 
     const personas = Persona.everyFromYAML(personasYaml);
 
@@ -64,6 +65,30 @@
     async function pressPixieCard({ canvas }) {
         await userEvent.click(canvas.getByRole("button", { name: "Pixie" }));
     }
+
+    async function addLearnsDia({ canvas }) {
+        await addFilter(canvas, "dia", "Learns Dia");
+    }
+
+    async function addWeakToFire({ canvas }) {
+        await addFilter(canvas, "fire", "Weak to fire");
+    }
+
+    async function addLearnsDiaAndWeakToFire(story) {
+        await addLearnsDia(story);
+        await addWeakToFire(story);
+    }
+
+    async function showHidden({ canvas }) {
+        const hidden = canvas.getByRole("button", { name: "7 hidden." });
+
+        await userEvent.click(hidden);
+    }
+
+    async function searchPixieWeakToFire(story) {
+        await addWeakToFire(story);
+        await userEvent.type(story.canvas.getByRole("searchbox"), "Pixie");
+    }
 </script>
 
 {#snippet renderPage()}
@@ -93,3 +118,17 @@
     beforeEach={loadGameWithDLC}
     play={searchArsene}
 />
+
+<Story name="Learns Dia" play={addLearnsDia} />
+
+<Story name="Weak to fire" play={addWeakToFire} />
+
+<Story name="Learns Dia, Weak to fire" play={addLearnsDiaAndWeakToFire} />
+
+<Story
+    name="player.level = 5; Unavailable too"
+    parameters={atLevel5}
+    play={showHidden}
+/>
+
+<Story name="No Persona found" play={searchPixieWeakToFire} />

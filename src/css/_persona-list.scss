@@ -7,6 +7,7 @@
 @use "tables" as *;
 @use "tags" as *;
 @use "arcana" as *;
+@use "search" as *;
 
 persona-list {
     $tags-column: [tags] minmax(0, 1fr);
@@ -39,7 +40,8 @@ persona-list {
 
     columns,
     search,
-    persona {
+    persona,
+    hidden {
         @include standard-grid;
     }
 
@@ -73,15 +75,12 @@ persona-list {
 
     search {
         @include column-filters;
+        @include search-with-filters;
+    }
 
-        search-field {
-            grid-column: card / tags;
-            contain: inline-size;
-
-            @include narrower-than(WIDTHS.$persona-list-with-arcana) {
-                grid-column: 1 / -1;
-            }
-        }
+    hidden {
+        @include table-row;
+        @include hidden-count;
     }
 
     persona {

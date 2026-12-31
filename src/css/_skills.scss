@@ -7,6 +7,7 @@
 @use "tables" as *;
 @use "controls" as *;
 @use "arcana" as *;
+@use "search" as *;
 @use "skill-types" as *;
 @use "icons" as *;
 
@@ -125,28 +126,7 @@ skill-list {
     }
 
     filters {
-        align-items: center;
-
-        search-field {
-            grid-column: name;
-        }
-
-        dropdown {
-            grid-column: type;
-        }
-
-        select {
-            text-transform: capitalize;
-        }
-
-        @include narrower-than(WIDTHS.$tablet) {
-            display: flex;
-            gap: 12px;
-
-            search-field {
-                flex: 1;
-            }
-        }
+        @include search-with-filters;
     }
 
     skill {

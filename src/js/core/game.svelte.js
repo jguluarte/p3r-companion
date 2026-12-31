@@ -34,6 +34,7 @@ export class Game {
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),
         );
+        this.everyPersona = $derived(personas.filter(this.#hasRequiredDLC));
         this.#unlocked = $derived(personas.filter(this.#isUnlocked));
         this.#ownedDLCPersonas = $derived(personas.filter(this.#isOwnedDLC));
 

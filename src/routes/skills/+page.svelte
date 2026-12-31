@@ -8,30 +8,26 @@
     } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
-    import NameSearch from "@components/NameSearch.svelte";
+    import SearchBox from "@components/SearchBox.svelte";
     import SkillList from "@components/skills/SkillList.svelte";
-    import { NameFilter } from "@components/name-filter.svelte.js";
+    import { Query } from "@components/query.svelte.js";
+    import { skillFilters } from "@js/skill/search.js";
 
     let { data } = $props();
 
-    let type = $state("");
     let sort = $state({ column: SKILL_COLUMN.name, direction: SORT.ascending });
 
-    const filter = new NameFilter();
-    const searchFilter = (skill) => filter.matchesAny(skill);
+    const offered = skillFilters();
 
-    // happy-dom's :checked skips options, so a bound select can't be tested
-    const chooseType = (event) => (type = event.target.value);
-    const typeFilter = (skill) => !type || skill.type === type;
+    const query = new Query(() => offered, () => data.game.skills);
+    const searchFilter = (skill) => query.matches(skill);
 
-    // Keeps the search, type and sort when the browser's back or forward
-    // returns to this page, since the page's component is recreated on each
-    // visit.
+    // Keeps the search and sort when the browser's back or forward returns
+    // to this page, since the page's component is recreated on each visit.
     export const snapshot = {
-        capture: () => ({ text: filter.text, type, sort }),
+        capture: () => ({ text: query.nameFilter.text, sort }),
         restore: (saved) => {
-            filter.text = saved.text;
-            type = saved.type;
+            query.nameFilter.text = saved.text;
             sort = saved.sort;
         },
     };
@@ -65,10 +61,7 @@
     }
 
     const skills = $derived(
-        data.game.skills
-            .filter(typeFilter)
-            .filter(searchFilter)
-            .sort(inSortOrder),
+        data.game.skills.filter(searchFilter).sort(inSortOrder),
     );
 </script>
 
@@ -79,17 +72,7 @@
 
     <SkillList {skills} bind:sort>
         {#snippet search()}
-            <NameSearch {filter} />
-
-            <dropdown>
-                <select aria-label="Type" value={type} onchange={chooseType}>
-                    <option value="">All types</option>
-
-                    {#each skillTypes as skillType (skillType)}
-                        <option value={skillType}>{skillType}</option>
-                    {/each}
-                </select>
-            </dropdown>
+            <SearchBox {query} placeholder="Name, type or cost" />
         {/snippet}
     </SkillList>
 </section>

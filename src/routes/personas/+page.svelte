@@ -1,22 +1,36 @@
 <script>
     import PageTitle from "@components/PageTitle.svelte";
-    import NameSearch from "@components/NameSearch.svelte";
+    import SearchBox from "@components/SearchBox.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
-    import { NameFilter } from "@components/name-filter.svelte.js";
+    import { Query } from "@components/query.svelte.js";
+    import { Unavailable, personaFilters } from "@js/persona/search.js";
 
     let { data } = $props();
 
-    const filter = new NameFilter();
-    const searchFilter = (persona) => filter.matchesAny(persona);
+    const unavailable = new Unavailable();
+    const offered = $derived(personaFilters(data.game.skills));
+
+    const query = new Query(() => offered, () => searchable);
+    const searchFilter = (persona) => query.matches(persona);
 
     // Keeps the search text when the browser's back or forward returns to
     // this page, since the page's component is recreated on each visit.
     export const snapshot = {
-        capture: () => filter.text,
-        restore: (text) => (filter.text = text),
+        capture: () => query.nameFilter.text,
+        restore: (text) => (query.nameFilter.text = text),
     };
 
-    const personas = $derived(data.game.personas.filter(searchFilter));
+    const everyPersona = $derived(data.game.everyPersona);
+    const searchable = $derived(
+        query.has(unavailable) ? everyPersona : data.game.personas,
+    );
+
+    const personas = $derived(searchable.filter(searchFilter));
+
+    const hiddenCount = $derived(
+        everyPersona.filter(searchFilter).length - personas.length,
+    );
+    const showHidden = () => query.add(unavailable);
 </script>
 
 <PageTitle name="Personas" />
@@ -24,9 +38,9 @@
 <section>
     <header>Personas</header>
 
-    <PersonaList {personas}>
+    <PersonaList {personas} {hiddenCount} {showHidden}>
         {#snippet search()}
-            <NameSearch {filter} />
+            <SearchBox {query} placeholder="Name, skill, element or Arcana" />
         {/snippet}
     </PersonaList>
 </section>
