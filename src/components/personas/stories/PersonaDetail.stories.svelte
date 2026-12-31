@@ -64,6 +64,12 @@
         });
     }
 
+    function addJackFrostToParty({ parameters }) {
+        const { game, personas } = parameters.page.data;
+
+        game.party.add(personas.get(fixture.jackFrost.name));
+    }
+
     async function pressJackFrostCard({ canvas }) {
         const { name } = fixture.jackFrost;
 
@@ -133,6 +139,13 @@
 <Story
     name="compendium.register(jackFrost);"
     parameters={jackFrostRegistered}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="party.add(jackFrost);"
+    parameters={jackFrostRegistered}
+    beforeEach={addJackFrostToParty}
     decorators={[defaultViewport]}
 />
 

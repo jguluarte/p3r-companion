@@ -53,6 +53,16 @@
     const pixieRegistered = { save: { persona: ["Pixie"] } };
     const p5rOwned = { save: { owned_dlc: ["p5r-1"] } };
 
+    const inParty = ["Orpheus", "Nekomata", "Pixie", "Angel", "Lilim"];
+    const registered = [...inParty, "Apsaras", "Jack Frost", "Omoikane"];
+    const someRegistered = { save: { persona: registered } };
+
+    function fillParty({ parameters }) {
+        const { game, personas } = parameters.page.data;
+
+        for (const name of inParty) game.party.add(personas.get(name));
+    }
+
     async function searchFrost({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Frost");
     }
@@ -84,6 +94,12 @@
 <Story name="With Pixie registered" parameters={pixieRegistered} />
 
 <Story name="Registering Pixie" play={pressPixieCard} />
+
+<Story
+    name="With some registered and some in the party"
+    parameters={someRegistered}
+    beforeEach={fillParty}
+/>
 
 <Story name="Searched by name" play={searchFrost} />
 

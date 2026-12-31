@@ -1,3 +1,4 @@
+import { Party } from "./party.js";
 import { SaveFile } from "./storage.svelte.js";
 import { everyDLC, dlcWithId } from "@js/dlc/dlc.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
@@ -29,6 +30,7 @@ export class Game {
         this.dlc = saveFile.dlc;
         this.player = saveFile.player;
         this.settings = saveFile.settings;
+        this.party = new Party();
         this.#saveFile = saveFile;
 
         this.personas = $derived(

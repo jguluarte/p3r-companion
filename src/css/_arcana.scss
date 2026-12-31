@@ -136,6 +136,16 @@ compendium-card {
         border-color: transparent;
     }
 
+    &[data-in-party="true"] {
+        $frame-width: 2 * $line-width;
+
+        color: var(--arcana-color);
+
+        background: COLOR.$card-face;
+        border: $frame-width solid var(--arcana-color);
+        border-block-width: 2 * $frame-width;
+    }
+
     &[data-registered="false"] ~ name {
         font-weight: 500;
         color: COLOR.$text;
