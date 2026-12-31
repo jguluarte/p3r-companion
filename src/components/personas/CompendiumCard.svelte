@@ -1,35 +1,90 @@
 <script>
     import { page } from "$app/state";
 
-    import RegisterPersona from "./RegisterPersona.svelte";
+    import { LongPress } from "@js/long_press.js";
 
-    let { persona, canRegister = false, ...attributes } = $props();
+    import CompendiumQuestion from "./CompendiumQuestion.svelte";
+
+    let {
+        persona,
+        ontoggle,
+        canRegister = false,
+        isDefaultShown = false,
+        ...attributes
+    } = $props();
 
     const { compendium } = page.data.game;
 
     const isRegistered = $derived(compendium.has(persona));
-    const label = $derived(isRegistered ? "Registered" : "Not registered");
-    const isPressable = $derived(canRegister && !isRegistered);
+    const isRegisteredShown = $derived(isRegistered && !isDefaultShown);
+
+    const label = $derived.by(() => {
+        if (!isRegistered) return "Not registered";
+
+        return isDefaultShown ? "Default" : "Registered";
+    });
+
+    const isPressable = $derived(isRegistered ? ontoggle : canRegister);
 
     let isRegistering = $state(false);
+    let isUnregistering = $state(false);
 
-    const openPopup = () => (isRegistering = true);
-    const closePopup = () => (isRegistering = false);
+    const register = () => compendium.register(persona);
+    const unregister = () => compendium.unregister(persona);
+
+    const askToRegister = () => (isRegistering = true);
+
+    function askToUnregister() {
+        if (!isRegisteredShown) return;
+
+        isUnregistering = compendium.canUnregister(persona);
+    }
+
+    function askOnDelete({ key }) {
+        if (["Delete", "Backspace"].includes(key)) askToUnregister();
+    }
+
+    function closeQuestion() {
+        isRegistering = false;
+        isUnregistering = false;
+    }
+
+    const longPress = new LongPress(askToUnregister);
 </script>
 
 <compendium-card
     data-arcana={persona.arcana}
-    data-registered={isRegistered}
+    data-registered={isRegisteredShown}
     aria-label={label}
     title={label}
     role={isPressable ? "group" : "img"}
     {...attributes}
 >
     {#if isPressable}
-        <button aria-label={persona.name} onclick={openPopup}></button>
+        <button
+            aria-label={persona.name}
+            aria-keyshortcuts={isRegisteredShown ? "Delete Backspace" : null}
+            onclick={isRegistered ? ontoggle : askToRegister}
+            onkeydown={askOnDelete}
+            {@attach isRegistered && longPress.listen}
+        ></button>
     {/if}
 </compendium-card>
 
 {#if isRegistering}
-    <RegisterPersona {persona} onclose={closePopup} />
+    <CompendiumQuestion
+        {persona}
+        answer="Register"
+        onanswer={register}
+        onclose={closeQuestion}
+    />
+{/if}
+
+{#if isUnregistering}
+    <CompendiumQuestion
+        {persona}
+        answer="Un-register"
+        onanswer={unregister}
+        onclose={closeQuestion}
+    />
 {/if}

@@ -1,9 +1,11 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona } = $props();
+    let { persona, moves = persona.moves } = $props();
 
     const { skills } = page.data;
+
+    const isInnate = (name) => persona.moveset.innate.includes(name);
 </script>
 
 {#snippet details(skill)}
@@ -23,23 +25,17 @@
         <description>Effect</description>
     </columns>
 
-    {#each persona.moveset.innate as name (name)}
+    {#each moves as name (name)}
         {const skill = $derived(skills.get(name))}
 
         <move role="listitem" data-type={skill.type}>
-            <innate>Innate</innate>
+            {#if isInnate(name)}
+                <innate>Innate</innate>
+            {:else}
+                <level>{persona.levelFor(name)}</level>
+            {/if}
+
             {@render details(skill)}
         </move>
-    {/each}
-
-    {#each persona.moveset.levels as [level, names] (level)}
-        {#each names as name (name)}
-            {const skill = $derived(skills.get(name))}
-
-            <move role="listitem" data-type={skill.type}>
-                <level>{level}</level>
-                {@render details(skill)}
-            </move>
-        {/each}
     {/each}
 </moveset>

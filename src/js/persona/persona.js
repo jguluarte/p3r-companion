@@ -53,6 +53,12 @@ export class Persona {
         return "dlc" in this.prerequisites;
     }
 
+    get moves() {
+        const { innate, levels } = this.moveset;
+
+        return [innate, ...levels.values()].flat();
+    }
+
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }

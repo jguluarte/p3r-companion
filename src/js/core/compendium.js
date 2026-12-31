@@ -1,4 +1,6 @@
-import { SvelteSet } from "svelte/reactivity";
+import { SvelteMap, SvelteSet } from "svelte/reactivity";
+
+import { PersonaCopy } from "@js/persona/copy.svelte.js";
 
 const totalLevel = (recipe) =>
     recipe.reduce((sum, persona) => sum + persona.level, 0);
@@ -10,9 +12,44 @@ const byTotalLevel = (first, second) =>
     totalLevel(first) - totalLevel(second) ||
     joinNames(first).localeCompare(joinNames(second));
 
+class SketchStorage {
+    static #key = "p3r-companion-sketch";
+
+    #copies;
+
+    constructor() {
+        const saved = JSON.parse(localStorage.getItem(SketchStorage.#key));
+
+        this.#copies = new SvelteMap(saved);
+    }
+
+    read({ name }) {
+        const saved = this.#copies.get(name);
+
+        return saved && new PersonaCopy(saved);
+    }
+
+    write({ name }, copy) {
+        this.#copies.set(name, copy.saved);
+        this.#store();
+    }
+
+    delete({ name }) {
+        this.#copies.delete(name);
+        this.#store();
+    }
+
+    #store() {
+        const copies = JSON.stringify([...this.#copies]);
+
+        localStorage.setItem(SketchStorage.#key, copies);
+    }
+}
+
 export class Compendium {
     #personas;
     #save;
+    #sketch = new SketchStorage();
 
     #normalFusion;
     #unlocked;
@@ -42,13 +79,25 @@ export class Compendium {
         return this.#ownedDLCPersonas().some((p) => p.name === name);
     }
 
-    register(persona) {
+    get(persona) {
+        if (!this.has(persona)) return;
+
+        return this.#sketch.read(persona) ?? PersonaCopy.fromDefault(persona);
+    }
+
+    register(persona, copy = PersonaCopy.fromDefault(persona)) {
+        this.#sketch.write(persona, copy);
         this.#personas.add(persona.name);
         this.#save();
     }
 
+    canUnregister(persona) {
+        return this.has(persona) && !this.#ownedDLCPersonas().includes(persona);
+    }
+
     unregister(persona) {
         this.#personas.delete(persona.name);
+        this.#sketch.delete(persona);
         this.#save();
     }
 

@@ -15,8 +15,15 @@
     let { persona } = $props();
 
     const { game } = page.data;
+    const { compendium } = game;
 
     const id = $props.id();
+
+    const copy = $derived(compendium.get(persona));
+    let isDefaultShown = $derived(!copy);
+    const version = $derived(isDefaultShown ? persona : copy);
+
+    const toggleVersion = () => isDefaultShown = !isDefaultShown;
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
@@ -33,17 +40,22 @@
     <identity>
         <header>
             <nameplate>
-                <CompendiumCard {persona} canRegister />
+                <CompendiumCard
+                    {persona}
+                    {isDefaultShown}
+                    canRegister
+                    ontoggle={toggleVersion}
+                />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
-                        <CompendiumCard {persona} />
+                        <CompendiumCard {persona} {isDefaultShown} />
                     {/snippet}
                 </SmallScreenTitle>
             </nameplate>
 
             <profile>
                 <arcana>{persona.arcana}</arcana>
-                <level>Level <value>{persona.level}</value></level>
+                <level>Level <value>{version.level}</value></level>
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -55,7 +67,7 @@
         </header>
 
         {#if useWideLayout}
-            <Stats {persona} />
+            <Stats persona={version} />
         {/if}
     </identity>
 
@@ -88,13 +100,13 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                <Stats {persona} />
+                <Stats persona={version} />
             {/if}
 
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 
-            <Moveset {persona} />
+            <Moveset {persona} moves={version.moves} />
         </battle>
     {/key}
 
