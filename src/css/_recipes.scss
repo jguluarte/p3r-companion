@@ -6,12 +6,15 @@
 
 $operator-size: 16px;
 
-@mixin recipe-grid {
+fusions group {
     $persona-width: minmax(40%, auto);
 
-    display: grid;
     column-gap: 8px;
     grid-template-columns: $persona-width $operator-size $persona-width;
+}
+
+fusions group > * {
+    grid-column: 1 / -1;
 }
 
 pair,
@@ -19,20 +22,7 @@ fusion {
     padding-block: $row-inset;
 
     @include list-row;
-    @include recipe-grid;
-}
-
-fusions group {
-    @include recipe-grid;
-
-    pair,
-    fusion {
-        @include standard-grid;
-    }
-}
-
-fusions group > * {
-    grid-column: 1 / -1;
+    @include standard-grid;
 }
 
 pair {
