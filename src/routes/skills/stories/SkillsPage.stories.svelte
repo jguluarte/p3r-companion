@@ -103,7 +103,11 @@
 
 <Story name="No skill found" play={searchForNothing} />
 
-<Story name="iPad; form above the list" globals={viewportFor("ipad11p")} />
+<Story
+    name="iPad; panel open"
+    globals={viewportFor("ipad11p")}
+    play={openFilters}
+/>
 
 <Story
     name="iPhone; panel open"
@@ -111,6 +115,6 @@
     play={openFilters}
 />
 
-<Story name="Fire or ice skills"play={showFireOrIceSkills} />
+<Story name="Fire or ice skills" play={showFireOrIceSkills} />
 
 <Story name="Skills that cost HP" play={showSkillsCostingHP} />

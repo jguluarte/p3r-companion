@@ -4,6 +4,12 @@
 @use "surfaces" as *;
 @use "controls" as *;
 @use "arcana" as *;
+@use "icons" as *;
+
+$sort-arrow-size: 12px;
+$sort-arrow-gap: 4px;
+
+$head-inset: 3 * $highlight;
 
 :is(persona-list, skill-list) columns {
     position: sticky;
@@ -16,6 +22,41 @@
     background: COLOR.$background;
 
     border-bottom: $rule;
+
+    [role="columnheader"] button {
+        display: flex;
+        align-items: center;
+        gap: $sort-arrow-gap;
+
+        margin-inline: -$head-inset;
+        padding: 0 $head-inset;
+
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        color: inherit;
+
+        background: none;
+        border: 0;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("sort-none"), $sort-arrow-size);
+        }
+    }
+
+    [aria-sort] button {
+        color: COLOR.$text-bright;
+    }
+
+    [aria-sort="ascending"] button::after {
+        mask-image: icon-file("sort-asc");
+    }
+
+    [aria-sort="descending"] button::after {
+        mask-image: icon-file("sort-desc");
+    }
 }
 
 @mixin standard-grid {

@@ -96,7 +96,7 @@
         </ToggleSetting>
     </FilterList>
 
-    <PersonaList {personas}>
+    <PersonaList {personas} {sort}>
         {#snippet search()}
             <FilterSummary
                 filters={[nameFilter, learns, ...affinities.entries, arcana]}

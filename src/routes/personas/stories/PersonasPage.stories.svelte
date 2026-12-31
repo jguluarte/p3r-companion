@@ -161,13 +161,19 @@
         await userEvent.click(canvas.getByRole("button", hidden));
     }
 
-    async function sortByHighestLevel(context) {
-        const filterList = await openFilters(context);
-        const level = filterList.getByRole("button", { name: "level" });
+    async function pressLevelHeadTwice({ canvas }) {
+        const level = canvas.getByRole("button", { name: "Lvl" });
 
         await userEvent.click(level);
         await userEvent.click(level);
-        await closeFilters(filterList);
+    }
+
+    async function chooseLevelInPanel(context) {
+        const filterList = await openFilters(context);
+
+        await userEvent.click(
+            filterList.getByRole("button", { name: "level" }),
+        );
     }
 </script>
 
@@ -199,26 +205,23 @@
     play={searchArsene}
 />
 
-<Story name="computer; form above the list" />
+<Story
+    name="computer; form above the list"
+    globals={viewportFor("computer")}
+/>
 
 <Story
     name="computer; scrolled past the form, panel open"
+    globals={viewportFor("computer")}
     parameters={everyDLCPersonaShown}
     beforeEach={loadGameWithDLC}
     play={openFiltersAfterScrolling}
 />
 
 <Story
-    name="iPad; form above the list"
+    name="iPad; panel open"
     globals={viewportFor("ipad11p")}
-/>
-
-<Story
-    name="iPad; scrolled past the form, panel open"
-    globals={viewportFor("ipad11p")}
-    parameters={everyDLCPersonaShown}
-    beforeEach={loadGameWithDLC}
-    play={openFiltersAfterScrolling}
+    play={openFilters}
 />
 
 <Story
@@ -227,7 +230,17 @@
     play={openFilters}
 />
 
-<Story name="Sorted by level, highest first" play={sortByHighestLevel} />
+<Story
+    name="iPad; sorted from the Lvl head, highest first"
+    globals={viewportFor("ipad11p")}
+    play={pressLevelHeadTwice}
+/>
+
+<Story
+    name="iPhone; sorted by level from the panel"
+    globals={viewportFor("iphone14pro")}
+    play={chooseLevelInPanel}
+/>
 
 <Story name="Learns Dia" play={findDiaLearners} />
 
