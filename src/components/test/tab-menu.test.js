@@ -25,7 +25,7 @@ describe("with room for every tab", () => {
     });
 });
 
-describe("with room for every tab but not the hamburger too", () => {
+describe("one pixel short of room for every tab", () => {
     const navWidth = everyTabWidth - 1;
 
     test("the last tab is in the menu", () => {

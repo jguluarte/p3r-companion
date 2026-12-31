@@ -3,22 +3,44 @@
 
     let { tabs, hamburgerWidth = $bindable() } = $props();
 
-    const id = $props.id();
+    let isOpen = $state(false);
 
-    let menu;
+    let hamburger;
 
-    afterNavigate(() => menu.hidePopover());
+    const open = () => (isOpen = true);
+    const close = () => (isOpen = false);
+
+    const show = (menu) => menu.showPopover({ source: hamburger });
+
+    afterNavigate(close);
+
+    function returnToHamburger() {
+        close();
+        hamburger.focus({ preventScroll: true });
+    }
+
+    function closeOnEscape({ key }) {
+        if (isOpen && key === "Escape") returnToHamburger();
+    }
 </script>
 
+<svelte:document onkeydown={closeOnEscape} />
+
 <button
+    bind:this={hamburger}
     aria-label="More sections"
-    popovertarget={id}
+    aria-expanded={isOpen}
     hidden={tabs.length === 0}
+    onclick={open}
     bind:offsetWidth={hamburgerWidth}
 ></button>
 
-<menu {id} popover="auto" bind:this={menu}>
-    {#each tabs as tab (tab.route)}
-        <li><a href="#{tab.route}">{tab.name}</a></li>
-    {/each}
-</menu>
+{#if isOpen}
+    <overlay role="presentation" onclick={returnToHamburger}></overlay>
+
+    <menu popover="manual" {@attach show}>
+        {#each tabs as tab (tab.route)}
+            <li><a href="#{tab.route}">{tab.name}</a></li>
+        {/each}
+    </menu>
+{/if}

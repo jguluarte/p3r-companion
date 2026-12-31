@@ -1,6 +1,6 @@
 <script module>
-    import { expect, within } from "storybook/test";
     import { defineMeta } from "@storybook/sveltekit";
+    import { expect, waitFor, within } from "storybook/test";
 
     import { defaultView, defaultViewport } from "@viewport";
     import { april21 } from "@js/schedule/test/fixtures.js";
@@ -20,6 +20,9 @@
     const onSchedule = { page: { route: { id: "/" } } };
     const onSkills = { page: { route: { id: "/skills" } } };
 
+    const listNames = (links) =>
+        links.map(({ textContent }) => textContent.trim());
+
     class TabsTestCase extends TestCase {
         async setupClass() {
             await document.fonts.ready;
@@ -28,10 +31,6 @@
             this.playerLevel = domSearch(this.header, "player-level");
             this.sections = within(domSearch(this.header, "nav"));
             this.tabs = this.sections.getAllByRole("link");
-        }
-
-        get tabNames() {
-            return this.tabs.map(({ textContent }) => textContent.trim());
         }
 
         async test_tabs_fit_in_the_header() {
@@ -46,11 +45,19 @@
         async test_tabs_have_their_own_space() {
             await expectDiscreteBoundaries(this.playerLevel, ...this.tabs);
         }
+
+        async test_tabs_are_finger_pressable() {
+            for (const tab of this.tabs) {
+                await this.subTest(tab.textContent, async () => {
+                    await expect(tab).toBeFingerPressable();
+                });
+            }
+        }
     }
 
     class EveryTabTestCase extends TabsTestCase {
         async test_every_tab_shows() {
-            await expect(this.tabNames).toEqual([
+            await expect(listNames(this.tabs)).toEqual([
                 "Schedule",
                 "Personas",
                 "Party",
@@ -71,6 +78,20 @@
             this.hamburger = this.sections.getByRole("button");
         }
 
+        async setup() {
+            this.hamburger.click();
+            this.menu = await this.sections.findByRole("list");
+        }
+
+        async teardown() {
+            domSearch(this.header, "overlay").click();
+            await waitFor(() => expect(this.menu).not.toBeInTheDocument());
+        }
+
+        get menuNames() {
+            return listNames(within(this.menu).getAllByRole("link"));
+        }
+
         async test_hamburger_is_after_the_last_tab() {
             const lastTab = this.tabs.at(-1);
 
@@ -83,37 +104,32 @@
         }
 
         async test_menu_fits_on_the_screen() {
-            const menu = domSearch(this.header, "menu");
-
-            this.hamburger.click();
-
-            await expect(menu).toBeVisible();
-            await expect(menu).toBeBelow(this.hamburger);
-            await expect(menu).containedInside(document.documentElement);
-
-            menu.hidePopover();
+            await expect(this.menu).toBeBelow(this.hamburger);
+            await expect(this.menu).containedInside(document.documentElement);
         }
     }
 
     class ScheduleTestCase extends TabMenuTestCase {
-        async test_skills_is_in_the_menu() {
-            await expect(this.tabNames).toEqual([
-                "Schedule",
-                "Personas",
-                "Party",
-                "Social",
-            ]);
+        async test_the_first_three_tabs_show() {
+            const names = ["Schedule", "Personas", "Party"];
+
+            await expect(listNames(this.tabs)).toEqual(names);
+        }
+
+        async test_the_last_two_are_in_the_menu() {
+            await expect(this.menuNames).toEqual(["Social", "Skills"]);
         }
     }
 
     class SkillsTestCase extends TabMenuTestCase {
-        async test_skills_takes_the_last_tab() {
-            await expect(this.tabNames).toEqual([
-                "Schedule",
-                "Personas",
-                "Party",
-                "Skills",
-            ]);
+        async test_skills_is_the_last_tab() {
+            const names = ["Schedule", "Personas", "Skills"];
+
+            await expect(listNames(this.tabs)).toEqual(names);
+        }
+
+        async test_party_is_first_in_the_menu() {
+            await expect(this.menuNames).toEqual(["Party", "Social"]);
         }
     }
 
@@ -129,30 +145,29 @@
     });
 </script>
 
+{#snippet zoomedHeader(args)}
+    <div style:zoom="115%">{@render renderHeader(args)}</div>
+{/snippet}
+
 <Story
     name="Every tab fits"
-    tags={["computer"]}
+    tags={["iPhone", "iPadPortrait", "computer"]}
     play={storyTest(EveryTabTestCase)}
 />
 
 <Story
-    name="Every tab fits, iPad"
-    tags={["iPadPortrait"]}
-    globals={viewportFor("ipad11p")}
-    play={storyTest(EveryTabTestCase)}
-/>
-
-<Story
-    name="Skills is in the menu"
+    name="The page is zoomed to 115%"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
+    template={zoomedHeader}
     play={storyTest(ScheduleTestCase)}
 />
 
 <Story
-    name="The current page is Skills, out of the menu"
+    name="The page is zoomed to 115%, on Skills"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={onSkills}
+    template={zoomedHeader}
     play={storyTest(SkillsTestCase)}
 />

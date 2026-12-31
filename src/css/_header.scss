@@ -1,4 +1,5 @@
 @use "colors" as COLOR;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -16,9 +17,10 @@ $diamond-rise-narrow: 4px;
 
 $tab-inset: 20px;
 $tab-inset-narrow: 10px;
+$tab-inset-phone: 9px;
 
 $hamburger-size: 24px;
-$muted-gold: rgba(COLOR.$accent, 0.8);
+$soft-gold: COLOR.tint(COLOR.$accent, OPACITY.$soft);
 
 $title-rise: 6px;
 
@@ -110,7 +112,7 @@ body {
             @include narrower-than(WIDTHS.$tablet) {
                 flex: 1 0 100%;
                 justify-content: space-between;
-                margin-left: -$tab-inset-narrow;
+                margin-inline: -$tab-inset-phone;
             }
 
             tab,
@@ -129,7 +131,7 @@ body {
 
             button {
                 @include icon-button("menu", $hamburger-size);
-                color: $muted-gold;
+                color: $soft-gold;
 
                 &:hover,
                 &:active {
@@ -178,6 +180,7 @@ body {
 
                 @include narrower-than(WIDTHS.$tablet) {
                     height: $tabs-height-narrow;
+                    padding: 0 $tab-inset-phone;
                     font-size: 19px;
 
                     &#{$current}::after {
@@ -187,7 +190,7 @@ body {
             }
 
             menu {
-                margin: 4px 0 0;
+                margin: $header-gap 0 0;
                 padding: $row-inset 0;
                 list-style: none;
 
@@ -239,7 +242,7 @@ body {
                 place-items: center;
                 padding: 0;
 
-                color: $muted-gold;
+                color: $soft-gold;
                 background: COLOR.$panel;
 
                 touch-action: manipulation;
@@ -372,7 +375,7 @@ body {
         }
     }
 
-    &:has(overlay + settings) {
+    &:has(app-header overlay) {
         beside-date {
             pointer-events: none;
         }

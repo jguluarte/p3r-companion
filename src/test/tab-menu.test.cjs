@@ -1,37 +1,47 @@
 const { test, expect, devices } = require("@playwright/test");
 
-test.describe("the menu of tabs that don't fit, on a phone", () => {
-    test.use({ viewport: devices["iPhone 15"].viewport });
+test.describe("the menu of tabs that don't fit, on a small phone", () => {
+    test.use({ viewport: devices["iPhone SE"].viewport });
 
-    let hamburger, menu;
+    let nav, hamburger, menu;
 
     test.beforeEach(async ({ page }) => {
-        const nav = page.getByRole("navigation", { name: "Sections" });
-
+        nav = page.getByRole("navigation", { name: "Sections" });
         hamburger = nav.getByRole("button", { name: "More sections" });
         menu = nav.getByRole("list");
 
-        await page.goto("index.html#/party");
+        await page.goto("index.html");
         await hamburger.tap();
         await expect(menu).toBeVisible();
     });
 
-    test("closes with a tap outside", async ({ page }) => {
-        await page.locator("section > header").tap();
+    test("a tap outside closes it and completes no activity", async ({
+        page,
+    }) => {
+        const activity = page.locator("activity").first();
+        const checkbox = activity.getByRole("checkbox").first();
+        const showCompleted = { name: "Show completed activities" };
 
+        await checkbox.tap({ force: true });
         await expect(menu).toBeHidden();
+
+        await page.getByRole("button", { name: "Settings" }).tap();
+        await page.getByRole("switch", showCompleted).check();
+
+        await expect(checkbox).not.toBeChecked();
     });
 
     test("closes with a tap on the hamburger", async () => {
-        await hamburger.tap();
+        await hamburger.tap({ force: true });
 
         await expect(menu).toBeHidden();
     });
 
-    test("closes with Escape", async ({ page }) => {
+    test("goes back to the hamburger with Escape", async ({ page }) => {
         await page.keyboard.press("Escape");
 
         await expect(menu).toBeHidden();
+        await expect(hamburger).toBeFocused();
     });
 
     test("closes on the page chosen from it", async ({ page }) => {
@@ -41,16 +51,16 @@ test.describe("the menu of tabs that don't fit, on a phone", () => {
         await expect(menu).toBeHidden();
     });
 
-    test("gives the chosen page's tab the last place", async ({ page }) => {
-        const nav = page.getByRole("navigation", { name: "Sections" });
+    test("gives the chosen page's tab the last place", async () => {
+        const lastTab = nav.getByRole("link").last();
 
         await menu.getByRole("link", { name: "Skills" }).tap();
-        await expect(menu).toBeHidden();
 
-        await expect(nav.getByRole("link").last()).toHaveText("Skills");
+        await expect(menu).toBeHidden();
+        await expect(lastTab).toHaveText("Skills");
 
         await hamburger.tap();
 
-        await expect(menu.getByRole("link")).toHaveText(["Social"]);
+        await expect(menu.getByRole("link")).toHaveText(["Party", "Social"]);
     });
 });

@@ -23,7 +23,7 @@ app-header {
         }
     }
 
-    overlay:has(+ settings) {
+    overlay {
         @include wider-than(WIDTHS.$phone-wide) {
             opacity: 0;
         }
@@ -31,7 +31,6 @@ app-header {
 
     settings {
         $screen-margin: 8px;
-        $header-gap: 6px;
 
         $header-height: 100%;
         $room-under-header: calc(100dvh - $header-height - $header-gap);
