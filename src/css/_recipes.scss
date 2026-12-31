@@ -4,23 +4,25 @@
 @use "tables" as *;
 @use "icons" as *;
 
-$sign-size: 12px;
-
 pair,
 fusion {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: calc(50% + $sign-size / 2) minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $column-gap;
     padding-block: $row-inset;
 
     @include list-row;
 
-    > :first-child::after {
+    &::before {
         content: "";
-        grid-area: sign;
+        position: absolute;
+        z-index: $backdrop-layer;
+        inset: 0;
 
-        @include icon(var(--sign), $sign-size);
-        color: COLOR.$text-faint;
+        background: COLOR.$line;
+        mask: var(--sign) center / $row-height no-repeat;
     }
 }
 
@@ -29,7 +31,7 @@ pair {
 }
 
 fusion {
-    --sign: #{icon-file("arrow-right")};
+    --sign: #{icon-file("equals")};
 }
 
 ingredient,
@@ -73,14 +75,6 @@ result {
     compendium-card[data-registered="false"] ~ level {
         color: COLOR.$text-faint;
     }
-}
-
-pair > ingredient:first-child,
-fusion > ingredient:first-child {
-    grid-template:
-        "card name sign" auto
-        "card level sign" auto
-        / auto minmax(0, 1fr) auto;
 }
 
 special-recipe {
