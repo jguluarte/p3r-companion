@@ -23,8 +23,9 @@ import {
 
 import Activity from "@components/schedule/activities/Activity.svelte";
 
-const { kazushi, goIntoBookworms } = fixture;
+const { goIntoBookworms } = fixture;
 const hierophantRank1 = new model.Social({ ...goIntoBookworms, rank: 1 });
+const hierophantRank2 = new model.Social({ ...goIntoBookworms, rank: 2 });
 const bondRankUps = [hierophantRank1];
 
 const schedule = fixture.april21.activities;
@@ -115,6 +116,12 @@ describe("an activity", () => {
         expect(screen.getAllByText("→ courage 2")).toHaveLength(1);
     });
 
+    test("for a stat that raises its rank has no social tag", () => {
+        render(Activity, { props: { activity: fixture.wildDuckBurger } });
+
+        expect(screen.queryByText("social")).toBeNull();
+    });
+
     test("for a stat at its top rank shows the stat maxed", () => {
         const rank = MAX_RANK.STAT;
         const activity = new model.Stat({ ...fixture.wildDuckBurger, rank });
@@ -132,7 +139,7 @@ describe("an activity", () => {
     test("for a Social Link carries its Arcana for the stylesheet", () => {
         render(Activity, { props: { activity: fixture.kazushi } });
 
-        const name = "chariot Kazushi → chariot 3";
+        const name = "social Kazushi → chariot 3";
         const activity = screen
             .getByRole("checkbox", { name })
             .closest("activity");
@@ -192,18 +199,27 @@ describe("a Social Link's Arcana tag", () => {
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("is shown on the activity that takes its bond to rank 1", () => {
+    test("is a social tag on its bond's rank 1 activity", () => {
         render(Activity, { props: { activity: hierophantRank1 } });
 
-        const name = "hierophant strip mall Go into Bookworms → hierophant 1";
+        const name = "social strip mall Go into Bookworms → hierophant 1";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
 
-    test("is shown on a later rank up before its bond is at rank 1", () => {
-        render(Activity, { props: { activity: kazushi } });
+    test("is a social tag on a later rank up before rank 1", () => {
+        render(Activity, { props: { activity: hierophantRank2 } });
 
-        const name = "chariot Kazushi → chariot 3";
+        const name = "social strip mall Go into Bookworms → hierophant 2";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("is shown on a later rank up once its bond is at rank 1", () => {
+        page.data.game.activities.complete(hierophantRank1);
+        render(Activity, { props: { activity: hierophantRank2 } });
+
+        const name = "hierophant strip mall Go into Bookworms → hierophant 2";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -320,7 +336,7 @@ describe("a completed activity", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi }, context });
 
-        const name = "chariot Kazushi → chariot 3";
+        const name = "social Kazushi → chariot 3";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -346,7 +362,7 @@ describe("a completed activity", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi }, context });
 
-        const name = "chariot Kazushi → chariot 3";
+        const name = "social Kazushi → chariot 3";
 
         expect(getActivity(name).matches(".completed")).toBe(true);
     });
@@ -354,7 +370,7 @@ describe("a completed activity", () => {
 
 describe("an activity completed on the Schedule", () => {
     const activity = fixture.kazushi;
-    const name = "chariot Kazushi → chariot 3";
+    const name = "social Kazushi → chariot 3";
 
     const getCheckbox = () => screen.getByRole("checkbox", { name });
 
@@ -463,7 +479,7 @@ describe("an activity's steps", () => {
         const checkbox = (name) => screen.getByRole("checkbox", { name });
 
         expect(screen.getAllByRole("checkbox")).toEqual([
-            checkbox("magician Street musician → magician 1"),
+            checkbox("social Street musician → magician 1"),
             checkbox("Listen by the fountain"),
             checkbox("Ask about the song"),
             checkbox("Bring a coffee"),
