@@ -18,13 +18,13 @@
 
     const hasPersonas = (rawActivity) => "personas" in rawActivity;
 
-    const personas = findScheduleDay(hasPersonas);
+    const personasDay = findScheduleDay(hasPersonas);
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
     const createParameters = (save) => {
-        const timeline = new Timeline([personas]);
+        const timeline = new Timeline([personasDay]);
         const page = { data: { timeline } };
 
         return { save, page };
@@ -38,12 +38,12 @@
         await userEvent.click(domSearch(canvasElement, "activity button"));
     };
 
-    export { createParameters, loadGame, personas };
+    export { createParameters, loadGame, personasDay, pixieRegistered };
 </script>
 
 <Story name="Default" asChild>
     <main>
-        <Month days={[personas]} />
+        <Month days={[personasDay]} />
     </main>
 </Story>
 
@@ -54,7 +54,7 @@
     asChild
 >
     <main>
-        <Month days={[personas]} />
+        <Month days={[personasDay]} />
     </main>
 </Story>
 
@@ -65,7 +65,7 @@
     asChild
 >
     <main>
-        <Month days={[personas]} />
+        <Month days={[personasDay]} />
     </main>
 </Story>
 
@@ -77,6 +77,6 @@
     asChild
 >
     <main>
-        <Month days={[personas]} />
+        <Month days={[personasDay]} />
     </main>
 </Story>

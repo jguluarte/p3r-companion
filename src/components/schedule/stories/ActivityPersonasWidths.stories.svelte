@@ -19,11 +19,10 @@
 
     import {
         loadGame,
-        personas,
+        personasDay,
+        pixieRegistered,
         createParameters,
     } from "./ActivityPersonas.stories.svelte";
-
-    const pixieAndOmoikane = { persona: ["Pixie", "Omoikane"] };
 
     class ShowCompletedTestCase extends TestCase {
         async setupClass() {
@@ -38,7 +37,7 @@
         }
 
         async test_every_activity_has_a_button() {
-            const { activities } = personas;
+            const { activities } = personasDay;
             const buttons = this.activities.map(({ button }) => button);
 
             await expect(buttons).toHaveLength(activities.length);
@@ -150,13 +149,13 @@
         render: renderDay,
         beforeEach: loadGame,
         decorators: [defaultViewport],
-        ...defaultView(createParameters(pixieAndOmoikane)),
+        ...defaultView(createParameters(pixieRegistered)),
     });
 </script>
 
 {#snippet renderDay()}
     <main>
-        <Month days={[personas]} />
+        <Month days={[personasDay]} />
     </main>
 {/snippet}
 

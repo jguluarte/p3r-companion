@@ -4,12 +4,7 @@
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
-    import {
-        scheduleEntries,
-        findScheduleDay,
-        findScheduleEntry,
-        createScheduleDay,
-    } from "@js/schedule/test/fixtures.js";
+    import { findScheduleDay } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
     import { prepareGame } from "@components/stories/game.js";
@@ -23,22 +18,14 @@
 
     const fusion = findScheduleDay(hasFusions);
 
-    const { date, time } = findScheduleEntry(hasFusions);
-    const isInFusionTimeSlot = (entry) =>
-        entry.date.getTime() === date.getTime() && entry.time === time;
-
-    const fusionTimeSlot = createScheduleDay(
-        ...scheduleEntries.filter(isInFusionTimeSlot),
-    );
-
     const showFirstIngredients = (main) =>
         main.querySelector('input[aria-disabled="true"]').click();
 
     const ingredientsRegistered = { persona: ["Forneus", "Omoikane"] };
     const omoikaneRegistered = { persona: ["Omoikane"] };
 
-    const createParameters = ({ save, day = fusion } = {}) => {
-        const timeline = new Timeline([day]);
+    const createParameters = (save) => {
+        const timeline = new Timeline([fusion]);
         const page = { data: { timeline } };
 
         return { save, page };
@@ -62,7 +49,7 @@
 
 <Story
     name="Has required ingredients"
-    parameters={createParameters({ save: ingredientsRegistered })}
+    parameters={createParameters(ingredientsRegistered)}
     beforeEach={loadGame}
     asChild
 >
@@ -73,14 +60,11 @@
 
 <Story
     name="Valkyrie needs 'Forneus' to fuse"
-    parameters={createParameters({
-        save: omoikaneRegistered,
-        day: fusionTimeSlot,
-    })}
+    parameters={createParameters(omoikaneRegistered)}
     beforeEach={loadGame}
     asChild
 >
     <main {@attach showFirstIngredients}>
-        <Month days={[fusionTimeSlot]} />
+        <Month days={[fusion]} />
     </main>
 </Story>
