@@ -90,7 +90,7 @@ column-filter {
         flip-inline,
         bottom span-all;
 
-    min-width: $filter-width;
+    width: $filter-width;
     max-width: calc(100vw - 2 * $page-inset-phone);
     max-height: calc(100% - 2 * $filter-gap);
     margin: $filter-gap 0;
