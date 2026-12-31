@@ -30,6 +30,7 @@
     const affinities = new AffinitySearch();
     const arcana = new ArcanaFilter();
 
+    const groups = [nameFilter, learns, affinities, arcana];
     const filters = $derived([
         nameFilter,
         learns,
@@ -92,7 +93,7 @@
 <section>
     <header>Personas</header>
 
-    <FilterList bind:this={filterList} found={personas.length} {filters}>
+    <FilterList bind:this={filterList} found={personas.length} {groups}>
         <NameSearch filter={nameFilter} />
 
         <SortOrder {sort} {columns} />

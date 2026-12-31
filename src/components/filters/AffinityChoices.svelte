@@ -1,6 +1,4 @@
 <script>
-    import { SvelteSet } from "svelte/reactivity";
-
     import { AFFINITY, RESISTIBLE_ELEMENT } from "@constants";
 
     import Element from "@components/personas/Element.svelte";
@@ -12,7 +10,7 @@
     const elements = Object.values(RESISTIBLE_ELEMENT);
     const affinities = [weak, normal, resist, AFFINITY.null, repel, drain];
 
-    const chosen = new SvelteSet();
+    const chosen = $derived(search.chosen);
 
     const isChosen = (element) => chosen.has(element);
 
@@ -24,19 +22,14 @@
         search.add(elements.filter(isChosen), affinity);
         chosen.clear();
     }
-
-    function clear() {
-        search.clear();
-        chosen.clear();
-    }
 </script>
 
 <group role="group" aria-label="Affinities">
     <header>
         Affinities
 
-        {#if search.isOn || chosen.size}
-            <button onclick={clear}>Clear</button>
+        {#if search.canClear}
+            <button onclick={search.clear}>Clear</button>
         {/if}
     </header>
 

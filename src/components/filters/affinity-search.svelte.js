@@ -36,13 +36,17 @@ class AffinityFilter {
 }
 
 export class AffinitySearch {
+    chosen = new SvelteSet();
     filters = new SvelteSet();
 
-    get isOn() {
-        return this.filters.size > 0;
+    get canClear() {
+        return this.filters.size > 0 || this.chosen.size > 0;
     }
 
-    clear = () => this.filters.clear();
+    clear = () => {
+        this.filters.clear();
+        this.chosen.clear();
+    };
 
     affinityTo = (element) => {
         const hasElement = (filter) => filter.has(element);

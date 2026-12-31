@@ -6,6 +6,10 @@ export class NameFilter {
         return this.summary !== "";
     }
 
+    get canClear() {
+        return this.isOn;
+    }
+
     get summary() {
         return this.text.trim();
     }

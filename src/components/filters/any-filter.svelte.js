@@ -2,6 +2,8 @@ import { SvelteSet } from "svelte/reactivity";
 
 import { LOCALE } from "@constants";
 
+import { NameFilter } from "@components/name-filter.svelte.js";
+
 const anyOf = new Intl.ListFormat(LOCALE, { type: "disjunction" });
 
 class AnyFilter {
@@ -9,6 +11,10 @@ class AnyFilter {
 
     get isOn() {
         return this.chosen.size > 0;
+    }
+
+    get canClear() {
+        return this.isOn;
     }
 
     get summary() {
@@ -32,6 +38,16 @@ class AnyFilter {
 
 export class LearnsFilter extends AnyFilter {
     title = "Learns";
+    skillSearch = new NameFilter();
+
+    get canClear() {
+        return this.isOn || this.skillSearch.canClear;
+    }
+
+    clear = () => {
+        this.chosen.clear();
+        this.skillSearch.clear();
+    };
 
     describes(persona, skill) {
         return persona.levelFor(skill) !== undefined;

@@ -1,10 +1,10 @@
 <script>
     import { tick } from "svelte";
 
-    let { found, filters, children } = $props();
+    let { found, groups, children } = $props();
 
-    const active = $derived(filters.filter((filter) => filter.isOn));
-    const clearAll = () => active.forEach((filter) => filter.clear());
+    const canClear = $derived(groups.some((group) => group.canClear));
+    const clearAll = () => groups.forEach((group) => group.clear());
 
     let isOpen = $state(false);
 
@@ -43,7 +43,7 @@
         <h2>Search</h2>
         <found>{found} found</found>
 
-        {#if active.length}
+        {#if canClear}
             <button onclick={clearAll}>Clear all</button>
         {/if}
 

@@ -6,7 +6,7 @@
     <header>
         {filter.title}
 
-        {#if filter.isOn}
+        {#if filter.canClear}
             <button onclick={filter.clear}>Clear</button>
         {/if}
     </header>
