@@ -4,6 +4,7 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
+@use "tables" as *;
 @use "tags" as *;
 @use "arcana" as *;
 @use "affinities" as AFFINITIES;
@@ -46,7 +47,7 @@ button.search {
         }
     }
 
-    @include wider-than(WIDTHS.$phone-wide) {
+    @include wider-than(WIDTHS.$desktop) {
         visibility: hidden;
         animation: show-search-button 1s step-end both;
         animation-timeline: --list;
@@ -96,72 +97,28 @@ filter-summary {
     }
 }
 
+overlay:has(+ filter-list) {
+    opacity: 0;
+}
+
 filter-list {
     $top: calc(var(--header-height) + $tray-header-gap);
     $elements-width: $resistible-elements * $touch-target;
     $choice-gap: 6px;
 
-    margin-bottom: 12px;
-
     @include control-tray;
 
     &.open {
-        position: sticky;
+        position: fixed;
         z-index: $overlay-layer;
         top: $top;
+        right: $tray-screen-margin;
+        width: $elements-width + 2 * ($tray-inset + $line-width);
         max-height: calc(100dvh - $top - $tray-screen-margin);
     }
 
     &:not(.open) {
-        box-shadow: none;
-
-        heading button {
-            visibility: hidden;
-        }
-    }
-
-    contents {
-        @include wider-than(WIDTHS.$tablet) {
-            display: grid;
-            align-items: start;
-            column-gap: $column-gap;
-            grid-auto-flow: dense;
-            grid-template-rows: auto auto 1fr;
-            grid-template-columns: 1fr $elements-width;
-
-            > :is(search-field, sort-order, group) {
-                grid-column: 1;
-            }
-
-            > :is(label, group:has(element, type)) {
-                grid-column: 2;
-            }
-
-            > group:has(type) {
-                grid-row: span 3;
-            }
-
-            > group:has(arcana) {
-                grid-column: 1 / -1;
-            }
-
-            > group:has(skill) choices {
-                max-height: 2 * $touch-target + $choice-gap;
-                overflow: auto;
-            }
-        }
-
-        @include wider-than(WIDTHS.$tablet-wide) {
-            grid-template-columns: 1fr $elements-width 1.5fr;
-
-            > group:has(type) {
-                grid-column: 2 / -1;
-            }
-
-            > group:has(arcana) {
-                grid-area: span 3 / 3;
-            }
-        }
+        display: none;
     }
 
     @include narrower-than(WIDTHS.$phone-wide) {
@@ -172,13 +129,57 @@ filter-list {
         border-radius: 0;
 
         &.open {
-            position: fixed;
             inset: 0;
+            width: auto;
             max-height: none;
+        }
+    }
+
+    @include wider-than(WIDTHS.$desktop) {
+        margin-bottom: 12px;
+
+        &.open {
+            position: sticky;
+            width: auto;
         }
 
         &:not(.open) {
-            display: none;
+            display: flex;
+            box-shadow: none;
+
+            heading button {
+                visibility: hidden;
+            }
+        }
+
+        contents {
+            display: grid;
+            align-items: start;
+            column-gap: $column-gap;
+            grid-auto-flow: dense;
+            grid-template-rows: auto auto 1fr;
+            grid-template-columns: 1fr $elements-width 1.5fr;
+
+            > :is(search-field, group) {
+                grid-column: 1;
+            }
+
+            > :is(label, group:has(element)) {
+                grid-column: 2;
+            }
+
+            > group:has(type) {
+                grid-area: span 3 / 2 / auto / -1;
+            }
+
+            > group:has(arcana) {
+                grid-area: span 3 / 3;
+            }
+
+            > group:has(skill) choices {
+                max-height: 2 * $touch-target + $choice-gap;
+                overflow: auto;
+            }
         }
     }
 
@@ -298,6 +299,12 @@ filter-list {
         }
     }
 
+    sort-order {
+        @include wider-than(WIDTHS.$persona-list-with-arcana) {
+            display: none;
+        }
+    }
+
     sort-order choices {
         grid-template-columns: repeat(3, 1fr);
 
@@ -311,14 +318,14 @@ filter-list {
             &::after {
                 content: "";
 
-                @include icon(icon-file("sort-none"), 12px);
+                @include icon(icon-file("sort-none"), $sort-arrow-size);
             }
 
-            &[aria-description="ascending"]::after {
+            &[title="ascending"]::after {
                 mask-image: icon-file("sort-asc");
             }
 
-            &[aria-description="descending"]::after {
+            &[title="descending"]::after {
                 mask-image: icon-file("sort-desc");
             }
         }

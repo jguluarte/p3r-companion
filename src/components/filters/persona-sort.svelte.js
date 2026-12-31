@@ -25,6 +25,8 @@ export class PersonaSort {
 
     isBy = (column) => this.column === column;
 
+    directionFor = (column) => (this.isBy(column) ? this.direction : null);
+
     toggle = (column) => {
         const shouldReverse = this.isBy(column) && !this.isDescending;
 
