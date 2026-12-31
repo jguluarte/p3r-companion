@@ -75,10 +75,6 @@ search-field {
     @include search-field;
 }
 
-dropdown {
-    @include dropdown;
-}
-
 :focus-visible {
     outline: $highlight solid COLOR.$focus;
     outline-offset: $highlight;

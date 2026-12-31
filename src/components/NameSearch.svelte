@@ -1,11 +1,7 @@
 <script>
-    let { filter } = $props();
+    let { filter, placeholder = "Filter by name" } = $props();
 </script>
 
 <search-field>
-    <input
-        type="search"
-        placeholder="Filter by name"
-        bind:value={filter.text}
-    />
+    <input type="search" {placeholder} bind:value={filter.text} />
 </search-field>

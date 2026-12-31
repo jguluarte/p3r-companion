@@ -1,12 +1,12 @@
 <script module>
     import jsyaml from "js-yaml";
-    import { userEvent } from "storybook/test";
+    import { within, userEvent } from "storybook/test";
     import skillsYaml from "@data/skills.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
-    import { SKILL_TYPE } from "@constants";
+    import { RESOURCE, SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
     import { Skill } from "@js/skill/skill.js";
     import { earliestPersonas } from "@routes/personas/stories/PersonasPage.stories.svelte";
@@ -14,6 +14,10 @@
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
     import { prepareGame } from "@components/stories/game.js";
+    import {
+        openFilters,
+        closeFilters,
+    } from "@components/stories/filters.js";
 
     const skills = Object.entries(jsyaml.load(skillsYaml)).map(
         ([name, yaml]) => Skill.fromYAML(name, yaml),
@@ -50,10 +54,34 @@
         await userEvent.click(cost);
     }
 
-    async function showFireSkills({ canvas }) {
-        const type = canvas.getByRole("combobox", { name: "Type" });
+    async function chooseType(filterList, type) {
+        const types = filterList.getByRole("group", { name: "Type" });
 
-        await userEvent.selectOptions(type, SKILL_TYPE.fire);
+        await userEvent.click(within(types).getByRole("button", { name: type }));
+    }
+
+    async function showFireSkills(context) {
+        const filterList = await openFilters(context);
+
+        await chooseType(filterList, SKILL_TYPE.fire);
+        await closeFilters(filterList);
+    }
+
+    async function showFireOrIceSkills(context) {
+        const filterList = await openFilters(context);
+
+        await chooseType(filterList, SKILL_TYPE.fire);
+        await chooseType(filterList, SKILL_TYPE.ice);
+        await closeFilters(filterList);
+    }
+
+    async function showSkillsCostingHP(context) {
+        const filterList = await openFilters(context);
+        const cost = filterList.getByRole("group", { name: "Cost" });
+        const hp = { name: RESOURCE.hp };
+
+        await userEvent.click(within(cost).getByRole("button", hp));
+        await closeFilters(filterList);
     }
 
     async function searchForNothing({ canvas }) {
@@ -74,3 +102,7 @@
 <Story name="Fire skills" play={showFireSkills} />
 
 <Story name="No skill found" play={searchForNothing} />
+
+<Story name="Fire or ice skills" play={showFireOrIceSkills} />
+
+<Story name="Skills that cost HP" play={showSkillsCostingHP} />

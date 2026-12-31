@@ -77,9 +77,15 @@ persona-list {
         search-field {
             grid-column: card / tags;
             contain: inline-size;
+        }
 
-            @include narrower-than(WIDTHS.$persona-list-with-arcana) {
-                grid-column: 1 / -1;
+        @include narrower-than(WIDTHS.$persona-list-with-arcana) {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: $cell-gap;
+
+            search-field {
+                flex: 1;
             }
         }
     }

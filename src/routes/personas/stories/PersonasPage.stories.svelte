@@ -1,5 +1,5 @@
 <script module>
-    import { userEvent } from "storybook/test";
+    import { within, userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
@@ -11,6 +11,10 @@
     import Layout from "@routes/+layout.svelte";
     import PersonasPage from "../+page.svelte";
     import { prepareGame } from "@components/stories/game.js";
+    import {
+        openFilters,
+        closeFilters,
+    } from "@components/stories/filters.js";
 
     const personas = Persona.everyFromYAML(personasYaml);
 
@@ -64,6 +68,56 @@
     async function pressPixieCard({ canvas }) {
         await userEvent.click(canvas.getByRole("button", { name: "Pixie" }));
     }
+
+    async function chooseDia(filterList) {
+        await userEvent.type(filterList.getByRole("searchbox"), "Dia");
+        await userEvent.click(filterList.getByRole("button", { name: "Dia" }));
+    }
+
+    async function chooseWeakTo(filterList, element) {
+        const weakTo = filterList.getByRole("group", { name: "Weak to" });
+        const weakness = { name: `${element}: weak` };
+
+        await userEvent.click(within(weakTo).getByRole("button", weakness));
+    }
+
+    async function findDiaLearners(context) {
+        const filterList = await openFilters(context);
+
+        await chooseDia(filterList);
+        await closeFilters(filterList);
+    }
+
+    async function findWeakToFire(context) {
+        const filterList = await openFilters(context);
+
+        await chooseWeakTo(filterList, "fire");
+        await closeFilters(filterList);
+    }
+
+    async function findDiaLearnersWeakToFire(context) {
+        const filterList = await openFilters(context);
+
+        await chooseDia(filterList);
+        await chooseWeakTo(filterList, "fire");
+        await closeFilters(filterList);
+    }
+
+    async function findDiaLearnersWeakToWind(context) {
+        const filterList = await openFilters(context);
+
+        await chooseDia(filterList);
+        await chooseWeakTo(filterList, "wind");
+        await closeFilters(filterList);
+    }
+
+    async function showHiddenPersonas(context) {
+        const filterList = await openFilters(context);
+        const hidden = { name: "Show hidden Personas" };
+
+        await userEvent.click(filterList.getByRole("switch", hidden));
+        await closeFilters(filterList);
+    }
 </script>
 
 {#snippet renderPage()}
@@ -93,3 +147,19 @@
     beforeEach={loadGameWithDLC}
     play={searchArsene}
 />
+
+<Story name="Filters open" play={openFilters} />
+
+<Story name="Learns Dia" play={findDiaLearners} />
+
+<Story name="Weak to fire" play={findWeakToFire} />
+
+<Story name="Learns Dia, weak to fire" play={findDiaLearnersWeakToFire} />
+
+<Story
+    name="player.level = 5; hidden Personas shown"
+    parameters={atLevel5}
+    play={showHiddenPersonas}
+/>
+
+<Story name="No Persona found" play={findDiaLearnersWeakToWind} />

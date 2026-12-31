@@ -1,0 +1,196 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "tags" as *;
+@use "arcana" as *;
+@use "skill-types" as *;
+@use "icons" as *;
+
+$resistible-elements: 9;
+
+button.filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+
+    @include input-box;
+    font-weight: 600;
+    white-space: nowrap;
+
+    background-color: COLOR.$button;
+    cursor: pointer;
+
+    count {
+        display: grid;
+        place-items: center;
+        min-width: $tag-height;
+        height: $tag-height;
+        padding: 0 $tag-inset;
+
+        @include figures($font-size-small);
+        color: COLOR.$text-on-fill;
+
+        background: COLOR.$accent;
+        border-radius: calc($tag-height / 2);
+    }
+
+    &:has(count) {
+        color: COLOR.$text-bright;
+        box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+    }
+}
+
+filter-summary {
+    grid-column: 1 / -1;
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+
+    button {
+        gap: $tag-inset;
+        min-height: 0;
+        margin-block: calc(($touch-target - $tag-height) / 2);
+
+        @include tag;
+        @include finger-pressable;
+        color: COLOR.$text-bright;
+
+        background: none;
+        border: 0;
+        box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("close"), 8px);
+        }
+    }
+
+    term {
+        color: COLOR.$accent;
+    }
+}
+
+filter-list {
+    $top: calc(var(--header-height) + $tray-header-gap);
+    $elements-width: $resistible-elements * $touch-target;
+    $choice-gap: 6px;
+
+    position: fixed;
+    z-index: $overlay-layer;
+    top: $top;
+    right: $tray-screen-margin;
+    width: $elements-width + 2 * ($tray-inset + $line-width);
+    max-height: calc(100dvh - $top - $tray-screen-margin);
+
+    @include control-tray;
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        inset: 0;
+        width: auto;
+        max-height: none;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+            env(safe-area-inset-bottom) env(safe-area-inset-left);
+
+        border: 0;
+        border-radius: 0;
+    }
+
+    found {
+        margin-inline: 12px auto;
+
+        @include figures($font-size-secondary);
+        color: COLOR.$text-dim;
+    }
+
+    group {
+        display: grid;
+        gap: $choice-gap;
+    }
+
+    choices {
+        display: grid;
+        gap: $choice-gap;
+        grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+
+        &:has(element) {
+            gap: 0;
+            grid-template-columns: repeat($resistible-elements, minmax(0, 1fr));
+
+            @include narrower-than(WIDTHS.$phone-wide) {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        button {
+            display: grid;
+            place-items: center;
+            padding: 4px 8px;
+
+            font-weight: 500;
+            color: COLOR.$text;
+
+            background: none;
+            border-color: COLOR.$line;
+
+            &[aria-pressed="true"] {
+                color: COLOR.$text-bright;
+
+                background: COLOR.$button;
+                border-color: COLOR.$accent;
+                box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+            }
+
+            &:has(element) {
+                padding-inline: 0;
+
+                &[aria-pressed="false"] {
+                    border-color: transparent;
+                }
+            }
+        }
+    }
+
+    element {
+        --icon-size: 24px;
+
+        gap: 2px;
+
+        affinity {
+            display: none;
+        }
+    }
+
+    arcana {
+        @include arcana-tag($font-size-secondary);
+    }
+
+    type,
+    skill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &::before {
+            @include skill-type-icon;
+        }
+    }
+
+    type {
+        text-transform: capitalize;
+    }
+
+    resource {
+        text-transform: uppercase;
+    }
+
+    group + label {
+        margin-top: $group-gap;
+        border-top: $hairline;
+    }
+}
