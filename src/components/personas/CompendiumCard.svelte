@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import RegisterPersona from "./RegisterPersona.svelte";
+    import PersonaCopies from "./PersonaCopies.svelte";
 
     let { persona, canRegister = false, ...attributes } = $props();
 
@@ -31,5 +31,5 @@
 </compendium-card>
 
 {#if isRegistering}
-    <RegisterPersona {persona} onclose={closePopup} />
+    <PersonaCopies {persona} onclose={closePopup} />
 {/if}

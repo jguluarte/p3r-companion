@@ -22,10 +22,10 @@
 <dialog bind:this={dialog} aria-labelledby={id} {onclose}>
     <overlay role="presentation" onclick={close}></overlay>
 
-    <register-persona>
+    <persona-copies>
         <header {id}>Register {persona.name}?</header>
 
         <button onclick={close}>Cancel</button>
         <button class="register" onclick={register}>Register</button>
-    </register-persona>
+    </persona-copies>
 </dialog>
