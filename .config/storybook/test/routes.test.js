@@ -19,7 +19,7 @@ describe("the story a link opens", () => {
         const story = storyFor("#/personas/Jack Frost");
 
         expect(story).toEqual({
-            id: "personas-detail--default",
+            id: "personas-detail--compendium-has-jack-frost",
             args: { name: "Jack Frost" },
         });
     });

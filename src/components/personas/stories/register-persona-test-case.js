@@ -31,6 +31,12 @@ export class RegisterPersonaTestCase extends TestCase {
         }
     }
 
+    async test_overlay_can_be_pressed_beside_the_popup() {
+        const overlay = domSearch(this.canvasElement, "dialog overlay");
+
+        await expect(document.elementFromPoint(1, 1)).toBe(overlay);
+    }
+
     async test_button_labels_fit_on_one_line() {
         await expect(this.buttons).toHaveLength(2);
 
