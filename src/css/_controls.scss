@@ -138,7 +138,7 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     background-repeat: no-repeat;
     border: $input-margin solid transparent;
     border-radius: calc($input-radius + $input-margin);
-    box-shadow: $inset-box-border;
+    box-shadow: inset 0 0 0 $line-width COLOR.$line;
 
     &:focus-visible {
         outline-offset: calc($highlight - $input-margin);
