@@ -1,4 +1,5 @@
 @use "layout" as *;
+@use "type" as *;
 @use "controls" as *;
 
 dialog {
@@ -6,16 +7,15 @@ dialog {
     padding: 0;
     overflow: visible;
 
+    @include body-text;
+    letter-spacing: normal;
+    pointer-events: auto;
+
     background: none;
     border: 0;
 
     &::backdrop {
         background: none;
-    }
-
-    overlay {
-        // iOS Safari sends the overlay no click without this
-        cursor: pointer;
     }
 }
 

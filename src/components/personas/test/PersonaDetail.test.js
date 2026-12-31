@@ -117,6 +117,10 @@ function chooseTab(tab) {
     return fireEvent.click(screen.getByRole("tab", tab));
 }
 
+function press(name) {
+    return fireEvent.click(screen.getByRole("button", { name }));
+}
+
 function search(panel, text) {
     const filter = within(panel).getByRole("searchbox");
 
@@ -583,13 +587,13 @@ describe("a Persona's registered state", () => {
     test("is shown by its card until it is registered", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).getByRole("img", emptySlot)).toBeTruthy();
+        expect(within(header).getByRole("group", emptySlot)).toBeTruthy();
     });
 
     test("stands before the Persona's name, in its nameplate", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
         const nameplate = header.querySelector("nameplate");
-        const card = within(header).getByRole("img", emptySlot);
+        const card = within(header).getByRole("group", emptySlot);
 
         expect(nameplate.firstElementChild).toBe(card);
         expect(nameplate.querySelector("name").textContent).toBe(
@@ -611,8 +615,51 @@ describe("a Persona's registered state", () => {
     test("is read from its card alone, with no words printed", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
-        expect(within(header).getAllByRole("img", emptySlot)).toHaveLength(1);
+        expect(within(header).getAllByRole("group", emptySlot)).toHaveLength(1);
         expect(within(header).queryByText("Not registered")).toBeNull();
+    });
+});
+
+describe("registering a Persona from its page", () => {
+    test("asks first, naming the Persona", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Jack Frost");
+
+        const name = "Register Jack Frost?";
+        const popup = screen.getByRole("dialog", { name });
+
+        expect(popup.open).toBe(true);
+        expect(page.data.game.compendium.has(fixture.jackFrost)).toBe(false);
+    });
+
+    test("fills its card in once confirmed", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Jack Frost");
+        await press("Register");
+
+        expect(page.data.game.compendium.has(fixture.jackFrost)).toBe(true);
+        expect(screen.getByRole("img", filledCard)).toBeTruthy();
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("registers nothing once cancelled", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Jack Frost");
+        await press("Cancel");
+
+        expect(page.data.game.compendium.has(fixture.jackFrost)).toBe(false);
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("has nothing to press once the Persona is registered", () => {
+        register(fixture.jackFrost);
+
+        const header = renderDetail(fixture.jackFrost).querySelector("header");
+
+        expect(within(header).queryByRole("button")).toBeNull();
     });
 });
 

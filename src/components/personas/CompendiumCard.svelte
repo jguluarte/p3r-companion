@@ -1,12 +1,20 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona, onclick, ...attributes } = $props();
+    import RegisterPersona from "./RegisterPersona.svelte";
+
+    let { persona, canRegister = false, ...attributes } = $props();
 
     const { compendium } = page.data.game;
 
     const isRegistered = $derived(compendium.has(persona));
     const label = $derived(isRegistered ? "Registered" : "Not registered");
+    const isPressable = $derived(canRegister && !isRegistered);
+
+    let isRegistering = $state(false);
+
+    const openPopup = () => (isRegistering = true);
+    const closePopup = () => (isRegistering = false);
 </script>
 
 <compendium-card
@@ -14,10 +22,14 @@
     data-registered={isRegistered}
     aria-label={label}
     title={label}
-    role={onclick ? "group" : "img"}
+    role={isPressable ? "group" : "img"}
     {...attributes}
 >
-    {#if onclick}
-        <button aria-label={persona.name} {onclick}></button>
+    {#if isPressable}
+        <button aria-label={persona.name} onclick={openPopup}></button>
     {/if}
 </compendium-card>
+
+{#if isRegistering}
+    <RegisterPersona {persona} onclose={closePopup} />
+{/if}

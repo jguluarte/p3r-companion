@@ -26,6 +26,7 @@
         renderPage,
         personaPage,
     } from "./PersonaDetail.stories.svelte";
+    import { RegisterPersonaTestCase } from "./register-persona-test-case.js";
 
     const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
         arcana.length + heartItem.length;
@@ -60,6 +61,15 @@
             const { card, name } = this.header;
 
             await expect(card).toBeAdjacentTo(name);
+        }
+
+        async test_register_button_is_finger_pressable() {
+            const { card, name, registerButton } = this.header;
+
+            await expect(registerButton).toBeFingerPressable();
+            await expect(registerButton).toBeHoverable();
+            await expect(card).containedInside(registerButton);
+            await expectDiscreteBoundaries(registerButton, name);
         }
 
         async test_name_fits_in_the_header() {
@@ -216,6 +226,10 @@
             return domSearch(this.element, "nameplate > compendium-card");
         }
 
+        get registerButton() {
+            return domSearch(this.card, "button");
+        }
+
         get name() {
             return domSearch(this.element, "name");
         }
@@ -272,8 +286,16 @@
     name="iPhone, without a heart item"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    args={{ name: fixture.pixie.name }}
+    args={{ name: fixture.nekomata.name }}
     play={storyTest(iPhoneWithoutHeartItemTestCase)}
+/>
+
+<Story
+    name="iPhone, registering the longest name"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    args={{ name: longestName.name }}
+    play={storyTest(RegisterPersonaTestCase)}
 />
 
 <Story

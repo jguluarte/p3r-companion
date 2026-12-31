@@ -104,7 +104,7 @@ main {
             align-content: start;
             align-self: start;
 
-            header {
+            > header {
                 align-content: start;
             }
 
@@ -188,7 +188,7 @@ main {
                     @include arcana-emblem($emblem-size);
                 }
 
-                header {
+                > header {
                     display: grid;
                     grid-template-columns: minmax(0, 1fr);
                     gap: $row-gap;
@@ -216,7 +216,7 @@ main {
 
                 display: contents;
 
-                header {
+                > header {
                     grid-area: header;
                     display: flex;
                     flex-wrap: wrap;
@@ -262,9 +262,15 @@ main {
                     }
 
                     nameplate {
+                        $name-gap: 4px;
+
                         flex-basis: 100%;
-                        gap: 4px;
+                        gap: $name-gap;
                         font-size: 35px;
+
+                        compendium-card button {
+                            right: -$name-gap;
+                        }
                     }
                 }
 

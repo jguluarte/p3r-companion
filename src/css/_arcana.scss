@@ -142,8 +142,8 @@ compendium-card {
 
     button {
         position: absolute;
-        inset: calc((100% - $touch-target) / 2);
         z-index: $card-layer;
+        width: $touch-target;
 
         background: none;
         border: 0;

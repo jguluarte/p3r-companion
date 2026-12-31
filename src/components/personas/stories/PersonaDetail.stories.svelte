@@ -1,5 +1,5 @@
 <script module>
-    import { expect } from "storybook/test";
+    import { expect, userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
@@ -48,6 +48,9 @@
     export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
 
     const atLevel5 = { save: { player_level: 5 } };
+    const jackFrostRegistered = {
+        save: { persona: [...registered, fixture.jackFrost.name] },
+    };
 
     async function loadGame({ parameters }) {
         const { data } = parameters.page;
@@ -59,6 +62,12 @@
             schedule: april21.activities,
             saveFile: new SaveFile({ save: { ...save, ...parameters.save } }),
         });
+    }
+
+    async function pressJackFrostCard({ canvas }) {
+        const { name } = fixture.jackFrost;
+
+        await userEvent.click(canvas.getByRole("button", { name }));
     }
 
     async function showsEveryStat({ canvas, canvasElement }) {
@@ -119,7 +128,19 @@
     </main>
 {/snippet}
 
-<Story name="Default" decorators={[defaultViewport]} />
+<Story name="!compendium.has(jackFrost)" decorators={[defaultViewport]} />
+
+<Story
+    name="compendium.register(jackFrost);"
+    parameters={jackFrostRegistered}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="Registering Jack Frost"
+    play={pressJackFrostCard}
+    decorators={[defaultViewport]}
+/>
 
 <Story
     name="Unmet prerequisites"

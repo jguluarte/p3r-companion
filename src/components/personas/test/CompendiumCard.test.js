@@ -45,18 +45,28 @@ describe("a Persona's card", () => {
         expect(card.title).toBe("Not registered");
     });
 
-    test("has nothing to press without an onclick", () => {
+    test("has nothing to press without canRegister", () => {
         renderCard();
 
         expect(screen.queryByRole("button")).toBeNull();
     });
 
-    test("calls its onclick when pressed", async () => {
-        const onclick = vi.fn();
+    test("asks whether to register the Persona when pressed", async () => {
+        renderCard({ canRegister: true });
 
-        renderCard({ onclick });
         await fireEvent.click(screen.getByRole("button", { name: "Pixie" }));
 
-        expect(onclick).toHaveBeenCalledOnce();
+        const popup = screen.getByRole("dialog", { name: "Register Pixie?" });
+
+        expect(popup.open).toBe(true);
+        expect(page.data.game.compendium.has(pixie)).toBe(false);
+    });
+
+    test("has nothing to press once the Persona is registered", () => {
+        page.data.game.compendium.register(pixie);
+
+        renderCard({ canRegister: true });
+
+        expect(screen.queryByRole("button")).toBeNull();
     });
 });

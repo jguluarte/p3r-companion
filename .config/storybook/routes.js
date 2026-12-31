@@ -21,7 +21,10 @@ export const storyRoutes = [
     new StoryRoute("/skills", "skills--default"),
     new StoryRoute("/citations", "settings--citations"),
 
-    new StoryRoute("/personas/[name]", "personas-detail--default"),
+    new StoryRoute(
+        "/personas/[name]",
+        "personas-detail--compendium-has-jack-frost",
+    ),
     new StoryRoute("/skills/[name]", "skills-detail--default"),
 ];
 

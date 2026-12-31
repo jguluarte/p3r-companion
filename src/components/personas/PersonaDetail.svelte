@@ -33,7 +33,7 @@
     <identity>
         <header>
             <nameplate>
-                <CompendiumCard {persona} />
+                <CompendiumCard {persona} canRegister />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
                         <CompendiumCard {persona} />
