@@ -21,6 +21,9 @@ $tray-radius: 12px;
 $panel-inset: 16px;
 $tray-inset: 20px;
 
+$tray-screen-margin: 8px;
+$tray-header-gap: 6px;
+
 @mixin panel {
     background: COLOR.$panel;
     border: $box-border;
