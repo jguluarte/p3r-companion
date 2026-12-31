@@ -136,6 +136,31 @@ compendium-card {
         border-color: transparent;
     }
 
+    &[data-in-party="true"] {
+        $mark-size: 10px;
+        $mark-clearance: 2px;
+
+        background: linear-gradient(
+            135deg,
+            transparent math.div($mark-size, 2) + $mark-clearance,
+            var(--arcana-color) 0
+        );
+        background-origin: border-box;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: -$line-width;
+            left: -$line-width;
+            width: $mark-size;
+            aspect-ratio: 1;
+
+            background: COLOR.$text-bright;
+            translate: -50% -50%;
+            rotate: 45deg;
+        }
+    }
+
     &[data-registered="false"] ~ name {
         font-weight: 500;
         color: COLOR.$text;
