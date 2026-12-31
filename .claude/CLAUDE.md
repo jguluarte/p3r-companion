@@ -99,8 +99,7 @@ has picked up yet.
 
 A PR that changes what the page shows needs no screenshots, as long as he can
 see it in a browser: "screenshots aren't needed as long as I can see a browser
-preview". When he asks about one, build it and give him its link, never open
-it, as "Showing him pages" in `~/.claude/CLAUDE.md` says.
+preview".
 
 ## How the page is tested
 
@@ -199,14 +198,9 @@ From his reviews of the rebuild:
 ## While he refactors
 
 He reworks the core design himself, on a branch of his own in the main
-checkout: "there have been a number of bad designs that I've let
-slip by and I need to fix them before we can get any farther."
-
-Chat is his personal code agent on that branch. Coder runs cleanups behind
-it: "I have been finding enough specific things that I can have you cleanup
-behind the scenes". Chat sends Coder each one in his words. A rename or very
-basic refactor gets no review from him: "just do it and merge it once it is
-done."
+checkout. Chat is his personal code agent on that branch, and sends Coder each
+cleanup in his words. A rename or very basic refactor gets no review from him:
+"just do it and merge it once it is done."
 
 Coder keeps his checkout current with main after each merge, without waiting
 for a go: "always make sure i'm kept up to date". It runs
@@ -215,16 +209,12 @@ checkout untouched. Then chat tells him to reload: "make sure Chat tells me
 when to reload, or if I need to save changes to something first". Anything
 beyond keeping it current with main still needs his go.
 
-How he works on it: he walks the chain up from zod, the YAML's way into the
-app, one layer at a time. He changes the shape at an early layer to see what it
-means: what breaks, how many things, and whether the next layer adapts with a
-simple fix. "I expect some things to be the responsibility of an earlier
-layer - many things in fact." He judges each shape where it sits, "rinse repeat until
-I feel like something is ready."
-
-A break he follows is information, not a reason the change won't work. Show
-where it breaks and what each break says about the layers; don't argue for
-keeping things working, and don't read an experiment as his chosen approach.
+He works up from zod, the YAML's way into the app, one layer at a time,
+changing a shape early to see what breaks and whether the next layer adapts
+simply. A break he follows is information, not a reason the change won't work.
+Show where it breaks and what each break says about the layers; don't argue
+for keeping things working, and don't read an experiment as his chosen
+approach.
 
 ## When sources disagree
 
