@@ -1,5 +1,4 @@
 @use "colors" as COLOR;
-@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -67,8 +66,14 @@ button.search {
     }
 }
 
+$summary-tag-margin: calc(($touch-target - $tag-height) / 2);
+
 filter-summary {
     grid-area: 2 / 1 / auto / -1;
+}
+
+filter-summary,
+search-groups {
     display: flex;
     flex-wrap: wrap;
     column-gap: 8px;
@@ -76,7 +81,7 @@ filter-summary {
     button {
         gap: $tag-inset;
         min-height: 0;
-        margin-block: calc(($touch-target - $tag-height) / 2);
+        margin-block: $summary-tag-margin;
 
         @include tag;
         @include finger-pressable;
@@ -95,6 +100,45 @@ filter-summary {
 
     term {
         color: COLOR.$accent;
+    }
+}
+
+search-groups {
+    $glue-gap: 12px;
+    $group-outline-offset: 5px;
+
+    flex-basis: 100%;
+    column-gap: $glue-gap;
+
+    [data-glue] {
+        padding: 0;
+
+        @include underline;
+        color: COLOR.$text-dim;
+
+        box-shadow: none;
+
+        &::after {
+            content: none;
+        }
+    }
+
+    rules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(2 * $summary-tag-margin) $glue-gap;
+        margin-block: $summary-tag-margin;
+
+        border-radius: $tag-radius;
+
+        &:has([data-glue]) {
+            outline: $line-width solid COLOR.$line-strong;
+            outline-offset: $group-outline-offset;
+        }
+
+        button {
+            margin-block: 0;
+        }
     }
 }
 
@@ -161,7 +205,7 @@ filter-list {
             align-items: start;
             column-gap: $column-gap;
             grid-auto-flow: dense;
-            grid-template-rows: auto auto 1fr;
+            grid-template-rows: ($touch-target + $group-gap) auto 1fr;
             grid-template-columns: 1fr $elements-width 1.5fr;
 
             > :is(search-field, group) {
@@ -172,8 +216,8 @@ filter-list {
                 grid-column: 2;
             }
 
-            > group:has(affinity-list) {
-                grid-row: span 3;
+            > group:has(affinity-list, skill) {
+                grid-row: span 2;
             }
 
             > group:has(type) {
@@ -182,6 +226,10 @@ filter-list {
 
             > group:has(arcana) {
                 grid-area: span 4 / 3;
+            }
+
+            > search-groups {
+                grid-area: 3 / 2;
             }
 
             > group:has(skill) choices {
@@ -204,6 +252,12 @@ filter-list {
 
     contents > search-field {
         margin-top: $group-gap;
+    }
+
+    contents:has(> search-groups) {
+        @include narrower-than(WIDTHS.$desktop) {
+            padding-bottom: 0;
+        }
     }
 
     group,
@@ -256,21 +310,6 @@ filter-list {
                 affinity-list {
                     background: COLOR.$button;
                 }
-            }
-        }
-
-        > [data-affinity] {
-            align-content: center;
-            padding-bottom: $chosen-element-inset;
-            opacity: OPACITY.$muted;
-
-            name {
-                display: none;
-            }
-
-            affinity {
-                visibility: visible;
-                letter-spacing: 0.04em;
             }
         }
 
@@ -380,8 +419,17 @@ filter-list {
         }
     }
 
-    group filter-summary {
-        grid-area: auto;
+    search-groups {
+        @include narrower-than(WIDTHS.$desktop) {
+            position: sticky;
+            bottom: 0;
+            margin: $group-gap (-$tray-inset) 0;
+            padding-inline: $tray-inset;
+
+            background: COLOR.$panel;
+            border-top: $hairline;
+            border-radius: 0 0 $tray-radius $tray-radius;
+        }
 
         none {
             align-content: center;

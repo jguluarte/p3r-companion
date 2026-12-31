@@ -8,15 +8,19 @@
     import FilterList from "@components/filters/FilterList.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
+    import SearchGroups from "@components/filters/SearchGroups.svelte";
     import SkillChoices from "@components/filters/SkillChoices.svelte";
-    import FilterSummary from "@components/filters/FilterSummary.svelte";
+    import SearchSummary from "@components/filters/SearchSummary.svelte";
     import ToggleSetting from "@components/settings/ToggleSetting.svelte";
     import AffinityChoices from "@components/filters/AffinityChoices.svelte";
     import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
+    import { ArcanaFilter } from "@components/filters/any-filter.svelte.js";
     import {
-        ArcanaFilter,
-        LearnsFilter,
-    } from "@components/filters/any-filter.svelte.js";
+        LearnsSearch,
+    } from "@components/filters/learns-search.svelte.js";
+    import {
+        PersonaSearch,
+    } from "@components/filters/persona-search.svelte.js";
     import {
         AffinitySearch,
     } from "@components/filters/affinity-search.svelte.js";
@@ -25,18 +29,15 @@
 
     const columns = Object.values(PERSONA_COLUMN);
 
+    const personaSearch = new PersonaSearch();
+
     const nameFilter = new NameFilter();
-    const learns = new LearnsFilter();
-    const affinities = new AffinitySearch();
+    const learns = new LearnsSearch(personaSearch);
+    const affinities = new AffinitySearch(personaSearch);
     const arcana = new ArcanaFilter();
 
     const groups = [nameFilter, learns, affinities, arcana];
-    const filters = $derived([
-        nameFilter,
-        learns,
-        ...affinities.filters,
-        arcana,
-    ]);
+    const filters = [nameFilter, arcana, personaSearch];
     const isFound = (persona) => filters.every((f) => f.matches(persona));
 
     const everyArcana = $derived([...data.arcana.keys()]);
@@ -117,11 +118,19 @@
                 Show DLC Personas
             </ToggleSetting>
         {/if}
+
+        <SearchGroups search={personaSearch}>
+            <none>Choose elements, then their affinities</none>
+        </SearchGroups>
     </FilterList>
 
     <PersonaList {personas} {sort}>
         {#snippet search()}
-            <FilterSummary {filters} open={openFilterList} />
+            <SearchSummary
+                filters={[nameFilter, arcana]}
+                search={personaSearch}
+                open={openFilterList}
+            />
         {/snippet}
 
         {#snippet hidden()}

@@ -1,64 +1,77 @@
-import { SvelteSet } from "svelte/reactivity";
-
 import { LOCALE } from "@constants";
 
-const conjunction = new Intl.ListFormat(LOCALE, { type: "conjunction" });
+import { PersonaSearch } from "./persona-search.svelte.js";
 
-class AffinityFilter {
-    isOn = true;
+const anyOf = new Intl.ListFormat(LOCALE, { type: "disjunction" });
 
-    #search;
+class AffinityRule {
+    includes = $state([]);
 
-    constructor(search, elements, affinity) {
-        this.#search = search;
-
-        this.elements = elements;
-        this.affinity = affinity;
+    constructor(element) {
+        this.field = element;
     }
 
     get title() {
-        return this.affinity;
+        return this.field;
     }
 
     get summary() {
-        return conjunction.format(this.elements);
+        return anyOf.format(this.includes);
     }
-
-    has = (element) => this.elements.includes(element);
-
-    clear = () => this.#search.remove(this);
-
-    matches = (persona) => {
-        const hasAffinity = (e) => persona.affinityTo(e) === this.affinity;
-
-        return this.elements.every(hasAffinity);
-    };
 }
 
 export class AffinitySearch {
-    chosen = new SvelteSet();
-    filters = new SvelteSet();
+    #search;
+    #groups = $state([new PersonaSearch()]);
+
+    constructor(search) {
+        this.#search = search;
+    }
+
+    get #current() {
+        return this.#groups.at(-1);
+    }
+
+    get elements() {
+        return this.#current.rules.map((rule) => rule.field);
+    }
+
+    get affinities() {
+        return this.#current.rules[0]?.includes ?? [];
+    }
 
     get canClear() {
-        return this.filters.size > 0 || this.chosen.size > 0;
+        return this.#groups.some((group) => !group.isEmpty);
     }
 
     clear = () => {
-        this.filters.clear();
-        this.chosen.clear();
+        this.#groups.forEach((group) => this.#search.remove(group));
+        this.#groups = [new PersonaSearch()];
     };
 
-    affinityTo = (element) => {
-        const hasElement = (filter) => filter.has(element);
+    hasElement = (element) => this.elements.includes(element);
 
-        return [...this.filters].find(hasElement)?.affinity;
+    hasAffinity = (affinity) => this.affinities.includes(affinity);
+
+    toggleElement = (element) => {
+        if (this.affinities.length) this.#groups.push(new PersonaSearch());
+
+        const group = this.#current;
+        const rule = group.rules.find((r) => r.field === element);
+
+        rule ? group.remove(rule) : group.rules.push(new AffinityRule(element));
     };
 
-    add(elements, affinity) {
-        this.filters.add(new AffinityFilter(this, elements, affinity));
-    }
+    toggleAffinity = (affinity) => {
+        const group = this.#current;
+        const others = this.affinities.filter((a) => a !== affinity);
+        const isAdding = !this.hasAffinity(affinity);
+        const affinities = isAdding ? [...others, affinity] : others;
 
-    remove(filter) {
-        this.filters.delete(filter);
-    }
+        for (const rule of group.rules) rule.includes = affinities;
+
+        if (affinities.length === 0) return this.#search.remove(group);
+
+        this.#search.add(group);
+    };
 }
