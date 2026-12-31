@@ -8,7 +8,6 @@
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
-    import RegisterCard from "./RegisterCard.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
@@ -34,7 +33,7 @@
     <identity>
         <header>
             <nameplate>
-                <RegisterCard {persona} />
+                <CompendiumCard {persona} canRegister />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
                         <CompendiumCard {persona} />

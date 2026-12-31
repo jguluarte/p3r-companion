@@ -1,6 +1,6 @@
 <script>
     import PersonaLink from "./PersonaLink.svelte";
-    import RegisterCard from "./RegisterCard.svelte";
+    import CompendiumCard from "./CompendiumCard.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -15,7 +15,7 @@
 </script>
 
 <persona data-arcana={persona.arcana}>
-    <RegisterCard {persona} />
+    <CompendiumCard {persona} canRegister />
     <level>{persona.level}</level>
     <name><PersonaLink {persona} /></name>
     <arcana>{persona.arcana}</arcana>
