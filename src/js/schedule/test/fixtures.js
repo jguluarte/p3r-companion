@@ -25,7 +25,7 @@ const listEntries = (day) =>
 
 export const scheduleEntries = scheduleDays.flatMap(listEntries);
 
-export const findScheduleEntry = (isWanted) =>
+const findScheduleEntry = (isWanted) =>
     scheduleEntries.find(({ rawActivity }) => isWanted(rawActivity));
 
 export const createScheduleDay = (...entries) => {
