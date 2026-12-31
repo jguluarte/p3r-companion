@@ -4,11 +4,13 @@
 
     import { page } from "$app/state";
 
+    import { STAT } from "@constants";
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
+    import { PersonaCopy } from "@js/persona/copy.svelte.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
@@ -68,6 +70,44 @@
         const { name } = fixture.jackFrost;
 
         await userEvent.click(canvas.getByRole("button", { name }));
+    }
+
+    async function editJackFrost({ canvas }) {
+        await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+
+        const level = canvas.getByRole("textbox", { name: "level" });
+        await userEvent.clear(level);
+        await userEvent.type(level, "11");
+
+        const raiseMagic = canvas.getByRole("button", { name: "Raise magic" });
+        await userEvent.click(raiseMagic);
+
+        const addMabufu = canvas.getByRole("button", { name: "Add Mabufu" });
+        await userEvent.click(addMabufu);
+    }
+
+    const findJackFrost = ({ data }) =>
+        data.personas.get(fixture.jackFrost.name);
+
+    function registerJackFrost({ parameters }, copy) {
+        const { compendium } = parameters.page.data.game;
+        const jackFrost = findJackFrost(parameters.page);
+
+        compendium.register(jackFrost, copy);
+
+        return () => compendium.unregister(jackFrost);
+    }
+
+    function registerEditedJackFrost({ parameters }) {
+        const jackFrost = findJackFrost(parameters.page);
+        const edited = PersonaCopy.fromDefault(jackFrost);
+
+        edited.level = 11;
+        edited.stats.set(STAT.magic, 10);
+        edited.learn("Mabufu");
+        edited.learn("Dia");
+
+        return registerJackFrost({ parameters }, edited);
     }
 
     async function showsEveryStat({ canvas, canvasElement }) {
@@ -139,6 +179,19 @@
 <Story
     name="Registering Jack Frost"
     play={pressJackFrostCard}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name='draft.level = 11; draft.learn("Mabufu");'
+    beforeEach={registerJackFrost}
+    play={editJackFrost}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="compendium.register(jackFrost, edited);"
+    beforeEach={registerEditedJackFrost}
     decorators={[defaultViewport]}
 />
 

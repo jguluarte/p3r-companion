@@ -1,0 +1,265 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "controls" as *;
+@use "skill-types" as *;
+@use "icons" as *;
+
+copy-editor {
+    $tray-width: 400px;
+    $screen-margin: 8px;
+
+    $large-control: 56px;
+    $icon-size: 14px;
+
+    position: fixed;
+    z-index: $overlay-layer;
+
+    @include question-tray;
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        inset: auto 0 0;
+        max-height: calc(100dvh - $touch-target);
+        padding-bottom: max($tray-inset, env(safe-area-inset-bottom));
+
+        border-bottom: 0;
+        border-radius: $tray-radius $tray-radius 0 0;
+    }
+
+    @include wider-than(WIDTHS.$phone-wide) {
+        right: max($screen-margin, env(safe-area-inset-right));
+        bottom: $screen-margin;
+        width: $tray-width;
+        max-height: calc(100dvh - 2 * $screen-margin);
+    }
+
+    heading,
+    contents {
+        grid-column: 1 / -1;
+    }
+
+    heading {
+        display: grid;
+        gap: 4px;
+
+        title {
+            @include group-label;
+        }
+    }
+
+    contents {
+        display: grid;
+        align-content: start;
+        gap: 20px;
+        margin-inline: -$input-margin;
+        padding-inline: $input-margin;
+        overflow: auto;
+        overscroll-behavior: contain;
+
+        title {
+            @include section-label($gap: 8px);
+        }
+    }
+
+    number-field {
+        display: grid;
+        gap: $line-width;
+        overflow: hidden;
+
+        background: COLOR.$line;
+        border: $line-width solid COLOR.$line;
+        border-radius: $button-radius;
+
+        button,
+        input {
+            border: 0;
+            border-radius: 0;
+
+            &:focus-visible {
+                outline-offset: -$highlight;
+            }
+        }
+
+        button {
+            display: grid;
+            place-items: center;
+            padding: 0;
+
+            color: COLOR.$accent;
+            touch-action: manipulation;
+
+            &::before {
+                content: "";
+
+                @include icon(icon-file("chevron-down"), $icon-size);
+            }
+
+            &:last-child::before {
+                rotate: 180deg;
+            }
+
+            &:enabled:active {
+                background: COLOR.$line;
+            }
+
+            &:disabled {
+                color: COLOR.$text-faint;
+                cursor: default;
+            }
+        }
+
+        input {
+            appearance: none;
+            width: 100%;
+            padding: 0;
+
+            text-align: center;
+            background: COLOR.$background;
+        }
+    }
+
+    level number-field {
+        height: $large-control;
+        grid-template-columns: $large-control 1fr $large-control;
+
+        input {
+            @include date;
+        }
+    }
+
+    stats {
+        display: grid;
+        column-gap: 8px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        title {
+            grid-column: 1 / -1;
+        }
+    }
+
+    attribute {
+        display: grid;
+        gap: 6px;
+
+        acronym {
+            @include field-label;
+            text-align: center;
+            text-transform: capitalize;
+        }
+
+        number-field {
+            button:first-child {
+                grid-row: 3;
+            }
+
+            input {
+                grid-row: 2;
+
+                @include date(22px);
+            }
+
+            button:last-child {
+                grid-row: 1;
+            }
+
+            grid-template-rows: $large-control $touch-target $touch-target;
+        }
+    }
+
+    moves > * {
+        grid-column: 1 / -1;
+    }
+
+    moves {
+        display: grid;
+        column-gap: 12px;
+        grid-template-columns: 1fr auto;
+
+        title {
+            grid-column: 1;
+        }
+
+        count {
+            grid-column: 2;
+
+            @include group-label;
+        }
+
+        > button {
+            padding: 0;
+
+            text-align: start;
+
+            background: none;
+            border: 0;
+            border-radius: 0;
+
+            name {
+                font-weight: 500;
+                color: COLOR.$text;
+            }
+
+            &::after {
+                content: "";
+                margin-inline: calc(($touch-target - $icon-size) / 2);
+
+                @include icon(icon-file("plus"), $icon-size);
+                color: COLOR.$accent;
+            }
+        }
+
+        move,
+        > button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: $touch-target;
+
+            border-bottom: $hairline;
+        }
+
+        name {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            @include row-name($font-size-compact);
+
+            &::before {
+                @include skill-type-icon;
+            }
+        }
+
+        learned {
+            @include figures($font-size-small);
+            color: COLOR.$text-dim;
+        }
+
+        move button {
+            display: grid;
+            place-items: center;
+            width: $touch-target;
+            padding: 0;
+
+            color: COLOR.$text-dim;
+
+            background: none;
+            border: 0;
+
+            &::before {
+                content: "";
+
+                @include icon(icon-file("close"), $icon-size);
+            }
+        }
+    }
+
+    .save {
+        @include primary-button;
+    }
+
+    grid-template-rows: auto minmax(0, 1fr) auto;
+}

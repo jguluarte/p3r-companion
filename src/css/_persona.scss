@@ -121,6 +121,17 @@ main {
 
                     @include card-shape;
                 }
+
+                > button {
+                    min-height: 0;
+                    margin-left: auto;
+                    padding: 0;
+
+                    line-height: 1lh;
+
+                    @include text-button;
+                    @include finger-pressable;
+                }
             }
 
             name {

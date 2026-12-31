@@ -1,12 +1,14 @@
 <script>
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
+    import { afterNavigate } from "$app/navigation";
 
     import { widerThan } from "@js/widths.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
+    import CopyEditor from "./CopyEditor.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
@@ -24,6 +26,14 @@
     const version = $derived(isDefaultShown ? persona : copy);
 
     const toggleVersion = () => isDefaultShown = !isDefaultShown;
+
+    let draft = $state();
+
+    const edit = () => draft = compendium.get(persona);
+    const saveDraft = () => compendium.register(persona, draft);
+    const dropDraft = () => draft = undefined;
+
+    afterNavigate(dropDraft);
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
@@ -51,6 +61,10 @@
                         <CompendiumCard {persona} {isDefaultShown} />
                     {/snippet}
                 </SmallScreenTitle>
+
+                {#if version === copy}
+                    <button onclick={edit}>Edit</button>
+                {/if}
             </nameplate>
 
             <profile>
@@ -128,3 +142,13 @@
         {/if}
     {/if}
 </persona>
+
+{#if draft}
+    <CopyEditor
+        {persona}
+        copy={draft}
+        title="Registered copy"
+        onsave={saveDraft}
+        onclose={dropDraft}
+    />
+{/if}
