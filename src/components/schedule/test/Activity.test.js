@@ -588,6 +588,26 @@ describe("a Persona's checkbox", () => {
     });
 });
 
+describe("the Personas on an activity", () => {
+    test("are in ascending level order", () => {
+        const names = ["Jack Frost", "Pixie", "Silky"];
+        const [activity] = fixture.createDay({ personas: names }).activities;
+
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Pixie", "Silky", "Jack Frost"]);
+    });
+
+    test("go by name where their levels are equal", () => {
+        const names = ["Omoikane", "Forneus"];
+        const [activity] = fixture.createDay({ personas: names }).activities;
+
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Forneus", "Omoikane"]);
+    });
+});
+
 describe("the Personas on an activity, with completed hidden", () => {
     const activity = fixture.havePixieAndNekomata;
 
@@ -742,24 +762,6 @@ describe("the Personas on an activity, with completed shown", () => {
 
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
-
-    test("are in ascending level order", () => {
-        const names = ["Jack Frost", "Pixie", "Silky"];
-        const [activity] = fixture.createDay({ personas: names }).activities;
-
-        render(Activity, { props: { activity }, context });
-
-        expect(listNames()).toEqual(["Pixie", "Silky", "Jack Frost"]);
-    });
-
-    test("go by name where their levels are equal", () => {
-        const names = ["Omoikane", "Forneus"];
-        const [activity] = fixture.createDay({ personas: names }).activities;
-
-        render(Activity, { props: { activity }, context });
-
-        expect(listNames()).toEqual(["Forneus", "Omoikane"]);
-    });
 
     test("stay in place once one is registered", async () => {
         render(Activity, { props: { activity }, context });
