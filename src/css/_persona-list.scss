@@ -20,6 +20,10 @@ persona-list {
     $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
         [affinities] max-content;
 
+    $level-head-inset: 8px;
+    $level-arrow-room: $sort-arrow-gap + $sort-arrow-size + $level-head-inset;
+    $sortable-level: [level] $level-column + $level-arrow-room;
+
     --name-width: 168px;
     --arcana-width: 170px;
     --affinity-cell: 38px;
@@ -27,7 +31,8 @@ persona-list {
     display: grid;
     column-gap: $cell-gap;
     grid-template-columns:
-        $card-and-level [name] minmax(min-content, var(--name-width))
+        [card] $small-card-width $sortable-level
+        [name] minmax(min-content, var(--name-width))
         [arcana] minmax(max-content, var(--arcana-width)) $tags-column
         [affinities] max-content;
 
@@ -67,6 +72,27 @@ persona-list {
 
         elemental-affinities {
             --icon-size: 16px;
+        }
+    }
+
+    @include wider-than(WIDTHS.$persona-list-with-arcana) {
+        persona level {
+            padding-right: $level-arrow-room;
+        }
+
+        columns {
+            level[role="columnheader"] button {
+                margin: 0;
+                padding: 0 $level-head-inset 0 0;
+            }
+
+            button.search {
+                $reach: 3px;
+
+                margin-inline: $small-card-width + $reach - $touch-target
+                    (-$reach);
+                padding-left: $touch-target - $small-card-width - 2 * $reach;
+            }
         }
     }
 
@@ -133,6 +159,18 @@ persona-list {
 
         :is(columns, persona) > arcana {
             display: none;
+        }
+
+        columns [role="columnheader"] button {
+            margin: 0;
+            padding: 0;
+
+            color: inherit;
+            pointer-events: none;
+
+            &::after {
+                content: none;
+            }
         }
     }
 
