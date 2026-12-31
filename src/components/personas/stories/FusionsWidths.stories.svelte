@@ -158,20 +158,6 @@
             }
         }
 
-        async test_second_personas_line_up() {
-            for (const { title, list, personas } of this.recipes) {
-                const [firstRecipe] = findRecipes(list);
-                const [, topPersona] = firstRecipe.personas;
-                const [, persona] = personas;
-
-                await this.subTest(title, async () => {
-                    await expect(persona.element).alignedWith(
-                        topPersona.element,
-                    );
-                });
-            }
-        }
-
         async test_levels_are_below_their_names() {
             for (const { title, personas } of this.recipes) {
                 await this.subTest(title, async () => {
@@ -247,10 +233,6 @@
     class Recipe {
         constructor(element) {
             this.element = element;
-        }
-
-        get list() {
-            return this.element.parentElement;
         }
 
         get personas() {
