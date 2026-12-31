@@ -1,3 +1,4 @@
+import { Party } from "./party.svelte.js";
 import { SaveFile } from "./storage.svelte.js";
 import { everyDLC, dlcWithId } from "@js/dlc/dlc.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
@@ -24,6 +25,7 @@ export class Game {
         this.allDLC = everyDLC();
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = saveFile.compendium;
+        this.party = new Party();
         this.activities = saveFile.activities;
         this.answers = saveFile.answers;
         this.dlc = saveFile.dlc;

@@ -136,6 +136,20 @@ compendium-card {
         border-color: transparent;
     }
 
+    &[data-in-party="true"] {
+        $band-height: 25%;
+
+        background-image: linear-gradient(
+            to top,
+            COLOR.$party $band-height,
+            COLOR.$text-on-fill 0 calc($band-height + $line-width),
+            transparent 0
+        );
+        background-origin: border-box;
+
+        grid-template-rows: 1fr $band-height;
+    }
+
     &[data-registered="false"] ~ name {
         font-weight: 500;
         color: COLOR.$text;
