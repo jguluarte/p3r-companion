@@ -4,13 +4,7 @@
 
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
-    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
-    import {
-        scheduleEntries,
-        findScheduleDay,
-        findScheduleEntry,
-        createScheduleDay,
-    } from "@js/schedule/test/fixtures.js";
+    import { findScheduleDay } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
     import { prepareGame } from "@components/stories/game.js";
@@ -22,44 +16,43 @@
     });
 
     const hasPersonas = (rawActivity) => "personas" in rawActivity;
-    const isCompendiumActivity = (rawActivity) =>
-        hasPersonas(rawActivity) || "fusions" in rawActivity;
 
-    const personas = findScheduleDay(hasPersonas);
-
-    const { date } = findScheduleEntry(hasPersonas);
-    const isOnThatNight = (entry) =>
-        entry.date.getTime() === date.getTime() &&
-        isCompendiumActivity(entry.rawActivity);
-
-    const registering = createScheduleDay(
-        ...scheduleEntries.filter(isOnThatNight),
-    );
+    const personasDay = findScheduleDay(hasPersonas);
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
+    const atLevel7 = { player_level: 7 };
 
     const createParameters = (save) => {
-        const timeline = new Timeline([registering]);
+        const timeline = new Timeline([personasDay]);
         const page = { data: { timeline } };
 
         return { save, page };
     };
 
-    const arcanaChart = await loadArcanaChartFromYAML();
-
-    const loadGame = prepareGame({ arcanaChart });
+    const loadGame = prepareGame();
 
     const showAcquired = async ({ canvasElement }) => {
         await userEvent.click(domSearch(canvasElement, "activity button"));
     };
 
-    export { createParameters, loadGame, registering };
+    export { createParameters, loadGame, personasDay, pixieRegistered };
 </script>
 
 <Story name="Default" asChild>
     <main>
-        <Month days={[personas]} />
+        <Month days={[personasDay]} />
+    </main>
+</Story>
+
+<Story
+    name="player.level = 7;"
+    parameters={createParameters(atLevel7)}
+    beforeEach={loadGame}
+    asChild
+>
+    <main>
+        <Month days={[personasDay]} />
     </main>
 </Story>
 
@@ -70,7 +63,7 @@
     asChild
 >
     <main>
-        <Month days={[registering]} />
+        <Month days={[personasDay]} />
     </main>
 </Story>
 
@@ -81,7 +74,7 @@
     asChild
 >
     <main>
-        <Month days={[registering]} />
+        <Month days={[personasDay]} />
     </main>
 </Story>
 
@@ -93,6 +86,6 @@
     asChild
 >
     <main>
-        <Month days={[registering]} />
+        <Month days={[personasDay]} />
     </main>
 </Story>

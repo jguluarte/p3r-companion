@@ -78,6 +78,8 @@ export class Game {
 
     hasReachedLevel = (level) => level <= this.player.level;
 
+    canRegister = (persona) => this.hasReachedLevel(persona.level);
+
     #meets = {
         level: this.hasReachedLevel,
         dlc: this.hasDLC,
