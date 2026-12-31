@@ -367,7 +367,7 @@ month {
                     font-style: italic;
                     font-weight: 600;
                     letter-spacing: 0;
-                    color: var(--arcana-color);
+                    color: var(--arcana-color-strong);
                 }
             }
 
@@ -400,14 +400,14 @@ month {
 
             &[data-arcana] {
                 --rank-color: #{COLOR.tint(
-                        var(--arcana-color),
+                        var(--arcana-color-strong),
                         OPACITY.$bright
                     )};
             }
 
             &[data-arcana]:has(rank) {
                 $completed-border-color: COLOR.tint(
-                    var(--arcana-color),
+                    var(--arcana-color-strong),
                     25%,
                     COLOR.$card-face
                 );

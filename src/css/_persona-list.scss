@@ -120,7 +120,7 @@ persona-list {
 
         arcana {
             @include arcana-name($font-size-secondary);
-            color: var(--arcana-color);
+            color: COLOR.tint(var(--arcana-color-strong), OPACITY.$bright);
         }
 
         elemental-affinities {

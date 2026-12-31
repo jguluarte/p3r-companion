@@ -145,7 +145,7 @@ social-bond {
         color: COLOR.$text-dim;
 
         border-top: $line-width dashed
-            COLOR.tint(var(--arcana-color), 45%, COLOR.$card-face);
+            COLOR.tint(var(--arcana-color-strong), 45%, COLOR.$card-face);
 
         title {
             margin-bottom: 2px;
