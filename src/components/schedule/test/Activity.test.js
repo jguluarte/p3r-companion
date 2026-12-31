@@ -23,10 +23,11 @@ import {
 
 import Activity from "@components/schedule/activities/Activity.svelte";
 
-const { goIntoBookworms } = fixture;
+const { kazushi, goIntoBookworms } = fixture;
+const chariotRank1 = new model.Social({ ...kazushi, rank: 1 });
 const hierophantRank1 = new model.Social({ ...goIntoBookworms, rank: 1 });
 const hierophantRank2 = new model.Social({ ...goIntoBookworms, rank: 2 });
-const bondRankUps = [hierophantRank1];
+const bondRankUps = [chariotRank1, hierophantRank1];
 
 const schedule = fixture.april21.activities;
 const arcanaChart = await loadArcanaChartFromYAML();
@@ -137,9 +138,10 @@ describe("an activity", () => {
     });
 
     test("for a Social Link carries its Arcana for the stylesheet", () => {
+        page.data.game.activities.complete(chariotRank1);
         render(Activity, { props: { activity: fixture.kazushi } });
 
-        const name = "social Kazushi → chariot 3";
+        const name = "chariot Kazushi → chariot 3";
         const activity = screen
             .getByRole("checkbox", { name })
             .closest("activity");
@@ -332,11 +334,13 @@ describe("an activity's answers", () => {
 });
 
 describe("a completed activity", () => {
+    beforeEach(() => page.data.game.activities.complete(chariotRank1));
+
     test("shows its first row", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi }, context });
 
-        const name = "social Kazushi → chariot 3";
+        const name = "chariot Kazushi → chariot 3";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -362,7 +366,7 @@ describe("a completed activity", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi }, context });
 
-        const name = "social Kazushi → chariot 3";
+        const name = "chariot Kazushi → chariot 3";
 
         expect(getActivity(name).matches(".completed")).toBe(true);
     });
@@ -370,10 +374,11 @@ describe("a completed activity", () => {
 
 describe("an activity completed on the Schedule", () => {
     const activity = fixture.kazushi;
-    const name = "social Kazushi → chariot 3";
+    const name = "chariot Kazushi → chariot 3";
 
     const getCheckbox = () => screen.getByRole("checkbox", { name });
 
+    beforeEach(() => page.data.game.activities.complete(chariotRank1));
     beforeEach(() => setLessMotion(true));
     beforeEach(() => vi.useFakeTimers());
 
