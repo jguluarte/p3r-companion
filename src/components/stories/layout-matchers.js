@@ -172,6 +172,20 @@ expect.extend({
         };
     },
 
+    toBeDirectlyRightOf(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const offset = box.left - otherBox.right;
+        const side = offset > 0 ? "past" : "before";
+        const start = `${px(offset)} ${side} ${otherBox.name}'s right edge`;
+
+        return {
+            pass: Math.abs(offset) <= HALF_PIXEL,
+            message: () => `${box.name} starts ${start}`,
+        };
+    },
+
     toBeAdjacentTo(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
@@ -257,13 +271,13 @@ expect.extend({
         };
     },
 
-    topAlignedWith(element, other) {
+    toMeetLeftBorderOf(element, frame) {
         const box = new Box(element);
-        const otherBox = new Box(other);
+        const frameBox = new Box(frame);
 
-        const offset = box.top - otherBox.top;
-        const side = offset > 0 ? "below" : "above";
-        const start = `${px(offset)} ${side} ${otherBox.name}'s top edge`;
+        const offset = box.left - frameBox.insideBorders.left;
+        const side = offset > 0 ? "past" : "before";
+        const start = `${px(offset)} ${side} ${frameBox.name}'s left border`;
 
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
@@ -271,13 +285,13 @@ expect.extend({
         };
     },
 
-    bottomAlignedWith(element, other) {
+    toMeetRightBorderOf(element, frame) {
         const box = new Box(element);
-        const otherBox = new Box(other);
+        const frameBox = new Box(frame);
 
-        const offset = box.bottom - otherBox.bottom;
-        const side = offset > 0 ? "below" : "above";
-        const end = `${px(offset)} ${side} ${otherBox.name}'s bottom edge`;
+        const offset = box.right - frameBox.insideBorders.right;
+        const side = offset > 0 ? "past" : "before";
+        const end = `${px(offset)} ${side} ${frameBox.name}'s right border`;
 
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
@@ -285,29 +299,17 @@ expect.extend({
         };
     },
 
-    toMeetLeftBorderOf(element, frame) {
+    toBeClearOfSidesOf(element, frame) {
         const box = new Box(element);
         const frameBox = new Box(frame);
 
-        const gap = box.left - frameBox.insideBorders.left;
+        const { left, right } = frameBox.insideBorders;
+        const space = Math.min(box.left - left, right - box.right);
+        const sides = `${frameBox.name}'s sides`;
 
         return {
-            pass: Math.abs(gap) <= HALF_PIXEL,
-            message: () =>
-                `${box.name} is ${px(gap)} off ${frameBox.name}'s left border`,
-        };
-    },
-
-    toMeetRightBorderOf(element, frame) {
-        const box = new Box(element);
-        const frameBox = new Box(frame);
-
-        const gap = frameBox.insideBorders.right - box.right;
-
-        return {
-            pass: Math.abs(gap) <= HALF_PIXEL,
-            message: () =>
-                `${box.name} is ${px(gap)} off ${frameBox.name}'s right border`,
+            pass: space > HALF_PIXEL,
+            message: () => `${box.name} touches or crosses ${sides}`,
         };
     },
 

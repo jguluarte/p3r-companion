@@ -207,12 +207,11 @@
             }
         }
 
-        async test_level_and_name_are_as_tall_as_the_card() {
+        async test_personas_are_no_taller_than_their_card() {
             for (const { title, personas } of this.recipes) {
                 await this.subTest(title, async () => {
-                    for (const { card, name, level } of personas) {
-                        await expect(level).topAlignedWith(card);
-                        await expect(name).bottomAlignedWith(card);
+                    for (const { element, card } of personas) {
+                        await expect(element).toHaveSameHeightAs(card);
                     }
                 });
             }
@@ -233,6 +232,16 @@
                 await this.subTest(title, async () => {
                     await expect(element).toMeetLeftBorderOf(list);
                     await expect(element).toMeetRightBorderOf(list);
+                });
+            }
+        }
+
+        async test_names_are_clear_of_the_sides_of_their_recipe() {
+            for (const { title, element, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { name } of personas) {
+                        await expect(name).toBeClearOfSidesOf(element);
+                    }
                 });
             }
         }
@@ -283,11 +292,8 @@
         }
 
         async test_lists_meet_each_other_and_the_borders_of_the_panel() {
-            const { right } = this.fuseMe.getBoundingClientRect();
-            const { left } = this.asComponent.getBoundingClientRect();
-
             await expect(this.fuseMe).toMeetLeftBorderOf(this.panel);
-            await expect(left).toBeCloseTo(right);
+            await expect(this.asComponent).toBeDirectlyRightOf(this.fuseMe);
             await expect(this.asComponent).toMeetRightBorderOf(this.panel);
         }
     }
@@ -327,6 +333,17 @@
                     for (const { element } of personas) {
                         await expect(element).toMeetLeftBorderOf(list);
                         await expect(element).toMeetRightBorderOf(list);
+                    }
+                });
+            }
+        }
+
+        async test_cards_and_levels_are_clear_of_the_sides_of_the_list() {
+            for (const { title, list, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { card, level } of personas) {
+                        await expect(card).toBeClearOfSidesOf(list);
+                        await expect(level).toBeClearOfSidesOf(list);
                     }
                 });
             }
