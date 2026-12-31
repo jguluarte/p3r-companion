@@ -77,11 +77,44 @@
         await userEvent.click(learns.getByRole("button", { name: "Dia" }));
     }
 
-    async function chooseWeakTo(filterList, element) {
-        const weakTo = filterList.getByRole("group", { name: "Weak to" });
-        const weakness = { name: `${element}: weak` };
+    async function pressAffinities(filterList, ...affinities) {
+        const picker = filterList.getByRole("group", { name: "Affinities" });
 
-        await userEvent.click(within(weakTo).getByRole("button", weakness));
+        for (const name of affinities) {
+            await userEvent.click(within(picker).getByRole("button", { name }));
+        }
+    }
+
+    async function pressElements(filterList, range, ...elements) {
+        const held = filterList.getByRole("group", { name: range });
+
+        for (const name of elements) {
+            await userEvent.click(within(held).getByRole("button", { name }));
+        }
+    }
+
+    async function chooseWeakTo(filterList, element) {
+        await pressAffinities(filterList, "weak");
+        await pressElements(filterList, "weak", element);
+    }
+
+    async function holdResistOrBetter(context) {
+        const filterList = await openFilters(context);
+
+        await pressAffinities(filterList, "resist", "drain");
+    }
+
+    async function chooseThreeRanges(context) {
+        const filterList = await openFilters(context);
+
+        await pressAffinities(filterList, "weak");
+        await pressElements(filterList, "weak", "dark");
+
+        await pressAffinities(filterList, "normal", "drain");
+        await pressElements(filterList, "normal or better", "fire", "ice");
+
+        await pressAffinities(filterList, "resist", "drain");
+        await pressElements(filterList, "resist or better", "elec");
     }
 
     async function findDiaLearners(context) {
@@ -201,6 +234,16 @@
 <Story name="Weak to fire" play={findWeakToFire} />
 
 <Story name="Learns Dia, weak to fire" play={findDiaLearnersWeakToFire} />
+
+<Story
+    name="Resist then drain pressed; no element chosen"
+    play={holdResistOrBetter}
+/>
+
+<Story
+    name="Weak: dark; normal or better: fire and ice; resist or better: elec"
+    play={chooseThreeRanges}
+/>
 
 <Story
     name="player.level = 5; hidden Personas shown from the panel"

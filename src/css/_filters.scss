@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "colors" as COLOR;
 @use "layout" as *;
 @use "widths" as WIDTHS;
@@ -6,10 +7,12 @@
 @use "controls" as *;
 @use "tags" as *;
 @use "arcana" as *;
+@use "affinities" as AFFINITIES;
 @use "skill-types" as *;
 @use "icons" as *;
 
 $resistible-elements: 9;
+$affinity-scale: "weak" "normal" "resist" "null" "repel" "drain";
 
 button.search {
     display: grid;
@@ -99,6 +102,11 @@ filter-list {
     $top: calc(var(--header-height) + $tray-header-gap);
     $elements-width: $resistible-elements * $touch-target;
     $choice-gap: 6px;
+    $held-layer: 1;
+    $stamp-size: 16px;
+    $unstamped: radial-gradient(closest-side, black 30%, transparent 35%);
+    $entry-height: 28px;
+    $entry-gap: 2px;
 
     margin-bottom: 12px;
 
@@ -132,8 +140,12 @@ filter-list {
                 grid-column: 1;
             }
 
-            > :is(label, group:has(element, type)) {
+            > :is(label, affinity-picker, group:has(type)) {
                 grid-column: 2;
+            }
+
+            > affinity-picker {
+                grid-row: span 3;
             }
 
             > group:has(type) {
@@ -193,7 +205,8 @@ filter-list {
     }
 
     group,
-    sort-order {
+    sort-order,
+    affinity-picker {
         display: grid;
         gap: $choice-gap;
     }
@@ -211,33 +224,151 @@ filter-list {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
             }
         }
+    }
+
+    :is(choices, scale) button {
+        display: grid;
+        place-items: center;
+        padding: 4px 8px;
+
+        font-weight: 500;
+        color: COLOR.$text;
+
+        background: none;
+        border-color: COLOR.$line;
+
+        &[aria-pressed="true"] {
+            color: COLOR.$text-bright;
+
+            background: COLOR.$button;
+            border-color: COLOR.$accent;
+            box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+        }
+
+        &:has(element) {
+            padding-inline: 0;
+
+            &[aria-pressed="false"] {
+                border-color: transparent;
+            }
+        }
+    }
+
+    scale,
+    entries {
+        display: grid;
+        grid-template-columns: repeat(
+            list.length($affinity-scale),
+            minmax(0, 1fr)
+        );
+    }
+
+    scale button {
+        position: relative;
+        padding: 6px 0;
+        border-radius: 0;
+
+        &:first-child {
+            border-radius: $button-radius 0 0 $button-radius;
+        }
+
+        &:last-child {
+            border-radius: 0 $button-radius $button-radius 0;
+        }
+
+        + button {
+            margin-left: -$line-width;
+        }
+
+        &[aria-pressed="true"] {
+            z-index: $held-layer;
+        }
+    }
+
+    affinity {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+
+        @include tag-words(10px);
+
+        &::before {
+            content: "";
+
+            @include icon($unstamped, $stamp-size);
+        }
+
+        @each $affinity, $stamp in AFFINITIES.$affinity-stamps {
+            &[data-affinity="#{$affinity}"]::before {
+                mask-image: url("../stamps/#{$stamp}.svg");
+            }
+        }
+    }
+
+    entries {
+        align-items: start;
+
+        @each $affinity in $affinity-scale {
+            $column: list.index($affinity-scale, $affinity);
+
+            [data-lowest="#{$affinity}"] {
+                grid-column-start: $column;
+            }
+
+            [data-highest="#{$affinity}"] {
+                grid-column-end: $column + 1;
+            }
+        }
 
         button {
-            display: grid;
-            place-items: center;
-            padding: 4px 8px;
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-height: $entry-height;
+            margin: calc(($touch-target - $entry-height) / 2) $entry-gap;
+            padding: 2px 4px;
 
-            font-weight: 500;
-            color: COLOR.$text;
+            color: COLOR.$accent;
 
             background: none;
-            border-color: COLOR.$line;
+            border: 0;
+            border-radius: $check-box-radius;
+            box-shadow: inset 0 0 0 $line-width COLOR.$accent;
 
-            &[aria-pressed="true"] {
-                color: COLOR.$text-bright;
-
-                background: COLOR.$button;
-                border-color: COLOR.$accent;
-                box-shadow: inset 0 0 0 $line-width COLOR.$accent;
+            &::before {
+                content: "";
+                position: absolute;
+                inset: calc(($entry-height - $touch-target) / 2) 0;
             }
 
-            &:has(element) {
-                padding-inline: 0;
+            &::after {
+                content: "";
 
-                &[aria-pressed="false"] {
-                    border-color: transparent;
+                @include icon(icon-file("close"), 8px);
+            }
+
+            &[aria-current="true"] {
+                background: COLOR.$button;
+            }
+
+            &:disabled {
+                box-shadow: none;
+                outline: $line-width dashed COLOR.$accent;
+                outline-offset: -$line-width;
+                cursor: default;
+
+                &::after {
+                    content: none;
                 }
             }
+        }
+
+        element {
+            --icon-size: 16px;
+            --stamp-overhang: 0px;
         }
     }
 
@@ -271,10 +402,6 @@ filter-list {
         --icon-size: 24px;
 
         gap: 2px;
-
-        affinity {
-            display: none;
-        }
     }
 
     arcana {

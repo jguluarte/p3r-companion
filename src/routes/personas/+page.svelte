@@ -1,41 +1,36 @@
 <script>
-    import {
-        AFFINITY,
-        PERSONA_COLUMN,
-        RESISTIBLE_ELEMENT,
-    } from "@constants";
+    import { PERSONA_COLUMN } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
     import Group from "@components/filters/Group.svelte";
     import NameSearch from "@components/NameSearch.svelte";
-    import Element from "@components/personas/Element.svelte";
     import SortOrder from "@components/filters/SortOrder.svelte";
     import FilterList from "@components/filters/FilterList.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
     import SkillChoices from "@components/filters/SkillChoices.svelte";
     import FilterSummary from "@components/filters/FilterSummary.svelte";
+    import AffinityPicker from "@components/filters/AffinityPicker.svelte";
     import ToggleSetting from "@components/settings/ToggleSetting.svelte";
     import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
     import {
         ArcanaFilter,
         LearnsFilter,
-        WeakToFilter,
-        ResistsFilter,
     } from "@components/filters/any-filter.svelte.js";
+    import {
+        AffinityFilter,
+    } from "@components/filters/affinity-filter.svelte.js";
 
     let { data } = $props();
 
-    const elements = Object.values(RESISTIBLE_ELEMENT);
     const columns = Object.values(PERSONA_COLUMN);
 
     const nameFilter = new NameFilter();
     const learns = new LearnsFilter();
-    const weakTo = new WeakToFilter();
-    const resists = new ResistsFilter();
+    const affinities = new AffinityFilter();
     const arcana = new ArcanaFilter();
 
-    const filters = [nameFilter, learns, weakTo, resists, arcana];
+    const filters = [nameFilter, learns, affinities, arcana];
     const isFound = (persona) => filters.every((f) => f.matches(persona));
 
     const everyArcana = $derived([...data.arcana.keys()]);
@@ -88,17 +83,7 @@
 
         <SkillChoices filter={learns} skills={learnableSkills} />
 
-        <Group filter={weakTo} choices={elements}>
-            {#snippet choice(element)}
-                <Element {element} affinity={AFFINITY.weak} />
-            {/snippet}
-        </Group>
-
-        <Group filter={resists} choices={elements}>
-            {#snippet choice(element)}
-                <Element {element} affinity={AFFINITY.resist} />
-            {/snippet}
-        </Group>
+        <AffinityPicker filter={affinities} />
 
         <Group filter={arcana} choices={arcanaNames}>
             {#snippet choice(name)}
@@ -113,7 +98,10 @@
 
     <PersonaList {personas}>
         {#snippet search()}
-            <FilterSummary {filters} open={openFilterList} />
+            <FilterSummary
+                filters={[nameFilter, learns, ...affinities.entries, arcana]}
+                open={openFilterList}
+            />
         {/snippet}
 
         {#snippet hidden()}
