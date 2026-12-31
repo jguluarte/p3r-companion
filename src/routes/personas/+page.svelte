@@ -111,7 +111,7 @@
         </ToggleSetting>
     </FilterList>
 
-    <PersonaList {personas}>
+    <PersonaList {personas} {sort}>
         {#snippet search()}
             <FilterSummary {filters} open={openFilterList} />
         {/snippet}

@@ -128,13 +128,19 @@
         await userEvent.click(canvas.getByRole("button", hidden));
     }
 
-    async function sortByHighestLevel(context) {
-        const filterList = await openFilters(context);
-        const level = filterList.getByRole("button", { name: "level" });
+    async function pressLevelHeadTwice({ canvas }) {
+        const level = canvas.getByRole("button", { name: "Lvl" });
 
         await userEvent.click(level);
         await userEvent.click(level);
-        await closeFilters(filterList);
+    }
+
+    async function chooseLevelInPanel(context) {
+        const filterList = await openFilters(context);
+
+        await userEvent.click(
+            filterList.getByRole("button", { name: "level" }),
+        );
     }
 </script>
 
@@ -191,7 +197,17 @@
     play={openFilters}
 />
 
-<Story name="Sorted by level, highest first" play={sortByHighestLevel} />
+<Story
+    name="iPad; sorted from the Lvl head, highest first"
+    globals={viewportFor("ipad11p")}
+    play={pressLevelHeadTwice}
+/>
+
+<Story
+    name="iPhone; sorted by level from the panel"
+    globals={viewportFor("iphone14pro")}
+    play={chooseLevelInPanel}
+/>
 
 <Story name="Learns Dia" play={findDiaLearners} />
 
