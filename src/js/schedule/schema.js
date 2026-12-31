@@ -87,18 +87,10 @@ export const Compendium = z.strictObject({
     personas: StringList,
 });
 
-export const Fusion = z.strictObject({
-    id: z.string().optional(),
-    type: auto(ACTIVITY_TYPES.FUSION),
-    text: auto("Personas to Fuse"),
-    fusions: StringList,
-});
-
 const _activityUnion = z.union([
     Arcana,
     Branched,
     Compendium,
-    Fusion,
     Stat,
     Job,
     Request,

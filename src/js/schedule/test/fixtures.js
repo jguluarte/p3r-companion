@@ -25,7 +25,7 @@ const listEntries = (day) =>
 
 export const scheduleEntries = scheduleDays.flatMap(listEntries);
 
-export const findScheduleEntry = (isWanted) =>
+const findScheduleEntry = (isWanted) =>
     scheduleEntries.find(({ rawActivity }) => isWanted(rawActivity));
 
 export const createScheduleDay = (...entries) => {
@@ -81,10 +81,8 @@ export const foolRank2 = createActivity(raw.foolRank2);
 export const goIntoBookworms = createActivity(raw.goIntoBookworms);
 export const havePixie = createActivity(raw.havePixie);
 export const havePixieAndNekomata = createActivity(raw.havePixieAndNekomata);
-export const fuseOmoikane = createActivity(raw.fuseOmoikane);
 
 export const april21 = Day.fromYAML(raw.april21);
 export const april21WithPersonas = Day.fromYAML(raw.april21WithPersonas);
-export const april21WithFusions = Day.fromYAML(raw.april21WithFusions);
 export const april22 = Day.fromYAML(raw.april22);
 export const april28 = Day.fromYAML(raw.april28);

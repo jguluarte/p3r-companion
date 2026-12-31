@@ -3,8 +3,7 @@ import { SvelteSet } from "svelte/reactivity";
 const totalLevel = (recipe) =>
     recipe.reduce((sum, persona) => sum + persona.level, 0);
 
-const listNames = (recipe) => recipe.map(({ name }) => name);
-const joinNames = (recipe) => listNames(recipe).join();
+const joinNames = (recipe) => recipe.map(({ name }) => name).join();
 
 const byTotalLevel = (first, second) =>
     totalLevel(first) - totalLevel(second) ||
@@ -77,28 +76,6 @@ export class Compendium {
         const isEachFusable = !ingredients.includes(undefined);
 
         return isEachFusable ? [ingredients] : [];
-    }
-
-    suggestedRecipesFor(persona, gathered) {
-        const isGathered = (name) => gathered.includes(name);
-
-        const countGathered = (recipe) =>
-            listNames(recipe).filter(isGathered).length;
-        const countRegistered = (recipe) =>
-            this.countRegistered(listNames(recipe));
-
-        const byLikelihood = (first, second) =>
-            countGathered(second) - countGathered(first) ||
-            countRegistered(second) - countRegistered(first) ||
-            byTotalLevel(first, second);
-
-        return this.formulaFor(persona).toSorted(byLikelihood).slice(0, 3);
-    }
-
-    canFuse(persona) {
-        const hasEach = (recipe) => recipe.every((p) => this.has(p));
-
-        return this.formulaFor(persona).some(hasEach);
     }
 
     recipesUsing(persona, fusable = this.#unlocked()) {

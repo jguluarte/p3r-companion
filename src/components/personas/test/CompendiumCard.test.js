@@ -11,6 +11,7 @@ const page = vi.hoisted(() => ({ data: {} }));
 vi.mock("$app/state", () => ({ page }));
 
 beforeEach(() => (page.data.game = new Game()));
+beforeEach(() => (page.data.game.player.level = pixie.level));
 
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
@@ -60,6 +61,14 @@ describe("a Persona's card", () => {
 
         expect(popup.open).toBe(true);
         expect(page.data.game.compendium.has(pixie)).toBe(false);
+    });
+
+    test("has nothing to press above the player's level", () => {
+        page.data.game.player.level = pixie.level - 1;
+
+        renderCard({ canRegister: true });
+
+        expect(screen.queryByRole("button")).toBeNull();
     });
 
     test("has nothing to press once the Persona is registered", () => {
