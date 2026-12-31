@@ -6,7 +6,7 @@
 
     import Moveset from "../Moveset.svelte";
 
-    let { persona, copy, onchange } = $props();
+    let { persona, copy } = $props();
 
     const { game } = page.data;
 
@@ -25,9 +25,14 @@
 
     const hasRoomFor = (move) => copy.knows(move) || copy.canLearn;
 
-    function learnOrForget(move) {
+    const learnOrForget = (move) =>
         copy.knows(move) ? copy.forget(move) : copy.learn(move);
-        onchange();
+
+    function clearOnEscape(event) {
+        if (event.key !== "Escape" || !filter.text) return;
+
+        filter.text = "";
+        event.preventDefault();
     }
 </script>
 
@@ -38,6 +43,7 @@
                 type="search"
                 placeholder="Find a skill"
                 bind:value={filter.text}
+                onkeydown={clearOnEscape}
             />
         </search-field>
 

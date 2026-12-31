@@ -1,6 +1,6 @@
 <script>
     import { page } from "$app/state";
-    import { MediaQuery } from "svelte/reactivity";
+    import { MediaQuery, SvelteSet } from "svelte/reactivity";
 
     import { widerThan } from "@js/widths.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
@@ -23,6 +23,8 @@
     const isEditing = $derived(editedPersona === persona);
 
     const copy = $derived(compendium.get(persona));
+    const draft = $derived(isEditing ? compendium.get(persona) : undefined);
+
     let isDefaultShown = $derived(!isEditing && !copy);
     const version = $derived(isDefaultShown ? persona : copy);
 
@@ -43,21 +45,38 @@
         showBattle();
     }
 
-    const finishEditing = () => editedPersona = undefined;
-    const toggleEditing = $derived(isEditing ? finishEditing : edit);
+    const cancel = () => editedPersona = undefined;
 
-    const save = () => compendium.register(persona, copy);
+    function save() {
+        compendium.register(persona, draft);
+        editedPersona = undefined;
+    }
+
+    function cancelOnEscape(event) {
+        const isUnhandled = !event.defaultPrevented;
+
+        if (isEditing && event.key === "Escape" && isUnhandled) cancel();
+    }
+
+    const party = new SvelteSet();
+    const isInParty = $derived(party.has(persona));
+
+    const joinParty = () => party.add(persona);
+    const leaveParty = () => party.delete(persona);
+    const toggleParty = $derived(isInParty ? leaveParty : joinParty);
 </script>
+
+<svelte:document onkeydown={cancelOnEscape} />
 
 {#snippet stats()}
     {#if isEditing}
-        <editable.Stats {persona} {copy} onchange={save} />
+        <editable.Stats {persona} copy={draft} />
     {:else}
         <Stats persona={version} />
     {/if}
 {/snippet}
 
-<persona data-arcana={persona.arcana} class={[isEditing && "editing"]}>
+<persona data-arcana={persona.arcana}>
     <identity>
         <header>
             <nameplate>
@@ -78,9 +97,40 @@
                 <arcana>{persona.arcana}</arcana>
 
                 {#if isEditing}
-                    <editable.Level {persona} {copy} onchange={save} />
+                    <editable.Level {persona} copy={draft} />
+
+                    <controls>
+                        <button
+                            class="save"
+                            aria-label="Save changes"
+                            onclick={save}
+                        ></button>
+
+                        <button
+                            class="cancel"
+                            aria-label="Cancel changes"
+                            onclick={cancel}
+                        ></button>
+                    </controls>
                 {:else}
                     <level>Level <value>{version.level}</value></level>
+
+                    {#if copy}
+                        <controls>
+                            <button
+                                class="edit"
+                                aria-label="Edit"
+                                onclick={edit}
+                            ></button>
+
+                            <button
+                                class="party"
+                                aria-label="In the party"
+                                aria-pressed={isInParty}
+                                onclick={toggleParty}
+                            ></button>
+                        </controls>
+                    {/if}
                 {/if}
 
                 {#if persona.heartItem}
@@ -88,12 +138,6 @@
                         <title>Heart item</title>
                         <item>{persona.heartItem}</item>
                     </heart-item>
-                {/if}
-
-                {#if !isDefaultShown}
-                    <button aria-pressed={isEditing} onclick={toggleEditing}>
-                        {isEditing ? "Done" : "Edit"}
-                    </button>
                 {/if}
             </profile>
         </header>
@@ -139,7 +183,7 @@
             <ElementalAffinities {persona} />
 
             {#if isEditing}
-                <editable.Moveset {persona} {copy} onchange={save} />
+                <editable.Moveset {persona} copy={draft} />
             {:else}
                 <Moveset {persona} moves={version.moves} />
             {/if}

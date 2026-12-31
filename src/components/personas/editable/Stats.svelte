@@ -4,12 +4,7 @@
     import Stats from "../Stats.svelte";
     import Value from "./Value.svelte";
 
-    let { persona, copy, onchange } = $props();
-
-    function setStat(stat, value) {
-        copy.stats.set(stat, value);
-        onchange();
-    }
+    let { persona, copy } = $props();
 </script>
 
 <Stats persona={copy}>
@@ -19,7 +14,7 @@
             {value}
             min={persona.stats.get(stat)}
             max={MAX_STAT}
-            onchange={(changed) => setStat(stat, changed)}
+            onchange={(changed) => copy.stats.set(stat, changed)}
         />
     {/snippet}
 </Stats>

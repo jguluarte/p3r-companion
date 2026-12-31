@@ -1,9 +1,6 @@
 <script>
     let { label, value, min, max, onchange } = $props();
 
-    const lower = () => onchange(value - 1);
-    const raise = () => onchange(value + 1);
-
     const selectText = ({ currentTarget: input }) => input.select();
 
     function changeToTyped({ currentTarget: input }) {
@@ -16,25 +13,14 @@
     }
 </script>
 
-<!-- iOS Safari shows no pressed button without a touch listener -->
-<value class="editable" role="group" ontouchstart={() => {}}>
-    <button
-        aria-label="Lower {label}"
-        disabled={value === min}
-        onclick={lower}
-    ></button>
-
-    <input
-        aria-label={label}
-        inputmode="numeric"
-        {value}
-        onfocus={selectText}
-        onchange={changeToTyped}
-    />
-
-    <button
-        aria-label="Raise {label}"
-        disabled={value === max}
-        onclick={raise}
-    ></button>
+<value class="editable">
+    <label>
+        <input
+            aria-label={label}
+            inputmode="numeric"
+            {value}
+            onfocus={selectText}
+            onchange={changeToTyped}
+        />
+    </label>
 </value>

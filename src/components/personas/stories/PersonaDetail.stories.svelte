@@ -20,6 +20,8 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
 
+    const partyIconCandidates = ["orb", "hand", "trio"];
+
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
     const { raw, april21, reachLevel, stayAwake } = schedule;
@@ -169,6 +171,36 @@
     </main>
 {/snippet}
 
+{#snippet partyIcons()}
+    <main>
+        <persona data-arcana={fixture.jackFrost.arcana}>
+            <identity>
+                <profile>
+                    {#each partyIconCandidates as candidate (candidate)}
+                        <level>{candidate}</level>
+
+                        <controls>
+                            <button
+                                class="party"
+                                aria-label="{candidate}, not in the party"
+                                aria-pressed="false"
+                                data-candidate={candidate}
+                            ></button>
+
+                            <button
+                                class="party"
+                                aria-label="{candidate}, in the party"
+                                aria-pressed="true"
+                                data-candidate={candidate}
+                            ></button>
+                        </controls>
+                    {/each}
+                </profile>
+            </identity>
+        </persona>
+    </main>
+{/snippet}
+
 <Story name="!compendium.has(jackFrost)" decorators={[defaultViewport]} />
 
 <Story
@@ -196,6 +228,10 @@
     beforeEach={registerEditedCopy}
     decorators={[defaultViewport]}
 />
+
+<Story name="Party icon candidates" asChild>
+    {@render partyIcons()}
+</Story>
 
 <Story
     name="Unmet prerequisites"

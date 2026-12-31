@@ -3,12 +3,9 @@
 
     import Value from "./Value.svelte";
 
-    let { persona, copy, onchange } = $props();
+    let { persona, copy } = $props();
 
-    function setLevel(level) {
-        copy.level = level;
-        onchange();
-    }
+    const setLevel = (level) => copy.level = level;
 </script>
 
 <level class="editable">

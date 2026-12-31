@@ -99,47 +99,35 @@ main {
         }
 
         value.editable {
-            @include stepper(input);
+            $inset-block: 2px;
+            $inset-inline: 3px;
+
+            label::before {
+                content: "";
+                position: absolute;
+                inset: calc((100% - $touch-target) / 2)
+                    min(0px, calc((100% - $touch-target) / 2));
+            }
 
             input {
-                padding: 0;
+                field-sizing: content;
+                margin: (-$inset-block) (-$inset-inline);
+                padding: $inset-block $inset-inline;
 
                 font: inherit;
                 text-align: center;
                 color: inherit;
 
-                border-radius: 0;
+                background: COLOR.$background;
+                border: 0;
+                border-radius: $input-radius;
+                box-shadow: $inset-box-border;
             }
         }
 
-        &.editing {
-            $scrolls-when-narrow: "(width < #{WIDTHS.$tablet})";
-            $scrolls-when-short: "(height < #{HEIGHTS.$phone-wide})";
-
-            $done-inset: $page-inset-phone;
-            $done-foot: max($done-inset, env(safe-area-inset-bottom));
-
-            @media #{$scrolls-when-narrow}, #{$scrolls-when-short} {
-                padding-bottom: $touch-target + $done-inset;
-
-                &::after {
-                    content: "";
-                    position: fixed;
-                    z-index: $sticky-tab-layer;
-                    inset: auto 0 0;
-                    height: calc($touch-target + $done-inset + $done-foot);
-
-                    background: COLOR.$app-header;
-                    border-top: $hairline;
-                }
-
-                profile > button {
-                    position: fixed;
-                    z-index: $header-layer;
-                    inset: auto max($done-inset, env(safe-area-inset-right))
-                        $done-foot max($done-inset, env(safe-area-inset-left));
-                }
-            }
+        level.editable,
+        stats.editable attribute {
+            position: relative;
         }
 
         > identity {
@@ -184,24 +172,79 @@ main {
                     @include figures;
                 }
 
-                &.editable {
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
+                &.editable label::before {
+                    inset-block: calc(100% + $gap - $touch-target) (-$gap);
                 }
             }
 
-            profile > button {
-                &[aria-pressed="false"] {
+            controls {
+                $icon-size: 20px;
+                $press-above: $touch-target - $icon-size - $gap;
+                $press-beside: math.div($touch-target - $icon-size, 2);
+                $not-in-party: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+
+                display: flex;
+                align-items: center;
+                align-self: center;
+                gap: $touch-target - $icon-size;
+                height: 0;
+
+                button {
+                    flex: none;
+                    position: relative;
                     min-height: 0;
                     padding: 0;
 
-                    @include text-button;
-                    @include finger-pressable;
+                    color: COLOR.$text-dim;
+
+                    background: none;
+                    border: 0;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: (-$press-above) (-$press-beside) (-$gap);
+                    }
+
+                    &::after {
+                        content: "";
+                        display: block;
+
+                        @include icon(var(--icon), $icon-size);
+                    }
                 }
 
-                &[aria-pressed="true"] {
-                    @include primary-button;
+                .edit {
+                    --icon: #{icon-file("gear")};
+                }
+
+                .save {
+                    --icon: #{icon-file("save")};
+                    color: COLOR.$accent;
+                }
+
+                .cancel {
+                    --icon: #{icon-file("close")};
+                }
+
+                .party {
+                    --icon: #{icon-file("party-orb-dotted")};
+                    color: $not-in-party;
+
+                    &[aria-pressed="true"] {
+                        --icon: #{icon-file("party-orb")};
+                        color: var(--arcana-color);
+                    }
+
+                    @each $candidate in hand, trio {
+                        &[data-candidate="#{$candidate}"] {
+                            --icon: #{icon-file("party-#{$candidate}-dotted")};
+
+                            &[aria-pressed="true"] {
+                                --icon: #{icon-file("party-#{$candidate}")};
+                            }
+                        }
+                    }
                 }
             }
 
@@ -323,6 +366,11 @@ main {
                         justify-content: flex-end;
                     }
 
+                    level,
+                    heart-item {
+                        order: 1;
+                    }
+
                     heart-item item {
                         font-size: $font-size-secondary;
                     }
@@ -348,6 +396,13 @@ main {
                         @include arcana-tag($item-size);
                     }
 
+                    controls {
+                        order: 1;
+                        width: 0;
+                        margin-inline-start: -$header-gap;
+                        translate: $header-gap;
+                    }
+
                     level,
                     heart-item title {
                         font-size: $label-size;
@@ -366,24 +421,9 @@ main {
             align-content: start;
             gap: 10px;
 
-            &:not(.editable) {
-                @include narrower-than(WIDTHS.$tablet-wide) {
-                    grid-template-columns: repeat(5, minmax(0, 1fr));
-                    column-gap: 12px;
-
-                    attribute {
-                        align-items: baseline;
-                        gap: 5px 0;
-                        grid-template:
-                            "acronym value" auto
-                            "bar bar" auto
-                            / 1fr auto;
-                    }
-
-                    bar {
-                        grid-area: bar;
-                    }
-                }
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                column-gap: 12px;
             }
 
             title {
@@ -405,8 +445,17 @@ main {
                 align-items: center;
                 gap: 10px;
 
-                &:has(value.editable) {
-                    grid-template-columns: $name-width 1fr auto;
+                @include narrower-than(WIDTHS.$tablet-wide) {
+                    align-items: baseline;
+                    gap: 5px 0;
+                    grid-template:
+                        "acronym value" auto
+                        "bar bar" auto
+                        / 1fr auto;
+
+                    bar {
+                        grid-area: bar;
+                    }
                 }
 
                 acronym {
