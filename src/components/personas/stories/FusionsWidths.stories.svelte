@@ -158,15 +158,41 @@
             }
         }
 
-        async test_personas_are_centered_in_their_half() {
-            for (const { title, personas } of this.recipes) {
-                // a wrapped name takes all the space in its half
-                const unwrapped = personas.filter((p) => !p.isNameWrapped);
+        async test_operator_is_centered_between_the_cards() {
+            for (const { title, personas, operator } of this.recipes) {
+                const [first, second] = personas;
 
                 await this.subTest(title, async () => {
-                    for (const { spaceBefore, spaceAfter } of unwrapped) {
-                        await expect(spaceBefore).toBeCloseTo(spaceAfter, 0);
-                    }
+                    await expect(operator).toBeRightOf(first.card);
+                    await expect(second.card).toBeRightOf(operator);
+                    await expect(operator).toBeAdjacentTo(first.card);
+                    await expect(operator).toBeAdjacentTo(second.card);
+
+                    await expect(operator).toBeCenteredBetween(
+                        first.card,
+                        second.card,
+                    );
+                });
+            }
+        }
+
+        async test_operators_line_up_down_the_list() {
+            for (const { title, list, operator } of this.recipes) {
+                const [firstRecipe] = findRecipes(list);
+
+                await this.subTest(title, async () => {
+                    await expect(operator).alignedWith(firstRecipe.operator);
+                });
+            }
+        }
+
+        async test_names_are_outside_the_cards() {
+            for (const { title, personas } of this.recipes) {
+                const [first, second] = personas;
+
+                await this.subTest(title, async () => {
+                    await expect(first.card).toBeRightOf(first.name);
+                    await expect(second.name).toBeRightOf(second.card);
                 });
             }
         }
@@ -176,6 +202,16 @@
                 await this.subTest(title, async () => {
                     for (const { name, level } of personas) {
                         await expect(level).toBeBelow(name);
+                    }
+                });
+            }
+        }
+
+        async expectNamesOnOneLine() {
+            for (const { title, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { name } of personas) {
+                        await expect(name).not.toBeWrapped();
                     }
                 });
             }
@@ -205,9 +241,25 @@
         }
     }
 
+    class iPhoneFuseMeTestCase extends FuseMeTestCase {
+        async test_names_fit_on_one_line() {
+            await this.expectNamesOnOneLine();
+        }
+    }
+
+    class iPhoneAsComponentTestCase extends AsComponentTestCase {
+        async test_names_fit_on_one_line() {
+            await this.expectNamesOnOneLine();
+        }
+    }
+
     class iPadTestCase extends PairTestCase {
         get recipes() {
             return [this.fuseMe, this.asComponent].flatMap(findRecipes);
+        }
+
+        async test_names_fit_on_one_line() {
+            await this.expectNamesOnOneLine();
         }
 
         async test_lists_are_side_by_side() {
@@ -248,10 +300,20 @@
             this.element = element;
         }
 
-        get personas() {
-            const elements = [...this.element.children];
+        get list() {
+            return this.element.parentElement;
+        }
 
-            return elements.map((element) => new RecipePersona(element));
+        get personas() {
+            const elements = this.element.querySelectorAll(
+                "ingredient, result",
+            );
+
+            return [...elements].map((element) => new RecipePersona(element));
+        }
+
+        get operator() {
+            return domSearch(this.element, "operator");
         }
 
         get title() {
@@ -277,26 +339,6 @@
         get level() {
             return domSearch(this.element, "level");
         }
-
-        get link() {
-            return domSearch(this.name, "a");
-        }
-
-        get isNameWrapped() {
-            return this.link.getClientRects().length > 1;
-        }
-
-        get spaceBefore() {
-            const { left } = this.element.getBoundingClientRect();
-
-            return this.card.getBoundingClientRect().left - left;
-        }
-
-        get spaceAfter() {
-            const { right } = this.element.getBoundingClientRect();
-
-            return right - this.link.getBoundingClientRect().right;
-        }
     }
 
     function findRecipes(list) {
@@ -321,7 +363,7 @@
     name="iPhone"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    play={storyTest(FuseMeTestCase)}
+    play={storyTest(iPhoneFuseMeTestCase)}
 />
 
 <Story
@@ -341,7 +383,7 @@
     name="iPhone, as a component"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    play={storyTest(AsComponentTestCase)}
+    play={storyTest(iPhoneAsComponentTestCase)}
 />
 
 <Story
@@ -380,7 +422,7 @@
     parameters={everyPersonaShown}
     args={{ persona: longestPair.result }}
     beforeEach={prepareLongestPair}
-    play={storyTest(FuseMeTestCase)}
+    play={storyTest(iPhoneFuseMeTestCase)}
 />
 
 <Story
@@ -400,6 +442,35 @@
     args={{ persona: longestPair.result }}
     beforeEach={prepareLongestPair}
     play={storyTest(FuseMeTestCase)}
+/>
+
+<Story
+    name="iPhone, the longest names as a component"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.partner }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(iPhoneAsComponentTestCase)}
+/>
+
+<Story
+    name="iPad, the longest names as a component"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.partner }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(iPadTestCase)}
+/>
+
+<Story
+    name="computer, the longest names as a component"
+    tags={["!dev", "computer"]}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.partner }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(AsComponentTestCase)}
 />
 
 <Story

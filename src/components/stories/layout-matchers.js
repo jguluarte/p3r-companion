@@ -188,6 +188,21 @@ expect.extend({
         };
     },
 
+    toBeCenteredBetween(element, left, right) {
+        const box = new Box(element);
+        const leftBox = new Box(left);
+        const rightBox = new Box(right);
+
+        const before = box.left - leftBox.right;
+        const after = rightBox.left - box.right;
+        const gaps = `${px(before)} at the left, ${px(after)} at the right`;
+
+        return {
+            pass: Math.abs(before - after) <= HALF_PIXEL,
+            message: () => `${box.name} is off center: ${gaps}`,
+        };
+    },
+
     alignedWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
