@@ -1,4 +1,3 @@
-import { flip } from "svelte/animate";
 import { slide } from "svelte/transition";
 import { SvelteMap } from "svelte/reactivity";
 import { prefersReducedMotion } from "svelte/motion";
@@ -112,10 +111,4 @@ export function collapse(element) {
     if (prefersReducedMotion.current) return { duration: 0 };
 
     return slide(element, { duration: ANIMATION_DURATION });
-}
-
-export function reorder(element, positions) {
-    if (prefersReducedMotion.current) return { duration: 0 };
-
-    return flip(element, positions, { duration: ANIMATION_DURATION });
 }

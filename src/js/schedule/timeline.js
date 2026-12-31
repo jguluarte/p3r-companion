@@ -1,4 +1,4 @@
-import { ACTIVITY_TYPES, TIME_OF_DAY } from "@constants";
+import { TIME_OF_DAY } from "@constants";
 import * as schema from "@js/schedule/schema.js";
 import { activityFactory } from "@js/schedule/activity.js";
 
@@ -48,13 +48,6 @@ export class Timeline {
 
     activityWithId(id) {
         return this.activities.find((activity) => activity.id === id);
-    }
-
-    personasLineBefore(activity) {
-        const { activities } = this;
-        const before = activities.slice(0, activities.indexOf(activity));
-
-        return before.findLast(({ type }) => type === ACTIVITY_TYPES.PERSONA);
     }
 
     get bondRankUps() {
