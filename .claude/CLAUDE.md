@@ -91,6 +91,12 @@ if either changes, and GitHub's four required checks pass on its head:
 `.claude/` changes go straight to main through the admin bypass. A PR never
 does: agents don't use `--admin` or any other bypass to merge one.
 
+## Deploying
+
+Once an approved PR merges, Coder deploys main without waiting for his word:
+"generally safe to just deploy". While he says he's actively playing, deploys
+wait until he's done.
+
 ## Page comments
 
 Justin's comments on the published page come to chat from the watcher. Chat,
