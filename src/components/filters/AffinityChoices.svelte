@@ -24,10 +24,21 @@
         search.add(elements.filter(isChosen), affinity);
         chosen.clear();
     }
+
+    function clear() {
+        search.clear();
+        chosen.clear();
+    }
 </script>
 
 <group role="group" aria-label="Affinities">
-    <header>Affinities</header>
+    <header>
+        Affinities
+
+        {#if search.isOn || chosen.size}
+            <button onclick={clear}>Clear</button>
+        {/if}
+    </header>
 
     <choices>
         {#each elements as element (element)}

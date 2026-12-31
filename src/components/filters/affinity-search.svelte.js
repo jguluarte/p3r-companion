@@ -38,6 +38,12 @@ class AffinityFilter {
 export class AffinitySearch {
     filters = new SvelteSet();
 
+    get isOn() {
+        return this.filters.size > 0;
+    }
+
+    clear = () => this.filters.clear();
+
     affinityTo = (element) => {
         const hasElement = (filter) => filter.has(element);
 

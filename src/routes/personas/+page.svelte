@@ -92,7 +92,7 @@
 <section>
     <header>Personas</header>
 
-    <FilterList bind:this={filterList} found={personas.length}>
+    <FilterList bind:this={filterList} found={personas.length} {filters}>
         <NameSearch filter={nameFilter} />
 
         <SortOrder {sort} {columns} />

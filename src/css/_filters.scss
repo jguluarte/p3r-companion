@@ -149,8 +149,10 @@ filter-list {
             display: flex;
             box-shadow: none;
 
-            heading button {
+            heading button:last-child {
                 visibility: hidden;
+                width: 0;
+                padding: 0;
             }
         }
 
@@ -189,6 +191,10 @@ filter-list {
         }
     }
 
+    heading button {
+        padding-inline: 16px 0;
+    }
+
     found {
         margin-inline: 12px auto;
 
@@ -204,6 +210,28 @@ filter-list {
     sort-order {
         display: grid;
         gap: $choice-gap;
+    }
+
+    header button {
+        $gap-to-choices: $section-label-gap + $choice-gap;
+
+        position: relative;
+        order: 1;
+        min-height: 0;
+        padding: 0;
+
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+
+        @include text-button;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: auto 0 (-$gap-to-choices);
+            height: $touch-target;
+        }
     }
 
     choices {
