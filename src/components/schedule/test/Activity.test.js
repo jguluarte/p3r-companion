@@ -24,9 +24,8 @@ import {
 import Activity from "@components/schedule/activities/Activity.svelte";
 
 const { kazushi, goIntoBookworms } = fixture;
-const chariotRank1 = new model.Social({ ...kazushi, rank: 1 });
 const hierophantRank1 = new model.Social({ ...goIntoBookworms, rank: 1 });
-const bondRankUps = [chariotRank1, hierophantRank1];
+const bondRankUps = [hierophantRank1];
 
 const schedule = fixture.april21.activities;
 const arcanaChart = await loadArcanaChartFromYAML();
@@ -131,7 +130,6 @@ describe("an activity", () => {
     });
 
     test("for a Social Link carries its Arcana for the stylesheet", () => {
-        page.data.game.activities.complete(chariotRank1);
         render(Activity, { props: { activity: fixture.kazushi } });
 
         const name = "chariot Kazushi → chariot 3";
@@ -198,6 +196,14 @@ describe("a Social Link's Arcana tag", () => {
         render(Activity, { props: { activity: hierophantRank1 } });
 
         const name = "hierophant strip mall Go into Bookworms → hierophant 1";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("is shown on a later rank up before its bond is at rank 1", () => {
+        render(Activity, { props: { activity: kazushi } });
+
+        const name = "chariot Kazushi → chariot 3";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -310,8 +316,6 @@ describe("an activity's answers", () => {
 });
 
 describe("a completed activity", () => {
-    beforeEach(() => page.data.game.activities.complete(chariotRank1));
-
     test("shows its first row", () => {
         page.data.game.activities.complete(fixture.kazushi);
         render(Activity, { props: { activity: fixture.kazushi }, context });
@@ -354,7 +358,6 @@ describe("an activity completed on the Schedule", () => {
 
     const getCheckbox = () => screen.getByRole("checkbox", { name });
 
-    beforeEach(() => page.data.game.activities.complete(chariotRank1));
     beforeEach(() => setLessMotion(true));
     beforeEach(() => vi.useFakeTimers());
 

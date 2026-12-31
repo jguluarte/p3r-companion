@@ -21,7 +21,7 @@
     const { story, arcana, flags, steps, trophy } = $derived(activity);
 
     const shouldShowArcanaTag = $derived(
-        activity.rank === 1 || game.hasBond(arcana),
+        activity.hasRankUp || game.hasBond(arcana),
     );
     const tags = $derived(
         activity.tags.filter((tag) => tag !== arcana || shouldShowArcanaTag),
