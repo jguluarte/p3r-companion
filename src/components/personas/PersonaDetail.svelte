@@ -8,6 +8,7 @@
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
+    import * as editable from "./editable/index.js";
     import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
@@ -34,9 +35,30 @@
 
     const showBattle = () => isFusionChosen = false;
     const showFusion = () => isFusionChosen = true;
+
+    let editedPersona = $state();
+    const isEditing = $derived(editedPersona === persona);
+
+    function edit() {
+        editedPersona = persona;
+        showBattle();
+    }
+
+    const finishEditing = () => editedPersona = undefined;
+    const toggleEditing = $derived(isEditing ? finishEditing : edit);
+
+    const save = () => compendium.register(persona, copy);
 </script>
 
-<persona data-arcana={persona.arcana}>
+{#snippet stats()}
+    {#if isEditing}
+        <editable.Stats {persona} {copy} onchange={save} />
+    {:else}
+        <Stats persona={version} />
+    {/if}
+{/snippet}
+
+<persona data-arcana={persona.arcana} class={[isEditing && "editing"]}>
     <identity>
         <header>
             <nameplate>
@@ -44,7 +66,7 @@
                     {persona}
                     {isDefaultShown}
                     canRegister
-                    ontoggle={toggleVersion}
+                    ontoggle={isEditing ? undefined : toggleVersion}
                 />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
@@ -55,7 +77,12 @@
 
             <profile>
                 <arcana>{persona.arcana}</arcana>
-                <level>Level <value>{version.level}</value></level>
+
+                {#if isEditing}
+                    <editable.Level {persona} {copy} onchange={save} />
+                {:else}
+                    <level>Level <value>{version.level}</value></level>
+                {/if}
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -63,11 +90,17 @@
                         <item>{persona.heartItem}</item>
                     </heart-item>
                 {/if}
+
+                {#if !isDefaultShown}
+                    <button aria-pressed={isEditing} onclick={toggleEditing}>
+                        {isEditing ? "Done" : "Edit"}
+                    </button>
+                {/if}
             </profile>
         </header>
 
         {#if useWideLayout}
-            <Stats persona={version} />
+            {@render stats()}
         {/if}
     </identity>
 
@@ -100,13 +133,17 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                <Stats persona={version} />
+                {@render stats()}
             {/if}
 
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 
-            <Moveset {persona} moves={version.moves} />
+            {#if isEditing}
+                <editable.Moveset {persona} {copy} onchange={save} />
+            {:else}
+                <Moveset {persona} moves={version.moves} />
+            {/if}
         </battle>
     {/key}
 

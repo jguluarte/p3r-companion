@@ -59,6 +59,20 @@ export class Persona {
         return [innate, ...levels.values()].flat();
     }
 
+    movesAtLevel(level) {
+        const { innate, levels } = this.moveset;
+        const reached = [...levels].filter(([learnedAt]) => learnedAt <= level);
+
+        return [innate, ...reached.map(([, moves]) => moves)].flat();
+    }
+
+    sortMoves(moves) {
+        const own = this.moves.filter((move) => moves.includes(move));
+        const others = moves.filter((move) => !this.moves.includes(move));
+
+        return [...own, ...others];
+    }
+
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }

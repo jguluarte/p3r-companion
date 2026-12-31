@@ -1,5 +1,5 @@
 <script>
-    let { persona } = $props();
+    let { persona, editable } = $props();
 
     const segments = 10;
 
@@ -17,7 +17,7 @@
     <attribute
         class={[isBest(value) && "highest"]}
         aria-label="{stat}: {value}"
-        role="img"
+        role={editable ? "group" : "img"}
     >
         <acronym>{acronym(stat)}</acronym>
 
@@ -27,11 +27,15 @@
             {/each}
         </bar>
 
-        <value>{value}</value>
+        {#if editable}
+            {@render editable(stat, value)}
+        {:else}
+            <value>{value}</value>
+        {/if}
     </attribute>
 {/snippet}
 
-<stats>
+<stats class={[editable && "editable"]}>
     <title>Stats</title>
 
     {#each persona.stats as [stat, value] (stat)}

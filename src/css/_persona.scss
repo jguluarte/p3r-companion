@@ -1,5 +1,6 @@
 @use "sass:math";
 @use "colors" as COLOR;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "heights" as HEIGHTS;
@@ -97,6 +98,50 @@ main {
             color: COLOR.$text;
         }
 
+        value.editable {
+            @include stepper(input);
+
+            input {
+                padding: 0;
+
+                font: inherit;
+                text-align: center;
+                color: inherit;
+
+                border-radius: 0;
+            }
+        }
+
+        &.editing {
+            $scrolls-when-narrow: "(width < #{WIDTHS.$tablet})";
+            $scrolls-when-short: "(height < #{HEIGHTS.$phone-wide})";
+
+            $done-inset: $page-inset-phone;
+            $done-foot: max($done-inset, env(safe-area-inset-bottom));
+
+            @media #{$scrolls-when-narrow}, #{$scrolls-when-short} {
+                padding-bottom: $touch-target + $done-inset;
+
+                &::after {
+                    content: "";
+                    position: fixed;
+                    z-index: $sticky-tab-layer;
+                    inset: auto 0 0;
+                    height: calc($touch-target + $done-inset + $done-foot);
+
+                    background: COLOR.$app-header;
+                    border-top: $hairline;
+                }
+
+                profile > button {
+                    position: fixed;
+                    z-index: $header-layer;
+                    inset: auto max($done-inset, env(safe-area-inset-right))
+                        $done-foot max($done-inset, env(safe-area-inset-left));
+                }
+            }
+        }
+
         > identity {
             $gap: 8px;
 
@@ -137,6 +182,26 @@ main {
 
                 value {
                     @include figures;
+                }
+
+                &.editable {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+            }
+
+            profile > button {
+                &[aria-pressed="false"] {
+                    min-height: 0;
+                    padding: 0;
+
+                    @include text-button;
+                    @include finger-pressable;
+                }
+
+                &[aria-pressed="true"] {
+                    @include primary-button;
                 }
             }
 
@@ -300,9 +365,24 @@ main {
             align-content: start;
             gap: 10px;
 
-            @include narrower-than(WIDTHS.$tablet-wide) {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-                column-gap: 12px;
+            &:not(.editable) {
+                @include narrower-than(WIDTHS.$tablet-wide) {
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
+                    column-gap: 12px;
+
+                    attribute {
+                        align-items: baseline;
+                        gap: 5px 0;
+                        grid-template:
+                            "acronym value" auto
+                            "bar bar" auto
+                            / 1fr auto;
+                    }
+
+                    bar {
+                        grid-area: bar;
+                    }
+                }
             }
 
             title {
@@ -324,17 +404,8 @@ main {
                 align-items: center;
                 gap: 10px;
 
-                @include narrower-than(WIDTHS.$tablet-wide) {
-                    align-items: baseline;
-                    gap: 5px 0;
-                    grid-template:
-                        "acronym value" auto
-                        "bar bar" auto
-                        / 1fr auto;
-
-                    bar {
-                        grid-area: bar;
-                    }
+                &:has(value.editable) {
+                    grid-template-columns: $name-width 1fr auto;
                 }
 
                 acronym {
@@ -435,13 +506,41 @@ main {
         moveset {
             $learned: [learned] 40px;
             $told: [cost] auto [effect] 1fr;
+            $known: [known] $check-box-size;
+
+            $columns: $learned [name] auto $told;
+            $phone-columns: $learned [name effect] 1fr [cost] auto;
 
             display: grid;
-            grid-template-columns: $learned [name] auto $told;
+            grid-template-columns: $columns;
             column-gap: 14px;
 
             @include narrower-than(WIDTHS.$phone-wide) {
-                grid-template-columns: $learned [name effect] 1fr [cost] auto;
+                grid-template-columns: $phone-columns;
+            }
+
+            &.editable {
+                grid-template-columns: $columns $known;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    grid-template-columns: $phone-columns $known;
+                }
+            }
+
+            search {
+                grid-column: 1 / -1;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                search-field {
+                    flex: 1;
+                }
+
+                known {
+                    @include figures($font-size-compact);
+                    color: COLOR.$text-dim;
+                }
             }
 
             title {
@@ -526,6 +625,28 @@ main {
 
                 description {
                     @include description;
+                }
+
+                label {
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: end;
+
+                    cursor: pointer;
+
+                    &:has(:disabled) {
+                        cursor: default;
+                    }
+                }
+
+                input {
+                    @include check-box;
+                }
+
+                &:has(input:not(:checked)) > :not(label) {
+                    opacity: OPACITY.$muted;
                 }
             }
         }
