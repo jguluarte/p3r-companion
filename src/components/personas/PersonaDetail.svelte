@@ -13,15 +13,17 @@
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
-    let { persona } = $props();
+    let { persona, editedPersona = $bindable() } = $props();
 
     const { game } = page.data;
     const { compendium } = game;
 
     const id = $props.id();
 
+    const isEditing = $derived(editedPersona === persona);
+
     const copy = $derived(compendium.get(persona));
-    let isDefaultShown = $derived(!copy);
+    let isDefaultShown = $derived(!isEditing && !copy);
     const version = $derived(isDefaultShown ? persona : copy);
 
     const toggleVersion = () => isDefaultShown = !isDefaultShown;
@@ -35,9 +37,6 @@
 
     const showBattle = () => isFusionChosen = false;
     const showFusion = () => isFusionChosen = true;
-
-    let editedPersona = $state();
-    const isEditing = $derived(editedPersona === persona);
 
     function edit() {
         editedPersona = persona;

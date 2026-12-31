@@ -1,6 +1,8 @@
 <script module>
     import { expect, userEvent } from "storybook/test";
+    import { addons } from "storybook/preview-api";
     import { defineMeta } from "@storybook/sveltekit";
+    import { UPDATE_STORY_ARGS } from "storybook/internal/core-events";
 
     import { page } from "$app/state";
 
@@ -89,8 +91,10 @@
         await userEvent.click(canvas.getByRole("button", { name }));
     }
 
-    async function pressEdit({ canvas }) {
-        await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+    function updateArgs(storyId, updatedArgs) {
+        const channel = addons.getChannel();
+
+        channel.emit(UPDATE_STORY_ARGS, { storyId, updatedArgs });
     }
 
     async function showsEveryStat({ canvas, canvasElement }) {
@@ -137,6 +141,20 @@
     </Layout>
 {/snippet}
 
+{#snippet renderEditablePage(args, { id })}
+    {const persona = $derived(page.data.personas.get(args.name))}
+
+    <Layout data={page.data}>
+        <PersonaDetail
+            {persona}
+            bind:editedPersona={
+                () => args.editing ? persona : undefined,
+                (edited) => updateArgs(id, { editing: edited === persona })
+            }
+        />
+    </Layout>
+{/snippet}
+
 {#snippet stats(persona)}
     <main>
         <persona data-arcana={persona.arcana}>
@@ -173,8 +191,9 @@
 
 <Story
     name="Edit pressed on the edited copy"
+    args={{ editing: true }}
+    template={renderEditablePage}
     beforeEach={registerEditedCopy}
-    play={pressEdit}
     decorators={[defaultViewport]}
 />
 
