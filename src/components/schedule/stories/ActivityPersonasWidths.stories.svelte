@@ -19,7 +19,7 @@
 
     import {
         loadGame,
-        registering,
+        personas,
         createParameters,
     } from "./ActivityPersonas.stories.svelte";
 
@@ -38,7 +38,7 @@
         }
 
         async test_every_activity_has_a_button() {
-            const { activities } = registering;
+            const { activities } = personas;
             const buttons = this.activities.map(({ button }) => button);
 
             await expect(buttons).toHaveLength(activities.length);
@@ -156,7 +156,7 @@
 
 {#snippet renderDay()}
     <main>
-        <Month days={[registering]} />
+        <Month days={[personas]} />
     </main>
 {/snippet}
 

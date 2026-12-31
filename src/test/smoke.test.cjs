@@ -191,15 +191,15 @@ test.describe("a new game", () => {
     test.describe("showing the ingredients of a Persona to fuse", () => {
         const hasText = "Personas to Fuse";
 
-        let fusion, omoikane, ingredients;
+        let fusions, valkyrie, ingredients;
 
         test.beforeEach(async ({ page }) => {
-            fusion = page.locator("activity", { hasText }).first();
-            omoikane = fusion.getByRole("checkbox", { name: "Omoikane" });
+            fusions = page.locator("activity", { hasText });
+            valkyrie = fusions.getByRole("checkbox", { name: "Valkyrie" });
             ingredients = page.getByRole("dialog");
 
-            await omoikane.tap({ force: true });
-            await expect(ingredients).toHaveAccessibleName("Omoikane");
+            await valkyrie.tap({ force: true });
+            await expect(ingredients).toHaveAccessibleName("Valkyrie");
         });
 
         function recordClick(ingredients) {
@@ -215,11 +215,11 @@ test.describe("a new game", () => {
         }
 
         test("only closes them with a tap on another fusion", async () => {
-            const name = "Jack Frost";
-            const jackFrost = fusion.getByRole("checkbox", { name });
+            const name = "Onmoraki";
+            const onmoraki = fusions.getByRole("checkbox", { name });
             const click = await ingredients.evaluateHandle(recordClick);
 
-            await jackFrost.tap({ force: true });
+            await onmoraki.tap({ force: true });
             const { wereOpenAtClick } = await click.jsonValue();
 
             expect(wereOpenAtClick).toBe(true);
@@ -230,7 +230,7 @@ test.describe("a new game", () => {
             await page.keyboard.press("Escape");
 
             await expect(ingredients).toHaveCount(0);
-            await expect(omoikane).toBeFocused();
+            await expect(valkyrie).toBeFocused();
         });
     });
 

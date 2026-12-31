@@ -24,17 +24,17 @@
     const fusion = findScheduleDay(hasFusions);
 
     const { date, time } = findScheduleEntry(hasFusions);
-    const isOnFusionNight = (entry) =>
+    const isInFusionTimeSlot = (entry) =>
         entry.date.getTime() === date.getTime() && entry.time === time;
 
-    const fusionNight = createScheduleDay(
-        ...scheduleEntries.filter(isOnFusionNight),
+    const fusionTimeSlot = createScheduleDay(
+        ...scheduleEntries.filter(isInFusionTimeSlot),
     );
 
     const showFirstIngredients = (main) =>
         main.querySelector('input[aria-disabled="true"]').click();
 
-    const ingredientsRegistered = { persona: ["Pixie", "Omoikane"] };
+    const ingredientsRegistered = { persona: ["Forneus", "Omoikane"] };
     const omoikaneRegistered = { persona: ["Omoikane"] };
 
     const createParameters = ({ save, day = fusion } = {}) => {
@@ -72,15 +72,15 @@
 </Story>
 
 <Story
-    name="Jack Frost needs 'Pixie' to fuse"
+    name="Valkyrie needs 'Forneus' to fuse"
     parameters={createParameters({
         save: omoikaneRegistered,
-        day: fusionNight,
+        day: fusionTimeSlot,
     })}
     beforeEach={loadGame}
     asChild
 >
     <main {@attach showFirstIngredients}>
-        <Month days={[fusionNight]} />
+        <Month days={[fusionTimeSlot]} />
     </main>
 </Story>

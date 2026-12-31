@@ -5,12 +5,7 @@
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
-    import {
-        scheduleEntries,
-        findScheduleDay,
-        findScheduleEntry,
-        createScheduleDay,
-    } from "@js/schedule/test/fixtures.js";
+    import { findScheduleDay } from "@js/schedule/test/fixtures.js";
 
     import Month from "../Month.svelte";
     import { prepareGame } from "@components/stories/game.js";
@@ -22,25 +17,14 @@
     });
 
     const hasPersonas = (rawActivity) => "personas" in rawActivity;
-    const isCompendiumActivity = (rawActivity) =>
-        hasPersonas(rawActivity) || "fusions" in rawActivity;
 
     const personas = findScheduleDay(hasPersonas);
-
-    const { date } = findScheduleEntry(hasPersonas);
-    const isOnThatNight = (entry) =>
-        entry.date.getTime() === date.getTime() &&
-        isCompendiumActivity(entry.rawActivity);
-
-    const registering = createScheduleDay(
-        ...scheduleEntries.filter(isOnThatNight),
-    );
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
 
     const createParameters = (save) => {
-        const timeline = new Timeline([registering]);
+        const timeline = new Timeline([personas]);
         const page = { data: { timeline } };
 
         return { save, page };
@@ -54,7 +38,7 @@
         await userEvent.click(domSearch(canvasElement, "activity button"));
     };
 
-    export { createParameters, loadGame, registering };
+    export { createParameters, loadGame, personas };
 </script>
 
 <Story name="Default" asChild>
@@ -70,7 +54,7 @@
     asChild
 >
     <main>
-        <Month days={[registering]} />
+        <Month days={[personas]} />
     </main>
 </Story>
 
@@ -81,7 +65,7 @@
     asChild
 >
     <main>
-        <Month days={[registering]} />
+        <Month days={[personas]} />
     </main>
 </Story>
 
@@ -93,6 +77,6 @@
     asChild
 >
     <main>
-        <Month days={[registering]} />
+        <Month days={[personas]} />
     </main>
 </Story>
