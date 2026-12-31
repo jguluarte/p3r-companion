@@ -116,6 +116,11 @@ persona-list {
             }
         }
 
+        &.hidden > name {
+            font-style: italic;
+            color: COLOR.$text-dim;
+        }
+
         tags {
             grid-column: tags;
             display: flex;

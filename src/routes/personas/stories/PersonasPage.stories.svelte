@@ -114,13 +114,15 @@
         await closeFilters(filterList);
     }
 
-    async function switchHiddenPersonasOn(context) {
+    async function switchOn(context, name) {
         const filterList = await openFilters(context);
-        const hidden = { name: "Show hidden Personas" };
 
-        await userEvent.click(filterList.getByRole("switch", hidden));
+        await userEvent.click(filterList.getByRole("switch", { name }));
         await closeFilters(filterList);
     }
+
+    const showAllPersonas = (context) => switchOn(context, "Show all Personas");
+    const showDLCPersonas = (context) => switchOn(context, "Show DLC Personas");
 
     async function pressHiddenPersonas({ canvas }) {
         const hidden = { name: "Show 7 hidden Personas." };
@@ -216,9 +218,16 @@
 <Story name="Learns Dia, weak to fire" play={findDiaLearnersWeakToFire} />
 
 <Story
-    name="player.level = 5; hidden Personas shown from the panel"
+    name="player.level = 5; Show all Personas on"
     parameters={atLevel5}
-    play={switchHiddenPersonasOn}
+    play={showAllPersonas}
+/>
+
+<Story
+    name="player.level = 5, no DLC owned; Show DLC Personas on"
+    parameters={atLevel5}
+    beforeEach={loadGameWithDLC}
+    play={showDLCPersonas}
 />
 
 <Story

@@ -17,14 +17,19 @@
 
     const tags = $derived.by(() => [
         persona.isDLC && _tag("DLC"),
-        isHidden && _tag("Hidden"),
     ].filter(Boolean));
 </script>
 
-<persona data-arcana={persona.arcana}>
+<persona class={{ hidden: isHidden }} data-arcana={persona.arcana}>
     <CompendiumCard {persona} canRegister />
     <level>{persona.level}</level>
-    <name><PersonaLink {persona} /></name>
+    <name>
+        <PersonaLink {persona} />
+
+        {#if isHidden}
+            <hint>Hidden</hint>
+        {/if}
+    </name>
     <arcana>{persona.arcana}</arcana>
 
     <tags>

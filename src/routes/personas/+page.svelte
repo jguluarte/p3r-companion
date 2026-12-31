@@ -41,8 +41,10 @@
     const everyArcana = $derived([...data.arcana.keys()]);
     const sort = $derived(new PersonaSort(everyArcana));
 
-    let shouldShowHidden = $state(false);
-    const showHidden = () => (shouldShowHidden = true);
+    let shouldShowAll = $state(false);
+    let shouldShowDLC = $state(false);
+
+    const showAll = () => (shouldShowAll = true);
 
     let filterList;
     const openFilterList = (event) => filterList.open(event);
@@ -55,15 +57,24 @@
     };
 
     const game = $derived(data.game);
-    const searchable = $derived(
-        shouldShowHidden ? game.allPersonas : game.personas,
-    );
+
+    const isUnavailable = (persona) => !game.areAvailable([persona]);
+
+    const unavailable = $derived(game.allPersonas.filter(isUnavailable));
+    const unownedDLC = $derived(unavailable.filter((persona) => persona.isDLC));
+    const locked = $derived(unavailable.filter((persona) => !persona.isDLC));
+
+    const searchable = $derived([
+        ...game.personas,
+        ...(shouldShowAll ? locked : []),
+        ...(shouldShowDLC ? unownedDLC : []),
+    ]);
     const personas = $derived(
         searchable.filter(isFound).toSorted(sort.compare),
     );
 
     const hiddenCount = $derived(
-        game.allPersonas.filter(isFound).length - personas.length,
+        shouldShowAll ? 0 : locked.filter(isFound).length,
     );
     const personaWord = (count) => (count === 1 ? "Persona" : "Personas");
 
@@ -106,9 +117,15 @@
             {/snippet}
         </Group>
 
-        <ToggleSetting bind:checked={shouldShowHidden}>
-            Show hidden Personas
+        <ToggleSetting bind:checked={shouldShowAll}>
+            Show all Personas
         </ToggleSetting>
+
+        {#if unownedDLC.length}
+            <ToggleSetting bind:checked={shouldShowDLC}>
+                Show DLC Personas
+            </ToggleSetting>
+        {/if}
     </FilterList>
 
     <PersonaList {personas} {sort}>
@@ -119,7 +136,7 @@
         {#snippet hidden()}
             {#if hiddenCount}
                 <hidden>
-                    <button onclick={showHidden}>
+                    <button onclick={showAll}>
                         Show {hiddenCount} hidden {personaWord(hiddenCount)}.
                     </button>
                 </hidden>
