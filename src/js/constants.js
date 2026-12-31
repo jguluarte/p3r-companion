@@ -53,6 +53,9 @@ export const PERSONA_COLUMN = constantFromList(strList("level name arcana"));
 // a sort's direction, in aria-sort's words
 export const SORT = constantFromList(strList("ascending descending"));
 
+// what joins a search's rules, in SVAR's words
+export const GLUE = constantFromList(strList("and or"));
+
 export const FUSION = constantFromList(strList("normal special"));
 
 // prettier-ignore

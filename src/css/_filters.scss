@@ -1,5 +1,4 @@
 @use "colors" as COLOR;
-@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -13,6 +12,8 @@
 @use "icons" as *;
 
 $resistible-elements: 9;
+
+$clear-icon-size: 8px;
 
 button.search {
     display: grid;
@@ -67,10 +68,18 @@ button.search {
     }
 }
 
-filter-summary {
+filter-summary,
+search-sentence {
     grid-area: 2 / 1 / auto / -1;
     display: flex;
     flex-wrap: wrap;
+
+    term {
+        color: COLOR.$accent;
+    }
+}
+
+filter-summary {
     column-gap: 8px;
 
     button {
@@ -89,12 +98,87 @@ filter-summary {
         &::after {
             content: "";
 
-            @include icon(icon-file("close"), 8px);
+            @include icon(icon-file("close"), $clear-icon-size);
+        }
+    }
+}
+
+search-sentence {
+    $clause-height: 28px;
+    $clause-outline: $line-width solid COLOR.$accent;
+    $phrase-inset: 10px;
+
+    letter-spacing: normal;
+    text-transform: none;
+
+    button {
+        min-width: $touch-target;
+        padding: 0;
+
+        font-weight: 400;
+        font-size: $font-size-small;
+
+        background: none;
+        border: 0;
+    }
+
+    [data-glue] {
+        @include text-button;
+    }
+
+    phrase {
+        display: flex;
+    }
+
+    phrase,
+    [data-glue="or"] {
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: calc(($touch-target - $clause-height) / 2) 0;
+
+            border-block: $clause-outline;
+            pointer-events: none;
+        }
+    }
+
+    phrase:first-child::before,
+    [data-glue="and"] + phrase::before {
+        border-inline-start: $clause-outline;
+        border-start-start-radius: $button-radius;
+        border-end-start-radius: $button-radius;
+    }
+
+    phrase:last-child::before,
+    phrase:has(+ [data-glue="and"])::before {
+        border-inline-end: $clause-outline;
+        border-start-end-radius: $button-radius;
+        border-end-end-radius: $button-radius;
+    }
+
+    phrase button:first-child {
+        display: flex;
+        align-items: center;
+        gap: $tag-inset;
+        padding-left: $phrase-inset;
+    }
+
+    phrase button:last-child {
+        display: grid;
+        place-items: center;
+        color: COLOR.$text-dim;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("close"), $clear-icon-size);
         }
     }
 
     term {
-        color: COLOR.$accent;
+        @include tag-words;
     }
 }
 
@@ -153,6 +237,10 @@ filter-list {
                 visibility: hidden;
                 width: 0;
                 padding: 0;
+            }
+
+            > search-sentence {
+                display: none;
             }
         }
 
@@ -259,21 +347,6 @@ filter-list {
             }
         }
 
-        > [data-affinity] {
-            align-content: center;
-            padding-bottom: $chosen-element-inset;
-            opacity: OPACITY.$muted;
-
-            name {
-                display: none;
-            }
-
-            affinity {
-                visibility: visible;
-                letter-spacing: 0.04em;
-            }
-        }
-
         button {
             display: grid;
             place-items: center;
@@ -302,6 +375,10 @@ filter-list {
                 &[aria-pressed="true"] {
                     border-color: transparent;
                     box-shadow: inset 0 0 0 2 * $line-width COLOR.$accent;
+                }
+
+                &.searched name {
+                    color: COLOR.$accent;
                 }
             }
         }
@@ -380,16 +457,10 @@ filter-list {
         }
     }
 
-    group filter-summary {
-        grid-area: auto;
-
-        none {
-            align-content: center;
-            min-height: $touch-target;
-            padding: 0;
-
-            @include field-label;
-        }
+    > search-sentence {
+        flex: none;
+        padding-inline: $tray-inset;
+        border-top: $hairline;
     }
 
     element {

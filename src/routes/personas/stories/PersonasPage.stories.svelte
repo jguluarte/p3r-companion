@@ -112,6 +112,43 @@
         await press(affinities, "resist");
     }
 
+    async function findFireNullOrDrainAndLightResistNullOrDrain(context) {
+        const filterList = await openFilters(context);
+        const affinities = withinAffinities(filterList);
+
+        await press(affinities, "fire");
+        await press(affinities, "null");
+        await press(affinities, "drain");
+
+        await press(affinities, "light");
+        await press(affinities, "resist");
+        await press(affinities, "null");
+        await press(affinities, "drain");
+
+        await closeFilters(filterList);
+    }
+
+    async function switchAndToOr({ canvas }) {
+        await userEvent.click(canvas.getByRole("button", { name: "and" }));
+    }
+
+    async function findWeakToFireOrIce(context) {
+        const filterList = await openFilters(context);
+        const affinities = withinAffinities(filterList);
+
+        await press(affinities, "fire");
+        await press(affinities, "ice");
+        await press(affinities, "weak");
+
+        await closeFilters(filterList);
+        await switchAndToOr(context);
+    }
+
+    async function findWeakToFireOrDiaLearners(context) {
+        await findDiaLearnersWeakToFire(context);
+        await switchAndToOr(context);
+    }
+
     async function findDiaLearners(context) {
         const filterList = await openFilters(context);
 
@@ -251,6 +288,15 @@
     name="Weak to elec and dark, resists fire"
     play={findWeakToElecAndDarkResistingFire}
 />
+
+<Story
+    name="Fire null or drain, and light resist, null or drain"
+    play={findFireNullOrDrainAndLightResistNullOrDrain}
+/>
+
+<Story name="Weak to fire or ice" play={findWeakToFireOrIce} />
+
+<Story name="Weak to fire, or learns Dia" play={findWeakToFireOrDiaLearners} />
 
 <Story
     name="player.level = 5; Show all Personas on"
