@@ -170,10 +170,6 @@ export const havePixieAndNekomata = {
     personas: ["Pixie", "Nekomata"],
 };
 
-export const fuseOmoikane = {
-    fusions: ["Jack Frost", "Omoikane"],
-};
-
 export const april21 = {
     date: new Date("2009-04-21"),
     afternoon: [stayAwake],
@@ -183,11 +179,6 @@ export const april21 = {
 export const april21WithPersonas = {
     ...april21,
     dark_hour: [reachFloor, reachLevel, havePixieAndNekomata],
-};
-
-export const april21WithFusions = {
-    ...april21,
-    dark_hour: [reachFloor, reachLevel, havePixieAndNekomata, fuseOmoikane],
 };
 
 export const april22 = {

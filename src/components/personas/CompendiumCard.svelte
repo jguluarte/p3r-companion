@@ -10,11 +10,14 @@
         ...attributes
     } = $props();
 
-    const { compendium, party } = page.data.game;
+    const { game } = page.data;
+    const { compendium, party } = game;
 
     const isRegistered = $derived(compendium.has(persona));
     const isInParty = $derived(party.has(persona));
-    const isPressable = $derived(isRegistered ? canJoinParty : canRegister);
+    const isPressable = $derived(
+        isRegistered ? canJoinParty : canRegister && game.canRegister(persona)
+    );
 
     const label = $derived.by(() => {
         if (isInParty) return "In party";

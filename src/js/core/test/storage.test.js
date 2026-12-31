@@ -704,7 +704,15 @@ describe("the save file with an account", () => {
         owned_dlc: [],
         last_modified: "2026-12-22T23:40:00.000Z",
     };
-    const accountSave = { ...deviceSave, persona: ["Pixie"] };
+    const accountSave = {
+        ...deviceSave,
+        persona: ["Pixie"],
+        last_modified: "2026-12-21T09:10:00.000Z",
+    };
+    const laterSave = {
+        ...accountSave,
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
 
     const connectAccount = (saved) => {
         const account = { saved, write: vi.fn() };
@@ -748,20 +756,23 @@ describe("the save file with an account", () => {
     });
 
     test("loads saves that differ only in when they were made", async () => {
-        const deviceTime = "2026-12-22T23:40:00.000Z";
-        const accountTime = "2026-12-21T09:10:00.000Z";
-        const laterSave = { ...accountSave, last_modified: deviceTime };
-        const earlierSave = { ...accountSave, last_modified: accountTime };
+        connectAccount(accountSave);
 
         device.write(laterSave);
-
-        const account = connectAccount(earlierSave);
         const { compendium, conflict } = await SaveFile.load();
 
         expect(conflict).toBeNull();
         expect(compendium.has(fixture.pixie)).toBe(true);
+    });
+
+    test("writes neither save when they were made together", async () => {
+        const account = connectAccount(deviceSave);
+
+        device.write(deviceSave);
+        await SaveFile.load();
+
+        expect(device.read()).toEqual(deviceSave);
         expect(account.write).not.toHaveBeenCalled();
-        expect(device.read()).toEqual(laterSave);
     });
 
     test("sends the device's save to an account that holds none", async () => {
@@ -800,7 +811,7 @@ describe("the save file with an account", () => {
     });
 
     test("holds both saves when completed activities differ", async () => {
-        const changedSave = { ...accountSave, log: [buyTakoyaki.id] };
+        const changedSave = { ...laterSave, log: [buyTakoyaki.id] };
 
         connectAccount(accountSave);
 
@@ -812,7 +823,7 @@ describe("the save file with an account", () => {
     });
 
     test("holds both saves when given answers differ", async () => {
-        const changedSave = { ...accountSave, given_answers: [answer.id] };
+        const changedSave = { ...laterSave, given_answers: [answer.id] };
 
         connectAccount(accountSave);
 
@@ -824,7 +835,7 @@ describe("the save file with an account", () => {
     });
 
     test("holds both saves when owned DLC differs", async () => {
-        const changedSave = { ...accountSave, owned_dlc: ["p5r-1"] };
+        const changedSave = { ...laterSave, owned_dlc: ["p5r-1"] };
 
         connectAccount(accountSave);
 
@@ -836,7 +847,7 @@ describe("the save file with an account", () => {
     });
 
     test("holds both saves when all owned DLC differs", async () => {
-        const changedSave = { ...accountSave, has_all_dlc: true };
+        const changedSave = { ...laterSave, has_all_dlc: true };
 
         connectAccount(accountSave);
 
@@ -848,7 +859,7 @@ describe("the save file with an account", () => {
     });
 
     test("holds both saves when the player's level differs", async () => {
-        const changedSave = { ...accountSave, player_level: 7 };
+        const changedSave = { ...laterSave, player_level: 7 };
 
         connectAccount(accountSave);
 
@@ -860,7 +871,7 @@ describe("the save file with an account", () => {
     });
 
     test("loads a save without all owned DLC as one with it off", async () => {
-        const saveWithAllDLCOff = { ...accountSave, has_all_dlc: false };
+        const saveWithAllDLCOff = { ...laterSave, has_all_dlc: false };
 
         connectAccount(accountSave);
 
@@ -871,7 +882,7 @@ describe("the save file with an account", () => {
     });
 
     test("loads a save without a level as one at level 1", async () => {
-        const saveAtLevel1 = { ...accountSave, player_level: 1 };
+        const saveAtLevel1 = { ...laterSave, player_level: 1 };
 
         connectAccount(accountSave);
 
@@ -882,7 +893,7 @@ describe("the save file with an account", () => {
     });
 
     test("loads a save whose level is null as one at level 1", async () => {
-        const saveAtLevel1 = { ...accountSave, player_level: 1 };
+        const saveAtLevel1 = { ...laterSave, player_level: 1 };
 
         connectAccount({ ...accountSave, player_level: null });
 
@@ -916,12 +927,151 @@ describe("the save file with an account", () => {
     test("sends nothing when only completed activities differ", async () => {
         const account = connectAccount(accountSave);
 
-        device.write({ ...accountSave, log: [buyTakoyaki.id] });
+        device.write({ ...laterSave, log: [buyTakoyaki.id] });
         const { activities } = await SaveFile.load();
 
         activities.complete(stayAwake);
 
         expect(account.write).not.toHaveBeenCalled();
+    });
+
+    describe("that holds the newer save", () => {
+        const tenMinutesNewer = {
+            ...accountSave,
+            last_modified: "2026-12-22T23:50:00.000Z",
+        };
+        const anHourNewer = {
+            ...accountSave,
+            last_modified: "2026-12-23T00:40:00.000Z",
+        };
+        const overAnHourNewer = {
+            ...accountSave,
+            last_modified: "2026-12-23T00:40:00.001Z",
+        };
+
+        test("loads the account's save", async () => {
+            connectAccount(tenMinutesNewer);
+
+            device.write(deviceSave);
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.pixie)).toBe(true);
+        });
+
+        test("writes the account's save to the device", async () => {
+            const account = connectAccount(tenMinutesNewer);
+
+            device.write(deviceSave);
+            await SaveFile.load();
+
+            expect(device.read()).toEqual(tenMinutesNewer);
+            expect(account.write).not.toHaveBeenCalled();
+        });
+
+        test("loads the account's save when it is an hour newer", async () => {
+            connectAccount(anHourNewer);
+
+            device.write(deviceSave);
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.pixie)).toBe(true);
+        });
+
+        test("holds both saves when it is over an hour newer", async () => {
+            connectAccount(overAnHourNewer);
+
+            device.write(deviceSave);
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.deviceSave).toEqual(deviceSave);
+            expect(conflict.accountSave).toEqual(overAnHourNewer);
+        });
+
+        test("loads the account's settings when only they differ", async () => {
+            const changedSave = {
+                ...deviceSave,
+                show_completed: true,
+                last_modified: "2026-12-24T09:10:00.000Z",
+            };
+
+            connectAccount(changedSave);
+
+            device.write(deviceSave);
+            const { settings, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(settings.shouldShowCompleted).toBe(true);
+            expect(device.read()).toEqual(changedSave);
+        });
+    });
+
+    describe("that holds the older save", () => {
+        const tenMinutesOlder = {
+            ...accountSave,
+            last_modified: "2026-12-22T23:30:00.000Z",
+        };
+        const anHourOlder = {
+            ...accountSave,
+            last_modified: "2026-12-22T22:40:00.000Z",
+        };
+        const overAnHourOlder = {
+            ...accountSave,
+            last_modified: "2026-12-22T22:39:59.999Z",
+        };
+
+        test("loads the device's save", async () => {
+            connectAccount(tenMinutesOlder);
+
+            device.write(deviceSave);
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.jackFrost)).toBe(true);
+        });
+
+        test("writes the device's save to the account", async () => {
+            const account = connectAccount(tenMinutesOlder);
+
+            device.write(deviceSave);
+            await SaveFile.load();
+
+            expect(device.read()).toEqual(deviceSave);
+            expect(account.write).toHaveBeenCalledWith(deviceSave);
+        });
+
+        test("loads the device's save when it is an hour older", async () => {
+            connectAccount(anHourOlder);
+
+            device.write(deviceSave);
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.jackFrost)).toBe(true);
+        });
+
+        test("holds both saves when it is over an hour older", async () => {
+            connectAccount(overAnHourOlder);
+
+            device.write(deviceSave);
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.deviceSave).toEqual(deviceSave);
+            expect(conflict.accountSave).toEqual(overAnHourOlder);
+        });
+
+        test("loads the device's settings when only they differ", async () => {
+            const changedSave = { ...laterSave, show_completed: true };
+            const account = connectAccount(accountSave);
+
+            device.write(changedSave);
+            const { settings, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(settings.shouldShowCompleted).toBe(true);
+            expect(account.write).toHaveBeenCalledWith(changedSave);
+        });
     });
 });
 

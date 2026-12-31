@@ -59,64 +59,6 @@ describe("the bond rank-ups", () => {
     });
 });
 
-describe("the Personas activity before a fusion", () => {
-    const { havePixie, havePixieAndNekomata, fuseOmoikane } = raw;
-    const april21 = raw.april21.date;
-    const april22 = raw.april22.date;
-
-    const findPersonasActivity = (timeline) =>
-        timeline.personasLineBefore(timeline.activities.at(-1));
-
-    test("is the last one before it, in its time of day", () => {
-        const afternoon = [havePixie];
-        const darkHour = [havePixieAndNekomata, fuseOmoikane];
-        const timeline = Timeline.fromYAML([
-            { date: april21, afternoon, dark_hour: darkHour },
-        ]);
-
-        const activity = findPersonasActivity(timeline);
-
-        expect(activity.personas).toEqual(["Pixie", "Nekomata"]);
-    });
-
-    test("is in an earlier time of day", () => {
-        const afternoon = [havePixie];
-        const timeline = Timeline.fromYAML([
-            { date: april21, afternoon, dark_hour: [fuseOmoikane] },
-        ]);
-
-        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
-    });
-
-    test("is on an earlier day", () => {
-        const timeline = Timeline.fromYAML([
-            { date: april21, dark_hour: [havePixie] },
-            { date: april22, evening: [fuseOmoikane] },
-        ]);
-
-        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
-    });
-
-    test("passes over an earlier fusion", () => {
-        const timeline = Timeline.fromYAML([
-            { date: april21, dark_hour: [havePixie, fuseOmoikane] },
-            { date: april22, evening: [fuseOmoikane] },
-        ]);
-
-        expect(findPersonasActivity(timeline).personas).toEqual(["Pixie"]);
-    });
-
-    test("is missing when no Personas activity comes before it", () => {
-        const timeline = Timeline.fromYAML([
-            { date: april21, dark_hour: [fuseOmoikane, havePixie] },
-        ]);
-
-        const [fusion] = timeline.activities;
-
-        expect(timeline.personasLineBefore(fusion)).toBeUndefined();
-    });
-});
-
 describe("a Day", () => {
     test("is on its date in the game, wherever the player is", () => {
         expect(fixture.april21.date).toEqual(new Date(2009, 3, 21));
