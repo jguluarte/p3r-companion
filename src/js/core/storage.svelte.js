@@ -43,8 +43,26 @@ const isSameSave = (save, other) => {
     );
 };
 
+const HOUR = 60 * 60 * 1000;
+
+const lastModified = (save) => new Date(save.last_modified);
+
+const timeApart = (save, other) => {
+    return Math.abs(lastModified(save) - lastModified(other));
+};
+
+const isNewer = (save, other) => {
+    if (!save) return false;
+    if (!other) return true;
+
+    return lastModified(save) > lastModified(other);
+};
+
 const isConflict = (deviceSave, accountSave) => {
-    return deviceSave && accountSave && !isSameSave(deviceSave, accountSave);
+    if (!deviceSave || !accountSave) return false;
+    if (isSameSave(deviceSave, accountSave)) return false;
+
+    return timeApart(deviceSave, accountSave) > HOUR;
 };
 
 export class Device {
@@ -326,10 +344,13 @@ export class SaveFile {
             return new SaveFile({ save: deviceSave, device, conflict });
         }
 
-        if (!deviceSave && accountSave) device.write(accountSave);
-        if (deviceSave && !accountSave) account?.write(deviceSave);
+        const isAccountNewer = isNewer(accountSave, deviceSave);
+        const isDeviceNewer = isNewer(deviceSave, accountSave);
 
-        const save = deviceSave ?? accountSave;
+        if (isAccountNewer) device.write(accountSave);
+        if (isDeviceNewer) account?.write(deviceSave);
+
+        const save = isAccountNewer ? accountSave : deviceSave;
 
         return new SaveFile({ save, device, account });
     }

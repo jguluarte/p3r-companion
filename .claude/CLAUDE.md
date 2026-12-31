@@ -54,7 +54,10 @@ how he balances working with agents against keeping quality.
 
 Main is the base for all work, and the published page is built from it.
 
-No integration branch is open.
+The `party` integration branch is open, for the Party tab: the Personas he
+carries get a page of their own, "and not occupy space on the personas page".
+The header that makes room for the tab goes in it first. Work that isn't part of
+that still goes to main.
 
 `@storybook/sveltekit` is our own build of 11.1.0 with a fix for the page data,
 in `vendor/` and kept in Git LFS. It goes once a Storybook release has the fix.
