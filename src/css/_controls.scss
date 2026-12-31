@@ -94,6 +94,95 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
+@mixin stepper-button {
+    $chevron-size: 11px;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 0;
+
+    color: rgba(COLOR.$accent, 0.8);
+    background: COLOR.$panel;
+
+    touch-action: manipulation;
+
+    &::before {
+        content: "";
+
+        @include icon(icon-file("chevron-down"), $chevron-size);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0 calc((100% - $touch-target) / 2);
+    }
+
+    @media (hover: hover) {
+        &:enabled:hover {
+            color: COLOR.$accent;
+        }
+    }
+
+    &:enabled:active {
+        color: COLOR.$accent;
+        background: COLOR.$line;
+    }
+
+    &:disabled {
+        color: rgba(COLOR.$text-dim, $disabled-opacity);
+        cursor: default;
+    }
+}
+
+@mixin stepper-segments($value) {
+    $segment-width: 40px;
+
+    button,
+    #{$value} {
+        width: $segment-width;
+        height: $touch-target;
+        border: $line-width solid COLOR.$line;
+    }
+
+    button {
+        @include stepper-button;
+
+        &:first-of-type {
+            order: 1;
+            border-right: 0;
+            border-radius: $button-radius 0 0 $button-radius;
+        }
+
+        &:last-of-type {
+            order: 3;
+            border-left: 0;
+            border-radius: 0 $button-radius $button-radius 0;
+
+            &::before {
+                rotate: 180deg;
+            }
+        }
+    }
+
+    #{$value} {
+        order: 2;
+        display: grid;
+        place-items: center;
+        border-inline: 0;
+        background: COLOR.$background;
+
+        @include date(18px);
+    }
+}
+
+@mixin stepper($value) {
+    display: flex;
+
+    @include stepper-segments($value);
+}
+
 @mixin primary-button {
     color: COLOR.$text-on-fill;
     background: COLOR.$accent;
