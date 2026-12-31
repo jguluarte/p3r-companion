@@ -14,8 +14,8 @@
     const { compendium } = page.data.game;
 
     const isRegistered = $derived(compendium.has(persona));
-    const face = $derived(isDefaultShowing ? "Default" : "Registered");
-    const label = $derived(isRegistered ? face : "Not registered");
+    const version = $derived(isDefaultShowing ? "Default" : "Registered");
+    const label = $derived(isRegistered ? version : "Not registered");
     const isPressable = $derived(isRegistered ? canToggle : canRegister);
 
     let isRegistering = $state(false);
@@ -23,8 +23,8 @@
     export const openPopup = () => (isRegistering = true);
     const closePopup = () => (isRegistering = false);
 
-    const toggleFace = () => (isDefaultShowing = !isDefaultShowing);
-    const press = $derived(isRegistered ? toggleFace : openPopup);
+    const toggleVersion = () => (isDefaultShowing = !isDefaultShowing);
+    const press = $derived(isRegistered ? toggleVersion : openPopup);
 </script>
 
 <compendium-card
