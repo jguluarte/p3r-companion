@@ -20,24 +20,60 @@ class AffinityRule {
     }
 }
 
-export class AffinitySearch {
+class AffinityGroup extends PersonaSearch {
     #search;
-    #groups = $state([new PersonaSearch()]);
 
     constructor(search) {
+        super();
+
         this.#search = search;
     }
 
-    get #current() {
-        return this.#groups.at(-1);
-    }
-
     get elements() {
-        return this.#current.rules.map((rule) => rule.field);
+        return this.rules.map((rule) => rule.field);
     }
 
     get affinities() {
-        return this.#current.rules[0]?.includes ?? [];
+        return this.rules[0]?.includes ?? [];
+    }
+
+    reopen = () => this.#search.reopen(this);
+
+    ruleFor = (element) => this.rules.find((rule) => rule.field === element);
+
+    toggle(affinity) {
+        const others = this.affinities.filter((a) => a !== affinity);
+        const isAdding = !this.affinities.includes(affinity);
+        const affinities = isAdding ? [...others, affinity] : others;
+
+        for (const rule of this.rules) rule.includes = affinities;
+    }
+}
+
+export class AffinitySearch {
+    #search;
+    #open = $state();
+
+    constructor(search) {
+        this.#search = search;
+        this.#open = new AffinityGroup(this);
+    }
+
+    get #groups() {
+        const isMine = (group) => group instanceof AffinityGroup;
+        const searched = this.#search.rules.filter(isMine);
+
+        return searched.includes(this.#open)
+            ? searched
+            : [...searched, this.#open];
+    }
+
+    get elements() {
+        return this.#open.elements;
+    }
+
+    get affinities() {
+        return this.#open.affinities;
     }
 
     get canClear() {
@@ -46,32 +82,51 @@ export class AffinitySearch {
 
     clear = () => {
         this.#groups.forEach((group) => this.#search.remove(group));
-        this.#groups = [new PersonaSearch()];
+        this.#open = new AffinityGroup(this);
     };
 
-    hasElement = (element) => this.elements.includes(element);
+    isPressed = (element) => this.elements.includes(element);
 
     hasAffinity = (affinity) => this.affinities.includes(affinity);
 
-    toggleElement = (element) => {
-        if (this.affinities.length) this.#groups.push(new PersonaSearch());
+    affinitiesTo = (element) => {
+        const rule = this.#groupWith(element)?.ruleFor(element);
 
-        const group = this.#current;
-        const rule = group.rules.find((r) => r.field === element);
+        return rule?.includes ?? [];
+    };
 
-        rule ? group.remove(rule) : group.rules.push(new AffinityRule(element));
+    reopen(group) {
+        this.#open = group;
+    }
+
+    press = (element) => {
+        const group = this.#groupWith(element);
+
+        if (!group) return this.#add(element);
+        if (group !== this.#open) return this.reopen(group);
+
+        group.remove(group.ruleFor(element));
+
+        if (group.isEmpty) this.#search.remove(group);
     };
 
     toggleAffinity = (affinity) => {
-        const group = this.#current;
-        const others = this.affinities.filter((a) => a !== affinity);
-        const isAdding = !this.hasAffinity(affinity);
-        const affinities = isAdding ? [...others, affinity] : others;
+        const group = this.#open;
 
-        for (const rule of group.rules) rule.includes = affinities;
+        group.toggle(affinity);
 
-        if (affinities.length === 0) return this.#search.remove(group);
+        if (group.affinities.length === 0) return this.#search.remove(group);
 
         this.#search.add(group);
     };
+
+    #groupWith(element) {
+        return this.#groups.find((group) => group.ruleFor(element));
+    }
+
+    #add(element) {
+        if (this.affinities.length) this.#open = new AffinityGroup(this);
+
+        this.#open.rules.push(new AffinityRule(element));
+    }
 }

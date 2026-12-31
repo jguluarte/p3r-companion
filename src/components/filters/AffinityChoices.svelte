@@ -20,12 +20,21 @@
 
     <choices>
         {#each elements as element (element)}
+            {const asked = $derived(search.affinitiesTo(element))}
+
             <button
-                aria-pressed={search.hasElement(element)}
-                onclick={() => search.toggleElement(element)}
+                aria-pressed={search.isPressed(element)}
+                onclick={() => search.press(element)}
             >
                 <element data-element={element}>
                     <name>{element}</name>
+
+                    <stamps>
+                        {#each asked as affinity (affinity)}
+                            <stamp data-affinity={affinity} title={affinity}>
+                            </stamp>
+                        {/each}
+                    </stamps>
                 </element>
             </button>
         {/each}

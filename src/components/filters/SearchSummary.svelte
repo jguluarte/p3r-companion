@@ -23,6 +23,6 @@
             </button>
         {/each}
 
-        <SearchGroups {search} />
+        <SearchGroups {search} {open} />
     </filter-summary>
 {/if}
