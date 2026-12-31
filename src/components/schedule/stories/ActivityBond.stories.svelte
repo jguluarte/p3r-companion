@@ -30,15 +30,26 @@
     const defaultDay = findBondDay(({ rank, answers }) => !rank && !answers);
     const rankUp = findBondDay(({ rank, answers }) => rank && !answers);
 
-    const april25 = new Date("2009-04-25");
-
-    const isApril25Bond = ({ date, rawActivity }) =>
-        date.getTime() === april25.getTime() && isBond(rawActivity);
-
-    const hierophantDay = createScheduleDay(
-        ...scheduleEntries.filter(isApril25Bond),
+    const bondEntries = scheduleEntries.filter(({ rawActivity }) =>
+        isBond(rawActivity),
     );
+
+    const createBondDay = (date) => {
+        const isOnDate = (entry) => entry.date.getTime() === date.getTime();
+
+        return createScheduleDay(...bondEntries.filter(isOnDate));
+    };
+
+    const april25 = createBondDay(new Date("2009-04-25"));
+    const april26 = createBondDay(new Date("2009-04-26"));
+    const hierophantDays = [april25, april26];
+
+    const hierophantRank1 = april25.activities.find(({ rank }) => rank === 1);
+
     const noBondsShown = { save: { show_all_social: false } };
+    const hierophantBond = {
+        save: { show_all_social: false, log: [hierophantRank1.id] },
+    };
 
     const answers = findBondDay(({ answers }) => answers);
     const [activity] = answers.activities;
@@ -53,8 +64,13 @@
 <Story name="Rank up" args={{ days: [rankUp] }} />
 <Story
     name="!game.hasBond('hierophant')"
-    args={{ days: [hierophantDay] }}
+    args={{ days: hierophantDays }}
     parameters={noBondsShown}
+/>
+<Story
+    name="game.bond('hierophant') === 1"
+    args={{ days: hierophantDays }}
+    parameters={hierophantBond}
 />
 <Story name="Answers" args={{ days: [answers] }} />
 <Story

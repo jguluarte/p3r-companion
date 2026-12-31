@@ -1,6 +1,7 @@
 <script>
     import { page } from "$app/state";
     import { getContext } from "svelte";
+    import { ACTIVITY_TYPES } from "@constants";
 
     import Tags from "./Tags.svelte";
     import Steps from "./Steps.svelte";
@@ -21,10 +22,13 @@
     const { story, arcana, flags, steps, trophy } = $derived(activity);
 
     const shouldShowArcanaTag = $derived(
-        activity.rank === 1 || game.hasBond(arcana),
+        activity.hasRankUp || game.hasBond(arcana),
+    );
+    const bondTag = $derived(
+        shouldShowArcanaTag ? arcana : ACTIVITY_TYPES.SOCIAL,
     );
     const tags = $derived(
-        activity.tags.filter((tag) => tag !== arcana || shouldShowArcanaTag),
+        activity.tags.map((tag) => (tag === arcana ? bondTag : tag)),
     );
 
     // svelte-ignore state_referenced_locally

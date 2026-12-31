@@ -26,6 +26,7 @@ import Activity from "@components/schedule/activities/Activity.svelte";
 const { kazushi, goIntoBookworms } = fixture;
 const chariotRank1 = new model.Social({ ...kazushi, rank: 1 });
 const hierophantRank1 = new model.Social({ ...goIntoBookworms, rank: 1 });
+const hierophantRank2 = new model.Social({ ...goIntoBookworms, rank: 2 });
 const bondRankUps = [chariotRank1, hierophantRank1];
 
 const schedule = fixture.april21.activities;
@@ -186,10 +187,10 @@ describe("an activity", () => {
 });
 
 describe("a Social Link's Arcana tag", () => {
-    test("is left out before its bond is at rank 1", () => {
+    test("is a social tag before its bond is at rank 1", () => {
         render(Activity, { props: { activity: goIntoBookworms } });
 
-        const name = "strip mall Go into Bookworms";
+        const name = "social strip mall Go into Bookworms";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
@@ -198,6 +199,14 @@ describe("a Social Link's Arcana tag", () => {
         render(Activity, { props: { activity: hierophantRank1 } });
 
         const name = "hierophant strip mall Go into Bookworms → hierophant 1";
+
+        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
+    });
+
+    test("is shown on a later rank up before its bond is at rank 1", () => {
+        render(Activity, { props: { activity: hierophantRank2 } });
+
+        const name = "hierophant strip mall Go into Bookworms → hierophant 2";
 
         expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
     });
