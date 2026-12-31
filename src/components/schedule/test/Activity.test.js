@@ -696,13 +696,13 @@ describe("an activity's own Show completed", () => {
         expect(screen.queryByRole("button")).toBeNull();
     });
 
-    test("shows the registered Personas last", async () => {
+    test("shows the registered Personas in their places", async () => {
         page.data.game.compendium.register(pixie);
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
 
     test("reads Hide completed while it shows them", async () => {
@@ -721,22 +721,6 @@ describe("an activity showing its completed Personas", () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
-    test("moves a checked one last once the delay ends", async () => {
-        const names = ["Pixie", "Nekomata", "Omoikane"];
-        const [activity] = fixture.createDay({ personas: names }).activities;
-
-        page.data.game.compendium.register(personas.get("Omoikane"));
-        render(Activity, { props: { activity }, context });
-        await fireEvent.click(screen.getByRole("button", showCompleted));
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-        expect(listNames()).toEqual(["Pixie", "Nekomata", "Omoikane"]);
-
-        await vi.advanceTimersByTimeAsync(1);
-        expect(listNames()).toEqual(["Nekomata", "Pixie", "Omoikane"]);
-    });
-
     test("loses its button once its only one is cleared", async () => {
         const activity = fixture.havePixieAndNekomata;
 
@@ -745,10 +729,8 @@ describe("an activity showing its completed Personas", () => {
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
-        await vi.advanceTimersByTimeAsync(1);
         expect(screen.queryByRole("button")).toBeNull();
     });
 });
@@ -761,60 +743,25 @@ describe("the Personas on an activity, with completed shown", () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
-    test("are in the activity's order", () => {
+    test("are in ascending level order", () => {
+        const names = ["Jack Frost", "Pixie", "Silky"];
+        const [activity] = fixture.createDay({ personas: names }).activities;
+
         render(Activity, { props: { activity }, context });
 
-        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+        expect(listNames()).toEqual(["Pixie", "Silky", "Jack Frost"]);
     });
 
-    test("have the registered ones last", () => {
-        page.data.game.compendium.register(pixie);
+    test("go by name where their levels are equal", () => {
+        const names = ["Omoikane", "Forneus"];
+        const [activity] = fixture.createDay({ personas: names }).activities;
+
         render(Activity, { props: { activity }, context });
 
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+        expect(listNames()).toEqual(["Forneus", "Omoikane"]);
     });
 
-    test("stay in place until the delay after a check ends", async () => {
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-
-        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
-    });
-
-    test("move a checked one last once the delay ends", async () => {
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
-
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
-    });
-
-    test("stay in place when a check is undone in time", async () => {
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY / 2);
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
-
-        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
-    });
-
-    test("stay in place until the delay after a clear ends", async () => {
-        page.data.game.compendium.register(pixie);
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
-    });
-
-    test("move a cleared one back once the delay ends", async () => {
-        page.data.game.compendium.register(pixie);
+    test("stay in place once one is registered", async () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());

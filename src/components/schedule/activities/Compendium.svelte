@@ -5,11 +5,7 @@
     import Persona from "./Persona.svelte";
     import GenericActivity from "./Generic.svelte";
     import ShowCompleted from "../ShowCompleted.svelte";
-    import {
-        CompletedFilter,
-        collapse,
-        reorder,
-    } from "../completed-filter.svelte.js";
+    import { CompletedFilter, collapse } from "../completed-filter.svelte.js";
 
     let { activity } = $props();
 
@@ -29,13 +25,14 @@
 
     const inCompendium = (persona) => compendium.has(persona);
     const isAcquired = (persona) => acquired.includes(persona);
-    const acquiredLast = (a, b) => isAcquired(a) - isAcquired(b);
 
     const shouldShow = (persona) =>
         !isAcquired(persona) || showAcquired || shouldShowCompleted(activity);
 
+    const byLevel = (a, b) => a.level - b.level || a.name.localeCompare(b.name);
+
     const personas = $derived(
-        activity.personas.map(byName).filter(shouldShow).toSorted(acquiredLast)
+        activity.personas.map(byName).filter(shouldShow).toSorted(byLevel)
     );
 
     $effect.pre(() => {
@@ -63,11 +60,7 @@
 
     <personas {onchange}>
         {#each personas as persona (persona.name)}
-            <persona
-                data-arcana={persona.arcana}
-                animate:reorder
-                out:collapse
-            >
+            <persona data-arcana={persona.arcana} out:collapse>
                 <Persona {persona} />
             </persona>
         {/each}

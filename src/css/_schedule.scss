@@ -24,10 +24,6 @@ $completed-line-zoom: 0.75;
     }
 }
 
-@mixin stays-in-flow {
-    position: static !important;
-}
-
 @function typed($types) {
     $choices: ();
 
@@ -471,8 +467,6 @@ month {
 
         persona {
             display: grid;
-
-            @include stays-in-flow;
 
             label {
                 align-items: center;
