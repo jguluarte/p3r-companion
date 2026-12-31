@@ -4,7 +4,6 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "controls" as *;
-@use "icons" as *;
 
 $tray-width: 380px;
 
@@ -13,24 +12,10 @@ $group-gap: 16px;
 app-header {
     button.settings {
         $drawing-size: 22px;
-        $icon: icon-file("settings");
 
-        display: grid;
-        place-items: center;
-        width: $touch-target;
+        @include icon-button("settings", $drawing-size);
         margin-left: calc(($drawing-size - $touch-target) / 2);
-        padding: 0;
-
         color: COLOR.$text-dim;
-
-        background: none;
-        border: 0;
-
-        &::before {
-            content: "";
-
-            @include icon($icon, $drawing-size);
-        }
 
         &:hover,
         &[aria-expanded="true"] {

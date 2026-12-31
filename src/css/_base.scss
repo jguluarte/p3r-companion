@@ -84,7 +84,7 @@ dropdown {
     outline-offset: $highlight;
 }
 
-:is(nav a, columns button):focus-visible {
+:is(nav a, nav button, columns button):focus-visible {
     outline-offset: -$highlight;
 }
 

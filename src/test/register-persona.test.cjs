@@ -39,8 +39,8 @@ test.describe("registering a Persona from the list, on a phone", () => {
     }) => {
         const card = page.getByRole("button", { name: "Jack Frost" });
         const popup = page.getByRole("dialog");
-        const skills = page.getByRole("link", { name: "Skills" });
-        const { x, y } = await skills.boundingBox();
+        const social = page.getByRole("link", { name: "Social" });
+        const { x, y } = await social.boundingBox();
 
         await card.tap();
         await expect(popup).toBeVisible();

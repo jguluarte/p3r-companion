@@ -87,7 +87,8 @@
         }
 
         async test_name_fits_between_the_level_and_the_tabs() {
-            const tabs = this.header.querySelectorAll("tab");
+            const nav = domSearch(this.header, "nav");
+            const tabs = within(nav).getAllByRole("link");
 
             await expectTextToFit(this.name, { element: this.header });
             await expectDiscreteBoundaries(
