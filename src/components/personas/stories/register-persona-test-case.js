@@ -14,6 +14,14 @@ export class RegisterPersonaTestCase extends TestCase {
         this.buttons = [...this.popup.querySelectorAll("button")];
     }
 
+    async test_popup_has_the_same_font_as_the_body() {
+        const popup = getComputedStyle(this.popup);
+        const body = getComputedStyle(document.body);
+
+        await expect(popup.font).toBe(body.font);
+        await expect(popup.letterSpacing).toBe(body.letterSpacing);
+    }
+
     async test_title_and_buttons_fit_in_the_popup() {
         for (const element of [this.title, ...this.buttons]) {
             await this.subTest(element.textContent, async () => {

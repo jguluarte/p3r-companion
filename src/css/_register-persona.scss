@@ -1,4 +1,5 @@
 @use "layout" as *;
+@use "type" as *;
 @use "controls" as *;
 
 dialog {
@@ -6,6 +7,7 @@ dialog {
     padding: 0;
     overflow: visible;
 
+    @include body-text;
     letter-spacing: normal;
     pointer-events: auto;
 

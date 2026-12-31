@@ -21,6 +21,10 @@ $font-size-small: 13px;
 
 $body-line-height: 1.45;
 
+@mixin body-text {
+    font: #{$font-size-primary}/#{$body-line-height} $sans;
+}
+
 @mixin page-title {
     font: 700 34px/1.1 $serif;
     letter-spacing: 0.005em;
