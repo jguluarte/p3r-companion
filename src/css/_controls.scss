@@ -16,6 +16,9 @@ $input-inset: 10px;
 $input-icon-size: 14px;
 $input-margin: calc(($touch-target - $input-height) / 2);
 
+$stepper-segment-width: 40px;
+$stepper-chevron-size: 11px;
+
 @mixin check-box($size: $check-box-size) {
     appearance: none;
     flex: none;
@@ -91,6 +94,78 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     &:disabled {
         cursor: default;
         opacity: $disabled-opacity;
+    }
+}
+
+@mixin stepper($value) {
+    button,
+    #{$value} {
+        width: $stepper-segment-width;
+        height: $touch-target;
+        border: $line-width solid COLOR.$line;
+    }
+
+    button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding: 0;
+
+        color: rgba(COLOR.$accent, 0.8);
+        background: COLOR.$panel;
+
+        touch-action: manipulation;
+
+        &::before {
+            content: "";
+
+            @include icon(icon-file("chevron-down"), $stepper-chevron-size);
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0 calc((100% - $touch-target) / 2);
+        }
+
+        &:first-of-type {
+            border-right: 0;
+            border-radius: $button-radius 0 0 $button-radius;
+        }
+
+        &:last-of-type {
+            border-left: 0;
+            border-radius: 0 $button-radius $button-radius 0;
+
+            &::before {
+                rotate: 180deg;
+            }
+        }
+
+        @media (hover: hover) {
+            &:enabled:hover {
+                color: COLOR.$accent;
+            }
+        }
+
+        &:enabled:active {
+            color: COLOR.$accent;
+            background: COLOR.$line;
+        }
+
+        &:disabled {
+            color: rgba(COLOR.$text-dim, $disabled-opacity);
+            cursor: default;
+        }
+    }
+
+    #{$value} {
+        display: grid;
+        place-items: center;
+        border-inline: 0;
+        background: COLOR.$background;
+
+        @include date(18px);
     }
 }
 
