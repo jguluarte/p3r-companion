@@ -5,11 +5,14 @@
 
     let { persona, canRegister = false, ...attributes } = $props();
 
-    const { compendium } = page.data.game;
+    const { game } = page.data;
+    const { compendium } = game;
 
     const isRegistered = $derived(compendium.has(persona));
     const label = $derived(isRegistered ? "Registered" : "Not registered");
-    const isPressable = $derived(canRegister && !isRegistered);
+    const isPressable = $derived(
+        canRegister && !isRegistered && game.canRegister(persona)
+    );
 
     let isRegistering = $state(false);
 

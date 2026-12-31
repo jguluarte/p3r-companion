@@ -1,3 +1,4 @@
+import { tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
     cleanup,
@@ -7,7 +8,7 @@ import {
     within,
 } from "@testing-library/svelte";
 
-import { MAX_RANK } from "@constants";
+import { MAX_RANK, MAX_LEVEL } from "@constants";
 
 import { Game } from "@js/core/game.svelte.js";
 import { personas, pixie } from "@js/persona/test/fixtures.js";
@@ -37,6 +38,7 @@ let context;
 
 beforeEach(() => (page.data.personas = personas));
 beforeEach(() => (page.data.game = new Game({ schedule, bondRankUps })));
+beforeEach(() => (page.data.game.player.level = MAX_LEVEL));
 beforeEach(() => (context = filterContext(page.data.game)));
 
 afterEach(cleanup);
@@ -585,6 +587,49 @@ describe("a Persona's checkbox", () => {
         await fireEvent.click(checkboxes[0]);
 
         expect(checkboxes[1].checked).toBe(true);
+    });
+});
+
+describe("a Persona above the player's level", () => {
+    const activity = fixture.havePixieAndNekomata;
+
+    beforeEach(() => (page.data.game.player.level = 2));
+
+    test("keeps its place on its activity", () => {
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+    });
+
+    test("can't be registered", () => {
+        render(Activity, { props: { activity }, context });
+
+        expect(getPixieCheckbox().disabled).toBe(false);
+        expect(getNekomataCheckbox().disabled).toBe(true);
+    });
+
+    test("can be registered once the player reaches its level", async () => {
+        render(Activity, { props: { activity }, context });
+
+        page.data.game.player.level = 3;
+        await tick();
+
+        expect(getNekomataCheckbox().disabled).toBe(false);
+    });
+
+    test("can be unregistered", async () => {
+        const nekomata = personas.get("Nekomata");
+        const { compendium, settings } = page.data.game;
+
+        settings.shouldShowCompleted = true;
+        compendium.register(nekomata);
+        render(Activity, { props: { activity }, context });
+
+        expect(getNekomataCheckbox().checked).toBe(true);
+
+        await fireEvent.click(getNekomataCheckbox());
+
+        expect(compendium.has(nekomata)).toBe(false);
     });
 });
 

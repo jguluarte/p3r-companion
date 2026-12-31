@@ -3,7 +3,10 @@
 
     let { persona } = $props();
 
-    const { compendium } = page.data.game;
+    const { game } = page.data;
+    const { compendium } = game;
+
+    const isRegistered = $derived(compendium.has(persona));
 
     function onchange(event) {
         const { checked } = event.currentTarget;
@@ -14,6 +17,7 @@
 
 <input
     type="checkbox"
-    checked={compendium.has(persona)}
+    checked={isRegistered}
+    disabled={!isRegistered && !game.canRegister(persona)}
     {onchange}
 />

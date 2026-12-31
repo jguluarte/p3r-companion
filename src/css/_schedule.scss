@@ -482,6 +482,11 @@ month {
                     @include field-label;
                     white-space: nowrap;
                 }
+
+                &:has(input:disabled) a {
+                    font-style: italic;
+                    color: COLOR.$text-dim;
+                }
             }
 
             text {

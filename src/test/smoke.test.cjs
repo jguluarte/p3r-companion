@@ -45,6 +45,7 @@ test.describe("a new game", () => {
             return names.length > 0 && names;
         };
 
+        await reachLevel(page, 8);
         for (const checkbox of checkboxes) await checkbox.check();
         await expect(personas).toHaveCount(checkboxes.length);
 
@@ -280,6 +281,7 @@ test.describe("a new game", () => {
                 );
             };
 
+            await reachLevel(page, 2);
             await pixie.check();
 
             const collapse = await page.waitForFunction(measureCollapse);

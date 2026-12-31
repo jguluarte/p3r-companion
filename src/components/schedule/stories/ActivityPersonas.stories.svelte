@@ -21,6 +21,7 @@
 
     const pixieRegistered = { persona: ["Pixie"] };
     const pixieShown = { ...pixieRegistered, show_completed: true };
+    const atLevel7 = { player_level: 7 };
 
     const createParameters = (save) => {
         const timeline = new Timeline([personasDay]);
@@ -39,6 +40,17 @@
 </script>
 
 <Story name="Default" asChild>
+    <main>
+        <Month days={[personasDay]} />
+    </main>
+</Story>
+
+<Story
+    name="player.level = 7;"
+    parameters={createParameters(atLevel7)}
+    beforeEach={loadGame}
+    asChild
+>
     <main>
         <Month days={[personasDay]} />
     </main>
