@@ -123,6 +123,35 @@ main {
                 }
             }
 
+            carried-mark {
+                position: relative;
+                align-self: center;
+                margin-left: auto;
+
+                @include tag;
+                color: $slot-color;
+
+                box-shadow: none;
+                outline: $line-width dashed $slot-color;
+                outline-offset: -$line-width;
+
+                &[data-carried="true"] {
+                    color: COLOR.$text-on-fill;
+
+                    background: var(--arcana-color);
+                    outline: none;
+                }
+
+                button {
+                    position: absolute;
+                    inset: calc((100% - $touch-target) / 2) 0;
+                    padding: 0;
+
+                    background: none;
+                    border: 0;
+                }
+            }
+
             name {
                 overflow-wrap: break-word;
             }
@@ -132,11 +161,57 @@ main {
                 flex-wrap: wrap;
             }
 
+            showing {
+                $close-size: 10px;
+
+                gap: $tag-inset;
+
+                @include tag;
+
+                button {
+                    position: relative;
+                    min-height: 0;
+                    padding: 0;
+
+                    color: inherit;
+
+                    background: none;
+                    border: 0;
+
+                    &::before {
+                        content: "";
+                        display: block;
+
+                        @include icon(icon-file("close"), $close-size);
+                    }
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        inset: calc(($close-size - $touch-target) / 2);
+                    }
+                }
+            }
+
             level {
                 @include field-label;
 
                 value {
                     @include figures;
+                }
+
+                &:has(> button) {
+                    align-items: center;
+
+                    @include stepper(value);
+
+                    button:first-of-type {
+                        margin-left: $gap;
+                    }
+
+                    value.entered {
+                        color: COLOR.$accent;
+                    }
                 }
             }
 
@@ -195,7 +270,16 @@ main {
                 }
 
                 nameplate {
+                    display: grid;
+                    grid-template-columns: auto minmax(0, 1fr);
+                    row-gap: $row-gap;
                     font-size: $name-minimum-size;
+                }
+
+                carried-mark {
+                    grid-column: 1 / -1;
+                    justify-self: start;
+                    margin-left: 0;
                 }
 
                 profile {
@@ -373,6 +457,74 @@ main {
                         font-weight: 700;
                     }
                 }
+
+                &:has(> button) {
+                    @include wider-than(WIDTHS.$tablet-wide) {
+                        grid-template-columns: $name-width 1fr repeat(3, auto);
+                        column-gap: 0;
+
+                        @include stepper-segments(value);
+
+                        bar {
+                            margin-inline: 10px;
+                        }
+                    }
+
+                    @include narrower-than(WIDTHS.$tablet-wide) {
+                        $inset: 8px;
+
+                        overflow: hidden;
+
+                        background: COLOR.$background;
+                        border: $hairline;
+                        border-radius: $button-radius;
+
+                        acronym {
+                            grid-area: acronym;
+                            padding-left: $inset;
+                        }
+
+                        value {
+                            grid-area: value;
+                            padding-right: $inset;
+                        }
+
+                        bar {
+                            margin-inline: $inset;
+                        }
+
+                        button {
+                            @include stepper-button;
+                            border: 0;
+                            border-radius: 0;
+
+                            &:first-of-type {
+                                grid-area: lower;
+                                border-top: $hairline;
+                            }
+
+                            &:last-of-type {
+                                grid-area: raise;
+                                border-bottom: $hairline;
+
+                                &::before {
+                                    rotate: 180deg;
+                                }
+                            }
+                        }
+
+                        grid-template:
+                            "raise raise" #{$touch-target}
+                            "acronym value" auto
+                            "bar bar" auto
+                            "lower lower" #{$touch-target}
+                            / 1fr auto;
+                    }
+
+                    value.entered {
+                        color: COLOR.$accent;
+                    }
+                }
             }
         }
 
@@ -435,13 +587,25 @@ main {
         moveset {
             $learned: [learned] 40px;
             $told: [cost] auto [effect] 1fr;
+            $told-on-phone: [name effect] 1fr [cost] auto;
+
+            $cell-gap: 14px;
+            $forget: [forget] calc($touch-target - $cell-gap);
 
             display: grid;
             grid-template-columns: $learned [name] auto $told;
-            column-gap: 14px;
+            column-gap: $cell-gap;
 
             @include narrower-than(WIDTHS.$phone-wide) {
-                grid-template-columns: $learned [name effect] 1fr [cost] auto;
+                grid-template-columns: $learned $told-on-phone;
+            }
+
+            &:has(> move > button) {
+                grid-template-columns: $learned [name] auto $told $forget;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    grid-template-columns: $learned $told-on-phone $forget;
+                }
             }
 
             title {
@@ -526,6 +690,71 @@ main {
 
                 description {
                     @include description;
+                }
+            }
+
+            > move > button {
+                position: absolute;
+                inset: 0 0 0 auto;
+                display: grid;
+                place-items: center;
+                width: $touch-target;
+                padding: 0;
+
+                color: COLOR.$text-faint;
+
+                background: none;
+                border: 0;
+
+                &::before {
+                    content: "";
+
+                    @include icon(icon-file("close"), 12px);
+                }
+
+                &:active {
+                    color: COLOR.$text-bright;
+                }
+            }
+
+            new-move {
+                $header-gap: 12px;
+
+                @include standard-grid;
+
+                search-field {
+                    grid-column: name / -1;
+                    margin-right: $input-margin;
+                }
+
+                input {
+                    scroll-margin-top: calc(
+                        var(--header-height) + $touch-target + $header-gap
+                    );
+                }
+
+                move {
+                    &::before {
+                        content: "";
+                        grid-column: learned;
+                        justify-self: end;
+
+                        @include icon(icon-file("plus"), 12px);
+                        color: COLOR.$text-dim;
+                    }
+
+                    &:has(button:active) {
+                        background: COLOR.$app-header;
+                    }
+                }
+
+                button {
+                    position: absolute;
+                    inset: 0;
+
+                    background: none;
+                    border: 0;
+                    border-radius: 0;
                 }
             }
         }

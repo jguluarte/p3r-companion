@@ -76,4 +76,15 @@ class Moveset {
             this.levels.set(Number(level), names);
         }
     }
+
+    learnedAt(level) {
+        return this.levels.get(level) ?? [];
+    }
+
+    knownAt(level) {
+        const reached = [...this.levels.keys()].filter((at) => at <= level);
+        const learned = reached.flatMap((at) => this.learnedAt(at));
+
+        return [...this.innate, ...learned];
+    }
 }

@@ -5,18 +5,28 @@
     import { widerThan } from "@js/widths.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
+    import Level from "./Level.svelte";
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
+    import Showing from "./Showing.svelte";
     import Fusions from "./fusions/Fusions.svelte";
+    import CarriedMark from "./CarriedMark.svelte";
+    import { Versions } from "./versions.svelte.js";
     import CompendiumCard from "./CompendiumCard.svelte";
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
 
-    const { game } = page.data;
+    const { game, copies } = page.data;
 
     const id = $props.id();
+
+    // Handed the same Persona again, the page keeps what he has entered
+    const opened = $derived(persona);
+
+    const versions = $derived(new Versions(opened, game.compendium, copies));
+    const copy = $derived(versions.copy);
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
@@ -29,21 +39,23 @@
     const showFusion = () => isFusionChosen = true;
 </script>
 
-<persona data-arcana={persona.arcana}>
+<persona data-arcana={persona.arcana} ontouchstart={() => {}}>
     <identity>
         <header>
             <nameplate>
-                <CompendiumCard {persona} canRegister />
+                <CompendiumCard {persona} canRegister {versions} />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
                         <CompendiumCard {persona} />
                     {/snippet}
                 </SmallScreenTitle>
+                <CarriedMark {versions} />
             </nameplate>
 
             <profile>
                 <arcana>{persona.arcana}</arcana>
-                <level>Level <value>{persona.level}</value></level>
+                <Showing {versions} />
+                <Level {persona} {copy} />
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -55,7 +67,7 @@
         </header>
 
         {#if useWideLayout}
-            <Stats {persona} />
+            <Stats {persona} {copy} />
         {/if}
     </identity>
 
@@ -88,13 +100,13 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                <Stats {persona} />
+                <Stats {persona} {copy} />
             {/if}
 
             <title>Affinities</title>
             <ElementalAffinities {persona} />
 
-            <Moveset {persona} />
+            <Moveset {persona} {copy} />
         </battle>
     {/key}
 

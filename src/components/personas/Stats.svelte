@@ -1,9 +1,11 @@
 <script>
-    let { persona } = $props();
+    let { persona, copy } = $props();
 
     const segments = 10;
 
-    const bestStat = $derived(Math.max(...persona.stats.values()));
+    const stats = $derived((copy ?? persona).stats);
+
+    const bestStat = $derived(Math.max(...stats.values()));
     const scale = $derived(Math.ceil(bestStat / segments) * segments);
 
     const acronym = (stat) => stat.slice(0, 2);
@@ -17,7 +19,7 @@
     <attribute
         class={[isBest(value) && "highest"]}
         aria-label="{stat}: {value}"
-        role="img"
+        role={copy ? "group" : "img"}
     >
         <acronym>{acronym(stat)}</acronym>
 
@@ -27,14 +29,28 @@
             {/each}
         </bar>
 
-        <value>{value}</value>
+        <value class={[copy?.hasEntered(stat) && "entered"]}>{value}</value>
+
+        {#if copy}
+            <button
+                aria-label="Lower {stat}"
+                disabled={!copy.canLower(stat)}
+                onclick={() => copy.lower(stat)}
+            ></button>
+
+            <button
+                aria-label="Raise {stat}"
+                disabled={!copy.canRaise(stat)}
+                onclick={() => copy.raise(stat)}
+            ></button>
+        {/if}
     </attribute>
 {/snippet}
 
 <stats>
     <title>Stats</title>
 
-    {#each persona.stats as [stat, value] (stat)}
+    {#each stats as [stat, value] (stat)}
         {@render attribute(stat, value)}
     {/each}
 </stats>

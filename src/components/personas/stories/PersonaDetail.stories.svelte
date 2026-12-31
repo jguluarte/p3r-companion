@@ -4,6 +4,7 @@
 
     import { page } from "$app/state";
 
+    import { MAX_LEVEL } from "@constants";
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
@@ -35,6 +36,7 @@
     });
 
     const byLevel = (first, second) => first.level - second.level;
+    const listMoves = ({ moveset }) => moveset.knownAt(MAX_LEVEL);
 
     const findEarliestPersona = (arcana) =>
         [...page.data.personas.values()]
@@ -56,8 +58,12 @@
         const { data } = parameters.page;
         const arcanaChart = await loadArcanaChartFromYAML();
 
+        const personas = fusable.map((name) => data.personas.get(name));
+        const moves = new Set(personas.flatMap(listMoves));
+
         data.game = new Game({
-            personas: fusable.map((name) => data.personas.get(name)),
+            personas,
+            skills: [...moves].map((name) => data.skills.get(name)),
             arcanaChart,
             schedule: april21.activities,
             saveFile: new SaveFile({ save: { ...save, ...parameters.save } }),

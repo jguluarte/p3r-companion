@@ -107,9 +107,10 @@ $card-border: $line-width solid
     }
 }
 
+$slot-color: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+
 compendium-card {
     $emblem-size: 14px;
-    $slot-color: COLOR.tint(var(--arcana-color), OPACITY.$muted);
 
     position: relative;
     display: inline-grid;

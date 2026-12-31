@@ -1,10 +1,24 @@
 <script>
     import { page } from "$app/state";
+    import { MAX_LEVEL } from "@constants";
 
-    let { persona } = $props();
+    import NewMove from "./NewMove.svelte";
+
+    let { persona, copy } = $props();
 
     const { skills } = page.data;
+
+    const { moveset } = $derived(persona);
+    const moves = $derived(copy?.moves ?? moveset.knownAt(MAX_LEVEL));
 </script>
+
+{#snippet learned(name)}
+    {#if moveset.innate.includes(name)}
+        <innate>Innate</innate>
+    {:else}
+        <level>{persona.levelFor(name)}</level>
+    {/if}
+{/snippet}
 
 {#snippet details(skill)}
     <name>{skill.name}</name>
@@ -23,23 +37,23 @@
         <description>Effect</description>
     </columns>
 
-    {#each persona.moveset.innate as name (name)}
+    {#each moves as name (name)}
         {const skill = $derived(skills.get(name))}
 
         <move role="listitem" data-type={skill.type}>
-            <innate>Innate</innate>
+            {@render learned(name)}
             {@render details(skill)}
+
+            {#if copy}
+                <button
+                    aria-label="Forget {name}"
+                    onclick={() => copy.forget(name)}
+                ></button>
+            {/if}
         </move>
     {/each}
 
-    {#each persona.moveset.levels as [level, names] (level)}
-        {#each names as name (name)}
-            {const skill = $derived(skills.get(name))}
-
-            <move role="listitem" data-type={skill.type}>
-                <level>{level}</level>
-                {@render details(skill)}
-            </move>
-        {/each}
-    {/each}
+    {#if copy?.hasRoom}
+        <NewMove {copy} {details} />
+    {/if}
 </moveset>

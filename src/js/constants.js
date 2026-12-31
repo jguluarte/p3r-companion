@@ -54,6 +54,8 @@ export const SORT = constantFromList(strList("ascending descending"));
 
 export const FUSION = constantFromList(strList("normal special"));
 
+export const VERSION = constantFromList(strList("default registered carried"));
+
 // prettier-ignore
 const _arcana = ["hanged man", ...strList(`
     aeon chariot death devil emperor empress fool fortune hermit hierophant
