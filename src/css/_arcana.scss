@@ -136,6 +136,26 @@ compendium-card {
         border-color: transparent;
     }
 
+    &[data-in-party="true"]::after {
+        $fan-angle: 18deg;
+        $fanned-edge: conic-gradient(
+            at bottom left,
+            black $fan-angle,
+            transparent 0
+        );
+
+        content: "";
+        position: absolute;
+        inset: -$line-width;
+
+        background: var(--arcana-color-strong);
+        border-radius: inherit;
+
+        rotate: -$fan-angle;
+        transform-origin: bottom left;
+        mask: $fanned-edge;
+    }
+
     &[data-registered="false"] ~ name {
         font-weight: 500;
         color: COLOR.$text;
