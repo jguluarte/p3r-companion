@@ -1,14 +1,9 @@
 <script>
-    import {
-        AFFINITY,
-        PERSONA_COLUMN,
-        RESISTIBLE_ELEMENT,
-    } from "@constants";
+    import { PERSONA_COLUMN, RESISTIBLE_ELEMENT } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
     import Group from "@components/filters/Group.svelte";
     import NameSearch from "@components/NameSearch.svelte";
-    import Element from "@components/personas/Element.svelte";
     import SortOrder from "@components/filters/SortOrder.svelte";
     import FilterList from "@components/filters/FilterList.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
@@ -17,11 +12,11 @@
     import FilterSummary from "@components/filters/FilterSummary.svelte";
     import ToggleSetting from "@components/settings/ToggleSetting.svelte";
     import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
+    import ElementalAffinities from "@components/filters/ElementalAffinities.svelte";
     import {
         ArcanaFilter,
         LearnsFilter,
-        WeakToFilter,
-        ResistsFilter,
+        AffinityFilter,
     } from "@components/filters/any-filter.svelte.js";
 
     let { data } = $props();
@@ -31,11 +26,10 @@
 
     const nameFilter = new NameFilter();
     const learns = new LearnsFilter();
-    const weakTo = new WeakToFilter();
-    const resists = new ResistsFilter();
+    const affinities = elements.map((element) => new AffinityFilter(element));
     const arcana = new ArcanaFilter();
 
-    const filters = [nameFilter, learns, weakTo, resists, arcana];
+    const filters = [nameFilter, learns, ...affinities, arcana];
     const isFound = (persona) => filters.every((f) => f.matches(persona));
 
     const everyArcana = $derived([...data.arcana.keys()]);
@@ -88,17 +82,7 @@
 
         <SkillChoices filter={learns} skills={learnableSkills} />
 
-        <Group filter={weakTo} choices={elements}>
-            {#snippet choice(element)}
-                <Element {element} affinity={AFFINITY.weak} />
-            {/snippet}
-        </Group>
-
-        <Group filter={resists} choices={elements}>
-            {#snippet choice(element)}
-                <Element {element} affinity={AFFINITY.resist} />
-            {/snippet}
-        </Group>
+        <ElementalAffinities filters={affinities} />
 
         <Group filter={arcana} choices={arcanaNames}>
             {#snippet choice(name)}

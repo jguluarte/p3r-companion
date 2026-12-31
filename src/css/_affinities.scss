@@ -70,6 +70,8 @@ $socket: radial-gradient(
     black $-socket-radius
 );
 
+$ink-faint: COLOR.tint(var(--element-color), 22%, COLOR.$text-faint);
+
 element {
     --stamp-size: calc(var(--icon-size) * #{$stamp-share});
     --stamp-overhang: calc(var(--stamp-size) * #{$stamp-overhang-share});
@@ -127,7 +129,7 @@ element {
     }
 
     &[data-affinity="normal"] {
-        --ink: #{COLOR.tint(var(--element-color), 22%, COLOR.$text-faint)};
+        --ink: #{$ink-faint};
 
         affinity {
             visibility: hidden;

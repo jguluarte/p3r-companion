@@ -77,11 +77,38 @@
         await userEvent.click(learns.getByRole("button", { name: "Dia" }));
     }
 
-    async function chooseWeakTo(filterList, element) {
-        const weakTo = filterList.getByRole("group", { name: "Weak to" });
-        const weakness = { name: `${element}: weak` };
+    async function pressElement(filterList, name) {
+        await userEvent.click(filterList.getByRole("button", { name }));
+    }
 
-        await userEvent.click(within(weakTo).getByRole("button", weakness));
+    async function pressAffinity(filterList, element, affinity) {
+        const choice = { name: `${element}: ${affinity}` };
+
+        await userEvent.click(filterList.getByRole("button", choice));
+    }
+
+    async function chooseWeakTo(filterList, element) {
+        await pressElement(filterList, element);
+        await pressAffinity(filterList, element, "weak");
+        await pressElement(filterList, element);
+    }
+
+    async function openFireChoices(context) {
+        const filterList = await openFilters(context);
+
+        await pressElement(filterList, "fire");
+        await pressAffinity(filterList, "fire", "weak");
+    }
+
+    async function chooseWeakToFireResistingIce(context) {
+        const filterList = await openFilters(context);
+
+        await chooseWeakTo(filterList, "fire");
+
+        await pressElement(filterList, "ice");
+        await pressAffinity(filterList, "ice", "resist");
+        await pressAffinity(filterList, "ice", "null");
+        await pressElement(filterList, "ice");
     }
 
     async function findDiaLearners(context) {
@@ -199,6 +226,13 @@
 <Story name="Learns Dia" play={findDiaLearners} />
 
 <Story name="Weak to fire" play={findWeakToFire} />
+
+<Story name="fire's choices open, weak chosen" play={openFireChoices} />
+
+<Story
+    name="fire: weak; ice: resist or null"
+    play={chooseWeakToFireResistingIce}
+/>
 
 <Story name="Learns Dia, weak to fire" play={findDiaLearnersWeakToFire} />
 

@@ -4,8 +4,7 @@ import { AFFINITY, LOCALE } from "@constants";
 
 const anyOf = new Intl.ListFormat(LOCALE, { type: "disjunction" });
 
-const { resist, repel, drain } = AFFINITY;
-const resisting = [resist, AFFINITY.null, repel, drain];
+const { weak, normal, resist, repel, drain } = AFFINITY;
 
 class AnyFilter {
     chosen = new SvelteSet();
@@ -41,19 +40,26 @@ export class LearnsFilter extends AnyFilter {
     }
 }
 
-export class WeakToFilter extends AnyFilter {
-    title = "Weak to";
+export class AffinityFilter extends AnyFilter {
+    static choices = [weak, normal, resist, AFFINITY.null, repel, drain];
 
-    describes(persona, element) {
-        return persona.affinityTo(element) === AFFINITY.weak;
+    constructor(element) {
+        super();
+
+        this.element = element;
+        this.title = element;
     }
-}
 
-export class ResistsFilter extends AnyFilter {
-    title = "Resists";
+    get affinities() {
+        return AffinityFilter.choices.filter(this.has);
+    }
 
-    describes(persona, element) {
-        return resisting.includes(persona.affinityTo(element));
+    get summary() {
+        return anyOf.format(this.affinities);
+    }
+
+    describes(persona, affinity) {
+        return persona.affinityTo(this.element) === affinity;
     }
 }
 

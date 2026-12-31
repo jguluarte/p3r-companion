@@ -6,6 +6,7 @@
 @use "controls" as *;
 @use "tags" as *;
 @use "arcana" as *;
+@use "affinities" as AFFINITIES;
 @use "skill-types" as *;
 @use "icons" as *;
 
@@ -203,15 +204,6 @@ filter-list {
         gap: $choice-gap;
         grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
 
-        &:has(element) {
-            gap: 0;
-            grid-template-columns: repeat($resistible-elements, minmax(0, 1fr));
-
-            @include narrower-than(WIDTHS.$phone-wide) {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-            }
-        }
-
         button {
             display: grid;
             place-items: center;
@@ -230,13 +222,78 @@ filter-list {
                 border-color: COLOR.$accent;
                 box-shadow: inset 0 0 0 $line-width COLOR.$accent;
             }
+        }
+    }
 
-            &:has(element) {
+    elemental-affinities {
+        --icon-size: 24px;
+
+        align-items: start;
+    }
+
+    affinity-filter {
+        anchor-scope: --affinity-filter;
+        display: grid;
+
+        > button {
+            anchor-name: --affinity-filter;
+            padding-inline: 0;
+
+            background: none;
+            border-color: transparent;
+
+            element {
+                --ink: #{AFFINITIES.$ink-faint};
+            }
+
+            &.active {
+                background: COLOR.$button;
+
+                element {
+                    --ink: var(--element-color);
+                }
+            }
+        }
+
+        &:has(:popover-open) > button {
+            border-color: COLOR.$line-strong;
+        }
+
+        element {
+            gap: 2px;
+
+            &[data-affinity="normal"] affinity {
+                visibility: visible;
+            }
+        }
+
+        choices {
+            position-anchor: --affinity-filter;
+            position-area: bottom;
+            position-try-fallbacks: flip-block;
+            grid-auto-flow: column;
+            grid-auto-columns: $touch-target + 2 * $choice-gap;
+            gap: 0;
+            margin: $choice-gap;
+            padding: $choice-gap;
+
+            @include tray;
+            grid-template-columns: none;
+
+            &:not(:popover-open) {
+                display: none;
+            }
+
+            button {
                 padding-inline: 0;
 
                 &[aria-pressed="false"] {
                     border-color: transparent;
                 }
+            }
+
+            name {
+                display: none;
             }
         }
     }
@@ -264,16 +321,6 @@ filter-list {
             &[aria-description="descending"]::after {
                 mask-image: icon-file("sort-desc");
             }
-        }
-    }
-
-    element {
-        --icon-size: 24px;
-
-        gap: 2px;
-
-        affinity {
-            display: none;
         }
     }
 
