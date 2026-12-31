@@ -8,7 +8,7 @@
     <title>{title}</title>
 </button>
 
-<column-filter {id} popover role="group" aria-label={title}>
+<column-filter {id} popover="auto" role="group" aria-label={title}>
     <header>
         {title}
         <button disabled={!filter.isActive} onclick={filter.clear}>Clear</button>
