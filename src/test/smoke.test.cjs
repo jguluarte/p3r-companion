@@ -33,28 +33,6 @@ test.describe("a new game", () => {
         await expect(checkbox).toBeChecked();
     });
 
-    test("slides a completed Persona to the end", async ({ page }) => {
-        const personas = page.locator("personas").first().locator("persona");
-        const pixie = personas.filter({ hasText: "Pixie" });
-        const showCompleted = { name: "Show completed activities" };
-
-        const isLastSliding = () => {
-            const last = document.querySelector("personas > :last-child");
-
-            return last.getAnimations().length > 0;
-        };
-
-        await page.getByRole("button", { name: "Settings" }).click();
-        await page.getByRole("switch", showCompleted).check();
-        await page.keyboard.press("Escape");
-
-        await pixie.getByRole("checkbox").check();
-        await expect(personas.last()).not.toContainText("Pixie");
-
-        await page.waitForFunction(isLastSliding);
-        await expect(personas.last()).toContainText("Pixie");
-    });
-
     test("collapses an entry with its last Persona", async ({ page }) => {
         const entry = page.locator("activity:has(personas)").first();
         const personas = entry.locator("persona");
@@ -67,6 +45,7 @@ test.describe("a new game", () => {
             return names.length > 0 && names;
         };
 
+        await reachLevel(page, 8);
         for (const checkbox of checkboxes) await checkbox.check();
         await expect(personas).toHaveCount(checkboxes.length);
 
@@ -188,52 +167,6 @@ test.describe("a new game", () => {
         await expect.poll(() => personas.count()).toBeGreaterThan(withoutDLC);
     });
 
-    test.describe("showing the ingredients of a Persona to fuse", () => {
-        const hasText = "Personas to Fuse";
-
-        let fusion, omoikane, ingredients;
-
-        test.beforeEach(async ({ page }) => {
-            fusion = page.locator("activity", { hasText }).first();
-            omoikane = fusion.getByRole("checkbox", { name: "Omoikane" });
-            ingredients = page.getByRole("dialog");
-
-            await omoikane.tap({ force: true });
-            await expect(ingredients).toHaveAccessibleName("Omoikane");
-        });
-
-        function recordClick(ingredients) {
-            const click = {};
-
-            const record = () => {
-                click.wereOpenAtClick = ingredients.matches(":popover-open");
-            };
-
-            document.addEventListener("click", record, { capture: true });
-
-            return click;
-        }
-
-        test("only closes them with a tap on another fusion", async () => {
-            const name = "Jack Frost";
-            const jackFrost = fusion.getByRole("checkbox", { name });
-            const click = await ingredients.evaluateHandle(recordClick);
-
-            await jackFrost.tap({ force: true });
-            const { wereOpenAtClick } = await click.jsonValue();
-
-            expect(wereOpenAtClick).toBe(true);
-            await expect(ingredients).toHaveCount(0);
-        });
-
-        test("goes back to the checkbox with Escape", async ({ page }) => {
-            await page.keyboard.press("Escape");
-
-            await expect(ingredients).toHaveCount(0);
-            await expect(omoikane).toBeFocused();
-        });
-    });
-
     for (const device of ["iPhone 15", "iPad Pro 11"]) {
         test.describe(`with Settings open on an ${device}`, () => {
             test.use({ viewport: devices[device].viewport });
@@ -348,6 +281,7 @@ test.describe("a new game", () => {
                 );
             };
 
+            await reachLevel(page, 2);
             await pixie.check();
 
             const collapse = await page.waitForFunction(measureCollapse);

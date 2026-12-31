@@ -7,7 +7,6 @@
     import { defaultView } from "@viewport";
     import { Timeline } from "@js/schedule/timeline.js";
     import { timeline } from "@js/schedule/test/fixtures.js";
-    import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Layout from "../+layout.svelte";
     import SchedulePage from "../+page.svelte";
@@ -22,9 +21,7 @@
 
     const schedulePage = { route: { id: "/" }, data: { timeline: firstDays } };
 
-    const arcanaChart = await loadArcanaChartFromYAML();
-
-    const loadGame = prepareGame({ arcanaChart });
+    const loadGame = prepareGame();
 
     export { log, loadGame, renderPage, schedulePage };
 

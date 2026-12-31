@@ -227,6 +227,22 @@ describe("the game's Personas for the player's level", () => {
     });
 });
 
+describe("a Persona the player can register", () => {
+    const { jackFrost } = fixture;
+
+    test("is at the player's level", () => {
+        const game = createGameAtLevel(8);
+
+        expect(game.canRegister(jackFrost)).toBe(true);
+    });
+
+    test("isn't above the player's level", () => {
+        const game = createGameAtLevel(7);
+
+        expect(game.canRegister(jackFrost)).toBe(false);
+    });
+});
+
 describe("fusion with a result above the player's level", () => {
     const { pixie, nekomata, omoikane, jackFrost } = fixture;
     const personas = [pixie, nekomata, omoikane, jackFrost];
