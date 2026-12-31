@@ -158,6 +158,19 @@
             }
         }
 
+        async test_personas_are_centered_in_their_half() {
+            for (const { title, personas } of this.recipes) {
+                // a wrapped name takes all the space in its half
+                const unwrapped = personas.filter((p) => !p.isNameWrapped);
+
+                await this.subTest(title, async () => {
+                    for (const { spaceBefore, spaceAfter } of unwrapped) {
+                        await expect(spaceBefore).toBeCloseTo(spaceAfter, 0);
+                    }
+                });
+            }
+        }
+
         async test_levels_are_below_their_names() {
             for (const { title, personas } of this.recipes) {
                 await this.subTest(title, async () => {
@@ -263,6 +276,26 @@
 
         get level() {
             return domSearch(this.element, "level");
+        }
+
+        get link() {
+            return domSearch(this.name, "a");
+        }
+
+        get isNameWrapped() {
+            return this.link.getClientRects().length > 1;
+        }
+
+        get spaceBefore() {
+            const { left } = this.element.getBoundingClientRect();
+
+            return this.card.getBoundingClientRect().left - left;
+        }
+
+        get spaceAfter() {
+            const { right } = this.element.getBoundingClientRect();
+
+            return right - this.link.getBoundingClientRect().right;
         }
     }
 
