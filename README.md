@@ -62,8 +62,8 @@ The Social, Personas and Skills pages hide spoilers until you turn them on: the
 Personas you can't get yet and the skills you haven't unlocked, the Social Bonds
 you haven't formed, and what a bond gives you at rank 10. The Personas and the
 skills share a switch, the other two have their own, and one more shows them
-all. The Schedule leaves out the Arcana tag of a bond you haven't formed, and
-the activities that raise its rank have a social tag instead.
+all. On the Schedule, an activity of a bond you haven't formed has a social tag
+in place of its Arcana's, unless it raises the bond's rank.
 
 A switch for each DLC says which ones you own. The Persona list holds a DLC's
 Personas once you own it, or when their own spoiler switch is on. The Personas

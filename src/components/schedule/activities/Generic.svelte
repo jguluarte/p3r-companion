@@ -21,16 +21,14 @@
     const completedFilter = getContext(CompletedFilter.key);
     const { story, arcana, flags, steps, trophy } = $derived(activity);
 
-    const bondTag = $derived.by(() => {
-        if (game.hasBond(arcana)) return arcana;
-        if (activity.hasRankUp) return ACTIVITY_TYPES.SOCIAL;
-
-        return null;
-    });
+    const shouldShowArcanaTag = $derived(
+        activity.hasRankUp || game.hasBond(arcana),
+    );
+    const bondTag = $derived(
+        shouldShowArcanaTag ? arcana : ACTIVITY_TYPES.SOCIAL,
+    );
     const tags = $derived(
-        activity.tags
-            .map((tag) => (tag === arcana ? bondTag : tag))
-            .filter(Boolean),
+        activity.tags.map((tag) => (tag === arcana ? bondTag : tag)),
     );
 
     // svelte-ignore state_referenced_locally
