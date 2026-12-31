@@ -1,11 +1,8 @@
 import { SvelteSet } from "svelte/reactivity";
 
-import { AFFINITY, LOCALE } from "@constants";
+import { LOCALE } from "@constants";
 
 const anyOf = new Intl.ListFormat(LOCALE, { type: "disjunction" });
-
-const { resist, repel, drain } = AFFINITY;
-const resisting = [resist, AFFINITY.null, repel, drain];
 
 class AnyFilter {
     chosen = new SvelteSet();
@@ -38,22 +35,6 @@ export class LearnsFilter extends AnyFilter {
 
     describes(persona, skill) {
         return persona.levelFor(skill) !== undefined;
-    }
-}
-
-export class WeakToFilter extends AnyFilter {
-    title = "Weak to";
-
-    describes(persona, element) {
-        return persona.affinityTo(element) === AFFINITY.weak;
-    }
-}
-
-export class ResistsFilter extends AnyFilter {
-    title = "Resists";
-
-    describes(persona, element) {
-        return resisting.includes(persona.affinityTo(element));
     }
 }
 

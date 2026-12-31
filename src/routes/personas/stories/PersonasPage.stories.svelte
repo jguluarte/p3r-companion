@@ -77,11 +77,39 @@
         await userEvent.click(learns.getByRole("button", { name: "Dia" }));
     }
 
-    async function chooseWeakTo(filterList, element) {
-        const weakTo = filterList.getByRole("group", { name: "Weak to" });
-        const weakness = { name: `${element}: weak` };
+    function withinAffinities(filterList) {
+        return within(filterList.getByRole("group", { name: "Affinities" }));
+    }
 
-        await userEvent.click(within(weakTo).getByRole("button", weakness));
+    async function press(affinities, name) {
+        await userEvent.click(affinities.getByRole("button", { name }));
+    }
+
+    async function chooseWeakTo(filterList, element) {
+        const affinities = withinAffinities(filterList);
+
+        await press(affinities, element);
+        await press(affinities, "weak");
+    }
+
+    async function chooseFireAndIce(context) {
+        const filterList = await openFilters(context);
+        const affinities = withinAffinities(filterList);
+
+        await press(affinities, "fire");
+        await press(affinities, "ice");
+    }
+
+    async function findWeakToElecAndDarkResistingFire(context) {
+        const filterList = await openFilters(context);
+        const affinities = withinAffinities(filterList);
+
+        await press(affinities, "elec");
+        await press(affinities, "dark");
+        await press(affinities, "weak");
+
+        await press(affinities, "fire");
+        await press(affinities, "resist");
     }
 
     async function findDiaLearners(context) {
@@ -201,6 +229,13 @@
 <Story name="Weak to fire" play={findWeakToFire} />
 
 <Story name="Learns Dia, weak to fire" play={findDiaLearnersWeakToFire} />
+
+<Story name="Fire and ice chosen, no affinity yet" play={chooseFireAndIce} />
+
+<Story
+    name="Weak to elec and dark, resists fire"
+    play={findWeakToElecAndDarkResistingFire}
+/>
 
 <Story
     name="player.level = 5; hidden Personas shown from the panel"

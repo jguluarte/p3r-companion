@@ -56,6 +56,10 @@ $affinity-stamps: (
     "drain": "heart",
 );
 
+@function stamp-file($name) {
+    @return url("../stamps/#{$name}.svg");
+}
+
 $stamp-share: 0.6;
 
 $stamp-overhang-share: 0.25;
@@ -107,7 +111,7 @@ element {
             }
 
             &::after {
-                $drawing: url("../stamps/#{$stamp}.svg");
+                $drawing: stamp-file($stamp);
 
                 content: "";
                 mask: $drawing right bottom / var(--stamp-size) no-repeat;

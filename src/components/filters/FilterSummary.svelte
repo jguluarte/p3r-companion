@@ -13,7 +13,7 @@
 
 {#if active.length}
     <filter-summary>
-        {#each active as filter (filter.title)}
+        {#each active as filter (filter)}
             <button title="Clear" onclick={filter.clear}>
                 <term>{filter.title}</term>
                 {filter.summary}
