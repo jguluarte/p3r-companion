@@ -347,9 +347,7 @@
       location: naganaki shrine
       text: Give Maiko the Weird Takoyaki and Mad Bull
       answers: ["Of course."]
-    - location: paulownia mall
-      sub_location: velvet room
-      text: Summon Valkyrie from the compendium
+    - personas: [Valkyrie]
     - type: social
       arcana: strength
       text: Yuko
