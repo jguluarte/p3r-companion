@@ -6,7 +6,7 @@
 
     import { page } from "$app/state";
 
-    import { SKILL_TYPE } from "@constants";
+    import { SORT, RESOURCE, SKILL_TYPE } from "@constants";
     import { defaultView } from "@viewport";
     import { Skill } from "@js/skill/skill.js";
     import { earliestPersonas } from "@routes/personas/stories/PersonasPage.stories.svelte";
@@ -43,18 +43,39 @@
         }),
     });
 
-    async function sortByCostDearestFirst({ canvas }) {
+    async function closeFilter({ canvasElement }, head) {
+        await userEvent.click(head);
+        await userEvent.click(canvasElement);
+    }
+
+    async function sortByCostDearestFirst(story) {
+        const { canvas } = story;
         const cost = canvas.getByRole("button", { name: "Cost" });
+        const name = SORT.descending;
 
         await userEvent.click(cost);
-        await userEvent.click(cost);
+        await userEvent.click(canvas.getByRole("button", { name }));
+        await closeFilter(story, cost);
     }
 
-    async function showFireSkills({ canvas }) {
-        const type = canvas.getByRole("combobox", { name: "Type" });
+    async function chooseValues(story, title, ...values) {
+        const { canvas } = story;
+        const head = canvas.getByRole("button", { name: title });
+        await userEvent.click(head);
 
-        await userEvent.selectOptions(type, SKILL_TYPE.fire);
+        for (const name of values) {
+            await userEvent.click(canvas.getByRole("checkbox", { name }));
+        }
+
+        await closeFilter(story, head);
     }
+
+    const showFireSkills = (story) =>
+        chooseValues(story, "Type", SKILL_TYPE.fire);
+    const showFireAndIceSkills = (story) =>
+        chooseValues(story, "Type", SKILL_TYPE.fire, SKILL_TYPE.ice);
+    const showSkillsThatCostHP = (story) =>
+        chooseValues(story, "Cost", RESOURCE.hp);
 
     async function searchForNothing({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Fireball");
@@ -74,3 +95,7 @@
 <Story name="Fire skills" play={showFireSkills} />
 
 <Story name="No skill found" play={searchForNothing} />
+
+<Story name="Fire and ice skills" play={showFireAndIceSkills} />
+
+<Story name="Skills that cost HP" play={showSkillsThatCostHP} />

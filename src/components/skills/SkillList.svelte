@@ -1,19 +1,14 @@
 <script>
-    import { SKILL_COLUMN, SORT } from "@constants";
+    import { SKILL_COLUMN } from "@constants";
 
     import SkillLink from "./SkillLink.svelte";
+    import SortOrder from "@components/columns/SortOrder.svelte";
+    import ColumnHead from "@components/columns/ColumnHead.svelte";
+    import ColumnValues from "@components/columns/ColumnValues.svelte";
 
-    let { skills, sort = $bindable(), search } = $props();
-
-    const { ascending, descending } = SORT;
+    let { skills, searched, filters, sort = $bindable(), search } = $props();
 
     const isSorted = (column) => sort.column === column;
-
-    function sortBy(column) {
-        const isAscending = isSorted(column) && sort.direction === ascending;
-
-        sort = { column, direction: isAscending ? descending : ascending };
-    }
 
     const ariaSort = (column) => (isSorted(column) ? sort.direction : null);
 </script>
@@ -21,14 +16,41 @@
 <skill-list role="table" aria-label="Skills">
     <columns role="row">
         <name role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.name)}>
-            <button onclick={() => sortBy(SKILL_COLUMN.name)}>Skill</button>
+            <ColumnHead title="Skill" filter={filters.name}>
+                <SortOrder column={SKILL_COLUMN.name} bind:sort />
+            </ColumnHead>
         </name>
+
         <type role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.type)}>
-            <button onclick={() => sortBy(SKILL_COLUMN.type)}>Type</button>
+            <ColumnHead title="Type" filter={filters.type}>
+                <SortOrder column={SKILL_COLUMN.type} bind:sort />
+
+                <ColumnValues
+                    filter={filters.type}
+                    values={filters.type.values(searched)}
+                >
+                    {#snippet label(type)}
+                        <type data-type={type}>{type}</type>
+                    {/snippet}
+                </ColumnValues>
+            </ColumnHead>
         </type>
+
         <cost role="columnheader" aria-sort={ariaSort(SKILL_COLUMN.cost)}>
-            <button onclick={() => sortBy(SKILL_COLUMN.cost)}>Cost</button>
+            <ColumnHead title="Cost" filter={filters.cost}>
+                <SortOrder column={SKILL_COLUMN.cost} bind:sort />
+
+                <ColumnValues
+                    filter={filters.cost}
+                    values={filters.cost.values(searched)}
+                >
+                    {#snippet label(resource)}
+                        <resource>{resource}</resource>
+                    {/snippet}
+                </ColumnValues>
+            </ColumnHead>
         </cost>
+
         <description role="columnheader">Description</description>
     </columns>
 

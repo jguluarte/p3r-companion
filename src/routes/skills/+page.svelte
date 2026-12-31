@@ -10,28 +10,21 @@
     import PageTitle from "@components/PageTitle.svelte";
     import NameSearch from "@components/NameSearch.svelte";
     import SkillList from "@components/skills/SkillList.svelte";
-    import { NameFilter } from "@components/name-filter.svelte.js";
+    import { SkillFilters } from "@components/column-filters.svelte.js";
 
     let { data } = $props();
 
-    let type = $state("");
     let sort = $state({ column: SKILL_COLUMN.name, direction: SORT.ascending });
 
-    const filter = new NameFilter();
-    const searchFilter = (skill) => filter.matchesAny(skill);
+    const filters = new SkillFilters();
+    const searchFilter = (skill) => filters.matches(skill);
 
-    // happy-dom's :checked skips options, so a bound select can't be tested
-    const chooseType = (event) => (type = event.target.value);
-    const typeFilter = (skill) => !type || skill.type === type;
-
-    // Keeps the search, type and sort when the browser's back or forward
-    // returns to this page, since the page's component is recreated on each
-    // visit.
+    // Keeps the search and sort when the browser's back or forward returns
+    // to this page, since the page's component is recreated on each visit.
     export const snapshot = {
-        capture: () => ({ text: filter.text, type, sort }),
+        capture: () => ({ text: filters.name.text, sort }),
         restore: (saved) => {
-            filter.text = saved.text;
-            type = saved.type;
+            filters.name.text = saved.text;
             sort = saved.sort;
         },
     };
@@ -65,10 +58,7 @@
     }
 
     const skills = $derived(
-        data.game.skills
-            .filter(typeFilter)
-            .filter(searchFilter)
-            .sort(inSortOrder),
+        data.game.skills.filter(searchFilter).sort(inSortOrder),
     );
 </script>
 
@@ -77,19 +67,13 @@
 <section>
     <header>Skills</header>
 
-    <SkillList {skills} bind:sort>
+    <SkillList {skills} searched={data.game.skills} {filters} bind:sort>
         {#snippet search()}
-            <NameSearch {filter} />
+            <NameSearch filter={filters.name} />
 
-            <dropdown>
-                <select aria-label="Type" value={type} onchange={chooseType}>
-                    <option value="">All types</option>
-
-                    {#each skillTypes as skillType (skillType)}
-                        <option value={skillType}>{skillType}</option>
-                    {/each}
-                </select>
-            </dropdown>
+            {#if filters.isActive}
+                <button onclick={filters.clear}>Clear filters</button>
+            {/if}
         {/snippet}
     </SkillList>
 </section>

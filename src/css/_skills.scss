@@ -5,10 +5,8 @@
 @use "type" as *;
 @use "surfaces" as *;
 @use "tables" as *;
-@use "controls" as *;
 @use "arcana" as *;
 @use "skill-types" as *;
-@use "icons" as *;
 
 @mixin skill-type($icon-size: 16px) {
     display: flex;
@@ -76,46 +74,20 @@ skill-list {
     }
 
     columns {
-        $sort-arrow-size: 12px;
-
-        button {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-
-            margin-inline: calc(-3 * $highlight);
-            padding: 0 calc(3 * $highlight);
-
-            font: inherit;
-            letter-spacing: inherit;
-            text-transform: inherit;
-            color: inherit;
-
-            background: none;
-            border: 0;
-
-            &::after {
-                content: "";
-
-                @include icon(icon-file("sort-none"), $sort-arrow-size);
-            }
-        }
-
-        [aria-sort] button {
-            color: COLOR.$text-bright;
-        }
-
-        [aria-sort="ascending"] button::after {
-            mask-image: icon-file("sort-asc");
-        }
-
-        [aria-sort="descending"] button::after {
-            mask-image: icon-file("sort-desc");
-        }
-
         description {
             @include narrower-than(WIDTHS.$tablet) {
                 display: none;
+            }
+        }
+
+        column-filter {
+            type {
+                @include skill-type;
+            }
+
+            resource {
+                @include skill-cost;
+                text-transform: uppercase;
             }
         }
     }
@@ -131,12 +103,8 @@ skill-list {
             grid-column: name;
         }
 
-        dropdown {
-            grid-column: type;
-        }
-
-        select {
-            text-transform: capitalize;
+        button {
+            grid-column: description;
         }
 
         @include narrower-than(WIDTHS.$tablet) {
@@ -250,8 +218,7 @@ main {
             @include section-label;
         }
 
-        persona,
-        hidden {
+        persona {
             @include standard-grid;
             @include table-row;
         }
@@ -268,27 +235,6 @@ main {
         level {
             @include figures($font-size-compact);
             color: COLOR.$text-dim;
-        }
-
-        hidden {
-            color: COLOR.$text-dim;
-
-            &::before {
-                content: "";
-                grid-column: card;
-
-                @include small-card;
-                @include card-back(4px, COLOR.$line-strong);
-            }
-
-            button {
-                grid-column: name / -1;
-                justify-self: start;
-
-                padding: 0;
-
-                @include text-button;
-            }
         }
     }
 }

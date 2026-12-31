@@ -190,21 +190,3 @@ $input-margin: calc(($touch-target - $input-height) / 2);
         }
     }
 }
-
-@mixin dropdown {
-    $chevron-size: 12px;
-
-    @include icon-field("chevron-down", $chevron-size);
-
-    &::after {
-        justify-self: end;
-        margin-right: $input-inset;
-        color: COLOR.$text-dim;
-    }
-
-    select {
-        @include input-box;
-        padding-right: calc(2 * $input-inset + $chevron-size);
-        cursor: pointer;
-    }
-}

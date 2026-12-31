@@ -4,6 +4,8 @@
 @use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
+@use "arcana" as *;
 
 :is(persona-list, skill-list) columns {
     position: sticky;
@@ -65,6 +67,28 @@
 
     &:not(:last-child) {
         border-bottom: $hairline;
+    }
+}
+
+hidden {
+    @include standard-grid;
+    @include table-row;
+    color: COLOR.$text-dim;
+
+    &::before {
+        content: "";
+        grid-column: card;
+
+        @include small-card;
+        @include card-back(4px, COLOR.$line-strong);
+    }
+
+    button {
+        grid-column: name / -1;
+        justify-self: start;
+        padding: 0;
+
+        @include text-button;
     }
 }
 

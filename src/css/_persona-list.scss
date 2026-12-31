@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "colors" as COLOR;
 @use "opacities" as OPACITY;
 @use "layout" as *;
@@ -7,9 +8,10 @@
 @use "tables" as *;
 @use "tags" as *;
 @use "arcana" as *;
+@use "skill-types" as *;
 
 persona-list {
-    $tags-column: [tags] minmax(0, 1fr);
+    $tags-column: [tags] minmax(min-content, 1fr);
     $cell-gap: 12px;
     $level-width: 15px;
     $level-gap: 8px;
@@ -17,8 +19,9 @@ persona-list {
     // the level sits nearer its card than other cells sit to each other
     $level-column: $level-width + $level-gap - $cell-gap;
     $card-and-level: [card] $small-card-width [level] $level-column;
-    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
-        [affinities] max-content;
+    $name-start: $small-card-width + $level-column + 2 * $cell-gap;
+    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [learns]
+        auto [tags] auto [affinities] max-content;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -28,8 +31,8 @@ persona-list {
     column-gap: $cell-gap;
     grid-template-columns:
         $card-and-level [name] minmax(min-content, var(--name-width))
-        [arcana] minmax(max-content, var(--arcana-width)) $tags-column
-        [affinities] max-content;
+        [arcana] minmax(max-content, var(--arcana-width)) [learns] auto
+        $tags-column [affinities] max-content;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
         --name-width: 152px;
@@ -52,6 +55,25 @@ persona-list {
         grid-column: arcana;
     }
 
+    learns {
+        grid-column: learns;
+    }
+
+    skill,
+    move {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        font: 500 list.slash($font-size-secondary, 1.3) $sans;
+        white-space: nowrap;
+        color: COLOR.$text;
+
+        &::before {
+            @include skill-type-icon(14px);
+        }
+    }
+
     elemental-affinities {
         grid-column: affinities;
         grid-auto-columns: var(--affinity-cell);
@@ -69,6 +91,59 @@ persona-list {
         elemental-affinities {
             --icon-size: 16px;
         }
+
+        element {
+            align-items: center;
+
+            > button {
+                position: relative;
+                grid-area: 1 / 1;
+                justify-self: stretch;
+                margin: 0;
+                padding: 0;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0 min(0px, calc((100% - $touch-target) / 2));
+                }
+
+                &::after {
+                    content: none;
+                }
+            }
+
+            title {
+                @include unseen;
+            }
+        }
+
+        column-filter {
+            arcana {
+                @include arcana-tag;
+            }
+
+            element {
+                --icon-size: 24px;
+
+                justify-items: start;
+                column-gap: 10px;
+                grid-template-columns: auto 1fr;
+
+                name {
+                    display: none;
+                }
+
+                affinity {
+                    grid-area: 1 / 2;
+                    font-size: $font-size-small;
+                }
+
+                &[data-affinity="normal"] affinity {
+                    visibility: visible;
+                }
+            }
+        }
     }
 
     search {
@@ -77,9 +152,18 @@ persona-list {
         search-field {
             grid-column: card / tags;
             contain: inline-size;
+        }
 
-            @include narrower-than(WIDTHS.$persona-list-with-arcana) {
-                grid-column: 1 / -1;
+        button {
+            grid-column: affinities;
+        }
+
+        @include narrower-than(WIDTHS.$persona-list-with-arcana) {
+            display: flex;
+            gap: $cell-gap;
+
+            search-field {
+                flex: 1;
             }
         }
     }
@@ -92,6 +176,15 @@ persona-list {
         level {
             @include figures($font-size-compact);
             color: COLOR.$text-dim;
+        }
+
+        learns {
+            display: grid;
+            gap: 2px;
+        }
+
+        move level {
+            font-size: $font-size-small;
         }
 
         > name {
@@ -145,8 +238,22 @@ persona-list {
     @include narrower-than(WIDTHS.$persona-list-with-arcana) {
         grid-template-columns: $narrow-columns;
 
-        :is(columns, persona) > arcana {
+        persona > arcana {
             display: none;
+        }
+
+        columns {
+            column-gap: $cell-gap;
+            grid-template-columns: ($name-start - $cell-gap) 1fr auto auto;
+
+            > :is(level, heading, arcana, learns) {
+                grid-column: auto;
+            }
+
+            elemental-affinities {
+                grid-column: 1 / -1;
+                justify-self: end;
+            }
         }
     }
 
@@ -163,7 +270,7 @@ persona-list {
                 --row-surface: #{COLOR.$app-header};
             }
 
-            level {
+            > level {
                 flex: none;
                 width: $level-width;
                 margin-left: $level-gap - $cell-gap;
@@ -171,17 +278,26 @@ persona-list {
             }
 
             > name,
+            learns,
             tags {
                 align-self: stretch;
                 align-items: center;
             }
 
-            > name {
-                display: grid;
+            > name,
+            learns {
                 padding-right: $cell-gap;
                 margin-right: -$cell-gap;
 
                 background: $name-backdrop;
+            }
+
+            > name {
+                display: grid;
+            }
+
+            learns:empty {
+                display: none;
             }
 
             tags {
@@ -215,8 +331,6 @@ persona-list {
         }
 
         persona elemental-affinities {
-            $name-start: $small-card-width + $level-column + 2 * $cell-gap;
-
             position: absolute;
             inset: 0 0 0 $name-start;
             z-index: $backdrop-layer;
@@ -234,7 +348,13 @@ persona-list {
     }
 
     @include narrower-than(WIDTHS.$phone-wide) {
-        columns elemental-affinities,
+        columns elemental-affinities {
+            justify-self: stretch;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            grid-template-columns: none;
+        }
+
         persona element[data-affinity="normal"] {
             display: none;
         }

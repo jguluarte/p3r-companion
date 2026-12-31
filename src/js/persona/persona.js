@@ -64,6 +64,10 @@ export class Persona {
             if (skills.includes(skill)) return level;
         }
     }
+
+    learns(skill) {
+        return this.levelFor(skill) !== undefined;
+    }
 }
 
 class Moveset {

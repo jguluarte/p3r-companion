@@ -1,0 +1,210 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "type" as *;
+@use "surfaces" as *;
+@use "tables" as *;
+@use "controls" as *;
+@use "icons" as *;
+
+$mark-size: 10px;
+$sort-arrow-size: 12px;
+
+$head-inset: calc(3 * $highlight);
+$filter-gap: 4px;
+$filter-width: 248px;
+
+:has(> column-filter) {
+    anchor-scope: --column-head;
+
+    > button {
+        anchor-name: --column-head;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: $touch-target;
+        margin-inline: calc(-1 * $head-inset);
+        padding: 0 $head-inset;
+
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        white-space: nowrap;
+        color: inherit;
+
+        background: none;
+        border: 0;
+        border-radius: 0;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("chevron-down"), $mark-size);
+            color: COLOR.$text-faint;
+        }
+
+        &.active {
+            color: COLOR.$text-bright;
+            box-shadow: inset 0 (-$highlight) COLOR.$accent;
+
+            &::after {
+                mask-image: icon-file("filter");
+                color: COLOR.$accent;
+            }
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                color: COLOR.$text-bright;
+            }
+        }
+    }
+
+    &:has(> :popover-open) > button {
+        color: COLOR.$text-bright;
+    }
+
+    &[aria-sort] > button {
+        color: COLOR.$text-bright;
+
+        &::before {
+            content: "";
+            order: 1;
+
+            @include icon(icon-file("sort-asc"), $sort-arrow-size);
+        }
+
+        &::after {
+            order: 2;
+        }
+    }
+
+    &[aria-sort="descending"] > button::before {
+        mask-image: icon-file("sort-desc");
+    }
+}
+
+column-filter {
+    position-anchor: --column-head;
+    position-area: bottom span-right;
+    position-try-fallbacks:
+        flip-inline,
+        bottom span-all;
+
+    min-width: $filter-width;
+    max-width: calc(100vw - 2 * $page-inset-phone);
+    max-height: calc(100% - 2 * $filter-gap);
+    margin: $filter-gap 0;
+    padding: 0 $panel-inset $panel-inset;
+    overscroll-behavior: contain;
+
+    @include body-text;
+    letter-spacing: normal;
+    text-transform: none;
+    color: COLOR.$text;
+
+    @include tray;
+
+    &:popover-open {
+        display: grid;
+        align-content: start;
+        gap: 8px;
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+
+        @include row-name;
+        text-transform: capitalize;
+
+        button {
+            margin-right: -8px;
+            padding: 0 8px;
+
+            @include text-button;
+
+            &:disabled {
+                cursor: default;
+                opacity: $disabled-opacity;
+            }
+        }
+    }
+
+    sort {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr 1fr;
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0;
+
+            font-size: $font-size-secondary;
+            font-weight: 500;
+            text-transform: capitalize;
+            white-space: nowrap;
+
+            &::before {
+                content: "";
+
+                @include icon(icon-file("sort-asc"), $sort-arrow-size);
+            }
+
+            &.descending::before {
+                mask-image: icon-file("sort-desc");
+            }
+
+            &[aria-pressed="true"] {
+                color: COLOR.$accent;
+                border-color: COLOR.$accent;
+            }
+        }
+    }
+
+    values {
+        display: grid;
+
+        label {
+            display: flex;
+            gap: 12px;
+
+            @include row($dense-row-height);
+            text-transform: capitalize;
+            cursor: pointer;
+        }
+
+        input {
+            @include check-box;
+        }
+    }
+
+    range {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1fr 1fr;
+
+        label {
+            display: grid;
+            gap: 4px;
+
+            @include field-label;
+        }
+
+        input {
+            @include input-box;
+            width: calc(100% + 2 * $input-margin);
+        }
+    }
+}
+
+:is(persona-list, skill-list) search button {
+    justify-self: end;
+    padding: 0;
+
+    @include text-button;
+}
