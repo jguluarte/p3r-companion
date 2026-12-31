@@ -1,7 +1,8 @@
 <script>
+    import { untrack } from "svelte";
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
-    import { afterNavigate } from "$app/navigation";
+    import { beforeNavigate } from "$app/navigation";
 
     import { widerThan } from "@js/widths.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
@@ -14,7 +15,7 @@
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
-    let { persona } = $props();
+    let { persona, isEditing = $bindable(false) } = $props();
 
     const { game } = page.data;
     const { compendium } = game;
@@ -27,13 +28,17 @@
 
     const toggleVersion = () => isDefaultShown = !isDefaultShown;
 
-    let draft = $state();
+    // Untracked, so a change to the compendium doesn't replace a draft
+    const draftOf = (persona) => untrack(() => compendium.get(persona));
 
-    const edit = () => draft = compendium.get(persona);
+    const editedPersona = $derived(isEditing ? persona : undefined);
+    const draft = $derived(editedPersona && draftOf(editedPersona));
+
+    const startEditing = () => isEditing = true;
+    const stopEditing = () => isEditing = false;
     const saveDraft = () => compendium.register(persona, draft);
-    const dropDraft = () => draft = undefined;
 
-    afterNavigate(dropDraft);
+    beforeNavigate(stopEditing);
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
@@ -63,7 +68,7 @@
                 </SmallScreenTitle>
 
                 {#if version === copy}
-                    <button onclick={edit}>Edit</button>
+                    <button onclick={startEditing}>Edit</button>
                 {/if}
             </nameplate>
 
@@ -149,6 +154,6 @@
         copy={draft}
         title="Registered copy"
         onsave={saveDraft}
-        onclose={dropDraft}
+        onclose={stopEditing}
     />
 {/if}

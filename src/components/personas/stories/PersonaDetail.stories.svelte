@@ -1,6 +1,8 @@
 <script module>
     import { expect, userEvent } from "storybook/test";
+    import { addons } from "storybook/preview-api";
     import { defineMeta } from "@storybook/sveltekit";
+    import { UPDATE_STORY_ARGS } from "storybook/internal/core-events";
 
     import { page } from "$app/state";
 
@@ -72,8 +74,13 @@
         await userEvent.click(canvas.getByRole("button", { name }));
     }
 
-    async function editJackFrost({ canvas }) {
-        await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+    const withoutPropControl = { isEditing: { table: { disable: true } } };
+
+    const updateArgs = (storyId, updatedArgs) =>
+        addons.getChannel().emit(UPDATE_STORY_ARGS, { storyId, updatedArgs });
+
+    async function editJackFrost({ args, canvas }) {
+        if (!args.editing) return;
 
         const level = canvas.getByRole("textbox", { name: "level" });
         await userEvent.clear(level);
@@ -154,6 +161,18 @@
     </Layout>
 {/snippet}
 
+{#snippet renderEditablePage(args, { id })}
+    <Layout data={page.data}>
+        <PersonaDetail
+            persona={page.data.personas.get(args.name)}
+            bind:isEditing={
+                () => args.editing,
+                (editing) => updateArgs(id, { editing })
+            }
+        />
+    </Layout>
+{/snippet}
+
 {#snippet stats(persona)}
     <main>
         <persona data-arcana={persona.arcana}>
@@ -184,6 +203,9 @@
 
 <Story
     name='draft.level = 11; draft.learn("Mabufu");'
+    args={{ editing: true }}
+    argTypes={withoutPropControl}
+    template={renderEditablePage}
     beforeEach={registerJackFrost}
     play={editJackFrost}
     decorators={[defaultViewport]}
