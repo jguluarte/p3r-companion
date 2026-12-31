@@ -271,24 +271,7 @@ main {
         }
 
         hidden {
-            color: COLOR.$text-dim;
-
-            &::before {
-                content: "";
-                grid-column: card;
-
-                @include small-card;
-                @include card-back(4px, COLOR.$line-strong);
-            }
-
-            button {
-                grid-column: name / -1;
-                justify-self: start;
-
-                padding: 0;
-
-                @include text-button;
-            }
+            @include hidden-count;
         }
     }
 }
