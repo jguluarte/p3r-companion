@@ -1,6 +1,8 @@
 <script module>
+    import { addons } from "storybook/preview-api";
     import { expect, userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/sveltekit";
+    import { UPDATE_STORY_ARGS } from "storybook/internal/core-events";
 
     import { page } from "$app/state";
 
@@ -93,14 +95,21 @@
         return () => compendium.unregister(fixture.jackFrost);
     };
 
-    async function raiseLevelTo12({ canvas }) {
+    async function raiseLevelTo12({ canvas, args }) {
+        if (!args.editing) return;
+
         const press = (name) =>
             userEvent.click(canvas.getByRole("button", { name }));
 
-        await press("Edit");
         await press("1");
         await press("2");
     }
+
+    const updateEditing = (storyId) => (editing) =>
+        addons.getChannel().emit(UPDATE_STORY_ARGS, {
+            storyId,
+            updatedArgs: { editing },
+        });
 
     async function showsEveryStat({ canvas, canvasElement }) {
         const persona = canvasElement.querySelector("persona");
@@ -182,10 +191,20 @@
 
 <Story
     name="editMode.level.value = 12;"
+    args={{ editing: true }}
     beforeEach={registerJackFrost()}
     play={raiseLevelTo12}
     decorators={[defaultViewport]}
-/>
+>
+    {#snippet template(args, { id })}
+        <Layout data={page.data}>
+            <PersonaDetail
+                persona={page.data.personas.get(args.name)}
+                bind:editing={() => args.editing, updateEditing(id)}
+            />
+        </Layout>
+    {/snippet}
+</Story>
 
 <Story
     name="Unmet prerequisites"

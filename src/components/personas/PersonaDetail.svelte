@@ -1,4 +1,5 @@
 <script>
+    import { untrack } from "svelte";
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
     import { beforeNavigate } from "$app/navigation";
@@ -15,14 +16,20 @@
     import { EditMode } from "./edit/edit-mode.svelte.js";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
-    let { persona } = $props();
+    let { persona, editing = $bindable(false) } = $props();
 
     const { game } = page.data;
     const { compendium } = game;
 
     const id = $props.id();
 
-    let editMode = $state();
+    const saveCopy = () => compendium.register(persona, editMode.copy);
+
+    const createEditMode = () =>
+        new EditMode(persona, compendium.get(persona), saveCopy);
+
+    // Tracking the compendium would start edit mode over on every save
+    const editMode = $derived(editing ? untrack(createEditMode) : undefined);
 
     const copy = $derived(editMode?.copy ?? compendium.get(persona));
     let isDefaultShown = $derived(!copy);
@@ -42,15 +49,12 @@
     const showBattle = () => isFusionChosen = false;
     const showFusion = () => isFusionChosen = true;
 
-    const saveCopy = () => compendium.register(persona, editMode.copy);
+    const startEditing = () => editing = true;
+    const stopEditing = () => editing = false;
 
-    function startEditing() {
-        showBattle();
-
-        editMode = new EditMode(persona, copy, saveCopy);
-    }
-
-    const stopEditing = () => editMode = undefined;
+    $effect(() => {
+        if (editing) showBattle();
+    });
 
     beforeNavigate(stopEditing);
 </script>
