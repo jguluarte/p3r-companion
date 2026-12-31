@@ -136,6 +136,14 @@ compendium-card {
         border-color: transparent;
     }
 
+    &[data-in-party="true"] {
+        $rim: COLOR.tint(var(--arcana-color-strong), 50%, COLOR.$text-bright);
+        $halo: COLOR.tint(var(--arcana-color-strong), OPACITY.$bright);
+
+        border: $line-width solid $rim;
+        box-shadow: 0 0 8px 2px $halo;
+    }
+
     &[data-registered="false"] ~ name {
         font-weight: 500;
         color: COLOR.$text;
