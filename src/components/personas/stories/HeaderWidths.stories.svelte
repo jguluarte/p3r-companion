@@ -1,5 +1,5 @@
 <script module>
-    import { expect } from "storybook/test";
+    import { expect, userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
@@ -214,6 +214,70 @@
         }
     }
 
+    class EditingTestCase extends TestCase {
+        async setupClass() {
+            await document.fonts.ready;
+
+            const element = domSearch(this.canvasElement, "identity > header");
+
+            this.header = new Header(element);
+            this.beforeEditing = this.measure();
+
+            await userEvent.click(domSearch(this.canvasElement, ".edit"));
+        }
+
+        measure() {
+            const { card, name, arcana, level, heartItem } = this.header;
+            const stats = domSearch(this.canvasElement, "stats");
+            const pressed = domSearch(this.canvasElement, ".edit, .save");
+
+            const { left, top, height } = level.getBoundingClientRect();
+            const boxes = [card, name, arcana, heartItem, stats, pressed].map(
+                (element) => element.getBoundingClientRect().toJSON(),
+            );
+
+            return { boxes, level: { left, top, height } };
+        }
+
+        async test_nothing_moves_when_editing_starts() {
+            await expect(this.measure()).toEqual(this.beforeEditing);
+        }
+
+        async test_page_fits_the_screen() {
+            await expect(document.documentElement).not.toOverflow();
+        }
+
+        async test_cancel_is_beside_save() {
+            const controls = domSearch(this.canvasElement, "controls");
+            const [save, cancel] = controls.children;
+
+            await expect(cancel).toBeAdjacentTo(save);
+            await expect(cancel).toBeHoverable();
+        }
+
+        async test_header_parts_have_their_own_space() {
+            const { card, name, profile } = this.header;
+
+            await expectDiscreteBoundaries(card, name, ...profile.children);
+        }
+
+        async test_heart_item_fits_in_the_header() {
+            await expectTextToFit(this.header.heartItem, this.header);
+        }
+    }
+
+    class ComputerEditingTestCase extends EditingTestCase {
+        async test_version_is_above_save() {
+            const version = domSearch(this.canvasElement, "version > name");
+            const save = domSearch(this.canvasElement, ".save");
+
+            await expect(save).toBeBelow(version);
+            await expect(save).leftAlignedWith(version);
+        }
+    }
+
+    const registered = ({ name }) => ({ save: { persona: [name] } });
+
     class Header {
         constructor(element) {
             this.element = element;
@@ -347,4 +411,45 @@
     globals={viewportFor("iphone14pro")}
     args={{ name: longestWord.name }}
     play={storyTest(iPhoneTestCase)}
+/>
+
+<Story
+    name="iPhone, editing"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={registered(fixture.jackFrost)}
+    play={storyTest(EditingTestCase)}
+/>
+
+<Story
+    name="iPad, editing"
+    tags={["iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={registered(fixture.jackFrost)}
+    play={storyTest(EditingTestCase)}
+/>
+
+<Story
+    name="computer, editing"
+    tags={["computer"]}
+    parameters={registered(fixture.jackFrost)}
+    play={storyTest(ComputerEditingTestCase)}
+/>
+
+<Story
+    name="iPhone, editing with the longest heart item"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    args={{ name: longestHeartItem.name }}
+    parameters={registered(longestHeartItem)}
+    play={storyTest(EditingTestCase)}
+/>
+
+<Story
+    name="iPad, editing the longest name"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    args={{ name: longestName.name }}
+    parameters={registered(longestName)}
+    play={storyTest(EditingTestCase)}
 />

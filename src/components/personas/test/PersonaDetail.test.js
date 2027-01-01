@@ -654,12 +654,90 @@ describe("registering a Persona from its page", () => {
         expect(screen.queryByRole("dialog")).toBeNull();
     });
 
-    test("has nothing to press once the Persona is registered", () => {
+    test("has no card to press once the Persona is registered", () => {
         register(fixture.jackFrost);
 
-        const header = renderDetail(fixture.jackFrost).querySelector("header");
+        renderPage(fixture.jackFrost);
 
-        expect(within(header).queryByRole("button")).toBeNull();
+        expect(screen.queryByRole("button", { name: "Jack Frost" })).toBeNull();
+    });
+});
+
+describe("editing a Persona's level from its page", () => {
+    const queryButton = (name) => screen.queryByRole("button", { name });
+    const readLevel = (detail) => detail.querySelector("level value");
+
+    test("needs the Persona registered", () => {
+        renderPage(fixture.jackFrost);
+
+        expect(queryButton("Edit")).toBeNull();
+    });
+
+    test("puts Save and Cancel in the gear's place", async () => {
+        register(fixture.jackFrost);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+
+        expect(queryButton("Save")).toBeTruthy();
+        expect(queryButton("Cancel")).toBeTruthy();
+        expect(queryButton("Edit")).toBeNull();
+    });
+
+    test("shows the new level once saved", async () => {
+        register(fixture.jackFrost);
+
+        const detail = renderDetail(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise the level");
+        await press("Save");
+
+        expect(readLevel(detail).textContent).toBe("9");
+        expect(queryButton("Edit")).toBeTruthy();
+    });
+
+    test("shows the level from before once cancelled", async () => {
+        register(fixture.jackFrost);
+
+        const detail = renderDetail(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise the level");
+        await press("Cancel");
+
+        expect(readLevel(detail).textContent).toBe("8");
+        expect(queryButton("Edit")).toBeTruthy();
+    });
+
+    test("is cancelled by Escape", async () => {
+        register(fixture.jackFrost);
+
+        const detail = renderDetail(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise the level");
+        await fireEvent.keyDown(document.body, { key: "Escape" });
+
+        expect(readLevel(detail).textContent).toBe("8");
+        expect(queryButton("Edit")).toBeTruthy();
+    });
+});
+
+describe("the version on a Persona's card, in the wide layout", () => {
+    beforeEach(() => setWideLayout(true));
+
+    test("is Default until the Persona is registered", () => {
+        renderPage(fixture.jackFrost);
+
+        expect(screen.getByText("Default")).toBeTruthy();
+    });
+
+    test("is Compendium once the Persona is registered", () => {
+        register(fixture.jackFrost);
+        renderPage(fixture.jackFrost);
+
+        expect(screen.getByText("Compendium")).toBeTruthy();
     });
 });
 
