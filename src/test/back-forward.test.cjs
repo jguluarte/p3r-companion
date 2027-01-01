@@ -150,14 +150,45 @@ test.describe("back and forward", () => {
         await expect(names).toHaveText(listed);
     });
 
+    test("returns to the hidden Personas it was showing", async ({ page }) => {
+        const showAll = page.getByRole("switch", { name: "Show all Personas" });
+        const showDLC = page.getByRole("switch", { name: "Show DLC Personas" });
+        const jackFrost = page.getByRole("link", { name: "Jack Frost" });
+
+        await page.getByRole("link", { name: "Personas" }).click();
+        await expect(page).toHaveTitle(/^Personas/);
+        await expect(jackFrost).toHaveCount(0);
+
+        await openFilters(page);
+        await showAll.check();
+        await showDLC.check();
+        await closeFilters(page);
+        await jackFrost.click();
+        await expect(page).toHaveTitle(/^Jack Frost/);
+
+        await page.goBack();
+
+        await expect(page).toHaveTitle(/^Personas/);
+        await expect(jackFrost).toBeVisible();
+
+        await openFilters(page);
+
+        await expect(showAll).toBeChecked();
+        await expect(showDLC).toBeChecked();
+    });
+
     test("opens the Personas tab with an empty search", async ({ page }) => {
         const personas = page.getByRole("link", { name: "Personas" });
         const search = page.getByRole("searchbox", { name: "Filter by name" });
+        const showAll = page.getByRole("switch", { name: "Show all Personas" });
+        const showDLC = page.getByRole("switch", { name: "Show DLC Personas" });
         const conditions = page.locator("persona-list condition");
 
         await personas.click();
         await openFilters(page);
         await search.fill("Jack");
+        await showAll.check();
+        await showDLC.check();
         await closeFilters(page);
         await expect(conditions).toHaveCount(1);
         await page.getByRole("link", { name: "Skills" }).click();
@@ -169,6 +200,8 @@ test.describe("back and forward", () => {
 
         await expect(search).toHaveValue("");
         await expect(conditions).toHaveCount(0);
+        await expect(showAll).not.toBeChecked();
+        await expect(showDLC).not.toBeChecked();
     });
 
     test("returns to the Skills filters it left", async ({ page }) => {

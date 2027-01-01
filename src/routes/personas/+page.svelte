@@ -49,16 +49,21 @@
         affinities.edit(rule);
     }
 
-    // Keeps the search and sort when the browser's back or forward returns to
-    // this page, since the page's component is recreated on each visit.
+    // Keeps the search, sort and switches when the browser's back or forward
+    // returns to this page, since the page's component is recreated on each
+    // visit.
     export const snapshot = {
         capture: () => ({
             conditions: sentence.capture(),
             sort: sort.capture(),
+            shouldShowAll,
+            shouldShowDLC,
         }),
         restore: (saved) => {
             sentence.restore(saved.conditions);
             sort.restore(saved.sort);
+            shouldShowAll = saved.shouldShowAll;
+            shouldShowDLC = saved.shouldShowDLC;
         },
     };
 
