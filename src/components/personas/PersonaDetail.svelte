@@ -142,13 +142,6 @@
                 ></button>
             {/if}
         </controls>
-
-        <button
-            class="party"
-            aria-label="In the party"
-            aria-pressed={isInParty}
-            onclick={toggleParty}
-        ></button>
     {/if}
 {/snippet}
 
@@ -182,6 +175,15 @@
 
                 {#if !useWideLayout}
                     {@render controls()}
+                {/if}
+
+                {#if copy}
+                    <button
+                        class="party"
+                        aria-label="In the party"
+                        aria-pressed={isInParty}
+                        onclick={toggleParty}
+                    ></button>
                 {/if}
 
                 {#if isEditing}

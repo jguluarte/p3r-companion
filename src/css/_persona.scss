@@ -265,8 +265,10 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 10px;
+                $level-gap: 6px;
                 $line-gap: 4px;
-                $stats-gap: 20px;
+                $group-gap: 28px;
+                $stats-gap: 12px;
 
                 $emblem-drop: 76px;
 
@@ -308,29 +310,52 @@ main {
                     @include arcana-tag;
                 }
 
+                profile {
+                    grid-template-columns: auto 1fr;
+                    column-gap: $gap;
+                }
+
+                .party {
+                    place-self: center start;
+                    margin-block: math.div(-$icon-size, 2);
+
+                    &::before {
+                        top: $icon-size - $touch-target;
+                        bottom: 0;
+                    }
+                }
+
+                level,
+                heart-item {
+                    grid-column: 1 / -1;
+                }
+
                 level {
-                    margin-top: $row-gap;
+                    $press-below: $stepper-height - $touch-target;
+
+                    margin-top: $level-gap;
+
+                    value.editable {
+                        button::after,
+                        label::after {
+                            top: -$line-width;
+                            bottom: $press-below - $line-width;
+                        }
+                    }
                 }
 
                 heart-item {
+                    line-height: 1.2;
                     margin-top: $line-gap;
                 }
 
                 version {
                     display: grid;
-                    grid-template: auto #{$icon-size} / auto 1fr;
-                    gap: $line-gap $icon-gap;
-                    margin-block: $line-gap $stats-gap;
+                    grid-template-rows: auto $icon-size;
+                    gap: $line-gap;
+                    margin-block: $group-gap $stats-gap;
 
                     @include field-label;
-
-                    name {
-                        grid-column: 1 / -1;
-                    }
-
-                    .party {
-                        justify-self: start;
-                    }
                 }
             }
 
