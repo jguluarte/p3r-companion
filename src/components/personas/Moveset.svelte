@@ -1,15 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    let {
-        persona,
-        copy,
-        moves = copy?.moves ?? persona.moves,
-        registered,
-        learnable,
-        search,
-        control,
-    } = $props();
+    let { persona, copy, registered, offered, search, control } = $props();
 
     const { skills } = page.data;
 
@@ -17,15 +9,28 @@
     const isKnown = (name) => copy?.knows(name) ?? isInnate(name);
     const isSaved = (name) => registered?.knows(name) ?? isInnate(name);
     const isLearned = (name) => isKnown(name) && !isSaved(name);
+    const isUnlearned = (name) => Boolean(copy) && !copy.knows(name);
 
-    const saved = $derived(moves.filter((name) => !isLearned(name)));
-    const learned = $derived(moves.filter(isLearned));
+    const held = $derived([
+        ...(registered?.moves ?? []),
+        ...(copy?.moves ?? []),
+    ]);
+    const moves = $derived(
+        persona.sortMoves([...new Set([...persona.moves, ...held])]),
+    );
+
+    const isListed = (name) => moves.includes(name);
+    const learnable = $derived(offered?.filter((name) => !isListed(name)));
 </script>
 
 {#snippet move(name)}
     {const skill = $derived(skills.get(name))}
 
-    <move role="listitem" data-type={skill.type}>
+    <move
+        class={[isUnlearned(name) && "unlearned"]}
+        role="listitem"
+        data-type={skill.type}
+    >
         {#if !isKnown(name)}
             <level>{persona.levelFor(name)}</level>
         {:else if isLearned(name)}
@@ -55,7 +60,7 @@
         <description>Effect</description>
     </columns>
 
-    {#each [...persona.sortMoves(saved), ...learned] as name (name)}
+    {#each moves as name (name)}
         {@render move(name)}
     {/each}
 
@@ -63,7 +68,7 @@
         <search>{@render search()}</search>
 
         <learnable role="list" aria-label="Moves to learn">
-            {#each persona.sortMoves(learnable) as name (name)}
+            {#each learnable as name (name)}
                 {@render move(name)}
             {/each}
         </learnable>

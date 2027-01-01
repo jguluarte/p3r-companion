@@ -15,19 +15,10 @@
 
     let searchField = $state();
 
-    const isUnsaved = (move) => !registered.knows(move);
-    const isUnknown = (move) => !copy.knows(move);
-
-    const added = $derived(copy.moves.filter(isUnsaved));
-    const moves = $derived([...registered.moves, ...added]);
-
     const found = $derived(
         game.skills.filter(searchFilter).map((skill) => skill.name),
     );
-    const reached = $derived(persona.movesAtLevel(copy.level));
-    const offered = $derived(filter.text ? found : reached);
-
-    const learnable = $derived(offered.filter(isUnsaved).filter(isUnknown));
+    const offered = $derived(filter.text ? found : []);
 
     const hasRoomFor = (move) => copy.knows(move) || copy.canLearn;
 
@@ -55,7 +46,7 @@
     }
 </script>
 
-<Moveset {persona} {copy} {registered} {moves} {learnable}>
+<Moveset {persona} {copy} {registered} {offered}>
     {#snippet search()}
         <search-field>
             <input

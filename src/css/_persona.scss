@@ -430,11 +430,18 @@ main {
 
             attribute {
                 $name-width: 24px;
+                $value-width: 20px;
 
                 display: grid;
-                grid-template-columns: $name-width 1fr auto;
+                grid-template-columns: $name-width 1fr $value-width;
                 align-items: center;
                 gap: 10px;
+
+                @include wider-than(WIDTHS.$tablet-wide) {
+                    &:has(value.editable) {
+                        grid-template-columns: $name-width 1fr auto;
+                    }
+                }
 
                 @include narrower-than(WIDTHS.$tablet-wide) {
                     align-items: baseline;
@@ -476,12 +483,7 @@ main {
 
                     @include figures($font-size-compact);
 
-                    @include wider-than(WIDTHS.$tablet) {
-                        width: 3 * $stepper-width;
-                    }
-
                     @include narrower-than(WIDTHS.$tablet) {
-                        width: $upright-width;
                         height: $upright-number-height;
                         margin-block: $chevron-height;
                     }
@@ -592,8 +594,8 @@ main {
 
         moveset {
             $not-saved: COLOR.tint(var(--arcana-color), OPACITY.$muted);
-            $not-saved-offset: 3px;
-            $not-saved-gap: 4px;
+            $not-saved-inset: 3px;
+            $not-saved-outset: 4px;
 
             $learned-width: 40px;
             $learned: [learned] $learned-width;
@@ -737,11 +739,14 @@ main {
 
                 input {
                     @include check-box;
-                    margin-inline-start: $learned-width - $check-box-size;
 
                     &:checked {
                         opacity: 0;
                     }
+                }
+
+                &.unlearned > :not(label) {
+                    opacity: OPACITY.$muted;
                 }
 
                 &:has(input:checked) {
@@ -750,24 +755,20 @@ main {
                     learned {
                         color: COLOR.$accent;
                     }
-
-                    &:has(learned) {
-                        margin-block: $not-saved-offset + $not-saved-gap;
-
-                        border-bottom-color: transparent;
-                        border-radius: $check-box-radius;
-                        outline: $line-width dashed $not-saved;
-                        outline-offset: $not-saved-offset;
-                    }
                 }
 
-                &:has(input:not(:checked)) {
-                    > :not(label) {
-                        opacity: OPACITY.$muted;
-                    }
+                &:has(learned)::before {
+                    content: "";
+                    position: absolute;
+                    inset: $not-saved-inset 0;
 
-                    level {
-                        justify-self: start;
+                    border-block: $line-width dashed $not-saved;
+
+                    @include narrower-than(WIDTHS.$tablet-wide) {
+                        inset-inline: -$not-saved-outset;
+
+                        border-inline: $line-width dashed $not-saved;
+                        border-radius: $check-box-radius;
                     }
                 }
             }

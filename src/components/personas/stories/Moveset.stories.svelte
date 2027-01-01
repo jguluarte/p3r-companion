@@ -48,6 +48,10 @@
 <Story name="Default" args={{ persona: fixture.jackFrost }} />
 <Story name="All types" args={{ persona: everyType }} />
 <Story
+    name="!copy.knows(sonicPunch)"
+    args={{ persona: fixture.jackFrost, copy: registered, registered }}
+/>
+<Story
     name="!registered.knows(sonicPunch)"
     args={{ persona: fixture.jackFrost, copy, registered }}
 />
