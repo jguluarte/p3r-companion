@@ -164,34 +164,92 @@
             }
         }
 
-        async test_second_personas_line_up() {
-            for (const { title, list, personas } of this.recipes) {
-                const [firstRecipe] = findRecipes(list);
-                const [, topPersona] = firstRecipe.personas;
-                const [, persona] = personas;
+        async test_operator_is_centered_between_the_cards() {
+            for (const { title, personas, operator } of this.recipes) {
+                const [first, second] = personas;
 
                 await this.subTest(title, async () => {
-                    await expect(persona.element).alignedWith(
-                        topPersona.element,
+                    await expect(operator).toBeRightOf(first.card);
+                    await expect(second.card).toBeRightOf(operator);
+                    await expect(operator).toBeAdjacentTo(first.card);
+                    await expect(operator).toBeAdjacentTo(second.card);
+
+                    await expect(operator).toBeCenteredBetween(
+                        first.card,
+                        second.card,
                     );
                 });
             }
         }
 
-        async test_levels_are_below_their_names() {
+        async test_operators_line_up_down_the_list() {
+            for (const { title, list, operator } of this.recipes) {
+                const [firstRecipe] = findRecipes(list);
+
+                await this.subTest(title, async () => {
+                    await expect(operator).alignedWith(firstRecipe.operator);
+                });
+            }
+        }
+
+        async test_names_are_outside_the_cards() {
+            for (const { title, personas } of this.recipes) {
+                const [first, second] = personas;
+
+                await this.subTest(title, async () => {
+                    await expect(first.card).toBeRightOf(first.name);
+                    await expect(second.name).toBeRightOf(second.card);
+                });
+            }
+        }
+
+        async test_levels_are_above_their_names() {
             for (const { title, personas } of this.recipes) {
                 await this.subTest(title, async () => {
                     for (const { name, level } of personas) {
-                        await expect(level).toBeBelow(name);
+                        await expect(name).toBeBelow(level);
                     }
                 });
             }
         }
-    }
 
-    class FuseMeTestCase extends PairTestCase {
-        async test_list_is_below_the_tabs() {
-            await expect(this.fuseMe).toBeBelow(this.tabs);
+        async test_personas_are_no_taller_than_their_card() {
+            for (const { title, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { element, card } of personas) {
+                        await expect(element).toHaveSameHeightAs(card);
+                    }
+                });
+            }
+        }
+
+        async test_names_fit_on_one_line() {
+            for (const { title, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { name } of personas) {
+                        await expect(name).not.toBeWrapped();
+                    }
+                });
+            }
+        }
+
+        async test_recipes_meet_the_borders_of_their_list() {
+            for (const { title, element, list } of this.recipes) {
+                await this.subTest(title, async () => {
+                    await expect(element).toMeetLeftBorderOf(list);
+                    await expect(element).toMeetRightBorderOf(list);
+                });
+            }
+        }
+
+        async test_names_are_clear_of_the_sides_of_their_recipe() {
+            for (const { title, element, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { name } of personas) {
+                        await expect(name).toBeClearOfSidesOf(element);
+                    }
+                });
+            }
         }
     }
 
@@ -207,7 +265,28 @@
         }
     }
 
-    class AsComponentTestCase extends PairTestCase {
+    class OneListTestCase extends PairTestCase {
+        get recipes() {
+            return findRecipes(this.list);
+        }
+
+        async test_list_is_below_the_tabs() {
+            await expect(this.list).toBeBelow(this.tabs);
+        }
+
+        async test_list_meets_the_borders_of_the_panel() {
+            await expect(this.list).toMeetLeftBorderOf(this.panel);
+            await expect(this.list).toMeetRightBorderOf(this.panel);
+        }
+    }
+
+    class FuseMeTestCase extends OneListTestCase {
+        get list() {
+            return this.fuseMe;
+        }
+    }
+
+    class AsComponentTestCase extends OneListTestCase {
         async setupClass() {
             const name = "As a component";
             await userEvent.click(this.canvas.getByRole("tab", { name }));
@@ -215,12 +294,8 @@
             await super.setupClass();
         }
 
-        get recipes() {
-            return findRecipes(this.asComponent);
-        }
-
-        async test_list_is_below_the_tabs() {
-            await expect(this.asComponent).toBeBelow(this.tabs);
+        get list() {
+            return this.asComponent;
         }
     }
 
@@ -232,6 +307,12 @@
         async test_lists_are_side_by_side() {
             await expect(this.fuseMe).toBeAdjacentTo(this.asComponent);
             await expectDiscreteBoundaries(this.fuseMe, this.asComponent);
+        }
+
+        async test_lists_meet_each_other_and_the_borders_of_the_panel() {
+            await expect(this.fuseMe).toMeetLeftBorderOf(this.panel);
+            await expect(this.asComponent).toBeDirectlyRightOf(this.fuseMe);
+            await expect(this.asComponent).toMeetRightBorderOf(this.panel);
         }
     }
 
@@ -250,12 +331,37 @@
             }
         }
 
-        async test_levels_are_at_the_right_edge() {
-            for (const { title, element, personas } of this.recipes) {
+        async test_levels_line_up_right_of_the_names() {
+            for (const { title, personas } of this.recipes) {
+                const [first] = personas;
+
                 await this.subTest(title, async () => {
                     for (const { name, level } of personas) {
                         await expect(level).toBeAdjacentTo(name);
-                        await expect(level).rightAlignedWith(element);
+                        await expect(level).toBeRightOf(name);
+                        await expect(level).rightAlignedWith(first.level);
+                    }
+                });
+            }
+        }
+
+        async test_personas_meet_the_borders_of_their_list() {
+            for (const { title, list, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { element } of personas) {
+                        await expect(element).toMeetLeftBorderOf(list);
+                        await expect(element).toMeetRightBorderOf(list);
+                    }
+                });
+            }
+        }
+
+        async test_cards_and_levels_are_clear_of_the_sides_of_the_list() {
+            for (const { title, list, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { card, level } of personas) {
+                        await expect(card).toBeClearOfSidesOf(list);
+                        await expect(level).toBeClearOfSidesOf(list);
                     }
                 });
             }
@@ -272,9 +378,15 @@
         }
 
         get personas() {
-            const elements = [...this.element.children];
+            const elements = this.element.querySelectorAll(
+                "ingredient, result",
+            );
 
-            return elements.map((element) => new RecipePersona(element));
+            return [...elements].map((element) => new RecipePersona(element));
+        }
+
+        get operator() {
+            return domSearch(this.element, "operator");
         }
 
         get title() {
@@ -430,6 +542,35 @@
     args={{ persona: longestPair.result }}
     beforeEach={prepareLongestPair}
     play={storyTest(FuseMeTestCase)}
+/>
+
+<Story
+    name="iPhone, the longest names as a component"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.partner }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(AsComponentTestCase)}
+/>
+
+<Story
+    name="iPad, the longest names as a component"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.partner }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(iPadTestCase)}
+/>
+
+<Story
+    name="computer, the longest names as a component"
+    tags={["!dev", "computer"]}
+    parameters={everyPersonaShown}
+    args={{ persona: longestPair.partner }}
+    beforeEach={prepareLongestPair}
+    play={storyTest(AsComponentTestCase)}
 />
 
 <Story

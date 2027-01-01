@@ -27,6 +27,7 @@
     {#snippet row({ partner, result })}
         <fusion>
             <Ingredient persona={partner} />
+            <operator></operator>
 
             <result data-arcana={result.arcana}>
                 <CompendiumCard persona={result} />
