@@ -18,13 +18,16 @@
     <CompendiumCard {persona} canRegister />
     <level>{persona.level}</level>
     <name><PersonaLink {persona} /></name>
-    <arcana>{persona.arcana}</arcana>
 
-    <tags>
-        {#each tags as tag (tag.class)}
-            <tag class={tag.class}>{tag.text}</tag>
-        {/each}
-    </tags>
+    <traits>
+        <arcana>{persona.arcana}</arcana>
 
-    <ElementalAffinities {persona} />
+        <tags>
+            {#each tags as tag (tag.class)}
+                <tag class={tag.class}>{tag.text}</tag>
+            {/each}
+        </tags>
+
+        <ElementalAffinities {persona} />
+    </traits>
 </persona>

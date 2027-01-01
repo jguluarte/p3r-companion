@@ -55,6 +55,7 @@
     const arsene = findPersona("Arsene");
     const omoikane = findPersona("Omoikane");
     const onmoraki = findPersona("Onmoraki");
+    const nigiMitama = findPersona("Nigi Mitama");
 
     class PersonaListTestCase extends TestCase {
         async setupClass() {
@@ -180,7 +181,7 @@
 
             for (const { name, arcana } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(arcana).alignedWith(heading);
+                    await expect(arcana).leftAlignedWith(heading);
                 });
             }
         }
@@ -257,18 +258,14 @@
             this.searchBox = story.canvas.getByRole("searchbox");
         }
 
-        async test_arcana_shows_while_only_one_persona_is_found() {
+        async test_arcana_shows_while_omoikane_and_onmoraki_are_found() {
             const heading = domSearch(this.list, "columns arcana");
 
-            for (const { name } of page.data.game.personas) {
-                await this.subTest(name, async () => {
-                    await userEvent.type(this.searchBox, name);
-                    await expect(heading).toBeVisible();
+            await userEvent.type(this.searchBox, "o");
+            await expect(heading).toBeVisible();
 
-                    await userEvent.clear(this.searchBox);
-                    await expect(heading).not.toBeVisible();
-                });
-            }
+            await userEvent.clear(this.searchBox);
+            await expect(heading).not.toBeVisible();
         }
     }
 
@@ -372,11 +369,13 @@
 />
 
 <Story
-    name="iPhone, no room for Omoikane's Arcana and Onmoraki's affinities"
+    name="iPhone, no room for Nigi Mitama's Arcana"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
-    beforeEach={prepareGame({ personas: [arsene, omoikane, onmoraki] })}
+    beforeEach={prepareGame({
+        personas: [arsene, omoikane, onmoraki, nigiMitama],
+    })}
     play={storyTest(SearchedTestCase)}
 />
 

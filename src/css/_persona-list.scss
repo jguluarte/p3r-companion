@@ -16,6 +16,8 @@ persona-list {
     // the level sits nearer its card than other cells sit to each other
     $level-column: $level-width + $level-gap - $cell-gap;
     $card-and-level: [card] $small-card-width [level] $level-column;
+    $columns-without-arcana: $card-and-level [name] minmax(max-content, 1fr)
+        [arcana tags] max-content;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -89,8 +91,13 @@ persona-list {
 
         isolation: isolate;
 
-        > * {
+        > *,
+        traits > * {
             grid-row: 1;
+        }
+
+        traits {
+            display: contents;
         }
 
         level {
@@ -155,11 +162,9 @@ persona-list {
     }
 
     &[data-dropped~="arcana"] {
-        grid-template-columns:
-            $card-and-level [name] minmax(max-content, 1fr)
-            [tags] max-content;
+        grid-template-columns: $columns-without-arcana;
 
-        :is(columns, persona) > arcana {
+        :is(columns, traits) > arcana {
             display: none;
         }
     }
@@ -197,6 +202,10 @@ persona-list {
                 );
             }
 
+            traits {
+                display: contents;
+            }
+
             @media (hover: hover) {
                 pointer-events: none;
 
@@ -229,9 +238,33 @@ persona-list {
     }
 
     @include narrower-than(WIDTHS.$phone-wide) {
+        grid-template-columns:
+            $card-and-level [name] max-content
+            [arcana] minmax(max-content, 1fr);
+
         columns elemental-affinities,
         persona element[data-affinity="normal"] {
             display: none;
+        }
+
+        persona traits {
+            grid-column: arcana / -1;
+            display: flex;
+            column-gap: $cell-gap;
+            align-items: center;
+
+            arcana {
+                margin-right: auto;
+            }
+
+            tags:not(:has(tag)) {
+                display: none;
+            }
+        }
+
+        &[data-dropped~="arcana"] persona {
+            grid-template-columns: $columns-without-arcana;
+            column-gap: $cell-gap;
         }
     }
 }
