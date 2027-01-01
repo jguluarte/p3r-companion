@@ -136,31 +136,32 @@ compendium-card {
         border-color: transparent;
     }
 
-    &[data-in-party="true"] {
-        $corner-cut: 7px;
+    $mark-size: 16px;
 
-        background: linear-gradient(
-            135deg,
-            transparent $corner-cut,
-            var(--arcana-color) 0
+    &[data-in-party="true"] {
+        $ribbon-width: $mark-size * math.div(15, 24);
+        $ribbon-height: $mark-size * math.div(20.2, 24);
+        $ribbon-gap: 1.5px;
+
+        $cut-width: math.div($ribbon-width, 2) + $ribbon-gap;
+        $cut-height: math.div($ribbon-height, 2) + $ribbon-gap;
+
+        background: conic-gradient(
+            at $cut-width $cut-height,
+            var(--arcana-color) 270deg,
+            transparent 0
         );
         background-origin: border-box;
     }
 
     party-mark {
-        $mark-size: 11px;
-        $mark-outset: 1px;
-        $past-the-corner: -$line-width - $mark-outset;
-
         position: absolute;
-        top: $past-the-corner;
-        left: $past-the-corner;
-        width: $mark-size;
-        aspect-ratio: 1;
-
-        background: var(--arcana-color);
+        top: -$line-width;
+        left: -$line-width;
         translate: -50% -50%;
-        rotate: 45deg;
+
+        @include icon(icon-file("party-ribbon"), $mark-size);
+        color: var(--arcana-color);
     }
 
     &[data-registered="false"] ~ name {
