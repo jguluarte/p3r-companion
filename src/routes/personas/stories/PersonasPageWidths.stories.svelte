@@ -54,7 +54,6 @@
 
     const arsene = findPersona("Arsene");
     const omoikane = findPersona("Omoikane");
-    const onmoraki = findPersona("Onmoraki");
     const jackOLantern = findPersona("Jack-o'-Lantern");
     const pisaca = findPersona("Pisaca");
     const kaguya = findPersona("Kaguya");
@@ -200,7 +199,7 @@
             }
         }
 
-        async expectTagsBesideNames() {
+        async expectNamesAdjacentToTags() {
             for (const persona of this.personas) {
                 const { name, arcana, tag, affinities } = persona;
 
@@ -292,7 +291,7 @@
 
     class RoomForTagTestCase extends ArcanaTestCase {
         async test_tag_is_beside_the_name() {
-            await this.expectTagsBesideNames();
+            await this.expectNamesAdjacentToTags();
         }
     }
 
@@ -304,7 +303,7 @@
 
     class WiderThanPhoneDLCTestCase extends WiderThanPhoneTestCase {
         async test_tag_is_beside_the_name() {
-            await this.expectTagsBesideNames();
+            await this.expectNamesAdjacentToTags();
         }
     }
 
@@ -396,13 +395,11 @@
 />
 
 <Story
-    name="iPhone, no room for Kaguya's tag"
+    name="iPhone, no room for Kaguya's tag beside Omoikane"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
-    beforeEach={prepareGame({
-        personas: [arsene, omoikane, onmoraki, kaguya],
-    })}
+    beforeEach={prepareGame({ personas: [arsene, omoikane, kaguya] })}
     play={storyTest(NoRoomForTagTestCase)}
 />
 

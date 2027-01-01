@@ -17,7 +17,7 @@ persona-list {
     $level-column: $level-width + $level-gap - $cell-gap;
     $card-and-level: [card] $small-card-width [level] $level-column;
     $columns-without-arcana: $card-and-level [name] minmax(max-content, 1fr)
-        [arcana tags] max-content;
+        [arcana tags affinities] max-content;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -52,9 +52,8 @@ persona-list {
     }
 
     elemental-affinities {
-        grid-column: tags / -1;
+        grid-column: affinities;
         display: flex;
-        justify-content: end;
 
         element {
             flex: none;
@@ -154,12 +153,6 @@ persona-list {
         }
     }
 
-    &:not([data-dropped-columns~="tags"]) {
-        persona:has(tag) elemental-affinities {
-            grid-column: affinities;
-        }
-    }
-
     &[data-dropped-columns~="tags"] tags {
         display: none;
     }
@@ -232,6 +225,7 @@ persona-list {
             position: absolute;
             inset: 0 0 0 $name-start;
             z-index: $backdrop-layer;
+            justify-content: end;
             align-items: center;
 
             overflow: clip;

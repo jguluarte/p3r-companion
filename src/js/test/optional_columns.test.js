@@ -22,12 +22,12 @@ class FakeResizeObserver {
     }
 }
 
-class Menu {
-    element = document.createElement("menu");
+class PersonaList {
+    element = document.createElement("persona-list");
 
-    constructor({ width, dishes }) {
+    constructor({ width, personas }) {
         this.width = width;
-        dishes.forEach((dish) => this.add(dish));
+        personas.forEach((persona) => this.add(persona));
 
         Object.defineProperty(this.element, "clientWidth", {
             get: () => this.width,
@@ -43,35 +43,35 @@ class Menu {
         FakeResizeObserver.resize();
     }
 
-    add({ name, ...columns }) {
-        const dish = document.createElement("dish");
+    add({ widths }) {
+        const entry = document.createElement("persona");
         const isShown = ([column]) => !this.dropped.split(" ").includes(column);
 
-        Object.defineProperty(dish, "offsetWidth", {
+        Object.defineProperty(entry, "offsetWidth", {
             get: () =>
-                Object.entries(columns)
+                Object.entries(widths)
                     .filter(isShown)
-                    .reduce((total, [, width]) => total + width, name),
+                    .reduce((total, [, width]) => total + width, 0),
         });
 
-        this.element.append(dish);
+        this.element.append(entry);
 
-        return dish;
+        return entry;
     }
 }
 
-const soup = { name: 50, photo: 20, note: 20, price: 10 };
-const lasagna = { name: 90, photo: 20, note: 20, price: 10 };
+const arsene = { widths: { name: 50, tags: 20, arcana: 20, affinities: 10 } };
+const kaguya = { widths: { name: 90, tags: 20, arcana: 20, affinities: 10 } };
 
-const optionalColumns = new OptionalColumns("photo", "note", "price");
+const optionalColumns = new OptionalColumns("tags", "arcana", "affinities");
 
 let stopFitting;
 
-function fitMenu({ width, dishes }) {
-    const menu = new Menu({ width, dishes });
-    stopFitting = optionalColumns.dropToFit(menu.element);
+function fitList({ width, personas }) {
+    const list = new PersonaList({ width, personas });
+    stopFitting = optionalColumns.dropToFit(list.element);
 
-    return menu;
+    return list;
 }
 
 beforeEach(() => vi.stubGlobal("ResizeObserver", FakeResizeObserver));
@@ -80,63 +80,63 @@ afterEach(() => stopFitting());
 afterEach(() => vi.unstubAllGlobals());
 
 describe("what a list drops to fit", () => {
-    test("is nothing while every entry fits", () => {
-        const menu = fitMenu({ width: 100, dishes: [soup] });
+    test("is nothing while every Persona fits", () => {
+        const list = fitList({ width: 100, personas: [arsene] });
 
-        expect(menu.dropped).toBe("");
+        expect(list.dropped).toBe("");
     });
 
-    test("is the first column once an entry is too wide", () => {
-        const menu = fitMenu({ width: 99, dishes: [soup] });
+    test("is the tags once a Persona is too wide", () => {
+        const list = fitList({ width: 99, personas: [arsene] });
 
-        expect(menu.dropped).toBe("photo");
+        expect(list.dropped).toBe("tags");
     });
 
-    test("is the next column too while an entry is still too wide", () => {
-        const menu = fitMenu({ width: 79, dishes: [soup] });
+    test("is the Arcana too while a Persona is still too wide", () => {
+        const list = fitList({ width: 79, personas: [arsene] });
 
-        expect(menu.dropped).toBe("photo note");
+        expect(list.dropped).toBe("tags arcana");
     });
 
-    test("is every optional column when an entry never fits", () => {
-        const menu = fitMenu({ width: 40, dishes: [soup] });
+    test("is every optional column when a Persona never fits", () => {
+        const list = fitList({ width: 40, personas: [arsene] });
 
-        expect(menu.dropped).toBe("photo note price");
+        expect(list.dropped).toBe("tags arcana affinities");
     });
 
-    test("goes by its widest entry", () => {
-        const menu = fitMenu({ width: 100, dishes: [soup, lasagna] });
+    test("goes by its widest Persona", () => {
+        const list = fitList({ width: 100, personas: [arsene, kaguya] });
 
-        expect(menu.dropped).toBe("photo note");
+        expect(list.dropped).toBe("tags arcana");
     });
 });
 
 describe("a list that has dropped a column", () => {
     test("shows it again once the list is wide enough", () => {
-        const menu = fitMenu({ width: 79, dishes: [soup] });
+        const list = fitList({ width: 79, personas: [arsene] });
 
-        menu.resizeTo(100);
+        list.resizeTo(100);
 
-        expect(menu.dropped).toBe("");
+        expect(list.dropped).toBe("");
     });
 
-    test("shows it again once the entry too wide for it leaves", async () => {
-        const menu = fitMenu({ width: 100, dishes: [soup] });
-        const dish = menu.add(lasagna);
+    test("shows it again once the Persona too wide for it leaves", async () => {
+        const list = fitList({ width: 100, personas: [arsene] });
+        const entry = list.add(kaguya);
 
-        await vi.waitFor(() => expect(menu.dropped).toBe("photo note"));
+        await vi.waitFor(() => expect(list.dropped).toBe("tags arcana"));
 
-        dish.remove();
+        entry.remove();
 
-        await vi.waitFor(() => expect(menu.dropped).toBe(""));
+        await vi.waitFor(() => expect(list.dropped).toBe(""));
     });
 });
 
 test("a list that has left the page is not fitted again", () => {
-    const menu = fitMenu({ width: 100, dishes: [soup] });
+    const list = fitList({ width: 100, personas: [arsene] });
 
     stopFitting();
-    menu.resizeTo(79);
+    list.resizeTo(79);
 
-    expect(menu.dropped).toBe("");
+    expect(list.dropped).toBe("");
 });
