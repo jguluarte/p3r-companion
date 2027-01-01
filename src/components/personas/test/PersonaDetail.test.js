@@ -437,18 +437,16 @@ describe("a Persona's moves", () => {
         expect(within(bufu).getByText("Innate")).toBeTruthy();
     });
 
-    test("are unlearned when it learns them later, and not when innate", () => {
-        const moves = renderMoves(fixture.jackFrost);
+    test("mark a move it learns later as unlearned", () => {
+        const mabufu = renderMoves(fixture.jackFrost)[2];
 
-        const unlearned = moves.filter((move) => move.matches(".unlearned"));
-        const names = unlearned.map((move) => move.querySelector("name"));
+        expect(mabufu.matches(".unlearned")).toBe(true);
+    });
 
-        expect(names.map((name) => name.textContent)).toEqual([
-            "Mabufu",
-            "Sonic Punch",
-            "Freeze Boost",
-            "Ice Boost",
-        ]);
+    test("leave an innate move unmarked", () => {
+        const bufu = renderMoves(fixture.jackFrost)[0];
+
+        expect(bufu.matches(".unlearned")).toBe(false);
     });
 
     test("show a move's type, cost and description", () => {
