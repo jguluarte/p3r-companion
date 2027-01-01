@@ -132,6 +132,13 @@ main {
                 flex-wrap: wrap;
             }
 
+            level,
+            heart-item {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+            }
+
             level {
                 @include field-label;
 
@@ -141,10 +148,6 @@ main {
             }
 
             heart-item {
-                display: flex;
-                align-items: baseline;
-                gap: 6px;
-
                 title {
                     flex-shrink: 0;
 
@@ -162,7 +165,7 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 10px;
-                $wrapped-row-gap: 4px;
+                $heart-item-gap: 4px;
 
                 $emblem-drop: 76px;
 
@@ -199,15 +202,19 @@ main {
                 }
 
                 profile {
-                    align-items: baseline;
-                    gap: $wrapped-row-gap 18px;
+                    display: grid;
                 }
 
                 arcana {
-                    flex-basis: 100%;
-                    margin-bottom: $row-gap - $wrapped-row-gap;
-
                     @include arcana-tag;
+                }
+
+                level {
+                    margin-top: $row-gap;
+                }
+
+                heart-item {
+                    margin-top: $heart-item-gap;
                 }
             }
 
@@ -248,13 +255,14 @@ main {
 
                 @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
+                        flex-basis: 100%;
+
                         @include arcana-tag($font-size-compact);
-                        margin-inline-end: auto;
                     }
 
                     profile {
                         flex-basis: 100%;
-                        justify-content: flex-end;
+                        justify-content: space-between;
                     }
 
                     heart-item item {
