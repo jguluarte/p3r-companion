@@ -36,7 +36,7 @@
         {#each names as name (name)}
             {const skill = $derived(skills.get(name))}
 
-            <move role="listitem" data-type={skill.type}>
+            <move class="unlearned" role="listitem" data-type={skill.type}>
                 <level>{level}</level>
                 {@render details(skill)}
             </move>
