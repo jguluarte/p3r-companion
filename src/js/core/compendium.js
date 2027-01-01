@@ -79,18 +79,7 @@ export class Compendium {
     }
 
     recipesUsing(persona, fusable = this.#unlocked()) {
-        const hasPartner = ({ partner }) => this.has(partner);
-
-        return this.#normalFusion
-            .recipesUsing(persona, fusable)
-            .filter(hasPartner);
-    }
-
-    hasRecipes(persona) {
-        const formula = this.formulaFor(persona);
-        const recipesUsing = this.recipesUsing(persona);
-
-        return formula.length > 0 || recipesUsing.length > 0;
+        return this.#normalFusion.recipesUsing(persona, fusable);
     }
 
     get personas() {

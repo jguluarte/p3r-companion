@@ -34,13 +34,12 @@ export class NormalFusion {
 
     recipesUsing(persona, personas) {
         const results = groupResults(personas);
-        const findPartner = (pair) => pair.find((other) => other !== persona);
+        const partners = personas.filter((other) => other !== persona);
 
-        return this.#pairs(personas)
-            .filter((pair) => pair.includes(persona))
-            .map((pair) => ({
-                partner: findPartner(pair),
-                result: this.#fuse(...pair, results),
+        return partners
+            .map((partner) => ({
+                partner,
+                result: this.#fuse(persona, partner, results),
             }))
             .filter(({ result }) => result);
     }

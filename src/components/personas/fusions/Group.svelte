@@ -1,5 +1,4 @@
 <script>
-    import { page } from "$app/state";
     import NameSearch from "@components/NameSearch.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
@@ -9,41 +8,48 @@
         recipes: all_recipes,
         row,
         listPersonas,
+        levelFilter,
+        partnerFilter = () => true,
         isSearchable,
+        isDisabled,
         ...panel
     } = $props();
 
-    const { game } = page.data;
-
     const filter = new NameFilter();
-
-    function levelFilter(recipe) {
-        return game.isLevelAppropriate(listPersonas(recipe));
-    }
 
     function searchFilter(recipe) {
         return filter.matchesAny(...listPersonas(recipe));
     }
 
-    const recipes = $derived(all_recipes.filter(levelFilter));
+    const withinLevel = $derived(all_recipes.filter(levelFilter));
+    const recipes = $derived(withinLevel.filter(partnerFilter));
+
+    const none = $derived.by(() => {
+        if (recipes.length) return "None";
+        if (!withinLevel.length) return "Keep leveling!";
+
+        return "No recipe yet with the Personas you've registered";
+    });
 </script>
 
-<group aria-label={title} {...panel}>
+<group aria-label={title} aria-disabled={isDisabled || undefined} {...panel}>
     <title>{title}</title>
 
-    {#if recipes.length}
-        {#if isSearchable}
-            <NameSearch {filter} />
+    {#if !isDisabled}
+        {#if recipes.length}
+            {#if isSearchable}
+                <NameSearch {filter} />
+            {/if}
+
+            {#if intro}
+                <intro>{intro}</intro>
+            {/if}
         {/if}
 
-        {#if intro}
-            <intro>{intro}</intro>
-        {/if}
+        {#each recipes.filter(searchFilter) as recipe (recipe)}
+            {@render row(recipe)}
+        {:else}
+            <none>{none}</none>
+        {/each}
     {/if}
-
-    {#each recipes.filter(searchFilter) as recipe (recipe)}
-        {@render row(recipe)}
-    {:else}
-        <none>{recipes.length ? "None" : "Keep leveling!"}</none>
-    {/each}
 </group>

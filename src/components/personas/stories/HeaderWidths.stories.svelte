@@ -7,7 +7,6 @@
     import { defaultView, defaultViewport } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
 
-    import { prepareGame } from "@components/stories/game.js";
     import {
         nameLength,
         wordLength,
@@ -22,9 +21,8 @@
         expectDiscreteBoundaries,
     } from "@components/stories/test-case.js";
 
-    import { arcanaChart } from "./Fusions.stories.svelte";
     import {
-        save,
+        loadGame,
         renderPage,
         personaPage,
     } from "./PersonaDetail.stories.svelte";
@@ -257,10 +255,10 @@
         title: "personas/detail/header/widths",
         tags: ["!test"],
         render: renderPage,
-        beforeEach: prepareGame({ arcanaChart }),
+        beforeEach: loadGame,
         args: { name: fixture.jackFrost.name },
         decorators: [defaultViewport],
-        ...defaultView({ page: personaPage, save }),
+        ...defaultView({ page: personaPage }),
     });
 </script>
 

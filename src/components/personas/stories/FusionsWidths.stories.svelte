@@ -39,13 +39,10 @@
 
     const longestName = findLongest(personas, { by: nameLength });
     const normalFusion = new NormalFusion(arcanaChart);
-    const listRecipesUsing = (persona) =>
-        normalFusion.recipesUsing(persona, personas);
-
-    const longestPair = findLongest(listRecipesUsing(longestName), {
+    const uses = normalFusion.recipesUsing(longestName, personas);
+    const longestPair = findLongest(uses, {
         by: ({ partner }) => wordLength(partner),
     });
-    const [usingLongestPair] = listRecipesUsing(longestPair.result);
     const [pairForPartner] = normalFusion.formulaFor(
         longestPair.partner,
         personas,
@@ -55,8 +52,6 @@
             longestName,
             longestPair.partner,
             longestPair.result,
-            usingLongestPair.partner,
-            usingLongestPair.result,
             ...pairForPartner,
         ],
         arcanaChart,
@@ -70,22 +65,14 @@
     const longestSpecial = findLongest(specials, {
         by: longestIngredientLength,
     });
-    const [usingLongestSpecial] = listRecipesUsing(longestSpecial);
     const prepareLongestSpecial = prepareGame({
-        personas: [
-            longestSpecial,
-            ...listIngredients(longestSpecial),
-            usingLongestSpecial.partner,
-            usingLongestSpecial.result,
-        ],
+        personas: [longestSpecial, ...listIngredients(longestSpecial)],
         arcanaChart,
     });
 
+    const everyPersonaShown = { save: { show_all_personas: true } };
     const everyName = personas.map(({ name }) => name);
     const everyPersonaRegistered = { save: { persona: everyName } };
-    const everyPersonaShown = {
-        save: { persona: everyName, show_all_personas: true },
-    };
 
     class RecipeTestCase extends TestCase {
         constructor(story) {

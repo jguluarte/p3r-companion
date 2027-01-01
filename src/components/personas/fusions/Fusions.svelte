@@ -3,7 +3,6 @@
 
     import Using from "./Using.svelte";
     import Recipes from "./Recipes.svelte";
-    import Prerequisites from "../Prerequisites.svelte";
 
     let { persona, ...panel } = $props();
 
@@ -13,31 +12,26 @@
     const id = $props.id();
 
     const formula = $derived(compendium.formulaFor(persona));
-    const recipesUsing = $derived(
-        game.hasMetPrerequisites(persona)
-            ? compendium.recipesUsing(persona)
-            : []
-    );
+    const recipesUsing = $derived(compendium.recipesUsing(persona));
 
-    const hasTabs = $derived(formula.length > 0 && recipesUsing.length > 0);
+    const hasFormula = $derived(game.hasFormula(persona));
+    const canFuseWith = $derived(game.canFuseWith(persona));
 
     let isUsingChosen = $state(false);
+
+    const isUsingShown = $derived(isUsingChosen && canFuseWith);
 
     const showRecipesFor = () => isUsingChosen = false;
     const showRecipesUsing = () => isUsingChosen = true;
 </script>
 
 <fusions {...panel}>
-    {#if !game.hasMetPrerequisites(persona)}
-        <Prerequisites {persona} />
-    {/if}
-
-    {#if hasTabs}
+    {#if hasFormula}
         <tablist role="tablist">
             <button
                 id="{id}-for"
                 role="tab"
-                aria-selected={!isUsingChosen}
+                aria-selected={!isUsingShown}
                 onclick={showRecipesFor}
             >
                 Fuse me
@@ -46,7 +40,8 @@
             <button
                 id="{id}-using"
                 role="tab"
-                aria-selected={isUsingChosen}
+                aria-selected={isUsingShown}
+                disabled={!canFuseWith}
                 onclick={showRecipesUsing}
             >
                 As a component
@@ -55,23 +50,22 @@
     {/if}
 
     {#key persona}
-        {#if formula.length}
+        {#if hasFormula}
             <Recipes
                 {persona}
                 recipes={formula}
-                role={hasTabs ? "tabpanel" : "group"}
-                aria-labelledby={hasTabs ? `${id}-for` : undefined}
-                hidden={hasTabs && isUsingChosen}
+                role="tabpanel"
+                aria-labelledby="{id}-for"
+                hidden={isUsingShown}
             />
         {/if}
 
-        {#if recipesUsing.length}
-            <Using
-                recipes={recipesUsing}
-                role={hasTabs ? "tabpanel" : "group"}
-                aria-labelledby={hasTabs ? `${id}-using` : undefined}
-                hidden={hasTabs && !isUsingChosen}
-            />
-        {/if}
+        <Using
+            recipes={recipesUsing}
+            role={hasFormula && canFuseWith ? "tabpanel" : "group"}
+            aria-labelledby={hasFormula ? `${id}-using` : undefined}
+            hidden={hasFormula && !isUsingShown}
+            isDisabled={!canFuseWith}
+        />
     {/key}
 </fusions>

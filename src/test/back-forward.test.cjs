@@ -185,7 +185,7 @@ test.describe("back and forward", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 
         test("returns to the recipe list's scroll spot", async ({ page }) => {
-            const recipes = page.getByLabel("Fuse me");
+            const recipes = page.getByRole("tabpanel", { name: "Fuse me" });
             const pair = recipes.locator("pair").last();
             const scrollTop = () => recipes.evaluate((list) => list.scrollTop);
 

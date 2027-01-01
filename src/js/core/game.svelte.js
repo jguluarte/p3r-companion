@@ -7,6 +7,7 @@ const byArcana = ({ arcana }) => arcana;
 export class Game {
     #currentActivity;
 
+    #everyPersona;
     #saveFile;
     #rankUpsByArcana;
     #unlocked;
@@ -30,6 +31,7 @@ export class Game {
         this.player = saveFile.player;
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
+        this.#everyPersona = personas;
 
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),
@@ -78,6 +80,23 @@ export class Game {
 
     canRegister = (persona) => this.hasReachedLevel(persona.level);
 
+    canFuse = ({ level }) =>
+        this.settings.spoilers.shouldShowAllPersonas ||
+        this.hasReachedLevel(level);
+
+    canFuseWith = (persona) =>
+        this.canFuse(persona) || this.compendium.has(persona);
+
+    hasPartner = ({ partner }) =>
+        this.settings.spoilers.shouldShowAllPersonas ||
+        this.compendium.has(partner);
+
+    hasFormula = (persona) => {
+        const { compendium } = this;
+
+        return compendium.formulaFor(persona, this.#everyPersona).length > 0;
+    };
+
     #meets = {
         level: this.hasReachedLevel,
         dlc: this.hasDLC,
@@ -108,9 +127,6 @@ export class Game {
     };
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
-
-    isLevelAppropriate = (personas) =>
-        personas.every(({ level }) => this.hasReachedLevel(level));
 
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;

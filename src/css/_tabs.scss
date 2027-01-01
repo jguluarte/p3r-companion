@@ -32,6 +32,11 @@ tablist {
             padding-bottom: $line-width;
             box-shadow: inset 0 2px 0 COLOR.$accent;
         }
+
+        &:disabled {
+            cursor: default;
+            opacity: $disabled-opacity;
+        }
     }
 }
 

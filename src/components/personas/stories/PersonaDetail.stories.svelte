@@ -6,7 +6,6 @@
 
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
@@ -19,21 +18,13 @@
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
-    const { raw, april21, reachLevel, stayAwake } = schedule;
+    const { raw, april21, reachLevel } = schedule;
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
     const timeline = schedule.createTimeline(raw.reachLevel, raw.stayAwake);
-
-    const jackFrostWithPrerequisites = Persona.fromYAML({
-        ...fixture.raw.jackFrost,
-        prerequisite: {
-            activity: [reachLevel.id, stayAwake.id],
-            bonds: { fool: 2 },
-        },
-    });
 
     const byLevel = (first, second) => first.level - second.level;
 
@@ -46,32 +37,22 @@
         route: { id: "/personas/[name]" },
         data: { timeline },
     };
-    export { save, jackFrostWithPrerequisites };
-    export { renderPage, detailPage, loadGame, prepareUnmetPrerequisites };
+    export { renderPage, detailPage, loadGame };
 
-    const atLevel5 = { save: { ...save, player_level: 5 } };
-    const atLevel6 = { save: { player_level: 6 } };
+    const atLevel6 = { save: { player_level: 6, persona: [] } };
     const atLevel7 = { save: { player_level: 7 } };
+    const ownedArseneAtLevel12 = {
+        save: {
+            player_level: 12,
+            owned_dlc: [fixture.arsene.prerequisites.dlc],
+            persona: ["Orpheus", "Slime"],
+        },
+    };
     const jackFrostRegistered = {
         save: { persona: [...registered, fixture.jackFrost.name] },
     };
 
     const arcanaChart = await loadArcanaChartFromYAML();
-
-    const prepareUnmetPrerequisites = prepareGame({
-        personas: [
-            fixture.pixie,
-            fixture.silky,
-            fixture.omoikane,
-            jackFrostWithPrerequisites,
-        ],
-        arcanaChart,
-    });
-
-    const prepareNoFormula = prepareGame({
-        personas: [fixture.pixie, fixture.jackFrost],
-        arcanaChart,
-    });
 
     function loadGame({ parameters }) {
         const { data } = parameters.page;
@@ -88,6 +69,14 @@
         const { name } = fixture.jackFrost;
 
         await userEvent.click(canvas.getByRole("button", { name }));
+    }
+
+    function chooseAsAComponent({ canvas }) {
+        const findTab = (name) =>
+            canvas.getByRole("tab", { name, hidden: true });
+
+        findTab("Fusion").click();
+        findTab("As a component").click();
     }
 
     async function showsEveryStat({ canvas, canvasElement }) {
@@ -108,13 +97,10 @@
     const { Story } = defineMeta({
         title: "personas/detail",
         excludeStories: [
-            "save",
             "personaPage",
             "renderPage",
             "detailPage",
             "loadGame",
-            "prepareUnmetPrerequisites",
-            "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
         render: renderPage,
@@ -165,26 +151,6 @@
 />
 
 <Story
-    name="game.unmetPrerequisites(jackFrost).bonds;"
-    parameters={atLevel5}
-    beforeEach={prepareUnmetPrerequisites}
-    decorators={[defaultViewport]}
-    asChild
->
-    {@render detailPage(jackFrostWithPrerequisites)}
-</Story>
-
-<Story
-    name="!compendium.formulaFor(jackFrost).length"
-    parameters={atLevel7}
-    beforeEach={prepareNoFormula}
-    decorators={[defaultViewport]}
-    asChild
->
-    {@render detailPage(fixture.jackFrost)}
-</Story>
-
-<Story
     name="player.level < jackFrost.level;"
     parameters={atLevel7}
     decorators={[defaultViewport]}
@@ -193,6 +159,15 @@
 <Story
     name="player.level < omoikane.level;"
     parameters={atLevel6}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="player.level < arsene.level; compendium.has(arsene);"
+    args={{ name: fixture.arsene.name }}
+    parameters={ownedArseneAtLevel12}
+    beforeEach={prepareGame({ arcanaChart })}
+    play={chooseAsAComponent}
     decorators={[defaultViewport]}
 />
 
