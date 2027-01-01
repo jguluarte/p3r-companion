@@ -4,14 +4,15 @@
     import Pair from "./Pair.svelte";
     import FusionGroup from "./Group.svelte";
 
-    let   { recipes, ...panel } = $props();
+    let   { persona, ...panel } = $props();
 
     const { game } = page.data;
+    const { compendium } = game;
 </script>
 
 <FusionGroup
     title="Fuse me"
-    {recipes}
+    recipes={compendium.formulaFor(persona)}
     listPersonas={(pair) => pair}
     levelFilter={(pair) => pair.every(game.canFuseWith)}
     isSearchable

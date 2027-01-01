@@ -30,10 +30,8 @@
         fixture.jackOLantern.name,
     ];
 
-    const atLevel1 = { save: { player_level: 1, persona: [] } };
     const atLevel7 = { save: { player_level: 7, persona: [] } };
     const atLevel8 = { save: { player_level: 8, persona: [] } };
-    const pixie = { persona: fixture.pixie };
     const blackFrost = { persona: fixture.blackFrost };
 
     const arcanaChart = await loadArcanaChartFromYAML();
@@ -67,14 +65,6 @@
     name="!game.canFuseWith(jackFrost);"
     parameters={atLevel7}
     globals={viewportFor("ipad11p")}
-/>
-
-<Story name="!game.hasFormula(pixie);" args={pixie} />
-
-<Story
-    name="!game.hasFormula(pixie); !game.canFuseWith(pixie);"
-    args={pixie}
-    parameters={atLevel1}
 />
 
 <Story name="Special fusion" args={blackFrost} />

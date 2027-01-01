@@ -38,22 +38,15 @@
     const findPersona = (name) => personas.find((p) => p.name === name);
 
     const longestName = findLongest(personas, { by: nameLength });
-    const normalFusion = new NormalFusion(arcanaChart);
-    const uses = normalFusion.recipesUsing(longestName, personas);
+    const uses = new NormalFusion(arcanaChart).recipesUsing(
+        longestName,
+        personas,
+    );
     const longestPair = findLongest(uses, {
         by: ({ partner }) => wordLength(partner),
     });
-    const [pairForPartner] = normalFusion.formulaFor(
-        longestPair.partner,
-        personas,
-    );
     const prepareLongestPair = prepareGame({
-        personas: [
-            longestName,
-            longestPair.partner,
-            longestPair.result,
-            ...pairForPartner,
-        ],
+        personas: [longestName, longestPair.partner, longestPair.result],
         arcanaChart,
     });
 

@@ -6,14 +6,15 @@
     import PersonaLink from "../PersonaLink.svelte";
     import CompendiumCard from "../CompendiumCard.svelte";
 
-    let   { recipes, ...panel } = $props();
+    let   { persona, ...panel } = $props();
 
     const { game } = page.data;
+    const { compendium } = game;
 </script>
 
 <FusionGroup
     title="As a component"
-    {recipes}
+    recipes={compendium.recipesUsing(persona)}
     listPersonas={({ partner, result }) => [partner, result]}
     levelFilter={({ result }) => game.canFuse(result)}
     partnerFilter={game.hasPartner}

@@ -201,9 +201,9 @@ describe("the compendium's formula for a special fusion", () => {
 });
 
 describe("the compendium's recipes using a Persona", () => {
-    test("hold each registered partner with their result", () => {
+    test("hold each unlocked partner with their result", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
-        const compendium = new Compendium(["Omoikane"], vi.fn());
+        const compendium = new Compendium([], vi.fn());
 
         compendium.setUpFusion(normalFusion, () => unlocked);
 
@@ -212,24 +212,39 @@ describe("the compendium's recipes using a Persona", () => {
         ]);
     });
 
-    test("leave out a partner that isn't registered", () => {
-        const unlocked = [pixie, nekomata, omoikane, jackFrost];
-        const compendium = new Compendium([], vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        expect(compendium.recipesUsing(pixie)).toEqual([]);
-    });
-
-    test("hold each registered partner among those given", () => {
+    test("hold each partner given with their result", () => {
         const fusable = [pixie, nekomata, omoikane, jackFrost];
-        const compendium = new Compendium(["Omoikane"], vi.fn());
+        const compendium = new Compendium([], vi.fn());
 
         compendium.setUpFusion(normalFusion, () => [pixie]);
 
         expect(compendium.recipesUsing(pixie, fusable)).toEqual([
             { partner: omoikane, result: jackFrost },
         ]);
+    });
+});
+
+describe("the compendium, with every Persona but the DLC's", () => {
+    const personas = [...everyPersona.values()];
+    const unlocked = personas.filter((persona) => !persona.isDLC);
+    const compendium = new Compendium([], vi.fn());
+
+    compendium.setUpFusion(normalFusion, () => unlocked);
+
+    test("has a formula for every Persona", () => {
+        const unfusable = personas.filter(
+            (persona) => compendium.formulaFor(persona).length === 0,
+        );
+
+        expect(unfusable).toEqual([]);
+    });
+
+    test("has a recipe using every Persona", () => {
+        const unused = personas.filter(
+            (persona) => compendium.recipesUsing(persona).length === 0,
+        );
+
+        expect(unused).toEqual([]);
     });
 });
 

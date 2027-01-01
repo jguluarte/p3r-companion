@@ -243,6 +243,113 @@ describe("a Persona the player can register", () => {
     });
 });
 
+describe("a Persona the player can fuse", () => {
+    const { jackFrost } = fixture;
+
+    test("is at the player's level", () => {
+        const game = createGameAtLevel(8);
+
+        expect(game.canFuse(jackFrost)).toBe(true);
+    });
+
+    test("isn't above the player's level, even registered", () => {
+        const game = createGameAtLevel(7);
+
+        game.compendium.register(jackFrost);
+
+        expect(game.canFuse(jackFrost)).toBe(false);
+    });
+
+    test("is at any level with all Personas shown", () => {
+        const game = createGameAtLevel(7);
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.canFuse(jackFrost)).toBe(true);
+    });
+
+    test("is at any level with everything shown", () => {
+        const game = createGameAtLevel(7);
+
+        game.settings.spoilers.shouldShowAll = true;
+
+        expect(game.canFuse(jackFrost)).toBe(true);
+    });
+});
+
+describe("a Persona the player can fuse with", () => {
+    const { jackFrost } = fixture;
+
+    test("is at the player's level", () => {
+        const game = createGameAtLevel(8);
+
+        expect(game.canFuseWith(jackFrost)).toBe(true);
+    });
+
+    test("isn't above the player's level while not registered", () => {
+        const game = createGameAtLevel(7);
+
+        expect(game.canFuseWith(jackFrost)).toBe(false);
+    });
+
+    test("is above the player's level once registered", () => {
+        const game = createGameAtLevel(7);
+
+        game.compendium.register(jackFrost);
+
+        expect(game.canFuseWith(jackFrost)).toBe(true);
+    });
+
+    test("is at any level with all Personas shown", () => {
+        const game = createGameAtLevel(7);
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.canFuseWith(jackFrost)).toBe(true);
+    });
+});
+
+describe("a recipe the player has the partner for", () => {
+    const { omoikane, jackFrost } = fixture;
+    const recipe = { partner: omoikane, result: jackFrost };
+
+    test("has its partner registered", () => {
+        const game = createGame();
+
+        game.compendium.register(omoikane);
+
+        expect(game.hasPartner(recipe)).toBe(true);
+    });
+
+    test("isn't one with its partner not registered", () => {
+        const game = createGame();
+
+        expect(game.hasPartner(recipe)).toBe(false);
+    });
+
+    test("is any with all Personas shown", () => {
+        const game = createGame();
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.hasPartner(recipe)).toBe(true);
+    });
+});
+
+describe("the recipes using a Persona with an unmet prerequisite", () => {
+    test("hold each partner with their result", () => {
+        const { raw, omoikane, jackFrost } = fixture;
+        const prerequisite = { activity: reachLevel.id };
+        const locked = Persona.fromYAML({ ...raw.pixie, prerequisite });
+        const personas = [locked, omoikane, jackFrost];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.recipesUsing(locked)).toEqual([
+            { partner: omoikane, result: jackFrost },
+        ]);
+    });
+});
+
 describe("fusion with a result above the player's level", () => {
     const { pixie, nekomata, omoikane, jackFrost } = fixture;
     const personas = [pixie, nekomata, omoikane, jackFrost];

@@ -3,7 +3,7 @@
 
     import * as view from "./index.js";
 
-    let   { persona, recipes, ...panel } = $props();
+    let   { persona, ...panel } = $props();
 
     const _map = new Map([
         [FUSION.normal,  view.Normal],
@@ -15,4 +15,4 @@
     );
 </script>
 
-<View {recipes} {...panel} />
+<View {persona} {...panel} />

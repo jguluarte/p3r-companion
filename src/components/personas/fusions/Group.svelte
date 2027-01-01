@@ -32,7 +32,7 @@
     });
 </script>
 
-<group aria-label={title} aria-disabled={isDisabled || undefined} {...panel}>
+<group aria-disabled={isDisabled || undefined} {...panel}>
     <title>{title}</title>
 
     {#if !isDisabled}

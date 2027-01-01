@@ -7,7 +7,6 @@ const byArcana = ({ arcana }) => arcana;
 export class Game {
     #currentActivity;
 
-    #everyPersona;
     #saveFile;
     #rankUpsByArcana;
     #unlocked;
@@ -31,7 +30,6 @@ export class Game {
         this.player = saveFile.player;
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
-        this.#everyPersona = personas;
 
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),
@@ -90,12 +88,6 @@ export class Game {
     hasPartner = ({ partner }) =>
         this.settings.spoilers.shouldShowAllPersonas ||
         this.compendium.has(partner);
-
-    hasFormula = (persona) => {
-        const { compendium } = this;
-
-        return compendium.formulaFor(persona, this.#everyPersona).length > 0;
-    };
 
     #meets = {
         level: this.hasReachedLevel,

@@ -575,14 +575,7 @@ main {
                 display: none;
             }
 
-            group:only-of-type title {
-                padding-top: $panel-inset;
-
-                @include section-label;
-            }
-
             [aria-disabled="true"] title {
-                padding-bottom: $panel-inset - $section-label-gap;
                 opacity: $disabled-opacity;
             }
 
@@ -612,10 +605,6 @@ main {
                     grid-column: auto;
                     align-self: stretch;
                     padding-top: 0;
-
-                    &:only-of-type {
-                        grid-column: 1 / -1;
-                    }
 
                     &[hidden] {
                         display: grid;
