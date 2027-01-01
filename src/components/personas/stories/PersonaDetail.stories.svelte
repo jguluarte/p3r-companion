@@ -15,6 +15,7 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { prepareGame } from "@components/stories/game.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
@@ -46,18 +47,34 @@
         data: { timeline },
     };
     export { save, jackFrostWithPrerequisites };
-    export { renderPage, detailPage, loadGame };
+    export { renderPage, detailPage, loadGame, prepareUnmetPrerequisites };
 
-    const atLevel5 = { save: { player_level: 5 } };
+    const atLevel5 = { save: { ...save, player_level: 5 } };
     const atLevel6 = { save: { player_level: 6 } };
     const atLevel7 = { save: { player_level: 7 } };
     const jackFrostRegistered = {
         save: { persona: [...registered, fixture.jackFrost.name] },
     };
 
-    async function loadGame({ parameters }) {
+    const arcanaChart = await loadArcanaChartFromYAML();
+
+    const prepareUnmetPrerequisites = prepareGame({
+        personas: [
+            fixture.pixie,
+            fixture.silky,
+            fixture.omoikane,
+            jackFrostWithPrerequisites,
+        ],
+        arcanaChart,
+    });
+
+    const prepareNoFormula = prepareGame({
+        personas: [fixture.pixie, fixture.jackFrost],
+        arcanaChart,
+    });
+
+    function loadGame({ parameters }) {
         const { data } = parameters.page;
-        const arcanaChart = await loadArcanaChartFromYAML();
 
         data.game = new Game({
             personas: fusable.map((name) => data.personas.get(name)),
@@ -96,6 +113,7 @@
             "renderPage",
             "detailPage",
             "loadGame",
+            "prepareUnmetPrerequisites",
             "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
@@ -147,12 +165,23 @@
 />
 
 <Story
-    name="Unmet prerequisites"
+    name="game.unmetPrerequisites(jackFrost).bonds;"
     parameters={atLevel5}
+    beforeEach={prepareUnmetPrerequisites}
     decorators={[defaultViewport]}
     asChild
 >
     {@render detailPage(jackFrostWithPrerequisites)}
+</Story>
+
+<Story
+    name="!compendium.formulaFor(jackFrost).length"
+    parameters={atLevel7}
+    beforeEach={prepareNoFormula}
+    decorators={[defaultViewport]}
+    asChild
+>
+    {@render detailPage(fixture.jackFrost)}
 </Story>
 
 <Story

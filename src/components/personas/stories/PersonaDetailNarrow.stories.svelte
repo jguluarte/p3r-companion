@@ -17,6 +17,7 @@
         renderPage,
         personaPage,
         loadGame,
+        prepareUnmetPrerequisites,
         jackFrostWithPrerequisites,
     } from "./PersonaDetail.stories.svelte";
 
@@ -87,16 +88,6 @@
 
     const prepareRecipes = prepareGame({
         personas,
-        arcanaChart,
-    });
-
-    const prepareUnmetPrerequisites = prepareGame({
-        personas: [
-            fixture.pixie,
-            fixture.silky,
-            fixture.omoikane,
-            jackFrostWithPrerequisites,
-        ],
         arcanaChart,
     });
 

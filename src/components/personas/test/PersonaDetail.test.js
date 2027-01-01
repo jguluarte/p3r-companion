@@ -32,6 +32,7 @@ import * as schedule from "@js/schedule/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
+import Fusions from "@components/personas/fusions/Fusions.svelte";
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
 const page = vi.hoisted(() => ({ data: {} }));
@@ -817,6 +818,14 @@ describe("a Persona's recipes using it", () => {
 
             expect(within(recipes).getByText("None")).toBeTruthy();
         });
+
+        test("are None for the Persona's own name", async () => {
+            const recipes = await renderRecipesUsing(fixture.omoikane);
+
+            await search(recipes, fixture.omoikane.name);
+
+            expect(within(recipes).getByText("None")).toBeTruthy();
+        });
     });
 
     test("say there's no recipe yet with none registered", async () => {
@@ -960,6 +969,12 @@ describe("a Persona's fusion recipes", () => {
 describe("a Persona's fusions at the player's level", () => {
     const { raw, pixie, nekomata, omoikane, jackFrost } = fixture;
 
+    const dlc = dlcWithId("p5r-1");
+    const dlcOmoikane = Persona.fromYAML({
+        ...raw.omoikane,
+        prerequisite: { dlc: dlc.id },
+    });
+
     describe("in Fuse me", () => {
         test("follow the level while the tab is open", async () => {
             startGame(pixie, nekomata, omoikane);
@@ -983,12 +998,73 @@ describe("a Persona's fusions at the player's level", () => {
             setLevel(5);
 
             const recipes = await renderRecipes(special);
+            const intro = "To fuse, you need the following:";
 
+            expect(within(recipes).getByText("Keep leveling!")).toBeTruthy();
+            expect(within(recipes).queryByText(intro)).toBeNull();
             expect(listNames(recipes)).toEqual([]);
+        });
+
+        test("say to keep leveling in the recipes' place", async () => {
+            startGame(pixie, nekomata, omoikane);
+            setLevel(5);
+
+            const recipes = within(await renderRecipes(nekomata));
+
+            expect(recipes.getByText("Keep leveling!")).toBeTruthy();
+            expect(recipes.queryByRole("searchbox")).toBeNull();
+        });
+
+        test("say to keep leveling with all Personas shown", async () => {
+            startGame(pixie, nekomata, omoikane);
+            page.data.game.settings.spoilers.shouldShowAllPersonas = true;
+            setLevel(5);
+
+            const recipes = await renderRecipes(nekomata);
+
+            expect(within(recipes).getByText("Keep leveling!")).toBeTruthy();
+            expect(listRecipes(recipes)).toEqual([]);
+        });
+
+        test("hide an owned DLC's ingredient above the level", async () => {
+            startGame(pixie, nekomata, dlcOmoikane);
+            page.data.game.dlc.add(dlc);
+            setLevel(5);
+
+            const recipes = await renderRecipes(nekomata);
+
+            expect(within(recipes).getByText("Keep leveling!")).toBeTruthy();
+            expect(listRecipes(recipes)).toEqual([]);
         });
     });
 
     describe("in As a component", () => {
+        test("say to keep leveling in the recipes' place", async () => {
+            startGame(pixie, omoikane, jackFrost);
+            register(omoikane);
+            setLevel(7);
+
+            const recipes = within(await renderRecipesUsing(pixie));
+
+            expect(recipes.getByText("Keep leveling!")).toBeTruthy();
+            expect(recipes.queryByRole("searchbox")).toBeNull();
+        });
+
+        test("say to keep leveling for a DLC above the level", async () => {
+            startGame(pixie, nekomata, dlcOmoikane);
+            register(pixie);
+            page.data.game.dlc.add(dlc);
+            setLevel(5);
+
+            render(Fusions, { props: { persona: dlcOmoikane } });
+            await chooseTab(asAComponent);
+
+            const recipes = screen.getByRole("tabpanel", asAComponent);
+
+            expect(within(recipes).getByText("Keep leveling!")).toBeTruthy();
+            expect(listRecipes(recipes)).toEqual([]);
+        });
+
         test("hide a partner above the level", async () => {
             startGame(pixie, nekomata, omoikane);
             register(omoikane);
@@ -1010,7 +1086,6 @@ describe("a Persona's fusions at the player's level", () => {
         });
 
         test("hide a DLC result above the level", async () => {
-            const dlc = dlcWithId("p5r-1");
             const entry = { ...raw.jackFrost, prerequisite: { dlc: dlc.id } };
             const dlcJackFrost = Persona.fromYAML(entry);
 
@@ -1054,14 +1129,28 @@ describe("a Persona above the player's level", () => {
         ]);
     });
 
-    test("shows its prerequisites alone with no recipe in reach", async () => {
+    test("says to keep leveling below its prerequisites", async () => {
         startGame(pixie, silky, omoikane, jackFrost);
         setLevel(6);
 
         const panel = await renderPrerequisites(jackFrost);
+        const [prerequisites, recipes] = panel.children;
+
+        expect(panel.children).toHaveLength(2);
+        expect(within(prerequisites).getByText("Level 8, now 6")).toBeTruthy();
+        expect(within(recipes).getByText("Keep leveling!")).toBeTruthy();
+        expect(within(recipes).queryByRole("searchbox")).toBeNull();
+        expect(listRecipes(recipes)).toEqual([]);
+    });
+
+    test("shows its prerequisites alone with no recipe at all", async () => {
+        startGame(pixie, jackFrost);
+        setLevel(7);
+
+        const panel = await renderPrerequisites(jackFrost);
 
         expect(panel.children).toHaveLength(1);
-        expect(within(panel).getByText("Level 8, now 6")).toBeTruthy();
+        expect(within(panel).getByText("Level 8, now 7")).toBeTruthy();
     });
 
     test("shows its special recipe within the level", async () => {
@@ -1083,9 +1172,13 @@ describe("a Persona above the player's level", () => {
         setLevel(33);
 
         const panel = await renderPrerequisites(blackFrost);
+        const [prerequisites, recipe] = panel.children;
+        const level = "Level 37, now 33";
 
-        expect(panel.children).toHaveLength(1);
-        expect(within(panel).getByText("Level 37, now 33")).toBeTruthy();
+        expect(panel.children).toHaveLength(2);
+        expect(within(prerequisites).getByText(level)).toBeTruthy();
+        expect(within(recipe).getByText("Keep leveling!")).toBeTruthy();
+        expect(listNames(recipe)).toEqual([]);
     });
 });
 
@@ -1100,6 +1193,20 @@ describe("a special fusion's recipe", () => {
             fixture.jackOLantern.name,
             fixture.kingFrost.name,
         ]);
+    });
+
+    test("can't be made yet while an ingredient waits on a bond", async () => {
+        const { raw, jackOLantern, kingFrost, blackFrost } = fixture;
+        const prerequisite = { bonds: { fool: 2 } };
+        const jackFrost = Persona.fromYAML({ ...raw.jackFrost, prerequisite });
+
+        startGame(jackFrost, jackOLantern, kingFrost, blackFrost);
+
+        const recipe = within(await renderRecipes(blackFrost));
+        const intro = "To fuse, you need the following:";
+
+        expect(recipe.getByText(intro)).toBeTruthy();
+        expect(recipe.getByText("No recipe you can make yet")).toBeTruthy();
     });
 
     test("has no filter", async () => {

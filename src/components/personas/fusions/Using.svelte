@@ -10,13 +10,13 @@
 
     const { compendium } = page.data.game;
 
-    const listPersonas = ({ partner, result }) => [partner, result];
+    const listPersonas = ({ partner, result }) => [persona, partner, result];
 </script>
 
 <FusionGroup
     title="As a component"
     recipes={compendium.recipesUsing(persona)}
-    isSearchable
+    filterBy={({ partner, result }) => [partner, result]}
     {listPersonas}
     {...panel}
 >

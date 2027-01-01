@@ -12,7 +12,7 @@
 <FusionGroup
     title="Fuse me"
     recipes={compendium.formulaFor(persona)}
-    isSearchable
+    filterBy={(pair) => pair}
     {...panel}
 >
 

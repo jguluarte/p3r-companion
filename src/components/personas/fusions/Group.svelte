@@ -8,7 +8,7 @@
         intro,
         recipes,
         row,
-        isSearchable,
+        filterBy,
         listPersonas = (recipe) => recipe,
         ...panel
     } = $props();
@@ -17,11 +17,13 @@
 
     const filter = new NameFilter();
 
-    const levelFilter = (recipe) =>
-        game.areLevelAppropriate(listPersonas(recipe));
+    function levelFilter(recipe) {
+        return game.areLevelAppropriate(listPersonas(recipe));
+    }
 
-    const searchFilter = (recipe) =>
-        filter.matchesAny(...listPersonas(recipe));
+    function searchFilter(recipe) {
+        return !filterBy || filter.matchesAny(...filterBy(recipe));
+    }
 
     const levelAppropriate = $derived(recipes.filter(levelFilter));
     const shouldKeepLeveling = $derived(
@@ -35,7 +37,7 @@
     {#if shouldKeepLeveling}
         <none>Keep leveling!</none>
     {:else}
-        {#if isSearchable}
+        {#if filterBy}
             <NameSearch {filter} />
         {/if}
 
