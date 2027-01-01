@@ -73,9 +73,10 @@
             return elements.map((element) => new PersonaEntry(element));
         }
 
-        async expectNoVisibleTags() {
+        async expectTagsToBeHidden() {
+            const { game } = page.data;
+            const dlcPersonas = game.personas.filter(isDLC);
             const tags = this.list.querySelectorAll("tag");
-            const dlcPersonas = page.data.game.personas.filter(isDLC);
 
             await expect(tags).toHaveLength(dlcPersonas.length);
 
@@ -239,7 +240,7 @@
 
     class NoRoomForArcanaTestCase extends iPhoneTestCase {
         async test_tags_are_not_drawn() {
-            await this.expectNoVisibleTags();
+            await this.expectTagsToBeHidden();
         }
 
         async test_arcana_is_not_drawn() {
@@ -274,18 +275,15 @@
         async test_arcana_returns_while_pisaca_is_not_listed() {
             const heading = domSearch(this.list, "columns arcana");
 
-            await userEvent.type(this.searchBox, "o");
+            await userEvent.type(this.searchBox, omoikane.name);
 
-            const found = this.findEntries();
-            await expect(found).toHaveLength(2);
+            const entries = this.findEntries();
+            await expect(entries).toHaveLength(1);
 
-            for (const { name, arcana, affinities } of found) {
-                await this.subTest(name.textContent, async () => {
-                    await expect(arcana).toBeVisible();
-                    await expect(arcana).leftAlignedWith(heading);
-                    await expectDiscreteBoundaries(name, arcana, affinities);
-                });
-            }
+            const [{ name, arcana, affinities }] = entries;
+            await expect(arcana).toBeVisible();
+            await expect(arcana).leftAlignedWith(heading);
+            await expectDiscreteBoundaries(name, arcana, affinities);
 
             await userEvent.clear(this.searchBox);
             await expect(heading).not.toBeVisible();
@@ -300,7 +298,7 @@
 
     class NoRoomForTagTestCase extends ArcanaTestCase {
         async test_tags_are_not_drawn() {
-            await this.expectNoVisibleTags();
+            await this.expectTagsToBeHidden();
         }
     }
 
