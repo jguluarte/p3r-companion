@@ -17,7 +17,7 @@ persona-list {
     // the level sits nearer its card than other cells sit to each other
     $level-column: $level-width + $level-gap - $cell-gap;
     $card-and-level: [card] $small-card-width [level] $level-column;
-    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
+    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr)
         [affinities] max-content;
 
     --name-width: 168px;
@@ -109,6 +109,10 @@ persona-list {
             display: flex;
             gap: 6px;
 
+            @include narrower-than(WIDTHS.$persona-list-with-tags) {
+                display: none;
+            }
+
             tag {
                 @include tag;
 
@@ -170,23 +174,11 @@ persona-list {
                 text-align: right;
             }
 
-            > name,
-            tags {
-                align-self: stretch;
-                align-items: center;
-            }
-
             > name {
                 display: grid;
-                padding-right: $cell-gap;
-                margin-right: -$cell-gap;
-
-                background: $name-backdrop;
-            }
-
-            tags {
-                padding-right: var(--affinity-cell);
-                margin-right: calc(-1 * var(--affinity-cell));
+                align-self: stretch;
+                align-items: center;
+                padding-right: calc($cell-gap + var(--affinity-cell));
 
                 background: linear-gradient(
                     to left,
