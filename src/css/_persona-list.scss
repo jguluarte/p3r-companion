@@ -43,6 +43,11 @@ persona-list {
         @include standard-grid;
     }
 
+    columns,
+    search {
+        @include hide-party-marks-behind(COLOR.$background);
+    }
+
     level {
         grid-column: level;
         justify-self: end;

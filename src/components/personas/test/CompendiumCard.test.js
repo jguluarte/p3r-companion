@@ -78,4 +78,56 @@ describe("a Persona's card", () => {
 
         expect(screen.queryByRole("button")).toBeNull();
     });
+
+    test("can't join the party until the Persona is registered", () => {
+        renderCard({ canJoinParty: true });
+
+        expect(screen.queryByRole("button")).toBeNull();
+    });
+});
+
+describe("a registered Persona's card", () => {
+    const press = () =>
+        fireEvent.click(screen.getByRole("button", { name: "Pixie" }));
+
+    beforeEach(() => page.data.game.compendium.register(pixie));
+
+    test("is marked while the Persona is in the party", () => {
+        page.data.game.party.add(pixie);
+
+        renderCard();
+
+        const card = screen.getByRole("img", { name: "In party" });
+
+        expect(card.dataset.inParty).toBe("true");
+        expect(card.querySelector("party-mark")).toBeTruthy();
+    });
+
+    test("is unmarked while the Persona isn't in the party", () => {
+        renderCard();
+
+        const card = screen.getByRole("img", { name: "Registered" });
+
+        expect(card.dataset.inParty).toBe("false");
+        expect(card.querySelector("party-mark")).toBeNull();
+    });
+
+    test("puts the Persona in the party when pressed", async () => {
+        renderCard({ canJoinParty: true });
+
+        await press();
+
+        expect(page.data.game.party.has(pixie)).toBe(true);
+        expect(screen.getByRole("group", { name: "In party" })).toBeTruthy();
+    });
+
+    test("takes the Persona out when pressed again", async () => {
+        renderCard({ canJoinParty: true });
+
+        await press();
+        await press();
+
+        expect(page.data.game.party.has(pixie)).toBe(false);
+        expect(screen.getByRole("group", { name: "Registered" })).toBeTruthy();
+    });
 });

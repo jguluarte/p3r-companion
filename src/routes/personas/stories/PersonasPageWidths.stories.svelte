@@ -29,8 +29,10 @@
 
     import {
         loadGame,
+        formParty,
         renderPage,
         personasPage,
+        eightRegistered,
     } from "./PersonasPage.stories.svelte";
 
     const isDLC = (persona) => persona.isDLC;
@@ -125,14 +127,52 @@
             }
         }
 
-        async test_register_buttons_are_finger_pressable() {
-            const unregistered = this.personas.filter((p) => !p.isRegistered);
-
-            for (const { name, registerButton } of unregistered) {
+        async test_cards_are_finger_pressable() {
+            for (const { name, cardButton } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(registerButton).toBeFingerPressable();
-                    await expect(registerButton).toBeHoverable();
-                    await expectDiscreteBoundaries(registerButton, name);
+                    await expect(cardButton).toBeFingerPressable();
+                    await expect(cardButton).toBeHoverable();
+                    await expectDiscreteBoundaries(cardButton, name);
+                });
+            }
+        }
+    }
+
+    class PartyTestCase extends PersonaListTestCase {
+        async setupClass() {
+            await super.setupClass();
+
+            this.party = this.personas.filter((p) => p.isInParty);
+        }
+
+        async test_four_personas_are_marked() {
+            await expect(this.party).toHaveLength(4);
+        }
+
+        async test_marks_are_on_the_top_left_corner_of_their_cards() {
+            for (const { name, card, partyMark } of this.party) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(partyMark).toCoverTopLeftCornerOf(card);
+                });
+            }
+        }
+
+        async test_marks_start_below_the_row_above() {
+            for (const { name, element, partyMark } of this.party) {
+                await this.subTest(name.textContent, async () => {
+                    const rowAbove = element.previousElementSibling;
+
+                    await expect(partyMark).toBeBelow(rowAbove);
+                });
+            }
+        }
+
+        async test_marks_have_their_own_space() {
+            for (const { name, level, partyMark } of this.party) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(partyMark).containedInside(document.body);
+                    await expect(partyMark).toBeFullyVisible();
+                    await expectDiscreteBoundaries(partyMark, level, name);
                 });
             }
         }
@@ -248,12 +288,16 @@
             return domSearch(this.element, "level");
         }
 
-        get isRegistered() {
-            return this.card.dataset.registered === "true";
+        get isInParty() {
+            return this.card.dataset.inParty === "true";
         }
 
-        get registerButton() {
-            return domSearch(this.element, "button");
+        get cardButton() {
+            return domSearch(this.card, "button");
+        }
+
+        get partyMark() {
+            return domSearch(this.card, "party-mark");
         }
 
         get affinities() {
@@ -307,6 +351,32 @@
     name="computer"
     tags={["computer"]}
     play={storyTest(WiderThanPhoneTestCase)}
+/>
+
+<Story
+    name="iPhone, with four in the party"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={eightRegistered}
+    beforeEach={formParty}
+    play={storyTest(PartyTestCase)}
+/>
+
+<Story
+    name="iPad, with four in the party"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    parameters={eightRegistered}
+    beforeEach={formParty}
+    play={storyTest(PartyTestCase)}
+/>
+
+<Story
+    name="computer, with four in the party"
+    tags={["!dev", "computer"]}
+    parameters={eightRegistered}
+    beforeEach={formParty}
+    play={storyTest(PartyTestCase)}
 />
 
 <Story

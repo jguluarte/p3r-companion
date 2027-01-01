@@ -614,8 +614,8 @@ main {
                 }
 
                 @include narrower-than(WIDTHS.$tablet-wide) {
-                    margin-inline: -$input-margin;
-                    padding: $list-inset $input-margin $list-foot;
+                    margin-inline: -$party-mark-reach;
+                    padding: $list-inset $party-mark-reach $list-foot;
                 }
 
                 &[hidden] {
@@ -631,6 +631,8 @@ main {
                 position: sticky;
                 top: -$list-inset;
                 z-index: $sticky-layer;
+
+                @include hide-party-marks-behind(COLOR.$panel);
 
                 input {
                     border-color: COLOR.$panel;

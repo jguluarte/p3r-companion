@@ -286,6 +286,28 @@ expect.extend({
         };
     },
 
+    toCoverTopLeftCornerOf(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const { left, top } = otherBox;
+        const coversLeftEdge = box.left < left && left < box.right;
+        const coversTopEdge = box.top < top && top < box.bottom;
+
+        const center = box.center();
+        const fromLeft = center.x - left;
+        const fromTop = center.y - top;
+
+        const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
+        const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
+        const place = `${across} and ${down} ${otherBox.name}'s top left`;
+
+        return {
+            pass: coversLeftEdge && coversTopEdge,
+            message: () => `${box.name}'s center is ${place}`,
+        };
+    },
+
     containedInside(element, frame) {
         const box = new Box(element);
         const frameBox = new Box(frame);

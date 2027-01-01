@@ -27,7 +27,8 @@
     const isInGame = (persona) => isEarly(persona) || persona === firstSpoiler;
 
     export const personasPage = { route: { id: "/personas" } };
-    export { earliestPersonas, renderPage, loadGame };
+    export { renderPage, loadGame, formParty };
+    export { earliestPersonas, eightRegistered };
 
     const loadGame = prepareGame({ personas: personas.filter(isInGame) });
     const dlcPersonas = personas.filter((persona) => persona.isDLC);
@@ -40,8 +41,10 @@
         excludeStories: [
             "personasPage",
             "earliestPersonas",
+            "eightRegistered",
             "renderPage",
             "loadGame",
+            "formParty",
         ],
         render: renderPage,
         beforeEach: loadGame,
@@ -52,6 +55,18 @@
     const everyPersonaShown = { save: { show_all_personas: true } };
     const pixieRegistered = { save: { persona: ["Pixie"] } };
     const p5rOwned = { save: { owned_dlc: ["p5r-1"] } };
+
+    const inParty = ["Orpheus", "Jack Frost", "Pixie", "Angel"];
+    const registered = [...inParty, "Nekomata", "Forneus", "Silky", "Lilim"];
+    const eightRegistered = { save: { persona: registered } };
+
+    const isInParty = ({ name }) => inParty.includes(name);
+
+    function formParty({ parameters }) {
+        const { party } = parameters.page.data.game;
+
+        earliestPersonas.filter(isInParty).forEach((p) => party.add(p));
+    }
 
     async function searchFrost({ canvas }) {
         await userEvent.type(canvas.getByRole("searchbox"), "Frost");
@@ -84,6 +99,12 @@
 <Story name="With Pixie registered" parameters={pixieRegistered} />
 
 <Story name="Registering Pixie" play={pressPixieCard} />
+
+<Story
+    name="With four registered and four more in the party"
+    parameters={eightRegistered}
+    beforeEach={formParty}
+/>
 
 <Story name="Searched by name" play={searchFrost} />
 

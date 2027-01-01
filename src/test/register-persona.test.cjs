@@ -17,7 +17,7 @@ test.describe("registering a Persona from the list, on a phone", () => {
         const personas = page.locator("persona-list > persona");
         const jackFrost = personas.filter({ has: link });
         const popup = page.getByRole("dialog");
-        const registered = jackFrost.getByRole("img", {
+        const registered = jackFrost.getByRole("group", {
             name: "Registered",
             exact: true,
         });
