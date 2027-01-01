@@ -33,13 +33,20 @@
     let filterList;
     const openFilterList = (event) => filterList.open(event);
 
-    // Keeps the search and sort when the browser's back or forward
+    // Keeps the filters and sort when the browser's back or forward
     // returns to this page, since the page's component is recreated on each
     // visit.
     export const snapshot = {
-        capture: () => ({ text: nameFilter.text, sort }),
+        capture: () => ({
+            text: nameFilter.text,
+            types: [...type.chosen],
+            costs: [...cost.chosen],
+            sort,
+        }),
         restore: (saved) => {
             nameFilter.text = saved.text;
+            saved.types.forEach((choice) => type.chosen.add(choice));
+            saved.costs.forEach((choice) => cost.chosen.add(choice));
             sort = saved.sort;
         },
     };
