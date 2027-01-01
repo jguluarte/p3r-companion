@@ -51,32 +51,32 @@ const timeApart = (save, other) => {
     return Math.abs(lastModified(save) - lastModified(other));
 };
 
-const isUnchanged = (save, sharedSave) => {
-    return save.last_modified === sharedSave?.last_modified;
+const isUnchanged = (save, syncedSave) => {
+    return save.last_modified === syncedSave?.last_modified;
 };
 
-const isNewer = (save, other, sharedSave) => {
+const isNewer = (save, other, syncedSave) => {
     if (!save) return false;
     if (!other) return true;
-    if (isUnchanged(save, sharedSave)) return false;
-    if (isUnchanged(other, sharedSave)) return true;
+    if (isUnchanged(save, syncedSave)) return false;
+    if (isUnchanged(other, syncedSave)) return true;
 
     return lastModified(save) > lastModified(other);
 };
 
-const isConflict = (deviceSave, accountSave, sharedSave) => {
+const isConflict = (deviceSave, accountSave, syncedSave) => {
     if (!deviceSave || !accountSave) return false;
     if (isSameSave(deviceSave, accountSave)) return false;
-    if (isUnchanged(deviceSave, sharedSave)) return false;
-    if (isUnchanged(accountSave, sharedSave)) return false;
-    if (sharedSave) return true;
+    if (isUnchanged(deviceSave, syncedSave)) return false;
+    if (isUnchanged(accountSave, syncedSave)) return false;
+    if (syncedSave) return true;
 
     return timeApart(deviceSave, accountSave) > HOUR;
 };
 
 export class Device {
     static #key = "p3r-companion";
-    static #sharedKey = "p3r-companion-shared";
+    static #syncedKey = "p3r-companion-synced";
 
     static #read(key) {
         const saved = JSON.parse(localStorage.getItem(key));
@@ -88,13 +88,13 @@ export class Device {
         return Device.#read(Device.#key);
     }
 
-    readShared() {
-        return Device.#read(Device.#sharedKey);
+    readSynced() {
+        return Device.#read(Device.#syncedKey);
     }
 
-    write(save, sharedSave = null) {
+    write(save, syncedSave = null) {
         localStorage.setItem(Device.#key, JSON.stringify(save));
-        localStorage.setItem(Device.#sharedKey, JSON.stringify(sharedSave));
+        localStorage.setItem(Device.#syncedKey, JSON.stringify(syncedSave));
     }
 }
 
@@ -369,12 +369,12 @@ export class Settings {
 
 export class SaveFile {
     #save;
-    #sharedSave;
+    #syncedSave;
 
     #device;
     #account;
 
-    constructor({ save, sharedSave, device, account, conflict } = {}) {
+    constructor({ save, syncedSave, device, account, conflict } = {}) {
         const personas = save?.persona ?? ["Orpheus"];
 
         this.compendium = new Compendium(personas, this.#write);
@@ -384,7 +384,7 @@ export class SaveFile {
         this.player = new Player(save, this.#write);
         this.settings = new Settings(save, this.#write);
         this.#save = $state.raw(save);
-        this.#sharedSave = sharedSave;
+        this.#syncedSave = syncedSave;
         this.#device = device;
         this.#account = account;
         this.conflict = $state(conflict ?? null);
@@ -394,32 +394,32 @@ export class SaveFile {
         const account = await Account.connect();
         const device = new Device();
         const deviceSave = device.read();
-        const sharedSave = device.readShared();
+        const syncedSave = device.readSynced();
 
         if (!account) {
-            return new SaveFile({ save: deviceSave, sharedSave, device });
+            return new SaveFile({ save: deviceSave, syncedSave, device });
         }
 
         const accountSave = account.saved;
 
-        if (isConflict(deviceSave, accountSave, sharedSave)) {
+        if (isConflict(deviceSave, accountSave, syncedSave)) {
             const conflict = new Conflict(deviceSave, account);
 
             return new SaveFile({
                 save: deviceSave,
-                sharedSave,
+                syncedSave,
                 device,
                 conflict,
             });
         }
 
-        const isAccountNewer = isNewer(accountSave, deviceSave, sharedSave);
-        const isDeviceNewer = isNewer(deviceSave, accountSave, sharedSave);
+        const isAccountNewer = isNewer(accountSave, deviceSave, syncedSave);
+        const isDeviceNewer = isNewer(deviceSave, accountSave, syncedSave);
         const save = isAccountNewer ? accountSave : deviceSave;
 
         const saveFile = new SaveFile({
             save,
-            sharedSave: accountSave,
+            syncedSave: accountSave,
             device,
             account,
         });
@@ -441,7 +441,7 @@ export class SaveFile {
             last_modified: now(),
         };
 
-        this.#device?.write(this.#save, this.#sharedSave);
+        this.#device?.write(this.#save, this.#syncedSave);
         this.#writeToAccount();
     };
 
@@ -455,8 +455,8 @@ export class SaveFile {
             return;
         }
 
-        this.#sharedSave = this.#account.saved;
-        this.#device.write(this.#save, this.#sharedSave);
+        this.#syncedSave = this.#account.saved;
+        this.#device.write(this.#save, this.#syncedSave);
     }
 
     get lastSaved() {

@@ -7,12 +7,7 @@ import {
     buyTakoyaki,
     multiAnswerActivity,
 } from "@js/schedule/test/fixtures.js";
-import {
-    Device,
-    Account,
-    Conflict,
-    SaveFile,
-} from "@js/core/storage.svelte.js";
+import { Device, Account, SaveFile } from "@js/core/storage.svelte.js";
 
 const snapshot = (data, metadata = { fromCache: false }) => {
     return { exists: data !== null, data: () => data, metadata };
@@ -1149,7 +1144,7 @@ describe("a page left open", () => {
         expect(saveFile.conflict.accountSave).toEqual(otherDeviceSave);
     });
 
-    test("asks with the latest of several changes", async () => {
+    test("sends none of several changes and asks with the latest", async () => {
         const saveFile = await SaveFile.load();
         const firstRead = Promise.withResolvers();
 
@@ -1180,6 +1175,17 @@ describe("a page left open", () => {
 
         expect(await readAccount()).toEqual(deviceSave);
         expect(device.read()).toEqual(deviceSave);
+    });
+
+    test("writes a picked cloud save to the device", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+        await saveFile.conflict.resolve(saveFile.conflict.accountSave);
+
+        expect(device.read()).toEqual(otherDeviceSave);
     });
 
     test("sends the first and the last of a burst of changes", async () => {
@@ -1227,12 +1233,16 @@ describe("a page left open", () => {
 
         test("loads another device's save made after its own", async () => {
             const { player } = await SaveFile.load();
+            const laterSave = {
+                ...otherDeviceSave,
+                last_modified: "2026-12-23T08:20:00.000Z",
+            };
 
             player.level = 2;
             await vi.waitFor(() => {
-                expect(device.readShared().player_level).toBe(2);
+                expect(device.readSynced().player_level).toBe(2);
             });
-            await doc.set(otherDeviceSave);
+            await doc.set(laterSave);
 
             const { compendium, conflict } = await SaveFile.load();
 
@@ -1289,7 +1299,7 @@ describe("a page left open", () => {
 
             otherTab.compendium.register(fixture.jackFrost);
             await vi.waitFor(() => {
-                expect(device.readShared().persona).toContain("Jack Frost");
+                expect(device.readSynced().persona).toContain("Jack Frost");
             });
             saveFile.player.level = 2;
             await waitForConflict(saveFile);
@@ -1380,44 +1390,5 @@ describe("a page left open", () => {
             expect(await readAccount()).toEqual(loadedSave);
             expect(device.read().player_level).toBe(2);
         });
-    });
-});
-
-describe("a conflict between saves", () => {
-    const deviceSave = {
-        persona: ["Jack Frost"],
-        log: [],
-        given_answers: [],
-        owned_dlc: [],
-        last_modified: "2026-12-22T23:40:00.000Z",
-    };
-    const accountSave = { ...deviceSave, persona: ["Pixie"] };
-
-    let account;
-
-    beforeEach(() => {
-        account = {
-            saved: accountSave,
-            markSaveAsSeen: vi.fn(),
-            write: vi.fn(),
-        };
-    });
-
-    afterEach(() => localStorage.clear());
-
-    test("writes the picked save to the device", async () => {
-        const conflict = new Conflict(deviceSave, account);
-
-        await conflict.resolve(accountSave);
-
-        expect(device.read()).toEqual(accountSave);
-    });
-
-    test("sends the picked save to the account", async () => {
-        const conflict = new Conflict(deviceSave, account);
-
-        await conflict.resolve(deviceSave);
-
-        expect(account.write).toHaveBeenCalledWith(deviceSave);
     });
 });

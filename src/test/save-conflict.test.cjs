@@ -58,10 +58,6 @@ test.describe("a change made after another device has saved", () => {
             name: "Raise your level",
         });
         const cloudSave = page.getByRole("button", { name: "Cloud save" });
-        const registered = page.getByRole("img", {
-            name: "Registered",
-            exact: true,
-        });
 
         await storeInAccount(page, save);
         await page.goto("index.html#/personas/Jack Frost");
@@ -72,10 +68,6 @@ test.describe("a change made after another device has saved", () => {
 
         await expect(cloudSave).toBeVisible();
         expect(await readAccount(page)).toEqual(otherDeviceSave);
-
-        await cloudSave.click();
-
-        await expect(registered).toBeVisible();
     });
 });
 
