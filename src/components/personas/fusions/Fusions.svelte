@@ -13,18 +13,22 @@
     const recipesUsing = $derived(game.recipesUsing(persona));
     const isComponent = $derived(recipesUsing.length > 0);
 
-    let isUsingChosen = $state(false);
-    let isUsingOpen = $state(false);
+    let isAsComponentChosen = $state(false);
 
-    const choose = (isUsing) => {
-        isUsingChosen = isUsing;
-        isUsingOpen = isUsing;
-    };
+    let showAsComponent = $state(false);
+    const showFuseMe = $derived(!showAsComponent);
 
-    const showRecipesFor = () => choose(false);
-    const showRecipesUsing = () => {
-        if (isComponent) choose(true);
-    };
+    function openFuseMe() {
+        isAsComponentChosen = false;
+        showAsComponent = false;
+    }
+
+    function openAsComponent() {
+        if (!isComponent) return;
+
+        isAsComponentChosen = true;
+        showAsComponent = true;
+    }
 
     let shownPersona;
 
@@ -32,27 +36,27 @@
         if (persona === shownPersona) return;
 
         shownPersona = persona;
-        isUsingOpen = isUsingChosen && isComponent;
+        showAsComponent = isAsComponentChosen && isComponent;
     });
 </script>
 
 <fusions {...panel}>
     <tablist role="tablist">
         <button
-            id="{id}-for"
+            id="{id}-fuse-me"
             role="tab"
-            aria-selected={!isUsingOpen}
-            onclick={showRecipesFor}
+            aria-selected={showFuseMe}
+            onclick={openFuseMe}
         >
             Fuse me
         </button>
 
         <button
-            id="{id}-using"
+            id="{id}-as-component"
             role="tab"
-            aria-selected={isUsingOpen}
+            aria-selected={showAsComponent}
             aria-disabled={!isComponent}
-            onclick={showRecipesUsing}
+            onclick={openAsComponent}
         >
             As a component
         </button>
@@ -62,16 +66,16 @@
         <Recipes
             {persona}
             role="tabpanel"
-            aria-labelledby="{id}-for"
-            hidden={isUsingOpen}
+            aria-labelledby="{id}-fuse-me"
+            hidden={!showFuseMe}
         />
 
         <Using
             recipes={recipesUsing}
             role={isComponent ? "tabpanel" : "group"}
-            aria-labelledby="{id}-using"
+            aria-labelledby="{id}-as-component"
             aria-disabled={!isComponent}
-            hidden={!isUsingOpen}
+            hidden={!showAsComponent}
         />
     {/key}
 </fusions>
