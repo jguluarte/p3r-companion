@@ -137,8 +137,6 @@ compendium-card {
     }
 
     &[data-in-party="true"] {
-        $mark-size: 11px;
-        $mark-outset: 1px;
         $corner-cut: 7px;
 
         background: linear-gradient(
@@ -147,19 +145,22 @@ compendium-card {
             var(--arcana-color) 0
         );
         background-origin: border-box;
+    }
 
-        &::after {
-            content: "";
-            position: absolute;
-            top: -$line-width - $mark-outset;
-            left: -$line-width - $mark-outset;
-            width: $mark-size;
-            aspect-ratio: 1;
+    party-mark {
+        $mark-size: 11px;
+        $mark-outset: 1px;
+        $past-the-corner: -$line-width - $mark-outset;
 
-            background: var(--arcana-color);
-            translate: -50% -50%;
-            rotate: 45deg;
-        }
+        position: absolute;
+        top: $past-the-corner;
+        left: $past-the-corner;
+        width: $mark-size;
+        aspect-ratio: 1;
+
+        background: var(--arcana-color);
+        translate: -50% -50%;
+        rotate: 45deg;
     }
 
     &[data-registered="false"] ~ name {

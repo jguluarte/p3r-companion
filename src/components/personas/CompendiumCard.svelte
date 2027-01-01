@@ -15,9 +15,8 @@
 
     const isRegistered = $derived(compendium.has(persona));
     const isInParty = $derived(party.has(persona));
-    const isPressable = $derived(
-        isRegistered ? canJoinParty : canRegister && game.canRegister(persona)
-    );
+    const isRegisterable = $derived(canRegister && game.canRegister(persona));
+    const isPressable = $derived(isRegistered ? canJoinParty : isRegisterable);
 
     const label = $derived.by(() => {
         if (isInParty) return "In party";
@@ -51,6 +50,10 @@
 >
     {#if isPressable}
         <button aria-label={persona.name} {onclick}></button>
+    {/if}
+
+    {#if isInParty}
+        <party-mark></party-mark>
     {/if}
 </compendium-card>
 

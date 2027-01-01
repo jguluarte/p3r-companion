@@ -27,7 +27,8 @@
     const isInGame = (persona) => isEarly(persona) || persona === firstSpoiler;
 
     export const personasPage = { route: { id: "/personas" } };
-    export { earliestPersonas, renderPage, loadGame };
+    export { renderPage, loadGame, formParty };
+    export { earliestPersonas, eightRegistered };
 
     const loadGame = prepareGame({ personas: personas.filter(isInGame) });
     const dlcPersonas = personas.filter((persona) => persona.isDLC);
@@ -40,8 +41,10 @@
         excludeStories: [
             "personasPage",
             "earliestPersonas",
+            "eightRegistered",
             "renderPage",
             "loadGame",
+            "formParty",
         ],
         render: renderPage,
         beforeEach: loadGame,
@@ -58,12 +61,11 @@
     const eightRegistered = { save: { persona: registered } };
 
     const isInParty = ({ name }) => inParty.includes(name);
-    const party = earliestPersonas.filter(isInParty);
 
     function formParty({ parameters }) {
-        const { game } = parameters.page.data;
+        const { party } = parameters.page.data.game;
 
-        party.forEach((persona) => game.party.add(persona));
+        earliestPersonas.filter(isInParty).forEach((p) => party.add(p));
     }
 
     async function searchFrost({ canvas }) {

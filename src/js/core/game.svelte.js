@@ -31,7 +31,7 @@ export class Game {
         this.player = saveFile.player;
         this.settings = saveFile.settings;
         this.#saveFile = saveFile;
-        this.party = new Party();
+        this.party = new Party(this.compendium);
 
         this.personas = $derived(
             personas.filter(this.#hasPersonaPrerequisites),

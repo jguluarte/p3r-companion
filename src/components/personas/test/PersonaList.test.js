@@ -193,7 +193,7 @@ describe("registering a Persona from its entry", () => {
         await press("Register");
 
         expect(page.data.game.compendium.has(fixture.pixie)).toBe(true);
-        expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
+        expect(screen.getByRole("group", { name: "Registered" })).toBeTruthy();
         expect(screen.queryByRole("dialog")).toBeNull();
     });
 
@@ -206,23 +206,33 @@ describe("registering a Persona from its entry", () => {
         expect(page.data.game.compendium.has(fixture.pixie)).toBe(false);
         expect(screen.queryByRole("dialog")).toBeNull();
     });
+});
 
-    test("has nothing to press once the Persona is registered", () => {
+describe("putting a registered Persona in the party from its entry", () => {
+    test("marks its card, asking nothing", async () => {
         page.data.game.compendium.register(fixture.pixie);
 
         renderEntry(fixture.pixie);
 
-        expect(screen.queryByRole("button")).toBeNull();
+        await press("Pixie");
+
+        expect(page.data.game.party.has(fixture.pixie)).toBe(true);
+        expect(screen.getByRole("group", { name: "In party" })).toBeTruthy();
+        expect(screen.queryByRole("dialog")).toBeNull();
     });
 
-    test("has nothing to press on an owned DLC's Persona", () => {
+    test("marks an owned DLC's Persona, registered by its DLC", async () => {
         page.data.game = new Game({ personas: [fixture.arsene] });
         page.data.game.dlc.add(dlcWithId("p5r-1"));
 
         renderEntry(fixture.arsene);
 
-        expect(screen.getByRole("img", { name: "Registered" })).toBeTruthy();
-        expect(screen.queryByRole("button")).toBeNull();
+        expect(screen.getByRole("group", { name: "Registered" })).toBeTruthy();
+
+        await press("Arsene");
+
+        expect(page.data.game.party.has(fixture.arsene)).toBe(true);
+        expect(screen.getByRole("group", { name: "In party" })).toBeTruthy();
     });
 });
 

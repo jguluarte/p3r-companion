@@ -286,6 +286,20 @@ expect.extend({
         };
     },
 
+    toCoverTopLeftCornerOf(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const { left, top } = otherBox;
+        const isAcross = box.left < left && left < box.right;
+        const isDown = box.top < top && top < box.bottom;
+
+        return {
+            pass: isAcross && isDown,
+            message: () => `${box.name} is off ${otherBox.name}'s corner`,
+        };
+    },
+
     containedInside(element, frame) {
         const box = new Box(element);
         const frameBox = new Box(frame);
