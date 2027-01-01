@@ -62,11 +62,13 @@
             await document.fonts.ready;
 
             this.list = domSearch(this.canvasElement, "persona-list");
+            this.personas = this.findEntries();
+        }
 
+        findEntries() {
             const elements = [...this.list.querySelectorAll("persona")];
-            this.personas = elements.map(
-                (element) => new PersonaEntry(element),
-            );
+
+            return elements.map((element) => new PersonaEntry(element));
         }
 
         async test_page_fits_the_screen() {
@@ -262,7 +264,17 @@
             const heading = domSearch(this.list, "columns arcana");
 
             await userEvent.type(this.searchBox, "o");
-            await expect(heading).toBeVisible();
+
+            const found = this.findEntries();
+            await expect(found).toHaveLength(2);
+
+            for (const { name, arcana, affinities } of found) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(arcana).toBeVisible();
+                    await expect(arcana).leftAlignedWith(heading);
+                    await expectDiscreteBoundaries(name, arcana, affinities);
+                });
+            }
 
             await userEvent.clear(this.searchBox);
             await expect(heading).not.toBeVisible();
