@@ -360,9 +360,7 @@
         }
 
         get personas() {
-            const elements = this.element.querySelectorAll(
-                "ingredient, result",
-            );
+            const elements = this.element.querySelectorAll("persona");
 
             return [...elements].map((element) => new RecipePersona(element));
         }
@@ -397,7 +395,7 @@
     }
 
     function findRecipes(list) {
-        const elements = list.querySelectorAll("pair, fusion, special-recipe");
+        const elements = list.querySelectorAll("recipe, special-recipe");
 
         return [...elements].map((element) => new Recipe(element));
     }

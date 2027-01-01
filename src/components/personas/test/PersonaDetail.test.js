@@ -130,9 +130,15 @@ function search(panel, text) {
 }
 
 function listRecipes(panel) {
-    const rows = panel.querySelectorAll("pair, fusion");
+    const rows = panel.querySelectorAll("recipe");
 
     return [...rows].map(listNames);
+}
+
+function listOperators(panel) {
+    const operators = panel.querySelectorAll("operator");
+
+    return [...operators].map((operator) => operator.dataset.type);
 }
 
 function register(...registered) {
@@ -572,7 +578,7 @@ describe("a Persona's recipes", () => {
 
             const name = fixture.pixie.name;
             const link = screen.getByRole("link", { name });
-            const pixie = within(link.closest("ingredient"));
+            const pixie = within(link.closest("persona"));
             const arcana = fixture.pixie.arcana;
             const level = `Lvl ${fixture.pixie.level}`;
 
@@ -582,12 +588,17 @@ describe("a Persona's recipes", () => {
 
         test("list a pair with a Persona not registered", async () => {
             const recipes = await renderRecipes(fixture.jackFrost);
-            const pairs = [...recipes.querySelectorAll("pair")].map(listNames);
 
-            expect(pairs).toEqual([
+            expect(listRecipes(recipes)).toEqual([
                 [fixture.pixie.name, fixture.omoikane.name],
                 [fixture.silky.name, fixture.omoikane.name],
             ]);
+        });
+
+        test("put a plus between the two ingredients", async () => {
+            const recipes = await renderRecipes(fixture.jackFrost);
+
+            expect(listOperators(recipes)).toEqual(["plus", "plus"]);
         });
 
         test("link a Persona not registered to its page", async () => {
@@ -604,7 +615,7 @@ describe("a Persona's recipes", () => {
 
             const name = fixture.silky.name;
             const link = screen.getByRole("link", { name });
-            const silky = within(link.closest("ingredient"));
+            const silky = within(link.closest("persona"));
 
             expect(silky.getAllByRole("img", emptySlot)).toHaveLength(1);
         });
@@ -614,7 +625,7 @@ describe("a Persona's recipes", () => {
 
             const name = fixture.pixie.name;
             const link = screen.getByRole("link", { name });
-            const pixie = within(link.closest("ingredient"));
+            const pixie = within(link.closest("persona"));
 
             expect(pixie.getAllByRole("img", filledCard)).toHaveLength(1);
         });
@@ -635,12 +646,17 @@ describe("a Persona's recipes using it", () => {
 
         test("list each partner with their result", async () => {
             const recipes = await renderRecipesUsing(fixture.omoikane);
-            const rows = [...recipes.querySelectorAll("fusion")];
 
-            expect(rows.map(listNames)).toEqual([
+            expect(listRecipes(recipes)).toEqual([
                 [fixture.pixie.name, fixture.jackFrost.name],
                 [fixture.silky.name, fixture.jackFrost.name],
             ]);
+        });
+
+        test("put an equals sign before the result", async () => {
+            const recipes = await renderRecipesUsing(fixture.omoikane);
+
+            expect(listOperators(recipes)).toEqual(["equals", "equals"]);
         });
 
         test("show a result's Arcana and level", async () => {
@@ -648,7 +664,7 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.jackFrost.name;
             const link = recipes.getByRole("link", { name });
-            const jackFrost = within(link.closest("result"));
+            const jackFrost = within(link.closest("persona"));
             const arcana = fixture.jackFrost.arcana;
             const level = `Lvl ${fixture.jackFrost.level}`;
 
@@ -670,7 +686,7 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.jackFrost.name;
             const link = recipes.getByRole("link", { name });
-            const jackFrost = within(link.closest("result"));
+            const jackFrost = within(link.closest("persona"));
 
             expect(jackFrost.getAllByRole("img", emptySlot)).toHaveLength(1);
         });
@@ -680,7 +696,7 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.pixie.name;
             const link = recipes.getByRole("link", { name });
-            const pixie = within(link.closest("ingredient"));
+            const pixie = within(link.closest("persona"));
 
             expect(pixie.getAllByRole("img", emptySlot)).toHaveLength(1);
         });
@@ -690,7 +706,7 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.omoikane.name;
             const link = recipes.getByRole("link", { name });
-            const omoikane = within(link.closest("ingredient"));
+            const omoikane = within(link.closest("persona"));
 
             expect(omoikane.getAllByRole("img", filledCard)).toHaveLength(1);
         });
@@ -700,7 +716,7 @@ describe("a Persona's recipes using it", () => {
 
             const name = fixture.omoikane.name;
             const link = recipes.getByRole("link", { name });
-            const omoikane = within(link.closest("result"));
+            const omoikane = within(link.closest("persona"));
 
             expect(omoikane.getAllByRole("img", filledCard)).toHaveLength(1);
         });
@@ -724,9 +740,8 @@ describe("a Persona's recipes using it", () => {
 
     test("are listed for a special fusion", async () => {
         const recipes = await renderRecipesUsing(fixture.blackFrost);
-        const rows = [...recipes.querySelectorAll("fusion")];
 
-        expect(rows.map(listNames)).toEqual([
+        expect(listRecipes(recipes)).toEqual([
             [fixture.jackFrost.name, fixture.omoikane.name],
             [fixture.jackOLantern.name, fixture.omoikane.name],
         ]);
@@ -1228,7 +1243,7 @@ describe("a special fusion's recipe", () => {
 
         const name = fixture.kingFrost.name;
         const link = screen.getByRole("link", { name });
-        const kingFrost = within(link.closest("ingredient"));
+        const kingFrost = within(link.closest("persona"));
 
         expect(kingFrost.getAllByRole("img", emptySlot)).toHaveLength(1);
     });
@@ -1238,7 +1253,7 @@ describe("a special fusion's recipe", () => {
 
         const name = fixture.jackFrost.name;
         const link = screen.getByRole("link", { name });
-        const jackFrost = within(link.closest("ingredient"));
+        const jackFrost = within(link.closest("persona"));
 
         expect(jackFrost.getAllByRole("img", filledCard)).toHaveLength(1);
     });

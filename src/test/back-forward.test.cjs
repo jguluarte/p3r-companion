@@ -160,8 +160,8 @@ test.describe("back and forward", () => {
     test("goes back twice along the recipes it followed", async ({ page }) => {
         const fusionTab = page.getByRole("tab", { name: "Fusion" });
         const fusion = page.getByRole("tabpanel", { name: "Fusion" });
-        const firstPair = fusion.locator("pair").first();
-        const firstIngredient = firstPair.getByRole("link").first();
+        const firstRecipe = fusion.locator("recipe").first();
+        const firstIngredient = firstRecipe.getByRole("link").first();
 
         await reachLevel(page, 99);
         await page.getByRole("link", { name: "Personas" }).click();
@@ -186,15 +186,15 @@ test.describe("back and forward", () => {
 
         test("returns to the recipe list's scroll spot", async ({ page }) => {
             const recipes = page.getByRole("tabpanel", { name: "Fuse me" });
-            const pair = recipes.locator("pair").last();
+            const recipe = recipes.locator("recipe").last();
             const scrollTop = () => recipes.evaluate((list) => list.scrollTop);
 
             await reachLevel(page, 99);
             await page.getByRole("link", { name: "Personas" }).click();
             await page.getByRole("link", { name: "Slime" }).click();
-            await pair.scrollIntoViewIfNeeded();
+            await recipe.scrollIntoViewIfNeeded();
             const scrolledTo = await scrollTop();
-            await pair.getByRole("link").first().click();
+            await recipe.getByRole("link").first().click();
             await expect(page).not.toHaveTitle(/^Slime/);
 
             await page.goBack();

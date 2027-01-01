@@ -96,7 +96,8 @@ export class Game {
         return this.compendium
             .recipesUsing(persona)
             .filter(({ partner }) => this.canFuseWith(partner))
-            .filter(({ result }) => this.isLevelAppropriate(result));
+            .filter(({ result }) => this.isLevelAppropriate(result))
+            .map(({ partner, result }) => [partner, result]);
     };
 
     #meets = {

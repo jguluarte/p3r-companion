@@ -1,11 +1,17 @@
 <script>
-    import Ingredient from "./Ingredient.svelte";
+    import Persona from "./Persona.svelte";
 
     let { ingredients } = $props();
 </script>
 
-<special-recipe>
-    {#each ingredients as ingredient (ingredient.name)}
-        <Ingredient persona={ingredient} />
-    {/each}
-</special-recipe>
+{#if ingredients}
+    <intro>To fuse, you need the following:</intro>
+
+    <special-recipe>
+        {#each ingredients as ingredient (ingredient.name)}
+            <Persona persona={ingredient} />
+        {/each}
+    </special-recipe>
+{:else}
+    <none>Keep leveling!</none>
+{/if}

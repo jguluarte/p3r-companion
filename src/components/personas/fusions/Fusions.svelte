@@ -1,8 +1,8 @@
 <script>
     import { page } from "$app/state";
 
-    import Using from "./Using.svelte";
     import Recipes from "./Recipes.svelte";
+    import SpecialRecipe from "./SpecialRecipe.svelte";
 
     let { persona, ...panel } = $props();
 
@@ -10,6 +10,7 @@
 
     const id = $props.id();
 
+    const formula = $derived(game.formulaFor(persona));
     const recipesUsing = $derived(game.recipesUsing(persona));
     const isComponent = $derived(recipesUsing.length > 0);
 
@@ -63,19 +64,29 @@
     </tablist>
 
     {#key persona}
-        <Recipes
-            {persona}
+        <group
             role="tabpanel"
             aria-labelledby="{id}-fuse-me"
             hidden={!showFuseMe}
-        />
+        >
+            <title>Fuse me</title>
 
-        <Using
-            recipes={recipesUsing}
+            {#if persona.isSpecialFusion}
+                <SpecialRecipe ingredients={formula[0]} />
+            {:else}
+                <Recipes operator="plus" recipes={formula} />
+            {/if}
+        </group>
+
+        <group
             role={isComponent ? "tabpanel" : "group"}
             aria-labelledby="{id}-as-component"
             aria-disabled={!isComponent}
             hidden={!showAsComponent}
-        />
+        >
+            <title>As a component</title>
+
+            <Recipes operator="equals" recipes={recipesUsing} />
+        </group>
     {/key}
 </fusions>

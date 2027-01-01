@@ -111,7 +111,7 @@ test.describe("a new game", () => {
 
         const battle = page.getByRole("tabpanel", { name: "Battle" });
         const fusion = page.getByRole("tabpanel", { name: "Fusion" });
-        const recipes = fusion.locator("pair");
+        const recipes = fusion.locator("recipe");
 
         await expect(battle).toBeHidden();
         await expect(recipes.first()).toBeVisible();
