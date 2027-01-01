@@ -1022,7 +1022,7 @@ describe("a Persona's As a component tab", () => {
     const { jackFrost, kingFrost, blackFrost } = fixture;
 
     const findTab = () => screen.getByRole("tab", asAComponent);
-    const isDisabled = () => findTab().getAttribute("aria-disabled") === "true";
+    const isDisabled = () => findTab().disabled;
     const isChosen = () => findTab().getAttribute("aria-selected") === "true";
 
     test("is disabled above the level, not registered", async () => {

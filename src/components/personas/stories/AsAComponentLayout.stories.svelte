@@ -24,7 +24,7 @@
             this.panel = domSearch(this.canvasElement, "fusions");
 
             const lists = this.panel.querySelectorAll("group");
-            [this.fuseMe, this.asAComponent] = lists;
+            [this.fuseMe, this.asComponent] = lists;
         }
 
         async test_panel_fits_the_screen() {
@@ -32,29 +32,31 @@
         }
 
         async test_list_is_beside_fuse_me() {
-            await expect(this.asAComponent).toBeDirectlyRightOf(this.fuseMe);
-            await expect(this.asAComponent).toHaveSameHeightAs(this.fuseMe);
-            await expect(this.asAComponent).toMeetRightBorderOf(this.panel);
+            await expect(this.asComponent).toBeDirectlyRightOf(this.fuseMe);
+            await expect(this.asComponent).toHaveSameHeightAs(this.fuseMe);
+            await expect(this.asComponent).toMeetRightBorderOf(this.panel);
         }
 
         async test_titles_share_a_baseline() {
-            const title = domSearch(this.asAComponent, "title");
+            const title = domSearch(this.asComponent, "title");
             const fuseMe = domSearch(this.fuseMe, "title");
 
             await expect(title).toShareBaselineWith(fuseMe);
         }
 
         async test_nothing_shows_under_the_title() {
-            const none = domSearch(this.asAComponent, "none");
+            const none = domSearch(this.asComponent, "none");
 
             await expect(none).not.toBeVisible();
         }
 
         async test_title_is_clear_of_the_borders() {
-            const title = document.createRange();
-            title.selectNodeContents(domSearch(this.asAComponent, "title"));
+            const title = domSearch(this.asComponent, "title");
 
-            await expect(title).toBeClearOfSidesOf(this.asAComponent);
+            const text = document.createRange();
+            text.selectNodeContents(title);
+
+            await expect(text).toBeClearOfSidesOf(this.asComponent);
         }
     }
 

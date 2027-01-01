@@ -1,10 +1,10 @@
 <script>
     import Persona from "./Persona.svelte";
 
-    let { ingredients } = $props();
+    let { recipes } = $props();
 </script>
 
-{#if ingredients}
+{#each recipes as ingredients (ingredients)}
     <intro>To fuse, you need the following:</intro>
 
     <special-recipe>
@@ -14,4 +14,4 @@
     </special-recipe>
 {:else}
     <none>Keep leveling!</none>
-{/if}
+{/each}

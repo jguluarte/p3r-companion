@@ -17,13 +17,8 @@
     let showAsComponent = $state(false);
     const showFuseMe = $derived(!showAsComponent);
 
-    function openFuseMe() {
-        showAsComponent = false;
-    }
-
-    function openAsComponent() {
-        if (isComponent) showAsComponent = true;
-    }
+    const openFuseMe = () => showAsComponent = false;
+    const openAsComponent = () => showAsComponent = true;
 </script>
 
 <fusions {...panel}>
@@ -41,7 +36,7 @@
             id="{id}-as-component"
             role="tab"
             aria-selected={showAsComponent}
-            aria-disabled={!isComponent}
+            disabled={!isComponent}
             onclick={openAsComponent}
         >
             As a component
@@ -57,7 +52,7 @@
             <title>Fuse me</title>
 
             {#if persona.isSpecialFusion}
-                <SpecialRecipe ingredients={formula[0]} />
+                <SpecialRecipe recipes={formula} />
             {:else}
                 <Recipes operator="plus" recipes={formula} />
             {/if}
