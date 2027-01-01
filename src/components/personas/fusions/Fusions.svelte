@@ -14,10 +14,16 @@
     const isComponent = $derived(recipesUsing.length > 0);
 
     let isUsingChosen = $state(false);
+    let isUsingOpen = $state(false);
 
-    const showRecipesFor = () => isUsingChosen = false;
+    const choose = (isUsing) => {
+        isUsingChosen = isUsing;
+        isUsingOpen = isUsing;
+    };
+
+    const showRecipesFor = () => choose(false);
     const showRecipesUsing = () => {
-        if (isComponent) isUsingChosen = true;
+        if (isComponent) choose(true);
     };
 
     let shownPersona;
@@ -26,8 +32,7 @@
         if (persona === shownPersona) return;
 
         shownPersona = persona;
-
-        if (!isComponent) isUsingChosen = false;
+        isUsingOpen = isUsingChosen && isComponent;
     });
 </script>
 
@@ -36,7 +41,7 @@
         <button
             id="{id}-for"
             role="tab"
-            aria-selected={!isUsingChosen}
+            aria-selected={!isUsingOpen}
             onclick={showRecipesFor}
         >
             Fuse me
@@ -45,7 +50,7 @@
         <button
             id="{id}-using"
             role="tab"
-            aria-selected={isUsingChosen}
+            aria-selected={isUsingOpen}
             aria-disabled={!isComponent}
             onclick={showRecipesUsing}
         >
@@ -58,7 +63,7 @@
             {persona}
             role="tabpanel"
             aria-labelledby="{id}-for"
-            hidden={isUsingChosen}
+            hidden={isUsingOpen}
         />
 
         <Using
@@ -66,7 +71,7 @@
             role={isComponent ? "tabpanel" : "group"}
             aria-labelledby="{id}-using"
             aria-disabled={!isComponent}
-            hidden={!isUsingChosen}
+            hidden={!isUsingOpen}
         />
     {/key}
 </fusions>

@@ -1081,19 +1081,42 @@ describe("a Persona's As a component tab", () => {
         expect(screen.getByRole("tabpanel", fuseMe)).toBeTruthy();
     });
 
-    test("opens the next Persona on Fuse me where it's disabled", async () => {
-        register(kingFrost);
-        setLevel(8);
+    describe("open as the Persona changes", () => {
+        let rerender;
 
-        const { rerender } = renderPage(jackFrost);
+        beforeEach(async () => {
+            register(kingFrost);
+            setLevel(8);
 
-        await chooseTab(fusion);
-        await chooseTab(asAComponent);
-        await rerender({ persona: blackFrost });
+            ({ rerender } = renderPage(jackFrost));
 
-        expect(isDisabled()).toBe(true);
-        expect(isChosen()).toBe(false);
-        expect(screen.getByRole("tabpanel", fuseMe)).toBeTruthy();
+            await chooseTab(fusion);
+            await chooseTab(asAComponent);
+        });
+
+        test("stays open for one with fusions too", async () => {
+            await rerender({ persona: kingFrost });
+
+            expect(isDisabled()).toBe(false);
+            expect(isChosen()).toBe(true);
+            expect(screen.getByRole("tabpanel", asAComponent)).toBeTruthy();
+        });
+
+        test("gives way to Fuse me where it's disabled", async () => {
+            await rerender({ persona: blackFrost });
+
+            expect(isDisabled()).toBe(true);
+            expect(isChosen()).toBe(false);
+            expect(screen.getByRole("tabpanel", fuseMe)).toBeTruthy();
+        });
+
+        test("opens again on the way back from a disabled one", async () => {
+            await rerender({ persona: blackFrost });
+            await rerender({ persona: jackFrost });
+
+            expect(isChosen()).toBe(true);
+            expect(screen.getByRole("tabpanel", asAComponent)).toBeTruthy();
+        });
     });
 
     describe("open as the level drops until nothing fits", () => {

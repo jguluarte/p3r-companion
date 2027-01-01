@@ -234,12 +234,9 @@ describe("the compendium, with every Persona but the DLC's", () => {
     const recipesUsing = (persona) => compendium.recipesUsing(persona);
 
     test("has a formula for every Persona", () => {
-        const recipes = unlocked.flatMap(recipesUsing);
-        const results = new Set(recipes.map(({ result }) => result));
-
-        const unfusable = personas
-            .filter((persona) => !results.has(persona))
-            .filter((persona) => compendium.formulaFor(persona).length === 0);
+        const unfusable = personas.filter(
+            (persona) => compendium.formulaFor(persona).length === 0,
+        );
 
         expect(unfusable).toEqual([]);
     });
