@@ -27,13 +27,13 @@ export class DropOrder {
 
     #dropUntilFits(list) {
         const dropped = [];
-        const lines = [...list.children];
-        const isTooWide = (line) => line.offsetWidth > list.clientWidth;
+        const entries = [...list.children];
+        const isTooWide = (entry) => entry.offsetWidth > list.clientWidth;
 
         list.dataset.dropped = "";
 
         for (const part of this.#parts) {
-            if (!lines.some(isTooWide)) return;
+            if (!entries.some(isTooWide)) return;
 
             dropped.push(part);
             list.dataset.dropped = dropped.join(" ");

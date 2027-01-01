@@ -1,5 +1,5 @@
 <script module>
-    import { expect } from "storybook/test";
+    import { expect, userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
@@ -155,7 +155,7 @@
         }
     }
 
-    class WiderThanPhoneTestCase extends PersonaListTestCase {
+    class ArcanaTestCase extends PersonaListTestCase {
         async test_arcana_fits_on_one_line() {
             for (const persona of this.personas) {
                 await this.subTest(persona.name.textContent, async () => {
@@ -185,7 +185,9 @@
                 });
             }
         }
+    }
 
+    class WiderThanPhoneTestCase extends ArcanaTestCase {
         async test_affinities_are_under_their_headings() {
             const headings = domSearch(this.list, "columns");
 
@@ -205,32 +207,65 @@
         }
     }
 
-    class iPhoneDLCTestCase extends iPhoneTestCase {
+    class NoRoomForArcanaTestCase extends iPhoneTestCase {
         async test_tag_is_not_drawn() {
-            for (const { name, tag } of this.personas) {
+            await expect(domSearch(this.list, "tag")).not.toBeVisible();
+        }
+
+        async test_arcana_is_not_drawn() {
+            const heading = domSearch(this.list, "columns arcana");
+
+            await expect(heading).not.toBeVisible();
+
+            for (const { name, arcana } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(tag).not.toBeVisible();
+                    await expect(arcana).not.toBeVisible();
+                });
+            }
+        }
+
+        async test_affinities_are_beside_the_name() {
+            for (const { name, affinities } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(affinities).toBeAdjacentTo(name);
+                    await expectDiscreteBoundaries(name, affinities);
                 });
             }
         }
     }
 
+    class SearchedTestCase extends NoRoomForArcanaTestCase {
+        constructor(story) {
+            super(story);
+
+            this.searchBox = story.canvas.getByRole("searchbox");
+        }
+
+        async test_arcana_and_tag_show_while_only_arsene_is_found() {
+            const heading = domSearch(this.list, "columns arcana");
+            const tag = domSearch(this.list, "tag");
+
+            await userEvent.type(this.searchBox, "Arsene");
+
+            await expect(heading).toBeVisible();
+            await expect(tag).toBeVisible();
+
+            await userEvent.clear(this.searchBox);
+
+            await expect(heading).not.toBeVisible();
+            await expect(tag).not.toBeVisible();
+        }
+    }
+
+    class OnlyArseneTestCase extends ArcanaTestCase {
+        async test_tag_is_beside_the_name() {
+            await expectTagsBesideNames(this.personas);
+        }
+    }
+
     class WiderThanPhoneDLCTestCase extends WiderThanPhoneTestCase {
         async test_tag_is_beside_the_name() {
-            for (const persona of this.personas) {
-                const { name, arcana, tag, affinities } = persona;
-
-                await this.subTest(name.textContent, async () => {
-                    await expectTextToFit(tag, persona);
-                    await expect(tag).toBeAdjacentTo(name);
-                    await expectDiscreteBoundaries(
-                        name,
-                        arcana,
-                        tag,
-                        affinities,
-                    );
-                });
-            }
+            await expectTagsBesideNames(this.personas);
         }
     }
 
@@ -269,6 +304,16 @@
 
         get tag() {
             return domSearch(this.element, "tag.dlc");
+        }
+    }
+
+    async function expectTagsBesideNames(personas) {
+        for (const persona of personas) {
+            const { name, arcana, tag, affinities } = persona;
+
+            await expectTextToFit(tag, persona);
+            await expect(tag).toBeAdjacentTo(name);
+            await expectDiscreteBoundaries(name, arcana, tag, affinities);
         }
     }
 
@@ -318,7 +363,7 @@
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({ personas: [arsene] })}
-    play={storyTest(iPhoneTestCase)}
+    play={storyTest(OnlyArseneTestCase)}
 />
 
 <Story
@@ -329,7 +374,7 @@
     beforeEach={prepareGame({
         personas: [arsene, araMitama, omoikane, onmoraki],
     })}
-    play={storyTest(iPhoneTestCase)}
+    play={storyTest(SearchedTestCase)}
 />
 
 <Story
@@ -373,7 +418,7 @@
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({ personas: longestDLCPersonas })}
-    play={storyTest(iPhoneDLCTestCase)}
+    play={storyTest(NoRoomForArcanaTestCase)}
 />
 
 <Story
