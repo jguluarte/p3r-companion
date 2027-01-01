@@ -39,6 +39,9 @@ main {
         $card-width: 264px;
         $fusions-width: 342px;
 
+        $stepper-width: 28px;
+        $stepper-height: 24px;
+
         display: grid;
         align-content: start;
         padding-top: $page-inset;
@@ -119,8 +122,6 @@ main {
 
         > identity {
             $gap: 8px;
-            $controls-height: 28px;
-            $controls-gap: 4px;
 
             display: grid;
             align-content: start;
@@ -150,8 +151,8 @@ main {
             }
 
             profile {
-                display: flex;
-                flex-wrap: wrap;
+                display: grid;
+                align-items: baseline;
             }
 
             level {
@@ -159,6 +160,12 @@ main {
 
                 value {
                     @include figures;
+                }
+
+                value.editable {
+                    @include stepper(label, $stepper-height, $stepper-width);
+                    display: inline-flex;
+                    margin-block: calc((1lh - $stepper-height) / 2);
                 }
             }
 
@@ -168,15 +175,15 @@ main {
                 $not-in-party: COLOR.tint(var(--arcana-color), OPACITY.$muted);
 
                 display: flex;
-                align-items: start;
+                align-items: center;
+                align-self: center;
                 gap: $touch-target - $icon-size;
-                height: $controls-height;
+                height: 0;
 
-                > button {
+                button {
                     flex: none;
                     position: relative;
                     min-height: 0;
-                    margin-block: math.div($controls-height - $icon-size, 2);
                     padding: 0;
 
                     color: COLOR.$text-dim;
@@ -196,10 +203,6 @@ main {
 
                         @include icon(var(--icon), $icon-size);
                     }
-                }
-
-                value.editable {
-                    @include stepper(label, $controls-height);
                 }
 
                 .edit {
@@ -248,9 +251,7 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 10px;
-                $wrapped-row-gap: 4px;
-                $heart-item-height: $font-size-primary * $body-line-height;
-                $heart-item-line: $heart-item-height + $wrapped-row-gap;
+                $heart-item-gap: 4px;
 
                 $emblem-drop: 76px;
 
@@ -265,14 +266,16 @@ main {
                     $card-width * $card-ratio-height / $card-ratio-width
                 );
 
+                isolation: isolate;
+
                 @include card;
 
                 &::after {
                     position: absolute;
                     top: $emblem-drop;
                     right: math.div(-$emblem-size, 4);
+                    z-index: $backdrop-layer;
                     opacity: 0.1;
-                    pointer-events: none;
 
                     @include arcana-emblem($emblem-size);
                 }
@@ -281,15 +284,6 @@ main {
                     display: grid;
                     grid-template-columns: minmax(0, 1fr);
                     gap: $row-gap;
-
-                    &:not(:has(heart-item)) controls {
-                        margin-top: $controls-gap - $row-gap + $heart-item-line;
-                    }
-                }
-
-                controls {
-                    height: 0;
-                    margin-top: $controls-gap - $row-gap;
                 }
 
                 nameplate {
@@ -297,15 +291,21 @@ main {
                 }
 
                 profile {
-                    align-items: baseline;
-                    gap: $wrapped-row-gap 18px;
+                    grid-template-columns: 1fr auto;
                 }
 
                 arcana {
-                    flex-basis: 100%;
-                    margin-bottom: $row-gap - $wrapped-row-gap;
-
                     @include arcana-tag;
+                }
+
+                level {
+                    grid-column: 1 / -1;
+                    margin-top: $row-gap;
+                }
+
+                heart-item {
+                    grid-column: 1 / -1;
+                    margin-top: $heart-item-gap;
                 }
             }
 
@@ -336,28 +336,35 @@ main {
                 }
 
                 profile {
-                    align-items: baseline;
+                    flex: 1;
+                    grid-template-columns: auto 1fr auto;
                     gap: $gap $header-gap;
                 }
 
+                arcana {
+                    grid-column: span 2;
+                }
+
                 heart-item {
+                    grid-column: span 2;
+                    justify-self: end;
                     line-height: 1.2;
                 }
 
-                controls {
-                    flex-basis: 100%;
-                    margin-block: ($controls-gap - $gap) $gap;
-                }
-
                 @include narrower-than(WIDTHS.$phone-wide) {
+                    $level-height: $font-size-primary * 1.2;
+                    $press-below-level: math.div(
+                        $touch-target - $level-height,
+                        2
+                    );
+
                     arcana {
                         @include arcana-tag($font-size-compact);
-                        margin-inline-end: auto;
                     }
 
                     profile {
                         flex-basis: 100%;
-                        justify-content: flex-end;
+                        margin-bottom: $press-below-level;
                     }
 
                     heart-item item {
@@ -401,9 +408,6 @@ main {
         stats {
             $row-gap: 10px;
             $row-pitch: $font-size-compact * 1.2 + $row-gap;
-
-            $stepper-width: 28px;
-            $stepper-height: 24px;
 
             $upright-width: 32px;
             $upright-number-height: 20px;

@@ -94,7 +94,44 @@
             <profile>
                 <arcana>{persona.arcana}</arcana>
 
-                <level>Level <value>{version.level}</value></level>
+                <controls>
+                    {#if isEditing}
+                        <button
+                            class="save"
+                            aria-label="Save changes"
+                            onclick={save}
+                        ></button>
+
+                        <button
+                            class="cancel"
+                            aria-label="Cancel changes"
+                            onclick={cancel}
+                        ></button>
+                    {:else if copy}
+                        <button
+                            class="edit"
+                            aria-label="Edit"
+                            onclick={edit}
+                        ></button>
+
+                        <button
+                            class="party"
+                            aria-label="In the party"
+                            aria-pressed={isInParty}
+                            onclick={toggleParty}
+                        ></button>
+                    {/if}
+                </controls>
+
+                {#if isEditing}
+                    <editable.Level
+                        {persona}
+                        copy={draft}
+                        onchange={keepDraft}
+                    />
+                {:else}
+                    <level>Level <value>{version.level}</value></level>
+                {/if}
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -103,41 +140,6 @@
                     </heart-item>
                 {/if}
             </profile>
-
-            <controls>
-                {#if isEditing}
-                    <button
-                        class="save"
-                        aria-label="Save changes"
-                        onclick={save}
-                    ></button>
-
-                    <button
-                        class="cancel"
-                        aria-label="Cancel changes"
-                        onclick={cancel}
-                    ></button>
-
-                    <editable.Level
-                        {persona}
-                        copy={draft}
-                        onchange={keepDraft}
-                    />
-                {:else if copy}
-                    <button
-                        class="edit"
-                        aria-label="Edit"
-                        onclick={edit}
-                    ></button>
-
-                    <button
-                        class="party"
-                        aria-label="In the party"
-                        aria-pressed={isInParty}
-                        onclick={toggleParty}
-                    ></button>
-                {/if}
-            </controls>
         </header>
 
         {#if useWideLayout}

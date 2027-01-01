@@ -11,7 +11,8 @@
     }
 </script>
 
-<level class="editable">
+<level>
+    Level
     <Value
         label="level"
         value={copy.level}
