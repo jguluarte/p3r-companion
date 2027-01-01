@@ -1,6 +1,6 @@
 import { SvelteSet } from "svelte/reactivity";
 
-import { AFFINITY, GLUE } from "@constants";
+import { AFFINITY, CONJUNCTION } from "@constants";
 
 import { NameFilter } from "@components/name-filter.svelte.js";
 
@@ -256,7 +256,7 @@ class Grouping {
     }
 }
 
-const orClause = (rules) => new PersonaSearch({ glue: GLUE.or, rules });
+const orClause = (rules) => new PersonaSearch({ glue: CONJUNCTION.or, rules });
 
 export class SearchSentence extends PersonaSearch {
     grouping = new Grouping(this);
@@ -267,7 +267,10 @@ export class SearchSentence extends PersonaSearch {
 
     get conditions() {
         const joined = ({ rules }) =>
-            rules.map((rule, i) => ({ rule, glue: i ? GLUE.or : GLUE.and }));
+            rules.map((rule, i) => ({
+                rule,
+                conjunction: i ? CONJUNCTION.or : CONJUNCTION.and,
+            }));
 
         return this.rules.flatMap(joined);
     }
@@ -291,7 +294,7 @@ export class SearchSentence extends PersonaSearch {
         this.rules.push(orClause([rule]));
     }
 
-    toggleGlue(rule) {
+    toggleConjunction(rule) {
         const clause = this.#clauseWith(rule);
         const startsClause = clause.rules[0] === rule;
 

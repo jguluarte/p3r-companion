@@ -128,7 +128,7 @@ search-sentence {
         border: 0;
     }
 
-    [data-glue],
+    [data-conjunction],
     > button:last-child {
         @include text-button;
     }
@@ -147,7 +147,7 @@ search-sentence {
     }
 
     condition,
-    [data-glue="or"] {
+    [data-conjunction="or"] {
         position: relative;
 
         &::before {
@@ -162,20 +162,20 @@ search-sentence {
     }
 
     condition:first-child::before,
-    [data-glue="and"] + condition::before {
+    [data-conjunction="and"] + condition::before {
         border-inline-start-width: $line-width;
         border-start-start-radius: $button-radius;
         border-end-start-radius: $button-radius;
     }
 
-    condition:not(:has(+ [data-glue="or"]))::before {
+    condition:not(:has(+ [data-conjunction="or"]))::before {
         border-inline-end-width: $line-width;
         border-start-end-radius: $button-radius;
         border-end-end-radius: $button-radius;
     }
 
     &:has(> [aria-pressed="true"]) {
-        :is(condition, [data-glue="or"])::before {
+        :is(condition, [data-conjunction="or"])::before {
             border-style: dashed;
         }
 

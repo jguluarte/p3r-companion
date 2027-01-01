@@ -10,14 +10,14 @@
 
 {#if !sentence.isEmpty}
     <search-sentence>
-        {#each sentence.conditions as { rule, glue }, i (rule)}
+        {#each sentence.conditions as { rule, conjunction }, i (rule)}
             {#if i}
                 <button
-                    data-glue={glue}
+                    data-conjunction={conjunction}
                     title="Switch"
-                    onclick={() => sentence.toggleGlue(rule)}
+                    onclick={() => sentence.toggleConjunction(rule)}
                 >
-                    {glue}
+                    {conjunction}
                 </button>
             {/if}
 

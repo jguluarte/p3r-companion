@@ -54,7 +54,7 @@ export const PERSONA_COLUMN = constantFromList(strList("level name arcana"));
 export const SORT = constantFromList(strList("ascending descending"));
 
 // what joins a search's rules, in SVAR's words
-export const GLUE = constantFromList(strList("and or"));
+export const CONJUNCTION = constantFromList(strList("and or"));
 
 export const FUSION = constantFromList(strList("normal special"));
 
