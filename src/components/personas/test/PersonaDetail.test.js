@@ -77,6 +77,12 @@ function setLevel(level) {
     page.data.game.player.level = level;
 }
 
+function showAllPersonas() {
+    const { settings } = page.data.game;
+
+    settings.spoilers.shouldShowAllPersonas = true;
+}
+
 function setWideLayout(matches) {
     const query = { matches, addEventListener() {}, removeEventListener() {} };
 
@@ -907,7 +913,7 @@ describe("a Persona's fusions at the player's level", () => {
 
         test("list every level's with all Personas shown", async () => {
             startGame(pixie, nekomata, omoikane);
-            page.data.game.settings.spoilers.shouldShowAllPersonas = true;
+            showAllPersonas();
             setLevel(5);
 
             const recipes = await renderRecipes(nekomata);
@@ -999,7 +1005,7 @@ describe("a Persona's fusions at the player's level", () => {
 
         test("list every level's with all Personas shown", async () => {
             startGame(pixie, omoikane, jackFrost);
-            page.data.game.settings.spoilers.shouldShowAllPersonas = true;
+            showAllPersonas();
             setLevel(5);
 
             const recipes = await renderRecipesUsing(pixie);
@@ -1070,7 +1076,7 @@ describe("a Persona's As a component tab", () => {
     });
 
     test("is enabled with all Personas shown", async () => {
-        page.data.game.settings.spoilers.shouldShowAllPersonas = true;
+        showAllPersonas();
         setLevel(7);
 
         await renderFusion(jackFrost);
