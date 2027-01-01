@@ -45,7 +45,8 @@
         route: { id: "/personas/[name]" },
         data: { timeline },
     };
-    export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
+    export { save, jackFrostWithPrerequisites };
+    export { renderPage, detailPage, loadGame };
 
     const atLevel5 = { save: { player_level: 5 } };
     const atLevel7 = { save: { player_level: 7 } };
@@ -89,6 +90,7 @@
     const { Story } = defineMeta({
         title: "personas/detail",
         excludeStories: [
+            "save",
             "personaPage",
             "renderPage",
             "detailPage",

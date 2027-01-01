@@ -69,6 +69,15 @@ beforeEach(() => setWideLayout(false));
 afterEach(cleanup);
 afterEach(() => vi.unstubAllGlobals());
 
+function startGame(...personas) {
+    page.data.game = new Game({ personas, arcanaChart });
+    setLevel(MAX_LEVEL);
+}
+
+function setLevel(level) {
+    page.data.game.player.level = level;
+}
+
 function setWideLayout(matches) {
     const query = { matches, addEventListener() {}, removeEventListener() {} };
 
@@ -475,13 +484,21 @@ describe("a Persona's unmet prerequisites", () => {
         );
     });
 
-    test("show in the Fusion panel's place, with no fusion lists", async () => {
-        const activity = reachLevel.id;
+    test("show above its recipes, in place of the fusion tabs", async () => {
+        const { pixie, silky, omoikane } = fixture;
+        const jackFrost = createJackFrost({ activity: reachLevel.id });
 
-        const detail = await renderFusion(createJackFrost({ activity }));
+        startGame(pixie, silky, omoikane, jackFrost);
 
-        expect(detail.querySelector("prerequisites")).toBeTruthy();
-        expect(detail.querySelector("fusions")).toBeNull();
+        const panel = await renderPrerequisites(jackFrost);
+        const [prerequisites, recipes] = panel.children;
+
+        expect(panel.children).toHaveLength(2);
+        expect(within(prerequisites).getByText("Reach level 12")).toBeTruthy();
+        expect(listRecipes(recipes)).toEqual([
+            [pixie.name, omoikane.name],
+            [silky.name, omoikane.name],
+        ]);
     });
 
     test("sit behind the Fusion tab while Battle is chosen", () => {
@@ -500,7 +517,8 @@ describe("a Persona's unmet prerequisites", () => {
 
         const detail = await renderFusion(createJackFrost({ activity }));
 
-        expect(detail.querySelector("fusions")).toBeTruthy();
+        expect(screen.getByRole("tab", fuseMe)).toBeTruthy();
+        expect(screen.getByRole("tab", asAComponent)).toBeTruthy();
         expect(detail.querySelector("prerequisites")).toBeNull();
     });
 
@@ -942,12 +960,6 @@ describe("a Persona's fusion recipes", () => {
 describe("a Persona's fusions at the player's level", () => {
     const { raw, pixie, nekomata, omoikane, jackFrost } = fixture;
 
-    const startGame = (...personas) => {
-        page.data.game = new Game({ personas, arcanaChart });
-    };
-
-    const setLevel = (level) => (page.data.game.player.level = level);
-
     describe("in Fuse me", () => {
         test("follow the level while the tab is open", async () => {
             startGame(pixie, nekomata, omoikane);
@@ -1022,6 +1034,58 @@ describe("a Persona's fusions at the player's level", () => {
 
             expect(listRecipes(recipes)).toEqual([]);
         });
+    });
+});
+
+describe("a Persona above the player's level", () => {
+    const { pixie, silky, omoikane, jackFrost } = fixture;
+    const { kingFrost, blackFrost, jackOLantern } = fixture;
+
+    test("shows its recipes within the level", async () => {
+        startGame(pixie, silky, omoikane, jackFrost);
+        setLevel(7);
+
+        const panel = await renderPrerequisites(jackFrost);
+
+        expect(within(panel).getByText("Level 8, now 7")).toBeTruthy();
+        expect(listRecipes(panel)).toEqual([
+            [pixie.name, omoikane.name],
+            [silky.name, omoikane.name],
+        ]);
+    });
+
+    test("shows its prerequisites alone with no recipe in reach", async () => {
+        startGame(pixie, silky, omoikane, jackFrost);
+        setLevel(6);
+
+        const panel = await renderPrerequisites(jackFrost);
+
+        expect(panel.children).toHaveLength(1);
+        expect(within(panel).getByText("Level 8, now 6")).toBeTruthy();
+    });
+
+    test("shows its special recipe within the level", async () => {
+        startGame(jackFrost, jackOLantern, kingFrost, blackFrost);
+        setLevel(34);
+
+        const panel = await renderPrerequisites(blackFrost);
+
+        expect(within(panel).getByText("Level 37, now 34")).toBeTruthy();
+        expect(listNames(panel)).toEqual([
+            jackFrost.name,
+            jackOLantern.name,
+            kingFrost.name,
+        ]);
+    });
+
+    test("hides its special recipe with one above the level", async () => {
+        startGame(jackFrost, jackOLantern, kingFrost, blackFrost);
+        setLevel(33);
+
+        const panel = await renderPrerequisites(blackFrost);
+
+        expect(panel.children).toHaveLength(1);
+        expect(within(panel).getByText("Level 37, now 33")).toBeTruthy();
     });
 });
 

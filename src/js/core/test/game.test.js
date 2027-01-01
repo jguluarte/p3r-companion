@@ -270,6 +270,47 @@ const createBlackFrost = (prerequisite) => {
     return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
 };
 
+describe("the formula for a Persona with an unmet prerequisite", () => {
+    const { raw, pixie, omoikane, jackFrost, jackOLantern } = fixture;
+    const prerequisite = { activity: reachLevel.id };
+
+    test("holds its pairs until its activity is completed", () => {
+        const locked = Persona.fromYAML({ ...raw.jackFrost, prerequisite });
+        const personas = [pixie, omoikane, locked];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(locked)).toEqual([[pixie, omoikane]]);
+    });
+
+    test("holds its pairs while a bond is below the rank it needs", () => {
+        const atFool2 = { bonds: { fool: 2 } };
+        const entry = { ...raw.jackFrost, prerequisite: atFool2 };
+        const locked = Persona.fromYAML(entry);
+        const personas = [pixie, omoikane, locked];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(locked)).toEqual([[pixie, omoikane]]);
+    });
+
+    test("leaves out a pair that makes an unlocked Persona", () => {
+        const locked = Persona.fromYAML({ ...raw.jackOLantern, prerequisite });
+        const personas = [pixie, omoikane, jackFrost, locked];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(locked)).toEqual([]);
+    });
+
+    test("leaves an unlocked Persona's pairs as they are", () => {
+        const locked = Persona.fromYAML({ ...raw.jackFrost, prerequisite });
+        const personas = [pixie, omoikane, locked, jackOLantern];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(jackOLantern)).toEqual([
+            [pixie, omoikane],
+        ]);
+    });
+});
+
 describe("the game's Personas that need an activity", () => {
     test("leave out a Persona until its activity is completed", () => {
         const blackFrost = createBlackFrost({ activity: reachLevel.id });

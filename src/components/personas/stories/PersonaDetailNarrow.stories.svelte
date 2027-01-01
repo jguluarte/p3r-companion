@@ -12,6 +12,7 @@
     import PersonaDetail from "../PersonaDetail.svelte";
     import { prepareGame } from "@components/stories/game.js";
     import {
+        save,
         detailPage,
         renderPage,
         personaPage,
@@ -89,6 +90,16 @@
         arcanaChart,
     });
 
+    const prepareUnmetPrerequisites = prepareGame({
+        personas: [
+            fixture.pixie,
+            fixture.silky,
+            fixture.omoikane,
+            jackFrostWithPrerequisites,
+        ],
+        arcanaChart,
+    });
+
     const jackFrostPartners = [
         fixture.kingFrost.name,
         fixture.blackFrost.name,
@@ -124,6 +135,12 @@
     play={chooseFusion}
 />
 
-<Story name="Unmet prerequisites, Fusion" play={chooseFusion} asChild>
+<Story
+    name="Unmet prerequisites, Fusion"
+    parameters={{ save }}
+    beforeEach={prepareUnmetPrerequisites}
+    play={chooseFusion}
+    asChild
+>
     {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
