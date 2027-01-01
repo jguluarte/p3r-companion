@@ -40,7 +40,7 @@ $small-card-width: 20px;
     border-radius: $card-radius-small;
 }
 
-$party-mark-size: 13px;
+$party-mark-size: 11px;
 $party-mark-reach: math.div($party-mark-size, 2);
 
 @mixin hide-party-marks-behind($surface) {
@@ -144,31 +144,30 @@ compendium-card {
     }
 
     &[data-in-party="true"] {
-        // party-ribbon.svg draws it 15 by 20.2 on a 24 by 24 grid
-        $ribbon-width: $party-mark-size * math.div(15, 24);
-        $ribbon-height: $party-mark-size * math.div(20.2, 24);
-        $ribbon-gap: 1.5px;
+        $mark-gap: 1.5px;
+        $corner-cut: math.div($party-mark-size, 2) + $mark-gap;
 
-        $cut-width: math.div($ribbon-width, 2) + $ribbon-gap;
-        $cut-height: math.div($ribbon-height, 2) + $ribbon-gap;
-
-        background: conic-gradient(
-            at $cut-width calc(100% - $cut-height),
-            var(--arcana-color) 180deg,
-            transparent 0 270deg,
+        background: linear-gradient(
+            135deg,
+            transparent $corner-cut,
             var(--arcana-color) 0
         );
         background-origin: border-box;
     }
 
     party-mark {
-        position: absolute;
-        bottom: -$line-width;
-        left: -$line-width;
-        translate: -50% 50%;
+        $mark-outset: 1px;
+        $past-the-corner: -$line-width - $mark-outset;
 
-        @include icon(icon-file("party-ribbon"), $party-mark-size);
-        color: var(--arcana-color);
+        position: absolute;
+        top: $past-the-corner;
+        left: $past-the-corner;
+        width: $party-mark-size;
+        aspect-ratio: 1;
+
+        background: var(--arcana-color);
+        translate: -50% -50%;
+        rotate: 45deg;
     }
 
     &[data-registered="false"] ~ name {
