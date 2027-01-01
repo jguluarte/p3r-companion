@@ -4,7 +4,7 @@
     import { VERSION } from "@constants";
     import { LongPress } from "@js/long_press.js";
 
-    import CompendiumQuestion from "./CompendiumQuestion.svelte";
+    import Question from "./Question.svelte";
 
     let {
         persona,
@@ -81,8 +81,8 @@
 </compendium-card>
 
 {#if isRegistering}
-    <CompendiumQuestion
-        {persona}
+    <Question
+        text="Register {persona.name}?"
         answer="Register"
         onanswer={register}
         onclose={closeQuestion}
@@ -90,8 +90,8 @@
 {/if}
 
 {#if isUnregistering}
-    <CompendiumQuestion
-        {persona}
+    <Question
+        text="Un-register {persona.name}?"
         answer="Un-register"
         onanswer={unregister}
         onclose={closeQuestion}
