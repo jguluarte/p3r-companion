@@ -118,6 +118,40 @@
 
 <svelte:document onkeydown={cancelOnEscape} />
 
+{#snippet controls()}
+    {#if copy}
+        <controls>
+            {#if isEditing}
+                <button
+                    class="save"
+                    aria-label="Save changes"
+                    disabled={draft.hasTooManyMoves}
+                    onclick={save}
+                ></button>
+
+                <button
+                    class="cancel"
+                    aria-label="Cancel changes"
+                    onclick={cancel}
+                ></button>
+            {:else}
+                <button
+                    class="edit"
+                    aria-label="Edit"
+                    onclick={edit}
+                ></button>
+            {/if}
+        </controls>
+
+        <button
+            class="party"
+            aria-label="In the party"
+            aria-pressed={isInParty}
+            onclick={toggleParty}
+        ></button>
+    {/if}
+{/snippet}
+
 {#snippet stats()}
     {#if isEditing}
         <editable.Stats {persona} copy={draft} onchange={keepDraft} />
@@ -146,46 +180,14 @@
             <profile>
                 <arcana>{persona.arcana}</arcana>
 
-                {#if copy}
-                    <controls>
-                        {#if isEditing}
-                            <button
-                                class="save"
-                                aria-label="Save changes"
-                                disabled={draft.hasTooManyMoves}
-                                onclick={save}
-                            ></button>
-
-                            <button
-                                class="cancel"
-                                aria-label="Cancel changes"
-                                onclick={cancel}
-                            ></button>
-                        {:else}
-                            <button
-                                class="edit"
-                                aria-label="Edit"
-                                onclick={edit}
-                            ></button>
-                        {/if}
-                    </controls>
-
-                    <button
-                        class="party"
-                        aria-label="In the party"
-                        aria-pressed={isInParty}
-                        onclick={toggleParty}
-                    ></button>
+                {#if !useWideLayout}
+                    {@render controls()}
                 {/if}
 
                 {#if isEditing}
                     <editable.Level {persona} {draft} onchange={keepDraft} />
                 {:else}
                     <level>Level <value>{shown.level}</value></level>
-                {/if}
-
-                {#if useWideLayout}
-                    <version>{version}</version>
                 {/if}
 
                 {#if persona.heartItem}
@@ -198,6 +200,11 @@
         </header>
 
         {#if useWideLayout}
+            <version>
+                {@render controls()}
+                {version}
+            </version>
+
             {@render stats()}
         {/if}
     </identity>

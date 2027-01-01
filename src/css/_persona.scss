@@ -125,7 +125,7 @@ main {
         > identity {
             $gap: 8px;
             $icon-size: 20px;
-            $controls-width: $touch-target + $icon-size;
+            $icon-gap: $touch-target - $icon-size;
 
             display: grid;
             align-content: start;
@@ -159,6 +159,13 @@ main {
                 align-items: baseline;
             }
 
+            level,
+            heart-item {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+            }
+
             level {
                 @include field-label;
 
@@ -168,24 +175,14 @@ main {
 
                 value.editable {
                     @include stepper(label, $stepper-height, $stepper-width);
-                    display: inline-flex;
                     margin-block: calc((1lh - $stepper-height) / 2);
                 }
-            }
-
-            controls,
-            .party {
-                grid-row: 1;
-                grid-column: -2 / -1;
-                align-self: center;
             }
 
             controls {
                 display: flex;
                 align-items: center;
-                gap: $touch-target - $icon-size;
-                width: $controls-width;
-                height: 0;
+                gap: $icon-gap;
 
                 &:has(.cancel) + .party {
                     display: none;
@@ -242,8 +239,6 @@ main {
                 $not-in-party: COLOR.tint(var(--arcana-color), OPACITY.$muted);
 
                 --icon: #{icon-file("party-ribbon-dotted")};
-                justify-self: end;
-                margin-block: math.div(-$icon-size, 2);
                 color: $not-in-party;
 
                 &[aria-pressed="true"] {
@@ -253,10 +248,6 @@ main {
             }
 
             heart-item {
-                display: flex;
-                align-items: baseline;
-                gap: 6px;
-
                 title {
                     flex-shrink: 0;
 
@@ -280,7 +271,7 @@ main {
 
                 $name-minimum-size: 26px;
 
-                grid-template-rows: 1fr auto;
+                grid-template-rows: 1fr auto auto;
                 gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
@@ -313,39 +304,36 @@ main {
                     font-size: $name-minimum-size;
                 }
 
-                profile {
-                    grid-template-columns: 1fr auto;
-                }
-
                 arcana {
                     @include arcana-tag;
                 }
 
-                level,
-                version {
-                    grid-row: 2;
-                    grid-column: 1 / -1;
-                }
-
                 level {
-                    justify-self: start;
                     margin-top: $row-gap;
                 }
 
-                version {
-                    justify-self: end;
-
-                    @include field-label;
+                heart-item {
+                    margin-top: $heart-item-gap;
                 }
 
-                heart-item {
-                    grid-column: 1 / -1;
-                    margin-top: $heart-item-gap;
+                version {
+                    $word-gap: 12px;
+
+                    display: flex;
+                    align-items: center;
+                    gap: $word-gap;
+
+                    @include field-label;
+
+                    .party {
+                        margin-left: $icon-gap - $word-gap;
+                    }
                 }
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
                 $header-gap: 16px;
+                $controls-width: 2 * $icon-size + $icon-gap;
 
                 display: contents;
 
@@ -372,6 +360,23 @@ main {
 
                 profile {
                     gap: $gap $header-gap;
+                }
+
+                controls,
+                .party {
+                    grid-row: 1;
+                    grid-column: -2 / -1;
+                    align-self: center;
+                }
+
+                controls {
+                    width: $controls-width;
+                    height: 0;
+                }
+
+                .party {
+                    justify-self: end;
+                    margin-block: math.div(-$icon-size, 2);
                 }
 
                 heart-item {
@@ -441,7 +446,6 @@ main {
                             padding-right: $controls-width + $item-gap;
 
                             level value:not(.editable) {
-                                display: inline-block;
                                 min-width: 3 * $stepper-width;
                             }
 
@@ -854,18 +858,24 @@ main {
                     }
                 }
 
-                &:has(learned)::before {
-                    content: "";
-                    position: absolute;
-                    inset: $not-saved-inset 0;
+                &:has(learned) {
+                    > * {
+                        font-style: italic;
+                    }
 
-                    border-block: $line-width dashed $not-saved;
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: $not-saved-inset 0;
 
-                    @include narrower-than(WIDTHS.$tablet-wide) {
-                        inset-inline: -$not-saved-outset;
+                        border-block: $line-width dashed $not-saved;
 
-                        border-inline: $line-width dashed $not-saved;
-                        border-radius: $check-box-radius;
+                        @include narrower-than(WIDTHS.$tablet-wide) {
+                            inset-inline: -$not-saved-outset;
+
+                            border-inline: $line-width dashed $not-saved;
+                            border-radius: $check-box-radius;
+                        }
                     }
                 }
             }
