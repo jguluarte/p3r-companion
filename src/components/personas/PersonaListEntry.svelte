@@ -23,13 +23,12 @@
 <persona class={{ hidden: isHidden }} data-arcana={persona.arcana}>
     <CompendiumCard {persona} canRegister />
     <level>{persona.level}</level>
-    <name>
-        <PersonaLink {persona} />
+    <name><PersonaLink {persona} /></name>
 
-        {#if isHidden}
-            <hint>Hidden</hint>
-        {/if}
-    </name>
+    {#if isHidden}
+        <hint>Hidden</hint>
+    {/if}
+
     <arcana>{persona.arcana}</arcana>
 
     <tags>
