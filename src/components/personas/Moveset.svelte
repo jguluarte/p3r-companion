@@ -15,6 +15,11 @@
 
     const isInnate = (name) => persona.moveset.innate.includes(name);
     const isKnown = (name) => copy?.knows(name) ?? isInnate(name);
+    const isSaved = (name) => registered?.knows(name) ?? isInnate(name);
+    const isLearned = (name) => isKnown(name) && !isSaved(name);
+
+    const saved = $derived(moves.filter((name) => !isLearned(name)));
+    const learned = $derived(moves.filter(isLearned));
 </script>
 
 {#snippet move(name)}
@@ -23,12 +28,12 @@
     <move role="listitem" data-type={skill.type}>
         {#if !isKnown(name)}
             <level>{persona.levelFor(name)}</level>
+        {:else if isLearned(name)}
+            <learned>Learned</learned>
         {:else if isInnate(name)}
             <innate>Innate</innate>
-        {:else if registered.knows(name)}
-            <saved>Saved</saved>
         {:else}
-            <learned>Learned</learned>
+            <saved>Saved</saved>
         {/if}
 
         <name>{skill.name}</name>
@@ -50,7 +55,7 @@
         <description>Effect</description>
     </columns>
 
-    {#each persona.sortMoves(moves) as name (name)}
+    {#each [...persona.sortMoves(saved), ...learned] as name (name)}
         {@render move(name)}
     {/each}
 

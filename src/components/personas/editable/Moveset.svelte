@@ -13,22 +13,36 @@
     const filter = new NameFilter();
     const searchFilter = (skill) => filter.matchesAny(skill);
 
+    let searchField = $state();
+
+    const isUnsaved = (move) => !registered.knows(move);
+    const isUnknown = (move) => !copy.knows(move);
+
+    const added = $derived(copy.moves.filter(isUnsaved));
+    const moves = $derived([...registered.moves, ...added]);
+
     const found = $derived(
         game.skills.filter(searchFilter).map((skill) => skill.name),
     );
     const reached = $derived(persona.movesAtLevel(copy.level));
     const offered = $derived(filter.text ? found : reached);
 
-    const isUnsaved = (move) => !registered.knows(move);
-    const learnable = $derived(
-        [...new Set([...copy.moves, ...offered])].filter(isUnsaved),
-    );
+    const learnable = $derived(offered.filter(isUnsaved).filter(isUnknown));
 
     const hasRoomFor = (move) => copy.knows(move) || copy.canLearn;
 
+    function learn(move) {
+        const wasSearching = Boolean(filter.text);
+
+        copy.learn(move);
+        filter.text = "";
+
+        if (wasSearching) searchField.focus();
+    }
+
     function learnOrForget(move) {
         if (copy.knows(move)) copy.forget(move);
-        else copy.learn(move);
+        else learn(move);
 
         onchange();
     }
@@ -41,12 +55,13 @@
     }
 </script>
 
-<Moveset {persona} {copy} {registered} moves={registered.moves} {learnable}>
+<Moveset {persona} {copy} {registered} {moves} {learnable}>
     {#snippet search()}
         <search-field>
             <input
                 type="search"
                 placeholder="Find a skill"
+                bind:this={searchField}
                 bind:value={filter.text}
                 onkeydown={clearOnEscape}
             />

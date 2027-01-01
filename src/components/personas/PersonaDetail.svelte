@@ -25,7 +25,7 @@
     const isEditing = $derived(Boolean(draft));
 
     let isDefaultShown = $derived(!copy);
-    const version = $derived(isDefaultShown ? persona : copy);
+    const version = $derived(isDefaultShown ? persona : (draft ?? copy));
 
     const toggleVersion = () => isDefaultShown = !isDefaultShown;
     const showRegistered = () => isDefaultShown = false;
@@ -94,46 +94,7 @@
             <profile>
                 <arcana>{persona.arcana}</arcana>
 
-                {#if isEditing}
-                    <editable.Level
-                        {persona}
-                        copy={draft}
-                        onchange={keepDraft}
-                    />
-
-                    <controls>
-                        <button
-                            class="save"
-                            aria-label="Save changes"
-                            onclick={save}
-                        ></button>
-
-                        <button
-                            class="cancel"
-                            aria-label="Cancel changes"
-                            onclick={cancel}
-                        ></button>
-                    </controls>
-                {:else}
-                    <level>Level <value>{version.level}</value></level>
-
-                    {#if copy}
-                        <controls>
-                            <button
-                                class="edit"
-                                aria-label="Edit"
-                                onclick={edit}
-                            ></button>
-
-                            <button
-                                class="party"
-                                aria-label="In the party"
-                                aria-pressed={isInParty}
-                                onclick={toggleParty}
-                            ></button>
-                        </controls>
-                    {/if}
-                {/if}
+                <level>Level <value>{version.level}</value></level>
 
                 {#if persona.heartItem}
                     <heart-item>
@@ -142,6 +103,41 @@
                     </heart-item>
                 {/if}
             </profile>
+
+            <controls>
+                {#if isEditing}
+                    <button
+                        class="save"
+                        aria-label="Save changes"
+                        onclick={save}
+                    ></button>
+
+                    <button
+                        class="cancel"
+                        aria-label="Cancel changes"
+                        onclick={cancel}
+                    ></button>
+
+                    <editable.Level
+                        {persona}
+                        copy={draft}
+                        onchange={keepDraft}
+                    />
+                {:else if copy}
+                    <button
+                        class="edit"
+                        aria-label="Edit"
+                        onclick={edit}
+                    ></button>
+
+                    <button
+                        class="party"
+                        aria-label="In the party"
+                        aria-pressed={isInParty}
+                        onclick={toggleParty}
+                    ></button>
+                {/if}
+            </controls>
         </header>
 
         {#if useWideLayout}

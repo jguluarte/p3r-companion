@@ -132,6 +132,8 @@ main {
 
         > identity {
             $gap: 8px;
+            $controls-height: 28px;
+            $controls-gap: 4px;
 
             display: grid;
             align-content: start;
@@ -171,37 +173,23 @@ main {
                 value {
                     @include figures;
                 }
-
-                &.editable {
-                    $inset-inline: 2px;
-
-                    label::before {
-                        inset-block: calc(100% + $gap - $touch-target) (-$gap);
-                    }
-
-                    input {
-                        margin-inline: -$inset-inline;
-                        padding-inline: $inset-inline;
-                    }
-                }
             }
 
             controls {
                 $icon-size: 20px;
-                $press-above: $touch-target - $icon-size - $gap;
-                $press-beside: math.div($touch-target - $icon-size, 2);
+                $press-around: math.div($touch-target - $icon-size, 2);
                 $not-in-party: COLOR.tint(var(--arcana-color), OPACITY.$muted);
 
                 display: flex;
-                align-items: center;
-                align-self: center;
+                align-items: start;
                 gap: $touch-target - $icon-size;
-                height: 0;
+                height: $controls-height;
 
-                button {
+                > button {
                     flex: none;
                     position: relative;
                     min-height: 0;
+                    margin-block: math.div($controls-height - $icon-size, 2);
                     padding: 0;
 
                     color: COLOR.$text-dim;
@@ -212,7 +200,7 @@ main {
                     &::before {
                         content: "";
                         position: absolute;
-                        inset: (-$press-above) (-$press-beside) (-$gap);
+                        inset: -$press-around;
                     }
 
                     &::after {
@@ -220,6 +208,30 @@ main {
                         display: block;
 
                         @include icon(var(--icon), $icon-size);
+                    }
+                }
+
+                level.editable {
+                    @include stepper(value, $controls-height);
+
+                    value,
+                    label {
+                        display: grid;
+                    }
+
+                    value {
+                        position: relative;
+                    }
+
+                    input {
+                        field-sizing: fixed;
+                        width: 100%;
+                        margin: 0;
+                        padding: 0;
+
+                        background: none;
+                        border-radius: 0;
+                        box-shadow: none;
                     }
                 }
 
@@ -237,22 +249,12 @@ main {
                 }
 
                 .party {
-                    --icon: #{icon-file("party-orb-dotted")};
+                    --icon: #{icon-file("party-ribbon-dotted")};
                     color: $not-in-party;
 
                     &[aria-pressed="true"] {
-                        --icon: #{icon-file("party-orb")};
+                        --icon: #{icon-file("party-ribbon")};
                         color: var(--arcana-color);
-                    }
-
-                    @each $candidate in hand, trio {
-                        &[data-candidate="#{$candidate}"] {
-                            --icon: #{icon-file("party-#{$candidate}-dotted")};
-
-                            &[aria-pressed="true"] {
-                                --icon: #{icon-file("party-#{$candidate}")};
-                            }
-                        }
                     }
                 }
             }
@@ -280,6 +282,8 @@ main {
                 $emblem-size: 120px;
                 $row-gap: 10px;
                 $wrapped-row-gap: 4px;
+                $heart-item-height: $font-size-primary * $body-line-height;
+                $heart-item-line: $heart-item-height + $wrapped-row-gap;
 
                 $emblem-drop: 76px;
 
@@ -310,6 +314,15 @@ main {
                     display: grid;
                     grid-template-columns: minmax(0, 1fr);
                     gap: $row-gap;
+
+                    &:not(:has(heart-item)) controls {
+                        margin-top: $controls-gap - $row-gap + $heart-item-line;
+                    }
+                }
+
+                controls {
+                    height: 0;
+                    margin-top: $controls-gap - $row-gap;
                 }
 
                 nameplate {
@@ -364,6 +377,11 @@ main {
                     line-height: 1.2;
                 }
 
+                controls {
+                    flex-basis: 100%;
+                    margin-block: ($controls-gap - $gap) $gap;
+                }
+
                 @include narrower-than(WIDTHS.$phone-wide) {
                     arcana {
                         @include arcana-tag($font-size-compact);
@@ -373,11 +391,6 @@ main {
                     profile {
                         flex-basis: 100%;
                         justify-content: flex-end;
-                    }
-
-                    level,
-                    heart-item {
-                        order: 1;
                     }
 
                     heart-item item {
@@ -403,13 +416,6 @@ main {
 
                     arcana {
                         @include arcana-tag($item-size);
-                    }
-
-                    controls {
-                        order: 1;
-                        width: 0;
-                        margin-inline-start: -$header-gap;
-                        translate: $header-gap;
                     }
 
                     level,
@@ -563,6 +569,10 @@ main {
         }
 
         moveset {
+            $not-saved: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+            $not-saved-offset: 3px;
+            $not-saved-gap: 4px;
+
             $learned-width: 40px;
             $learned: [learned] $learned-width;
             $told: [cost] auto [effect] 1fr;
@@ -717,6 +727,15 @@ main {
                     saved,
                     learned {
                         color: COLOR.$accent;
+                    }
+
+                    &:has(learned) {
+                        margin-block: $not-saved-offset + $not-saved-gap;
+
+                        border-bottom-color: transparent;
+                        border-radius: $check-box-radius;
+                        outline: $line-width dashed $not-saved;
+                        outline-offset: $not-saved-offset;
                     }
                 }
 
