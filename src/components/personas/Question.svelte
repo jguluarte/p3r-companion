@@ -1,6 +1,8 @@
 <script>
     import { onMount } from "svelte";
 
+    import { beforeNavigate } from "$app/navigation";
+
     let { text, answer, onanswer, onclose } = $props();
 
     const id = $props.id();
@@ -15,6 +17,7 @@
     }
 
     onMount(() => dialog.showModal());
+    beforeNavigate(close);
 </script>
 
 <dialog bind:this={dialog} aria-labelledby={id} {onclose}>

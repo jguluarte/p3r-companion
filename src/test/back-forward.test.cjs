@@ -181,6 +181,26 @@ test.describe("back and forward", () => {
         await expect(page).toHaveTitle(/^Jack Frost/);
     });
 
+    test("closes the question asked about a Persona", async ({ page }) => {
+        const fusion = page.getByRole("tabpanel", { name: "Fusion" });
+        const pixie = fusion.getByRole("link", { name: "Pixie" }).first();
+        const question = page.getByRole("dialog");
+
+        await reachLevel(page, 99);
+        await page.getByRole("link", { name: "Personas" }).click();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+        await page.getByRole("tab", { name: "Fusion" }).click();
+        await pixie.click();
+        await expect(page).toHaveTitle(/^Pixie/);
+        await page.getByRole("button", { name: "Pixie" }).click();
+        await expect(question).toBeVisible();
+
+        await page.goBack();
+
+        await expect(page).toHaveTitle(/^Jack Frost/);
+        await expect(question).toBeHidden();
+    });
+
     test.describe("on a wide screen", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 
