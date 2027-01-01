@@ -149,10 +149,10 @@
             await expect(this.party).toHaveLength(4);
         }
 
-        async test_marks_cover_the_top_left_corner_of_their_cards() {
+        async test_marks_are_on_the_top_left_corner_of_their_cards() {
             for (const { name, card, partyMark } of this.party) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(partyMark).toCoverTopLeftCornerOf(card);
+                    await expect(partyMark).toBeCenteredOnTopLeftCornerOf(card);
                 });
             }
         }

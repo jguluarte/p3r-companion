@@ -13,7 +13,7 @@ describe("the party", () => {
         party = new Party(compendium);
     });
 
-    test("starts without a registered Persona", () => {
+    test("is empty until a Persona is added", () => {
         expect(party.has(pixie)).toBe(false);
     });
 
