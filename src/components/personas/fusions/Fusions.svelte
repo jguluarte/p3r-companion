@@ -1,5 +1,4 @@
 <script>
-    import { untrack } from "svelte";
     import { page } from "$app/state";
 
     import Using from "./Using.svelte";
@@ -21,14 +20,14 @@
         if (isComponent) isUsingChosen = true;
     };
 
-    const leaveDisabledTab = () => {
-        if (!isComponent) isUsingChosen = false;
-    };
+    let shownPersona;
 
-    // Only the next Persona leaves it: a lower level keeps the tab open
     $effect.pre(() => {
-        persona;
-        untrack(leaveDisabledTab);
+        if (persona === shownPersona) return;
+
+        shownPersona = persona;
+
+        if (!isComponent) isUsingChosen = false;
     });
 </script>
 

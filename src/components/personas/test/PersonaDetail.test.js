@@ -1098,15 +1098,28 @@ describe("a Persona's As a component tab", () => {
 
     describe("open as the level drops until nothing fits", () => {
         let recipes;
+        let rerender;
 
         beforeEach(async () => {
             register(kingFrost);
             setLevel(8);
 
-            recipes = await renderRecipesUsing(jackFrost);
+            ({ rerender } = renderPage(jackFrost));
+
+            await chooseTab(fusion);
+            await chooseTab(asAComponent);
+
+            recipes = screen.getByRole("tabpanel", asAComponent);
 
             setLevel(7);
             await tick();
+        });
+
+        test("stays open as the same Persona is handed over again", async () => {
+            await rerender({ persona: jackFrost });
+
+            expect(isChosen()).toBe(true);
+            expect(recipes.hidden).toBe(false);
         });
 
         test("stays open and says to keep leveling", () => {
