@@ -100,6 +100,12 @@ main {
         > identity {
             $gap: 8px;
 
+            $icon-size: 20px;
+            $icon-gap: $touch-target - $icon-size;
+
+            $stepper-width: 28px;
+            $stepper-height: 24px;
+
             display: grid;
             align-content: start;
             align-self: start;
@@ -140,6 +146,65 @@ main {
                 value {
                     @include figures;
                 }
+
+                value.editable {
+                    @include stepper(input, $stepper-width, $stepper-height);
+                    margin-block: calc((1lh - $stepper-height) / 2);
+                }
+
+                input {
+                    align-self: baseline;
+                    padding: 0;
+
+                    font: inherit;
+                    text-align: center;
+                    color: inherit;
+
+                    border-radius: 0;
+                }
+            }
+
+            controls {
+                display: flex;
+                align-items: center;
+                gap: $icon-gap;
+
+                button {
+                    position: relative;
+                    min-height: 0;
+                    padding: 0;
+
+                    color: COLOR.$text-dim;
+
+                    background: none;
+                    border: 0;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: calc(-1 * $icon-gap / 2);
+                    }
+
+                    &::after {
+                        content: "";
+                        display: block;
+
+                        @include icon(var(--icon), $icon-size);
+                    }
+                }
+
+                .edit {
+                    --icon: #{icon-file("gear")};
+                }
+
+                .save {
+                    --icon: #{icon-file("save")};
+                    color: COLOR.$accent;
+                }
+
+                .cancel {
+                    --icon: #{icon-file("close")};
+                }
             }
 
             heart-item {
@@ -166,7 +231,7 @@ main {
 
                 $name-minimum-size: 26px;
 
-                grid-template-rows: 1fr auto;
+                grid-template-rows: 1fr auto auto;
                 gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
@@ -211,6 +276,15 @@ main {
                 heart-item {
                     margin-top: $heart-item-gap;
                 }
+
+                version {
+                    display: grid;
+                    gap: $gap;
+
+                    title {
+                        @include field-label;
+                    }
+                }
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
@@ -240,10 +314,13 @@ main {
                 }
 
                 profile {
-                    display: flex;
-                    flex-wrap: wrap;
                     align-items: baseline;
                     gap: $gap $header-gap;
+                }
+
+                controls {
+                    flex-direction: row-reverse;
+                    align-self: center;
                 }
 
                 heart-item {
@@ -251,19 +328,30 @@ main {
                 }
 
                 @include narrower-than(WIDTHS.$phone-wide) {
-                    arcana {
+                    profile {
                         flex-basis: 100%;
+                        display: grid;
+                        grid-template-columns: auto 1fr;
+                    }
+
+                    arcana {
+                        grid-area: 1 / 1 / auto / -1;
+                        place-self: center start;
 
                         @include arcana-tag($font-size-compact);
                     }
 
-                    profile {
-                        flex-basis: 100%;
-                        justify-content: space-between;
+                    controls {
+                        grid-area: 1 / 2;
+                        justify-self: end;
                     }
 
-                    heart-item item {
-                        font-size: $font-size-secondary;
+                    heart-item {
+                        justify-self: end;
+
+                        item {
+                            font-size: $font-size-secondary;
+                        }
                     }
 
                     nameplate {
@@ -283,8 +371,24 @@ main {
                     $item-size: 18px;
                     $label-size: $font-size-compact;
 
+                    profile {
+                        flex-grow: 1;
+                        display: flex;
+                        flex-wrap: wrap;
+
+                        &:has(controls) value {
+                            min-width: 3 * $stepper-width;
+                        }
+                    }
+
                     arcana {
                         @include arcana-tag($item-size);
+                    }
+
+                    controls {
+                        order: 1;
+                        width: 2 * $icon-size + $icon-gap;
+                        margin-left: auto;
                     }
 
                     level,
