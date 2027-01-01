@@ -131,10 +131,16 @@
             await expect(arcana).leftAlignedWith(element);
         }
 
-        async test_level_is_beside_the_arcana() {
+        async test_level_is_below_the_arcana() {
             const { arcana, level } = this.header;
 
-            await expect(level).toBeAdjacentTo(arcana);
+            await expect(level).toBeBelow(arcana);
+        }
+
+        async test_level_is_at_the_left_edge() {
+            const { element, level } = this.header;
+
+            await expect(level).leftAlignedWith(element);
         }
     }
 
@@ -143,32 +149,16 @@
             await expect(this.header.heartItem).not.toBeWrapped();
         }
 
+        async test_heart_item_is_beside_the_level() {
+            const { level, heartItem } = this.header;
+
+            await expect(heartItem).toBeAdjacentTo(level);
+        }
+
         async test_heart_item_is_at_the_right_edge() {
             const { element, heartItem } = this.header;
 
             await expect(heartItem).rightAlignedWith(element);
-        }
-    }
-
-    class iPhoneWrappedHeartItemTestCase extends iPhoneHeartItemTestCase {
-        async test_heart_item_is_below_the_level() {
-            const { level, heartItem } = this.header;
-
-            await expect(heartItem).toBeBelow(level);
-        }
-
-        async test_level_is_at_the_right_edge() {
-            const { element, level } = this.header;
-
-            await expect(level).rightAlignedWith(element);
-        }
-    }
-
-    class iPhoneWithoutHeartItemTestCase extends iPhoneTestCase {
-        async test_level_is_at_the_right_edge() {
-            const { element, level } = this.header;
-
-            await expect(level).rightAlignedWith(element);
         }
     }
 
@@ -200,11 +190,16 @@
             await expect(arcana).leftAlignedWith(element);
         }
 
-        async test_level_and_heart_item_are_below_the_arcana() {
-            const { arcana, level, heartItem } = this.header;
+        async test_level_is_below_the_arcana() {
+            const { arcana, level } = this.header;
 
             await expect(level).toBeBelow(arcana);
-            await expect(heartItem).toBeBelow(arcana);
+        }
+
+        async test_heart_item_is_below_the_level() {
+            const { level, heartItem } = this.header;
+
+            await expect(heartItem).toBeBelow(level);
         }
     }
 
@@ -287,7 +282,7 @@
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: fixture.nekomata.name }}
-    play={storyTest(iPhoneWithoutHeartItemTestCase)}
+    play={storyTest(iPhoneTestCase)}
 />
 
 <Story
@@ -326,7 +321,7 @@
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: longestArcanaHeartItem.name }}
-    play={storyTest(iPhoneWrappedHeartItemTestCase)}
+    play={storyTest(iPhoneHeartItemTestCase)}
 />
 
 <Story
@@ -349,5 +344,5 @@
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: longestWord.name }}
-    play={storyTest(iPhoneWithoutHeartItemTestCase)}
+    play={storyTest(iPhoneTestCase)}
 />
