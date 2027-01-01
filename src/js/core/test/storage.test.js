@@ -937,143 +937,48 @@ describe("the save file with an account", () => {
         expect(account.write).not.toHaveBeenCalled();
     });
 
-    describe("that holds the newer save", () => {
-        const tenMinutesNewer = {
-            ...accountSave,
-            last_modified: "2026-12-22T23:50:00.000Z",
-        };
-        const anHourNewer = {
-            ...accountSave,
-            last_modified: "2026-12-23T00:40:00.000Z",
-        };
-        const overAnHourNewer = {
-            ...accountSave,
-            last_modified: "2026-12-23T00:40:00.001Z",
-        };
-
-        test("loads the account's save", async () => {
-            connectAccount(tenMinutesNewer);
-
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.pixie)).toBe(true);
-        });
-
-        test("writes the account's save to the device", async () => {
-            const account = connectAccount(tenMinutesNewer);
-
-            device.write(deviceSave);
-            await SaveFile.load();
-
-            expect(device.read()).toEqual(tenMinutesNewer);
-            expect(account.write).not.toHaveBeenCalled();
-        });
-
-        test("loads the account's save when it is an hour newer", async () => {
-            connectAccount(anHourNewer);
-
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.pixie)).toBe(true);
-        });
-
-        test("holds both saves when it is over an hour newer", async () => {
-            connectAccount(overAnHourNewer);
-
-            device.write(deviceSave);
-            const { conflict } = await SaveFile.load();
-
-            expect(conflict.deviceSave).toEqual(deviceSave);
-            expect(conflict.accountSave).toEqual(overAnHourNewer);
-        });
-
-        test("loads the account's settings when only they differ", async () => {
-            const changedSave = {
-                ...deviceSave,
-                show_completed: true,
-                last_modified: "2026-12-24T09:10:00.000Z",
-            };
-
-            connectAccount(changedSave);
-
-            device.write(deviceSave);
-            const { settings, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(settings.shouldShowCompleted).toBe(true);
-            expect(device.read()).toEqual(changedSave);
-        });
-    });
-
-    describe("that holds the older save", () => {
+    test("holds both saves on a device that has synced none", async () => {
         const tenMinutesOlder = {
             ...accountSave,
             last_modified: "2026-12-22T23:30:00.000Z",
         };
-        const anHourOlder = {
-            ...accountSave,
-            last_modified: "2026-12-22T22:40:00.000Z",
+
+        connectAccount(tenMinutesOlder);
+
+        device.write(deviceSave);
+        const { conflict } = await SaveFile.load();
+
+        expect(conflict.deviceSave).toEqual(deviceSave);
+        expect(conflict.accountSave).toEqual(tenMinutesOlder);
+    });
+
+    test("loads the account's newer settings when only they differ", async () => {
+        const changedSave = {
+            ...deviceSave,
+            show_completed: true,
+            last_modified: "2026-12-24T09:10:00.000Z",
         };
-        const overAnHourOlder = {
-            ...accountSave,
-            last_modified: "2026-12-22T22:39:59.999Z",
-        };
 
-        test("loads the device's save", async () => {
-            connectAccount(tenMinutesOlder);
+        connectAccount(changedSave);
 
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
+        device.write(deviceSave);
+        const { settings, conflict } = await SaveFile.load();
 
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.jackFrost)).toBe(true);
-        });
+        expect(conflict).toBeNull();
+        expect(settings.shouldShowCompleted).toBe(true);
+        expect(device.read()).toEqual(changedSave);
+    });
 
-        test("writes the device's save to the account", async () => {
-            const account = connectAccount(tenMinutesOlder);
+    test("loads the device's newer settings when only they differ", async () => {
+        const changedSave = { ...laterSave, show_completed: true };
+        const account = connectAccount(accountSave);
 
-            device.write(deviceSave);
-            await SaveFile.load();
+        device.write(changedSave);
+        const { settings, conflict } = await SaveFile.load();
 
-            expect(device.read()).toEqual(deviceSave);
-            expect(account.write).toHaveBeenCalledWith(deviceSave);
-        });
-
-        test("loads the device's save when it is an hour older", async () => {
-            connectAccount(anHourOlder);
-
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.jackFrost)).toBe(true);
-        });
-
-        test("holds both saves when it is over an hour older", async () => {
-            connectAccount(overAnHourOlder);
-
-            device.write(deviceSave);
-            const { conflict } = await SaveFile.load();
-
-            expect(conflict.deviceSave).toEqual(deviceSave);
-            expect(conflict.accountSave).toEqual(overAnHourOlder);
-        });
-
-        test("loads the device's settings when only they differ", async () => {
-            const changedSave = { ...laterSave, show_completed: true };
-            const account = connectAccount(accountSave);
-
-            device.write(changedSave);
-            const { settings, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(settings.shouldShowCompleted).toBe(true);
-            expect(account.write).toHaveBeenCalledWith(changedSave);
-        });
+        expect(conflict).toBeNull();
+        expect(settings.shouldShowCompleted).toBe(true);
+        expect(account.write).toHaveBeenCalledWith(changedSave);
     });
 });
 

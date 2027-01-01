@@ -43,35 +43,26 @@ const isSameSave = (save, other) => {
     );
 };
 
-const HOUR = 60 * 60 * 1000;
-
 const lastModified = (save) => new Date(save.last_modified);
 
-const timeApart = (save, other) => {
-    return Math.abs(lastModified(save) - lastModified(other));
+const hasChange = (save, syncedSave) => {
+    return save.last_modified !== syncedSave?.last_modified;
 };
 
-const isUnchanged = (save, syncedSave) => {
-    return save.last_modified === syncedSave?.last_modified;
+const isNewer = (local, cloud, syncedSave) => {
+    if (!local) return false;
+    if (!cloud) return true;
+    if (!hasChange(local, syncedSave)) return false;
+    if (!hasChange(cloud, syncedSave)) return true;
+
+    return lastModified(local) > lastModified(cloud);
 };
 
-const isNewer = (save, other, syncedSave) => {
-    if (!save) return false;
-    if (!other) return true;
-    if (isUnchanged(save, syncedSave)) return false;
-    if (isUnchanged(other, syncedSave)) return true;
+const hasConflict = (local, cloud, syncedSave) => {
+    if (!local || !cloud) return false;
+    if (isSameSave(local, cloud)) return false;
 
-    return lastModified(save) > lastModified(other);
-};
-
-const isConflict = (deviceSave, accountSave, syncedSave) => {
-    if (!deviceSave || !accountSave) return false;
-    if (isSameSave(deviceSave, accountSave)) return false;
-    if (isUnchanged(deviceSave, syncedSave)) return false;
-    if (isUnchanged(accountSave, syncedSave)) return false;
-    if (syncedSave) return true;
-
-    return timeApart(deviceSave, accountSave) > HOUR;
+    return hasChange(local, syncedSave) && hasChange(cloud, syncedSave);
 };
 
 export class Device {
@@ -393,39 +384,31 @@ export class SaveFile {
     static async load() {
         const account = await Account.connect();
         const device = new Device();
-        const deviceSave = device.read();
+        const local = device.read();
         const syncedSave = device.readSynced();
 
-        if (!account) {
-            return new SaveFile({ save: deviceSave, syncedSave, device });
+        if (!account) return new SaveFile({ save: local, syncedSave, device });
+
+        const cloud = account.saved;
+
+        if (hasConflict(local, cloud, syncedSave)) {
+            const conflict = new Conflict(local, account);
+
+            return new SaveFile({ save: local, syncedSave, device, conflict });
         }
 
-        const accountSave = account.saved;
-
-        if (isConflict(deviceSave, accountSave, syncedSave)) {
-            const conflict = new Conflict(deviceSave, account);
-
-            return new SaveFile({
-                save: deviceSave,
-                syncedSave,
-                device,
-                conflict,
-            });
-        }
-
-        const isAccountNewer = isNewer(accountSave, deviceSave, syncedSave);
-        const isDeviceNewer = isNewer(deviceSave, accountSave, syncedSave);
-        const save = isAccountNewer ? accountSave : deviceSave;
+        const isLocalNewer = isNewer(local, cloud, syncedSave);
+        const save = isLocalNewer ? local : cloud;
 
         const saveFile = new SaveFile({
             save,
-            syncedSave: accountSave,
+            syncedSave: cloud,
             device,
             account,
         });
 
-        if (save) device.write(save, accountSave);
-        if (isDeviceNewer) saveFile.#writeToAccount();
+        if (save) device.write(save, cloud);
+        if (isLocalNewer) saveFile.#writeToAccount();
 
         return saveFile;
     }
