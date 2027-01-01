@@ -231,18 +231,9 @@ describe("the compendium, with every Persona but the DLC's", () => {
 
     compendium.setUpFusion(normalFusion, () => unlocked);
 
-    test.each(personas)("has a formula for every Persona: %#", (persona) => {
-        const formula = compendium.formulaFor(persona);
-
-        expect(formula, persona.name).not.toHaveLength(0);
-    });
-
-    test("has a recipe using every Persona", () => {
-        const unused = personas.filter(
-            (persona) => compendium.recipesUsing(persona).length === 0,
-        );
-
-        expect(unused).toEqual([]);
+    test.each(personas)("can fuse $name, and fuse with it", (persona) => {
+        expect(compendium.formulaFor(persona)).not.toHaveLength(0);
+        expect(compendium.recipesUsing(persona)).not.toHaveLength(0);
     });
 });
 

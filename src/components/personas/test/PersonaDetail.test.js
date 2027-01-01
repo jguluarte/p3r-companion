@@ -781,6 +781,20 @@ describe("a Persona's fusion recipes", () => {
         expect(recipes).toBeNull();
     });
 
+    test("keep the chosen tab on the next Persona's page", async () => {
+        const { rerender } = renderPage(fixture.jackFrost);
+
+        await chooseTab(fusion);
+        await chooseTab(asAComponent);
+        await rerender({ persona: fixture.kingFrost });
+
+        const tab = screen.getByRole("tab", asAComponent);
+        const using = screen.getByRole("tabpanel", asAComponent);
+
+        expect(tab.getAttribute("aria-selected")).toBe("true");
+        expect(using).toBeTruthy();
+    });
+
     test("show a special fusion's recipe first", async () => {
         await renderFusion(fixture.blackFrost);
 
@@ -1014,163 +1028,50 @@ describe("a Persona's fusions at the player's level", () => {
                 [omoikane.name, jackFrost.name],
             ]);
         });
-    });
-});
 
-describe("a Persona's As a component tab", () => {
-    const { raw, pixie, nekomata, omoikane } = fixture;
-    const { jackFrost, kingFrost, blackFrost } = fixture;
+        test("hide an owned DLC's result above the level", async () => {
+            const entry = { ...raw.jackFrost, prerequisite: { dlc: dlc.id } };
+            const dlcJackFrost = Persona.fromYAML(entry);
 
-    const findTab = () => screen.getByRole("tab", asAComponent);
-    const isDisabled = () => findTab().disabled;
-    const isChosen = () => findTab().getAttribute("aria-selected") === "true";
-
-    test("is disabled above the level, not registered", async () => {
-        register(kingFrost);
-        setLevel(7);
-
-        await renderFusion(jackFrost);
-
-        expect(isDisabled()).toBe(true);
-    });
-
-    test("is enabled above the level, once registered", async () => {
-        register(jackFrost, kingFrost);
-        setLevel(7);
-
-        await renderFusion(jackFrost);
-
-        expect(isDisabled()).toBe(false);
-    });
-
-    test("is disabled with no result within the level", async () => {
-        startGame(pixie, omoikane, jackFrost);
-        setLevel(7);
-
-        await renderFusion(pixie);
-
-        expect(isDisabled()).toBe(true);
-    });
-
-    test("is disabled with only a DLC result above the level", async () => {
-        const dlc = dlcWithId("p5r-1");
-        const entry = { ...raw.jackFrost, prerequisite: { dlc: dlc.id } };
-        const dlcJackFrost = Persona.fromYAML(entry);
-
-        startGame(pixie, omoikane, dlcJackFrost);
-        page.data.game.dlc.add(dlc);
-        setLevel(7);
-
-        await renderFusion(pixie);
-
-        expect(isDisabled()).toBe(true);
-    });
-
-    test("is disabled with no partner in reach", async () => {
-        startGame(pixie, nekomata, omoikane);
-        setLevel(5);
-
-        await renderFusion(pixie);
-
-        expect(isDisabled()).toBe(true);
-    });
-
-    test("is enabled with all Personas shown", async () => {
-        showAllPersonas();
-        setLevel(7);
-
-        await renderFusion(jackFrost);
-
-        expect(isDisabled()).toBe(false);
-    });
-
-    test("stays enabled while no row names the text", async () => {
-        const recipes = await renderRecipesUsing(omoikane);
-
-        await search(recipes, fixture.forneus.name);
-
-        expect(isDisabled()).toBe(false);
-    });
-
-    test("doesn't open while disabled", async () => {
-        setLevel(7);
-
-        await renderFusion(jackFrost);
-        await chooseTab(asAComponent);
-
-        expect(isChosen()).toBe(false);
-        expect(screen.getByRole("tabpanel", fuseMe)).toBeTruthy();
-    });
-
-    describe("open as the Persona changes", () => {
-        let rerender;
-
-        beforeEach(async () => {
-            register(kingFrost);
-            setLevel(8);
-
-            ({ rerender } = renderPage(jackFrost));
-
-            await chooseTab(fusion);
-            await chooseTab(asAComponent);
-        });
-
-        test("stays open for one with fusions too", async () => {
-            await rerender({ persona: kingFrost });
-
-            expect(isDisabled()).toBe(false);
-            expect(isChosen()).toBe(true);
-            expect(screen.getByRole("tabpanel", asAComponent)).toBeTruthy();
-        });
-
-        test("stays open for one with nothing to list", async () => {
-            await rerender({ persona: blackFrost });
-
-            const recipes = within(screen.getByRole("tabpanel", asAComponent));
-
-            expect(isDisabled()).toBe(true);
-            expect(isChosen()).toBe(true);
-            expect(recipes.getByText("Keep leveling!")).toBeTruthy();
-        });
-    });
-
-    describe("open as the level drops until nothing fits", () => {
-        let recipes;
-
-        beforeEach(async () => {
-            register(kingFrost);
-            setLevel(8);
-
-            recipes = await renderRecipesUsing(jackFrost);
-
+            startGame(pixie, omoikane, dlcJackFrost);
+            page.data.game.dlc.add(dlc);
             setLevel(7);
-            await tick();
+
+            const recipes = await renderRecipesUsing(pixie);
+
+            expect(listRecipes(recipes)).toEqual([]);
         });
 
-        test("stays open and says to keep leveling", () => {
-            expect(isDisabled()).toBe(true);
-            expect(isChosen()).toBe(true);
+        test("say to keep leveling in the recipes' place", async () => {
+            startGame(pixie, omoikane, jackFrost);
+            setLevel(7);
 
-            expect(recipes.hidden).toBe(false);
-            expect(within(recipes).getByText("Keep leveling!")).toBeTruthy();
-            expect(within(recipes).queryByRole("searchbox")).toBeNull();
+            const recipes = within(await renderRecipesUsing(pixie));
+
+            expect(recipes.getByText("Keep leveling!")).toBeTruthy();
+            expect(recipes.queryByRole("searchbox")).toBeNull();
         });
 
-        test("can't be opened again once left", async () => {
-            await chooseTab(fuseMe);
-            await chooseTab(asAComponent);
+        test("hide every one for a Persona above the level", async () => {
+            register(kingFrost);
+            setLevel(7);
 
-            expect(isChosen()).toBe(false);
-            expect(recipes.hidden).toBe(true);
+            const recipes = await renderRecipesUsing(jackFrost);
+
+            expect(listRecipes(recipes)).toEqual([]);
         });
 
-        test("fills again once the level goes back up", async () => {
+        test("follow the level while the tab is open", async () => {
+            register(kingFrost);
+            setLevel(7);
+
+            const recipes = await renderRecipesUsing(jackFrost);
+
             setLevel(8);
             await tick();
 
-            expect(isDisabled()).toBe(false);
             expect(listRecipes(recipes)).toEqual([
-                [kingFrost.name, fixture.silky.name],
+                [kingFrost.name, silky.name],
             ]);
         });
     });

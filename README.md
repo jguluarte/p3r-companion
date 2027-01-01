@@ -53,11 +53,12 @@ level.
 A Persona's page shows the fusions you can reach. "Fuse me" lists the ones whose
 ingredients are each within your level or registered, even when the Persona
 itself is above your level. "As a component" lists what the Persona fuses into
-up to your level, with each partner within your level or registered. It can't be
-opened while it has no fusion to list, as for a Persona above your level that
-you haven't registered. Whichever of the two is open stays open until you press
-the other, on the next Persona too. Showing all Personas lists fusions whatever
-your level. Your level changes nothing about what fuses into what.
+up to your level, with each partner within your level or registered. It lists
+nothing for a Persona above your level that you haven't registered. Either one
+says "Keep leveling!" when it has no fusion to list. Whichever of the two is
+open stays open until you press the other, on the next Persona too. Showing all
+Personas lists fusions whatever your level. Your level changes nothing about
+what fuses into what.
 
 ### Settings
 

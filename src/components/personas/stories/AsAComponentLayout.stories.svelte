@@ -17,7 +17,7 @@
 
     const atLevel7 = { player_level: 7, persona: [] };
 
-    class DisabledTestCase extends TestCase {
+    class KeepLevelingTestCase extends TestCase {
         async setupClass() {
             await document.fonts.ready;
 
@@ -44,10 +44,12 @@
             await expect(title).toShareBaselineWith(fuseMe);
         }
 
-        async test_nothing_shows_under_the_title() {
+        async test_keep_leveling_is_below_the_title() {
+            const title = domSearch(this.asComponent, "title");
             const none = domSearch(this.asComponent, "none");
 
-            await expect(none).not.toBeVisible();
+            await expect(none).toHaveTextContent("Keep leveling!");
+            await expect(none).toBeBelow(title);
         }
 
         async test_title_is_clear_of_the_borders() {
@@ -73,8 +75,8 @@
 </script>
 
 <Story
-    name="iPad, disabled"
+    name="iPad, keep leveling"
     tags={["iPadPortrait"]}
     globals={viewportFor("ipad11p")}
-    play={storyTest(DisabledTestCase)}
+    play={storyTest(KeepLevelingTestCase)}
 />

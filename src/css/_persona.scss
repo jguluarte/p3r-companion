@@ -620,16 +620,6 @@ main {
 
                     @include section-label;
                 }
-
-                group.disabled {
-                    title {
-                        opacity: $disabled-opacity;
-                    }
-
-                    none {
-                        display: none;
-                    }
-                }
             }
         }
     }

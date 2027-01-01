@@ -12,7 +12,6 @@
 
     const formula = $derived(game.formulaFor(persona));
     const recipesUsing = $derived(game.recipesUsing(persona));
-    const isComponent = $derived(recipesUsing.length > 0);
 
     let showAsComponent = $state(false);
     const showFuseMe = $derived(!showAsComponent);
@@ -36,7 +35,6 @@
             id="{id}-as-component"
             role="tab"
             aria-selected={showAsComponent}
-            disabled={!isComponent}
             onclick={openAsComponent}
         >
             As a component
@@ -59,7 +57,6 @@
         </group>
 
         <group
-            class={[!isComponent && "disabled"]}
             role="tabpanel"
             aria-labelledby="{id}-as-component"
             hidden={!showAsComponent}
