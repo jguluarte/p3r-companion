@@ -1126,7 +1126,7 @@ describe("a Persona's As a component tab", () => {
         test("stays open for one with nothing to list", async () => {
             await rerender({ persona: blackFrost });
 
-            const recipes = within(screen.getByRole("group", asAComponent));
+            const recipes = within(screen.getByRole("tabpanel", asAComponent));
 
             expect(isDisabled()).toBe(true);
             expect(isChosen()).toBe(true);

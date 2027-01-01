@@ -621,7 +621,7 @@ main {
                     @include section-label;
                 }
 
-                group[aria-disabled="true"] {
+                group.disabled {
                     title {
                         opacity: $disabled-opacity;
                     }

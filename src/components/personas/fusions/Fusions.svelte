@@ -64,9 +64,9 @@
         </group>
 
         <group
-            role={isComponent ? "tabpanel" : "group"}
+            class={[!isComponent && "disabled"]}
+            role="tabpanel"
             aria-labelledby="{id}-as-component"
-            aria-disabled={!isComponent}
             hidden={!showAsComponent}
         >
             <title>As a component</title>

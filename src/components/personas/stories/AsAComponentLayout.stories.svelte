@@ -18,20 +18,13 @@
     const atLevel7 = { player_level: 7, persona: [] };
 
     class DisabledTestCase extends TestCase {
-        constructor(story) {
-            super(story);
-
-            this.canvas = story.canvas;
-        }
-
         async setupClass() {
             await document.fonts.ready;
 
-            const { canvas } = this;
-
             this.panel = domSearch(this.canvasElement, "fusions");
-            this.fuseMe = canvas.getByRole("tabpanel", { name: "Fuse me" });
-            this.asAComponent = canvas.getByRole("group", { hidden: true });
+
+            const lists = this.panel.querySelectorAll("group");
+            [this.fuseMe, this.asAComponent] = lists;
         }
 
         async test_panel_fits_the_screen() {
