@@ -632,6 +632,8 @@ main {
                 top: -$list-inset;
                 z-index: $sticky-layer;
 
+                @include hide-party-marks-behind(COLOR.$panel);
+
                 input {
                     border-color: COLOR.$panel;
                 }

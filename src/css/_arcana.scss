@@ -43,6 +43,10 @@ $small-card-width: 20px;
 $party-mark-size: 13px;
 $party-mark-reach: math.div($party-mark-size, 2);
 
+@mixin hide-party-marks-behind($surface) {
+    box-shadow: (-$party-mark-reach) 0 $surface;
+}
+
 $card-border: $line-width solid
     COLOR.tint(var(--arcana-color-strong), 60%, COLOR.$card-face);
 
