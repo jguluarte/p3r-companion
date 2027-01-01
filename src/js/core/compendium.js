@@ -87,10 +87,10 @@ export class Compendium {
     }
 
     hasRecipes(persona) {
-        const recipes = this.formulaFor(persona);
-        const uses = this.recipesUsing(persona);
+        const formula = this.formulaFor(persona);
+        const recipesUsing = this.recipesUsing(persona);
 
-        return recipes.length > 0 || uses.length > 0;
+        return formula.length > 0 || recipesUsing.length > 0;
     }
 
     get personas() {

@@ -12,12 +12,14 @@
 
     const id = $props.id();
 
-    const isLocked = $derived(!game.hasMetPrerequisites(persona));
+    const formula = $derived(compendium.formulaFor(persona));
+    const recipesUsing = $derived(
+        game.hasMetPrerequisites(persona)
+            ? compendium.recipesUsing(persona)
+            : []
+    );
 
-    const recipes = $derived(compendium.formulaFor(persona));
-    const uses = $derived(isLocked ? [] : compendium.recipesUsing(persona));
-
-    const hasTabs = $derived(recipes.length > 0 && uses.length > 0);
+    const hasTabs = $derived(formula.length > 0 && recipesUsing.length > 0);
 
     let isUsingChosen = $state(false);
 
@@ -26,7 +28,7 @@
 </script>
 
 <fusions {...panel}>
-    {#if isLocked}
+    {#if !game.hasMetPrerequisites(persona)}
         <Prerequisites {persona} />
     {/if}
 
@@ -53,19 +55,19 @@
     {/if}
 
     {#key persona}
-        {#if recipes.length}
+        {#if formula.length}
             <Recipes
                 {persona}
-                {recipes}
+                recipes={formula}
                 role={hasTabs ? "tabpanel" : undefined}
                 aria-labelledby={hasTabs ? `${id}-for` : undefined}
                 hidden={hasTabs && isUsingChosen}
             />
         {/if}
 
-        {#if uses.length}
+        {#if recipesUsing.length}
             <Using
-                recipes={uses}
+                recipes={recipesUsing}
                 role={hasTabs ? "tabpanel" : undefined}
                 aria-labelledby={hasTabs ? `${id}-using` : undefined}
                 hidden={hasTabs && !isUsingChosen}

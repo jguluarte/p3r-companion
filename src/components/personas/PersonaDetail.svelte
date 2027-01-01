@@ -20,9 +20,9 @@
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
 
-    const isLocked = $derived(!game.hasMetPrerequisites(persona));
     const hasFusions = $derived(
-        isLocked || game.compendium.hasRecipes(persona)
+        !game.hasMetPrerequisites(persona) ||
+        game.compendium.hasRecipes(persona)
     );
     const isFusable = $derived(!persona.isDLC && hasFusions);
 
