@@ -149,10 +149,22 @@
             await expect(this.party).toHaveLength(4);
         }
 
-        async test_marks_are_on_the_top_left_corner_of_their_cards() {
+        async test_marks_are_on_the_bottom_left_corner_of_their_cards() {
             for (const { name, card, partyMark } of this.party) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(partyMark).toBeCenteredOnTopLeftCornerOf(card);
+                    await expect(partyMark).toBeCenteredOnBottomLeftCornerOf(
+                        card,
+                    );
+                });
+            }
+        }
+
+        async test_marks_end_above_the_next_persona() {
+            for (const { name, element, partyMark } of this.party) {
+                await this.subTest(name.textContent, async () => {
+                    const nextPersona = element.nextElementSibling;
+
+                    await expect(nextPersona).toBeBelow(partyMark);
                 });
             }
         }

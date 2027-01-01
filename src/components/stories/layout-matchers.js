@@ -286,23 +286,23 @@ expect.extend({
         };
     },
 
-    toBeCenteredOnTopLeftCornerOf(element, other) {
+    toBeCenteredOnBottomLeftCornerOf(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
 
         const center = box.center();
         const fromLeft = center.x - otherBox.left;
-        const fromTop = center.y - otherBox.top;
+        const fromBottom = center.y - otherBox.bottom;
 
         const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
-        const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
-        const place = `${across} and ${down} ${otherBox.name}'s top left`;
+        const down = `${px(fromBottom)} ${fromBottom > 0 ? "below" : "above"}`;
+        const place = `${across} and ${down} ${otherBox.name}'s bottom left`;
 
         const isOnLeftEdge = Math.abs(fromLeft) <= HALF_PIXEL;
-        const isOnTopEdge = Math.abs(fromTop) <= HALF_PIXEL;
+        const isOnBottomEdge = Math.abs(fromBottom) <= HALF_PIXEL;
 
         return {
-            pass: isOnLeftEdge && isOnTopEdge,
+            pass: isOnLeftEdge && isOnBottomEdge,
             message: () => `${box.name}'s center is ${place}`,
         };
     },
