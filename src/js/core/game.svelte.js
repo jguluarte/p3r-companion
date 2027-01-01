@@ -109,7 +109,7 @@ export class Game {
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
 
-    areLevelAppropriate = (personas) =>
+    isLevelAppropriate = (personas) =>
         personas.every(({ level }) => this.hasReachedLevel(level));
 
     #hasPersonaPrerequisites = (persona) => {

@@ -86,6 +86,13 @@ export class Compendium {
             .filter(hasPartner);
     }
 
+    hasRecipes(persona) {
+        const recipes = this.formulaFor(persona);
+        const uses = this.recipesUsing(persona);
+
+        return recipes.length > 0 || uses.length > 0;
+    }
+
     get personas() {
         return [...this.#personas];
     }

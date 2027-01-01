@@ -13,15 +13,15 @@
         viewportFor,
     } from "@components/stories/test-case.js";
 
-    import { arcanaChart } from "./Fusions.stories.svelte";
-    import LockedFusions from "../fusions/LockedFusions.svelte";
+    import Fusions from "../fusions/Fusions.svelte";
+    import { arcanaChart, renderFusions } from "./Fusions.stories.svelte";
 
     const { pixie, silky, omoikane, jackFrost } = fixture;
 
     const personas = [pixie, silky, omoikane, jackFrost];
     const atLevel7 = { save: { player_level: 7 } };
 
-    class LockedFusionsTestCase extends TestCase {
+    class PrerequisitesTestCase extends TestCase {
         async setupClass() {
             await document.fonts.ready;
 
@@ -48,10 +48,10 @@
     }
 
     const { Story } = defineMeta({
-        title: "personas/detail/fusions/locked/layout",
+        title: "personas/detail/fusions/prerequisites/layout",
         tags: ["!test"],
-        component: LockedFusions,
-        render: renderLockedFusions,
+        component: Fusions,
+        render: renderFusions,
         beforeEach: prepareGame({ personas, arcanaChart }),
         args: { persona: jackFrost, role: "tabpanel" },
         decorators: [defaultViewport],
@@ -59,30 +59,22 @@
     });
 </script>
 
-{#snippet renderLockedFusions(args)}
-    <main>
-        <persona data-arcana={args.persona.arcana}>
-            <LockedFusions {...args} />
-        </persona>
-    </main>
-{/snippet}
-
 <Story
     name="iPhone"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    play={storyTest(LockedFusionsTestCase)}
+    play={storyTest(PrerequisitesTestCase)}
 />
 
 <Story
     name="iPad"
     tags={["iPadPortrait"]}
     globals={viewportFor("ipad11p")}
-    play={storyTest(LockedFusionsTestCase)}
+    play={storyTest(PrerequisitesTestCase)}
 />
 
 <Story
     name="computer"
     tags={["computer"]}
-    play={storyTest(LockedFusionsTestCase)}
+    play={storyTest(PrerequisitesTestCase)}
 />

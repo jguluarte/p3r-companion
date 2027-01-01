@@ -9,7 +9,6 @@
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
-    import LockedFusions from "./fusions/LockedFusions.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
@@ -21,7 +20,11 @@
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
 
-    const isFusable = $derived(!persona.isDLC);
+    const isLocked = $derived(!game.hasMetPrerequisites(persona));
+    const hasFusions = $derived(
+        isLocked || game.compendium.hasRecipes(persona)
+    );
+    const isFusable = $derived(!persona.isDLC && hasFusions);
 
     let isFusionChosen = $state(false);
 
@@ -85,7 +88,7 @@
         <battle
             role={isFusable ? "tabpanel" : undefined}
             aria-labelledby={isFusable ? `${id}-battle` : undefined}
-            hidden={isFusionChosen}
+            hidden={isFusable && isFusionChosen}
         >
             {#if !useWideLayout}
                 <Stats {persona} />
@@ -99,20 +102,11 @@
     {/key}
 
     {#if isFusable}
-        {#if game.hasMetPrerequisites(persona)}
-            <Fusions
-                {persona}
-                role="tabpanel"
-                aria-labelledby="{id}-fusion"
-                hidden={!isFusionChosen}
-            />
-        {:else}
-            <LockedFusions
-                {persona}
-                role="tabpanel"
-                aria-labelledby="{id}-fusion"
-                hidden={!isFusionChosen}
-            />
-        {/if}
+        <Fusions
+            {persona}
+            role="tabpanel"
+            aria-labelledby="{id}-fusion"
+            hidden={!isFusionChosen}
+        />
     {/if}
 </persona>

@@ -539,7 +539,6 @@ main {
 
             + group {
                 grid-row: 2;
-                grid-column: 1 / -1;
             }
 
             title {
@@ -624,6 +623,16 @@ main {
                 display: none;
             }
 
+            group:only-of-type {
+                @include wider-than(WIDTHS.$tablet-wide) {
+                    padding-top: $panel-inset;
+                }
+
+                title {
+                    @include section-label;
+                }
+            }
+
             search-field {
                 position: sticky;
                 top: -$list-inset;
@@ -651,6 +660,10 @@ main {
                     grid-row: 1 / -1;
                     grid-column: auto;
                     padding-block: 0;
+
+                    &:only-of-type {
+                        grid-column: 1 / -1;
+                    }
 
                     &[hidden] {
                         display: grid;

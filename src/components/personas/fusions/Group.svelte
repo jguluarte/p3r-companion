@@ -6,10 +6,10 @@
     let {
         title,
         intro,
-        recipes,
+        recipes: all_recipes,
         row,
-        filterBy,
-        listPersonas = (recipe) => recipe,
+        listPersonas,
+        isSearchable,
         ...panel
     } = $props();
 
@@ -18,37 +18,32 @@
     const filter = new NameFilter();
 
     function levelFilter(recipe) {
-        return game.areLevelAppropriate(listPersonas(recipe));
+        return game.isLevelAppropriate(listPersonas(recipe));
     }
 
     function searchFilter(recipe) {
-        return !filterBy || filter.matchesAny(...filterBy(recipe));
+        return filter.matchesAny(...listPersonas(recipe));
     }
 
-    const levelAppropriate = $derived(recipes.filter(levelFilter));
-    const shouldKeepLeveling = $derived(
-        recipes.length > 0 && levelAppropriate.length === 0
-    );
+    const recipes = $derived(all_recipes.filter(levelFilter));
 </script>
 
 <group {...panel}>
     <title>{title}</title>
 
-    {#if shouldKeepLeveling}
-        <none>Keep leveling!</none>
-    {:else}
-        {#if filterBy}
+    {#if recipes.length}
+        {#if isSearchable}
             <NameSearch {filter} />
         {/if}
 
         {#if intro}
             <intro>{intro}</intro>
         {/if}
-
-        {#each levelAppropriate.filter(searchFilter) as recipe (recipe)}
-            {@render row(recipe)}
-        {:else}
-            <none>{recipes.length ? "None" : "No recipe you can make yet"}</none>
-        {/each}
     {/if}
+
+    {#each recipes.filter(searchFilter) as recipe (recipe)}
+        {@render row(recipe)}
+    {:else}
+        <none>{recipes.length ? "None" : "Keep leveling!"}</none>
+    {/each}
 </group>

@@ -1,18 +1,15 @@
 <script>
-    import { page } from "$app/state";
-
     import FusionGroup from "./Group.svelte";
     import SpecialRecipe from "./SpecialRecipe.svelte";
 
-    let   { persona, ...panel } = $props();
-
-    const { compendium } = page.data.game;
+    let   { recipes, ...panel } = $props();
 </script>
 
 <FusionGroup
     title="Fuse me"
     intro="To fuse, you need the following:"
-    recipes={compendium.formulaFor(persona)}
+    {recipes}
+    listPersonas={(ingredients) => ingredients}
     {...panel}
 >
 
