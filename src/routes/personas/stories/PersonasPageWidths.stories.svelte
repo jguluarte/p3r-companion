@@ -199,14 +199,10 @@
     }
 
     class iPhoneDLCTestCase extends iPhoneTestCase {
-        async test_tag_is_beside_the_name() {
-            for (const persona of this.personas) {
-                const { name, tag } = persona;
-
+        async test_tag_is_not_drawn() {
+            for (const { name, tag } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expectTextToFit(tag, persona);
-                    await expect(tag).toBeAdjacentTo(name);
-                    await expectDiscreteBoundaries(name, tag);
+                    await expect(tag).not.toBeVisible();
                 });
             }
         }
