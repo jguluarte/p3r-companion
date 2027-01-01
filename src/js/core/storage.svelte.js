@@ -51,31 +51,50 @@ const timeApart = (save, other) => {
     return Math.abs(lastModified(save) - lastModified(other));
 };
 
-const isNewer = (save, other) => {
+const isUnchanged = (save, sharedSave) => {
+    return save.last_modified === sharedSave?.last_modified;
+};
+
+const isNewer = (save, other, sharedSave) => {
     if (!save) return false;
     if (!other) return true;
+    if (isUnchanged(save, sharedSave)) return false;
+    if (isUnchanged(other, sharedSave)) return true;
 
     return lastModified(save) > lastModified(other);
 };
 
-const isConflict = (deviceSave, accountSave) => {
+const isConflict = (deviceSave, accountSave, sharedSave) => {
     if (!deviceSave || !accountSave) return false;
     if (isSameSave(deviceSave, accountSave)) return false;
+    if (isUnchanged(deviceSave, sharedSave)) return false;
+    if (isUnchanged(accountSave, sharedSave)) return false;
+    if (sharedSave) return true;
 
     return timeApart(deviceSave, accountSave) > HOUR;
 };
 
 export class Device {
     static #key = "p3r-companion";
+    static #sharedKey = "p3r-companion-shared";
 
-    read() {
-        const saved = JSON.parse(localStorage.getItem(Device.#key));
+    static #read(key) {
+        const saved = JSON.parse(localStorage.getItem(key));
 
         return saved ? parseSave(saved) : null;
     }
 
-    write(save) {
+    read() {
+        return Device.#read(Device.#key);
+    }
+
+    readShared() {
+        return Device.#read(Device.#sharedKey);
+    }
+
+    write(save, sharedSave = null) {
         localStorage.setItem(Device.#key, JSON.stringify(save));
+        localStorage.setItem(Device.#sharedKey, JSON.stringify(sharedSave));
     }
 }
 
@@ -84,14 +103,14 @@ export class Account {
     static #timeLimit = 10_000;
 
     #document;
-    #snapshot;
+    #rawSave;
     #latest;
     #seen = new SvelteSet();
     #lastWrite = Promise.resolve();
 
-    constructor(document, snapshot) {
+    constructor(document, rawSave) {
         this.#document = document;
-        this.#snapshot = snapshot;
+        this.#rawSave = rawSave;
         this.markSaveAsSeen();
     }
 
@@ -126,7 +145,7 @@ export class Account {
             throw new Error("The account answered from its cache");
         }
 
-        return snapshot;
+        return snapshot.exists ? snapshot.data() : null;
     }
 
     static async #playerDocument() {
@@ -145,17 +164,17 @@ export class Account {
     }
 
     get saved() {
-        return this.#snapshot.exists ? parseSave(this.#snapshot.data()) : null;
+        return this.#rawSave ? parseSave(this.#rawSave) : null;
     }
 
     get hasUnseenSave() {
-        if (!this.#snapshot.exists) return false;
+        if (!this.#rawSave) return false;
 
-        return !this.#seen.has(this.#snapshot.data().last_modified);
+        return !this.#seen.has(this.#rawSave.last_modified);
     }
 
     markSaveAsSeen() {
-        this.#seen.add(this.#snapshot.data()?.last_modified);
+        this.#seen.add(this.#rawSave?.last_modified);
     }
 
     write(save) {
@@ -170,12 +189,13 @@ export class Account {
     async #send(save) {
         if (save !== this.#latest) return;
 
-        this.#snapshot = await Account.#read(this.#document);
+        this.#rawSave = await Account.#read(this.#document);
 
         if (this.hasUnseenSave) return;
 
         this.#seen.add(save.last_modified);
         await this.#document.set(save);
+        this.#rawSave = save;
     }
 }
 
@@ -189,7 +209,7 @@ export class Conflict {
     }
 
     async resolve(save) {
-        new Device().write(save);
+        new Device().write(save, this.accountSave);
 
         this.#account.markSaveAsSeen();
         await this.#account.write(save);
@@ -348,12 +368,13 @@ export class Settings {
 }
 
 export class SaveFile {
-    #lastSaved;
+    #save;
+    #sharedSave;
 
     #device;
     #account;
 
-    constructor({ save, device, account, conflict } = {}) {
+    constructor({ save, sharedSave, device, account, conflict } = {}) {
         const personas = save?.persona ?? ["Orpheus"];
 
         this.compendium = new Compendium(personas, this.#write);
@@ -362,37 +383,55 @@ export class SaveFile {
         this.dlc = new OwnedDLC(save, this.#write);
         this.player = new Player(save, this.#write);
         this.settings = new Settings(save, this.#write);
-        this.#lastSaved = $state(save?.last_modified);
+        this.#save = $state.raw(save);
+        this.#sharedSave = sharedSave;
         this.#device = device;
         this.#account = account;
         this.conflict = $state(conflict ?? null);
     }
 
     static async load() {
+        const account = await Account.connect();
         const device = new Device();
         const deviceSave = device.read();
-        const account = await Account.connect();
-        const accountSave = account?.saved;
+        const sharedSave = device.readShared();
 
-        if (isConflict(deviceSave, accountSave)) {
-            const conflict = new Conflict(deviceSave, account);
-
-            return new SaveFile({ save: deviceSave, device, conflict });
+        if (!account) {
+            return new SaveFile({ save: deviceSave, sharedSave, device });
         }
 
-        const isAccountNewer = isNewer(accountSave, deviceSave);
-        const isDeviceNewer = isNewer(deviceSave, accountSave);
+        const accountSave = account.saved;
 
-        if (isAccountNewer) device.write(accountSave);
-        if (isDeviceNewer) account?.write(deviceSave);
+        if (isConflict(deviceSave, accountSave, sharedSave)) {
+            const conflict = new Conflict(deviceSave, account);
 
+            return new SaveFile({
+                save: deviceSave,
+                sharedSave,
+                device,
+                conflict,
+            });
+        }
+
+        const isAccountNewer = isNewer(accountSave, deviceSave, sharedSave);
+        const isDeviceNewer = isNewer(deviceSave, accountSave, sharedSave);
         const save = isAccountNewer ? accountSave : deviceSave;
 
-        return new SaveFile({ save, device, account });
+        const saveFile = new SaveFile({
+            save,
+            sharedSave: accountSave,
+            device,
+            account,
+        });
+
+        if (save) device.write(save, accountSave);
+        if (isDeviceNewer) saveFile.#writeToAccount();
+
+        return saveFile;
     }
 
     #write = () => {
-        const save = {
+        this.#save = {
             persona: this.compendium.personas,
             log: this.activities.ids,
             given_answers: this.answers.ids,
@@ -402,23 +441,25 @@ export class SaveFile {
             last_modified: now(),
         };
 
-        this.#device?.write(save);
-        this.#writeToAccount(save);
-
-        this.#lastSaved = save.last_modified;
+        this.#device?.write(this.#save, this.#sharedSave);
+        this.#writeToAccount();
     };
 
-    async #writeToAccount(save) {
+    async #writeToAccount() {
         if (!this.#account) return;
 
-        await this.#account.write(save);
+        await this.#account.write(this.#save);
 
         if (this.#account.hasUnseenSave) {
-            this.conflict = new Conflict(this.#device.read(), this.#account);
+            this.conflict = new Conflict(this.#save, this.#account);
+            return;
         }
+
+        this.#sharedSave = this.#account.saved;
+        this.#device.write(this.#save, this.#sharedSave);
     }
 
     get lastSaved() {
-        return this.#lastSaved;
+        return this.#save?.last_modified;
     }
 }

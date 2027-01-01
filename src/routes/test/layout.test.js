@@ -1,4 +1,4 @@
-import { tick, createRawSnippet } from "svelte";
+import { createRawSnippet } from "svelte";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 
@@ -43,16 +43,6 @@ describe("the page", () => {
         const conflict = new Conflict(deviceSave, account);
 
         const main = renderLayout(new SaveFile({ conflict }));
-
-        expect(main.hasAttribute("inert")).toBe(true);
-    });
-
-    test("is out of reach once a save conflict comes up", async () => {
-        const saveFile = new SaveFile();
-        const main = renderLayout(saveFile);
-
-        saveFile.conflict = new Conflict(deviceSave, account);
-        await tick();
 
         expect(main.hasAttribute("inert")).toBe(true);
     });

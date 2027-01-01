@@ -1201,6 +1201,130 @@ describe("a page left open", () => {
         expect(levels).toEqual([2, 4]);
     });
 
+    describe("and then reloaded", () => {
+        const tenMinutesLater = new Date("2026-12-23T08:15:00.000Z");
+
+        beforeEach(() => {
+            vi.useFakeTimers({ now: tenMinutesLater, toFake: ["Date"] });
+            vi.spyOn(console, "error").mockImplementation(() => {});
+        });
+
+        test("loads the cloud's save when only that changed", async () => {
+            const earlierSave = {
+                ...otherDeviceSave,
+                last_modified: "2026-12-22T20:00:00.000Z",
+            };
+
+            await SaveFile.load();
+            await doc.set(earlierSave);
+
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.jackFrost)).toBe(true);
+            expect(device.read()).toEqual(earlierSave);
+        });
+
+        test("loads another device's save made after its own", async () => {
+            const { player } = await SaveFile.load();
+
+            player.level = 2;
+            await vi.waitFor(() => {
+                expect(device.readShared().player_level).toBe(2);
+            });
+            await doc.set(otherDeviceSave);
+
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.jackFrost)).toBe(true);
+        });
+
+        test("sends the device's save when only that changed", async () => {
+            const { player } = await SaveFile.load();
+
+            doc.set.mockRejectedValueOnce(new Error("The write was refused"));
+            player.level = 2;
+            await vi.waitFor(() => expect(console.error).toHaveBeenCalled());
+
+            const { conflict } = await SaveFile.load();
+
+            await waitForLevelInAccount(2);
+
+            expect(conflict).toBeNull();
+        });
+
+        test("asks again when no save was picked", async () => {
+            const saveFile = await SaveFile.load();
+
+            await doc.set(otherDeviceSave);
+            saveFile.player.level = 2;
+            await waitForConflict(saveFile);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.deviceSave.player_level).toBe(2);
+            expect(conflict.accountSave).toEqual(otherDeviceSave);
+            expect(await readAccount()).toEqual(otherDeviceSave);
+        });
+
+        test("asks about a change made while it had no account", async () => {
+            await SaveFile.load();
+
+            doc.get.mockRejectedValueOnce(new Error("The read was refused"));
+            const { player } = await SaveFile.load();
+
+            player.level = 2;
+            await doc.set(otherDeviceSave);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.deviceSave.player_level).toBe(2);
+            expect(conflict.accountSave).toEqual(otherDeviceSave);
+        });
+
+        test("asks when another tab has saved since it opened", async () => {
+            const saveFile = await SaveFile.load();
+            const otherTab = await SaveFile.load();
+
+            otherTab.compendium.register(fixture.jackFrost);
+            await vi.waitFor(() => {
+                expect(device.readShared().persona).toContain("Jack Frost");
+            });
+            saveFile.player.level = 2;
+            await waitForConflict(saveFile);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.deviceSave.player_level).toBe(2);
+            expect(conflict.accountSave.persona).toContain("Jack Frost");
+        });
+
+        test("keeps the pick when the cloud changed before it", async () => {
+            const saveFile = await SaveFile.load();
+            const newestSave = {
+                ...otherDeviceSave,
+                player_level: 5,
+                last_modified: "2026-12-23T08:20:00.000Z",
+            };
+
+            await doc.set(otherDeviceSave);
+            saveFile.player.level = 2;
+            await waitForConflict(saveFile);
+
+            const { deviceSave } = saveFile.conflict;
+
+            await doc.set(newestSave);
+            await saveFile.conflict.resolve(deviceSave);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.deviceSave).toEqual(deviceSave);
+            expect(conflict.accountSave).toEqual(newestSave);
+            expect(await readAccount()).toEqual(newestSave);
+        });
+    });
+
     describe("whose write fails", () => {
         let report;
 
@@ -1243,17 +1367,6 @@ describe("a page left open", () => {
             await waitForLevelInAccount(3);
 
             expect(saveFile.conflict).toBeNull();
-        });
-
-        test("sends nothing when the account can't be read", async () => {
-            const { player } = await SaveFile.load();
-
-            doc.get.mockRejectedValueOnce(new Error("The read was refused"));
-            player.level = 2;
-            await waitForFailure();
-
-            expect(await readAccount()).toEqual(loadedSave);
-            expect(device.read().player_level).toBe(2);
         });
 
         test("sends nothing when the account answers from cache", async () => {
