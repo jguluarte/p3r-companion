@@ -277,19 +277,19 @@ describe("a level-appropriate Persona", () => {
     });
 });
 
-describe("a Persona the player can fuse with", () => {
+describe("a fusable Persona", () => {
     const { jackFrost } = fixture;
 
     test("is at the player's level", () => {
         const game = createGameAtLevel(8);
 
-        expect(game.canFuseWith(jackFrost)).toBe(true);
+        expect(game.isFusable(jackFrost)).toBe(true);
     });
 
     test("isn't above the player's level while not registered", () => {
         const game = createGameAtLevel(7);
 
-        expect(game.canFuseWith(jackFrost)).toBe(false);
+        expect(game.isFusable(jackFrost)).toBe(false);
     });
 
     test("is above the player's level once registered", () => {
@@ -297,7 +297,7 @@ describe("a Persona the player can fuse with", () => {
 
         game.compendium.register(jackFrost);
 
-        expect(game.canFuseWith(jackFrost)).toBe(true);
+        expect(game.isFusable(jackFrost)).toBe(true);
     });
 
     test("is at any level with all Personas shown", () => {
@@ -305,7 +305,7 @@ describe("a Persona the player can fuse with", () => {
 
         game.settings.spoilers.shouldShowAllPersonas = true;
 
-        expect(game.canFuseWith(jackFrost)).toBe(true);
+        expect(game.isFusable(jackFrost)).toBe(true);
     });
 });
 

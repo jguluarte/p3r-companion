@@ -78,7 +78,7 @@
         findTab("As a component").click();
     }
 
-    async function lowerLevelAsAComponent({ canvas }) {
+    async function lowerLevel({ canvas }) {
         chooseAsAComponent({ canvas });
 
         const name = "Lower your level";
@@ -183,7 +183,7 @@
     args={{ name: fixture.arsene.name }}
     parameters={ownedArseneAtLevel12}
     beforeEach={prepareGame({ arcanaChart })}
-    play={lowerLevelAsAComponent}
+    play={lowerLevel}
     decorators={[defaultViewport]}
 />
 

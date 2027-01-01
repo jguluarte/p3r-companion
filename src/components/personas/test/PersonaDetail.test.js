@@ -130,7 +130,7 @@ function search(panel, text) {
 }
 
 function listRecipes(panel) {
-    const rows = panel.querySelectorAll("recipe");
+    const rows = panel.querySelectorAll("pair");
 
     return [...rows].map(listNames);
 }
@@ -1117,47 +1117,28 @@ describe("a Persona's As a component tab", () => {
             expect(screen.getByRole("tabpanel", asAComponent)).toBeTruthy();
         });
 
-        test("gives way to Fuse me where it's disabled", async () => {
+        test("stays open for one with nothing to list", async () => {
             await rerender({ persona: blackFrost });
+
+            const recipes = within(screen.getByRole("group", asAComponent));
 
             expect(isDisabled()).toBe(true);
-            expect(isChosen()).toBe(false);
-            expect(screen.getByRole("tabpanel", fuseMe)).toBeTruthy();
-        });
-
-        test("opens again on the way back from a disabled one", async () => {
-            await rerender({ persona: blackFrost });
-            await rerender({ persona: jackFrost });
-
             expect(isChosen()).toBe(true);
-            expect(screen.getByRole("tabpanel", asAComponent)).toBeTruthy();
+            expect(recipes.getByText("Keep leveling!")).toBeTruthy();
         });
     });
 
     describe("open as the level drops until nothing fits", () => {
         let recipes;
-        let rerender;
 
         beforeEach(async () => {
             register(kingFrost);
             setLevel(8);
 
-            ({ rerender } = renderPage(jackFrost));
-
-            await chooseTab(fusion);
-            await chooseTab(asAComponent);
-
-            recipes = screen.getByRole("tabpanel", asAComponent);
+            recipes = await renderRecipesUsing(jackFrost);
 
             setLevel(7);
             await tick();
-        });
-
-        test("stays open as the same Persona is handed over again", async () => {
-            await rerender({ persona: jackFrost });
-
-            expect(isChosen()).toBe(true);
-            expect(recipes.hidden).toBe(false);
         });
 
         test("stays open and says to keep leveling", () => {

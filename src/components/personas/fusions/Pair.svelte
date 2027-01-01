@@ -6,8 +6,8 @@
     const [first, second] = $derived(personas);
 </script>
 
-<recipe>
+<pair>
     <Persona persona={first} />
     <operator data-type={operator}></operator>
     <Persona persona={second} />
-</recipe>
+</pair>

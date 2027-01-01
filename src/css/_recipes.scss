@@ -22,7 +22,7 @@ special-recipe persona {
     padding-inline: $list-inset;
 }
 
-recipe {
+pair {
     padding-block: $row-inset;
 
     @include list-row;

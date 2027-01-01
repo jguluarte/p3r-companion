@@ -82,20 +82,20 @@ export class Game {
         this.settings.spoilers.shouldShowAllPersonas ||
         this.hasReachedLevel(level);
 
-    canFuseWith = (persona) =>
+    isFusable = (persona) =>
         this.isLevelAppropriate(persona) || this.compendium.has(persona);
 
     formulaFor = (persona) =>
         this.compendium
             .formulaFor(persona)
-            .filter((ingredients) => ingredients.every(this.canFuseWith));
+            .filter((ingredients) => ingredients.every(this.isFusable));
 
     recipesUsing = (persona) => {
-        if (!this.canFuseWith(persona)) return [];
+        if (!this.isFusable(persona)) return [];
 
         return this.compendium
             .recipesUsing(persona)
-            .filter(({ partner }) => this.canFuseWith(partner))
+            .filter(({ partner }) => this.isFusable(partner))
             .filter(({ result }) => this.isLevelAppropriate(result))
             .map(({ partner, result }) => [partner, result]);
     };

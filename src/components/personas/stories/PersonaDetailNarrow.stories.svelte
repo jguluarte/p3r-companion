@@ -60,7 +60,7 @@
     async function expectPartners(context) {
         const panel = await chooseFusionAsAComponent(context);
 
-        await expect(panel.querySelector("recipe")).toBeTruthy();
+        await expect(panel.querySelector("pair")).toBeTruthy();
     }
 
     const personas = [

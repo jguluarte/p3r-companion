@@ -395,7 +395,7 @@
     }
 
     function findRecipes(list) {
-        const elements = list.querySelectorAll("recipe, special-recipe");
+        const elements = list.querySelectorAll("pair, special-recipe");
 
         return [...elements].map((element) => new Recipe(element));
     }

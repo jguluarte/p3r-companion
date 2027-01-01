@@ -1,5 +1,5 @@
 <script>
-    import Recipe from "./Recipe.svelte";
+    import Pair from "./Pair.svelte";
     import NameSearch from "@components/NameSearch.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
@@ -14,7 +14,7 @@
 {/if}
 
 {#each recipes.filter(searchFilter) as personas (personas)}
-    <Recipe {operator} {personas} />
+    <Pair {operator} {personas} />
 {:else}
     <none>{recipes.length ? "None" : "Keep leveling!"}</none>
 {/each}

@@ -14,31 +14,16 @@
     const recipesUsing = $derived(game.recipesUsing(persona));
     const isComponent = $derived(recipesUsing.length > 0);
 
-    let isAsComponentChosen = $state(false);
-
     let showAsComponent = $state(false);
     const showFuseMe = $derived(!showAsComponent);
 
     function openFuseMe() {
-        isAsComponentChosen = false;
         showAsComponent = false;
     }
 
     function openAsComponent() {
-        if (!isComponent) return;
-
-        isAsComponentChosen = true;
-        showAsComponent = true;
+        if (isComponent) showAsComponent = true;
     }
-
-    let shownPersona;
-
-    $effect.pre(() => {
-        if (persona === shownPersona) return;
-
-        shownPersona = persona;
-        showAsComponent = isAsComponentChosen && isComponent;
-    });
 </script>
 
 <fusions {...panel}>
