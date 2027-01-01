@@ -9,7 +9,6 @@
     const isKnown = (name) => copy?.knows(name) ?? isInnate(name);
     const isSaved = (name) => registered?.knows(name) ?? isInnate(name);
     const isLearned = (name) => isKnown(name) && !isSaved(name);
-    const isUnlearned = (name) => Boolean(copy) && !copy.knows(name);
 
     const held = $derived([
         ...(registered?.moves ?? []),
@@ -27,7 +26,7 @@
     {const skill = $derived(skills.get(name))}
 
     <move
-        class={[isUnlearned(name) && "unlearned"]}
+        class={[!isKnown(name) && "unlearned"]}
         role="listitem"
         data-type={skill.type}
     >

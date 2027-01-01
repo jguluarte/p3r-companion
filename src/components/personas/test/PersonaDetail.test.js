@@ -437,6 +437,20 @@ describe("a Persona's moves", () => {
         expect(within(bufu).getByText("Innate")).toBeTruthy();
     });
 
+    test("are muted when learned at a level, and not when innate", () => {
+        const moves = renderMoves(fixture.jackFrost);
+
+        const muted = moves.filter((move) => move.matches(".unlearned"));
+        const names = muted.map((move) => move.querySelector("name"));
+
+        expect(names.map((name) => name.textContent)).toEqual([
+            "Mabufu",
+            "Sonic Punch",
+            "Freeze Boost",
+            "Ice Boost",
+        ]);
+    });
+
     test("show a move's type, cost and description", () => {
         const mabufu = within(renderMoves(fixture.jackFrost)[2]);
         const description = "Weak Ice damage to all foes, 10% chance of Freeze";
