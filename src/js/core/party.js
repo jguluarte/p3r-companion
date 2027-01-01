@@ -23,8 +23,8 @@ export class Party {
         return this.#copies.get(persona.name);
     }
 
-    add(persona) {
-        this.#copies.set(persona.name, this.#compendium.get(persona));
+    add(persona, copy) {
+        this.#copies.set(persona.name, copy);
     }
 
     remove(persona) {

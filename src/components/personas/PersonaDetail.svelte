@@ -6,6 +6,7 @@
 
     import { VERSION } from "@constants";
     import { widerThan } from "@js/widths.js";
+    import { PersonaCopy } from "@js/persona/copy.svelte.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
@@ -84,7 +85,9 @@
     }
 
     function joinParty() {
-        party.add(persona);
+        const start = isDefaultShown ? PersonaCopy.fromDefault(persona) : copy;
+
+        party.add(persona, start);
 
         if (!isEditing) version = VERSION.PARTY;
     }

@@ -767,6 +767,53 @@ describe("editing a Persona's level", () => {
     });
 });
 
+describe("adding a Persona to the party from its page", () => {
+    const levelInParty = () =>
+        page.data.game.party.get(fixture.jackFrost).level;
+
+    beforeEach(() => {
+        const copy = PersonaCopy.fromDefault(fixture.jackFrost);
+
+        copy.level = 12;
+        page.data.game.compendium.register(fixture.jackFrost, copy);
+
+        renderPage(fixture.jackFrost);
+    });
+
+    afterEach(() => localStorage.clear());
+
+    test("starts from the compendium's version while it shows", async () => {
+        await press("In the party");
+
+        expect(levelInParty()).toBe(12);
+    });
+
+    test("starts from the default version while it shows", async () => {
+        await press("Jack Frost");
+        await press("In the party");
+
+        expect(levelInParty()).toBe(8);
+    });
+
+    test("starts from the saved version while it's being edited", async () => {
+        await press("Edit");
+        await press("Raise level");
+        await press("In the party");
+
+        expect(levelInParty()).toBe(12);
+    });
+
+    test("starts over from another version once taken out", async () => {
+        await press("In the party");
+        await press("In the party");
+        await press("Jack Frost");
+        await press("In the party");
+
+        expect(levelInParty()).toBe(8);
+        expect(screen.getByRole("group", { name: "Party" })).toBeTruthy();
+    });
+});
+
 describe("a Persona's recipes", () => {
     describe("with Pixie and Omoikane registered", () => {
         beforeEach(() => register(fixture.pixie, fixture.omoikane));

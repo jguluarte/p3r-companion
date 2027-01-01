@@ -113,21 +113,18 @@
         return unregister;
     }
 
-    function raiseLevelInParty(context) {
+    const partyCopy = new PersonaCopy(editedCopy.saved);
+
+    partyCopy.level = 20;
+    partyCopy.stats.set(STAT.magic, 19);
+    partyCopy.forget("Dia");
+
+    function addPartyCopy(context) {
         const { party } = context.parameters.page.data.game;
-        const unregister = registerEditedCopy(context);
 
-        party.add(fixture.jackFrost);
-        party.startDraft(fixture.jackFrost);
+        party.add(fixture.jackFrost, partyCopy);
 
-        const draft = party.draftOf(fixture.jackFrost);
-
-        draft.level = 20;
-        draft.stats.set(STAT.magic, 19);
-        draft.forget("Dia");
-        party.saveDraft(fixture.jackFrost);
-
-        return unregister;
+        return registerEditedCopy(context);
     }
 
     const personas = Persona.everyFromYAML(personasYaml);
@@ -335,21 +332,21 @@
 
 <Story
     name="party.has(jackFrost) && version === 'Default'"
-    beforeEach={raiseLevelInParty}
+    beforeEach={addPartyCopy}
     play={showDefaultVersion}
     decorators={[defaultViewport]}
 />
 
 <Story
     name="party.has(jackFrost) && version === 'Compendium'"
-    beforeEach={raiseLevelInParty}
+    beforeEach={addPartyCopy}
     play={showCompendiumVersion}
     decorators={[defaultViewport]}
 />
 
 <Story
     name="party.has(jackFrost) && version === 'Party'"
-    beforeEach={raiseLevelInParty}
+    beforeEach={addPartyCopy}
     play={showPartyVersion}
     decorators={[defaultViewport]}
 />
