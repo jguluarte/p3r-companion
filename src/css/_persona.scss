@@ -127,11 +127,6 @@ main {
                 overflow-wrap: break-word;
             }
 
-            profile {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
             level,
             heart-item {
                 display: flex;
@@ -245,6 +240,8 @@ main {
                 }
 
                 profile {
+                    display: flex;
+                    flex-wrap: wrap;
                     align-items: baseline;
                     gap: $gap $header-gap;
                 }

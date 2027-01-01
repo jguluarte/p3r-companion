@@ -36,7 +36,7 @@
     const longestName = findLongest(personas, { by: nameLength });
     const longestWord = findLongest(personas, { by: wordLength });
     const longestHeartItem = findLongest(personas, { by: heartItemLength });
-    const longestArcanaHeartItem =findLongest(personas, {
+    const longestArcanaHeartItem = findLongest(personas, {
         by: arcanaHeartItemLength,
     });
 
