@@ -7,7 +7,7 @@ import {
     within,
 } from "@testing-library/svelte";
 
-import { AFFINITY, ELEMENT, RESISTIBLE_ELEMENT } from "@constants";
+import { ELEMENT, AFFINITY, MAX_LEVEL, RESISTIBLE_ELEMENT } from "@constants";
 import { dlcWithId } from "@js/dlc/dlc.js";
 import { Game } from "@js/core/game.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
@@ -18,7 +18,10 @@ const page = vi.hoisted(() => ({ data: {} }));
 
 vi.mock("$app/state", () => ({ page }));
 
-beforeEach(() => (page.data.game = new Game()));
+const personas = [...fixture.personas.values()];
+
+beforeEach(() => (page.data.game = new Game({ personas })));
+beforeEach(() => (page.data.game.player.level = MAX_LEVEL));
 
 afterEach(cleanup);
 afterEach(() => localStorage.clear());
@@ -170,6 +173,17 @@ describe("a Persona's entry", () => {
         const entry = renderEntry(fixture.jackFrost);
 
         expect(entry.querySelector("tags").children).toHaveLength(0);
+    });
+});
+
+describe("a hidden Persona's entry", () => {
+    test("says it's hidden, outside its name", () => {
+        page.data.game.player.level = 1;
+
+        const entry = renderEntry(fixture.pixie);
+
+        expect(entry.querySelector("name").textContent).toBe("Pixie");
+        expect(entry.querySelector("hint").textContent).toBe("Hidden");
     });
 });
 
