@@ -183,7 +183,7 @@ main {
                     position: absolute;
                     top: $emblem-drop;
                     right: math.div(-$emblem-size, 4);
-                    opacity: 0.1;
+                    opacity: 0.125;
 
                     @include arcana-emblem($emblem-size);
                 }
