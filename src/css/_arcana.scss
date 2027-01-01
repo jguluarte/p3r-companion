@@ -40,7 +40,7 @@ $small-card-width: 20px;
     border-radius: $card-radius-small;
 }
 
-$party-mark-size: 11px;
+$party-mark-size: 8px;
 $party-mark-outset: 1px;
 $party-mark-diagonal: math.hypot($party-mark-size, $party-mark-size);
 $party-mark-reach: math.div($party-mark-diagonal, 2) + $party-mark-outset;
