@@ -57,7 +57,9 @@
     inert={isBehindPrompt}
     style:--header-height="{headerHeight}px"
 >
-    {@render children()}
+    {#key game}
+        {@render children()}
+    {/key}
 </main>
 
 {#if saveFile.conflict}

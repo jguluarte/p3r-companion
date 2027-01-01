@@ -181,6 +181,24 @@ test.describe("back and forward", () => {
         await expect(page).toHaveTitle(/^Jack Frost/);
     });
 
+    test("keeps Fusion open along a recipe and back", async ({ page }) => {
+        const fusion = page.getByRole("tabpanel", { name: "Fusion" });
+        const ingredient = fusion.locator("pair").first().getByRole("link");
+
+        await reachLevel(page, 99);
+        await page.getByRole("link", { name: "Personas" }).click();
+        await page.getByRole("link", { name: "Jack Frost" }).click();
+        await page.getByRole("tab", { name: "Fusion" }).click();
+
+        await ingredient.first().click();
+        await expect(page).not.toHaveTitle(/^Jack Frost/);
+        await expect(fusion).toBeVisible();
+
+        await page.goBack();
+        await expect(page).toHaveTitle(/^Jack Frost/);
+        await expect(fusion).toBeVisible();
+    });
+
     test.describe("on a wide screen", () => {
         test.use({ viewport: devices["iPad Pro 11 landscape"].viewport });
 
