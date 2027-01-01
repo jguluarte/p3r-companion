@@ -478,8 +478,6 @@ main {
 
                     @include wider-than(WIDTHS.$tablet) {
                         width: 3 * $stepper-width;
-                        height: $stepper-height;
-                        margin-block: calc((1lh - $stepper-height) / 2);
                     }
 
                     @include narrower-than(WIDTHS.$tablet) {
@@ -489,6 +487,10 @@ main {
                     }
 
                     &.editable {
+                        @include wider-than(WIDTHS.$tablet) {
+                            margin-block: calc((1lh - $stepper-height) / 2);
+                        }
+
                         @include wider-than(WIDTHS.$tablet-wide) {
                             @include stepper(
                                 label,
