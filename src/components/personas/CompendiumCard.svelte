@@ -1,27 +1,31 @@
 <script>
     import { page } from "$app/state";
 
+    import { VERSION } from "@constants";
     import { LongPress } from "@js/long_press.js";
 
     import CompendiumQuestion from "./CompendiumQuestion.svelte";
 
     let {
         persona,
+        version,
         ontoggle,
         canRegister = false,
-        isDefaultShown = false,
         ...attributes
     } = $props();
 
     const { compendium } = page.data.game;
 
     const isRegistered = $derived(compendium.has(persona));
-    const isRegisteredShown = $derived(isRegistered && !isDefaultShown);
+
+    const isDefaultShown = $derived(version === VERSION.DEFAULT);
+    const isCompendiumShown = $derived(version === VERSION.COMPENDIUM);
+    const isPartyShown = $derived(version === VERSION.PARTY);
 
     const label = $derived.by(() => {
         if (!isRegistered) return "Not registered";
 
-        return isDefaultShown ? "Default" : "Registered";
+        return version ?? "Registered";
     });
 
     const isPressable = $derived(isRegistered ? ontoggle : canRegister);
@@ -35,7 +39,7 @@
     const askToRegister = () => (isRegistering = true);
 
     function askToUnregister() {
-        if (!isRegisteredShown) return;
+        if (!isCompendiumShown) return;
 
         isUnregistering = compendium.canUnregister(persona);
     }
@@ -54,7 +58,8 @@
 
 <compendium-card
     data-arcana={persona.arcana}
-    data-registered={isRegisteredShown}
+    data-registered={isRegistered && !isDefaultShown}
+    data-in-party={isPartyShown}
     aria-label={label}
     title={label}
     role={isPressable ? "group" : "img"}
@@ -63,11 +68,15 @@
     {#if isPressable}
         <button
             aria-label={persona.name}
-            aria-keyshortcuts={isRegisteredShown ? "Delete Backspace" : null}
+            aria-keyshortcuts={isCompendiumShown ? "Delete Backspace" : null}
             onclick={isRegistered ? ontoggle : askToRegister}
             onkeydown={askOnDelete}
             {@attach isRegistered && longPress.listen}
         ></button>
+    {/if}
+
+    {#if isPartyShown}
+        <party-mark></party-mark>
     {/if}
 </compendium-card>
 

@@ -7,7 +7,7 @@
 
     import { page } from "$app/state";
 
-    import { STAT } from "@constants";
+    import { STAT, VERSION } from "@constants";
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
     import { Persona } from "@js/persona/persona.js";
@@ -102,6 +102,23 @@
         return unregister;
     }
 
+    function raiseLevelInParty(context) {
+        const { party } = context.parameters.page.data.game;
+        const unregister = registerEditedCopy(context);
+
+        party.add(fixture.jackFrost);
+        party.startDraft(fixture.jackFrost);
+
+        const draft = party.draftOf(fixture.jackFrost);
+
+        draft.level = 20;
+        draft.stats.set(STAT.magic, 19);
+        draft.forget("Dia");
+        party.saveDraft(fixture.jackFrost);
+
+        return unregister;
+    }
+
     const personas = Persona.everyFromYAML(personasYaml);
     const longestName = findLongest(personas, { by: nameLength });
 
@@ -117,6 +134,29 @@
         const { name } = fixture.jackFrost;
 
         await userEvent.click(canvas.getByRole("button", { name }));
+    }
+
+    async function expectVersion({ canvas }, version) {
+        const card = canvas.getByRole("group", { name: version });
+
+        await expect(card).toHaveAttribute("title", version);
+    }
+
+    async function showPartyVersion(context) {
+        await pressJackFrostCard(context);
+        await expectVersion(context, VERSION.PARTY);
+    }
+
+    async function showDefaultVersion(context) {
+        await showPartyVersion(context);
+        await pressJackFrostCard(context);
+        await expectVersion(context, VERSION.DEFAULT);
+    }
+
+    async function showCompendiumVersion(context) {
+        await showDefaultVersion(context);
+        await pressJackFrostCard(context);
+        await expectVersion(context, VERSION.COMPENDIUM);
     }
 
     function updateArgs(storyId, updatedArgs) {
@@ -236,6 +276,27 @@
 <Story
     name="draft.learn(sonicPunch);"
     beforeEach={learnSonicPunchInDraft}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="party.has(jackFrost) && version === 'Default'"
+    beforeEach={raiseLevelInParty}
+    play={showDefaultVersion}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="party.has(jackFrost) && version === 'Compendium'"
+    beforeEach={raiseLevelInParty}
+    play={showCompendiumVersion}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="party.has(jackFrost) && version === 'Party'"
+    beforeEach={raiseLevelInParty}
+    play={showPartyVersion}
     decorators={[defaultViewport]}
 />
 

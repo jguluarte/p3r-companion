@@ -1,7 +1,10 @@
 <script>
-    import { page } from "$app/state";
-    import { MediaQuery, SvelteSet } from "svelte/reactivity";
+    import { untrack } from "svelte";
+    import { MediaQuery } from "svelte/reactivity";
 
+    import { page } from "$app/state";
+
+    import { VERSION } from "@constants";
     import { widerThan } from "@js/widths.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
@@ -16,19 +19,42 @@
     let { persona } = $props();
 
     const { game } = page.data;
-    const { compendium } = game;
+    const { compendium, party } = game;
 
     const id = $props.id();
 
-    const copy = $derived(compendium.get(persona));
-    const draft = $derived(compendium.draftOf(persona));
+    function versionToOpen() {
+        if (!compendium.has(persona)) return VERSION.DEFAULT;
+
+        const isPartyDrafted = untrack(() => party.draftOf(persona));
+
+        return isPartyDrafted ? VERSION.PARTY : VERSION.COMPENDIUM;
+    }
+
+    let version = $derived(versionToOpen());
+
+    const isInParty = $derived(party.has(persona));
+    const versions = $derived([
+        VERSION.DEFAULT,
+        VERSION.COMPENDIUM,
+        ...(isInParty ? [VERSION.PARTY] : []),
+    ]);
+
+    const isDefaultShown = $derived(version === VERSION.DEFAULT);
+    const isPartyShown = $derived(version === VERSION.PARTY);
+
+    function showNextVersion() {
+        const next = versions.indexOf(version) + 1;
+
+        version = versions[next % versions.length];
+    }
+
+    const holder = $derived(isPartyShown ? party : compendium);
+    const copy = $derived(holder.get(persona));
+    const draft = $derived(holder.draftOf(persona));
     const isEditing = $derived(Boolean(draft));
 
-    let isDefaultShown = $derived(!copy);
-    const version = $derived(isDefaultShown ? persona : (draft ?? copy));
-
-    const toggleVersion = () => isDefaultShown = !isDefaultShown;
-    const showRegistered = () => isDefaultShown = false;
+    const shown = $derived(isDefaultShown ? persona : (draft ?? copy));
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
@@ -41,14 +67,15 @@
     const showFusion = () => isFusionChosen = true;
 
     function edit() {
-        compendium.startDraft(persona);
-        showRegistered();
+        if (isDefaultShown) version = VERSION.COMPENDIUM;
+
+        holder.startDraft(persona);
         showBattle();
     }
 
-    const keepDraft = () => compendium.keepDraft(persona, draft);
-    const save = () => compendium.saveDraft(persona);
-    const cancel = () => compendium.dropDraft(persona);
+    const keepDraft = () => holder.keepDraft(persona, draft);
+    const save = () => holder.saveDraft(persona);
+    const cancel = () => holder.dropDraft(persona);
 
     function cancelOnEscape(event) {
         const isUnhandled = !event.defaultPrevented;
@@ -56,11 +83,18 @@
         if (isEditing && event.key === "Escape" && isUnhandled) cancel();
     }
 
-    const party = new SvelteSet();
-    const isInParty = $derived(party.has(persona));
+    function joinParty() {
+        party.add(persona);
 
-    const joinParty = () => party.add(persona);
-    const leaveParty = () => party.delete(persona);
+        if (!isEditing) version = VERSION.PARTY;
+    }
+
+    function leaveParty() {
+        if (isPartyShown) version = VERSION.COMPENDIUM;
+
+        party.remove(persona);
+    }
+
     const toggleParty = $derived(isInParty ? leaveParty : joinParty);
 </script>
 
@@ -70,7 +104,7 @@
     {#if isEditing}
         <editable.Stats {persona} copy={draft} onchange={keepDraft} />
     {:else}
-        <Stats persona={version} />
+        <Stats persona={shown} />
     {/if}
 {/snippet}
 
@@ -80,13 +114,13 @@
             <nameplate>
                 <CompendiumCard
                     {persona}
-                    {isDefaultShown}
+                    {version}
                     canRegister
-                    ontoggle={isEditing ? undefined : toggleVersion}
+                    ontoggle={isEditing ? undefined : showNextVersion}
                 />
                 <SmallScreenTitle name={persona.name}>
                     {#snippet card()}
-                        <CompendiumCard {persona} {isDefaultShown} />
+                        <CompendiumCard {persona} {version} />
                     {/snippet}
                 </SmallScreenTitle>
             </nameplate>
@@ -132,7 +166,11 @@
                         onchange={keepDraft}
                     />
                 {:else}
-                    <level>Level <value>{version.level}</value></level>
+                    <level>Level <value>{shown.level}</value></level>
+
+                    {#if useWideLayout}
+                        <version>{version}</version>
+                    {/if}
                 {/if}
 
                 {#if persona.heartItem}

@@ -27,6 +27,12 @@ export const STAT = constantFromList(
     strList("strength magic endurance agility luck"),
 );
 
+export const VERSION = Object.freeze({
+    DEFAULT: "Default",
+    COMPENDIUM: "Compendium",
+    PARTY: "Party",
+});
+
 export const RESISTIBLE_ELEMENT = constantFromList(
     strList("slash strike pierce fire ice elec wind light dark"),
 );

@@ -314,9 +314,21 @@ main {
                     @include arcana-tag;
                 }
 
-                level {
+                level,
+                version {
+                    grid-row: 2;
                     grid-column: 1 / -1;
+                }
+
+                level {
+                    justify-self: start;
                     margin-top: $row-gap;
+                }
+
+                version {
+                    justify-self: end;
+
+                    @include field-label;
                 }
 
                 heart-item {
