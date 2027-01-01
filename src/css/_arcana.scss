@@ -40,7 +40,7 @@ $small-card-width: 20px;
     border-radius: $card-radius-small;
 }
 
-$party-mark-size: 16px;
+$party-mark-size: 13px;
 $party-mark-reach: math.div($party-mark-size, 2);
 
 $card-border: $line-width solid
@@ -149,18 +149,19 @@ compendium-card {
         $cut-height: math.div($ribbon-height, 2) + $ribbon-gap;
 
         background: conic-gradient(
-            at $cut-width $cut-height,
-            var(--arcana-color) 270deg,
-            transparent 0
+            at $cut-width calc(100% - $cut-height),
+            var(--arcana-color) 180deg,
+            transparent 0 270deg,
+            var(--arcana-color) 0
         );
         background-origin: border-box;
     }
 
     party-mark {
         position: absolute;
-        top: -$line-width;
+        bottom: -$line-width;
         left: -$line-width;
-        translate: -50% -50%;
+        translate: -50% 50%;
 
         @include icon(icon-file("party-ribbon"), $party-mark-size);
         color: var(--arcana-color);
