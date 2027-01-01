@@ -84,17 +84,21 @@ export class Account {
     static #timeLimit = 10_000;
 
     #document;
+    #snapshot;
+    #latest;
+    #seen = new SvelteSet();
     #lastWrite = Promise.resolve();
 
-    constructor(document, saved) {
+    constructor(document, snapshot) {
         this.#document = document;
-        this.saved = saved;
+        this.#snapshot = snapshot;
+        this.markSaveAsSeen();
     }
 
     static async connect() {
         let timer;
 
-        const answered = Account.#read().catch(() => null);
+        const answered = Account.#open().catch(() => null);
 
         const timeUp = new Promise((resolve) => {
             timer = setTimeout(() => resolve(null), Account.#timeLimit);
@@ -107,18 +111,22 @@ export class Account {
         }
     }
 
-    static async #read() {
+    static async #open() {
         const document = await Account.#playerDocument();
 
         if (!document) return null;
 
+        return new Account(document, await Account.#read(document));
+    }
+
+    static async #read(document) {
         const snapshot = await document.get();
 
-        if (snapshot.metadata.fromCache) return null;
+        if (snapshot.metadata.fromCache) {
+            throw new Error("The account answered from its cache");
+        }
 
-        const saved = snapshot.exists ? parseSave(snapshot.data()) : null;
-
-        return new Account(document, saved);
+        return snapshot;
     }
 
     static async #playerDocument() {
@@ -136,12 +144,38 @@ export class Account {
         return db.doc(`data/users/${id}/${Account.#name}`);
     }
 
-    write(save) {
-        const send = () => this.#document.set(save);
+    get saved() {
+        return this.#snapshot.exists ? parseSave(this.#snapshot.data()) : null;
+    }
 
+    get hasUnseenSave() {
+        if (!this.#snapshot.exists) return false;
+
+        return !this.#seen.has(this.#snapshot.data().last_modified);
+    }
+
+    markSaveAsSeen() {
+        this.#seen.add(this.#snapshot.data()?.last_modified);
+    }
+
+    write(save) {
+        const send = () => this.#send(save);
+
+        this.#latest = save;
         this.#lastWrite = this.#lastWrite.then(send).catch(console.error);
 
         return this.#lastWrite;
+    }
+
+    async #send(save) {
+        if (save !== this.#latest) return;
+
+        this.#snapshot = await Account.#read(this.#document);
+
+        if (this.hasUnseenSave) return;
+
+        this.#seen.add(save.last_modified);
+        await this.#document.set(save);
     }
 }
 
@@ -156,6 +190,8 @@ export class Conflict {
 
     async resolve(save) {
         new Device().write(save);
+
+        this.#account.markSaveAsSeen();
         await this.#account.write(save);
     }
 }
@@ -329,7 +365,7 @@ export class SaveFile {
         this.#lastSaved = $state(save?.last_modified);
         this.#device = device;
         this.#account = account;
-        this.conflict = conflict ?? null;
+        this.conflict = $state(conflict ?? null);
     }
 
     static async load() {
@@ -367,10 +403,20 @@ export class SaveFile {
         };
 
         this.#device?.write(save);
-        this.#account?.write(save);
+        this.#writeToAccount(save);
 
         this.#lastSaved = save.last_modified;
     };
+
+    async #writeToAccount(save) {
+        if (!this.#account) return;
+
+        await this.#account.write(save);
+
+        if (this.#account.hasUnseenSave) {
+            this.conflict = new Conflict(this.#device.read(), this.#account);
+        }
+    }
 
     get lastSaved() {
         return this.#lastSaved;

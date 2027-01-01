@@ -25,7 +25,14 @@ const [answer] = multiAnswerActivity.answers;
 let db, doc;
 
 const runOnTheArtifact = () => {
-    doc = { get: vi.fn(async () => snapshot(null)), set: vi.fn() };
+    let stored = null;
+
+    const get = async () => snapshot(stored);
+    const set = async (save) => {
+        stored = Object.freeze({ ...save });
+    };
+
+    doc = { get: vi.fn(get), set: vi.fn(set) };
     db = { doc: vi.fn(() => doc) };
 
     const user = { id: async () => "player-1" };
@@ -1075,6 +1082,194 @@ describe("the save file with an account", () => {
     });
 });
 
+describe("a page left open", () => {
+    const loadedSave = {
+        persona: ["Pixie"],
+        log: [],
+        given_answers: [],
+        owned_dlc: [],
+        player_level: 1,
+        last_modified: "2026-12-22T23:40:00.000Z",
+    };
+    const otherDeviceSave = {
+        ...loadedSave,
+        persona: ["Pixie", "Jack Frost"],
+        last_modified: "2026-12-23T08:05:00.000Z",
+    };
+
+    const readAccount = async () => (await doc.get()).data();
+
+    const waitForLevelInAccount = (level) => {
+        return vi.waitFor(async () => {
+            expect((await readAccount()).player_level).toBe(level);
+        });
+    };
+
+    const waitForConflict = (saveFile) => {
+        return vi.waitFor(() => expect(saveFile.conflict).not.toBeNull());
+    };
+
+    beforeEach(runOnTheArtifact);
+    beforeEach(() => doc.set(loadedSave));
+    afterEach(() => localStorage.clear());
+
+    test("sends its changes without asking", async () => {
+        const saveFile = await SaveFile.load();
+
+        saveFile.player.level = 2;
+        await waitForLevelInAccount(2);
+        saveFile.player.level = 3;
+        await waitForLevelInAccount(3);
+
+        expect(device.read().player_level).toBe(3);
+        expect(saveFile.conflict).toBeNull();
+    });
+
+    test("sends a change over a save that has no time", async () => {
+        await doc.set({ persona: ["Pixie"] });
+
+        const saveFile = await SaveFile.load();
+
+        saveFile.player.level = 2;
+        await waitForLevelInAccount(2);
+
+        expect(saveFile.conflict).toBeNull();
+    });
+
+    test("leaves another device's save in the account", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+
+        expect(await readAccount()).toEqual(otherDeviceSave);
+        expect(device.read().player_level).toBe(2);
+        expect(saveFile.conflict.deviceSave).toEqual(device.read());
+        expect(saveFile.conflict.accountSave).toEqual(otherDeviceSave);
+    });
+
+    test("asks with the latest of several changes", async () => {
+        const saveFile = await SaveFile.load();
+        const firstRead = Promise.withResolvers();
+
+        await doc.set(otherDeviceSave);
+        doc.get.mockClear();
+        doc.get.mockReturnValueOnce(firstRead.promise);
+
+        saveFile.player.level = 2;
+        await vi.waitFor(() => expect(doc.get).toHaveBeenCalledOnce());
+        saveFile.player.level = 3;
+        firstRead.resolve(snapshot(otherDeviceSave));
+        await waitForConflict(saveFile);
+
+        expect(saveFile.conflict.deviceSave.player_level).toBe(3);
+        expect(await readAccount()).toEqual(otherDeviceSave);
+    });
+
+    test("writes the picked save to both", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+
+        const { deviceSave } = saveFile.conflict;
+
+        await saveFile.conflict.resolve(deviceSave);
+
+        expect(await readAccount()).toEqual(deviceSave);
+        expect(device.read()).toEqual(deviceSave);
+    });
+
+    test("sends the first and the last of a burst of changes", async () => {
+        const { player } = await SaveFile.load();
+        const firstWrite = Promise.withResolvers();
+
+        doc.set.mockClear();
+        doc.set.mockReturnValueOnce(firstWrite.promise);
+
+        player.level = 2;
+        await vi.waitFor(() => expect(doc.set).toHaveBeenCalledOnce());
+        player.level = 3;
+        player.level = 4;
+        firstWrite.resolve();
+        await waitForLevelInAccount(4);
+
+        const levels = doc.set.mock.calls.map(([save]) => save.player_level);
+
+        expect(levels).toEqual([2, 4]);
+    });
+
+    describe("whose write fails", () => {
+        let report;
+
+        beforeEach(() => {
+            report = vi.spyOn(console, "error").mockImplementation(() => {});
+        });
+
+        const waitForFailure = () => {
+            return vi.waitFor(() => expect(report).toHaveBeenCalledOnce());
+        };
+
+        test("sends it with the next change", async () => {
+            const { player, compendium } = await SaveFile.load();
+
+            doc.set.mockRejectedValueOnce(new Error("The write was refused"));
+            compendium.register(fixture.jackFrost);
+            await waitForFailure();
+
+            expect(await readAccount()).toEqual(loadedSave);
+
+            player.level = 2;
+            await waitForLevelInAccount(2);
+
+            const { persona } = await readAccount();
+
+            expect(persona).toEqual(["Pixie", "Jack Frost"]);
+        });
+
+        test("doesn't ask about it when it had reached the account", async () => {
+            const saveFile = await SaveFile.load();
+            const store = doc.set.getMockImplementation();
+
+            doc.set.mockImplementationOnce(async (save) => {
+                await store(save);
+                throw new Error("The connection dropped");
+            });
+            saveFile.player.level = 2;
+            await waitForFailure();
+            saveFile.player.level = 3;
+            await waitForLevelInAccount(3);
+
+            expect(saveFile.conflict).toBeNull();
+        });
+
+        test("sends nothing when the account can't be read", async () => {
+            const { player } = await SaveFile.load();
+
+            doc.get.mockRejectedValueOnce(new Error("The read was refused"));
+            player.level = 2;
+            await waitForFailure();
+
+            expect(await readAccount()).toEqual(loadedSave);
+            expect(device.read().player_level).toBe(2);
+        });
+
+        test("sends nothing when the account answers from cache", async () => {
+            const { player } = await SaveFile.load();
+            const cached = snapshot(loadedSave, { fromCache: true });
+
+            doc.get.mockResolvedValueOnce(cached);
+            player.level = 2;
+            await waitForFailure();
+
+            expect(await readAccount()).toEqual(loadedSave);
+            expect(device.read().player_level).toBe(2);
+        });
+    });
+});
+
 describe("a conflict between saves", () => {
     const deviceSave = {
         persona: ["Jack Frost"],
@@ -1087,7 +1282,13 @@ describe("a conflict between saves", () => {
 
     let account;
 
-    beforeEach(() => (account = { saved: accountSave, write: vi.fn() }));
+    beforeEach(() => {
+        account = {
+            saved: accountSave,
+            markSaveAsSeen: vi.fn(),
+            write: vi.fn(),
+        };
+    });
 
     afterEach(() => localStorage.clear());
 

@@ -24,6 +24,61 @@ function storeInAccount(page, save) {
     }, save);
 }
 
+function saveFromAnotherDevice(page, save) {
+    return page.evaluate(async (changed) => {
+        const db = await window.claude.use("db");
+
+        await db.doc().set(changed);
+    }, save);
+}
+
+function readAccount(page) {
+    return page.evaluate(async () => {
+        const db = await window.claude.use("db");
+        const snapshot = await db.doc().get();
+
+        return snapshot.data();
+    });
+}
+
+test.describe("a change made after another device has saved", () => {
+    const save = {
+        persona: ["Orpheus"],
+        player_level: 8,
+        last_modified: "2026-12-22T10:00:00.000Z",
+    };
+    const otherDeviceSave = {
+        ...save,
+        persona: ["Orpheus", "Jack Frost"],
+        last_modified: "2026-12-22T15:00:00.000Z",
+    };
+
+    test("asks which save to load and keeps the cloud's", async ({ page }) => {
+        const raiseLevel = page.getByRole("button", {
+            name: "Raise your level",
+        });
+        const cloudSave = page.getByRole("button", { name: "Cloud save" });
+        const registered = page.getByRole("img", {
+            name: "Registered",
+            exact: true,
+        });
+
+        await storeInAccount(page, save);
+        await page.goto("index.html#/personas/Jack Frost");
+        await expect(raiseLevel).toBeVisible();
+
+        await saveFromAnotherDevice(page, otherDeviceSave);
+        await raiseLevel.click();
+
+        await expect(cloudSave).toBeVisible();
+        expect(await readAccount(page)).toEqual(otherDeviceSave);
+
+        await cloudSave.click();
+
+        await expect(registered).toBeVisible();
+    });
+});
+
 test.describe("picking the cloud save over an older local one", () => {
     test.beforeEach(async ({ page }) => {
         await storeOnDevice(page, {
