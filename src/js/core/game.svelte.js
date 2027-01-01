@@ -112,6 +112,9 @@ export class Game {
     areAvailable = (personas) =>
         personas.every((persona) => this.personas.includes(persona));
 
+    availableFormulaFor = (persona) =>
+        this.compendium.formulaFor(persona).filter(this.areAvailable);
+
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
 

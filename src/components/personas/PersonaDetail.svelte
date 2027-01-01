@@ -9,8 +9,8 @@
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
+    import LockedFusions from "./fusions/LockedFusions.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
-    import UpcomingFusions from "./fusions/UpcomingFusions.svelte";
 
     let { persona } = $props();
 
@@ -107,7 +107,7 @@
                 hidden={!isFusionChosen}
             />
         {:else}
-            <UpcomingFusions
+            <LockedFusions
                 {persona}
                 role="tabpanel"
                 aria-labelledby="{id}-fusion"

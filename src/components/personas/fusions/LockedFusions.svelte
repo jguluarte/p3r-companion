@@ -7,17 +7,14 @@
     let { persona, ...panel } = $props();
 
     const { game } = page.data;
-    const { compendium } = game;
 
-    const hasRecipe = $derived(
-        compendium.formulaFor(persona).some(game.areAvailable)
-    );
+    const recipes = $derived(game.availableFormulaFor(persona));
 </script>
 
 <fusions {...panel}>
     <Prerequisites {persona} />
 
-    {#if hasRecipe}
+    {#if recipes.length}
         {#key persona}
             <Recipes {persona} />
         {/key}

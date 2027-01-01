@@ -274,7 +274,7 @@ describe("the formula for a Persona with an unmet prerequisite", () => {
     const { raw, pixie, omoikane, jackFrost, jackOLantern } = fixture;
     const prerequisite = { activity: reachLevel.id };
 
-    test("holds its pairs until its activity is completed", () => {
+    test("holds its pairs while its activity isn't completed", () => {
         const locked = Persona.fromYAML({ ...raw.jackFrost, prerequisite });
         const personas = [pixie, omoikane, locked];
         const game = createGame({ personas, arcanaChart });
