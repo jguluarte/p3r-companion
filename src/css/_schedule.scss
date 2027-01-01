@@ -2,7 +2,6 @@
 @use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
-@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -360,14 +359,12 @@ month {
                 }
 
                 &:is(#{$arcana}) {
-                    opacity: OPACITY.$bright;
-
                     @include arcana-tag;
                     font-family: $note-serif;
                     font-style: italic;
                     font-weight: 600;
                     letter-spacing: 0;
-                    color: var(--arcana-color-strong);
+                    color: var(--arcana-color);
                 }
             }
 
@@ -399,16 +396,13 @@ month {
             }
 
             &[data-arcana] {
-                --rank-color: #{COLOR.tint(
-                        var(--arcana-color-strong),
-                        OPACITY.$bright
-                    )};
+                --rank-color: var(--arcana-color);
             }
 
             &[data-arcana]:has(rank) {
                 $completed-border-color: COLOR.tint(
-                    var(--arcana-color-strong),
-                    25%,
+                    var(--arcana-color),
+                    31%,
                     COLOR.$card-face
                 );
 
