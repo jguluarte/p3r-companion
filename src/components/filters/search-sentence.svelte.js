@@ -1,6 +1,6 @@
 import { SvelteSet } from "svelte/reactivity";
 
-import { AFFINITY, CONJUNCTION } from "@constants";
+import { AFFINITY, CONJUNCTION, RESISTIBLE_ELEMENT } from "@constants";
 
 import { NameFilter } from "@components/name-filter.svelte.js";
 
@@ -36,6 +36,15 @@ class IncludesRule {
         this.includes = [];
         this.#sentence.revise(this);
     };
+
+    capture() {
+        return { field: this.field, includes: [...this.includes] };
+    }
+
+    restore({ includes }) {
+        this.includes = includes;
+        this.#sentence.revise(this);
+    }
 }
 
 export class AffinityRule extends IncludesRule {
@@ -68,7 +77,7 @@ export class LearnsRule extends IncludesRule {
     }
 }
 
-export class ArcanaRule extends IncludesRule {
+class ArcanaRule extends IncludesRule {
     title = "Arcana";
 
     constructor(sentence) {
@@ -88,7 +97,7 @@ export class ArcanaRule extends IncludesRule {
     }
 }
 
-export class NameRule {
+class NameRule {
     title = "Name";
     field = "name";
     filter = "contains";
@@ -126,6 +135,14 @@ export class NameRule {
     }
 
     clear = () => (this.text = "");
+
+    capture() {
+        return { field: this.field, text: this.text };
+    }
+
+    restore({ text }) {
+        this.text = text;
+    }
 }
 
 export class SearchedSkills {
@@ -259,6 +276,8 @@ class Grouping {
 const orClause = (rules) => new PersonaSearch({ glue: CONJUNCTION.or, rules });
 
 export class SearchSentence extends PersonaSearch {
+    nameRule = new NameRule(this);
+    arcanaRule = new ArcanaRule(this);
     grouping = new Grouping(this);
 
     get #said() {
@@ -306,6 +325,34 @@ export class SearchSentence extends PersonaSearch {
 
         this.remove(other);
         clause.rules.push(other);
+    }
+
+    capture() {
+        return this.conditions.map(({ rule, conjunction }) => ({
+            ...rule.capture(),
+            conjunction,
+        }));
+    }
+
+    restore(conditions) {
+        for (const condition of conditions) {
+            const rule = this.#ruleOn(condition.field);
+
+            rule.restore(condition);
+
+            if (condition.conjunction === CONJUNCTION.or) {
+                this.toggleConjunction(rule);
+            }
+        }
+    }
+
+    #ruleOn(field) {
+        if (field === this.nameRule.field) return this.nameRule;
+        if (field === this.arcanaRule.field) return this.arcanaRule;
+
+        const isElement = field in RESISTIBLE_ELEMENT;
+
+        return this.ruleFor(isElement ? AffinityRule : LearnsRule, field);
     }
 
     #clauseWith(rule) {

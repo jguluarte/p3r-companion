@@ -14,8 +14,6 @@
     import AffinityChoices from "@components/filters/AffinityChoices.svelte";
     import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
     import {
-        NameRule,
-        ArcanaRule,
         SearchedSkills,
         SearchSentence,
         SearchedAffinities,
@@ -27,10 +25,10 @@
 
     const sentence = new SearchSentence();
 
-    const nameRule = new NameRule(sentence);
+    const nameRule = sentence.nameRule;
     const learns = new SearchedSkills(sentence);
     const affinities = new SearchedAffinities(sentence);
-    const arcana = new ArcanaRule(sentence);
+    const arcana = sentence.arcanaRule;
 
     const groups = [nameRule, learns, affinities, arcana];
     const isFound = sentence.matches;
@@ -51,11 +49,17 @@
         affinities.edit(rule);
     }
 
-    // Keeps the search text when the browser's back or forward returns to
+    // Keeps the search and sort when the browser's back or forward returns to
     // this page, since the page's component is recreated on each visit.
     export const snapshot = {
-        capture: () => nameRule.text,
-        restore: (text) => (nameRule.text = text),
+        capture: () => ({
+            conditions: sentence.capture(),
+            sort: sort.capture(),
+        }),
+        restore: (saved) => {
+            sentence.restore(saved.conditions);
+            sort.restore(saved.sort);
+        },
     };
 
     const game = $derived(data.game);

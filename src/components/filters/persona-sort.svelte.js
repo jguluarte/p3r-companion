@@ -40,4 +40,13 @@ export class PersonaSort {
 
         return directed || byLevel(a, b) || byName(a, b);
     };
+
+    capture() {
+        return { column: this.column, direction: this.direction };
+    }
+
+    restore({ column, direction }) {
+        this.column = column;
+        this.direction = direction;
+    }
 }

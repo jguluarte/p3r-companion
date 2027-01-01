@@ -101,14 +101,65 @@ test.describe("back and forward", () => {
         await expect(names).toHaveText(listed);
     });
 
+    test("returns to the grouped search and sort it left", async ({ page }) => {
+        const exact = true;
+        const affinities = page.getByRole("group", { name: "Affinities" });
+        const fire = affinities.getByRole("button", { name: "fire", exact });
+        const ice = affinities.getByRole("button", { name: "ice", exact });
+        const weak = affinities.getByRole("button", { name: "weak", exact });
+        const learns = page.getByRole("group", { name: "Learns" });
+        const dia = learns.getByRole("button", { name: "Dia", exact });
+
+        const sentence = page.locator("persona-list search-sentence");
+        const conditions = sentence.locator("condition");
+        const conjunctions = sentence.locator("[data-conjunction]");
+        const level = page.getByRole("columnheader", { name: "Lvl" });
+        const names = page.locator("persona-list > persona > name");
+
+        await reachLevel(page, 8);
+        await page.getByRole("link", { name: "Personas" }).click();
+
+        await openFilters(page);
+        await fire.click();
+        await weak.click();
+        await learns.getByRole("searchbox").fill("Dia");
+        await dia.click();
+        await ice.click();
+        await weak.click();
+        await closeFilters(page);
+
+        await sentence.getByRole("button", { name: "group" }).click();
+        await sentence.getByRole("button", { name: "fire weak" }).click();
+        await sentence.getByRole("button", { name: "ice weak" }).click();
+        await level.getByRole("button").click();
+        await level.getByRole("button").click();
+
+        const listed = await names.allTextContents();
+        await page.getByRole("link", { name: "Pixie" }).click();
+        await expect(page).toHaveTitle(/^Pixie/);
+
+        await page.goBack();
+
+        await expect(conditions).toHaveText([
+            "fire weak",
+            "ice weak",
+            "Learns Dia",
+        ]);
+        await expect(conjunctions).toHaveText(["or", "and"]);
+        await expect(level).toHaveAttribute("aria-sort", "descending");
+        await expect(names).toHaveText(listed);
+    });
+
     test("opens the Personas tab with an empty search", async ({ page }) => {
         const personas = page.getByRole("link", { name: "Personas" });
         const search = page.getByRole("searchbox", { name: "Filter by name" });
+        const conditions = page.locator("persona-list condition");
 
         await personas.click();
         await openFilters(page);
         await search.fill("Jack");
         await closeFilters(page);
+        await expect(conditions).toHaveCount(1);
         await page.getByRole("link", { name: "Skills" }).click();
         await expect(page).toHaveTitle(/^Skills/);
 
@@ -117,6 +168,7 @@ test.describe("back and forward", () => {
         await openFilters(page);
 
         await expect(search).toHaveValue("");
+        await expect(conditions).toHaveCount(0);
     });
 
     test("returns to the Skills filters it left", async ({ page }) => {
