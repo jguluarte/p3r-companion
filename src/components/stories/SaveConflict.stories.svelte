@@ -17,9 +17,8 @@
     const thisMorning = new Date(2026, 11, 23, 8, 5).toISOString();
 
     const conflict = {
-        deviceSave: { last_modified: lastNight },
-        accountSave: { last_modified: thisMorning },
-        async resolve() {},
+        local: { last_modified: lastNight },
+        cloud: { last_modified: thisMorning },
     };
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));

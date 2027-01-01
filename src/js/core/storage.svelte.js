@@ -45,47 +45,48 @@ const isSameSave = (save, other) => {
 
 const lastModified = (save) => new Date(save.last_modified);
 
-const hasChange = (save, syncedSave) => {
-    return save.last_modified !== syncedSave?.last_modified;
+const hasChange = (save, refreshTimestamp) => {
+    return save.last_modified !== refreshTimestamp;
 };
 
-const isNewer = (local, cloud, syncedSave) => {
+const isNewer = (local, cloud, refreshTimestamp) => {
     if (!local) return false;
     if (!cloud) return true;
-    if (!hasChange(local, syncedSave)) return false;
-    if (!hasChange(cloud, syncedSave)) return true;
+    if (!hasChange(local, refreshTimestamp)) return false;
+    if (!hasChange(cloud, refreshTimestamp)) return true;
 
     return lastModified(local) > lastModified(cloud);
 };
 
-const hasConflict = (local, cloud, syncedSave) => {
+const hasConflict = (local, cloud, refreshTimestamp) => {
     if (!local || !cloud) return false;
-    if (isSameSave(local, cloud)) return false;
+    if (!hasChange(local, refreshTimestamp)) return false;
+    if (!hasChange(cloud, refreshTimestamp)) return false;
 
-    return hasChange(local, syncedSave) && hasChange(cloud, syncedSave);
+    return !isSameSave(local, cloud);
 };
 
 export class Device {
     static #key = "p3r-companion";
-    static #syncedKey = "p3r-companion-synced";
+    static #refreshKey = "p3r-companion-refresh-timestamp";
 
-    static #read(key) {
-        const saved = JSON.parse(localStorage.getItem(key));
+    constructor() {
+        const refreshTimestamp = localStorage.getItem(Device.#refreshKey);
+
+        this.refreshTimestamp = JSON.parse(refreshTimestamp);
+    }
+
+    read() {
+        const saved = JSON.parse(localStorage.getItem(Device.#key));
 
         return saved ? parseSave(saved) : null;
     }
 
-    read() {
-        return Device.#read(Device.#key);
-    }
+    write(save) {
+        const refreshTimestamp = JSON.stringify(this.refreshTimestamp);
 
-    readSynced() {
-        return Device.#read(Device.#syncedKey);
-    }
-
-    write(save, syncedSave = null) {
         localStorage.setItem(Device.#key, JSON.stringify(save));
-        localStorage.setItem(Device.#syncedKey, JSON.stringify(syncedSave));
+        localStorage.setItem(Device.#refreshKey, refreshTimestamp);
     }
 }
 
@@ -94,15 +95,10 @@ export class Account {
     static #timeLimit = 10_000;
 
     #document;
-    #rawSave;
-    #latest;
-    #seen = new SvelteSet();
-    #lastWrite = Promise.resolve();
 
-    constructor(document, rawSave) {
+    constructor(document, saved) {
         this.#document = document;
-        this.#rawSave = rawSave;
-        this.markSaveAsSeen();
+        this.saved = saved;
     }
 
     static async connect() {
@@ -129,16 +125,6 @@ export class Account {
         return new Account(document, await Account.#read(document));
     }
 
-    static async #read(document) {
-        const snapshot = await document.get();
-
-        if (snapshot.metadata.fromCache) {
-            throw new Error("The account answered from its cache");
-        }
-
-        return snapshot.exists ? snapshot.data() : null;
-    }
-
     static async #playerDocument() {
         if (!window.claude) return null;
 
@@ -154,56 +140,22 @@ export class Account {
         return db.doc(`data/users/${id}/${Account.#name}`);
     }
 
-    get saved() {
-        return this.#rawSave ? parseSave(this.#rawSave) : null;
+    static async #read(document) {
+        const snapshot = await document.get();
+
+        if (snapshot.metadata.fromCache) {
+            throw new Error("The account answered from its cache");
+        }
+
+        return snapshot.exists ? parseSave(snapshot.data()) : null;
     }
 
-    get hasUnseenSave() {
-        if (!this.#rawSave) return false;
-
-        return !this.#seen.has(this.#rawSave.last_modified);
-    }
-
-    markSaveAsSeen() {
-        this.#seen.add(this.#rawSave?.last_modified);
+    read() {
+        return Account.#read(this.#document);
     }
 
     write(save) {
-        const send = () => this.#send(save);
-
-        this.#latest = save;
-        this.#lastWrite = this.#lastWrite.then(send).catch(console.error);
-
-        return this.#lastWrite;
-    }
-
-    async #send(save) {
-        if (save !== this.#latest) return;
-
-        this.#rawSave = await Account.#read(this.#document);
-
-        if (this.hasUnseenSave) return;
-
-        this.#seen.add(save.last_modified);
-        await this.#document.set(save);
-        this.#rawSave = save;
-    }
-}
-
-export class Conflict {
-    #account;
-
-    constructor(deviceSave, account) {
-        this.deviceSave = deviceSave;
-        this.accountSave = account.saved;
-        this.#account = account;
-    }
-
-    async resolve(save) {
-        new Device().write(save, this.accountSave);
-
-        this.#account.markSaveAsSeen();
-        await this.#account.write(save);
+        return this.#document.set(save);
     }
 }
 
@@ -360,12 +312,12 @@ export class Settings {
 
 export class SaveFile {
     #save;
-    #syncedSave;
+    #lastCloudSave = Promise.resolve();
 
     #device;
     #account;
 
-    constructor({ save, syncedSave, device, account, conflict } = {}) {
+    constructor({ save, device, account, conflict } = {}) {
         const personas = save?.persona ?? ["Orpheus"];
 
         this.compendium = new Compendium(personas, this.#write);
@@ -375,42 +327,40 @@ export class SaveFile {
         this.player = new Player(save, this.#write);
         this.settings = new Settings(save, this.#write);
         this.#save = $state.raw(save);
-        this.#syncedSave = syncedSave;
         this.#device = device;
         this.#account = account;
-        this.conflict = $state(conflict ?? null);
+        this.conflict = $state.raw(conflict ?? null);
     }
 
     static async load() {
         const account = await Account.connect();
         const device = new Device();
         const local = device.read();
-        const syncedSave = device.readSynced();
+        const cloud = account?.saved;
+        const { refreshTimestamp } = device;
 
-        if (!account) return new SaveFile({ save: local, syncedSave, device });
+        if (hasConflict(local, cloud, refreshTimestamp)) {
+            const conflict = { local, cloud };
 
-        const cloud = account.saved;
-
-        if (hasConflict(local, cloud, syncedSave)) {
-            const conflict = new Conflict(local, account);
-
-            return new SaveFile({ save: local, syncedSave, device, conflict });
+            return new SaveFile({ save: local, device, account, conflict });
         }
 
-        const isLocalNewer = isNewer(local, cloud, syncedSave);
-        const save = isLocalNewer ? local : cloud;
+        const save = isNewer(local, cloud, refreshTimestamp) ? local : cloud;
+        const saveFile = new SaveFile({ save, device, account });
 
-        const saveFile = new SaveFile({
-            save,
-            syncedSave: cloud,
-            device,
-            account,
-        });
+        if (cloud) {
+            device.refreshTimestamp = cloud.last_modified;
+            device.write(save);
+        }
 
-        if (save) device.write(save, cloud);
-        if (isLocalNewer) saveFile.#writeToAccount();
+        if (save) saveFile.#queueCloudSave();
 
         return saveFile;
+    }
+
+    resolve(save) {
+        this.#device.refreshTimestamp = this.conflict.cloud.last_modified;
+        this.#device.write(save);
     }
 
     #write = () => {
@@ -424,22 +374,38 @@ export class SaveFile {
             last_modified: now(),
         };
 
-        this.#device?.write(this.#save, this.#syncedSave);
-        this.#writeToAccount();
+        this.#device?.write(this.#save);
+        this.#queueCloudSave();
     };
 
-    async #writeToAccount() {
+    #queueCloudSave() {
         if (!this.#account) return;
 
-        await this.#account.write(this.#save);
+        const cloudSave = () => this.#cloudSave();
 
-        if (this.#account.hasUnseenSave) {
-            this.conflict = new Conflict(this.#save, this.#account);
+        this.#lastCloudSave = this.#lastCloudSave
+            .then(cloudSave)
+            .catch(console.error);
+    }
+
+    async #cloudSave() {
+        const device = this.#device;
+
+        if (this.conflict) return;
+        if (!hasChange(this.#save, device.refreshTimestamp)) return;
+
+        const cloud = await this.#account.read();
+        const local = this.#save;
+
+        if (hasConflict(local, cloud, device.refreshTimestamp)) {
+            this.conflict = { local, cloud };
             return;
         }
 
-        this.#syncedSave = this.#account.saved;
-        this.#device.write(this.#save, this.#syncedSave);
+        await this.#account.write(local);
+
+        device.refreshTimestamp = local.last_modified;
+        device.write(this.#save);
     }
 
     get lastSaved() {
