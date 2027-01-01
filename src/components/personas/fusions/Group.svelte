@@ -5,51 +5,35 @@
     let {
         title,
         intro,
-        recipes: all_recipes,
+        recipes,
         row,
-        listPersonas,
-        levelFilter,
-        partnerFilter = () => true,
-        isSearchable,
-        isDisabled,
+        filterBy,
         ...panel
     } = $props();
 
     const filter = new NameFilter();
 
     function searchFilter(recipe) {
-        return filter.matchesAny(...listPersonas(recipe));
+        return !filterBy || filter.matchesAny(...filterBy(recipe));
     }
-
-    const withinLevel = $derived(all_recipes.filter(levelFilter));
-    const recipes = $derived(withinLevel.filter(partnerFilter));
-
-    const none = $derived.by(() => {
-        if (recipes.length) return "None";
-        if (!withinLevel.length) return "Keep leveling!";
-
-        return "No recipe yet with the Personas you've registered";
-    });
 </script>
 
-<group aria-disabled={isDisabled || undefined} {...panel}>
+<group {...panel}>
     <title>{title}</title>
 
-    {#if !isDisabled}
-        {#if recipes.length}
-            {#if isSearchable}
-                <NameSearch {filter} />
-            {/if}
-
-            {#if intro}
-                <intro>{intro}</intro>
-            {/if}
+    {#if recipes.length}
+        {#if filterBy}
+            <NameSearch {filter} />
         {/if}
 
-        {#each recipes.filter(searchFilter) as recipe (recipe)}
-            {@render row(recipe)}
-        {:else}
-            <none>{none}</none>
-        {/each}
+        {#if intro}
+            <intro>{intro}</intro>
+        {/if}
     {/if}
+
+    {#each recipes.filter(searchFilter) as recipe (recipe)}
+        {@render row(recipe)}
+    {:else}
+        <none>{recipes.length ? "None" : "Keep leveling!"}</none>
+    {/each}
 </group>

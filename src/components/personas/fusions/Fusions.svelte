@@ -1,4 +1,5 @@
 <script>
+    import { untrack } from "svelte";
     import { page } from "$app/state";
 
     import Using from "./Using.svelte";
@@ -10,14 +11,25 @@
 
     const id = $props.id();
 
-    const canFuseWith = $derived(game.canFuseWith(persona));
+    const recipesUsing = $derived(game.recipesUsing(persona));
+    const isComponent = $derived(recipesUsing.length > 0);
 
     let isUsingChosen = $state(false);
 
-    const isUsingShown = $derived(isUsingChosen && canFuseWith);
-
     const showRecipesFor = () => isUsingChosen = false;
-    const showRecipesUsing = () => isUsingChosen = true;
+    const showRecipesUsing = () => {
+        if (isComponent) isUsingChosen = true;
+    };
+
+    const leaveDisabledTab = () => {
+        if (!isComponent) isUsingChosen = false;
+    };
+
+    // Only the next Persona leaves it: a lower level keeps the tab open
+    $effect.pre(() => {
+        persona;
+        untrack(leaveDisabledTab);
+    });
 </script>
 
 <fusions {...panel}>
@@ -25,7 +37,7 @@
         <button
             id="{id}-for"
             role="tab"
-            aria-selected={!isUsingShown}
+            aria-selected={!isUsingChosen}
             onclick={showRecipesFor}
         >
             Fuse me
@@ -34,8 +46,8 @@
         <button
             id="{id}-using"
             role="tab"
-            aria-selected={isUsingShown}
-            disabled={!canFuseWith}
+            aria-selected={isUsingChosen}
+            aria-disabled={!isComponent}
             onclick={showRecipesUsing}
         >
             As a component
@@ -47,15 +59,15 @@
             {persona}
             role="tabpanel"
             aria-labelledby="{id}-for"
-            hidden={isUsingShown}
+            hidden={isUsingChosen}
         />
 
         <Using
-            {persona}
-            role={canFuseWith ? "tabpanel" : "group"}
+            recipes={recipesUsing}
+            role={isComponent ? "tabpanel" : "group"}
             aria-labelledby="{id}-using"
-            hidden={!isUsingShown}
-            isDisabled={!canFuseWith}
+            aria-disabled={!isComponent}
+            hidden={!isUsingChosen}
         />
     {/key}
 </fusions>

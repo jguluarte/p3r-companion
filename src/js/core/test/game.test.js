@@ -309,33 +309,6 @@ describe("a Persona the player can fuse with", () => {
     });
 });
 
-describe("a recipe the player has the partner for", () => {
-    const { omoikane, jackFrost } = fixture;
-    const recipe = { partner: omoikane, result: jackFrost };
-
-    test("has its partner registered", () => {
-        const game = createGame();
-
-        game.compendium.register(omoikane);
-
-        expect(game.hasPartner(recipe)).toBe(true);
-    });
-
-    test("isn't one with its partner not registered", () => {
-        const game = createGame();
-
-        expect(game.hasPartner(recipe)).toBe(false);
-    });
-
-    test("is any with all Personas shown", () => {
-        const game = createGame();
-
-        game.settings.spoilers.shouldShowAllPersonas = true;
-
-        expect(game.hasPartner(recipe)).toBe(true);
-    });
-});
-
 describe("the recipes using a Persona with an unmet prerequisite", () => {
     test("hold each partner with their result", () => {
         const { raw, omoikane, jackFrost } = fixture;

@@ -85,9 +85,19 @@ export class Game {
     canFuseWith = (persona) =>
         this.canFuse(persona) || this.compendium.has(persona);
 
-    hasPartner = ({ partner }) =>
-        this.settings.spoilers.shouldShowAllPersonas ||
-        this.compendium.has(partner);
+    formulaFor = (persona) =>
+        this.compendium
+            .formulaFor(persona)
+            .filter((ingredients) => ingredients.every(this.canFuseWith));
+
+    recipesUsing = (persona) => {
+        if (!this.canFuseWith(persona)) return [];
+
+        return this.compendium
+            .recipesUsing(persona)
+            .filter(({ partner }) => this.canFuseWith(partner))
+            .filter(({ result }) => this.canFuse(result));
+    };
 
     #meets = {
         level: this.hasReachedLevel,

@@ -575,10 +575,6 @@ main {
                 display: none;
             }
 
-            [aria-disabled="true"] title {
-                opacity: $disabled-opacity;
-            }
-
             search-field {
                 position: sticky;
                 top: -$search-inset;
@@ -623,6 +619,16 @@ main {
                     padding-top: $panel-inset;
 
                     @include section-label;
+                }
+
+                group[aria-disabled="true"] {
+                    title {
+                        opacity: $disabled-opacity;
+                    }
+
+                    none {
+                        display: none;
+                    }
                 }
             }
         }

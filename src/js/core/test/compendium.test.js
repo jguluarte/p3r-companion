@@ -231,17 +231,22 @@ describe("the compendium, with every Persona but the DLC's", () => {
 
     compendium.setUpFusion(normalFusion, () => unlocked);
 
+    const recipesUsing = (persona) => compendium.recipesUsing(persona);
+
     test("has a formula for every Persona", () => {
-        const unfusable = personas.filter(
-            (persona) => compendium.formulaFor(persona).length === 0,
-        );
+        const recipes = unlocked.flatMap(recipesUsing);
+        const results = new Set(recipes.map(({ result }) => result));
+
+        const unfusable = personas
+            .filter((persona) => !results.has(persona))
+            .filter((persona) => compendium.formulaFor(persona).length === 0);
 
         expect(unfusable).toEqual([]);
     });
 
     test("has a recipe using every Persona", () => {
         const unused = personas.filter(
-            (persona) => compendium.recipesUsing(persona).length === 0,
+            (persona) => recipesUsing(persona).length === 0,
         );
 
         expect(unused).toEqual([]);

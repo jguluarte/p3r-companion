@@ -45,7 +45,6 @@
         save: {
             player_level: 12,
             owned_dlc: [fixture.arsene.prerequisites.dlc],
-            persona: ["Orpheus", "Slime"],
         },
     };
     const jackFrostRegistered = {
@@ -77,6 +76,14 @@
 
         findTab("Fusion").click();
         findTab("As a component").click();
+    }
+
+    async function lowerLevelAsAComponent({ canvas }) {
+        chooseAsAComponent({ canvas });
+
+        const name = "Lower your level";
+
+        await userEvent.click(canvas.getByRole("button", { name }));
     }
 
     async function showsEveryStat({ canvas, canvasElement }) {
@@ -168,6 +175,15 @@
     parameters={ownedArseneAtLevel12}
     beforeEach={prepareGame({ arcanaChart })}
     play={chooseAsAComponent}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="player.level--; !game.recipesUsing(arsene).length;"
+    args={{ name: fixture.arsene.name }}
+    parameters={ownedArseneAtLevel12}
+    beforeEach={prepareGame({ arcanaChart })}
+    play={lowerLevelAsAComponent}
     decorators={[defaultViewport]}
 />
 

@@ -51,6 +51,12 @@
             await expect(title).toShareBaselineWith(fuseMe);
         }
 
+        async test_nothing_shows_under_the_title() {
+            const none = domSearch(this.asAComponent, "none");
+
+            await expect(none).not.toBeVisible();
+        }
+
         async test_title_is_clear_of_the_borders() {
             const title = document.createRange();
             title.selectNodeContents(domSearch(this.asAComponent, "title"));
