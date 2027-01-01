@@ -22,6 +22,7 @@ export class Game {
         saveFile = new SaveFile(),
     } = {}) {
         this.allDLC = everyDLC();
+        this.allPersonas = personas;
         this.#rankUpsByArcana = Map.groupBy(bondRankUps ?? [], byArcana);
         this.compendium = saveFile.compendium;
         this.activities = saveFile.activities;

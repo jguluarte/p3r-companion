@@ -8,30 +8,45 @@
     } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
+    import Group from "@components/filters/Group.svelte";
     import NameSearch from "@components/NameSearch.svelte";
     import SkillList from "@components/skills/SkillList.svelte";
+    import FilterList from "@components/filters/FilterList.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
+    import FilterSummary from "@components/filters/FilterSummary.svelte";
+    import {
+        CostFilter,
+        TypeFilter,
+    } from "@components/filters/any-filter.svelte.js";
 
     let { data } = $props();
 
-    let type = $state("");
     let sort = $state({ column: SKILL_COLUMN.name, direction: SORT.ascending });
 
-    const filter = new NameFilter();
-    const searchFilter = (skill) => filter.matchesAny(skill);
+    const nameFilter = new NameFilter();
+    const type = new TypeFilter();
+    const cost = new CostFilter();
 
-    // happy-dom's :checked skips options, so a bound select can't be tested
-    const chooseType = (event) => (type = event.target.value);
-    const typeFilter = (skill) => !type || skill.type === type;
+    const filters = [nameFilter, type, cost];
+    const isFound = (skill) => filters.every((f) => f.matches(skill));
 
-    // Keeps the search, type and sort when the browser's back or forward
+    let filterList;
+    const openFilterList = (event) => filterList.open(event);
+
+    // Keeps the filters and sort when the browser's back or forward
     // returns to this page, since the page's component is recreated on each
     // visit.
     export const snapshot = {
-        capture: () => ({ text: filter.text, type, sort }),
+        capture: () => ({
+            text: nameFilter.text,
+            types: [...type.chosen],
+            costs: [...cost.chosen],
+            sort,
+        }),
         restore: (saved) => {
-            filter.text = saved.text;
-            type = saved.type;
+            nameFilter.text = saved.text;
+            saved.types.forEach((choice) => type.chosen.add(choice));
+            saved.costs.forEach((choice) => cost.chosen.add(choice));
             sort = saved.sort;
         },
     };
@@ -64,11 +79,13 @@
         return (isReversed ? -compared : compared) || byName(a, b);
     }
 
+    const isSpent = (resource) =>
+        data.game.skills.some((skill) => cost.describes(skill, resource));
+
+    const spentResources = $derived(resources.filter(isSpent));
+
     const skills = $derived(
-        data.game.skills
-            .filter(typeFilter)
-            .filter(searchFilter)
-            .sort(inSortOrder),
+        data.game.skills.filter(isFound).sort(inSortOrder),
     );
 </script>
 
@@ -77,19 +94,25 @@
 <section>
     <header>Skills</header>
 
+    <FilterList bind:this={filterList} found={skills.length}>
+        <NameSearch filter={nameFilter} />
+
+        <Group filter={type} choices={skillTypes}>
+            {#snippet choice(skillType)}
+                <type data-type={skillType}>{skillType}</type>
+            {/snippet}
+        </Group>
+
+        <Group filter={cost} choices={spentResources}>
+            {#snippet choice(resource)}
+                <resource>{resource}</resource>
+            {/snippet}
+        </Group>
+    </FilterList>
+
     <SkillList {skills} bind:sort>
         {#snippet search()}
-            <NameSearch {filter} />
-
-            <dropdown>
-                <select aria-label="Type" value={type} onchange={chooseType}>
-                    <option value="">All types</option>
-
-                    {#each skillTypes as skillType (skillType)}
-                        <option value={skillType}>{skillType}</option>
-                    {/each}
-                </select>
-            </dropdown>
+            <FilterSummary {filters} open={openFilterList} />
         {/snippet}
     </SkillList>
 </section>

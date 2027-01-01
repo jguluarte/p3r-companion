@@ -8,8 +8,6 @@
 
 $tray-width: 380px;
 
-$group-gap: 16px;
-
 app-header {
     button.settings {
         $drawing-size: 22px;
@@ -45,80 +43,26 @@ app-header {
     }
 
     settings {
-        $screen-margin: 8px;
-        $header-gap: 6px;
-
         $header-height: 100%;
-        $room-under-header: calc(100dvh - $header-height - $header-gap);
+        $room-under-header: calc(100dvh - $header-height - $tray-header-gap);
 
         position: absolute;
         z-index: $overlay-layer;
-        top: calc($header-height + $header-gap);
-        left: $screen-margin;
-        display: flex;
-        flex-direction: column;
-        width: min($tray-width, 100vw - 2 * $screen-margin);
-        max-height: calc($room-under-header - $screen-margin);
+        top: calc($header-height + $tray-header-gap);
+        left: $tray-screen-margin;
+        width: min($tray-width, 100vw - 2 * $tray-screen-margin);
+        max-height: calc($room-under-header - $tray-screen-margin);
 
-        @include tray;
+        @include control-tray;
 
         &[hidden] {
             display: none;
-        }
-
-        heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px $tray-inset 0;
-
-            button {
-                padding: 0 8px;
-
-                @include text-button;
-            }
-        }
-
-        contents {
-            display: block;
-            padding: 0 $tray-inset $tray-inset;
-            overflow: auto;
-            overscroll-behavior: contain;
-        }
-
-        h2 {
-            margin: 0;
-
-            @include tray-title;
         }
 
         dlc,
         spoilers,
         completed-activities {
             display: block;
-
-            header {
-                margin-top: $group-gap;
-
-                @include section-label;
-            }
-
-            label {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-                min-height: $row-height;
-                padding-block: $row-inset;
-
-                border-bottom: $hairline;
-                cursor: pointer;
-
-                &:has(:disabled) {
-                    cursor: default;
-                    color: COLOR.$text-faint;
-                }
-            }
         }
 
         spoilers label + label {
@@ -159,10 +103,6 @@ app-header {
                 @include figures($font-size-compact);
                 color: COLOR.$text;
             }
-        }
-
-        [role="switch"] {
-            @include toggle-switch;
         }
     }
 }

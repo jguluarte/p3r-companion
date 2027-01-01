@@ -1,6 +1,7 @@
 const { test, expect, devices } = require("@playwright/test");
 
 const { reachLevel } = require("./reach-level.cjs");
+const { openFilters, closeFilters } = require("./filters.cjs");
 
 test.describe("a new game", () => {
     test.beforeEach(async ({ page }) => {
@@ -58,7 +59,7 @@ test.describe("a new game", () => {
         const firstDay = page.locator("month day date").first();
         const firstActivity = page.locator("activity").first();
         const personas = page.getByRole("link", { name: "Personas" });
-        const search = page.getByRole("searchbox");
+        const search = page.getByRole("searchbox", { name: "Filter by name" });
         const lastPersona = page.locator("persona-list > persona").last();
         const scrollTop = () => page.evaluate(() => scrollY);
 
@@ -67,7 +68,9 @@ test.describe("a new game", () => {
         await expect(firstDay).toHaveText("4/9");
 
         await personas.click();
+        await openFilters(page);
         await search.fill("a");
+        await closeFilters(page);
         await lastPersona.scrollIntoViewIfNeeded();
         await expect.poll(scrollTop).toBeGreaterThan(0);
 
@@ -75,8 +78,10 @@ test.describe("a new game", () => {
         await personas.click();
 
         await expect.poll(scrollTop).toBe(0);
+        await openFilters(page);
         await expect(search).toHaveValue("a");
 
+        await closeFilters(page);
         await page.getByRole("link", { name: "Schedule" }).click();
         await expect(firstDay).toHaveText("4/9");
     });

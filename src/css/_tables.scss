@@ -1,9 +1,15 @@
 @use "colors" as COLOR;
 @use "layout" as *;
-@use "widths" as WIDTHS;
-@use "heights" as HEIGHTS;
 @use "type" as *;
 @use "surfaces" as *;
+@use "controls" as *;
+@use "arcana" as *;
+@use "icons" as *;
+
+$sort-arrow-size: 12px;
+$sort-arrow-gap: 4px;
+
+$head-inset: 3 * $highlight;
 
 :is(persona-list, skill-list) columns {
     position: sticky;
@@ -17,30 +23,39 @@
 
     border-bottom: $rule;
 
-    @include wider-than(WIDTHS.$tablet) {
-        @include taller-than(HEIGHTS.$phone-wide) {
-            &:has(+ search) {
-                border-bottom: none;
-            }
+    [role="columnheader"] button {
+        display: flex;
+        align-items: center;
+        gap: $sort-arrow-gap;
+
+        margin-inline: -$head-inset;
+        padding: 0 $head-inset;
+
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        color: inherit;
+
+        background: none;
+        border: 0;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("sort-none"), $sort-arrow-size);
         }
     }
-}
 
-@mixin column-filters {
-    align-items: center;
-    background: COLOR.$background;
+    [aria-sort] button {
+        color: COLOR.$text-bright;
+    }
 
-    order: -1;
+    [aria-sort="ascending"] button::after {
+        mask-image: icon-file("sort-asc");
+    }
 
-    @include wider-than(WIDTHS.$tablet) {
-        @include taller-than(HEIGHTS.$phone-wide) {
-            order: 0;
-            position: sticky;
-            top: calc(var(--header-height) + $touch-target);
-            z-index: $sticky-layer;
-
-            border-bottom: $rule;
-        }
+    [aria-sort="descending"] button::after {
+        mask-image: icon-file("sort-desc");
     }
 }
 
@@ -65,6 +80,27 @@
 
     &:not(:last-child) {
         border-bottom: $hairline;
+    }
+}
+
+hidden {
+    @include standard-grid;
+    @include table-row;
+
+    &::before {
+        content: "";
+        grid-column: card;
+
+        @include small-card;
+        @include card-back(4px, COLOR.$line-strong);
+    }
+
+    button {
+        grid-column: name / -1;
+        justify-self: start;
+        padding: 0;
+
+        @include text-button;
     }
 }
 

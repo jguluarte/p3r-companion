@@ -114,6 +114,68 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
+$group-gap: 16px;
+
+@mixin control-tray {
+    display: flex;
+    flex-direction: column;
+
+    @include tray;
+
+    heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px $tray-inset 0;
+
+        button {
+            padding: 0 8px;
+
+            @include text-button;
+        }
+    }
+
+    h2 {
+        margin: 0;
+
+        @include tray-title;
+    }
+
+    contents {
+        display: block;
+        padding: 0 $tray-inset $tray-inset;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    header {
+        margin-top: $group-gap;
+
+        @include section-label;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: $row-height;
+        padding-block: $row-inset;
+
+        border-bottom: $hairline;
+        cursor: pointer;
+
+        &:has(:disabled) {
+            cursor: default;
+            color: COLOR.$text-faint;
+        }
+    }
+
+    [role="switch"] {
+        @include toggle-switch;
+    }
+}
+
 @mixin text-button {
     @include underline;
     font-weight: 500;
@@ -187,23 +249,5 @@ $input-margin: calc(($touch-target - $input-height) / 2);
             color: COLOR.$text-dim;
             cursor: pointer;
         }
-    }
-}
-
-@mixin dropdown {
-    $chevron-size: 12px;
-
-    @include icon-field("chevron-down", $chevron-size);
-
-    &::after {
-        justify-self: end;
-        margin-right: $input-inset;
-        color: COLOR.$text-dim;
-    }
-
-    select {
-        @include input-box;
-        padding-right: calc(2 * $input-inset + $chevron-size);
-        cursor: pointer;
     }
 }

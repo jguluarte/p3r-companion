@@ -48,6 +48,7 @@ export const SKILL_TYPE = constantFromList([
 export const RESOURCE = constantFromList(strList("sp hp theurgy"));
 
 export const SKILL_COLUMN = constantFromList(strList("name type cost"));
+export const PERSONA_COLUMN = constantFromList(strList("level name arcana"));
 
 // a sort's direction, in aria-sort's words
 export const SORT = constantFromList(strList("ascending descending"));
