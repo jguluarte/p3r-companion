@@ -221,26 +221,40 @@
             const element = domSearch(this.canvasElement, "identity > header");
 
             this.header = new Header(element);
-            this.beforeEditing = this.measure();
+            this.stats = domSearch(this.canvasElement, "stats");
 
-            await userEvent.click(domSearch(this.canvasElement, ".edit"));
-        }
-
-        measure() {
             const { card, name, arcana, level, heartItem } = this.header;
-            const stats = domSearch(this.canvasElement, "stats");
-            const pressed = domSearch(this.canvasElement, ".edit, .save");
+            const gear = domSearch(this.canvasElement, ".edit");
 
-            const { left, top, height } = level.getBoundingClientRect();
-            const boxes = [card, name, arcana, heartItem, stats, pressed].map(
-                (element) => element.getBoundingClientRect().toJSON(),
-            );
+            this.beforeEditing = {
+                card: card.getBoundingClientRect(),
+                name: name.getBoundingClientRect(),
+                arcana: arcana.getBoundingClientRect(),
+                level: level.getBoundingClientRect(),
+                heartItem: heartItem.getBoundingClientRect(),
+                stats: this.stats.getBoundingClientRect(),
+                gear: gear.getBoundingClientRect(),
+            };
 
-            return { boxes, level: { left, top, height } };
+            await userEvent.click(gear);
+
+            this.save = domSearch(this.canvasElement, ".save");
+            this.cancel = domSearch(this.canvasElement, ".cancel");
         }
 
         async test_nothing_moves_when_editing_starts() {
-            await expect(this.measure()).toEqual(this.beforeEditing);
+            const { beforeEditing, header, stats } = this;
+
+            await expect(header.card).toBeAt(beforeEditing.card);
+            await expect(header.name).toBeAt(beforeEditing.name);
+            await expect(header.arcana).toBeAt(beforeEditing.arcana);
+            await expect(header.level).toBeAt(beforeEditing.level);
+            await expect(header.heartItem).toBeAt(beforeEditing.heartItem);
+            await expect(stats).toBeAt(beforeEditing.stats);
+        }
+
+        async test_save_takes_the_place_of_the_gear() {
+            await expect(this.save).toBeAt(this.beforeEditing.gear);
         }
 
         async test_page_fits_the_screen() {
@@ -248,14 +262,15 @@
         }
 
         async test_cancel_is_beside_save() {
-            const controls = domSearch(this.canvasElement, "controls");
-            const [save, cancel] = controls.children;
-
-            await expect(cancel).toBeAdjacentTo(save);
-            await expect(cancel).toBeHoverable();
+            await expect(this.cancel).toBeAdjacentTo(this.save);
         }
 
-        async test_header_parts_have_their_own_space() {
+        async test_save_and_cancel_can_be_pressed() {
+            await expect(this.save).toBeHoverable();
+            await expect(this.cancel).toBeHoverable();
+        }
+
+        async test_card_name_and_profile_have_their_own_space() {
             const { card, name, profile } = this.header;
 
             await expectDiscreteBoundaries(card, name, ...profile.children);
@@ -269,10 +284,9 @@
     class ComputerEditingTestCase extends EditingTestCase {
         async test_version_is_above_save() {
             const version = domSearch(this.canvasElement, "version > name");
-            const save = domSearch(this.canvasElement, ".save");
 
-            await expect(save).toBeBelow(version);
-            await expect(save).leftAlignedWith(version);
+            await expect(this.save).toBeBelow(version);
+            await expect(this.save).leftAlignedWith(version);
         }
     }
 

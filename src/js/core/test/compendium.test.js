@@ -102,12 +102,10 @@ describe("the compendium's copy of a Persona", () => {
         expect(compendium.getDraft(jackFrost)).toBeUndefined();
     });
 
-    test("keeps its level once its draft is dropped", () => {
+    test("has no draft once that's dropped", () => {
         compendium.startDraft(jackFrost);
-        compendium.getDraft(jackFrost).level = 12;
         compendium.dropDraft(jackFrost);
 
-        expect(compendium.get(jackFrost).level).toBe(8);
         expect(compendium.getDraft(jackFrost)).toBeUndefined();
     });
 

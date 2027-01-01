@@ -313,6 +313,21 @@ expect.extend({
         };
     },
 
+    toBeAt(element, place) {
+        const box = new Box(element);
+
+        const fromLeft = box.left - place.left;
+        const fromTop = box.top - place.top;
+
+        const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
+        const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
+
+        return {
+            pass: Math.hypot(fromLeft, fromTop) <= HALF_PIXEL,
+            message: () => `${box.name} is ${across} and ${down} its place`,
+        };
+    },
+
     toShareBaselineWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);

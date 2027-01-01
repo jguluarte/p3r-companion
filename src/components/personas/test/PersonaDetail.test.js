@@ -664,6 +664,8 @@ describe("registering a Persona from its page", () => {
 });
 
 describe("editing a Persona's level from its page", () => {
+    const escape = { key: "Escape" };
+
     const queryButton = (name) => screen.queryByRole("button", { name });
     const readLevel = (detail) => detail.querySelector("level value");
 
@@ -710,17 +712,39 @@ describe("editing a Persona's level from its page", () => {
         expect(queryButton("Edit")).toBeTruthy();
     });
 
-    test("is cancelled by Escape", async () => {
+    test("is cancelled by Escape with nothing focused", async () => {
         register(fixture.jackFrost);
 
         const detail = renderDetail(fixture.jackFrost);
 
         await press("Edit");
         await press("Raise the level");
-        await fireEvent.keyDown(document.body, { key: "Escape" });
+        await fireEvent.keyDown(document.body, escape);
 
         expect(readLevel(detail).textContent).toBe("8");
         expect(queryButton("Edit")).toBeTruthy();
+    });
+
+    test("is cancelled by Escape in the level", async () => {
+        register(fixture.jackFrost);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await fireEvent.keyDown(screen.getByRole("textbox"), escape);
+
+        expect(queryButton("Edit")).toBeTruthy();
+    });
+
+    test("goes on after Escape in a fusion list's filter", async () => {
+        register(fixture.jackFrost);
+
+        const recipes = await renderRecipes(fixture.jackFrost);
+        const filter = within(recipes).getByRole("searchbox");
+
+        await press("Edit");
+        await fireEvent.keyDown(filter, escape);
+
+        expect(queryButton("Save")).toBeTruthy();
     });
 });
 

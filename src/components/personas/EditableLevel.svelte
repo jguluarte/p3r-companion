@@ -33,7 +33,7 @@
             aria-label="Level"
             inputmode="numeric"
             value={draft.level}
-            onfocus={selectText}
+            onclick={selectText}
             onchange={enterLevel}
         />
 

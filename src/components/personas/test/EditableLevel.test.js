@@ -57,6 +57,15 @@ describe("a draft's level", () => {
 });
 
 describe("a draft's level, typed", () => {
+    test("replaces the whole number once that's pressed", async () => {
+        editAtLevel(12);
+
+        await fireEvent.click(getLevel());
+
+        expect(getLevel().selectionStart).toBe(0);
+        expect(getLevel().selectionEnd).toBe(2);
+    });
+
     test("is the number entered", async () => {
         const draft = editAtLevel(12);
 
