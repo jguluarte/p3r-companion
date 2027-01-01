@@ -46,6 +46,18 @@ export class PersonaCopy {
         this.level = level;
     }
 
+    matches({ level, stats, moves }) {
+        const hasStat = ([stat, value]) => this.stats.get(stat) === value;
+        const knows = (move) => this.knows(move);
+
+        const isSameLevel = this.level === level;
+        const hasSameStats = [...stats].every(hasStat);
+        const hasSameMoves =
+            this.moves.length === moves.length && moves.every(knows);
+
+        return isSameLevel && hasSameStats && hasSameMoves;
+    }
+
     get saved() {
         return {
             level: this.level,

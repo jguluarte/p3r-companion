@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
+import { STAT } from "@constants";
 import { jackFrost } from "@js/persona/test/fixtures.js";
 import { PersonaCopy } from "@js/persona/copy.svelte.js";
 
@@ -99,6 +100,54 @@ describe("a copy's level", () => {
 
             expect(copy.moves).toEqual(["Bufu", "Pulinpa", "Dia"]);
         });
+    });
+});
+
+describe("a copy matches another", () => {
+    let copy;
+    let other;
+
+    beforeEach(() => {
+        copy = PersonaCopy.fromDefault(jackFrost);
+        other = PersonaCopy.fromDefault(jackFrost);
+    });
+
+    test("with the same level, stats and moves", () => {
+        expect(copy.matches(other)).toBe(true);
+    });
+
+    test("with the same moves in another order", () => {
+        other.forget("Bufu");
+        other.learn("Bufu");
+
+        expect(other.moves).toEqual(["Pulinpa", "Bufu"]);
+        expect(copy.matches(other)).toBe(true);
+    });
+
+    test("unless its level is different", () => {
+        other.level = 9;
+
+        expect(copy.matches(other)).toBe(false);
+    });
+
+    test("unless one of its stats is different", () => {
+        other.stats.set(STAT.magic, 20);
+
+        expect(copy.matches(other)).toBe(false);
+    });
+
+    test("unless one of its moves is different", () => {
+        other.forget("Bufu");
+        other.learn("Dia");
+
+        expect(copy.matches(other)).toBe(false);
+    });
+
+    test("unless one of them has a move more", () => {
+        other.learn("Dia");
+
+        expect(copy.matches(other)).toBe(false);
+        expect(other.matches(copy)).toBe(false);
     });
 });
 

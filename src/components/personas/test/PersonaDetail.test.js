@@ -814,6 +814,97 @@ describe("adding a Persona to the party from its page", () => {
     });
 });
 
+describe("taking a Persona out of the party from its page", () => {
+    const { jackFrost } = fixture;
+
+    const isInParty = () => page.data.game.party.has(jackFrost);
+    const findQuestion = () =>
+        screen.queryByRole("dialog", { name: "Remove from party?" });
+
+    function addAtLevel(level) {
+        const { compendium, party } = page.data.game;
+        const registered = PersonaCopy.fromDefault(jackFrost);
+        const copy = PersonaCopy.fromDefault(jackFrost);
+
+        registered.level = 12;
+        copy.level = level;
+
+        compendium.register(jackFrost, registered);
+        party.add(jackFrost, copy);
+    }
+
+    afterEach(() => localStorage.clear());
+
+    test("asks nothing when it matches the default version", async () => {
+        addAtLevel(8);
+        renderPage(jackFrost);
+
+        await press("In the party");
+
+        expect(findQuestion()).toBeNull();
+        expect(isInParty()).toBe(false);
+    });
+
+    test("asks nothing when it matches the compendium's", async () => {
+        addAtLevel(12);
+        renderPage(jackFrost);
+
+        await press("In the party");
+
+        expect(findQuestion()).toBeNull();
+        expect(isInParty()).toBe(false);
+    });
+
+    describe("when it matches neither", () => {
+        beforeEach(() => addAtLevel(20));
+        beforeEach(() => renderPage(jackFrost));
+        beforeEach(() => press("In the party"));
+
+        test("asks first", () => {
+            expect(findQuestion().open).toBe(true);
+            expect(isInParty()).toBe(true);
+        });
+
+        test("takes it out once confirmed", async () => {
+            await press("Remove");
+
+            expect(findQuestion()).toBeNull();
+            expect(isInParty()).toBe(false);
+        });
+
+        test("keeps it once declined by a tap outside", async () => {
+            await fireEvent.click(document.querySelector("dialog overlay"));
+
+            expect(findQuestion()).toBeNull();
+            expect(isInParty()).toBe(true);
+        });
+    });
+
+    describe("with a draft that matches neither", () => {
+        beforeEach(async () => {
+            const { party } = page.data.game;
+
+            addAtLevel(12);
+            party.startDraft(jackFrost);
+            party.draftOf(jackFrost).level = 20;
+
+            renderPage(jackFrost);
+            await press("In the party");
+        });
+
+        test("asks first", () => {
+            expect(findQuestion().open).toBe(true);
+            expect(isInParty()).toBe(true);
+        });
+
+        test("keeps the draft when Escape closes the question", async () => {
+            await fireEvent.keyDown(findQuestion(), { key: "Escape" });
+
+            expect(page.data.game.party.draftOf(jackFrost).level).toBe(20);
+        });
+    });
+});
+
 describe("a Persona's recipes", () => {
     describe("with Pixie and Omoikane registered", () => {
         beforeEach(() => register(fixture.pixie, fixture.omoikane));

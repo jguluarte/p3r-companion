@@ -11,6 +11,7 @@
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
+    import Question from "./Question.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import * as editable from "./editable/index.js";
     import CompendiumCard from "./CompendiumCard.svelte";
@@ -79,7 +80,7 @@
     const cancel = () => holder.dropDraft(persona);
 
     function cancelOnEscape(event) {
-        const isUnhandled = !event.defaultPrevented;
+        const isUnhandled = !event.defaultPrevented && !isAskingToLeave;
 
         if (isEditing && event.key === "Escape" && isUnhandled) cancel();
     }
@@ -98,7 +99,21 @@
         party.remove(persona);
     }
 
-    const toggleParty = $derived(isInParty ? leaveParty : joinParty);
+    let isAskingToLeave = $state(false);
+
+    function askToLeaveParty() {
+        const inParty = party.draftOf(persona) ?? party.get(persona);
+
+        const isDefault = inParty.matches(PersonaCopy.fromDefault(persona));
+        const isRegistered = inParty.matches(compendium.get(persona));
+
+        if (isDefault || isRegistered) leaveParty();
+        else isAskingToLeave = true;
+    }
+
+    const closeQuestion = () => isAskingToLeave = false;
+
+    const toggleParty = $derived(isInParty ? askToLeaveParty : joinParty);
 </script>
 
 <svelte:document onkeydown={cancelOnEscape} />
@@ -260,3 +275,12 @@
         {/if}
     {/if}
 </persona>
+
+{#if isAskingToLeave}
+    <Question
+        text="Remove from party?"
+        answer="Remove"
+        onanswer={leaveParty}
+        onclose={closeQuestion}
+    />
+{/if}

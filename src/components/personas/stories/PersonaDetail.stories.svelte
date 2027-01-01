@@ -119,12 +119,34 @@
     partyCopy.stats.set(STAT.magic, 19);
     partyCopy.forget("Dia");
 
-    function addPartyCopy(context) {
+    function addToParty(context, copy) {
         const { party } = context.parameters.page.data.game;
 
-        party.add(fixture.jackFrost, partyCopy);
+        party.add(fixture.jackFrost, copy);
 
         return registerEditedCopy(context);
+    }
+
+    const addPartyCopy = (context) => addToParty(context, partyCopy);
+    const addEditedCopy = (context) => addToParty(context, editedCopy);
+
+    const findRibbon = ({ canvas }) =>
+        canvas.getByRole("button", { name: "In the party" });
+
+    async function askToLeaveParty(context) {
+        await userEvent.click(findRibbon(context));
+
+        const question = { name: "Remove from party?" };
+        const popup = context.canvas.getByRole("dialog", question);
+
+        await expect(popup).toBeVisible();
+    }
+
+    async function leaveParty(context) {
+        await userEvent.click(findRibbon(context));
+
+        await expect(context.canvas.queryByRole("dialog")).toBeNull();
+        await expect(findRibbon(context)).not.toBePressed();
     }
 
     const personas = Persona.everyFromYAML(personasYaml);
@@ -348,6 +370,20 @@
     name="party.has(jackFrost) && version === 'Party'"
     beforeEach={addPartyCopy}
     play={showPartyVersion}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="party.remove(jackFrost) && partyCopy.level !== editedCopy.level"
+    beforeEach={addPartyCopy}
+    play={askToLeaveParty}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="party.remove(jackFrost) && partyCopy.matches(editedCopy)"
+    beforeEach={addEditedCopy}
+    play={leaveParty}
     decorators={[defaultViewport]}
 />
 
