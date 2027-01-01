@@ -80,13 +80,24 @@
     editedCopy.learn("Mabufu");
     editedCopy.learn("Dia");
 
-    function registerEditedCopy({ parameters }) {
+    const fullCopy = new PersonaCopy(editedCopy.saved);
+
+    fullCopy.learn("Sonic Punch");
+    fullCopy.learn("Freeze Boost");
+    fullCopy.learn("Agi");
+    fullCopy.learn("Zio");
+
+    function registerCopy({ parameters }, copy) {
         const { compendium } = parameters.page.data.game;
 
-        compendium.register(fixture.jackFrost, editedCopy);
+        compendium.dropDraft(fixture.jackFrost);
+        compendium.register(fixture.jackFrost, copy);
 
         return () => compendium.unregister(fixture.jackFrost);
     }
+
+    const registerEditedCopy = (context) => registerCopy(context, editedCopy);
+    const registerFullCopy = (context) => registerCopy(context, fullCopy);
 
     function learnSonicPunchInDraft(context) {
         const { compendium } = context.parameters.page.data.game;
@@ -134,6 +145,31 @@
         const { name } = fixture.jackFrost;
 
         await userEvent.click(canvas.getByRole("button", { name }));
+    }
+
+    async function raiseLevel({ canvas }) {
+        const raise = { name: "Raise level" };
+
+        await userEvent.click(await canvas.findByRole("button", raise));
+    }
+
+    const findKnown = ({ canvas }) =>
+        canvas.getByRole("status", { name: "Moves known" });
+
+    async function learnIceBoost(context) {
+        await raiseLevel(context);
+
+        await expect(findKnown(context)).toHaveTextContent("5 / 8");
+    }
+
+    async function learnIceBoostWithoutSpace(context) {
+        await raiseLevel(context);
+
+        const known = findKnown(context);
+        const save = { name: "Save changes" };
+
+        await expect(known).toHaveTextContent("Too many moves 9 / 8");
+        await expect(context.canvas.getByRole("button", save)).toBeDisabled();
     }
 
     async function expectVersion({ canvas }, version) {
@@ -276,6 +312,24 @@
 <Story
     name="draft.learn(sonicPunch);"
     beforeEach={learnSonicPunchInDraft}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="draft.changeLevel(13) && draft.canLearn"
+    args={{ editing: true }}
+    template={renderEditablePage}
+    beforeEach={registerEditedCopy}
+    play={learnIceBoost}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="draft.changeLevel(13) && draft.hasTooManyMoves"
+    args={{ editing: true }}
+    template={renderEditablePage}
+    beforeEach={registerFullCopy}
+    play={learnIceBoostWithoutSpace}
     decorators={[defaultViewport]}
 />
 

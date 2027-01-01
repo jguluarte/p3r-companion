@@ -27,6 +27,7 @@ import {
 import { dlcWithId } from "@js/dlc/dlc.js";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
+import { PersonaCopy } from "@js/persona/copy.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import * as schedule from "@js/schedule/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
@@ -674,6 +675,95 @@ describe("registering a Persona from its page", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
         expect(within(header).queryByRole("button")).toBeNull();
+    });
+});
+
+describe("editing a Persona's level", () => {
+    afterEach(() => localStorage.clear());
+
+    const openLevel = () => screen.getByRole("textbox", { name: "level" });
+
+    const typeLevel = (level) =>
+        fireEvent.change(openLevel(), { target: { value: level } });
+
+    const findMove = (name) => screen.getByText(name).closest("move");
+
+    async function editWithMoves(moves) {
+        const { compendium } = page.data.game;
+        const { level, stats } = fixture.jackFrost;
+        const copy = new PersonaCopy({ level, stats, moves });
+
+        compendium.register(fixture.jackFrost, copy);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+    }
+
+    describe("with space for the move it reaches", () => {
+        beforeEach(() => editWithMoves(["Bufu", "Pulinpa"]));
+
+        test("learns the move, not yet saved", async () => {
+            await typeLevel(10);
+
+            const mabufu = within(findMove("Mabufu"));
+            const known = within(screen.getByRole("status"));
+
+            expect(mabufu.getByText("Learned")).toBeTruthy();
+            expect(known.getByText("3 / 8")).toBeTruthy();
+        });
+
+        test("waits for the whole number to be typed", async () => {
+            await fireEvent.input(openLevel(), { target: { value: "1" } });
+            await fireEvent.input(openLevel(), { target: { value: "13" } });
+
+            expect(screen.queryByText("Learned")).toBeNull();
+
+            await fireEvent.change(openLevel());
+
+            expect(screen.getAllByText("Learned")).toHaveLength(4);
+        });
+
+        test("can be saved", async () => {
+            await typeLevel(10);
+            await press("Save changes");
+
+            const { moves } = page.data.game.compendium.get(fixture.jackFrost);
+
+            expect(moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
+        });
+    });
+
+    describe("without space for the move it reaches", () => {
+        const others = ["Dia", "Zio", "Agi", "Garu", "Kouha", "Eiha"];
+
+        beforeEach(() => editWithMoves(["Bufu", "Pulinpa", ...others]));
+        beforeEach(() => typeLevel(10));
+
+        test("warns there are too many moves", () => {
+            const known = within(screen.getByRole("status"));
+
+            expect(known.getByText("Too many moves")).toBeTruthy();
+            expect(known.getByText("9 / 8")).toBeTruthy();
+        });
+
+        test("can't be saved until a move is taken out", async () => {
+            const save = screen.getByRole("button", { name: "Save changes" });
+            const dia = screen.getByRole("checkbox", { name: "Dia" });
+
+            expect(save.disabled).toBe(true);
+
+            await fireEvent.click(dia);
+
+            expect(save.disabled).toBe(false);
+            expect(screen.queryByText("Too many moves")).toBeNull();
+        });
+    });
+
+    test("keeps the version's name on the wide card", async () => {
+        setWideLayout(true);
+        await editWithMoves(["Bufu", "Pulinpa"]);
+
+        expect(screen.getByText("Compendium")).toBeTruthy();
     });
 });
 

@@ -47,6 +47,16 @@
 </script>
 
 <Moveset {persona} {copy} {registered} {offered}>
+    {#snippet known()}
+        <known role="status" aria-label="Moves known">
+            {#if copy.hasTooManyMoves}
+                <warning>Too many moves</warning>
+            {/if}
+
+            <count>{copy.moves.length} / {PersonaCopy.moveLimit}</count>
+        </known>
+    {/snippet}
+
     {#snippet search()}
         <search-field>
             <input
@@ -57,10 +67,6 @@
                 onkeydown={clearOnEscape}
             />
         </search-field>
-
-        <known role="status" aria-label="Moves known">
-            {copy.moves.length} / {PersonaCopy.moveLimit}
-        </known>
     {/snippet}
 
     {#snippet control(move)}

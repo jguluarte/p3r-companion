@@ -59,11 +59,11 @@ export class Persona {
         return [innate, ...levels.values()].flat();
     }
 
-    movesAtLevel(level) {
-        const { innate, levels } = this.moveset;
-        const reached = [...levels].filter(([learnedAt]) => learnedAt <= level);
+    movesLearnedBetween(start, end) {
+        const isBetween = ([level]) => start < level && level <= end;
+        const passed = [...this.moveset.levels].filter(isBetween);
 
-        return [innate, ...reached.map(([, moves]) => moves)].flat();
+        return passed.flatMap(([, moves]) => moves);
     }
 
     sortMoves(moves) {

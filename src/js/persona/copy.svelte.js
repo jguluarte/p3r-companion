@@ -17,6 +17,10 @@ export class PersonaCopy {
         return this.moves.length < PersonaCopy.moveLimit;
     }
 
+    get hasTooManyMoves() {
+        return this.moves.length > PersonaCopy.moveLimit;
+    }
+
     knows(move) {
         return this.moves.includes(move);
     }
@@ -27,6 +31,19 @@ export class PersonaCopy {
 
     forget(move) {
         this.moves = this.moves.filter((known) => known !== move);
+    }
+
+    changeLevel(level, { persona, registered }) {
+        const reached = persona.movesLearnedBetween(this.level, level);
+        const undone = persona.movesLearnedBetween(level, this.level);
+
+        const isNew = (move) => !this.knows(move);
+        const isUnsaved = (move) => !registered.knows(move);
+
+        reached.filter(isNew).forEach((move) => this.learn(move));
+        undone.filter(isUnsaved).forEach((move) => this.forget(move));
+
+        this.level = level;
     }
 
     get saved() {

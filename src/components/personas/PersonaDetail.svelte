@@ -134,6 +134,7 @@
                             <button
                                 class="save"
                                 aria-label="Save changes"
+                                disabled={draft.hasTooManyMoves}
                                 onclick={save}
                             ></button>
 
@@ -163,14 +164,15 @@
                     <editable.Level
                         {persona}
                         copy={draft}
+                        registered={copy}
                         onchange={keepDraft}
                     />
                 {:else}
                     <level>Level <value>{shown.level}</value></level>
+                {/if}
 
-                    {#if useWideLayout}
-                        <version>{version}</version>
-                    {/if}
+                {#if useWideLayout}
+                    <version>{version}</version>
                 {/if}
 
                 {#if persona.heartItem}

@@ -1,3 +1,5 @@
+@use "sass:list";
+@use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
 @use "opacities" as OPACITY;
@@ -225,6 +227,11 @@ main {
             .save {
                 --icon: #{icon-file("save")};
                 color: COLOR.$accent;
+
+                &:disabled {
+                    cursor: default;
+                    opacity: $disabled-opacity;
+                }
             }
 
             .cancel {
@@ -695,25 +702,41 @@ main {
 
             search {
                 grid-column: 1 / -1;
+                margin-top: 12px;
+            }
+
+            heading {
+                grid-column: 1 / -1;
                 display: flex;
                 align-items: center;
                 gap: 12px;
-                margin-top: 12px;
-
-                search-field {
-                    flex: 1;
-                }
-
-                known {
-                    @include figures($font-size-compact);
-                    color: COLOR.$text-dim;
-                }
             }
 
             title {
-                grid-column: 1 / -1;
+                flex: 1;
 
                 @include section-label($gap: null);
+            }
+
+            known {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                height: 0;
+
+                color: COLOR.$text-dim;
+
+                &:has(warning) {
+                    color: map.get(COLOR.$flag-color, "warning");
+                }
+            }
+
+            warning {
+                font: 500 list.slash($font-size-small, 1) $sans;
+            }
+
+            count {
+                @include figures($font-size-compact);
             }
 
             columns,

@@ -1,7 +1,15 @@
 <script>
     import { page } from "$app/state";
 
-    let { persona, copy, registered, offered, search, control } = $props();
+    let {
+        persona,
+        copy,
+        registered,
+        offered,
+        known,
+        search,
+        control,
+    } = $props();
 
     const { skills } = page.data;
 
@@ -50,7 +58,11 @@
 {/snippet}
 
 <moveset class={[control && "editable"]} role="list" aria-label="Moves">
-    <title>Moves</title>
+    <heading>
+        <title>Moves</title>
+
+        {@render known?.()}
+    </heading>
 
     <columns>
         <level>Lvl</level>
