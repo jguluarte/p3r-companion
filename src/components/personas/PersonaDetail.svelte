@@ -179,12 +179,7 @@
                 {/if}
 
                 {#if isEditing}
-                    <editable.Level
-                        {persona}
-                        copy={draft}
-                        registered={copy}
-                        onchange={keepDraft}
-                    />
+                    <editable.Level {persona} {draft} onchange={keepDraft} />
                 {:else}
                     <level>Level <value>{shown.level}</value></level>
                 {/if}

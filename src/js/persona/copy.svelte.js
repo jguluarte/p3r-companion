@@ -1,4 +1,4 @@
-import { SvelteMap } from "svelte/reactivity";
+import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
 export class PersonaCopy {
     static moveLimit = 8;
@@ -33,19 +33,6 @@ export class PersonaCopy {
         this.moves = this.moves.filter((known) => known !== move);
     }
 
-    changeLevel(level, { persona, registered }) {
-        const reached = persona.movesLearnedBetween(this.level, level);
-        const undone = persona.movesLearnedBetween(level, this.level);
-
-        const isNew = (move) => !this.knows(move);
-        const isUnsaved = (move) => !registered.knows(move);
-
-        reached.filter(isNew).forEach((move) => this.learn(move));
-        undone.filter(isUnsaved).forEach((move) => this.forget(move));
-
-        this.level = level;
-    }
-
     matches({ level, stats, moves }) {
         const hasStat = ([stat, value]) => this.stats.get(stat) === value;
         const knows = (move) => this.knows(move);
@@ -64,5 +51,41 @@ export class PersonaCopy {
             stats: [...this.stats],
             moves: [...this.moves],
         };
+    }
+}
+
+export class PersonaDraft extends PersonaCopy {
+    #learnedByLevel;
+
+    constructor(copy) {
+        super(copy);
+        this.#learnedByLevel = new SvelteSet(copy.learnedByLevel);
+    }
+
+    changeLevel(level, persona) {
+        const reached = persona.movesLearnedBetween(this.level, level);
+        const undone = persona.movesLearnedBetween(level, this.level);
+
+        const isNew = (move) => !this.knows(move);
+        const isByLevel = (move) => this.#learnedByLevel.has(move);
+
+        reached.filter(isNew).forEach((move) => this.#learnByLevel(move));
+        undone.filter(isByLevel).forEach((move) => this.forget(move));
+
+        this.level = level;
+    }
+
+    #learnByLevel(move) {
+        this.learn(move);
+        this.#learnedByLevel.add(move);
+    }
+
+    forget(move) {
+        super.forget(move);
+        this.#learnedByLevel.delete(move);
+    }
+
+    get saved() {
+        return { ...super.saved, learnedByLevel: [...this.#learnedByLevel] };
     }
 }

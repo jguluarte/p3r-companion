@@ -1,6 +1,6 @@
 import { SvelteMap } from "svelte/reactivity";
 
-import { PersonaCopy } from "@js/persona/copy.svelte.js";
+import { PersonaCopy, PersonaDraft } from "@js/persona/copy.svelte.js";
 
 export class Party {
     #copies = new SvelteMap();
@@ -37,9 +37,7 @@ export class Party {
     }
 
     startDraft(persona) {
-        const { saved } = this.get(persona);
-
-        this.keepDraft(persona, new PersonaCopy(saved));
+        this.keepDraft(persona, new PersonaDraft(this.get(persona)));
     }
 
     keepDraft(persona, draft) {
@@ -47,7 +45,7 @@ export class Party {
     }
 
     saveDraft(persona) {
-        this.#copies.set(persona.name, this.draftOf(persona));
+        this.add(persona, new PersonaCopy(this.draftOf(persona)));
         this.dropDraft(persona);
     }
 

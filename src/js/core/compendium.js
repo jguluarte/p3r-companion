@@ -1,6 +1,6 @@
 import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
-import { PersonaCopy } from "@js/persona/copy.svelte.js";
+import { PersonaCopy, PersonaDraft } from "@js/persona/copy.svelte.js";
 
 const totalLevel = (recipe) =>
     recipe.reduce((sum, persona) => sum + persona.level, 0);
@@ -24,9 +24,7 @@ class SketchStorage {
     }
 
     read({ name }) {
-        const saved = this.#copies.get(name);
-
-        return saved && new PersonaCopy(saved);
+        return this.#copies.get(name);
     }
 
     write({ name }, copy) {
@@ -83,7 +81,11 @@ export class Compendium {
     get(persona) {
         if (!this.has(persona)) return;
 
-        return this.#sketch.read(persona) ?? PersonaCopy.fromDefault(persona);
+        const saved = this.#sketch.read(persona);
+
+        if (!saved) return PersonaCopy.fromDefault(persona);
+
+        return new PersonaCopy(saved);
     }
 
     register(persona, copy = PersonaCopy.fromDefault(persona)) {
@@ -104,7 +106,9 @@ export class Compendium {
     }
 
     draftOf(persona) {
-        return this.#drafts.read(persona);
+        const kept = this.#drafts.read(persona);
+
+        return kept && new PersonaDraft(kept);
     }
 
     startDraft(persona) {
@@ -116,7 +120,7 @@ export class Compendium {
     }
 
     saveDraft(persona) {
-        this.register(persona, this.draftOf(persona));
+        this.register(persona, new PersonaCopy(this.draftOf(persona)));
         this.dropDraft(persona);
     }
 

@@ -712,6 +712,25 @@ describe("editing a Persona's level", () => {
             expect(known.getByText("3 / 8")).toBeTruthy();
         });
 
+        test("forgets the move again once it's lowered", async () => {
+            await typeLevel(10);
+            await typeLevel(8);
+
+            const known = within(screen.getByRole("status"));
+
+            expect(known.getByText("2 / 8")).toBeTruthy();
+        });
+
+        test("keeps a move checked by hand once it's lowered", async () => {
+            await fireEvent.click(screen.getByLabelText("Mabufu"));
+            await typeLevel(10);
+            await typeLevel(8);
+
+            const known = within(screen.getByRole("status"));
+
+            expect(known.getByText("3 / 8")).toBeTruthy();
+        });
+
         test("waits for the whole number to be typed", async () => {
             await fireEvent.input(openLevel(), { target: { value: "1" } });
             await fireEvent.input(openLevel(), { target: { value: "13" } });

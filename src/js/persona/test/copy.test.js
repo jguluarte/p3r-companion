@@ -2,36 +2,32 @@ import { beforeEach, describe, expect, test } from "vitest";
 
 import { STAT } from "@constants";
 import { jackFrost } from "@js/persona/test/fixtures.js";
-import { PersonaCopy } from "@js/persona/copy.svelte.js";
+import { PersonaCopy, PersonaDraft } from "@js/persona/copy.svelte.js";
 
-describe("a copy's level", () => {
-    let registered;
-    let copy;
-    let versions;
+describe("a draft's level", () => {
+    let draft;
 
     beforeEach(() => {
-        registered = PersonaCopy.fromDefault(jackFrost);
-        copy = new PersonaCopy(registered.saved);
-        versions = { persona: jackFrost, registered };
+        draft = new PersonaDraft(PersonaCopy.fromDefault(jackFrost));
     });
 
     describe("raised", () => {
         test("is the new level", () => {
-            copy.changeLevel(9, versions);
+            draft.changeLevel(9, jackFrost);
 
-            expect(copy.level).toBe(9);
+            expect(draft.level).toBe(9);
         });
 
         test("learns the move of the level it reaches", () => {
-            copy.changeLevel(10, versions);
+            draft.changeLevel(10, jackFrost);
 
-            expect(copy.moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
+            expect(draft.moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
         });
 
         test("learns every move it passes", () => {
-            copy.changeLevel(12, versions);
+            draft.changeLevel(12, jackFrost);
 
-            expect(copy.moves).toEqual([
+            expect(draft.moves).toEqual([
                 "Bufu",
                 "Pulinpa",
                 "Mabufu",
@@ -41,64 +37,65 @@ describe("a copy's level", () => {
         });
 
         test("leaves out a move forgotten at a lower level", () => {
-            copy.changeLevel(10, versions);
-            copy.forget("Mabufu");
+            draft.changeLevel(10, jackFrost);
+            draft.forget("Mabufu");
 
-            copy.changeLevel(11, versions);
+            draft.changeLevel(11, jackFrost);
 
-            expect(copy.moves).toEqual(["Bufu", "Pulinpa", "Sonic Punch"]);
+            expect(draft.moves).toEqual(["Bufu", "Pulinpa", "Sonic Punch"]);
         });
 
         test("learns a move it already knows only once", () => {
-            copy.learn("Mabufu");
+            draft.learn("Mabufu");
 
-            copy.changeLevel(10, versions);
+            draft.changeLevel(10, jackFrost);
 
-            expect(copy.moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
+            expect(draft.moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
         });
 
         test("learns a move there's no space for", () => {
             const others = ["Dia", "Zio", "Agi", "Garu", "Kouha", "Eiha"];
 
-            others.forEach((move) => copy.learn(move));
-            copy.changeLevel(10, versions);
+            others.forEach((move) => draft.learn(move));
+            draft.changeLevel(10, jackFrost);
 
-            expect(copy.moves).toHaveLength(9);
-            expect(copy.knows("Mabufu")).toBe(true);
+            expect(draft.moves).toHaveLength(9);
+            expect(draft.knows("Mabufu")).toBe(true);
         });
     });
 
     describe("lowered", () => {
         test("is the new level", () => {
-            copy.changeLevel(12, versions);
-            copy.changeLevel(9, versions);
+            draft.changeLevel(12, jackFrost);
+            draft.changeLevel(9, jackFrost);
 
-            expect(copy.level).toBe(9);
+            expect(draft.level).toBe(9);
         });
 
-        test("forgets each move it goes back past", () => {
-            copy.changeLevel(12, versions);
-            copy.changeLevel(10, versions);
+        test("forgets each move that raising it added", () => {
+            draft.changeLevel(12, jackFrost);
+            draft.changeLevel(10, jackFrost);
 
-            expect(copy.moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
+            expect(draft.moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
         });
 
-        test("keeps a move the registered version has", () => {
-            registered.learn("Sonic Punch");
-            copy.changeLevel(12, versions);
+        test("keeps a move learned by hand before it was raised", () => {
+            draft.learn("Sonic Punch");
+            draft.changeLevel(12, jackFrost);
 
-            copy.changeLevel(8, versions);
+            draft.changeLevel(8, jackFrost);
 
-            expect(copy.moves).toEqual(["Bufu", "Pulinpa", "Sonic Punch"]);
+            expect(draft.moves).toEqual(["Bufu", "Pulinpa", "Sonic Punch"]);
         });
 
-        test("keeps a move the Persona doesn't learn by level", () => {
-            copy.changeLevel(10, versions);
-            copy.learn("Dia");
+        test("keeps a move forgotten and learned again by hand", () => {
+            draft.changeLevel(10, jackFrost);
+            draft.forget("Mabufu");
+            draft.learn("Mabufu");
 
-            copy.changeLevel(8, versions);
+            draft.changeLevel(8, jackFrost);
 
-            expect(copy.moves).toEqual(["Bufu", "Pulinpa", "Dia"]);
+            expect(draft.moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
         });
     });
 });

@@ -3,10 +3,10 @@
 
     import Value from "./Value.svelte";
 
-    let { persona, copy, registered, onchange } = $props();
+    let { persona, draft, onchange } = $props();
 
     function changeLevel(level) {
-        copy.changeLevel(level, { persona, registered });
+        draft.changeLevel(level, persona);
         onchange();
     }
 </script>
@@ -15,7 +15,7 @@
     Level
     <Value
         label="level"
-        value={copy.level}
+        value={draft.level}
         min={persona.level}
         max={MAX_LEVEL}
         onchange={changeLevel}
