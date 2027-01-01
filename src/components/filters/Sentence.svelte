@@ -10,7 +10,7 @@
 
 {#if !sentence.isEmpty}
     <search-sentence>
-        {#each sentence.phrases as { rule, glue }, i (rule)}
+        {#each sentence.conditions as { rule, glue }, i (rule)}
             {#if i}
                 <button
                     data-glue={glue}
@@ -21,7 +21,7 @@
                 </button>
             {/if}
 
-            <phrase>
+            <condition>
                 <button
                     aria-pressed={grouping.isOpen
                         ? grouping.startsWith(rule)
@@ -33,7 +33,7 @@
                 </button>
 
                 <button aria-label="Remove" onclick={rule.clear}></button>
-            </phrase>
+            </condition>
         {/each}
 
         {#if grouping.isOffered}

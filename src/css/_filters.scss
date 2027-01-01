@@ -110,7 +110,7 @@ filter-summary {
 
 search-sentence {
     $clause-height: 28px;
-    $phrase-inset: 10px;
+    $condition-inset: 10px;
 
     grid-column: 1 / -1;
 
@@ -134,7 +134,7 @@ search-sentence {
     }
 
     > button:last-child {
-        padding-inline: $phrase-inset;
+        padding-inline: $condition-inset;
 
         &[aria-pressed="true"] {
             color: COLOR.$accent;
@@ -142,11 +142,11 @@ search-sentence {
         }
     }
 
-    phrase {
+    condition {
         display: flex;
     }
 
-    phrase,
+    condition,
     [data-glue="or"] {
         position: relative;
 
@@ -161,41 +161,41 @@ search-sentence {
         }
     }
 
-    phrase:first-child::before,
-    [data-glue="and"] + phrase::before {
+    condition:first-child::before,
+    [data-glue="and"] + condition::before {
         border-inline-start-width: $line-width;
         border-start-start-radius: $button-radius;
         border-end-start-radius: $button-radius;
     }
 
-    phrase:not(:has(+ [data-glue="or"]))::before {
+    condition:not(:has(+ [data-glue="or"]))::before {
         border-inline-end-width: $line-width;
         border-start-end-radius: $button-radius;
         border-end-end-radius: $button-radius;
     }
 
     &:has(> [aria-pressed="true"]) {
-        :is(phrase, [data-glue="or"])::before {
+        :is(condition, [data-glue="or"])::before {
             border-style: dashed;
         }
 
-        phrase:has([aria-pressed="true"])::before {
+        condition:has([aria-pressed="true"])::before {
             border-style: solid;
         }
     }
 
-    phrase [aria-pressed="true"] {
+    condition [aria-pressed="true"] {
         color: COLOR.$accent;
     }
 
-    phrase button:first-child {
+    condition button:first-child {
         display: flex;
         align-items: center;
         gap: $tag-inset;
-        padding-left: $phrase-inset;
+        padding-left: $condition-inset;
     }
 
-    phrase button:last-child {
+    condition button:last-child {
         display: grid;
         place-items: center;
         color: COLOR.$text-dim;

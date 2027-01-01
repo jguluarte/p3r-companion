@@ -236,7 +236,7 @@ class Grouping {
     }
 
     get isOffered() {
-        return this.#sentence.phrases.length > 2;
+        return this.#sentence.conditions.length > 2;
     }
 
     startsWith = (rule) => rule === this.#first;
@@ -265,7 +265,7 @@ export class SearchSentence extends PersonaSearch {
         return this.rules.flatMap((clause) => clause.rules);
     }
 
-    get phrases() {
+    get conditions() {
         const joined = ({ rules }) =>
             rules.map((rule, i) => ({ rule, glue: i ? GLUE.or : GLUE.and }));
 
