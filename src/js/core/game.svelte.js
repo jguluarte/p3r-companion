@@ -78,12 +78,12 @@ export class Game {
 
     canRegister = (persona) => this.hasReachedLevel(persona.level);
 
-    canFuse = ({ level }) =>
+    isLevelAppropriate = ({ level }) =>
         this.settings.spoilers.shouldShowAllPersonas ||
         this.hasReachedLevel(level);
 
     canFuseWith = (persona) =>
-        this.canFuse(persona) || this.compendium.has(persona);
+        this.isLevelAppropriate(persona) || this.compendium.has(persona);
 
     formulaFor = (persona) =>
         this.compendium
@@ -96,7 +96,7 @@ export class Game {
         return this.compendium
             .recipesUsing(persona)
             .filter(({ partner }) => this.canFuseWith(partner))
-            .filter(({ result }) => this.canFuse(result));
+            .filter(({ result }) => this.isLevelAppropriate(result));
     };
 
     #meets = {

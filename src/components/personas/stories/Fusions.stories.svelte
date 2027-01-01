@@ -7,7 +7,6 @@
 
     import Fusions from "../fusions/Fusions.svelte";
     import { prepareGame } from "@components/stories/game.js";
-    import { viewportFor } from "@components/stories/test-case.js";
 
     const personas = [
         fixture.pixie,
@@ -30,7 +29,6 @@
         fixture.jackOLantern.name,
     ];
 
-    const atLevel7 = { save: { player_level: 7, persona: [] } };
     const atLevel8 = { save: { player_level: 8, persona: [] } };
     const blackFrost = { persona: fixture.blackFrost };
 
@@ -60,11 +58,5 @@
 <Story name="Default" />
 
 <Story name="player.level = 8;" parameters={atLevel8} />
-
-<Story
-    name="!game.canFuseWith(jackFrost);"
-    parameters={atLevel7}
-    globals={viewportFor("ipad11p")}
-/>
 
 <Story name="Special fusion" args={blackFrost} />
