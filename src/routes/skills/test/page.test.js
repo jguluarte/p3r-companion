@@ -56,9 +56,9 @@ function search(text) {
 }
 
 function showOnly(type) {
-    const select = screen.getByRole("combobox", { name: "Type" });
+    const types = within(screen.getByRole("group", { name: "Type" }));
 
-    return fireEvent.change(select, { target: { value: type } });
+    return fireEvent.click(types.getByRole("button", { name: type }));
 }
 
 describe("the Skills page", () => {
@@ -79,7 +79,7 @@ describe("the Skills page", () => {
     test("carries a skill's type for the stylesheet to colour", () => {
         render(Skills, { props: { data } });
 
-        const [, , agi] = screen.getAllByRole("row");
+        const [, agi] = screen.getAllByRole("row");
 
         expect(agi.dataset.type).toBe(SKILL_TYPE.fire);
     });
@@ -162,13 +162,14 @@ describe("sorting the Skills page", () => {
 });
 
 describe("filtering the Skills page", () => {
-    test("is done from a row of the table, under its heads", () => {
+    test("is done from the search panel", () => {
         render(Skills, { props: { data } });
 
-        const [, filters] = screen.getAllByRole("row");
+        const panel = within(screen.getByRole("search", { name: "Search" }));
+        const types = panel.getAllByRole("group", { name: "Type" });
 
-        expect(within(filters).getAllByRole("searchbox")).toHaveLength(1);
-        expect(within(filters).getAllByRole("combobox")).toHaveLength(1);
+        expect(panel.getAllByRole("searchbox")).toHaveLength(1);
+        expect(types).toHaveLength(1);
     });
 
     test("lists only the skills of the type chosen", async () => {
