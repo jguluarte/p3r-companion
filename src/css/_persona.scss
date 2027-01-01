@@ -265,14 +265,14 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 10px;
-                $heart-item-gap: 4px;
+                $line-gap: 4px;
+                $stats-gap: 20px;
 
                 $emblem-drop: 76px;
 
                 $name-minimum-size: 26px;
 
                 grid-template-rows: 1fr auto auto;
-                gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
 
@@ -313,20 +313,23 @@ main {
                 }
 
                 heart-item {
-                    margin-top: $heart-item-gap;
+                    margin-top: $line-gap;
                 }
 
                 version {
-                    $word-gap: 12px;
-
-                    display: flex;
-                    align-items: center;
-                    gap: $word-gap;
+                    display: grid;
+                    grid-template: auto #{$icon-size} / auto 1fr;
+                    gap: $line-gap $icon-gap;
+                    margin-block: $line-gap $stats-gap;
 
                     @include field-label;
 
+                    name {
+                        grid-column: 1 / -1;
+                    }
+
                     .party {
-                        margin-left: $icon-gap - $word-gap;
+                        justify-self: start;
                     }
                 }
             }
