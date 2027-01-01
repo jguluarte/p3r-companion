@@ -49,6 +49,7 @@
     export { renderPage, detailPage, loadGame };
 
     const atLevel5 = { save: { player_level: 5 } };
+    const atLevel6 = { save: { player_level: 6 } };
     const atLevel7 = { save: { player_level: 7 } };
     const jackFrostRegistered = {
         save: { persona: [...registered, fixture.jackFrost.name] },
@@ -157,6 +158,12 @@
 <Story
     name="player.level < jackFrost.level;"
     parameters={atLevel7}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="player.level < omoikane.level;"
+    parameters={atLevel6}
     decorators={[defaultViewport]}
 />
 

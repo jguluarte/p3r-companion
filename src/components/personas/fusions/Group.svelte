@@ -1,4 +1,5 @@
 <script>
+    import { page } from "$app/state";
     import NameSearch from "@components/NameSearch.svelte";
     import { NameFilter } from "@components/name-filter.svelte.js";
 
@@ -7,31 +8,45 @@
         intro,
         recipes,
         row,
-        filterBy,
+        isSearchable,
+        listPersonas = (recipe) => recipe,
         ...panel
     } = $props();
 
+    const { game } = page.data;
+
     const filter = new NameFilter();
 
-    function searchFilter(recipe) {
-        return !filterBy || filter.matchesAny(...filterBy(recipe));
-    }
+    const levelFilter = (recipe) =>
+        game.areLevelAppropriate(listPersonas(recipe));
+
+    const searchFilter = (recipe) =>
+        filter.matchesAny(...listPersonas(recipe));
+
+    const levelAppropriate = $derived(recipes.filter(levelFilter));
+    const shouldKeepLeveling = $derived(
+        recipes.length > 0 && levelAppropriate.length === 0
+    );
 </script>
 
 <group {...panel}>
     <title>{title}</title>
 
-    {#if filterBy}
-        <NameSearch {filter} />
-    {/if}
-
-    {#if intro}
-        <intro>{intro}</intro>
-    {/if}
-
-    {#each recipes.filter(searchFilter) as recipe (recipe)}
-        {@render row(recipe)}
+    {#if shouldKeepLeveling}
+        <none>Keep leveling!</none>
     {:else}
-        <none>{recipes.length ? "None" : "No recipe you can make yet"}</none>
-    {/each}
+        {#if isSearchable}
+            <NameSearch {filter} />
+        {/if}
+
+        {#if intro}
+            <intro>{intro}</intro>
+        {/if}
+
+        {#each levelAppropriate.filter(searchFilter) as recipe (recipe)}
+            {@render row(recipe)}
+        {:else}
+            <none>{recipes.length ? "None" : "No recipe you can make yet"}</none>
+        {/each}
+    {/if}
 </group>

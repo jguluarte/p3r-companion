@@ -8,19 +8,16 @@
 
     let   { persona, ...panel } = $props();
 
-    const { game } = page.data;
-    const { compendium } = game;
+    const { compendium } = page.data.game;
 
     const listPersonas = ({ partner, result }) => [partner, result];
-    const isAvailable = (recipe) =>
-        game.hasReachedLevel(recipe.result.level) &&
-        game.areAvailable(listPersonas(recipe));
 </script>
 
 <FusionGroup
     title="As a component"
-    recipes={compendium.recipesUsing(persona).filter(isAvailable)}
-    filterBy={listPersonas}
+    recipes={compendium.recipesUsing(persona)}
+    isSearchable
+    {listPersonas}
     {...panel}
 >
 

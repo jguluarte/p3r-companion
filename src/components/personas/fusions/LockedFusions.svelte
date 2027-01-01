@@ -6,9 +6,9 @@
 
     let { persona, ...panel } = $props();
 
-    const { game } = page.data;
+    const { compendium } = page.data.game;
 
-    const recipes = $derived(game.availableFormulaFor(persona));
+    const recipes = $derived(compendium.formulaFor(persona));
 </script>
 
 <fusions {...panel}>

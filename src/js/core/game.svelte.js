@@ -109,11 +109,8 @@ export class Game {
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
 
-    areAvailable = (personas) =>
-        personas.every((persona) => this.personas.includes(persona));
-
-    availableFormulaFor = (persona) =>
-        this.compendium.formulaFor(persona).filter(this.areAvailable);
+    areLevelAppropriate = (personas) =>
+        personas.every(({ level }) => this.hasReachedLevel(level));
 
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;
