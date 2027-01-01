@@ -2,7 +2,6 @@
 @use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
-@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -22,10 +21,6 @@ $completed-line-zoom: 0.75;
         zoom: $completed-line-zoom;
         filter: grayscale(1);
     }
-}
-
-@mixin stays-in-flow {
-    position: static !important;
 }
 
 @function typed($types) {
@@ -364,8 +359,6 @@ month {
                 }
 
                 &:is(#{$arcana}) {
-                    opacity: OPACITY.$bright;
-
                     @include arcana-tag;
                     font-family: $note-serif;
                     font-style: italic;
@@ -403,16 +396,13 @@ month {
             }
 
             &[data-arcana] {
-                --rank-color: #{COLOR.tint(
-                        var(--arcana-color),
-                        OPACITY.$bright
-                    )};
+                --rank-color: var(--arcana-color);
             }
 
             &[data-arcana]:has(rank) {
                 $completed-border-color: COLOR.tint(
                     var(--arcana-color),
-                    25%,
+                    31%,
                     COLOR.$card-face
                 );
 
@@ -472,8 +462,6 @@ month {
         persona {
             display: grid;
 
-            @include stays-in-flow;
-
             label {
                 align-items: center;
 
@@ -488,56 +476,15 @@ month {
                     @include field-label;
                     white-space: nowrap;
                 }
+
+                &:has(input:disabled) a {
+                    font-style: italic;
+                    color: COLOR.$text-dim;
+                }
             }
 
             text {
                 font-size: $font-size-compact;
-            }
-
-            label:has(input[aria-disabled="true"]) {
-                cursor: default;
-
-                input {
-                    border-style: dashed;
-                }
-
-                a {
-                    color: COLOR.$text-dim;
-                }
-            }
-        }
-
-        fusion-ingredients {
-            width: min(320px, 100vw - 2 * $page-inset-phone);
-            max-height: 100%;
-            margin: 4px 0 0;
-            padding: 0 $panel-inset $row-inset;
-
-            color: COLOR.$text;
-
-            position-area: block-end span-inline-end;
-            position-try:
-                most-height flip-inline,
-                flip-block,
-                flip-block flip-inline;
-
-            @include tray;
-
-            &:focus-visible {
-                outline: none;
-            }
-
-            header {
-                padding-block: $panel-inset $row-inset;
-
-                @include tray-title;
-            }
-
-            none {
-                display: block;
-                padding-bottom: $row-inset;
-
-                @include description;
             }
         }
 

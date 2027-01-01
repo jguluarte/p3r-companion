@@ -200,44 +200,6 @@ describe("the compendium's formula for a special fusion", () => {
     });
 });
 
-describe("the compendium, asked if it has a Persona's ingredients", () => {
-    test("has them once a recipe's ingredients are registered", () => {
-        const unlocked = [pixie, nekomata, omoikane, jackFrost];
-        const compendium = new Compendium(["Pixie", "Omoikane"], vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        expect(compendium.canFuse(jackFrost)).toBe(true);
-    });
-
-    test("has a special fusion's once its recipe is registered", () => {
-        const unlocked = [jackFrost, jackOLantern, kingFrost, blackFrost];
-        const compendium = new Compendium(blackFrost.recipe, vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        expect(compendium.canFuse(blackFrost)).toBe(true);
-    });
-
-    test("doesn't have them while nothing is registered", () => {
-        const unlocked = [pixie, nekomata, omoikane, jackFrost];
-        const compendium = new Compendium([], vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        expect(compendium.canFuse(jackFrost)).toBe(false);
-    });
-
-    test("doesn't have them while an ingredient isn't unlocked", () => {
-        const unlocked = [pixie, nekomata, jackFrost];
-        const compendium = new Compendium(["Pixie", "Omoikane"], vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        expect(compendium.canFuse(jackFrost)).toBe(false);
-    });
-});
-
 describe("the compendium's recipes using a Persona", () => {
     test("hold each registered partner with their result", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
@@ -267,88 +229,6 @@ describe("the compendium's recipes using a Persona", () => {
 
         expect(compendium.recipesUsing(pixie, fusable)).toEqual([
             { partner: omoikane, result: jackFrost },
-        ]);
-    });
-});
-
-describe("the compendium's suggested recipes for a Persona", () => {
-    const unlocked = [
-        "Pixie",
-        "Ara Mitama",
-        "Forneus",
-        "Silky",
-        "Apsaras",
-        "Angel",
-        "Omoikane",
-        "Nekomata",
-        "Jack Frost",
-    ].map((name) => everyPersona.get(name));
-
-    const buildCompendium = (registered) => {
-        const compendium = new Compendium(registered, vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        return compendium;
-    };
-
-    const jackFrost = everyPersona.get("Jack Frost");
-
-    const suggestRecipes = (compendium, gathered) =>
-        listNames(compendium.suggestedRecipesFor(jackFrost, gathered));
-
-    test("put two gathered ingredients before one", () => {
-        const gathered = ["Ara Mitama", "Angel", "Pixie"];
-
-        expect(suggestRecipes(buildCompendium([]), gathered)).toEqual([
-            ["Ara Mitama", "Angel"],
-            ["Pixie", "Omoikane"],
-            ["Silky", "Apsaras"],
-        ]);
-    });
-
-    test("put one gathered ingredient before none", () => {
-        const gathered = ["Omoikane"];
-
-        expect(suggestRecipes(buildCompendium([]), gathered)).toEqual([
-            ["Pixie", "Omoikane"],
-            ["Silky", "Omoikane"],
-            ["Silky", "Apsaras"],
-        ]);
-    });
-
-    test("break a tie by the ingredients registered", () => {
-        const compendium = buildCompendium(["Angel"]);
-
-        expect(suggestRecipes(compendium, [])).toEqual([
-            ["Ara Mitama", "Angel"],
-            ["Silky", "Apsaras"],
-            ["Pixie", "Omoikane"],
-        ]);
-    });
-
-    test("break a tie by the lower total level", () => {
-        const gathered = ["Silky"];
-
-        expect(suggestRecipes(buildCompendium([]), gathered)).toEqual([
-            ["Silky", "Apsaras"],
-            ["Silky", "Omoikane"],
-            ["Pixie", "Omoikane"],
-        ]);
-    });
-
-    test("are three at most", () => {
-        const compendium = buildCompendium([]);
-
-        expect(compendium.formulaFor(jackFrost)).toHaveLength(4);
-        expect(suggestRecipes(compendium, [])).toHaveLength(3);
-    });
-
-    test("with nothing gathered, go by the tie-breakers alone", () => {
-        expect(suggestRecipes(buildCompendium([]), [])).toEqual([
-            ["Silky", "Apsaras"],
-            ["Pixie", "Omoikane"],
-            ["Ara Mitama", "Angel"],
         ]);
     });
 });

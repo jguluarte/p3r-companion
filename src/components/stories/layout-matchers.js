@@ -40,6 +40,17 @@ class Box {
         return new Point(x, y);
     }
 
+    get insideBorders() {
+        const { borderLeftWidth, borderRightWidth } = getComputedStyle(
+            this.element,
+        );
+
+        return {
+            left: this.left + parseFloat(borderLeftWidth),
+            right: this.right - parseFloat(borderRightWidth),
+        };
+    }
+
     isAdjacentTo(other) {
         return this.top < other.bottom && other.top < this.bottom;
     }
@@ -161,6 +172,20 @@ expect.extend({
         };
     },
 
+    toBeDirectlyRightOf(element, other) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const offset = box.left - otherBox.right;
+        const side = offset > 0 ? "past" : "before";
+        const start = `${px(offset)} ${side} ${otherBox.name}'s right edge`;
+
+        return {
+            pass: Math.abs(offset) <= HALF_PIXEL,
+            message: () => `${box.name} starts ${start}`,
+        };
+    },
+
     toBeAdjacentTo(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
@@ -185,6 +210,21 @@ expect.extend({
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
             message: () => `${box.name} sits ${place}`,
+        };
+    },
+
+    toBeCenteredBetween(element, left, right) {
+        const box = new Box(element);
+        const leftBox = new Box(left);
+        const rightBox = new Box(right);
+
+        const before = box.left - leftBox.right;
+        const after = rightBox.left - box.right;
+        const gaps = `${px(before)} at the left, ${px(after)} at the right`;
+
+        return {
+            pass: Math.abs(before - after) <= HALF_PIXEL,
+            message: () => `${box.name} is off center: ${gaps}`,
         };
     },
 
@@ -228,6 +268,48 @@ expect.extend({
         return {
             pass: Math.abs(offset) <= HALF_PIXEL,
             message: () => `${box.name} ends ${end}`,
+        };
+    },
+
+    toMeetLeftBorderOf(element, frame) {
+        const box = new Box(element);
+        const frameBox = new Box(frame);
+
+        const offset = box.left - frameBox.insideBorders.left;
+        const side = offset > 0 ? "past" : "before";
+        const start = `${px(offset)} ${side} ${frameBox.name}'s left border`;
+
+        return {
+            pass: Math.abs(offset) <= HALF_PIXEL,
+            message: () => `${box.name} starts ${start}`,
+        };
+    },
+
+    toMeetRightBorderOf(element, frame) {
+        const box = new Box(element);
+        const frameBox = new Box(frame);
+
+        const offset = box.right - frameBox.insideBorders.right;
+        const side = offset > 0 ? "past" : "before";
+        const end = `${px(offset)} ${side} ${frameBox.name}'s right border`;
+
+        return {
+            pass: Math.abs(offset) <= HALF_PIXEL,
+            message: () => `${box.name} ends ${end}`,
+        };
+    },
+
+    toBeClearOfSidesOf(element, frame) {
+        const box = new Box(element);
+        const frameBox = new Box(frame);
+
+        const { left, right } = frameBox.insideBorders;
+        const space = Math.min(box.left - left, right - box.right);
+        const sides = `${frameBox.name}'s sides`;
+
+        return {
+            pass: space > HALF_PIXEL,
+            message: () => `${box.name} touches or crosses ${sides}`,
         };
     },
 

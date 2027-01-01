@@ -50,10 +50,6 @@ describe("an activity", () => {
         expect(fixture.havePixie).toBeInstanceOf(model.Compendium);
     });
 
-    test("for Personas to fuse is a Fusion", () => {
-        expect(fixture.fuseOmoikane).toBeInstanceOf(model.Fusion);
-    });
-
     test("for a Social Link whose answers branch is a Branched", () => {
         expect(fixture.practiceWithTeammate).toBeInstanceOf(model.Branched);
     });
@@ -148,10 +144,6 @@ describe("an activity's tags", () => {
     test("for Personas to have name the persona type", () => {
         expect(fixture.havePixie.tags).toEqual(["persona"]);
     });
-
-    test("for Personas to fuse name the fusion type", () => {
-        expect(fixture.fuseOmoikane.tags).toEqual(["fusion"]);
-    });
 });
 
 describe("an activity's id", () => {
@@ -209,10 +201,6 @@ describe("an activity's id", () => {
 
     test("for Personas to have names the persona type", () => {
         expect(fixture.havePixie.id).toBe("4-21_evening_persona");
-    });
-
-    test("for Personas to fuse names the fusion type", () => {
-        expect(fixture.fuseOmoikane.id).toBe("4-21_evening_fusion");
     });
 
     test("is the one written in its entry, when it has one", () => {
@@ -393,13 +381,6 @@ describe("an activity's entry", () => {
         const study = { ...fixture.raw.studyTogether, flags };
 
         expect(() => schema.ActivityTypes.parse(study)).toThrow(ZodError);
-    });
-
-    test("refuses Personas to have and to fuse in one entry", () => {
-        const { havePixie, fuseOmoikane } = fixture.raw;
-        const haveAndFuse = { ...havePixie, ...fuseOmoikane };
-
-        expect(() => schema.ActivityTypes.parse(haveAndFuse)).toThrow(ZodError);
     });
 
     test("refuses answers and answer branches in one entry", () => {

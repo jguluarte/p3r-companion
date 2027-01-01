@@ -9,7 +9,7 @@
 
 @each $arcana, $color in COLOR.$arcana-colors {
     [data-arcana="#{$arcana}"] {
-        --arcana-color: #{$color};
+        --arcana-color: #{COLOR.tint($color, OPACITY.$soft)};
         --arcana-emblem: #{icon-file("arcana/#{$arcana}")};
     }
 }
@@ -40,7 +40,7 @@ $small-card-width: 20px;
 }
 
 $card-border: $line-width solid
-    COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
+    COLOR.tint(var(--arcana-color), 75%, COLOR.$card-face);
 
 @mixin card-frame-inset($border) {
     content: "";
@@ -53,7 +53,7 @@ $card-border: $line-width solid
 
 @mixin card {
     $inner-border: $line-width solid
-        COLOR.tint(var(--arcana-color), 30%, COLOR.$card-face);
+        COLOR.tint(var(--arcana-color), 38%, COLOR.$card-face);
 
     position: relative;
 
@@ -109,7 +109,7 @@ $card-border: $line-width solid
 
 compendium-card {
     $emblem-size: 14px;
-    $slot-color: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+    $slot-color: COLOR.tint(var(--arcana-color), OPACITY.$soft);
 
     position: relative;
     display: inline-grid;

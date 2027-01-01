@@ -183,7 +183,7 @@ main {
                     position: absolute;
                     top: $emblem-drop;
                     right: math.div(-$emblem-size, 4);
-                    opacity: 0.1;
+                    opacity: 0.125;
 
                     @include arcana-emblem($emblem-size);
                 }
@@ -405,8 +405,6 @@ main {
         > battle,
         > fusions {
             @include narrower-than(WIDTHS.$tablet-wide) {
-                padding: $panel-inset;
-
                 @include panel;
             }
         }
@@ -415,6 +413,10 @@ main {
             display: grid;
             align-content: start;
             gap: 12px;
+
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                padding: $panel-inset;
+            }
 
             @include wider-than(WIDTHS.$tablet) {
                 @include taller-than(HEIGHTS.$phone-wide) {
@@ -582,21 +584,27 @@ main {
         }
 
         fusions {
-            $list-least-width: 320px;
-            $list-gap: 24px;
-            $both-lists-least-width: 2 * $list-least-width + $list-gap;
+            $list-least-width: 336px;
+            $both-lists-least-width: 2 * $list-least-width;
 
-            $list-inset: 4px;
-            $list-foot: 8px;
+            $search-inset: $list-inset - $input-margin;
 
             container: fusions / inline-size;
             display: grid;
-            gap: 12px $list-gap;
+            row-gap: 12px;
             align-content: start;
             grid-template: auto minmax(0, 1fr) / 1fr 1fr;
 
+            @include narrower-than(WIDTHS.$tablet-wide) {
+                overflow: clip;
+            }
+
             tablist {
                 grid-column: 1 / -1;
+
+                @include narrower-than(WIDTHS.$tablet-wide) {
+                    margin: $list-inset $list-inset 0;
+                }
             }
 
             group {
@@ -605,17 +613,11 @@ main {
                 align-content: start;
                 align-self: start;
                 max-height: 100%;
+                padding-top: $search-inset;
                 overflow: auto;
 
                 @include wider-than(WIDTHS.$tablet-wide) {
-                    padding: $list-inset $panel-inset $list-foot;
-
                     @include panel;
-                }
-
-                @include narrower-than(WIDTHS.$tablet-wide) {
-                    margin-inline: -$input-margin;
-                    padding: $list-inset $input-margin $list-foot;
                 }
 
                 &[hidden] {
@@ -629,12 +631,10 @@ main {
 
             search-field {
                 position: sticky;
-                top: -$list-inset;
+                top: -$search-inset;
                 z-index: $sticky-layer;
 
-                input {
-                    border-color: COLOR.$panel;
-                }
+                background: COLOR.$panel;
             }
 
             intro {
@@ -653,10 +653,15 @@ main {
                 group {
                     grid-row: 1 / -1;
                     grid-column: auto;
-                    padding-block: 0;
+                    align-self: stretch;
+                    padding-top: 0;
 
                     &[hidden] {
                         display: grid;
+                    }
+
+                    + group {
+                        border-left: $box-border;
                     }
                 }
 
@@ -665,6 +670,8 @@ main {
                 }
 
                 title {
+                    padding-top: $panel-inset;
+
                     @include section-label;
                 }
             }

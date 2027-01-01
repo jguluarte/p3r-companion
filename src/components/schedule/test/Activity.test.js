@@ -1,3 +1,4 @@
+import { tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
     cleanup,
@@ -7,13 +8,11 @@ import {
     within,
 } from "@testing-library/svelte";
 
-import { MAX_RANK } from "@constants";
+import { MAX_RANK, MAX_LEVEL } from "@constants";
 
 import { Game } from "@js/core/game.svelte.js";
 import { personas, pixie } from "@js/persona/test/fixtures.js";
-import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import * as model from "@js/schedule/activity.js";
-import { Timeline } from "@js/schedule/timeline.js";
 import * as fixture from "@js/schedule/test/fixtures.js";
 import { filterContext } from "./filter-context.js";
 import {
@@ -30,7 +29,6 @@ const hierophantRank2 = new model.Social({ ...goIntoBookworms, rank: 2 });
 const bondRankUps = [chariotRank1, hierophantRank1];
 
 const schedule = fixture.april21.activities;
-const arcanaChart = await loadArcanaChartFromYAML();
 
 const page = vi.hoisted(() => ({ data: {} }));
 
@@ -40,6 +38,7 @@ let context;
 
 beforeEach(() => (page.data.personas = personas));
 beforeEach(() => (page.data.game = new Game({ schedule, bondRankUps })));
+beforeEach(() => (page.data.game.player.level = MAX_LEVEL));
 beforeEach(() => (context = filterContext(page.data.game)));
 
 afterEach(cleanup);
@@ -60,15 +59,6 @@ const getActivity = (name) =>
 
 const listNames = () =>
     screen.queryAllByRole("link").map((link) => link.textContent);
-
-const getIngredients = (name) => screen.getByRole("dialog", { name });
-
-const buildGame = (names) =>
-    new Game({
-        personas: names.map((name) => personas.get(name)),
-        arcanaChart,
-        schedule,
-    });
 
 describe("an activity", () => {
     test("has a checkbox named by its tags and words", () => {
@@ -513,148 +503,6 @@ describe("a compendium activity", () => {
     });
 });
 
-describe("a fusion activity", () => {
-    const timeline = new Timeline([fixture.april21WithFusions]);
-    const activity = timeline.activities.at(-1);
-
-    const getJackFrostCheckbox = () =>
-        screen.getByRole("checkbox", { name: "Jack Frost Lvl 8" });
-
-    let showPopover;
-
-    beforeEach(() => {
-        page.data.timeline = timeline;
-        page.data.game = buildGame([...personas.keys()]);
-        context = filterContext(page.data.game);
-    });
-
-    beforeEach(() => {
-        showPopover = vi.fn();
-        HTMLElement.prototype.showPopover = showPopover;
-    });
-
-    afterEach(() => delete HTMLElement.prototype.showPopover);
-
-    test("has a checkbox named by its tag and words", () => {
-        render(Activity, { props: { activity }, context });
-
-        const name = "fusion Personas to Fuse";
-
-        expect(screen.getAllByRole("checkbox", { name })).toHaveLength(1);
-    });
-
-    test("has a checkbox for each Persona to fuse, by name and level", () => {
-        render(Activity, { props: { activity }, context });
-
-        const jackFrost = { name: "Jack Frost Lvl 8" };
-        const omoikane = { name: "Omoikane Lvl 7" };
-
-        expect(screen.getAllByRole("checkbox", jackFrost)).toHaveLength(1);
-        expect(screen.getAllByRole("checkbox", omoikane)).toHaveLength(1);
-    });
-
-    test("can't register a Persona without its ingredients", async () => {
-        const { compendium } = page.data.game;
-
-        render(Activity, { props: { activity }, context });
-        await fireEvent.click(getJackFrostCheckbox());
-
-        expect(compendium.has(personas.get("Jack Frost"))).toBe(false);
-    });
-
-    test("can register a Persona whose ingredients are registered", async () => {
-        const { compendium } = page.data.game;
-
-        compendium.register(personas.get("Pixie"));
-        compendium.register(personas.get("Omoikane"));
-        render(Activity, { props: { activity }, context });
-        await fireEvent.click(getJackFrostCheckbox());
-
-        expect(compendium.has(personas.get("Jack Frost"))).toBe(true);
-    });
-
-    test("keeps a registered Persona checked without its ingredients", () => {
-        page.data.game.settings.shouldShowCompleted = true;
-        page.data.game.compendium.register(personas.get("Jack Frost"));
-
-        render(Activity, { props: { activity }, context });
-
-        expect(getJackFrostCheckbox().checked).toBe(true);
-        expect(getJackFrostCheckbox().getAttribute("aria-disabled")).toBe(
-            "false",
-        );
-    });
-
-    test("shows a Persona's ingredients when it can't register it", async () => {
-        render(Activity, { props: { activity }, context });
-        await fireEvent.click(getJackFrostCheckbox());
-
-        const ingredients = getIngredients("Jack Frost");
-
-        expect(showPopover.mock.contexts).toEqual([ingredients]);
-    });
-
-    test("has no ingredients to show for a Persona it can register", () => {
-        const { compendium } = page.data.game;
-
-        compendium.register(personas.get("Pixie"));
-        compendium.register(personas.get("Omoikane"));
-        render(Activity, { props: { activity }, context });
-
-        const name = "Jack Frost";
-
-        expect(screen.queryByRole("dialog", { name })).toBeNull();
-    });
-});
-
-describe("the ingredients of a Persona to fuse", () => {
-    const { date } = fixture.raw.april21;
-    const haveOmoikaneAndSilky = { personas: ["Omoikane", "Silky"] };
-    const darkHour = [haveOmoikaneAndSilky, fixture.raw.fuseOmoikane];
-
-    const timeline = Timeline.fromYAML([{ date, dark_hour: darkHour }]);
-    const activity = timeline.activities.at(-1);
-
-    beforeEach(() => {
-        page.data.timeline = timeline;
-        page.data.game = buildGame([...personas.keys()]);
-        context = filterContext(page.data.game);
-    });
-
-    test("are its suggested recipes, led by the Personas activity before", () => {
-        render(Activity, { props: { activity }, context });
-
-        const pairs = getIngredients("Jack Frost").querySelectorAll("pair");
-        const listNames = (pair) =>
-            [...pair.querySelectorAll("a")].map((a) => a.textContent);
-
-        expect([...pairs].map(listNames)).toEqual([
-            ["Omoikane", "Silky"],
-            ["Pixie", "Omoikane"],
-            ["Nekomata", "Jack-o'-Lantern"],
-        ]);
-    });
-
-    test("are headed by a link to the Persona's page", () => {
-        render(Activity, { props: { activity }, context });
-
-        const header = getIngredients("Jack Frost").querySelector("header");
-        const link = within(header).getByRole("link", { name: "Jack Frost" });
-
-        expect(link.getAttribute("href")).toBe("#/personas/Jack Frost");
-    });
-
-    test("say so when no unlocked Personas make it yet", () => {
-        page.data.game = buildGame(["Jack Frost", "Omoikane"]);
-        render(Activity, { props: { activity }, context });
-
-        const none = "No recipe yet with the Personas you've unlocked";
-        const ingredients = within(getIngredients("Jack Frost"));
-
-        expect(ingredients.getAllByText(none)).toHaveLength(1);
-    });
-});
-
 describe("a Persona on an activity", () => {
     test("links to its page", () => {
         render(Activity, { props: { activity: fixture.havePixie }, context });
@@ -739,6 +587,69 @@ describe("a Persona's checkbox", () => {
         await fireEvent.click(checkboxes[0]);
 
         expect(checkboxes[1].checked).toBe(true);
+    });
+});
+
+describe("a Persona above the player's level", () => {
+    const activity = fixture.havePixieAndNekomata;
+
+    beforeEach(() => (page.data.game.player.level = 2));
+
+    test("keeps its place on its activity", () => {
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
+    });
+
+    test("can't be registered", () => {
+        render(Activity, { props: { activity }, context });
+
+        expect(getPixieCheckbox().disabled).toBe(false);
+        expect(getNekomataCheckbox().disabled).toBe(true);
+    });
+
+    test("can be registered once the player reaches its level", async () => {
+        render(Activity, { props: { activity }, context });
+
+        page.data.game.player.level = 3;
+        await tick();
+
+        expect(getNekomataCheckbox().disabled).toBe(false);
+    });
+
+    test("can be unregistered", async () => {
+        const nekomata = personas.get("Nekomata");
+        const { compendium, settings } = page.data.game;
+
+        settings.shouldShowCompleted = true;
+        compendium.register(nekomata);
+        render(Activity, { props: { activity }, context });
+
+        expect(getNekomataCheckbox().checked).toBe(true);
+
+        await fireEvent.click(getNekomataCheckbox());
+
+        expect(compendium.has(nekomata)).toBe(false);
+    });
+});
+
+describe("the Personas on an activity", () => {
+    test("are in ascending level order", () => {
+        const names = ["Jack Frost", "Pixie", "Silky"];
+        const [activity] = fixture.createDay({ personas: names }).activities;
+
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Pixie", "Silky", "Jack Frost"]);
+    });
+
+    test("go by name where their levels are equal", () => {
+        const names = ["Omoikane", "Forneus"];
+        const [activity] = fixture.createDay({ personas: names }).activities;
+
+        render(Activity, { props: { activity }, context });
+
+        expect(listNames()).toEqual(["Forneus", "Omoikane"]);
     });
 });
 
@@ -836,17 +747,6 @@ describe("an activity's own Show completed", () => {
         expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
     });
 
-    test("is offered on a fusion activity too", () => {
-        page.data.game.compendium.register(personas.get("Omoikane"));
-        page.data.timeline = new Timeline([fixture.april21WithFusions]);
-
-        const fusions = fixture.april21WithFusions.activities.at(-1);
-
-        render(Activity, { props: { activity: fusions }, context });
-
-        expect(screen.getAllByRole("button", showCompleted)).toHaveLength(1);
-    });
-
     test("isn't offered while it leaves none out", () => {
         render(Activity, { props: { activity }, context });
 
@@ -861,13 +761,13 @@ describe("an activity's own Show completed", () => {
         expect(screen.queryByRole("button")).toBeNull();
     });
 
-    test("shows the registered Personas last", async () => {
+    test("shows the registered Personas in their places", async () => {
         page.data.game.compendium.register(pixie);
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
     });
 
     test("reads Hide completed while it shows them", async () => {
@@ -886,22 +786,6 @@ describe("an activity showing its completed Personas", () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
-    test("moves a checked one last once the delay ends", async () => {
-        const names = ["Pixie", "Nekomata", "Omoikane"];
-        const [activity] = fixture.createDay({ personas: names }).activities;
-
-        page.data.game.compendium.register(personas.get("Omoikane"));
-        render(Activity, { props: { activity }, context });
-        await fireEvent.click(screen.getByRole("button", showCompleted));
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-        expect(listNames()).toEqual(["Pixie", "Nekomata", "Omoikane"]);
-
-        await vi.advanceTimersByTimeAsync(1);
-        expect(listNames()).toEqual(["Nekomata", "Pixie", "Omoikane"]);
-    });
-
     test("loses its button once its only one is cleared", async () => {
         const activity = fixture.havePixieAndNekomata;
 
@@ -910,10 +794,8 @@ describe("an activity showing its completed Personas", () => {
         await fireEvent.click(screen.getByRole("button", showCompleted));
 
         await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
+        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
 
-        await vi.advanceTimersByTimeAsync(1);
         expect(screen.queryByRole("button")).toBeNull();
     });
 });
@@ -926,60 +808,7 @@ describe("the Personas on an activity, with completed shown", () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
-    test("are in the activity's order", () => {
-        render(Activity, { props: { activity }, context });
-
-        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
-    });
-
-    test("have the registered ones last", () => {
-        page.data.game.compendium.register(pixie);
-        render(Activity, { props: { activity }, context });
-
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
-    });
-
-    test("stay in place until the delay after a check ends", async () => {
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-
-        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
-    });
-
-    test("move a checked one last once the delay ends", async () => {
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
-
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
-    });
-
-    test("stay in place when a check is undone in time", async () => {
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY / 2);
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY);
-
-        expect(listNames()).toEqual(["Pixie", "Nekomata"]);
-    });
-
-    test("stay in place until the delay after a clear ends", async () => {
-        page.data.game.compendium.register(pixie);
-        render(Activity, { props: { activity }, context });
-
-        await fireEvent.click(getPixieCheckbox());
-        await vi.advanceTimersByTimeAsync(COMPLETED_DELAY - 1);
-
-        expect(listNames()).toEqual(["Nekomata", "Pixie"]);
-    });
-
-    test("move a cleared one back once the delay ends", async () => {
-        page.data.game.compendium.register(pixie);
+    test("stay in place once one is registered", async () => {
         render(Activity, { props: { activity }, context });
 
         await fireEvent.click(getPixieCheckbox());

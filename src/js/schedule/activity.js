@@ -174,18 +174,11 @@ export class Branched extends Social {}
 
 export class Compendium extends BaseActivity {}
 
-export class Fusion extends Compendium {
-    get personas() {
-        return this.fusions;
-    }
-}
-
 const _MAP = new Map([
     [ACTIVITY_TYPES.STAT, Stat],
     [ACTIVITY_TYPES.SOCIAL, Social],
     [ACTIVITY_TYPES.BRANCHED, Branched],
     [ACTIVITY_TYPES.PERSONA, Compendium],
-    [ACTIVITY_TYPES.FUSION, Fusion],
     [ACTIVITY_TYPES.JOB, Job],
     [ACTIVITY_TYPES.REQUEST, Request],
     [ACTIVITY_TYPES.LINKED_EPISODE, LinkedEpisode],

@@ -77,8 +77,15 @@
       text: >-
         Carry ¥40,000+ of materials out (save before leaving, don't save
         again until they're sold)
-    - personas: [Ara Mitama, Pixie, Forneus, Silky, Apsaras, Angel]
-    - fusions: [Omoikane, Jack Frost]
+    - personas:
+        - Ara Mitama
+        - Pixie
+        - Forneus
+        - Silky
+        - Apsaras
+        - Angel
+        - Omoikane
+        - Jack Frost
 
 - date: 2009-04-22
   after_school:
@@ -273,7 +280,7 @@
       sub_location: 2f
       text: Talk to Chihiro
       answers: ["Hello.", "Let's hang out."]
-    - fusions: [Valkyrie]
+    - personas: [Valkyrie]
     - type: social
       arcana: strength
       text: Yuko
@@ -289,7 +296,7 @@
   daytime:
     - flags: [optional]
       text: "Shopping channel: Rose Bouquet set"
-    - fusions: [Onmoraki]
+    - personas: [Onmoraki]
     - type: social
       arcana: hermit
       text: MMORPG
@@ -347,9 +354,7 @@
       location: naganaki shrine
       text: Give Maiko the Weird Takoyaki and Mad Bull
       answers: ["Of course."]
-    - location: paulownia mall
-      sub_location: velvet room
-      text: Summon Valkyrie from the compendium
+    - personas: [Valkyrie]
     - type: social
       arcana: strength
       text: Yuko
