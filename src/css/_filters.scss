@@ -70,7 +70,6 @@ button.search {
 
 filter-summary,
 search-sentence {
-    grid-area: 2 / 1 / auto / -1;
     display: flex;
     flex-wrap: wrap;
 
@@ -80,6 +79,7 @@ search-sentence {
 }
 
 filter-summary {
+    grid-area: 2 / 1 / auto / -1;
     column-gap: 8px;
 
     button {
@@ -107,6 +107,8 @@ search-sentence {
     $clause-height: 28px;
     $clause-outline: $line-width solid COLOR.$accent;
     $phrase-inset: 10px;
+
+    grid-column: 1 / -1;
 
     letter-spacing: normal;
     text-transform: none;

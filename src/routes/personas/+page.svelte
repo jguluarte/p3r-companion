@@ -126,8 +126,8 @@
 
     <PersonaList {personas} {sort}>
         {#snippet search()}
-            <SearchButton isActive={!sentence.isEmpty} open={openFilterList} />
             <Sentence {sentence} edit={openFilterListOn} />
+            <SearchButton isActive={!sentence.isEmpty} open={openFilterList} />
         {/snippet}
 
         {#snippet hidden()}
