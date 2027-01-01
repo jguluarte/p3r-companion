@@ -28,13 +28,15 @@
     } from "./PersonaDetail.stories.svelte";
     import { RegisterPersonaTestCase } from "./register-persona-test-case.js";
 
+    const heartItemLength = ({ heartItem = "" }) => heartItem.length;
     const arcanaHeartItemLength = ({ arcana, heartItem = "" }) =>
         arcana.length + heartItem.length;
 
     const personas = Persona.everyFromYAML(personasYaml);
     const longestName = findLongest(personas, { by: nameLength });
     const longestWord = findLongest(personas, { by: wordLength });
-    const longestArcanaHeartItem = findLongest(personas, {
+    const longestHeartItem = findLongest(personas, { by: heartItemLength });
+    const longestArcanaHeartItem =findLongest(personas, {
         by: arcanaHeartItemLength,
     });
 
@@ -317,10 +319,10 @@
 />
 
 <Story
-    name="iPhone, the longest Arcana and heart item"
+    name="iPhone, the longest heart item"
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
-    args={{ name: longestArcanaHeartItem.name }}
+    args={{ name: longestHeartItem.name }}
     play={storyTest(iPhoneHeartItemTestCase)}
 />
 
@@ -333,9 +335,9 @@
 />
 
 <Story
-    name="computer, the longest Arcana and heart item"
+    name="computer, the longest heart item"
     tags={["!dev", "computer"]}
-    args={{ name: longestArcanaHeartItem.name }}
+    args={{ name: longestHeartItem.name }}
     play={storyTest(ComputerTestCase)}
 />
 
