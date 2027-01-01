@@ -1,16 +1,24 @@
 <script>
     import { tick } from "svelte";
 
-    let { found, groups, children } = $props();
+    let { found, groups, summary, children } = $props();
 
     const canClear = $derived(groups.some((group) => group.canClear));
     const clearAll = () => groups.forEach((group) => group.clear());
 
     let isOpen = $state(false);
 
-    let opener, closeButton;
+    let opener, closeButton, filterList;
+
+    function isOnScreen() {
+        const { top, height } = filterList.getBoundingClientRect();
+
+        return height > 0 && top >= 0;
+    }
 
     export async function open({ currentTarget }) {
+        if (isOnScreen()) return;
+
         opener = currentTarget;
         isOpen = true;
 
@@ -35,6 +43,7 @@
 {/if}
 
 <filter-list
+    bind:this={filterList}
     class={{ open: isOpen }}
     role={isOpen ? "dialog" : "search"}
     aria-label="Search"
@@ -53,4 +62,6 @@
     <contents>
         {@render children()}
     </contents>
+
+    {@render summary?.()}
 </filter-list>

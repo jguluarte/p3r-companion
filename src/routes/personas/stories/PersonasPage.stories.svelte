@@ -112,6 +112,56 @@
         await press(affinities, "resist");
     }
 
+    async function findFireNullOrDrainAndLightResistNullOrDrain(context) {
+        const filterList = await openFilters(context);
+        const affinities = withinAffinities(filterList);
+
+        await press(affinities, "fire");
+        await press(affinities, "null");
+        await press(affinities, "drain");
+
+        await press(affinities, "light");
+        await press(affinities, "resist");
+        await press(affinities, "null");
+        await press(affinities, "drain");
+
+        await closeFilters(filterList);
+    }
+
+    async function switchAndToOr({ canvas }) {
+        await userEvent.click(canvas.getByRole("button", { name: "and" }));
+    }
+
+    async function findWeakToFireOrIce(context) {
+        const filterList = await openFilters(context);
+        const affinities = withinAffinities(filterList);
+
+        await press(affinities, "fire");
+        await press(affinities, "ice");
+        await press(affinities, "weak");
+
+        await closeFilters(filterList);
+        await switchAndToOr(context);
+    }
+
+    async function findWeakToFireOrDiaLearners(context) {
+        await findDiaLearnersWeakToFire(context);
+        await switchAndToOr(context);
+    }
+
+    async function findWeakToFireOrIceDiaLearners(context) {
+        const filterList = await openFilters(context);
+
+        await chooseWeakTo(filterList, "fire");
+        await chooseDia(filterList);
+        await chooseWeakTo(filterList, "ice");
+        await closeFilters(filterList);
+
+        await press(context.canvas, "group");
+        await press(context.canvas, "fire weak");
+        await press(context.canvas, "ice weak");
+    }
+
     async function findDiaLearners(context) {
         const filterList = await openFilters(context);
 
@@ -250,6 +300,20 @@
 <Story
     name="Weak to elec and dark, resists fire"
     play={findWeakToElecAndDarkResistingFire}
+/>
+
+<Story
+    name="Fire null or drain, and light resist, null or drain"
+    play={findFireNullOrDrainAndLightResistNullOrDrain}
+/>
+
+<Story name="Weak to fire or ice" play={findWeakToFireOrIce} />
+
+<Story name="Weak to fire, or learns Dia" play={findWeakToFireOrDiaLearners} />
+
+<Story
+    name="First and third grouped: weak to fire or ice, and learns Dia"
+    play={findWeakToFireOrIceDiaLearners}
 />
 
 <Story

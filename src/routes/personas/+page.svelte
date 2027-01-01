@@ -4,40 +4,34 @@
     import PageTitle from "@components/PageTitle.svelte";
     import Group from "@components/filters/Group.svelte";
     import NameSearch from "@components/NameSearch.svelte";
+    import Sentence from "@components/filters/Sentence.svelte";
     import SortOrder from "@components/filters/SortOrder.svelte";
     import FilterList from "@components/filters/FilterList.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
-    import { NameFilter } from "@components/name-filter.svelte.js";
     import SkillChoices from "@components/filters/SkillChoices.svelte";
-    import FilterSummary from "@components/filters/FilterSummary.svelte";
+    import SearchButton from "@components/filters/SearchButton.svelte";
     import ToggleSetting from "@components/settings/ToggleSetting.svelte";
     import AffinityChoices from "@components/filters/AffinityChoices.svelte";
     import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
     import {
-        ArcanaFilter,
-        LearnsFilter,
-    } from "@components/filters/any-filter.svelte.js";
-    import {
-        AffinitySearch,
-    } from "@components/filters/affinity-search.svelte.js";
+        SearchedSkills,
+        SearchSentence,
+        SearchedAffinities,
+    } from "@components/filters/search-sentence.svelte.js";
 
     let { data } = $props();
 
     const columns = Object.values(PERSONA_COLUMN);
 
-    const nameFilter = new NameFilter();
-    const learns = new LearnsFilter();
-    const affinities = new AffinitySearch();
-    const arcana = new ArcanaFilter();
+    const sentence = new SearchSentence();
 
-    const groups = [nameFilter, learns, affinities, arcana];
-    const filters = $derived([
-        nameFilter,
-        learns,
-        ...affinities.filters,
-        arcana,
-    ]);
-    const isFound = (persona) => filters.every((f) => f.matches(persona));
+    const nameRule = sentence.nameRule;
+    const learns = new SearchedSkills(sentence);
+    const affinities = new SearchedAffinities(sentence);
+    const arcana = sentence.arcanaRule;
+
+    const groups = [nameRule, learns, affinities, arcana];
+    const isFound = sentence.matches;
 
     const everyArcana = $derived([...data.arcana.keys()]);
     const sort = $derived(new PersonaSort(everyArcana));
@@ -50,11 +44,27 @@
     let filterList;
     const openFilterList = (event) => filterList.open(event);
 
-    // Keeps the search text when the browser's back or forward returns to
-    // this page, since the page's component is recreated on each visit.
+    function openFilterListOn(rule, event) {
+        filterList.open(event);
+        affinities.edit(rule);
+    }
+
+    // Keeps the search, sort and switches when the browser's back or forward
+    // returns to this page, since the page's component is recreated on each
+    // visit.
     export const snapshot = {
-        capture: () => nameFilter.text,
-        restore: (text) => (nameFilter.text = text),
+        capture: () => ({
+            conditions: sentence.capture(),
+            sort: sort.capture(),
+            shouldShowAll,
+            shouldShowDLC,
+        }),
+        restore: (saved) => {
+            sentence.restore(saved.conditions);
+            sort.restore(saved.sort);
+            shouldShowAll = saved.shouldShowAll;
+            shouldShowDLC = saved.shouldShowDLC;
+        },
     };
 
     const game = $derived(data.game);
@@ -94,7 +104,11 @@
     <header>Personas</header>
 
     <FilterList bind:this={filterList} found={personas.length} {groups}>
-        <NameSearch filter={nameFilter} />
+        {#snippet summary()}
+            <Sentence {sentence} edit={affinities.edit} />
+        {/snippet}
+
+        <NameSearch filter={nameRule} />
 
         <SortOrder {sort} {columns} />
 
@@ -121,7 +135,8 @@
 
     <PersonaList {personas} {sort}>
         {#snippet search()}
-            <FilterSummary {filters} open={openFilterList} />
+            <Sentence {sentence} edit={openFilterListOn} />
+            <SearchButton isActive={!sentence.isEmpty} open={openFilterList} />
         {/snippet}
 
         {#snippet hidden()}

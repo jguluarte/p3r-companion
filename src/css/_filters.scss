@@ -1,5 +1,4 @@
 @use "colors" as COLOR;
-@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -13,6 +12,13 @@
 @use "icons" as *;
 
 $resistible-elements: 9;
+
+$clear-icon-size: 8px;
+
+$searched-stamp-size: 10px;
+$searched-stamp-gap: 2px;
+
+$normal-mark-height: 2px;
 
 button.search {
     display: grid;
@@ -67,10 +73,18 @@ button.search {
     }
 }
 
-filter-summary {
-    grid-area: 2 / 1 / auto / -1;
+filter-summary,
+search-sentence {
     display: flex;
     flex-wrap: wrap;
+
+    term {
+        color: COLOR.$accent;
+    }
+}
+
+filter-summary {
+    grid-area: 2 / 1 / auto / -1;
     column-gap: 8px;
 
     button {
@@ -89,12 +103,112 @@ filter-summary {
         &::after {
             content: "";
 
-            @include icon(icon-file("close"), 8px);
+            @include icon(icon-file("close"), $clear-icon-size);
+        }
+    }
+}
+
+search-sentence {
+    $clause-height: 28px;
+    $condition-inset: 10px;
+
+    grid-column: 1 / -1;
+
+    letter-spacing: normal;
+    text-transform: none;
+
+    button {
+        min-width: $touch-target;
+        padding: 0;
+
+        font-weight: 400;
+        font-size: $font-size-small;
+
+        background: none;
+        border: 0;
+    }
+
+    [data-conjunction],
+    > button:last-child {
+        @include text-button;
+    }
+
+    > button:last-child {
+        padding-inline: $condition-inset;
+
+        &[aria-pressed="true"] {
+            color: COLOR.$accent;
+            text-decoration-color: COLOR.$accent;
+        }
+    }
+
+    condition {
+        display: flex;
+    }
+
+    condition,
+    [data-conjunction="or"] {
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: calc(($touch-target - $clause-height) / 2) 0;
+
+            border: 0 solid COLOR.$accent;
+            border-block-width: $line-width;
+            pointer-events: none;
+        }
+    }
+
+    condition:first-child::before,
+    [data-conjunction="and"] + condition::before {
+        border-inline-start-width: $line-width;
+        border-start-start-radius: $button-radius;
+        border-end-start-radius: $button-radius;
+    }
+
+    condition:not(:has(+ [data-conjunction="or"]))::before {
+        border-inline-end-width: $line-width;
+        border-start-end-radius: $button-radius;
+        border-end-end-radius: $button-radius;
+    }
+
+    &:has(> [aria-pressed="true"]) {
+        :is(condition, [data-conjunction="or"])::before {
+            border-style: dashed;
+        }
+
+        condition:has([aria-pressed="true"])::before {
+            border-style: solid;
+        }
+    }
+
+    condition [aria-pressed="true"] {
+        color: COLOR.$accent;
+    }
+
+    condition button:first-child {
+        display: flex;
+        align-items: center;
+        gap: $tag-inset;
+        padding-left: $condition-inset;
+    }
+
+    condition button:last-child {
+        display: grid;
+        place-items: center;
+        color: COLOR.$text-dim;
+
+        &::after {
+            content: "";
+
+            @include icon(icon-file("close"), $clear-icon-size);
         }
     }
 
     term {
-        color: COLOR.$accent;
+        @include tag-words;
     }
 }
 
@@ -153,6 +267,10 @@ filter-list {
                 visibility: hidden;
                 width: 0;
                 padding: 0;
+            }
+
+            > search-sentence {
+                display: none;
             }
         }
 
@@ -259,21 +377,6 @@ filter-list {
             }
         }
 
-        > [data-affinity] {
-            align-content: center;
-            padding-bottom: $chosen-element-inset;
-            opacity: OPACITY.$muted;
-
-            name {
-                display: none;
-            }
-
-            affinity {
-                visibility: visible;
-                letter-spacing: 0.04em;
-            }
-        }
-
         button {
             display: grid;
             place-items: center;
@@ -303,7 +406,38 @@ filter-list {
                     border-color: transparent;
                     box-shadow: inset 0 0 0 2 * $line-width COLOR.$accent;
                 }
+
+                &.searched name {
+                    color: COLOR.$accent;
+                }
             }
+        }
+    }
+
+    searched {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: $searched-stamp-gap;
+        min-height: $searched-stamp-size;
+
+        color: COLOR.$accent;
+    }
+
+    searched affinity {
+        @each $affinity, $stamp in $affinity-stamps {
+            &[data-affinity="#{$affinity}"] {
+                @include icon(stamp-file($stamp), $searched-stamp-size);
+            }
+        }
+
+        &[data-affinity="normal"] {
+            flex: none;
+            width: $searched-stamp-size;
+            height: $normal-mark-height;
+
+            background: currentcolor;
         }
     }
 
@@ -380,16 +514,10 @@ filter-list {
         }
     }
 
-    group filter-summary {
-        grid-area: auto;
-
-        none {
-            align-content: center;
-            min-height: $touch-target;
-            padding: 0;
-
-            @include field-label;
-        }
+    > search-sentence {
+        flex: none;
+        padding-inline: $tray-inset;
+        border-top: $hairline;
     }
 
     element {

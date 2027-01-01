@@ -1,15 +1,12 @@
 <script>
+    import SearchButton from "./SearchButton.svelte";
+
     let { filters, open } = $props();
 
     const active = $derived(filters.filter((filter) => filter.isOn));
 </script>
 
-<button
-    class={["search", { active: active.length }]}
-    aria-label="Search"
-    aria-haspopup="dialog"
-    onclick={open}
-></button>
+<SearchButton isActive={active.length > 0} {open} />
 
 {#if active.length}
     <filter-summary>

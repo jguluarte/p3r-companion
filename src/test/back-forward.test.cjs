@@ -1,6 +1,7 @@
 const { test, expect, devices } = require("@playwright/test");
 
 const { reachLevel } = require("./reach-level.cjs");
+const { openFilters, closeFilters } = require("./filters.cjs");
 
 test.describe("back and forward", () => {
     test.beforeEach(async ({ page }) => {
@@ -81,46 +82,143 @@ test.describe("back and forward", () => {
     });
 
     test("returns to the Personas search it left", async ({ page }) => {
-        const search = page.getByRole("searchbox");
+        const search = page.getByRole("searchbox", { name: "Filter by name" });
         const names = page.locator("persona-list > persona > name");
 
         await reachLevel(page, 8);
         await page.getByRole("link", { name: "Personas" }).click();
+        await openFilters(page);
         await search.fill("Jack");
+        await closeFilters(page);
         const listed = await names.allTextContents();
         await page.getByRole("link", { name: "Jack Frost" }).click();
         await expect(page).toHaveTitle(/^Jack Frost/);
 
         await page.goBack();
+        await openFilters(page);
 
         await expect(search).toHaveValue("Jack");
         await expect(names).toHaveText(listed);
     });
 
+    test("returns to the grouped search and sort it left", async ({ page }) => {
+        const exact = true;
+        const affinities = page.getByRole("group", { name: "Affinities" });
+        const fire = affinities.getByRole("button", { name: "fire", exact });
+        const ice = affinities.getByRole("button", { name: "ice", exact });
+        const weak = affinities.getByRole("button", { name: "weak", exact });
+        const learns = page.getByRole("group", { name: "Learns" });
+        const dia = learns.getByRole("button", { name: "Dia", exact });
+
+        const sentence = page.locator("persona-list search-sentence");
+        const conditions = sentence.locator("condition");
+        const conjunctions = sentence.locator("[data-conjunction]");
+        const level = page.getByRole("columnheader", { name: "Lvl" });
+        const names = page.locator("persona-list > persona > name");
+
+        await reachLevel(page, 8);
+        await page.getByRole("link", { name: "Personas" }).click();
+
+        await openFilters(page);
+        await fire.click();
+        await weak.click();
+        await learns.getByRole("searchbox").fill("Dia");
+        await dia.click();
+        await ice.click();
+        await weak.click();
+        await closeFilters(page);
+
+        await sentence.getByRole("button", { name: "group" }).click();
+        await sentence.getByRole("button", { name: "fire weak" }).click();
+        await sentence.getByRole("button", { name: "ice weak" }).click();
+        await level.getByRole("button").click();
+        await level.getByRole("button").click();
+
+        const listed = await names.allTextContents();
+        await page.getByRole("link", { name: "Pixie" }).click();
+        await expect(page).toHaveTitle(/^Pixie/);
+
+        await page.goBack();
+
+        await expect(conditions).toHaveText([
+            "fire weak",
+            "ice weak",
+            "Learns Dia",
+        ]);
+        await expect(conjunctions).toHaveText(["or", "and"]);
+        await expect(level).toHaveAttribute("aria-sort", "descending");
+        await expect(names).toHaveText(listed);
+    });
+
+    test("returns to the hidden Personas it was showing", async ({ page }) => {
+        const showAll = page.getByRole("switch", { name: "Show all Personas" });
+        const showDLC = page.getByRole("switch", { name: "Show DLC Personas" });
+        const jackFrost = page.getByRole("link", { name: "Jack Frost" });
+
+        await page.getByRole("link", { name: "Personas" }).click();
+        await expect(page).toHaveTitle(/^Personas/);
+        await expect(jackFrost).toHaveCount(0);
+
+        await openFilters(page);
+        await showAll.check();
+        await showDLC.check();
+        await closeFilters(page);
+        await jackFrost.click();
+        await expect(page).toHaveTitle(/^Jack Frost/);
+
+        await page.goBack();
+
+        await expect(page).toHaveTitle(/^Personas/);
+        await expect(jackFrost).toBeVisible();
+
+        await openFilters(page);
+
+        await expect(showAll).toBeChecked();
+        await expect(showDLC).toBeChecked();
+    });
+
     test("opens the Personas tab with an empty search", async ({ page }) => {
         const personas = page.getByRole("link", { name: "Personas" });
-        const search = page.getByRole("searchbox");
+        const search = page.getByRole("searchbox", { name: "Filter by name" });
+        const showAll = page.getByRole("switch", { name: "Show all Personas" });
+        const showDLC = page.getByRole("switch", { name: "Show DLC Personas" });
+        const conditions = page.locator("persona-list condition");
 
         await personas.click();
+        await openFilters(page);
         await search.fill("Jack");
+        await showAll.check();
+        await showDLC.check();
+        await closeFilters(page);
+        await expect(conditions).toHaveCount(1);
         await page.getByRole("link", { name: "Skills" }).click();
         await expect(page).toHaveTitle(/^Skills/);
 
         await personas.click();
-
         await expect(page).toHaveTitle(/^Personas/);
+        await openFilters(page);
+
         await expect(search).toHaveValue("");
+        await expect(conditions).toHaveCount(0);
+        await expect(showAll).not.toBeChecked();
+        await expect(showDLC).not.toBeChecked();
     });
 
     test("returns to the Skills filters it left", async ({ page }) => {
         const search = page.getByRole("searchbox");
-        const type = page.getByRole("combobox", { name: "Type" });
+        const types = page.getByRole("group", { name: "Type" });
+        const fire = types.getByRole("button", { name: "fire" });
+        const resources = page.getByRole("group", { name: "Cost" });
+        const sp = resources.getByRole("button", { name: "sp" });
         const cost = page.getByRole("columnheader", { name: "Cost" });
         const names = page.locator("skill-list > skill > name");
 
         await page.getByRole("link", { name: "Skills" }).click();
+        await openFilters(page);
         await search.fill("Agi");
-        await type.selectOption("fire");
+        await fire.click();
+        await sp.click();
+        await closeFilters(page);
         await cost.getByRole("button").click();
         await cost.getByRole("button").click();
         const listed = await names.allTextContents();
@@ -128,9 +226,11 @@ test.describe("back and forward", () => {
         await expect(page).toHaveTitle(/^Agi/);
 
         await page.goBack();
+        await openFilters(page);
 
         await expect(search).toHaveValue("Agi");
-        await expect(type).toHaveValue("fire");
+        await expect(fire).toHaveAttribute("aria-pressed", "true");
+        await expect(sp).toHaveAttribute("aria-pressed", "true");
         await expect(cost).toHaveAttribute("aria-sort", "descending");
         await expect(names).toHaveText(listed);
     });
@@ -138,22 +238,27 @@ test.describe("back and forward", () => {
     test("opens the Skills tab with its filters cleared", async ({ page }) => {
         const skills = page.getByRole("link", { name: "Skills" });
         const search = page.getByRole("searchbox");
-        const type = page.getByRole("combobox", { name: "Type" });
+        const types = page.getByRole("group", { name: "Type" });
+        const pressedTypes = types.getByRole("button", { pressed: true });
+        const fire = types.getByRole("button", { name: "fire" });
         const cost = page.getByRole("columnheader", { name: "Cost" });
         const skill = page.getByRole("columnheader", { name: "Skill" });
 
         await skills.click();
+        await openFilters(page);
         await search.fill("Agi");
-        await type.selectOption("fire");
+        await fire.click();
+        await closeFilters(page);
         await cost.getByRole("button").click();
         await page.getByRole("link", { name: "Personas" }).click();
         await expect(page).toHaveTitle(/^Personas/);
 
         await skills.click();
-
         await expect(page).toHaveTitle(/^Skills/);
+        await openFilters(page);
+
         await expect(search).toHaveValue("");
-        await expect(type).toHaveValue("");
+        await expect(pressedTypes).toHaveCount(0);
         await expect(skill).toHaveAttribute("aria-sort", "ascending");
     });
 
