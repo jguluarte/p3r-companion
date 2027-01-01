@@ -15,6 +15,11 @@ $resistible-elements: 9;
 
 $clear-icon-size: 8px;
 
+$searched-stamp-size: 10px;
+$searched-stamp-gap: 2px;
+
+$normal-mark-height: 2px;
+
 button.search {
     display: grid;
     place-items: center;
@@ -105,7 +110,6 @@ filter-summary {
 
 search-sentence {
     $clause-height: 28px;
-    $clause-outline: $line-width solid COLOR.$accent;
     $phrase-inset: 10px;
 
     grid-column: 1 / -1;
@@ -124,8 +128,18 @@ search-sentence {
         border: 0;
     }
 
-    [data-glue] {
+    [data-glue],
+    > button:last-child {
         @include text-button;
+    }
+
+    > button:last-child {
+        padding-inline: $phrase-inset;
+
+        &[aria-pressed="true"] {
+            color: COLOR.$accent;
+            text-decoration-color: COLOR.$accent;
+        }
     }
 
     phrase {
@@ -141,23 +155,37 @@ search-sentence {
             position: absolute;
             inset: calc(($touch-target - $clause-height) / 2) 0;
 
-            border-block: $clause-outline;
+            border: 0 solid COLOR.$accent;
+            border-block-width: $line-width;
             pointer-events: none;
         }
     }
 
     phrase:first-child::before,
     [data-glue="and"] + phrase::before {
-        border-inline-start: $clause-outline;
+        border-inline-start-width: $line-width;
         border-start-start-radius: $button-radius;
         border-end-start-radius: $button-radius;
     }
 
-    phrase:last-child::before,
-    phrase:has(+ [data-glue="and"])::before {
-        border-inline-end: $clause-outline;
+    phrase:not(:has(+ [data-glue="or"]))::before {
+        border-inline-end-width: $line-width;
         border-start-end-radius: $button-radius;
         border-end-end-radius: $button-radius;
+    }
+
+    &:has(> [aria-pressed="true"]) {
+        :is(phrase, [data-glue="or"])::before {
+            border-style: dashed;
+        }
+
+        phrase:has([aria-pressed="true"])::before {
+            border-style: solid;
+        }
+    }
+
+    phrase [aria-pressed="true"] {
+        color: COLOR.$accent;
     }
 
     phrase button:first-child {
@@ -383,6 +411,33 @@ filter-list {
                     color: COLOR.$accent;
                 }
             }
+        }
+    }
+
+    searched {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: $searched-stamp-gap;
+        min-height: $searched-stamp-size;
+
+        color: COLOR.$accent;
+    }
+
+    searched affinity {
+        @each $affinity, $stamp in $affinity-stamps {
+            &[data-affinity="#{$affinity}"] {
+                @include icon(stamp-file($stamp), $searched-stamp-size);
+            }
+        }
+
+        &[data-affinity="normal"] {
+            flex: none;
+            width: $searched-stamp-size;
+            height: $normal-mark-height;
+
+            background: currentcolor;
         }
     }
 

@@ -47,10 +47,12 @@ export class AffinityRule extends IncludesRule {
         return this.element;
     }
 
-    get summary() {
-        const affinities = Object.values(AFFINITY);
+    get affinities() {
+        return Object.values(AFFINITY).filter((a) => this.has(a));
+    }
 
-        return anyOf.format(affinities.filter((a) => this.has(a)));
+    get summary() {
+        return anyOf.format(this.affinities);
     }
 }
 
@@ -189,7 +191,7 @@ export class SearchedAffinities {
 
     isChosen = (element) => this.chosen.has(element);
 
-    isSearched = (element) => !this.#ruleFor(element).isBlank;
+    affinitiesTo = (element) => this.#ruleFor(element).affinities;
 
     has = (affinity) => {
         const rules = this.#chosenRules;
@@ -222,9 +224,43 @@ export class SearchedAffinities {
     };
 }
 
+// two rules on their way into one clause: the second joins the first
+class Grouping {
+    isOpen = $state(false);
+
+    #first = $state();
+    #sentence;
+
+    constructor(sentence) {
+        this.#sentence = sentence;
+    }
+
+    get isOffered() {
+        return this.#sentence.phrases.length > 2;
+    }
+
+    startsWith = (rule) => rule === this.#first;
+
+    toggle = () => (this.isOpen ? this.close() : (this.isOpen = true));
+
+    add(rule) {
+        if (!this.#first) return (this.#first = rule);
+        if (!this.startsWith(rule)) this.#sentence.join(this.#first, rule);
+
+        this.close();
+    }
+
+    close() {
+        this.isOpen = false;
+        this.#first = undefined;
+    }
+}
+
 const orClause = (rules) => new PersonaSearch({ glue: GLUE.or, rules });
 
 export class SearchSentence extends PersonaSearch {
+    grouping = new Grouping(this);
+
     get #said() {
         return this.rules.flatMap((clause) => clause.rules);
     }
@@ -247,6 +283,8 @@ export class SearchSentence extends PersonaSearch {
     }
 
     revise(rule) {
+        this.grouping.close();
+
         if (rule.isBlank) return this.remove(rule);
         if (this.#said.includes(rule)) return;
 
@@ -254,10 +292,21 @@ export class SearchSentence extends PersonaSearch {
     }
 
     toggleGlue(rule) {
-        const clause = this.rules.find((c) => c.rules.includes(rule));
+        const clause = this.#clauseWith(rule);
         const startsClause = clause.rules[0] === rule;
 
         startsClause ? this.#merge(clause) : this.#split(clause, rule);
+    }
+
+    join(rule, other) {
+        const clause = this.#clauseWith(rule);
+
+        this.remove(other);
+        clause.rules.push(other);
+    }
+
+    #clauseWith(rule) {
+        return this.rules.find((clause) => clause.rules.includes(rule));
     }
 
     #merge(clause) {

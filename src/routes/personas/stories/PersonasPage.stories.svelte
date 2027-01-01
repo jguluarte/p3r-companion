@@ -149,6 +149,19 @@
         await switchAndToOr(context);
     }
 
+    async function findWeakToFireOrIceDiaLearners(context) {
+        const filterList = await openFilters(context);
+
+        await chooseWeakTo(filterList, "fire");
+        await chooseDia(filterList);
+        await chooseWeakTo(filterList, "ice");
+        await closeFilters(filterList);
+
+        await press(context.canvas, "group");
+        await press(context.canvas, "fire weak");
+        await press(context.canvas, "ice weak");
+    }
+
     async function findDiaLearners(context) {
         const filterList = await openFilters(context);
 
@@ -297,6 +310,11 @@
 <Story name="Weak to fire or ice" play={findWeakToFireOrIce} />
 
 <Story name="Weak to fire, or learns Dia" play={findWeakToFireOrDiaLearners} />
+
+<Story
+    name="First and third grouped: weak to fire or ice, and learns Dia"
+    play={findWeakToFireOrIceDiaLearners}
+/>
 
 <Story
     name="player.level = 5; Show all Personas on"
