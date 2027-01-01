@@ -90,6 +90,7 @@ persona-list {
         @include table-row;
 
         isolation: isolate;
+        column-gap: $cell-gap;
 
         > *,
         traits > * {
@@ -162,7 +163,10 @@ persona-list {
     }
 
     &[data-dropped~="arcana"] {
-        grid-template-columns: $columns-without-arcana;
+        &,
+        persona {
+            grid-template-columns: $columns-without-arcana;
+        }
 
         :is(columns, traits) > arcana {
             display: none;
@@ -176,7 +180,6 @@ persona-list {
             --row-surface: #{COLOR.$background};
 
             display: flex;
-            column-gap: $cell-gap;
 
             &:has(a:active) {
                 --row-surface: #{COLOR.$app-header};
@@ -260,11 +263,6 @@ persona-list {
             tags:not(:has(tag)) {
                 display: none;
             }
-        }
-
-        &[data-dropped~="arcana"] persona {
-            grid-template-columns: $columns-without-arcana;
-            column-gap: $cell-gap;
         }
     }
 }

@@ -55,7 +55,9 @@
     const arsene = findPersona("Arsene");
     const omoikane = findPersona("Omoikane");
     const onmoraki = findPersona("Onmoraki");
-    const nigiMitama = findPersona("Nigi Mitama");
+    const jackOLantern = findPersona("Jack-o'-Lantern");
+    const pisaca = findPersona("Pisaca");
+    const kaguya = findPersona("Kaguya");
 
     class PersonaListTestCase extends TestCase {
         async setupClass() {
@@ -260,7 +262,7 @@
             this.searchBox = story.canvas.getByRole("searchbox");
         }
 
-        async test_arcana_shows_while_omoikane_and_onmoraki_are_found() {
+        async test_arcana_shows_while_pisaca_is_not_found() {
             const heading = domSearch(this.list, "columns arcana");
 
             await userEvent.type(this.searchBox, "o");
@@ -281,9 +283,18 @@
         }
     }
 
-    class OnlyArseneTestCase extends ArcanaTestCase {
+    class RoomForTagTestCase extends ArcanaTestCase {
         async test_tag_is_beside_the_name() {
             await this.expectTagsBesideNames();
+        }
+    }
+
+    class NoRoomForTagTestCase extends ArcanaTestCase {
+        async test_tags_are_not_drawn() {
+            const tags = this.list.querySelectorAll("tag");
+            await expect(tags).toHaveLength(2);
+
+            for (const tag of tags) await expect(tag).not.toBeVisible();
         }
     }
 
@@ -372,21 +383,32 @@
 />
 
 <Story
-    name="iPhone, only Arsene"
+    name="iPhone, room for Arsene's tag"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({ personas: [arsene] })}
-    play={storyTest(OnlyArseneTestCase)}
+    play={storyTest(RoomForTagTestCase)}
 />
 
 <Story
-    name="iPhone, no room for Nigi Mitama's Arcana"
+    name="iPhone, no room for Kaguya's tag"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({
-        personas: [arsene, omoikane, onmoraki, nigiMitama],
+        personas: [arsene, omoikane, onmoraki, kaguya],
+    })}
+    play={storyTest(NoRoomForTagTestCase)}
+/>
+
+<Story
+    name="iPhone, no room for Pisaca's Arcana"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyDLCPersonaShown}
+    beforeEach={prepareGame({
+        personas: [arsene, jackOLantern, omoikane, pisaca],
     })}
     play={storyTest(SearchedTestCase)}
 />
