@@ -9,7 +9,6 @@
 @use "arcana" as *;
 
 persona-list {
-    $tags-column: [tags] minmax(0, 1fr);
     $cell-gap: 12px;
     $level-width: 15px;
     $level-gap: 8px;
@@ -17,8 +16,6 @@ persona-list {
     // the level sits nearer its card than other cells sit to each other
     $level-column: $level-width + $level-gap - $cell-gap;
     $card-and-level: [card] $small-card-width [level] $level-column;
-    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr)
-        [affinities] max-content;
 
     --name-width: 168px;
     --arcana-width: 170px;
@@ -27,9 +24,9 @@ persona-list {
     display: grid;
     column-gap: $cell-gap;
     grid-template-columns:
-        $card-and-level [name] minmax(min-content, var(--name-width))
-        [arcana] minmax(max-content, var(--arcana-width)) $tags-column
-        [affinities] max-content;
+        $card-and-level [name] minmax(max-content, var(--name-width))
+        [arcana] minmax(max-content, var(--arcana-width))
+        [tags] minmax(max-content, 1fr) [affinities] max-content;
 
     @include narrower-than(WIDTHS.$tablet-wide) {
         --name-width: 152px;
@@ -53,10 +50,13 @@ persona-list {
     }
 
     elemental-affinities {
-        grid-column: affinities;
-        grid-auto-columns: var(--affinity-cell);
+        grid-column: tags / -1;
+        display: flex;
+        justify-content: end;
 
         element {
+            flex: none;
+            width: var(--affinity-cell);
             padding: 0;
         }
     }
@@ -78,7 +78,7 @@ persona-list {
             grid-column: card / tags;
             contain: inline-size;
 
-            @include narrower-than(WIDTHS.$persona-list-with-arcana) {
+            @include narrower-than(WIDTHS.$phone-wide) {
                 grid-column: 1 / -1;
             }
         }
@@ -88,6 +88,10 @@ persona-list {
         @include table-row;
 
         isolation: isolate;
+
+        > * {
+            grid-row: 1;
+        }
 
         level {
             @include figures($font-size-compact);
@@ -108,10 +112,6 @@ persona-list {
             grid-column: tags;
             display: flex;
             gap: 6px;
-
-            @include narrower-than(WIDTHS.$persona-list-with-tags) {
-                display: none;
-            }
 
             tag {
                 @include tag;
@@ -146,15 +146,25 @@ persona-list {
         }
     }
 
-    @include narrower-than(WIDTHS.$persona-list-with-arcana) {
-        grid-template-columns: $narrow-columns;
+    &:not([data-dropped~="tags"]) persona:has(tag) elemental-affinities {
+        grid-column: affinities;
+    }
+
+    &[data-dropped~="tags"] tags {
+        display: none;
+    }
+
+    &[data-dropped~="arcana"] {
+        grid-template-columns:
+            $card-and-level [name] minmax(max-content, 1fr)
+            [tags] max-content;
 
         :is(columns, persona) > arcana {
             display: none;
         }
     }
 
-    @include narrower-than(WIDTHS.$persona-list-without-arcana) {
+    &[data-dropped~="affinity-column"] {
         $name-backdrop: COLOR.tint(var(--row-surface), 70%);
 
         persona {
@@ -212,16 +222,9 @@ persona-list {
             position: absolute;
             inset: 0 0 0 $name-start;
             z-index: $backdrop-layer;
-            display: flex;
-            justify-content: end;
             align-items: center;
 
             overflow: clip;
-
-            element {
-                flex: none;
-                width: var(--affinity-cell);
-            }
         }
     }
 

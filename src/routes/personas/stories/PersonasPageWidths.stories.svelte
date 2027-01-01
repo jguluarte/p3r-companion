@@ -50,6 +50,13 @@
         findLongest(personas.filter(isDLC), { by: nameLength }),
     ];
 
+    const findPersona = (name) => personas.find((p) => p.name === name);
+
+    const arsene = findPersona("Arsene");
+    const omoikane = findPersona("Omoikane");
+    const onmoraki = findPersona("Onmoraki");
+    const araMitama = findPersona("Ara Mitama");
+
     class PersonaListTestCase extends TestCase {
         async setupClass() {
             await document.fonts.ready;
@@ -303,6 +310,26 @@
     name="computer"
     tags={["computer"]}
     play={storyTest(WiderThanPhoneTestCase)}
+/>
+
+<Story
+    name="iPhone, only Arsene"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyDLCPersonaShown}
+    beforeEach={prepareGame({ personas: [arsene] })}
+    play={storyTest(iPhoneTestCase)}
+/>
+
+<Story
+    name="iPhone, no room for Onmoraki's Arcana"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyDLCPersonaShown}
+    beforeEach={prepareGame({
+        personas: [arsene, araMitama, omoikane, onmoraki],
+    })}
+    play={storyTest(iPhoneTestCase)}
 />
 
 <Story
