@@ -99,35 +99,22 @@ main {
         }
 
         value.editable {
-            $inset-block: 2px;
-            $inset-inline: 3px;
-
-            label::before {
-                content: "";
-                position: absolute;
-                inset: calc((100% - $touch-target) / 2)
-                    min(0px, calc((100% - $touch-target) / 2));
+            label {
+                display: grid;
             }
 
             input {
-                field-sizing: content;
-                margin: (-$inset-block) (-$inset-inline);
-                padding: $inset-block $inset-inline;
+                width: 100%;
+                min-width: 0;
+                padding: 0;
 
                 font: inherit;
                 text-align: center;
                 color: inherit;
 
-                background: COLOR.$background;
+                background: none;
                 border: 0;
-                border-radius: $input-radius;
-                box-shadow: $inset-box-border;
             }
-        }
-
-        level.editable,
-        stats.editable attribute {
-            position: relative;
         }
 
         > identity {
@@ -211,28 +198,8 @@ main {
                     }
                 }
 
-                level.editable {
-                    @include stepper(value, $controls-height);
-
-                    value,
-                    label {
-                        display: grid;
-                    }
-
-                    value {
-                        position: relative;
-                    }
-
-                    input {
-                        field-sizing: fixed;
-                        width: 100%;
-                        margin: 0;
-                        padding: 0;
-
-                        background: none;
-                        border-radius: 0;
-                        box-shadow: none;
-                    }
+                value.editable {
+                    @include stepper(label, $controls-height);
                 }
 
                 .edit {
@@ -432,9 +399,19 @@ main {
         }
 
         stats {
+            $row-gap: 10px;
+            $row-pitch: $font-size-compact * 1.2 + $row-gap;
+
+            $stepper-width: 28px;
+            $stepper-height: 24px;
+
+            $upright-width: 32px;
+            $upright-number-height: 20px;
+            $chevron-height: 14px;
+
             display: grid;
             align-content: start;
-            gap: 10px;
+            gap: $row-gap;
 
             @include narrower-than(WIDTHS.$tablet-wide) {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -453,10 +430,9 @@ main {
 
             attribute {
                 $name-width: 24px;
-                $value-width: 20px;
 
                 display: grid;
-                grid-template-columns: $name-width 1fr $value-width;
+                grid-template-columns: $name-width 1fr auto;
                 align-items: center;
                 gap: 10px;
 
@@ -494,9 +470,53 @@ main {
                 }
 
                 value {
+                    display: grid;
+                    place-items: center;
                     justify-self: end;
 
                     @include figures($font-size-compact);
+
+                    @include wider-than(WIDTHS.$tablet) {
+                        width: 3 * $stepper-width;
+                        height: $stepper-height;
+                        margin-block: calc((1lh - $stepper-height) / 2);
+                    }
+
+                    @include narrower-than(WIDTHS.$tablet) {
+                        width: $upright-width;
+                        height: $upright-number-height;
+                        margin-block: $chevron-height;
+                    }
+
+                    &.editable {
+                        @include wider-than(WIDTHS.$tablet-wide) {
+                            @include stepper(
+                                label,
+                                $stepper-height,
+                                $stepper-width,
+                                $row-pitch
+                            );
+                        }
+
+                        @include narrower-than(WIDTHS.$tablet-wide) {
+                            @include wider-than(WIDTHS.$tablet) {
+                                @include stepper(
+                                    label,
+                                    $stepper-height,
+                                    $stepper-width
+                                );
+                            }
+                        }
+
+                        @include narrower-than(WIDTHS.$tablet) {
+                            @include upright-stepper(
+                                label,
+                                $upright-width,
+                                $upright-number-height,
+                                $chevron-height
+                            );
+                        }
+                    }
                 }
 
                 &.highest {
