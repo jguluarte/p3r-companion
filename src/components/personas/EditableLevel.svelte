@@ -10,9 +10,9 @@
 
     function enterLevel({ currentTarget: input }) {
         const typed = parseInt(input.value);
-        const inRange = Math.min(Math.max(typed, persona.level), MAX_LEVEL);
+        const level = Math.min(Math.max(typed, persona.level), MAX_LEVEL);
 
-        if (!Number.isNaN(typed)) draft.level = inRange;
+        if (!Number.isNaN(typed)) draft.level = level;
 
         input.value = draft.level;
     }

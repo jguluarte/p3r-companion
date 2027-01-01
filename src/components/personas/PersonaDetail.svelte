@@ -22,7 +22,7 @@
 
     const copy = $derived(compendium.get(persona));
     const draft = $derived(compendium.getDraft(persona));
-    const version = $derived(copy ?? persona);
+    const level = $derived((copy ?? persona).level);
 
     const edit = () => compendium.startDraft(persona);
     const save = () => compendium.saveDraft(persona);
@@ -31,10 +31,10 @@
     let identity;
 
     function cancelOnEscape({ key, target }) {
-        const isInHeader = identity.contains(target);
-        const isPageFocused = target.contains(identity);
+        const isInIdentity = identity.contains(target);
+        const isPageFocused = target.matches("body, main");
 
-        if (key === "Escape" && (isInHeader || isPageFocused)) cancel();
+        if (key === "Escape" && (isInIdentity || isPageFocused)) cancel();
     }
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
@@ -89,7 +89,7 @@
                 {#if draft}
                     <EditableLevel {persona} {draft} />
                 {:else}
-                    <level>Level <value>{version.level}</value></level>
+                    <level>Level <value>{level}</value></level>
                 {/if}
 
                 {#if persona.heartItem}

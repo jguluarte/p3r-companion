@@ -53,6 +53,7 @@
 <settings
     role="dialog"
     aria-label="Settings"
+    tabindex="-1"
     hidden={!isOpen}
 >
     <heading>

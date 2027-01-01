@@ -57,7 +57,7 @@ describe("a draft's level", () => {
 });
 
 describe("a draft's level, typed", () => {
-    test("replaces the whole number once that's pressed", async () => {
+    test("is selected when it's pressed", async () => {
         editAtLevel(12);
 
         await fireEvent.click(getLevel());

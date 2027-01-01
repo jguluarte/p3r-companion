@@ -103,7 +103,7 @@ main {
             $icon-size: 20px;
             $icon-gap: $touch-target - $icon-size;
 
-            $stepper-width: 28px;
+            $segment-width: 28px;
             $stepper-height: 24px;
 
             display: grid;
@@ -148,7 +148,7 @@ main {
                 }
 
                 value.editable {
-                    @include stepper(input, $stepper-width, $stepper-height);
+                    @include stepper(input, $segment-width, $stepper-height);
                     margin-block: calc((1lh - $stepper-height) / 2);
                 }
 
@@ -383,7 +383,7 @@ main {
                             padding-right: $controls-width + $header-gap;
 
                             value {
-                                min-width: 3 * $stepper-width;
+                                min-width: 3 * $segment-width;
                             }
                         }
                     }

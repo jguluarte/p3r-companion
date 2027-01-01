@@ -667,7 +667,8 @@ describe("editing a Persona's level from its page", () => {
     const escape = { key: "Escape" };
 
     const queryButton = (name) => screen.queryByRole("button", { name });
-    const readLevel = (detail) => detail.querySelector("level value");
+    const readLevel = (detail) =>
+        detail.querySelector("level value").textContent;
 
     test("needs the Persona registered", () => {
         renderPage(fixture.jackFrost);
@@ -695,7 +696,7 @@ describe("editing a Persona's level from its page", () => {
         await press("Raise the level");
         await press("Save");
 
-        expect(readLevel(detail).textContent).toBe("9");
+        expect(readLevel(detail)).toBe("9");
         expect(queryButton("Edit")).toBeTruthy();
     });
 
@@ -708,7 +709,7 @@ describe("editing a Persona's level from its page", () => {
         await press("Raise the level");
         await press("Cancel");
 
-        expect(readLevel(detail).textContent).toBe("8");
+        expect(readLevel(detail)).toBe("8");
         expect(queryButton("Edit")).toBeTruthy();
     });
 
@@ -721,7 +722,7 @@ describe("editing a Persona's level from its page", () => {
         await press("Raise the level");
         await fireEvent.keyDown(document.body, escape);
 
-        expect(readLevel(detail).textContent).toBe("8");
+        expect(readLevel(detail)).toBe("8");
         expect(queryButton("Edit")).toBeTruthy();
     });
 

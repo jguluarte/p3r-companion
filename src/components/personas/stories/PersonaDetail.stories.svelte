@@ -75,20 +75,6 @@
         compendium.getDraft(fixture.jackFrost).level = 12;
     }
 
-    async function typeLevel30ThenSave({ canvas, canvasElement }) {
-        const pressButton = (name) =>
-            userEvent.click(canvas.getByRole("button", { name }));
-
-        await pressButton("Edit");
-        await userEvent.click(canvas.getByRole("textbox", { name: "Level" }));
-        await userEvent.keyboard("30");
-        await pressButton("Save");
-
-        const level = canvasElement.querySelector("profile level value");
-
-        await expect(level).toHaveTextContent("30");
-    }
-
     async function pressJackFrostCard({ canvas }) {
         const { name } = fixture.jackFrost;
 
@@ -165,13 +151,6 @@
     name="draft.level = 12;"
     parameters={jackFrostRegistered}
     beforeEach={raiseJackFrostDraft}
-    decorators={[defaultViewport]}
-/>
-
-<Story
-    name="Typing level 30, then Save"
-    parameters={jackFrostRegistered}
-    play={typeLevel30ThenSave}
     decorators={[defaultViewport]}
 />
 

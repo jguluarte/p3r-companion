@@ -290,7 +290,7 @@
         }
     }
 
-    const registered = ({ name }) => ({ save: { persona: [name] } });
+    const buildSave = (persona) => ({ persona: [persona.name] });
 
     class Header {
         constructor(element) {
@@ -431,7 +431,7 @@
     name="iPhone, editing"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
-    parameters={registered(fixture.jackFrost)}
+    parameters={{ save: buildSave(fixture.jackFrost) }}
     play={storyTest(EditingTestCase)}
 />
 
@@ -439,14 +439,14 @@
     name="iPad, editing"
     tags={["iPadPortrait"]}
     globals={viewportFor("ipad11p")}
-    parameters={registered(fixture.jackFrost)}
+    parameters={{ save: buildSave(fixture.jackFrost) }}
     play={storyTest(EditingTestCase)}
 />
 
 <Story
     name="computer, editing"
     tags={["computer"]}
-    parameters={registered(fixture.jackFrost)}
+    parameters={{ save: buildSave(fixture.jackFrost) }}
     play={storyTest(ComputerEditingTestCase)}
 />
 
@@ -455,7 +455,7 @@
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
     args={{ name: longestHeartItem.name }}
-    parameters={registered(longestHeartItem)}
+    parameters={{ save: buildSave(longestHeartItem) }}
     play={storyTest(EditingTestCase)}
 />
 
@@ -464,6 +464,6 @@
     tags={["!dev", "iPadPortrait"]}
     globals={viewportFor("ipad11p")}
     args={{ name: longestName.name }}
-    parameters={registered(longestName)}
+    parameters={{ save: buildSave(longestName) }}
     play={storyTest(EditingTestCase)}
 />
