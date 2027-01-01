@@ -15,6 +15,7 @@ class FakeResizeObserver {
 
     observe() {
         FakeResizeObserver.observers.add(this);
+        this.report();
     }
 
     disconnect() {

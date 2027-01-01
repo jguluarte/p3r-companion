@@ -5,23 +5,22 @@ export class DropOrder {
         this.#parts = parts;
     }
 
-    // Both observers report before the browser paints
     fit = (list) => {
         const refit = () => this.#dropUntilFits(list);
-        const width = new ResizeObserver(refit);
-        const content = new MutationObserver(refit);
+        const widthObserver = new ResizeObserver(refit);
+        const contentObserver = new MutationObserver(refit);
 
         refit();
-        width.observe(list);
-        content.observe(list, {
+        widthObserver.observe(list);
+        contentObserver.observe(list, {
             subtree: true,
             childList: true,
             characterData: true,
         });
 
         return () => {
-            width.disconnect();
-            content.disconnect();
+            widthObserver.disconnect();
+            contentObserver.disconnect();
         };
     };
 

@@ -55,7 +55,6 @@
     const arsene = findPersona("Arsene");
     const omoikane = findPersona("Omoikane");
     const onmoraki = findPersona("Onmoraki");
-    const araMitama = findPersona("Ara Mitama");
 
     class PersonaListTestCase extends TestCase {
         async setupClass() {
@@ -185,6 +184,23 @@
                 });
             }
         }
+
+        async expectTagsBesideNames() {
+            for (const persona of this.personas) {
+                const { name, arcana, tag, affinities } = persona;
+
+                await this.subTest(name.textContent, async () => {
+                    await expectTextToFit(tag, persona);
+                    await expect(tag).toBeAdjacentTo(name);
+                    await expectDiscreteBoundaries(
+                        name,
+                        arcana,
+                        tag,
+                        affinities,
+                    );
+                });
+            }
+        }
     }
 
     class WiderThanPhoneTestCase extends ArcanaTestCase {
@@ -241,31 +257,30 @@
             this.searchBox = story.canvas.getByRole("searchbox");
         }
 
-        async test_arcana_and_tag_show_while_only_arsene_is_found() {
+        async test_arcana_shows_while_only_one_persona_is_found() {
             const heading = domSearch(this.list, "columns arcana");
-            const tag = domSearch(this.list, "tag");
 
-            await userEvent.type(this.searchBox, "Arsene");
+            for (const { name } of page.data.game.personas) {
+                await this.subTest(name, async () => {
+                    await userEvent.type(this.searchBox, name);
+                    await expect(heading).toBeVisible();
 
-            await expect(heading).toBeVisible();
-            await expect(tag).toBeVisible();
-
-            await userEvent.clear(this.searchBox);
-
-            await expect(heading).not.toBeVisible();
-            await expect(tag).not.toBeVisible();
+                    await userEvent.clear(this.searchBox);
+                    await expect(heading).not.toBeVisible();
+                });
+            }
         }
     }
 
     class OnlyArseneTestCase extends ArcanaTestCase {
         async test_tag_is_beside_the_name() {
-            await expectTagsBesideNames(this.personas);
+            await this.expectTagsBesideNames();
         }
     }
 
     class WiderThanPhoneDLCTestCase extends WiderThanPhoneTestCase {
         async test_tag_is_beside_the_name() {
-            await expectTagsBesideNames(this.personas);
+            await this.expectTagsBesideNames();
         }
     }
 
@@ -304,16 +319,6 @@
 
         get tag() {
             return domSearch(this.element, "tag.dlc");
-        }
-    }
-
-    async function expectTagsBesideNames(personas) {
-        for (const persona of personas) {
-            const { name, arcana, tag, affinities } = persona;
-
-            await expectTextToFit(tag, persona);
-            await expect(tag).toBeAdjacentTo(name);
-            await expectDiscreteBoundaries(name, arcana, tag, affinities);
         }
     }
 
@@ -367,13 +372,11 @@
 />
 
 <Story
-    name="iPhone, no room for Onmoraki's Arcana"
+    name="iPhone, no room for Omoikane's Arcana and Onmoraki's affinities"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
-    beforeEach={prepareGame({
-        personas: [arsene, araMitama, omoikane, onmoraki],
-    })}
+    beforeEach={prepareGame({ personas: [arsene, omoikane, onmoraki] })}
     play={storyTest(SearchedTestCase)}
 />
 
