@@ -1,6 +1,7 @@
 <script module>
     import { expect, userEvent } from "storybook/test";
     import { addons } from "storybook/preview-api";
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
     import { UPDATE_STORY_ARGS } from "storybook/internal/core-events";
 
@@ -15,6 +16,7 @@
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
+    import { nameLength, findLongest } from "@components/stories/longest-text.js";
 
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
@@ -98,6 +100,17 @@
         compendium.keepDraft(fixture.jackFrost, draft);
 
         return unregister;
+    }
+
+    const personas = Persona.everyFromYAML(personasYaml);
+    const longestName = findLongest(personas, { by: nameLength });
+
+    function registerLongestName({ parameters }) {
+        const { compendium } = parameters.page.data.game;
+
+        compendium.register(longestName);
+
+        return () => compendium.unregister(longestName);
     }
 
     async function pressJackFrostCard({ canvas }) {
@@ -209,6 +222,14 @@
     args={{ editing: true }}
     template={renderEditablePage}
     beforeEach={registerEditedCopy}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="Edit pressed on the longest name"
+    args={{ name: longestName.name, editing: true }}
+    template={renderEditablePage}
+    beforeEach={registerLongestName}
     decorators={[defaultViewport]}
 />
 
