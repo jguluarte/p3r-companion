@@ -54,7 +54,7 @@
 
     const arsene = findPersona("Arsene");
     const omoikane = findPersona("Omoikane");
-    const jackOLantern = findPersona("Jack-o'-Lantern");
+    const onmoraki = findPersona("Onmoraki");
     const pisaca = findPersona("Pisaca");
     const kaguya = findPersona("Kaguya");
 
@@ -404,13 +404,19 @@
 />
 
 <Story
+    name="iPhone, room for Omoikane's and Onmoraki's Arcana"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    beforeEach={prepareGame({ personas: [omoikane, onmoraki] })}
+    play={storyTest(ArcanaTestCase)}
+/>
+
+<Story
     name="iPhone, no room for Pisaca's Arcana"
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
-    beforeEach={prepareGame({
-        personas: [arsene, jackOLantern, omoikane, pisaca],
-    })}
+    beforeEach={prepareGame({ personas: [arsene, omoikane, pisaca] })}
     play={storyTest(ArcanaReturnsTestCase)}
 />
 

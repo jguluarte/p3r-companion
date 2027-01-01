@@ -6,11 +6,11 @@ export class OptionalColumns {
     }
 
     dropToFit = (list) => {
-        const refit = () => this.#fit(list);
-        const widthObserver = new ResizeObserver(refit);
-        const contentObserver = new MutationObserver(refit);
+        const fit = () => this.#fit(list);
+        const widthObserver = new ResizeObserver(fit);
+        const contentObserver = new MutationObserver(fit);
 
-        refit();
+        fit();
         widthObserver.observe(list);
         contentObserver.observe(list, {
             subtree: true,

@@ -61,7 +61,7 @@ class PersonaList {
 }
 
 const arsene = { widths: { name: 50, tags: 20, arcana: 20, affinities: 10 } };
-const kaguya = { widths: { name: 90, tags: 20, arcana: 20, affinities: 10 } };
+const omoikane = { widths: { name: 90, arcana: 20, affinities: 10 } };
 
 const optionalColumns = new OptionalColumns("tags", "arcana", "affinities");
 
@@ -105,7 +105,7 @@ describe("what a list drops to fit", () => {
     });
 
     test("goes by its widest Persona", () => {
-        const list = fitList({ width: 100, personas: [arsene, kaguya] });
+        const list = fitList({ width: 100, personas: [arsene, omoikane] });
 
         expect(list.dropped).toBe("tags arcana");
     });
@@ -122,7 +122,7 @@ describe("a list that has dropped a column", () => {
 
     test("shows it again once the Persona too wide for it leaves", async () => {
         const list = fitList({ width: 100, personas: [arsene] });
-        const entry = list.add(kaguya);
+        const entry = list.add(omoikane);
 
         await vi.waitFor(() => expect(list.dropped).toBe("tags arcana"));
 
