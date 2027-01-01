@@ -98,7 +98,7 @@
 
         {#if useWideLayout}
             <version>
-                <title>{copy ? "Compendium" : "Default"}</title>
+                <name>{copy ? "Compendium" : "Default"}</name>
                 {@render controls()}
             </version>
 

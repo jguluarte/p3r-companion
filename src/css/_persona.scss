@@ -225,14 +225,14 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 10px;
-                $heart-item-gap: 4px;
+                $line-gap: 4px;
+                $stats-gap: 20px;
 
                 $emblem-drop: 76px;
 
                 $name-minimum-size: 26px;
 
                 grid-template-rows: 1fr auto auto;
-                gap: 20px;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
 
@@ -274,16 +274,16 @@ main {
                 }
 
                 heart-item {
-                    margin-top: $heart-item-gap;
+                    margin-top: $line-gap;
                 }
 
                 version {
                     display: grid;
-                    gap: $gap;
+                    grid-template-rows: auto $icon-size;
+                    gap: $line-gap;
+                    margin-block: $line-gap $stats-gap;
 
-                    title {
-                        @include field-label;
-                    }
+                    @include field-label;
                 }
             }
 
@@ -371,13 +371,20 @@ main {
                     $item-size: 18px;
                     $label-size: $font-size-compact;
 
+                    $controls-width: 2 * $icon-size + $icon-gap;
+
                     profile {
-                        flex-grow: 1;
                         display: flex;
                         flex-wrap: wrap;
 
-                        &:has(controls) value {
-                            min-width: 3 * $stepper-width;
+                        &:has(controls) {
+                            flex: 1;
+                            position: relative;
+                            padding-right: $controls-width + $header-gap;
+
+                            value {
+                                min-width: 3 * $stepper-width;
+                            }
                         }
                     }
 
@@ -386,9 +393,10 @@ main {
                     }
 
                     controls {
-                        order: 1;
-                        width: 2 * $icon-size + $icon-gap;
-                        margin-left: auto;
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        height: $item-size * 1.2;
                     }
 
                     level,
