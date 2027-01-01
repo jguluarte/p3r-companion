@@ -24,10 +24,10 @@ export class NormalFusion {
         this.#chart = chart;
     }
 
-    formulaFor(persona, personas) {
-        const results = groupResults(personas);
+    formulaFor(persona, ingredients) {
+        const results = groupResults([...ingredients, persona]);
 
-        return this.#pairs(personas).filter(
+        return this.#pairs(ingredients).filter(
             ([first, second]) => this.#fuse(first, second, results) === persona,
         );
     }

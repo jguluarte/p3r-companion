@@ -3,7 +3,7 @@
     import { LOCALE, MONTH_DAY } from "@constants";
     import TimeOfDay from "@components/TimeOfDay.svelte";
 
-    let { persona, ...panel } = $props();
+    let { persona } = $props();
 
     const { game, timeline } = page.data;
 
@@ -14,7 +14,7 @@
     } = $derived(game.unmetPrerequisites(persona));
 </script>
 
-<prerequisites {...panel}>
+<prerequisites>
     <title>Unmet prerequisites</title>
 
     {#if level}

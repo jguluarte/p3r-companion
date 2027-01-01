@@ -66,8 +66,7 @@ main {
                 }
             }
 
-            > fusions,
-            > prerequisites {
+            > fusions {
                 grid-area: fusions;
             }
         }
@@ -80,8 +79,7 @@ main {
             }
 
             > battle,
-            > fusions,
-            > prerequisites {
+            > fusions {
                 grid-area: panel;
             }
 
@@ -393,8 +391,7 @@ main {
         }
 
         > battle[hidden],
-        > fusions[hidden],
-        > prerequisites[hidden] {
+        > fusions[hidden] {
             display: none;
 
             @include wider-than(WIDTHS.$tablet-wide) {
@@ -530,19 +527,19 @@ main {
             }
         }
 
-        > prerequisites {
+        > fusions > prerequisites {
+            grid-column: 1 / -1;
             display: grid;
-            align-content: start;
-            padding: $panel-inset;
 
-            @include panel;
+            @include wider-than(WIDTHS.$tablet-wide) {
+                padding: $panel-inset;
 
-            @include wider-than(WIDTHS.$tablet) {
-                @include taller-than(HEIGHTS.$phone-wide) {
-                    align-self: start;
-                    max-height: 100%;
-                    overflow: auto;
-                }
+                @include panel;
+            }
+
+            + group {
+                grid-row: 2;
+                grid-column: 1 / -1;
             }
 
             title {

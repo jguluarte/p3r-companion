@@ -48,6 +48,7 @@
     export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
 
     const atLevel5 = { save: { player_level: 5 } };
+    const atLevel7 = { save: { player_level: 7 } };
     const jackFrostRegistered = {
         save: { persona: [...registered, fixture.jackFrost.name] },
     };
@@ -151,7 +152,13 @@
     {@render detailPage(jackFrostWithPrerequisites)}
 </Story>
 
-<Story name="All Arcana" decorators={[defaultViewport]} asChild>
+<Story
+    name="player.level < jackFrost.level;"
+    parameters={atLevel7}
+    decorators={[defaultViewport]}
+/>
+
+<Story name="All Arcana"decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
             <PersonaDetail persona={findEarliestPersona(arcana)} />
