@@ -41,9 +41,12 @@ $small-card-width: 20px;
 }
 
 $party-mark-size: 11px;
-$party-mark-reach: math.div($party-mark-size, 2);
+$party-mark-outset: 1px;
+$party-mark-diagonal: math.hypot($party-mark-size, $party-mark-size);
+$party-mark-reach: math.div($party-mark-diagonal, 2) + $party-mark-outset;
 
 @mixin hide-party-marks-behind($surface) {
+    background: $surface;
     box-shadow: (-$party-mark-reach) 0 $surface;
 }
 
@@ -144,8 +147,10 @@ compendium-card {
     }
 
     &[data-in-party="true"] {
-        $mark-gap: 1.5px;
-        $corner-cut: math.div($party-mark-size, 2) + $mark-gap;
+        $mark-gap: 2.9px;
+        $mark-center: -1 * math.hypot($party-mark-outset, $party-mark-outset);
+        $mark-edge: $mark-center + math.div($party-mark-size, 2);
+        $corner-cut: $mark-edge + $mark-gap;
 
         background: linear-gradient(
             135deg,
@@ -156,8 +161,7 @@ compendium-card {
     }
 
     party-mark {
-        $mark-outset: 1px;
-        $past-the-corner: -$line-width - $mark-outset;
+        $past-the-corner: -$line-width - $party-mark-outset;
 
         position: absolute;
         top: $past-the-corner;
