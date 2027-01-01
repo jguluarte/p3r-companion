@@ -6,27 +6,32 @@
 
     import Moveset from "../Moveset.svelte";
 
-    let { persona, copy } = $props();
+    let { persona, copy, registered, onchange } = $props();
 
     const { game } = page.data;
 
     const filter = new NameFilter();
     const searchFilter = (skill) => filter.matchesAny(skill);
 
-    const offered = $derived(
-        new Set([...copy.moves, ...persona.movesAtLevel(copy.level)]),
+    const found = $derived(
+        game.skills.filter(searchFilter).map((skill) => skill.name),
     );
+    const reached = $derived(persona.movesAtLevel(copy.level));
+    const offered = $derived(filter.text ? found : reached);
 
-    const moves = $derived.by(() => {
-        if (!filter.text) return [...offered];
-
-        return game.skills.filter(searchFilter).map((skill) => skill.name);
-    });
+    const isUnsaved = (move) => !registered.knows(move);
+    const learnable = $derived(
+        [...new Set([...copy.moves, ...offered])].filter(isUnsaved),
+    );
 
     const hasRoomFor = (move) => copy.knows(move) || copy.canLearn;
 
-    const learnOrForget = (move) =>
-        copy.knows(move) ? copy.forget(move) : copy.learn(move);
+    function learnOrForget(move) {
+        if (copy.knows(move)) copy.forget(move);
+        else copy.learn(move);
+
+        onchange();
+    }
 
     function clearOnEscape(event) {
         if (event.key !== "Escape" || !filter.text) return;
@@ -36,7 +41,7 @@
     }
 </script>
 
-<Moveset {persona} {moves}>
+<Moveset {persona} {copy} {registered} moves={registered.moves} {learnable}>
     {#snippet search()}
         <search-field>
             <input

@@ -13,13 +13,13 @@ const byTotalLevel = (first, second) =>
     joinNames(first).localeCompare(joinNames(second));
 
 class SketchStorage {
-    static #key = "p3r-companion-sketch";
-
+    #key;
     #copies;
 
-    constructor() {
-        const saved = JSON.parse(localStorage.getItem(SketchStorage.#key));
+    constructor(key) {
+        const saved = JSON.parse(localStorage.getItem(key));
 
+        this.#key = key;
         this.#copies = new SvelteMap(saved);
     }
 
@@ -42,14 +42,15 @@ class SketchStorage {
     #store() {
         const copies = JSON.stringify([...this.#copies]);
 
-        localStorage.setItem(SketchStorage.#key, copies);
+        localStorage.setItem(this.#key, copies);
     }
 }
 
 export class Compendium {
     #personas;
     #save;
-    #sketch = new SketchStorage();
+    #sketch = new SketchStorage("p3r-companion-sketch");
+    #drafts = new SketchStorage("p3r-companion-sketch-drafts");
 
     #normalFusion;
     #unlocked;
@@ -98,7 +99,29 @@ export class Compendium {
     unregister(persona) {
         this.#personas.delete(persona.name);
         this.#sketch.delete(persona);
+        this.#drafts.delete(persona);
         this.#save();
+    }
+
+    draftOf(persona) {
+        return this.#drafts.read(persona);
+    }
+
+    startDraft(persona) {
+        this.#drafts.write(persona, this.get(persona));
+    }
+
+    keepDraft(persona, draft) {
+        this.#drafts.write(persona, draft);
+    }
+
+    saveDraft(persona) {
+        this.register(persona, this.draftOf(persona));
+        this.dropDraft(persona);
+    }
+
+    dropDraft(persona) {
+        this.#drafts.delete(persona);
     }
 
     hasEvery(names) {

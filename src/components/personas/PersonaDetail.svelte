@@ -13,22 +13,22 @@
     import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
-    let { persona, editedPersona = $bindable() } = $props();
+    let { persona } = $props();
 
     const { game } = page.data;
     const { compendium } = game;
 
     const id = $props.id();
 
-    const isEditing = $derived(editedPersona === persona);
-
     const copy = $derived(compendium.get(persona));
-    const draft = $derived(isEditing ? compendium.get(persona) : undefined);
+    const draft = $derived(compendium.draftOf(persona));
+    const isEditing = $derived(Boolean(draft));
 
-    let isDefaultShown = $derived(!isEditing && !copy);
+    let isDefaultShown = $derived(!copy);
     const version = $derived(isDefaultShown ? persona : copy);
 
     const toggleVersion = () => isDefaultShown = !isDefaultShown;
+    const showRegistered = () => isDefaultShown = false;
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
@@ -41,16 +41,14 @@
     const showFusion = () => isFusionChosen = true;
 
     function edit() {
-        editedPersona = persona;
+        compendium.startDraft(persona);
+        showRegistered();
         showBattle();
     }
 
-    const cancel = () => editedPersona = undefined;
-
-    function save() {
-        compendium.register(persona, draft);
-        editedPersona = undefined;
-    }
+    const keepDraft = () => compendium.keepDraft(persona, draft);
+    const save = () => compendium.saveDraft(persona);
+    const cancel = () => compendium.dropDraft(persona);
 
     function cancelOnEscape(event) {
         const isUnhandled = !event.defaultPrevented;
@@ -70,7 +68,7 @@
 
 {#snippet stats()}
     {#if isEditing}
-        <editable.Stats {persona} copy={draft} />
+        <editable.Stats {persona} copy={draft} onchange={keepDraft} />
     {:else}
         <Stats persona={version} />
     {/if}
@@ -97,7 +95,11 @@
                 <arcana>{persona.arcana}</arcana>
 
                 {#if isEditing}
-                    <editable.Level {persona} copy={draft} />
+                    <editable.Level
+                        {persona}
+                        copy={draft}
+                        onchange={keepDraft}
+                    />
 
                     <controls>
                         <button
@@ -183,9 +185,16 @@
             <ElementalAffinities {persona} />
 
             {#if isEditing}
-                <editable.Moveset {persona} copy={draft} />
+                <editable.Moveset
+                    {persona}
+                    copy={draft}
+                    registered={copy}
+                    onchange={keepDraft}
+                />
+            {:else if isDefaultShown}
+                <Moveset {persona} />
             {:else}
-                <Moveset {persona} moves={version.moves} />
+                <Moveset {persona} {copy} registered={copy} />
             {/if}
         </battle>
     {/key}

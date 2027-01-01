@@ -172,8 +172,17 @@ main {
                     @include figures;
                 }
 
-                &.editable label::before {
-                    inset-block: calc(100% + $gap - $touch-target) (-$gap);
+                &.editable {
+                    $inset-inline: 2px;
+
+                    label::before {
+                        inset-block: calc(100% + $gap - $touch-target) (-$gap);
+                    }
+
+                    input {
+                        margin-inline: -$inset-inline;
+                        padding-inline: $inset-inline;
+                    }
                 }
             }
 
@@ -554,27 +563,26 @@ main {
         }
 
         moveset {
-            $learned: [learned] 40px;
+            $learned-width: 40px;
+            $learned: [learned] $learned-width;
             $told: [cost] auto [effect] 1fr;
-            $known: [known] $check-box-size;
 
             $columns: $learned [name] auto $told;
             $phone-columns: $learned [name effect] 1fr [cost] auto;
 
-            display: grid;
-            grid-template-columns: $columns;
-            column-gap: 14px;
-
-            @include narrower-than(WIDTHS.$phone-wide) {
-                grid-template-columns: $phone-columns;
-            }
-
-            &.editable {
-                grid-template-columns: $columns $known;
+            &,
+            learnable {
+                display: grid;
+                grid-template-columns: $columns;
+                column-gap: 14px;
 
                 @include narrower-than(WIDTHS.$phone-wide) {
-                    grid-template-columns: $phone-columns $known;
+                    grid-template-columns: $phone-columns;
                 }
+            }
+
+            learnable {
+                grid-column: 1 / -1;
             }
 
             search {
@@ -582,6 +590,7 @@ main {
                 display: flex;
                 align-items: center;
                 gap: 12px;
+                margin-top: 12px;
 
                 search-field {
                     flex: 1;
@@ -605,7 +614,9 @@ main {
             }
 
             level,
-            innate {
+            innate,
+            saved,
+            learned {
                 grid-column: learned;
                 justify-self: end;
             }
@@ -648,7 +659,9 @@ main {
                     color: COLOR.$text-dim;
                 }
 
-                innate {
+                innate,
+                saved,
+                learned {
                     @include tag-words(10px);
                     color: COLOR.$text-dim;
                 }
@@ -682,7 +695,6 @@ main {
                     inset: 0;
                     display: flex;
                     align-items: center;
-                    justify-content: end;
 
                     cursor: pointer;
 
@@ -693,10 +705,29 @@ main {
 
                 input {
                     @include check-box;
+                    margin-inline-start: $learned-width - $check-box-size;
+
+                    &:checked {
+                        opacity: 0;
+                    }
                 }
 
-                &:has(input:not(:checked)) > :not(label) {
-                    opacity: OPACITY.$muted;
+                &:has(input:checked) {
+                    innate,
+                    saved,
+                    learned {
+                        color: COLOR.$accent;
+                    }
+                }
+
+                &:has(input:not(:checked)) {
+                    > :not(label) {
+                        opacity: OPACITY.$muted;
+                    }
+
+                    level {
+                        justify-self: start;
+                    }
                 }
             }
         }

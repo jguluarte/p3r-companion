@@ -18,6 +18,7 @@
 
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
+    import EditModeControl from "./EditModeControl.svelte";
     import Layout from "@routes/+layout.svelte";
 
     const partyIconCandidates = ["orb", "hand", "trio"];
@@ -147,13 +148,13 @@
     {const persona = $derived(page.data.personas.get(args.name))}
 
     <Layout data={page.data}>
-        <PersonaDetail
+        <EditModeControl
             {persona}
-            bind:editedPersona={
-                () => args.editing ? persona : undefined,
-                (edited) => updateArgs(id, { editing: edited === persona })
-            }
+            editing={args.editing}
+            onchange={(editing) => updateArgs(id, { editing })}
         />
+
+        <PersonaDetail {persona} />
     </Layout>
 {/snippet}
 
