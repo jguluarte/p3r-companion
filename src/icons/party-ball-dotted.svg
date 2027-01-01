@@ -1,0 +1,18 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="#000"
+    stroke-width="1.8"
+    stroke-linecap="round"
+>
+    <path
+        pathLength="10"
+        stroke-dasharray="0.28 0.72"
+        stroke-dashoffset="0.14"
+        d="M21.8 12 A9.8 9.8 0 1 1 2.2 12 A9.8 9.8 0 1 1 21.8 12"
+    />
+
+    <path d="M2.2 12 H8.6 M15.4 12 H21.8" />
+    <circle cx="12" cy="12" r="3.4" />
+</svg>

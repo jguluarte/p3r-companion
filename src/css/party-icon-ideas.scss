@@ -1,0 +1,113 @@
+@use "colors" as COLOR;
+@use "layout" as *;
+@use "widths" as WIDTHS;
+@use "type" as *;
+@use "surfaces" as *;
+@use "icons" as *;
+
+party-icon-ideas {
+    $page-icon-size: 20px;
+    $enlarged-icon-size: 96px;
+
+    $name-width: 88px;
+    $view-gap: 56px;
+
+    display: grid;
+    padding: $page-inset;
+
+    @include narrower-than(WIDTHS.$phone-wide) {
+        padding: $page-inset-phone;
+    }
+
+    @each $icon in diamond, ball, mask, pocket, pennant, ribbon {
+        [data-icon="#{$icon}"] {
+            --not-in-party-icon: #{icon-file("party-#{$icon}-dotted")};
+            --in-party-icon: #{icon-file("party-#{$icon}")};
+        }
+    }
+
+    idea {
+        display: grid;
+        align-items: center;
+        gap: 20px $view-gap;
+        grid-template:
+            "name at-page-size enlarged in-header" auto
+            / #{$name-width} auto auto 1fr;
+        padding-block: 20px;
+
+        border-bottom: $hairline;
+
+        @include narrower-than(WIDTHS.$tablet-wide) {
+            grid-template:
+                "name name" auto
+                "enlarged at-page-size" auto
+                "in-header in-header" auto
+                / auto 1fr;
+        }
+    }
+
+    name {
+        grid-area: name;
+
+        @include group-label;
+    }
+
+    at-page-size,
+    enlarged,
+    in-header,
+    profile,
+    controls {
+        display: flex;
+        align-items: center;
+    }
+
+    at-page-size,
+    controls {
+        gap: $touch-target - $page-icon-size;
+    }
+
+    at-page-size {
+        grid-area: at-page-size;
+    }
+
+    enlarged {
+        grid-area: enlarged;
+        gap: 24px;
+    }
+
+    in-header {
+        grid-area: in-header;
+        gap: 40px;
+    }
+
+    profile {
+        gap: 18px;
+    }
+
+    level {
+        @include field-label;
+
+        value {
+            @include figures;
+            color: COLOR.$text;
+        }
+    }
+
+    gear {
+        @include icon(icon-file("gear"), $page-icon-size);
+        color: COLOR.$text-dim;
+    }
+
+    party-icon {
+        @include icon(var(--not-in-party-icon), $page-icon-size);
+        color: var(--arcana-color);
+
+        &.in-party {
+            mask-image: var(--in-party-icon);
+        }
+    }
+
+    enlarged party-icon {
+        width: $enlarged-icon-size;
+    }
+}

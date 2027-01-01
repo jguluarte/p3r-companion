@@ -1,0 +1,28 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="#000"
+    stroke-width="1.8"
+    stroke-linecap="round"
+>
+    <path
+        pathLength="2"
+        stroke-dasharray="0.4 0.6"
+        stroke-dashoffset="0.2"
+        d="M3.4 4.8 Q12 1.8 20.6 4.8"
+    />
+    <path
+        pathLength="6"
+        stroke-dasharray="0.36 0.64"
+        stroke-dashoffset="0.18"
+        d="M20.6 4.8 V10.5 C20.6 16.5 16.8 21.6 12 21.6
+            C7.2 21.6 3.4 16.5 3.4 10.5 V4.8"
+    />
+
+    <path
+        fill="#000"
+        stroke="none"
+        d="M5.6 9 L10.6 11.8 L6.4 12.6 Z M18.4 9 L13.4 11.8 L17.6 12.6 Z"
+    />
+</svg>
