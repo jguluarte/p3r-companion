@@ -7,13 +7,6 @@
     const isOn = $derived(active.length > 0 || !search.isEmpty);
 </script>
 
-<button
-    class={["search", { active: isOn }]}
-    aria-label="Search"
-    aria-haspopup="dialog"
-    onclick={open}
-></button>
-
 {#if isOn}
     <filter-summary>
         {#each active as filter (filter)}
@@ -26,3 +19,10 @@
         <SearchGroups {search} {open} />
     </filter-summary>
 {/if}
+
+<button
+    class={["search", { active: isOn }]}
+    aria-label="Search"
+    aria-haspopup="dialog"
+    onclick={open}
+></button>

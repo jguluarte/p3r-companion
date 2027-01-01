@@ -66,6 +66,10 @@ persona-list {
     }
 
     columns {
+        filter-summary {
+            grid-row: 1;
+        }
+
         heading {
             grid-column: name;
         }
