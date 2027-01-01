@@ -40,6 +40,9 @@ $small-card-width: 20px;
     border-radius: $card-radius-small;
 }
 
+$party-mark-size: 16px;
+$party-mark-reach: math.div($party-mark-size, 2);
+
 $card-border: $line-width solid
     COLOR.tint(var(--arcana-color-strong), 60%, COLOR.$card-face);
 
@@ -136,11 +139,10 @@ compendium-card {
         border-color: transparent;
     }
 
-    $mark-size: 16px;
-
     &[data-in-party="true"] {
-        $ribbon-width: $mark-size * math.div(15, 24);
-        $ribbon-height: $mark-size * math.div(20.2, 24);
+        // party-ribbon.svg draws it 15 by 20.2 on a 24 by 24 grid
+        $ribbon-width: $party-mark-size * math.div(15, 24);
+        $ribbon-height: $party-mark-size * math.div(20.2, 24);
         $ribbon-gap: 1.5px;
 
         $cut-width: math.div($ribbon-width, 2) + $ribbon-gap;
@@ -160,7 +162,7 @@ compendium-card {
         left: -$line-width;
         translate: -50% -50%;
 
-        @include icon(icon-file("party-ribbon"), $mark-size);
+        @include icon(icon-file("party-ribbon"), $party-mark-size);
         color: var(--arcana-color);
     }
 

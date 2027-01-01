@@ -67,6 +67,12 @@
     const everyName = personas.map(({ name }) => name);
     const everyPersonaRegistered = { save: { persona: everyName } };
 
+    function addEveryPersonaToParty({ parameters }) {
+        const { party } = parameters.page.data.game;
+
+        personas.forEach((persona) => party.add(persona));
+    }
+
     class RecipeTestCase extends TestCase {
         constructor(story) {
             super(story);
@@ -189,6 +195,18 @@
         }
     }
 
+    class PartyTestCase extends PairTestCase {
+        async test_marks_are_fully_visible() {
+            for (const { title, personas } of this.recipes) {
+                await this.subTest(title, async () => {
+                    for (const { partyMark } of personas) {
+                        await expect(partyMark).toBeFullyVisible();
+                    }
+                });
+            }
+        }
+    }
+
     class AsComponentTestCase extends PairTestCase {
         async setupClass() {
             const name = "As a component";
@@ -275,6 +293,10 @@
             return domSearch(this.element, "compendium-card");
         }
 
+        get partyMark() {
+            return domSearch(this.card, "party-mark");
+        }
+
         get name() {
             return domSearch(this.element, "name");
         }
@@ -356,6 +378,29 @@
     tags={["computer"]}
     args={blackFrost}
     play={storyTest(SpecialRecipeTestCase)}
+/>
+
+<Story
+    name="iPhone, with every Persona in the party"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    beforeEach={addEveryPersonaToParty}
+    play={storyTest(PartyTestCase)}
+/>
+
+<Story
+    name="iPad, with every Persona in the party"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    beforeEach={addEveryPersonaToParty}
+    play={storyTest(PartyTestCase)}
+/>
+
+<Story
+    name="computer, with every Persona in the party"
+    tags={["!dev", "computer"]}
+    beforeEach={addEveryPersonaToParty}
+    play={storyTest(PartyTestCase)}
 />
 
 <Story
