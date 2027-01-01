@@ -1,15 +1,15 @@
 <script>
-    import { DropOrder } from "@js/drop_order.js";
     import { RESISTIBLE_ELEMENT } from "@constants";
+    import { OptionalColumns } from "@js/optional_columns.js";
 
     import Persona from "./PersonaListEntry.svelte";
 
     let { personas, search } = $props();
 
-    const dropOrder = new DropOrder("tags", "arcana", "affinity-column");
+    const optionalColumns = new OptionalColumns("tags", "arcana", "affinities");
 </script>
 
-<persona-list {@attach dropOrder.fit}>
+<persona-list {@attach optionalColumns.dropToFit}>
     <columns>
         <level>Lvl</level>
         <heading>Persona</heading>

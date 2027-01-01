@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { DropOrder } from "@js/drop_order.js";
+import { OptionalColumns } from "@js/optional_columns.js";
 
 class FakeResizeObserver {
     static observers = new Set();
@@ -36,7 +36,7 @@ class Menu {
     }
 
     get dropped() {
-        return this.element.dataset.dropped;
+        return this.element.dataset.droppedColumns;
     }
 
     resizeTo(width) {
@@ -44,13 +44,13 @@ class Menu {
         FakeResizeObserver.resize();
     }
 
-    add({ name, ...parts }) {
+    add({ name, ...columns }) {
         const dish = document.createElement("dish");
-        const isShown = ([part]) => !this.dropped.split(" ").includes(part);
+        const isShown = ([column]) => !this.dropped.split(" ").includes(column);
 
         Object.defineProperty(dish, "offsetWidth", {
             get: () =>
-                Object.entries(parts)
+                Object.entries(columns)
                     .filter(isShown)
                     .reduce((total, [, width]) => total + width, name),
         });
@@ -64,13 +64,13 @@ class Menu {
 const soup = { name: 50, photo: 20, note: 20, price: 10 };
 const lasagna = { name: 90, photo: 20, note: 20, price: 10 };
 
-const dropOrder = new DropOrder("photo", "note", "price");
+const optionalColumns = new OptionalColumns("photo", "note", "price");
 
 let stopFitting;
 
 function fitMenu({ width, dishes }) {
     const menu = new Menu({ width, dishes });
-    stopFitting = dropOrder.fit(menu.element);
+    stopFitting = optionalColumns.dropToFit(menu.element);
 
     return menu;
 }
@@ -87,19 +87,19 @@ describe("what a list drops to fit", () => {
         expect(menu.dropped).toBe("");
     });
 
-    test("is the first part once an entry is too wide", () => {
+    test("is the first column once an entry is too wide", () => {
         const menu = fitMenu({ width: 99, dishes: [soup] });
 
         expect(menu.dropped).toBe("photo");
     });
 
-    test("is the next part too while an entry is still too wide", () => {
+    test("is the next column too while an entry is still too wide", () => {
         const menu = fitMenu({ width: 79, dishes: [soup] });
 
         expect(menu.dropped).toBe("photo note");
     });
 
-    test("is every part when an entry never fits", () => {
+    test("is every optional column when an entry never fits", () => {
         const menu = fitMenu({ width: 40, dishes: [soup] });
 
         expect(menu.dropped).toBe("photo note price");
@@ -112,7 +112,7 @@ describe("what a list drops to fit", () => {
     });
 });
 
-describe("a list that has dropped a part", () => {
+describe("a list that has dropped a column", () => {
     test("shows it again once the list is wide enough", () => {
         const menu = fitMenu({ width: 79, dishes: [soup] });
 

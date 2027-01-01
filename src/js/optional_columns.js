@@ -1,12 +1,12 @@
-export class DropOrder {
-    #parts;
+export class OptionalColumns {
+    #columns;
 
-    constructor(...parts) {
-        this.#parts = parts;
+    constructor(...columns) {
+        this.#columns = columns;
     }
 
-    fit = (list) => {
-        const refit = () => this.#dropUntilFits(list);
+    dropToFit = (list) => {
+        const refit = () => this.#fit(list);
         const widthObserver = new ResizeObserver(refit);
         const contentObserver = new MutationObserver(refit);
 
@@ -24,18 +24,18 @@ export class DropOrder {
         };
     };
 
-    #dropUntilFits(list) {
+    #fit(list) {
         const dropped = [];
         const entries = [...list.children];
         const isTooWide = (entry) => entry.offsetWidth > list.clientWidth;
 
-        list.dataset.dropped = "";
+        list.dataset.droppedColumns = "";
 
-        for (const part of this.#parts) {
+        for (const column of this.#columns) {
             if (!entries.some(isTooWide)) return;
 
-            dropped.push(part);
-            list.dataset.dropped = dropped.join(" ");
+            dropped.push(column);
+            list.dataset.droppedColumns = dropped.join(" ");
         }
     }
 }

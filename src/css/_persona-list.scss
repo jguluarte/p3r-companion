@@ -154,15 +154,17 @@ persona-list {
         }
     }
 
-    &:not([data-dropped~="tags"]) persona:has(tag) elemental-affinities {
-        grid-column: affinities;
+    &:not([data-dropped-columns~="tags"]) {
+        persona:has(tag) elemental-affinities {
+            grid-column: affinities;
+        }
     }
 
-    &[data-dropped~="tags"] tags {
+    &[data-dropped-columns~="tags"] tags {
         display: none;
     }
 
-    &[data-dropped~="arcana"] {
+    &[data-dropped-columns~="arcana"] {
         &,
         persona {
             grid-template-columns: $columns-without-arcana;
@@ -173,7 +175,7 @@ persona-list {
         }
     }
 
-    &[data-dropped~="affinity-column"] {
+    &[data-dropped-columns~="affinities"] {
         $name-backdrop: COLOR.tint(var(--row-surface), 70%);
 
         persona {
@@ -203,10 +205,6 @@ persona-list {
                     transparent,
                     $name-backdrop var(--affinity-cell)
                 );
-            }
-
-            traits {
-                display: contents;
             }
 
             @media (hover: hover) {
@@ -250,7 +248,7 @@ persona-list {
             display: none;
         }
 
-        persona traits {
+        &:not([data-dropped-columns~="affinities"]) traits {
             grid-column: arcana / -1;
             display: flex;
             column-gap: $cell-gap;

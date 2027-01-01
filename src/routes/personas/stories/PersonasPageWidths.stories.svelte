@@ -73,6 +73,15 @@
             return elements.map((element) => new PersonaEntry(element));
         }
 
+        async expectNoVisibleTags() {
+            const tags = this.list.querySelectorAll("tag");
+            const dlcPersonas = page.data.game.personas.filter(isDLC);
+
+            await expect(tags).toHaveLength(dlcPersonas.length);
+
+            for (const tag of tags) await expect(tag).not.toBeVisible();
+        }
+
         async test_page_fits_the_screen() {
             await expect(document.documentElement).not.toOverflow();
         }
@@ -229,8 +238,8 @@
     }
 
     class NoRoomForArcanaTestCase extends iPhoneTestCase {
-        async test_tag_is_not_drawn() {
-            await expect(domSearch(this.list, "tag")).not.toBeVisible();
+        async test_tags_are_not_drawn() {
+            await this.expectNoVisibleTags();
         }
 
         async test_arcana_is_not_drawn() {
@@ -255,14 +264,14 @@
         }
     }
 
-    class SearchedTestCase extends NoRoomForArcanaTestCase {
+    class ArcanaReturnsTestCase extends NoRoomForArcanaTestCase {
         constructor(story) {
             super(story);
 
             this.searchBox = story.canvas.getByRole("searchbox");
         }
 
-        async test_arcana_shows_while_pisaca_is_not_found() {
+        async test_arcana_returns_while_pisaca_is_not_listed() {
             const heading = domSearch(this.list, "columns arcana");
 
             await userEvent.type(this.searchBox, "o");
@@ -291,10 +300,7 @@
 
     class NoRoomForTagTestCase extends ArcanaTestCase {
         async test_tags_are_not_drawn() {
-            const tags = this.list.querySelectorAll("tag");
-            await expect(tags).toHaveLength(2);
-
-            for (const tag of tags) await expect(tag).not.toBeVisible();
+            await this.expectNoVisibleTags();
         }
     }
 
@@ -410,7 +416,7 @@
     beforeEach={prepareGame({
         personas: [arsene, jackOLantern, omoikane, pisaca],
     })}
-    play={storyTest(SearchedTestCase)}
+    play={storyTest(ArcanaReturnsTestCase)}
 />
 
 <Story
