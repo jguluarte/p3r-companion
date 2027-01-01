@@ -28,6 +28,7 @@
             this.panel = domSearch(this.canvasElement, "fusions");
             this.prerequisites = domSearch(this.panel, "prerequisites");
             this.recipes = domSearch(this.panel, "group");
+            this.search = domSearch(this.recipes, "search-field input");
         }
 
         async test_panel_fits_the_screen() {
@@ -42,8 +43,30 @@
             await expect(this.prerequisites).containedInside(this.panel);
         }
 
+        async test_prerequisites_are_clear_of_the_borders() {
+            for (const row of this.prerequisites.children) {
+                await expect(row).toBeClearOfSidesOf(this.prerequisites);
+            }
+        }
+
         async test_recipes_fit_in_the_panel() {
             await expect(this.recipes).containedInside(this.panel);
+        }
+
+        async test_a_lone_list_meets_the_borders_of_the_panel() {
+            await expect(this.recipes).toMeetLeftBorderOf(this.panel);
+            await expect(this.recipes).toMeetRightBorderOf(this.panel);
+        }
+
+        async test_a_lone_lists_title_is_clear_of_the_borders() {
+            const title = document.createRange();
+            title.selectNodeContents(domSearch(this.recipes, "title"));
+
+            await expect(title).toBeClearOfSidesOf(this.recipes);
+        }
+
+        async test_a_lone_lists_search_is_clear_of_the_borders() {
+            await expect(this.search).toBeClearOfSidesOf(this.recipes);
         }
     }
 

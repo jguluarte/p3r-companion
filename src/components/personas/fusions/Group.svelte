@@ -28,7 +28,7 @@
     const recipes = $derived(all_recipes.filter(levelFilter));
 </script>
 
-<group {...panel}>
+<group aria-label={title} {...panel}>
     <title>{title}</title>
 
     {#if recipes.length}

@@ -46,6 +46,10 @@
         by: ({ partner }) => wordLength(partner),
     });
     const [usingLongestPair] = listRecipesUsing(longestPair.result);
+    const [pairForPartner] = normalFusion.formulaFor(
+        longestPair.partner,
+        personas,
+    );
     const prepareLongestPair = prepareGame({
         personas: [
             longestName,
@@ -53,6 +57,7 @@
             longestPair.result,
             usingLongestPair.partner,
             usingLongestPair.result,
+            ...pairForPartner,
         ],
         arcanaChart,
     });

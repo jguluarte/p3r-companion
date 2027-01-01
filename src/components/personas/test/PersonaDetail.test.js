@@ -765,6 +765,7 @@ describe("a Persona's recipes", () => {
         const panel = screen.getByRole("tabpanel", fusion);
 
         expect(panel.children).toHaveLength(1);
+        expect(within(panel).getByRole("group", fuseMe)).toBeTruthy();
         expect(within(panel).getByText("Fuse me")).toBeTruthy();
         expect(listRecipes(panel)).toEqual([
             [fixture.pixie.name, fixture.omoikane.name],
@@ -865,6 +866,7 @@ describe("a Persona's recipes using it", () => {
         const panel = screen.getByRole("tabpanel", fusion);
 
         expect(panel.children).toHaveLength(1);
+        expect(within(panel).getByRole("group", asAComponent)).toBeTruthy();
         expect(within(panel).getByText("As a component")).toBeTruthy();
         expect(listRecipes(panel)).toEqual([
             [fixture.omoikane.name, fixture.jackFrost.name],

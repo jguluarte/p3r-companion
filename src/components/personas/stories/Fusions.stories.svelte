@@ -30,9 +30,6 @@
     ];
 
     const atLevel8 = { save: { player_level: 8 } };
-    const everyPersonaShownAtLevel8 = {
-        save: { player_level: 8, show_all_personas: true },
-    };
     const noneRegistered = { save: { persona: [] } };
     const pixie = { persona: fixture.pixie };
     const blackFrost = { persona: fixture.blackFrost };
@@ -63,11 +60,6 @@
 <Story name="Default" />
 
 <Story name="player.level = 8;" parameters={atLevel8} />
-
-<Story
-    name="spoilers.shouldShowAllPersonas = true; player.level = 8;"
-    parameters={everyPersonaShownAtLevel8}
-/>
 
 <Story
     name="!compendium.recipesUsing(jackFrost).length"

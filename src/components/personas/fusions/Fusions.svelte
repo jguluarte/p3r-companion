@@ -59,7 +59,7 @@
             <Recipes
                 {persona}
                 recipes={formula}
-                role={hasTabs ? "tabpanel" : undefined}
+                role={hasTabs ? "tabpanel" : "group"}
                 aria-labelledby={hasTabs ? `${id}-for` : undefined}
                 hidden={hasTabs && isUsingChosen}
             />
@@ -68,7 +68,7 @@
         {#if recipesUsing.length}
             <Using
                 recipes={recipesUsing}
-                role={hasTabs ? "tabpanel" : undefined}
+                role={hasTabs ? "tabpanel" : "group"}
                 aria-labelledby={hasTabs ? `${id}-using` : undefined}
                 hidden={hasTabs && !isUsingChosen}
             />

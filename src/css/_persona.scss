@@ -532,10 +532,9 @@ main {
         > fusions > prerequisites {
             grid-column: 1 / -1;
             display: grid;
+            padding: $panel-inset $list-inset 0;
 
             @include wider-than(WIDTHS.$tablet-wide) {
-                padding: $panel-inset;
-
                 @include panel;
             }
 
@@ -625,14 +624,10 @@ main {
                 display: none;
             }
 
-            group:only-of-type {
-                @include wider-than(WIDTHS.$tablet-wide) {
-                    padding-top: $panel-inset;
-                }
+            group:only-of-type title {
+                padding-top: $panel-inset;
 
-                title {
-                    @include section-label;
-                }
+                @include section-label;
             }
 
             search-field {
@@ -679,7 +674,7 @@ main {
                     top: 0;
                 }
 
-                title {
+                group title {
                     padding-top: $panel-inset;
 
                     @include section-label;
