@@ -122,6 +122,8 @@ main {
 
         > identity {
             $gap: 8px;
+            $icon-size: 20px;
+            $controls-width: $touch-target + $icon-size;
 
             display: grid;
             align-content: start;
@@ -169,63 +171,77 @@ main {
                 }
             }
 
-            controls {
-                $icon-size: 20px;
-                $press-around: math.div($touch-target - $icon-size, 2);
-                $not-in-party: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+            controls,
+            .party {
+                grid-row: 1;
+                grid-column: -2 / -1;
+                align-self: center;
+            }
 
+            controls {
                 display: flex;
                 align-items: center;
-                align-self: center;
                 gap: $touch-target - $icon-size;
+                width: $controls-width;
                 height: 0;
 
-                button {
-                    flex: none;
-                    position: relative;
-                    min-height: 0;
-                    padding: 0;
+                &:has(.cancel) + .party {
+                    display: none;
+                }
+            }
 
-                    color: COLOR.$text-dim;
+            controls button,
+            .party {
+                $press-around: math.div($touch-target - $icon-size, 2);
 
-                    background: none;
-                    border: 0;
+                flex: none;
+                position: relative;
+                min-height: 0;
+                padding: 0;
 
-                    &::before {
-                        content: "";
-                        position: absolute;
-                        inset: -$press-around;
-                    }
+                color: COLOR.$text-dim;
 
-                    &::after {
-                        content: "";
-                        display: block;
+                background: none;
+                border: 0;
 
-                        @include icon(var(--icon), $icon-size);
-                    }
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: -$press-around;
                 }
 
-                .edit {
-                    --icon: #{icon-file("gear")};
+                &::after {
+                    content: "";
+                    display: block;
+
+                    @include icon(var(--icon), $icon-size);
                 }
+            }
 
-                .save {
-                    --icon: #{icon-file("save")};
-                    color: COLOR.$accent;
-                }
+            .edit {
+                --icon: #{icon-file("gear")};
+            }
 
-                .cancel {
-                    --icon: #{icon-file("close")};
-                }
+            .save {
+                --icon: #{icon-file("save")};
+                color: COLOR.$accent;
+            }
 
-                .party {
-                    --icon: #{icon-file("party-ribbon-dotted")};
-                    color: $not-in-party;
+            .cancel {
+                --icon: #{icon-file("close")};
+            }
 
-                    &[aria-pressed="true"] {
-                        --icon: #{icon-file("party-ribbon")};
-                        color: var(--arcana-color);
-                    }
+            .party {
+                $not-in-party: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+
+                --icon: #{icon-file("party-ribbon-dotted")};
+                justify-self: end;
+                margin-block: math.div(-$icon-size, 2);
+                color: $not-in-party;
+
+                &[aria-pressed="true"] {
+                    --icon: #{icon-file("party-ribbon")};
+                    color: var(--arcana-color);
                 }
             }
 
@@ -336,18 +352,10 @@ main {
                 }
 
                 profile {
-                    flex: 1;
-                    grid-template-columns: auto 1fr auto;
                     gap: $gap $header-gap;
                 }
 
-                arcana {
-                    grid-column: span 2;
-                }
-
                 heart-item {
-                    grid-column: span 2;
-                    justify-self: end;
                     line-height: 1.2;
                 }
 
@@ -359,16 +367,28 @@ main {
                     );
 
                     arcana {
+                        grid-column: span 2;
+
                         @include arcana-tag($font-size-compact);
                     }
 
                     profile {
                         flex-basis: 100%;
+                        grid-template-columns: auto 1fr auto;
                         margin-bottom: $press-below-level;
                     }
 
-                    heart-item item {
-                        font-size: $font-size-secondary;
+                    level {
+                        grid-column: 1;
+                    }
+
+                    heart-item {
+                        grid-column: span 2;
+                        justify-self: end;
+
+                        item {
+                            font-size: $font-size-secondary;
+                        }
                     }
 
                     nameplate {
@@ -386,7 +406,45 @@ main {
 
                 @include wider-than(WIDTHS.$phone-wide) {
                     $item-size: 18px;
+                    $item-height: $item-size * 1.2;
                     $label-size: $font-size-compact;
+
+                    profile {
+                        display: flex;
+                        flex-wrap: wrap;
+
+                        &:has(.party) {
+                            $item-gap: 12px;
+
+                            flex: 1;
+                            position: relative;
+                            column-gap: $item-gap;
+                            padding-right: $controls-width + $item-gap;
+
+                            level value:not(.editable) {
+                                display: inline-block;
+                                min-width: 3 * $stepper-width;
+                            }
+
+                            heart-item {
+                                margin-left: auto;
+                            }
+                        }
+                    }
+
+                    controls {
+                        position: absolute;
+                        top: math.div($item-height, 2);
+                        right: 0;
+
+                        &:has(.cancel) + .party {
+                            display: block;
+                        }
+                    }
+
+                    .party {
+                        order: -1;
+                    }
 
                     arcana {
                         @include arcana-tag($item-size);

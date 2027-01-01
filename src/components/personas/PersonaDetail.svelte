@@ -94,34 +94,36 @@
             <profile>
                 <arcana>{persona.arcana}</arcana>
 
-                <controls>
-                    {#if isEditing}
-                        <button
-                            class="save"
-                            aria-label="Save changes"
-                            onclick={save}
-                        ></button>
+                {#if copy}
+                    <controls>
+                        {#if isEditing}
+                            <button
+                                class="save"
+                                aria-label="Save changes"
+                                onclick={save}
+                            ></button>
 
-                        <button
-                            class="cancel"
-                            aria-label="Cancel changes"
-                            onclick={cancel}
-                        ></button>
-                    {:else if copy}
-                        <button
-                            class="edit"
-                            aria-label="Edit"
-                            onclick={edit}
-                        ></button>
+                            <button
+                                class="cancel"
+                                aria-label="Cancel changes"
+                                onclick={cancel}
+                            ></button>
+                        {:else}
+                            <button
+                                class="edit"
+                                aria-label="Edit"
+                                onclick={edit}
+                            ></button>
+                        {/if}
+                    </controls>
 
-                        <button
-                            class="party"
-                            aria-label="In the party"
-                            aria-pressed={isInParty}
-                            onclick={toggleParty}
-                        ></button>
-                    {/if}
-                </controls>
+                    <button
+                        class="party"
+                        aria-label="In the party"
+                        aria-pressed={isInParty}
+                        onclick={toggleParty}
+                    ></button>
+                {/if}
 
                 {#if isEditing}
                     <editable.Level
