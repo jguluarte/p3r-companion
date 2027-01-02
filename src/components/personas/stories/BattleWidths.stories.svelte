@@ -25,8 +25,7 @@
         personaPage,
     } from "./PersonaDetail.stories.svelte";
 
-    const getMoveNames = ({ moveset }) =>
-        [moveset.innate, ...moveset.levels.values()].flat();
+    const getMoveNames = ({ moveset }) => moveset.map(({ name }) => name);
 
     const longestMoveNameLength = (persona) =>
         Math.max(...getMoveNames(persona).map(({ length }) => length));
@@ -40,7 +39,7 @@
         async setupClass() {
             await document.fonts.ready;
 
-            const { textContent } = domSearch(this.canvasElement, "name");
+            const { textContent } = domSearch(this.canvasElement, "titles name");
 
             this.persona = page.data.personas.get(textContent);
             this.panel = domSearch(this.canvasElement, "battle");

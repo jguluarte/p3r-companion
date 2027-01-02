@@ -11,9 +11,8 @@ import {
 } from "storybook/internal/core-events";
 
 import { storyFor } from "./routes.js";
-import { Game } from "@js/core/game.svelte.js";
 import { init } from "@hooks";
-import { SaveFile } from "@js/core/storage.svelte.js";
+import { prepareGame } from "@components/stories/game.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaFromYAML } from "@js/arcana/arcana.svelte.js";
 import CompletedFilterContext from "./CompletedFilterContext.svelte";
@@ -54,18 +53,6 @@ const setUpPage = ({ parameters }) => {
     Object.assign(page, parameters.page);
 };
 
-function startNewGame() {
-    page.data.saveFile = new SaveFile();
-    page.data.game = new Game({
-        personas: [...data.personas.values()],
-        arcana: [...data.arcana.values()],
-        skills: [...data.skills.values()],
-        bondRankUps: data.timeline.bondRankUps,
-        schedule: data.timeline.activities,
-        saveFile: page.data.saveFile,
-    });
-}
-
 // Storybook calls what this resolves to as its cleanup, and Chromium's
 // scrollTo resolves to an object
 const scrollToTop = () => {
@@ -92,7 +79,7 @@ export default {
         data.personas = await loadPersonasFromYAML();
     },
 
-    beforeEach: [setUpPage, startNewGame, followLinks, scrollToTop],
+    beforeEach: [setUpPage, prepareGame(), followLinks, scrollToTop],
 
     decorators: [() => ({ Component: CompletedFilterContext })],
 

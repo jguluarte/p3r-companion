@@ -7,12 +7,7 @@ import {
     buyTakoyaki,
     multiAnswerActivity,
 } from "@js/schedule/test/fixtures.js";
-import {
-    Device,
-    Account,
-    Conflict,
-    SaveFile,
-} from "@js/core/storage.svelte.js";
+import { Device, Account, SaveFile } from "@js/core/storage.svelte.js";
 
 const snapshot = (data, metadata = { fromCache: false }) => {
     return { exists: data !== null, data: () => data, metadata };
@@ -25,7 +20,14 @@ const [answer] = multiAnswerActivity.answers;
 let db, doc;
 
 const runOnTheArtifact = () => {
-    doc = { get: vi.fn(async () => snapshot(null)), set: vi.fn() };
+    let stored = null;
+
+    const get = async () => snapshot(stored);
+    const set = async (save) => {
+        stored = Object.freeze({ ...save });
+    };
+
+    doc = { get: vi.fn(get), set: vi.fn(set) };
     db = { doc: vi.fn(() => doc) };
 
     const user = { id: async () => "player-1" };
@@ -154,37 +156,6 @@ describe("a save sent to the account", () => {
 
         expect(db.doc).toHaveBeenCalledWith(path);
         expect(doc.set).toHaveBeenCalledWith(save);
-    });
-
-    test("waits for the one before it", async () => {
-        const account = await Account.connect();
-
-        doc.set.mockReturnValue(new Promise(() => {}));
-        account.write(save);
-        account.write(save);
-
-        await vi.waitFor(() => expect(doc.set).toHaveBeenCalledOnce());
-    });
-
-    test("is reported on the console when it's refused", async () => {
-        const report = vi.spyOn(console, "error").mockImplementation(() => {});
-        const account = await Account.connect();
-
-        doc.set.mockRejectedValue(new Error("The write was refused"));
-        await account.write(save);
-
-        expect(report).toHaveBeenCalledOnce();
-    });
-
-    test("doesn't stop the next one when it's refused", async () => {
-        vi.spyOn(console, "error").mockImplementation(() => {});
-        const account = await Account.connect();
-
-        doc.set.mockRejectedValueOnce(new Error("The write was refused"));
-        await account.write(save);
-        await account.write(save);
-
-        expect(doc.set).toHaveBeenCalledTimes(2);
     });
 });
 
@@ -715,12 +686,15 @@ describe("the save file with an account", () => {
     };
 
     const connectAccount = (saved) => {
-        const account = { saved, write: vi.fn() };
+        const read = async () => saved;
+        const account = { saved, read, write: vi.fn() };
 
         vi.spyOn(Account, "connect").mockResolvedValue(account);
 
         return account;
     };
+
+    const flushPromises = () => new Promise((resolve) => setTimeout(resolve));
 
     afterEach(() => localStorage.clear());
 
@@ -731,6 +705,7 @@ describe("the save file with an account", () => {
         const save = expect.objectContaining({ persona });
 
         compendium.register(fixture.pixie);
+        await flushPromises();
 
         expect(account.write).toHaveBeenCalledWith(save);
     });
@@ -741,6 +716,7 @@ describe("the save file with an account", () => {
         const save = expect.objectContaining({ log: [buyTakoyaki.id] });
 
         activities.complete(buyTakoyaki);
+        await flushPromises();
 
         expect(account.write).toHaveBeenCalledWith(save);
     });
@@ -751,6 +727,7 @@ describe("the save file with an account", () => {
         const save = expect.objectContaining({ given_answers: [answer.id] });
 
         answers.give(answer);
+        await flushPromises();
 
         expect(account.write).toHaveBeenCalledWith(save);
     });
@@ -770,8 +747,19 @@ describe("the save file with an account", () => {
 
         device.write(deviceSave);
         await SaveFile.load();
+        await flushPromises();
 
-        expect(device.read()).toEqual(deviceSave);
+        expect(device.read()).toMatchObject(deviceSave);
+        expect(account.write).not.toHaveBeenCalled();
+    });
+
+    test("writes nothing when neither holds a save", async () => {
+        const account = connectAccount(null);
+
+        await SaveFile.load();
+        await flushPromises();
+
+        expect(device.read()).toBeNull();
         expect(account.write).not.toHaveBeenCalled();
     });
 
@@ -780,6 +768,7 @@ describe("the save file with an account", () => {
 
         device.write(deviceSave);
         await SaveFile.load();
+        await flushPromises();
 
         expect(account.write).toHaveBeenCalledWith(deviceSave);
     });
@@ -797,7 +786,10 @@ describe("the save file with an account", () => {
 
         await SaveFile.load();
 
-        expect(device.read()).toEqual(accountSave);
+        expect(device.read()).toEqual({
+            ...accountSave,
+            refresh_timestamp: accountSave.last_modified,
+        });
     });
 
     test("holds both saves in a conflict when they differ", async () => {
@@ -806,8 +798,8 @@ describe("the save file with an account", () => {
         device.write(deviceSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(deviceSave);
-        expect(conflict.accountSave).toEqual(accountSave);
+        expect(conflict.local).toEqual(deviceSave);
+        expect(conflict.cloud).toEqual(accountSave);
     });
 
     test("holds both saves when completed activities differ", async () => {
@@ -818,8 +810,8 @@ describe("the save file with an account", () => {
         device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(changedSave);
-        expect(conflict.accountSave).toEqual(accountSave);
+        expect(conflict.local).toEqual(changedSave);
+        expect(conflict.cloud).toEqual(accountSave);
     });
 
     test("holds both saves when given answers differ", async () => {
@@ -830,8 +822,8 @@ describe("the save file with an account", () => {
         device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(changedSave);
-        expect(conflict.accountSave).toEqual(accountSave);
+        expect(conflict.local).toEqual(changedSave);
+        expect(conflict.cloud).toEqual(accountSave);
     });
 
     test("holds both saves when owned DLC differs", async () => {
@@ -842,8 +834,8 @@ describe("the save file with an account", () => {
         device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(changedSave);
-        expect(conflict.accountSave).toEqual(accountSave);
+        expect(conflict.local).toEqual(changedSave);
+        expect(conflict.cloud).toEqual(accountSave);
     });
 
     test("holds both saves when all owned DLC differs", async () => {
@@ -854,8 +846,8 @@ describe("the save file with an account", () => {
         device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(changedSave);
-        expect(conflict.accountSave).toEqual(accountSave);
+        expect(conflict.local).toEqual(changedSave);
+        expect(conflict.cloud).toEqual(accountSave);
     });
 
     test("holds both saves when the player's level differs", async () => {
@@ -866,8 +858,8 @@ describe("the save file with an account", () => {
         device.write(changedSave);
         const { conflict } = await SaveFile.load();
 
-        expect(conflict.deviceSave).toEqual(changedSave);
-        expect(conflict.accountSave).toEqual(accountSave);
+        expect(conflict.local).toEqual(changedSave);
+        expect(conflict.cloud).toEqual(accountSave);
     });
 
     test("loads a save without all owned DLC as one with it off", async () => {
@@ -908,6 +900,7 @@ describe("the save file with an account", () => {
 
         device.write(deviceSave);
         await SaveFile.load();
+        await flushPromises();
 
         expect(device.read()).toEqual(deviceSave);
         expect(account.write).not.toHaveBeenCalled();
@@ -920,6 +913,7 @@ describe("the save file with an account", () => {
         const { compendium } = await SaveFile.load();
 
         compendium.register(fixture.pixie);
+        await flushPromises();
 
         expect(account.write).not.toHaveBeenCalled();
     });
@@ -931,179 +925,379 @@ describe("the save file with an account", () => {
         const { activities } = await SaveFile.load();
 
         activities.complete(stayAwake);
+        await flushPromises();
 
         expect(account.write).not.toHaveBeenCalled();
     });
 
-    describe("that holds the newer save", () => {
-        const tenMinutesNewer = {
-            ...accountSave,
-            last_modified: "2026-12-22T23:50:00.000Z",
-        };
-        const anHourNewer = {
-            ...accountSave,
-            last_modified: "2026-12-23T00:40:00.000Z",
-        };
-        const overAnHourNewer = {
-            ...accountSave,
-            last_modified: "2026-12-23T00:40:00.001Z",
+    test("loads the account's newer settings when only they differ", async () => {
+        const changedSave = {
+            ...deviceSave,
+            show_completed: true,
+            last_modified: "2026-12-24T09:10:00.000Z",
         };
 
-        test("loads the account's save", async () => {
-            connectAccount(tenMinutesNewer);
+        connectAccount(changedSave);
 
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
+        device.write(deviceSave);
+        const { settings, conflict } = await SaveFile.load();
 
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.pixie)).toBe(true);
-        });
-
-        test("writes the account's save to the device", async () => {
-            const account = connectAccount(tenMinutesNewer);
-
-            device.write(deviceSave);
-            await SaveFile.load();
-
-            expect(device.read()).toEqual(tenMinutesNewer);
-            expect(account.write).not.toHaveBeenCalled();
-        });
-
-        test("loads the account's save when it is an hour newer", async () => {
-            connectAccount(anHourNewer);
-
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.pixie)).toBe(true);
-        });
-
-        test("holds both saves when it is over an hour newer", async () => {
-            connectAccount(overAnHourNewer);
-
-            device.write(deviceSave);
-            const { conflict } = await SaveFile.load();
-
-            expect(conflict.deviceSave).toEqual(deviceSave);
-            expect(conflict.accountSave).toEqual(overAnHourNewer);
-        });
-
-        test("loads the account's settings when only they differ", async () => {
-            const changedSave = {
-                ...deviceSave,
-                show_completed: true,
-                last_modified: "2026-12-24T09:10:00.000Z",
-            };
-
-            connectAccount(changedSave);
-
-            device.write(deviceSave);
-            const { settings, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(settings.shouldShowCompleted).toBe(true);
-            expect(device.read()).toEqual(changedSave);
-        });
+        expect(conflict).toBeNull();
+        expect(settings.shouldShowCompleted).toBe(true);
+        expect(device.read()).toMatchObject(changedSave);
     });
 
-    describe("that holds the older save", () => {
-        const tenMinutesOlder = {
-            ...accountSave,
-            last_modified: "2026-12-22T23:30:00.000Z",
-        };
-        const anHourOlder = {
-            ...accountSave,
-            last_modified: "2026-12-22T22:40:00.000Z",
-        };
-        const overAnHourOlder = {
-            ...accountSave,
-            last_modified: "2026-12-22T22:39:59.999Z",
-        };
+    test("loads the device's newer settings when only they differ", async () => {
+        const changedSave = { ...laterSave, show_completed: true };
+        const account = connectAccount(accountSave);
+        const save = expect.objectContaining(changedSave);
 
-        test("loads the device's save", async () => {
-            connectAccount(tenMinutesOlder);
+        device.write(changedSave);
+        const { settings, conflict } = await SaveFile.load();
 
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
+        await flushPromises();
 
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.jackFrost)).toBe(true);
-        });
-
-        test("writes the device's save to the account", async () => {
-            const account = connectAccount(tenMinutesOlder);
-
-            device.write(deviceSave);
-            await SaveFile.load();
-
-            expect(device.read()).toEqual(deviceSave);
-            expect(account.write).toHaveBeenCalledWith(deviceSave);
-        });
-
-        test("loads the device's save when it is an hour older", async () => {
-            connectAccount(anHourOlder);
-
-            device.write(deviceSave);
-            const { compendium, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(compendium.has(fixture.jackFrost)).toBe(true);
-        });
-
-        test("holds both saves when it is over an hour older", async () => {
-            connectAccount(overAnHourOlder);
-
-            device.write(deviceSave);
-            const { conflict } = await SaveFile.load();
-
-            expect(conflict.deviceSave).toEqual(deviceSave);
-            expect(conflict.accountSave).toEqual(overAnHourOlder);
-        });
-
-        test("loads the device's settings when only they differ", async () => {
-            const changedSave = { ...laterSave, show_completed: true };
-            const account = connectAccount(accountSave);
-
-            device.write(changedSave);
-            const { settings, conflict } = await SaveFile.load();
-
-            expect(conflict).toBeNull();
-            expect(settings.shouldShowCompleted).toBe(true);
-            expect(account.write).toHaveBeenCalledWith(changedSave);
-        });
+        expect(conflict).toBeNull();
+        expect(settings.shouldShowCompleted).toBe(true);
+        expect(account.write).toHaveBeenCalledWith(save);
     });
 });
 
-describe("a conflict between saves", () => {
-    const deviceSave = {
-        persona: ["Jack Frost"],
+describe("a page left open", () => {
+    const loadedSave = {
+        persona: ["Pixie"],
         log: [],
         given_answers: [],
         owned_dlc: [],
+        player_level: 1,
         last_modified: "2026-12-22T23:40:00.000Z",
     };
-    const accountSave = { ...deviceSave, persona: ["Pixie"] };
+    const otherDeviceSave = {
+        ...loadedSave,
+        persona: ["Pixie", "Jack Frost"],
+        last_modified: "2026-12-23T08:05:00.000Z",
+        refresh_timestamp: loadedSave.last_modified,
+    };
 
-    let account;
+    const readAccount = async () => (await doc.get()).data();
 
-    beforeEach(() => (account = { saved: accountSave, write: vi.fn() }));
+    const waitForLevelInAccount = (level) => {
+        return vi.waitFor(async () => {
+            expect((await readAccount()).player_level).toBe(level);
+        });
+    };
 
+    const waitUntilSent = ({ lastSaved }) => {
+        return vi.waitFor(() => {
+            expect(device.read().refresh_timestamp).toBe(lastSaved);
+        });
+    };
+
+    const waitForConflict = (saveFile) => {
+        return vi.waitFor(() => expect(saveFile.conflict).not.toBeNull());
+    };
+
+    beforeEach(runOnTheArtifact);
+    beforeEach(() => doc.set(loadedSave));
     afterEach(() => localStorage.clear());
 
-    test("writes the picked save to the device", async () => {
-        const conflict = new Conflict(deviceSave, account);
+    test("sends its changes without asking", async () => {
+        const saveFile = await SaveFile.load();
 
-        await conflict.resolve(accountSave);
+        saveFile.player.level = 2;
+        await waitForLevelInAccount(2);
+        saveFile.player.level = 3;
+        await waitForLevelInAccount(3);
 
-        expect(device.read()).toEqual(accountSave);
+        expect(device.read().player_level).toBe(3);
+        expect(saveFile.conflict).toBeNull();
     });
 
-    test("sends the picked save to the account", async () => {
-        const conflict = new Conflict(deviceSave, account);
+    test("sends its change when another device made the same one", async () => {
+        const saveFile = await SaveFile.load();
 
-        await conflict.resolve(deviceSave);
+        await doc.set({
+            ...loadedSave,
+            player_level: 2,
+            last_modified: "2026-12-23T08:05:00.000Z",
+        });
+        saveFile.player.level = 2;
+        await waitUntilSent(saveFile);
 
-        expect(account.write).toHaveBeenCalledWith(deviceSave);
+        expect(saveFile.conflict).toBeNull();
+    });
+
+    test("leaves another device's save in the account", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+
+        expect(await readAccount()).toEqual(otherDeviceSave);
+        expect(device.read().player_level).toBe(2);
+        expect(saveFile.conflict.local).toEqual(device.read());
+        expect(saveFile.conflict.cloud).toEqual(otherDeviceSave);
+    });
+
+    test("sends none of several changes and asks with the latest", async () => {
+        const saveFile = await SaveFile.load();
+        const firstRead = Promise.withResolvers();
+
+        await doc.set(otherDeviceSave);
+        doc.get.mockClear();
+        doc.get.mockReturnValueOnce(firstRead.promise);
+
+        saveFile.player.level = 2;
+        await vi.waitFor(() => expect(doc.get).toHaveBeenCalledOnce());
+        saveFile.player.level = 3;
+        firstRead.resolve(snapshot(otherDeviceSave));
+        await waitForConflict(saveFile);
+
+        expect(saveFile.conflict.local.player_level).toBe(3);
+        expect(await readAccount()).toEqual(otherDeviceSave);
+    });
+
+    test("writes the picked save to both", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+
+        const { local } = saveFile.conflict;
+        const { persona, player_level, last_modified } = local;
+        const pickedSave = { persona, player_level, last_modified };
+
+        saveFile.resolve(local);
+        await SaveFile.load();
+        await waitForLevelInAccount(2);
+
+        expect(await readAccount()).toMatchObject(pickedSave);
+        expect(device.read()).toMatchObject(pickedSave);
+    });
+
+    test("keeps a change made after it asked in the local save", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+
+        saveFile.player.level = 3;
+        saveFile.resolve(saveFile.conflict.local);
+
+        expect(device.read().player_level).toBe(3);
+
+        await SaveFile.load();
+        await waitForLevelInAccount(3);
+    });
+
+    test("writes a picked cloud save to the device", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+        saveFile.resolve(saveFile.conflict.cloud);
+
+        expect(device.read()).toEqual({
+            ...otherDeviceSave,
+            refresh_timestamp: otherDeviceSave.last_modified,
+        });
+    });
+
+    test("sends the first and the last of a burst of changes", async () => {
+        const { player } = await SaveFile.load();
+        const firstWrite = Promise.withResolvers();
+        const store = doc.set.getMockImplementation();
+
+        doc.set.mockClear();
+        doc.set.mockImplementationOnce(async (save) => {
+            await firstWrite.promise;
+            await store(save);
+        });
+
+        player.level = 2;
+        await vi.waitFor(() => expect(doc.set).toHaveBeenCalledOnce());
+        player.level = 3;
+        player.level = 4;
+        firstWrite.resolve();
+        await waitForLevelInAccount(4);
+
+        const levels = doc.set.mock.calls.map(([save]) => save.player_level);
+
+        expect(levels).toEqual([2, 4]);
+    });
+
+    describe("and then reloaded", () => {
+        const tenMinutesLater = new Date("2026-12-23T08:15:00.000Z");
+
+        beforeEach(() => {
+            vi.useFakeTimers({ now: tenMinutesLater, toFake: ["Date"] });
+            vi.spyOn(console, "error").mockImplementation(() => {});
+        });
+
+        test("loads the cloud's save when only that changed", async () => {
+            const earlierSave = {
+                ...otherDeviceSave,
+                last_modified: "2026-12-22T20:00:00.000Z",
+            };
+
+            await SaveFile.load();
+            await doc.set(earlierSave);
+
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.jackFrost)).toBe(true);
+            expect(device.read()).toEqual({
+                ...earlierSave,
+                refresh_timestamp: earlierSave.last_modified,
+            });
+        });
+
+        test("loads another device's save made after its own", async () => {
+            const saveFile = await SaveFile.load();
+            const laterSave = {
+                ...otherDeviceSave,
+                last_modified: "2026-12-23T08:20:00.000Z",
+            };
+
+            saveFile.player.level = 2;
+            await waitUntilSent(saveFile);
+            await doc.set(laterSave);
+
+            const { compendium, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(compendium.has(fixture.jackFrost)).toBe(true);
+        });
+
+        test("sends the device's save when only that changed", async () => {
+            const { player } = await SaveFile.load();
+
+            doc.set.mockRejectedValueOnce(new Error("The write was refused"));
+            player.level = 2;
+            await vi.waitFor(() => expect(console.error).toHaveBeenCalled());
+
+            const { conflict } = await SaveFile.load();
+
+            await waitForLevelInAccount(2);
+
+            expect(conflict).toBeNull();
+        });
+
+        test("asks again when no save was picked", async () => {
+            const saveFile = await SaveFile.load();
+
+            await doc.set(otherDeviceSave);
+            saveFile.player.level = 2;
+            await waitForConflict(saveFile);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.local.player_level).toBe(2);
+            expect(conflict.cloud).toEqual(otherDeviceSave);
+            expect(await readAccount()).toEqual(otherDeviceSave);
+        });
+
+        test("asks about a change made while it had no account", async () => {
+            await SaveFile.load();
+
+            doc.get.mockRejectedValueOnce(new Error("The read was refused"));
+            const { player } = await SaveFile.load();
+
+            player.level = 2;
+            await doc.set(otherDeviceSave);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.local.player_level).toBe(2);
+            expect(conflict.cloud).toEqual(otherDeviceSave);
+        });
+
+        test("asks when another tab has saved since it opened", async () => {
+            const saveFile = await SaveFile.load();
+            const otherTab = await SaveFile.load();
+
+            otherTab.compendium.register(fixture.jackFrost);
+            await waitUntilSent(otherTab);
+            saveFile.player.level = 2;
+            await waitForConflict(saveFile);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.local.player_level).toBe(2);
+            expect(conflict.cloud.persona).toContain("Jack Frost");
+        });
+
+        test("keeps the pick when the cloud changed before it", async () => {
+            const saveFile = await SaveFile.load();
+            const newestSave = {
+                ...otherDeviceSave,
+                player_level: 5,
+                last_modified: "2026-12-23T08:20:00.000Z",
+            };
+
+            await doc.set(otherDeviceSave);
+            saveFile.player.level = 2;
+            await waitForConflict(saveFile);
+
+            const { local } = saveFile.conflict;
+
+            await doc.set(newestSave);
+            saveFile.resolve(local);
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict.local).toEqual({
+                ...local,
+                refresh_timestamp: otherDeviceSave.last_modified,
+            });
+            expect(conflict.cloud).toEqual(newestSave);
+            expect(await readAccount()).toEqual(newestSave);
+        });
+    });
+
+    describe("whose write fails", () => {
+        let report;
+
+        beforeEach(() => {
+            report = vi.spyOn(console, "error").mockImplementation(() => {});
+        });
+
+        const waitForFailure = () => {
+            return vi.waitFor(() => expect(report).toHaveBeenCalledOnce());
+        };
+
+        test("sends it with the next change", async () => {
+            const { player, compendium } = await SaveFile.load();
+
+            doc.set.mockRejectedValueOnce(new Error("The write was refused"));
+            compendium.register(fixture.jackFrost);
+            await waitForFailure();
+
+            expect(await readAccount()).toEqual(loadedSave);
+
+            player.level = 2;
+            await waitForLevelInAccount(2);
+
+            const { persona } = await readAccount();
+
+            expect(persona).toEqual(["Pixie", "Jack Frost"]);
+        });
+
+        test("sends nothing when the account answers from cache", async () => {
+            const { player } = await SaveFile.load();
+            const cached = snapshot(loadedSave, { fromCache: true });
+
+            doc.get.mockResolvedValueOnce(cached);
+            player.level = 2;
+            await waitForFailure();
+
+            expect(await readAccount()).toEqual(loadedSave);
+            expect(device.read().player_level).toBe(2);
+        });
     });
 });

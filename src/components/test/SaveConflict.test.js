@@ -11,8 +11,8 @@ let load;
 
 beforeEach(() => {
     conflict = {
-        deviceSave: { last_modified: lastNight },
-        accountSave: { last_modified: thisMorning },
+        local: { last_modified: lastNight },
+        cloud: { last_modified: thisMorning },
     };
 
     load = vi.fn();
@@ -55,7 +55,7 @@ describe("a save conflict", () => {
 
         await fireEvent.click(button);
 
-        expect(load).toHaveBeenCalledWith(conflict.deviceSave);
+        expect(load).toHaveBeenCalledWith(conflict.local);
     });
 
     test("loads the cloud save when it's picked", async () => {
@@ -65,6 +65,6 @@ describe("a save conflict", () => {
 
         await fireEvent.click(button);
 
-        expect(load).toHaveBeenCalledWith(conflict.accountSave);
+        expect(load).toHaveBeenCalledWith(conflict.cloud);
     });
 });

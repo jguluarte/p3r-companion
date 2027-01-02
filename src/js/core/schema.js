@@ -28,4 +28,5 @@ export const Save = z.object({
     show_all_social: z.boolean().optional(),
     player_level: z.int().min(MIN_LEVEL).max(MAX_LEVEL).nullish(),
     last_modified: z.iso.datetime().default(now),
+    refresh_timestamp: z.iso.datetime().nullish(),
 });

@@ -259,31 +259,57 @@ describe("a Persona's affinity to an element", () => {
 });
 
 describe("a Persona's moveset", () => {
-    test("holds the skills it starts with as innate", () => {
-        expect(fixture.jackFrost.moveset.innate).toEqual(["Bufu", "Pulinpa"]);
+    test("lists its moves in the order it learns them", () => {
+        const names = fixture.jackFrost.moveset.map(({ name }) => name);
+
+        expect(names).toEqual([
+            "Bufu",
+            "Pulinpa",
+            "Mabufu",
+            "Sonic Punch",
+            "Freeze Boost",
+            "Ice Boost",
+        ]);
     });
 
-    test("holds a lone innate skill as a list of one", () => {
-        expect(fixture.blackFrost.moveset.innate).toEqual(["Bufula"]);
+    test("lists every move a level unlocks", () => {
+        const raw = { innate: "Bufu", 10: ["Pulinpa", "Mabufu"] };
+        const jackFrost = { ...fixture.raw.jackFrost, moveset: raw };
+
+        const { moveset } = Persona.fromYAML(jackFrost);
+
+        expect(moveset.map(({ level }) => level)).toEqual([8, 10, 10]);
     });
 
-    test("holds the skill a level unlocks", () => {
-        expect(fixture.jackFrost.moveset.levels.get(10)).toEqual(["Mabufu"]);
+    test("says a move it starts with is innate", () => {
+        const bufu = fixture.jackFrost.moveset[0];
+
+        expect(bufu.isInnate).toBe(true);
     });
 
-    test("holds every skill a level unlocks", () => {
-        const learned = ["Pulinpa", "Mabufu"];
-        const moveset = { innate: "Bufu", 10: learned };
-        const jackFrost = { ...fixture.raw.jackFrost, moveset };
-        const { levels } = Persona.fromYAML(jackFrost).moveset;
+    test("says a move with a level of its own isn't innate", () => {
+        const mabufu = fixture.jackFrost.moveset[2];
 
-        expect(levels.get(10)).toEqual(learned);
+        expect(mabufu.isInnate).toBe(false);
     });
 
-    test("lists its levels in the order they unlock", () => {
-        const { levels } = fixture.jackFrost.moveset;
+    test("never has an innate move unlearned", () => {
+        const bufu = fixture.jackFrost.moveset[0];
 
-        expect([...levels.keys()]).toEqual([10, 11, 12, 13]);
+        expect(bufu.isUnlearned).toBe(false);
+    });
+
+    test("has a move unlearned below the move's level", () => {
+        const mabufu = fixture.jackFrost.moveset[2];
+
+        expect(mabufu.isUnlearned).toBe(true);
+    });
+
+    test("has a move learned once the Persona reaches its level", () => {
+        const jackFrost = { ...fixture.raw.jackFrost, level: 10 };
+        const mabufu = Persona.fromYAML(jackFrost).moveset[2];
+
+        expect(mabufu.isUnlearned).toBe(false);
     });
 
     test("is refused with a level over 99", () => {

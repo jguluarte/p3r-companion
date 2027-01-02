@@ -18,7 +18,7 @@
     <CompendiumCard {persona} canRegister canJoinParty />
     <level>{persona.level}</level>
     <name><PersonaLink {persona} /></name>
-    <arcana>{persona.arcana}</arcana>
+    <arcana><name>{persona.arcana}</name></arcana>
 
     <tags>
         {#each tags as tag (tag.class)}
