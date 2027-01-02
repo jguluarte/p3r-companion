@@ -49,32 +49,29 @@ const hasChange = (save, refreshTimestamp) => {
     return save.last_modified !== refreshTimestamp;
 };
 
-const isNewer = (local, cloud, refreshTimestamp) => {
+const isNewer = (local, cloud) => {
     if (!local) return false;
     if (!cloud) return true;
-    if (!hasChange(local, refreshTimestamp)) return false;
-    if (!hasChange(cloud, refreshTimestamp)) return true;
+    if (!hasChange(local, local.refresh_timestamp)) return false;
+    if (!hasChange(cloud, local.refresh_timestamp)) return true;
 
     return lastModified(local) > lastModified(cloud);
 };
 
-const hasConflict = (local, cloud, refreshTimestamp) => {
+const hasConflict = (local, cloud) => {
     if (!local || !cloud) return false;
-    if (!hasChange(local, refreshTimestamp)) return false;
-    if (!hasChange(cloud, refreshTimestamp)) return false;
+    if (!hasChange(local, local.refresh_timestamp)) return false;
+    if (!hasChange(cloud, local.refresh_timestamp)) return false;
 
     return !isSameSave(local, cloud);
 };
 
+const addRefreshTimestamp = (save, cloud) => {
+    return { ...save, refresh_timestamp: cloud.last_modified };
+};
+
 export class Device {
     static #key = "p3r-companion";
-    static #refreshKey = "p3r-companion-refresh-timestamp";
-
-    constructor() {
-        const refreshTimestamp = localStorage.getItem(Device.#refreshKey);
-
-        this.refreshTimestamp = JSON.parse(refreshTimestamp);
-    }
 
     read() {
         const saved = JSON.parse(localStorage.getItem(Device.#key));
@@ -82,16 +79,8 @@ export class Device {
         return saved ? parseSave(saved) : null;
     }
 
-    refresh(save, cloud) {
-        this.refreshTimestamp = cloud.last_modified;
-        this.write(save);
-    }
-
     write(save) {
-        const refreshTimestamp = JSON.stringify(this.refreshTimestamp);
-
         localStorage.setItem(Device.#key, JSON.stringify(save));
-        localStorage.setItem(Device.#refreshKey, refreshTimestamp);
     }
 }
 
@@ -343,9 +332,8 @@ export class SaveFile {
         const device = new Device();
         const local = device.read();
         const cloud = account?.saved;
-        const { refreshTimestamp } = device;
 
-        if (hasConflict(local, cloud, refreshTimestamp)) {
+        if (hasConflict(local, cloud)) {
             return new SaveFile({
                 save: local,
                 device,
@@ -354,10 +342,11 @@ export class SaveFile {
             });
         }
 
-        const save = isNewer(local, cloud, refreshTimestamp) ? local : cloud;
+        const newer = isNewer(local, cloud) ? local : cloud;
+        const save = cloud ? addRefreshTimestamp(newer, cloud) : newer;
         const saveFile = new SaveFile({ save, device, account });
 
-        if (cloud) device.refresh(save, cloud);
+        if (cloud) device.write(save);
         if (save) saveFile.#queueCloudSave();
 
         return saveFile;
@@ -370,7 +359,7 @@ export class SaveFile {
     }
 
     resolve(save) {
-        this.#device.refresh(save, this.#conflictingSave);
+        this.#device.write(addRefreshTimestamp(save, this.#conflictingSave));
     }
 
     #write = () => {
@@ -382,6 +371,7 @@ export class SaveFile {
             ...this.player.saved,
             ...this.settings.saved,
             last_modified: now(),
+            refresh_timestamp: this.#save?.refresh_timestamp ?? null,
         };
 
         this.#device?.write(this.#save);
@@ -397,21 +387,21 @@ export class SaveFile {
     }
 
     async #cloudSave() {
-        const device = this.#device;
-
         if (this.conflict) return;
-        if (!hasChange(this.#save, device.refreshTimestamp)) return;
+        if (!hasChange(this.#save, this.#save.refresh_timestamp)) return;
 
         const cloud = await this.#account.read();
         const local = this.#save;
 
-        if (hasConflict(local, cloud, device.refreshTimestamp)) {
+        if (hasConflict(local, cloud)) {
             this.#conflictingSave = cloud;
             return;
         }
 
         await this.#account.write(local);
-        device.refresh(this.#save, local);
+
+        this.#save = addRefreshTimestamp(this.#save, local);
+        this.#device.write(this.#save);
     }
 
     get lastSaved() {

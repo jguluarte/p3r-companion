@@ -749,7 +749,7 @@ describe("the save file with an account", () => {
         await SaveFile.load();
         await flushPromises();
 
-        expect(device.read()).toEqual(deviceSave);
+        expect(device.read()).toMatchObject(deviceSave);
         expect(account.write).not.toHaveBeenCalled();
     });
 
@@ -786,7 +786,10 @@ describe("the save file with an account", () => {
 
         await SaveFile.load();
 
-        expect(device.read()).toEqual(accountSave);
+        expect(device.read()).toEqual({
+            ...accountSave,
+            refresh_timestamp: accountSave.last_modified,
+        });
     });
 
     test("holds both saves in a conflict when they differ", async () => {
@@ -941,12 +944,13 @@ describe("the save file with an account", () => {
 
         expect(conflict).toBeNull();
         expect(settings.shouldShowCompleted).toBe(true);
-        expect(device.read()).toEqual(changedSave);
+        expect(device.read()).toMatchObject(changedSave);
     });
 
     test("loads the device's newer settings when only they differ", async () => {
         const changedSave = { ...laterSave, show_completed: true };
         const account = connectAccount(accountSave);
+        const save = expect.objectContaining(changedSave);
 
         device.write(changedSave);
         const { settings, conflict } = await SaveFile.load();
@@ -955,7 +959,7 @@ describe("the save file with an account", () => {
 
         expect(conflict).toBeNull();
         expect(settings.shouldShowCompleted).toBe(true);
-        expect(account.write).toHaveBeenCalledWith(changedSave);
+        expect(account.write).toHaveBeenCalledWith(save);
     });
 });
 
@@ -972,6 +976,7 @@ describe("a page left open", () => {
         ...loadedSave,
         persona: ["Pixie", "Jack Frost"],
         last_modified: "2026-12-23T08:05:00.000Z",
+        refresh_timestamp: loadedSave.last_modified,
     };
 
     const readAccount = async () => (await doc.get()).data();
@@ -984,7 +989,7 @@ describe("a page left open", () => {
 
     const waitUntilSent = ({ lastSaved }) => {
         return vi.waitFor(() => {
-            expect(new Device().refreshTimestamp).toBe(lastSaved);
+            expect(device.read().refresh_timestamp).toBe(lastSaved);
         });
     };
 
@@ -1061,13 +1066,15 @@ describe("a page left open", () => {
         await waitForConflict(saveFile);
 
         const { local } = saveFile.conflict;
+        const { persona, player_level, last_modified } = local;
+        const pickedSave = { persona, player_level, last_modified };
 
         saveFile.resolve(local);
         await SaveFile.load();
         await waitForLevelInAccount(2);
 
-        expect(await readAccount()).toEqual(local);
-        expect(device.read()).toEqual(local);
+        expect(await readAccount()).toMatchObject(pickedSave);
+        expect(device.read()).toMatchObject(pickedSave);
     });
 
     test("keeps a change made after it asked in the local save", async () => {
@@ -1094,7 +1101,10 @@ describe("a page left open", () => {
         await waitForConflict(saveFile);
         saveFile.resolve(saveFile.conflict.cloud);
 
-        expect(device.read()).toEqual(otherDeviceSave);
+        expect(device.read()).toEqual({
+            ...otherDeviceSave,
+            refresh_timestamp: otherDeviceSave.last_modified,
+        });
     });
 
     test("sends the first and the last of a burst of changes", async () => {
@@ -1141,7 +1151,10 @@ describe("a page left open", () => {
 
             expect(conflict).toBeNull();
             expect(compendium.has(fixture.jackFrost)).toBe(true);
-            expect(device.read()).toEqual(earlierSave);
+            expect(device.read()).toEqual({
+                ...earlierSave,
+                refresh_timestamp: earlierSave.last_modified,
+            });
         });
 
         test("loads another device's save made after its own", async () => {
@@ -1238,7 +1251,10 @@ describe("a page left open", () => {
 
             const { conflict } = await SaveFile.load();
 
-            expect(conflict.local).toEqual(local);
+            expect(conflict.local).toEqual({
+                ...local,
+                refresh_timestamp: otherDeviceSave.last_modified,
+            });
             expect(conflict.cloud).toEqual(newestSave);
             expect(await readAccount()).toEqual(newestSave);
         });
