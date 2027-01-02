@@ -1,3 +1,4 @@
+import { STARTING_PERSONA } from "@constants";
 import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
 const totalLevel = (recipe) =>
@@ -55,7 +56,10 @@ export class Compendium {
     }
 
     canUnregister(persona) {
-        return this.has(persona) && !this.#ownedDLCPersonas().includes(persona);
+        const isStarting = persona.name === STARTING_PERSONA;
+        const isFromOwnedDLC = this.#ownedDLCPersonas().includes(persona);
+
+        return this.has(persona) && !isStarting && !isFromOwnedDLC;
     }
 
     unregister(persona) {

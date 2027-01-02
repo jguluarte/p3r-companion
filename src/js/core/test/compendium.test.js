@@ -77,6 +77,13 @@ describe("the compendium", () => {
 
         expect(compendium.canUnregister(jackFrost)).toBe(false);
     });
+
+    test("can't unregister the starting Persona", () => {
+        const orpheus = everyPersona.get("Orpheus");
+        const compendium = new Compendium(["Orpheus"], vi.fn());
+
+        expect(compendium.canUnregister(orpheus)).toBe(false);
+    });
 });
 
 describe("the compendium's copy of a Persona", () => {

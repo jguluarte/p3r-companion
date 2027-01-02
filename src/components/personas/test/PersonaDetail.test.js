@@ -30,6 +30,7 @@ import { Persona } from "@js/persona/persona.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
+import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 
 import PersonaDetail from "@components/personas/PersonaDetail.svelte";
 
@@ -55,6 +56,8 @@ const asAComponent = { name: "As a component" };
 
 const filledCard = { name: "Registered" };
 const emptySlot = { name: "Not registered" };
+
+const everyPersona = await loadPersonasFromYAML();
 
 let arcanaChart;
 
@@ -709,6 +712,16 @@ describe("un-registering a Persona from its page", () => {
 
         party.add(fixture.jackFrost);
         renderPage(fixture.jackFrost);
+
+        await press("Edit");
+
+        expect(queryButton(unregister)).toBeNull();
+    });
+
+    test("isn't offered for the starting Persona", async () => {
+        const orpheus = everyPersona.get("Orpheus");
+
+        renderPage(orpheus);
 
         await press("Edit");
 
