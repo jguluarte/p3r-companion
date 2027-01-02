@@ -23,23 +23,6 @@ export const defaultView = (parameters) => ({
     },
 });
 
-export const screenToShow = (menu, chosen) =>
-    menu.includes(chosen) ? chosen : menu[0];
-
-export function showScreenFromMenu(story, { parameters }) {
-    const [globals, updateGlobals] = useGlobals();
-
-    const menu = Object.keys(parameters.viewport.options);
-    const chosen = globals.viewport?.value;
-    const shown = screenToShow(menu, chosen);
-
-    if (shown !== chosen) {
-        updateGlobals({ viewport: { value: shown, isRotated: false } });
-    }
-
-    return story();
-}
-
 export function defaultViewport(story) {
     const [, updateGlobals] = useGlobals();
     const opening = useRef(true);

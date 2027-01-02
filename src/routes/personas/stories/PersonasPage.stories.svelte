@@ -26,8 +26,9 @@
     const firstSpoiler = personas.toSorted(byLevel).find(isSpoiler);
     const isInGame = (persona) => isEarly(persona) || persona === firstSpoiler;
 
-    export const personasPage = { route: { id: "/personas" } };
-    export { earliestPersonas, renderPage, loadGame };
+    const personasPage = { route: { id: "/personas" } };
+
+    export { personasPage, earliestPersonas, renderPage, loadGame };
 
     const loadGame = prepareGame({ personas: personas.filter(isInGame) });
     const dlcPersonas = personas.filter((persona) => persona.isDLC);
@@ -37,12 +38,6 @@
 
     const { Story } = defineMeta({
         title: "personas/listView",
-        excludeStories: [
-            "personasPage",
-            "earliestPersonas",
-            "renderPage",
-            "loadGame",
-        ],
         render: renderPage,
         beforeEach: loadGame,
         ...defaultView({ page: personasPage }),
