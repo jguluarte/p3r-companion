@@ -172,7 +172,7 @@ body {
         }
 
         stepper {
-            @include stepper-size($level-segment-width, $touch-target);
+            @include stepper-horizontal($level-segment-width, $touch-target);
 
             input {
                 @include date(18px);

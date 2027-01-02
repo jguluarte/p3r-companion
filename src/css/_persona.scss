@@ -39,6 +39,9 @@ main {
         $card-width: 264px;
         $fusions-width: 342px;
 
+        $segment-width: 28px;
+        $stepper-height: 24px;
+
         display: grid;
         align-content: start;
         padding-top: $page-inset;
@@ -111,9 +114,6 @@ main {
             $icon-size: 20px;
             $icon-gap: $touch-target - $icon-size;
 
-            $segment-width: 28px;
-            $stepper-height: 24px;
-
             display: grid;
             align-content: start;
             align-self: start;
@@ -157,7 +157,10 @@ main {
                 }
 
                 stepper {
-                    @include stepper-size($segment-width, $stepper-height);
+                    @include stepper-horizontal(
+                        $segment-width,
+                        $stepper-height
+                    );
                     margin-block: calc((1lh - $stepper-height) / 2);
                 }
             }
@@ -449,9 +452,11 @@ main {
         }
 
         stats {
+            $row-gap: 10px;
+
             display: grid;
             align-content: start;
-            gap: 10px;
+            gap: $row-gap;
 
             @include narrower-than(WIDTHS.$tablet-wide) {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -469,6 +474,10 @@ main {
                 padding-left: 12px;
 
                 background: COLOR.$panel;
+
+                &::before {
+                    bottom: 0;
+                }
             }
 
             title {
@@ -481,7 +490,7 @@ main {
 
             attribute {
                 $name-width: 24px;
-                $value-width: 20px;
+                $value-width: minmax(20px, auto);
 
                 display: grid;
                 grid-template-columns: $name-width 1fr $value-width;
@@ -521,19 +530,61 @@ main {
                     }
                 }
 
-                value {
+                value,
+                stepper {
                     justify-self: end;
 
                     @include figures($font-size-compact);
                 }
 
+                @include wider-than(WIDTHS.$tablet) {
+                    stepper {
+                        @include stepper-horizontal(
+                            $segment-width,
+                            $stepper-height
+                        );
+                        margin-block: calc((1lh - $stepper-height) / 2);
+                    }
+                }
+
+                @include wider-than(WIDTHS.$tablet-wide) {
+                    $row-height: $font-size-compact * 1.2;
+                    $press-height: $row-height + $row-gap;
+
+                    stepper button::after {
+                        inset-block: calc((100% - $press-height) / 2);
+                    }
+                }
+
+                @include narrower-than(WIDTHS.$tablet) {
+                    $number-width: 32px;
+                    $number-height: 20px;
+                    $chevron-height: 14px;
+
+                    value,
+                    stepper {
+                        line-height: $number-height;
+                        margin-block: $chevron-height;
+                    }
+
+                    stepper {
+                        @include stepper-vertical(
+                            $number-width,
+                            $number-height,
+                            $chevron-height
+                        );
+                    }
+                }
+
                 &.highest {
                     acronym,
-                    value {
+                    value,
+                    input {
                         color: COLOR.$text-bright;
                     }
 
-                    value {
+                    value,
+                    input {
                         font-weight: 700;
                     }
                 }

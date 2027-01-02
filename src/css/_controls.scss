@@ -93,14 +93,6 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
-@mixin stepper-size($segment-width, $height) {
-    button,
-    input {
-        width: $segment-width;
-        height: $height;
-    }
-}
-
 @mixin stepper {
     $chevron-size: 11px;
 
@@ -132,29 +124,10 @@ $input-margin: calc(($touch-target - $input-height) / 2);
         &::after {
             content: "";
             position: absolute;
-            inset: calc((100% - $touch-target) / 2) 0;
         }
 
-        &:first-child {
-            border-right: 0;
-            border-radius: $button-radius 0 0 $button-radius;
-
-            &::after {
-                left: calc(100% - $touch-target);
-            }
-        }
-
-        &:last-child {
-            border-left: 0;
-            border-radius: 0 $button-radius $button-radius 0;
-
-            &::after {
-                right: calc(100% - $touch-target);
-            }
-
-            &::before {
-                rotate: 180deg;
-            }
+        &:last-child::before {
+            rotate: 180deg;
         }
 
         @media (hover: hover) {
@@ -183,8 +156,84 @@ $input-margin: calc(($touch-target - $input-height) / 2);
         color: COLOR.$text;
 
         background: COLOR.$background;
-        border-inline: 0;
         border-radius: 0;
+    }
+}
+
+@mixin stepper-horizontal($segment-width, $height) {
+    button,
+    input {
+        width: $segment-width;
+        height: $height;
+    }
+
+    input {
+        border-inline: 0;
+    }
+
+    button::after {
+        inset: calc((100% - $touch-target) / 2) 0;
+    }
+
+    button:first-child {
+        border-right: 0;
+        border-radius: $button-radius 0 0 $button-radius;
+
+        &::after {
+            left: calc(100% - $touch-target);
+        }
+    }
+
+    button:last-child {
+        border-left: 0;
+        border-radius: 0 $button-radius $button-radius 0;
+
+        &::after {
+            right: calc(100% - $touch-target);
+        }
+    }
+}
+
+@mixin stepper-vertical($width, $number-height, $chevron-height) {
+    position: relative;
+
+    button,
+    input {
+        width: $width;
+    }
+
+    input {
+        height: $number-height;
+        border-block: 0;
+    }
+
+    button {
+        position: absolute;
+        height: $chevron-height;
+
+        &::after {
+            inset: 0 calc((100% - $touch-target) / 2);
+        }
+    }
+
+    button:first-child {
+        top: 100%;
+        border-top: 0;
+        border-radius: 0 0 $button-radius $button-radius;
+
+        &::after {
+            bottom: calc(100% - $touch-target);
+        }
+    }
+
+    button:last-child {
+        bottom: 100%;
+        border-bottom: 0;
+        border-radius: $button-radius $button-radius 0 0;
+
+        &::after {
+            top: calc(100% - $touch-target);
+        }
     }
 }
 
