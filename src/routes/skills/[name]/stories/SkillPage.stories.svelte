@@ -5,6 +5,7 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
+    import { findBySlug } from "@js/slug.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
@@ -42,7 +43,7 @@
 </script>
 
 {#snippet renderPage(args)}
-    {@render detailPage(page.data.skills.get(args.name))}
+    {@render detailPage(findBySlug(page.data.skills, args.name))}
 {/snippet}
 
 {#snippet detailPage(skill, personas = fixture.personas)}
