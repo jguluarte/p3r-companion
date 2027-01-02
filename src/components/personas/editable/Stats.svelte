@@ -4,7 +4,7 @@
     import Stats from "../Stats.svelte";
     import Value from "./Value.svelte";
 
-    let { persona, copy, onchange } = $props();
+    let { persona, copy, onchange, children } = $props();
 
     function setStat(stat, value) {
         copy.stats.set(stat, value);
@@ -12,7 +12,7 @@
     }
 </script>
 
-<Stats persona={copy}>
+<Stats persona={copy} {children}>
     {#snippet editable(stat, value)}
         <Value
             label={stat}

@@ -122,6 +122,15 @@ main {
             }
         }
 
+        .unregister {
+            min-height: 0;
+            padding: 0;
+
+            @include text-button;
+            @include field-label;
+            @include finger-pressable;
+        }
+
         > identity {
             $gap: 8px;
             $icon-size: 20px;
@@ -356,7 +365,7 @@ main {
                     $control-gap: 4px;
 
                     display: grid;
-                    grid-template: repeat(2, #{$icon-size}) / auto 1fr;
+                    grid-template: repeat(2, #{$icon-size}) / auto 1fr auto;
                     align-items: center;
                     gap: $control-gap $gap;
                     margin-block: $group-gap $stats-gap;
@@ -386,7 +395,8 @@ main {
                         }
                     }
 
-                    name {
+                    name,
+                    .unregister {
                         grid-row: 2;
                     }
                 }
@@ -589,9 +599,24 @@ main {
                 column-gap: 12px;
             }
 
-            title {
-                grid-column: 1 / -1;
+            title,
+            .unregister {
+                grid-area: 1 / 1 / auto / -1;
+            }
 
+            .unregister {
+                place-self: center end;
+                margin-block: -0.5lh;
+                padding-left: 12px;
+
+                background: COLOR.$panel;
+
+                &::before {
+                    bottom: math.div(-$row-gap, 2);
+                }
+            }
+
+            title {
                 @include section-label($gap: null);
 
                 @include wider-than(WIDTHS.$tablet-wide) {

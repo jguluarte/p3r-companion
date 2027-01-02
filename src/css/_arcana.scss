@@ -176,9 +176,6 @@ compendium-card {
         z-index: $card-layer;
         width: $touch-target;
 
-        -webkit-touch-callout: none;
-        user-select: none;
-
         background: none;
         border: 0;
     }

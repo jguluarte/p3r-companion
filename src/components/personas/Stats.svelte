@@ -1,5 +1,5 @@
 <script>
-    let { persona, editable } = $props();
+    let { persona, editable, children } = $props();
 
     const segments = 10;
 
@@ -41,4 +41,6 @@
     {#each persona.stats as [stat, value] (stat)}
         {@render attribute(stat, value)}
     {/each}
+
+    {@render children?.()}
 </stats>

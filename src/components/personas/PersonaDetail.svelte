@@ -80,7 +80,8 @@
     const cancel = () => holder.dropDraft(persona);
 
     function cancelOnEscape(event) {
-        const isUnhandled = !event.defaultPrevented && !isAskingToLeave;
+        const isAsking = isAskingToLeave || isUnregistering;
+        const isUnhandled = !event.defaultPrevented && !isAsking;
 
         if (isEditing && event.key === "Escape" && isUnhandled) cancel();
     }
@@ -111,9 +112,30 @@
         else isAskingToLeave = true;
     }
 
-    const closeQuestion = () => isAskingToLeave = false;
-
     const toggleParty = $derived(isInParty ? askToLeaveParty : joinParty);
+
+    let isUnregistering = $state(false);
+
+    const askToUnregister = () => isUnregistering = true;
+
+    const canUnregister = $derived(
+        isEditing && !isPartyShown && compendium.canUnregister(persona),
+    );
+    const isEdited = $derived(
+        !draft?.matches(PersonaCopy.fromDefault(persona)),
+    );
+    const unregisterText = $derived(
+        isEdited
+            ? `Un-register ${persona.name} and drop its edits?`
+            : `Un-register ${persona.name}?`,
+    );
+
+    const unregister = () => compendium.unregister(persona);
+
+    function closeQuestion() {
+        isAskingToLeave = false;
+        isUnregistering = false;
+    }
 </script>
 
 <svelte:document onkeydown={cancelOnEscape} />
@@ -145,9 +167,22 @@
     {/if}
 {/snippet}
 
-{#snippet stats()}
+{#snippet unregisterButton()}
+    {#if canUnregister}
+        <button class="unregister" onclick={askToUnregister}>
+            Un-register
+        </button>
+    {/if}
+{/snippet}
+
+{#snippet stats(children)}
     {#if isEditing}
-        <editable.Stats {persona} copy={draft} onchange={keepDraft} />
+        <editable.Stats
+            {persona}
+            copy={draft}
+            onchange={keepDraft}
+            {children}
+        />
     {:else}
         <Stats persona={shown} />
     {/if}
@@ -206,6 +241,7 @@
                 {@render controls()}
 
                 <name>{version}</name>
+                {@render unregisterButton()}
             </version>
 
             {@render stats()}
@@ -241,7 +277,7 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                {@render stats()}
+                {@render stats(unregisterButton)}
             {/if}
 
             <title>Affinities</title>
@@ -286,6 +322,15 @@
         text="Remove from party?"
         answer="Remove"
         onanswer={leaveParty}
+        onclose={closeQuestion}
+    />
+{/if}
+
+{#if isUnregistering}
+    <Question
+        text={unregisterText}
+        answer="Un-register"
+        onanswer={unregister}
         onclose={closeQuestion}
     />
 {/if}
