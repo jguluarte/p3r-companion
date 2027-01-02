@@ -7,7 +7,7 @@ import dlcYaml from "../dlc.yaml?raw";
 import personasYaml from "../personas.yaml?raw";
 import scheduleYaml from "../schedule.yaml?raw";
 
-import { slugify } from "@js/slug.js";
+import { slugify } from "@js/utils.js";
 import { ARCANA, FLAG, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";

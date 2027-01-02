@@ -42,7 +42,8 @@
 </script>
 
 {#snippet renderPage(args)}
-    {const skill = $derived(page.data.skills.fromSlug(args.name))}
+    {const { skills } = page.data}
+    {const skill = $derived(skills.fromSlug(args.name))}
     {@render detailPage(skill)}
 {/snippet}
 

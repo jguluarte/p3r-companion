@@ -1,8 +1,8 @@
 import { SvelteMap } from "svelte/reactivity";
 
-import { slugify } from "@js/slug.js";
+import { slugify } from "@js/utils.js";
 
-export class MapByName extends SvelteMap {
+export class SlugMap extends SvelteMap {
     constructor(entries) {
         super(entries.map((entry) => [entry.name, entry]));
     }

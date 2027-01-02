@@ -7,3 +7,5 @@ export const listify = (t) => z.union([
 ]);
 
 export const now = () => new Date().toISOString();
+
+export const slugify = (name) => name.replaceAll(" ", "-");

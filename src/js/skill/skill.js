@@ -1,4 +1,4 @@
-import { slugify } from "@js/slug.js";
+import { slugify } from "@js/utils.js";
 import * as schema from "@js/skill/schema.js";
 
 export class Skill {

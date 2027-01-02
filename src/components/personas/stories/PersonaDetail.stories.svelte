@@ -29,7 +29,7 @@
     const byLevel = (first, second) => first.level - second.level;
 
     const findEarliestPersona = (arcana) =>
-        [...page.data.personas.values()]
+        [...personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
 
@@ -116,7 +116,7 @@
 </script>
 
 {#snippet renderPage(args)}
-    {const persona = $derived(page.data.personas.fromSlug(args.name))}
+    {const persona = $derived(personas.fromSlug(args.name))}
     {@render detailPage(persona)}
 {/snippet}
 

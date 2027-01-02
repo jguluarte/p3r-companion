@@ -1,6 +1,6 @@
 import jsyaml from "js-yaml";
 
-import { slugify } from "@js/slug.js";
+import { slugify } from "@js/utils.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 import * as schema from "@js/persona/schema.js";
 

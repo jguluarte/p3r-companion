@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { MapByName } from "@js/map_by_name.svelte.js";
+import { SlugMap } from "@js/slug_map.svelte.js";
 import { jackFrost, jackOLantern } from "@js/persona/test/fixtures.js";
 
-const personas = new MapByName([jackFrost, jackOLantern]);
+const personas = new SlugMap([jackFrost, jackOLantern]);
 
 describe("finding a Persona from its slug", () => {
     test("finds a Persona with a hyphen for its space", () => {
