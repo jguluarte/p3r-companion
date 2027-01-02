@@ -18,7 +18,7 @@
     <citations role="list">
         {#each data.citations as citation (citation.data)}
             <citation role="listitem">
-                {citation.data}
+                <name>{citation.data}</name>
 
                 <ul>
                     {#each citation.sources as url (url)}

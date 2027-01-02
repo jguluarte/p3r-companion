@@ -10,6 +10,10 @@ citations {
         display: block;
         padding-top: 10px;
         border-bottom: $hairline;
+    }
+
+    name {
+        display: block;
 
         @include row-name;
     }
