@@ -12,6 +12,12 @@
 
     const { Story } = defineMeta({
         title: "schedule/activity/personas",
+        excludeStories: [
+            "createParameters",
+            "loadGame",
+            "personasDay",
+            "pixieRegistered",
+        ],
         ...defaultView(),
     });
 
