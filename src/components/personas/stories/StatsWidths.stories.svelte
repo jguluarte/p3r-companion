@@ -1,11 +1,14 @@
 <script module>
-    import { expect } from "storybook/test";
+    import { expect, userEvent } from "storybook/test";
+    import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
-    import { STAT } from "@constants";
+    import { MAX_STAT, STAT } from "@constants";
+    import { Persona } from "@js/persona/persona.js";
     import { defaultView, defaultViewport } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
 
+    import { findLongest, nameLength } from "@components/stories/longest-text.js";
     import {
         TestCase,
         domSearch,
@@ -22,6 +25,10 @@
     } from "./PersonaDetail.stories.svelte";
 
     const arsene = { name: fixture.arsene.name };
+
+    const personas = Persona.everyFromYAML(personasYaml);
+    const longestName = findLongest(personas, { by: nameLength });
+    const longestNameRegistered = { save: { persona: [longestName.name] } };
 
     class StatsTestCase extends TestCase {
         async setupClass() {
@@ -177,6 +184,175 @@
         }
     }
 
+    class EditingTestCase extends TestCase {
+        async setupClass() {
+            await document.fonts.ready;
+
+            const stats = domSearch(this.canvasElement, "stats");
+            const elements = [...stats.querySelectorAll("attribute")];
+
+            this.attributes = elements.map(
+                (element) => new EditableAttribute(element),
+            );
+
+            await userEvent.click(domSearch(this.canvasElement, ".edit"));
+
+            for (const { number } of this.attributes) {
+                await userEvent.type(number, `${MAX_STAT}{Enter}`);
+            }
+
+            this.unregister = domSearch(this.canvasElement, ".unregister");
+        }
+
+        get frame() {
+            return domSearch(this.canvasElement, "battle");
+        }
+
+        async subTestEach(test) {
+            for (const attribute of this.attributes) {
+                const { textContent } = attribute.acronym;
+
+                await this.subTest(textContent, () => test(attribute));
+            }
+        }
+
+        async test_acronyms_stay_in_place() {
+            const wholePixel = 0;
+
+            await this.subTestEach(async ({ acronym, beforeEditing }) => {
+                const { left, top } = acronym.getBoundingClientRect();
+                const before = beforeEditing.acronym;
+
+                await expect(left).toBeCloseTo(before.left, wholePixel);
+                await expect(top).toBeCloseTo(before.top, wholePixel);
+            });
+        }
+
+        async test_acronyms_and_numbers_fit_in_their_boxes() {
+            await this.subTestEach(async ({ acronym, number }) => {
+                await expect(acronym).not.toOverflow();
+                await expect(number).not.toOverflow();
+            });
+        }
+
+        async test_steppers_fit_in_the_frame_and_can_be_pressed() {
+            await this.subTestEach(async ({ controls }) => {
+                for (const control of controls) {
+                    await expect(control).containedInside(this.frame);
+                    await expect(control).toBeFullyVisible();
+                    await expect(control).toBeHoverable();
+                }
+            });
+        }
+
+        async test_steppers_have_their_own_space() {
+            const parts = this.attributes.flatMap(
+                ({ acronym, bar, controls }) => [acronym, bar, ...controls],
+            );
+
+            await expectDiscreteBoundaries(this.unregister, ...parts);
+        }
+
+        async test_steppers_are_at_the_right_edge() {
+            await this.subTestEach(async ({ element, raise }) => {
+                await expect(raise).rightAlignedWith(element);
+            });
+        }
+    }
+
+    class NarrowerThanComputerEditingTestCase extends EditingTestCase {
+        async test_bars_stay_in_place() {
+            await this.subTestEach(async ({ bar, beforeEditing }) => {
+                await expect(bar).fullyAlignedWith(beforeEditing.bar);
+            });
+        }
+
+        async test_last_raise_can_be_pressed_up_to_unregister() {
+            const { raise } = this.attributes.at(-1);
+            const { left, right } = raise.getBoundingClientRect();
+            const { bottom } = this.unregister.getBoundingClientRect();
+
+            const x = (left + right) / 2;
+
+            await expect(document.elementFromPoint(x, bottom + 2)).toBe(raise);
+        }
+    }
+
+    class iPhoneEditingTestCase extends NarrowerThanComputerEditingTestCase {
+        async test_chevrons_are_above_and_below_the_number() {
+            await this.subTestEach(async ({ lower, number, raise }) => {
+                await expect(number).toBeBelow(raise);
+                await expect(lower).toBeBelow(number);
+                await expect(raise).alignedWith(number);
+                await expect(lower).alignedWith(number);
+            });
+        }
+    }
+
+    class iPadEditingTestCase extends NarrowerThanComputerEditingTestCase {
+        async test_chevrons_are_beside_the_number() {
+            await this.subTestEach(expectChevronsBesideNumber);
+        }
+    }
+
+    class ComputerEditingTestCase extends EditingTestCase {
+        get frame() {
+            return domSearch(this.canvasElement, "identity");
+        }
+
+        async test_chevrons_are_beside_the_number() {
+            await this.subTestEach(expectChevronsBesideNumber);
+        }
+
+        async test_chevrons_can_be_pressed_all_the_way_between_rows() {
+            await this.subTestEach(async ({ lower, raise }) => {
+                await expectPressableAboveAndBelow(lower);
+                await expectPressableAboveAndBelow(raise);
+            });
+        }
+    }
+
+    async function expectChevronsBesideNumber({ lower, number, raise }) {
+        await expect(number).toBeDirectlyRightOf(lower);
+        await expect(raise).toBeDirectlyRightOf(number);
+    }
+
+    async function expectPressableAboveAndBelow(button) {
+        const { left, right, top, bottom } = button.getBoundingClientRect();
+
+        const x = (left + right) / 2;
+
+        await expect(document.elementFromPoint(x, top - 1)).toBe(button);
+        await expect(document.elementFromPoint(x, bottom + 1)).toBe(button);
+    }
+
+    class EditableAttribute extends Attribute {
+        constructor(element) {
+            super(element);
+
+            this.beforeEditing = {
+                acronym: this.acronym.getBoundingClientRect(),
+                bar: this.bar.getBoundingClientRect(),
+            };
+        }
+
+        get lower() {
+            return domSearch(this.element, "button:first-child");
+        }
+
+        get number() {
+            return domSearch(this.element, "input");
+        }
+
+        get raise() {
+            return domSearch(this.element, "button:last-child");
+        }
+
+        get controls() {
+            return [this.lower, this.number, this.raise];
+        }
+    }
+
     const { Story } = defineMeta({
         title: "personas/detail/stats/widths",
         tags: ["!test"],
@@ -229,4 +405,30 @@
     tags={["!dev", "computer"]}
     args={arsene}
     play={storyTest(ComputerTestCase)}
+/>
+
+<Story
+    name="iPhone, editing the longest name with every stat at 99"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    args={{ name: longestName.name }}
+    parameters={longestNameRegistered}
+    play={storyTest(iPhoneEditingTestCase)}
+/>
+
+<Story
+    name="iPad, editing the longest name with every stat at 99"
+    tags={["!dev", "iPadPortrait"]}
+    globals={viewportFor("ipad11p")}
+    args={{ name: longestName.name }}
+    parameters={longestNameRegistered}
+    play={storyTest(iPadEditingTestCase)}
+/>
+
+<Story
+    name="computer, editing the longest name with every stat at 99"
+    tags={["!dev", "computer"]}
+    args={{ name: longestName.name }}
+    parameters={longestNameRegistered}
+    play={storyTest(ComputerEditingTestCase)}
 />

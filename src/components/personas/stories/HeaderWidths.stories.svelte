@@ -259,6 +259,10 @@
             return domSearch(this.canvasElement, "battle");
         }
 
+        get unregisterReach() {
+            return [-20, 20];
+        }
+
         async test_heart_item_moves_only_for_save() {
             const { header, heartItemPlace } = this;
 
@@ -309,7 +313,7 @@
             const x = (left + right) / 2;
             const y = (top + bottom) / 2;
 
-            for (const reach of [-20, 20]) {
+            for (const reach of this.unregisterReach) {
                 const pressed = document.elementFromPoint(x, y + reach);
 
                 await expect(pressed).toBe(this.unregister);
@@ -337,6 +341,10 @@
     }
 
     class NarrowerThanComputerEditingTestCase extends EditingTestCase {
+        get unregisterReach() {
+            return [-20, 7];
+        }
+
         async test_save_is_left_of_cancel() {
             await expect(this.cancel).toBeAdjacentTo(this.save);
             await expect(this.cancel).toBeRightOf(this.save);
