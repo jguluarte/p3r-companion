@@ -20,5 +20,5 @@
     const storyDay = findScheduleDay(({ story }) => story);
 </script>
 
-<Story name="Default" args={{ days: [day] }} />
+<Story name="Social stat, location and sub-location" args={{ days: [day] }} />
 <Story name="Story" args={{ days: [storyDay] }} />

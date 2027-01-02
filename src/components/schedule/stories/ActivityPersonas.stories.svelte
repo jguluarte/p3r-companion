@@ -36,7 +36,7 @@
     export { createParameters, personasDay, pixieRegistered };
 </script>
 
-<Story name="Default" asChild>
+<Story name="!compendium.has(pixie)" asChild>
     <main>
         <Month days={[personasDay]} />
     </main>
@@ -73,7 +73,7 @@
 </Story>
 
 <Story
-    name="compendium.register(pixie); showing completed on its activity"
+    name="Showing completed on an activity"
     parameters={createParameters(pixieRegistered)}
     play={showAcquired}
     asChild
