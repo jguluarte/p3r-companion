@@ -7,10 +7,13 @@
     import { defaultView } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
+    import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
 
     import SkillPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
     import { prepareGame } from "@components/stories/game.js";
+
+    const skills = await loadSkillsFromYAML();
 
     const personas = [
         fixture.pixie,
@@ -42,9 +45,7 @@
 </script>
 
 {#snippet renderPage(args)}
-    {const { skills } = page.data}
-    {const skill = $derived(skills.fromSlug(args.name))}
-    {@render detailPage(skill)}
+    {@render detailPage(skills.fromSlug(args.name))}
 {/snippet}
 
 {#snippet detailPage(skill, personas = fixture.personas)}
@@ -60,5 +61,5 @@
 <Story name="Hidden learners shown" args={{ name: "Agi" }} play={showHidden} />
 
 <Story name="Unlocked by two Personas" asChild>
-    {@render detailPage(page.data.skills.get("Cadenza"), page.data.personas)}
+    {@render detailPage(skills.get("Cadenza"), page.data.personas)}
 </Story>
