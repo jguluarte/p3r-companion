@@ -10,9 +10,6 @@ import {
     omoikane,
     nekomata,
     jackFrost,
-    kingFrost,
-    blackFrost,
-    jackOLantern,
 } from "@js/persona/test/fixtures.js";
 
 const normalFusion = new NormalFusion(await loadArcanaChartFromYAML());
@@ -167,39 +164,6 @@ describe("the compendium's formula for a Persona", () => {
     });
 });
 
-describe("the compendium's formula for a special fusion", () => {
-    test("is its ingredients", () => {
-        const unlocked = [jackFrost, jackOLantern, kingFrost, blackFrost];
-        const compendium = new Compendium([], vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        expect(compendium.formulaFor(blackFrost)).toEqual([
-            [jackFrost, jackOLantern, kingFrost],
-        ]);
-    });
-
-    test("is left out while one of its ingredients isn't unlocked", () => {
-        const unlocked = [jackFrost, jackOLantern, blackFrost];
-        const compendium = new Compendium([], vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => unlocked);
-
-        expect(compendium.formulaFor(blackFrost)).toEqual([]);
-    });
-
-    test("is its ingredients among the Personas given", () => {
-        const fusable = [jackFrost, jackOLantern, kingFrost, blackFrost];
-        const compendium = new Compendium([], vi.fn());
-
-        compendium.setUpFusion(normalFusion, () => [blackFrost]);
-
-        expect(compendium.formulaFor(blackFrost, fusable)).toEqual([
-            [jackFrost, jackOLantern, kingFrost],
-        ]);
-    });
-});
-
 describe("the compendium's recipes using a Persona", () => {
     test("hold each unlocked partner with their result", () => {
         const unlocked = [pixie, nekomata, omoikane, jackFrost];
@@ -226,13 +190,17 @@ describe("the compendium's recipes using a Persona", () => {
 
 describe("the compendium, with every Persona but the DLC's", () => {
     const personas = [...everyPersona.values()];
+    const normal = personas.filter((persona) => !persona.isSpecialFusion);
     const unlocked = personas.filter((persona) => !persona.isDLC);
     const compendium = new Compendium([], vi.fn());
 
     compendium.setUpFusion(normalFusion, () => unlocked);
 
-    test.each(personas)("can fuse $name, and fuse with it", (persona) => {
+    test.each(normal)("can fuse two Personas into $name", (persona) => {
         expect(compendium.formulaFor(persona)).not.toHaveLength(0);
+    });
+
+    test.each(personas)("can fuse another Persona with $name", (persona) => {
         expect(compendium.recipesUsing(persona)).not.toHaveLength(0);
     });
 });

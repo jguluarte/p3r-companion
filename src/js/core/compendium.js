@@ -60,22 +60,9 @@ export class Compendium {
     }
 
     formulaFor(persona, fusable = this.#unlocked()) {
-        if (persona.isSpecialFusion) {
-            return this.#specialFormula(persona, fusable);
-        }
-
         return this.#normalFusion
             .formulaFor(persona, fusable)
             .toSorted(byTotalLevel);
-    }
-
-    #specialFormula(special, fusable) {
-        const named = (name) =>
-            fusable.find((persona) => persona.name === name);
-        const ingredients = special.recipe.map(named);
-        const isEachFusable = !ingredients.includes(undefined);
-
-        return isEachFusable ? [ingredients] : [];
     }
 
     recipesUsing(persona, fusable = this.#unlocked()) {

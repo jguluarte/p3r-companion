@@ -881,7 +881,7 @@ describe("a Persona's fusion recipes", () => {
 
 describe("a Persona's fusions at the player's level", () => {
     const { raw, pixie, silky, nekomata, omoikane } = fixture;
-    const { jackFrost, jackOLantern, kingFrost, blackFrost } = fixture;
+    const { jackFrost, kingFrost, blackFrost } = fixture;
 
     const dlc = dlcWithId("p5r-1");
 
@@ -898,21 +898,6 @@ describe("a Persona's fusions at the player's level", () => {
             await tick();
 
             expect(listRecipes(recipes)).toEqual([]);
-        });
-
-        test("hide a special recipe with one above the level", async () => {
-            const recipe = [pixie.name, omoikane.name];
-            const special = Persona.fromYAML({ ...raw.nekomata, recipe });
-
-            startGame(pixie, omoikane, special);
-            setLevel(5);
-
-            const recipes = await renderRecipes(special);
-            const intro = "To fuse, you need the following:";
-
-            expect(within(recipes).getByText("Keep leveling!")).toBeTruthy();
-            expect(within(recipes).queryByText(intro)).toBeNull();
-            expect(listNames(recipes)).toEqual([]);
         });
 
         test("say to keep leveling in the recipes' place", async () => {
@@ -955,19 +940,6 @@ describe("a Persona's fusions at the player's level", () => {
             const recipes = await renderRecipes(jackFrost);
 
             expect(listRecipes(recipes)).toEqual([[pixie.name, omoikane.name]]);
-        });
-
-        test("list the special recipe for one above the level", async () => {
-            startGame(jackFrost, jackOLantern, kingFrost, blackFrost);
-            setLevel(34);
-
-            const recipes = await renderRecipes(blackFrost);
-
-            expect(listNames(recipes)).toEqual([
-                jackFrost.name,
-                jackOLantern.name,
-                kingFrost.name,
-            ]);
         });
     });
 
@@ -1078,29 +1050,34 @@ describe("a Persona's fusions at the player's level", () => {
 });
 
 describe("a special fusion's recipe", () => {
+    const ingredients = [
+        fixture.jackFrost.name,
+        fixture.jackOLantern.name,
+        fixture.kingFrost.name,
+    ];
+
     beforeEach(() => register(fixture.jackFrost));
 
     test("lists its ingredients", async () => {
         const recipes = await renderRecipes(fixture.blackFrost);
 
-        expect(listNames(recipes)).toEqual([
-            fixture.jackFrost.name,
-            fixture.jackOLantern.name,
-            fixture.kingFrost.name,
-        ]);
+        expect(listNames(recipes)).toEqual(ingredients);
     });
 
-    test("stays hidden while an ingredient waits on a bond", async () => {
-        const { raw, jackOLantern, kingFrost, blackFrost } = fixture;
-        const prerequisite = { bonds: { fool: 2 } };
-        const jackFrost = Persona.fromYAML({ ...raw.jackFrost, prerequisite });
+    test("lists ingredients above the player's level", async () => {
+        setLevel(1);
 
-        startGame(jackFrost, jackOLantern, kingFrost, blackFrost);
+        const recipes = await renderRecipes(fixture.blackFrost);
 
-        const recipe = await renderRecipes(blackFrost);
+        expect(listNames(recipes)).toEqual(ingredients);
+    });
 
-        expect(within(recipe).getByText("Keep leveling!")).toBeTruthy();
-        expect(listNames(recipe)).toEqual([]);
+    test("lists ingredients that aren't unlocked", async () => {
+        startGame(fixture.blackFrost);
+
+        const recipes = await renderRecipes(fixture.blackFrost);
+
+        expect(listNames(recipes)).toEqual(ingredients);
     });
 
     test("has no filter", async () => {

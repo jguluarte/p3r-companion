@@ -50,7 +50,7 @@
             <title>Fuse me</title>
 
             {#if persona.isSpecialFusion}
-                <SpecialRecipe recipes={formula} />
+                <SpecialRecipe {persona} />
             {:else}
                 <Recipes operator="plus" recipes={formula} />
             {/if}

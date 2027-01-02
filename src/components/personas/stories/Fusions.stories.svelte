@@ -59,4 +59,8 @@
 
 <Story name="player.level = 8;" parameters={atLevel8} />
 
-<Story name="Special fusion" args={blackFrost} />
+<Story
+    name="Special fusion, player.level = 8;"
+    args={blackFrost}
+    parameters={atLevel8}
+/>

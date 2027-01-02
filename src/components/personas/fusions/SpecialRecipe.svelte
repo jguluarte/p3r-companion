@@ -1,17 +1,17 @@
 <script>
+    import { page } from "$app/state";
+
     import Persona from "./Persona.svelte";
 
-    let { recipes } = $props();
+    let { persona } = $props();
+
+    const { personas } = page.data;
 </script>
 
-{#each recipes as ingredients (ingredients)}
-    <intro>To fuse, you need the following:</intro>
+<intro>To fuse, you need the following:</intro>
 
-    <special-recipe>
-        {#each ingredients as ingredient (ingredient.name)}
-            <Persona persona={ingredient} />
-        {/each}
-    </special-recipe>
-{:else}
-    <none>Keep leveling!</none>
-{/each}
+<special-recipe>
+    {#each persona.recipe as name (name)}
+        <Persona persona={personas.get(name)} />
+    {/each}
+</special-recipe>
