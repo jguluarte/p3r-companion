@@ -1,13 +1,13 @@
 <script>
-    import Ingredient from "./Ingredient.svelte";
+    import Persona from "./Persona.svelte";
 
-    let { ingredients } = $props();
+    let { operator, personas } = $props();
 
-    const [first, second] = $derived(ingredients);
+    const [first, second] = $derived(personas);
 </script>
 
 <pair>
-    <Ingredient persona={first} />
-    <operator></operator>
-    <Ingredient persona={second} />
+    <Persona persona={first} />
+    <operator data-type={operator}></operator>
+    <Persona persona={second} />
 </pair>

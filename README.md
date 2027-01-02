@@ -32,7 +32,7 @@ The list of Personas, each with its level, its Arcana, its affinity to each
 element and a card that shows whether it's registered. Pressing an empty card,
 here or on its Persona's page, asks whether to register that Persona. A
 Persona's name opens its page: its stats, the moves it learns, how to fuse it,
-and what it fuses into with the Personas you've registered.
+and what it fuses into.
 
 ### Skills
 
@@ -46,13 +46,20 @@ you can't get yet stay hidden until you ask for them.
 Your level is in the header, on any page. It starts at 1, and the chevrons
 beside it lower and raise it.
 
-The Persona list and a skill's learners leave out the Personas above it, and a
-Persona's page shows only the fusions whose Personas are all in that list. The
-page of a Persona above your level shows the level it needs in place of its
-fusions. DLC Personas aren't held to it, and showing all Personas lists them
-whatever your level. "As a component" never lists a fusion whose result is above
-your level, whatever is shown. Your level changes nothing about what fuses into
-what.
+The Persona list and a skill's learners leave out the Personas above it. DLC
+Personas aren't held to it, and showing all Personas lists them whatever your
+level.
+
+A Persona's page shows the fusions you can reach. "Fuse me" lists the ones whose
+ingredients are each within your level or registered, even when the Persona
+itself is above your level. A special fusion always shows its whole recipe,
+whatever your level and whether or not you can get each ingredient yet. "As a
+component" lists what the Persona fuses into up to your level, with each partner
+within your level or registered. It lists nothing for a Persona above your level
+that you haven't registered. Either one says "Keep leveling!" when it has no
+fusion to list. Whichever of the two is open stays open until you press the
+other, on the next Persona too. Showing all Personas lists fusions whatever your
+level. Your level changes nothing about what fuses into what.
 
 ### Settings
 

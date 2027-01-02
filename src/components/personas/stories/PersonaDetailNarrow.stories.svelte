@@ -16,7 +16,6 @@
         renderPage,
         personaPage,
         loadGame,
-        jackFrostWithPrerequisites,
     } from "./PersonaDetail.stories.svelte";
 
     const { Story } = defineMeta({
@@ -61,13 +60,7 @@
     async function expectPartners(context) {
         const panel = await chooseFusionAsAComponent(context);
 
-        await expect(panel.querySelector("fusion")).toBeTruthy();
-    }
-
-    async function expectNoRecipeYet(context) {
-        const panel = await chooseFusionAsAComponent(context);
-
-        await expect(panel.querySelector("none")).toBeTruthy();
+        await expect(panel.querySelector("pair")).toBeTruthy();
     }
 
     const personas = [
@@ -109,21 +102,8 @@
 </Story>
 
 <Story
-    name="Fusion as a component, no partner registered"
-    beforeEach={prepareRecipes}
-    play={expectNoRecipeYet}
-    asChild
->
-    {@render detailPage(fixture.jackFrost)}
-</Story>
-
-<Story
     name="Fusion special"
     args={{ name: fixture.blackFrost.name }}
     beforeEach={prepareRecipes}
     play={chooseFusion}
 />
-
-<Story name="Unmet prerequisites, Fusion" play={chooseFusion} asChild>
-    {@render detailPage(jackFrostWithPrerequisites)}
-</Story>

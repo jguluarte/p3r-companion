@@ -78,6 +78,28 @@ export class Game {
 
     canRegister = (persona) => this.hasReachedLevel(persona.level);
 
+    isLevelAppropriate = ({ level }) =>
+        this.settings.spoilers.shouldShowAllPersonas ||
+        this.hasReachedLevel(level);
+
+    canUse = (persona) =>
+        this.isLevelAppropriate(persona) || this.compendium.has(persona);
+
+    formulaFor = (persona) =>
+        this.compendium
+            .formulaFor(persona)
+            .filter((ingredients) => ingredients.every(this.canUse));
+
+    recipesUsing = (persona) => {
+        if (!this.canUse(persona)) return [];
+
+        return this.compendium
+            .recipesUsing(persona)
+            .filter(({ partner }) => this.canUse(partner))
+            .filter(({ result }) => this.isLevelAppropriate(result))
+            .map(({ partner, result }) => [partner, result]);
+    };
+
     #meets = {
         level: this.hasReachedLevel,
         dlc: this.hasDLC,
@@ -108,9 +130,6 @@ export class Game {
     };
 
     hasReached = (activity) => !activity.isAfter(this.#currentActivity);
-
-    areAvailable = (personas) =>
-        personas.every((persona) => this.personas.includes(persona));
 
     #hasPersonaPrerequisites = (persona) => {
         const { shouldShowAllPersonas } = this.settings.spoilers;

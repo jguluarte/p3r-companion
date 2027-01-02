@@ -1,5 +1,4 @@
 <script>
-    import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
 
     import { widerThan } from "@js/widths.js";
@@ -9,19 +8,14 @@
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
-    import Prerequisites from "./Prerequisites.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
     let { persona } = $props();
-
-    const { game } = page.data;
 
     const id = $props.id();
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
     const useWideLayout = $derived(cardLayout.current);
-
-    const isFusable = $derived(!persona.isDLC);
 
     let isFusionChosen = $state(false);
 
@@ -59,32 +53,30 @@
         {/if}
     </identity>
 
-    {#if isFusable}
-        <tablist role="tablist">
-            <button
-                id="{id}-battle"
-                role="tab"
-                aria-selected={!isFusionChosen}
-                onclick={showBattle}
-            >
-                Battle
-            </button>
+    <tablist role="tablist">
+        <button
+            id="{id}-battle"
+            role="tab"
+            aria-selected={!isFusionChosen}
+            onclick={showBattle}
+        >
+            Battle
+        </button>
 
-            <button
-                id="{id}-fusion"
-                role="tab"
-                aria-selected={isFusionChosen}
-                onclick={showFusion}
-            >
-                Fusion
-            </button>
-        </tablist>
-    {/if}
+        <button
+            id="{id}-fusion"
+            role="tab"
+            aria-selected={isFusionChosen}
+            onclick={showFusion}
+        >
+            Fusion
+        </button>
+    </tablist>
 
     {#key persona}
         <battle
-            role={isFusable ? "tabpanel" : undefined}
-            aria-labelledby={isFusable ? `${id}-battle` : undefined}
+            role="tabpanel"
+            aria-labelledby="{id}-battle"
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
@@ -98,21 +90,10 @@
         </battle>
     {/key}
 
-    {#if isFusable}
-        {#if game.hasMetPrerequisites(persona)}
-            <Fusions
-                {persona}
-                role="tabpanel"
-                aria-labelledby="{id}-fusion"
-                hidden={!isFusionChosen}
-            />
-        {:else}
-            <Prerequisites
-                {persona}
-                role="tabpanel"
-                aria-labelledby="{id}-fusion"
-                hidden={!isFusionChosen}
-            />
-        {/if}
-    {/if}
+    <Fusions
+        {persona}
+        role="tabpanel"
+        aria-labelledby="{id}-fusion"
+        hidden={!isFusionChosen}
+    />
 </persona>

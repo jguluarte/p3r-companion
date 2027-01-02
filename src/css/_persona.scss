@@ -66,8 +66,7 @@ main {
                 }
             }
 
-            > fusions,
-            > prerequisites {
+            > fusions {
                 grid-area: fusions;
             }
         }
@@ -80,8 +79,7 @@ main {
             }
 
             > battle,
-            > fusions,
-            > prerequisites {
+            > fusions {
                 grid-area: panel;
             }
 
@@ -393,8 +391,7 @@ main {
         }
 
         > battle[hidden],
-        > fusions[hidden],
-        > prerequisites[hidden] {
+        > fusions[hidden] {
             display: none;
 
             @include wider-than(WIDTHS.$tablet-wide) {
@@ -529,57 +526,6 @@ main {
                 description {
                     @include description;
                 }
-            }
-        }
-
-        > prerequisites {
-            display: grid;
-            align-content: start;
-            padding: $panel-inset;
-
-            @include panel;
-
-            @include wider-than(WIDTHS.$tablet) {
-                @include taller-than(HEIGHTS.$phone-wide) {
-                    align-self: start;
-                    max-height: 100%;
-                    overflow: auto;
-                }
-            }
-
-            title {
-                @include section-label;
-            }
-
-            activity,
-            level,
-            bond {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 2px 10px;
-                padding-block: 10px;
-
-                @include list-row;
-            }
-
-            date {
-                margin-left: auto;
-
-                @include figures($font-size-secondary);
-                color: COLOR.$text-dim;
-            }
-
-            activity.completed {
-                @include completed;
-
-                date,
-                time-of-day {
-                    color: COLOR.$text-faint;
-                }
-            }
-
-            arcana {
-                @include arcana-tag($font-size-compact);
             }
         }
 

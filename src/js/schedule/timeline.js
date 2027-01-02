@@ -46,10 +46,6 @@ export class Timeline {
         return this.days.flatMap((day) => day.activities);
     }
 
-    activityWithId(id) {
-        return this.activities.find((activity) => activity.id === id);
-    }
-
     get bondRankUps() {
         return this.activities.filter(isBondRankUp);
     }

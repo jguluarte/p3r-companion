@@ -1,18 +1,20 @@
 <script>
-    import { FUSION } from "@constants";
+    import Pair from "./Pair.svelte";
+    import NameSearch from "@components/NameSearch.svelte";
+    import { NameFilter } from "@components/name-filter.svelte.js";
 
-    import * as view from "./index.js";
+    let { operator, recipes } = $props();
 
-    let   { persona, ...panel } = $props();
-
-    const _map = new Map([
-        [FUSION.normal,  view.Normal],
-        [FUSION.special, view.Special],
-    ]);
-
-    const View = $derived(
-        _map.get(persona.fusionType)
-    );
+    const filter = new NameFilter();
+    const searchFilter = (personas) => filter.matchesAny(...personas);
 </script>
 
-<View {persona} {...panel} />
+{#if recipes.length}
+    <NameSearch {filter} />
+{/if}
+
+{#each recipes.filter(searchFilter) as personas (personas)}
+    <Pair {operator} {personas} />
+{:else}
+    <none>{recipes.length ? "None" : "Keep leveling!"}</none>
+{/each}
