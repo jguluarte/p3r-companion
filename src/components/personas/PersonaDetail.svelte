@@ -203,9 +203,9 @@
 
         {#if useWideLayout}
             <version>
-                <name>{version}</name>
-
                 {@render controls()}
+
+                <name>{version}</name>
             </version>
 
             {@render stats()}

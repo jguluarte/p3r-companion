@@ -126,6 +126,7 @@ main {
             $gap: 8px;
             $icon-size: 20px;
             $icon-gap: $touch-target - $icon-size;
+            $press-beyond-icon: -$icon-gap;
 
             display: grid;
             align-content: start;
@@ -183,10 +184,6 @@ main {
                 display: flex;
                 align-items: center;
                 gap: $icon-gap;
-
-                &:has(.cancel) + .party {
-                    display: none;
-                }
             }
 
             controls button,
@@ -267,7 +264,7 @@ main {
                 $row-gap: 10px;
                 $level-gap: 6px;
                 $line-gap: 4px;
-                $group-gap: 28px;
+                $group-gap: 24px;
                 $stats-gap: 12px;
 
                 $emblem-drop: 76px;
@@ -307,32 +304,37 @@ main {
                 }
 
                 arcana {
+                    grid-area: arcana;
+
                     @include arcana-tag;
                 }
 
                 profile {
-                    grid-template-columns: auto 1fr;
+                    $heart-item-row: $line-gap + $font-size-primary * 1.2;
+
+                    grid-template:
+                        "arcana ribbon" auto
+                        "level level" auto
+                        "heart-item heart-item" minmax($heart-item-row, auto)
+                        / auto 1fr;
                     column-gap: $gap;
                 }
 
                 .party {
+                    grid-area: ribbon;
                     place-self: center start;
                     margin-block: math.div(-$icon-size, 2);
 
                     &::before {
-                        top: $icon-size - $touch-target;
+                        top: $press-beyond-icon;
                         bottom: 0;
                     }
-                }
-
-                level,
-                heart-item {
-                    grid-column: 1 / -1;
                 }
 
                 level {
                     $press-below: $stepper-height - $touch-target;
 
+                    grid-area: level;
                     margin-top: $level-gap;
 
                     value.editable {
@@ -345,23 +347,51 @@ main {
                 }
 
                 heart-item {
-                    line-height: 1.2;
+                    grid-area: heart-item;
                     margin-top: $line-gap;
+                    line-height: 1.2;
                 }
 
                 version {
                     display: grid;
-                    grid-template-rows: auto $icon-size;
-                    gap: $line-gap;
+                    grid-template: repeat(2, #{$icon-size}) / auto 1fr;
+                    align-items: center;
+                    gap: $line-gap $gap;
                     margin-block: $group-gap $stats-gap;
 
                     @include field-label;
+
+                    controls {
+                        display: contents;
+                    }
+
+                    .save {
+                        grid-area: 1 / 1;
+
+                        &::before {
+                            top: $press-beyond-icon;
+                            bottom: 0;
+                        }
+                    }
+
+                    .edit,
+                    .cancel {
+                        grid-area: 2 / 1;
+
+                        &::before {
+                            top: 0;
+                            bottom: $press-beyond-icon;
+                        }
+                    }
+
+                    name {
+                        grid-row: 2;
+                    }
                 }
             }
 
             @include narrower-than(WIDTHS.$tablet-wide) {
                 $header-gap: 16px;
-                $controls-width: 2 * $icon-size + $icon-gap;
 
                 display: contents;
 
@@ -392,18 +422,14 @@ main {
 
                 controls,
                 .party {
-                    grid-row: 1;
-                    grid-column: -2 / -1;
                     align-self: center;
                 }
 
                 controls {
-                    width: $controls-width;
                     height: 0;
                 }
 
                 .party {
-                    justify-self: end;
                     margin-block: math.div(-$icon-size, 2);
                 }
 
@@ -419,7 +445,7 @@ main {
                     );
 
                     arcana {
-                        grid-column: span 2;
+                        grid-area: 1 / 1 / auto / span 2;
 
                         @include arcana-tag($font-size-compact);
                     }
@@ -428,6 +454,29 @@ main {
                         flex-basis: 100%;
                         grid-template-columns: auto 1fr auto;
                         margin-bottom: $press-below-level;
+
+                        &:has(.party) arcana {
+                            margin-left: $icon-size + $gap;
+                        }
+                    }
+
+                    .party {
+                        grid-area: 1 / 1;
+                        justify-self: start;
+
+                        &::before {
+                            top: 0;
+                            bottom: $press-beyond-icon;
+                        }
+                    }
+
+                    controls {
+                        grid-area: 1 / 3;
+
+                        &:has(.save) + .party::before {
+                            right: 0;
+                            left: $press-beyond-icon;
+                        }
                     }
 
                     level {
@@ -462,16 +511,18 @@ main {
                     $label-size: $font-size-compact;
 
                     profile {
+                        $item-gap: 12px;
+                        $room-for-gear: $icon-size + $item-gap;
+                        $room-for-save: $icon-size + $icon-gap;
+
                         display: flex;
                         flex-wrap: wrap;
 
                         &:has(.party) {
-                            $item-gap: 12px;
-
                             flex: 1;
                             position: relative;
                             column-gap: $item-gap;
-                            padding-right: $controls-width + $item-gap;
+                            padding-right: $room-for-gear;
 
                             level value:not(.editable) {
                                 min-width: 3 * $stepper-width;
@@ -479,6 +530,15 @@ main {
 
                             heart-item {
                                 margin-left: auto;
+                                padding-left: $room-for-save;
+                            }
+                        }
+
+                        &:has(.save) {
+                            padding-right: $room-for-save + $room-for-gear;
+
+                            heart-item {
+                                padding-left: 0;
                             }
                         }
                     }
@@ -487,10 +547,6 @@ main {
                         position: absolute;
                         top: math.div($item-height, 2);
                         right: 0;
-
-                        &:has(.cancel) + .party {
-                            display: block;
-                        }
                     }
 
                     .party {

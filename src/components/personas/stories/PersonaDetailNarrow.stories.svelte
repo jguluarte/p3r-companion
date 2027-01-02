@@ -14,8 +14,10 @@
     import {
         detailPage,
         renderPage,
+        renderEditablePage,
         personaPage,
         loadGame,
+        registerEditedCopy,
         jackFrostWithPrerequisites,
     } from "./PersonaDetail.stories.svelte";
 
@@ -97,6 +99,13 @@
 
 <Story name="Battle" decorators={[tabsChooseStories]} />
 <Story name="Fusion" play={chooseFusion} decorators={[tabsChooseStories]} />
+
+<Story
+    name="Edit pressed on the edited copy"
+    args={{ editing: true }}
+    template={renderEditablePage}
+    beforeEach={registerEditedCopy}
+/>
 
 <Story
     name="Fusion as a component"

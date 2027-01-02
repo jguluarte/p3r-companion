@@ -52,7 +52,14 @@
         route: { id: "/personas/[name]" },
         data: { timeline },
     };
-    export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
+    export {
+        renderPage,
+        renderEditablePage,
+        detailPage,
+        loadGame,
+        registerEditedCopy,
+        jackFrostWithPrerequisites,
+    };
 
     const atLevel5 = { save: { player_level: 5 } };
     const jackFrostRegistered = {
@@ -240,8 +247,10 @@
         excludeStories: [
             "personaPage",
             "renderPage",
+            "renderEditablePage",
             "detailPage",
             "loadGame",
+            "registerEditedCopy",
             "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
