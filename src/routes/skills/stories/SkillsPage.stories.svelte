@@ -13,7 +13,6 @@
 
     import SkillsPage from "../+page.svelte";
     import Layout from "@routes/+layout.svelte";
-    import { prepareGame } from "@components/stories/game.js";
 
     const skills = Object.entries(jsyaml.load(skillsYaml)).map(
         ([name, yaml]) => Skill.fromYAML(name, yaml),
@@ -26,18 +25,16 @@
         skills.filter(isLearnedEarly).map((skill) => [skill.name, skill]),
     );
 
-    const loadGame = prepareGame();
     const skillsPage = {
         route: { id: "/skills" },
         data: { skills: earliestSkills },
     };
 
-    export { skills, loadGame, renderPage, skillsPage };
+    export { skills, renderPage, skillsPage };
 
     const { Story } = defineMeta({
         title: "skills",
         render: renderPage,
-        beforeEach: loadGame,
         ...defaultView({
             page: skillsPage,
         }),

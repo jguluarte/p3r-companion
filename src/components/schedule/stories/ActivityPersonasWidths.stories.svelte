@@ -18,7 +18,6 @@
     } from "@components/stories/test-case.js";
 
     import {
-        loadGame,
         personasDay,
         pixieRegistered,
         createParameters,
@@ -147,7 +146,6 @@
         title: "schedule/activity/personas/widths",
         tags: ["!test"],
         render: renderDay,
-        beforeEach: loadGame,
         decorators: [defaultViewport],
         ...defaultView(createParameters(pixieRegistered)),
     });

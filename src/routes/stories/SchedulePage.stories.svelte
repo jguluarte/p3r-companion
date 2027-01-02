@@ -10,7 +10,6 @@
 
     import Layout from "../+layout.svelte";
     import SchedulePage from "../+page.svelte";
-    import { prepareGame } from "@components/stories/game.js";
 
     const firstDays = new Timeline(timeline.days.slice(0, 5));
 
@@ -21,14 +20,11 @@
 
     const schedulePage = { route: { id: "/" }, data: { timeline: firstDays } };
 
-    const loadGame = prepareGame();
-
-    export { log, loadGame, renderPage, schedulePage };
+    export { log, renderPage, schedulePage };
 
     const { Story } = defineMeta({
         title: "schedule",
         render: renderPage,
-        beforeEach: loadGame,
         ...defaultView({
             save: { log },
             page: schedulePage,

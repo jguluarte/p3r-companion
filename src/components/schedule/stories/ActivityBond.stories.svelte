@@ -16,7 +16,6 @@
     const { Story } = defineMeta({
         title: "schedule/activity/bond",
         render: renderDays,
-        beforeEach: prepareGame(),
         ...defaultView({ save: { show_all_social: true } }),
     });
 

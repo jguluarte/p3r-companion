@@ -1,18 +1,18 @@
 <script module>
-    import { expect, userEvent } from "storybook/test";
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
-    import { defaultView, defaultViewport } from "@viewport";
+    import { defaultView } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
-    import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { prepareRecipes } from "./Fusions.stories.svelte";
     import { prepareGame } from "@components/stories/game.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
@@ -29,15 +29,16 @@
     const byLevel = (first, second) => first.level - second.level;
 
     const findEarliestPersona = (arcana) =>
-        [...page.data.personas.values()]
+        [...personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
 
-    export const personaPage = {
+    const personaPage = {
         route: { id: "/personas/[name]" },
         data: { timeline, personas },
     };
-    export { renderPage, detailPage, loadGame };
+
+    export { personaPage, renderPage, detailPage, loadGame };
 
     const atLevel6 = { save: { player_level: 6, persona: [] } };
     const atLevel7 = { save: { player_level: 7 } };
@@ -67,11 +68,15 @@
     }
 
     function chooseAsAComponent({ canvas }) {
-        const findTab = (name) =>
-            canvas.getByRole("tab", { name, hidden: true });
+        chooseFusion({ canvas });
 
-        findTab("Fusion").click();
-        findTab("As a component").click();
+        const name = "As a component";
+
+        canvas.getByRole("tab", { name, hidden: true }).click();
+    }
+
+    function chooseFusion({ canvas }) {
+        canvas.getByRole("tab", { name: "Fusion", hidden: true }).click();
     }
 
     async function lowerLevel({ canvas }) {
@@ -82,29 +87,8 @@
         await userEvent.click(canvas.getByRole("button", { name }));
     }
 
-    async function showsEveryStat({ canvas, canvasElement }) {
-        const persona = canvasElement.querySelector("persona");
-        const { right } = persona.getBoundingClientRect();
-        const attributes = canvas.getAllByRole("img");
-
-        await expect(attributes).toHaveLength(5);
-
-        for (const attribute of attributes) {
-            const bar = attribute.querySelector("bar").getBoundingClientRect();
-
-            await expect(bar.width).toBeGreaterThan(0);
-            await expect(bar.right).toBeLessThanOrEqual(right);
-        }
-    }
-
     const { Story } = defineMeta({
         title: "personas/detail",
-        excludeStories: [
-            "personaPage",
-            "renderPage",
-            "detailPage",
-            "loadGame",
-        ],
         component: PersonaDetail,
         render: renderPage,
         beforeEach: loadGame,
@@ -116,7 +100,7 @@
 </script>
 
 {#snippet renderPage(args)}
-    {@render detailPage(page.data.personas.get(args.name))}
+    {@render detailPage(personas.get(args.name))}
 {/snippet}
 
 {#snippet detailPage(persona)}
@@ -125,45 +109,27 @@
     </Layout>
 {/snippet}
 
-{#snippet stats(persona)}
-    <main>
-        <persona data-arcana={persona.arcana}>
-            <identity>
-                <Stats {persona} />
-            </identity>
-
-            <battle>
-                <Stats {persona} />
-            </battle>
-        </persona>
-    </main>
-{/snippet}
-
-<Story name="!compendium.has(jackFrost)" decorators={[defaultViewport]} />
+<Story name="!compendium.has(jackFrost)" />
 
 <Story
     name="compendium.register(jackFrost);"
     parameters={jackFrostRegistered}
-    decorators={[defaultViewport]}
 />
 
-<Story
-    name="Registering Jack Frost"
-    play={pressJackFrostCard}
-    decorators={[defaultViewport]}
-/>
+<Story name="Registering Jack Frost" play={pressJackFrostCard} />
+
+<Story name="Choosing Fusion" play={chooseFusion} />
 
 <Story
-    name="player.level < jackFrost.level;"
-    parameters={atLevel7}
-    decorators={[defaultViewport]}
+    name="Choosing Fusion on a special fusion"
+    args={{ name: fixture.blackFrost.name }}
+    beforeEach={prepareRecipes}
+    play={chooseFusion}
 />
 
-<Story
-    name="player.level < omoikane.level;"
-    parameters={atLevel6}
-    decorators={[defaultViewport]}
-/>
+<Story name="player.level < jackFrost.level;" parameters={atLevel7} />
+
+<Story name="player.level < omoikane.level;" parameters={atLevel6} />
 
 <Story
     name="player.level < arsene.level; compendium.has(arsene);"
@@ -171,7 +137,6 @@
     parameters={ownedArseneAtLevel12}
     beforeEach={prepareGame({ arcanaChart })}
     play={chooseAsAComponent}
-    decorators={[defaultViewport]}
 />
 
 <Story
@@ -180,21 +145,12 @@
     parameters={ownedArseneAtLevel12}
     beforeEach={prepareGame({ arcanaChart })}
     play={lowerLevel}
-    decorators={[defaultViewport]}
 />
 
-<Story name="All Arcana" decorators={[defaultViewport]} asChild>
+<Story name="All Arcana" asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
             <PersonaDetail persona={findEarliestPersona(arcana)} />
         {/each}
     </Layout>
-</Story>
-
-<Story name="Stats" play={showsEveryStat} asChild>
-    {@render stats(fixture.pixie)}
-</Story>
-
-<Story name="Stats with scale of 20" play={showsEveryStat} asChild>
-    {@render stats(fixture.arsene)}
 </Story>

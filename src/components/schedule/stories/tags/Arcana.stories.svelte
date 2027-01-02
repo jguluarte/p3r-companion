@@ -8,12 +8,10 @@
     import { createDay } from "@js/schedule/test/fixtures.js";
 
     import { renderDays } from "../Activity.stories.svelte";
-    import { prepareGame } from "@components/stories/game.js";
 
     const { Story } = defineMeta({
         title: "schedule/tags/arcana",
         render: renderDays,
-        beforeEach: prepareGame(),
         ...defaultView({ save: { show_all_social: true } }),
     });
 

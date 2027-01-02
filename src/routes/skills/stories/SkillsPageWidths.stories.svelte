@@ -22,7 +22,6 @@
 
     import {
         skills,
-        loadGame,
         renderPage,
         skillsPage,
     } from "./SkillsPage.stories.svelte";
@@ -198,7 +197,6 @@
         title: "skills/widths",
         tags: ["!test"],
         render: renderPage,
-        beforeEach: loadGame,
         decorators: [defaultViewport],
         ...defaultView({ page: skillsPage }),
     });
