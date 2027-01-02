@@ -43,7 +43,7 @@
     const askToUnregister = () => isUnregistering = true;
     const closePopup = () => isUnregistering = false;
 
-    const isEdited = $derived(draft?.level !== persona.level);
+    const isEdited = $derived(draft?.isEdited(persona));
     const unregisterPrompt = $derived(
         isEdited
             ? `Un-register ${persona.name} and drop its edits?`
@@ -55,13 +55,14 @@
         cancel();
     }
 
-    let identity;
-
     function cancelOnEscape({ key, target }) {
-        const isInIdentity = identity.contains(target);
+        if (key !== "Escape") return;
+
+        const isInIdentity = target.closest("identity");
+        const isInBattle = target.closest("battle");
         const isPageFocused = target.matches("body, main");
 
-        if (key === "Escape" && (isInIdentity || isPageFocused)) cancel();
+        if (isInIdentity || isInBattle || isPageFocused) cancel();
     }
 
     const cardLayout = new MediaQuery(widerThan("--tablet-wide"));
@@ -101,7 +102,7 @@
 {/snippet}
 
 <persona data-arcana={persona.arcana}>
-    <identity bind:this={identity}>
+    <identity>
         <header>
             <nameplate>
                 <CompendiumCard {persona} canRegister />
@@ -150,7 +151,7 @@
                 {@render unregisterButton()}
             </version>
 
-            <Stats {persona} />
+            <Stats {persona} {copy} {draft} />
         {/if}
     </identity>
 
@@ -181,7 +182,7 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                <Stats {persona}>
+                <Stats {persona} {copy} {draft}>
                     {@render unregisterButton()}
                 </Stats>
             {/if}

@@ -132,6 +132,10 @@ function press(name) {
     return fireEvent.click(screen.getByRole("button", { name }));
 }
 
+function getLevelInput() {
+    return screen.getByRole("textbox", { name: "Jack Frost's level" });
+}
+
 function search(panel, text) {
     const filter = within(panel).getByRole("searchbox");
 
@@ -636,7 +640,7 @@ describe("editing a Persona's level from its page", () => {
         await press("Save");
         await press("Edit");
 
-        expect(screen.getByRole("textbox").value).toBe("9");
+        expect(getLevelInput().value).toBe("9");
     });
 
     test("can't lower the level under the Persona's own", async () => {
@@ -679,7 +683,7 @@ describe("editing a Persona's level from its page", () => {
         renderPage(fixture.jackFrost);
 
         await press("Edit");
-        await fireEvent.keyDown(screen.getByRole("textbox"), escape);
+        await fireEvent.keyDown(getLevelInput(), escape);
 
         expect(queryButton("Edit")).toBeTruthy();
     });
@@ -694,6 +698,78 @@ describe("editing a Persona's level from its page", () => {
         await fireEvent.keyDown(filter, escape);
 
         expect(queryButton("Save")).toBeTruthy();
+    });
+});
+
+describe("editing a Persona's stats from its page", () => {
+    const getButton = (name) => screen.getByRole("button", { name });
+    const getStat = (name) => screen.getByRole("group", { name });
+    const getStrengthInput = () =>
+        screen.getByRole("textbox", { name: "Jack Frost's strength" });
+
+    const enterStrength = (value) =>
+        fireEvent.change(getStrengthInput(), { target: { value } });
+
+    beforeEach(() => register(fixture.jackFrost));
+    beforeEach(() => renderPage(fixture.jackFrost));
+    beforeEach(() => press("Edit"));
+
+    test("shows a stat raised by one once saved", async () => {
+        await press("Raise Jack Frost's strength");
+        await press("Save");
+
+        expect(screen.getByRole("img", { name: "strength: 6" })).toBeTruthy();
+    });
+
+    test("can't lower a stat under the Persona's own", () => {
+        expect(getButton("Lower Jack Frost's strength").disabled).toBe(true);
+    });
+
+    test("can't raise a stat over 99", async () => {
+        await enterStrength("99");
+
+        expect(getButton("Raise Jack Frost's strength").disabled).toBe(true);
+    });
+
+    test("shows the stat from before once cancelled", async () => {
+        await enterStrength("30");
+        await press("Cancel");
+
+        expect(screen.getByRole("img", { name: "strength: 5" })).toBeTruthy();
+    });
+
+    test("is cancelled by Escape in a stat", async () => {
+        await fireEvent.keyDown(getStrengthInput(), { key: "Escape" });
+
+        expect(getButton("Edit")).toBeTruthy();
+    });
+
+    test("starts from the stat saved last", async () => {
+        await enterStrength("30");
+        await press("Save");
+        await press("Edit");
+
+        expect(getStrengthInput().value).toBe("30");
+    });
+
+    test("marks the highest as it changes", async () => {
+        await enterStrength("30");
+
+        const strength = getStat("strength: 30");
+        const magic = getStat("magic: 9");
+
+        expect(strength.classList.contains("highest")).toBe(true);
+        expect(magic.classList.contains("highest")).toBe(false);
+    });
+
+    test("fits every bar to the highest as it changes", async () => {
+        await enterStrength("30");
+
+        const strength = getStat("strength: 30");
+        const magic = getStat("magic: 9");
+
+        expect(strength.querySelectorAll("segment.lit")).toHaveLength(10);
+        expect(magic.querySelectorAll("segment.lit")).toHaveLength(3);
     });
 });
 
@@ -788,6 +864,18 @@ describe("un-registering a Persona from its page", () => {
         expect(screen.getByRole("dialog", { name })).toBeTruthy();
     });
 
+    test("asks about the edits being made to a stat", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise Jack Frost's strength");
+        await press("Un-register");
+
+        const name = "Un-register Jack Frost and drop its edits?";
+
+        expect(screen.getByRole("dialog", { name })).toBeTruthy();
+    });
+
     test("asks about the edits saved before", async () => {
         renderPage(fixture.jackFrost);
 
@@ -843,7 +931,7 @@ describe("un-registering a Persona from its page", () => {
         await answer("Cancel");
 
         expect(screen.queryByRole("dialog")).toBeNull();
-        expect(screen.getByRole("textbox").value).toBe("9");
+        expect(getLevelInput().value).toBe("9");
         expect(compendium.has(fixture.jackFrost)).toBe(true);
     });
 });
