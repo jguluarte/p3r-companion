@@ -36,6 +36,6 @@ describe("the story a link opens", () => {
     test("the Personas tab opens the list of Personas", () => {
         const story = storyFor("#/personas");
 
-        expect(story.id).toBe("personas-listview--default");
+        expect(story.id).toBe("personas-listview--player-level-99");
     });
 });

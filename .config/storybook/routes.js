@@ -17,7 +17,7 @@ export class StoryRoute {
 export const storyRoutes = [
     new StoryRoute("/", "schedule--settings-should-show-completed-false"),
     new StoryRoute("/social", "socialbonds--no-bond-formed"),
-    new StoryRoute("/personas", "personas-listview--default"),
+    new StoryRoute("/personas", "personas-listview--player-level-99"),
     new StoryRoute("/skills", "skills--default"),
     new StoryRoute("/citations", "settings--citations"),
 
