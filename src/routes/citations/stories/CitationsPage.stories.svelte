@@ -11,6 +11,8 @@
 
     const citationsPage = { route: { id: "/citations" } };
 
+    export { renderPage, citationsPage };
+
     const { Story } = defineMeta({
         title: "settings",
         render: renderPage,
