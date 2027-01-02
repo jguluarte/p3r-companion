@@ -1,7 +1,5 @@
 import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
-import { PersonaCopy } from "@js/persona/copy.svelte.js";
-
 const totalLevel = (recipe) =>
     recipe.reduce((sum, persona) => sum + persona.level, 0);
 
@@ -16,7 +14,6 @@ export class Compendium {
     #save;
 
     #editedCopies = new SvelteMap();
-    #drafts = new SvelteMap();
 
     #normalFusion;
     #unlocked;
@@ -60,27 +57,11 @@ export class Compendium {
     unregister(persona) {
         this.#personas.delete(persona.name);
         this.#editedCopies.delete(persona.name);
-        this.dropDraft(persona);
         this.#save();
     }
 
-    getDraft(persona) {
-        return this.#drafts.get(persona.name);
-    }
-
-    startDraft(persona) {
-        const draft = new PersonaCopy(this.get(persona));
-
-        this.#drafts.set(persona.name, draft);
-    }
-
-    saveDraft(persona) {
-        this.#editedCopies.set(persona.name, this.getDraft(persona));
-        this.dropDraft(persona);
-    }
-
-    dropDraft(persona) {
-        this.#drafts.delete(persona.name);
+    update(persona, copy) {
+        this.#editedCopies.set(persona.name, copy);
     }
 
     hasEvery(names) {

@@ -5,6 +5,7 @@
     import { MAX_LEVEL } from "@constants";
     import { widerThan } from "@js/widths.js";
     import Stepper from "@components/Stepper.svelte";
+    import { PersonaCopy } from "@js/persona/copy.svelte.js";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
@@ -20,12 +21,19 @@
     const id = $props.id();
 
     const copy = $derived(compendium.get(persona));
-    const draft = $derived(compendium.getDraft(persona));
     const level = $derived((copy ?? persona).level);
 
-    const edit = () => compendium.startDraft(persona);
-    const save = () => compendium.saveDraft(persona);
-    const cancel = () => compendium.dropDraft(persona);
+    // Back to null when `copy` changes: another Persona's page, or this one
+    // un-registered
+    let draft = $derived(copy && null);
+
+    const edit = () => draft = new PersonaCopy(copy);
+    const cancel = () => draft = null;
+
+    function save() {
+        compendium.update(persona, draft);
+        draft = null;
+    }
 
     let identity;
 

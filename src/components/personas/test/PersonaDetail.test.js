@@ -612,6 +612,18 @@ describe("editing a Persona's level from its page", () => {
         expect(queryButton("Edit")).toBeTruthy();
     });
 
+    test("starts from the level saved last", async () => {
+        register(fixture.jackFrost);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise Jack Frost's level");
+        await press("Save");
+        await press("Edit");
+
+        expect(screen.getByRole("textbox").value).toBe("9");
+    });
+
     test("can't lower the level under the Persona's own", async () => {
         register(fixture.jackFrost);
         renderPage(fixture.jackFrost);
@@ -667,6 +679,41 @@ describe("editing a Persona's level from its page", () => {
         await fireEvent.keyDown(filter, escape);
 
         expect(queryButton("Save")).toBeTruthy();
+    });
+
+    test("ends on another Persona's page", async () => {
+        register(fixture.jackFrost, fixture.omoikane);
+
+        const { rerender } = renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await rerender({ persona: fixture.omoikane });
+
+        expect(queryButton("Edit")).toBeTruthy();
+    });
+
+    test("ends once the Persona is unregistered", async () => {
+        register(fixture.jackFrost);
+
+        const detail = renderDetail(fixture.jackFrost);
+
+        await press("Edit");
+        page.data.game.compendium.unregister(fixture.jackFrost);
+        await tick();
+
+        expect(readLevel(detail)).toBe("8");
+    });
+
+    test("ends when the page is left", async () => {
+        register(fixture.jackFrost);
+
+        const { unmount } = renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        unmount();
+        renderPage(fixture.jackFrost);
+
+        expect(queryButton("Edit")).toBeTruthy();
     });
 });
 

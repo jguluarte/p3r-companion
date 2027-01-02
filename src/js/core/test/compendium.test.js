@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Compendium } from "@js/core/compendium.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
+import { PersonaCopy } from "@js/persona/copy.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import {
@@ -71,11 +72,7 @@ describe("the compendium's copy of a Persona", () => {
 
     beforeEach(() => (compendium = new Compendium(["Jack Frost"], vi.fn())));
 
-    const saveAtLevel = (level) => {
-        compendium.startDraft(jackFrost);
-        compendium.getDraft(jackFrost).level = level;
-        compendium.saveDraft(jackFrost);
-    };
+    const atLevel12 = new PersonaCopy({ level: 12 });
 
     test("is missing until the Persona is registered", () => {
         expect(compendium.get(pixie)).toBeUndefined();
@@ -85,49 +82,19 @@ describe("the compendium's copy of a Persona", () => {
         expect(compendium.get(jackFrost).level).toBe(8);
     });
 
-    test("keeps its level while a draft of it changes", () => {
-        compendium.startDraft(jackFrost);
-        compendium.getDraft(jackFrost).level = 12;
+    test("is the edited one once it's updated", () => {
+        compendium.update(jackFrost, atLevel12);
 
-        expect(compendium.get(jackFrost).level).toBe(8);
-    });
-
-    test("has its draft's level once that's saved", () => {
-        saveAtLevel(12);
-
-        expect(compendium.get(jackFrost).level).toBe(12);
-        expect(compendium.getDraft(jackFrost)).toBeUndefined();
-    });
-
-    test("has no draft once that's dropped", () => {
-        compendium.startDraft(jackFrost);
-        compendium.dropDraft(jackFrost);
-
-        expect(compendium.getDraft(jackFrost)).toBeUndefined();
-    });
-
-    test("is where its next draft starts", () => {
-        saveAtLevel(12);
-
-        compendium.startDraft(jackFrost);
-
-        expect(compendium.getDraft(jackFrost).level).toBe(12);
+        expect(compendium.get(jackFrost)).toBe(atLevel12);
     });
 
     test("starts over once the Persona is registered again", () => {
-        saveAtLevel(12);
+        compendium.update(jackFrost, atLevel12);
 
         compendium.unregister(jackFrost);
         compendium.register(jackFrost);
 
         expect(compendium.get(jackFrost).level).toBe(8);
-    });
-
-    test("loses its draft once the Persona is unregistered", () => {
-        compendium.startDraft(jackFrost);
-        compendium.unregister(jackFrost);
-
-        expect(compendium.getDraft(jackFrost)).toBeUndefined();
     });
 });
 

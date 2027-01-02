@@ -68,17 +68,18 @@
         parameters.page.data.game.party.add(fixture.jackFrost);
     }
 
-    function raiseJackFrostDraft({ parameters }) {
-        const { compendium } = parameters.page.data.game;
-
-        compendium.startDraft(fixture.jackFrost);
-        compendium.getDraft(fixture.jackFrost).level = 12;
-    }
-
     async function pressJackFrostCard({ canvas }) {
         const { name } = fixture.jackFrost;
 
         await userEvent.click(canvas.getByRole("button", { name }));
+    }
+
+    async function raiseJackFrostLevel({ canvas }) {
+        await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+
+        const level = canvas.getByLabelText("Jack Frost's level");
+
+        await userEvent.type(level, "12{Enter}");
     }
 
     function chooseAsAComponent({ canvas }) {
@@ -165,7 +166,7 @@
 <Story
     name="draft.level = 12;"
     parameters={jackFrostRegistered}
-    beforeEach={raiseJackFrostDraft}
+    play={raiseJackFrostLevel}
     decorators={[defaultViewport]}
 />
 
