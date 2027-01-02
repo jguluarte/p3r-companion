@@ -1,5 +1,5 @@
 <script module>
-    import { expect } from "storybook/test";
+    import { expect, userEvent } from "storybook/test";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
@@ -52,16 +52,37 @@
         findLongest(personas.filter(isDLC), { by: nameLength }),
     ];
 
+    const findPersona = (name) => personas.find((p) => p.name === name);
+
+    const arsene = findPersona("Arsene");
+    const omoikane = findPersona("Omoikane");
+    const onmoraki = findPersona("Onmoraki");
+    const pisaca = findPersona("Pisaca");
+    const inugami = findPersona("Inugami");
+    const kaguya = findPersona("Kaguya");
+
     class PersonaListTestCase extends TestCase {
         async setupClass() {
             await document.fonts.ready;
 
             this.list = domSearch(this.canvasElement, "persona-list");
+            this.personas = this.findEntries();
+        }
 
+        findEntries() {
             const elements = [...this.list.querySelectorAll("persona")];
-            this.personas = elements.map(
-                (element) => new PersonaEntry(element),
-            );
+
+            return elements.map((element) => new PersonaEntry(element));
+        }
+
+        async expectTagsToBeHidden() {
+            const { game } = page.data;
+            const dlcPersonas = game.personas.filter(isDLC);
+            const tags = this.list.querySelectorAll("tag");
+
+            await expect(tags).toHaveLength(dlcPersonas.length);
+
+            for (const tag of tags) await expect(tag).not.toBeVisible();
         }
 
         async test_page_fits_the_screen() {
@@ -188,7 +209,7 @@
         }
     }
 
-    class WiderThanPhoneTestCase extends PersonaListTestCase {
+    class ArcanaTestCase extends PersonaListTestCase {
         async test_arcana_fits_on_one_line() {
             for (const persona of this.personas) {
                 await this.subTest(persona.name.textContent, async () => {
@@ -210,15 +231,34 @@
         }
 
         async test_arcana_is_under_its_heading() {
-            const heading = domSearch(this.list, "columns arcana");
+            const heading = domSearch(this.list, "columns arcana heading");
 
             for (const { name, arcana } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expect(arcana).alignedWith(heading);
+                    await expect(arcana).leftAlignedWith(heading);
                 });
             }
         }
 
+        async expectNamesAdjacentToTags() {
+            for (const persona of this.personas) {
+                const { name, arcana, tag, affinities } = persona;
+
+                await this.subTest(name.textContent, async () => {
+                    await expectTextToFit(tag, persona);
+                    await expect(tag).toBeAdjacentTo(name);
+                    await expectDiscreteBoundaries(
+                        name,
+                        arcana,
+                        tag,
+                        affinities,
+                    );
+                });
+            }
+        }
+    }
+
+    class WiderThanPhoneTestCase extends ArcanaTestCase {
         async test_affinities_are_under_their_headings() {
             const headings = domSearch(this.list, "columns");
 
@@ -238,36 +278,73 @@
         }
     }
 
-    class iPhoneDLCTestCase extends iPhoneTestCase {
-        async test_tag_is_beside_the_name() {
-            for (const persona of this.personas) {
-                const { name, tag } = persona;
+    class NoRoomForArcanaTestCase extends iPhoneTestCase {
+        async test_tags_are_not_drawn() {
+            await this.expectTagsToBeHidden();
+        }
 
+        async test_arcana_is_not_drawn() {
+            const heading = domSearch(this.list, "columns arcana heading");
+
+            await expect(heading).not.toBeVisible();
+
+            for (const { name, arcana } of this.personas) {
                 await this.subTest(name.textContent, async () => {
-                    await expectTextToFit(tag, persona);
-                    await expect(tag).toBeAdjacentTo(name);
-                    await expectDiscreteBoundaries(name, tag);
+                    await expect(arcana).not.toBeVisible();
+                });
+            }
+        }
+
+        async test_affinities_are_beside_the_name() {
+            for (const { name, affinities } of this.personas) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(affinities).toBeAdjacentTo(name);
+                    await expectDiscreteBoundaries(name, affinities);
                 });
             }
         }
     }
 
+    class ArcanaReturnsTestCase extends NoRoomForArcanaTestCase {
+        constructor(story) {
+            super(story);
+
+            this.searchBox = story.canvas.getByRole("searchbox");
+        }
+
+        async test_arcana_returns_while_pisaca_is_not_listed() {
+            const heading = domSearch(this.list, "columns arcana heading");
+
+            await userEvent.type(this.searchBox, omoikane.name);
+
+            const entries = this.findEntries();
+            await expect(entries).toHaveLength(1);
+
+            const [{ name, arcana, affinities }] = entries;
+            await expect(arcana).toBeVisible();
+            await expect(arcana).leftAlignedWith(heading);
+            await expectDiscreteBoundaries(name, arcana, affinities);
+
+            await userEvent.clear(this.searchBox);
+            await expect(heading).not.toBeVisible();
+        }
+    }
+
+    class RoomForTagTestCase extends ArcanaTestCase {
+        async test_tag_is_beside_the_name() {
+            await this.expectNamesAdjacentToTags();
+        }
+    }
+
+    class NoRoomForTagTestCase extends ArcanaTestCase {
+        async test_tags_are_not_drawn() {
+            await this.expectTagsToBeHidden();
+        }
+    }
+
     class WiderThanPhoneDLCTestCase extends WiderThanPhoneTestCase {
         async test_tag_is_beside_the_name() {
-            for (const persona of this.personas) {
-                const { name, arcana, tag, affinities } = persona;
-
-                await this.subTest(name.textContent, async () => {
-                    await expectTextToFit(tag, persona);
-                    await expect(tag).toBeAdjacentTo(name);
-                    await expectDiscreteBoundaries(
-                        name,
-                        arcana,
-                        tag,
-                        affinities,
-                    );
-                });
-            }
+            await this.expectNamesAdjacentToTags();
         }
     }
 
@@ -277,7 +354,7 @@
         }
 
         get name() {
-            return domSearch(this.element, "name");
+            return domSearch(this.element, "name a");
         }
 
         get card() {
@@ -305,7 +382,7 @@
         }
 
         get arcana() {
-            return domSearch(this.element, "arcana");
+            return domSearch(this.element, "arcana name");
         }
 
         get tag() {
@@ -380,6 +457,49 @@
 />
 
 <Story
+    name="iPhone, room for Arsene's tag"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyDLCPersonaShown}
+    beforeEach={prepareGame({ personas: [arsene] })}
+    play={storyTest(RoomForTagTestCase)}
+/>
+
+<Story
+    name="iPhone, no room for Kaguya's tag beside Omoikane"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyDLCPersonaShown}
+    beforeEach={prepareGame({ personas: [arsene, omoikane, kaguya] })}
+    play={storyTest(NoRoomForTagTestCase)}
+/>
+
+<Story
+    name="iPhone, room for Omoikane's and Onmoraki's Arcana"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    beforeEach={prepareGame({ personas: [omoikane, onmoraki] })}
+    play={storyTest(ArcanaTestCase)}
+/>
+
+<Story
+    name="iPhone, no room for Pisaca's Arcana"
+    tags={["iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    parameters={everyDLCPersonaShown}
+    beforeEach={prepareGame({ personas: [arsene, omoikane, pisaca] })}
+    play={storyTest(ArcanaReturnsTestCase)}
+/>
+
+<Story
+    name="iPhone, the widest Arcana name"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    beforeEach={prepareGame({ personas: [inugami] })}
+    play={storyTest(ArcanaTestCase)}
+/>
+
+<Story
     name="iPhone, the longest names"
     tags={["!dev", "iPhone"]}
     globals={viewportFor("iphone14pro")}
@@ -420,7 +540,7 @@
     globals={viewportFor("iphone14pro")}
     parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({ personas: longestDLCPersonas })}
-    play={storyTest(iPhoneDLCTestCase)}
+    play={storyTest(NoRoomForArcanaTestCase)}
 />
 
 <Story

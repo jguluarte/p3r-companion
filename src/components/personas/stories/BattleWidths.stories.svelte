@@ -39,7 +39,7 @@
         async setupClass() {
             await document.fonts.ready;
 
-            const { textContent } = domSearch(this.canvasElement, "name");
+            const { textContent } = domSearch(this.canvasElement, "titles name");
 
             this.persona = page.data.personas.get(textContent);
             this.panel = domSearch(this.canvasElement, "battle");
