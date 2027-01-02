@@ -1,7 +1,10 @@
 <script>
     import { tick } from "svelte";
 
-    let { found, children } = $props();
+    let { found, groups, children } = $props();
+
+    const canClear = $derived(groups.some((group) => group.canClear));
+    const clearAll = () => groups.forEach((group) => group.clear());
 
     let isOpen = $state(false);
 
@@ -39,6 +42,11 @@
     <heading>
         <h2>Search</h2>
         <found>{found} found</found>
+
+        {#if canClear}
+            <button onclick={clearAll}>Clear all</button>
+        {/if}
+
         <button bind:this={closeButton} onclick={close}>Close</button>
     </heading>
 

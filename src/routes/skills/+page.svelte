@@ -94,7 +94,11 @@
 <section>
     <header>Skills</header>
 
-    <FilterList bind:this={filterList} found={skills.length}>
+    <FilterList
+        bind:this={filterList}
+        found={skills.length}
+        groups={filters}
+    >
         <NameSearch filter={nameFilter} />
 
         <Group filter={type} choices={skillTypes}>

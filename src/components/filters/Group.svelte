@@ -3,7 +3,13 @@
 </script>
 
 <group role="group" aria-label={filter.title}>
-    <header>{filter.title}</header>
+    <header>
+        {filter.title}
+
+        {#if filter.canClear}
+            <button onclick={filter.clear}>Clear</button>
+        {/if}
+    </header>
 
     {@render children?.()}
 

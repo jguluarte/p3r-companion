@@ -1,14 +1,9 @@
 <script>
-    import {
-        AFFINITY,
-        PERSONA_COLUMN,
-        RESISTIBLE_ELEMENT,
-    } from "@constants";
+    import { PERSONA_COLUMN } from "@constants";
 
     import PageTitle from "@components/PageTitle.svelte";
     import Group from "@components/filters/Group.svelte";
     import NameSearch from "@components/NameSearch.svelte";
-    import Element from "@components/personas/Element.svelte";
     import SortOrder from "@components/filters/SortOrder.svelte";
     import FilterList from "@components/filters/FilterList.svelte";
     import PersonaList from "@components/personas/PersonaList.svelte";
@@ -16,26 +11,32 @@
     import SkillChoices from "@components/filters/SkillChoices.svelte";
     import FilterSummary from "@components/filters/FilterSummary.svelte";
     import ToggleSetting from "@components/settings/ToggleSetting.svelte";
+    import AffinityChoices from "@components/filters/AffinityChoices.svelte";
     import { PersonaSort } from "@components/filters/persona-sort.svelte.js";
     import {
         ArcanaFilter,
         LearnsFilter,
-        WeakToFilter,
-        ResistsFilter,
     } from "@components/filters/any-filter.svelte.js";
+    import {
+        AffinitySearch,
+    } from "@components/filters/affinity-search.svelte.js";
 
     let { data } = $props();
 
-    const elements = Object.values(RESISTIBLE_ELEMENT);
     const columns = Object.values(PERSONA_COLUMN);
 
     const nameFilter = new NameFilter();
     const learns = new LearnsFilter();
-    const weakTo = new WeakToFilter();
-    const resists = new ResistsFilter();
+    const affinities = new AffinitySearch();
     const arcana = new ArcanaFilter();
 
-    const filters = [nameFilter, learns, weakTo, resists, arcana];
+    const groups = [nameFilter, learns, affinities, arcana];
+    const filters = $derived([
+        nameFilter,
+        learns,
+        ...affinities.filters,
+        arcana,
+    ]);
     const isFound = (persona) => filters.every((f) => f.matches(persona));
 
     const everyArcana = $derived([...data.arcana.keys()]);
@@ -92,24 +93,14 @@
 <section>
     <header>Personas</header>
 
-    <FilterList bind:this={filterList} found={personas.length}>
+    <FilterList bind:this={filterList} found={personas.length} {groups}>
         <NameSearch filter={nameFilter} />
 
         <SortOrder {sort} {columns} />
 
         <SkillChoices filter={learns} skills={learnableSkills} />
 
-        <Group filter={weakTo} choices={elements}>
-            {#snippet choice(element)}
-                <Element {element} affinity={AFFINITY.weak} />
-            {/snippet}
-        </Group>
-
-        <Group filter={resists} choices={elements}>
-            {#snippet choice(element)}
-                <Element {element} affinity={AFFINITY.resist} />
-            {/snippet}
-        </Group>
+        <AffinityChoices search={affinities} />
 
         <Group filter={arcana} choices={arcanaNames}>
             {#snippet choice(name)}

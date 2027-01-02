@@ -1,4 +1,5 @@
 @use "colors" as COLOR;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -7,6 +8,7 @@
 @use "tables" as *;
 @use "tags" as *;
 @use "arcana" as *;
+@use "affinities" as *;
 @use "skill-types" as *;
 @use "icons" as *;
 
@@ -104,6 +106,7 @@ filter-list {
     $top: calc(var(--header-height) + $tray-header-gap);
     $elements-width: $resistible-elements * $touch-target;
     $choice-gap: 6px;
+    $chosen-element-inset: 3px;
 
     @include control-tray;
 
@@ -146,8 +149,10 @@ filter-list {
             display: flex;
             box-shadow: none;
 
-            heading button {
+            heading button:last-child {
                 visibility: hidden;
+                width: 0;
+                padding: 0;
             }
         }
 
@@ -167,12 +172,16 @@ filter-list {
                 grid-column: 2;
             }
 
+            > group:has(affinity-list) {
+                grid-row: span 3;
+            }
+
             > group:has(type) {
                 grid-area: span 3 / 2 / auto / -1;
             }
 
             > group:has(arcana) {
-                grid-area: span 3 / 3;
+                grid-area: span 4 / 3;
             }
 
             > group:has(skill) choices {
@@ -180,6 +189,10 @@ filter-list {
                 overflow: auto;
             }
         }
+    }
+
+    heading button {
+        padding-inline: 16px 0;
     }
 
     found {
@@ -199,6 +212,28 @@ filter-list {
         gap: $choice-gap;
     }
 
+    header button {
+        $gap-to-choices: $section-label-gap + $choice-gap;
+
+        position: relative;
+        order: 1;
+        min-height: 0;
+        padding: 0;
+
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+
+        @include text-button;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: auto 0 (-$gap-to-choices);
+            height: $touch-target;
+        }
+    }
+
     choices {
         display: grid;
         gap: $choice-gap;
@@ -208,8 +243,34 @@ filter-list {
             gap: 0;
             grid-template-columns: repeat($resistible-elements, minmax(0, 1fr));
 
+            border-radius: $button-radius;
+            box-shadow: 0 0 0 $line-width COLOR.$line;
+
             @include narrower-than(WIDTHS.$phone-wide) {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+
+            &:has([aria-pressed="true"]) {
+                box-shadow: 0 0 0 $line-width COLOR.$accent;
+
+                affinity-list {
+                    background: COLOR.$button;
+                }
+            }
+        }
+
+        > [data-affinity] {
+            align-content: center;
+            padding-bottom: $chosen-element-inset;
+            opacity: OPACITY.$muted;
+
+            name {
+                display: none;
+            }
+
+            affinity {
+                visibility: visible;
+                letter-spacing: 0.04em;
             }
         }
 
@@ -233,10 +294,14 @@ filter-list {
             }
 
             &:has(element) {
-                padding-inline: 0;
+                padding: 0 0 $chosen-element-inset;
 
-                &[aria-pressed="false"] {
+                background-clip: padding-box;
+                border: $chosen-element-inset solid transparent;
+
+                &[aria-pressed="true"] {
                     border-color: transparent;
+                    box-shadow: inset 0 0 0 2 * $line-width COLOR.$accent;
                 }
             }
         }
@@ -274,14 +339,63 @@ filter-list {
         }
     }
 
+    affinity-list {
+        $stamp-size: 12px;
+
+        grid-column: 1 / -1;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+
+        border-top: $hairline;
+        border-radius: 0 0 $button-radius $button-radius;
+
+        button {
+            grid-auto-flow: column;
+            justify-content: center;
+            gap: 4px;
+            padding-inline: 0;
+
+            @include tag-words;
+
+            border: 0;
+            border-radius: 0;
+
+            & + button {
+                border-left: $hairline;
+            }
+
+            &:disabled {
+                color: COLOR.$text-faint;
+                cursor: default;
+            }
+
+            @each $affinity, $stamp in $affinity-stamps {
+                &[data-affinity="#{$affinity}"]::before {
+                    content: "";
+
+                    @include icon(stamp-file($stamp), $stamp-size);
+                }
+            }
+        }
+    }
+
+    group filter-summary {
+        grid-area: auto;
+
+        none {
+            align-content: center;
+            min-height: $touch-target;
+            padding: 0;
+
+            @include field-label;
+        }
+    }
+
     element {
         --icon-size: 24px;
 
         gap: 2px;
-
-        affinity {
-            display: none;
-        }
     }
 
     arcana {
