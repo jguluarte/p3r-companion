@@ -366,7 +366,6 @@ export class SaveFile {
     #listen() {
         this.#account?.onChange((cloud) => {
             const { last_cloud_save } = this.#save;
-
             if (hasChange(cloud, last_cloud_save)) this.sync();
         });
     }
