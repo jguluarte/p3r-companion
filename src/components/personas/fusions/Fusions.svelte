@@ -1,51 +1,69 @@
 <script>
-    import Using from "./Using.svelte";
+    import { page } from "$app/state";
+
     import Recipes from "./Recipes.svelte";
+    import SpecialRecipe from "./SpecialRecipe.svelte";
 
     let { persona, ...panel } = $props();
 
+    const { game } = page.data;
+
     const id = $props.id();
 
-    let isUsingChosen = $state(false);
+    const formula = $derived(game.formulaFor(persona));
+    const recipesUsing = $derived(game.recipesUsing(persona));
 
-    const showRecipesFor = () => isUsingChosen = false;
-    const showRecipesUsing = () => isUsingChosen = true;
+    let showAsComponent = $state(false);
+    const showFuseMe = $derived(!showAsComponent);
+
+    const openFuseMe = () => showAsComponent = false;
+    const openAsComponent = () => showAsComponent = true;
 </script>
 
 <fusions {...panel}>
     <tablist role="tablist">
         <button
-            id="{id}-for"
+            id="{id}-fuse-me"
             role="tab"
-            aria-selected={!isUsingChosen}
-            onclick={showRecipesFor}
+            aria-selected={showFuseMe}
+            onclick={openFuseMe}
         >
             Fuse me
         </button>
 
         <button
-            id="{id}-using"
+            id="{id}-as-component"
             role="tab"
-            aria-selected={isUsingChosen}
-            onclick={showRecipesUsing}
+            aria-selected={showAsComponent}
+            onclick={openAsComponent}
         >
             As a component
         </button>
     </tablist>
 
     {#key persona}
-        <Recipes
-            {persona}
+        <group
             role="tabpanel"
-            aria-labelledby="{id}-for"
-            hidden={isUsingChosen}
-        />
+            aria-labelledby="{id}-fuse-me"
+            hidden={!showFuseMe}
+        >
+            <title>Fuse me</title>
 
-        <Using
-            {persona}
+            {#if persona.isSpecialFusion}
+                <SpecialRecipe {persona} />
+            {:else}
+                <Recipes operator="plus" recipes={formula} />
+            {/if}
+        </group>
+
+        <group
             role="tabpanel"
-            aria-labelledby="{id}-using"
-            hidden={!isUsingChosen}
-        />
+            aria-labelledby="{id}-as-component"
+            hidden={!showAsComponent}
+        >
+            <title>As a component</title>
+
+            <Recipes operator="equals" recipes={recipesUsing} />
+        </group>
     {/key}
 </fusions>

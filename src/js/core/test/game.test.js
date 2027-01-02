@@ -243,6 +243,86 @@ describe("a Persona the player can register", () => {
     });
 });
 
+describe("a level-appropriate Persona", () => {
+    const { jackFrost } = fixture;
+
+    test("is at the player's level", () => {
+        const game = createGameAtLevel(8);
+
+        expect(game.isLevelAppropriate(jackFrost)).toBe(true);
+    });
+
+    test("isn't above the player's level, even registered", () => {
+        const game = createGameAtLevel(7);
+
+        game.compendium.register(jackFrost);
+
+        expect(game.isLevelAppropriate(jackFrost)).toBe(false);
+    });
+
+    test("is at any level with all Personas shown", () => {
+        const game = createGameAtLevel(7);
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.isLevelAppropriate(jackFrost)).toBe(true);
+    });
+
+    test("is at any level with everything shown", () => {
+        const game = createGameAtLevel(7);
+
+        game.settings.spoilers.shouldShowAll = true;
+
+        expect(game.isLevelAppropriate(jackFrost)).toBe(true);
+    });
+});
+
+describe("a Persona the player can use", () => {
+    const { jackFrost } = fixture;
+
+    test("is at the player's level", () => {
+        const game = createGameAtLevel(8);
+
+        expect(game.canUse(jackFrost)).toBe(true);
+    });
+
+    test("isn't above the player's level while not registered", () => {
+        const game = createGameAtLevel(7);
+
+        expect(game.canUse(jackFrost)).toBe(false);
+    });
+
+    test("is above the player's level once registered", () => {
+        const game = createGameAtLevel(7);
+
+        game.compendium.register(jackFrost);
+
+        expect(game.canUse(jackFrost)).toBe(true);
+    });
+
+    test("is at any level with all Personas shown", () => {
+        const game = createGameAtLevel(7);
+
+        game.settings.spoilers.shouldShowAllPersonas = true;
+
+        expect(game.canUse(jackFrost)).toBe(true);
+    });
+});
+
+describe("the recipes using a Persona with an unmet prerequisite", () => {
+    test("hold each partner with their result", () => {
+        const { raw, omoikane, jackFrost } = fixture;
+        const prerequisite = { activity: reachLevel.id };
+        const locked = Persona.fromYAML({ ...raw.pixie, prerequisite });
+        const personas = [locked, omoikane, jackFrost];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.recipesUsing(locked)).toEqual([
+            { partner: omoikane, result: jackFrost },
+        ]);
+    });
+});
+
 describe("fusion with a result above the player's level", () => {
     const { pixie, nekomata, omoikane, jackFrost } = fixture;
     const personas = [pixie, nekomata, omoikane, jackFrost];
@@ -269,6 +349,47 @@ describe("fusion with a result above the player's level", () => {
 const createBlackFrost = (prerequisite) => {
     return Persona.fromYAML({ ...fixture.raw.blackFrost, prerequisite });
 };
+
+describe("the formula for a Persona with an unmet prerequisite", () => {
+    const { raw, pixie, omoikane, jackFrost, jackOLantern } = fixture;
+    const prerequisite = { activity: reachLevel.id };
+
+    test("holds its pairs while its activity isn't completed", () => {
+        const locked = Persona.fromYAML({ ...raw.jackFrost, prerequisite });
+        const personas = [pixie, omoikane, locked];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(locked)).toEqual([[pixie, omoikane]]);
+    });
+
+    test("holds its pairs while a bond is below the rank it needs", () => {
+        const atFool2 = { bonds: { fool: 2 } };
+        const entry = { ...raw.jackFrost, prerequisite: atFool2 };
+        const locked = Persona.fromYAML(entry);
+        const personas = [pixie, omoikane, locked];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(locked)).toEqual([[pixie, omoikane]]);
+    });
+
+    test("leaves out a pair that makes an unlocked Persona", () => {
+        const locked = Persona.fromYAML({ ...raw.jackOLantern, prerequisite });
+        const personas = [pixie, omoikane, jackFrost, locked];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(locked)).toEqual([]);
+    });
+
+    test("leaves an unlocked Persona's pairs as they are", () => {
+        const locked = Persona.fromYAML({ ...raw.jackFrost, prerequisite });
+        const personas = [pixie, omoikane, locked, jackOLantern];
+        const game = createGame({ personas, arcanaChart });
+
+        expect(game.compendium.formulaFor(jackOLantern)).toEqual([
+            [pixie, omoikane],
+        ]);
+    });
+});
 
 describe("the game's Personas that need an activity", () => {
     test("leave out a Persona until its activity is completed", () => {

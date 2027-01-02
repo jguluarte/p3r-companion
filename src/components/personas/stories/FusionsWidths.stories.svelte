@@ -58,10 +58,6 @@
     const longestSpecial = findLongest(specials, {
         by: longestIngredientLength,
     });
-    const prepareLongestSpecial = prepareGame({
-        personas: [longestSpecial, ...listIngredients(longestSpecial)],
-        arcanaChart,
-    });
 
     const everyPersonaShown = { save: { show_all_personas: true } };
     const everyName = personas.map(({ name }) => name);
@@ -97,18 +93,6 @@
 
         async test_panel_fits_the_screen() {
             await expect(document.documentElement).not.toOverflow();
-        }
-
-        async test_every_recipe_is_listed() {
-            const { compendium } = page.data.game;
-            const { persona, fuseMe, asComponent } = this;
-
-            const formula = compendium.formulaFor(persona);
-            const uses = compendium.recipesUsing(persona);
-
-            await expect(this.recipes.length).toBeGreaterThan(0);
-            await expect(findRecipes(fuseMe)).toHaveLength(formula.length);
-            await expect(findRecipes(asComponent)).toHaveLength(uses.length);
         }
 
         async test_recipes_fit_in_the_panel() {
@@ -150,6 +134,18 @@
     }
 
     class PairTestCase extends RecipeTestCase {
+        async test_every_recipe_is_listed() {
+            const { compendium } = page.data.game;
+            const { persona, fuseMe, asComponent } = this;
+
+            const formula = compendium.formulaFor(persona);
+            const uses = compendium.recipesUsing(persona);
+
+            await expect(this.recipes.length).toBeGreaterThan(0);
+            await expect(findRecipes(fuseMe)).toHaveLength(formula.length);
+            await expect(findRecipes(asComponent)).toHaveLength(uses.length);
+        }
+
         async test_personas_are_side_by_side() {
             for (const { title, personas } of this.recipes) {
                 const [first, second] = personas;
@@ -317,6 +313,13 @@
     }
 
     class SpecialRecipeTestCase extends RecipeTestCase {
+        async test_every_ingredient_is_listed() {
+            const [recipe] = this.recipes;
+            const names = recipe.personas.map(({ name }) => name.textContent);
+
+            await expect(names).toEqual(this.persona.recipe);
+        }
+
         async test_personas_are_one_below_the_other() {
             for (const { title, personas } of this.recipes) {
                 const [, ...lowerPersonas] = personas;
@@ -378,9 +381,7 @@
         }
 
         get personas() {
-            const elements = this.element.querySelectorAll(
-                "ingredient, result",
-            );
+            const elements = this.element.querySelectorAll("persona");
 
             return [...elements].map((element) => new RecipePersona(element));
         }
@@ -419,7 +420,7 @@
     }
 
     function findRecipes(list) {
-        const elements = list.querySelectorAll("pair, fusion, special-recipe");
+        const elements = list.querySelectorAll("pair, special-recipe");
 
         return [...elements].map((element) => new Recipe(element));
     }
@@ -579,7 +580,6 @@
     globals={viewportFor("iphone14pro")}
     parameters={everyPersonaShown}
     args={{ persona: longestSpecial }}
-    beforeEach={prepareLongestSpecial}
     play={storyTest(SpecialRecipeTestCase)}
 />
 
@@ -589,7 +589,6 @@
     globals={viewportFor("ipad11p")}
     parameters={everyPersonaShown}
     args={{ persona: longestSpecial }}
-    beforeEach={prepareLongestSpecial}
     play={storyTest(SpecialRecipeTestCase)}
 />
 
@@ -598,6 +597,5 @@
     tags={["!dev", "computer"]}
     parameters={everyPersonaShown}
     args={{ persona: longestSpecial }}
-    beforeEach={prepareLongestSpecial}
     play={storyTest(SpecialRecipeTestCase)}
 />

@@ -6,7 +6,6 @@
 
     import { defaultView, defaultViewport } from "@viewport";
     import { Game } from "@js/core/game.svelte.js";
-    import { Persona } from "@js/persona/persona.js";
     import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
@@ -15,24 +14,17 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { prepareGame } from "@components/stories/game.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
 
-    const { raw, april21, reachLevel, stayAwake } = schedule;
+    const { raw, april21, reachLevel } = schedule;
 
     const registered = [fixture.pixie.name, fixture.omoikane.name];
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
     const timeline = schedule.createTimeline(raw.reachLevel, raw.stayAwake);
-
-    const jackFrostWithPrerequisites = Persona.fromYAML({
-        ...fixture.raw.jackFrost,
-        prerequisite: {
-            activity: [reachLevel.id, stayAwake.id],
-            bonds: { fool: 2 },
-        },
-    });
 
     const byLevel = (first, second) => first.level - second.level;
 
@@ -45,16 +37,24 @@
         route: { id: "/personas/[name]" },
         data: { timeline },
     };
-    export { renderPage, detailPage, loadGame, jackFrostWithPrerequisites };
+    export { renderPage, detailPage, loadGame };
 
-    const atLevel5 = { save: { player_level: 5 } };
+    const atLevel6 = { save: { player_level: 6, persona: [] } };
+    const atLevel7 = { save: { player_level: 7 } };
+    const ownedArseneAtLevel12 = {
+        save: {
+            player_level: 12,
+            owned_dlc: [fixture.arsene.prerequisites.dlc],
+        },
+    };
     const jackFrostRegistered = {
         save: { persona: [...registered, fixture.jackFrost.name] },
     };
 
-    async function loadGame({ parameters }) {
+    const arcanaChart = await loadArcanaChartFromYAML();
+
+    function loadGame({ parameters }) {
         const { data } = parameters.page;
-        const arcanaChart = await loadArcanaChartFromYAML();
 
         data.game = new Game({
             personas: fusable.map((name) => data.personas.get(name)),
@@ -70,6 +70,22 @@
 
     async function pressJackFrostCard({ canvas }) {
         const { name } = fixture.jackFrost;
+
+        await userEvent.click(canvas.getByRole("button", { name }));
+    }
+
+    function chooseAsAComponent({ canvas }) {
+        const findTab = (name) =>
+            canvas.getByRole("tab", { name, hidden: true });
+
+        findTab("Fusion").click();
+        findTab("As a component").click();
+    }
+
+    async function lowerLevel({ canvas }) {
+        chooseAsAComponent({ canvas });
+
+        const name = "Lower your level";
 
         await userEvent.click(canvas.getByRole("button", { name }));
     }
@@ -96,7 +112,6 @@
             "renderPage",
             "detailPage",
             "loadGame",
-            "jackFrostWithPrerequisites",
         ],
         component: PersonaDetail,
         render: renderPage,
@@ -154,13 +169,34 @@
 />
 
 <Story
-    name="Unmet prerequisites"
-    parameters={atLevel5}
+    name="player.level < jackFrost.level;"
+    parameters={atLevel7}
     decorators={[defaultViewport]}
-    asChild
->
-    {@render detailPage(jackFrostWithPrerequisites)}
-</Story>
+/>
+
+<Story
+    name="player.level < omoikane.level;"
+    parameters={atLevel6}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="player.level < arsene.level; compendium.has(arsene);"
+    args={{ name: fixture.arsene.name }}
+    parameters={ownedArseneAtLevel12}
+    beforeEach={prepareGame({ arcanaChart })}
+    play={chooseAsAComponent}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="player.level--; !game.recipesUsing(arsene).length;"
+    args={{ name: fixture.arsene.name }}
+    parameters={ownedArseneAtLevel12}
+    beforeEach={prepareGame({ arcanaChart })}
+    play={lowerLevel}
+    decorators={[defaultViewport]}
+/>
 
 <Story name="All Arcana" decorators={[defaultViewport]} asChild>
     <Layout data={page.data}>
