@@ -29,9 +29,3 @@
     name="All"
     args={{ days: [createStatDay(...Object.values(SOCIAL_STAT))] }}
 />
-<Story name="Charm" args={{ days: [createStatDay(SOCIAL_STAT.charm)] }} />
-<Story name="Courage" args={{ days: [createStatDay(SOCIAL_STAT.courage)] }} />
-<Story
-    name="Academics"
-    args={{ days: [createStatDay(SOCIAL_STAT.academics)] }}
-/>

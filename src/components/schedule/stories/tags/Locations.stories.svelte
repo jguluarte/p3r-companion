@@ -25,9 +25,3 @@
     name="All"
     args={{ days: [createLocationDay(...Object.values(LOCATION))] }}
 />
-<Story name="Dorm" args={{ days: [createLocationDay(LOCATION.dorm)] }} />
-<Story name="School" args={{ days: [createLocationDay(LOCATION.school)] }} />
-<Story
-    name="Tartarus"
-    args={{ days: [createLocationDay(LOCATION.tartarus)] }}
-/>

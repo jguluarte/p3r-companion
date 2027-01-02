@@ -24,9 +24,3 @@
 </script>
 
 <Story name="All" args={{ days: [createFlagDay(...Object.values(FLAG))] }} />
-<Story name="Hangout" args={{ days: [createFlagDay(FLAG.hangout)] }} />
-<Story name="Optional" args={{ days: [createFlagDay(FLAG.optional)] }} />
-<Story name="Missable" args={{ days: [createFlagDay(FLAG.missable)] }} />
-<Story name="Money" args={{ days: [createFlagDay(FLAG.money)] }} />
-<Story name="Warning" args={{ days: [createFlagDay(FLAG.warning)] }} />
-<Story name="Deadline" args={{ days: [createFlagDay(FLAG.deadline)] }} />
