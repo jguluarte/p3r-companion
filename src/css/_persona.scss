@@ -225,7 +225,8 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 15px;
-                $line-gap: 8px;
+                $level-gap: 8px;
+                $line-gap: 6px;
                 $group-gap: 28px;
                 $stats-gap: 12px;
 
@@ -270,7 +271,10 @@ main {
                     @include arcana-tag;
                 }
 
-                level,
+                level {
+                    margin-top: $level-gap;
+                }
+
                 heart-item {
                     margin-top: $line-gap;
                 }
