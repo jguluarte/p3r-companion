@@ -24,23 +24,22 @@ export class NormalFusion {
         this.#chart = chart;
     }
 
-    formulaFor(persona, personas) {
-        const results = groupResults(personas);
+    formulaFor(persona, ingredients) {
+        const results = groupResults([...ingredients, persona]);
 
-        return this.#pairs(personas).filter(
+        return this.#pairs(ingredients).filter(
             ([first, second]) => this.#fuse(first, second, results) === persona,
         );
     }
 
     recipesUsing(persona, personas) {
         const results = groupResults(personas);
-        const findPartner = (pair) => pair.find((other) => other !== persona);
+        const partners = personas.filter((other) => other !== persona);
 
-        return this.#pairs(personas)
-            .filter((pair) => pair.includes(persona))
-            .map((pair) => ({
-                partner: findPartner(pair),
-                result: this.#fuse(...pair, results),
+        return partners
+            .map((partner) => ({
+                partner,
+                result: this.#fuse(persona, partner, results),
             }))
             .filter(({ result }) => result);
     }

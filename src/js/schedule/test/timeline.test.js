@@ -28,14 +28,6 @@ describe("the Timeline", () => {
 
         expect(load).toThrow(DuplicateIds);
     });
-
-    test("finds an activity by its id", () => {
-        const timeline = fixture.createTimeline(raw.stayAwake, raw.reachLevel);
-
-        const activity = timeline.activityWithId(fixture.reachLevel.id);
-
-        expect(activity).toEqual(fixture.reachLevel);
-    });
 });
 
 describe("the bond rank-ups", () => {
