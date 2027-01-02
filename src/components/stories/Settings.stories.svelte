@@ -44,14 +44,14 @@
     <Header {...args} game={page.data.game} />
 {/snippet}
 
-<Story name="Default" />
+<Story name="settings.shouldShowCompleted = false;" />
 
 <Story
     name="settings.shouldShowCompleted = true;"
     parameters={showingCompleted}
 />
 
-<Story name="Last saved" parameters={savedLastNight} />
+<Story name="saveFile.lastSaved;" parameters={savedLastNight} />
 
 <Story
     name="settings.spoilers.shouldShowDLCPersonas = true;"
@@ -63,4 +63,4 @@
     parameters={showingAll}
 />
 
-<Story name="Social Bond formed" parameters={foolFormed} />
+<Story name="game.socialBonds.length > 0" parameters={foolFormed} />

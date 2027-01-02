@@ -14,7 +14,7 @@
     export { renderPage, citationsPage };
 
     const { Story } = defineMeta({
-        title: "settings",
+        title: "settings/citations",
         render: renderPage,
         ...defaultView({
             page: citationsPage,
@@ -28,4 +28,4 @@
     </Layout>
 {/snippet}
 
-<Story name="Citations" />
+<Story name="All citations" />
