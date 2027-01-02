@@ -18,17 +18,29 @@ const device = new Device();
 
 const [answer] = multiAnswerActivity.answers;
 
-let db, doc;
+const flushPromises = () => new Promise((resolve) => setTimeout(resolve));
+
+let db, doc, sendNewSaveEvent;
 
 const runOnTheArtifact = () => {
     let stored = null;
+
+    const listeners = [];
 
     const get = async () => snapshot(stored);
     const set = async (save) => {
         stored = Object.freeze({ ...save });
     };
+    const onSnapshot = (next) => {
+        listeners.push(next);
+        next(snapshot(stored));
+    };
 
-    doc = { get: vi.fn(get), set: vi.fn(set) };
+    sendNewSaveEvent = (metadata) => {
+        listeners.forEach((next) => next(snapshot(stored, metadata)));
+    };
+
+    doc = { get: vi.fn(get), set: vi.fn(set), onSnapshot };
     db = { doc: vi.fn(() => doc) };
 
     const user = { id: async () => "player-1" };
@@ -684,14 +696,13 @@ describe("the save file with an account", () => {
 
     const connectAccount = (save) => {
         const saved = save ? Save.parse(save) : null;
-        const account = { saved, read: async () => saved, write: vi.fn() };
+        const read = async () => saved;
+        const account = { saved, read, write: vi.fn(), onChange: vi.fn() };
 
         vi.spyOn(Account, "connect").mockResolvedValue(account);
 
         return account;
     };
-
-    const flushPromises = () => new Promise((resolve) => setTimeout(resolve));
 
     afterEach(() => localStorage.clear());
 
@@ -814,6 +825,23 @@ describe("the save file with an account", () => {
     });
 });
 
+describe("a page open before its account holds a save", () => {
+    beforeEach(runOnTheArtifact);
+    afterEach(() => localStorage.clear());
+
+    test("takes the first one another device sends", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set({ persona: ["Orpheus", "Pixie"], player_level: 5 });
+        sendNewSaveEvent();
+        await flushPromises();
+
+        expect(saveFile.compendium.has(fixture.pixie)).toBe(true);
+        expect(saveFile.player.level).toBe(5);
+        expect(saveFile.conflict).toBeNull();
+    });
+});
+
 describe("a page left open", () => {
     const loadedSave = {
         persona: ["Pixie"],
@@ -853,6 +881,16 @@ describe("a page left open", () => {
     beforeEach(runOnTheArtifact);
     beforeEach(() => doc.set(loadedSave));
     afterEach(() => localStorage.clear());
+
+    test("reads once and sends nothing as it loads", async () => {
+        doc.set.mockClear();
+
+        await SaveFile.load();
+        await flushPromises();
+
+        expect(doc.get).toHaveBeenCalledOnce();
+        expect(doc.set).not.toHaveBeenCalled();
+    });
 
     test("sends its changes without asking", async () => {
         const saveFile = await SaveFile.load();
@@ -1036,6 +1074,14 @@ describe("a page left open", () => {
             expect(await readAccount()).toEqual(newestSave);
         });
 
+        test("keeps asking about the first one until then", async () => {
+            sendNewSaveEvent();
+            await flushPromises();
+
+            expect(saveFile.conflict.cloud.player_level).toBe(5);
+            expect(await readAccount()).toEqual(newestSave);
+        });
+
         test("takes the newer one when the cloud's is chosen", async () => {
             saveFile.resolve(5);
             await vi.waitFor(() => expect(saveFile.player.level).toBe(7));
@@ -1186,6 +1232,129 @@ describe("a page left open", () => {
         });
     });
 
+    describe("when another device saves", () => {
+        let saveFile;
+
+        beforeEach(async () => {
+            saveFile = await SaveFile.load();
+
+            await doc.set(otherDeviceSave);
+            doc.get.mockClear();
+            doc.set.mockClear();
+        });
+
+        test("takes that save as it is once synced", async () => {
+            saveFile.sync();
+            await flushPromises();
+
+            expect(saveFile.compendium.has(fixture.jackFrost)).toBe(true);
+            expect(device.read()).toMatchObject(otherDeviceSave);
+            expect(doc.set).not.toHaveBeenCalled();
+        });
+
+        test("sends a change made while that save is read", async () => {
+            const firstRead = Promise.withResolvers();
+
+            doc.get.mockReturnValueOnce(firstRead.promise);
+            saveFile.sync();
+            await vi.waitFor(() => expect(doc.get).toHaveBeenCalledOnce());
+            saveFile.activities.complete(stayAwake);
+            firstRead.resolve(snapshot(otherDeviceSave));
+            await flushPromises();
+
+            const { persona, log } = await readAccount();
+
+            expect(persona).toEqual(["Pixie", "Jack Frost"]);
+            expect(log).toEqual([stayAwake.id]);
+        });
+
+        test.each([
+            { fromCache: true, hasPendingWrites: false },
+            { fromCache: false, hasPendingWrites: true },
+        ])("waits while the account says %o", async (metadata) => {
+            sendNewSaveEvent(metadata);
+            await flushPromises();
+
+            expect(doc.get).not.toHaveBeenCalled();
+        });
+    });
+
+    describe("beside another open page", () => {
+        let saveFile, otherPage;
+
+        const sendEventOnEachSave = () => {
+            const store = doc.set.getMockImplementation();
+
+            doc.set.mockImplementation(async (save) => {
+                await store(save);
+                setTimeout(sendNewSaveEvent);
+            });
+        };
+
+        const waitForSameSave = () => {
+            return vi.waitFor(() => {
+                expect(saveFile.lastSaved).toBe(otherPage.lastSaved);
+            });
+        };
+
+        beforeEach(async () => {
+            saveFile = await SaveFile.load();
+            otherPage = await SaveFile.load();
+
+            doc.set.mockClear();
+        });
+
+        test("shows its change there and sends it once", async () => {
+            sendEventOnEachSave();
+            saveFile.compendium.register(fixture.jackFrost);
+            await waitForSameSave();
+
+            expect(otherPage.compendium.has(fixture.jackFrost)).toBe(true);
+            expect(doc.set).toHaveBeenCalledOnce();
+        });
+
+        test("ends with both pages' changes, each sent once", async () => {
+            saveFile.compendium.register(fixture.jackFrost);
+            await waitUntilSent(saveFile);
+
+            sendEventOnEachSave();
+            otherPage.activities.complete(stayAwake);
+            await waitForSameSave();
+
+            expect(saveFile.activities.isCompleted(stayAwake)).toBe(true);
+            expect(otherPage.compendium.has(fixture.jackFrost)).toBe(true);
+            expect(doc.set).toHaveBeenCalledTimes(2);
+        });
+    });
+
+    test("leaves out what it undid while another save arrived", async () => {
+        const saveFile = await SaveFile.load();
+        const firstWrite = Promise.withResolvers();
+        const store = doc.set.getMockImplementation();
+
+        doc.set.mockImplementationOnce(async (save) => {
+            await store(save);
+            await firstWrite.promise;
+        });
+
+        saveFile.activities.complete(stayAwake);
+        await vi.waitFor(async () => {
+            expect((await readAccount()).log).toEqual([stayAwake.id]);
+        });
+        saveFile.activities.uncomplete(stayAwake);
+
+        await doc.set({ ...otherDeviceSave, log: [stayAwake.id] });
+        sendNewSaveEvent();
+        await flushPromises();
+        firstWrite.resolve();
+        await flushPromises();
+
+        const { persona, log } = await readAccount();
+
+        expect(persona).toEqual(["Pixie", "Jack Frost"]);
+        expect(log).toEqual([]);
+    });
+
     test("keeps what another tab has saved since it opened", async () => {
         const saveFile = await SaveFile.load();
         const otherTab = await SaveFile.load();
@@ -1226,6 +1395,19 @@ describe("a page left open", () => {
             const { persona } = await readAccount();
 
             expect(persona).toEqual(["Pixie", "Jack Frost"]);
+        });
+
+        test("sends nothing when told the account is unchanged", async () => {
+            const { player } = await SaveFile.load();
+
+            doc.set.mockClear();
+            doc.set.mockRejectedValueOnce(new Error("The write was refused"));
+            player.level = 2;
+            await waitForFailure();
+            sendNewSaveEvent();
+            await flushPromises();
+
+            expect(doc.set).toHaveBeenCalledOnce();
         });
 
         test("doesn't ask about it when it had reached the account", async () => {

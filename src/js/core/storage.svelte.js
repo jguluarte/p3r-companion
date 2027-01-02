@@ -114,6 +114,18 @@ export class Account {
     write(save) {
         return this.#document.set(save);
     }
+
+    onChange(callback) {
+        const fn = (snapshot) => {
+            const { fromCache, hasPendingWrites } = snapshot.metadata;
+            if (!snapshot.exists || fromCache || hasPendingWrites) return;
+
+            const s = parseSave(snapshot.data(), schema.Save);
+            callback(s);
+        };
+
+        this.#document.onSnapshot(fn, console.error);
+    }
 }
 
 export class GivenAnswers {
@@ -327,7 +339,7 @@ export class SaveFile {
         this.dlc = new OwnedDLC(save, this.#write);
         this.player = new Player(save, this.#write);
         this.settings = new Settings(save, this.#write);
-        this.#save = $state.raw(save);
+        this.#save = $state.raw(save ?? {});
         this.#conflictingSave = $state.raw(conflictingSave);
         this.#device = device;
         this.#account = account;
@@ -344,9 +356,18 @@ export class SaveFile {
 
         if (save) device.write(save);
         if (cloud) saveFile.#merge(cloud);
-        if (save) saveFile.#queueCloudSave();
+        if (hasChange(save, save?.last_cloud_save)) saveFile.sync();
+
+        saveFile.#listen();
 
         return saveFile;
+    }
+
+    #listen() {
+        this.#account?.onChange((cloud) => {
+            const { last_cloud_save } = this.#save;
+            if (hasChange(cloud, last_cloud_save)) this.sync();
+        });
     }
 
     get conflict() {
@@ -363,11 +384,18 @@ export class SaveFile {
 
     #merge(cloud) {
         const { last_cloud_save, last_updated } = this.#save;
+        const hasLocalChange = hasChange(this.#save, last_cloud_save);
 
         if (!hasChange(cloud, last_cloud_save)) return;
 
         if (cloud.last_modified === last_updated) {
             this.#updateSave({ last_cloud_save: cloud });
+            return;
+        }
+
+        if (!hasLocalChange) {
+            this.#mergeParts(cloud);
+            this.#updateSave(cloud);
             return;
         }
 
@@ -401,7 +429,7 @@ export class SaveFile {
 
     #write = () => {
         this.#writeToDevice();
-        this.#queueCloudSave();
+        this.sync();
     };
 
     #writeToDevice() {
@@ -413,14 +441,14 @@ export class SaveFile {
             ...this.player.saved,
             ...this.settings.saved,
             last_modified: now(),
-            last_cloud_save: this.#save?.last_cloud_save ?? null,
-            last_updated: this.#save?.last_updated ?? null,
+            last_cloud_save: this.#save.last_cloud_save ?? null,
+            last_updated: this.#save.last_updated ?? null,
         };
 
         this.#device?.write(this.#save);
     }
 
-    #queueCloudSave() {
+    sync() {
         if (!this.#account) return;
 
         const cloudSave = () => this.#cloudSave();
@@ -430,12 +458,12 @@ export class SaveFile {
 
     async #cloudSave() {
         if (this.conflict) return;
-        if (!hasChange(this.#save, this.#save.last_cloud_save)) return;
 
         const cloud = await this.#account.read();
 
         if (cloud) this.#merge(cloud);
         if (this.conflict) return;
+        if (!hasChange(this.#save, this.#save.last_cloud_save)) return;
 
         const sentSave = buildCloudSave(this.#save);
 
@@ -445,6 +473,6 @@ export class SaveFile {
     }
 
     get lastSaved() {
-        return this.#save?.last_modified;
+        return this.#save.last_modified;
     }
 }

@@ -11,7 +11,9 @@ function storeInAccount(page, save) {
             stored = changed;
         };
 
-        const db = { doc: () => ({ get, set }) };
+        const onSnapshot = () => {};
+
+        const db = { doc: () => ({ get, set, onSnapshot }) };
         const user = { id: async () => "player-1" };
 
         window.claude = { use: async (name) => ({ db, user })[name] };

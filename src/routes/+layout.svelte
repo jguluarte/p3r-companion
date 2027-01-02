@@ -24,6 +24,10 @@
 
     const resolveConflict = (level) => saveFile.resolve(level);
 
+    const onvisibilitychange = () => {
+        if (document.visibilityState === "visible") saveFile.sync();
+    };
+
     beforeNavigate(({ type, to, cancel }) => {
         if (type !== "link" || to.url.href !== location.href) return;
 
@@ -35,6 +39,8 @@
         if (type !== "enter") main.focus({ preventScroll: true });
     });
 </script>
+
+<svelte:document {onvisibilitychange} />
 
 <Header
     {game}
