@@ -605,11 +605,20 @@ describe("editing a Persona's level from its page", () => {
         const detail = renderDetail(fixture.jackFrost);
 
         await press("Edit");
-        await press("Raise the level");
+        await press("Raise Jack Frost's level");
         await press("Save");
 
         expect(readLevel(detail)).toBe("9");
         expect(queryButton("Edit")).toBeTruthy();
+    });
+
+    test("can't lower the level under the Persona's own", async () => {
+        register(fixture.jackFrost);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+
+        expect(queryButton("Lower Jack Frost's level").disabled).toBe(true);
     });
 
     test("shows the level from before once cancelled", async () => {
@@ -618,7 +627,7 @@ describe("editing a Persona's level from its page", () => {
         const detail = renderDetail(fixture.jackFrost);
 
         await press("Edit");
-        await press("Raise the level");
+        await press("Raise Jack Frost's level");
         await press("Cancel");
 
         expect(readLevel(detail)).toBe("8");
@@ -631,7 +640,7 @@ describe("editing a Persona's level from its page", () => {
         const detail = renderDetail(fixture.jackFrost);
 
         await press("Edit");
-        await press("Raise the level");
+        await press("Raise Jack Frost's level");
         await fireEvent.keyDown(document.body, escape);
 
         expect(readLevel(detail)).toBe("8");

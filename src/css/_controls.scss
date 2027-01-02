@@ -93,15 +93,21 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
-@mixin stepper($number, $segment-width, $height) {
+@mixin stepper-size($segment-width, $height) {
+    button,
+    input {
+        width: $segment-width;
+        height: $height;
+    }
+}
+
+@mixin stepper {
     $chevron-size: 11px;
 
     display: flex;
 
     button,
-    #{$number} {
-        width: $segment-width;
-        height: $height;
+    input {
         border: $line-width solid COLOR.$line;
     }
 
@@ -168,9 +174,17 @@ $input-margin: calc(($touch-target - $input-height) / 2);
         }
     }
 
-    #{$number} {
-        border-inline: 0;
+    input {
+        align-self: baseline;
+        padding: 0;
+
+        font: inherit;
+        text-align: center;
+        color: COLOR.$text;
+
         background: COLOR.$background;
+        border-inline: 0;
+        border-radius: 0;
     }
 }
 

@@ -141,24 +141,14 @@ main {
             level {
                 @include field-label;
 
-                value {
+                value,
+                stepper {
                     @include figures;
                 }
 
-                value.editable {
-                    @include stepper(input, $segment-width, $stepper-height);
+                stepper {
+                    @include stepper-size($segment-width, $stepper-height);
                     margin-block: calc((1lh - $stepper-height) / 2);
-                }
-
-                input {
-                    align-self: baseline;
-                    padding: 0;
-
-                    font: inherit;
-                    text-align: center;
-                    color: inherit;
-
-                    border-radius: 0;
                 }
             }
 
@@ -434,6 +424,7 @@ main {
                     }
 
                     level value,
+                    level stepper,
                     heart-item item {
                         font-size: $item-size;
                     }

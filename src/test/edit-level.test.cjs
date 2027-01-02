@@ -18,9 +18,10 @@ test.describe("editing a registered Persona's level", () => {
     });
 
     test("saves the level typed in place of the old one", async ({ page }) => {
+        const name = "Jack Frost's level";
         const level = page.locator("identity level value");
 
-        await page.getByRole("textbox", { name: "Level" }).click();
+        await page.getByRole("textbox", { name }).click();
         await page.keyboard.type("30");
         await page.getByRole("button", { name: "Save" }).click();
 

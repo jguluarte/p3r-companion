@@ -171,13 +171,10 @@ body {
             }
         }
 
-        player-level {
-            @include stepper(level, $level-segment-width, $touch-target);
+        stepper {
+            @include stepper-size($level-segment-width, $touch-target);
 
-            level {
-                display: grid;
-                place-items: center;
-
+            input {
                 @include date(18px);
             }
         }

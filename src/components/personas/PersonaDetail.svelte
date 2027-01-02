@@ -2,13 +2,14 @@
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
 
+    import { MAX_LEVEL } from "@constants";
     import { widerThan } from "@js/widths.js";
+    import Stepper from "@components/Stepper.svelte";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
     import Fusions from "./fusions/Fusions.svelte";
-    import EditableLevel from "./EditableLevel.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
 
@@ -82,11 +83,20 @@
                     {@render controls()}
                 {/if}
 
-                {#if draft}
-                    <EditableLevel {persona} {draft} />
-                {:else}
-                    <level>Level <value>{level}</value></level>
-                {/if}
+                <level>
+                    Level
+
+                    {#if draft}
+                        <Stepper
+                            label="{persona.name}'s level"
+                            min={persona.level}
+                            max={MAX_LEVEL}
+                            bind:value={draft.level}
+                        />
+                    {:else}
+                        <value>{level}</value>
+                    {/if}
+                </level>
 
                 {#if persona.heartItem}
                     <heart-item>

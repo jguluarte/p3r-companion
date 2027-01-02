@@ -43,8 +43,8 @@ you can't get yet stay hidden until you ask for them.
 
 ### Your level
 
-Your level is in the header, on any page. It starts at 1, and the chevrons
-beside it lower and raise it.
+Your level is in the header, on any page. It starts at 1. The chevrons beside it
+lower and raise it, or you can type another over it.
 
 The Persona list and a skill's learners leave out the Personas above it. DLC
 Personas aren't held to it, and showing all Personas lists them whatever your

@@ -1,9 +1,10 @@
 <script>
     import { page } from "$app/state";
 
+    import { MIN_LEVEL, MAX_LEVEL } from "@constants";
+    import Stepper from "@components/Stepper.svelte";
     import Settings from "@components/Settings.svelte";
     import GameState from "@components/GameState.svelte";
-    import PlayerLevel from "@components/PlayerLevel.svelte";
 
     let {
         game,
@@ -30,7 +31,12 @@
     <group>
         <Settings {game} />
         <GameState {game} onclick={showActiveSchedule} />
-        <PlayerLevel player={game.player} />
+        <Stepper
+            label="your level"
+            min={MIN_LEVEL}
+            max={MAX_LEVEL}
+            bind:value={game.player.level}
+        />
     </group>
 
     <extra-title></extra-title>
