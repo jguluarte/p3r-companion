@@ -15,10 +15,8 @@ vi.mock("$app/state", () => ({ page }));
 const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
 const thisMorning = new Date(2026, 11, 23, 8, 5).toISOString();
 
-const conflict = {
-    local: { last_modified: lastNight },
-    cloud: { last_modified: thisMorning },
-};
+const save = { last_modified: lastNight };
+const conflictingSave = { last_modified: thisMorning };
 
 const schedule = createRawSnippet(() => ({
     render: () => "<month></month>",
@@ -42,7 +40,7 @@ function renderLayout(saveFile) {
 
 describe("the page", () => {
     test("is out of reach behind a save conflict", () => {
-        const main = renderLayout(new SaveFile({ conflict }));
+        const main = renderLayout(new SaveFile({ save, conflictingSave }));
 
         expect(main.hasAttribute("inert")).toBe(true);
     });

@@ -1070,6 +1070,22 @@ describe("a page left open", () => {
         expect(device.read()).toEqual(local);
     });
 
+    test("keeps a change made after it asked in the local save", async () => {
+        const saveFile = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        saveFile.player.level = 2;
+        await waitForConflict(saveFile);
+
+        saveFile.player.level = 3;
+        saveFile.resolve(saveFile.conflict.local);
+
+        expect(device.read().player_level).toBe(3);
+
+        await SaveFile.load();
+        await waitForLevelInAccount(3);
+    });
+
     test("writes a picked cloud save to the device", async () => {
         const saveFile = await SaveFile.load();
 
