@@ -16,18 +16,15 @@
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const thisMorning = new Date(2026, 11, 23, 8, 5).toISOString();
 
-    const conflict = {
-        deviceSave: { last_modified: lastNight },
-        accountSave: { last_modified: thisMorning },
-        async resolve() {},
-    };
+    const save = { last_modified: lastNight };
+    const conflictingSave = { last_modified: thisMorning };
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
 
     function loadGame({ parameters }) {
         const { data } = parameters.page;
 
-        data.saveFile = new SaveFile({ conflict });
+        data.saveFile = new SaveFile({ save, conflictingSave });
         data.game = new Game({
             schedule: timeline.activities,
             saveFile: data.saveFile,
