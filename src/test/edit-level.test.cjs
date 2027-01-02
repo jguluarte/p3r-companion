@@ -58,7 +58,8 @@ test.describe("editing a registered Persona's level", () => {
 
     test("shows a recipe's ingredient with no draft", async ({ page }) => {
         const fusion = page.getByRole("tabpanel", { name: "Fusion" });
-        const ingredient = fusion.locator("pair").getByRole("link").first();
+        const pairs = fusion.locator("pair");
+        const ingredient = pairs.getByRole("link").first();
         const level = page.locator("identity level value");
 
         await page.getByRole("tab", { name: "Fusion" }).click();

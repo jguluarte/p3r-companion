@@ -374,7 +374,8 @@
         get heartItemPlace() {
             const { gear, heartItem } = this.beforeEditing;
             const { left, top, width, height } = heartItem;
-            const saveWidth = gear.left - this.save.getBoundingClientRect().left;
+            const save = this.save.getBoundingClientRect();
+            const saveWidth = gear.left - save.left;
 
             return new DOMRect(left - saveWidth, top, width, height);
         }

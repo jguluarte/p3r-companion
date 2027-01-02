@@ -715,8 +715,10 @@ describe("un-registering a Persona from its page", () => {
 
     test("isn't offered for a Persona from an owned DLC", async () => {
         const { arsene } = fixture;
+        const { dlc } = page.data.game;
+        const { prerequisites } = arsene;
 
-        page.data.game.dlc.add(dlcWithId(arsene.prerequisites.dlc));
+        dlc.add(dlcWithId(prerequisites.dlc));
         renderPage(arsene);
 
         await press("Edit");
@@ -725,6 +727,8 @@ describe("un-registering a Persona from its page", () => {
     });
 
     test("asks first, naming the Persona", async () => {
+        const { compendium } = page.data.game;
+
         renderPage(fixture.jackFrost);
 
         await press("Edit");
@@ -733,7 +737,7 @@ describe("un-registering a Persona from its page", () => {
         const name = "Un-register Jack Frost?";
 
         expect(screen.getByRole("dialog", { name }).open).toBe(true);
-        expect(page.data.game.compendium.has(fixture.jackFrost)).toBe(true);
+        expect(compendium.has(fixture.jackFrost)).toBe(true);
     });
 
     test("asks about the edits being made", async () => {
@@ -793,6 +797,8 @@ describe("un-registering a Persona from its page", () => {
     });
 
     test("keeps the edit going once cancelled", async () => {
+        const { compendium } = page.data.game;
+
         renderPage(fixture.jackFrost);
 
         await press("Edit");
@@ -802,7 +808,7 @@ describe("un-registering a Persona from its page", () => {
 
         expect(screen.queryByRole("dialog")).toBeNull();
         expect(screen.getByRole("textbox").value).toBe("9");
-        expect(page.data.game.compendium.has(fixture.jackFrost)).toBe(true);
+        expect(compendium.has(fixture.jackFrost)).toBe(true);
     });
 });
 
