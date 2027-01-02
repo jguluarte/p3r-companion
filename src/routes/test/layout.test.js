@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
-import { Conflict, SaveFile } from "@js/core/storage.svelte.js";
+import { SaveFile } from "@js/core/storage.svelte.js";
 import { april21 } from "@js/schedule/test/fixtures.js";
 
 import Layout from "../+layout.svelte";
@@ -15,8 +15,8 @@ vi.mock("$app/state", () => ({ page }));
 const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
 const thisMorning = new Date(2026, 11, 23, 8, 5).toISOString();
 
-const deviceSave = { last_modified: lastNight };
-const account = { saved: { last_modified: thisMorning } };
+const save = { last_modified: lastNight };
+const conflictingSave = { last_modified: thisMorning };
 
 const schedule = createRawSnippet(() => ({
     render: () => "<month></month>",
@@ -40,9 +40,7 @@ function renderLayout(saveFile) {
 
 describe("the page", () => {
     test("is out of reach behind a save conflict", () => {
-        const conflict = new Conflict(deviceSave, account);
-
-        const main = renderLayout(new SaveFile({ conflict }));
+        const main = renderLayout(new SaveFile({ save, conflictingSave }));
 
         expect(main.hasAttribute("inert")).toBe(true);
     });

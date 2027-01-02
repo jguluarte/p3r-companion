@@ -28,7 +28,7 @@
     };
 
     const load = async (save) => {
-        await saveFile.conflict.resolve(save);
+        saveFile.resolve(save);
         await invalidateAll();
     };
 
