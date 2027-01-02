@@ -11,7 +11,6 @@
 
     const { Story } = defineMeta({
         title: "schedule/activity/personas",
-        excludeStories: ["pixieRegistered"],
         ...defaultView(),
     });
 
@@ -19,8 +18,8 @@
 
     const personasDay = findScheduleDay(hasPersonas);
 
-    const pixieRegistered = { persona: ["Pixie"] };
-    const pixieShown = { ...pixieRegistered, show_completed: true };
+    const pixieSave = { persona: ["Pixie"] };
+    const pixieShown = { ...pixieSave, show_completed: true };
     const atLevel7 = { player_level: 7 };
 
     const createParameters = (save) => {
@@ -34,7 +33,7 @@
         await userEvent.click(domSearch(canvasElement, "activity button"));
     };
 
-    export { createParameters, personasDay, pixieRegistered };
+    export { createParameters, personasDay, pixieSave };
 </script>
 
 <Story name="Default" asChild>
@@ -65,7 +64,7 @@
 
 <Story
     name="Pixie registered"
-    parameters={createParameters(pixieRegistered)}
+    parameters={createParameters(pixieSave)}
     asChild
 >
     <main>
@@ -75,7 +74,7 @@
 
 <Story
     name="Pixie registered, showing completed on its activity"
-    parameters={createParameters(pixieRegistered)}
+    parameters={createParameters(pixieSave)}
     play={showAcquired}
     asChild
 >

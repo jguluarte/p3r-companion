@@ -33,11 +33,12 @@
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
 
-    export const personaPage = {
+    const personaPage = {
         route: { id: "/personas/[name]" },
         data: { timeline, personas },
     };
-    export { renderPage, detailPage, loadGame };
+
+    export { personaPage, renderPage, detailPage, loadGame };
 
     const atLevel6 = { save: { player_level: 6, persona: [] } };
     const atLevel7 = { save: { player_level: 7 } };
@@ -88,12 +89,6 @@
 
     const { Story } = defineMeta({
         title: "personas/detail",
-        excludeStories: [
-            "personaPage",
-            "renderPage",
-            "detailPage",
-            "loadGame",
-        ],
         component: PersonaDetail,
         render: renderPage,
         beforeEach: loadGame,

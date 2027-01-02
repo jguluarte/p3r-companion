@@ -18,8 +18,8 @@
     } from "@components/stories/test-case.js";
 
     import {
+        pixieSave,
         personasDay,
-        pixieRegistered,
         createParameters,
     } from "./ActivityPersonas.stories.svelte";
 
@@ -147,7 +147,7 @@
         tags: ["!test"],
         render: renderDay,
         decorators: [defaultViewport],
-        ...defaultView(createParameters(pixieRegistered)),
+        ...defaultView(createParameters(pixieSave)),
     });
 </script>
 
