@@ -29,7 +29,7 @@
     const byLevel = (first, second) => first.level - second.level;
 
     const findEarliestPersona = (arcana) =>
-        [...page.data.personas.values()]
+        [...personas.values()]
             .filter((persona) => persona.arcana === arcana)
             .toSorted(byLevel)[0];
 
@@ -121,7 +121,7 @@
 <Story name="Choosing Fusion" play={chooseFusion} />
 
 <Story
-    name="Choosing Fusion, persona.isSpecialFusion;"
+    name="Choosing Fusion, blackFrost.isSpecialFusion;"
     args={{ name: fixture.blackFrost.name }}
     beforeEach={prepareRecipes}
     play={chooseFusion}
