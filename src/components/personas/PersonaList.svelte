@@ -1,19 +1,16 @@
 <script>
     import { RESISTIBLE_ELEMENT } from "@constants";
-    import { OptionalColumns } from "@js/optional_columns.js";
 
     import Persona from "./PersonaListEntry.svelte";
 
     let { personas, search } = $props();
-
-    const optionalColumns = new OptionalColumns("tags", "arcana", "affinities");
 </script>
 
-<persona-list {@attach optionalColumns.dropToFit}>
+<persona-list>
     <columns>
         <level>Lvl</level>
         <heading>Persona</heading>
-        <arcana>Arcana</arcana>
+        <arcana><heading>Arcana</heading></arcana>
 
         <elemental-affinities>
             {#each Object.values(RESISTIBLE_ELEMENT) as element (element)}

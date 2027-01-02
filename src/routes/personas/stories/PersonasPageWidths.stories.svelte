@@ -56,6 +56,7 @@
     const omoikane = findPersona("Omoikane");
     const onmoraki = findPersona("Onmoraki");
     const pisaca = findPersona("Pisaca");
+    const inugami = findPersona("Inugami");
     const kaguya = findPersona("Kaguya");
 
     class PersonaListTestCase extends TestCase {
@@ -190,7 +191,7 @@
         }
 
         async test_arcana_is_under_its_heading() {
-            const heading = domSearch(this.list, "columns arcana");
+            const heading = domSearch(this.list, "columns arcana heading");
 
             for (const { name, arcana } of this.personas) {
                 await this.subTest(name.textContent, async () => {
@@ -243,7 +244,7 @@
         }
 
         async test_arcana_is_not_drawn() {
-            const heading = domSearch(this.list, "columns arcana");
+            const heading = domSearch(this.list, "columns arcana heading");
 
             await expect(heading).not.toBeVisible();
 
@@ -272,7 +273,7 @@
         }
 
         async test_arcana_returns_while_pisaca_is_not_listed() {
-            const heading = domSearch(this.list, "columns arcana");
+            const heading = domSearch(this.list, "columns arcana heading");
 
             await userEvent.type(this.searchBox, omoikane.name);
 
@@ -313,7 +314,7 @@
         }
 
         get name() {
-            return domSearch(this.element, "name");
+            return domSearch(this.element, "name a");
         }
 
         get card() {
@@ -337,7 +338,7 @@
         }
 
         get arcana() {
-            return domSearch(this.element, "arcana");
+            return domSearch(this.element, "arcana name");
         }
 
         get tag() {
@@ -418,6 +419,14 @@
     parameters={everyDLCPersonaShown}
     beforeEach={prepareGame({ personas: [arsene, omoikane, pisaca] })}
     play={storyTest(ArcanaReturnsTestCase)}
+/>
+
+<Story
+    name="iPhone, the widest Arcana name"
+    tags={["!dev", "iPhone"]}
+    globals={viewportFor("iphone14pro")}
+    beforeEach={prepareGame({ personas: [inugami] })}
+    play={storyTest(ArcanaTestCase)}
 />
 
 <Story

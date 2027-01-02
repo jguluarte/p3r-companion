@@ -120,7 +120,7 @@ describe("a Persona's entry", () => {
     test("names its Arcana with no card beside it", () => {
         const arcana = renderEntry(fixture.pixie).querySelector("arcana");
 
-        expect(arcana.children).toHaveLength(0);
+        expect(childNames(arcana)).toEqual(new Set(["name"]));
     });
 
     test("links its name to its page", () => {
@@ -132,19 +132,18 @@ describe("a Persona's entry", () => {
         expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
     });
 
-    test("has its card, level, name and traits", () => {
+    test("has its card, level, Arcana, name, affinities and tags", () => {
         const entry = renderEntry(fixture.pixie);
 
         expect(childNames(entry)).toEqual(
-            new Set(["compendium-card", "level", "name", "traits"]),
-        );
-    });
-
-    test("has its Arcana, tags and affinities as its traits", () => {
-        const traits = renderEntry(fixture.pixie).querySelector("traits");
-
-        expect(childNames(traits)).toEqual(
-            new Set(["arcana", "tags", "elemental-affinities"]),
+            new Set([
+                "compendium-card",
+                "level",
+                "arcana",
+                "name",
+                "elemental-affinities",
+                "tags",
+            ]),
         );
     });
 
