@@ -99,8 +99,8 @@
 
         {#if useWideLayout}
             <version>
-                <name>{copy ? "Compendium" : "Default"}</name>
                 {@render controls()}
+                <name>{copy ? "Compendium" : "Default"}</name>
             </version>
 
             <Stats {persona} />

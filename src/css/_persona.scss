@@ -280,12 +280,30 @@ main {
                 }
 
                 version {
-                    display: grid;
-                    grid-template-rows: auto $icon-size;
-                    gap: $line-gap;
+                    display: flex;
+                    align-items: end;
+                    gap: $gap;
+                    height: 2 * $icon-size + $gap;
                     margin-block: $group-gap $stats-gap;
 
                     @include field-label;
+                    line-height: $icon-size;
+                }
+
+                controls {
+                    $press-between: math.div($gap, 2);
+                    $press-outside: $touch-target - $icon-size - $press-between;
+
+                    flex-direction: column;
+                    gap: $gap;
+
+                    .save::before {
+                        inset-block: (-$press-outside) (-$press-between);
+                    }
+
+                    .cancel::before {
+                        inset-block: (-$press-between) (-$press-outside);
+                    }
                 }
             }
 
@@ -321,7 +339,6 @@ main {
                 }
 
                 controls {
-                    flex-direction: row-reverse;
                     align-self: center;
                 }
 
@@ -369,21 +386,35 @@ main {
                     $item-size: 18px;
                     $label-size: $font-size-compact;
 
-                    $controls-width: 2 * $icon-size + $icon-gap;
+                    $gear-width: $icon-size + $header-gap;
+                    $save-width: $icon-size + $icon-gap;
 
                     profile {
                         display: flex;
+                        flex: auto;
                         flex-wrap: wrap;
 
                         &:has(controls) {
                             flex: 1;
                             position: relative;
-                            padding-right: $controls-width + $header-gap;
+                            padding-right: $gear-width;
 
                             value {
                                 min-width: 3 * $segment-width;
                             }
                         }
+
+                        &:has(.edit) level {
+                            margin-right: $save-width;
+                        }
+
+                        &:has(.save) {
+                            padding-right: $gear-width + $save-width;
+                        }
+                    }
+
+                    level {
+                        flex-grow: 1;
                     }
 
                     arcana {

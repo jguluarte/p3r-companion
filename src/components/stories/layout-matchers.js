@@ -6,6 +6,13 @@ const WORD_WITH_ITS_HYPHEN = /[^\s-]+-?/g;
 
 const px = (length) => `${Math.abs(length).toFixed(1)}px`;
 
+function describeOffset(fromLeft, fromTop) {
+    const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
+    const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
+
+    return `${across} and ${down}`;
+}
+
 class Point {
     constructor(x, y) {
         this.x = x;
@@ -313,18 +320,16 @@ expect.extend({
         };
     },
 
-    toBeAt(element, place) {
+    toBeInSamePlaceAs(element, place) {
         const box = new Box(element);
 
         const fromLeft = box.left - place.left;
         const fromTop = box.top - place.top;
-
-        const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
-        const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
+        const offset = describeOffset(fromLeft, fromTop);
 
         return {
             pass: Math.hypot(fromLeft, fromTop) <= HALF_PIXEL,
-            message: () => `${box.name} is ${across} and ${down} its place`,
+            message: () => `${box.name} is ${offset} its place`,
         };
     },
 
@@ -392,12 +397,8 @@ expect.extend({
         const coversTopEdge = box.top < top && top < box.bottom;
 
         const center = box.center();
-        const fromLeft = center.x - left;
-        const fromTop = center.y - top;
-
-        const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
-        const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
-        const place = `${across} and ${down} ${otherBox.name}'s top left`;
+        const offset = describeOffset(center.x - left, center.y - top);
+        const place = `${offset} ${otherBox.name}'s top left`;
 
         return {
             pass: coversLeftEdge && coversTopEdge,

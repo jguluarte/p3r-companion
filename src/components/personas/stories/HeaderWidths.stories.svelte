@@ -180,6 +180,12 @@
         async test_profile_fits_on_one_line() {
             await expect(this.header.profile).not.toBeWrapped();
         }
+
+        async test_heart_item_is_at_the_right_edge() {
+            const { element, heartItem } = this.header;
+
+            await expect(heartItem).rightAlignedWith(element);
+        }
     }
 
     // FIXME: on the wide card the longest heart item takes two lines. Expect it
@@ -221,6 +227,7 @@
             const element = domSearch(this.canvasElement, "identity > header");
 
             this.header = new Header(element);
+            this.tabs = domSearch(this.canvasElement, "main > persona > tablist");
             this.stats = domSearch(this.canvasElement, "stats");
 
             const { card, name, arcana, level, heartItem } = this.header;
@@ -232,8 +239,9 @@
                 arcana: arcana.getBoundingClientRect(),
                 level: level.getBoundingClientRect(),
                 heartItem: heartItem.getBoundingClientRect(),
-                stats: this.stats.getBoundingClientRect(),
                 gear: gear.getBoundingClientRect(),
+                tabs: this.tabs.getBoundingClientRect(),
+                stats: this.stats.getBoundingClientRect(),
             };
 
             await userEvent.click(gear);
@@ -242,27 +250,33 @@
             this.cancel = domSearch(this.canvasElement, ".cancel");
         }
 
-        async test_nothing_moves_when_editing_starts() {
-            const { beforeEditing, header, stats } = this;
-
-            await expect(header.card).toBeAt(beforeEditing.card);
-            await expect(header.name).toBeAt(beforeEditing.name);
-            await expect(header.arcana).toBeAt(beforeEditing.arcana);
-            await expect(header.level).toBeAt(beforeEditing.level);
-            await expect(header.heartItem).toBeAt(beforeEditing.heartItem);
-            await expect(stats).toBeAt(beforeEditing.stats);
+        get heartItemPlace() {
+            return this.beforeEditing.heartItem;
         }
 
-        async test_save_takes_the_place_of_the_gear() {
-            await expect(this.save).toBeAt(this.beforeEditing.gear);
+        async test_heart_item_moves_only_for_save() {
+            const { header, heartItemPlace } = this;
+
+            await expect(header.heartItem).toBeInSamePlaceAs(heartItemPlace);
+        }
+
+        async test_nothing_else_moves_when_editing_starts() {
+            const { beforeEditing, header, tabs, stats } = this;
+
+            await expect(header.card).toBeInSamePlaceAs(beforeEditing.card);
+            await expect(header.name).toBeInSamePlaceAs(beforeEditing.name);
+            await expect(header.arcana).toBeInSamePlaceAs(beforeEditing.arcana);
+            await expect(header.level).toBeInSamePlaceAs(beforeEditing.level);
+            await expect(tabs).toBeInSamePlaceAs(beforeEditing.tabs);
+            await expect(stats).toBeInSamePlaceAs(beforeEditing.stats);
+        }
+
+        async test_cancel_takes_the_place_of_the_gear() {
+            await expect(this.cancel).toBeInSamePlaceAs(this.beforeEditing.gear);
         }
 
         async test_page_fits_the_screen() {
             await expect(document.documentElement).not.toOverflow();
-        }
-
-        async test_cancel_is_beside_save() {
-            await expect(this.cancel).toBeAdjacentTo(this.save);
         }
 
         async test_save_and_cancel_can_be_pressed() {
@@ -281,12 +295,44 @@
         }
     }
 
+    class NarrowerThanComputerEditingTestCase extends EditingTestCase {
+        async test_save_is_left_of_cancel() {
+            await expect(this.cancel).toBeAdjacentTo(this.save);
+            await expect(this.cancel).toBeRightOf(this.save);
+        }
+    }
+
+    class iPadEditingTestCase extends NarrowerThanComputerEditingTestCase {
+        async test_gear_and_cancel_are_at_the_right_edge() {
+            const { beforeEditing, cancel, tabs } = this;
+
+            await expect(beforeEditing.gear.right).toBeCloseTo(
+                beforeEditing.tabs.right,
+            );
+            await expect(cancel).rightAlignedWith(tabs);
+        }
+    }
+
+    class iPadPushedHeartItemTestCase extends iPadEditingTestCase {
+        get heartItemPlace() {
+            const { gear, heartItem } = this.beforeEditing;
+            const saveWidth = gear.left - this.save.getBoundingClientRect().left;
+
+            return { left: heartItem.left - saveWidth, top: heartItem.top };
+        }
+    }
+
     class ComputerEditingTestCase extends EditingTestCase {
-        async test_version_is_above_save() {
+        async test_save_is_lined_up_above_cancel() {
+            await expect(this.cancel).toBeBelow(this.save);
+            await expect(this.cancel).alignedWith(this.save);
+        }
+
+        async test_version_is_right_of_cancel() {
             const version = domSearch(this.canvasElement, "version > name");
 
-            await expect(this.save).toBeBelow(version);
-            await expect(this.save).leftAlignedWith(version);
+            await expect(version).toBeAdjacentTo(this.cancel);
+            await expect(version).toBeRightOf(this.cancel);
         }
     }
 
@@ -301,7 +347,7 @@
 
         async test_biggest_gap_is_above_the_version() {
             const { name, arcana, level, heartItem } = this.header;
-            const version = domSearch(this.canvasElement, "version > name");
+            const version = domSearch(this.canvasElement, "version");
             const gear = domSearch(this.canvasElement, ".edit");
             const stats = domSearch(this.canvasElement, "stats");
 
@@ -310,7 +356,6 @@
             await expect(measureGap(name, arcana)).toBeLessThan(versionGap);
             await expect(measureGap(arcana, level)).toBeLessThan(versionGap);
             await expect(measureGap(level, heartItem)).toBeLessThan(versionGap);
-            await expect(measureGap(version, gear)).toBeLessThan(versionGap);
             await expect(measureGap(gear, stats)).toBeLessThan(versionGap);
         }
     }
@@ -471,7 +516,7 @@
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={{ save: buildSave(fixture.jackFrost) }}
-    play={storyTest(EditingTestCase)}
+    play={storyTest(NarrowerThanComputerEditingTestCase)}
 />
 
 <Story
@@ -479,7 +524,7 @@
     tags={["iPadPortrait"]}
     globals={viewportFor("ipad11p")}
     parameters={{ save: buildSave(fixture.jackFrost) }}
-    play={storyTest(EditingTestCase)}
+    play={storyTest(iPadPushedHeartItemTestCase)}
 />
 
 <Story
@@ -495,7 +540,7 @@
     globals={viewportFor("iphone14pro")}
     args={{ name: longestHeartItem.name }}
     parameters={{ save: buildSave(longestHeartItem) }}
-    play={storyTest(EditingTestCase)}
+    play={storyTest(NarrowerThanComputerEditingTestCase)}
 />
 
 <Story
@@ -504,5 +549,5 @@
     globals={viewportFor("ipad11p")}
     args={{ name: longestName.name }}
     parameters={{ save: buildSave(longestName) }}
-    play={storyTest(EditingTestCase)}
+    play={storyTest(iPadEditingTestCase)}
 />

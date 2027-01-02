@@ -588,7 +588,7 @@ describe("editing a Persona's level from its page", () => {
         expect(queryButton("Edit")).toBeNull();
     });
 
-    test("puts Save and Cancel in the gear's place", async () => {
+    test("swaps the gear for Save and Cancel", async () => {
         register(fixture.jackFrost);
         renderPage(fixture.jackFrost);
 
