@@ -1,12 +1,16 @@
-import { SvelteSet } from "svelte/reactivity";
+import { SavedSet } from "./merge.js";
 
 export class Activities {
     #ids;
     #save;
 
     constructor(ids, save) {
-        this.#ids = new SvelteSet(ids);
+        this.#ids = new SavedSet(ids);
         this.#save = save;
+    }
+
+    merge(cloudIds, lastCloudIds) {
+        this.#ids.merge(cloudIds, lastCloudIds);
     }
 
     isCompleted(activity) {

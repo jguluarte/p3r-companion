@@ -1,7 +1,7 @@
 <script>
     import { LOCALE, DATE_TIME } from "@constants";
 
-    let { conflict, load } = $props();
+    let { conflict, resolve } = $props();
 
     const timeText = (save) => {
         return new Date(save.last_modified).toLocaleString(LOCALE, DATE_TIME);
@@ -12,17 +12,23 @@
     <time datetime={save.last_modified}>{timeText(save)}</time>
 {/snippet}
 
+{#snippet level(save)}
+    <button onclick={() => resolve(save.player_level)}>
+        Level {save.player_level}
+    </button>
+{/snippet}
+
 <overlay></overlay>
 
 <save-conflict>
-    <header>Pick which save to load</header>
+    <header>Which level are you?</header>
 
     <save>
         <last-saved>
             Last local save: {@render lastModified(conflict.local)}
         </last-saved>
 
-        <button onclick={() => load(conflict.local)}>Local save</button>
+        {@render level(conflict.local)}
     </save>
 
     <save>
@@ -30,6 +36,6 @@
             Last cloud save: {@render lastModified(conflict.cloud)}
         </last-saved>
 
-        <button onclick={() => load(conflict.cloud)}>Cloud save</button>
+        {@render level(conflict.cloud)}
     </save>
 </save-conflict>

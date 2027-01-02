@@ -56,6 +56,43 @@ describe("the activities", () => {
     });
 });
 
+describe("the activities merged with another device's", () => {
+    test("hold one completed there", () => {
+        const activities = new Activities([], vi.fn());
+
+        activities.merge([buyTakoyaki.id], []);
+
+        expect(activities.ids).toEqual([buyTakoyaki.id]);
+    });
+
+    test("let one go that's uncompleted there", () => {
+        const completed = [buyTakoyaki.id, stayAwake.id];
+        const activities = new Activities(completed, vi.fn());
+
+        activities.merge([stayAwake.id], completed);
+
+        expect(activities.ids).toEqual([stayAwake.id]);
+    });
+
+    test("leave out one that's uncompleted here", () => {
+        const completed = [buyTakoyaki.id, stayAwake.id];
+        const activities = new Activities([stayAwake.id], vi.fn());
+
+        activities.merge(completed, completed);
+
+        expect(activities.ids).toEqual([stayAwake.id]);
+    });
+
+    test("aren't saved", () => {
+        const save = vi.fn();
+        const activities = new Activities([], save);
+
+        activities.merge([buyTakoyaki.id], []);
+
+        expect(save).not.toHaveBeenCalled();
+    });
+});
+
 describe("a Social Bond's rank", () => {
     const rankUps = [foolRank1, foolRank2];
 

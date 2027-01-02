@@ -100,6 +100,27 @@ describe("switching all owned DLC", () => {
     });
 });
 
+describe("all owned DLC merged with another device's", () => {
+    const off = { owned_dlc: [], has_all_dlc: false };
+    const on = { owned_dlc: [], has_all_dlc: true };
+
+    test("is on once it's switched on there", () => {
+        const ownedDLC = new OwnedDLC(off);
+
+        ownedDLC.merge(on, off);
+
+        expect(ownedDLC.hasAll).toBe(true);
+    });
+
+    test("stays on when it's switched on here", () => {
+        const ownedDLC = new OwnedDLC(on);
+
+        ownedDLC.merge(off, off);
+
+        expect(ownedDLC.hasAll).toBe(true);
+    });
+});
+
 describe("owned DLC saved before all could be owned", () => {
     test("don't have all", () => {
         const ownedDLC = new OwnedDLC({ owned_dlc: [dlc.id] });

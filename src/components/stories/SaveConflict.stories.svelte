@@ -16,8 +16,11 @@
     const lastNight = new Date(2026, 11, 22, 23, 40).toISOString();
     const thisMorning = new Date(2026, 11, 23, 8, 5).toISOString();
 
-    const save = { last_modified: lastNight };
-    const conflictingSave = { last_modified: thisMorning };
+    const save = { player_level: 8, last_modified: lastNight };
+    const conflictingSave = {
+        player_level: 9,
+        last_modified: thisMorning,
+    };
 
     const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
 

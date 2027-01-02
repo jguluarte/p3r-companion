@@ -4,12 +4,12 @@ import * as schema from "./schema.js";
 import { OwnedDLC } from "./owned_dlc.svelte.js";
 import { Compendium } from "./compendium.js";
 import { Activities } from "./activities.js";
-import { SvelteSet } from "svelte/reactivity";
+import { SavedSet, mergeBoolean } from "./merge.js";
 
 // A save stored by an earlier version of the page names its fields
 // registered, completed and savedAt
-const parseSave = ({ registered, completed, savedAt, ...save }) => {
-    return schema.Save.parse({
+const parseSave = ({ registered, completed, savedAt, ...save }, Save) => {
+    return Save.parse({
         persona: registered,
         log: completed,
         last_modified: savedAt,
@@ -17,57 +17,12 @@ const parseSave = ({ registered, completed, savedAt, ...save }) => {
     });
 };
 
-const isSameSet = (list, other) => {
-    return new Set(list).symmetricDifference(new Set(other)).size === 0;
+const hasChange = (save, lastCloudSave) => {
+    return save?.last_modified !== lastCloudSave?.last_modified;
 };
 
-const hasAllDLC = (save) => save.has_all_dlc ?? false;
-
-const playerLevel = (save) => save?.player_level ?? MIN_LEVEL;
-
-const isSameSave = (save, other) => {
-    const isSameCompendium = isSameSet(save.persona, other.persona);
-    const isSameCompleted = isSameSet(save.log, other.log);
-    const isSameGiven = isSameSet(save.given_answers, other.given_answers);
-    const isSameOwnedDLC =
-        isSameSet(save.owned_dlc, other.owned_dlc) &&
-        hasAllDLC(save) === hasAllDLC(other);
-    const isSameLevel = playerLevel(save) === playerLevel(other);
-
-    return (
-        isSameCompendium &&
-        isSameCompleted &&
-        isSameGiven &&
-        isSameOwnedDLC &&
-        isSameLevel
-    );
-};
-
-const lastModified = (save) => new Date(save.last_modified);
-
-const hasChange = (save, refreshTimestamp) => {
-    return save.last_modified !== refreshTimestamp;
-};
-
-const isNewer = (local, cloud) => {
-    if (!local) return false;
-    if (!cloud) return true;
-    if (!hasChange(local, local.refresh_timestamp)) return false;
-    if (!hasChange(cloud, local.refresh_timestamp)) return true;
-
-    return lastModified(local) > lastModified(cloud);
-};
-
-const hasConflict = (local, cloud) => {
-    if (!local || !cloud) return false;
-    if (!hasChange(local, local.refresh_timestamp)) return false;
-    if (!hasChange(cloud, local.refresh_timestamp)) return false;
-
-    return !isSameSave(local, cloud);
-};
-
-const addRefreshTimestamp = (save, cloud) => {
-    return { ...save, refresh_timestamp: cloud.last_modified };
+const addLastCloudSave = (save, cloud) => {
+    return { ...save, last_cloud_save: cloud };
 };
 
 export class Device {
@@ -76,7 +31,7 @@ export class Device {
     read() {
         const saved = JSON.parse(localStorage.getItem(Device.#key));
 
-        return saved ? parseSave(saved) : null;
+        return saved ? parseSave(saved, schema.LocalSave) : null;
     }
 
     write(save) {
@@ -141,7 +96,9 @@ export class Account {
             throw new Error("The account answered from its cache");
         }
 
-        return snapshot.exists ? parseSave(snapshot.data()) : null;
+        if (!snapshot.exists) return null;
+
+        return parseSave(snapshot.data(), schema.Save);
     }
 
     read() {
@@ -158,8 +115,12 @@ export class GivenAnswers {
     #save;
 
     constructor(ids, save) {
-        this.#ids = new SvelteSet(ids);
+        this.#ids = new SavedSet(ids);
         this.#save = save;
+    }
+
+    merge(cloudIds, lastCloudIds) {
+        this.#ids.merge(cloudIds, lastCloudIds);
     }
 
     isGiven(answer) {
@@ -186,8 +147,26 @@ export class Player {
     #save;
 
     constructor(saved, save) {
-        this.#level = $state(playerLevel(saved));
+        this.#level = $state(saved?.player_level ?? MIN_LEVEL);
         this.#save = save;
+    }
+
+    hasConflict(cloud, lastCloudSave) {
+        const level = cloud.player_level;
+        const lastCloudLevel = lastCloudSave?.player_level;
+
+        const isSame = level === this.#level;
+        const hasChangedHere = this.#level !== lastCloudLevel;
+        const hasChangedInCloud = level !== lastCloudLevel;
+
+        return !isSame && hasChangedHere && hasChangedInCloud;
+    }
+
+    merge(cloud, lastCloudSave) {
+        const level = cloud.player_level;
+        const hasChangedInCloud = level !== lastCloudSave?.player_level;
+
+        if (hasChangedInCloud) this.#level = level;
     }
 
     get level() {
@@ -219,6 +198,18 @@ export class SpoilerSettings {
         this.#shouldShowBondRewards = $state(saved?.show_bond_rewards ?? false);
         this.#shouldShowDLCPersonas = $state(saved?.show_dlc_personas ?? false);
         this.#save = save;
+    }
+
+    merge(cloud, lastCloudSave) {
+        const { saved } = this;
+        const merge = (name) =>
+            mergeBoolean(saved[name], cloud[name], lastCloudSave?.[name]);
+
+        this.#shouldShowAll = merge("show_all");
+        this.#shouldShowAllPersonas = merge("show_all_personas");
+        this.#shouldShowAllSocial = merge("show_all_social");
+        this.#shouldShowBondRewards = merge("show_bond_rewards");
+        this.#shouldShowDLCPersonas = merge("show_dlc_personas");
     }
 
     get shouldShowAll() {
@@ -287,6 +278,15 @@ export class Settings {
         this.#save = save;
     }
 
+    merge(cloud, lastCloudSave) {
+        this.#shouldShowCompleted = mergeBoolean(
+            this.#shouldShowCompleted,
+            cloud.show_completed,
+            lastCloudSave?.show_completed,
+        );
+        this.spoilers.merge(cloud, lastCloudSave);
+    }
+
     get shouldShowCompleted() {
         return this.#shouldShowCompleted;
     }
@@ -306,6 +306,7 @@ export class Settings {
 
 export class SaveFile {
     #save;
+    #sentSave;
     #conflictingSave;
     #lastWrite = Promise.resolve();
 
@@ -333,20 +334,13 @@ export class SaveFile {
         const local = device.read();
         const cloud = account?.saved;
 
-        if (hasConflict(local, cloud)) {
-            return new SaveFile({
-                save: local,
-                device,
-                account,
-                conflictingSave: cloud,
-            });
-        }
-
-        const newer = isNewer(local, cloud) ? local : cloud;
-        const save = cloud ? addRefreshTimestamp(newer, cloud) : newer;
+        const hasLocalChange = hasChange(local, local?.last_cloud_save);
+        const shouldLoadCloud = cloud && !hasLocalChange;
+        const save = shouldLoadCloud ? addLastCloudSave(cloud, cloud) : local;
         const saveFile = new SaveFile({ save, device, account });
 
-        if (cloud) device.write(save);
+        if (shouldLoadCloud) device.write(save);
+        if (cloud) saveFile.#merge(cloud);
         if (save) saveFile.#queueCloudSave();
 
         return saveFile;
@@ -358,11 +352,46 @@ export class SaveFile {
         return { local: this.#save, cloud: this.#conflictingSave };
     }
 
-    resolve(save) {
-        this.#device.write(addRefreshTimestamp(save, this.#conflictingSave));
+    resolve(level) {
+        this.#mergeOtherParts(this.#conflictingSave);
+        this.#conflictingSave = null;
+        this.player.level = level;
+    }
+
+    #merge(cloud) {
+        const { last_cloud_save } = this.#save;
+
+        if (!hasChange(cloud, last_cloud_save)) return;
+
+        if (this.player.hasConflict(cloud, last_cloud_save)) {
+            this.#conflictingSave = cloud;
+            return;
+        }
+
+        this.player.merge(cloud, last_cloud_save);
+        this.#mergeOtherParts(cloud);
+        this.#writeToDevice();
+    }
+
+    #mergeOtherParts(cloud) {
+        const { last_cloud_save } = this.#save;
+        const { persona, log, given_answers } = cloud;
+
+        this.compendium.merge(persona, last_cloud_save?.persona);
+        this.activities.merge(log, last_cloud_save?.log);
+        this.answers.merge(given_answers, last_cloud_save?.given_answers);
+        this.dlc.merge(cloud, last_cloud_save);
+        this.settings.merge(cloud, last_cloud_save);
+
+        this.#save = addLastCloudSave(this.#save, cloud);
     }
 
     #write = () => {
+        this.#writeToDevice();
+        this.#queueCloudSave();
+    };
+
+    #writeToDevice() {
         this.#save = {
             persona: this.compendium.personas,
             log: this.activities.ids,
@@ -371,12 +400,11 @@ export class SaveFile {
             ...this.player.saved,
             ...this.settings.saved,
             last_modified: now(),
-            refresh_timestamp: this.#save?.refresh_timestamp ?? null,
+            last_cloud_save: this.#save?.last_cloud_save ?? null,
         };
 
         this.#device?.write(this.#save);
-        this.#queueCloudSave();
-    };
+    }
 
     #queueCloudSave() {
         if (!this.#account) return;
@@ -388,19 +416,22 @@ export class SaveFile {
 
     async #cloudSave() {
         if (this.conflict) return;
-        if (!hasChange(this.#save, this.#save.refresh_timestamp)) return;
+        if (!hasChange(this.#save, this.#save.last_cloud_save)) return;
 
         const cloud = await this.#account.read();
-        const local = this.#save;
 
-        if (hasConflict(local, cloud)) {
-            this.#conflictingSave = cloud;
-            return;
+        // A write can reach the cloud though its answer is lost
+        if (!hasChange(cloud, this.#sentSave)) {
+            this.#save = addLastCloudSave(this.#save, cloud);
         }
 
-        await this.#account.write(local);
+        if (cloud) this.#merge(cloud);
+        if (this.conflict) return;
 
-        this.#save = addRefreshTimestamp(this.#save, local);
+        this.#sentSave = schema.Save.parse(this.#save);
+        await this.#account.write(this.#sentSave);
+
+        this.#save = addLastCloudSave(this.#save, this.#sentSave);
         this.#device.write(this.#save);
     }
 

@@ -1,4 +1,4 @@
-import { SvelteSet } from "svelte/reactivity";
+import { SavedSet, mergeBoolean } from "./merge.js";
 
 export class OwnedDLC {
     #ids;
@@ -6,9 +6,18 @@ export class OwnedDLC {
     #save;
 
     constructor(saved, save) {
-        this.#ids = new SvelteSet(saved?.owned_dlc);
+        this.#ids = new SavedSet(saved?.owned_dlc);
         this.#hasAll = $state(saved?.has_all_dlc ?? false);
         this.#save = save;
+    }
+
+    merge(cloud, lastCloudSave) {
+        this.#ids.merge(cloud.owned_dlc, lastCloudSave?.owned_dlc);
+        this.#hasAll = mergeBoolean(
+            this.#hasAll,
+            cloud.has_all_dlc,
+            lastCloudSave?.has_all_dlc,
+        );
     }
 
     has(dlc) {
