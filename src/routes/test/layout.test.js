@@ -51,6 +51,22 @@ describe("the page", () => {
         expect(main.hasAttribute("inert")).toBe(false);
     });
 
+    test("refreshes its save once its tab is back in front", () => {
+        const saveFile = new SaveFile();
+        const refresh = vi.spyOn(saveFile, "refresh");
+        const visibility = vi.spyOn(document, "visibilityState", "get");
+
+        renderLayout(saveFile);
+
+        visibility.mockReturnValue("hidden");
+        document.dispatchEvent(new Event("visibilitychange"));
+        expect(refresh).not.toHaveBeenCalled();
+
+        visibility.mockReturnValue("visible");
+        document.dispatchEvent(new Event("visibilitychange"));
+        expect(refresh).toHaveBeenCalledOnce();
+    });
+
     test("is given the header's height to sit below", () => {
         const offsetHeight = vi.spyOn(
             HTMLElement.prototype,
