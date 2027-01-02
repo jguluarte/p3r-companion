@@ -1,6 +1,7 @@
 <script>
     import { page } from "$app/state";
     import { MediaQuery } from "svelte/reactivity";
+    import { beforeNavigate } from "$app/navigation";
 
     import { MAX_LEVEL } from "@constants";
     import { widerThan } from "@js/widths.js";
@@ -23,12 +24,12 @@
     const copy = $derived(compendium.get(persona));
     const level = $derived((copy ?? persona).level);
 
-    // Back to null when `copy` changes: another Persona's page, or this one
-    // un-registered
-    let draft = $derived(copy && null);
+    let draft = $state(null);
 
     const edit = () => draft = new PersonaCopy(copy);
     const cancel = () => draft = null;
+
+    beforeNavigate(cancel);
 
     function save() {
         compendium.update(persona, draft);

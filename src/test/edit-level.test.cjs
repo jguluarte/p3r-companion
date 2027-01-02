@@ -44,4 +44,30 @@ test.describe("editing a registered Persona's level", () => {
         await expect(settings).toBeHidden();
         await expect(page.getByRole("button", { name: "Save" })).toBeVisible();
     });
+
+    test.describe("then opening a recipe's ingredient", () => {
+        test.beforeEach(async ({ page }) => {
+            const fusion = page.getByRole("tabpanel", { name: "Fusion" });
+            const ingredient = fusion.locator("pair").getByRole("link").first();
+
+            await page.getByRole("tab", { name: "Fusion" }).click();
+            await ingredient.click();
+            await expect(page).not.toHaveTitle(/^Jack Frost/);
+        });
+
+        test("shows the ingredient with no draft", async ({ page }) => {
+            const level = page.locator("identity level value");
+
+            await expect(level).toBeVisible();
+        });
+
+        test("has no draft on the way back", async ({ page }) => {
+            await page.goBack();
+
+            const edit = page.getByRole("button", { name: "Edit" });
+
+            await expect(page).toHaveTitle(/^Jack Frost/);
+            await expect(edit).toBeVisible();
+        });
+    });
 });

@@ -680,41 +680,6 @@ describe("editing a Persona's level from its page", () => {
 
         expect(queryButton("Save")).toBeTruthy();
     });
-
-    test("ends on another Persona's page", async () => {
-        register(fixture.jackFrost, fixture.omoikane);
-
-        const { rerender } = renderPage(fixture.jackFrost);
-
-        await press("Edit");
-        await rerender({ persona: fixture.omoikane });
-
-        expect(queryButton("Edit")).toBeTruthy();
-    });
-
-    test("ends once the Persona is unregistered", async () => {
-        register(fixture.jackFrost);
-
-        const detail = renderDetail(fixture.jackFrost);
-
-        await press("Edit");
-        page.data.game.compendium.unregister(fixture.jackFrost);
-        await tick();
-
-        expect(readLevel(detail)).toBe("8");
-    });
-
-    test("ends when the page is left", async () => {
-        register(fixture.jackFrost);
-
-        const { unmount } = renderPage(fixture.jackFrost);
-
-        await press("Edit");
-        unmount();
-        renderPage(fixture.jackFrost);
-
-        expect(queryButton("Edit")).toBeTruthy();
-    });
 });
 
 describe("the version on a Persona's card, in the wide layout", () => {
