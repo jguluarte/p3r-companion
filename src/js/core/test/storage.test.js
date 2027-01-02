@@ -1252,6 +1252,22 @@ describe("a page left open", () => {
             expect(doc.set).not.toHaveBeenCalled();
         });
 
+        test("sends a change made while that save is read", async () => {
+            const firstRead = Promise.withResolvers();
+
+            doc.get.mockReturnValueOnce(firstRead.promise);
+            saveFile.sync();
+            await vi.waitFor(() => expect(doc.get).toHaveBeenCalledOnce());
+            saveFile.activities.complete(stayAwake);
+            firstRead.resolve(snapshot(otherDeviceSave));
+            await flushPromises();
+
+            const { persona, log } = await readAccount();
+
+            expect(persona).toEqual(["Pixie", "Jack Frost"]);
+            expect(log).toEqual([stayAwake.id]);
+        });
+
         test.each([
             { fromCache: true, hasPendingWrites: false },
             { fromCache: false, hasPendingWrites: true },
