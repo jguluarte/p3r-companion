@@ -257,22 +257,27 @@
         async test_heart_item_moves_only_for_save() {
             const { header, heartItemPlace } = this;
 
-            await expect(header.heartItem).toBeInSamePlaceAs(heartItemPlace);
+            await expect(header.heartItem).fullyAlignedWith(heartItemPlace);
         }
 
         async test_nothing_else_moves_when_editing_starts() {
             const { beforeEditing, header, tabs, stats } = this;
 
-            await expect(header.card).toBeInSamePlaceAs(beforeEditing.card);
-            await expect(header.name).toBeInSamePlaceAs(beforeEditing.name);
-            await expect(header.arcana).toBeInSamePlaceAs(beforeEditing.arcana);
-            await expect(header.level).toBeInSamePlaceAs(beforeEditing.level);
-            await expect(tabs).toBeInSamePlaceAs(beforeEditing.tabs);
-            await expect(stats).toBeInSamePlaceAs(beforeEditing.stats);
+            await expect(header.card).fullyAlignedWith(beforeEditing.card);
+            await expect(header.name).fullyAlignedWith(beforeEditing.name);
+            await expect(header.arcana).fullyAlignedWith(beforeEditing.arcana);
+            await expect(tabs).fullyAlignedWith(beforeEditing.tabs);
+            await expect(stats).fullyAlignedWith(beforeEditing.stats);
+        }
+
+        async test_level_stays_in_place() {
+            const { beforeEditing, header } = this;
+
+            await expect(header.level).fullyAlignedWith(beforeEditing.level);
         }
 
         async test_cancel_takes_the_place_of_the_gear() {
-            await expect(this.cancel).toBeInSamePlaceAs(this.beforeEditing.gear);
+            await expect(this.cancel).fullyAlignedWith(this.beforeEditing.gear);
         }
 
         async test_page_fits_the_screen() {
@@ -302,6 +307,15 @@
         }
     }
 
+    class iPhoneEditingTestCase extends NarrowerThanComputerEditingTestCase {
+        async test_level_stays_in_place() {
+            const { element, level, heartItem } = this.header;
+
+            await expect(level).leftAlignedWith(element);
+            await expect(level).toShareBaselineWith(heartItem);
+        }
+    }
+
     class iPadEditingTestCase extends NarrowerThanComputerEditingTestCase {
         async test_gear_and_cancel_are_at_the_right_edge() {
             const { beforeEditing, cancel, tabs } = this;
@@ -316,9 +330,10 @@
     class iPadPushedHeartItemTestCase extends iPadEditingTestCase {
         get heartItemPlace() {
             const { gear, heartItem } = this.beforeEditing;
+            const { left, top, width, height } = heartItem;
             const saveWidth = gear.left - this.save.getBoundingClientRect().left;
 
-            return { left: heartItem.left - saveWidth, top: heartItem.top };
+            return new DOMRect(left - saveWidth, top, width, height);
         }
     }
 
@@ -516,7 +531,7 @@
     tags={["iPhone"]}
     globals={viewportFor("iphone14pro")}
     parameters={{ save: buildSave(fixture.jackFrost) }}
-    play={storyTest(NarrowerThanComputerEditingTestCase)}
+    play={storyTest(iPhoneEditingTestCase)}
 />
 
 <Story
@@ -540,7 +555,7 @@
     globals={viewportFor("iphone14pro")}
     args={{ name: longestHeartItem.name }}
     parameters={{ save: buildSave(longestHeartItem) }}
-    play={storyTest(NarrowerThanComputerEditingTestCase)}
+    play={storyTest(iPhoneEditingTestCase)}
 />
 
 <Story

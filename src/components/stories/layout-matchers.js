@@ -6,13 +6,6 @@ const WORD_WITH_ITS_HYPHEN = /[^\s-]+-?/g;
 
 const px = (length) => `${Math.abs(length).toFixed(1)}px`;
 
-function describeOffset(fromLeft, fromTop) {
-    const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
-    const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
-
-    return `${across} and ${down}`;
-}
-
 class Point {
     constructor(x, y) {
         this.x = x;
@@ -250,6 +243,24 @@ expect.extend({
         };
     },
 
+    fullyAlignedWith(element, place) {
+        const box = new Box(element);
+
+        const edges = ["left", "right", "top", "bottom"];
+        const isMissed = (edge) =>
+            Math.abs(box[edge] - place[edge]) > HALF_PIXEL;
+        const describeGap = (edge) =>
+            `${px(box[edge] - place[edge])} at the ${edge}`;
+
+        const missed = edges.filter(isMissed);
+        const gaps = missed.map(describeGap).join(", ");
+
+        return {
+            pass: !missed.length,
+            message: () => `${box.name} misses its place: ${gaps}`,
+        };
+    },
+
     leftAlignedWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
@@ -320,19 +331,6 @@ expect.extend({
         };
     },
 
-    toBeInSamePlaceAs(element, place) {
-        const box = new Box(element);
-
-        const fromLeft = box.left - place.left;
-        const fromTop = box.top - place.top;
-        const offset = describeOffset(fromLeft, fromTop);
-
-        return {
-            pass: Math.hypot(fromLeft, fromTop) <= HALF_PIXEL,
-            message: () => `${box.name} is ${offset} its place`,
-        };
-    },
-
     toShareBaselineWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);
@@ -397,8 +395,12 @@ expect.extend({
         const coversTopEdge = box.top < top && top < box.bottom;
 
         const center = box.center();
-        const offset = describeOffset(center.x - left, center.y - top);
-        const place = `${offset} ${otherBox.name}'s top left`;
+        const fromLeft = center.x - left;
+        const fromTop = center.y - top;
+
+        const across = `${px(fromLeft)} ${fromLeft > 0 ? "right" : "left"}`;
+        const down = `${px(fromTop)} ${fromTop > 0 ? "below" : "above"}`;
+        const place = `${across} and ${down} ${otherBox.name}'s top left`;
 
         return {
             pass: coversLeftEdge && coversTopEdge,
