@@ -51,7 +51,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Every learner shown" args={{ name: "Zio" }} />
+<Story name="No learner hidden" args={{ name: "Zio" }} />
 
 <Story name="Some learners hidden" args={{ name: "Agi" }} />
 

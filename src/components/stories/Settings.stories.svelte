@@ -51,7 +51,7 @@
     parameters={showingCompleted}
 />
 
-<Story name="saveFile.lastSaved;" parameters={savedLastNight} />
+<Story name="game.lastSaved" parameters={savedLastNight} />
 
 <Story
     name="settings.spoilers.shouldShowDLCPersonas = true;"

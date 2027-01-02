@@ -25,7 +25,7 @@ export const storyRoutes = [
         "/personas/[name]",
         "personas-detail--compendium-has-jack-frost",
     ),
-    new StoryRoute("/skills/[name]", "skills-detail--every-learner-shown"),
+    new StoryRoute("/skills/[name]", "skills-detail--no-learner-hidden"),
 ];
 
 export const storyFor = (href) =>

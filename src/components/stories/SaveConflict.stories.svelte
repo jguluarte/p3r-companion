@@ -38,4 +38,4 @@
     </Layout>
 {/snippet}
 
-<Story name="saveFile.conflict;" />
+<Story name="saveFile.conflict" />

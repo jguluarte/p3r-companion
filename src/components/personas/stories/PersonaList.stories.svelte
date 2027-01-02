@@ -26,10 +26,16 @@
     </Layout>
 {/snippet}
 
+{#snippet renderList(args)}
+    <main>
+        <PersonaList {...args} />
+    </main>
+{/snippet}
+
 <Story name="!personas.length" args={{ personas: [] }} />
 
-<Story name="DLC" asChild>
-    <main>
-        <PersonaList personas={[arsene, blackFrost]} />
-    </main>
-</Story>
+<Story
+    name="DLC"
+    template={renderList}
+    args={{ personas: [arsene, blackFrost] }}
+/>

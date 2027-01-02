@@ -35,8 +35,4 @@
     </main>
 {/snippet}
 
-<Story
-    name="Ice, ailment, strike and passive"
-    args={{ persona: fixture.jackFrost }}
-/>
 <Story name="All types" args={{ persona: everyType }} />

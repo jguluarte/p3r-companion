@@ -73,7 +73,7 @@
 </Story>
 
 <Story
-    name="Showing completed on an activity"
+    name="compendium.register(pixie); showing completed on its activity"
     parameters={createParameters(pixieRegistered)}
     play={showAcquired}
     asChild
