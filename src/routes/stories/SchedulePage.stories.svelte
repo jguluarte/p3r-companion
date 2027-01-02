@@ -44,7 +44,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Default" />
+<Story name="settings.shouldShowCompleted = false;" />
 
 <Story
     name="settings.shouldShowCompleted = true;"

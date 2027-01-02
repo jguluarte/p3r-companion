@@ -63,7 +63,7 @@
     </main>
 {/snippet}
 
-<Story name="Default" args={{ days: [defaultDay] }} />
+<Story name="Only a location" args={{ days: [defaultDay] }} />
 <Story name="Answers" args={{ days: [answers] }} />
 <Story name="Warning" args={{ days: [warning] }} />
 <Story name="Money" args={{ days: [money] }} />

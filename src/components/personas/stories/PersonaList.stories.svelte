@@ -4,6 +4,7 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
+    import { arsene, blackFrost } from "@js/persona/test/fixtures.js";
 
     import PersonaList from "../PersonaList.svelte";
     import Layout from "@routes/+layout.svelte";
@@ -25,4 +26,16 @@
     </Layout>
 {/snippet}
 
-<Story name="No Persona" args={{ personas: [] }} />
+{#snippet renderList(args)}
+    <main>
+        <PersonaList {...args} />
+    </main>
+{/snippet}
+
+<Story name="!personas.length" args={{ personas: [] }} />
+
+<Story
+    name="DLC"
+    template={renderList}
+    args={{ personas: [arsene, blackFrost] }}
+/>

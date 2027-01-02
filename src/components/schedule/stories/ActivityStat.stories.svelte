@@ -28,5 +28,5 @@
     const rankUp = findStatDays(({ rank }) => rank);
 </script>
 
-<Story name="Default" args={{ days: defaultDays }} />
+<Story name="No rank up" args={{ days: defaultDays }} />
 <Story name="Rank up" args={{ days: rankUp }} />

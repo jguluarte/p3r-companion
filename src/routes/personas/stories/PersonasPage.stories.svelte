@@ -67,7 +67,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Default" />
+<Story name="player.level = 99;" />
 
 <Story name="player.level = 5;" parameters={atLevel5} />
 
@@ -76,14 +76,14 @@
     parameters={everyPersonaShown}
 />
 
-<Story name="With Pixie registered" parameters={pixieRegistered} />
+<Story name="compendium.register(pixie);" parameters={pixieRegistered} />
 
 <Story name="Registering Pixie" play={pressPixieCard} />
 
 <Story name="Searched by name" play={searchFrost} />
 
 <Story
-    name="With the p5r-1 DLC owned"
+    name="game.hasDLC('p5r-1')"
     parameters={p5rOwned}
     beforeEach={loadGameWithDLC}
     play={searchArsene}

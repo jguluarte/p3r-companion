@@ -59,7 +59,7 @@
     const steps = createDay(raw.streetMusician);
 </script>
 
-<Story name="Default" args={{ days: [defaultDay] }} />
+<Story name="No rank up or answers" args={{ days: [defaultDay] }} />
 <Story name="Rank up" args={{ days: [rankUp] }} />
 <Story
     name="!game.hasBond('hierophant')"
@@ -73,7 +73,7 @@
 />
 <Story name="Answers" args={{ days: [answers] }} />
 <Story
-    name="An answer given"
+    name="answers.isGiven(firstAnswer)"
     args={{ days: [answers] }}
     parameters={firstAnswerGiven}
     beforeEach={prepareGame({ schedule: [activity] })}

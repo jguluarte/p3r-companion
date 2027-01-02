@@ -35,5 +35,4 @@
     </main>
 {/snippet}
 
-<Story name="Default" args={{ persona: fixture.jackFrost }} />
 <Story name="All types" args={{ persona: everyType }} />

@@ -36,7 +36,7 @@
     export { createParameters, personasDay, pixieRegistered };
 </script>
 
-<Story name="Default" asChild>
+<Story name="!compendium.has(pixie)" asChild>
     <main>
         <Month days={[personasDay]} />
     </main>

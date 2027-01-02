@@ -55,12 +55,12 @@
     </main>
 {/snippet}
 
-<Story name="Default" />
+<Story name="player.level = 99;" />
 
 <Story name="player.level = 8;" parameters={atLevel8} />
 
 <Story
-    name="Special fusion, player.level = 8;"
+    name="persona.isSpecialFusion; player.level = 8;"
     args={blackFrost}
     parameters={atLevel8}
 />

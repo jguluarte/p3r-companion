@@ -41,7 +41,7 @@
     </main>
 {/snippet}
 
-<Story name="Default" args={{ persona: pixie }} />
+<Story name="Weak and resist" args={{ persona: pixie }} />
 <Story name="Null, drain, weak and repel" args={{ persona: blackFrost }} />
 
 {#snippet everyAffinity()}

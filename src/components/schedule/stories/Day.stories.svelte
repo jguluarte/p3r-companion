@@ -41,4 +41,4 @@
     </main>
 {/snippet}
 
-<Story name="Default" args={{ day: everyTimeOfDay }} />
+<Story name="Every time of day" args={{ day: everyTimeOfDay }} />

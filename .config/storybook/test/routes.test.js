@@ -6,13 +6,13 @@ describe("the story a link opens", () => {
     test("a header tab opens its page's story", () => {
         const story = storyFor("#/social");
 
-        expect(story).toEqual({ id: "socialbonds--empty", args: {} });
+        expect(story).toEqual({ id: "socialbonds--no-bond-formed", args: {} });
     });
 
     test("the Schedule tab opens the Schedule page's story", () => {
         const story = storyFor("#/");
 
-        expect(story.id).toBe("schedule--default");
+        expect(story.id).toBe("schedule--settings-should-show-completed-false");
     });
 
     test("a Persona's link opens the Persona page showing that Persona", () => {
@@ -28,7 +28,7 @@ describe("the story a link opens", () => {
         const story = storyFor("#/skills/Agi");
 
         expect(story).toEqual({
-            id: "skills-detail--default",
+            id: "skills-detail--no-learner-hidden",
             args: { name: "Agi" },
         });
     });
@@ -36,6 +36,6 @@ describe("the story a link opens", () => {
     test("the Personas tab opens the list of Personas", () => {
         const story = storyFor("#/personas");
 
-        expect(story.id).toBe("personas-listview--default");
+        expect(story.id).toBe("personas-listview--player-level-99");
     });
 });
