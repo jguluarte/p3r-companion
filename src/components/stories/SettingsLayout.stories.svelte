@@ -27,6 +27,10 @@
             await waitFor(() => expect(element).toBeVisible());
         }
 
+        async test_panel_fits_the_screen() {
+            await expect(document.documentElement).not.toOverflow();
+        }
+
         async test_every_dlc_has_a_setting() {
             const { game } = page.data;
 
@@ -47,7 +51,7 @@
             }
         }
 
-        async test_name_and_switch_have_their_own_space() {
+        async test_switch_is_beside_the_name() {
             for (const { name, toggleSwitch } of this.panel.settings) {
                 await this.subTest(name.textContent, async () => {
                     await expect(toggleSwitch).toBeAdjacentTo(name);
@@ -69,14 +73,26 @@
         }
 
         async test_top_level_names_share_a_left_edge() {
-            await this.expectNamesToLineUp(this.panel.topLevelSettings);
+            await this.expectNameAlignment(this.panel.topLevelSettings);
         }
 
         async test_names_under_show_all_share_a_left_edge() {
-            await this.expectNamesToLineUp(this.panel.nestedSettings);
+            await this.expectNameAlignment(this.panel.nestedSettings);
         }
 
-        async expectNamesToLineUp([firstSetting, ...settings]) {
+        async test_settings_under_show_all_are_indented() {
+            const { showAll, nestedSettings } = this.panel;
+
+            await expect(nestedSettings).not.toHaveLength(0);
+
+            for (const { element, name } of nestedSettings) {
+                await this.subTest(name.textContent, async () => {
+                    await expect(element).not.leftAlignedWith(showAll.element);
+                });
+            }
+        }
+
+        async expectNameAlignment([firstSetting, ...settings]) {
             for (const { name } of settings) {
                 await this.subTest(name.textContent, async () => {
                     await expect(name).leftAlignedWith(firstSetting.name);
@@ -96,6 +112,10 @@
 
         get topLevelSettings() {
             return this.#findSettings("label:not(spoilers label + label)");
+        }
+
+        get showAll() {
+            return new Setting(domSearch(this.element, "spoilers label"));
         }
 
         get nestedSettings() {
