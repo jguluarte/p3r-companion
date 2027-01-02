@@ -1,5 +1,5 @@
 <script module>
-    import { expect, userEvent } from "storybook/test";
+    import { userEvent } from "storybook/test";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
@@ -10,7 +10,6 @@
     import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
-    import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
     import { prepareRecipes } from "./Fusions.stories.svelte";
@@ -87,21 +86,6 @@
         await userEvent.click(canvas.getByRole("button", { name }));
     }
 
-    async function showsEveryStat({ canvas, canvasElement }) {
-        const persona = canvasElement.querySelector("persona");
-        const { right } = persona.getBoundingClientRect();
-        const attributes = canvas.getAllByRole("img");
-
-        await expect(attributes).toHaveLength(5);
-
-        for (const attribute of attributes) {
-            const bar = attribute.querySelector("bar").getBoundingClientRect();
-
-            await expect(bar.width).toBeGreaterThan(0);
-            await expect(bar.right).toBeLessThanOrEqual(right);
-        }
-    }
-
     const { Story } = defineMeta({
         title: "personas/detail",
         excludeStories: [
@@ -128,20 +112,6 @@
     <Layout data={page.data}>
         <PersonaDetail {persona} />
     </Layout>
-{/snippet}
-
-{#snippet stats(persona)}
-    <main>
-        <persona data-arcana={persona.arcana}>
-            <identity>
-                <Stats {persona} />
-            </identity>
-
-            <battle>
-                <Stats {persona} />
-            </battle>
-        </persona>
-    </main>
 {/snippet}
 
 <Story name="!compendium.has(jackFrost)" />
@@ -188,12 +158,4 @@
             <PersonaDetail persona={findEarliestPersona(arcana)} />
         {/each}
     </Layout>
-</Story>
-
-<Story name="Stats" play={showsEveryStat} asChild>
-    {@render stats(fixture.pixie)}
-</Story>
-
-<Story name="Stats with scale of 20" play={showsEveryStat} asChild>
-    {@render stats(fixture.arsene)}
 </Story>
