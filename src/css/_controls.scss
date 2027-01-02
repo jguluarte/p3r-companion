@@ -157,6 +157,10 @@ $input-margin: calc(($touch-target - $input-height) / 2);
 
         background: COLOR.$background;
         border-radius: 0;
+
+        &:focus-visible {
+            z-index: $control-layer;
+        }
     }
 }
 
