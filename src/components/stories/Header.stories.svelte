@@ -46,13 +46,13 @@
 </script>
 
 <Story
-    name="Default"
+    name="Schedule page"
     parameters={showingSchedulePage}
     beforeEach={prepareGame({ schedule: april21.activities })}
 />
 
 <Story
-    name="Persona"
+    name="Persona page, the name scrolled in"
     parameters={showingPersonaPage}
     beforeEach={loadPersonaGame}
     asChild
