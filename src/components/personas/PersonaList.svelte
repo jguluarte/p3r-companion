@@ -10,7 +10,7 @@
     <columns>
         <level>Lvl</level>
         <heading>Persona</heading>
-        <arcana>Arcana</arcana>
+        <arcana><heading>Arcana</heading></arcana>
 
         <elemental-affinities>
             {#each Object.values(RESISTIBLE_ELEMENT) as element (element)}

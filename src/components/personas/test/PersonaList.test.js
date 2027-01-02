@@ -120,7 +120,7 @@ describe("a Persona's entry", () => {
     test("names its Arcana with no card beside it", () => {
         const arcana = renderEntry(fixture.pixie).querySelector("arcana");
 
-        expect(arcana.children).toHaveLength(0);
+        expect(childNames(arcana)).toEqual(new Set(["name"]));
     });
 
     test("links its name to its page", () => {

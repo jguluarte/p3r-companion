@@ -10,22 +10,20 @@
 
 persona-list {
     $tags-column: [tags] minmax(0, 1fr);
-    $cell-gap: 12px;
     $level-width: 15px;
     $level-gap: 8px;
 
     // the level sits nearer its card than other cells sit to each other
-    $level-column: $level-width + $level-gap - $cell-gap;
+    $level-column: calc($level-width + $level-gap - var(--cell-gap));
     $card-and-level: [card] $small-card-width [level] $level-column;
-    $narrow-columns: $card-and-level [name] minmax(min-content, 1fr) [tags] auto
-        [affinities] max-content;
 
+    --cell-gap: 12px;
     --name-width: 168px;
     --arcana-width: 170px;
     --affinity-cell: 38px;
 
     display: grid;
-    column-gap: $cell-gap;
+    column-gap: var(--cell-gap);
     grid-template-columns:
         $card-and-level [name] minmax(min-content, var(--name-width))
         [arcana] minmax(max-content, var(--arcana-width)) $tags-column
@@ -54,9 +52,11 @@ persona-list {
 
     elemental-affinities {
         grid-column: affinities;
-        grid-auto-columns: var(--affinity-cell);
+        display: flex;
 
         element {
+            flex: none;
+            width: var(--affinity-cell);
             padding: 0;
         }
     }
@@ -78,7 +78,7 @@ persona-list {
             grid-column: card / tags;
             contain: inline-size;
 
-            @include narrower-than(WIDTHS.$persona-list-with-arcana) {
+            @include narrower-than(WIDTHS.$tablet) {
                 grid-column: 1 / -1;
             }
         }
@@ -142,57 +142,78 @@ persona-list {
         }
     }
 
-    @include narrower-than(WIDTHS.$persona-list-with-arcana) {
-        grid-template-columns: $narrow-columns;
+    @include narrower-than(WIDTHS.$tablet) {
+        $arcana-minimum-width: 75.5px;
+        $tag-minimum-width: 31px;
 
-        :is(columns, persona) > arcana {
-            display: none;
+        --cell-gap: 8px;
+        --arcana-width: #{$arcana-minimum-width};
+        --affinity-cell: 32px;
+
+        // room goes to the name first, then the affinities, Arcana and tags
+        grid-template-columns:
+            $card-and-level [name] max-content
+            [arcana tags] minmax(0, 1fr) [affinities] minmax(0, max-content);
+
+        arcana {
+            container-type: inline-size;
+
+            > * {
+                display: block;
+                width: var(--arcana-width);
+
+                @container (width < #{$arcana-minimum-width}) {
+                    display: none;
+                }
+            }
         }
-    }
 
-    @include narrower-than(WIDTHS.$persona-list-without-arcana) {
-        $name-backdrop: COLOR.tint(var(--row-surface), 70%);
+        elemental-affinities {
+            justify-self: end;
+            margin-left: calc(-0.5 * var(--cell-gap));
+        }
 
         persona {
-            --row-surface: #{COLOR.$background};
+            $name-backdrop: COLOR.tint(var(--row-surface), 70%);
+            $fade: calc(2 * var(--cell-gap));
 
-            display: flex;
-            column-gap: $cell-gap;
+            --row-surface: #{COLOR.$background};
 
             &:has(a:active) {
                 --row-surface: #{COLOR.$app-header};
             }
 
-            level {
-                flex: none;
-                width: $level-width;
-                margin-left: $level-gap - $cell-gap;
-                text-align: right;
+            > * {
+                grid-row: 1;
             }
 
-            > name,
             tags {
-                align-self: stretch;
-                align-items: center;
+                container-type: inline-size;
+                margin-left: calc(var(--arcana-width) + var(--cell-gap));
+
+                tag {
+                    @container (width < #{$tag-minimum-width}) {
+                        display: none;
+                    }
+                }
             }
 
             > name {
                 display: grid;
-                padding-right: $cell-gap;
-                margin-right: -$cell-gap;
-
-                background: $name-backdrop;
-            }
-
-            tags {
-                padding-right: var(--affinity-cell);
-                margin-right: calc(-1 * var(--affinity-cell));
+                place-self: stretch start;
+                align-items: center;
+                padding-right: $fade;
+                margin-right: calc(-1 * $fade);
 
                 background: linear-gradient(
                     to left,
                     transparent,
-                    $name-backdrop var(--affinity-cell)
+                    $name-backdrop $fade
                 );
+            }
+
+            elemental-affinities {
+                z-index: $backdrop-layer;
             }
 
             @media (hover: hover) {
@@ -211,24 +232,6 @@ persona-list {
                         z-index: $backdrop-layer - 1;
                     }
                 }
-            }
-        }
-
-        persona elemental-affinities {
-            $name-start: $small-card-width + $level-column + 2 * $cell-gap;
-
-            position: absolute;
-            inset: 0 0 0 $name-start;
-            z-index: $backdrop-layer;
-            display: flex;
-            justify-content: end;
-            align-items: center;
-
-            overflow: clip;
-
-            element {
-                flex: none;
-                width: var(--affinity-cell);
             }
         }
     }
