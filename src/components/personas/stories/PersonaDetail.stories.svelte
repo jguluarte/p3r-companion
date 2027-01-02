@@ -7,6 +7,7 @@
     import { defaultView, defaultViewport } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
+    import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Stats from "../Stats.svelte";
@@ -22,6 +23,7 @@
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
+    const personas = await loadPersonasFromYAML();
     const timeline = schedule.createTimeline(raw.reachLevel, raw.stayAwake);
 
     const byLevel = (first, second) => first.level - second.level;
@@ -33,7 +35,7 @@
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
-        data: { timeline },
+        data: { timeline, personas },
     };
     export { renderPage, detailPage, loadGame };
 
@@ -51,12 +53,10 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    const findFusable = (personas) => fusable.map((name) => personas.get(name));
-
     const loadGame = prepareGame({
         save,
         arcanaChart,
-        findPersonas: findFusable,
+        personas: fusable.map((name) => personas.get(name)),
         schedule: april21.activities,
     });
 

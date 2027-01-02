@@ -29,7 +29,7 @@
         await expect(onComponentError).not.toHaveBeenCalled();
     }
 
-    async function registersJackFrost(context) {
+    async function registerJackFrost(context) {
         const { canvas } = context;
         const findButton = (name) => canvas.getByRole("button", { name });
 
@@ -64,7 +64,7 @@
     name="Set up again, then registering Jack Frost"
     parameters={atJackFrostLevel}
     beforeEach={loadGame}
-    play={registersJackFrost}
+    play={registerJackFrost}
     asChild
 >
     {@render detailPage(page.data.personas.get(jackFrost.name))}

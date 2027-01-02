@@ -1,12 +1,9 @@
 <script module>
-    import jsyaml from "js-yaml";
-    import scheduleYaml from "@data/schedule.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
-    import { Timeline } from "@js/schedule/timeline.js";
 
     import Month from "../schedule/Month.svelte";
     import Layout from "@routes/+layout.svelte";
@@ -17,8 +14,6 @@
     const save = { last_modified: lastNight };
     const conflictingSave = { last_modified: thisMorning };
 
-    const timeline = Timeline.fromYAML(jsyaml.load(scheduleYaml));
-
     const schedulePage = { route: { id: "/" } };
 
     const { Story } = defineMeta({
@@ -27,12 +22,14 @@
         ...defaultView({ page: schedulePage, save, conflictingSave }),
     });
 
-    const april = timeline.days.filter(({ date }) => date.getMonth() === 3);
+    const isInApril = ({ date }) => date.getMonth() === 3;
+
+    const findAprilDays = ({ days }) => days.filter(isInApril);
 </script>
 
 {#snippet renderSchedule()}
     <Layout data={page.data}>
-        <Month days={april} />
+        <Month days={findAprilDays(page.data.timeline)} />
     </Layout>
 {/snippet}
 

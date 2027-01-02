@@ -19,7 +19,7 @@ beforeEach(() => {
         personas: fixture.personas,
     };
 
-    story = { parameters: { page: { data } } };
+    story = { id: "a-story", parameters: { page: { data } } };
 });
 
 describe("a story's game", () => {
@@ -38,49 +38,58 @@ describe("a story's game", () => {
     test("is new when the story opens again", () => {
         const setUp = prepareGame();
 
-        const closeStory = setUp(story);
+        const cleanUp = setUp(story);
         const { game, saveFile } = data;
 
-        closeStory();
+        cleanUp();
         setUp(story);
 
         expect(data.game).not.toBe(game);
         expect(data.saveFile).not.toBe(saveFile);
     });
 
-    test("is the last one prepared, when several are", () => {
-        const setUps = [
-            prepareGame({ save: atLevel7 }),
-            prepareGame({ save: atLevel8 }),
-        ];
+    test("is new after another story that was never cleaned up", () => {
+        const setUp = prepareGame();
 
-        setUps.forEach((setUp) => setUp(story));
+        setUp({ ...story, id: "another-story" });
+        const { game, saveFile } = data;
+
+        setUp(story);
+
+        expect(data.game).not.toBe(game);
+        expect(data.saveFile).not.toBe(saveFile);
+    });
+
+    test("wins over the preview's", () => {
+        const setUpPreview = prepareGame({ save: atLevel7 });
+        const setUpStory = prepareGame({ save: atLevel8 });
+
+        setUpPreview(story);
+        setUpStory(story);
+
         expect(data.game.player.level).toBe(8);
 
-        setUps.forEach((setUp) => setUp(story));
+        setUpPreview(story);
+        setUpStory(story);
+
         expect(data.game.player.level).toBe(8);
     });
-});
 
-describe("a story's Personas", () => {
-    beforeEach(() => {
+    test("has every Persona on the page", () => {
         story.parameters.save = atLevel8;
-    });
-
-    test("are every one on its page", () => {
         prepareGame()(story);
 
         expect(data.game.personas).toContain(fixture.pixie);
         expect(data.game.personas).toContain(fixture.nekomata);
     });
 
-    test("can be found among the ones on its page", () => {
-        const findPersonas = (personas) => [personas.get("Pixie")];
+    test("has only the Personas its file gives", () => {
+        const { pixie } = fixture;
 
-        prepareGame({ findPersonas })(story);
+        story.parameters.save = atLevel8;
+        prepareGame({ personas: [pixie] })(story);
 
-        expect(data.game.personas).toHaveLength(1);
-        expect(data.game.personas[0]).toBe(fixture.pixie);
+        expect(data.game.personas).toEqual([pixie]);
     });
 });
 
