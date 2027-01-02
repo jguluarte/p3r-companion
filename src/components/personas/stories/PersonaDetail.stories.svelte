@@ -5,10 +5,9 @@
     import { page } from "$app/state";
 
     import { defaultView, defaultViewport } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
+    import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 
     import Stats from "../Stats.svelte";
@@ -24,6 +23,7 @@
     const completed = [reachLevel.id];
 
     const save = { persona: registered, log: completed };
+    const personas = await loadPersonasFromYAML();
     const timeline = schedule.createTimeline(raw.reachLevel, raw.stayAwake);
 
     const byLevel = (first, second) => first.level - second.level;
@@ -35,7 +35,7 @@
 
     export const personaPage = {
         route: { id: "/personas/[name]" },
-        data: { timeline },
+        data: { timeline, personas },
     };
     export { renderPage, detailPage, loadGame };
 
@@ -53,16 +53,12 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    function loadGame({ parameters }) {
-        const { data } = parameters.page;
-
-        data.game = new Game({
-            personas: fusable.map((name) => data.personas.get(name)),
-            arcanaChart,
-            schedule: april21.activities,
-            saveFile: new SaveFile({ save: { ...save, ...parameters.save } }),
-        });
-    }
+    const loadGame = prepareGame({
+        save,
+        arcanaChart,
+        personas: fusable.map((name) => personas.get(name)),
+        schedule: april21.activities,
+    });
 
     async function pressJackFrostCard({ canvas }) {
         const { name } = fixture.jackFrost;
