@@ -16,11 +16,11 @@ describe("the story a link opens", () => {
     });
 
     test("a Persona's link opens the Persona page showing that Persona", () => {
-        const story = storyFor("#/personas/Jack Frost");
+        const story = storyFor("#/personas/Jack-Frost");
 
         expect(story).toEqual({
             id: "personas-detail--compendium-has-jack-frost",
-            args: { name: "Jack Frost" },
+            args: { name: "Jack-Frost" },
         });
     });
 

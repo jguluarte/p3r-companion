@@ -87,9 +87,9 @@ describe("the Skills page", () => {
     test("links a skill to its page", () => {
         render(Skills, { props: { data } });
 
-        const agi = screen.getByRole("link", { name: "Agi" });
+        const fireBoost = screen.getByRole("link", { name: "Fire Boost" });
 
-        expect(agi.getAttribute("href")).toBe("#/skills/Agi");
+        expect(fireBoost.getAttribute("href")).toBe("#/skills/Fire-Boost");
     });
 });
 

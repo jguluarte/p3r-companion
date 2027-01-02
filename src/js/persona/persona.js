@@ -1,5 +1,6 @@
 import jsyaml from "js-yaml";
 
+import { slugify } from "@js/utils.js";
 import { AFFINITY, FUSION, STAT } from "@constants";
 import * as schema from "@js/persona/schema.js";
 
@@ -39,6 +40,10 @@ export class Persona {
         const entries = schema.EveryPersona.parse(jsyaml.load(text));
 
         return entries.map((entry) => new Persona(entry));
+    }
+
+    get slug() {
+        return slugify(this.name);
     }
 
     get fusionType() {

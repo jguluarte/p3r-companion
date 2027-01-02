@@ -1,4 +1,5 @@
 import { Persona } from "@js/persona/persona.js";
+import { SlugMap } from "@js/slug_map.svelte.js";
 
 import * as raw from "./fixtures/raw_data.js";
 
@@ -17,9 +18,7 @@ export const jackOLantern = Persona.fromYAML(raw.jackOLantern);
 export const kingFrost = Persona.fromYAML(raw.kingFrost);
 export const arsene = Persona.fromYAML(raw.arsene);
 
-const byName = (list) => new Map(list.map((p) => [p.name, p]));
-
-const all = [
+export const personas = new SlugMap([
     pixie,
     nekomata,
     jackFrost,
@@ -31,6 +30,4 @@ const all = [
     jackOLantern,
     kingFrost,
     arsene,
-];
-
-export const personas = byName(all);
+]);

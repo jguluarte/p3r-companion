@@ -7,6 +7,7 @@ import dlcYaml from "../dlc.yaml?raw";
 import personasYaml from "../personas.yaml?raw";
 import scheduleYaml from "../schedule.yaml?raw";
 
+import { slugify } from "@js/utils.js";
 import { ARCANA, FLAG, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
@@ -20,6 +21,9 @@ const schedule = jsyaml.load(scheduleYaml);
 const missing = (named, known) => [
     ...new Set(named).difference(new Set(known)),
 ];
+
+const findDuplicates = (list) =>
+    list.filter((entry, i) => list.indexOf(entry) !== i);
 
 const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
 
@@ -82,6 +86,13 @@ describe("skills.yaml", () => {
 
         expect(unknown, "activities the Schedule doesn't have").toEqual([]);
     });
+
+    test("gives each skill its own address", () => {
+        const slugs = Object.keys(skills).map(slugify);
+        const duplicates = findDuplicates(slugs);
+
+        expect(duplicates, "addresses more than one skill has").toEqual([]);
+    });
 });
 
 describe("personas.yaml", () => {
@@ -100,9 +111,16 @@ describe("personas.yaml", () => {
 
     test("gives each Persona its own name", () => {
         const names = personas.map(({ name }) => name);
-        const repeated = names.filter((name, i) => names.indexOf(name) !== i);
+        const duplicates = findDuplicates(names);
 
-        expect(repeated, "names more than one Persona has").toEqual([]);
+        expect(duplicates, "names more than one Persona has").toEqual([]);
+    });
+
+    test("gives each Persona its own address", () => {
+        const slugs = personas.map(({ name }) => slugify(name));
+        const duplicates = findDuplicates(slugs);
+
+        expect(duplicates, "addresses more than one Persona has").toEqual([]);
     });
 
     test("names only DLC dlc.yaml has", () => {
@@ -177,15 +195,15 @@ describe("schedule.yaml", () => {
         const { days } = Timeline.fromYAML(schedule);
         const timeSlots = days.flatMap((day) => day.timeSlots);
 
-        const listRepeated = ({ activities }) => {
+        const listDuplicates = ({ activities }) => {
             const numbers = activities.filter(hasNumber).map(getNumber);
 
-            return numbers.filter((number, i) => numbers.indexOf(number) !== i);
+            return findDuplicates(numbers);
         };
 
-        const repeated = timeSlots.flatMap(listRepeated);
+        const duplicates = timeSlots.flatMap(listDuplicates);
 
-        expect(repeated, "requests a time slot has twice").toEqual([]);
+        expect(duplicates, "requests a time slot has twice").toEqual([]);
     });
 
     test("flags a missable request everywhere it appears", () => {

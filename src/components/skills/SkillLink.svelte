@@ -4,4 +4,4 @@
     let { skill } = $props();
 </script>
 
-<a href={resolve("/skills/[name]", { name: skill.name })}>{skill.name}</a>
+<a href={resolve("/skills/[name]", { name: skill.slug })}>{skill.name}</a>

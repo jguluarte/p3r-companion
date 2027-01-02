@@ -45,7 +45,7 @@ test.describe("a change made after another device has saved", () => {
         raiseLevel = page.getByRole("button", { name: "Raise your level" });
 
         await storeInAccount(page, save);
-        await page.goto("index.html#/personas/Jack Frost");
+        await page.goto("index.html#/personas/Jack-Frost");
         await expect(raiseLevel).toBeVisible();
     });
 

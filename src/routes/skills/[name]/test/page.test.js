@@ -82,10 +82,11 @@ async function showHidden() {
 }
 
 describe("finding the skill a page names", () => {
-    test("finds it by its name", async () => {
-        const { skill } = await load({ params: { name: "Zio" }, parent });
+    test("finds it from its slug", async () => {
+        const params = { name: "Resist-Freeze" };
+        const { skill } = await load({ params, parent });
 
-        expect(skill).toBe(skills.get("Zio"));
+        expect(skill).toBe(skills.get("Resist Freeze"));
     });
 
     test("is not found for a name that isn't a skill", async () => {
