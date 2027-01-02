@@ -3,7 +3,7 @@
 
     import { page } from "$app/state";
 
-    import { defaultView, showScreenFromMenu } from "@viewport";
+    import { defaultView } from "@viewport";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
     import Header from "../Header.svelte";
@@ -51,7 +51,6 @@
     name="Persona"
     parameters={showingPersonaPage}
     beforeEach={loadPersonaGame}
-    decorators={[showScreenFromMenu]}
     asChild
 >
     {@render detailPage(page.data.personas.get("Jack Frost"))}

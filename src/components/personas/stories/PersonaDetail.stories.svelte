@@ -4,7 +4,7 @@
 
     import { page } from "$app/state";
 
-    import { defaultView, defaultViewport } from "@viewport";
+    import { defaultView } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
@@ -144,19 +144,14 @@
     </main>
 {/snippet}
 
-<Story name="!compendium.has(jackFrost)" decorators={[defaultViewport]} />
+<Story name="!compendium.has(jackFrost)" />
 
 <Story
     name="compendium.register(jackFrost);"
     parameters={jackFrostRegistered}
-    decorators={[defaultViewport]}
 />
 
-<Story
-    name="Registering Jack Frost"
-    play={pressJackFrostCard}
-    decorators={[defaultViewport]}
-/>
+<Story name="Registering Jack Frost" play={pressJackFrostCard} />
 
 <Story name="Choosing Fusion" play={chooseFusion} />
 
@@ -167,17 +162,9 @@
     play={chooseFusion}
 />
 
-<Story
-    name="player.level < jackFrost.level;"
-    parameters={atLevel7}
-    decorators={[defaultViewport]}
-/>
+<Story name="player.level < jackFrost.level;" parameters={atLevel7} />
 
-<Story
-    name="player.level < omoikane.level;"
-    parameters={atLevel6}
-    decorators={[defaultViewport]}
-/>
+<Story name="player.level < omoikane.level;" parameters={atLevel6} />
 
 <Story
     name="player.level < arsene.level; compendium.has(arsene);"
@@ -185,7 +172,6 @@
     parameters={ownedArseneAtLevel12}
     beforeEach={prepareGame({ arcanaChart })}
     play={chooseAsAComponent}
-    decorators={[defaultViewport]}
 />
 
 <Story
@@ -194,10 +180,9 @@
     parameters={ownedArseneAtLevel12}
     beforeEach={prepareGame({ arcanaChart })}
     play={lowerLevel}
-    decorators={[defaultViewport]}
 />
 
-<Story name="All Arcana" decorators={[defaultViewport]} asChild>
+<Story name="All Arcana" asChild>
     <Layout data={page.data}>
         {#each page.data.arcana.keys() as arcana (arcana)}
             <PersonaDetail persona={findEarliestPersona(arcana)} />
