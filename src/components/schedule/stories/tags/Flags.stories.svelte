@@ -19,8 +19,7 @@
         text: "An activity",
     });
 
-    const createFlagDay = (...flags) =>
-        createDay(...flags.map(createRawActivity));
+    const day = createDay(...Object.values(FLAG).map(createRawActivity));
 </script>
 
-<Story name="All" args={{ days: [createFlagDay(...Object.values(FLAG))] }} />
+<Story name="All" args={{ days: [day] }} />

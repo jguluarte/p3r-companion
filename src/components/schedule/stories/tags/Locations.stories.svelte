@@ -17,11 +17,7 @@
 
     const createRawActivity = (location) => ({ location, text });
 
-    const createLocationDay = (...locations) =>
-        createDay(...locations.map(createRawActivity));
+    const day = createDay(...Object.values(LOCATION).map(createRawActivity));
 </script>
 
-<Story
-    name="All"
-    args={{ days: [createLocationDay(...Object.values(LOCATION))] }}
-/>
+<Story name="All" args={{ days: [day] }} />
