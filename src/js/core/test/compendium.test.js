@@ -1,7 +1,8 @@
-import { describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Compendium } from "@js/core/compendium.js";
 import { NormalFusion } from "@js/fusion/fusion.js";
+import { PersonaCopy } from "@js/persona/copy.svelte.js";
 import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
 import { loadPersonasFromYAML } from "@js/persona/persona.svelte.js";
 import {
@@ -63,6 +64,56 @@ describe("the compendium", () => {
         compendium.unregister(pixie);
 
         expect(save).toHaveBeenCalledTimes(1);
+    });
+
+    test("can unregister a registered Persona", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        expect(compendium.canUnregister(pixie)).toBe(true);
+    });
+
+    test("can't unregister a Persona that isn't registered", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        expect(compendium.canUnregister(jackFrost)).toBe(false);
+    });
+
+    test("can't unregister the starting Persona", () => {
+        const orpheus = everyPersona.get("Orpheus");
+        const compendium = new Compendium(["Orpheus"], vi.fn());
+
+        expect(compendium.canUnregister(orpheus)).toBe(false);
+    });
+});
+
+describe("the compendium's copy of a Persona", () => {
+    let compendium;
+
+    beforeEach(() => (compendium = new Compendium(["Jack Frost"], vi.fn())));
+
+    const atLevel12 = new PersonaCopy({ level: 12 });
+
+    test("is missing until the Persona is registered", () => {
+        expect(compendium.get(pixie)).toBeUndefined();
+    });
+
+    test("starts at the Persona's own level", () => {
+        expect(compendium.get(jackFrost).level).toBe(8);
+    });
+
+    test("is the edited one once it's updated", () => {
+        compendium.update(jackFrost, atLevel12);
+
+        expect(compendium.get(jackFrost)).toBe(atLevel12);
+    });
+
+    test("starts over once the Persona is registered again", () => {
+        compendium.update(jackFrost, atLevel12);
+
+        compendium.unregister(jackFrost);
+        compendium.register(jackFrost);
+
+        expect(compendium.get(jackFrost).level).toBe(8);
     });
 });
 
@@ -222,5 +273,13 @@ describe("the compendium, with a Persona from an owned DLC", () => {
         compendium.setUpDLC(() => [arsene]);
 
         expect(compendium.countRegistered(names)).toBe(2);
+    });
+
+    test("can't unregister the DLC's", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        compendium.setUpDLC(() => [arsene]);
+
+        expect(compendium.canUnregister(arsene)).toBe(false);
     });
 });

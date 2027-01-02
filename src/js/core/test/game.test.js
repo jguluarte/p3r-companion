@@ -243,6 +243,29 @@ describe("a Persona the player can register", () => {
     });
 });
 
+describe("a Persona the player can un-register", () => {
+    const { jackFrost } = fixture;
+
+    test("isn't in the party", () => {
+        const game = new Game();
+
+        game.compendium.register(jackFrost);
+        game.party.add(jackFrost);
+
+        expect(game.canUnregister(jackFrost)).toBe(false);
+    });
+
+    test("has been taken out of the party", () => {
+        const game = new Game();
+
+        game.compendium.register(jackFrost);
+        game.party.add(jackFrost);
+        game.party.remove(jackFrost);
+
+        expect(game.canUnregister(jackFrost)).toBe(true);
+    });
+});
+
 describe("a level-appropriate Persona", () => {
     const { jackFrost } = fixture;
 

@@ -1,5 +1,5 @@
 <script>
-    let { persona } = $props();
+    let { persona, children } = $props();
 
     const segments = 10;
 
@@ -33,6 +33,7 @@
 
 <stats>
     <title>Stats</title>
+    {@render children?.()}
 
     {#each persona.stats as [stat, value] (stat)}
         {@render attribute(stat, value)}

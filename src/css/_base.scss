@@ -79,6 +79,10 @@ dropdown {
     @include dropdown;
 }
 
+stepper {
+    @include stepper;
+}
+
 :focus-visible {
     outline: $highlight solid COLOR.$focus;
     outline-offset: $highlight;

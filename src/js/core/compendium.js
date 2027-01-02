@@ -1,4 +1,5 @@
-import { SvelteSet } from "svelte/reactivity";
+import { STARTING_PERSONA } from "@constants";
+import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
 const totalLevel = (recipe) =>
     recipe.reduce((sum, persona) => sum + persona.level, 0);
@@ -12,6 +13,8 @@ const byTotalLevel = (first, second) =>
 export class Compendium {
     #personas;
     #save;
+
+    #editedCopies = new SvelteMap();
 
     #normalFusion;
     #unlocked;
@@ -41,14 +44,32 @@ export class Compendium {
         return this.#ownedDLCPersonas().some((p) => p.name === name);
     }
 
+    get(persona) {
+        if (!this.has(persona)) return;
+
+        return this.#editedCopies.get(persona.name) ?? persona;
+    }
+
     register(persona) {
         this.#personas.add(persona.name);
         this.#save();
     }
 
+    canUnregister(persona) {
+        const isStarting = persona.name === STARTING_PERSONA;
+        const isFromOwnedDLC = this.#ownedDLCPersonas().includes(persona);
+
+        return this.has(persona) && !isStarting && !isFromOwnedDLC;
+    }
+
     unregister(persona) {
         this.#personas.delete(persona.name);
+        this.#editedCopies.delete(persona.name);
         this.#save();
+    }
+
+    update(persona, copy) {
+        this.#editedCopies.set(persona.name, copy);
     }
 
     hasEvery(names) {

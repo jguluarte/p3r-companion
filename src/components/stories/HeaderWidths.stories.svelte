@@ -42,7 +42,7 @@
 
             this.header = domSearch(this.canvasElement, "app-header");
             this.gameState = domSearch(this.header, ".game-state");
-            this.playerLevel = domSearch(this.header, "player-level");
+            this.playerLevel = domSearch(this.header, "stepper");
         }
     }
 
@@ -58,7 +58,7 @@
         }
 
         async test_level_buttons_stay_put_from_9_to_10() {
-            const level = domSearch(this.playerLevel, "level");
+            const level = domSearch(this.playerLevel, "input");
             const [lower, raise] = within(this.playerLevel).getAllByRole(
                 "button",
             );
@@ -66,10 +66,10 @@
             const { left: lowerLeft } = lower.getBoundingClientRect();
             const { left: raiseLeft } = raise.getBoundingClientRect();
 
-            await expect(level).toHaveTextContent("9");
+            await expect(level).toHaveValue("9");
 
             raise.click();
-            await waitFor(() => expect(level).toHaveTextContent("10"));
+            await waitFor(() => expect(level).toHaveValue("10"));
 
             await expect(lower.getBoundingClientRect().left).toBe(lowerLeft);
             await expect(raise.getBoundingClientRect().left).toBe(raiseLeft);

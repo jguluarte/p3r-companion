@@ -2,7 +2,6 @@
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
-@use "icons" as *;
 @use "surfaces" as *;
 @use "controls" as *;
 
@@ -20,7 +19,6 @@ $title-rise: 6px;
 
 $longest-game-state-width: 176px;
 $level-segment-width: 40px;
-$chevron-size: 11px;
 
 @function header-inset($side, $inset: $page-inset) {
     $widest-page-edge: calc((100% - $page-width-desktop) / 2 + $inset);
@@ -173,76 +171,10 @@ body {
             }
         }
 
-        player-level {
-            display: flex;
+        stepper {
+            @include stepper-size($level-segment-width, $touch-target);
 
-            button,
-            level {
-                width: $level-segment-width;
-                height: $touch-target;
-                border: $line-width solid COLOR.$line;
-            }
-
-            button {
-                position: relative;
-                display: grid;
-                place-items: center;
-                padding: 0;
-
-                color: rgba(COLOR.$accent, 0.8);
-                background: COLOR.$panel;
-
-                touch-action: manipulation;
-
-                &::before {
-                    content: "";
-
-                    @include icon(icon-file("chevron-down"), $chevron-size);
-                }
-
-                &::after {
-                    content: "";
-                    position: absolute;
-                    inset: 0 calc((100% - $touch-target) / 2);
-                }
-
-                &:first-child {
-                    border-right: 0;
-                    border-radius: $button-radius 0 0 $button-radius;
-                }
-
-                &:last-child {
-                    border-left: 0;
-                    border-radius: 0 $button-radius $button-radius 0;
-
-                    &::before {
-                        rotate: 180deg;
-                    }
-                }
-
-                @media (hover: hover) {
-                    &:enabled:hover {
-                        color: COLOR.$accent;
-                    }
-                }
-
-                &:enabled:active {
-                    color: COLOR.$accent;
-                    background: COLOR.$line;
-                }
-
-                &:disabled {
-                    color: rgba(COLOR.$text-dim, $disabled-opacity);
-                    cursor: default;
-                }
-            }
-
-            level {
-                display: grid;
-                place-items: center;
-                border-inline: 0;
-                background: COLOR.$background;
-
+            input {
                 @include date(18px);
             }
         }

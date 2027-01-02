@@ -93,6 +93,101 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     }
 }
 
+@mixin stepper-size($segment-width, $height) {
+    button,
+    input {
+        width: $segment-width;
+        height: $height;
+    }
+}
+
+@mixin stepper {
+    $chevron-size: 11px;
+
+    display: flex;
+
+    button,
+    input {
+        border: $line-width solid COLOR.$line;
+    }
+
+    button {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+        padding: 0;
+
+        color: rgba(COLOR.$accent, 0.8);
+        background: COLOR.$panel;
+
+        touch-action: manipulation;
+
+        &::before {
+            content: "";
+
+            @include icon(icon-file("chevron-down"), $chevron-size);
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: calc((100% - $touch-target) / 2) 0;
+        }
+
+        &:first-child {
+            border-right: 0;
+            border-radius: $button-radius 0 0 $button-radius;
+
+            &::after {
+                left: calc(100% - $touch-target);
+            }
+        }
+
+        &:last-child {
+            border-left: 0;
+            border-radius: 0 $button-radius $button-radius 0;
+
+            &::after {
+                right: calc(100% - $touch-target);
+            }
+
+            &::before {
+                rotate: 180deg;
+            }
+        }
+
+        @media (hover: hover) {
+            &:enabled:hover {
+                color: COLOR.$accent;
+            }
+        }
+
+        &:enabled:active {
+            color: COLOR.$accent;
+            background: COLOR.$line;
+        }
+
+        &:disabled {
+            color: rgba(COLOR.$text-dim, $disabled-opacity);
+            cursor: default;
+        }
+    }
+
+    input {
+        align-self: baseline;
+        padding: 0;
+
+        font: inherit;
+        text-align: center;
+        color: COLOR.$text;
+
+        background: COLOR.$background;
+        border-inline: 0;
+        border-radius: 0;
+    }
+}
+
 @mixin primary-button {
     color: COLOR.$text-on-fill;
     background: COLOR.$accent;

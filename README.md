@@ -32,7 +32,8 @@ The list of Personas, each with its level, its Arcana, its affinity to each
 element and a card that shows whether it's registered. Pressing an empty card,
 here or on its Persona's page, asks whether to register that Persona. A
 Persona's name opens its page: its stats, the moves it learns, how to fuse it,
-and what it fuses into.
+and what it fuses into. On a registered Persona's page, a gear changes its level
+or un-registers it.
 
 ### Skills
 
@@ -43,8 +44,8 @@ you can't get yet stay hidden until you ask for them.
 
 ### Your level
 
-Your level is in the header, on any page. It starts at 1, and the chevrons
-beside it lower and raise it.
+Your level is in the header, on any page. It starts at 1. The chevrons beside it
+lower and raise it, or you can type another over it.
 
 The Persona list and a skill's learners leave out the Personas above it. DLC
 Personas aren't held to it, and showing all Personas lists them whatever your

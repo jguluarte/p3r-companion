@@ -70,6 +70,14 @@
         await userEvent.click(canvas.getByRole("button", { name }));
     }
 
+    async function raiseJackFrostLevel({ canvas }) {
+        await userEvent.click(canvas.getByRole("button", { name: "Edit" }));
+
+        const level = canvas.getByLabelText("Jack Frost's level");
+
+        await userEvent.type(level, "12{Enter}");
+    }
+
     function chooseAsAComponent({ canvas }) {
         const findTab = (name) =>
             canvas.getByRole("tab", { name, hidden: true });
@@ -148,6 +156,13 @@
 <Story
     name="compendium.register(jackFrost);"
     parameters={jackFrostRegistered}
+    decorators={[defaultViewport]}
+/>
+
+<Story
+    name="draft.level = 12;"
+    parameters={jackFrostRegistered}
+    play={raiseJackFrostLevel}
     decorators={[defaultViewport]}
 />
 

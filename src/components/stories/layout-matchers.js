@@ -243,6 +243,24 @@ expect.extend({
         };
     },
 
+    fullyAlignedWith(element, place) {
+        const box = new Box(element);
+
+        const edges = ["left", "right", "top", "bottom"];
+        const isAligned = (edge) =>
+            Math.abs(box[edge] - place[edge]) <= HALF_PIXEL;
+        const describeGap = (edge) =>
+            `${px(box[edge] - place[edge])} at the ${edge}`;
+
+        const missed = edges.filter((edge) => !isAligned(edge));
+        const gaps = missed.map(describeGap).join(", ");
+
+        return {
+            pass: !missed.length,
+            message: () => `${box.name} misses its place: ${gaps}`,
+        };
+    },
+
     leftAlignedWith(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);

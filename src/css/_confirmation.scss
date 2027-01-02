@@ -19,13 +19,13 @@ dialog {
     }
 }
 
-register-persona {
+confirmation {
     position: relative;
     z-index: $overlay-layer;
 
     @include question-tray;
 
-    .register {
+    .answer {
         @include primary-button;
     }
 }

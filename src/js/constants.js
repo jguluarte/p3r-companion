@@ -100,6 +100,8 @@ export const MAX_RANK = Object.freeze({ STAT: 6, SOCIAL: 10 });
 export const MIN_LEVEL = 1;
 export const MAX_LEVEL = 99;
 
+export const STARTING_PERSONA = "Orpheus";
+
 export const FLAG = constantFromList(
     strList("hangout optional missable money warning deadline"),
 );

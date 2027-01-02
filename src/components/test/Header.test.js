@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/svelte";
+import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 
 import { Game } from "@js/core/game.svelte.js";
 import { april21 } from "@js/schedule/test/fixtures.js";
+import { Device, SaveFile } from "@js/core/storage.svelte.js";
 
 import Header from "@components/Header.svelte";
 
@@ -67,6 +68,61 @@ describe("the tabs in the header", () => {
         const schedule = screen.getByRole("link", { name: "Schedule" });
 
         expect(schedule.hasAttribute("aria-current")).toBe(false);
+    });
+});
+
+describe("your level in the header", () => {
+    const device = new Device();
+
+    const renderAtLevel = (level) => {
+        const save = { player_level: level };
+        const saveFile = new SaveFile({ save, device });
+        const game = new Game({ schedule: april21.activities, saveFile });
+
+        renderHeader("/", { game });
+    };
+
+    const getLevel = () => screen.getByRole("textbox", { name: "your level" });
+    const getButton = (name) => screen.getByRole("button", { name });
+
+    const press = (name) => fireEvent.click(getButton(name));
+
+    afterEach(() => localStorage.clear());
+
+    test("is the level the save holds", () => {
+        renderAtLevel(7);
+
+        expect(getLevel().value).toBe("7");
+    });
+
+    test("goes up by one, and is saved", async () => {
+        renderAtLevel(7);
+
+        await press("Raise your level");
+
+        expect(getLevel().value).toBe("8");
+        expect(device.read().player_level).toBe(8);
+    });
+
+    test("can be typed, and is saved", async () => {
+        renderAtLevel(7);
+
+        await fireEvent.change(getLevel(), { target: { value: "30" } });
+
+        expect(getLevel().value).toBe("30");
+        expect(device.read().player_level).toBe(30);
+    });
+
+    test("stops at 1", () => {
+        renderAtLevel(1);
+
+        expect(getButton("Lower your level").disabled).toBe(true);
+    });
+
+    test("stops at 99", () => {
+        renderAtLevel(99);
+
+        expect(getButton("Raise your level").disabled).toBe(true);
     });
 });
 

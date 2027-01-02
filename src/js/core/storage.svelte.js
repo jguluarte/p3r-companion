@@ -1,5 +1,5 @@
 import { now } from "@js/utils.js";
-import { MIN_LEVEL } from "@constants";
+import { MIN_LEVEL, STARTING_PERSONA } from "@constants";
 import * as schema from "./schema.js";
 import { OwnedDLC } from "./owned_dlc.svelte.js";
 import { Compendium } from "./compendium.js";
@@ -313,7 +313,7 @@ export class SaveFile {
     #account;
 
     constructor({ save, device, account, conflictingSave } = {}) {
-        const personas = save?.persona ?? ["Orpheus"];
+        const personas = save?.persona ?? [STARTING_PERSONA];
 
         this.compendium = new Compendium(personas, this.#write);
         this.activities = new Activities(save?.log, this.#write);

@@ -1,31 +1,32 @@
 <script>
     import { onMount } from "svelte";
-    import { page } from "$app/state";
 
-    let { persona, onclose } = $props();
+    import { beforeNavigate } from "$app/navigation";
+
+    let { prompt, answer, onanswer, onclose } = $props();
 
     const id = $props.id();
-    const { compendium } = page.data.game;
 
     let dialog;
 
     const close = () => dialog.close();
 
-    function register() {
-        compendium.register(persona);
+    function confirm() {
+        onanswer();
         close();
     }
 
     onMount(() => dialog.showModal());
+    beforeNavigate(close);
 </script>
 
 <dialog bind:this={dialog} aria-labelledby={id} {onclose}>
     <overlay role="presentation" onclick={close}></overlay>
 
-    <register-persona>
-        <header {id}>Register {persona.name}?</header>
+    <confirmation>
+        <header {id}>{prompt}</header>
 
         <button onclick={close}>Cancel</button>
-        <button class="register" onclick={register}>Register</button>
-    </register-persona>
+        <button class="answer" onclick={confirm}>{answer}</button>
+    </confirmation>
 </dialog>
