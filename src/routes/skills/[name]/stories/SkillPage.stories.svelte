@@ -43,7 +43,8 @@
 </script>
 
 {#snippet renderPage(args)}
-    {@render detailPage(findBySlug(page.data.skills, args.name))}
+    {const skill = $derived(findBySlug(page.data.skills, args.name))}
+    {@render detailPage(skill)}
 {/snippet}
 
 {#snippet detailPage(skill, personas = fixture.personas)}

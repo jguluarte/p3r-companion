@@ -16,7 +16,6 @@ import {
     within,
 } from "@testing-library/svelte";
 
-import { slugify } from "@js/slug.js";
 import { SKILL_TYPE } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { dlcWithId } from "@js/dlc/dlc.js";
@@ -98,13 +97,10 @@ describe("finding the skill a page names", () => {
     });
 
     test("finds one whose own name has a hyphen", async () => {
-        const hasHyphen = ({ name }) => name.includes("-");
-        const hyphenated = [...skills.values()].find(hasHyphen);
-
-        const params = { name: slugify(hyphenated.name) };
+        const params = { name: "Single-Target-Boost" };
         const { skill } = await load({ params, parent });
 
-        expect(skill).toBe(hyphenated);
+        expect(skill).toBe(skills.get("Single-Target Boost"));
     });
 
     test("is not found for a name that isn't a skill", async () => {

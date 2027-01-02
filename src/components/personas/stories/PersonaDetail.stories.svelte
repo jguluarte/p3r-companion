@@ -117,7 +117,8 @@
 </script>
 
 {#snippet renderPage(args)}
-    {@render detailPage(findBySlug(page.data.personas, args.name))}
+    {const persona = $derived(findBySlug(page.data.personas, args.name))}
+    {@render detailPage(persona)}
 {/snippet}
 
 {#snippet detailPage(persona)}

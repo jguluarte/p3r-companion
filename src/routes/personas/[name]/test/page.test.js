@@ -1,7 +1,6 @@
 import { isHttpError } from "@sveltejs/kit";
 import { describe, expect, test } from "vitest";
 
-import { slugify } from "@js/slug.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 
 import { load } from "../+page.js";
@@ -24,13 +23,10 @@ describe("finding the Persona a page names", () => {
     });
 
     test("finds one whose own name has a hyphen", async () => {
-        const hasHyphen = ({ name }) => name.includes("-");
-        const hyphenated = [...fixture.personas.values()].find(hasHyphen);
-
-        const params = { name: slugify(hyphenated.name) };
+        const params = { name: fixture.raw.jackOLantern.name };
         const { persona } = await load({ params, parent });
 
-        expect(persona).toBe(hyphenated);
+        expect(persona).toBe(fixture.jackOLantern);
     });
 
     test("is not found for a name that isn't a Persona", async () => {
