@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import RegisterPersona from "./RegisterPersona.svelte";
+    import Question from "./Question.svelte";
 
     let {
         persona,
@@ -29,6 +29,8 @@
 
     const openPopup = () => (isRegistering = true);
     const closePopup = () => (isRegistering = false);
+
+    const register = () => compendium.register(persona);
 
     function toggleParty() {
         if (isInParty) return party.remove(persona);
@@ -58,5 +60,10 @@
 </compendium-card>
 
 {#if isRegistering}
-    <RegisterPersona {persona} onclose={closePopup} />
+    <Question
+        text="Register {persona.name}?"
+        answer="Register"
+        onanswer={register}
+        onclose={closePopup}
+    />
 {/if}

@@ -248,10 +248,15 @@
 
             this.save = domSearch(this.canvasElement, ".save");
             this.cancel = domSearch(this.canvasElement, ".cancel");
+            this.unregister = domSearch(this.canvasElement, ".unregister");
         }
 
         get heartItemPlace() {
             return this.beforeEditing.heartItem;
+        }
+
+        get unregisterFrame() {
+            return domSearch(this.canvasElement, "battle");
         }
 
         async test_heart_item_moves_only_for_save() {
@@ -289,6 +294,37 @@
             await expect(this.cancel).toBeHoverable();
         }
 
+        async test_unregister_fits_on_one_line() {
+            const { unregister, unregisterFrame } = this;
+
+            await expect(unregister).containedInside(unregisterFrame);
+            await expect(unregister).toBeFullyVisible();
+            await expect(unregister).not.toBeWrapped();
+        }
+
+        async test_unregister_can_be_pressed_by_a_finger() {
+            const { left, right, top, bottom } =
+                this.unregister.getBoundingClientRect();
+
+            const x = (left + right) / 2;
+            const y = (top + bottom) / 2;
+
+            for (const reach of [-20, 20]) {
+                const pressed = document.elementFromPoint(x, y + reach);
+
+                await expect(pressed).toBe(this.unregister);
+            }
+        }
+
+        async test_unregister_has_its_own_space() {
+            const { unregister, save, cancel, tabs, stats } = this;
+            const attributes = stats.querySelectorAll("attribute");
+
+            for (const neighbor of [save, cancel, tabs, ...attributes]) {
+                await expect(unregister).toBeDiscreteFrom(neighbor);
+            }
+        }
+
         async test_card_name_and_profile_have_their_own_space() {
             const { card, name, profile } = this.header;
 
@@ -304,6 +340,13 @@
         async test_save_is_left_of_cancel() {
             await expect(this.cancel).toBeAdjacentTo(this.save);
             await expect(this.cancel).toBeRightOf(this.save);
+        }
+
+        async test_unregister_is_at_the_end_of_the_stats_title() {
+            const title = domSearch(this.stats, "title");
+
+            await expect(this.unregister).toBeAdjacentTo(title);
+            await expect(this.unregister).rightAlignedWith(title);
         }
     }
 
@@ -338,6 +381,17 @@
     }
 
     class ComputerEditingTestCase extends EditingTestCase {
+        get unregisterFrame() {
+            return domSearch(this.canvasElement, "identity");
+        }
+
+        async test_unregister_is_across_from_the_version() {
+            const version = domSearch(this.canvasElement, "version > name");
+
+            await expect(this.unregister).toShareBaselineWith(version);
+            await expect(this.unregister).rightAlignedWith(this.stats);
+        }
+
         async test_save_is_lined_up_above_cancel() {
             await expect(this.cancel).toBeBelow(this.save);
             await expect(this.cancel).alignedWith(this.save);

@@ -54,6 +54,10 @@ export class Compendium {
         this.#save();
     }
 
+    canUnregister(persona) {
+        return this.has(persona) && !this.#ownedDLCPersonas().includes(persona);
+    }
+
     unregister(persona) {
         this.#personas.delete(persona.name);
         this.#editedCopies.delete(persona.name);

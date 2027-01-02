@@ -65,6 +65,18 @@ describe("the compendium", () => {
 
         expect(save).toHaveBeenCalledTimes(1);
     });
+
+    test("can unregister a registered Persona", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        expect(compendium.canUnregister(pixie)).toBe(true);
+    });
+
+    test("can't unregister a Persona that isn't registered", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        expect(compendium.canUnregister(jackFrost)).toBe(false);
+    });
 });
 
 describe("the compendium's copy of a Persona", () => {
@@ -254,5 +266,13 @@ describe("the compendium, with a Persona from an owned DLC", () => {
         compendium.setUpDLC(() => [arsene]);
 
         expect(compendium.countRegistered(names)).toBe(2);
+    });
+
+    test("can't unregister the DLC's", () => {
+        const compendium = new Compendium(["Pixie"], vi.fn());
+
+        compendium.setUpDLC(() => [arsene]);
+
+        expect(compendium.canUnregister(arsene)).toBe(false);
     });
 });

@@ -45,6 +45,17 @@ test.describe("editing a registered Persona's level", () => {
         await expect(page.getByRole("button", { name: "Save" })).toBeVisible();
     });
 
+    test("goes on after Escape in a question", async ({ page }) => {
+        const question = page.getByRole("dialog", { name: "Un-register" });
+
+        await page.getByRole("button", { name: "Un-register" }).click();
+        await question.getByText("Un-register Jack Frost?").click();
+        await page.keyboard.press("Escape");
+
+        await expect(question).toBeHidden();
+        await expect(page.getByRole("button", { name: "Save" })).toBeVisible();
+    });
+
     test.describe("then opening a recipe's ingredient", () => {
         test.beforeEach(async ({ page }) => {
             const fusion = page.getByRole("tabpanel", { name: "Fusion" });

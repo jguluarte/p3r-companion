@@ -11,6 +11,7 @@
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
+    import Question from "./Question.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
@@ -34,6 +35,25 @@
     function save() {
         compendium.update(persona, draft);
         draft = null;
+    }
+
+    let isUnregistering = $state(false);
+
+    const askToUnregister = () => isUnregistering = true;
+    const closeQuestion = () => isUnregistering = false;
+
+    const isEdited = $derived(
+        level !== persona.level || draft?.level !== level,
+    );
+    const unregisterText = $derived(
+        isEdited
+            ? `Un-register ${persona.name} and drop its edits?`
+            : `Un-register ${persona.name}?`,
+    );
+
+    function unregister() {
+        compendium.unregister(persona);
+        cancel();
     }
 
     let identity;
@@ -70,6 +90,14 @@
                 <button class="edit" aria-label="Edit" onclick={edit}></button>
             {/if}
         </controls>
+    {/if}
+{/snippet}
+
+{#snippet unregisterButton()}
+    {#if draft && compendium.canUnregister(persona)}
+        <button class="unregister" onclick={askToUnregister}>
+            Un-register
+        </button>
     {/if}
 {/snippet}
 
@@ -120,6 +148,7 @@
             <version>
                 {@render controls()}
                 <name>{copy ? "Compendium" : "Default"}</name>
+                {@render unregisterButton()}
             </version>
 
             <Stats {persona} />
@@ -153,7 +182,9 @@
             hidden={isFusionChosen}
         >
             {#if !useWideLayout}
-                <Stats {persona} />
+                <Stats {persona}>
+                    {@render unregisterButton()}
+                </Stats>
             {/if}
 
             <title>Affinities</title>
@@ -170,3 +201,12 @@
         hidden={!isFusionChosen}
     />
 </persona>
+
+{#if isUnregistering}
+    <Question
+        text={unregisterText}
+        answer="Un-register"
+        onanswer={unregister}
+        onclose={closeQuestion}
+    />
+{/if}

@@ -682,6 +682,130 @@ describe("editing a Persona's level from its page", () => {
     });
 });
 
+describe("un-registering a Persona from its page", () => {
+    const unregister = { name: "Un-register" };
+    const edit = { name: "Edit" };
+
+    const queryButton = (button) => screen.queryByRole("button", button);
+    const answer = (name) =>
+        fireEvent.click(
+            within(screen.getByRole("dialog")).getByRole("button", { name }),
+        );
+
+    beforeEach(() => register(fixture.jackFrost));
+
+    test("is offered only while editing", async () => {
+        renderPage(fixture.jackFrost);
+
+        expect(queryButton(unregister)).toBeNull();
+
+        await press("Edit");
+
+        expect(queryButton(unregister)).toBeTruthy();
+    });
+
+    test("is offered in the wide layout too", async () => {
+        setWideLayout(true);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+
+        expect(queryButton(unregister)).toBeTruthy();
+    });
+
+    test("isn't offered for a Persona from an owned DLC", async () => {
+        const { arsene } = fixture;
+
+        page.data.game.dlc.add(dlcWithId(arsene.prerequisites.dlc));
+        renderPage(arsene);
+
+        await press("Edit");
+
+        expect(queryButton(unregister)).toBeNull();
+    });
+
+    test("asks first, naming the Persona", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Un-register");
+
+        const name = "Un-register Jack Frost?";
+
+        expect(screen.getByRole("dialog", { name }).open).toBe(true);
+        expect(page.data.game.compendium.has(fixture.jackFrost)).toBe(true);
+    });
+
+    test("asks about the edits being made", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise Jack Frost's level");
+        await press("Un-register");
+
+        const name = "Un-register Jack Frost and drop its edits?";
+
+        expect(screen.getByRole("dialog", { name })).toBeTruthy();
+    });
+
+    test("asks about the edits saved before", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise Jack Frost's level");
+        await press("Save");
+        await press("Edit");
+        await press("Un-register");
+
+        const name = "Un-register Jack Frost and drop its edits?";
+
+        expect(screen.getByRole("dialog", { name })).toBeTruthy();
+    });
+
+    test("empties its card and ends the edit once confirmed", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Un-register");
+        await answer("Un-register");
+
+        expect(screen.getByRole("group", emptySlot)).toBeTruthy();
+        expect(screen.queryByRole("textbox")).toBeNull();
+        expect(queryButton(edit)).toBeNull();
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("forgets the edits saved before", async () => {
+        const detail = renderDetail(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise Jack Frost's level");
+        await press("Save");
+        await press("Edit");
+        await press("Un-register");
+        await answer("Un-register");
+
+        register(fixture.jackFrost);
+        await tick();
+
+        expect(detail.querySelector("level value").textContent).toBe("8");
+        expect(queryButton(edit)).toBeTruthy();
+    });
+
+    test("keeps the edit going once cancelled", async () => {
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+        await press("Raise Jack Frost's level");
+        await press("Un-register");
+        await answer("Cancel");
+
+        expect(screen.queryByRole("dialog")).toBeNull();
+        expect(screen.getByRole("textbox").value).toBe("9");
+        expect(page.data.game.compendium.has(fixture.jackFrost)).toBe(true);
+    });
+});
+
 describe("the version on a Persona's card, in the wide layout", () => {
     beforeEach(() => setWideLayout(true));
 

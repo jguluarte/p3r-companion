@@ -95,6 +95,15 @@ main {
             color: COLOR.$text;
         }
 
+        .unregister {
+            min-height: 0;
+            padding: 0;
+
+            @include text-button;
+            @include field-label;
+            @include finger-pressable;
+        }
+
         > identity {
             $gap: 8px;
 
@@ -241,6 +250,7 @@ main {
                     opacity: 0.125;
 
                     @include arcana-emblem($emblem-size);
+                    pointer-events: none;
                 }
 
                 > header {
@@ -278,6 +288,11 @@ main {
 
                     @include field-label;
                     line-height: $icon-size;
+                }
+
+                .unregister {
+                    margin-left: auto;
+                    line-height: inherit;
                 }
 
                 controls {
@@ -442,9 +457,20 @@ main {
                 column-gap: 12px;
             }
 
-            title {
-                grid-column: 1 / -1;
+            title,
+            .unregister {
+                grid-area: 1 / 1 / auto / -1;
+            }
 
+            .unregister {
+                place-self: center end;
+                margin-block: -0.5lh;
+                padding-left: 12px;
+
+                background: COLOR.$panel;
+            }
+
+            title {
                 @include section-label($gap: null);
 
                 @include wider-than(WIDTHS.$tablet-wide) {
