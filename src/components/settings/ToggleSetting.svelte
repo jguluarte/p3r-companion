@@ -3,7 +3,7 @@
 </script>
 
 <label>
-    {@render children()}
+    <name>{@render children()}</name>
 
     <input type="checkbox" role="switch" bind:checked {...input} />
 </label>
