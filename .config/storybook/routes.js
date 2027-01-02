@@ -1,3 +1,5 @@
+import { findBySlug } from "@js/slug.js";
+
 export class StoryRoute {
     constructor(route, storyId) {
         const segments = route.replace(/\[(\w+)\]/g, "(?<$1>[^/]+)");
@@ -14,6 +16,23 @@ export class StoryRoute {
     }
 }
 
+class DetailStoryRoute extends StoryRoute {
+    constructor(route, storyId, collection) {
+        super(route, storyId);
+
+        this.collection = collection;
+    }
+
+    storyFor(href, data) {
+        const story = super.storyFor(href);
+        if (!story) return;
+
+        const { name } = findBySlug(data[this.collection], story.args.name);
+
+        return { ...story, args: { name } };
+    }
+}
+
 export const storyRoutes = [
     new StoryRoute("/", "schedule--default"),
     new StoryRoute("/social", "socialbonds--empty"),
@@ -21,12 +40,13 @@ export const storyRoutes = [
     new StoryRoute("/skills", "skills--default"),
     new StoryRoute("/citations", "settings--citations"),
 
-    new StoryRoute(
+    new DetailStoryRoute(
         "/personas/[name]",
         "personas-detail--compendium-has-jack-frost",
+        "personas",
     ),
-    new StoryRoute("/skills/[name]", "skills-detail--default"),
+    new DetailStoryRoute("/skills/[name]", "skills-detail--default", "skills"),
 ];
 
-export const storyFor = (href) =>
-    storyRoutes.map((route) => route.storyFor(href)).find(Boolean);
+export const storyFor = (href, data) =>
+    storyRoutes.map((route) => route.storyFor(href, data)).find(Boolean);

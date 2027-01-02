@@ -129,7 +129,7 @@ describe("a Persona's entry", () => {
         const name = fixture.jackFrost.name;
         const link = screen.getByRole("link", { name });
 
-        expect(link.getAttribute("href")).toBe(`#/personas/${name}`);
+        expect(link.getAttribute("href")).toBe("#/personas/Jack-Frost");
     });
 
     test("has its card, level, Arcana, name, affinities and tags", () => {

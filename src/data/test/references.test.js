@@ -7,6 +7,7 @@ import dlcYaml from "../dlc.yaml?raw";
 import personasYaml from "../personas.yaml?raw";
 import scheduleYaml from "../schedule.yaml?raw";
 
+import { slugify } from "@js/slug.js";
 import { ARCANA, FLAG, MAX_RANK } from "@constants";
 import { Persona } from "@js/persona/persona.js";
 import { Timeline } from "@js/schedule/timeline.js";
@@ -20,6 +21,9 @@ const schedule = jsyaml.load(scheduleYaml);
 const missing = (named, known) => [
     ...new Set(named).difference(new Set(known)),
 ];
+
+const findRepeated = (list) =>
+    list.filter((entry, i) => list.indexOf(entry) !== i);
 
 const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
 
@@ -82,6 +86,13 @@ describe("skills.yaml", () => {
 
         expect(unknown, "activities the Schedule doesn't have").toEqual([]);
     });
+
+    test("gives each skill its own address", () => {
+        const slugs = Object.keys(skills).map(slugify);
+        const repeated = findRepeated(slugs);
+
+        expect(repeated, "addresses more than one skill has").toEqual([]);
+    });
 });
 
 describe("personas.yaml", () => {
@@ -100,9 +111,16 @@ describe("personas.yaml", () => {
 
     test("gives each Persona its own name", () => {
         const names = personas.map(({ name }) => name);
-        const repeated = names.filter((name, i) => names.indexOf(name) !== i);
+        const repeated = findRepeated(names);
 
         expect(repeated, "names more than one Persona has").toEqual([]);
+    });
+
+    test("gives each Persona its own address", () => {
+        const slugs = personas.map(({ name }) => slugify(name));
+        const repeated = findRepeated(slugs);
+
+        expect(repeated, "addresses more than one Persona has").toEqual([]);
     });
 
     test("names only DLC dlc.yaml has", () => {
@@ -180,7 +198,7 @@ describe("schedule.yaml", () => {
         const listRepeated = ({ activities }) => {
             const numbers = activities.filter(hasNumber).map(getNumber);
 
-            return numbers.filter((number, i) => numbers.indexOf(number) !== i);
+            return findRepeated(numbers);
         };
 
         const repeated = timeSlots.flatMap(listRepeated);

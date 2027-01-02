@@ -16,6 +16,7 @@ import {
     within,
 } from "@testing-library/svelte";
 
+import { slugify } from "@js/slug.js";
 import { SKILL_TYPE } from "@constants";
 import { Game } from "@js/core/game.svelte.js";
 import { dlcWithId } from "@js/dlc/dlc.js";
@@ -83,9 +84,27 @@ async function showHidden() {
 
 describe("finding the skill a page names", () => {
     test("finds it by its name", async () => {
-        const { skill } = await load({ params: { name: "Zio" }, parent });
+        const params = { name: "Resist Freeze" };
+        const { skill } = await load({ params, parent });
 
-        expect(skill).toBe(skills.get("Zio"));
+        expect(skill).toBe(skills.get("Resist Freeze"));
+    });
+
+    test("finds it by its name with hyphens for spaces", async () => {
+        const params = { name: "Resist-Freeze" };
+        const { skill } = await load({ params, parent });
+
+        expect(skill).toBe(skills.get("Resist Freeze"));
+    });
+
+    test("finds one whose own name has a hyphen", async () => {
+        const hasHyphen = ({ name }) => name.includes("-");
+        const hyphenated = [...skills.values()].find(hasHyphen);
+
+        const params = { name: slugify(hyphenated.name) };
+        const { skill } = await load({ params, parent });
+
+        expect(skill).toBe(hyphenated);
     });
 
     test("is not found for a name that isn't a skill", async () => {

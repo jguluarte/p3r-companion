@@ -40,7 +40,7 @@ function openStory({ id, args }) {
 }
 
 function follow(href) {
-    if (href.startsWith("#/")) return openStory(storyFor(href));
+    if (href.startsWith("#/")) return openStory(storyFor(href, data));
 
     top.location.assign(href);
 }

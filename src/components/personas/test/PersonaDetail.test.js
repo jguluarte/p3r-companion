@@ -682,9 +682,9 @@ describe("a Persona's recipes using it", () => {
             const recipes = within(await renderRecipesUsing(fixture.pixie));
 
             const name = fixture.jackFrost.name;
-            const jackFrost = recipes.getByRole("link", { name });
+            const link = recipes.getByRole("link", { name });
 
-            expect(jackFrost.getAttribute("href")).toBe(`#/personas/${name}`);
+            expect(link.getAttribute("href")).toBe("#/personas/Jack-Frost");
         });
 
         test("mark a result not registered", async () => {
@@ -1100,7 +1100,7 @@ describe("a special fusion's recipe", () => {
         const name = fixture.kingFrost.name;
         const kingFrost = screen.getByRole("link", { name });
 
-        expect(kingFrost.getAttribute("href")).toBe(`#/personas/${name}`);
+        expect(kingFrost.getAttribute("href")).toBe("#/personas/King-Frost");
     });
 
     test("marks an ingredient not registered", async () => {
