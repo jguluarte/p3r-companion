@@ -7,6 +7,8 @@ export class Persona {
     stats = new Map();
     defenses = {};
 
+    #moves;
+
     constructor(data) {
         this.name = data.name;
         this.level = data.level;
@@ -28,7 +30,21 @@ export class Persona {
             this.defenses[element] = AFFINITY[affinity];
         }
 
-        this.moveset = new Moveset(data.moveset);
+        this.#moves = this.#parseMoves(data.moveset);
+    }
+
+    #parseMoves({ innate, ...levels }) {
+        const innateMoves = innate.map((name) => {
+            return { name, level: this.level, isInnate: true };
+        });
+
+        const laterMoves = Object.entries(levels).flatMap(([level, names]) => {
+            return names.map((name) => {
+                return { name, level: Number(level), isInnate: false };
+            });
+        });
+
+        return [...innateMoves, ...laterMoves];
     }
 
     static fromYAML(yaml) {
@@ -53,27 +69,17 @@ export class Persona {
         return "dlc" in this.prerequisites;
     }
 
+    get moveset() {
+        return this.#moves.map((move) => {
+            return { ...move, isUnlearned: move.level > this.level };
+        });
+    }
+
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }
 
     levelFor(skill) {
-        if (this.moveset.innate.includes(skill)) return this.level;
-
-        for (const [level, skills] of this.moveset.levels) {
-            if (skills.includes(skill)) return level;
-        }
-    }
-}
-
-class Moveset {
-    levels = new Map();
-
-    constructor({ innate, ...levels }) {
-        this.innate = innate;
-
-        for (const [level, names] of Object.entries(levels)) {
-            this.levels.set(Number(level), names);
-        }
+        return this.moveset.find(({ name }) => name === skill)?.level;
     }
 }

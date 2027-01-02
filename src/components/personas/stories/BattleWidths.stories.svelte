@@ -25,8 +25,7 @@
         personaPage,
     } from "./PersonaDetail.stories.svelte";
 
-    const getMoveNames = ({ moveset }) =>
-        [moveset.innate, ...moveset.levels.values()].flat();
+    const getMoveNames = ({ moveset }) => moveset.map(({ name }) => name);
 
     const longestMoveNameLength = (persona) =>
         Math.max(...getMoveNames(persona).map(({ length }) => length));

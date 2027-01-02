@@ -450,6 +450,18 @@ describe("a Persona's moves", () => {
         expect(within(bufu).getByText("Innate")).toBeTruthy();
     });
 
+    test("mark a move it learns later as unlearned", () => {
+        const mabufu = renderMoves(fixture.jackFrost)[2];
+
+        expect(mabufu.matches(".unlearned")).toBe(true);
+    });
+
+    test("leave an innate move unmarked", () => {
+        const bufu = renderMoves(fixture.jackFrost)[0];
+
+        expect(bufu.matches(".unlearned")).toBe(false);
+    });
+
     test("show a move's type, cost and description", () => {
         const mabufu = within(renderMoves(fixture.jackFrost)[2]);
         const description = "Weak Ice damage to all foes, 10% chance of Freeze";

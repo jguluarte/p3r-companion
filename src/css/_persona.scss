@@ -1,5 +1,6 @@
 @use "sass:math";
 @use "colors" as COLOR;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "heights" as HEIGHTS;
@@ -525,6 +526,10 @@ main {
 
                 description {
                     @include description;
+                }
+
+                &.unlearned > * {
+                    opacity: OPACITY.$muted;
                 }
             }
         }
