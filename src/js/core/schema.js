@@ -39,4 +39,5 @@ export const Save = z.object({
 
 export const LocalSave = Save.extend({
     last_cloud_save: Save.nullish(),
+    sent_timestamp: z.iso.datetime().nullish(),
 });

@@ -21,9 +21,23 @@ const hasChange = (save, lastCloudSave) => {
     return save?.last_modified !== lastCloudSave?.last_modified;
 };
 
+const isSentSave = (local, cloud) => {
+    return cloud.last_modified === local.sent_timestamp;
+};
+
+const chooseSave = (local, cloud) => {
+    const hasLocalChange = hasChange(local, local?.last_cloud_save);
+
+    if (!cloud || hasLocalChange) return local;
+
+    return addLastCloudSave(cloud, cloud);
+};
+
 const addLastCloudSave = (save, cloud) => {
     return { ...save, last_cloud_save: cloud };
 };
+
+const buildCloudSave = (local) => schema.Save.parse(local);
 
 export class Device {
     static #key = "p3r-companion";
@@ -306,7 +320,6 @@ export class Settings {
 
 export class SaveFile {
     #save;
-    #sentSave;
     #conflictingSave;
     #lastWrite = Promise.resolve();
 
@@ -334,12 +347,10 @@ export class SaveFile {
         const local = device.read();
         const cloud = account?.saved;
 
-        const hasLocalChange = hasChange(local, local?.last_cloud_save);
-        const shouldLoadCloud = cloud && !hasLocalChange;
-        const save = shouldLoadCloud ? addLastCloudSave(cloud, cloud) : local;
+        const save = chooseSave(local, cloud);
         const saveFile = new SaveFile({ save, device, account });
 
-        if (shouldLoadCloud) device.write(save);
+        if (save) device.write(save);
         if (cloud) saveFile.#merge(cloud);
         if (save) saveFile.#queueCloudSave();
 
@@ -353,7 +364,7 @@ export class SaveFile {
     }
 
     resolve(level) {
-        this.#mergeOtherParts(this.#conflictingSave);
+        this.#mergeParts(this.#conflictingSave);
         this.#conflictingSave = null;
         this.player.level = level;
     }
@@ -363,20 +374,30 @@ export class SaveFile {
 
         if (!hasChange(cloud, last_cloud_save)) return;
 
+        if (isSentSave(this.#save, cloud)) {
+            this.#writeLastCloudSave(cloud);
+            return;
+        }
+
         if (this.player.hasConflict(cloud, last_cloud_save)) {
             this.#conflictingSave = cloud;
             return;
         }
 
-        this.player.merge(cloud, last_cloud_save);
-        this.#mergeOtherParts(cloud);
+        this.#mergeParts(cloud);
         this.#writeToDevice();
     }
 
-    #mergeOtherParts(cloud) {
+    #writeLastCloudSave(cloud) {
+        this.#save = addLastCloudSave(this.#save, cloud);
+        this.#device.write(this.#save);
+    }
+
+    #mergeParts(cloud) {
         const { last_cloud_save } = this.#save;
         const { persona, log, given_answers } = cloud;
 
+        this.player.merge(cloud, last_cloud_save);
         this.compendium.merge(persona, last_cloud_save?.persona);
         this.activities.merge(log, last_cloud_save?.log);
         this.answers.merge(given_answers, last_cloud_save?.given_answers);
@@ -401,6 +422,7 @@ export class SaveFile {
             ...this.settings.saved,
             last_modified: now(),
             last_cloud_save: this.#save?.last_cloud_save ?? null,
+            sent_timestamp: this.#save?.sent_timestamp ?? null,
         };
 
         this.#device?.write(this.#save);
@@ -420,18 +442,18 @@ export class SaveFile {
 
         const cloud = await this.#account.read();
 
-        // A write can reach the cloud though its answer is lost
-        if (!hasChange(cloud, this.#sentSave)) {
-            this.#save = addLastCloudSave(this.#save, cloud);
-        }
-
         if (cloud) this.#merge(cloud);
         if (this.conflict) return;
 
-        this.#sentSave = schema.Save.parse(this.#save);
-        await this.#account.write(this.#sentSave);
+        const sentSave = buildCloudSave(this.#save);
 
-        this.#save = addLastCloudSave(this.#save, this.#sentSave);
+        this.#writeSentTimestamp(sentSave.last_modified);
+        await this.#account.write(sentSave);
+        this.#writeLastCloudSave(sentSave);
+    }
+
+    #writeSentTimestamp(sent_timestamp) {
+        this.#save = { ...this.#save, sent_timestamp };
         this.#device.write(this.#save);
     }
 

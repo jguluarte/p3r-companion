@@ -16,7 +16,7 @@ export class OwnedDLC {
         this.#hasAll = mergeBoolean(
             this.#hasAll,
             cloud.has_all_dlc,
-            lastCloudSave?.has_all_dlc,
+            lastCloudSave?.has_all_dlc ?? false,
         );
     }
 

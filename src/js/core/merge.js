@@ -11,7 +11,5 @@ export class SavedSet extends SvelteSet {
 }
 
 export const mergeBoolean = (isOn, isOnInCloud, wasOn) => {
-    if (wasOn === undefined) return isOn && isOnInCloud;
-
     return isOnInCloud === wasOn ? isOn : isOnInCloud;
 };

@@ -792,14 +792,10 @@ describe("the save file with an account", () => {
             expect(device.read().last_cloud_save).toMatchObject(accountSave);
         });
 
-        test("keeps a setting on only when both have it on", async () => {
+        test("takes the cloud's settings", async () => {
             connectAccount({ ...accountSave, show_completed: true });
 
-            device.write({
-                ...deviceSave,
-                show_completed: true,
-                show_all: true,
-            });
+            device.write({ ...deviceSave, show_all: true });
             const { settings } = await SaveFile.load();
 
             expect(settings.shouldShowCompleted).toBe(true);
@@ -1087,6 +1083,58 @@ describe("a page left open", () => {
             await waitForLevelInAccount(2);
 
             expect(compendium.has(fixture.jackFrost)).toBe(true);
+        });
+    });
+
+    describe("and closed before its save was answered", () => {
+        beforeEach(() => {
+            const store = doc.set.getMockImplementation();
+
+            doc.set.mockImplementationOnce(async (save) => {
+                await store(save);
+                await new Promise(() => {});
+            });
+        });
+
+        test("sends its latest level without asking", async () => {
+            const { player } = await SaveFile.load();
+
+            player.level = 2;
+            await waitForLevelInAccount(2);
+            player.level = 3;
+
+            const { conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            await waitForLevelInAccount(3);
+        });
+
+        test("leaves out an activity undone since", async () => {
+            const saveFile = await SaveFile.load();
+
+            saveFile.activities.complete(stayAwake);
+            await vi.waitFor(async () => {
+                expect((await readAccount()).log).toEqual([stayAwake.id]);
+            });
+            saveFile.activities.uncomplete(stayAwake);
+
+            const { activities } = await SaveFile.load();
+
+            expect(activities.isCompleted(stayAwake)).toBe(false);
+        });
+
+        test("loads another device's level after that", async () => {
+            const saveFile = await SaveFile.load();
+
+            saveFile.player.level = 2;
+            await waitForLevelInAccount(2);
+            await SaveFile.load();
+            await doc.set(otherLevelSave);
+
+            const { player, conflict } = await SaveFile.load();
+
+            expect(conflict).toBeNull();
+            expect(player.level).toBe(5);
         });
     });
 
