@@ -86,36 +86,6 @@ export default {
     parameters: {
         layout: "fullscreen",
 
-        options: {
-            storySort: {
-                order: [
-                    "header",
-                    "schedule",
-                    [
-                        "saveConflict",
-                        "day",
-                        "activity",
-                        ["bond", "stat", "personas"],
-                        "tags",
-                        ["arcana", "flags", "locations", "socialStats"],
-                    ],
-                    "socialBonds",
-                    ["card"],
-                    "personas",
-                    [
-                        "listView",
-                        ["widths", "list"],
-                        "detail",
-                        ["elementalAffinities", "moveset", "fusions"],
-                    ],
-                    "skills",
-                    ["detail"],
-                    "settings",
-                    ["ownedDLC"],
-                ],
-            },
-        },
-
         page: { data },
     },
 };

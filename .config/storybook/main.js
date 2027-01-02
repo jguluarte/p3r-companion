@@ -13,6 +13,35 @@ export default {
         storiesIn("@routes"),
         "./test/*.stories.svelte",
     ],
+    storySorts: [
+        {
+            order: [
+                "header",
+                "schedule",
+                [
+                    "saveConflict",
+                    "day",
+                    "activity",
+                    ["bond", "stat", "personas"],
+                    "tags",
+                    ["arcana", "flags", "locations", "socialStats"],
+                ],
+                "socialBonds",
+                ["card"],
+                "personas",
+                [
+                    "listView",
+                    ["widths", "list"],
+                    "detail",
+                    ["elementalAffinities", "moveset", "fusions"],
+                ],
+                "skills",
+                ["detail"],
+                "settings",
+                ["ownedDLC"],
+            ],
+        },
+    ],
     addons: ["@storybook/addon-links"],
 
     framework: {
