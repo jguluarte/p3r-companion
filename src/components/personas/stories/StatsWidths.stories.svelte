@@ -71,6 +71,7 @@
         async test_bars_fit_in_their_attributes() {
             for (const { element, acronym, bar } of this.attributes) {
                 await this.subTest(acronym.textContent, async () => {
+                    await expect(bar.offsetWidth).toBeGreaterThan(0);
                     await expect(bar).containedInside(element);
                 });
             }
