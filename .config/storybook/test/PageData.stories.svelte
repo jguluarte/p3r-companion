@@ -51,6 +51,10 @@
     });
 </script>
 
+<script>
+    const { personas } = page.data;
+</script>
+
 <Story
     name="Set up again, as picking a screen does"
     play={keepsItsPageData}
@@ -68,5 +72,5 @@
     play={registerJackFrost}
     asChild
 >
-    {@render detailPage(page.data.personas.get(jackFrost.name))}
+    {@render detailPage(personas.get(jackFrost.name))}
 </Story>
