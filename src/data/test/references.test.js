@@ -22,7 +22,7 @@ const missing = (named, known) => [
     ...new Set(named).difference(new Set(known)),
 ];
 
-const findRepeated = (list) =>
+const findDuplicates = (list) =>
     list.filter((entry, i) => list.indexOf(entry) !== i);
 
 const isTheurgy = (name) => skills[name].cost === "Theurgy gauge";
@@ -89,9 +89,9 @@ describe("skills.yaml", () => {
 
     test("gives each skill its own address", () => {
         const slugs = Object.keys(skills).map(slugify);
-        const repeated = findRepeated(slugs);
+        const duplicates = findDuplicates(slugs);
 
-        expect(repeated, "addresses more than one skill has").toEqual([]);
+        expect(duplicates, "addresses more than one skill has").toEqual([]);
     });
 });
 
@@ -111,16 +111,16 @@ describe("personas.yaml", () => {
 
     test("gives each Persona its own name", () => {
         const names = personas.map(({ name }) => name);
-        const repeated = findRepeated(names);
+        const duplicates = findDuplicates(names);
 
-        expect(repeated, "names more than one Persona has").toEqual([]);
+        expect(duplicates, "names more than one Persona has").toEqual([]);
     });
 
     test("gives each Persona its own address", () => {
         const slugs = personas.map(({ name }) => slugify(name));
-        const repeated = findRepeated(slugs);
+        const duplicates = findDuplicates(slugs);
 
-        expect(repeated, "addresses more than one Persona has").toEqual([]);
+        expect(duplicates, "addresses more than one Persona has").toEqual([]);
     });
 
     test("names only DLC dlc.yaml has", () => {
@@ -195,15 +195,15 @@ describe("schedule.yaml", () => {
         const { days } = Timeline.fromYAML(schedule);
         const timeSlots = days.flatMap((day) => day.timeSlots);
 
-        const listRepeated = ({ activities }) => {
+        const listDuplicates = ({ activities }) => {
             const numbers = activities.filter(hasNumber).map(getNumber);
 
-            return findRepeated(numbers);
+            return findDuplicates(numbers);
         };
 
-        const repeated = timeSlots.flatMap(listRepeated);
+        const duplicates = timeSlots.flatMap(listDuplicates);
 
-        expect(repeated, "requests a time slot has twice").toEqual([]);
+        expect(duplicates, "requests a time slot has twice").toEqual([]);
     });
 
     test("flags a missable request everywhere it appears", () => {

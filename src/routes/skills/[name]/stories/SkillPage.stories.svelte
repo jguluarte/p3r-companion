@@ -5,7 +5,6 @@
     import { page } from "$app/state";
 
     import { defaultView } from "@viewport";
-    import { findBySlug } from "@js/slug.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import { april21 } from "@js/schedule/test/fixtures.js";
 
@@ -43,7 +42,7 @@
 </script>
 
 {#snippet renderPage(args)}
-    {const skill = $derived(findBySlug(page.data.skills, args.name))}
+    {const skill = $derived(page.data.skills.fromSlug(args.name))}
     {@render detailPage(skill)}
 {/snippet}
 

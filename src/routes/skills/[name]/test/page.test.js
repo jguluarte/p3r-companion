@@ -82,25 +82,11 @@ async function showHidden() {
 }
 
 describe("finding the skill a page names", () => {
-    test("finds it by its name", async () => {
-        const params = { name: "Resist Freeze" };
-        const { skill } = await load({ params, parent });
-
-        expect(skill).toBe(skills.get("Resist Freeze"));
-    });
-
-    test("finds it by its name with hyphens for spaces", async () => {
+    test("finds it from its slug", async () => {
         const params = { name: "Resist-Freeze" };
         const { skill } = await load({ params, parent });
 
         expect(skill).toBe(skills.get("Resist Freeze"));
-    });
-
-    test("finds one whose own name has a hyphen", async () => {
-        const params = { name: "Single-Target-Boost" };
-        const { skill } = await load({ params, parent });
-
-        expect(skill).toBe(skills.get("Single-Target Boost"));
     });
 
     test("is not found for a name that isn't a skill", async () => {

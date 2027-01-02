@@ -1,3 +1,4 @@
+import { slugify } from "@js/slug.js";
 import * as schema from "@js/skill/schema.js";
 
 export class Skill {
@@ -11,5 +12,9 @@ export class Skill {
 
     static fromYAML(name, yaml) {
         return new Skill({ name, ...schema.Skill.parse(yaml) });
+    }
+
+    get slug() {
+        return slugify(this.name);
     }
 }

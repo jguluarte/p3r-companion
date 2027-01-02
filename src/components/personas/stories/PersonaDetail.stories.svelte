@@ -4,7 +4,6 @@
 
     import { page } from "$app/state";
 
-    import { findBySlug } from "@js/slug.js";
     import { defaultView, defaultViewport } from "@viewport";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
@@ -117,7 +116,7 @@
 </script>
 
 {#snippet renderPage(args)}
-    {const persona = $derived(findBySlug(page.data.personas, args.name))}
+    {const persona = $derived(page.data.personas.fromSlug(args.name))}
     {@render detailPage(persona)}
 {/snippet}
 
