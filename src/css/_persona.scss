@@ -262,8 +262,7 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 15px;
-                $level-gap: 8px;
-                $line-gap: 4px;
+                $line-gap: 8px;
                 $group-gap: 24px;
                 $stats-gap: 12px;
 
@@ -335,7 +334,7 @@ main {
                     $press-below: $stepper-height - $touch-target;
 
                     grid-area: level;
-                    margin-top: $level-gap;
+                    margin-top: $line-gap;
 
                     value.editable {
                         button::after,
@@ -353,10 +352,12 @@ main {
                 }
 
                 version {
+                    $control-gap: 4px;
+
                     display: grid;
                     grid-template: repeat(2, #{$icon-size}) / auto 1fr;
                     align-items: center;
-                    gap: $line-gap $gap;
+                    gap: $control-gap $gap;
                     margin-block: $group-gap $stats-gap;
 
                     @include field-label;
