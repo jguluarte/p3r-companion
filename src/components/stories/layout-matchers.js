@@ -145,7 +145,30 @@ function findElementAtCenter(element) {
     return elementAtCenter;
 }
 
+export function measureGap(element, other) {
+    const box = new Box(element);
+    const otherBox = new Box(other);
+
+    const [upper, lower] =
+        box.top < otherBox.top ? [box, otherBox] : [otherBox, box];
+
+    return lower.top - upper.bottom;
+}
+
 expect.extend({
+    toBeCloserTo(element, other, { than: distance }) {
+        const box = new Box(element);
+        const otherBox = new Box(other);
+
+        const gap = measureGap(element, other);
+        const place = `${px(gap)} from ${otherBox.name}`;
+
+        return {
+            pass: distance - gap > HALF_PIXEL,
+            message: () => `${box.name} is ${place}, not under ${px(distance)}`,
+        };
+    },
+
     toBeBelow(element, other) {
         const box = new Box(element);
         const otherBox = new Box(other);

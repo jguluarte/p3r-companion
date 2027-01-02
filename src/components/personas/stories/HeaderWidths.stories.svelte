@@ -1,5 +1,6 @@
 <script module>
     import { expect, userEvent } from "storybook/test";
+    import { INITIAL_VIEWPORTS } from "storybook/viewport";
     import personasYaml from "@data/personas.yaml?raw";
     import { defineMeta } from "@storybook/sveltekit";
 
@@ -12,6 +13,7 @@
         wordLength,
         findLongest,
     } from "@components/stories/longest-text.js";
+    import { measureGap } from "@components/stories/layout-matchers.js";
     import {
         TestCase,
         domSearch,
@@ -290,6 +292,66 @@
         }
     }
 
+    class SpacingTestCase extends TestCase {
+        async setupClass() {
+            await document.fonts.ready;
+
+            const element = domSearch(this.canvasElement, "identity > header");
+
+            this.header = new Header(element);
+            this.version = domSearch(this.canvasElement, "version > name");
+            this.controls = domSearch(this.canvasElement, "controls");
+            this.stats = domSearch(this.canvasElement, "stats");
+        }
+
+        async test_level_and_heart_item_are_closer_to_the_arcana() {
+            const { arcana, level, heartItem } = this.header;
+
+            await expect(level).toBeCloserTo(arcana, {
+                than: measureGap(level, this.controls),
+            });
+            await expect(heartItem).toBeCloserTo(arcana, {
+                than: measureGap(heartItem, this.controls),
+            });
+        }
+
+        async test_controls_are_closer_to_the_stats() {
+            const { heartItem } = this.header;
+
+            await expect(this.controls).toBeCloserTo(this.stats, {
+                than: measureGap(this.controls, heartItem),
+            });
+        }
+
+        async test_biggest_gap_is_between_the_heart_item_and_the_version() {
+            const { name, arcana, level, heartItem } = this.header;
+            const { version, controls, stats } = this;
+
+            const biggestGap = { than: measureGap(heartItem, version) };
+
+            await expect(arcana).toBeCloserTo(name, biggestGap);
+            await expect(level).toBeCloserTo(arcana, biggestGap);
+            await expect(heartItem).toBeCloserTo(level, biggestGap);
+            await expect(controls).toBeCloserTo(version, biggestGap);
+            await expect(stats).toBeCloserTo(controls, biggestGap);
+        }
+    }
+
+    class EditingSpacingTestCase extends SpacingTestCase {
+        async setupClass() {
+            await super.setupClass();
+
+            await userEvent.click(domSearch(this.controls, ".edit"));
+        }
+    }
+
+    const { ipad11p } = INITIAL_VIEWPORTS;
+    const { width: height, height: width } = ipad11p.styles;
+
+    const iPadLandscape = {
+        options: { iPadLandscape: { ...ipad11p, styles: { width, height } } },
+    };
+
     const buildSave = (persona) => ({ persona: [persona.name] });
 
     class Header {
@@ -425,6 +487,36 @@
     globals={viewportFor("iphone14pro")}
     args={{ name: longestWord.name }}
     play={storyTest(iPhoneTestCase)}
+/>
+
+<Story
+    name="iPad landscape, registered"
+    tags={["computer"]}
+    globals={viewportFor("iPadLandscape")}
+    parameters={{ save: buildSave(fixture.jackFrost), viewport: iPadLandscape }}
+    play={storyTest(SpacingTestCase)}
+/>
+
+<Story
+    name="computer, registered"
+    tags={["computer"]}
+    parameters={{ save: buildSave(fixture.jackFrost) }}
+    play={storyTest(SpacingTestCase)}
+/>
+
+<Story
+    name="iPad landscape, spacing while editing"
+    tags={["!dev", "computer"]}
+    globals={viewportFor("iPadLandscape")}
+    parameters={{ save: buildSave(fixture.jackFrost), viewport: iPadLandscape }}
+    play={storyTest(EditingSpacingTestCase)}
+/>
+
+<Story
+    name="computer, spacing while editing"
+    tags={["!dev", "computer"]}
+    parameters={{ save: buildSave(fixture.jackFrost) }}
+    play={storyTest(EditingSpacingTestCase)}
 />
 
 <Story

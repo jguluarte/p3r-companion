@@ -208,6 +208,8 @@ main {
             }
 
             heart-item {
+                line-height: 1.2;
+
                 title {
                     flex-shrink: 0;
 
@@ -225,8 +227,10 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 10px;
+                $level-gap: 6px;
                 $line-gap: 4px;
-                $stats-gap: 20px;
+                $group-gap: 28px;
+                $stats-gap: 12px;
 
                 $emblem-drop: 76px;
 
@@ -270,7 +274,7 @@ main {
                 }
 
                 level {
-                    margin-top: $row-gap;
+                    margin-top: $level-gap;
                 }
 
                 heart-item {
@@ -281,7 +285,7 @@ main {
                     display: grid;
                     grid-template-rows: auto $icon-size;
                     gap: $line-gap;
-                    margin-block: $line-gap $stats-gap;
+                    margin-block: $group-gap $stats-gap;
 
                     @include field-label;
                 }
@@ -321,10 +325,6 @@ main {
                 controls {
                     flex-direction: row-reverse;
                     align-self: center;
-                }
-
-                heart-item {
-                    line-height: 1.2;
                 }
 
                 @include narrower-than(WIDTHS.$phone-wide) {
