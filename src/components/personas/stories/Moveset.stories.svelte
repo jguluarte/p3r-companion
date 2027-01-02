@@ -3,6 +3,7 @@
 
     import { defaultView } from "@viewport";
     import { Persona } from "@js/persona/persona.js";
+    import { PersonaCopy } from "@js/persona/copy.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
 
     import Moveset from "../Moveset.svelte";
@@ -23,6 +24,15 @@
             15: ["Pulinpa", "Dia", "Tarukaja", "Ice Boost"],
         },
     });
+
+    const registered = PersonaCopy.fromDefault(fixture.jackFrost);
+
+    registered.learn("Mabufu");
+
+    const copy = new PersonaCopy(registered.saved);
+
+    copy.learn("Sonic Punch");
+    copy.learn("Dia");
 </script>
 
 {#snippet renderMoveset(args)}
@@ -37,3 +47,11 @@
 
 <Story name="Default" args={{ persona: fixture.jackFrost }} />
 <Story name="All types" args={{ persona: everyType }} />
+<Story
+    name="!copy.knows(sonicPunch)"
+    args={{ persona: fixture.jackFrost, copy: registered, registered }}
+/>
+<Story
+    name="!registered.knows(sonicPunch)"
+    args={{ persona: fixture.jackFrost, copy, registered }}
+/>

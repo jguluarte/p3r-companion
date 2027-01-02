@@ -27,6 +27,12 @@ export const STAT = constantFromList(
     strList("strength magic endurance agility luck"),
 );
 
+export const VERSION = Object.freeze({
+    DEFAULT: "Default",
+    COMPENDIUM: "Compendium",
+    PARTY: "Party",
+});
+
 export const RESISTIBLE_ELEMENT = constantFromList(
     strList("slash strike pierce fire ice elec wind light dark"),
 );
@@ -100,6 +106,7 @@ export const MAX_RANK = Object.freeze({ STAT: 6, SOCIAL: 10 });
 
 export const MIN_LEVEL = 1;
 export const MAX_LEVEL = 99;
+export const MAX_STAT = 99;
 
 export const FLAG = constantFromList(
     strList("hangout optional missable money warning deadline"),

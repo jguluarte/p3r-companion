@@ -1,6 +1,6 @@
 import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
-import { PersonaCopy } from "@js/persona/copy.svelte.js";
+import { PersonaCopy, PersonaDraft } from "@js/persona/copy.svelte.js";
 
 const totalLevel = (recipe) =>
     recipe.reduce((sum, persona) => sum + persona.level, 0);
@@ -13,20 +13,18 @@ const byTotalLevel = (first, second) =>
     joinNames(first).localeCompare(joinNames(second));
 
 class SketchStorage {
-    static #key = "p3r-companion-sketch";
-
+    #key;
     #copies;
 
-    constructor() {
-        const saved = JSON.parse(localStorage.getItem(SketchStorage.#key));
+    constructor(key) {
+        const saved = JSON.parse(localStorage.getItem(key));
 
+        this.#key = key;
         this.#copies = new SvelteMap(saved);
     }
 
     read({ name }) {
-        const saved = this.#copies.get(name);
-
-        return saved && new PersonaCopy(saved);
+        return this.#copies.get(name);
     }
 
     write({ name }, copy) {
@@ -42,14 +40,15 @@ class SketchStorage {
     #store() {
         const copies = JSON.stringify([...this.#copies]);
 
-        localStorage.setItem(SketchStorage.#key, copies);
+        localStorage.setItem(this.#key, copies);
     }
 }
 
 export class Compendium {
     #personas;
     #save;
-    #sketch = new SketchStorage();
+    #sketch = new SketchStorage("p3r-companion-sketch");
+    #drafts = new SketchStorage("p3r-companion-sketch-drafts");
 
     #normalFusion;
     #unlocked;
@@ -82,7 +81,11 @@ export class Compendium {
     get(persona) {
         if (!this.has(persona)) return;
 
-        return this.#sketch.read(persona) ?? PersonaCopy.fromDefault(persona);
+        const saved = this.#sketch.read(persona);
+
+        if (!saved) return PersonaCopy.fromDefault(persona);
+
+        return new PersonaCopy(saved);
     }
 
     register(persona, copy = PersonaCopy.fromDefault(persona)) {
@@ -98,7 +101,31 @@ export class Compendium {
     unregister(persona) {
         this.#personas.delete(persona.name);
         this.#sketch.delete(persona);
+        this.#drafts.delete(persona);
         this.#save();
+    }
+
+    draftOf(persona) {
+        const kept = this.#drafts.read(persona);
+
+        return kept && new PersonaDraft(kept);
+    }
+
+    startDraft(persona) {
+        this.#drafts.write(persona, this.get(persona));
+    }
+
+    keepDraft(persona, draft) {
+        this.#drafts.write(persona, draft);
+    }
+
+    saveDraft(persona) {
+        this.register(persona, new PersonaCopy(this.draftOf(persona)));
+        this.dropDraft(persona);
+    }
+
+    dropDraft(persona) {
+        this.#drafts.delete(persona);
     }
 
     hasEvery(names) {

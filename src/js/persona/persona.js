@@ -59,6 +59,20 @@ export class Persona {
         return [innate, ...levels.values()].flat();
     }
 
+    movesLearnedBetween(start, end) {
+        const isBetween = ([level]) => start < level && level <= end;
+        const passed = [...this.moveset.levels].filter(isBetween);
+
+        return passed.flatMap(([, moves]) => moves);
+    }
+
+    sortMoves(moves) {
+        const own = this.moves.filter((move) => moves.includes(move));
+        const others = moves.filter((move) => !this.moves.includes(move));
+
+        return [...own, ...others];
+    }
+
     affinityTo(element) {
         return this.defenses[element] ?? AFFINITY.normal;
     }

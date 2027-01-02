@@ -308,6 +308,20 @@ describe("the level a Persona learns a skill at", () => {
     });
 });
 
+describe("the moves a Persona learns between two levels", () => {
+    test("leave out the first level's and include the last's", () => {
+        const moves = fixture.jackFrost.movesLearnedBetween(10, 12);
+
+        expect(moves).toEqual(["Sonic Punch", "Freeze Boost"]);
+    });
+
+    test("are none from a level to a lower one", () => {
+        const moves = fixture.jackFrost.movesLearnedBetween(12, 10);
+
+        expect(moves).toEqual([]);
+    });
+});
+
 describe("the Personas loaded from personas.yaml", () => {
     test("are every Persona in it, by name, in its order", async () => {
         const names = jsyaml.load(personasYaml).map(({ name }) => name);

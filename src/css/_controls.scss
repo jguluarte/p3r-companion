@@ -1,4 +1,5 @@
 @use "sass:list";
+@use "sass:math";
 @use "colors" as COLOR;
 @use "layout" as *;
 @use "type" as *;
@@ -91,6 +92,159 @@ $input-margin: calc(($touch-target - $input-height) / 2);
     &:disabled {
         cursor: default;
         opacity: $disabled-opacity;
+    }
+}
+
+$stepper-segment-width: 40px;
+
+@mixin stepper-parts($number) {
+    $chevron-size: 11px;
+
+    display: flex;
+
+    button,
+    #{$number} {
+        position: relative;
+        border: $line-width solid COLOR.$line;
+
+        &::after {
+            content: "";
+            position: absolute;
+        }
+    }
+
+    button {
+        display: grid;
+        place-items: center;
+        min-height: 0;
+        padding: 0;
+
+        color: rgba(COLOR.$accent, 0.8);
+        background: COLOR.$panel;
+
+        touch-action: manipulation;
+
+        &::before {
+            content: "";
+
+            @include icon(icon-file("chevron-down"), $chevron-size);
+        }
+
+        &:last-child::before {
+            rotate: 180deg;
+        }
+
+        @media (hover: hover) {
+            &:enabled:hover {
+                color: COLOR.$accent;
+            }
+        }
+
+        &:enabled:active {
+            color: COLOR.$accent;
+            background: COLOR.$line;
+        }
+
+        &:disabled {
+            color: rgba(COLOR.$text-dim, $disabled-opacity);
+            cursor: default;
+        }
+    }
+
+    #{$number} {
+        align-self: baseline;
+        background: COLOR.$background;
+    }
+}
+
+@mixin stepper(
+    $number,
+    $height: $touch-target,
+    $width: $stepper-segment-width,
+    $press-height: $touch-target
+) {
+    $press-beyond: math.min(0, $width - $touch-target) - $line-width;
+
+    @include stepper-parts($number);
+
+    button,
+    #{$number} {
+        width: $width;
+        height: $height;
+
+        &::after {
+            inset: calc(($height - $press-height) / 2 - $line-width) 0;
+        }
+    }
+
+    button:first-child {
+        border-right: 0;
+        border-radius: $button-radius 0 0 $button-radius;
+
+        &::after {
+            left: $press-beyond;
+        }
+    }
+
+    button:last-child {
+        border-left: 0;
+        border-radius: 0 $button-radius $button-radius 0;
+
+        &::after {
+            right: $press-beyond;
+        }
+    }
+
+    #{$number} {
+        border-inline: 0;
+    }
+}
+
+@mixin upright-stepper($number, $width, $number-height, $chevron-height) {
+    $press-beside: math.div($width - $touch-target, 2) - $line-width;
+    $press-beyond: $chevron-height - $touch-target - $line-width;
+
+    @include stepper-parts($number);
+
+    position: relative;
+
+    button,
+    #{$number} {
+        width: $width;
+
+        &::after {
+            inset: 0 $press-beside;
+        }
+    }
+
+    button {
+        position: absolute;
+        height: $chevron-height;
+    }
+
+    button:first-child {
+        top: 100%;
+        border-top: 0;
+        border-radius: 0 0 $button-radius $button-radius;
+
+        &::after {
+            bottom: $press-beyond;
+        }
+    }
+
+    button:last-child {
+        bottom: 100%;
+        border-bottom: 0;
+        border-radius: $button-radius $button-radius 0 0;
+
+        &::after {
+            top: $press-beyond;
+        }
+    }
+
+    #{$number} {
+        height: $number-height;
+        border-block: 0;
     }
 }
 

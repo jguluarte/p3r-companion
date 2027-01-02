@@ -1,5 +1,8 @@
+@use "sass:list";
+@use "sass:map";
 @use "sass:math";
 @use "colors" as COLOR;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "heights" as HEIGHTS;
@@ -37,6 +40,9 @@ main {
     > persona {
         $card-width: 264px;
         $fusions-width: 342px;
+
+        $stepper-width: 28px;
+        $stepper-height: 24px;
 
         display: grid;
         align-content: start;
@@ -97,8 +103,39 @@ main {
             color: COLOR.$text;
         }
 
+        value.editable {
+            label {
+                display: grid;
+            }
+
+            input {
+                width: 100%;
+                min-width: 0;
+                padding: 0;
+
+                font: inherit;
+                text-align: center;
+                color: inherit;
+
+                background: none;
+                border: 0;
+            }
+        }
+
+        .unregister {
+            min-height: 0;
+            padding: 0;
+
+            @include text-button;
+            @include field-label;
+            @include finger-pressable;
+        }
+
         > identity {
             $gap: 8px;
+            $icon-size: 20px;
+            $icon-gap: $touch-target - $icon-size;
+            $press-beyond-icon: -$icon-gap;
 
             display: grid;
             align-content: start;
@@ -128,8 +165,15 @@ main {
             }
 
             profile {
+                display: grid;
+                align-items: baseline;
+            }
+
+            level,
+            heart-item {
                 display: flex;
-                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 6px;
             }
 
             level {
@@ -138,13 +182,78 @@ main {
                 value {
                     @include figures;
                 }
+
+                value.editable {
+                    @include stepper(label, $stepper-height, $stepper-width);
+                    margin-block: calc((1lh - $stepper-height) / 2);
+                }
+            }
+
+            controls {
+                display: flex;
+                align-items: center;
+                gap: $icon-gap;
+            }
+
+            controls button,
+            .party {
+                $press-around: math.div($touch-target - $icon-size, 2);
+
+                flex: none;
+                position: relative;
+                min-height: 0;
+                padding: 0;
+
+                color: COLOR.$text-dim;
+
+                background: none;
+                border: 0;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: -$press-around;
+                }
+
+                &::after {
+                    content: "";
+                    display: block;
+
+                    @include icon(var(--icon), $icon-size);
+                }
+            }
+
+            .edit {
+                --icon: #{icon-file("gear")};
+            }
+
+            .save {
+                --icon: #{icon-file("save")};
+                color: COLOR.$accent;
+
+                &:disabled {
+                    cursor: default;
+                    opacity: $disabled-opacity;
+                }
+            }
+
+            .cancel {
+                --icon: #{icon-file("close")};
+            }
+
+            .party {
+                $not-in-party: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+
+                --icon: #{icon-file("party-ribbon-dotted")};
+                color: $not-in-party;
+
+                &[aria-pressed="true"] {
+                    --icon: #{icon-file("party-ribbon")};
+                    color: var(--arcana-color);
+                }
             }
 
             heart-item {
-                display: flex;
-                align-items: baseline;
-                gap: 6px;
-
                 title {
                     flex-shrink: 0;
 
@@ -161,15 +270,17 @@ main {
                 $head-inset: 18px;
                 $side-inset: 20px;
                 $emblem-size: 120px;
-                $row-gap: 10px;
-                $wrapped-row-gap: 4px;
+                $row-gap: 15px;
+                $level-gap: 8px;
+                $line-gap: 5px;
+                $group-gap: 24px;
+                $stats-gap: 12px;
 
                 $emblem-drop: 76px;
 
                 $name-minimum-size: 26px;
 
-                grid-template-rows: 1fr auto;
-                gap: 20px;
+                grid-template-rows: 1fr auto auto;
                 padding: $head-inset $side-inset $side-inset;
                 overflow: clip;
 
@@ -177,12 +288,15 @@ main {
                     $card-width * $card-ratio-height / $card-ratio-width
                 );
 
+                isolation: isolate;
+
                 @include card;
 
                 &::after {
                     position: absolute;
                     top: $emblem-drop;
                     right: math.div(-$emblem-size, 4);
+                    z-index: $backdrop-layer;
                     opacity: 0.1;
 
                     @include arcana-emblem($emblem-size);
@@ -198,16 +312,93 @@ main {
                     font-size: $name-minimum-size;
                 }
 
-                profile {
-                    align-items: baseline;
-                    gap: $wrapped-row-gap 18px;
-                }
-
                 arcana {
-                    flex-basis: 100%;
-                    margin-bottom: $row-gap - $wrapped-row-gap;
+                    grid-area: arcana;
 
                     @include arcana-tag;
+                }
+
+                profile {
+                    $heart-item-row: $line-gap + $font-size-primary * 1.2;
+
+                    grid-template:
+                        "arcana ribbon" auto
+                        "level level" auto
+                        "heart-item heart-item" minmax($heart-item-row, auto)
+                        / auto 1fr;
+                    column-gap: $gap;
+                }
+
+                .party {
+                    grid-area: ribbon;
+                    place-self: center start;
+                    margin-block: math.div(-$icon-size, 2);
+
+                    &::before {
+                        top: $press-beyond-icon;
+                        bottom: 0;
+                    }
+                }
+
+                level {
+                    $press-below: $stepper-height - $touch-target;
+
+                    grid-area: level;
+                    margin-top: $level-gap;
+
+                    value.editable {
+                        button::after,
+                        label::after {
+                            top: -$line-width;
+                            bottom: $press-below - $line-width;
+                        }
+                    }
+                }
+
+                heart-item {
+                    grid-area: heart-item;
+                    margin-top: $line-gap;
+                    line-height: 1.2;
+                }
+
+                version {
+                    $control-gap: 4px;
+
+                    display: grid;
+                    grid-template: repeat(2, #{$icon-size}) / auto 1fr auto;
+                    align-items: center;
+                    gap: $control-gap $gap;
+                    margin-block: $group-gap $stats-gap;
+
+                    @include field-label;
+
+                    controls {
+                        display: contents;
+                    }
+
+                    .save {
+                        grid-area: 1 / 1;
+
+                        &::before {
+                            top: $press-beyond-icon;
+                            bottom: 0;
+                        }
+                    }
+
+                    .edit,
+                    .cancel {
+                        grid-area: 2 / 1;
+
+                        &::before {
+                            top: 0;
+                            bottom: $press-beyond-icon;
+                        }
+                    }
+
+                    name,
+                    .unregister {
+                        grid-row: 2;
+                    }
                 }
             }
 
@@ -238,8 +429,20 @@ main {
                 }
 
                 profile {
-                    align-items: baseline;
                     gap: $gap $header-gap;
+                }
+
+                controls,
+                .party {
+                    align-self: center;
+                }
+
+                controls {
+                    height: 0;
+                }
+
+                .party {
+                    margin-block: math.div(-$icon-size, 2);
                 }
 
                 heart-item {
@@ -247,18 +450,58 @@ main {
                 }
 
                 @include narrower-than(WIDTHS.$phone-wide) {
+                    $level-height: $font-size-primary * 1.2;
+                    $press-below-level: math.div(
+                        $touch-target - $level-height,
+                        2
+                    );
+
                     arcana {
+                        grid-area: 1 / 1 / auto / span 2;
+
                         @include arcana-tag($font-size-compact);
-                        margin-inline-end: auto;
                     }
 
                     profile {
                         flex-basis: 100%;
-                        justify-content: flex-end;
+                        grid-template-columns: auto 1fr auto;
+                        margin-bottom: $press-below-level;
+
+                        &:has(.party) arcana {
+                            margin-left: $icon-size + $gap;
+                        }
                     }
 
-                    heart-item item {
-                        font-size: $font-size-secondary;
+                    .party {
+                        grid-area: 1 / 1;
+                        justify-self: start;
+
+                        &::before {
+                            top: 0;
+                            bottom: $press-beyond-icon;
+                        }
+                    }
+
+                    controls {
+                        grid-area: 1 / 3;
+
+                        &:has(.save) + .party::before {
+                            right: 0;
+                            left: $press-beyond-icon;
+                        }
+                    }
+
+                    level {
+                        grid-column: 1;
+                    }
+
+                    heart-item {
+                        grid-column: span 2;
+                        justify-self: end;
+
+                        item {
+                            font-size: $font-size-secondary;
+                        }
                     }
 
                     nameplate {
@@ -276,7 +519,51 @@ main {
 
                 @include wider-than(WIDTHS.$phone-wide) {
                     $item-size: 18px;
+                    $item-height: $item-size * 1.2;
                     $label-size: $font-size-compact;
+
+                    profile {
+                        $item-gap: 12px;
+                        $room-for-gear: $icon-size + $item-gap;
+                        $room-for-save: $icon-size + $icon-gap;
+
+                        display: flex;
+                        flex-wrap: wrap;
+
+                        &:has(.party) {
+                            flex: 1;
+                            position: relative;
+                            column-gap: $item-gap;
+                            padding-right: $room-for-gear;
+
+                            level value:not(.editable) {
+                                min-width: 3 * $stepper-width;
+                            }
+
+                            heart-item {
+                                margin-left: auto;
+                                padding-left: $room-for-save;
+                            }
+                        }
+
+                        &:has(.save) {
+                            padding-right: $room-for-save + $room-for-gear;
+
+                            heart-item {
+                                padding-left: 0;
+                            }
+                        }
+                    }
+
+                    controls {
+                        position: absolute;
+                        top: math.div($item-height, 2);
+                        right: 0;
+                    }
+
+                    .party {
+                        order: -1;
+                    }
 
                     arcana {
                         @include arcana-tag($item-size);
@@ -296,18 +583,40 @@ main {
         }
 
         stats {
+            $row-gap: 10px;
+            $row-pitch: $font-size-compact * 1.2 + $row-gap;
+
+            $upright-width: 32px;
+            $upright-number-height: 20px;
+            $chevron-height: 14px;
+
             display: grid;
             align-content: start;
-            gap: 10px;
+            gap: $row-gap;
 
             @include narrower-than(WIDTHS.$tablet-wide) {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
                 column-gap: 12px;
             }
 
-            title {
-                grid-column: 1 / -1;
+            title,
+            .unregister {
+                grid-area: 1 / 1 / auto / -1;
+            }
 
+            .unregister {
+                place-self: center end;
+                margin-block: -0.5lh;
+                padding-left: 12px;
+
+                background: COLOR.$panel;
+
+                &::before {
+                    bottom: math.div(-$row-gap, 2);
+                }
+            }
+
+            title {
                 @include section-label($gap: null);
 
                 @include wider-than(WIDTHS.$tablet-wide) {
@@ -323,6 +632,12 @@ main {
                 grid-template-columns: $name-width 1fr $value-width;
                 align-items: center;
                 gap: 10px;
+
+                @include wider-than(WIDTHS.$tablet-wide) {
+                    &:has(value.editable) {
+                        grid-template-columns: $name-width 1fr auto;
+                    }
+                }
 
                 @include narrower-than(WIDTHS.$tablet-wide) {
                     align-items: baseline;
@@ -358,9 +673,50 @@ main {
                 }
 
                 value {
+                    display: grid;
+                    place-items: center;
                     justify-self: end;
 
                     @include figures($font-size-compact);
+
+                    @include narrower-than(WIDTHS.$tablet) {
+                        height: $upright-number-height;
+                        margin-block: $chevron-height;
+                    }
+
+                    &.editable {
+                        @include wider-than(WIDTHS.$tablet) {
+                            margin-block: calc((1lh - $stepper-height) / 2);
+                        }
+
+                        @include wider-than(WIDTHS.$tablet-wide) {
+                            @include stepper(
+                                label,
+                                $stepper-height,
+                                $stepper-width,
+                                $row-pitch
+                            );
+                        }
+
+                        @include narrower-than(WIDTHS.$tablet-wide) {
+                            @include wider-than(WIDTHS.$tablet) {
+                                @include stepper(
+                                    label,
+                                    $stepper-height,
+                                    $stepper-width
+                                );
+                            }
+                        }
+
+                        @include narrower-than(WIDTHS.$tablet) {
+                            @include upright-stepper(
+                                label,
+                                $upright-width,
+                                $upright-number-height,
+                                $chevron-height
+                            );
+                        }
+                    }
                 }
 
                 &.highest {
@@ -433,21 +789,69 @@ main {
         }
 
         moveset {
-            $learned: [learned] 40px;
+            $not-saved: COLOR.tint(var(--arcana-color), OPACITY.$muted);
+            $not-saved-inset: 3px;
+            $not-saved-outset: 4px;
+
+            $learned-width: 40px;
+            $learned: [learned] $learned-width;
             $told: [cost] auto [effect] 1fr;
 
-            display: grid;
-            grid-template-columns: $learned [name] auto $told;
-            column-gap: 14px;
+            $columns: $learned [name] auto $told;
+            $phone-columns: $learned [name effect] 1fr [cost] auto;
 
-            @include narrower-than(WIDTHS.$phone-wide) {
-                grid-template-columns: $learned [name effect] 1fr [cost] auto;
+            &,
+            learnable {
+                display: grid;
+                grid-template-columns: $columns;
+                column-gap: 14px;
+
+                @include narrower-than(WIDTHS.$phone-wide) {
+                    grid-template-columns: $phone-columns;
+                }
+            }
+
+            learnable {
+                grid-column: 1 / -1;
+            }
+
+            search {
+                grid-column: 1 / -1;
+                margin-top: 12px;
+            }
+
+            heading {
+                grid-column: 1 / -1;
+                display: flex;
+                align-items: center;
+                gap: 12px;
             }
 
             title {
-                grid-column: 1 / -1;
+                flex: 1;
 
                 @include section-label($gap: null);
+            }
+
+            known {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                height: 0;
+
+                color: COLOR.$text-dim;
+
+                &:has(warning) {
+                    color: map.get(COLOR.$flag-color, "warning");
+                }
+            }
+
+            warning {
+                font: 500 list.slash($font-size-small, 1) $sans;
+            }
+
+            count {
+                @include figures($font-size-compact);
             }
 
             columns,
@@ -456,7 +860,9 @@ main {
             }
 
             level,
-            innate {
+            innate,
+            saved,
+            learned {
                 grid-column: learned;
                 justify-self: end;
             }
@@ -499,7 +905,9 @@ main {
                     color: COLOR.$text-dim;
                 }
 
-                innate {
+                innate,
+                saved,
+                learned {
                     @include tag-words(10px);
                     color: COLOR.$text-dim;
                 }
@@ -526,6 +934,60 @@ main {
 
                 description {
                     @include description;
+                }
+
+                label {
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+
+                    cursor: pointer;
+
+                    &:has(:disabled) {
+                        cursor: default;
+                    }
+                }
+
+                input {
+                    @include check-box;
+
+                    &:checked {
+                        opacity: 0;
+                    }
+                }
+
+                &.unlearned > :not(label) {
+                    opacity: OPACITY.$muted;
+                }
+
+                &:has(input:checked) {
+                    innate,
+                    saved,
+                    learned {
+                        color: COLOR.$accent;
+                    }
+                }
+
+                &:has(learned) {
+                    > * {
+                        font-style: italic;
+                    }
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: $not-saved-inset 0;
+
+                        border-block: $line-width dashed $not-saved;
+
+                        @include narrower-than(WIDTHS.$tablet-wide) {
+                            inset-inline: -$not-saved-outset;
+
+                            border-inline: $line-width dashed $not-saved;
+                            border-radius: $check-box-radius;
+                        }
+                    }
                 }
             }
         }

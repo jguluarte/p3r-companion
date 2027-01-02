@@ -27,6 +27,7 @@ import {
 import { dlcWithId } from "@js/dlc/dlc.js";
 import { Game } from "@js/core/game.svelte.js";
 import { Persona } from "@js/persona/persona.js";
+import { PersonaCopy } from "@js/persona/copy.svelte.js";
 import * as fixture from "@js/persona/test/fixtures.js";
 import * as schedule from "@js/schedule/test/fixtures.js";
 import { loadSkillsFromYAML } from "@js/skill/skill.svelte.js";
@@ -437,6 +438,20 @@ describe("a Persona's moves", () => {
         expect(within(bufu).getByText("Innate")).toBeTruthy();
     });
 
+    test("are muted when learned at a level, and not when innate", () => {
+        const moves = renderMoves(fixture.jackFrost);
+
+        const muted = moves.filter((move) => move.matches(".unlearned"));
+        const names = muted.map((move) => move.querySelector("name"));
+
+        expect(names.map((name) => name.textContent)).toEqual([
+            "Mabufu",
+            "Sonic Punch",
+            "Freeze Boost",
+            "Ice Boost",
+        ]);
+    });
+
     test("show a move's type, cost and description", () => {
         const mabufu = within(renderMoves(fixture.jackFrost)[2]);
         const description = "Weak Ice damage to all foes, 10% chance of Freeze";
@@ -660,6 +675,252 @@ describe("registering a Persona from its page", () => {
         const header = renderDetail(fixture.jackFrost).querySelector("header");
 
         expect(within(header).queryByRole("button")).toBeNull();
+    });
+});
+
+describe("editing a Persona's level", () => {
+    afterEach(() => localStorage.clear());
+
+    const openLevel = () => screen.getByRole("textbox", { name: "level" });
+
+    const typeLevel = (level) =>
+        fireEvent.change(openLevel(), { target: { value: level } });
+
+    const findMove = (name) => screen.getByText(name).closest("move");
+
+    async function editWithMoves(moves) {
+        const { compendium } = page.data.game;
+        const { level, stats } = fixture.jackFrost;
+        const copy = new PersonaCopy({ level, stats, moves });
+
+        compendium.register(fixture.jackFrost, copy);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+    }
+
+    describe("with space for the move it reaches", () => {
+        beforeEach(() => editWithMoves(["Bufu", "Pulinpa"]));
+
+        test("learns the move, not yet saved", async () => {
+            await typeLevel(10);
+
+            const mabufu = within(findMove("Mabufu"));
+            const known = within(screen.getByRole("status"));
+
+            expect(mabufu.getByText("Learned")).toBeTruthy();
+            expect(known.getByText("3 / 8")).toBeTruthy();
+        });
+
+        test("forgets the move again once it's lowered", async () => {
+            await typeLevel(10);
+            await typeLevel(8);
+
+            const known = within(screen.getByRole("status"));
+
+            expect(known.getByText("2 / 8")).toBeTruthy();
+        });
+
+        test("keeps a move checked by hand once it's lowered", async () => {
+            await fireEvent.click(screen.getByLabelText("Mabufu"));
+            await typeLevel(10);
+            await typeLevel(8);
+
+            const known = within(screen.getByRole("status"));
+
+            expect(known.getByText("3 / 8")).toBeTruthy();
+        });
+
+        test("waits for the whole number to be typed", async () => {
+            await fireEvent.input(openLevel(), { target: { value: "1" } });
+            await fireEvent.input(openLevel(), { target: { value: "13" } });
+
+            expect(screen.queryByText("Learned")).toBeNull();
+
+            await fireEvent.change(openLevel());
+
+            expect(screen.getAllByText("Learned")).toHaveLength(4);
+        });
+
+        test("can be saved", async () => {
+            await typeLevel(10);
+            await press("Save changes");
+
+            const { moves } = page.data.game.compendium.get(fixture.jackFrost);
+
+            expect(moves).toEqual(["Bufu", "Pulinpa", "Mabufu"]);
+        });
+    });
+
+    describe("without space for the move it reaches", () => {
+        const others = ["Dia", "Zio", "Agi", "Garu", "Kouha", "Eiha"];
+
+        beforeEach(() => editWithMoves(["Bufu", "Pulinpa", ...others]));
+        beforeEach(() => typeLevel(10));
+
+        test("warns there are too many moves", () => {
+            const known = within(screen.getByRole("status"));
+
+            expect(known.getByText("Too many moves")).toBeTruthy();
+            expect(known.getByText("9 / 8")).toBeTruthy();
+        });
+
+        test("can't be saved until a move is taken out", async () => {
+            const save = screen.getByRole("button", { name: "Save changes" });
+            const dia = screen.getByRole("checkbox", { name: "Dia" });
+
+            expect(save.disabled).toBe(true);
+
+            await fireEvent.click(dia);
+
+            expect(save.disabled).toBe(false);
+            expect(screen.queryByText("Too many moves")).toBeNull();
+        });
+    });
+
+    test("keeps the version's name on the wide card", async () => {
+        setWideLayout(true);
+        await editWithMoves(["Bufu", "Pulinpa"]);
+
+        expect(screen.getByText("Compendium")).toBeTruthy();
+    });
+});
+
+describe("adding a Persona to the party from its page", () => {
+    const levelInParty = () =>
+        page.data.game.party.get(fixture.jackFrost).level;
+
+    beforeEach(() => {
+        const copy = PersonaCopy.fromDefault(fixture.jackFrost);
+
+        copy.level = 12;
+        page.data.game.compendium.register(fixture.jackFrost, copy);
+
+        renderPage(fixture.jackFrost);
+    });
+
+    afterEach(() => localStorage.clear());
+
+    test("starts from the compendium's version while it shows", async () => {
+        await press("In the party");
+
+        expect(levelInParty()).toBe(12);
+    });
+
+    test("starts from the default version while it shows", async () => {
+        await press("Jack Frost");
+        await press("In the party");
+
+        expect(levelInParty()).toBe(8);
+    });
+
+    test("starts from the saved version while it's being edited", async () => {
+        await press("Edit");
+        await press("Raise level");
+        await press("In the party");
+
+        expect(levelInParty()).toBe(12);
+    });
+
+    test("starts over from another version once taken out", async () => {
+        await press("In the party");
+        await press("In the party");
+        await press("Jack Frost");
+        await press("In the party");
+
+        expect(levelInParty()).toBe(8);
+        expect(screen.getByRole("group", { name: "Party" })).toBeTruthy();
+    });
+});
+
+describe("taking a Persona out of the party from its page", () => {
+    const { jackFrost } = fixture;
+
+    const isInParty = () => page.data.game.party.has(jackFrost);
+    const findQuestion = () =>
+        screen.queryByRole("dialog", { name: "Remove from party?" });
+
+    function addAtLevel(level) {
+        const { compendium, party } = page.data.game;
+        const registered = PersonaCopy.fromDefault(jackFrost);
+        const copy = PersonaCopy.fromDefault(jackFrost);
+
+        registered.level = 12;
+        copy.level = level;
+
+        compendium.register(jackFrost, registered);
+        party.add(jackFrost, copy);
+    }
+
+    afterEach(() => localStorage.clear());
+
+    test("asks nothing when it matches the default version", async () => {
+        addAtLevel(8);
+        renderPage(jackFrost);
+
+        await press("In the party");
+
+        expect(findQuestion()).toBeNull();
+        expect(isInParty()).toBe(false);
+    });
+
+    test("asks nothing when it matches the compendium's", async () => {
+        addAtLevel(12);
+        renderPage(jackFrost);
+
+        await press("In the party");
+
+        expect(findQuestion()).toBeNull();
+        expect(isInParty()).toBe(false);
+    });
+
+    describe("when it matches neither", () => {
+        beforeEach(() => addAtLevel(20));
+        beforeEach(() => renderPage(jackFrost));
+        beforeEach(() => press("In the party"));
+
+        test("asks first", () => {
+            expect(findQuestion().open).toBe(true);
+            expect(isInParty()).toBe(true);
+        });
+
+        test("takes it out once confirmed", async () => {
+            await press("Remove");
+
+            expect(findQuestion()).toBeNull();
+            expect(isInParty()).toBe(false);
+        });
+
+        test("keeps it once declined by a tap outside", async () => {
+            await fireEvent.click(document.querySelector("dialog overlay"));
+
+            expect(findQuestion()).toBeNull();
+            expect(isInParty()).toBe(true);
+        });
+    });
+
+    describe("with a draft that matches neither", () => {
+        beforeEach(async () => {
+            const { party } = page.data.game;
+
+            addAtLevel(12);
+            party.startDraft(jackFrost);
+            party.draftOf(jackFrost).level = 20;
+
+            renderPage(jackFrost);
+            await press("In the party");
+        });
+
+        test("asks first", () => {
+            expect(findQuestion().open).toBe(true);
+            expect(isInParty()).toBe(true);
+        });
+
+        test("keeps the draft when Escape closes the question", async () => {
+            await fireEvent.keyDown(findQuestion(), { key: "Escape" });
+
+            expect(page.data.game.party.draftOf(jackFrost).level).toBe(20);
+        });
     });
 });
 

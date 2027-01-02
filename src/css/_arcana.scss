@@ -39,6 +39,9 @@ $small-card-width: 20px;
     border-radius: $card-radius-small;
 }
 
+$party-mark-size: 8px;
+$party-mark-outset: 1px;
+
 $card-border: $line-width solid
     COLOR.tint(var(--arcana-color), 60%, COLOR.$card-face);
 
@@ -135,6 +138,34 @@ compendium-card {
         border-color: transparent;
     }
 
+    &[data-in-party="true"] {
+        $mark-gap: 2.9px;
+        $mark-center: -1 * math.hypot($party-mark-outset, $party-mark-outset);
+        $mark-edge: $mark-center + math.div($party-mark-size, 2);
+        $corner-cut: $mark-edge + $mark-gap;
+
+        background: linear-gradient(
+            135deg,
+            transparent $corner-cut,
+            var(--arcana-color) 0
+        );
+        background-origin: border-box;
+    }
+
+    party-mark {
+        $past-the-corner: -$line-width - $party-mark-outset;
+
+        position: absolute;
+        top: $past-the-corner;
+        left: $past-the-corner;
+        width: $party-mark-size;
+        aspect-ratio: 1;
+
+        background: var(--arcana-color);
+        translate: -50% -50%;
+        rotate: 45deg;
+    }
+
     &[data-registered="false"] ~ name {
         font-weight: 500;
         color: COLOR.$text;
@@ -144,9 +175,6 @@ compendium-card {
         position: absolute;
         z-index: $card-layer;
         width: $touch-target;
-
-        -webkit-touch-callout: none;
-        user-select: none;
 
         background: none;
         border: 0;
