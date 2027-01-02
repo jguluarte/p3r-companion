@@ -18,8 +18,8 @@
 
     const personasDay = findScheduleDay(hasPersonas);
 
-    const pixieSave = { persona: ["Pixie"] };
-    const pixieShown = { ...pixieSave, show_completed: true };
+    const pixieRegistered = { persona: ["Pixie"] };
+    const pixieShown = { ...pixieRegistered, show_completed: true };
     const atLevel7 = { player_level: 7 };
 
     const createParameters = (save) => {
@@ -33,7 +33,7 @@
         await userEvent.click(domSearch(canvasElement, "activity button"));
     };
 
-    export { createParameters, personasDay, pixieSave };
+    export { createParameters, personasDay, pixieRegistered };
 </script>
 
 <Story name="Default" asChild>
@@ -53,7 +53,7 @@
 </Story>
 
 <Story
-    name="Pixie registered, settings.shouldShowCompleted = true;"
+    name="compendium.register(pixie); settings.shouldShowCompleted = true;"
     parameters={createParameters(pixieShown)}
     asChild
 >
@@ -63,8 +63,8 @@
 </Story>
 
 <Story
-    name="Pixie registered"
-    parameters={createParameters(pixieSave)}
+    name="compendium.register(pixie);"
+    parameters={createParameters(pixieRegistered)}
     asChild
 >
     <main>
@@ -73,8 +73,8 @@
 </Story>
 
 <Story
-    name="Pixie registered, showing completed on its activity"
-    parameters={createParameters(pixieSave)}
+    name="compendium.register(pixie); showing completed on its activity"
+    parameters={createParameters(pixieRegistered)}
     play={showAcquired}
     asChild
 >
