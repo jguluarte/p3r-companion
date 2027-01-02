@@ -705,7 +705,9 @@ describe("un-registering a Persona from its page", () => {
     });
 
     test("isn't offered for a Persona in the party", async () => {
-        page.data.game.party.add(fixture.jackFrost);
+        const { party } = page.data.game;
+
+        party.add(fixture.jackFrost);
         renderPage(fixture.jackFrost);
 
         await press("Edit");
