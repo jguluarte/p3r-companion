@@ -6,13 +6,6 @@
     const { skills } = page.data;
 </script>
 
-{#snippet details(skill)}
-    <name>{skill.name}</name>
-    <type>{skill.type}</type>
-    <cost>{skill.cost?.text}</cost>
-    <description>{skill.description}</description>
-{/snippet}
-
 <moveset role="list" aria-label="Moves">
     <title>Moves</title>
 
@@ -23,23 +16,24 @@
         <description>Effect</description>
     </columns>
 
-    {#each persona.moveset.innate as name (name)}
-        {const skill = $derived(skills.get(name))}
+    {#each persona.moveset as move (move.name)}
+        {const skill = $derived(skills.get(move.name))}
 
-        <move role="listitem" data-type={skill.type}>
-            <innate>Innate</innate>
-            {@render details(skill)}
+        <move
+            class={[move.isUnlearned && "unlearned"]}
+            role="listitem"
+            data-type={skill.type}
+        >
+            {#if move.isInnate}
+                <innate>Innate</innate>
+            {:else}
+                <level>{move.level}</level>
+            {/if}
+
+            <name>{skill.name}</name>
+            <type>{skill.type}</type>
+            <cost>{skill.cost?.text}</cost>
+            <description>{skill.description}</description>
         </move>
-    {/each}
-
-    {#each persona.moveset.levels as [level, names] (level)}
-        {#each names as name (name)}
-            {const skill = $derived(skills.get(name))}
-
-            <move class="unlearned" role="listitem" data-type={skill.type}>
-                <level>{level}</level>
-                {@render details(skill)}
-            </move>
-        {/each}
     {/each}
 </moveset>
