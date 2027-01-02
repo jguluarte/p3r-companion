@@ -27,14 +27,26 @@ describe("the tabs in the header", () => {
         renderHeader("/");
 
         const schedule = screen.getByRole("link", { name: "Schedule" });
-        const social = screen.getByRole("link", { name: "Social" });
         const personas = screen.getByRole("link", { name: "Personas" });
+        const party = screen.getByRole("link", { name: "Party" });
+        const social = screen.getByRole("link", { name: "Social" });
         const skills = screen.getByRole("link", { name: "Skills" });
 
         expect(schedule.getAttribute("href")).toBe("#/");
-        expect(social.getAttribute("href")).toBe("#/social");
         expect(personas.getAttribute("href")).toBe("#/personas");
+        expect(party.getAttribute("href")).toBe("#/party");
+        expect(social.getAttribute("href")).toBe("#/social");
         expect(skills.getAttribute("href")).toBe("#/skills");
+    });
+
+    test("the tabs are in order of priority", () => {
+        renderHeader("/");
+
+        const tabs = ["Schedule", "Personas", "Party", "Social", "Skills"];
+        const links = screen.getAllByRole("link");
+        const names = links.map(({ textContent }) => textContent.trim());
+
+        expect(names).toEqual(tabs);
     });
 
     test("the current tab is marked", () => {

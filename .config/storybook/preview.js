@@ -121,6 +121,7 @@ export default {
                         "detail",
                         ["narrow", "elementalAffinities", "moveset", "fusions"],
                     ],
+                    "party",
                     "skills",
                     ["detail"],
                     "settings",

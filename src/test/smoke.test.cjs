@@ -174,11 +174,11 @@ test.describe("a new game", () => {
             test("only closes them with a tap on a link", async ({ page }) => {
                 const button = page.getByRole("button", { name: "Settings" });
                 const settings = page.getByRole("dialog", { name: "Settings" });
-                const skills = page.getByRole("link", { name: "Skills" });
+                const social = page.getByRole("link", { name: "Social" });
 
                 await button.tap();
                 await expect(settings).toBeVisible();
-                await skills.tap({ force: true });
+                await social.tap({ force: true });
 
                 await expect(settings).toBeHidden();
                 await expect(page).toHaveURL(/#\/$/);

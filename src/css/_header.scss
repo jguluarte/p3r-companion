@@ -1,4 +1,5 @@
 @use "colors" as COLOR;
+@use "opacities" as OPACITY;
 @use "layout" as *;
 @use "widths" as WIDTHS;
 @use "type" as *;
@@ -14,7 +15,12 @@ $diamond-size: 7px;
 $diamond-rise: 9px;
 $diamond-rise-narrow: 4px;
 
-$tab-inset-narrow: 8px;
+$tab-inset: 20px;
+$tab-inset-narrow: 10px;
+$tab-inset-phone: 9px;
+
+$hamburger-size: 24px;
+$soft-gold: COLOR.tint(COLOR.$accent, OPACITY.$soft);
 
 $title-rise: 6px;
 
@@ -75,6 +81,8 @@ body {
             gap: 8px;
             min-height: $bar-height;
 
+            anchor-name: --group;
+
             @include narrower-than(WIDTHS.$tablet) {
                 flex: 1 0 100%;
                 min-height: $bar-height-narrow;
@@ -86,12 +94,16 @@ body {
             align-self: stretch;
 
             anchor-name: --extra-title;
+
+            @include narrower-than(WIDTHS.$tablet) {
+                display: none;
+            }
         }
 
         nav {
+            flex: 1;
             display: flex;
-            gap: 4px;
-            margin-inline: auto (-$button-inset);
+            margin-right: -$tab-inset;
 
             @include narrower-than(WIDTHS.$tablet-wide) {
                 margin-right: -$tab-inset-narrow;
@@ -100,7 +112,31 @@ body {
             @include narrower-than(WIDTHS.$tablet) {
                 flex: 1 0 100%;
                 justify-content: space-between;
-                margin-left: -$tab-inset-narrow;
+                margin-inline: -$tab-inset-phone;
+            }
+
+            tab,
+            button {
+                flex: none;
+
+                &[hidden] {
+                    position: absolute;
+                    visibility: hidden;
+                }
+            }
+
+            tab {
+                display: block;
+            }
+
+            button {
+                @include icon-button("menu", $hamburger-size);
+                color: $soft-gold;
+
+                &:hover,
+                &:active {
+                    color: COLOR.$accent;
+                }
             }
 
             a {
@@ -110,7 +146,7 @@ body {
                 display: grid;
                 place-items: center;
                 height: $bar-height;
-                padding: 0 $button-inset;
+                padding: 0 $tab-inset;
 
                 @include narrower-than(WIDTHS.$tablet-wide) {
                     padding: 0 $tab-inset-narrow;
@@ -144,11 +180,28 @@ body {
 
                 @include narrower-than(WIDTHS.$tablet) {
                     height: $tabs-height-narrow;
+                    padding: 0 $tab-inset-phone;
                     font-size: 19px;
 
                     &#{$current}::after {
                         bottom: $diamond-rise-narrow;
                     }
+                }
+            }
+
+            menu {
+                margin: $header-gap 0 0;
+                padding: $row-inset 0;
+                list-style: none;
+
+                position-area: block-end span-inline-start;
+
+                @include tray;
+
+                a {
+                    place-items: center start;
+                    height: $touch-target;
+                    padding: 0 $tray-inset;
                 }
             }
         }
@@ -189,7 +242,7 @@ body {
                 place-items: center;
                 padding: 0;
 
-                color: rgba(COLOR.$accent, 0.8);
+                color: $soft-gold;
                 background: COLOR.$panel;
 
                 touch-action: manipulation;
@@ -275,6 +328,15 @@ body {
         @include narrower-than(WIDTHS.$tablet-wide) {
             justify-content: end;
         }
+
+        @include wider-than(WIDTHS.$tablet) {
+            margin-right: 8px;
+        }
+
+        @include narrower-than(WIDTHS.$tablet) {
+            left: anchor(right);
+            position-anchor: --group;
+        }
     }
 
     small-screen-title {
@@ -313,7 +375,7 @@ body {
         }
     }
 
-    &:has(overlay + settings) {
+    &:has(app-header overlay) {
         beside-date {
             pointer-events: none;
         }
