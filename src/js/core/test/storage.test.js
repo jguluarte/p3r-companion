@@ -31,7 +31,10 @@ const runOnTheArtifact = () => {
     const set = async (save) => {
         stored = Object.freeze({ ...save });
     };
-    const onSnapshot = (next) => listeners.push(next);
+    const onSnapshot = (next) => {
+        listeners.push(next);
+        next(snapshot(stored));
+    };
 
     announce = (metadata) => {
         listeners.forEach((next) => next(snapshot(stored, metadata)));
@@ -827,13 +830,15 @@ describe("a page open before its account holds a save", () => {
     afterEach(() => localStorage.clear());
 
     test("takes the first one another device sends", async () => {
-        const { compendium } = await SaveFile.load();
+        const saveFile = await SaveFile.load();
 
-        await doc.set({ persona: ["Orpheus", "Pixie"] });
+        await doc.set({ persona: ["Orpheus", "Pixie"], player_level: 5 });
         announce();
         await flushPromises();
 
-        expect(compendium.has(fixture.pixie)).toBe(true);
+        expect(saveFile.compendium.has(fixture.pixie)).toBe(true);
+        expect(saveFile.player.level).toBe(5);
+        expect(saveFile.conflict).toBeNull();
     });
 });
 
@@ -876,6 +881,16 @@ describe("a page left open", () => {
     beforeEach(runOnTheArtifact);
     beforeEach(() => doc.set(loadedSave));
     afterEach(() => localStorage.clear());
+
+    test("reads once and sends nothing as it loads", async () => {
+        doc.set.mockClear();
+
+        await SaveFile.load();
+        await flushPromises();
+
+        expect(doc.get).toHaveBeenCalledOnce();
+        expect(doc.set).not.toHaveBeenCalled();
+    });
 
     test("sends its changes without asking", async () => {
         const saveFile = await SaveFile.load();
@@ -1228,8 +1243,8 @@ describe("a page left open", () => {
             doc.set.mockClear();
         });
 
-        test("takes that save as it is once refreshed", async () => {
-            saveFile.refresh();
+        test("takes that save as it is once synced", async () => {
+            saveFile.sync();
             await flushPromises();
 
             expect(saveFile.compendium.has(fixture.jackFrost)).toBe(true);
@@ -1256,7 +1271,7 @@ describe("a page left open", () => {
 
             doc.set.mockImplementation(async (save) => {
                 await store(save);
-                setTimeout(announce, 5);
+                setTimeout(announce);
             });
         };
 
