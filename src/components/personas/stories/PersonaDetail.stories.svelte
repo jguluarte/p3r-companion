@@ -13,6 +13,7 @@
     import Stats from "../Stats.svelte";
     import PersonaDetail from "../PersonaDetail.svelte";
     import Layout from "@routes/+layout.svelte";
+    import { prepareRecipes } from "./Fusions.stories.svelte";
     import { prepareGame } from "@components/stories/game.js";
 
     const fusable = ["Pixie", "Silky", "Omoikane", "Jack Frost"];
@@ -67,11 +68,15 @@
     }
 
     function chooseAsAComponent({ canvas }) {
-        const findTab = (name) =>
-            canvas.getByRole("tab", { name, hidden: true });
+        chooseFusion({ canvas });
 
-        findTab("Fusion").click();
-        findTab("As a component").click();
+        const name = "As a component";
+
+        canvas.getByRole("tab", { name, hidden: true }).click();
+    }
+
+    function chooseFusion({ canvas }) {
+        canvas.getByRole("tab", { name: "Fusion", hidden: true }).click();
     }
 
     async function lowerLevel({ canvas }) {
@@ -151,6 +156,15 @@
     name="Registering Jack Frost"
     play={pressJackFrostCard}
     decorators={[defaultViewport]}
+/>
+
+<Story name="Choosing Fusion" play={chooseFusion} />
+
+<Story
+    name="Choosing Fusion, persona.isSpecialFusion;"
+    args={{ name: fixture.blackFrost.name }}
+    beforeEach={prepareRecipes}
+    play={chooseFusion}
 />
 
 <Story
