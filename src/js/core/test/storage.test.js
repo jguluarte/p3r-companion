@@ -919,6 +919,18 @@ describe("a page left open", () => {
         expect(saveFile.settings.saved).toEqual(settings);
     });
 
+    test("keeps a setting changed only on this device", async () => {
+        const { settings } = await SaveFile.load();
+
+        await doc.set(otherDeviceSave);
+        doc.set.mockClear();
+        settings.shouldShowCompleted = true;
+        await vi.waitFor(() => expect(doc.set).toHaveBeenCalled());
+
+        expect(settings.shouldShowCompleted).toBe(true);
+        expect((await readAccount()).show_completed).toBe(true);
+    });
+
     test("merges a change made while the account is read", async () => {
         const { player, activities } = await SaveFile.load();
         const firstRead = Promise.withResolvers();

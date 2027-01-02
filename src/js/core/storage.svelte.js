@@ -362,11 +362,11 @@ export class SaveFile {
     }
 
     #merge(cloud) {
-        const { last_cloud_save, sent_timestamp } = this.#save;
+        const { last_cloud_save, last_updated } = this.#save;
 
         if (!hasChange(cloud, last_cloud_save)) return;
 
-        if (cloud.last_modified === sent_timestamp) {
+        if (cloud.last_modified === last_updated) {
             this.#updateSave({ last_cloud_save: cloud });
             return;
         }
@@ -414,7 +414,7 @@ export class SaveFile {
             ...this.settings.saved,
             last_modified: now(),
             last_cloud_save: this.#save?.last_cloud_save ?? null,
-            sent_timestamp: this.#save?.sent_timestamp ?? null,
+            last_updated: this.#save?.last_updated ?? null,
         };
 
         this.#device?.write(this.#save);
@@ -439,7 +439,7 @@ export class SaveFile {
 
         const sentSave = buildCloudSave(this.#save);
 
-        this.#updateSave({ sent_timestamp: sentSave.last_modified });
+        this.#updateSave({ last_updated: sentSave.last_modified });
         await this.#account.write(sentSave);
         this.#updateSave({ last_cloud_save: sentSave });
     }
