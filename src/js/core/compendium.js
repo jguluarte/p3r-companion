@@ -1,4 +1,4 @@
-import { SvelteSet } from "svelte/reactivity";
+import { SavedSet } from "./merge.js";
 
 const totalLevel = (recipe) =>
     recipe.reduce((sum, persona) => sum + persona.level, 0);
@@ -18,8 +18,12 @@ export class Compendium {
     #ownedDLCPersonas = () => [];
 
     constructor(personas, save) {
-        this.#personas = new SvelteSet(personas);
+        this.#personas = new SavedSet(personas);
         this.#save = save;
+    }
+
+    merge(cloudPersonas, lastCloudPersonas) {
+        this.#personas.merge(cloudPersonas, lastCloudPersonas);
     }
 
     setUpFusion(normalFusion, unlocked) {

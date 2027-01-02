@@ -1,11 +1,5 @@
 const { test, expect } = require("@playwright/test");
 
-function storeOnDevice(page, save) {
-    return page.addInitScript((stored) => {
-        localStorage.setItem("p3r-companion", stored);
-    }, JSON.stringify(save));
-}
-
 function storeInAccount(page, save) {
     return page.addInitScript((stored) => {
         const metadata = { fromCache: false };
@@ -32,15 +26,6 @@ function saveFromAnotherDevice(page, save) {
     }, save);
 }
 
-function readAccount(page) {
-    return page.evaluate(async () => {
-        const db = await window.claude.use("db");
-        const snapshot = await db.doc().get();
-
-        return snapshot.data();
-    });
-}
-
 test.describe("a change made after another device has saved", () => {
     const save = {
         persona: ["Orpheus"],
@@ -53,86 +38,37 @@ test.describe("a change made after another device has saved", () => {
         last_modified: "2026-12-22T15:00:00.000Z",
     };
 
-    test("asks which save to load and keeps the cloud's", async ({ page }) => {
-        const raiseLevel = page.getByRole("button", {
-            name: "Raise your level",
-        });
-        const cloudSave = page.getByRole("button", { name: "Cloud save" });
+    let level, raiseLevel;
 
-        await storeInAccount(page, save);
-        await page.goto("index.html#/personas/Jack Frost");
-        await expect(raiseLevel).toBeVisible();
-
-        await saveFromAnotherDevice(page, otherDeviceSave);
-        await raiseLevel.click();
-
-        await expect(cloudSave).toBeVisible();
-        expect(await readAccount(page)).toEqual(otherDeviceSave);
-    });
-
-    test("is sent once the local save is picked", async ({ page }) => {
-        const raiseLevel = page.getByRole("button", {
-            name: "Raise your level",
-        });
-        const localSave = page.getByRole("button", { name: "Local save" });
-        const changedSave = expect.objectContaining({
-            persona: ["Orpheus"],
-            player_level: 9,
-        });
-
-        await storeInAccount(page, save);
-        await page.goto("index.html#/personas/Jack Frost");
-        await expect(raiseLevel).toBeVisible();
-
-        await saveFromAnotherDevice(page, otherDeviceSave);
-        await raiseLevel.click();
-        await localSave.click();
-
-        await expect.poll(() => readAccount(page)).toEqual(changedSave);
-    });
-});
-
-test.describe("picking the cloud save over an older local one", () => {
     test.beforeEach(async ({ page }) => {
-        await storeOnDevice(page, {
-            persona: ["Orpheus"],
-            player_level: 8,
-            last_modified: "2026-12-22T10:00:00.000Z",
-        });
-        await storeInAccount(page, {
-            persona: ["Orpheus", "Jack Frost"],
-            player_level: 8,
-            last_modified: "2026-12-22T15:00:00.000Z",
-        });
-    });
+        level = page.getByRole("status", { name: "Your level" });
+        raiseLevel = page.getByRole("button", { name: "Raise your level" });
 
-    test("shows its Persona as registered", async ({ page }) => {
-        const cloudSave = page.getByRole("button", { name: "Cloud save" });
-        const registered = page.getByRole("img", {
-            name: "Registered",
-            exact: true,
-        });
-
+        await storeInAccount(page, save);
         await page.goto("index.html#/personas/Jack Frost");
-        await cloudSave.click();
-
-        await expect(registered).toBeVisible();
+        await expect(raiseLevel).toBeVisible();
     });
 
-    test("shows a Persona registered afterwards", async ({ page }) => {
-        const cloudSave = page.getByRole("button", { name: "Cloud save" });
-        const card = page.getByRole("button", { name: "Pixie" });
-        const popup = page.getByRole("dialog");
-        const registered = page.getByRole("img", {
-            name: "Registered",
-            exact: true,
-        });
+    test("shows both and keeps the open tab", async ({ page }) => {
+        const fusion = page.getByRole("tabpanel", { name: "Fusion" });
+        const card = page.locator("nameplate").getByRole("img");
 
-        await page.goto("index.html#/personas/Pixie");
-        await cloudSave.click();
-        await card.click();
-        await popup.getByRole("button", { name: "Register" }).click();
+        await page.getByRole("tab", { name: "Fusion" }).click();
+        await saveFromAnotherDevice(page, otherDeviceSave);
+        await raiseLevel.click();
 
-        await expect(registered).toBeVisible();
+        await expect(card).toHaveAccessibleName("Registered");
+        await expect(level).toHaveText("9");
+        await expect(fusion).toBeVisible();
+    });
+
+    test("asks which level when both changed it", async ({ page }) => {
+        const otherLevelSave = { ...otherDeviceSave, player_level: 12 };
+
+        await saveFromAnotherDevice(page, otherLevelSave);
+        await raiseLevel.click();
+        await page.getByRole("button", { name: "Level 12" }).click();
+
+        await expect(level).toHaveText("12");
     });
 });

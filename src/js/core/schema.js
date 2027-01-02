@@ -5,6 +5,13 @@ import { ARCANA, MAX_RANK, MIN_LEVEL, MAX_LEVEL } from "@constants";
 
 const EmptyArray = z.array(z.string()).default([]);
 
+const PlayerLevel = z
+    .int()
+    .min(MIN_LEVEL)
+    .max(MAX_LEVEL)
+    .nullish()
+    .transform((level) => level ?? MIN_LEVEL);
+
 const BondRank = z.int().min(1).max(MAX_RANK.SOCIAL);
 
 export const Prerequisite = z.strictObject({
@@ -19,14 +26,18 @@ export const Save = z.object({
     log: EmptyArray,
     given_answers: EmptyArray,
     owned_dlc: EmptyArray,
-    has_all_dlc: z.boolean().optional(),
-    show_bond_rewards: z.boolean().optional(),
-    show_completed: z.boolean().optional(),
-    show_dlc_personas: z.boolean().optional(),
-    show_all: z.boolean().optional(),
-    show_all_personas: z.boolean().optional(),
-    show_all_social: z.boolean().optional(),
-    player_level: z.int().min(MIN_LEVEL).max(MAX_LEVEL).nullish(),
+    has_all_dlc: z.boolean().default(false),
+    show_bond_rewards: z.boolean().default(false),
+    show_completed: z.boolean().default(false),
+    show_dlc_personas: z.boolean().default(false),
+    show_all: z.boolean().default(false),
+    show_all_personas: z.boolean().default(false),
+    show_all_social: z.boolean().default(false),
+    player_level: PlayerLevel,
     last_modified: z.iso.datetime().default(now),
-    refresh_timestamp: z.iso.datetime().nullish(),
+});
+
+export const LocalSave = Save.extend({
+    last_cloud_save: Save.nullish(),
+    last_updated: z.iso.datetime().nullish(),
 });

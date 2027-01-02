@@ -3,12 +3,7 @@
 
     import { page } from "$app/state";
     import { resolve } from "$app/paths";
-    import {
-        goto,
-        afterNavigate,
-        invalidateAll,
-        beforeNavigate,
-    } from "$app/navigation";
+    import { goto, afterNavigate, beforeNavigate } from "$app/navigation";
 
     import Header from "@components/Header.svelte";
     import SaveConflict from "@components/SaveConflict.svelte";
@@ -27,10 +22,7 @@
         if (page.route.id !== "/") goto(resolve("/"));
     };
 
-    const load = async (save) => {
-        saveFile.resolve(save);
-        await invalidateAll();
-    };
+    const resolveConflict = (level) => saveFile.resolve(level);
 
     beforeNavigate(({ type, to, cancel }) => {
         if (type !== "link" || to.url.href !== location.href) return;
@@ -57,11 +49,9 @@
     inert={isBehindPrompt}
     style:--header-height="{headerHeight}px"
 >
-    {#key game}
-        {@render children()}
-    {/key}
+    {@render children()}
 </main>
 
 {#if saveFile.conflict}
-    <SaveConflict conflict={saveFile.conflict} {load} />
+    <SaveConflict conflict={saveFile.conflict} resolve={resolveConflict} />
 {/if}
