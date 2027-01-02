@@ -41,6 +41,10 @@
     }
 </script>
 
+<script>
+    const { personas } = page.data;
+</script>
+
 <Story
     name="Default"
     parameters={showingSchedulePage}
@@ -53,6 +57,6 @@
     beforeEach={loadPersonaGame}
     asChild
 >
-    {@render detailPage(page.data.personas.get("Jack Frost"))}
+    {@render detailPage(personas.get("Jack Frost"))}
     <span hidden {@attach scrollPastName}></span>
 </Story>

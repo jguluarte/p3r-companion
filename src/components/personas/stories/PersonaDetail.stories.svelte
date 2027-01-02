@@ -100,7 +100,7 @@
 </script>
 
 {#snippet renderPage(args)}
-    {@render detailPage(page.data.personas.get(args.name))}
+    {@render detailPage(personas.get(args.name))}
 {/snippet}
 
 {#snippet detailPage(persona)}
