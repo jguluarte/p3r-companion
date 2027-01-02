@@ -18,14 +18,14 @@ export const storyRoutes = [
     new StoryRoute("/", "schedule--settings-should-show-completed-false"),
     new StoryRoute("/social", "socialbonds--no-bond-formed"),
     new StoryRoute("/personas", "personas-listview--player-level-99"),
-    new StoryRoute("/skills", "skills--default"),
+    new StoryRoute("/skills", "skills--sorted-by-name"),
     new StoryRoute("/citations", "settings--citations"),
 
     new StoryRoute(
         "/personas/[name]",
         "personas-detail--compendium-has-jack-frost",
     ),
-    new StoryRoute("/skills/[name]", "skills-detail--default"),
+    new StoryRoute("/skills/[name]", "skills-detail--every-learner-shown"),
 ];
 
 export const storyFor = (href) =>

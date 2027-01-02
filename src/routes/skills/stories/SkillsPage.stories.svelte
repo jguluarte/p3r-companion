@@ -64,7 +64,7 @@
     </Layout>
 {/snippet}
 
-<Story name="Default" />
+<Story name="Sorted by name" />
 
 <Story name="Sorted by cost, dearest first" play={sortByCostDearestFirst} />
 
