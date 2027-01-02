@@ -73,22 +73,25 @@
     </Layout>
 {/snippet}
 
-<Story name="Empty" />
+<Story name="No bond formed" />
 
-<Story name="One bond visible" parameters={oneBond} />
+<Story name="One bond formed" parameters={oneBond} />
 
 <Story
     name="settings.spoilers.shouldShowAllSocial = true;"
     parameters={everyBondShown}
 />
 
-<Story name="Two bonds visible" parameters={twoBonds} />
+<Story name="Two bonds formed" parameters={twoBonds} />
 
 <Story
     name="settings.spoilers.shouldShowBondRewards = true;"
     parameters={twoBondsRewarded}
 />
 
-<Story name="All bonds maxed, rewards visible" parameters={allMaxed} />
+<Story
+    name="All bonds maxed; settings.spoilers.shouldShowBondRewards = true;"
+    parameters={allMaxed}
+/>
 
 <Story name="April's bonds formed" parameters={aprilBondsFormed} />

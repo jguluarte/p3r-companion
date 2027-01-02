@@ -59,7 +59,7 @@
 {/snippet}
 
 <Story
-    name="Default"
+    name="settings.spoilers.shouldShowBondRewards = false;"
     template={renderBondAtGameRank}
     argTypes={withoutRankControl}
     parameters={aprilBondsFormed}

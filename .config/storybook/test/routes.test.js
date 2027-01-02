@@ -6,7 +6,7 @@ describe("the story a link opens", () => {
     test("a header tab opens its page's story", () => {
         const story = storyFor("#/social");
 
-        expect(story).toEqual({ id: "socialbonds--empty", args: {} });
+        expect(story).toEqual({ id: "socialbonds--no-bond-formed", args: {} });
     });
 
     test("the Schedule tab opens the Schedule page's story", () => {
