@@ -18,7 +18,8 @@
 
     let { persona } = $props();
 
-    const { compendium } = page.data.game;
+    const { game } = page.data;
+    const { compendium } = game;
 
     const id = $props.id();
 
@@ -92,7 +93,7 @@
 {/snippet}
 
 {#snippet unregisterButton()}
-    {#if draft && compendium.canUnregister(persona)}
+    {#if draft && game.canUnregister(persona)}
         <button class="unregister" onclick={askToUnregister}>
             Un-register
         </button>

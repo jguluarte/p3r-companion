@@ -80,6 +80,9 @@ export class Game {
 
     canRegister = (persona) => this.hasReachedLevel(persona.level);
 
+    canUnregister = (persona) =>
+        this.compendium.canUnregister(persona) && !this.party.has(persona);
+
     isLevelAppropriate = ({ level }) =>
         this.settings.spoilers.shouldShowAllPersonas ||
         this.hasReachedLevel(level);

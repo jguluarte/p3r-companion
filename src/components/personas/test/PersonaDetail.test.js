@@ -704,6 +704,15 @@ describe("un-registering a Persona from its page", () => {
         expect(queryButton(unregister)).toBeTruthy();
     });
 
+    test("isn't offered for a Persona in the party", async () => {
+        page.data.game.party.add(fixture.jackFrost);
+        renderPage(fixture.jackFrost);
+
+        await press("Edit");
+
+        expect(queryButton(unregister)).toBeNull();
+    });
+
     test("is offered in the wide layout too", async () => {
         setWideLayout(true);
         renderPage(fixture.jackFrost);
