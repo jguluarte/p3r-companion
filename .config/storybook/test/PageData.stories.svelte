@@ -4,6 +4,7 @@
 
     import { page } from "$app/state";
 
+    import { defaultView } from "@viewport";
     import { jackFrost } from "@js/persona/test/fixtures.js";
 
     import Header from "@components/Header.svelte";
@@ -15,9 +16,8 @@
 
     const onComponentError = fn();
 
-    const atJackFrostLevel = {
+    const showingPersonaPage = {
         page: personaPage,
-        save: { player_level: jackFrost.level },
     };
 
     async function keepsItsPageData(context) {
@@ -47,6 +47,7 @@
     const { Story } = defineMeta({
         title: "storybook/pageData",
         tags: ["!dev"],
+        ...defaultView(),
     });
 </script>
 
@@ -62,7 +63,7 @@
 
 <Story
     name="Set up again, then registering Jack Frost"
-    parameters={atJackFrostLevel}
+    parameters={showingPersonaPage}
     beforeEach={loadGame}
     play={registerJackFrost}
     asChild

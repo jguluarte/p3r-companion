@@ -75,7 +75,7 @@ describe("a story's game", () => {
         expect(data.game.player.level).toBe(8);
     });
 
-    test("has every Persona on the page", () => {
+    test("has the Personas on its page", () => {
         story.parameters.save = atLevel8;
         prepareGame()(story);
 
