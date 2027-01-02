@@ -21,20 +21,12 @@ const hasChange = (save, lastCloudSave) => {
     return save?.last_modified !== lastCloudSave?.last_modified;
 };
 
-const isSentSave = (local, cloud) => {
-    return cloud.last_modified === local.sent_timestamp;
-};
-
 const chooseSave = (local, cloud) => {
     const hasLocalChange = hasChange(local, local?.last_cloud_save);
 
     if (!cloud || hasLocalChange) return local;
 
-    return addLastCloudSave(cloud, cloud);
-};
-
-const addLastCloudSave = (save, cloud) => {
-    return { ...save, last_cloud_save: cloud };
+    return { ...cloud, last_cloud_save: cloud };
 };
 
 const buildCloudSave = (local) => schema.Save.parse(local);
@@ -370,12 +362,12 @@ export class SaveFile {
     }
 
     #merge(cloud) {
-        const { last_cloud_save } = this.#save;
+        const { last_cloud_save, sent_timestamp } = this.#save;
 
         if (!hasChange(cloud, last_cloud_save)) return;
 
-        if (isSentSave(this.#save, cloud)) {
-            this.#writeLastCloudSave(cloud);
+        if (cloud.last_modified === sent_timestamp) {
+            this.#updateSave({ last_cloud_save: cloud });
             return;
         }
 
@@ -388,8 +380,8 @@ export class SaveFile {
         this.#writeToDevice();
     }
 
-    #writeLastCloudSave(cloud) {
-        this.#save = addLastCloudSave(this.#save, cloud);
+    #updateSave(changes) {
+        this.#save = { ...this.#save, ...changes };
         this.#device.write(this.#save);
     }
 
@@ -404,7 +396,7 @@ export class SaveFile {
         this.dlc.merge(cloud, last_cloud_save);
         this.settings.merge(cloud, last_cloud_save);
 
-        this.#save = addLastCloudSave(this.#save, cloud);
+        this.#save = { ...this.#save, last_cloud_save: cloud };
     }
 
     #write = () => {
@@ -447,14 +439,9 @@ export class SaveFile {
 
         const sentSave = buildCloudSave(this.#save);
 
-        this.#writeSentTimestamp(sentSave.last_modified);
+        this.#updateSave({ sent_timestamp: sentSave.last_modified });
         await this.#account.write(sentSave);
-        this.#writeLastCloudSave(sentSave);
-    }
-
-    #writeSentTimestamp(sent_timestamp) {
-        this.#save = { ...this.#save, sent_timestamp };
-        this.#device.write(this.#save);
+        this.#updateSave({ last_cloud_save: sentSave });
     }
 
     get lastSaved() {

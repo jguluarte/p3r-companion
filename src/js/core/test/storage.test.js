@@ -997,6 +997,42 @@ describe("a page left open", () => {
         expect(saveFile.conflict).toBeNull();
     });
 
+    describe("whose cloud level changes again before the answer", () => {
+        const newestSave = {
+            ...otherLevelSave,
+            player_level: 7,
+            last_modified: "2026-12-23T08:20:00.000Z",
+        };
+
+        let saveFile;
+
+        beforeEach(async () => {
+            saveFile = await SaveFile.load();
+
+            await doc.set(otherLevelSave);
+            saveFile.player.level = 2;
+            await waitForConflict(saveFile);
+            await doc.set(newestSave);
+        });
+
+        test("asks about the new one when its own is chosen", async () => {
+            saveFile.resolve(2);
+            await waitForConflict(saveFile);
+
+            expect(saveFile.conflict.local.player_level).toBe(2);
+            expect(saveFile.conflict.cloud.player_level).toBe(7);
+            expect(await readAccount()).toEqual(newestSave);
+        });
+
+        test("takes the newer one when the cloud's is chosen", async () => {
+            saveFile.resolve(5);
+            await vi.waitFor(() => expect(saveFile.player.level).toBe(7));
+
+            expect(saveFile.conflict).toBeNull();
+            expect(device.read().player_level).toBe(7);
+        });
+    });
+
     test("sends the first and the last of a burst of changes", async () => {
         const { player } = await SaveFile.load();
         const firstWrite = Promise.withResolvers();
@@ -1123,7 +1159,7 @@ describe("a page left open", () => {
             expect(activities.isCompleted(stayAwake)).toBe(false);
         });
 
-        test("loads another device's level after that", async () => {
+        test("loads another device's level once reloaded", async () => {
             const saveFile = await SaveFile.load();
 
             saveFile.player.level = 2;
