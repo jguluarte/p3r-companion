@@ -21,17 +21,7 @@
         text,
     });
 
-    const createStatDay = (...stats) =>
-        createDay(...stats.map(createRawActivity));
+    const day = createDay(...Object.values(SOCIAL_STAT).map(createRawActivity));
 </script>
 
-<Story
-    name="All"
-    args={{ days: [createStatDay(...Object.values(SOCIAL_STAT))] }}
-/>
-<Story name="Charm" args={{ days: [createStatDay(SOCIAL_STAT.charm)] }} />
-<Story name="Courage" args={{ days: [createStatDay(SOCIAL_STAT.courage)] }} />
-<Story
-    name="Academics"
-    args={{ days: [createStatDay(SOCIAL_STAT.academics)] }}
-/>
+<Story name="All" args={{ days: [day] }} />
