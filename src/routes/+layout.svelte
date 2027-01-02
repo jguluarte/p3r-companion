@@ -24,7 +24,7 @@
 
     const resolveConflict = (level) => saveFile.resolve(level);
 
-    const syncWhenVisible = () => {
+    const onvisibilitychange = () => {
         if (document.visibilityState === "visible") saveFile.sync();
     };
 
@@ -40,7 +40,7 @@
     });
 </script>
 
-<svelte:document onvisibilitychange={syncWhenVisible} />
+<svelte:document {onvisibilitychange} />
 
 <Header
     {game}

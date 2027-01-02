@@ -115,16 +115,16 @@ export class Account {
         return this.#document.set(save);
     }
 
-    listen(onSave) {
-        const receive = (snapshot) => {
+    onChange(callback) {
+        const fn = (snapshot) => {
             const { fromCache, hasPendingWrites } = snapshot.metadata;
-
             if (!snapshot.exists || fromCache || hasPendingWrites) return;
 
-            onSave(parseSave(snapshot.data(), schema.Save));
+            const s = parseSave(snapshot.data(), schema.Save);
+            callback(s);
         };
 
-        this.#document.onSnapshot(receive, console.error);
+        this.#document.onSnapshot(fn, console.error);
     }
 }
 
@@ -364,7 +364,7 @@ export class SaveFile {
     }
 
     #listen() {
-        this.#account?.listen((cloud) => {
+        this.#account?.onChange((cloud) => {
             const { last_cloud_save } = this.#save;
 
             if (hasChange(cloud, last_cloud_save)) this.sync();

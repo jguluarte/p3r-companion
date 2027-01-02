@@ -20,7 +20,7 @@ const [answer] = multiAnswerActivity.answers;
 
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve));
 
-let db, doc, announce;
+let db, doc, sendNewSaveEvent;
 
 const runOnTheArtifact = () => {
     let stored = null;
@@ -36,7 +36,7 @@ const runOnTheArtifact = () => {
         next(snapshot(stored));
     };
 
-    announce = (metadata) => {
+    sendNewSaveEvent = (metadata) => {
         listeners.forEach((next) => next(snapshot(stored, metadata)));
     };
 
@@ -697,7 +697,7 @@ describe("the save file with an account", () => {
     const connectAccount = (save) => {
         const saved = save ? Save.parse(save) : null;
         const read = async () => saved;
-        const account = { saved, read, write: vi.fn(), listen: vi.fn() };
+        const account = { saved, read, write: vi.fn(), onChange: vi.fn() };
 
         vi.spyOn(Account, "connect").mockResolvedValue(account);
 
@@ -833,7 +833,7 @@ describe("a page open before its account holds a save", () => {
         const saveFile = await SaveFile.load();
 
         await doc.set({ persona: ["Orpheus", "Pixie"], player_level: 5 });
-        announce();
+        sendNewSaveEvent();
         await flushPromises();
 
         expect(saveFile.compendium.has(fixture.pixie)).toBe(true);
@@ -1075,7 +1075,7 @@ describe("a page left open", () => {
         });
 
         test("keeps asking about the first one until then", async () => {
-            announce();
+            sendNewSaveEvent();
             await flushPromises();
 
             expect(saveFile.conflict.cloud.player_level).toBe(5);
@@ -1272,7 +1272,7 @@ describe("a page left open", () => {
             { fromCache: true, hasPendingWrites: false },
             { fromCache: false, hasPendingWrites: true },
         ])("waits while the account says %o", async (metadata) => {
-            announce(metadata);
+            sendNewSaveEvent(metadata);
             await flushPromises();
 
             expect(doc.get).not.toHaveBeenCalled();
@@ -1282,12 +1282,12 @@ describe("a page left open", () => {
     describe("beside another open page", () => {
         let saveFile, otherPage;
 
-        const announceEachSave = () => {
+        const sendEventOnEachSave = () => {
             const store = doc.set.getMockImplementation();
 
             doc.set.mockImplementation(async (save) => {
                 await store(save);
-                setTimeout(announce);
+                setTimeout(sendNewSaveEvent);
             });
         };
 
@@ -1305,7 +1305,7 @@ describe("a page left open", () => {
         });
 
         test("shows its change there and sends it once", async () => {
-            announceEachSave();
+            sendEventOnEachSave();
             saveFile.compendium.register(fixture.jackFrost);
             await waitForSameSave();
 
@@ -1317,7 +1317,7 @@ describe("a page left open", () => {
             saveFile.compendium.register(fixture.jackFrost);
             await waitUntilSent(saveFile);
 
-            announceEachSave();
+            sendEventOnEachSave();
             otherPage.activities.complete(stayAwake);
             await waitForSameSave();
 
@@ -1344,7 +1344,7 @@ describe("a page left open", () => {
         saveFile.activities.uncomplete(stayAwake);
 
         await doc.set({ ...otherDeviceSave, log: [stayAwake.id] });
-        announce();
+        sendNewSaveEvent();
         await flushPromises();
         firstWrite.resolve();
         await flushPromises();
@@ -1404,7 +1404,7 @@ describe("a page left open", () => {
             doc.set.mockRejectedValueOnce(new Error("The write was refused"));
             player.level = 2;
             await waitForFailure();
-            announce();
+            sendNewSaveEvent();
             await flushPromises();
 
             expect(doc.set).toHaveBeenCalledOnce();
