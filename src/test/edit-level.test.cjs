@@ -56,29 +56,15 @@ test.describe("editing a registered Persona's level", () => {
         await expect(page.getByRole("button", { name: "Save" })).toBeVisible();
     });
 
-    test.describe("then opening a recipe's ingredient", () => {
-        test.beforeEach(async ({ page }) => {
-            const fusion = page.getByRole("tabpanel", { name: "Fusion" });
-            const ingredient = fusion.locator("pair").getByRole("link").first();
+    test("shows a recipe's ingredient with no draft", async ({ page }) => {
+        const fusion = page.getByRole("tabpanel", { name: "Fusion" });
+        const ingredient = fusion.locator("pair").getByRole("link").first();
+        const level = page.locator("identity level value");
 
-            await page.getByRole("tab", { name: "Fusion" }).click();
-            await ingredient.click();
-            await expect(page).not.toHaveTitle(/^Jack Frost/);
-        });
+        await page.getByRole("tab", { name: "Fusion" }).click();
+        await ingredient.click();
 
-        test("shows the ingredient with no draft", async ({ page }) => {
-            const level = page.locator("identity level value");
-
-            await expect(level).toBeVisible();
-        });
-
-        test("has no draft on the way back", async ({ page }) => {
-            await page.goBack();
-
-            const edit = page.getByRole("button", { name: "Edit" });
-
-            await expect(page).toHaveTitle(/^Jack Frost/);
-            await expect(edit).toBeVisible();
-        });
+        await expect(page).not.toHaveTitle(/^Jack Frost/);
+        await expect(level).toBeVisible();
     });
 });

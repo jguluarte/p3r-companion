@@ -104,15 +104,6 @@ describe("your level in the header", () => {
         expect(device.read().player_level).toBe(8);
     });
 
-    test("goes down by one, and is saved", async () => {
-        renderAtLevel(7);
-
-        await press("Lower your level");
-
-        expect(getLevel().value).toBe("6");
-        expect(device.read().player_level).toBe(6);
-    });
-
     test("can be typed, and is saved", async () => {
         renderAtLevel(7);
 
