@@ -5,10 +5,7 @@
     import { page } from "$app/state";
 
     import { defaultView, defaultViewport } from "@viewport";
-    import { april21 } from "@js/schedule/test/fixtures.js";
 
-    import Header from "../Header.svelte";
-    import { prepareGame } from "./game.js";
     import { openSettings, renderHeader } from "./Settings.stories.svelte";
     import {
         TestCase,
@@ -32,9 +29,8 @@
 
         async test_every_dlc_has_a_setting() {
             const { game } = page.data;
-            const [, ...dlc] = this.panel.dlc;
 
-            await expect(dlc).toHaveLength(game.allDLC.length);
+            await expect(this.panel.dlc).toHaveLength(game.allDLC.length);
         }
 
         async test_name_and_switch_fit_in_their_setting() {
@@ -54,6 +50,7 @@
         async test_name_and_switch_have_their_own_space() {
             for (const { name, toggleSwitch } of this.panel.settings) {
                 await this.subTest(name.textContent, async () => {
+                    await expect(toggleSwitch).toBeAdjacentTo(name);
                     await expectDiscreteBoundaries(name, toggleSwitch);
                 });
             }
@@ -71,20 +68,12 @@
             }
         }
 
-        async test_dlc_names_share_a_left_edge() {
-            await this.expectNamesToLineUp(this.panel.dlc);
+        async test_top_level_names_share_a_left_edge() {
+            await this.expectNamesToLineUp(this.panel.topLevelSettings);
         }
 
         async test_names_under_show_all_share_a_left_edge() {
-            const [, ...spoilers] = this.panel.spoilers;
-
-            await this.expectNamesToLineUp(spoilers);
-        }
-
-        async test_show_dlc_personas_lines_up_with_show_all() {
-            const [showAll] = this.panel.spoilers;
-
-            await this.expectNamesToLineUp([showAll, this.panel.dlcPersonas]);
+            await this.expectNamesToLineUp(this.panel.nestedSettings);
         }
 
         async expectNamesToLineUp([firstSetting, ...settings]) {
@@ -105,16 +94,16 @@
             return this.#findSettings("label");
         }
 
-        get spoilers() {
-            return this.#findSettings("spoilers > label");
+        get topLevelSettings() {
+            return this.#findSettings("label:not(spoilers label + label)");
         }
 
-        get dlcPersonas() {
-            return new Setting(domSearch(this.element, "dlc-personas label"));
+        get nestedSettings() {
+            return this.#findSettings("spoilers label + label");
         }
 
         get dlc() {
-            return this.#findSettings("dlc label");
+            return this.#findSettings("dlc label + label");
         }
 
         scrollTo({ element }) {
@@ -147,9 +136,7 @@
     const { Story } = defineMeta({
         title: "settings/layout",
         tags: ["!test"],
-        component: Header,
         render: renderHeader,
-        beforeEach: prepareGame({ schedule: april21.activities }),
         args: { showActiveSchedule() {} },
         decorators: [defaultViewport],
         ...defaultView(),
