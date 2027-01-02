@@ -49,9 +49,7 @@ export class Compendium {
     get(persona) {
         if (!this.has(persona)) return;
 
-        const edited = this.#editedCopies.get(persona.name);
-
-        return edited ?? new PersonaCopy(persona);
+        return this.#editedCopies.get(persona.name) ?? persona;
     }
 
     register(persona) {
