@@ -6,9 +6,9 @@ export class PersonaCopy {
         this.stats = new SvelteMap(stats);
     }
 
-    matches({ level, stats }) {
-        const isSameStat = ([stat, value]) => this.stats.get(stat) === value;
+    isEdited({ level, stats }) {
+        const isStatEdited = ([stat, value]) => this.stats.get(stat) !== value;
 
-        return this.level === level && [...stats].every(isSameStat);
+        return this.level !== level || [...stats].some(isStatEdited);
     }
 }

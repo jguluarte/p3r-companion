@@ -47,10 +47,9 @@
 
 <stats>
     <title>Stats</title>
+    {@render children?.()}
 
     {#each stats as [stat, value] (stat)}
         {@render attribute(stat, value)}
     {/each}
-
-    {@render children?.()}
 </stats>

@@ -40,7 +40,13 @@ main {
         $fusions-width: 342px;
 
         $segment-width: 28px;
-        $stepper-height: 24px;
+
+        @mixin inline-stepper {
+            $height: 24px;
+
+            @include stepper-horizontal($segment-width, $height);
+            margin-block: calc((1lh - $height) / 2);
+        }
 
         display: grid;
         align-content: start;
@@ -157,11 +163,7 @@ main {
                 }
 
                 stepper {
-                    @include stepper-horizontal(
-                        $segment-width,
-                        $stepper-height
-                    );
-                    margin-block: calc((1lh - $stepper-height) / 2);
+                    @include inline-stepper;
                 }
             }
 
@@ -469,6 +471,7 @@ main {
             }
 
             .unregister {
+                z-index: $control-layer;
                 place-self: center end;
                 margin-block: -0.5lh;
                 padding-left: 12px;
@@ -539,11 +542,7 @@ main {
 
                 @include wider-than(WIDTHS.$tablet) {
                     stepper {
-                        @include stepper-horizontal(
-                            $segment-width,
-                            $stepper-height
-                        );
-                        margin-block: calc((1lh - $stepper-height) / 2);
+                        @include inline-stepper;
                     }
                 }
 

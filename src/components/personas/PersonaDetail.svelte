@@ -43,7 +43,7 @@
     const askToUnregister = () => isUnregistering = true;
     const closePopup = () => isUnregistering = false;
 
-    const isEdited = $derived(!draft?.matches(persona));
+    const isEdited = $derived(draft?.isEdited(persona));
     const unregisterPrompt = $derived(
         isEdited
             ? `Un-register ${persona.name} and drop its edits?`

@@ -13,24 +13,24 @@ test("a copy's stats change without changing the copy it's made from", () => {
     expect(copy.stats.get(STAT.magic)).toBe(9);
 });
 
-describe("a copy matches its Persona", () => {
+describe("a copy is edited", () => {
     let copy;
 
     beforeEach(() => (copy = new PersonaCopy(jackFrost)));
 
-    test("until it's changed", () => {
-        expect(copy.matches(jackFrost)).toBe(true);
+    test("only once it's changed", () => {
+        expect(copy.isEdited(jackFrost)).toBe(false);
     });
 
-    test("unless its level is different", () => {
+    test("when its level isn't the Persona's own", () => {
         copy.level = 9;
 
-        expect(copy.matches(jackFrost)).toBe(false);
+        expect(copy.isEdited(jackFrost)).toBe(true);
     });
 
-    test("unless one of its stats is different", () => {
+    test("when one of its stats isn't the Persona's own", () => {
         copy.stats.set(STAT.magic, 20);
 
-        expect(copy.matches(jackFrost)).toBe(false);
+        expect(copy.isEdited(jackFrost)).toBe(true);
     });
 });

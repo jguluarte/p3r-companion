@@ -195,6 +195,15 @@
                 (element) => new EditableAttribute(element),
             );
 
+            this.beforeEditing = {
+                acronyms: this.attributes.map(({ acronym }) =>
+                    acronym.getBoundingClientRect(),
+                ),
+                bars: this.attributes.map(({ bar }) =>
+                    bar.getBoundingClientRect(),
+                ),
+            };
+
             await userEvent.click(domSearch(this.canvasElement, ".edit"));
 
             for (const { number } of this.attributes) {
@@ -208,41 +217,40 @@
             return domSearch(this.canvasElement, "battle");
         }
 
-        async subTestEach(test) {
-            for (const attribute of this.attributes) {
-                const { textContent } = attribute.acronym;
+        async test_acronyms_stay_in_place() {
+            const { acronyms } = this.beforeEditing;
+            const precision = 0;
 
-                await this.subTest(textContent, () => test(attribute));
+            for (const [i, { acronym }] of this.attributes.entries()) {
+                const { left, top } = acronym.getBoundingClientRect();
+                const before = acronyms[i];
+
+                await this.subTest(acronym.textContent, async () => {
+                    await expect(left).toBeCloseTo(before.left, precision);
+                    await expect(top).toBeCloseTo(before.top, precision);
+                });
             }
         }
 
-        async test_acronyms_stay_in_place() {
-            const wholePixel = 0;
-
-            await this.subTestEach(async ({ acronym, beforeEditing }) => {
-                const { left, top } = acronym.getBoundingClientRect();
-                const before = beforeEditing.acronym;
-
-                await expect(left).toBeCloseTo(before.left, wholePixel);
-                await expect(top).toBeCloseTo(before.top, wholePixel);
-            });
-        }
-
         async test_acronyms_and_numbers_fit_in_their_boxes() {
-            await this.subTestEach(async ({ acronym, number }) => {
-                await expect(acronym).not.toOverflow();
-                await expect(number).not.toOverflow();
-            });
+            for (const { acronym, number } of this.attributes) {
+                await this.subTest(acronym.textContent, async () => {
+                    await expect(acronym).not.toOverflow();
+                    await expect(number).not.toOverflow();
+                });
+            }
         }
 
         async test_steppers_fit_in_the_frame_and_can_be_pressed() {
-            await this.subTestEach(async ({ controls }) => {
-                for (const control of controls) {
-                    await expect(control).containedInside(this.frame);
-                    await expect(control).toBeFullyVisible();
-                    await expect(control).toBeHoverable();
-                }
-            });
+            for (const { acronym, controls } of this.attributes) {
+                await this.subTest(acronym.textContent, async () => {
+                    for (const control of controls) {
+                        await expect(control).containedInside(this.frame);
+                        await expect(control).toBeFullyVisible();
+                        await expect(control).toBeHoverable();
+                    }
+                });
+            }
         }
 
         async test_steppers_have_their_own_space() {
@@ -254,44 +262,62 @@
         }
 
         async test_steppers_are_at_the_right_edge() {
-            await this.subTestEach(async ({ element, raise }) => {
-                await expect(raise).rightAlignedWith(element);
-            });
+            for (const { element, acronym, raiseButton } of this.attributes) {
+                await this.subTest(acronym.textContent, async () => {
+                    await expect(raiseButton).rightAlignedWith(element);
+                });
+            }
         }
     }
 
     class NarrowerThanComputerEditingTestCase extends EditingTestCase {
         async test_bars_stay_in_place() {
-            await this.subTestEach(async ({ bar, beforeEditing }) => {
-                await expect(bar).fullyAlignedWith(beforeEditing.bar);
-            });
+            const { bars } = this.beforeEditing;
+
+            for (const [i, { acronym, bar }] of this.attributes.entries()) {
+                await this.subTest(acronym.textContent, async () => {
+                    await expect(bar).fullyAlignedWith(bars[i]);
+                });
+            }
         }
 
-        async test_last_raise_can_be_pressed_up_to_unregister() {
-            const { raise } = this.attributes.at(-1);
-            const { left, right } = raise.getBoundingClientRect();
+        async test_last_raise_button_can_be_pressed_up_to_unregister() {
+            const { raiseButton } = this.attributes.at(-1);
+            const { left, right } = raiseButton.getBoundingClientRect();
             const { bottom } = this.unregister.getBoundingClientRect();
 
             const x = (left + right) / 2;
+            const pressed = document.elementFromPoint(x, bottom + 2);
 
-            await expect(document.elementFromPoint(x, bottom + 2)).toBe(raise);
+            await expect(pressed).toBe(raiseButton);
         }
     }
 
     class iPhoneEditingTestCase extends NarrowerThanComputerEditingTestCase {
         async test_chevrons_are_above_and_below_the_number() {
-            await this.subTestEach(async ({ lower, number, raise }) => {
-                await expect(number).toBeBelow(raise);
-                await expect(lower).toBeBelow(number);
-                await expect(raise).alignedWith(number);
-                await expect(lower).alignedWith(number);
-            });
+            for (const attribute of this.attributes) {
+                const { acronym, lowerButton, number, raiseButton } = attribute;
+
+                await this.subTest(acronym.textContent, async () => {
+                    await expect(number).toBeBelow(raiseButton);
+                    await expect(lowerButton).toBeBelow(number);
+                    await expect(raiseButton).alignedWith(number);
+                    await expect(lowerButton).alignedWith(number);
+                });
+            }
         }
     }
 
     class iPadEditingTestCase extends NarrowerThanComputerEditingTestCase {
         async test_chevrons_are_beside_the_number() {
-            await this.subTestEach(expectChevronsBesideNumber);
+            for (const attribute of this.attributes) {
+                const { acronym, lowerButton, number, raiseButton } = attribute;
+
+                await this.subTest(acronym.textContent, async () => {
+                    await expect(number).toBeDirectlyRightOf(lowerButton);
+                    await expect(raiseButton).toBeDirectlyRightOf(number);
+                });
+            }
         }
     }
 
@@ -301,20 +327,26 @@
         }
 
         async test_chevrons_are_beside_the_number() {
-            await this.subTestEach(expectChevronsBesideNumber);
+            for (const attribute of this.attributes) {
+                const { acronym, lowerButton, number, raiseButton } = attribute;
+
+                await this.subTest(acronym.textContent, async () => {
+                    await expect(number).toBeDirectlyRightOf(lowerButton);
+                    await expect(raiseButton).toBeDirectlyRightOf(number);
+                });
+            }
         }
 
         async test_chevrons_can_be_pressed_all_the_way_between_rows() {
-            await this.subTestEach(async ({ lower, raise }) => {
-                await expectPressableAboveAndBelow(lower);
-                await expectPressableAboveAndBelow(raise);
-            });
-        }
-    }
+            for (const attribute of this.attributes) {
+                const { acronym, lowerButton, raiseButton } = attribute;
 
-    async function expectChevronsBesideNumber({ lower, number, raise }) {
-        await expect(number).toBeDirectlyRightOf(lower);
-        await expect(raise).toBeDirectlyRightOf(number);
+                await this.subTest(acronym.textContent, async () => {
+                    await expectPressableAboveAndBelow(lowerButton);
+                    await expectPressableAboveAndBelow(raiseButton);
+                });
+            }
+        }
     }
 
     async function expectPressableAboveAndBelow(button) {
@@ -327,16 +359,7 @@
     }
 
     class EditableAttribute extends Attribute {
-        constructor(element) {
-            super(element);
-
-            this.beforeEditing = {
-                acronym: this.acronym.getBoundingClientRect(),
-                bar: this.bar.getBoundingClientRect(),
-            };
-        }
-
-        get lower() {
+        get lowerButton() {
             return domSearch(this.element, "button:first-child");
         }
 
@@ -344,12 +367,12 @@
             return domSearch(this.element, "input");
         }
 
-        get raise() {
+        get raiseButton() {
             return domSearch(this.element, "button:last-child");
         }
 
         get controls() {
-            return [this.lower, this.number, this.raise];
+            return [this.lowerButton, this.number, this.raiseButton];
         }
     }
 

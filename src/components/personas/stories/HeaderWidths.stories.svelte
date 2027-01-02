@@ -259,10 +259,6 @@
             return domSearch(this.canvasElement, "battle");
         }
 
-        get unregisterReach() {
-            return [-20, 20];
-        }
-
         async test_heart_item_moves_only_for_save() {
             const { header, heartItemPlace } = this;
 
@@ -306,20 +302,6 @@
             await expect(unregister).not.toBeWrapped();
         }
 
-        async test_unregister_can_be_pressed_by_a_finger() {
-            const { left, right, top, bottom } =
-                this.unregister.getBoundingClientRect();
-
-            const x = (left + right) / 2;
-            const y = (top + bottom) / 2;
-
-            for (const reach of this.unregisterReach) {
-                const pressed = document.elementFromPoint(x, y + reach);
-
-                await expect(pressed).toBe(this.unregister);
-            }
-        }
-
         async test_unregister_has_its_own_space() {
             const { unregister, save, cancel, tabs, stats } = this;
             const attributes = stats.querySelectorAll("attribute");
@@ -341,8 +323,23 @@
     }
 
     class NarrowerThanComputerEditingTestCase extends EditingTestCase {
-        get unregisterReach() {
-            return [-20, 7];
+        async test_unregister_can_be_pressed_from_the_tabs_to_the_chevrons() {
+            const { right, bottom } = this.unregister.getBoundingClientRect();
+            const tabs = this.tabs.getBoundingClientRect();
+
+            const overChevron = right - 1;
+
+            const belowTabs = document.elementFromPoint(
+                overChevron,
+                tabs.bottom + 1,
+            );
+            const aboveChevrons = document.elementFromPoint(
+                overChevron,
+                bottom - 1,
+            );
+
+            await expect(belowTabs).toBe(this.unregister);
+            await expect(aboveChevrons).toBe(this.unregister);
         }
 
         async test_save_is_left_of_cancel() {
@@ -392,6 +389,20 @@
     class ComputerEditingTestCase extends EditingTestCase {
         get unregisterFrame() {
             return domSearch(this.canvasElement, "identity");
+        }
+
+        async test_unregister_can_be_pressed_by_a_finger() {
+            const { left, right, top, bottom } =
+                this.unregister.getBoundingClientRect();
+
+            const x = (left + right) / 2;
+            const y = (top + bottom) / 2;
+
+            for (const reach of [-20, 20]) {
+                const pressed = document.elementFromPoint(x, y + reach);
+
+                await expect(pressed).toBe(this.unregister);
+            }
         }
 
         async test_unregister_is_across_from_the_version() {
