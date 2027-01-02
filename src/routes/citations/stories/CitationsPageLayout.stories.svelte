@@ -20,8 +20,10 @@
         async setupClass() {
             await document.fonts.ready;
 
-            const element = domSearch(this.canvasElement, "citations");
-            this.list = new CitationList(element);
+            const list = domSearch(this.canvasElement, "citations");
+            const elements = [...list.querySelectorAll("citation")];
+
+            this.citations = elements.map((element) => new Citation(element));
         }
 
         async test_page_fits_the_screen() {
@@ -31,11 +33,11 @@
         async test_every_citation_is_listed() {
             const { citations } = load();
 
-            await expect(this.list.citations).toHaveLength(citations.length);
+            await expect(this.citations).toHaveLength(citations.length);
         }
 
         async test_name_and_links_fit_in_their_citation() {
-            for (const citation of this.list.citations) {
+            for (const citation of this.citations) {
                 const { name, links } = citation;
 
                 await this.subTest(name.textContent, async () => {
@@ -49,7 +51,7 @@
         }
 
         async test_name_and_links_have_their_own_space() {
-            for (const { name, links } of this.list.citations) {
+            for (const { name, links } of this.citations) {
                 await this.subTest(name.textContent, async () => {
                     await expectDiscreteBoundaries(name, ...links);
                 });
@@ -57,7 +59,7 @@
         }
 
         async test_links_are_below_the_name() {
-            for (const { name, links } of this.list.citations) {
+            for (const { name, links } of this.citations) {
                 await this.subTest(name.textContent, async () => {
                     for (const link of links) {
                         await expect(link).toBeBelow(name);
@@ -67,7 +69,7 @@
         }
 
         async test_names_share_a_left_edge() {
-            const [firstCitation, ...citations] = this.list.citations;
+            const [firstCitation, ...citations] = this.citations;
 
             for (const { name } of citations) {
                 await this.subTest(name.textContent, async () => {
@@ -77,25 +79,13 @@
         }
 
         async test_first_link_shares_a_left_edge_with_the_name() {
-            for (const { name, links } of this.list.citations) {
+            for (const { name, links } of this.citations) {
                 const [firstLink] = links;
 
                 await this.subTest(name.textContent, async () => {
                     await expect(firstLink).leftAlignedWith(name);
                 });
             }
-        }
-    }
-
-    class CitationList {
-        constructor(element) {
-            this.element = element;
-        }
-
-        get citations() {
-            const elements = [...this.element.querySelectorAll("citation")];
-
-            return elements.map((element) => new Citation(element));
         }
     }
 
