@@ -1,18 +1,38 @@
 import { Game } from "@js/core/game.svelte.js";
 import { SaveFile } from "@js/core/storage.svelte.js";
 
-export function prepareGame(gameData) {
+const listPersonas = (personas) => [...personas.values()];
+
+export function prepareGame(options = {}) {
+    const { save, findPersonas = listPersonas, ...gameData } = options;
+
+    let isStoryOpen = false;
+
+    const closeStory = () => (isStoryOpen = false);
+
     return ({ parameters }) => {
+        if (isStoryOpen) return;
+
+        const { conflictingSave } = parameters;
         const { data } = parameters.page;
-        const saveFile = new SaveFile({ save: parameters.save });
+
+        data.saveFile = new SaveFile({
+            save: { ...save, ...parameters.save },
+            conflictingSave,
+        });
 
         data.game = new Game({
-            personas: [...data.personas.values()],
+            personas: findPersonas(data.personas),
+            arcana: [...data.arcana.values()],
             skills: [...data.skills.values()],
             schedule: data.timeline.activities,
             bondRankUps: data.timeline.bondRankUps,
             ...gameData,
-            saveFile,
+            saveFile: data.saveFile,
         });
+
+        isStoryOpen = true;
+
+        return closeStory;
     };
 }

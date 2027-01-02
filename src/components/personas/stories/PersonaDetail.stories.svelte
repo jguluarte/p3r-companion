@@ -5,8 +5,6 @@
     import { page } from "$app/state";
 
     import { defaultView, defaultViewport } from "@viewport";
-    import { Game } from "@js/core/game.svelte.js";
-    import { SaveFile } from "@js/core/storage.svelte.js";
     import * as fixture from "@js/persona/test/fixtures.js";
     import * as schedule from "@js/schedule/test/fixtures.js";
     import { loadArcanaChartFromYAML } from "@js/fusion/fusion.svelte.js";
@@ -53,16 +51,14 @@
 
     const arcanaChart = await loadArcanaChartFromYAML();
 
-    function loadGame({ parameters }) {
-        const { data } = parameters.page;
+    const findFusable = (personas) => fusable.map((name) => personas.get(name));
 
-        data.game = new Game({
-            personas: fusable.map((name) => data.personas.get(name)),
-            arcanaChart,
-            schedule: april21.activities,
-            saveFile: new SaveFile({ save: { ...save, ...parameters.save } }),
-        });
-    }
+    const loadGame = prepareGame({
+        save,
+        arcanaChart,
+        findPersonas: findFusable,
+        schedule: april21.activities,
+    });
 
     async function pressJackFrostCard({ canvas }) {
         const { name } = fixture.jackFrost;
