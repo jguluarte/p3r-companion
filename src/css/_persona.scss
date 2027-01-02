@@ -248,9 +248,9 @@ main {
                     top: $emblem-drop;
                     right: math.div(-$emblem-size, 4);
                     opacity: 0.125;
+                    pointer-events: none;
 
                     @include arcana-emblem($emblem-size);
-                    pointer-events: none;
                 }
 
                 > header {

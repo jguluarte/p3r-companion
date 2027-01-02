@@ -42,9 +42,7 @@
     const askToUnregister = () => isUnregistering = true;
     const closeQuestion = () => isUnregistering = false;
 
-    const isEdited = $derived(
-        level !== persona.level || draft?.level !== level,
-    );
+    const isEdited = $derived(draft?.level !== persona.level);
     const unregisterText = $derived(
         isEdited
             ? `Un-register ${persona.name} and drop its edits?`
