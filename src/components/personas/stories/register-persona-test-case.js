@@ -9,7 +9,7 @@ export class RegisterPersonaTestCase extends TestCase {
         const card = domSearch(this.canvasElement, "persona button");
         await userEvent.click(card);
 
-        this.popup = domSearch(this.canvasElement, "question");
+        this.popup = domSearch(this.canvasElement, "confirmation");
         this.title = domSearch(this.popup, "header");
         this.buttons = [...this.popup.querySelectorAll("button")];
     }

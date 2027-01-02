@@ -7,11 +7,11 @@
     import { widerThan } from "@js/widths.js";
     import Stepper from "@components/Stepper.svelte";
     import { PersonaCopy } from "@js/persona/copy.svelte.js";
+    import Confirmation from "@components/Confirmation.svelte";
     import SmallScreenTitle from "@components/SmallScreenTitle.svelte";
 
     import Stats from "./Stats.svelte";
     import Moveset from "./Moveset.svelte";
-    import Question from "./Question.svelte";
     import Fusions from "./fusions/Fusions.svelte";
     import CompendiumCard from "./CompendiumCard.svelte";
     import ElementalAffinities from "./ElementalAffinities.svelte";
@@ -40,10 +40,10 @@
     let isUnregistering = $state(false);
 
     const askToUnregister = () => isUnregistering = true;
-    const closeQuestion = () => isUnregistering = false;
+    const closePopup = () => isUnregistering = false;
 
     const isEdited = $derived(draft?.level !== persona.level);
-    const unregisterText = $derived(
+    const unregisterPrompt = $derived(
         isEdited
             ? `Un-register ${persona.name} and drop its edits?`
             : `Un-register ${persona.name}?`,
@@ -201,10 +201,10 @@
 </persona>
 
 {#if isUnregistering}
-    <Question
-        text={unregisterText}
+    <Confirmation
+        prompt={unregisterPrompt}
         answer="Un-register"
         onanswer={unregister}
-        onclose={closeQuestion}
+        onclose={closePopup}
     />
 {/if}

@@ -3,7 +3,7 @@
 
     import { beforeNavigate } from "$app/navigation";
 
-    let { text, answer, onanswer, onclose } = $props();
+    let { prompt, answer, onanswer, onclose } = $props();
 
     const id = $props.id();
 
@@ -11,7 +11,7 @@
 
     const close = () => dialog.close();
 
-    function giveAnswer() {
+    function confirm() {
         onanswer();
         close();
     }
@@ -23,10 +23,10 @@
 <dialog bind:this={dialog} aria-labelledby={id} {onclose}>
     <overlay role="presentation" onclick={close}></overlay>
 
-    <question>
-        <header {id}>{text}</header>
+    <confirmation>
+        <header {id}>{prompt}</header>
 
         <button onclick={close}>Cancel</button>
-        <button class="answer" onclick={giveAnswer}>{answer}</button>
-    </question>
+        <button class="answer" onclick={confirm}>{answer}</button>
+    </confirmation>
 </dialog>

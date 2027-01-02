@@ -1,7 +1,7 @@
 <script>
     import { page } from "$app/state";
 
-    import Question from "./Question.svelte";
+    import Confirmation from "@components/Confirmation.svelte";
 
     let {
         persona,
@@ -60,8 +60,8 @@
 </compendium-card>
 
 {#if isRegistering}
-    <Question
-        text="Register {persona.name}?"
+    <Confirmation
+        prompt="Register {persona.name}?"
         answer="Register"
         onanswer={register}
         onclose={closePopup}
