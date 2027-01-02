@@ -104,9 +104,9 @@ export default {
                     "personas",
                     [
                         "listView",
-                        ["widths", "narrow", "list"],
+                        ["widths", "list"],
                         "detail",
-                        ["narrow", "elementalAffinities", "moveset", "fusions"],
+                        ["elementalAffinities", "moveset", "fusions"],
                     ],
                     "skills",
                     ["detail"],
