@@ -121,7 +121,7 @@
 <Story name="Choosing Fusion" play={chooseFusion} />
 
 <Story
-    name="Choosing Fusion, blackFrost.isSpecialFusion;"
+    name="Choosing Fusion on a special fusion"
     args={{ name: fixture.blackFrost.name }}
     beforeEach={prepareRecipes}
     play={chooseFusion}
