@@ -262,7 +262,8 @@ main {
                 $side-inset: 20px;
                 $emblem-size: 120px;
                 $row-gap: 15px;
-                $line-gap: 8px;
+                $level-gap: 8px;
+                $line-gap: 6px;
                 $group-gap: 24px;
                 $stats-gap: 12px;
 
@@ -334,7 +335,7 @@ main {
                     $press-below: $stepper-height - $touch-target;
 
                     grid-area: level;
-                    margin-top: $line-gap;
+                    margin-top: $level-gap;
 
                     value.editable {
                         button::after,
