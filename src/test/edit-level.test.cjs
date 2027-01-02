@@ -45,14 +45,14 @@ test.describe("editing a registered Persona's level", () => {
         await expect(page.getByRole("button", { name: "Save" })).toBeVisible();
     });
 
-    test("goes on after Escape in a question", async ({ page }) => {
-        const question = page.getByRole("dialog", { name: "Un-register" });
+    test("goes on after Escape in a confirmation", async ({ page }) => {
+        const confirmation = page.getByRole("dialog", { name: "Un-register" });
 
         await page.getByRole("button", { name: "Un-register" }).click();
-        await question.getByText("Un-register Jack Frost?").click();
+        await confirmation.getByText("Un-register Jack Frost?").click();
         await page.keyboard.press("Escape");
 
-        await expect(question).toBeHidden();
+        await expect(confirmation).toBeHidden();
         await expect(page.getByRole("button", { name: "Save" })).toBeVisible();
     });
 
