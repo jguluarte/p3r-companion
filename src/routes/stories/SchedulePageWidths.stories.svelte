@@ -17,7 +17,6 @@
 
     import {
         log,
-        loadGame,
         renderPage,
         schedulePage,
     } from "./SchedulePage.stories.svelte";
@@ -324,7 +323,6 @@
         title: "schedule/widths",
         tags: ["!test"],
         render: renderPage,
-        beforeEach: loadGame,
         decorators: [defaultViewport],
         ...defaultView({ save: { log }, page: schedulePage }),
     });
